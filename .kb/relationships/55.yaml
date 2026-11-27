@@ -1063,3 +1063,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-79d226e4d366
+  - type: executable_for
+    from: SYM-d231-internal-modelrouter-app-ask-test-tooltiers
+    to: TEST-models-ask-door-tiers-and-tickets
+    created_at: 2026-11-27T09:54:11.078Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-426fa6aa7dc7

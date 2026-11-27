@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-3-core-enforces-the-roles-limits",
+  "sourceFile": "internal/modelrouter/askticket.go",
+  "symbol": "AskTicket.Settle",
+  "verdict": "keeps",
+  "note": "Per-piece tiers from the core's own tool catalog and handed-out calls, never a caller label; caps unchanged. Author approved directly 27 Nov.",
+  "statementHash": "sha256:3ee4a33fd4864ee3a3c85fb245b033d781128d87aa48c9b8984fdc3e01e1be18",
+  "codeHash": "sha256:1d69f7f8a227267ba0f757e0c5cd51343c90f8452d659e023e45fab0ecb960be",
+  "startLine": 153,
+  "endLine": 166,
+  "recordedAt": "2026-11-27T11:34:26.070Z"
+}

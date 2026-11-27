@@ -2,6 +2,7 @@ package modelrouter
 
 import (
 	"errors"
+	"slices"
 	"time"
 )
 
@@ -100,6 +101,11 @@ type AskTicket struct {
 	ToolRounds   int
 	ToolCalls    int
 	OutputTokens int64
+	// HandedCalls are the tool calls the core handed the plugin in the
+	// question's answers, by call ID: the tool's name, or "" for a tool the call
+	// that produced it did not offer. A tool result is believed to answer only
+	// one of them (AskRequestTiers).
+	HandedCalls map[string]string
 }
 
 // NewAskTicket returns the ticket of a question session asks at now, under
@@ -141,12 +147,22 @@ func (t *AskTicket) Take(now time.Time, session string, offersTools bool, reques
 }
 
 // Settle records in t what an answered call used: the tool calls the model
-// asked for, and its output tokens in place of those the call reserved. A
-// provider that reports more than the call's limit is counted at what it
-// reports.
-func (t *AskTicket) Settle(call AskCall, toolCalls int, outputTokens int64) {
-	t.ToolCalls += max(toolCalls, 0)
+// asked for, which it keeps by ID with the tool's name when offered lists it,
+// and its output tokens in place of those the call reserved. A provider that
+// reports more than the call's limit is counted at what it reports.
+func (t *AskTicket) Settle(call AskCall, offered []Tool, toolCalls []ToolCall, outputTokens int64) {
+	t.ToolCalls += len(toolCalls)
 	t.OutputTokens += max(outputTokens, 0) - call.MaxOutputTokens
+	if len(toolCalls) > 0 && t.HandedCalls == nil {
+		t.HandedCalls = make(map[string]string, len(toolCalls))
+	}
+	for _, tc := range toolCalls {
+		name := ""
+		if slices.ContainsFunc(offered, func(tool Tool) bool { return tool.Name == tc.Name }) {
+			name = tc.Name
+		}
+		t.HandedCalls[tc.ID] = name
+	}
 }
 
 // refusal returns why a call may not go now, or nil.
@@ -164,16 +180,4 @@ func (t *AskTicket) refusal(now time.Time, session string, offersTools bool) err
 		return &AskCapError{Cap: CapOutputTokens}
 	}
 	return nil
-}
-
-// AskTiers returns the data tiers every call of the Ask box's door holds,
-// whatever its messages are labelled (D-206): the question and the cards it
-// reads (T0) and public data such as prices (T2), and, for a question asked
-// with opinions on, a thesis's text (T1). The core decides them from where the
-// call comes from; a caller's label decides nothing.
-func AskTiers(opinions bool) DataTierSet {
-	if opinions {
-		return DataTierSet{DataTierT0, DataTierT1, DataTierT2}
-	}
-	return DataTierSet{DataTierT0, DataTierT2}
 }

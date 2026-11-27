@@ -4,6 +4,8 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"maps"
+	"slices"
 	"testing"
 	"time"
 
@@ -14,6 +16,7 @@ import (
 	ingestkube "github.com/arkadiuss/openfief/internal/ingest/kube"
 	modelsdomain "github.com/arkadiuss/openfief/internal/modelrouter"
 	modelsapp "github.com/arkadiuss/openfief/internal/modelrouter/app"
+	viewsanswer "github.com/arkadiuss/openfief/internal/views/app/answer"
 )
 
 // errLogDown is the error of an audit log that is down.
@@ -335,5 +338,31 @@ func TestRouteCheckFindsBrokenEntries(t *testing.T) {
 	}}
 	if diff := cmp.Diff(want, got); diff != "" {
 		t.Errorf("conditions (-want +got):\n%s", diff)
+	}
+}
+
+// TestAskToolTiersAreTheAnswerersOwn checks that the core's catalog of the Ask
+// box's tools, by which it places a tool result's tier (D-231), is the
+// answerers' own: every tool with its tier, the market price public data
+// (D-226), the calculator none (D-228) and the others the portfolio's.
+func TestAskToolTiersAreTheAnswerersOwn(t *testing.T) {
+	t.Parallel()
+	got := askToolTiers()
+	tools := viewsanswer.Tools()
+	if len(got) != len(tools) {
+		t.Errorf("%d tools in the catalog, want the %d answerers", len(got), len(tools))
+	}
+	for i := range tools {
+		if got[tools[i].Name] != modelsdomain.DataTier(tools[i].Tier) {
+			t.Errorf("tool %s: tier %q, want %q", tools[i].Name, got[tools[i].Name], tools[i].Tier)
+		}
+	}
+	for name, want := range map[string]modelsdomain.DataTier{"value": modelsdomain.DataTierT0, "calc": modelsdomain.DataTierInstructions} {
+		if got[name] != want {
+			t.Errorf("tool %s: tier %q, want %q", name, got[name], want)
+		}
+	}
+	if !slices.Contains(slices.Collect(maps.Values(got)), modelsdomain.DataTierT2) {
+		t.Error("no tool reads public data (T2), but the market price does (D-226)")
 	}
 }

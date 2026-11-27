@@ -515,8 +515,8 @@ type AskMessage struct {
 	state   protoimpl.MessageState `protogen:"open.v1"`
 	Message *Message               `protobuf:"bytes,1,opt,name=message,proto3" json:"message,omitempty"`
 	// The tier the caller labels the message with: "T0", "TF", "T1", "T2" or
-	// "instructions". The core reads none of it: it decides the tiers of every
-	// call itself (GenerateAsk). Kept so earlier callers stay valid.
+	// "instructions". The core reads none of it: it places each piece's tier
+	// itself (GenerateAsk). Kept so earlier callers stay valid.
 	DataTier      string `protobuf:"bytes,2,opt,name=data_tier,json=dataTier,proto3" json:"data_tier,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

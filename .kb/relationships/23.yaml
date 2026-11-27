@@ -1119,3 +1119,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d1d799778af9
+  - type: executable_for
+    from: SYM-d231-cmd-core-modelrouter-test-testasktooltiersaretheanswerersown
+    to: TEST-core-ask-tool-catalog
+    created_at: 2026-11-27T09:55:14.548Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-199a5a09d2f0

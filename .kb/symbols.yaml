@@ -192745,6 +192745,8 @@ symbols:
         target: REQ-decision-d231-3-tier-from-provenance-never-a-label
       - type: implements
         target: REQ-models-ask-box-model-through-router
+      - type: implements
+        target: REQ-models-market-price-tier-v2
   - id: SYM-ask-model-ask-go-ask-asker
     title: Ask.asker
     status: active
@@ -255687,22 +255689,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-authz-wait
-  - id: SYM-d231-internal-modelrouter-askticket-asktiers
-    title: AskTiers
-    status: active
-    sourceFile: internal/modelrouter/askticket.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
-      recorded_at: 2026-11-27T07:46:31.639Z
-    relationships:
-      - type: covered_by
-        target: TEST-models-ask-door-tiers-and-tickets
-      - type: covered_by
-        target: TEST-models-ask-ticket-caps
-      - type: implements
-        target: REQ-decision-d231-3-tier-from-provenance-never-a-label
   - id: SYM-d231-internal-modelrouter-app-router-router-generatewithtiers
     title: Router.GenerateWithTiers
     status: active
@@ -255805,8 +255791,14 @@ symbols:
         target: TEST-models-ask-door-tiers-and-tickets
       - type: covered_by
         target: TEST-models-ask-ticket-caps
+      - type: covered_by
+        target: TEST-models-ask-tickets-persisted
+      - type: covered_by
+        target: TEST-models-ask-tiers-placed
       - type: implements
         target: REQ-decision-d231-3-core-enforces-the-roles-limits
+      - type: implements
+        target: REQ-decision-d231-3-tier-from-provenance-never-a-label
   - id: SYM-d231-internal-modelrouter-askticket-askcaperror-error
     title: AskCapError.Error
     status: active
@@ -256089,18 +256081,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-models-ask-ticket-caps
-  - id: SYM-d231-internal-modelrouter-askticket-test-testasktiersarethecoreswhateverthelabels
-    title: TestAskTiersAreTheCoresWhateverTheLabels
-    status: active
-    sourceFile: internal/modelrouter/askticket_test.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
-      recorded_at: 2026-11-27T07:52:18.899Z
-    relationships:
-      - type: executable_for
-        target: TEST-models-ask-ticket-caps
   - id: SYM-d231-internal-modelrouter-app-askticket-test-testaskgenerateholdst0whateverthecallerlabels
     title: TestAskGenerateHoldsT0WhateverTheCallerLabels
     status: active
@@ -256110,18 +256090,6 @@ symbols:
       kind: agent
       ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
       recorded_at: 2026-11-27T07:52:28.009Z
-    relationships:
-      - type: executable_for
-        target: TEST-models-ask-door-tiers-and-tickets
-  - id: SYM-d231-internal-modelrouter-app-askticket-test-testaskgenerateisrefusedwhennomodelmayreceivet0andt2
-    title: TestAskGenerateIsRefusedWhenNoModelMayReceiveT0AndT2
-    status: active
-    sourceFile: internal/modelrouter/app/askticket_test.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
-      recorded_at: 2026-11-27T07:52:38.972Z
     relationships:
       - type: executable_for
         target: TEST-models-ask-door-tiers-and-tickets
@@ -256285,6 +256253,8 @@ symbols:
         target: TEST-models-ask-door-tiers-and-tickets
       - type: implements
         target: REQ-decision-d231-3-core-enforces-the-roles-limits
+      - type: implements
+        target: REQ-decision-d231-3-tier-from-provenance-never-a-label
   - id: SYM-d231-internal-modelrouter-connectapi-ask-limitrefusal
     title: limitRefusal
     status: active
@@ -256606,18 +256576,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-models-ask-door-tiers-and-tickets
-  - id: SYM-d231-internal-modelrouter-app-askticket-test-labelled
-    title: labelled
-    status: active
-    sourceFile: internal/modelrouter/app/askticket_test.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
-      recorded_at: 2026-11-27T09:05:28.463Z
-    relationships:
-      - type: executable_for
-        target: TEST-models-ask-door-tiers-and-tickets
   - id: SYM-d231-internal-modelrouter-app-askticket-test-withtools
     title: withTools
     status: active
@@ -256787,3 +256745,313 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-e2e-ghostfolio
+  - id: SYM-d231-internal-modelrouter-asktiers-askrequesttiers
+    title: AskRequestTiers
+    status: active
+    sourceFile: internal/modelrouter/asktiers.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 per-piece tiers, the author's decision relayed by the orchestrator, 2026-11-27
+      recorded_at: 2026-11-27T09:51:17.292Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-tiers-and-tickets
+      - type: covered_by
+        target: TEST-models-ask-service-tiers-and-tickets
+      - type: covered_by
+        target: TEST-models-ask-tiers-placed
+      - type: implements
+        target: REQ-decision-d231-3-tier-from-provenance-never-a-label
+      - type: implements
+        target: REQ-models-market-price-tier-v2
+  - id: SYM-d231-internal-modelrouter-asktiers-tooltier
+    title: toolTier
+    status: active
+    sourceFile: internal/modelrouter/asktiers.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 per-piece tiers, the author's decision relayed by the orchestrator, 2026-11-27
+      recorded_at: 2026-11-27T09:51:27.114Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-tiers-placed
+      - type: implements
+        target: REQ-decision-d231-3-tier-from-provenance-never-a-label
+      - type: implements
+        target: REQ-models-market-price-tier-v2
+  - id: SYM-d231-internal-modelrouter-asktiers-asktooltiers
+    title: AskToolTiers
+    status: active
+    sourceFile: internal/modelrouter/asktiers.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: D-231 per-piece tiers, the author's decision relayed by the orchestrator, 2026-11-27
+      recorded_at: 2026-11-27T09:51:36.043Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-tiers-placed
+      - type: implements
+        target: REQ-decision-d231-3-tier-from-provenance-never-a-label
+  - id: SYM-d231-internal-modelrouter-app-ask-ask-withtooltiers
+    title: Ask.WithToolTiers
+    status: active
+    sourceFile: internal/modelrouter/app/ask.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 per-piece tiers, the author's decision relayed by the orchestrator, 2026-11-27
+      recorded_at: 2026-11-27T09:51:55.293Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-tiers-and-tickets
+      - type: implements
+        target: REQ-decision-d231-3-tier-from-provenance-never-a-label
+  - id: SYM-d231-internal-modelrouter-app-ask-askcall
+    title: askCall
+    status: active
+    sourceFile: internal/modelrouter/app/ask.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: D-231 per-piece tiers, the author's decision relayed by the orchestrator, 2026-11-27
+      recorded_at: 2026-11-27T09:52:21.263Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-tiers-and-tickets
+      - type: implements
+        target: REQ-decision-d231-3-tier-from-provenance-never-a-label
+  - id: SYM-d231-cmd-core-modelrouter-asktooltiers
+    title: askToolTiers
+    status: active
+    sourceFile: cmd/core/modelrouter.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 per-piece tiers, the author's decision relayed by the orchestrator, 2026-11-27
+      recorded_at: 2026-11-27T09:52:30.173Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-ask-tool-catalog
+      - type: implements
+        target: REQ-decision-d231-3-tier-from-provenance-never-a-label
+  - id: SYM-d231-internal-modelrouter-postgres-asktickets-handedcalls
+    title: handedCalls
+    status: active
+    sourceFile: internal/modelrouter/postgres/asktickets.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 per-piece tiers, the author's decision relayed by the orchestrator, 2026-11-27
+      recorded_at: 2026-11-27T09:52:39.228Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-tickets-persisted
+      - type: implements
+        target: REQ-decision-d231-3-tier-from-provenance-never-a-label
+  - id: SYM-d231-internal-modelrouter-asktiers-test-conversation
+    title: conversation
+    status: active
+    sourceFile: internal/modelrouter/asktiers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 per-piece tiers, the author's decision relayed by the orchestrator, 2026-11-27
+      recorded_at: 2026-11-27T09:52:48.136Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-tiers-placed
+  - id: SYM-d231-internal-modelrouter-asktiers-test-testaskrequesttiersplaceseachpiecebywhereitcamefrom
+    title: TestAskRequestTiersPlacesEachPieceByWhereItCameFrom
+    status: active
+    sourceFile: internal/modelrouter/asktiers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 per-piece tiers, the author's decision relayed by the orchestrator, 2026-11-27
+      recorded_at: 2026-11-27T09:52:56.545Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-tiers-placed
+  - id: SYM-d231-internal-modelrouter-asktiers-test-testaskrequesttierswithoutacatalogfailsclosed
+    title: TestAskRequestTiersWithoutACatalogFailsClosed
+    status: active
+    sourceFile: internal/modelrouter/asktiers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 per-piece tiers, the author's decision relayed by the orchestrator, 2026-11-27
+      recorded_at: 2026-11-27T09:53:05.276Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-tiers-placed
+  - id: SYM-d231-internal-modelrouter-app-askticket-test-offering
+    title: offering
+    status: active
+    sourceFile: internal/modelrouter/app/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 per-piece tiers, the author's decision relayed by the orchestrator, 2026-11-27
+      recorded_at: 2026-11-27T09:53:14.143Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-door-tiers-and-tickets
+  - id: SYM-d231-internal-modelrouter-app-askticket-test-handout
+    title: handOut
+    status: active
+    sourceFile: internal/modelrouter/app/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 per-piece tiers, the author's decision relayed by the orchestrator, 2026-11-27
+      recorded_at: 2026-11-27T09:53:22.779Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-door-tiers-and-tickets
+  - id: SYM-d231-internal-modelrouter-app-askticket-test-withresult
+    title: withResult
+    status: active
+    sourceFile: internal/modelrouter/app/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 per-piece tiers, the author's decision relayed by the orchestrator, 2026-11-27
+      recorded_at: 2026-11-27T09:53:31.750Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-door-tiers-and-tickets
+  - id: SYM-d231-internal-modelrouter-app-askticket-test-policyof
+    title: policyOf
+    status: active
+    sourceFile: internal/modelrouter/app/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 per-piece tiers, the author's decision relayed by the orchestrator, 2026-11-27
+      recorded_at: 2026-11-27T09:53:40.558Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-door-tiers-and-tickets
+  - id: SYM-d231-internal-modelrouter-app-askticket-test-testaskgeneratetierseachpiecebywhereitcamefrom
+    title: TestAskGenerateTiersEachPieceByWhereItCameFrom
+    status: active
+    sourceFile: internal/modelrouter/app/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 per-piece tiers, the author's decision relayed by the orchestrator, 2026-11-27
+      recorded_at: 2026-11-27T09:53:49.220Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-door-tiers-and-tickets
+  - id: SYM-d231-internal-modelrouter-app-askticket-test-testaskgeneraterefusesaresultofacallitneverhandedout
+    title: TestAskGenerateRefusesAResultOfACallItNeverHandedOut
+    status: active
+    sourceFile: internal/modelrouter/app/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 per-piece tiers, the author's decision relayed by the orchestrator, 2026-11-27
+      recorded_at: 2026-11-27T09:53:57.457Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-door-tiers-and-tickets
+  - id: SYM-d231-internal-modelrouter-app-ask-test-tooltiers
+    title: toolTiers
+    status: active
+    sourceFile: internal/modelrouter/app/ask_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 per-piece tiers, the author's decision relayed by the orchestrator, 2026-11-27
+      recorded_at: 2026-11-27T09:54:06.379Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-door-tiers-and-tickets
+  - id: SYM-d231-internal-modelrouter-connectapi-ask-test-handedout
+    title: handedOut
+    status: active
+    sourceFile: internal/modelrouter/connectapi/ask_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 per-piece tiers, the author's decision relayed by the orchestrator, 2026-11-27
+      recorded_at: 2026-11-27T09:54:15.784Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-service-tiers-and-tickets
+  - id: SYM-d231-internal-modelrouter-connectapi-ask-test-askfixture-handout
+    title: askFixture.handOut
+    status: active
+    sourceFile: internal/modelrouter/connectapi/ask_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 per-piece tiers, the author's decision relayed by the orchestrator, 2026-11-27
+      recorded_at: 2026-11-27T09:54:24.682Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-service-tiers-and-tickets
+  - id: SYM-d231-internal-modelrouter-connectapi-ask-test-result
+    title: result
+    status: active
+    sourceFile: internal/modelrouter/connectapi/ask_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 per-piece tiers, the author's decision relayed by the orchestrator, 2026-11-27
+      recorded_at: 2026-11-27T09:54:33.839Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-service-tiers-and-tickets
+  - id: SYM-d231-internal-modelrouter-connectapi-ask-test-askfixture-checktoolsandaudit
+    title: askFixture.checkToolsAndAudit
+    status: active
+    sourceFile: internal/modelrouter/connectapi/ask_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 per-piece tiers, the author's decision relayed by the orchestrator, 2026-11-27
+      recorded_at: 2026-11-27T09:54:42.467Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-service-tiers-and-tickets
+  - id: SYM-d231-internal-modelrouter-connectapi-ask-test-testaskservicerefusesaresultofacallitneverhandedout
+    title: TestAskServiceRefusesAResultOfACallItNeverHandedOut
+    status: active
+    sourceFile: internal/modelrouter/connectapi/ask_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 per-piece tiers, the author's decision relayed by the orchestrator, 2026-11-27
+      recorded_at: 2026-11-27T09:54:51.324Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-service-tiers-and-tickets
+  - id: SYM-d231-internal-modelrouter-postgres-asktickets-test-testaskticketskeepthecallshandedout
+    title: TestAskTicketsKeepTheCallsHandedOut
+    status: active
+    sourceFile: internal/modelrouter/postgres/asktickets_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 per-piece tiers, the author's decision relayed by the orchestrator, 2026-11-27
+      recorded_at: 2026-11-27T09:55:00.568Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-tickets-persisted
+  - id: SYM-d231-cmd-core-modelrouter-test-testasktooltiersaretheanswerersown
+    title: TestAskToolTiersAreTheAnswerersOwn
+    status: active
+    sourceFile: cmd/core/modelrouter_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 per-piece tiers, the author's decision relayed by the orchestrator, 2026-11-27
+      recorded_at: 2026-11-27T09:55:09.345Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-ask-tool-catalog

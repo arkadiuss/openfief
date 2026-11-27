@@ -1259,3 +1259,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-809f19c88a73
+  - type: verified_by
+    from: SCEN-models-ask-tiers-from-provenance
+    to: TEST-models-ask-tiers-placed
+    created_at: 2026-11-27T09:55:21.344Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2584aab4b7a7
+  - type: verified_by
+    from: SCEN-models-ask-tiers-from-provenance
+    to: TEST-core-ask-tool-catalog
+    created_at: 2026-11-27T09:55:21.441Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0621a76f7e6a

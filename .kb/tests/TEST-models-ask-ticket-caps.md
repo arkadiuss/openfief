@@ -10,4 +10,4 @@ origin:
 id: TEST-models-ask-ticket-caps
 type: test
 ---
-Table tests of modelrouter.AskTicket: Take refuses another session, no session and an expired ticket; the output limit is what is left when zero, negative or too much is asked, never unbounded; Settle replaces the reservation with what the answer used; each cap refuses with its own AskCapError, which is ErrAskQuestionSpent; a call without tools passes after the tool caps; AskTiers is T0 and T2, with T1 for opinions. It would pass falsely if Take read the clock of the caller, which the expiry rows catch.
+Table tests of modelrouter.AskTicket: Take refuses another session, no session and an expired ticket, and a refused call leaves the ticket as it was; the output limit is what is left when zero, negative or too much is asked, never unbounded; Settle replaces the reservation with what the answer used and keeps each tool call handed out by ID, unnamed when its call did not offer the tool; each cap refuses with its own AskCapError, which is ErrAskQuestionSpent; a call without tools passes after the tool caps. It would pass falsely if Take read the clock of the caller, which the expiry rows catch.

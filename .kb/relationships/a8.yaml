@@ -1434,3 +1434,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ee017fdc868b
+  - type: executable_for
+    from: SYM-d231-internal-modelrouter-asktiers-test-conversation
+    to: TEST-models-ask-tiers-placed
+    created_at: 2026-11-27T09:52:52.836Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff46c5d37724

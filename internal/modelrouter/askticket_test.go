@@ -93,7 +93,10 @@ func TestAskTicketSettleCountsWhatTheAnswerUsed(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	tk.Settle(call, 3, 120)
+	tk.Settle(call, []modelrouter.Tool{{Name: "show"}}, []modelrouter.ToolCall{{ID: "a", Name: "show"}, {ID: "b", Name: "quote"}, {ID: "c", Name: "show"}}, 120)
+	if diff := cmp.Diff(map[string]string{"a": "show", "b": "", "c": "show"}, tk.HandedCalls); diff != "" {
+		t.Errorf("calls handed out (-want +got), a tool the call did not offer unnamed:\n%s", diff)
+	}
 	if tk.ToolCalls != 3 || tk.OutputTokens != 120 || tk.ModelCalls != 1 || tk.ToolRounds != 1 {
 		t.Errorf("after one answer: %+v, want 1 call, 1 tool round, 3 tool calls and 120 tokens", tk)
 	}
@@ -125,8 +128,8 @@ func TestAskTicketRefusesPastEachCap(t *testing.T) {
 			tt.used(&tk)
 			before := tk
 			_, err := tk.Take(issued, "s", tt.tools, 0)
-			if tk != before {
-				t.Errorf("a refused call changed the ticket to %+v", tk)
+			if diff := cmp.Diff(before, tk); diff != "" {
+				t.Errorf("a refused call changed the ticket (-before +after):\n%s", diff)
 			}
 			capErr, ok := errors.AsType[*modelrouter.AskCapError](err)
 			if !ok || capErr.Cap != tt.want || !errors.Is(err, modelrouter.ErrAskQuestionSpent) {
@@ -143,15 +146,5 @@ func TestAskTicketLetsTheLastRoundAnswerWithoutTools(t *testing.T) {
 	tk.ModelCalls, tk.ToolRounds, tk.ToolCalls = 5, 5, 12
 	if _, err := tk.Take(issued, "s", false, 0); err != nil {
 		t.Errorf("a call without tools after the tool rounds and tool calls were used = %v, want allowed", err)
-	}
-}
-
-func TestAskTiersAreTheCoresWhateverTheLabels(t *testing.T) {
-	t.Parallel()
-	if diff := cmp.Diff(modelrouter.DataTierSet{modelrouter.DataTierT0, modelrouter.DataTierT2}, modelrouter.AskTiers(false)); diff != "" {
-		t.Errorf("AskTiers(false) (-want +got):\n%s", diff)
-	}
-	if diff := cmp.Diff(modelrouter.DataTierSet{modelrouter.DataTierT0, modelrouter.DataTierT1, modelrouter.DataTierT2}, modelrouter.AskTiers(true)); diff != "" {
-		t.Errorf("AskTiers(true) (-want +got):\n%s", diff)
 	}
 }

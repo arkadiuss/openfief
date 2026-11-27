@@ -225,6 +225,7 @@ func (s *askService) fail(ctx context.Context, err error) *connect.Error {
 	case errors.Is(err, app.ErrNoSession):
 		return connect.NewError(connect.CodeUnauthenticated, app.ErrNoSession)
 	case errors.Is(err, app.ErrInvalidInput), errors.Is(err, errBadAsk), errors.Is(err, modelrouter.ErrUntagged), errors.Is(err, modelrouter.ErrInvalidRequest),
+		errors.Is(err, modelrouter.ErrUnknownAskToolCall),
 		errors.Is(err, app.ErrProviderRejected):
 		return connect.NewError(connect.CodeInvalidArgument, errBadAsk)
 	case errors.Is(err, modelrouter.ErrDataTierDenied), errors.Is(err, modelrouter.ErrNoCapableModel):

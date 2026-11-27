@@ -10,4 +10,4 @@ origin:
 id: TEST-models-ask-tickets-persisted
 type: test
 ---
-Against PostgreSQL (task test:pg): two calls through two stores are both counted and the ticket's session, opinions, expiry and caps are kept; a failing change stores nothing; an unknown ticket is ErrNoAskTicket and one that expired before a newer one was issued is forgotten; twenty updates at once pass exactly the seven model calls a question may make.
+Against PostgreSQL (task test:pg): two calls through two stores are both counted and the ticket's session, opinions, expiry and caps are kept; a failing change stores nothing; the tool calls handed out are kept by ID with their names; an unknown ticket is ErrNoAskTicket and one that expired before a newer one was issued is forgotten; twenty updates at once pass exactly the seven model calls a question may make.

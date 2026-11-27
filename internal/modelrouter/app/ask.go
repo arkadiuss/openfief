@@ -30,8 +30,8 @@ type Askers interface {
 // audit log.
 //
 // The door trusts nothing the plugin declares. Every call holds the data
-// tiers the core decides (modelrouter.AskTiers), whatever its messages are
-// labelled. Every call presents the admission ticket of its question, which
+// tiers the core places piece by piece (modelrouter.AskRequestTiers),
+// whatever its messages are labelled. Every call presents the admission ticket of its question, which
 // Admit issued to the same session, and is counted against the question's
 // caps (modelrouter.AskCaps): its model calls, its rounds that offer tools,
 // the tool calls the model asked for, its output tokens, which the door sets
@@ -53,6 +53,9 @@ type Ask struct {
 	// tickets keeps the admission tickets of the questions, held to caps.
 	tickets AskTicketStore
 	caps    modelrouter.AskCaps
+	// toolTiers is the core's catalog of the Ask box's tools and the tier of
+	// what each reads; a tool it doesn't list counts as T2 too.
+	toolTiers modelrouter.AskToolTiers
 }
 
 // NewAsk returns the Ask box's door over router, with sessions checked by
@@ -67,6 +70,14 @@ func NewAsk(askers Askers, settings SettingsStore, router *Router) *Ask {
 func (a *Ask) WithTickets(store AskTicketStore) *Ask {
 	out := *a
 	out.tickets = store
+	return &out
+}
+
+// WithToolTiers returns a with tools as the core's catalog of the Ask box's
+// tools, whose tiers its tool results carry (modelrouter.AskRequestTiers).
+func (a *Ask) WithToolTiers(tools modelrouter.AskToolTiers) *Ask {
+	out := *a
+	out.toolTiers = tools
 	return &out
 }
 
@@ -245,16 +256,18 @@ func (a *Ask) Permits(ctx context.Context, origin, sessionToken string, tiers []
 // refusals, audit failures and the exhaustion of the route come back as its
 // own errors.
 //
-// What the plugin declares decides nothing. The call holds the tiers of
-// modelrouter.AskTiers whatever its messages are labelled: T0 and T2, and T1
-// when opinions were on for the session when the question was admitted or are
-// now. It needs the ticket Admit issued to this session, unexpired
+// What the plugin declares decides nothing. The call holds the tiers of its
+// pieces as the core places them (modelrouter.AskRequestTiers), whatever its
+// messages are labelled: the question's T0, each tool result's by the tool the
+// core handed out its call for, and T1 when opinions were on for the session
+// when the question was admitted or are now. It needs the ticket Admit issued to this session, unexpired
 // (modelrouter.ErrNoAskTicket), and is counted against its caps before
 // anything is called (a *modelrouter.AskCapError past one); its output limit
 // is set to what the question has left when it asks for none or more, and it
 // ends when the ticket expires. Each refusal is audited like the router's.
 // An answered call's tool calls and output tokens are counted against the
-// ticket, and an answer that can't be counted is withheld.
+// ticket, and an answer that can't be counted is withheld; a call that got
+// no answer gives its reserved tokens back.
 func (a *Ask) Generate(ctx context.Context, origin, sessionToken, ticket string, req *modelrouter.Request) (modelrouter.Result, error) {
 	who, err := a.asker(ctx, origin, sessionToken)
 	if err != nil {
@@ -263,56 +276,73 @@ func (a *Ask) Generate(ctx context.Context, origin, sessionToken, ticket string,
 	if invalid := req.Validate(); invalid != nil {
 		return modelrouter.Result{}, fmt.Errorf("validating the request: %w", invalid)
 	}
-	id := askTicketID(ticket)
-	held, call, err := a.take(ctx, id, who, req)
-	if err != nil {
-		return modelrouter.Result{}, err
-	}
 	now, err := a.opinionsFor(ctx, who)
 	if err != nil {
 		return modelrouter.Result{}, err
 	}
+	id := askTicketID(ticket)
+	took, err := a.take(ctx, id, who, req, now == modelrouter.OpinionsOn)
+	if err != nil {
+		return modelrouter.Result{}, err
+	}
 	bounded := *req
-	bounded.MaxOutputTokens = call.MaxOutputTokens
+	bounded.MaxOutputTokens = took.call.MaxOutputTokens
 	// The call ends with the question's time, read on the router's clock.
-	ctx, cancel := context.WithTimeout(ctx, held.Expires.Sub(a.router.now()))
+	ctx, cancel := context.WithTimeout(ctx, took.expires.Sub(a.router.now()))
 	defer cancel()
-	res, err := a.router.GenerateWithTiers(ctx, modelrouter.RoleAsk, who, modelrouter.AskTiers(held.Opinions || now == modelrouter.OpinionsOn), &bounded)
+	res, err := a.router.GenerateWithTiers(ctx, modelrouter.RoleAsk, who, took.tiers, &bounded)
+	// Counted even when the caller gave up: the call was made. A call that got
+	// no answer gives its reserved output tokens back and hands out no tool
+	// call, and stays counted.
+	settleErr := a.tickets.UpdateAskTicket(context.WithoutCancel(ctx), id, func(t modelrouter.AskTicket) (modelrouter.AskTicket, error) {
+		t.Settle(took.call, req.Tools, res.ToolCalls, res.Usage.OutputTokens)
+		return t, nil
+	})
 	if err != nil {
 		return modelrouter.Result{}, fmt.Errorf("asking the Ask box's model: %w", err)
 	}
-	// Counted even when the caller gave up: the call was made.
-	settleErr := a.tickets.UpdateAskTicket(context.WithoutCancel(ctx), id, func(t modelrouter.AskTicket) (modelrouter.AskTicket, error) {
-		t.Settle(call, len(res.ToolCalls), res.Usage.OutputTokens)
-		return t, nil
-	})
 	if settleErr != nil {
 		return modelrouter.Result{}, fmt.Errorf("counting an answer against the question's ticket: %w", settleErr)
 	}
 	return res, nil
 }
 
+// askCall is a call of the question its ticket let through: the call, its
+// data tiers and when the question ends.
+type askCall struct {
+	call    modelrouter.AskCall
+	tiers   modelrouter.DataTierSet
+	expires time.Time
+}
+
 // take counts a call of req by who against the ticket stored under id, and
-// returns the ticket as it counted it and the call. A refusal of the ticket's
-// is audited like the router's.
-func (a *Ask) take(ctx context.Context, id string, who Actor, req *modelrouter.Request) (modelrouter.AskTicket, modelrouter.AskCall, error) {
-	var held modelrouter.AskTicket
-	var call modelrouter.AskCall
+// returns it with the data tiers of req, each piece's from where it came
+// (modelrouter.AskRequestTiers): T1 when opinions were on for who when the
+// question was admitted or are now (opinionsNow). A call the ticket refuses,
+// or whose tool results the core can't place, counts nothing and is audited
+// like the router's refusals.
+func (a *Ask) take(ctx context.Context, id string, who Actor, req *modelrouter.Request, opinionsNow bool) (askCall, error) {
+	var out askCall
 	err := a.tickets.UpdateAskTicket(ctx, id, func(t modelrouter.AskTicket) (modelrouter.AskTicket, error) {
+		before := t
 		c, takeErr := t.Take(a.router.now(), who.ID, len(req.Tools) > 0, req.MaxOutputTokens)
 		if takeErr != nil {
-			return t, fmt.Errorf("the Ask box's question: %w", takeErr)
+			return before, fmt.Errorf("the Ask box's question: %w", takeErr)
 		}
-		held, call = t, c
+		tiers, tierErr := modelrouter.AskRequestTiers(&t, req.Messages, a.toolTiers, t.Opinions || opinionsNow)
+		if tierErr != nil {
+			return before, fmt.Errorf("the Ask box's question: %w", tierErr)
+		}
+		out = askCall{call: c, tiers: tiers, expires: t.Expires}
 		return t, nil
 	})
-	if errors.Is(err, modelrouter.ErrNoAskTicket) || errors.Is(err, modelrouter.ErrAskQuestionSpent) {
-		return held, call, a.router.RecordRefusal(ctx, modelrouter.RoleAsk, who, err)
+	if errors.Is(err, modelrouter.ErrNoAskTicket) || errors.Is(err, modelrouter.ErrAskQuestionSpent) || errors.Is(err, modelrouter.ErrUnknownAskToolCall) {
+		return askCall{}, a.router.RecordRefusal(ctx, modelrouter.RoleAsk, who, err)
 	}
 	if err != nil {
-		return held, call, fmt.Errorf("counting a call against the question's ticket: %w", err)
+		return askCall{}, fmt.Errorf("counting a call against the question's ticket: %w", err)
 	}
-	return held, call, nil
+	return out, nil
 }
 
 // admitted issues the ticket of a question who may ask: bound to who's

@@ -116,7 +116,7 @@ func (r *Router) Generate(ctx context.Context, role modelrouter.Role, actor Acto
 
 // GenerateWithTiers is Generate for a request whose data tiers the core
 // decided from where its data came from (D-206), such as every call of the Ask
-// box's door (AskTiers): tiers replace the tiers its messages are tagged
+// box's door (AskRequestTiers): tiers replace the tiers its messages are tagged
 // with, which decide nothing, so a caller that labels its data cannot send it
 // to a model the owner did not allow for it. An empty tiers is refused as
 // untagged.

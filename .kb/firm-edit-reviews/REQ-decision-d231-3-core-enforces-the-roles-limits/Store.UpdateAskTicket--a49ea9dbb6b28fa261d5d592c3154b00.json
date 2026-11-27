@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-3-core-enforces-the-roles-limits",
+  "sourceFile": "internal/modelrouter/postgres/asktickets.go",
+  "symbol": "Store.UpdateAskTicket",
+  "verdict": "keeps",
+  "note": "Per-piece tiers from the core's own tool catalog and handed-out calls, never a caller label; caps unchanged. Author approved directly 27 Nov.",
+  "statementHash": "sha256:3ee4a33fd4864ee3a3c85fb245b033d781128d87aa48c9b8984fdc3e01e1be18",
+  "codeHash": "sha256:524a8bf920413ee64c125c3c8193d5a96f5a8eb7031233cf38b7240442e8278b",
+  "startLine": 41,
+  "endLine": 72,
+  "recordedAt": "2026-11-27T11:34:26.070Z"
+}

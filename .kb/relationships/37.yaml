@@ -1287,3 +1287,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2f05aee7932b
+  - type: executable_for
+    from: SYM-d231-internal-modelrouter-app-askticket-test-handout
+    to: TEST-models-ask-door-tiers-and-tickets
+    created_at: 2026-11-27T09:53:27.602Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9cd9ed94d012

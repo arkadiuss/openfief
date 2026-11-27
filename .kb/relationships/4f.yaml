@@ -1196,13 +1196,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-143ac1dbec61
-  - type: executable_for
-    from: SYM-d231-internal-modelrouter-askticket-test-testasktiersarethecoreswhateverthelabels
-    to: TEST-models-ask-ticket-caps
-    created_at: 2026-11-27T07:52:23.682Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-66445b75d249
   - type: implements
     from: SYM-d231-internal-modelrouter-app-ask-ask-take
     to: REQ-decision-d231-3-core-enforces-the-roles-limits
@@ -1217,3 +1210,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2ab131a5e1d8
+  - type: implements
+    from: SYM-d231-internal-modelrouter-app-ask-ask-take
+    to: REQ-decision-d231-3-tier-from-provenance-never-a-label
+    created_at: 2026-11-27T09:52:08.555Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71fb0a0632c8

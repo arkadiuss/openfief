@@ -34,7 +34,13 @@ func newAskFixture(t *testing.T) (*routerFixture, *app.Ask) {
 		askerToken:  {Kind: app.ActorOwner, ID: "session-owner"},
 		readerToken: {Kind: app.ActorViewer, ID: "session-read"},
 	}
-	return f, app.NewAsk(askers, f.store, f.router)
+	return f, app.NewAsk(askers, f.store, f.router).WithToolTiers(toolTiers())
+}
+
+// toolTiers is the tests' catalog of the Ask box's tools: show reads holdings
+// (T0), quote a market price (T2) and calc nothing.
+func toolTiers() modelrouter.AskToolTiers {
+	return modelrouter.AskToolTiers{"show": modelrouter.DataTierT0, "quote": modelrouter.DataTierT2, "calc": modelrouter.DataTierInstructions}
 }
 
 func TestAskAvailable(t *testing.T) {

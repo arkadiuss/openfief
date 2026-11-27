@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/modelrouter.go",
   "symbol": "agentModels.attend",
   "verdict": "keeps",
-  "note": "Routes and fallbacks unchanged; attend only adds the ticket store. Author approved directly 27 Nov.",
+  "note": "Per-piece tiers from the core's own tool catalog and handed-out calls, never a caller label; caps unchanged. Author approved directly 27 Nov.",
   "statementHash": "sha256:8f7c1fe0e1cab47ca3a90f9e88694ff7c361fcc59fb0422f5e2f4920f3bc052e",
-  "codeHash": "sha256:e49f87fe2f3bb587243048267ce9c4989cd53f63b74828f0164521bdfa5033ca",
-  "startLine": 390,
-  "endLine": 396,
-  "recordedAt": "2026-11-27T08:43:33.898Z"
+  "codeHash": "sha256:8e6e3aa0dcc87051c2485876acd379332e9e76be0c09e42ed1f786c0ea56ff0c",
+  "startLine": 391,
+  "endLine": 398,
+  "recordedAt": "2026-11-27T11:34:26.070Z"
 }

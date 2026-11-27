@@ -104,10 +104,15 @@ type AskModelServiceClient interface {
 	// GenerateAsk asks the Ask box's models for the next message of a
 	// conversation, the primary first and then the fallbacks the data tiers
 	// allow, and writes the two audit entries of each call (D-211). The core
-	// decides the data tiers of every call itself, whatever its messages are
-	// labelled: the question and its cards (T0) and public data (T2), and a
-	// thesis (T1) when opinions are on for the person (D-225). A call that no
-	// model of the route may receive them all fails with PERMISSION_DENIED.
+	// places the data tier of each piece itself, whatever its messages are
+	// labelled (D-231): the question is T0; a tool result carries the tier of
+	// the tool whose call the core handed out in the question's answers, by the
+	// core's own catalog of the Ask box's tools (a tool the catalog doesn't list
+	// is T2 as well); the instructions carry none; and a thesis (T1) is held
+	// when opinions are on for the person (D-225). A call that no model of the
+	// route may receive them all fails with PERMISSION_DENIED, and one with a
+	// tool result that answers no call the core handed out with
+	// INVALID_ARGUMENT.
 	//
 	// Every call presents the ticket AdmitAskQuestion issued to the same
 	// session for its question; one without it, with another session's or an
@@ -225,10 +230,15 @@ type AskModelServiceHandler interface {
 	// GenerateAsk asks the Ask box's models for the next message of a
 	// conversation, the primary first and then the fallbacks the data tiers
 	// allow, and writes the two audit entries of each call (D-211). The core
-	// decides the data tiers of every call itself, whatever its messages are
-	// labelled: the question and its cards (T0) and public data (T2), and a
-	// thesis (T1) when opinions are on for the person (D-225). A call that no
-	// model of the route may receive them all fails with PERMISSION_DENIED.
+	// places the data tier of each piece itself, whatever its messages are
+	// labelled (D-231): the question is T0; a tool result carries the tier of
+	// the tool whose call the core handed out in the question's answers, by the
+	// core's own catalog of the Ask box's tools (a tool the catalog doesn't list
+	// is T2 as well); the instructions carry none; and a thesis (T1) is held
+	// when opinions are on for the person (D-225). A call that no model of the
+	// route may receive them all fails with PERMISSION_DENIED, and one with a
+	// tool result that answers no call the core handed out with
+	// INVALID_ARGUMENT.
 	//
 	// Every call presents the ticket AdmitAskQuestion issued to the same
 	// session for its question; one without it, with another session's or an

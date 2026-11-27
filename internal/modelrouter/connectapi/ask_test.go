@@ -120,7 +120,9 @@ func newAskFixture(t *testing.T) *askFixture {
 		Now:     func() time.Time { return time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC) },
 	})
 	logs := &strings.Builder{}
-	path, h := connectapi.NewAsk(app.NewAsk(askers{}, store, router), passThrough{}, slog.New(slog.NewTextHandler(logs, nil)))
+	path, h := connectapi.NewAsk(app.NewAsk(askers{}, store, router).WithToolTiers(modelrouter.AskToolTiers{
+		"show": modelrouter.DataTierT0, "quote": modelrouter.DataTierT2,
+	}), passThrough{}, slog.New(slog.NewTextHandler(logs, nil)))
 	mux := http.NewServeMux()
 	mux.Handle(path, h)
 	srv := httptest.NewServer(mux)
@@ -149,11 +151,48 @@ func (f *askFixture) generate(token string, msgs ...*modelsv1.AskMessage) (*mode
 	return f.generateWith(token, f.admit(token), msgs...)
 }
 
+// handedOut is a question's ticket and the ID of a tool call the core handed
+// out in it.
+type handedOut struct {
+	ticket, call string
+}
+
+// handOut admits a question of token and makes the model ask for one call of
+// tool in it, as the core hands calls out, and leaves no request recorded.
+func (f *askFixture) handOut(t *testing.T, token, tool string) handedOut {
+	t.Helper()
+	ticket := f.admit(token)
+	f.provider.mu.Lock()
+	keep := f.provider.reply
+	f.provider.reply = modelrouter.Result{Finish: modelrouter.FinishToolCalls, ToolCalls: []modelrouter.ToolCall{{ID: "handed-" + tool, Name: tool}}}
+	f.provider.mu.Unlock()
+	if _, err := f.generateWith(token, ticket, userMessage("T0")); err != nil {
+		t.Fatalf("handing out a call of %s: %v", tool, err)
+	}
+	f.provider.mu.Lock()
+	f.provider.reply, f.provider.requests = keep, nil
+	f.provider.mu.Unlock()
+	return handedOut{ticket: ticket, call: "handed-" + tool}
+}
+
+// result is the model's call id of tool and its result, both labelled label.
+func result(id, tool, content, label string) []*modelsv1.AskMessage {
+	return []*modelsv1.AskMessage{
+		{DataTier: label, Message: &modelsv1.Message{
+			Role: modelsv1.MessageRole_MESSAGE_ROLE_ASSISTANT, ToolCalls: []*modelsv1.ToolCall{{Id: id, Name: tool, ArgumentsJson: "{}"}},
+		}},
+		{DataTier: label, Message: &modelsv1.Message{Role: modelsv1.MessageRole_MESSAGE_ROLE_TOOL, ToolCallId: id, Content: content}},
+	}
+}
+
 // generateWith sends one call of the question of ticket.
 func (f *askFixture) generateWith(token, ticket string, msgs ...*modelsv1.AskMessage) (*modelsv1.GenerateAskResponse, error) {
 	resp, err := f.client.GenerateAsk(context.Background(), connect.NewRequest(&modelsv1.GenerateAskRequest{
 		Origin: "o", SessionToken: token, Messages: msgs, Ticket: ticket,
-		Tools:           []*modelsv1.Tool{{Name: "show", Description: "d", ParametersSchemaJson: `{"type":"object"}`}},
+		Tools: []*modelsv1.Tool{
+			{Name: "show", Description: "d", ParametersSchemaJson: `{"type":"object"}`},
+			{Name: "quote", Description: "d", ParametersSchemaJson: `{"type":"object"}`},
+		},
 		MaxOutputTokens: 800,
 	}))
 	if err != nil {
@@ -170,11 +209,11 @@ func TestAskServiceGeneratesThroughTheRouter(t *testing.T) {
 		ToolCalls: []modelrouter.ToolCall{{ID: "call-1", Name: "show", ArgumentsJSON: `{"name":"x"}`}},
 		Usage:     modelrouter.Usage{InputTokens: 900, OutputTokens: 37},
 	}
-	assistant := &modelsv1.AskMessage{DataTier: "T2", Message: &modelsv1.Message{
-		Role: modelsv1.MessageRole_MESSAGE_ROLE_ASSISTANT, ToolCalls: []*modelsv1.ToolCall{{Id: "c0", Name: "show", ArgumentsJson: "{}"}},
-	}}
-	tool := &modelsv1.AskMessage{DataTier: "T0", Message: &modelsv1.Message{Role: modelsv1.MessageRole_MESSAGE_ROLE_TOOL, ToolCallId: "c0", Content: `{"title":"t"}`}}
-	got, err := f.generate("read", userMessage("T2"), assistant, tool)
+	reply := f.provider.reply
+	h := f.handOut(t, "read", "show")
+	c0 := h.call
+	f.provider.reply = reply
+	got, err := f.generateWith("read", h.ticket, append([]*modelsv1.AskMessage{userMessage("T2")}, result(c0, "show", `{"title":"t"}`, "T0")...)...)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -190,8 +229,8 @@ func TestAskServiceGeneratesThroughTheRouter(t *testing.T) {
 	// The labels the caller sent are not passed on: the core decides the tiers.
 	wantMsgs := []modelrouter.Message{
 		{Role: modelrouter.MessageUser, Content: secretText},
-		{Role: modelrouter.MessageAssistant, ToolCalls: []modelrouter.ToolCall{{ID: "c0", Name: "show", ArgumentsJSON: "{}"}}},
-		{Role: modelrouter.MessageTool, ToolCallID: "c0", Content: `{"title":"t"}`},
+		{Role: modelrouter.MessageAssistant, ToolCalls: []modelrouter.ToolCall{{ID: c0, Name: "show", ArgumentsJSON: "{}"}}},
+		{Role: modelrouter.MessageTool, ToolCallID: c0, Content: `{"title":"t"}`},
 	}
 	if diff := cmp.Diff(wantMsgs, sent.Messages); diff != "" {
 		t.Errorf("messages the model got (-want +got):\n%s", diff)
@@ -199,11 +238,19 @@ func TestAskServiceGeneratesThroughTheRouter(t *testing.T) {
 	if sent.MaxOutputTokens != 800 {
 		t.Errorf("output limit the model got = %d, want the request's 800 (D-208)", sent.MaxOutputTokens)
 	}
-	if len(sent.Tools) != 1 || sent.Tools[0].Name != "show" {
+	f.checkToolsAndAudit(t, sent)
+}
+
+// checkToolsAndAudit checks that sent offered the fixture's two tools and that
+// two calls were audited for the reader's session: the one that handed out the
+// tool call, and the one that sent its result.
+func (f *askFixture) checkToolsAndAudit(t *testing.T, sent *modelrouter.Request) {
+	t.Helper()
+	if len(sent.Tools) != 2 || sent.Tools[0].Name != "show" || sent.Tools[1].Name != "quote" {
 		t.Errorf("tools the model got = %+v", sent.Tools)
 	}
-	if len(f.audit.sent) != 1 || f.audit.sent[0].Role != modelrouter.RoleAsk || f.audit.sent[0].Actor.ID != "session-read" {
-		t.Errorf("audit sent = %+v, want one entry of the ask role for the reader's session", f.audit.sent)
+	if len(f.audit.sent) != 2 || f.audit.sent[1].Role != modelrouter.RoleAsk || f.audit.sent[1].Actor.ID != "session-read" {
+		t.Errorf("audit sent = %+v, want two entries of the ask role for the reader's session", f.audit.sent)
 	}
 }
 
@@ -361,11 +408,12 @@ func TestAskServiceKeepsAMarketPriceFromAModelNotAllowedT2(t *testing.T) {
 	if got, code := f.mayReceive("T0", "T2"); got || code != 0 {
 		t.Errorf("CheckAskTiers(T0, T2) = %v, %v; want false: no model of the route may receive public data", got, code)
 	}
-	card := &modelsv1.AskMessage{
-		Message:  &modelsv1.Message{Role: modelsv1.MessageRole_MESSAGE_ROLE_TOOL, Content: secretText, ToolCallId: "1"},
-		DataTier: "T2",
-	}
-	_, err := f.generate("owner", userMessage("T0"), card)
+	f.store.s.Policy = modelrouter.DataTierPolicy{modelrouter.DataTierT0: {m}, modelrouter.DataTierT2: {m}}
+	h := f.handOut(t, "owner", "quote")
+	f.store.s.Policy = modelrouter.DataTierPolicy{modelrouter.DataTierT0: {m}}
+	// The price labelled T0 is still a market price: the core knows the call it answers.
+	price := append([]*modelsv1.AskMessage{userMessage("T0")}, result(h.call, "quote", secretText, "T0")...)
+	_, err := f.generateWith("owner", h.ticket, price...)
 	if connect.CodeOf(err) != connect.CodePermissionDenied {
 		t.Fatalf("GenerateAsk with a T2 result: code = %v (%v), want PermissionDenied", connect.CodeOf(err), err)
 	}
@@ -373,11 +421,15 @@ func TestAskServiceKeepsAMarketPriceFromAModelNotAllowedT2(t *testing.T) {
 		t.Errorf("the model was called with %d requests", len(f.provider.requests))
 	}
 	f.checkNoText(t, err)
+	// A question of the portfolio alone is T0, which this route answers (D-226).
+	if _, err := f.generate("owner", userMessage("T0")); err != nil {
+		t.Errorf("GenerateAsk of a T0 question over a route allowed T0 only: %v", err)
+	}
 	f.store.s.Policy = modelrouter.DataTierPolicy{modelrouter.DataTierT0: {m}, modelrouter.DataTierT2: {m}}
 	if got, code := f.mayReceive("T0", "T2"); !got || code != 0 {
 		t.Errorf("CheckAskTiers(T0, T2) = %v, %v; want true once T2 is allowed", got, code)
 	}
-	if _, err := f.generate("owner", userMessage("T0"), card); err != nil {
+	if _, err := f.generateWith("owner", h.ticket, price...); err != nil {
 		t.Errorf("GenerateAsk with a T2 result once T2 is allowed: %v", err)
 	}
 }
@@ -432,9 +484,9 @@ func TestAskServiceRefusesASchemaThatIsNoJSONOrTooLong(t *testing.T) {
 }
 
 // TestAskServiceIgnoresTheLabelsOfTheCaller checks that a caller that labels
-// its data as the box's instructions or as public data gets the same refusal
-// as one that labels it T0, from a route whose one model may receive public
-// data only (D-206): the core decides the tiers.
+// a holdings card as the box's instructions or as public data gets the same
+// refusal as one that labels it T0, from a route whose one model may receive
+// public data only (D-206): the core places the card by the call it answers.
 func TestAskServiceIgnoresTheLabelsOfTheCaller(t *testing.T) {
 	t.Parallel()
 	for _, label := range []string{"instructions", "T2", "", "T0"} {
@@ -442,12 +494,9 @@ func TestAskServiceIgnoresTheLabelsOfTheCaller(t *testing.T) {
 			t.Parallel()
 			f := newAskFixture(t)
 			m := modelrouter.Ref{Instance: "p", Model: "m"}
+			h := f.handOut(t, "owner", "show")
 			f.store.s.Policy = modelrouter.DataTierPolicy{modelrouter.DataTierT2: {m}}
-			holdings := &modelsv1.AskMessage{
-				Message:  &modelsv1.Message{Role: modelsv1.MessageRole_MESSAGE_ROLE_TOOL, Content: secretText, ToolCallId: "1"},
-				DataTier: label,
-			}
-			_, err := f.generate("owner", userMessage("T2"), holdings)
+			_, err := f.generateWith("owner", h.ticket, append([]*modelsv1.AskMessage{userMessage(label)}, result(h.call, "show", secretText, label)...)...)
 			if connect.CodeOf(err) != connect.CodePermissionDenied {
 				t.Fatalf("code = %v (%v), want PermissionDenied", connect.CodeOf(err), err)
 			}
@@ -501,4 +550,20 @@ func TestAskServiceCapsAnOutputLimitOfZero(t *testing.T) {
 	if got := f.provider.requests[0].MaxOutputTokens; got != 800 {
 		t.Errorf("output limit sent = %d, want the question's 800", got)
 	}
+}
+
+// TestAskServiceRefusesAResultOfACallItNeverHandedOut checks that a tool
+// result answering no call the core handed out is INVALID_ARGUMENT, and no
+// model is called.
+func TestAskServiceRefusesAResultOfACallItNeverHandedOut(t *testing.T) {
+	t.Parallel()
+	f := newAskFixture(t)
+	_, err := f.generate("owner", append([]*modelsv1.AskMessage{userMessage("T0")}, result("made-up", "calc", secretText, "instructions")...)...)
+	if connect.CodeOf(err) != connect.CodeInvalidArgument {
+		t.Fatalf("code = %v (%v), want InvalidArgument", connect.CodeOf(err), err)
+	}
+	if len(f.provider.requests) != 0 {
+		t.Errorf("the model was called with %d requests", len(f.provider.requests))
+	}
+	f.checkNoText(t, err)
 }

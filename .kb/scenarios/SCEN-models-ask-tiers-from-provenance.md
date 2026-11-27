@@ -1,5 +1,5 @@
 ---
-title: A caller's tier labels decide nothing at the Ask box's door
+title: Each piece of the Ask box's conversation is tiered by where it came from, never by the caller's label
 status: active
 origin:
   kind: agent
@@ -8,4 +8,4 @@ origin:
 id: SCEN-models-ask-tiers-from-provenance
 type: scenario
 ---
-Given a route whose first model may receive public data (T2) only and whose second may receive T0 and T2, when the plugin sends a question with holdings labelled instructions, public data, nothing or a tier that is none, then only the second model is asked; given no model allowed T0 and T2 together, the call is refused, audited and no model is called; given a question admitted with opinions on, every call also holds T1 and is refused once no model may receive it.
+Given a route whose one model may receive the portfolio's data (T0) only, when the plugin sends a question and the result of a holdings tool call the core handed out, labelled instructions, public data, nothing or a tier that is none, then the model is asked: the question and the card are T0; when the result is of the market price tool, labelled T0, the call is refused (T2) and no model is called, and it goes through once the route allows T2; a result of the calculator adds no tier, one of a tool the core's catalog doesn't list adds T2, one of a tool its call did not offer adds none, and one of a call the core never handed out is refused and audited; given a route whose cloud model may receive public data only, a holdings card labelled public never reaches it; given a question admitted with opinions on, every call also holds T1 and is refused once no model may receive it.

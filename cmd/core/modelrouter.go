@@ -28,6 +28,7 @@ import (
 	modelspg "github.com/arkadiuss/openfief/internal/modelrouter/postgres"
 	valuationapp "github.com/arkadiuss/openfief/internal/valuation/app"
 	valuationpg "github.com/arkadiuss/openfief/internal/valuation/postgres"
+	viewsanswer "github.com/arkadiuss/openfief/internal/views/app/answer"
 )
 
 // modelProviderInstances is the model router's ProviderInstances (D-205): the model-provider
@@ -392,7 +393,21 @@ func (a *agentModels) attend(items attentionItems) {
 		Settings: a.store, Providers: a.providers, Audit: modelAudit{log: identitypg.New(a.pool)},
 		Attention: valuationAttention{items: items}, CallIDs: newCallID, Now: a.now, Guards: a.guards,
 	})
-	a.ask = modelsapp.NewAsk(a.askers, a.store, a.router).WithQuestionLimits(a.store, a.limits).WithDemo(a.demo).WithTickets(a.store)
+	a.ask = modelsapp.NewAsk(a.askers, a.store, a.router).WithQuestionLimits(a.store, a.limits).WithDemo(a.demo).WithTickets(a.store).
+		WithToolTiers(askToolTiers())
+}
+
+// askToolTiers is the core's catalog of the Ask box's read-only tools, the
+// answerers the built-in UI and the MCP server share (D-203), with the tier of
+// what each reads: the tier the core gives a result of each tool, whatever the
+// plugin labels it (D-231).
+func askToolTiers() modelsdomain.AskToolTiers {
+	tools := viewsanswer.Tools()
+	out := make(modelsdomain.AskToolTiers, len(tools))
+	for i := range tools {
+		out[tools[i].Name] = modelsdomain.DataTier(tools[i].Tier)
+	}
+	return out
 }
 
 // withAskModelService returns h with the AskModelService mounted next to it

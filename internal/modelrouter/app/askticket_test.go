@@ -11,78 +11,136 @@ import (
 	"github.com/arkadiuss/openfief/internal/modelrouter/app"
 )
 
-// labelled is a request whose messages carry the labels a caller chose: the
-// question and a card of holdings, each labelled as the caller pleases.
-func labelled(question, card modelrouter.DataTier) *modelrouter.Request {
-	return &modelrouter.Request{Messages: []modelrouter.Message{
-		{Role: modelrouter.MessageSystem, Content: "the box's instructions", DataTier: modelrouter.DataTierInstructions},
-		{Role: modelrouter.MessageUser, Content: "SECRET-QUESTION-TEXT", DataTier: question},
-		{Role: modelrouter.MessageTool, Content: "SECRET-HOLDINGS", ToolCallID: "c1", DataTier: card},
-	}}
+// offering is a question that offers the model tool.
+func offering(tool string) *modelrouter.Request {
+	return &modelrouter.Request{
+		Messages: []modelrouter.Message{
+			{Role: modelrouter.MessageSystem, Content: "the box's instructions", DataTier: modelrouter.DataTierInstructions},
+			{Role: modelrouter.MessageUser, Content: "SECRET-QUESTION-TEXT", DataTier: modelrouter.DataTierT0},
+		},
+		Tools: []modelrouter.Tool{{Name: tool}},
+	}
 }
 
-// TestAskGenerateHoldsT0WhateverTheCallerLabels checks that the door decides
-// the tiers of a call itself (D-206): holdings a caller labels instructions or
-// public data still hold T0, so they never reach a model the owner allowed for
-// public data only. The fixture's cloud model may receive T2 alone, and the
-// local one T0 and T2.
+// handOut makes the model of f ask for one call of tool in the question of
+// ticket, offering offered, and returns the call's ID.
+func handOut(t *testing.T, f *routerFixture, ask *app.Ask, ticket, tool, offered string) string {
+	t.Helper()
+	f.providers.toolCalls, f.providers.toolName = 1, tool
+	defer func() { f.providers.toolCalls, f.providers.toolName = 0, "" }()
+	res, err := ask.Generate(t.Context(), "o", askerToken, ticket, offering(offered))
+	if err != nil || len(res.ToolCalls) != 1 {
+		t.Fatalf("handing out a call of %s = %+v, %v", tool, res, err)
+	}
+	return res.ToolCalls[0].ID
+}
+
+// withResult is the question with the result of call labelled label, as a
+// caller may label it.
+func withResult(call string, label modelrouter.DataTier) *modelrouter.Request {
+	req := offering("show")
+	req.Tools = nil
+	req.Messages = append(req.Messages,
+		modelrouter.Message{Role: modelrouter.MessageAssistant, ToolCalls: []modelrouter.ToolCall{{ID: call, Name: "show"}}, DataTier: label},
+		modelrouter.Message{Role: modelrouter.MessageTool, Content: "SECRET-HOLDINGS", ToolCallID: call, DataTier: label},
+	)
+	return req
+}
+
+// policyOf is a policy that allows the fixture's local model the tiers given
+// and its cloud model none.
+func policyOf(f *routerFixture, tiers ...modelrouter.DataTier) modelrouter.DataTierPolicy {
+	p := modelrouter.DataTierPolicy{}
+	for _, tier := range tiers {
+		p[tier] = []modelrouter.Ref{f.local}
+	}
+	return p
+}
+
+// TestAskGenerateHoldsT0WhateverTheCallerLabels checks that the door places
+// each piece's tier itself (D-206, D-231): a holdings card a caller labels
+// instructions, public data, nothing or no tier at all is still T0, so it
+// never reaches the fixture's cloud model, which may receive public data (T2)
+// alone.
 func TestAskGenerateHoldsT0WhateverTheCallerLabels(t *testing.T) {
 	t.Parallel()
-	tests := []struct {
-		name           string
-		question, card modelrouter.DataTier
-	}{
-		{name: "holdings labelled instructions, the question public", question: modelrouter.DataTierT2, card: modelrouter.DataTierInstructions},
-		{name: "everything labelled public", question: modelrouter.DataTierT2, card: modelrouter.DataTierT2},
-		{name: "everything labelled instructions", question: modelrouter.DataTierInstructions, card: modelrouter.DataTierInstructions},
-		{name: "no labels at all", question: "", card: ""},
-		{name: "labels that are no tier", question: "T9", card: "secret"},
-	}
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
+	for _, label := range []modelrouter.DataTier{modelrouter.DataTierInstructions, modelrouter.DataTierT2, "", "T9"} {
+		t.Run("labelled "+string(label), func(t *testing.T) {
 			t.Parallel()
 			f, ask := newAskFixture(t)
-			res, err := ask.Generate(t.Context(), "o", askerToken, admit(t, ask, askerToken), labelled(tt.question, tt.card))
+			ticket := admit(t, ask, askerToken)
+			call := handOut(t, f, ask, ticket, "show", "show")
+			res, err := ask.Generate(t.Context(), "o", askerToken, ticket, withResult(call, label))
 			if err != nil {
 				t.Fatalf("Generate: %v", err)
 			}
-			if res.Model != f.local || len(f.providers.called) != 1 {
+			if res.Model != f.local || f.providers.called[len(f.providers.called)-1] != f.local.String() {
 				t.Errorf("answered by %s after calling %v, want only %s: the cloud model may not receive T0", res.Model, f.providers.called, f.local)
 			}
 		})
 	}
 }
 
-func TestAskGenerateIsRefusedWhenNoModelMayReceiveT0AndT2(t *testing.T) {
+// TestAskGenerateTiersEachPieceByWhereItCameFrom checks D-231 over a route
+// whose one model may receive what the case allows: a question and a holdings
+// card are T0 alone, so a route allowed T0 only answers them, as the design
+// ruled for D-226; a market price adds T2, which such a route refuses; the
+// calculator reads nothing and adds no tier; a tool the core's catalog doesn't
+// list counts as T2 as well, failing closed; and a tool the call did not offer
+// ran nothing and adds no tier.
+func TestAskGenerateTiersEachPieceByWhereItCameFrom(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
-		name   string
-		policy func(f *routerFixture) modelrouter.DataTierPolicy
+		name, tool, offered string
+		allowed             []modelrouter.DataTier
+		wantErr             error
 	}{
-		{name: "public data only", policy: func(f *routerFixture) modelrouter.DataTierPolicy {
-			return modelrouter.DataTierPolicy{modelrouter.DataTierT2: {f.cloud, f.local}}
-		}},
-		{name: "the portfolio only", policy: func(f *routerFixture) modelrouter.DataTierPolicy {
-			return modelrouter.DataTierPolicy{modelrouter.DataTierT0: {f.local}}
-		}},
-		{name: "each on another model", policy: func(f *routerFixture) modelrouter.DataTierPolicy {
-			return modelrouter.DataTierPolicy{modelrouter.DataTierT0: {f.local}, modelrouter.DataTierT2: {f.cloud}}
-		}},
+		{name: "a holdings card over a route allowed T0 only", tool: "show", offered: "show", allowed: []modelrouter.DataTier{modelrouter.DataTierT0}},
+		{name: "a market price over a route allowed T0 only", tool: "quote", offered: "quote", allowed: []modelrouter.DataTier{modelrouter.DataTierT0}, wantErr: modelrouter.ErrDataTierDenied},
+		{name: "a market price over a route allowed T0 and T2", tool: "quote", offered: "quote", allowed: []modelrouter.DataTier{modelrouter.DataTierT0, modelrouter.DataTierT2}},
+		{name: "the calculator over a route allowed T0 only", tool: "calc", offered: "calc", allowed: []modelrouter.DataTier{modelrouter.DataTierT0}},
+		{name: "a tool the catalog doesn't list over a route allowed T0 only", tool: "mystery", offered: "mystery", allowed: []modelrouter.DataTier{modelrouter.DataTierT0}, wantErr: modelrouter.ErrDataTierDenied},
+		{name: "a tool the catalog doesn't list over a route allowed T0 and T2", tool: "mystery", offered: "mystery", allowed: []modelrouter.DataTier{modelrouter.DataTierT0, modelrouter.DataTierT2}},
+		{name: "a market price the call did not offer", tool: "quote", offered: "show", allowed: []modelrouter.DataTier{modelrouter.DataTierT0}},
+		{name: "a holdings card over a route allowed public data only", tool: "show", offered: "show", allowed: []modelrouter.DataTier{modelrouter.DataTierT2}, wantErr: modelrouter.ErrDataTierDenied},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 			f, ask := newAskFixture(t)
 			ticket := admit(t, ask, askerToken)
-			f.store.settings.Policy = tt.policy(f)
-			_, err := ask.Generate(t.Context(), "o", askerToken, ticket, labelled(modelrouter.DataTierT2, modelrouter.DataTierInstructions))
-			if !errors.Is(err, modelrouter.ErrDataTierDenied) {
-				t.Errorf("Generate = %v, want ErrDataTierDenied", err)
+			call := handOut(t, f, ask, ticket, tt.tool, tt.offered)
+			f.store.settings.Policy = policyOf(f, tt.allowed...)
+			called := len(f.providers.called)
+			_, err := ask.Generate(t.Context(), "o", askerToken, ticket, withResult(call, modelrouter.DataTierInstructions))
+			if !errors.Is(err, tt.wantErr) {
+				t.Fatalf("Generate = %v, want %v", err, tt.wantErr)
 			}
-			if len(f.providers.called) != 0 {
-				t.Errorf("called %v, want no model", f.providers.called)
+			if tt.wantErr != nil && len(f.providers.called) != called {
+				t.Errorf("a refused call reached %v", f.providers.called[called:])
 			}
 		})
+	}
+}
+
+// TestAskGenerateRefusesAResultOfACallItNeverHandedOut checks that a tool
+// result answering no call the core handed out in the question, one made up or
+// one of another question, is refused and audited, and nothing is called.
+func TestAskGenerateRefusesAResultOfACallItNeverHandedOut(t *testing.T) {
+	t.Parallel()
+	f, ask := newAskFixture(t)
+	other := admit(t, ask, askerToken)
+	elsewhere := handOut(t, f, ask, other, "quote", "quote")
+	ticket := admit(t, ask, askerToken)
+	for _, call := range []string{"made-up", elsewhere} {
+		called, results := len(f.providers.called), len(f.audit.results)
+		_, err := ask.Generate(t.Context(), "o", askerToken, ticket, withResult(call, modelrouter.DataTierT0))
+		if !errors.Is(err, modelrouter.ErrUnknownAskToolCall) {
+			t.Errorf("a result of %q = %v, want ErrUnknownAskToolCall", call, err)
+		}
+		if len(f.providers.called) != called || len(f.audit.results) != results+1 || f.audit.results[results].Outcome != app.OutcomeRefused {
+			t.Errorf("a result of %q called %v and audited %+v, want one refusal and no call", call, f.providers.called[called:], f.audit.results[results:])
+		}
 	}
 }
 
@@ -94,16 +152,16 @@ func TestAskGenerateHoldsT1WhenOpinionsWereOn(t *testing.T) {
 	f, ask := newAskFixture(t)
 	f.store.settings.Opinions = true
 	ticket := admit(t, ask, askerToken)
-	if _, err := ask.Generate(t.Context(), "o", askerToken, ticket, labelled(modelrouter.DataTierT2, modelrouter.DataTierT2)); err != nil {
+	if _, err := ask.Generate(t.Context(), "o", askerToken, ticket, offering("show")); err != nil {
 		t.Fatalf("Generate with T1 allowed: %v", err)
 	}
 	delete(f.store.settings.Policy, modelrouter.DataTierT1)
-	_, err := ask.Generate(t.Context(), "o", askerToken, ticket, labelled(modelrouter.DataTierT2, modelrouter.DataTierT2))
+	_, err := ask.Generate(t.Context(), "o", askerToken, ticket, offering("show"))
 	if !errors.Is(err, modelrouter.ErrDataTierDenied) {
 		t.Errorf("Generate once T1 is no longer allowed = %v, want ErrDataTierDenied: the question may hold a thesis", err)
 	}
-	// A viewer never gets opinions (D-225): its question holds T0 and T2 only.
-	if _, err := ask.Generate(t.Context(), "o", readerToken, admit(t, ask, readerToken), labelled(modelrouter.DataTierT2, modelrouter.DataTierT2)); err != nil {
+	// A viewer never gets opinions (D-225): its question holds T0 only.
+	if _, err := ask.Generate(t.Context(), "o", readerToken, admit(t, ask, readerToken), offering("show")); err != nil {
 		t.Errorf("a viewer's question without T1 allowed: %v", err)
 	}
 }

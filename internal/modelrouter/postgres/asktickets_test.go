@@ -55,7 +55,7 @@ func TestAskTicketsCountEveryCallAndSurviveANewStore(t *testing.T) {
 	}
 	want := tk
 	want.ModelCalls, want.ToolRounds, want.OutputTokens, want.Caps.Lifetime = 2, 2, 200, 0
-	if diff := cmp.Diff(want, got, cmpopts.EquateApproxTime(time.Microsecond)); diff != "" {
+	if diff := cmp.Diff(want, got, cmpopts.EquateApproxTime(time.Microsecond), cmpopts.EquateEmpty()); diff != "" {
 		t.Errorf("ticket after two calls through two stores (-want +got):\n%s", diff)
 	}
 }
@@ -138,5 +138,36 @@ func TestAskTicketsTwoCallsAtOnceCantBothTakeTheLastPlace(t *testing.T) {
 	wg.Wait()
 	if passed != 7 {
 		t.Errorf("%d of 20 calls at once passed, want exactly the 7 a question may make", passed)
+	}
+}
+
+func TestAskTicketsKeepTheCallsHandedOut(t *testing.T) {
+	t.Parallel()
+	pool := newPool(t)
+	tk := modelrouter.NewAskTicket("session-a", false, issuedAt(), modelrouter.DefaultAskCaps())
+	if err := postgres.New(pool).IssueAskTicket(t.Context(), ticketID("f"), &tk); err != nil {
+		t.Fatal(err)
+	}
+	settle := func(tk modelrouter.AskTicket) (modelrouter.AskTicket, error) {
+		call, err := tk.Take(issuedAt(), "session-a", true, 10)
+		if err != nil {
+			return tk, fmt.Errorf("taking a call: %w", err)
+		}
+		tk.Settle(call, []modelrouter.Tool{{Name: "show"}}, []modelrouter.ToolCall{{ID: "a", Name: "show"}, {ID: "b", Name: "quote"}}, 3)
+		return tk, nil
+	}
+	if err := postgres.New(pool).UpdateAskTicket(t.Context(), ticketID("f"), settle); err != nil {
+		t.Fatal(err)
+	}
+	var got map[string]string
+	err := postgres.New(pool).UpdateAskTicket(t.Context(), ticketID("f"), func(tk modelrouter.AskTicket) (modelrouter.AskTicket, error) {
+		got = tk.HandedCalls
+		return tk, nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if diff := cmp.Diff(map[string]string{"a": "show", "b": ""}, got); diff != "" {
+		t.Errorf("calls handed out, read back (-want +got):\n%s", diff)
 	}
 }

@@ -122,9 +122,11 @@ type fakeProviders struct {
 	// nil, or none, for an instance that runs.
 	instances map[string]error
 	listErr   error
-	// toolCalls and outputTokens are what each answer asks for and uses; an
-	// answer uses 2 output tokens when outputTokens is zero.
+	// toolCalls and outputTokens are what each answer asks for and uses, its
+	// calls of the tool toolName ("show" when empty); an answer uses 2 output
+	// tokens when outputTokens is zero.
 	toolCalls    int
+	toolName     string
 	outputTokens int64
 	mu           sync.Mutex
 	called       []string
@@ -160,7 +162,11 @@ func (f *fakeProviders) Generate(_ context.Context, provider, model string, req 
 		out.Usage.OutputTokens = f.outputTokens
 	}
 	for i := range f.toolCalls {
-		out.ToolCalls = append(out.ToolCalls, modelrouter.ToolCall{ID: fmt.Sprintf("call-%d", i), Name: "show", ArgumentsJSON: "{}"})
+		name := f.toolName
+		if name == "" {
+			name = "show"
+		}
+		out.ToolCalls = append(out.ToolCalls, modelrouter.ToolCall{ID: fmt.Sprintf("call-%d", i), Name: name, ArgumentsJSON: "{}"})
 	}
 	if f.toolCalls > 0 {
 		out.Finish = modelrouter.FinishToolCalls
