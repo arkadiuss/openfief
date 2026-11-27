@@ -1287,3 +1287,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7459ebbe279c
+  - type: implements
+    from: SYM-d231-cmd-core-auth-plugincallers
+    to: REQ-decision-d231-4-only-the-built-in-ui-asks
+    created_at: 2026-11-27T09:03:41.303Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aac1b16904b7
+  - type: covered_by
+    from: SYM-d231-cmd-core-auth-plugincallers
+    to: TEST-core-ask-only-the-built-in-ui
+    created_at: 2026-11-27T09:03:41.386Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8be1f508c04a

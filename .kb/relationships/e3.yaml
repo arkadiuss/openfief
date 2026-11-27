@@ -1203,3 +1203,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0595ce6a7a31
+  - type: implements
+    from: SYM-d231-internal-modelrouter-askticket-askticket-settle
+    to: REQ-decision-d231-3-core-enforces-the-roles-limits
+    created_at: 2026-11-27T07:47:58.972Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e78b47d64ec
+  - type: covered_by
+    from: SYM-d231-internal-modelrouter-askticket-askticket-settle
+    to: TEST-models-ask-ticket-caps
+    created_at: 2026-11-27T07:47:59.054Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99755a977006
+  - type: covered_by
+    from: SYM-d231-internal-modelrouter-askticket-askticket-settle
+    to: TEST-models-ask-door-tiers-and-tickets
+    created_at: 2026-11-27T07:47:59.120Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10429be5b497
+  - type: implements
+    from: SYM-m5-internal-views-ui-askmodelclient-go-askmodelclient-admit
+    to: REQ-decision-d231-3-core-enforces-the-roles-limits
+    created_at: 2026-11-27T07:50:38.566Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf6c14a3df4f

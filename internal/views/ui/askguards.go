@@ -37,10 +37,12 @@ const (
 )
 
 // askAdmission is a decision with, for a refusal, when its reason ends; the
-// zero time when the core named none.
+// zero time when the core named none. An allowed question has the admission
+// ticket the core issued it, which each call of its loop presents.
 type askAdmission struct {
 	Kind     admitKind
 	ResetsAt time.Time
+	Ticket   string
 }
 
 // clientAddress returns the browser's address as the core handed it to the UI

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-models-switch-gates-calls",
+  "sourceFile": "internal/modelrouter/app/router.go",
+  "symbol": "Router.Generate",
+  "verdict": "keeps",
+  "note": "The switch check still runs first, before tiers. Author approved directly 27 Nov.",
+  "statementHash": "sha256:4d4b4cfbce256a7f24232f6e1fbae99d0eb760bac147ace4d1f852b2ff4749e4",
+  "codeHash": "sha256:2d931e2b0ebdb9292284ed23217665019646b77286e62c9699184dca43791b79",
+  "startLine": 113,
+  "endLine": 115,
+  "recordedAt": "2026-11-27T08:43:33.898Z"
+}

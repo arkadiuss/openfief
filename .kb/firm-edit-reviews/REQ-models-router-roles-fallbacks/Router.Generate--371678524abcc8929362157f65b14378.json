@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-models-router-roles-fallbacks",
+  "sourceFile": "internal/modelrouter/app/router.go",
+  "symbol": "Router.Generate",
+  "verdict": "keeps",
+  "note": "Plan and fallbacks unchanged. Author approved directly 27 Nov.",
+  "statementHash": "sha256:8f7c1fe0e1cab47ca3a90f9e88694ff7c361fcc59fb0422f5e2f4920f3bc052e",
+  "codeHash": "sha256:2d931e2b0ebdb9292284ed23217665019646b77286e62c9699184dca43791b79",
+  "startLine": 113,
+  "endLine": 115,
+  "recordedAt": "2026-11-27T08:43:33.898Z"
+}

@@ -6,15 +6,16 @@
 // answerers and it reads with the asking person's session; the core holds
 // the switch, the route and the data tiers, so every round goes through the
 // router: AskModelService is the router's door for the Ask box's role, and
-// nothing else. A view plugin can't name another role, and nothing here
-// changes anything.
+// nothing else. The plugin can't name another role, the core trusts none of
+// the data tiers or limits it declares, and nothing here changes anything.
 //
-// The core serves AskModelService to VIEW plugins only, next to the
-// ModelSettingsService. Calling conventions are the AuthService's
-// (proto/openfief/identity/v1/auth.proto):
-//   - Every call carries the view plugin's projected ServiceAccount token
+// The core serves AskModelService to the view plugin that serves browsers,
+// the built-in UI, and to no other plugin. Calling conventions are otherwise
+// the AuthService's (proto/openfief/identity/v1/auth.proto):
+//   - Every call carries the plugin's projected ServiceAccount token
 //     (audience openfief-core, D-27) as "Authorization: Bearer <token>"; a
-//     call without one, or from a plugin that is not a view plugin, fails
+//     call without one, or from a plugin that is not the view plugin the
+//     core proxies browsers to (its grant approves a browser path), fails
 //     with PERMISSION_DENIED.
 //   - Every request carries origin and the asking person's session_token. A
 //     missing, unknown, expired or revoked session fails with
@@ -236,7 +237,11 @@ type AdmitAskQuestionResponse struct {
 	Admission AskAdmission           `protobuf:"varint,1,opt,name=admission,proto3,enum=openfief.models.v1.AskAdmission" json:"admission,omitempty"`
 	// When the reason of a refusal ends: the start of the budget's next day, or
 	// the moment the subject may ask again. Unset for an allowed question.
-	ResetsAt      *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=resets_at,json=resetsAt,proto3" json:"resets_at,omitempty"`
+	ResetsAt *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=resets_at,json=resetsAt,proto3" json:"resets_at,omitempty"`
+	// The allowed question's admission ticket: an opaque secret, good for this
+	// question of this session only and for a few minutes, which each
+	// GenerateAsk of its tool loop presents. Empty for a refused question.
+	Ticket        string `protobuf:"bytes,3,opt,name=ticket,proto3" json:"ticket,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -283,6 +288,13 @@ func (x *AdmitAskQuestionResponse) GetResetsAt() *timestamppb.Timestamp {
 		return x.ResetsAt
 	}
 	return nil
+}
+
+func (x *AdmitAskQuestionResponse) GetTicket() string {
+	if x != nil {
+		return x.Ticket
+	}
+	return ""
 }
 
 type GetAskModelRequest struct {
@@ -498,12 +510,13 @@ func (x *CheckAskTiersResponse) GetAllowed() bool {
 	return false
 }
 
-// AskMessage is a message of the Ask box's conversation with the data tier of
-// what it holds: a tool's result carries the tier of the data the tool read.
+// AskMessage is a message of the Ask box's conversation.
 type AskMessage struct {
 	state   protoimpl.MessageState `protogen:"open.v1"`
 	Message *Message               `protobuf:"bytes,1,opt,name=message,proto3" json:"message,omitempty"`
-	// "T0", "TF", "T1" or "T2" (D-206).
+	// The tier the caller labels the message with: "T0", "TF", "T1", "T2" or
+	// "instructions". The core reads none of it: it decides the tiers of every
+	// call itself (GenerateAsk). Kept so earlier callers stay valid.
 	DataTier      string `protobuf:"bytes,2,opt,name=data_tier,json=dataTier,proto3" json:"data_tier,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -560,16 +573,19 @@ type GenerateAskRequest struct {
 	Messages     []*AskMessage          `protobuf:"bytes,3,rep,name=messages,proto3" json:"messages,omitempty"`
 	// The tools the model may call: the Ask box's read-only answerers.
 	Tools []*Tool `protobuf:"bytes,4,rep,name=tools,proto3" json:"tools,omitempty"`
-	// The most tokens this call's answer may hold (D-208); zero means the
-	// model entry's own limit.
+	// The most tokens this call's answer may hold (D-208). The core holds it
+	// to what the question has left of its output tokens, which is also the
+	// limit when it is zero.
 	MaxOutputTokens int64 `protobuf:"varint,5,opt,name=max_output_tokens,json=maxOutputTokens,proto3" json:"max_output_tokens,omitempty"`
 	// When set, the message to generate is a JSON text of this JSON Schema: the
 	// Ask box's structured answer. A model whose entry has structured output is
 	// held to the schema; one that has not is asked for a JSON object (JSON mode)
 	// and the caller checks the reply against the schema.
 	ResponseSchemaJson string `protobuf:"bytes,6,opt,name=response_schema_json,json=responseSchemaJson,proto3" json:"response_schema_json,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// The question's admission ticket, as AdmitAskQuestion issued it.
+	Ticket        string `protobuf:"bytes,7,opt,name=ticket,proto3" json:"ticket,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *GenerateAskRequest) Reset() {
@@ -640,6 +656,13 @@ func (x *GenerateAskRequest) GetMaxOutputTokens() int64 {
 func (x *GenerateAskRequest) GetResponseSchemaJson() string {
 	if x != nil {
 		return x.ResponseSchemaJson
+	}
+	return ""
+}
+
+func (x *GenerateAskRequest) GetTicket() string {
+	if x != nil {
+		return x.Ticket
 	}
 	return ""
 }
@@ -732,10 +755,11 @@ const file_openfief_models_v1_ask_proto_rawDesc = "" +
 	"\x17AdmitAskQuestionRequest\x12\x16\n" +
 	"\x06origin\x18\x01 \x01(\tR\x06origin\x12#\n" +
 	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12%\n" +
-	"\x0eclient_address\x18\x03 \x01(\tR\rclientAddress\"\x93\x01\n" +
+	"\x0eclient_address\x18\x03 \x01(\tR\rclientAddress\"\xab\x01\n" +
 	"\x18AdmitAskQuestionResponse\x12>\n" +
 	"\tadmission\x18\x01 \x01(\x0e2 .openfief.models.v1.AskAdmissionR\tadmission\x127\n" +
-	"\tresets_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\bresetsAt\"Q\n" +
+	"\tresets_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\bresetsAt\x12\x16\n" +
+	"\x06ticket\x18\x03 \x01(\tR\x06ticket\"Q\n" +
 	"\x12GetAskModelRequest\x12\x16\n" +
 	"\x06origin\x18\x01 \x01(\tR\x06origin\x12#\n" +
 	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\"p\n" +
@@ -751,14 +775,15 @@ const file_openfief_models_v1_ask_proto_rawDesc = "" +
 	"\n" +
 	"AskMessage\x125\n" +
 	"\amessage\x18\x01 \x01(\v2\x1b.openfief.models.v1.MessageR\amessage\x12\x1b\n" +
-	"\tdata_tier\x18\x02 \x01(\tR\bdataTier\"\x9b\x02\n" +
+	"\tdata_tier\x18\x02 \x01(\tR\bdataTier\"\xb3\x02\n" +
 	"\x12GenerateAskRequest\x12\x16\n" +
 	"\x06origin\x18\x01 \x01(\tR\x06origin\x12#\n" +
 	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12:\n" +
 	"\bmessages\x18\x03 \x03(\v2\x1e.openfief.models.v1.AskMessageR\bmessages\x12.\n" +
 	"\x05tools\x18\x04 \x03(\v2\x18.openfief.models.v1.ToolR\x05tools\x12*\n" +
 	"\x11max_output_tokens\x18\x05 \x01(\x03R\x0fmaxOutputTokens\x120\n" +
-	"\x14response_schema_json\x18\x06 \x01(\tR\x12responseSchemaJson\"\xee\x01\n" +
+	"\x14response_schema_json\x18\x06 \x01(\tR\x12responseSchemaJson\x12\x16\n" +
+	"\x06ticket\x18\a \x01(\tR\x06ticket\"\xee\x01\n" +
 	"\x13GenerateAskResponse\x12\x18\n" +
 	"\acontent\x18\x01 \x01(\tR\acontent\x12;\n" +
 	"\n" +

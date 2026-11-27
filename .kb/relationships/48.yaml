@@ -1315,3 +1315,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-64bd64d77351
+  - type: verified_by
+    from: SCEN-models-ask-question-ticket-and-caps
+    to: TEST-models-ask-door-tiers-and-tickets
+    created_at: 2026-11-27T07:43:26.691Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f35c6e5004a
+  - type: verified_by
+    from: SCEN-models-ask-question-ticket-and-caps
+    to: TEST-models-ask-service-tiers-and-tickets
+    created_at: 2026-11-27T07:43:26.769Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cfcb52e6d35c
+  - type: verified_by
+    from: SCEN-models-ask-question-ticket-and-caps
+    to: TEST-models-ask-ticket-caps
+    created_at: 2026-11-27T07:43:26.827Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b148ef2ce1b
+  - type: verified_by
+    from: SCEN-models-ask-question-ticket-and-caps
+    to: TEST-models-ask-tickets-persisted
+    created_at: 2026-11-27T07:43:26.870Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-37dfaf11397d

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-auth-callers",
+  "sourceFile": "cmd/core/auth.go",
+  "symbol": "viewReviewer",
+  "verdict": "keeps",
+  "note": "The browser flag only narrows the Ask door; the AuthService reviewer is unchanged. Author approved directly 27 Nov.",
+  "statementHash": "sha256:75671b5881e24a5c11f41d32b87d734f7eba81c9d338fe623bba825e9ddaf38d",
+  "codeHash": "sha256:62d84c962248fd2e8cb3a7429709201210b65ca4fa58bc1a2fd3654954a72cd0",
+  "startLine": 193,
+  "endLine": 197,
+  "recordedAt": "2026-11-27T08:43:33.898Z"
+}

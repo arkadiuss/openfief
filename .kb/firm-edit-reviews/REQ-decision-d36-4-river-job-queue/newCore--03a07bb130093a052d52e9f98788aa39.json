@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/core.go",
   "symbol": "newCore",
   "verdict": "keeps",
-  "note": "newCore adds the thesis service wiring and passes the demo flag to the model guards; revaluations still run through the River queue as before. Reviewed and approved by the author in chat with the orchestrator, 2026-11-21.",
+  "note": "Only a new parameter for the Ask door's callers; River wiring untouched. Author approved directly 27 Nov.",
   "statementHash": "sha256:b8e5ef0433c746260fb018057811e951fed3b6d2ccb5aa263052aba628c4e98f",
-  "codeHash": "sha256:94d7aa96df0eb1f20c9cd44ee9816be4772fe043b6265a170957a18075a794e8",
-  "startLine": 205,
-  "endLine": 267,
-  "recordedAt": "2026-11-21T21:37:18.811Z"
+  "codeHash": "sha256:2036d42eed41c9ff744c3fd22a76480d3e806f922ed771e8d49faf37bbb57bfc",
+  "startLine": 207,
+  "endLine": 269,
+  "recordedAt": "2026-11-27T08:43:33.898Z"
 }

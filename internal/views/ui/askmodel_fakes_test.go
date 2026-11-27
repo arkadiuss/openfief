@@ -2,6 +2,7 @@ package ui
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 	"slices"
 	"strings"
@@ -74,6 +75,9 @@ type fakeAskModel struct {
 	resetsAt  time.Time
 	admitErr  error
 	admitted  []string
+	// tickets are the admission tickets each GenerateAsk presented: the fake
+	// issues "ticket-1", "ticket-2" and on to the questions it allows.
+	tickets []string
 }
 
 // AdmitAskQuestion lets every question go unless the test says otherwise.
@@ -93,6 +97,9 @@ func (f *fakeAskModel) AdmitAskQuestion(_ context.Context, r *connect.Request[mo
 	}
 	if !f.resetsAt.IsZero() {
 		out.ResetsAt = timestamppb.New(f.resetsAt)
+	}
+	if out.GetAdmission() == modelsv1.AskAdmission_ASK_ADMISSION_ALLOWED {
+		out.Ticket = fmt.Sprintf("ticket-%d", len(f.admitted))
 	}
 	return connect.NewResponse(out), nil
 }
@@ -134,6 +141,7 @@ func (f *fakeAskModel) GenerateAsk(_ context.Context, r *connect.Request[modelsv
 	if err := f.admit(r.Header(), r.Msg.GetSessionToken()); err != nil {
 		return nil, err
 	}
+	f.tickets = append(f.tickets, r.Msg.GetTicket())
 	if f.failWith != nil {
 		return nil, f.failWith
 	}

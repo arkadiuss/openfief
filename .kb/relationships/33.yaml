@@ -1119,3 +1119,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d93fb9eb88fd
+  - type: implements
+    from: SYM-d231-internal-modelrouter-askticket-asktiers
+    to: REQ-decision-d231-3-tier-from-provenance-never-a-label
+    created_at: 2026-11-27T07:46:37.183Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f5f1462744e
+  - type: covered_by
+    from: SYM-d231-internal-modelrouter-askticket-asktiers
+    to: TEST-models-ask-ticket-caps
+    created_at: 2026-11-27T07:46:37.285Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-60bf69ba4799
+  - type: covered_by
+    from: SYM-d231-internal-modelrouter-askticket-asktiers
+    to: TEST-models-ask-door-tiers-and-tickets
+    created_at: 2026-11-27T07:46:37.373Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28956cc14a06

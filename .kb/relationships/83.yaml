@@ -1133,3 +1133,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-24fe563c8e6f
+  - type: executable_for
+    from: SYM-d231-internal-modelrouter-app-askticket-test-testaskgenerateholdst0whateverthecallerlabels
+    to: TEST-models-ask-door-tiers-and-tickets
+    created_at: 2026-11-27T07:52:33.337Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-253c1be4314b

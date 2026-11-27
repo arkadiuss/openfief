@@ -29,6 +29,14 @@ type Askers interface {
 // every round goes through the switch, the route, the data tiers and the
 // audit log.
 //
+// The door trusts nothing the plugin declares. Every call holds the data
+// tiers the core decides (modelrouter.AskTiers), whatever its messages are
+// labelled. Every call presents the admission ticket of its question, which
+// Admit issued to the same session, and is counted against the question's
+// caps (modelrouter.AskCaps): its model calls, its rounds that offer tools,
+// the tool calls the model asked for, its output tokens, which the door sets
+// on each call so none is unbounded, and its time, which bounds each call.
+//
 // It holds no question or answer beyond a call's duration, and records and
 // returns no text in an error (GR-12).
 type Ask struct {
@@ -42,12 +50,31 @@ type Ask struct {
 	// demo is whether the core is a public demo (D-68), which never gives
 	// opinions (D-225, R-7).
 	demo bool
+	// tickets keeps the admission tickets of the questions, held to caps.
+	tickets AskTicketStore
+	caps    modelrouter.AskCaps
 }
 
 // NewAsk returns the Ask box's door over router, with sessions checked by
-// askers and the switch and route read from settings.
+// askers and the switch and route read from settings. Its questions' tickets
+// are kept in the process, under D-208's caps (modelrouter.DefaultAskCaps).
 func NewAsk(askers Askers, settings SettingsStore, router *Router) *Ask {
-	return &Ask{askers: askers, settings: settings, router: router}
+	return &Ask{askers: askers, settings: settings, router: router, tickets: newMemoryTickets(), caps: modelrouter.DefaultAskCaps()}
+}
+
+// WithTickets returns a with its questions' admission tickets kept in store,
+// such as the database's, which every replica of the core shares.
+func (a *Ask) WithTickets(store AskTicketStore) *Ask {
+	out := *a
+	out.tickets = store
+	return &out
+}
+
+// WithCaps returns a with each question held to caps instead of D-208's.
+func (a *Ask) WithCaps(caps modelrouter.AskCaps) *Ask {
+	out := *a
+	out.caps = caps
+	return &out
 }
 
 // WithQuestionLimits returns a with each question to a model counted in store
@@ -85,10 +112,12 @@ const (
 
 // Admission is a decision with, when the question is not allowed, when the
 // reason ends: the budget's next day, or the moment enough of the subject's
-// earlier questions have left the window.
+// earlier questions have left the window; and, when it is, the question's
+// admission ticket, which each call of its tool loop presents (Generate).
 type Admission struct {
 	Decision AdmitDecision
 	ResetsAt time.Time
+	Ticket   string
 }
 
 // Admit decides whether a question the Ask box is about to send a model may
@@ -114,7 +143,7 @@ func (a *Ask) Admit(ctx context.Context, origin, sessionToken, address string) (
 		return Admission{Decision: AdmitBudgetSpent, ResetsAt: state.ResetsAt}, nil
 	}
 	if a.questions == nil || !a.limits.Enabled() {
-		return Admission{Decision: AdmitAllowed}, nil
+		return a.admitted(ctx, who)
 	}
 	q := QuestionAsked{At: a.router.now(), Session: who.ID, Address: addressKey(address), Limits: a.limits}
 	ruling, err := a.questions.Admit(ctx, &q)
@@ -123,7 +152,7 @@ func (a *Ask) Admit(ctx context.Context, origin, sessionToken, address string) (
 	}
 	switch {
 	case ruling.Allowed:
-		return Admission{Decision: AdmitAllowed}, nil
+		return a.admitted(ctx, who)
 	case ruling.Subject == SubjectAddress:
 		return Admission{Decision: AdmitAddressLimit, ResetsAt: ruling.ResetsAt}, nil
 	}
@@ -179,24 +208,7 @@ func (a *Ask) Opinions(ctx context.Context, origin, sessionToken string) (modelr
 	if err != nil {
 		return modelrouter.OpinionsOff, err
 	}
-	stored, err := a.settings.Settings(ctx)
-	if err != nil {
-		return modelrouter.OpinionsOff, fmt.Errorf("loading the models settings: %w", err)
-	}
-	status, err := modelrouter.Opinions(&modelrouter.OpinionsInput{
-		Settings: stored, Owner: who.Kind == ActorOwner, Demo: a.demo,
-		RouteEligible: func() (bool, error) {
-			permitErr := a.router.Permits(ctx, modelrouter.RoleAsk, modelrouter.OpinionsTiers(), modelrouter.Needs{Tools: true})
-			if refusal(permitErr) {
-				return false, nil
-			}
-			return permitErr == nil, permitErr
-		},
-	})
-	if err != nil {
-		return modelrouter.OpinionsOff, fmt.Errorf("deciding whether the Ask box gives opinions: %w", err)
-	}
-	return status, nil
+	return a.opinionsFor(ctx, who)
 }
 
 // Permits reports whether a model of the Ask box's route may receive data of
@@ -228,19 +240,116 @@ func (a *Ask) Permits(ctx context.Context, origin, sessionToken string, tiers []
 }
 
 // Generate asks the Ask box's models for the next message of req on behalf of
-// the person with the session, through the router (Router.Generate): the
-// router's refusals, audit failures and the exhaustion of the route come back
-// as its own errors.
-func (a *Ask) Generate(ctx context.Context, origin, sessionToken string, req *modelrouter.Request) (modelrouter.Result, error) {
+// the person with the session, for the question whose admission ticket is
+// ticket, through the router (Router.GenerateWithTiers): the router's
+// refusals, audit failures and the exhaustion of the route come back as its
+// own errors.
+//
+// What the plugin declares decides nothing. The call holds the tiers of
+// modelrouter.AskTiers whatever its messages are labelled: T0 and T2, and T1
+// when opinions were on for the session when the question was admitted or are
+// now. It needs the ticket Admit issued to this session, unexpired
+// (modelrouter.ErrNoAskTicket), and is counted against its caps before
+// anything is called (a *modelrouter.AskCapError past one); its output limit
+// is set to what the question has left when it asks for none or more, and it
+// ends when the ticket expires. Each refusal is audited like the router's.
+// An answered call's tool calls and output tokens are counted against the
+// ticket, and an answer that can't be counted is withheld.
+func (a *Ask) Generate(ctx context.Context, origin, sessionToken, ticket string, req *modelrouter.Request) (modelrouter.Result, error) {
 	who, err := a.asker(ctx, origin, sessionToken)
 	if err != nil {
 		return modelrouter.Result{}, err
 	}
-	res, err := a.router.Generate(ctx, modelrouter.RoleAsk, who, req)
+	if invalid := req.Validate(); invalid != nil {
+		return modelrouter.Result{}, fmt.Errorf("validating the request: %w", invalid)
+	}
+	id := askTicketID(ticket)
+	held, call, err := a.take(ctx, id, who, req)
+	if err != nil {
+		return modelrouter.Result{}, err
+	}
+	now, err := a.opinionsFor(ctx, who)
+	if err != nil {
+		return modelrouter.Result{}, err
+	}
+	bounded := *req
+	bounded.MaxOutputTokens = call.MaxOutputTokens
+	// The call ends with the question's time, read on the router's clock.
+	ctx, cancel := context.WithTimeout(ctx, held.Expires.Sub(a.router.now()))
+	defer cancel()
+	res, err := a.router.GenerateWithTiers(ctx, modelrouter.RoleAsk, who, modelrouter.AskTiers(held.Opinions || now == modelrouter.OpinionsOn), &bounded)
 	if err != nil {
 		return modelrouter.Result{}, fmt.Errorf("asking the Ask box's model: %w", err)
 	}
+	// Counted even when the caller gave up: the call was made.
+	settleErr := a.tickets.UpdateAskTicket(context.WithoutCancel(ctx), id, func(t modelrouter.AskTicket) (modelrouter.AskTicket, error) {
+		t.Settle(call, len(res.ToolCalls), res.Usage.OutputTokens)
+		return t, nil
+	})
+	if settleErr != nil {
+		return modelrouter.Result{}, fmt.Errorf("counting an answer against the question's ticket: %w", settleErr)
+	}
 	return res, nil
+}
+
+// take counts a call of req by who against the ticket stored under id, and
+// returns the ticket as it counted it and the call. A refusal of the ticket's
+// is audited like the router's.
+func (a *Ask) take(ctx context.Context, id string, who Actor, req *modelrouter.Request) (modelrouter.AskTicket, modelrouter.AskCall, error) {
+	var held modelrouter.AskTicket
+	var call modelrouter.AskCall
+	err := a.tickets.UpdateAskTicket(ctx, id, func(t modelrouter.AskTicket) (modelrouter.AskTicket, error) {
+		c, takeErr := t.Take(a.router.now(), who.ID, len(req.Tools) > 0, req.MaxOutputTokens)
+		if takeErr != nil {
+			return t, fmt.Errorf("the Ask box's question: %w", takeErr)
+		}
+		held, call = t, c
+		return t, nil
+	})
+	if errors.Is(err, modelrouter.ErrNoAskTicket) || errors.Is(err, modelrouter.ErrAskQuestionSpent) {
+		return held, call, a.router.RecordRefusal(ctx, modelrouter.RoleAsk, who, err)
+	}
+	if err != nil {
+		return held, call, fmt.Errorf("counting a call against the question's ticket: %w", err)
+	}
+	return held, call, nil
+}
+
+// admitted issues the ticket of a question who may ask: bound to who's
+// session, with whether opinions are on for who now, under the door's caps.
+func (a *Ask) admitted(ctx context.Context, who Actor) (Admission, error) {
+	opinions, err := a.opinionsFor(ctx, who)
+	if err != nil {
+		return Admission{}, err
+	}
+	value := newAskTicket()
+	t := modelrouter.NewAskTicket(who.ID, opinions == modelrouter.OpinionsOn, a.router.now(), a.caps)
+	if err := a.tickets.IssueAskTicket(ctx, askTicketID(value), &t); err != nil {
+		return Admission{}, fmt.Errorf("issuing a question's ticket: %w", err)
+	}
+	return Admission{Decision: AdmitAllowed, Ticket: value}, nil
+}
+
+// opinionsFor is Opinions for who.
+func (a *Ask) opinionsFor(ctx context.Context, who Actor) (modelrouter.OpinionsStatus, error) {
+	stored, err := a.settings.Settings(ctx)
+	if err != nil {
+		return modelrouter.OpinionsOff, fmt.Errorf("loading the models settings: %w", err)
+	}
+	status, err := modelrouter.Opinions(&modelrouter.OpinionsInput{
+		Settings: stored, Owner: who.Kind == ActorOwner, Demo: a.demo,
+		RouteEligible: func() (bool, error) {
+			permitErr := a.router.Permits(ctx, modelrouter.RoleAsk, modelrouter.OpinionsTiers(), modelrouter.Needs{Tools: true})
+			if refusal(permitErr) {
+				return false, nil
+			}
+			return permitErr == nil, permitErr
+		},
+	})
+	if err != nil {
+		return modelrouter.OpinionsOff, fmt.Errorf("deciding whether the Ask box gives opinions: %w", err)
+	}
+	return status, nil
 }
 
 // asker returns who asked with the session of sessionToken on origin.

@@ -122,6 +122,48 @@ func newCallers(cl *cluster, now func() time.Time, log *slog.Logger) (callers, e
 	return callers{reviewer: cached}, nil
 }
 
+// pluginCallers are who may call the core's plugin port: views, newCallers'
+// callers, for the services served to view plugins, and browser,
+// newBrowserCallers', for the Ask box's door.
+type pluginCallers struct {
+	views, browser callers
+}
+
+// newPluginCallers returns both callers in cluster cl, or none outside one.
+func newPluginCallers(cl *cluster, now func() time.Time, log *slog.Logger) (pluginCallers, error) {
+	views, err := newCallers(cl, now, log)
+	if err != nil {
+		return pluginCallers{}, err
+	}
+	browser, err := newBrowserCallers(cl, now, log)
+	if err != nil {
+		return pluginCallers{}, err
+	}
+	return pluginCallers{views: views, browser: browser}, nil
+}
+
+// newBrowserCallers returns who may call the Ask box's door to the model
+// router (D-203): in cluster cl, only the view plugin that serves browsers,
+// the built-in UI, which its grant's browser path tells apart (as the check of
+// view plugins without a grant exempts it), proven like newCallers' callers;
+// any other view plugin is refused; outside a cluster, no one.
+func newBrowserCallers(cl *cluster, now func() time.Time, log *slog.Logger) (callers, error) {
+	if cl == nil {
+		log.Info("not in a Kubernetes cluster: the Ask box's door refuses every caller")
+		return callers{}, nil
+	}
+	browser := &viewReviewer{
+		next:    pluginskube.NewTokenReviewer(cl.client, plugins.CoreAudience),
+		plugins: cl.dynamic.Resource(ingestkube.PluginResource()).Namespace(cl.namespace),
+		browser: true,
+	}
+	cached, err := pluginsapp.NewCachingTokenReviewer(browser, pluginsapp.DefaultTokenCacheTTL, now)
+	if err != nil {
+		return callers{}, fmt.Errorf("the Ask box's callers: %w", err)
+	}
+	return callers{reviewer: cached}, nil
+}
+
 // kubeCallers accepts view plugins whose token the reviewer accepts.
 type kubeCallers struct {
 	reviewer pluginsapp.TokenReviewer
@@ -145,10 +187,13 @@ func (k kubeCallers) VerifyCaller(ctx context.Context, token string) (string, er
 
 // viewReviewer reviews a projected token with audience openfief-core and
 // accepts it only when it is a plugin's whose Plugin resource is not being
-// deleted and has view among its effective capabilities.
+// deleted and has view among its effective capabilities, and, with browser
+// set, a browser path its grant approves: the plugin the core proxies
+// browsers to.
 type viewReviewer struct {
 	next    pluginsapp.TokenReviewer
 	plugins dynamic.ResourceInterface
+	browser bool
 }
 
 // ReviewToken implements pluginsapp.TokenReviewer.
@@ -171,7 +216,18 @@ func (v *viewReviewer) ReviewToken(ctx context.Context, token string) (string, e
 	if !isView(u) {
 		return "", fmt.Errorf("%w: plugin %s is not a view plugin", pluginsapp.ErrUnauthenticated, name)
 	}
+	if v.browser && !servesBrowsers(u) {
+		return "", fmt.Errorf("%w: plugin %s does not serve browsers", pluginsapp.ErrUnauthenticated, name)
+	}
 	return username, nil
+}
+
+// servesBrowsers reports whether a Plugin resource's grant approves a browser
+// path (status.effective.browserPaths, D-81): the view plugin the core proxies
+// browsers to, which reads with the signed-in person's session.
+func servesBrowsers(u *unstructured.Unstructured) bool {
+	paths, _, err := unstructured.NestedStringSlice(u.Object, "status", "effective", "browserPaths")
+	return err == nil && slices.ContainsFunc(paths, func(p string) bool { return p != "" })
 }
 
 // isView reports whether a Plugin resource runs a version that may act as

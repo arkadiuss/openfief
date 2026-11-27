@@ -134,9 +134,25 @@ func userMessage(tier string) *modelsv1.AskMessage {
 	return &modelsv1.AskMessage{Message: &modelsv1.Message{Role: modelsv1.MessageRole_MESSAGE_ROLE_USER, Content: secretText}, DataTier: tier}
 }
 
+// admit admits a question of token and returns its ticket; none when it is
+// refused.
+func (f *askFixture) admit(token string) string {
+	resp, err := f.client.AdmitAskQuestion(context.Background(), connect.NewRequest(&modelsv1.AdmitAskQuestionRequest{Origin: "o", SessionToken: token}))
+	if err != nil {
+		return ""
+	}
+	return resp.Msg.GetTicket()
+}
+
+// generate sends one call of a new question of token.
 func (f *askFixture) generate(token string, msgs ...*modelsv1.AskMessage) (*modelsv1.GenerateAskResponse, error) {
+	return f.generateWith(token, f.admit(token), msgs...)
+}
+
+// generateWith sends one call of the question of ticket.
+func (f *askFixture) generateWith(token, ticket string, msgs ...*modelsv1.AskMessage) (*modelsv1.GenerateAskResponse, error) {
 	resp, err := f.client.GenerateAsk(context.Background(), connect.NewRequest(&modelsv1.GenerateAskRequest{
-		Origin: "o", SessionToken: token, Messages: msgs,
+		Origin: "o", SessionToken: token, Messages: msgs, Ticket: ticket,
 		Tools:           []*modelsv1.Tool{{Name: "show", Description: "d", ParametersSchemaJson: `{"type":"object"}`}},
 		MaxOutputTokens: 800,
 	}))
@@ -171,10 +187,11 @@ func TestAskServiceGeneratesThroughTheRouter(t *testing.T) {
 		t.Errorf("response (-want +got):\n%s", diff)
 	}
 	sent := f.provider.requests[0]
+	// The labels the caller sent are not passed on: the core decides the tiers.
 	wantMsgs := []modelrouter.Message{
-		{Role: modelrouter.MessageUser, Content: secretText, DataTier: modelrouter.DataTierT2},
-		{Role: modelrouter.MessageAssistant, DataTier: modelrouter.DataTierT2, ToolCalls: []modelrouter.ToolCall{{ID: "c0", Name: "show", ArgumentsJSON: "{}"}}},
-		{Role: modelrouter.MessageTool, ToolCallID: "c0", Content: `{"title":"t"}`, DataTier: modelrouter.DataTierT0},
+		{Role: modelrouter.MessageUser, Content: secretText},
+		{Role: modelrouter.MessageAssistant, ToolCalls: []modelrouter.ToolCall{{ID: "c0", Name: "show", ArgumentsJSON: "{}"}}},
+		{Role: modelrouter.MessageTool, ToolCallID: "c0", Content: `{"title":"t"}`},
 	}
 	if diff := cmp.Diff(wantMsgs, sent.Messages); diff != "" {
 		t.Errorf("messages the model got (-want +got):\n%s", diff)
@@ -200,8 +217,6 @@ func TestAskServiceRefusalsAndFailuresByKind(t *testing.T) {
 		want  connect.Code
 	}{
 		{name: "no session", token: "nobody", msgs: []*modelsv1.AskMessage{userMessage("T2")}, want: connect.CodeUnauthenticated},
-		{name: "a message with no tier", token: "owner", msgs: []*modelsv1.AskMessage{userMessage("")}, want: connect.CodeInvalidArgument},
-		{name: "a tier that is none", token: "owner", msgs: []*modelsv1.AskMessage{userMessage("T9")}, want: connect.CodeInvalidArgument},
 		{name: "no messages", token: "owner", want: connect.CodeInvalidArgument},
 		{name: "a message with no role", token: "owner", msgs: []*modelsv1.AskMessage{{DataTier: "T2", Message: &modelsv1.Message{}}}, want: connect.CodeInvalidArgument},
 		{
@@ -237,7 +252,7 @@ func TestAskServiceRefusalsAndFailuresByKind(t *testing.T) {
 			if tt.mod != nil {
 				tt.mod(f)
 			}
-			_, err := f.generate(tt.token, tt.msgs...)
+			_, err := f.generateWith(tt.token, f.admit("owner"), tt.msgs...)
 			if got := connect.CodeOf(err); got != tt.want {
 				t.Fatalf("code = %v (%v), want %v", got, err, tt.want)
 			}
@@ -392,7 +407,7 @@ func TestAskServiceAsksTheStructuredAnswerWithJSONModeAsTheFallback(t *testing.T
 // askWithSchema sends the reader's question with a response schema.
 func (f *askFixture) askWithSchema(schema string) error {
 	_, err := f.client.GenerateAsk(context.Background(), connect.NewRequest(&modelsv1.GenerateAskRequest{
-		Origin: "o", SessionToken: "read", Messages: []*modelsv1.AskMessage{userMessage("T2")}, ResponseSchemaJson: schema,
+		Origin: "o", SessionToken: "read", Messages: []*modelsv1.AskMessage{userMessage("T2")}, ResponseSchemaJson: schema, Ticket: f.admit("read"),
 	}))
 	if err != nil {
 		return fmt.Errorf("GenerateAsk: %w", err)
@@ -413,5 +428,77 @@ func TestAskServiceRefusesASchemaThatIsNoJSONOrTooLong(t *testing.T) {
 				t.Errorf("a model was called with %d requests", len(f.provider.requests))
 			}
 		})
+	}
+}
+
+// TestAskServiceIgnoresTheLabelsOfTheCaller checks that a caller that labels
+// its data as the box's instructions or as public data gets the same refusal
+// as one that labels it T0, from a route whose one model may receive public
+// data only (D-206): the core decides the tiers.
+func TestAskServiceIgnoresTheLabelsOfTheCaller(t *testing.T) {
+	t.Parallel()
+	for _, label := range []string{"instructions", "T2", "", "T0"} {
+		t.Run("labelled "+label, func(t *testing.T) {
+			t.Parallel()
+			f := newAskFixture(t)
+			m := modelrouter.Ref{Instance: "p", Model: "m"}
+			f.store.s.Policy = modelrouter.DataTierPolicy{modelrouter.DataTierT2: {m}}
+			holdings := &modelsv1.AskMessage{
+				Message:  &modelsv1.Message{Role: modelsv1.MessageRole_MESSAGE_ROLE_TOOL, Content: secretText, ToolCallId: "1"},
+				DataTier: label,
+			}
+			_, err := f.generate("owner", userMessage("T2"), holdings)
+			if connect.CodeOf(err) != connect.CodePermissionDenied {
+				t.Fatalf("code = %v (%v), want PermissionDenied", connect.CodeOf(err), err)
+			}
+			if len(f.provider.requests) != 0 {
+				t.Errorf("the model was called with %d requests", len(f.provider.requests))
+			}
+			f.checkNoText(t, err)
+		})
+	}
+}
+
+// TestAskServiceNeedsTheQuestionsTicket checks the refusals of a call without
+// the ticket of its own question: none, another session's, or one used up.
+func TestAskServiceNeedsTheQuestionsTicket(t *testing.T) {
+	t.Parallel()
+	f := newAskFixture(t)
+	for name, ticket := range map[string]string{"no ticket": "", "another session's": f.admit("read"), "one never issued": "NOTATICKET"} {
+		if _, err := f.generateWith("owner", ticket, userMessage("T0")); connect.CodeOf(err) != connect.CodeFailedPrecondition {
+			t.Errorf("%s: code = %v (%v), want FailedPrecondition", name, connect.CodeOf(err), err)
+		}
+	}
+	ticket := f.admit("owner")
+	for i := range 5 {
+		if _, err := f.generateWith("owner", ticket, userMessage("T0")); err != nil {
+			t.Fatalf("round %d with tools: %v", i+1, err)
+		}
+	}
+	_, err := f.generateWith("owner", ticket, userMessage("T0"))
+	var ce *connect.Error
+	if !errors.As(err, &ce) || ce.Code() != connect.CodeResourceExhausted ||
+		ce.Meta().Get(connectapi.RefusalHeader) != connectapi.RefusalQuestion || ce.Meta().Get(connectapi.CapHeader) != string(modelrouter.CapToolRounds) {
+		t.Fatalf("a sixth round with tools = %v, want RESOURCE_EXHAUSTED naming the cap of tool rounds", err)
+	}
+	if len(f.provider.requests) != 5 {
+		t.Errorf("%d calls reached the model, want 5", len(f.provider.requests))
+	}
+	f.checkNoText(t, err)
+}
+
+// TestAskServiceCapsAnOutputLimitOfZero checks that a call asking for no
+// output limit gets the question's 800 tokens, never the entry's own.
+func TestAskServiceCapsAnOutputLimitOfZero(t *testing.T) {
+	t.Parallel()
+	f := newAskFixture(t)
+	_, err := f.client.GenerateAsk(context.Background(), connect.NewRequest(&modelsv1.GenerateAskRequest{
+		Origin: "o", SessionToken: "owner", Messages: []*modelsv1.AskMessage{userMessage("T0")}, Ticket: f.admit("owner"),
+	}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := f.provider.requests[0].MaxOutputTokens; got != 800 {
+		t.Errorf("output limit sent = %d, want the question's 800", got)
 	}
 }

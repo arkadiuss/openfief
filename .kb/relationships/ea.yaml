@@ -1028,3 +1028,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1dae392b71d5
+  - type: implements
+    from: SYM-d231-internal-modelrouter-askticket-askcaps
+    to: REQ-decision-d231-3-core-enforces-the-roles-limits
+    created_at: 2026-11-27T09:04:25.049Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62531a5e45cd
+  - type: covered_by
+    from: SYM-d231-internal-modelrouter-askticket-askcaps
+    to: TEST-models-ask-ticket-caps
+    created_at: 2026-11-27T09:04:25.128Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aeea51148575

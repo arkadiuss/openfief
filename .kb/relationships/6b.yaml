@@ -1406,3 +1406,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-84a84dcb9b63
+  - type: executable_for
+    from: SYM-d231-internal-modelrouter-connectapi-ask-test-testaskserviceignoresthelabelsofthecaller
+    to: TEST-models-ask-service-tiers-and-tickets
+    created_at: 2026-11-27T07:53:41.106Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef5208e41785
+  - type: executable_for
+    from: SYM-d231-internal-modelrouter-postgres-asktickets-test-takeone
+    to: TEST-models-ask-tickets-persisted
+    created_at: 2026-11-27T09:07:22.920Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0627111e5e98

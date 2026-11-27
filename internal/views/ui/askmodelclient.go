@@ -68,7 +68,7 @@ func (m askModelClient) admit(ctx context.Context, sess session, address string)
 	if err != nil {
 		return askAdmission{}, fmt.Errorf("AdmitAskQuestion: %w", err)
 	}
-	out := askAdmission{}
+	out := askAdmission{Ticket: resp.Msg.GetTicket()}
 	if t := resp.Msg.GetResetsAt(); t != nil {
 		out.ResetsAt = t.AsTime()
 	}
@@ -86,9 +86,12 @@ func (m askModelClient) admit(ctx context.Context, sess session, address string)
 	return out, nil
 }
 
-// generate asks the route's models for the next message of the conversation.
+// generate asks the route's models for the next message of the conversation,
+// with the admission ticket of its question, which ctx carries.
 func (m askModelClient) generate(ctx context.Context, sess session, msgs []askMessage, tools []askTool, maxTokens int64, schema string) (askReply, error) {
-	req := &modelsv1.GenerateAskRequest{Origin: sess.Origin, SessionToken: sess.Token, MaxOutputTokens: maxTokens, ResponseSchemaJson: schema}
+	req := &modelsv1.GenerateAskRequest{
+		Origin: sess.Origin, SessionToken: sess.Token, MaxOutputTokens: maxTokens, ResponseSchemaJson: schema, Ticket: askTicketOf(ctx),
+	}
 	for i := range msgs {
 		am, err := askMessageTo(&msgs[i])
 		if err != nil {

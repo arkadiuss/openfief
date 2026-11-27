@@ -1196,3 +1196,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-07fae49a4145
+  - type: executable_for
+    from: SYM-d231-internal-modelrouter-app-askticket-test-testaskgenerateholdst1whenopinionswereon
+    to: TEST-models-ask-door-tiers-and-tickets
+    created_at: 2026-11-27T07:52:54.091Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5cf519a7dc50

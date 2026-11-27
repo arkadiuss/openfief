@@ -122,8 +122,14 @@ type fakeProviders struct {
 	// nil, or none, for an instance that runs.
 	instances map[string]error
 	listErr   error
-	mu        sync.Mutex
-	called    []string
+	// toolCalls and outputTokens are what each answer asks for and uses; an
+	// answer uses 2 output tokens when outputTokens is zero.
+	toolCalls    int
+	outputTokens int64
+	mu           sync.Mutex
+	called       []string
+	// limits are the output limits of the requests sent, in order.
+	limits []int64
 }
 
 func (f *fakeProviders) Instance(_ context.Context, instance string) error {
@@ -139,16 +145,27 @@ func (f *fakeProviders) Models(_ context.Context, provider string) ([]modelroute
 	return f.entries[provider], f.listErr
 }
 
-func (f *fakeProviders) Generate(_ context.Context, provider, model string, _ *modelrouter.Request) (modelrouter.Result, error) {
+func (f *fakeProviders) Generate(_ context.Context, provider, model string, req *modelrouter.Request) (modelrouter.Result, error) {
 	key := provider + "/" + model
 	f.ev.add("generate " + key)
 	f.mu.Lock()
 	f.called = append(f.called, key)
+	f.limits = append(f.limits, req.MaxOutputTokens)
 	f.mu.Unlock()
 	if err := f.answers[key]; err != nil {
 		return modelrouter.Result{}, err
 	}
-	return modelrouter.Result{Content: "answer from " + key, Finish: modelrouter.FinishStop, Usage: modelrouter.Usage{InputTokens: 3, OutputTokens: 2}}, nil
+	out := modelrouter.Result{Content: "answer from " + key, Finish: modelrouter.FinishStop, Usage: modelrouter.Usage{InputTokens: 3, OutputTokens: 2}}
+	if f.outputTokens > 0 {
+		out.Usage.OutputTokens = f.outputTokens
+	}
+	for i := range f.toolCalls {
+		out.ToolCalls = append(out.ToolCalls, modelrouter.ToolCall{ID: fmt.Sprintf("call-%d", i), Name: "show", ArgumentsJSON: "{}"})
+	}
+	if f.toolCalls > 0 {
+		out.Finish = modelrouter.FinishToolCalls
+	}
+	return out, nil
 }
 
 // fakeAudit records the two entries of calls, and fails when err is set (both

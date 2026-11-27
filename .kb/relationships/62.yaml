@@ -1567,3 +1567,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a63567cd729e
+  - type: implements
+    from: SYM-d231-internal-modelrouter-app-router-router-generatewithtiers
+    to: REQ-decision-d231-3-tier-from-provenance-never-a-label
+    created_at: 2026-11-27T07:46:47.481Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6cd4d1c2772d
+  - type: covered_by
+    from: SYM-d231-internal-modelrouter-app-router-router-generatewithtiers
+    to: TEST-models-ask-door-tiers-and-tickets
+    created_at: 2026-11-27T07:46:47.573Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29e27ac17c5e

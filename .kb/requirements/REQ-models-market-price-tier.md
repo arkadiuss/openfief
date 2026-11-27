@@ -1,6 +1,6 @@
 ---
 title: A market price in a conversation must be tagged T2 and the Ask box's own fixed text, its system prompt, its retry and final-round texts and its messages that a tool failed or a card was withheld, must be tagged instructions, which adds no tier to a request, so that a route allowed T0 only answers a question about the portfolio and declines a price.
-status: open
+status: closed
 firmness: default
 required_evidence: unverified
 semantic_text: A market price in a conversation must be tagged T2 and the Ask box's own fixed text, its system prompt, its retry and final-round texts and its messages that a tool failed or a card was withheld, must be tagged instructions, which adds no tier to a request, so that a route allowed T0 only answers a question about the portfolio and declines a price.

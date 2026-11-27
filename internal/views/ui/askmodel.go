@@ -46,7 +46,8 @@ type AskLimits struct {
 	// with no tools offered, so the model has to answer with what it read.
 	ToolRounds int
 	// ToolCalls is how many tool calls one question runs in all; a call
-	// beyond it gets a refusal and runs nothing.
+	// beyond it gets a refusal and runs nothing, and once the model has asked
+	// for as many, the next round is the last, without tools.
 	ToolCalls int
 	// OutputTokens is the most tokens the model may write for one question,
 	// all its calls together: each call is limited to what is left, and no
@@ -224,7 +225,7 @@ func (a *modelAnswerer) loop(r *http.Request, sess session, question string, con
 	}
 	for round := 1; round <= a.limits.ToolRounds+1; round++ {
 		tools := conv.tools
-		final := round > a.limits.ToolRounds
+		final := conv.lastRound(round)
 		if final {
 			tools = nil
 		}
@@ -307,6 +308,14 @@ type askTrace struct {
 	Name, Args, Outcome string
 	// Card is the index of the card in askConversation.used; -1 when none.
 	Card int
+}
+
+// lastRound reports whether round is the question's last, which offers no
+// tools: past the rounds that may call tools, or once the model has asked for
+// as many tool calls as a question runs, since the core refuses a call that
+// offers tools past its own cap of tool calls (D-208).
+func (c *askConversation) lastRound(round int) bool {
+	return round > c.a.limits.ToolRounds || c.calls >= c.a.limits.ToolCalls
 }
 
 // generate asks the router for the next message, offering tools and no more
@@ -688,15 +697,40 @@ func (a routedAnswerer) answer(r *http.Request, sess session, question string) (
 		// a sibling host on the same site still gets).
 		return askFromTheBoxAnswer(question), nil
 	}
-	card, stopped, pass, err := a.guard(r, sess, question)
+	card, stopped, admitted, err := a.guard(r, sess, question)
 	if stopped || err != nil {
 		return card, err
 	}
-	card, err = a.model.ask(r, sess, question)
+	card, err = a.model.ask(r.WithContext(withAskTicket(r.Context(), admitted.ticket)), sess, question)
 	if err == nil {
-		card.pass = pass
+		card.pass = admitted.pass
 	}
 	return card, err
+}
+
+// askAdmitted is what a question that goes on to the model takes from its
+// guard: the Turnstile pass cookie to set, and the core's admission ticket,
+// which every call of its loop presents (D-208).
+type askAdmitted struct {
+	pass   *http.Cookie
+	ticket string
+}
+
+// askTicketKey is the context key of a question's admission ticket.
+type askTicketKey struct{}
+
+// withAskTicket returns ctx carrying the admission ticket of the question it
+// asks.
+func withAskTicket(ctx context.Context, ticket string) context.Context {
+	return context.WithValue(ctx, askTicketKey{}, ticket)
+}
+
+// askTicketOf returns the admission ticket ctx carries, "" for none.
+func askTicketOf(ctx context.Context) string {
+	if ticket, ok := ctx.Value(askTicketKey{}).(string); ok {
+		return ticket
+	}
+	return ""
 }
 
 // checked runs the Turnstile check, when the installation has one: the card that
@@ -734,25 +768,26 @@ func (a routedAnswerer) checked(r *http.Request, sess session, question string) 
 // an error ends the request, as a session that is no longer valid does. For a
 // question that goes on it also returns the pass cookie to set, which the core's
 // refusal withholds: the pass is renewed by a question that reaches the model.
-func (a routedAnswerer) guard(r *http.Request, sess session, question string) (answerCard, bool, *http.Cookie, error) {
+// A question that goes on also gets the core's admission ticket.
+func (a routedAnswerer) guard(r *http.Request, sess session, question string) (answerCard, bool, askAdmitted, error) {
 	card, stopped, pass := a.checked(r, sess, question)
 	if stopped {
-		return card, true, nil, nil
+		return card, true, askAdmitted{}, nil
 	}
 	adm, err := a.model.model.admit(r.Context(), sess, clientAddress(r))
 	if err != nil {
 		if connect.CodeOf(err) == connect.CodeUnauthenticated {
-			return answerCard{}, true, nil, fmt.Errorf("admitting a question to the model: %w", err)
+			return answerCard{}, true, askAdmitted{}, fmt.Errorf("admitting a question to the model: %w", err)
 		}
 		a.log.WarnContext(r.Context(), "ask admission failed", "code", connect.CodeOf(err).String())
 		return modelCard(question, "The model couldn't be checked",
-			"The box couldn't confirm that the model may answer now. Try again in a moment; the commands answer from your own record."), true, nil, nil
+			"The box couldn't confirm that the model may answer now. Try again in a moment; the commands answer from your own record."), true, askAdmitted{}, nil
 	}
 	card, refused := admissionAnswer(question, adm, a.model.clock())
 	if refused {
-		return card, true, nil, nil
+		return card, true, askAdmitted{}, nil
 	}
-	return card, false, pass, nil
+	return card, false, askAdmitted{pass: pass, ticket: adm.Ticket}, nil
 }
 
 // askHasModel reports whether the Ask box has a model for sess, so the box

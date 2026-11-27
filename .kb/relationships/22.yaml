@@ -1182,3 +1182,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-102cfb42b64a
+  - type: supersedes
+    from: REQ-models-market-price-tier-v2
+    to: REQ-models-market-price-tier
+    created_at: 2026-11-27T08:00:48.773Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-602be7231337
+  - type: specified_by
+    from: REQ-models-market-price-tier-v2
+    to: SCEN-models-market-price-tier
+    created_at: 2026-11-27T08:00:48.838Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-340e422538ae
+  - type: specified_by
+    from: REQ-models-market-price-tier-v2
+    to: SCEN-models-ask-tiers-from-provenance
+    created_at: 2026-11-27T08:00:48.888Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d64873c4c480

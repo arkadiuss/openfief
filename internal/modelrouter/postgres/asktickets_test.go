@@ -1,0 +1,142 @@
+package postgres_test
+
+import (
+	"errors"
+	"fmt"
+	"strings"
+	"sync"
+	"testing"
+	"time"
+
+	"github.com/google/go-cmp/cmp"
+	"github.com/google/go-cmp/cmp/cmpopts"
+
+	"github.com/arkadiuss/openfief/internal/modelrouter"
+	"github.com/arkadiuss/openfief/internal/modelrouter/postgres"
+)
+
+// ticketID is a synthetic ticket ID: 64 hex digits.
+func ticketID(c string) string { return strings.Repeat(c, 64) }
+
+// issuedAt is when the tests' tickets are issued.
+func issuedAt() time.Time { return time.Date(2026, 11, 27, 10, 0, 0, 0, time.UTC) }
+
+// takeOne counts one call of 100 tokens that offers tools against the ticket
+// under ticketID("a") through store, and returns the ticket as counted.
+func takeOne(t *testing.T, store *postgres.Store) (modelrouter.AskTicket, error) {
+	t.Helper()
+	var seen modelrouter.AskTicket
+	err := store.UpdateAskTicket(t.Context(), ticketID("a"), func(tk modelrouter.AskTicket) (modelrouter.AskTicket, error) {
+		if _, err := tk.Take(issuedAt().Add(time.Second), "session-a", true, 100); err != nil {
+			return tk, fmt.Errorf("taking a call: %w", err)
+		}
+		seen = tk
+		return tk, nil
+	})
+	if err != nil {
+		return seen, fmt.Errorf("updating: %w", err)
+	}
+	return seen, nil
+}
+
+func TestAskTicketsCountEveryCallAndSurviveANewStore(t *testing.T) {
+	t.Parallel()
+	pool := newPool(t)
+	tk := modelrouter.NewAskTicket("session-a", true, issuedAt(), modelrouter.DefaultAskCaps())
+	if err := postgres.New(pool).IssueAskTicket(t.Context(), ticketID("a"), &tk); err != nil {
+		t.Fatalf("IssueAskTicket: %v", err)
+	}
+	if _, err := takeOne(t, postgres.New(pool)); err != nil {
+		t.Fatalf("first call: %v", err)
+	}
+	got, err := takeOne(t, postgres.New(pool))
+	if err != nil {
+		t.Fatalf("second call through another store: %v", err)
+	}
+	want := tk
+	want.ModelCalls, want.ToolRounds, want.OutputTokens, want.Caps.Lifetime = 2, 2, 200, 0
+	if diff := cmp.Diff(want, got, cmpopts.EquateApproxTime(time.Microsecond)); diff != "" {
+		t.Errorf("ticket after two calls through two stores (-want +got):\n%s", diff)
+	}
+}
+
+func TestAskTicketsAFailingChangeStoresNothing(t *testing.T) {
+	t.Parallel()
+	pool := newPool(t)
+	tk := modelrouter.NewAskTicket("session-a", false, issuedAt(), modelrouter.DefaultAskCaps())
+	if err := postgres.New(pool).IssueAskTicket(t.Context(), ticketID("a"), &tk); err != nil {
+		t.Fatal(err)
+	}
+	err := postgres.New(pool).UpdateAskTicket(t.Context(), ticketID("a"), func(tk modelrouter.AskTicket) (modelrouter.AskTicket, error) {
+		tk.ModelCalls = 99
+		return tk, modelrouter.ErrAskQuestionSpent
+	})
+	if !errors.Is(err, modelrouter.ErrAskQuestionSpent) {
+		t.Errorf("a failing change = %v, want its error", err)
+	}
+	if got, err := takeOne(t, postgres.New(pool)); err != nil || got.ModelCalls != 1 {
+		t.Errorf("after a failed change the next call made the ticket %d calls (%v), want 1", got.ModelCalls, err)
+	}
+}
+
+func TestAskTicketsUnknownOrExpiredAreGone(t *testing.T) {
+	t.Parallel()
+	pool := newPool(t)
+	store := postgres.New(pool)
+	ctx := t.Context()
+	noop := func(t modelrouter.AskTicket) (modelrouter.AskTicket, error) { return t, nil }
+	if err := store.UpdateAskTicket(ctx, ticketID("b"), noop); !errors.Is(err, modelrouter.ErrNoAskTicket) {
+		t.Errorf("an unknown ticket = %v, want ErrNoAskTicket", err)
+	}
+	issued := time.Date(2026, 11, 27, 10, 0, 0, 0, time.UTC)
+	old := modelrouter.NewAskTicket("s", false, issued, modelrouter.DefaultAskCaps())
+	if err := store.IssueAskTicket(ctx, ticketID("c"), &old); err != nil {
+		t.Fatal(err)
+	}
+	later := modelrouter.NewAskTicket("s", false, issued.Add(time.Hour), modelrouter.DefaultAskCaps())
+	if err := store.IssueAskTicket(ctx, ticketID("d"), &later); err != nil {
+		t.Fatal(err)
+	}
+	if err := store.UpdateAskTicket(ctx, ticketID("c"), noop); !errors.Is(err, modelrouter.ErrNoAskTicket) {
+		t.Errorf("a ticket that expired before a newer one was issued = %v, want it forgotten", err)
+	}
+	if err := store.UpdateAskTicket(ctx, ticketID("d"), noop); err != nil {
+		t.Errorf("the newer ticket: %v", err)
+	}
+}
+
+// TestAskTicketsTwoCallsAtOnceCantBothTakeTheLastPlace checks that the row
+// lock holds a ticket's cap of model calls against calls at once.
+func TestAskTicketsTwoCallsAtOnceCantBothTakeTheLastPlace(t *testing.T) {
+	t.Parallel()
+	pool := newPool(t)
+	store := postgres.New(pool)
+	ctx := t.Context()
+	issued := time.Date(2026, 11, 27, 10, 0, 0, 0, time.UTC)
+	tk := modelrouter.NewAskTicket("s", false, issued, modelrouter.DefaultAskCaps())
+	if err := store.IssueAskTicket(ctx, ticketID("e"), &tk); err != nil {
+		t.Fatal(err)
+	}
+	var wg sync.WaitGroup
+	var mu sync.Mutex
+	passed := 0
+	for range 20 {
+		wg.Go(func() {
+			err := store.UpdateAskTicket(ctx, ticketID("e"), func(t modelrouter.AskTicket) (modelrouter.AskTicket, error) {
+				if _, err := t.Take(issued, "s", false, 1); err != nil {
+					return t, fmt.Errorf("taking a call: %w", err)
+				}
+				return t, nil
+			})
+			if err == nil {
+				mu.Lock()
+				passed++
+				mu.Unlock()
+			}
+		})
+	}
+	wg.Wait()
+	if passed != 7 {
+		t.Errorf("%d of 20 calls at once passed, want exactly the 7 a question may make", passed)
+	}
+}

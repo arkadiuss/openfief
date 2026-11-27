@@ -1210,3 +1210,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4b6b2c7f1f02
+  - type: implements
+    from: SYM-d231-cmd-core-auth-servesbrowsers
+    to: REQ-decision-d231-4-only-the-built-in-ui-asks
+    created_at: 2026-11-27T07:51:21.199Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05d45dd41a4c
+  - type: covered_by
+    from: SYM-d231-cmd-core-auth-servesbrowsers
+    to: TEST-core-ask-only-the-built-in-ui
+    created_at: 2026-11-27T07:51:21.269Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e69c03e7ad75

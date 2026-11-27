@@ -47903,7 +47903,11 @@ symbols:
       recorded_at: 2026-10-28T19:29:02.050Z
     relationships:
       - type: covered_by
+        target: TEST-core-ask-only-the-built-in-ui
+      - type: covered_by
         target: TEST-core-auth
+      - type: implements
+        target: REQ-decision-d231-4-only-the-built-in-ui-asks
       - type: implements
         target: REQ-identity-auth-callers
   - id: SYM-core-auth-cmd-core-auth-is-view
@@ -192687,6 +192691,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-models-app-ask
+      - type: covered_by
+        target: TEST-models-ask-door-tiers-and-tickets
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
       - type: implements
         target: REQ-models-ask-box-model-through-router
   - id: SYM-ask-model-ask-go-ask-available
@@ -192729,6 +192737,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-models-app-ask
+      - type: covered_by
+        target: TEST-models-ask-door-tiers-and-tickets
+      - type: covered_by
+        target: TEST-models-ask-service-tiers-and-tickets
+      - type: implements
+        target: REQ-decision-d231-3-tier-from-provenance-never-a-label
       - type: implements
         target: REQ-models-ask-box-model-through-router
   - id: SYM-ask-model-ask-go-ask-asker
@@ -192976,7 +192990,11 @@ symbols:
       recorded_at: 2026-11-13T18:21:59.922Z
     relationships:
       - type: covered_by
+        target: TEST-models-ask-service-tiers-and-tickets
+      - type: covered_by
         target: TEST-models-connectapi-ask
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
       - type: implements
         target: REQ-models-ask-box-model-through-router
   - id: SYM-ask-model-ask-go-ask-request-from
@@ -193004,7 +193022,11 @@ symbols:
       recorded_at: 2026-11-13T18:22:10.690Z
     relationships:
       - type: covered_by
+        target: TEST-models-ask-service-tiers-and-tickets
+      - type: covered_by
         target: TEST-models-connectapi-ask
+      - type: implements
+        target: REQ-decision-d231-3-tier-from-provenance-never-a-label
       - type: implements
         target: REQ-models-ask-box-model-through-router
   - id: SYM-ask-model-ask-go-message-role-from
@@ -193046,7 +193068,11 @@ symbols:
       recorded_at: 2026-11-13T18:22:27.388Z
     relationships:
       - type: covered_by
+        target: TEST-models-ask-service-tiers-and-tickets
+      - type: covered_by
         target: TEST-models-connectapi-ask
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
       - type: implements
         target: REQ-models-ask-box-model-through-router
   - id: SYM-ask-model-ask-test-go-askers
@@ -193268,6 +193294,8 @@ symbols:
       ref: M2 brief (the Ask box's model, D-203) on the model router, 2026-11-13
       recorded_at: 2026-11-13T18:24:01.008Z
     relationships:
+      - type: executable_for
+        target: TEST-models-ask-service-tiers-and-tickets
       - type: executable_for
         target: TEST-models-connectapi-ask
   - id: SYM-ask-model-ask-test-go-test-ask-service-refusals-and-failures-by-kind
@@ -193592,6 +193620,8 @@ symbols:
       recorded_at: 2026-11-13T18:26:14.259Z
     relationships:
       - type: covered_by
+        target: TEST-ui-ask-guards
+      - type: covered_by
         target: TEST-ui-ask-model-loop
       - type: covered_by
         target: TEST-ui-ask-model-question-needs-post
@@ -193599,6 +193629,8 @@ symbols:
         target: TEST-ui-turnstile-pass
       - type: implements
         target: REQ-askbench-matcher-first
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
       - type: implements
         target: REQ-ui-ask-model-fixed-commands-first
       - type: implements
@@ -194193,9 +194225,13 @@ symbols:
       recorded_at: 2026-11-13T18:30:47.771Z
     relationships:
       - type: covered_by
+        target: TEST-ui-ask-guards
+      - type: covered_by
         target: TEST-ui-ask-model-page
       - type: implements
         target: REQ-decision-d203-1-ask-box-model
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
   - id: SYM-ask-model-askmodelclient-go-ask-message-to
     title: askMessageTo
     status: active
@@ -216257,6 +216293,8 @@ symbols:
         target: TEST-ui-ask-model-loop
       - type: implements
         target: REQ-askbench-drives-the-boxs-loop
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
   - id: SYM-internal-askmodel-ask-trace
     title: askTrace
     status: active
@@ -227752,7 +227790,11 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-models-ask-service-tiers-and-tickets
+      - type: covered_by
         target: TEST-models-connectapi-ask-guards
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
       - type: implements
         target: REQ-models-ask-question-limits
   - id: SYM-m5-internal-modelrouter-connectapi-ask-guards-test-go-usageof
@@ -228701,6 +228743,8 @@ symbols:
       - type: covered_by
         target: TEST-ui-ask-guards
       - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+      - type: implements
         target: REQ-ui-ask-guard-messages
   - id: SYM-m5-internal-views-ui-askrun-go-askmodelfunc-admit
     title: askModelFunc.admit
@@ -229301,6 +229345,8 @@ symbols:
         target: TEST-ui-ask-guards
       - type: covered_by
         target: TEST-ui-turnstile-pass
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
       - type: implements
         target: REQ-ui-ask-guard-messages
       - type: implements
@@ -243599,6 +243645,8 @@ symbols:
         target: TEST-models-market-price-result-refused
       - type: implements
         target: REQ-models-market-price-tier
+      - type: implements
+        target: REQ-models-market-price-tier-v2
   - id: SYM-d226-internal-valuation-eodhd-quote-test-go-testexchangecode
     title: TestExchangeCode
     status: active
@@ -255639,3 +255687,1103 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-authz-wait
+  - id: SYM-d231-internal-modelrouter-askticket-asktiers
+    title: AskTiers
+    status: active
+    sourceFile: internal/modelrouter/askticket.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:46:31.639Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-tiers-and-tickets
+      - type: covered_by
+        target: TEST-models-ask-ticket-caps
+      - type: implements
+        target: REQ-decision-d231-3-tier-from-provenance-never-a-label
+  - id: SYM-d231-internal-modelrouter-app-router-router-generatewithtiers
+    title: Router.GenerateWithTiers
+    status: active
+    sourceFile: internal/modelrouter/app/router.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:46:42.318Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-tiers-and-tickets
+      - type: implements
+        target: REQ-decision-d231-3-tier-from-provenance-never-a-label
+  - id: SYM-d231-internal-modelrouter-app-router-router-generate
+    title: Router.generate
+    status: active
+    sourceFile: internal/modelrouter/app/router.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:46:51.868Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-tiers-and-tickets
+      - type: implements
+        target: REQ-decision-d231-3-tier-from-provenance-never-a-label
+  - id: SYM-d231-internal-modelrouter-app-ask-ask-opinionsfor
+    title: Ask.opinionsFor
+    status: active
+    sourceFile: internal/modelrouter/app/ask.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:47:08.946Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-tiers-and-tickets
+      - type: implements
+        target: REQ-decision-d231-3-tier-from-provenance-never-a-label
+  - id: SYM-d231-internal-modelrouter-askticket-defaultaskcaps
+    title: DefaultAskCaps
+    status: active
+    sourceFile: internal/modelrouter/askticket.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:47:26.682Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-ticket-caps
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-internal-modelrouter-askticket-newaskticket
+    title: NewAskTicket
+    status: active
+    sourceFile: internal/modelrouter/askticket.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:47:36.441Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-tiers-and-tickets
+      - type: covered_by
+        target: TEST-models-ask-ticket-caps
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-internal-modelrouter-askticket-askticket-take
+    title: AskTicket.Take
+    status: active
+    sourceFile: internal/modelrouter/askticket.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:47:45.133Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-tiers-and-tickets
+      - type: covered_by
+        target: TEST-models-ask-ticket-caps
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-internal-modelrouter-askticket-askticket-settle
+    title: AskTicket.Settle
+    status: active
+    sourceFile: internal/modelrouter/askticket.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:47:53.945Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-tiers-and-tickets
+      - type: covered_by
+        target: TEST-models-ask-ticket-caps
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-internal-modelrouter-askticket-askcaperror-error
+    title: AskCapError.Error
+    status: active
+    sourceFile: internal/modelrouter/askticket.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:48:02.954Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-ticket-caps
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-internal-modelrouter-askticket-askcaperror-is
+    title: AskCapError.Is
+    status: active
+    sourceFile: internal/modelrouter/askticket.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:48:11.938Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-ticket-caps
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-internal-modelrouter-app-ask-ask-admitted
+    title: Ask.admitted
+    status: active
+    sourceFile: internal/modelrouter/app/ask.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:48:20.720Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-tiers-and-tickets
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-internal-modelrouter-app-ask-ask-withtickets
+    title: Ask.WithTickets
+    status: active
+    sourceFile: internal/modelrouter/app/ask.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:48:28.934Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-tiers-and-tickets
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-internal-modelrouter-app-ask-ask-withcaps
+    title: Ask.WithCaps
+    status: active
+    sourceFile: internal/modelrouter/app/ask.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:48:36.949Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-tiers-and-tickets
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-internal-modelrouter-app-asktickets-newaskticket
+    title: newAskTicket
+    status: active
+    sourceFile: internal/modelrouter/app/asktickets.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:48:52.627Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-tiers-and-tickets
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-internal-modelrouter-app-asktickets-askticketid
+    title: askTicketID
+    status: active
+    sourceFile: internal/modelrouter/app/asktickets.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:49:00.180Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-tiers-and-tickets
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-internal-modelrouter-app-asktickets-newmemorytickets
+    title: newMemoryTickets
+    status: active
+    sourceFile: internal/modelrouter/app/asktickets.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:49:07.567Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-tiers-and-tickets
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-internal-modelrouter-app-asktickets-memorytickets-issueaskticket
+    title: memoryTickets.IssueAskTicket
+    status: active
+    sourceFile: internal/modelrouter/app/asktickets.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:49:15.346Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-tiers-and-tickets
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-internal-modelrouter-app-asktickets-memorytickets-updateaskticket
+    title: memoryTickets.UpdateAskTicket
+    status: active
+    sourceFile: internal/modelrouter/app/asktickets.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:49:23.349Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-tiers-and-tickets
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-internal-modelrouter-app-router-router-recordrefusal
+    title: Router.RecordRefusal
+    status: active
+    sourceFile: internal/modelrouter/app/router.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:49:31.820Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-tiers-and-tickets
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-internal-modelrouter-postgres-asktickets-store-issueaskticket
+    title: Store.IssueAskTicket
+    status: active
+    sourceFile: internal/modelrouter/postgres/asktickets.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:49:41.043Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-tickets-persisted
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-internal-modelrouter-postgres-asktickets-store-updateaskticket
+    title: Store.UpdateAskTicket
+    status: active
+    sourceFile: internal/modelrouter/postgres/asktickets.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:49:51.375Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-tickets-persisted
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-cmd-core-auth-newbrowsercallers
+    title: newBrowserCallers
+    status: active
+    sourceFile: cmd/core/auth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:51:00.399Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-ask-only-the-built-in-ui
+      - type: implements
+        target: REQ-decision-d231-4-only-the-built-in-ui-asks
+  - id: SYM-d231-cmd-core-auth-servesbrowsers
+    title: servesBrowsers
+    status: active
+    sourceFile: cmd/core/auth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:51:16.766Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-ask-only-the-built-in-ui
+      - type: implements
+        target: REQ-decision-d231-4-only-the-built-in-ui-asks
+  - id: SYM-d231-internal-modelrouter-askticket-test-testdefaultaskcapsared208s
+    title: TestDefaultAskCapsAreD208s
+    status: active
+    sourceFile: internal/modelrouter/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:51:24.831Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-ticket-caps
+  - id: SYM-d231-internal-modelrouter-askticket-test-testasktickettakerefusesanothersessionoranexpiredticket
+    title: TestAskTicketTakeRefusesAnotherSessionOrAnExpiredTicket
+    status: active
+    sourceFile: internal/modelrouter/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:51:33.284Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-ticket-caps
+  - id: SYM-d231-internal-modelrouter-askticket-test-testaskticketoutputlimitisneverunbounded
+    title: TestAskTicketOutputLimitIsNeverUnbounded
+    status: active
+    sourceFile: internal/modelrouter/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:51:41.714Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-ticket-caps
+  - id: SYM-d231-internal-modelrouter-askticket-test-testaskticketsettlecountswhattheanswerused
+    title: TestAskTicketSettleCountsWhatTheAnswerUsed
+    status: active
+    sourceFile: internal/modelrouter/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:51:50.525Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-ticket-caps
+  - id: SYM-d231-internal-modelrouter-askticket-test-testaskticketrefusespasteachcap
+    title: TestAskTicketRefusesPastEachCap
+    status: active
+    sourceFile: internal/modelrouter/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:51:59.820Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-ticket-caps
+  - id: SYM-d231-internal-modelrouter-askticket-test-testaskticketletsthelastroundanswerwithouttools
+    title: TestAskTicketLetsTheLastRoundAnswerWithoutTools
+    status: active
+    sourceFile: internal/modelrouter/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:52:09.129Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-ticket-caps
+  - id: SYM-d231-internal-modelrouter-askticket-test-testasktiersarethecoreswhateverthelabels
+    title: TestAskTiersAreTheCoresWhateverTheLabels
+    status: active
+    sourceFile: internal/modelrouter/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:52:18.899Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-ticket-caps
+  - id: SYM-d231-internal-modelrouter-app-askticket-test-testaskgenerateholdst0whateverthecallerlabels
+    title: TestAskGenerateHoldsT0WhateverTheCallerLabels
+    status: active
+    sourceFile: internal/modelrouter/app/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:52:28.009Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-door-tiers-and-tickets
+  - id: SYM-d231-internal-modelrouter-app-askticket-test-testaskgenerateisrefusedwhennomodelmayreceivet0andt2
+    title: TestAskGenerateIsRefusedWhenNoModelMayReceiveT0AndT2
+    status: active
+    sourceFile: internal/modelrouter/app/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:52:38.972Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-door-tiers-and-tickets
+  - id: SYM-d231-internal-modelrouter-app-askticket-test-testaskgenerateholdst1whenopinionswereon
+    title: TestAskGenerateHoldsT1WhenOpinionsWereOn
+    status: active
+    sourceFile: internal/modelrouter/app/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:52:49.316Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-door-tiers-and-tickets
+  - id: SYM-d231-internal-modelrouter-app-askticket-test-testaskgenerateneedsthequestionsticket
+    title: TestAskGenerateNeedsTheQuestionsTicket
+    status: active
+    sourceFile: internal/modelrouter/app/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:52:58.920Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-door-tiers-and-tickets
+  - id: SYM-d231-internal-modelrouter-app-askticket-test-testaskgeneratecapstheoutputtokens
+    title: TestAskGenerateCapsTheOutputTokens
+    status: active
+    sourceFile: internal/modelrouter/app/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:53:09.436Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-door-tiers-and-tickets
+  - id: SYM-d231-internal-modelrouter-app-askticket-test-testaskadmitissuesaticketonlytoanallowedquestion
+    title: TestAskAdmitIssuesATicketOnlyToAnAllowedQuestion
+    status: active
+    sourceFile: internal/modelrouter/app/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:53:28.569Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-door-tiers-and-tickets
+  - id: SYM-d231-internal-modelrouter-connectapi-ask-test-testaskserviceignoresthelabelsofthecaller
+    title: TestAskServiceIgnoresTheLabelsOfTheCaller
+    status: active
+    sourceFile: internal/modelrouter/connectapi/ask_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:53:36.851Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-service-tiers-and-tickets
+  - id: SYM-d231-internal-modelrouter-connectapi-ask-test-testaskserviceneedsthequestionsticket
+    title: TestAskServiceNeedsTheQuestionsTicket
+    status: active
+    sourceFile: internal/modelrouter/connectapi/ask_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:53:44.657Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-service-tiers-and-tickets
+  - id: SYM-d231-internal-modelrouter-connectapi-ask-test-testaskservicecapsanoutputlimitofzero
+    title: TestAskServiceCapsAnOutputLimitOfZero
+    status: active
+    sourceFile: internal/modelrouter/connectapi/ask_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:53:52.678Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-service-tiers-and-tickets
+  - id: SYM-d231-internal-modelrouter-postgres-asktickets-test-testaskticketscounteverycallandsurviveanewstore
+    title: TestAskTicketsCountEveryCallAndSurviveANewStore
+    status: active
+    sourceFile: internal/modelrouter/postgres/asktickets_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:54:12.637Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-tickets-persisted
+  - id: SYM-d231-internal-modelrouter-postgres-asktickets-test-testaskticketsunknownorexpiredaregone
+    title: TestAskTicketsUnknownOrExpiredAreGone
+    status: active
+    sourceFile: internal/modelrouter/postgres/asktickets_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:54:23.571Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-tickets-persisted
+  - id: SYM-d231-internal-modelrouter-postgres-asktickets-test-testaskticketstwocallsatoncecantbothtakethelastplace
+    title: TestAskTicketsTwoCallsAtOnceCantBothTakeTheLastPlace
+    status: active
+    sourceFile: internal/modelrouter/postgres/asktickets_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:54:33.704Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-tickets-persisted
+  - id: SYM-d231-cmd-core-auth-test-testbrowsercallers
+    title: TestBrowserCallers
+    status: active
+    sourceFile: cmd/core/auth_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:54:41.807Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-ask-only-the-built-in-ui
+  - id: SYM-d231-internal-modelrouter-askticket-askticket-refusal
+    title: AskTicket.refusal
+    status: active
+    sourceFile: internal/modelrouter/askticket.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:56:37.299Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-ticket-caps
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-internal-modelrouter-app-ask-ask-take
+    title: Ask.take
+    status: active
+    sourceFile: internal/modelrouter/app/ask.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:56:45.612Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-tiers-and-tickets
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-internal-modelrouter-connectapi-ask-limitrefusal
+    title: limitRefusal
+    status: active
+    sourceFile: internal/modelrouter/connectapi/ask.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:58:02.930Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-service-tiers-and-tickets
+      - type: covered_by
+        target: TEST-models-connectapi-ask-guards
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+      - type: implements
+        target: REQ-models-ask-concurrent-calls
+      - type: implements
+        target: REQ-models-daily-budget
+  - id: SYM-d231-internal-views-ui-askmodel-askconversation-lastround
+    title: askConversation.lastRound
+    status: active
+    sourceFile: internal/views/ui/askmodel.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:57:02.939Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-ask-model-loop
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-internal-views-ui-askmodel-withaskticket
+    title: withAskTicket
+    status: active
+    sourceFile: internal/views/ui/askmodel.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:57:10.849Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-ask-guards
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-internal-views-ui-askmodel-askticketof
+    title: askTicketOf
+    status: active
+    sourceFile: internal/views/ui/askmodel.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:57:19.395Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-ask-guards
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-internal-modelrouter-app-router-requesttiers
+    title: requestTiers
+    status: active
+    sourceFile: internal/modelrouter/app/router.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:57:37.939Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-tiers-and-tickets
+      - type: implements
+        target: REQ-decision-d231-3-tier-from-provenance-never-a-label
+  - id: SYM-d231-cmd-core-auth-newplugincallers
+    title: newPluginCallers
+    status: active
+    sourceFile: cmd/core/auth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:57:46.367Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-ask-only-the-built-in-ui
+      - type: implements
+        target: REQ-decision-d231-4-only-the-built-in-ui-asks
+  - id: SYM-d231-internal-modelrouter-app-askticket-test-testaskgeneratecapsrounds
+    title: TestAskGenerateCapsRounds
+    status: active
+    sourceFile: internal/modelrouter/app/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:58:11.002Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-door-tiers-and-tickets
+  - id: SYM-d231-internal-modelrouter-app-askticket-test-testaskgeneratecapstoolcalls
+    title: TestAskGenerateCapsToolCalls
+    status: active
+    sourceFile: internal/modelrouter/app/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:58:19.597Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-door-tiers-and-tickets
+  - id: SYM-d231-internal-modelrouter-postgres-asktickets-test-testaskticketsafailingchangestoresnothing
+    title: TestAskTicketsAFailingChangeStoresNothing
+    status: active
+    sourceFile: internal/modelrouter/postgres/asktickets_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:58:28.982Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-tickets-persisted
+  - id: SYM-d231-internal-views-ui-askmodel-test-testmodelloopofferstoolsforfiveroundsunderthecalllimit
+    title: TestModelLoopOffersToolsForFiveRoundsUnderTheCallLimit
+    status: active
+    sourceFile: internal/views/ui/askmodel_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T07:58:37.494Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-ask-model-loop
+  - id: SYM-d231-cmd-core-auth-plugincallers
+    title: pluginCallers
+    status: active
+    sourceFile: cmd/core/auth.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T09:03:36.485Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-ask-only-the-built-in-ui
+      - type: implements
+        target: REQ-decision-d231-4-only-the-built-in-ui-asks
+  - id: SYM-d231-internal-modelrouter-app-asktickets-askticketstore
+    title: AskTicketStore
+    status: active
+    sourceFile: internal/modelrouter/app/asktickets.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T09:03:45.505Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-tiers-and-tickets
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-internal-modelrouter-app-asktickets-memorytickets
+    title: memoryTickets
+    status: active
+    sourceFile: internal/modelrouter/app/asktickets.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T09:03:54.262Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-tiers-and-tickets
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-internal-modelrouter-askticket-askcap
+    title: AskCap
+    status: active
+    sourceFile: internal/modelrouter/askticket.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T09:04:03.039Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-ticket-caps
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-internal-modelrouter-askticket-askcaperror
+    title: AskCapError
+    status: active
+    sourceFile: internal/modelrouter/askticket.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T09:04:11.303Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-ticket-caps
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-internal-modelrouter-askticket-askcaps
+    title: AskCaps
+    status: active
+    sourceFile: internal/modelrouter/askticket.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T09:04:20.234Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-ticket-caps
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-internal-modelrouter-askticket-askticket
+    title: AskTicket
+    status: active
+    sourceFile: internal/modelrouter/askticket.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T09:04:28.727Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-ticket-caps
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-internal-modelrouter-askticket-askcall
+    title: AskCall
+    status: active
+    sourceFile: internal/modelrouter/askticket.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T09:04:37.067Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-ticket-caps
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-internal-views-ui-askmodel-askadmitted
+    title: askAdmitted
+    status: active
+    sourceFile: internal/views/ui/askmodel.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T09:04:45.693Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-ask-guards
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-internal-views-ui-askmodel-askticketkey
+    title: askTicketKey
+    status: active
+    sourceFile: internal/views/ui/askmodel.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T09:04:54.487Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-ask-guards
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-sdk-go-gen-openfief-models-v1-ask-pb-admitaskquestionresponse-getticket
+    title: AdmitAskQuestionResponse.GetTicket
+    status: active
+    sourceFile: sdk/go/gen/openfief/models/v1/ask.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T09:05:02.429Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-service-tiers-and-tickets
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-sdk-go-gen-openfief-models-v1-ask-pb-generateaskrequest-getticket
+    title: GenerateAskRequest.GetTicket
+    status: active
+    sourceFile: sdk/go/gen/openfief/models/v1/ask.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T09:05:10.955Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-service-tiers-and-tickets
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-d231-internal-modelrouter-app-ask-test-admit
+    title: admit
+    status: active
+    sourceFile: internal/modelrouter/app/ask_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T09:05:20.018Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-door-tiers-and-tickets
+  - id: SYM-d231-internal-modelrouter-app-askticket-test-labelled
+    title: labelled
+    status: active
+    sourceFile: internal/modelrouter/app/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T09:05:28.463Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-door-tiers-and-tickets
+  - id: SYM-d231-internal-modelrouter-app-askticket-test-withtools
+    title: withTools
+    status: active
+    sourceFile: internal/modelrouter/app/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T09:05:36.511Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-door-tiers-and-tickets
+  - id: SYM-d231-internal-modelrouter-app-askticket-test-checkcap
+    title: checkCap
+    status: active
+    sourceFile: internal/modelrouter/app/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T09:05:44.540Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-door-tiers-and-tickets
+  - id: SYM-d231-internal-modelrouter-askticket-test-ticketat
+    title: ticketAt
+    status: active
+    sourceFile: internal/modelrouter/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T09:05:52.455Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-ticket-caps
+  - id: SYM-d231-internal-modelrouter-connectapi-ask-guards-test-usagelater
+    title: usageLater
+    status: active
+    sourceFile: internal/modelrouter/connectapi/ask_guards_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T09:06:00.638Z
+    granularity_reason: test-suite
+    relationships:
+      - type: executable_for
+        target: TEST-models-connectapi-ask-guards
+  - id: SYM-d231-internal-modelrouter-connectapi-ask-guards-test-usagelater-spent
+    title: usageLater.Spent
+    status: active
+    sourceFile: internal/modelrouter/connectapi/ask_guards_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T09:06:08.456Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-connectapi-ask-guards
+  - id: SYM-d231-internal-modelrouter-connectapi-ask-guards-test-usagelater-record
+    title: usageLater.Record
+    status: active
+    sourceFile: internal/modelrouter/connectapi/ask_guards_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T09:06:16.783Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-connectapi-ask-guards
+  - id: SYM-d231-internal-modelrouter-connectapi-ask-guards-test-checkadmission
+    title: checkAdmission
+    status: active
+    sourceFile: internal/modelrouter/connectapi/ask_guards_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T09:06:25.890Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-connectapi-ask-guards
+  - id: SYM-d231-internal-modelrouter-connectapi-ask-guards-test-guardedask-ticket
+    title: guardedAsk.ticket
+    status: active
+    sourceFile: internal/modelrouter/connectapi/ask_guards_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T09:06:34.331Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-connectapi-ask-guards
+  - id: SYM-d231-internal-modelrouter-connectapi-ask-test-askfixture-admit
+    title: askFixture.admit
+    status: active
+    sourceFile: internal/modelrouter/connectapi/ask_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T09:06:42.935Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-service-tiers-and-tickets
+  - id: SYM-d231-internal-modelrouter-connectapi-ask-test-askfixture-generatewith
+    title: askFixture.generateWith
+    status: active
+    sourceFile: internal/modelrouter/connectapi/ask_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T09:06:51.559Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-service-tiers-and-tickets
+  - id: SYM-d231-internal-modelrouter-postgres-asktickets-test-ticketid
+    title: ticketID
+    status: active
+    sourceFile: internal/modelrouter/postgres/asktickets_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T09:07:00.939Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-tickets-persisted
+  - id: SYM-d231-internal-modelrouter-postgres-asktickets-test-issuedat
+    title: issuedAt
+    status: active
+    sourceFile: internal/modelrouter/postgres/asktickets_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T09:07:09.689Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-tickets-persisted
+  - id: SYM-d231-internal-modelrouter-postgres-asktickets-test-takeone
+    title: takeOne
+    status: active
+    sourceFile: internal/modelrouter/postgres/asktickets_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T09:07:18.047Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-tickets-persisted
+  - id: SYM-d231-test-e2e-askcallers-test-checkonlytheuiasks
+    title: checkOnlyTheUIAsks
+    status: active
+    sourceFile: test/e2e/askcallers_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: D-231 hardening brief from the orchestrator (findings S2 of the reviews of main 0bfeb62), 2026-11-27
+      recorded_at: 2026-11-27T09:07:27.187Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-ghostfolio

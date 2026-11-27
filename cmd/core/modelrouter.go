@@ -392,13 +392,14 @@ func (a *agentModels) attend(items attentionItems) {
 		Settings: a.store, Providers: a.providers, Audit: modelAudit{log: identitypg.New(a.pool)},
 		Attention: valuationAttention{items: items}, CallIDs: newCallID, Now: a.now, Guards: a.guards,
 	})
-	a.ask = modelsapp.NewAsk(a.askers, a.store, a.router).WithQuestionLimits(a.store, a.limits).WithDemo(a.demo)
+	a.ask = modelsapp.NewAsk(a.askers, a.store, a.router).WithQuestionLimits(a.store, a.limits).WithDemo(a.demo).WithTickets(a.store)
 }
 
 // withAskModelService returns h with the AskModelService mounted next to it
-// (D-203): its calls go to the Ask box's door to the router, admitted like
-// the ModelSettingsService's, view plugins only, every other path to h.
-// Nothing may store its responses.
+// (D-203): its calls go to the Ask box's door to the router, admitted for
+// the plugins callers accepts, which serve says is the plugin that serves
+// browsers alone (newBrowserCallers), every other path to h. Nothing may
+// store its responses.
 func withAskModelService(h http.Handler, ask *modelsapp.Ask, callers identityconnect.Callers, log *slog.Logger) http.Handler {
 	path, handler := modelsconnect.NewAsk(ask, identityconnect.NewCallerInterceptor(callers, log), log)
 	mux := http.NewServeMux()

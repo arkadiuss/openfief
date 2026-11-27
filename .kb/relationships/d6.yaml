@@ -1616,3 +1616,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0e7f7e7305a6
+  - type: implements
+    from: SYM-d231-internal-modelrouter-askticket-askticket-take
+    to: REQ-decision-d231-3-core-enforces-the-roles-limits
+    created_at: 2026-11-27T07:47:49.805Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10dc800d1273
+  - type: covered_by
+    from: SYM-d231-internal-modelrouter-askticket-askticket-take
+    to: TEST-models-ask-ticket-caps
+    created_at: 2026-11-27T07:47:49.878Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eeb39c0b29ee
+  - type: covered_by
+    from: SYM-d231-internal-modelrouter-askticket-askticket-take
+    to: TEST-models-ask-door-tiers-and-tickets
+    created_at: 2026-11-27T07:47:49.926Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9cb7f676f191

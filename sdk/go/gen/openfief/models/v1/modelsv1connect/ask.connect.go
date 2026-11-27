@@ -6,15 +6,16 @@
 // answerers and it reads with the asking person's session; the core holds
 // the switch, the route and the data tiers, so every round goes through the
 // router: AskModelService is the router's door for the Ask box's role, and
-// nothing else. A view plugin can't name another role, and nothing here
-// changes anything.
+// nothing else. The plugin can't name another role, the core trusts none of
+// the data tiers or limits it declares, and nothing here changes anything.
 //
-// The core serves AskModelService to VIEW plugins only, next to the
-// ModelSettingsService. Calling conventions are the AuthService's
-// (proto/openfief/identity/v1/auth.proto):
-//   - Every call carries the view plugin's projected ServiceAccount token
+// The core serves AskModelService to the view plugin that serves browsers,
+// the built-in UI, and to no other plugin. Calling conventions are otherwise
+// the AuthService's (proto/openfief/identity/v1/auth.proto):
+//   - Every call carries the plugin's projected ServiceAccount token
 //     (audience openfief-core, D-27) as "Authorization: Bearer <token>"; a
-//     call without one, or from a plugin that is not a view plugin, fails
+//     call without one, or from a plugin that is not the view plugin the
+//     core proxies browsers to (its grant approves a browser path), fails
 //     with PERMISSION_DENIED.
 //   - Every request carries origin and the asking person's session_token. A
 //     missing, unknown, expired or revoked session fails with
@@ -85,7 +86,9 @@ type AskModelServiceClient interface {
 	// hour and a rolling day. A question that is not allowed says when its
 	// reason ends. With no budget and no limit configured, which is what an
 	// installation that sets none has, every question is allowed and nothing is
-	// counted. It writes no audit entry: nothing is called.
+	// counted. An allowed question gets its admission ticket, which every
+	// GenerateAsk of its tool loop presents. It writes no audit entry: nothing
+	// is called.
 	AdmitAskQuestion(context.Context, *connect.Request[v1.AdmitAskQuestionRequest]) (*connect.Response[v1.AdmitAskQuestionResponse], error)
 	// GetAskModel says whether the Ask box has a model: the one switch is on,
 	// the Ask box's toggle is on and its route has a model (D-212), and whether
@@ -100,10 +103,22 @@ type AskModelServiceClient interface {
 	CheckAskTiers(context.Context, *connect.Request[v1.CheckAskTiersRequest]) (*connect.Response[v1.CheckAskTiersResponse], error)
 	// GenerateAsk asks the Ask box's models for the next message of a
 	// conversation, the primary first and then the fallbacks the data tiers
-	// allow. Each message carries the data tier of what it holds; the core
-	// refuses a conversation with a message that carries none, or that no
-	// model of the route may receive (PERMISSION_DENIED), and writes the two
-	// audit entries of each call (D-211).
+	// allow, and writes the two audit entries of each call (D-211). The core
+	// decides the data tiers of every call itself, whatever its messages are
+	// labelled: the question and its cards (T0) and public data (T2), and a
+	// thesis (T1) when opinions are on for the person (D-225). A call that no
+	// model of the route may receive them all fails with PERMISSION_DENIED.
+	//
+	// Every call presents the ticket AdmitAskQuestion issued to the same
+	// session for its question; one without it, with another session's or an
+	// expired one fails with FAILED_PRECONDITION. The core counts each call
+	// against the question's caps (D-208): model calls, rounds that offer
+	// tools, the tool calls the model asked for, and output tokens, which it
+	// sets on each call to what the question has left when max_output_tokens
+	// is zero or more; a call past one fails with RESOURCE_EXHAUSTED and the
+	// error's metadata "Openfief-Refusal" set to "question" and "Openfief-Cap"
+	// to the cap: "model-calls", "tool-rounds", "tool-calls" or
+	// "output-tokens". Each refusal is written as an audit entry.
 	//
 	// A call the guards refuse (D-208) fails with RESOURCE_EXHAUSTED and the
 	// error's metadata "Openfief-Refusal" set to "budget" (the day's budget is
@@ -192,7 +207,9 @@ type AskModelServiceHandler interface {
 	// hour and a rolling day. A question that is not allowed says when its
 	// reason ends. With no budget and no limit configured, which is what an
 	// installation that sets none has, every question is allowed and nothing is
-	// counted. It writes no audit entry: nothing is called.
+	// counted. An allowed question gets its admission ticket, which every
+	// GenerateAsk of its tool loop presents. It writes no audit entry: nothing
+	// is called.
 	AdmitAskQuestion(context.Context, *connect.Request[v1.AdmitAskQuestionRequest]) (*connect.Response[v1.AdmitAskQuestionResponse], error)
 	// GetAskModel says whether the Ask box has a model: the one switch is on,
 	// the Ask box's toggle is on and its route has a model (D-212), and whether
@@ -207,10 +224,22 @@ type AskModelServiceHandler interface {
 	CheckAskTiers(context.Context, *connect.Request[v1.CheckAskTiersRequest]) (*connect.Response[v1.CheckAskTiersResponse], error)
 	// GenerateAsk asks the Ask box's models for the next message of a
 	// conversation, the primary first and then the fallbacks the data tiers
-	// allow. Each message carries the data tier of what it holds; the core
-	// refuses a conversation with a message that carries none, or that no
-	// model of the route may receive (PERMISSION_DENIED), and writes the two
-	// audit entries of each call (D-211).
+	// allow, and writes the two audit entries of each call (D-211). The core
+	// decides the data tiers of every call itself, whatever its messages are
+	// labelled: the question and its cards (T0) and public data (T2), and a
+	// thesis (T1) when opinions are on for the person (D-225). A call that no
+	// model of the route may receive them all fails with PERMISSION_DENIED.
+	//
+	// Every call presents the ticket AdmitAskQuestion issued to the same
+	// session for its question; one without it, with another session's or an
+	// expired one fails with FAILED_PRECONDITION. The core counts each call
+	// against the question's caps (D-208): model calls, rounds that offer
+	// tools, the tool calls the model asked for, and output tokens, which it
+	// sets on each call to what the question has left when max_output_tokens
+	// is zero or more; a call past one fails with RESOURCE_EXHAUSTED and the
+	// error's metadata "Openfief-Refusal" set to "question" and "Openfief-Cap"
+	// to the cap: "model-calls", "tool-rounds", "tool-calls" or
+	// "output-tokens". Each refusal is written as an audit entry.
 	//
 	// A call the guards refuse (D-208) fails with RESOURCE_EXHAUSTED and the
 	// error's metadata "Openfief-Refusal" set to "budget" (the day's budget is

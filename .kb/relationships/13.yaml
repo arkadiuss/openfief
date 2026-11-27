@@ -1133,3 +1133,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-979721648a39
+  - type: implements
+    from: SYM-ask-model-ask-go-ask-generate
+    to: REQ-decision-d231-3-tier-from-provenance-never-a-label
+    created_at: 2026-11-27T07:47:05.599Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ae778ea610b
+  - type: covered_by
+    from: SYM-ask-model-ask-go-ask-generate
+    to: TEST-models-ask-door-tiers-and-tickets
+    created_at: 2026-11-27T07:47:05.649Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e55838315012
+  - type: covered_by
+    from: SYM-ask-model-ask-go-ask-generate
+    to: TEST-models-ask-service-tiers-and-tickets
+    created_at: 2026-11-27T07:47:05.681Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eebce211b23a

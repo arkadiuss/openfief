@@ -306,7 +306,7 @@ func start(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func()
 		case <-time.After(retryEvery):
 		}
 	}
-	callers, err := newCallers(cl, now, log)
+	callers, err := newPluginCallers(cl, now, log)
 	if err != nil {
 		return nil, err
 	}
@@ -314,7 +314,7 @@ func start(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func()
 	if cl != nil {
 		installed = viewskube.NewPlugins(cl.dynamic, cl.namespace, discoveryResync)
 	}
-	c, err := newCore(ctx, pool, cfg, now, log, callers, installed)
+	c, err := newCore(ctx, pool, cfg, now, log, callers.views, callers.browser, installed)
 	if err != nil {
 		return nil, err
 	}

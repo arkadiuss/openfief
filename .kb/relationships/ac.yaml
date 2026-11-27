@@ -1035,3 +1035,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-487116f0316f
+  - type: executable_for
+    from: SYM-d231-internal-modelrouter-app-ask-test-admit
+    to: TEST-models-ask-door-tiers-and-tickets
+    created_at: 2026-11-27T09:05:24.671Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3faf0a3957d

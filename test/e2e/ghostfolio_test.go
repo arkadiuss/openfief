@@ -80,6 +80,7 @@ func TestGhostfolio(t *testing.T) {
 	v.owner = signUpOwner(t, k)
 	own := v.owner.addOwn(t)
 	installView(t, k, reg, v.owner.securityToken)
+	checkOnlyTheUIAsks(t, k)
 
 	pod, err := k.runningPluginPod(t.Context(), gfInstance)
 	if err != nil {

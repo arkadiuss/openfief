@@ -1518,3 +1518,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7227090ad190
+  - type: executable_for
+    from: SYM-d231-internal-views-ui-askmodel-test-testmodelloopofferstoolsforfiveroundsunderthecalllimit
+    to: TEST-ui-ask-model-loop
+    created_at: 2026-11-27T07:58:42.083Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-742e4bb75e2a
+  - type: executable_for
+    from: SYM-d231-internal-modelrouter-connectapi-ask-guards-test-guardedask-ticket
+    to: TEST-models-connectapi-ask-guards
+    created_at: 2026-11-27T09:06:39.155Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07860824603b

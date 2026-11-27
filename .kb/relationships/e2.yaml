@@ -1427,3 +1427,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a40833d5f89e
+  - type: implements
+    from: SYM-core-auth-cmd-core-auth-view-reviewer-review-token
+    to: REQ-decision-d231-4-only-the-built-in-ui-asks
+    created_at: 2026-11-27T07:51:13.556Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d29b11e8d45
+  - type: covered_by
+    from: SYM-core-auth-cmd-core-auth-view-reviewer-review-token
+    to: TEST-core-ask-only-the-built-in-ui
+    created_at: 2026-11-27T07:51:13.623Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de67d1653a69
+  - type: executable_for
+    from: SYM-d231-internal-modelrouter-askticket-test-testaskticketletsthelastroundanswerwithouttools
+    to: TEST-models-ask-ticket-caps
+    created_at: 2026-11-27T07:52:14.362Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fec1651c216e

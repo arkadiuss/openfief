@@ -1245,3 +1245,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-615204dcaed8
+  - type: implements
+    from: SYM-d231-internal-modelrouter-app-asktickets-memorytickets
+    to: REQ-decision-d231-3-core-enforces-the-roles-limits
+    created_at: 2026-11-27T09:03:59.145Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85076f997066
+  - type: covered_by
+    from: SYM-d231-internal-modelrouter-app-asktickets-memorytickets
+    to: TEST-models-ask-door-tiers-and-tickets
+    created_at: 2026-11-27T09:03:59.204Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14f152d9701d

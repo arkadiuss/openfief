@@ -1035,3 +1035,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d10ed87ccf01
+  - type: executable_for
+    from: SYM-d231-internal-modelrouter-postgres-asktickets-test-issuedat
+    to: TEST-models-ask-tickets-persisted
+    created_at: 2026-11-27T09:07:13.963Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63927cc2db9d

@@ -82,7 +82,7 @@ func TestAskNeedsAValidSession(t *testing.T) {
 	if _, err := ask.Permits(ctx, "o", "nobody", []string{"T2"}); !errors.Is(err, app.ErrNoSession) {
 		t.Errorf("Permits with no session: %v, want ErrNoSession", err)
 	}
-	if _, err := ask.Generate(ctx, "o", "nobody", request(modelrouter.DataTierT2)); !errors.Is(err, app.ErrNoSession) {
+	if _, err := ask.Generate(ctx, "o", "nobody", "", request(modelrouter.DataTierT2)); !errors.Is(err, app.ErrNoSession) {
 		t.Errorf("Generate with no session: %v, want ErrNoSession", err)
 	}
 	if len(f.audit.sent)+len(f.audit.results) != 0 || len(f.providers.called) != 0 {
@@ -155,18 +155,29 @@ func TestAskPermitsNeedsAModelThatServesTools(t *testing.T) {
 	}
 }
 
+// admit admits a question of the session token and returns its ticket.
+func admit(t *testing.T, ask *app.Ask, token string) string {
+	t.Helper()
+	got, err := ask.Admit(t.Context(), "o", token, "")
+	if err != nil || got.Decision != app.AdmitAllowed || got.Ticket == "" {
+		t.Fatalf("Admit = %+v, %v; want allowed with a ticket", got, err)
+	}
+	return got.Ticket
+}
+
 // TestAskGenerateIsTheAskRolesCallForTheSession checks that the Ask box's door
 // calls the router for the Ask box's role only, for the asking session, and
 // that the audit entries hold that and no text (GR-12, D-211).
 func TestAskGenerateIsTheAskRolesCallForTheSession(t *testing.T) {
 	t.Parallel()
 	f, ask := newAskFixture(t)
-	res, err := ask.Generate(t.Context(), "o", readerToken, request(modelrouter.DataTierT2))
+	res, err := ask.Generate(t.Context(), "o", readerToken, admit(t, ask, readerToken), request(modelrouter.DataTierT2))
 	if err != nil {
 		t.Fatalf("Generate: %v", err)
 	}
-	if res.Model != f.cloud {
-		t.Errorf("answered by %s, want the primary %s", res.Model, f.cloud)
+	// The call holds T0 whatever it is labelled, which only the local model may receive.
+	if res.Model != f.local {
+		t.Errorf("answered by %s, want %s, the one model allowed T0 and T2", res.Model, f.local)
 	}
 	// A viewer's question is the viewer's, never the owner's (D-211).
 	wantActor := app.Actor{Kind: app.ActorViewer, ID: "session-read"}
@@ -187,8 +198,9 @@ func TestAskGenerateIsTheAskRolesCallForTheSession(t *testing.T) {
 func TestAskGenerateRefusesDataTheTiersDeny(t *testing.T) {
 	t.Parallel()
 	f, ask := newAskFixture(t)
+	ticket := admit(t, ask, askerToken)
 	f.store.settings.Policy = modelrouter.DataTierPolicy{}
-	_, err := ask.Generate(t.Context(), "o", askerToken, request(modelrouter.DataTierT0))
+	_, err := ask.Generate(t.Context(), "o", askerToken, ticket, request(modelrouter.DataTierT0))
 	if !errors.Is(err, modelrouter.ErrDataTierDenied) {
 		t.Fatalf("Generate error = %v, want ErrDataTierDenied", err)
 	}

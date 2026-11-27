@@ -55,6 +55,11 @@ const (
 	RefusalBudget = "budget"
 	// RefusalBusy: the Ask box's calls at once were all taken.
 	RefusalBusy = "busy"
+	// RefusalQuestion: the question reached one of its caps, which CapHeader
+	// names (modelrouter.AskCap).
+	RefusalQuestion = "question"
+	// CapHeader names the cap of a RefusalQuestion.
+	CapHeader = "Openfief-Cap"
 )
 
 // AdmitAskQuestion decides on a question the Ask box is about to send a model.
@@ -77,6 +82,7 @@ func (s *askService) AdmitAskQuestion(ctx context.Context, req *connect.Request[
 	if !got.ResetsAt.IsZero() {
 		out.ResetsAt = timestamppb.New(got.ResetsAt)
 	}
+	out.Ticket = got.Ticket
 	return connect.NewResponse(out), nil
 }
 
@@ -117,7 +123,7 @@ func (s *askService) GenerateAsk(ctx context.Context, req *connect.Request[model
 	if err != nil {
 		return nil, s.fail(ctx, err)
 	}
-	res, err := s.ask.Generate(ctx, req.Msg.GetOrigin(), req.Msg.GetSessionToken(), in)
+	res, err := s.ask.Generate(ctx, req.Msg.GetOrigin(), req.Msg.GetSessionToken(), req.Msg.GetTicket(), in)
 	if err != nil {
 		return nil, s.fail(ctx, err)
 	}
@@ -129,8 +135,8 @@ func (s *askService) GenerateAsk(ctx context.Context, req *connect.Request[model
 var errBadAsk = errors.New("invalid request")
 
 // askRequestFrom translates the messages and tools of the Ask box's
-// conversation. A message without a tier is left without one: the router
-// refuses it and records the refusal.
+// conversation. The tier a message is labelled with is not read: the door
+// decides the tiers of every call (app.Ask.Generate).
 func askRequestFrom(m *modelsv1.GenerateAskRequest) (*modelrouter.Request, error) {
 	if len(m.GetMessages()) > maxAskMessages || len(m.GetTools()) > maxAskTools {
 		return nil, fmt.Errorf("%w: too many messages or tools", errBadAsk)
@@ -158,7 +164,8 @@ func askRequestFrom(m *modelsv1.GenerateAskRequest) (*modelrouter.Request, error
 	return out, nil
 }
 
-// askMessageFrom translates one message with its tier.
+// askMessageFrom translates one message, without the tier the caller labelled
+// it with, which decides nothing.
 func askMessageFrom(am *modelsv1.AskMessage) (modelrouter.Message, error) {
 	pm := am.GetMessage()
 	role, err := messageRoleFrom(pm.GetRole())
@@ -166,11 +173,6 @@ func askMessageFrom(am *modelsv1.AskMessage) (modelrouter.Message, error) {
 		return modelrouter.Message{}, err
 	}
 	out := modelrouter.Message{Role: role, Content: pm.GetContent(), ToolCallID: pm.GetToolCallId()}
-	if tier := am.GetDataTier(); tier != "" {
-		if out.DataTier, err = modelrouter.ParseMessageTier(tier); err != nil {
-			return modelrouter.Message{}, fmt.Errorf("%w: a data tier that is none of the four, or instructions", errBadAsk)
-		}
-	}
 	for _, tc := range pm.GetToolCalls() {
 		out.ToolCalls = append(out.ToolCalls, modelrouter.ToolCall{ID: tc.GetId(), Name: tc.GetName(), ArgumentsJSON: tc.GetArgumentsJson()})
 	}
@@ -216,6 +218,9 @@ func askResponseTo(r *modelrouter.Result) *modelsv1.GenerateAskResponse {
 // Neither the question nor the answer reaches a log line (GR-12): an
 // unexpected failure is logged by its safe text only.
 func (s *askService) fail(ctx context.Context, err error) *connect.Error {
+	if refused := limitRefusal(err); refused != nil {
+		return refused
+	}
 	switch {
 	case errors.Is(err, app.ErrNoSession):
 		return connect.NewError(connect.CodeUnauthenticated, app.ErrNoSession)
@@ -226,6 +231,31 @@ func (s *askService) fail(ctx context.Context, err error) *connect.Error {
 		return connect.NewError(connect.CodePermissionDenied, modelrouter.ErrDataTierDenied)
 	case errors.Is(err, modelrouter.ErrSwitchOff), errors.Is(err, modelrouter.ErrFeatureOff), errors.Is(err, modelrouter.ErrNoRoute):
 		return connect.NewError(connect.CodeFailedPrecondition, modelrouter.ErrSwitchOff)
+	case errors.Is(err, app.ErrNoAnswer), errors.Is(err, app.ErrProviderUnavailable), errors.Is(err, context.DeadlineExceeded):
+		return connect.NewError(connect.CodeUnavailable, app.ErrNoAnswer)
+	case errors.Is(err, context.Canceled):
+		return connect.NewError(connect.CodeCanceled, context.Canceled)
+	}
+	s.log.LogAttrs(ctx, slog.LevelError, "ask model call failed", slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
+	return connect.NewError(connect.CodeInternal, errInternal)
+}
+
+// limitRefusal maps the refusal of a call by a limit: the guards' (D-208), a
+// spent budget with when it starts over or the calls at once all taken, and
+// the question's ticket, no valid ticket (FAILED_PRECONDITION) or a cap
+// reached, with the refusal's and the cap's metadata. It is nil for any other
+// error.
+func limitRefusal(err error) *connect.Error {
+	switch {
+	case errors.Is(err, modelrouter.ErrNoAskTicket):
+		return connect.NewError(connect.CodeFailedPrecondition, modelrouter.ErrNoAskTicket)
+	case errors.Is(err, modelrouter.ErrAskQuestionSpent):
+		out := connect.NewError(connect.CodeResourceExhausted, modelrouter.ErrAskQuestionSpent)
+		out.Meta().Set(RefusalHeader, RefusalQuestion)
+		if spent, ok := errors.AsType[*modelrouter.AskCapError](err); ok {
+			out.Meta().Set(CapHeader, string(spent.Cap))
+		}
+		return out
 	case errors.Is(err, modelrouter.ErrBudgetSpent):
 		out := connect.NewError(connect.CodeResourceExhausted, modelrouter.ErrBudgetSpent)
 		out.Meta().Set(RefusalHeader, RefusalBudget)
@@ -237,11 +267,6 @@ func (s *askService) fail(ctx context.Context, err error) *connect.Error {
 		out := connect.NewError(connect.CodeResourceExhausted, app.ErrBusy)
 		out.Meta().Set(RefusalHeader, RefusalBusy)
 		return out
-	case errors.Is(err, app.ErrNoAnswer), errors.Is(err, app.ErrProviderUnavailable), errors.Is(err, context.DeadlineExceeded):
-		return connect.NewError(connect.CodeUnavailable, app.ErrNoAnswer)
-	case errors.Is(err, context.Canceled):
-		return connect.NewError(connect.CodeCanceled, context.Canceled)
 	}
-	s.log.LogAttrs(ctx, slog.LevelError, "ask model call failed", slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
-	return connect.NewError(connect.CodeInternal, errInternal)
+	return nil
 }

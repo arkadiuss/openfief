@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-auth-callers",
+  "sourceFile": "cmd/core/auth.go",
+  "symbol": "viewReviewer.ReviewToken",
+  "verdict": "keeps",
+  "note": "Without browser, behaviour is unchanged; with it, also requires browserPaths. Author approved directly 27 Nov.",
+  "statementHash": "sha256:75671b5881e24a5c11f41d32b87d734f7eba81c9d338fe623bba825e9ddaf38d",
+  "codeHash": "sha256:7b237d925baf78b90638a649de13c3aefa3e0c5c3bd6c8d5976f3c28fa3d182a",
+  "startLine": 200,
+  "endLine": 223,
+  "recordedAt": "2026-11-27T08:43:33.898Z"
+}

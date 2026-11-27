@@ -111,6 +111,52 @@ func NewRouter(p *RouterPorts) *Router {
 // error wraps ErrNoAnswer. If the result entry of an answered call can't be
 // written, the answer is withheld and the error wraps ErrAuditUnavailable.
 func (r *Router) Generate(ctx context.Context, role modelrouter.Role, actor Actor, req *modelrouter.Request) (modelrouter.Result, error) {
+	return r.generate(ctx, role, actor, nil, req)
+}
+
+// GenerateWithTiers is Generate for a request whose data tiers the core
+// decided from where its data came from (D-206), such as every call of the Ask
+// box's door (AskTiers): tiers replace the tiers its messages are tagged
+// with, which decide nothing, so a caller that labels its data cannot send it
+// to a model the owner did not allow for it. An empty tiers is refused as
+// untagged.
+func (r *Router) GenerateWithTiers(ctx context.Context, role modelrouter.Role, actor Actor, tiers modelrouter.DataTierSet, req *modelrouter.Request) (modelrouter.Result, error) {
+	if len(tiers) == 0 {
+		tiers = modelrouter.DataTierSet{}
+	}
+	return r.generate(ctx, role, actor, tiers, req)
+}
+
+// RecordRefusal records that a call of role for actor was refused before it
+// reached the router, such as one of the Ask box's door without a valid
+// admission ticket, as refuse does, and returns err.
+func (r *Router) RecordRefusal(ctx context.Context, role modelrouter.Role, actor Actor, err error) error {
+	return r.refuse(ctx, role, actor, err)
+}
+
+// Permits reports whether a request with data of tiers, asking what needs
+// says, could be sent to a model of role's route now: nil, or the error
+// Generate would refuse it with (modelrouter.ErrSwitchOff,
+// modelrouter.ErrFeatureOff, modelrouter.ErrNoRoute,
+// modelrouter.ErrDataTierDenied or modelrouter.ErrNoCapableModel). It calls
+// no provider and writes no audit entry: it is a question about the
+// settings, not a call. A caller that holds data it may not be allowed to
+// send, such as a tool's result, asks it before adding the data to a
+// request, so a refusal names that data and not the whole request.
+func (r *Router) Permits(ctx context.Context, role modelrouter.Role, tiers modelrouter.DataTierSet, needs modelrouter.Needs) error {
+	stored, err := r.settings.Settings(ctx)
+	if err != nil {
+		return fmt.Errorf("loading the models settings: %w", err)
+	}
+	if _, planErr := r.plan(ctx, &stored, role, tiers, needs); planErr != nil {
+		return planErr
+	}
+	return nil
+}
+
+// generate is Generate with the request's tiers decided by the caller, or,
+// when tiers is nil, read from its messages.
+func (r *Router) generate(ctx context.Context, role modelrouter.Role, actor Actor, tiers modelrouter.DataTierSet, req *modelrouter.Request) (modelrouter.Result, error) {
 	stored, err := r.settings.Settings(ctx)
 	if err != nil {
 		// Without the owner's settings the router can't know the switch is
@@ -123,7 +169,7 @@ func (r *Router) Generate(ctx context.Context, role modelrouter.Role, actor Acto
 	if invalid := req.Validate(); invalid != nil {
 		return modelrouter.Result{}, fmt.Errorf("validating the request: %w", invalid)
 	}
-	tiers, err := req.DataTiers()
+	tiers, err = requestTiers(tiers, req)
 	if err != nil {
 		return modelrouter.Result{}, r.refuse(ctx, role, actor, err)
 	}
@@ -145,24 +191,20 @@ func (r *Router) Generate(ctx context.Context, role modelrouter.Role, actor Acto
 	return r.try(ctx, role, actor, plan.Candidates, req)
 }
 
-// Permits reports whether a request with data of tiers, asking what needs
-// says, could be sent to a model of role's route now: nil, or the error
-// Generate would refuse it with (modelrouter.ErrSwitchOff,
-// modelrouter.ErrFeatureOff, modelrouter.ErrNoRoute,
-// modelrouter.ErrDataTierDenied or modelrouter.ErrNoCapableModel). It calls
-// no provider and writes no audit entry: it is a question about the
-// settings, not a call. A caller that holds data it may not be allowed to
-// send, such as a tool's result, asks it before adding the data to a
-// request, so a refusal names that data and not the whole request.
-func (r *Router) Permits(ctx context.Context, role modelrouter.Role, tiers modelrouter.DataTierSet, needs modelrouter.Needs) error {
-	stored, err := r.settings.Settings(ctx)
-	if err != nil {
-		return fmt.Errorf("loading the models settings: %w", err)
+// requestTiers returns tiers, or when they are nil the tiers of req's
+// messages; none is an error wrapping modelrouter.ErrUntagged.
+func requestTiers(tiers modelrouter.DataTierSet, req *modelrouter.Request) (modelrouter.DataTierSet, error) {
+	if tiers == nil {
+		read, err := req.DataTiers()
+		if err != nil {
+			return nil, fmt.Errorf("reading the request's tiers: %w", err)
+		}
+		tiers = read
 	}
-	if _, planErr := r.plan(ctx, &stored, role, tiers, needs); planErr != nil {
-		return planErr
+	if len(tiers) == 0 {
+		return nil, modelrouter.ErrUntagged
 	}
-	return nil
+	return tiers, nil
 }
 
 // plan decides which models of role's route may be sent a request with

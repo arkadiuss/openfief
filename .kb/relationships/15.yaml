@@ -1315,3 +1315,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-606db0acdf18
+  - type: executable_for
+    from: SYM-d231-internal-modelrouter-app-askticket-test-withtools
+    to: TEST-models-ask-door-tiers-and-tickets
+    created_at: 2026-11-27T09:05:40.856Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f17c36dabe56

@@ -1175,3 +1175,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9075d68aa9b1
+  - type: implements
+    from: SYM-ask-model-ask-go-new-ask
+    to: REQ-decision-d231-3-core-enforces-the-roles-limits
+    created_at: 2026-11-27T07:48:49.224Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf600b123b0e
+  - type: covered_by
+    from: SYM-ask-model-ask-go-new-ask
+    to: TEST-models-ask-door-tiers-and-tickets
+    created_at: 2026-11-27T07:48:49.290Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fb64d130a2e

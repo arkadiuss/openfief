@@ -33,6 +33,19 @@ func (u usageOf) Spent(context.Context, kernel.Date, kernel.Currency) (kernel.De
 }
 func (usageOf) Record(context.Context, *app.UsageRecord) error { return nil }
 
+// usageLater is a UsageStore whose day total the test sets.
+type usageLater struct {
+	mu    sync.Mutex
+	spent kernel.Decimal
+}
+
+func (u *usageLater) Spent(context.Context, kernel.Date, kernel.Currency) (kernel.Decimal, error) {
+	u.mu.Lock()
+	defer u.mu.Unlock()
+	return u.spent, nil
+}
+func (*usageLater) Record(context.Context, *app.UsageRecord) error { return nil }
+
 // questionsOf is a QuestionStore that rules as it is told, and counts what it
 // was asked.
 type questionsOf struct {
@@ -117,9 +130,10 @@ func (f *guardedAsk) admit(token, address string) (*modelsv1.AdmitAskQuestionRes
 	return resp.Msg, nil
 }
 
-func (f *guardedAsk) generate(token string) error {
+// generate sends one call of a question of token, admitted with ticket.
+func (f *guardedAsk) generate(token, ticket string) error {
 	_, err := f.client.GenerateAsk(context.Background(), connect.NewRequest(&modelsv1.GenerateAskRequest{
-		Origin: "o", SessionToken: token, Messages: []*modelsv1.AskMessage{userMessage("T2")}, MaxOutputTokens: 800,
+		Origin: "o", SessionToken: token, Messages: []*modelsv1.AskMessage{userMessage("T2")}, MaxOutputTokens: 800, Ticket: ticket,
 	}))
 	if err != nil {
 		return fmt.Errorf("GenerateAsk: %w", err)
@@ -186,15 +200,36 @@ func TestAdmitAskQuestionByDecision(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if diff := cmp.Diff(tt.want, got, protocmp.Transform()); diff != "" {
-				t.Errorf("response (-want +got):\n%s", diff)
-			}
+			checkAdmission(t, tt.want, got)
 			asked := f.questions.asked
 			if len(asked) != tt.counted || (tt.counted == 1 && asked[0].Address != "198.51.100.7") {
 				t.Errorf("questions counted = %+v, want %d, under the address the plugin passed", asked, tt.counted)
 			}
 		})
 	}
+}
+
+// checkAdmission checks that got is want, with a ticket for an allowed
+// question and none for a refused one.
+func checkAdmission(t *testing.T, want, got *modelsv1.AdmitAskQuestionResponse) {
+	t.Helper()
+	ignoreTicket := protocmp.IgnoreFields(&modelsv1.AdmitAskQuestionResponse{}, "ticket")
+	if diff := cmp.Diff(want, got, protocmp.Transform(), ignoreTicket); diff != "" {
+		t.Errorf("response (-want +got):\n%s", diff)
+	}
+	if allowed := want.GetAdmission() == modelsv1.AskAdmission_ASK_ADMISSION_ALLOWED; allowed != (got.GetTicket() != "") {
+		t.Errorf("ticket = %q, want one for an allowed question and none for a refused one", got.GetTicket())
+	}
+}
+
+// ticket admits a question of the owner and returns its ticket.
+func (f *guardedAsk) ticket(t *testing.T) string {
+	t.Helper()
+	admitted, err := f.admit("owner", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	return admitted.GetTicket()
 }
 
 func TestAdmitAskQuestionOfNoSessionIsUnauthenticated(t *testing.T) {
@@ -214,8 +249,14 @@ func TestGenerateAskRefusedByTheBudgetSaysSoAndWhen(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	f := newGuardedAsk(t, app.Guards{Budget: budgetOf(t, "5"), Usage: usageOf{spent: spent}}, modelrouter.QuestionLimits{})
-	err = f.generate("owner")
+	usage := &usageLater{}
+	f := newGuardedAsk(t, app.Guards{Budget: budgetOf(t, "5"), Usage: usage}, modelrouter.QuestionLimits{})
+	ticket := f.ticket(t)
+	// The budget runs out between the question's admission and its call.
+	usage.mu.Lock()
+	usage.spent = spent
+	usage.mu.Unlock()
+	err = f.generate("owner", ticket)
 	var ce *connect.Error
 	if !errors.As(err, &ce) || ce.Code() != connect.CodeResourceExhausted {
 		t.Fatalf("error = %v, want RESOURCE_EXHAUSTED", err)
@@ -239,10 +280,11 @@ func TestGenerateAskRefusedByTheBudgetSaysSoAndWhen(t *testing.T) {
 func TestGenerateAskRefusedAsBusyWhenTheCallsAtOnceAreTaken(t *testing.T) {
 	t.Parallel()
 	f := newGuardedAsk(t, app.Guards{AskCalls: 1, QueueWait: 10 * time.Millisecond}, modelrouter.QuestionLimits{})
+	tickets := []string{f.ticket(t), f.ticket(t)}
 	first := make(chan error, 1)
-	go func() { first <- f.generate("owner") }()
+	go func() { first <- f.generate("owner", tickets[0]) }()
 	<-f.provider.started
-	err := f.generate("owner")
+	err := f.generate("owner", tickets[1])
 	var ce *connect.Error
 	if !errors.As(err, &ce) || ce.Code() != connect.CodeResourceExhausted || ce.Meta().Get(connectapi.RefusalHeader) != connectapi.RefusalBusy {
 		t.Fatalf("error = %v, want RESOURCE_EXHAUSTED refusing as busy", err)

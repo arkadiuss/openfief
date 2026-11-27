@@ -1105,3 +1105,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-52518071144a
+  - type: executable_for
+    from: SYM-d231-internal-modelrouter-app-askticket-test-testaskgeneratecapstheoutputtokens
+    to: TEST-models-ask-door-tiers-and-tickets
+    created_at: 2026-11-27T07:53:15.592Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11b870758b1d
