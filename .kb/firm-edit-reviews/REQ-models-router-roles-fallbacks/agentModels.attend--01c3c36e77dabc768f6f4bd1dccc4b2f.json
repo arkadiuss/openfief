@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/modelrouter.go",
   "symbol": "agentModels.attend",
   "verdict": "keeps",
-  "note": "Per-piece tiers from the core's own tool catalog and handed-out calls, never a caller label; caps unchanged. Author approved directly 27 Nov.",
+  "note": "Routes and fallbacks unchanged; only adds viewer limits beside the ticket store and tool catalog. Author approved directly.",
   "statementHash": "sha256:8f7c1fe0e1cab47ca3a90f9e88694ff7c361fcc59fb0422f5e2f4920f3bc052e",
-  "codeHash": "sha256:8e6e3aa0dcc87051c2485876acd379332e9e76be0c09e42ed1f786c0ea56ff0c",
-  "startLine": 391,
-  "endLine": 398,
-  "recordedAt": "2026-11-27T11:34:26.070Z"
+  "codeHash": "sha256:381d15d2e444283f0e34a227f4bf382d316f923758b5ed52d9b93683214af826",
+  "startLine": 393,
+  "endLine": 400,
+  "recordedAt": "2026-11-29T19:19:59.929Z"
 }

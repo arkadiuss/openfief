@@ -214,6 +214,29 @@ func askResponseTo(r *modelrouter.Result) *modelsv1.GenerateAskResponse {
 	return out
 }
 
+// guardRefusal maps a refusal of one of D-208's guards to its Connect error:
+// the spent budget with the moment the day ends, a call the budget can't count
+// as a failed precondition, and the calls at once all taken as busy.
+func guardRefusal(err error) *connect.Error {
+	if errors.Is(err, modelrouter.ErrBudgetSpent) {
+		out := connect.NewError(connect.CodeResourceExhausted, modelrouter.ErrBudgetSpent)
+		out.Meta().Set(RefusalHeader, RefusalBudget)
+		if spent, ok := errors.AsType[*modelrouter.BudgetSpentError](err); ok {
+			out.Meta().Set(ResetsAtHeader, spent.ResetsAt.UTC().Format(time.RFC3339))
+		}
+		return out
+	}
+	if errors.Is(err, modelrouter.ErrNoPrice) {
+		return connect.NewError(connect.CodeFailedPrecondition, modelrouter.ErrNoPrice)
+	}
+	if errors.Is(err, modelrouter.ErrUnpriceable) {
+		return connect.NewError(connect.CodeFailedPrecondition, modelrouter.ErrUnpriceable)
+	}
+	out := connect.NewError(connect.CodeResourceExhausted, app.ErrBusy)
+	out.Meta().Set(RefusalHeader, RefusalBusy)
+	return out
+}
+
 // fail maps err to its Connect error, by the error's kind and never its text.
 // Neither the question nor the answer reaches a log line (GR-12): an
 // unexpected failure is logged by its safe text only.
@@ -241,11 +264,10 @@ func (s *askService) fail(ctx context.Context, err error) *connect.Error {
 	return connect.NewError(connect.CodeInternal, errInternal)
 }
 
-// limitRefusal maps the refusal of a call by a limit: the guards' (D-208), a
-// spent budget with when it starts over or the calls at once all taken, and
-// the question's ticket, no valid ticket (FAILED_PRECONDITION) or a cap
-// reached, with the refusal's and the cap's metadata. It is nil for any other
-// error.
+// limitRefusal maps the refusal of a call by a limit: the question's ticket,
+// no valid ticket (FAILED_PRECONDITION) or a cap reached, with the refusal's
+// and the cap's metadata, and the guards' (D-208, guardRefusal). It is nil for
+// any other error.
 func limitRefusal(err error) *connect.Error {
 	switch {
 	case errors.Is(err, modelrouter.ErrNoAskTicket):
@@ -257,17 +279,8 @@ func limitRefusal(err error) *connect.Error {
 			out.Meta().Set(CapHeader, string(spent.Cap))
 		}
 		return out
-	case errors.Is(err, modelrouter.ErrBudgetSpent):
-		out := connect.NewError(connect.CodeResourceExhausted, modelrouter.ErrBudgetSpent)
-		out.Meta().Set(RefusalHeader, RefusalBudget)
-		if spent, ok := errors.AsType[*modelrouter.BudgetSpentError](err); ok {
-			out.Meta().Set(ResetsAtHeader, spent.ResetsAt.UTC().Format(time.RFC3339))
-		}
-		return out
-	case errors.Is(err, app.ErrBusy):
-		out := connect.NewError(connect.CodeResourceExhausted, app.ErrBusy)
-		out.Meta().Set(RefusalHeader, RefusalBusy)
-		return out
+	case errors.Is(err, modelrouter.ErrBudgetSpent), errors.Is(err, modelrouter.ErrUnpriceable), errors.Is(err, app.ErrBusy):
+		return guardRefusal(err)
 	}
 	return nil
 }

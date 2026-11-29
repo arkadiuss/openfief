@@ -1224,3 +1224,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bd5b310c328b
+  - type: specified_by
+    from: REQ-identity-principal-of-session
+    to: SCEN-identity-principal-of-session
+    created_at: 2026-11-27T09:04:51.538Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d9b1ed8515a

@@ -48322,7 +48322,7 @@ symbols:
       - type: covered_by
         target: TEST-identity-auth-app
       - type: implements
-        target: REQ-identity-read-api-sessions
+        target: REQ-identity-read-api-sessions-v2
   - id: SYM-identity-app-auth-auth-authenticate
     title: Auth.Authenticate
     sourceFile: internal/identity/app/auth.go
@@ -48335,7 +48335,7 @@ symbols:
       - type: covered_by
         target: TEST-identity-auth-app
       - type: implements
-        target: REQ-identity-read-api-sessions
+        target: REQ-identity-read-api-sessions-v2
   - id: SYM-identity-app-auth-login-methods
     title: LoginMethods
     sourceFile: internal/identity/app/auth.go
@@ -257055,3 +257055,348 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-ask-tool-catalog
+  - id: SYM-plugins-smokescreen-test-sync-buffer
+    title: syncBuffer
+    status: active
+    sourceFile: internal/plugins/smokescreen/exemption_test.go
+    origin:
+      kind: agent
+      recorded_at: 2026-11-27T07:34:11.796Z
+    symbol_role: type-shape
+    granularity_reason: test-suite
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-smokescreen-exemption
+  - id: SYM-plugins-smokescreen-test-sync-buffer-write
+    title: syncBuffer.Write
+    status: active
+    sourceFile: internal/plugins/smokescreen/exemption_test.go
+    origin:
+      kind: agent
+      recorded_at: 2026-11-27T07:34:19.697Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-smokescreen-exemption
+  - id: SYM-plugins-smokescreen-test-sync-buffer-bytes
+    title: syncBuffer.Bytes
+    status: active
+    sourceFile: internal/plugins/smokescreen/exemption_test.go
+    origin:
+      kind: agent
+      recorded_at: 2026-11-27T07:34:28.397Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-smokescreen-exemption
+  - id: SYM-plugins-smokescreen-test-sync-buffer-string
+    title: syncBuffer.String
+    status: active
+    sourceFile: internal/plugins/smokescreen/exemption_test.go
+    origin:
+      kind: agent
+      recorded_at: 2026-11-27T07:34:37.110Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-smokescreen-exemption
+  - id: SYM-models-app-guards-router-check-free
+    title: Router.checkFree
+    status: active
+    sourceFile: internal/modelrouter/app/guards.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      recorded_at: 2026-11-27T08:04:44.610Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-app-guards
+      - type: implements
+        target: REQ-models-budget-refuses-unpriced-model
+  - id: SYM-models-ask-guard-refusal
+    title: guardRefusal
+    status: active
+    sourceFile: internal/modelrouter/connectapi/ask.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      recorded_at: 2026-11-27T08:04:54.445Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-connectapi-ask-guards
+      - type: implements
+        target: REQ-models-ask-box-model-through-router
+      - type: implements
+        target: REQ-models-budget-refuses-unpriced-model
+  - id: SYM-models-app-guards-test-cannot-price
+    title: TestRouterRefusesACallItCannotPriceUnderABudget
+    status: active
+    sourceFile: internal/modelrouter/app/guards_test.go
+    origin:
+      kind: agent
+      recorded_at: 2026-11-27T08:05:04.740Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-app-guards
+  - id: SYM-models-ask-guards-test-cannot-price
+    title: TestGenerateAskRefusedWhenTheBudgetCannotPriceTheModel
+    status: active
+    sourceFile: internal/modelrouter/connectapi/ask_guards_test.go
+    origin:
+      kind: agent
+      recorded_at: 2026-11-27T08:05:15.351Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-connectapi-ask-guards
+  - id: SYM-views-readclass-test
+    title: TestEveryReadProcedureAsksTheAuthorizerOrIsHouseholdLevel
+    status: active
+    sourceFile: internal/views/app/readclass_test.go
+    origin:
+      kind: agent
+      recorded_at: 2026-11-27T08:31:15.606Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-app-read-authorization-class
+  - id: SYM-views-readclass-unauthorized
+    title: unauthorizedByAccount
+    status: active
+    sourceFile: internal/views/app/readclass_test.go
+    origin:
+      kind: agent
+      recorded_at: 2026-11-27T08:31:26.547Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-app-read-authorization-class
+  - id: SYM-views-readclass-receiver
+    title: receiverName
+    status: active
+    sourceFile: internal/views/app/readclass_test.go
+    origin:
+      kind: agent
+      recorded_at: 2026-11-27T08:31:37.147Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-app-read-authorization-class
+  - id: SYM-views-readclass-isread
+    title: isReadProcedure
+    status: active
+    sourceFile: internal/views/app/readclass_test.go
+    origin:
+      kind: agent
+      recorded_at: 2026-11-27T08:31:47.046Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-app-read-authorization-class
+  - id: SYM-views-readclass-asks
+    title: asksTheAuthorizer
+    status: active
+    sourceFile: internal/views/app/readclass_test.go
+    origin:
+      kind: agent
+      recorded_at: 2026-11-27T08:34:31.535Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-app-read-authorization-class
+  - id: SYM-views-readclass-scan
+    title: readScan
+    status: active
+    sourceFile: internal/views/app/readclass_test.go
+    symbol_role: type-shape
+    granularity_reason: test-suite
+    origin:
+      kind: agent
+      recorded_at: 2026-11-27T08:34:41.202Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-app-read-authorization-class
+  - id: SYM-views-readclass-scan-views
+    title: scanViews
+    status: active
+    sourceFile: internal/views/app/readclass_test.go
+    origin:
+      kind: agent
+      recorded_at: 2026-11-27T08:34:51.068Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-app-read-authorization-class
+  - id: SYM-views-readclass-scan-add
+    title: readScan.add
+    status: active
+    sourceFile: internal/views/app/readclass_test.go
+    origin:
+      kind: agent
+      recorded_at: 2026-11-27T08:35:02.487Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-app-read-authorization-class
+  - id: SYM-views-readclass-scan-reaches
+    title: readScan.reaches
+    status: active
+    sourceFile: internal/views/app/readclass_test.go
+    origin:
+      kind: agent
+      recorded_at: 2026-11-27T08:35:14.065Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-app-read-authorization-class
+  - id: SYM-identity-principal-of-session
+    title: PrincipalOfSession
+    status: active
+    sourceFile: internal/identity/app/auth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      recorded_at: 2026-11-27T09:05:06.010Z
+    relationships:
+      - type: covered_by
+        target: TEST-identity-app-access
+      - type: implements
+        target: REQ-identity-principal-of-session
+  - id: SYM-identity-principal-of-session-test
+    title: TestPrincipalOfSessionNeverMakesAViewerTheOwner
+    status: active
+    sourceFile: internal/identity/app/access_test.go
+    origin:
+      kind: agent
+      recorded_at: 2026-11-27T09:05:16.603Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-app-access
+  - id: SYM-models-ask-viewer-limits-default
+    title: DefaultViewerLimits
+    status: active
+    sourceFile: internal/modelrouter/questions.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      recorded_at: 2026-11-27T08:18:25.788Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-domain-guards
+      - type: implements
+        target: REQ-models-ask-viewer-question-limits
+  - id: SYM-models-ask-viewer-limits-stricter-method
+    title: QuestionLimits.Stricter
+    status: active
+    sourceFile: internal/modelrouter/questions.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      recorded_at: 2026-11-27T08:18:35.644Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-domain-guards
+      - type: implements
+        target: REQ-models-ask-viewer-question-limits
+  - id: SYM-models-ask-viewer-limits-stricter
+    title: stricter
+    status: active
+    sourceFile: internal/modelrouter/questions.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      recorded_at: 2026-11-27T08:18:45.076Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-domain-guards
+      - type: implements
+        target: REQ-models-ask-viewer-question-limits
+  - id: SYM-models-ask-viewer-limits-with
+    title: Ask.WithViewerLimits
+    status: active
+    sourceFile: internal/modelrouter/app/ask.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      recorded_at: 2026-11-27T08:18:53.556Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-app-guards
+      - type: implements
+        target: REQ-models-ask-viewer-question-limits
+  - id: SYM-models-ask-viewer-limits-config
+    title: guardConfig.viewerLimits
+    status: active
+    sourceFile: cmd/core/guards.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      recorded_at: 2026-11-27T08:19:01.960Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-guards
+      - type: implements
+        target: REQ-models-ask-viewer-question-limits
+  - id: SYM-models-ask-viewer-limits-test-stricter
+    title: TestQuestionLimitsStricter
+    status: active
+    sourceFile: internal/modelrouter/guards_test.go
+    origin:
+      kind: agent
+      recorded_at: 2026-11-27T08:19:11.393Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-domain-guards
+  - id: SYM-models-ask-viewer-limits-test-admit
+    title: TestAskAdmitLimitsAViewerAndNotTheOwnerByTheViewerLimits
+    status: active
+    sourceFile: internal/modelrouter/app/guards_test.go
+    origin:
+      kind: agent
+      recorded_at: 2026-11-27T08:19:21.234Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-app-guards
+  - id: SYM-models-ask-viewer-limits-test-config
+    title: TestGuardConfigBuildsAViewersLimits
+    status: active
+    sourceFile: cmd/core/guards_test.go
+    origin:
+      kind: agent
+      recorded_at: 2026-11-27T08:19:30.665Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-guards
+  - id: SYM-identity-grants-with-authorizer
+    title: Grants.WithAuthorizer
+    status: active
+    sourceFile: internal/identity/app/grants.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      recorded_at: 2026-11-27T08:26:45.645Z
+    relationships:
+      - type: covered_by
+        target: TEST-identity-grants-app
+      - type: implements
+        target: REQ-identity-grants-enforced-follows-authorizer
+  - id: SYM-identity-grants-test-enforcing-authorizer
+    title: enforcingAuthorizer
+    status: active
+    sourceFile: internal/identity/app/grants_test.go
+    symbol_role: type-shape
+    granularity_reason: test-suite
+    origin:
+      kind: agent
+      recorded_at: 2026-11-27T08:26:55.654Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-app
+  - id: SYM-identity-grants-test-enforcing-authorizer-enforces
+    title: enforcingAuthorizer.EnforcesTokenGrants
+    status: active
+    sourceFile: internal/identity/app/grants_test.go
+    origin:
+      kind: agent
+      recorded_at: 2026-11-27T08:27:05.656Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-app
+  - id: SYM-identity-grants-test-enforced-follows
+    title: TestGrantsEnforcedFollowsTheAuthorizer
+    status: active
+    sourceFile: internal/identity/app/grants_test.go
+    origin:
+      kind: agent
+      recorded_at: 2026-11-27T08:27:15.876Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-app
