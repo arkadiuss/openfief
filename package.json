@@ -35,8 +35,9 @@
     ]
   },
   "overrides": {
-    "minimatch": "11.0.21",
+    "minimatch": "11.0.10",
     "hono": "4.13.19",
-    "@hono/node-server": "2.1.9"
+    "@hono/node-server": "2.1.9",
+    "dompurify": "3.5.0"
   }
 }
