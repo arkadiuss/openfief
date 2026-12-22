@@ -9,6 +9,8 @@ This area covers running agents (GR-5, GR-7, GR-9, GR-10), the model-portfolio m
 - **[P-29] Agents out of process, intents instead of orders.** Agents run out of process and sandboxed, and see only data scoped to their lease. Agent and orchestrator talk over A2A; the tools OpenFief exposes are served over MCP. Agents send order intents with a thesis and invalidation conditions, never raw broker orders: GR-7's "tools to make transactions" is the gateway's intent API, gated by a capability token (see T-5).
 - **[P-30] Agents reach the world only through OpenFief.** Agent sandboxes have no direct network egress. Models are reached through the model router, which enforces D-206's tiers and meters model spend per agent; news and filings arrive through the reader (P-31); trades go through the gateway. The M0 egress proxy and per-plugin NetworkPolicy (D-11, D-32) are the mechanism. Without this, P-31 and D-206 are advice to agent authors rather than controls.
 - **[P-31] Reader and decider.** Defend against prompt injection by splitting a reader (untrusted text in, typed and validated research notes out) from a decider that sees only those notes. Every input carries its source, and a thesis changes only on two independent sources (see R-6).
+- **[P-65] Agents' model calls through the core.** An agent's loop stays in its plugin (GR-9, GR-10), but it sends each model call to a core service rather than the router. The core tags the call with every data tier it gave that agent (TF, T1 and T2, from what it handed over, never from the agent's label, D-231), routes it under the agent's role, and meters the agent's spend and request rate as D-208 does for the demo. The agent's pod has no egress (P-30). D-231 would then say that an agent's model calls run through the core rather than its whole conversation.
+- **[P-66] The agent contract over Connect RPC.** The agent contract (P-34) is Connect RPC like every other plugin's (D-11): the orchestrator wakes an agent by calling the agent's service, and the agent calls OpenFief's tools on the core's plugin port. The agent SDK also serves those tools as an MCP server inside the agent's own pod, for agent frameworks built on MCP. A2A waits until an agent product needs it.
 
 ## Models and data
 
@@ -85,6 +87,8 @@ Interface outlines, not code. Every plugin also follows the decided plugin rules
 
 ## Tensions
 
+- **[T-14] D-231 vs agents' own model calls.** D-231 runs every model conversation in the core and lets no plugin reach the model router. P-30 and P-34 have an agent plugin call models through the router from its own loop, and GR-9 and GR-10 make agents separate products that bring that loop with them. Proposed: P-65.
+- **[T-15] D-11 vs P-29's protocols.** D-11 has every plugin talk to the core in protobuf contracts over Connect RPC, but P-29 has agents talk to the orchestrator over A2A and reach their tools over MCP. Proposed: P-66.
 
 ## Open questions
 

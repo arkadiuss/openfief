@@ -89,6 +89,8 @@ flowchart TB
 - **[P-18] Audit log.** An append-only, hash-chained log of every intent, policy decision with policy version, approval, order, fill, lease change and kill. Each decision also records the thesis version, input source tags, model and provider per role, and prompt and response hashes. OpenFief on one's own account is not an investment firm, but this is the record needed to debug, or stop trusting, an agent (see R-8 for what regulators expect of firms).
 - **[P-19] Dedicated account for broker-wall-only agents.** An agent whose only protection is the broker wall gets its own linked account (one fief per account), so the broker bounds that fief rather than a whole sleeve.
 - **[P-20] Guarantee level per agent.** Show each agent's guarantee level: "gateway + broker" or "broker wall only". An IBKR-native agent bypasses the gateway, so it only gets the broker wall.
+- **[P-67] Fief scope held by the core instead of capability tokens.** In place of P-11 (b)'s tokens, the core maps the agent's plugin identity (its projected ServiceAccount token, D-27) to its fief, and checks every intent against the fief's stored scope: instruments, sides, maximum notional and expiry. A kill or a revocation is then one update to the fief, effective on the next call. Every intent reaches the core anyway, so a token that can be narrowed offline adds a cryptographic dependency without stopping anything more.
+- **[P-68] Policy rules in Go.** In place of P-11 (d)'s OPA and Rego, the pre-trade rules are pure Go functions over the intent, the fief and the latest prices, with table tests, versioned as one rule set. Each PolicyDecision names the rules that matched and the rule set's version (P-18).
 
 What each layer stops:
 
