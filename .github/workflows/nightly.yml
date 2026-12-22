@@ -1,0 +1,36 @@
+# Nightly checks of main whose result can change with no commit (docs/dev/pipeline.md#nightly-vulnerability-check):
+# `task vuln` asks the vulnerability databases, and an advisory published today fails code that passed yesterday.
+# The same check runs in `task check`, but only when something is committed or pushed. A failed run shows red and
+# GitHub notifies the author. It runs by hand too (workflow_dispatch).
+name: Nightly
+
+on:
+  schedule:
+    # Nightly, off the hour, outside the busy morning hours.
+    - cron: '41 2 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: nightly-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  vuln:
+    name: task vuln
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          tools: 'false'
+          # npm audit reads package-lock.json; nothing is installed from it.
+          node: 'true'
+      - name: task vuln
+        run: task vuln

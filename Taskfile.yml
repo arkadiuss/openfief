@@ -489,6 +489,8 @@ tasks:
 
   vuln:
     desc: Vulnerability checks (govulncheck, npm audit)
+    # So it runs on a fresh checkout too, as the nightly workflow's job is.
+    deps: [tool:govulncheck, tool:gojq]
     cmds:
       - PATH='{{.BIN}}':"$PATH" bash scripts/vulncheck.sh {{.GO_MODULES}}
 
