@@ -257732,3 +257732,113 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-ask-ticket-sweep-schedule
+  - id: SYM-ask-followups-internal-modelrouter-app-ask-ask-bybudget
+    title: Ask.byBudget
+    status: active
+    sourceFile: internal/modelrouter/app/ask.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 3: Admit doesn''t check pricing), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:56:03.007Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-admit-priced
+      - type: implements
+        target: REQ-models-ask-question-limits
+  - id: SYM-ask-followups-internal-modelrouter-app-ask-ask-priced
+    title: Ask.priced
+    status: active
+    sourceFile: internal/modelrouter/app/ask.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 3: Admit doesn''t check pricing), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:56:10.981Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-admit-priced
+      - type: covered_by
+        target: TEST-models-ask-service-admit-priced
+      - type: implements
+        target: REQ-models-ask-question-limits
+  - id: SYM-ask-followups-internal-modelrouter-app-guards-router-priced
+    title: Router.Priced
+    status: active
+    sourceFile: internal/modelrouter/app/guards.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 3: Admit doesn''t check pricing), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:56:18.242Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-admit-priced
+      - type: implements
+        target: REQ-models-ask-question-limits
+      - type: implements
+        target: REQ-models-daily-budget
+  - id: SYM-ask-followups-internal-modelrouter-app-guards-router-checkprices
+    title: Router.checkPrices
+    status: active
+    sourceFile: internal/modelrouter/app/guards.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 3: Admit doesn''t check pricing), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:56:25.579Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-app-guards
+      - type: covered_by
+        target: TEST-models-ask-admit-priced
+      - type: implements
+        target: REQ-models-daily-budget
+  - id: SYM-ask-followups-internal-modelrouter-app-guards-test-testaskadmitrefusesaquestionthebudgetcouldnotcount
+    title: TestAskAdmitRefusesAQuestionTheBudgetCouldNotCountAndCountsNothing
+    status: active
+    sourceFile: internal/modelrouter/app/guards_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 3: Admit doesn''t check pricing), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:56:33.040Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-admit-priced
+  - id: SYM-ask-followups-internal-modelrouter-app-guards-test-checkpricedadmission
+    title: checkPricedAdmission
+    status: active
+    sourceFile: internal/modelrouter/app/guards_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 3: Admit doesn''t check pricing), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:56:40.680Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-admit-priced
+  - id: SYM-ask-followups-internal-modelrouter-connectapi-ask-guards-test-testadmitaskquestionrefusedwhenthebudgetcannotpricethemodel
+    title: TestAdmitAskQuestionRefusedWhenTheBudgetCannotPriceTheModel
+    status: active
+    sourceFile: internal/modelrouter/connectapi/ask_guards_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 3: Admit doesn''t check pricing), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:56:48.013Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-service-admit-priced
+  - id: SYM-ask-followups-internal-modelrouter-connectapi-ask-test-provider-runson
+    title: provider.runsOn
+    status: active
+    sourceFile: internal/modelrouter/connectapi/ask_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 3: Admit doesn''t check pricing), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:56:55.316Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-service-admit-priced

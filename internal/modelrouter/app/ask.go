@@ -147,11 +147,13 @@ type Admission struct {
 // Admit decides whether a question the Ask box is about to send a model may
 // go, once per question and not per call of its tool loop, and counts it when
 // it may. It does so before the first call: first the day's budget, which
-// costs the person nothing when it is spent, then the limits per session and,
-// when address is known, per address. address is the IP address of the asker
-// as the core's front door found it, which this does not check beyond its
-// form: an unparseable one counts as unknown and leaves the address limit
-// out. An IPv6 address is counted as its /64, since a person with one has
+// costs the person nothing when it is spent, then whether the budget could
+// count the question's first call at all (priced), an error wrapping
+// modelrouter.ErrUnpriceable that counts nothing when it couldn't, then the
+// limits per session and, when address is known, per address. address is the
+// IP address of the asker as the core's front door found it, which this does
+// not check beyond its form: an unparseable one counts as unknown and leaves
+// the address limit out. An IPv6 address is counted as its /64, since a person with one has
 // the whole network. It writes no audit entry: nothing is called, and a
 // refused call is audited when one is made.
 func (a *Ask) Admit(ctx context.Context, origin, sessionToken, address string) (Admission, error) {
@@ -159,12 +161,8 @@ func (a *Ask) Admit(ctx context.Context, origin, sessionToken, address string) (
 	if err != nil {
 		return Admission{}, err
 	}
-	state, err := a.router.BudgetState(ctx)
-	if err != nil {
-		return Admission{}, fmt.Errorf("reading the day's budget: %w", err)
-	}
-	if state.Spent {
-		return Admission{Decision: AdmitBudgetSpent, ResetsAt: state.ResetsAt}, nil
+	if refused, budgetErr := a.byBudget(ctx, who); budgetErr != nil || refused.Decision != "" {
+		return refused, budgetErr
 	}
 	limits := a.limits
 	if who.Kind == ActorViewer {
@@ -330,6 +328,50 @@ func (a *Ask) Generate(ctx context.Context, origin, sessionToken, ticket string,
 		return modelrouter.Result{}, a.router.RecordRefusal(context.WithoutCancel(ctx), modelrouter.RoleAsk, who, fmt.Errorf("the Ask box's answer: %w", unkept))
 	}
 	return res, nil
+}
+
+// byBudget decides a question of who by the day's budget, before it is
+// counted: a spent budget is AdmitBudgetSpent with when it starts over, a
+// first call the budget couldn't count an error (priced), and otherwise the
+// zero Admission, which lets the question on.
+func (a *Ask) byBudget(ctx context.Context, who Actor) (Admission, error) {
+	state, err := a.router.BudgetState(ctx)
+	if err != nil {
+		return Admission{}, fmt.Errorf("reading the day's budget: %w", err)
+	}
+	if state.Spent {
+		return Admission{Decision: AdmitBudgetSpent, ResetsAt: state.ResetsAt}, nil
+	}
+	return Admission{}, a.priced(ctx, who)
+}
+
+// priced refuses, before the question is counted, a question of who whose
+// first call the day's budget couldn't count (Router.Priced): a call that
+// offers tools with the question's T0, and T1 when opinions are on for who,
+// as the honest UI's first call is. Without that, after a restart while the
+// providers have not yet listed their models, every call of an admitted
+// question would be refused with modelrouter.ErrNoPrice and the question
+// still counted. Without a budget it reads nothing.
+func (a *Ask) priced(ctx context.Context, who Actor) error {
+	if !a.router.guards.Budget.Enabled() {
+		return nil
+	}
+	opinions, err := a.opinionsFor(ctx, who)
+	if err != nil {
+		return err
+	}
+	tags := []modelrouter.DataTier{modelrouter.DataTierT0}
+	if opinions == modelrouter.OpinionsOn {
+		tags = append(tags, modelrouter.DataTierT1)
+	}
+	tiers, err := modelrouter.NewDataTierSet(tags)
+	if err != nil {
+		return fmt.Errorf("the question's tiers: %w", err)
+	}
+	if pricedErr := a.router.Priced(ctx, modelrouter.RoleAsk, tiers, modelrouter.Needs{Tools: true}); pricedErr != nil {
+		return fmt.Errorf("pricing the question's models: %w", pricedErr)
+	}
+	return nil
 }
 
 // askCall is a call of the question its ticket let through: the call, its

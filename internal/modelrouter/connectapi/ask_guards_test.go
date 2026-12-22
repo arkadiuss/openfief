@@ -93,7 +93,8 @@ func newGuardedAsk(t *testing.T, g app.Guards, limits modelrouter.QuestionLimits
 		Policy: modelrouter.DataTierPolicy{modelrouter.DataTierT2: {m}, modelrouter.DataTierT0: {m}},
 	}}
 	prov := &slowProvider{
-		provider: &provider{reply: modelrouter.Result{Content: "the answer", Finish: modelrouter.FinishStop}},
+		// Unpriced but free: the model runs on the owner's hardware.
+		provider: &provider{reply: modelrouter.Result{Content: "the answer", Finish: modelrouter.FinishStop}, location: modelrouter.LocationOwnerHardware},
 		started:  make(chan struct{}, 4), release: make(chan struct{}, 4),
 	}
 	aud := &audit{}
@@ -277,11 +278,32 @@ func TestGenerateAskRefusedByTheBudgetSaysSoAndWhen(t *testing.T) {
 	}
 }
 
+// TestAdmitAskQuestionRefusedWhenTheBudgetCannotPriceTheModel checks that a
+// question whose model the budget couldn't count, an unpriced one a third
+// party runs, is refused at admission with FAILED_PRECONDITION, as its call
+// would be, and is not counted.
+func TestAdmitAskQuestionRefusedWhenTheBudgetCannotPriceTheModel(t *testing.T) {
+	t.Parallel()
+	f := newGuardedAsk(t, app.Guards{Budget: budgetOf(t, "1"), Usage: usageOf{}}, modelrouter.QuestionLimits{PerHour: 10})
+	f.provider.runsOn("")
+	_, err := f.admit("read", "198.51.100.7")
+	var ce *connect.Error
+	if !errors.As(err, &ce) || ce.Code() != connect.CodeFailedPrecondition || !strings.Contains(ce.Message(), modelrouter.ErrNoPrice.Error()) {
+		t.Fatalf("error = %v, want FAILED_PRECONDITION naming ErrNoPrice", err)
+	}
+	if len(f.questions.asked) != 0 || len(f.provider.requests) != 0 {
+		t.Errorf("a question the budget can't count was counted (%d) or sent (%d)", len(f.questions.asked), len(f.provider.requests))
+	}
+}
+
 func TestGenerateAskRefusedWhenTheBudgetCannotPriceTheModel(t *testing.T) {
 	t.Parallel()
-	// The model's entry has no price and its provider isn't known to run on the owner's hardware.
 	f := newGuardedAsk(t, app.Guards{Budget: budgetOf(t, "5"), Usage: usageOf{}}, modelrouter.QuestionLimits{})
-	err := f.generate(f.ticket(t))
+	ticket := f.ticket(t)
+	// After the question's admission the model's provider no longer says it
+	// runs on the owner's hardware, and its entry has no price.
+	f.provider.runsOn("")
+	err := f.generate(ticket)
 	var ce *connect.Error
 	if !errors.As(err, &ce) || ce.Code() != connect.CodeFailedPrecondition {
 		t.Fatalf("error = %v, want FAILED_PRECONDITION", err)
