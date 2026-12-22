@@ -185161,6 +185161,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-plugins-model-openai-chat
+      - type: covered_by
+        target: TEST-plugins-model-openai-tool-call-ids
+      - type: covered_by
+        target: TEST-plugins-model-openai-tool-call-ids-round-trip
       - type: implements
         target: REQ-models-openai-compatible-plugin
   - id: SYM-models-plugins-model-openai-chat-chat-client-post
@@ -257498,3 +257502,124 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-models-ask-tickets-pg-tool-call-ids
+  - id: SYM-models-plugins-model-openai-chat-unique-call-ids
+    title: uniqueCallIDs
+    status: active
+    sourceFile: plugins/model-openai/openaichat/chat.go
+    origin:
+      kind: agent
+      ref: 'alpha.2 review finding: a local OpenAI-compatible server''s empty or repeated tool-call IDs fail every tool-using Ask question since ErrAskToolCallID, relayed by the orchestrator, 2026-12-22'
+      recorded_at: 2026-12-22T20:48:55.821Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-model-openai-tool-call-ids
+      - type: covered_by
+        target: TEST-plugins-model-openai-tool-call-ids-round-trip
+      - type: implements
+        target: REQ-models-openai-compatible-plugin
+  - id: SYM-models-plugins-model-openai-chat-test-tool-calls-reply
+    title: toolCallsReply
+    status: active
+    sourceFile: plugins/model-openai/openaichat/chat_test.go
+    origin:
+      kind: agent
+      ref: 'alpha.2 review finding: a local OpenAI-compatible server''s empty or repeated tool-call IDs fail every tool-using Ask question since ErrAskToolCallID, relayed by the orchestrator, 2026-12-22'
+      recorded_at: 2026-12-22T20:49:11.711Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-model-openai-tool-call-ids
+  - id: SYM-models-plugins-model-openai-chat-test-test-complete-gives-each-tool-call-an-id-of-its-own
+    title: TestCompleteGivesEachToolCallAnIDOfItsOwn
+    status: active
+    sourceFile: plugins/model-openai/openaichat/chat_test.go
+    origin:
+      kind: agent
+      ref: 'alpha.2 review finding: a local OpenAI-compatible server''s empty or repeated tool-call IDs fail every tool-using Ask question since ErrAskToolCallID, relayed by the orchestrator, 2026-12-22'
+      recorded_at: 2026-12-22T20:49:19.366Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-model-openai-tool-call-ids
+  - id: SYM-plugins-callids-test-same-id-server
+    title: sameIDServer
+    status: active
+    sourceFile: plugins/model-openai/callids_test.go
+    origin:
+      kind: agent
+      ref: 'alpha.2 review finding: a local OpenAI-compatible server''s empty or repeated tool-call IDs fail every tool-using Ask question since ErrAskToolCallID, relayed by the orchestrator, 2026-12-22'
+      recorded_at: 2026-12-22T20:49:27.342Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-model-openai-tool-call-ids-round-trip
+  - id: SYM-plugins-callids-test-same-id-server-serve-http
+    title: sameIDServer.ServeHTTP
+    status: active
+    sourceFile: plugins/model-openai/callids_test.go
+    origin:
+      kind: agent
+      ref: 'alpha.2 review finding: a local OpenAI-compatible server''s empty or repeated tool-call IDs fail every tool-using Ask question since ErrAskToolCallID, relayed by the orchestrator, 2026-12-22'
+      recorded_at: 2026-12-22T20:49:34.834Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-model-openai-tool-call-ids-round-trip
+  - id: SYM-plugins-callids-test-unmatched-result
+    title: unmatchedResult
+    status: active
+    sourceFile: plugins/model-openai/callids_test.go
+    origin:
+      kind: agent
+      ref: 'alpha.2 review finding: a local OpenAI-compatible server''s empty or repeated tool-call IDs fail every tool-using Ask question since ErrAskToolCallID, relayed by the orchestrator, 2026-12-22'
+      recorded_at: 2026-12-22T20:49:42.841Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-model-openai-tool-call-ids-round-trip
+  - id: SYM-plugins-callids-test-test-a-question-round-trips-on-a-server-that-reuses-tool-call-ids
+    title: TestAQuestionRoundTripsOnAServerThatReusesToolCallIDs
+    status: active
+    sourceFile: plugins/model-openai/callids_test.go
+    origin:
+      kind: agent
+      ref: 'alpha.2 review finding: a local OpenAI-compatible server''s empty or repeated tool-call IDs fail every tool-using Ask question since ErrAskToolCallID, relayed by the orchestrator, 2026-12-22'
+      recorded_at: 2026-12-22T20:49:50.613Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-model-openai-tool-call-ids-round-trip
+  - id: SYM-models-plugins-model-openai-chat-held-call-ids
+    title: heldCallIDs
+    status: active
+    sourceFile: plugins/model-openai/openaichat/chat.go
+    origin:
+      kind: agent
+      ref: 'alpha.2 review finding: a local OpenAI-compatible server''s empty or repeated tool-call IDs fail every tool-using Ask question since ErrAskToolCallID, relayed by the orchestrator, 2026-12-22'
+      recorded_at: 2026-12-22T20:57:05.407Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-model-openai-tool-call-ids
+      - type: covered_by
+        target: TEST-plugins-model-openai-tool-call-ids-round-trip
+      - type: implements
+        target: REQ-models-openai-compatible-plugin
+  - id: SYM-plugins-callids-test-call-ids-of
+    title: callIDsOf
+    status: active
+    sourceFile: plugins/model-openai/callids_test.go
+    origin:
+      kind: agent
+      ref: 'alpha.2 review finding: a local OpenAI-compatible server''s empty or repeated tool-call IDs fail every tool-using Ask question since ErrAskToolCallID, relayed by the orchestrator, 2026-12-22'
+      recorded_at: 2026-12-22T20:57:13.521Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-model-openai-tool-call-ids-round-trip
+  - id: SYM-plugins-callids-test-ask-with-tools
+    title: askWithTools
+    status: active
+    sourceFile: plugins/model-openai/callids_test.go
+    origin:
+      kind: agent
+      ref: 'alpha.2 review finding: a local OpenAI-compatible server''s empty or repeated tool-call IDs fail every tool-using Ask question since ErrAskToolCallID, relayed by the orchestrator, 2026-12-22'
+      recorded_at: 2026-12-22T20:57:21.144Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-model-openai-tool-call-ids-round-trip

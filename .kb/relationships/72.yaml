@@ -1028,3 +1028,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-54298242a058
+  - type: specified_by
+    from: REQ-models-openai-compatible-plugin
+    to: SCEN-models-openai-tool-call-ids-own
+    created_at: 2026-12-22T20:48:38.605Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a084c9bd53a1

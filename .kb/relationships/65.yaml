@@ -1238,3 +1238,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ed93f5fda679
+  - type: implements
+    from: SYM-models-plugins-model-openai-chat-held-call-ids
+    to: REQ-models-openai-compatible-plugin
+    created_at: 2026-12-22T20:57:09.564Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7aee40b4b631
+  - type: covered_by
+    from: SYM-models-plugins-model-openai-chat-held-call-ids
+    to: TEST-plugins-model-openai-tool-call-ids
+    created_at: 2026-12-22T20:57:09.621Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-100e31287c0e
+  - type: covered_by
+    from: SYM-models-plugins-model-openai-chat-held-call-ids
+    to: TEST-plugins-model-openai-tool-call-ids-round-trip
+    created_at: 2026-12-22T20:57:09.662Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af4c10757f3e

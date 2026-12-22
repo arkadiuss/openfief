@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -518,3 +519,70 @@ func TestCompleteReadsTheCostAndTheServingProvider(t *testing.T) {
 // noWait is the Wait of a client whose test does not look at the wait before a
 // 429's retry: it returns at once.
 func noWait(context.Context, time.Duration) error { return nil }
+
+// toolCallsReply is a completion whose answer calls lookup once under each of ids.
+func toolCallsReply(ids ...string) string {
+	calls := make([]string, 0, len(ids))
+	for _, id := range ids {
+		calls = append(calls, fmt.Sprintf(`{"id":%q,"type":"function","function":{"name":"lookup","arguments":"{}"}}`, id))
+	}
+	return `{"choices":[{"message":{"content":null,"tool_calls":[` + strings.Join(calls, ",") + `]},"finish_reason":"tool_calls"}]}`
+}
+
+func TestCompleteGivesEachToolCallAnIDOfItsOwn(t *testing.T) {
+	t.Parallel()
+	// earlier is a conversation whose first answer called lookup as call_0
+	// and got its result.
+	earlier := []Message{
+		{Role: "user", Content: "hi"},
+		{Role: "assistant", ToolCalls: []ToolCall{{ID: "call_0", Name: "lookup", Arguments: "{}"}}},
+		{Role: "tool", Content: "result", ToolCallID: "call_0"},
+	}
+	tests := []struct {
+		name     string
+		messages []Message
+		ids      []string
+		want     []string
+	}{
+		{"an empty ID gets one", []Message{{Role: "user", Content: "hi"}}, []string{""}, []string{"ofc000001"}},
+		{
+			"a second call under the answer's ID gets another",
+			[]Message{{Role: "user", Content: "hi"}},
+			[]string{"call_0", "call_0"},
+			[]string{"call_0", "ofc000001"},
+		},
+		{"an ID an earlier answer holds gets another", earlier, []string{"call_0"}, []string{"ofc000001"}},
+		{
+			"an ID only a tool result holds gets another",
+			[]Message{{Role: "user", Content: "hi"}, {Role: "tool", Content: "result", ToolCallID: "call_0"}},
+			[]string{"call_0"},
+			[]string{"ofc000001"},
+		},
+		{
+			"a new ID skips what the conversation and the answer hold",
+			append(slices.Clone(earlier),
+				Message{Role: "assistant", ToolCalls: []ToolCall{{ID: "ofc000001", Name: "lookup", Arguments: "{}"}}},
+				Message{Role: "tool", Content: "result", ToolCallID: "ofc000001"}),
+			[]string{"", "call_0", "ofc000002"},
+			[]string{"ofc000003", "ofc000004", "ofc000002"},
+		},
+		{"a good unique ID is kept as is", earlier, []string{"call_1", "call_2"}, []string{"call_1", "call_2"}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			_, c := newFake(t, toolCallsReply(tt.ids...))
+			reply, err := c.Complete(t.Context(), &Request{Model: "m", Messages: tt.messages})
+			if err != nil {
+				t.Fatalf("complete: %v", err)
+			}
+			got := make([]string, 0, len(reply.ToolCalls))
+			for _, tc := range reply.ToolCalls {
+				got = append(got, tc.ID)
+			}
+			if diff := cmp.Diff(tt.want, got); diff != "" {
+				t.Errorf("tool call IDs (-want +got):\n%s", diff)
+			}
+		})
+	}
+}

@@ -1217,3 +1217,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a582aaa1ae29
+  - type: executable_for
+    from: SYM-plugins-callids-test-unmatched-result
+    to: TEST-plugins-model-openai-tool-call-ids-round-trip
+    created_at: 2026-12-22T20:49:47.047Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb17108b8693

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-models-openai-compatible-plugin",
+  "sourceFile": "plugins/model-openai/openaichat/chat.go",
+  "symbol": "uniqueCallIDs",
+  "verdict": "keeps",
+  "note": "Replaces only empty or reused IDs; no wire-format or config change, so servers with poor IDs keep working. Author approved directly.",
+  "statementHash": "sha256:fe21b10435ca928d10f89b33f0ca76d13867898e73044ce97ebf083b336b7a96",
+  "codeHash": "sha256:2f8a96bb1fa143dd8943525253e07fd9aabff4002ef61f2e57c3dd059bb55b5c",
+  "startLine": 319,
+  "endLine": 343,
+  "recordedAt": "2026-12-22T21:18:18.267Z"
+}
