@@ -1196,3 +1196,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-92bb4d3b9972
+  - type: specified_by
+    from: REQ-decision-d231-3-core-enforces-the-roles-limits
+    to: SCEN-models-ask-question-ticket-and-caps
+    created_at: 2026-11-27T07:43:14.805Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97482dbfd67a
+  - type: executable_for
+    from: SYM-plugins-callids-test-same-id-server
+    to: TEST-plugins-model-openai-tool-call-ids-round-trip
+    created_at: 2026-12-22T20:49:31.517Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c1581d71188

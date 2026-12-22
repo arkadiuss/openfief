@@ -1224,3 +1224,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c12379e4f4e4
+  - type: implements
+    from: SYM-d231-internal-modelrouter-app-asktickets-memorytickets-updateaskticket
+    to: REQ-decision-d231-3-core-enforces-the-roles-limits
+    created_at: 2026-11-27T07:49:28.103Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7870b88b5621
+  - type: covered_by
+    from: SYM-d231-internal-modelrouter-app-asktickets-memorytickets-updateaskticket
+    to: TEST-models-ask-door-tiers-and-tickets
+    created_at: 2026-11-27T07:49:28.156Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd24f3c9297d
+  - type: implements
+    from: SYM-d231-internal-modelrouter-postgres-asktickets-store-issueaskticket
+    to: REQ-decision-d231-3-core-enforces-the-roles-limits
+    created_at: 2026-11-27T07:49:46.638Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fd24ce17e1a
+  - type: covered_by
+    from: SYM-d231-internal-modelrouter-postgres-asktickets-store-issueaskticket
+    to: TEST-models-ask-tickets-persisted
+    created_at: 2026-11-27T07:49:46.694Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-beed3dab69ed

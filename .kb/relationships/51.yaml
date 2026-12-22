@@ -1133,3 +1133,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6057e75aec34
+  - type: executable_for
+    from: SYM-d231-internal-modelrouter-connectapi-ask-test-testaskservicecapsanoutputlimitofzero
+    to: TEST-models-ask-service-tiers-and-tickets
+    created_at: 2026-11-27T07:53:57.818Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2daded968a7
+  - type: executable_for
+    from: SYM-d231-internal-modelrouter-postgres-asktickets-test-testaskticketsareusedtoolcallidkeepsnothing
+    to: TEST-models-ask-tickets-pg-tool-call-ids
+    created_at: 2026-12-22T17:02:10.997Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-849e7eba72d8

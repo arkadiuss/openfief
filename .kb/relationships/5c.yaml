@@ -1245,3 +1245,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-174719173a24
+  - type: implements
+    from: SYM-d231-internal-modelrouter-askticket-defaultaskcaps
+    to: REQ-decision-d231-3-core-enforces-the-roles-limits
+    created_at: 2026-11-27T07:47:31.682Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52e3b99672b6
+  - type: covered_by
+    from: SYM-d231-internal-modelrouter-askticket-defaultaskcaps
+    to: TEST-models-ask-ticket-caps
+    created_at: 2026-11-27T07:47:31.763Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-559c3889f382

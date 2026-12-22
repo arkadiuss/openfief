@@ -1007,3 +1007,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e38289eb512d
+  - type: executable_for
+    from: SYM-d231-internal-modelrouter-postgres-asktickets-test-testaskticketsafailingchangestoresnothing
+    to: TEST-models-ask-tickets-persisted
+    created_at: 2026-11-27T07:58:33.638Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3e64b130dec

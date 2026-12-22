@@ -923,3 +923,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-80ede40234a6
+  - type: executable_for
+    from: SYM-d231-internal-modelrouter-app-askticket-test-testaskgeneratecapstoolcalls
+    to: TEST-models-ask-door-tiers-and-tickets
+    created_at: 2026-11-27T07:58:25.038Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-504c994f7416

@@ -1294,3 +1294,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f3460ababef0
+  - type: validates
+    from: TEST-core-ask-only-the-built-in-ui
+    to: REQ-decision-d231-4-only-the-built-in-ui-asks
+    created_at: 2026-11-27T07:43:34.278Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c73a653fcfe
+  - type: validates
+    from: TEST-core-ask-only-the-built-in-ui
+    to: SCEN-core-ask-only-the-built-in-ui
+    created_at: 2026-11-27T07:43:34.369Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6bdd0f89b6fa

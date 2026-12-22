@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-models-data-tiers-deny-by-default",
+  "sourceFile": "internal/modelrouter/app/router.go",
+  "symbol": "Router.Generate",
+  "verdict": "keeps",
+  "note": "Generate still reads message tiers and denies by default; GenerateWithTiers only substitutes core-decided tiers. Author approved directly 27 Nov.",
+  "statementHash": "sha256:083909b510696b00af031d7f55a52f694376414caaa41ee61ddce94c2359f929",
+  "codeHash": "sha256:2d931e2b0ebdb9292284ed23217665019646b77286e62c9699184dca43791b79",
+  "startLine": 113,
+  "endLine": 115,
+  "recordedAt": "2026-11-27T08:43:33.898Z"
+}

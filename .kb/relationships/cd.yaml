@@ -1322,3 +1322,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ed70eac9f48f
+  - type: executable_for
+    from: SYM-models-plugins-model-openai-chat-test-test-complete-gives-each-tool-call-an-id-of-its-own
+    to: TEST-plugins-model-openai-tool-call-ids
+    created_at: 2026-12-22T20:49:23.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc412270deaa

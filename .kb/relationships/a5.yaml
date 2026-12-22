@@ -1119,3 +1119,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6a3f6c6e62f8
+  - type: executable_for
+    from: SYM-d231-internal-modelrouter-connectapi-ask-test-askfixture-checktoolsandaudit
+    to: TEST-models-ask-service-tiers-and-tickets
+    created_at: 2026-11-27T09:54:46.973Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65678b61b1dc

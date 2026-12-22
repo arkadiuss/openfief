@@ -1084,3 +1084,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8cfa92a82cc1
+  - type: verified_by
+    from: SCEN-models-openai-tool-call-ids-own
+    to: TEST-plugins-model-openai-tool-call-ids
+    created_at: 2026-12-22T20:48:30.436Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-886a9a15feb8
+  - type: verified_by
+    from: SCEN-models-openai-tool-call-ids-own
+    to: TEST-plugins-model-openai-tool-call-ids-round-trip
+    created_at: 2026-12-22T20:48:30.515Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c55dedf8e71

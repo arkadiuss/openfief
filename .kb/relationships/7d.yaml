@@ -1413,3 +1413,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0e71d22e02f9
+  - type: validates
+    from: TEST-models-ask-tiers-placed
+    to: REQ-decision-d231-3-tier-from-provenance-never-a-label
+    created_at: 2026-11-27T09:55:18.785Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e764f28f5c1
+  - type: validates
+    from: TEST-models-ask-tiers-placed
+    to: REQ-models-market-price-tier-v2
+    created_at: 2026-11-27T09:55:18.888Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8920d1c3365f
+  - type: validates
+    from: TEST-models-ask-tiers-placed
+    to: SCEN-models-ask-tiers-from-provenance
+    created_at: 2026-11-27T09:55:18.960Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c82e7a864ed4

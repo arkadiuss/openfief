@@ -323,6 +323,64 @@ func TestKubeCallers(t *testing.T) {
 	}
 }
 
+// TestBrowserCallers checks who may call the Ask box's door (D-203, D-208):
+// only the view plugin that serves browsers, the built-in UI, which its grant's
+// browser path tells apart; another view plugin, a connector, the core and a
+// token nobody issued are refused, and so is everyone outside a cluster.
+func TestBrowserCallers(t *testing.T) {
+	t.Parallel()
+	plugin := func(name string, effective map[string]any) runtime.Object {
+		return &unstructured.Unstructured{Object: map[string]any{
+			"apiVersion": "openfief.io/v1alpha1", "kind": "Plugin",
+			"metadata": map[string]any{"name": name, "namespace": "openfief"},
+			"status":   map[string]any{"effective": effective},
+		}}
+	}
+	dyn := dynamicfake.NewSimpleDynamicClientWithCustomListKinds(runtime.NewScheme(),
+		map[schema.GroupVersionResource]string{ingestkube.PluginResource(): "PluginList"},
+		plugin("ui", map[string]any{"capabilities": []any{"view"}, "browserPaths": []any{"/"}}),
+		plugin("ghostfolio", map[string]any{"capabilities": []any{"view"}}),
+		plugin("ibkr-main", map[string]any{"capabilities": []any{"connector"}, "browserPaths": []any{"/x"}}))
+	client := fake.NewClientset()
+	client.PrependReactor("create", "tokenreviews", reviewTokens(map[string]string{
+		jwtFor("ui"): "system:serviceaccount:openfief:plugin-ui", jwtFor("ghost"): "system:serviceaccount:openfief:plugin-ghostfolio",
+		jwtFor("ibkr"): "system:serviceaccount:openfief:plugin-ibkr-main", jwtFor("core"): "system:serviceaccount:openfief:openfief-core",
+	}))
+	browser, err := newBrowserCallers(&cluster{client: client, dynamic: dyn, namespace: "openfief"}, time.Now, quiet())
+	if err != nil {
+		t.Fatalf("newBrowserCallers: %v", err)
+	}
+	views, err := newCallers(&cluster{client: client, dynamic: dyn, namespace: "openfief"}, time.Now, quiet())
+	if err != nil {
+		t.Fatalf("newCallers: %v", err)
+	}
+	if name, viewErr := views.VerifyCaller(t.Context(), jwtFor("ghost")); viewErr != nil || name != "ghostfolio" {
+		t.Fatalf("the view plugins' callers refuse ghostfolio: %q, %v", name, viewErr)
+	}
+	tests := []struct {
+		token, want string
+	}{
+		{token: jwtFor("ui"), want: "ui"},
+		{token: jwtFor("ghost")}, // a view plugin that serves no browser
+		{token: jwtFor("ibkr")},  // a connector, even with a browser path
+		{token: jwtFor("core")},
+		{token: jwtFor("stolen")},
+	}
+	for _, tt := range tests {
+		got, verifyErr := browser.VerifyCaller(t.Context(), tt.token)
+		if refused := errors.Is(verifyErr, identityconnect.ErrCallerRefused); refused != (tt.want == "") || got != tt.want {
+			t.Errorf("VerifyCaller(%s) = %q, %v; want %q", tt.token, got, verifyErr, tt.want)
+		}
+	}
+	outside, err := newBrowserCallers(nil, time.Now, quiet())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := outside.VerifyCaller(t.Context(), jwtFor("ui")); !errors.Is(err, identityconnect.ErrCallerRefused) {
+		t.Errorf("outside a cluster = %v, want refused", err)
+	}
+}
+
 // jwtFor is a synthetic, unsigned token shaped like a projected
 // ServiceAccount token, whose subject is name.
 func jwtFor(name string) string {

@@ -1399,3 +1399,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-513a39b232a2
+  - type: implements
+    from: SYM-d231-internal-views-ui-askmodel-askticketof
+    to: REQ-decision-d231-3-core-enforces-the-roles-limits
+    created_at: 2026-11-27T07:57:24.716Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df81602f2e32
+  - type: covered_by
+    from: SYM-d231-internal-views-ui-askmodel-askticketof
+    to: TEST-ui-ask-guards
+    created_at: 2026-11-27T07:57:24.865Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d7bfcd355fa

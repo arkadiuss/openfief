@@ -1308,3 +1308,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-46e2d947b6df
+  - type: validates
+    from: TEST-models-ask-service-tiers-and-tickets
+    to: REQ-decision-d231-3-tier-from-provenance-never-a-label
+    created_at: 2026-11-27T07:43:30.492Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e5befce620c
+  - type: validates
+    from: TEST-models-ask-service-tiers-and-tickets
+    to: REQ-decision-d231-3-core-enforces-the-roles-limits
+    created_at: 2026-11-27T07:43:30.590Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b892d5b3b98
+  - type: validates
+    from: TEST-models-ask-service-tiers-and-tickets
+    to: SCEN-models-ask-tiers-from-provenance
+    created_at: 2026-11-27T07:43:30.655Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-607345264446
+  - type: validates
+    from: TEST-models-ask-service-tiers-and-tickets
+    to: SCEN-models-ask-question-ticket-and-caps
+    created_at: 2026-11-27T07:43:30.697Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-910d52479785
+  - type: validates
+    from: TEST-models-ask-service-tiers-and-tickets
+    to: REQ-models-ask-box-tool-results-tiered
+    created_at: 2026-11-27T07:43:30.741Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c5ae12ed3e5

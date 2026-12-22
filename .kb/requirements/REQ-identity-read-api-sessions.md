@@ -1,6 +1,6 @@
 ---
 title: The read API must authenticate a bearer token as the owner when it is a valid session of any scope or a valid read-scoped script token.
-status: open
+status: closed
 text_ref: design-decisions:D-83#1
 tags:
   - strict-modeling

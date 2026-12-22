@@ -198,12 +198,14 @@ func historyOptions(pool *pgxpool.Pool, vstore *valuationpg.Store) viewsapp.Opti
 // onboarding services, the SettingsService (D-78, D-113), the
 // TransferService (D-105), the AttentionService (D-130) and the
 // CashCheckpointService (D-158), to the view
-// plugins callers accepts (D-69, D-79, D-115). The read API
+// plugins callers accepts (D-69, D-79, D-115), and the AskModelService
+// (D-203) to the plugins askCallers accepts, the one that serves browsers
+// alone. The read API
 // lists the installed plugins from installed, and without it, outside a
 // cluster, answers that they are unknown. Start the River client to run
 // the workers.
 func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func() time.Time, log *slog.Logger,
-	callers identityconnect.Callers, installed *viewskube.Plugins,
+	callers, askCallers identityconnect.Callers, installed *viewskube.Plugins,
 ) (*core, error) {
 	vstore, err := joinedStore(pool)
 	if err != nil {
@@ -258,7 +260,7 @@ func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func
 	plugin = withIngestServices(plugin, deps, owners, callers, log)
 	plugin = withOnboardingServices(plugin, newSleeves(acc.sleeves, auth, cfg.Auth.Origins),
 		newAccounts(deps, owners, accountTerms{recorder, vstore}), auth, callers, log)
-	plugin = withSettingsService(withAskModelService(withModelSettingsService(plugin, agents.settings, callers, log), agents.ask, callers, log),
+	plugin = withSettingsService(withAskModelService(withModelSettingsService(plugin, agents.settings, callers, log), agents.ask, askCallers, log),
 		newSettings(recorder, vstore, valuationOwners(auth, cfg.Auth.Origins), cfg),
 		newChartStarts(auth, cfg.Auth.Origins, authz, vstore, l), callers, log)
 	plugin = withPluginMetricsFromEnv(withThesisService(withLedgerEntries(plugin, l, ledgerOwners(auth, cfg.Auth.Origins, authz), attn.items, names, callers, log),

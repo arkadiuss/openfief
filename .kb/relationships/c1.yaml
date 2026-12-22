@@ -1329,3 +1329,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dddf7de6d97d
+  - type: executable_for
+    from: SYM-d231-internal-modelrouter-connectapi-ask-guards-test-usagelater
+    to: TEST-models-connectapi-ask-guards
+    created_at: 2026-11-27T09:06:04.883Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8fc7102f72d2

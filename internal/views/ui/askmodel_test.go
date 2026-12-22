@@ -361,7 +361,8 @@ func toolMessages(msgs []askMessage) []askMessage {
 // TestModelLoopIsBounded checks the loop's limits (D-203, D-208): up to five
 // calls of the model that offer the tools and one last that offers none so
 // the model must answer, and at most ten tools run, the calls beyond that
-// refused.
+// refused; once the model has asked for ten, no round offers tools again,
+// which the core would refuse past its own cap of tool calls.
 func TestModelLoopIsBounded(t *testing.T) {
 	t.Parallel()
 	f := newLoopFixture(t, tierT0, tierT2)
@@ -374,12 +375,9 @@ func TestModelLoopIsBounded(t *testing.T) {
 		t.Fatal(err)
 	}
 	limits := DefaultAskLimits()
-	// Every round offers the tools but the last, which must answer with what it has.
-	wantOffered := make([]int, 0, limits.ToolRounds+1)
-	for range limits.ToolRounds {
-		wantOffered = append(wantOffered, f.toldWithoutPrices())
-	}
-	wantOffered = append(wantOffered, 0)
+	// Each round offers the tools while the model has asked for fewer than ten
+	// calls, three a round: rounds 1 to 4; the rest offer none.
+	wantOffered := []int{f.toldWithoutPrices(), f.toldWithoutPrices(), f.toldWithoutPrices(), f.toldWithoutPrices(), 0, 0}
 	if diff := cmp.Diff(wantOffered, f.port.offered); diff != "" {
 		t.Errorf("tools offered per round (-want +got):\n%s", diff)
 	}
@@ -394,6 +392,25 @@ func TestModelLoopIsBounded(t *testing.T) {
 		return strings.Contains(m.Content, "too many tool calls")
 	}) {
 		t.Errorf("no tool call was refused for the limit")
+	}
+}
+
+// TestModelLoopOffersToolsForFiveRoundsUnderTheCallLimit checks that a model
+// that asks for one tool a round is offered the tools for the five rounds and
+// not after.
+func TestModelLoopOffersToolsForFiveRoundsUnderTheCallLimit(t *testing.T) {
+	t.Parallel()
+	f := newLoopFixture(t, tierT0, tierT2)
+	one := askCall{ID: "c", Name: "value", Args: `{}`}
+	for range 10 {
+		f.port.replies = append(f.port.replies, calling(one))
+	}
+	if _, err := f.ask("endless"); err != nil {
+		t.Fatal(err)
+	}
+	told := f.toldWithoutPrices()
+	if diff := cmp.Diff([]int{told, told, told, told, told, 0}, f.port.offered); diff != "" {
+		t.Errorf("tools offered per round (-want +got):\n%s", diff)
 	}
 }
 
