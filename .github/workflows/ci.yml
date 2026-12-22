@@ -160,6 +160,27 @@ jobs:
       - name: task test:race
         run: task test:race
 
+  test-authz:
+    # The authorization contract test (task test:authz, D-164): a real SpiceDB in testing mode, in memory on a
+    # loopback port, must answer every holder and action as identity.MayAct does. The task builds the pinned
+    # SpiceDB into .bin/ on first use, which takes minutes; the setup action caches it.
+    name: task test:authz
+    needs: plan
+    if: needs.plan.outputs.code == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          tools: 'false'
+      - name: task test:authz
+        run: task test:authz
+
   ui-browser:
     # The browser checks of the built-in UI (ui-browser.yml): on a pull request that can affect the UI (task
     # ci:plan's ui=true), and on every push to main. release.yml runs them too and builds nothing until they pass.
