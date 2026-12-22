@@ -153,7 +153,9 @@ func TestAskTicketsKeepTheCallsHandedOut(t *testing.T) {
 		if err != nil {
 			return tk, fmt.Errorf("taking a call: %w", err)
 		}
-		tk.Settle(call, []modelrouter.Tool{{Name: "show"}}, []modelrouter.ToolCall{{ID: "a", Name: "show"}, {ID: "b", Name: "quote"}}, 3)
+		if err := tk.Settle(call, []modelrouter.Tool{{Name: "show"}}, []modelrouter.ToolCall{{ID: "a", Name: "show"}, {ID: "b", Name: "quote"}}, 3); err != nil {
+			return tk, fmt.Errorf("settling a call: %w", err)
+		}
 		return tk, nil
 	}
 	if err := postgres.New(pool).UpdateAskTicket(t.Context(), ticketID("f"), settle); err != nil {
@@ -170,4 +172,62 @@ func TestAskTicketsKeepTheCallsHandedOut(t *testing.T) {
 	if diff := cmp.Diff(map[string]string{"a": "show", "b": ""}, got); diff != "" {
 		t.Errorf("calls handed out, read back (-want +got):\n%s", diff)
 	}
+}
+
+// TestAskTicketsAReusedToolCallIDKeepsNothing checks that the database's
+// tickets behave as the process's: an answer that reuses the ID of a call an
+// earlier answer handed out is counted, and the handed_calls column still
+// names the earlier call's tool.
+func TestAskTicketsAReusedToolCallIDKeepsNothing(t *testing.T) {
+	t.Parallel()
+	pool := newPool(t)
+	tk := modelrouter.NewAskTicket("session-a", false, issuedAt(), modelrouter.DefaultAskCaps())
+	if err := postgres.New(pool).IssueAskTicket(t.Context(), ticketID("9"), &tk); err != nil {
+		t.Fatal(err)
+	}
+	if err := answerWith(t, postgres.New(pool), modelrouter.ToolCall{ID: "q", Name: "quote"}); err != nil {
+		t.Fatalf("the first answer: %v", err)
+	}
+	err := answerWith(t, postgres.New(pool), modelrouter.ToolCall{ID: "c", Name: "calc"}, modelrouter.ToolCall{ID: "q", Name: "calc"})
+	if !errors.Is(err, modelrouter.ErrAskToolCallID) {
+		t.Errorf("an answer that reuses an ID = %v, want ErrAskToolCallID", err)
+	}
+	var got modelrouter.AskTicket
+	err = postgres.New(pool).UpdateAskTicket(t.Context(), ticketID("9"), func(tk modelrouter.AskTicket) (modelrouter.AskTicket, error) {
+		got = tk
+		return tk, nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if diff := cmp.Diff(map[string]string{"q": "quote"}, got.HandedCalls); diff != "" {
+		t.Errorf("calls handed out, read back (-want +got):\n%s", diff)
+	}
+	if got.ModelCalls != 2 || got.ToolCalls != 3 || got.OutputTokens != 6 {
+		t.Errorf("counted %d calls, %d tool calls and %d tokens, want 2, 3 and 6: the refused answer stays counted", got.ModelCalls, got.ToolCalls, got.OutputTokens)
+	}
+}
+
+// answerWith counts one call of 10 tokens offering quote and calc against the
+// ticket under ticketID("9") through store, whose answer asked for calls and
+// used 3 tokens, and returns what Settle said of it; the ticket is stored
+// either way.
+func answerWith(t *testing.T, store *postgres.Store, calls ...modelrouter.ToolCall) error {
+	t.Helper()
+	var settled error
+	err := store.UpdateAskTicket(t.Context(), ticketID("9"), func(tk modelrouter.AskTicket) (modelrouter.AskTicket, error) {
+		call, err := tk.Take(issuedAt(), "session-a", true, 10)
+		if err != nil {
+			return tk, fmt.Errorf("taking a call: %w", err)
+		}
+		settled = tk.Settle(call, []modelrouter.Tool{{Name: "quote"}, {Name: "calc"}}, calls, 3)
+		return tk, nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if settled != nil {
+		return fmt.Errorf("settling the answer: %w", settled)
+	}
+	return nil
 }

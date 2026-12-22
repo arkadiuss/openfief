@@ -144,6 +144,61 @@ func TestAskGenerateRefusesAResultOfACallItNeverHandedOut(t *testing.T) {
 	}
 }
 
+// TestAskGenerateNeverLetsALaterCallRenameAMarketPrice checks D-231 against a
+// model that reuses a call's ID: once the core handed out a market price's
+// call, an answer that asks for the calculator or a tool not offered under
+// the same ID is withheld and audited as a refusal, and the price's result
+// still holds T2, so a route allowed T0 alone refuses it and calls nothing.
+func TestAskGenerateNeverLetsALaterCallRenameAMarketPrice(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name, tool, offered string
+	}{
+		{name: "the calculator", tool: "calc", offered: "calc"},
+		{name: "a tool not offered", tool: "mystery", offered: "quote"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			f, ask := newAskFixture(t)
+			ticket := admit(t, ask, askerToken)
+			f.providers.toolCallIDs = []string{"same"}
+			price := handOut(t, f, ask, ticket, "quote", "quote")
+			f.providers.toolCalls, f.providers.toolName = 1, tt.tool
+			res, err := ask.Generate(t.Context(), "o", askerToken, ticket, offering(tt.offered))
+			if !errors.Is(err, modelrouter.ErrAskToolCallID) || len(res.ToolCalls) != 0 {
+				t.Fatalf("an answer that reuses the price's call ID = %+v, %v; want it withheld with ErrAskToolCallID", res, err)
+			}
+			if last := f.audit.results[len(f.audit.results)-1]; last.Outcome != app.OutcomeRefused {
+				t.Errorf("last audit result = %+v, want the refusal", last)
+			}
+			f.providers.toolCalls, f.providers.toolName = 0, ""
+			f.store.settings.Policy = policyOf(f, modelrouter.DataTierT0)
+			called := len(f.providers.called)
+			_, err = ask.Generate(t.Context(), "o", askerToken, ticket, withResult(price, modelrouter.DataTierT0))
+			if !errors.Is(err, modelrouter.ErrDataTierDenied) {
+				t.Errorf("the price's result over a route allowed T0 only = %v, want ErrDataTierDenied: it is T2", err)
+			}
+			if len(f.providers.called) != called {
+				t.Errorf("a refused call reached %v", f.providers.called[called:])
+			}
+		})
+	}
+}
+
+// TestAskGenerateRefusesAToolCallWithoutAnID checks that an answer with a
+// tool call that has no ID is withheld: no result could be placed by it.
+func TestAskGenerateRefusesAToolCallWithoutAnID(t *testing.T) {
+	t.Parallel()
+	f, ask := newAskFixture(t)
+	ticket := admit(t, ask, askerToken)
+	f.providers.toolCalls, f.providers.toolName, f.providers.toolCallIDs = 1, "quote", []string{""}
+	res, err := ask.Generate(t.Context(), "o", askerToken, ticket, offering("quote"))
+	if !errors.Is(err, modelrouter.ErrAskToolCallID) || len(res.ToolCalls) != 0 {
+		t.Errorf("an answer with a tool call without an ID = %+v, %v; want it withheld with ErrAskToolCallID", res, err)
+	}
+}
+
 // TestAskGenerateHoldsT1WhenOpinionsWereOn checks that a question admitted
 // with opinions on holds a thesis's text (T1) on every call, even once the
 // route no longer allows it, whatever its messages say.

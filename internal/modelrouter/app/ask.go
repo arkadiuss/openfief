@@ -284,7 +284,10 @@ func (a *Ask) Permits(ctx context.Context, origin, sessionToken string, tiers []
 // ends when the ticket expires. Each refusal is audited like the router's.
 // An answered call's tool calls and output tokens are counted against the
 // ticket, and an answer that can't be counted is withheld; a call that got
-// no answer gives its reserved tokens back.
+// no answer gives its reserved tokens back. An answer with a tool call that
+// has no ID, or one the question already holds, is withheld and audited as a
+// refusal (modelrouter.ErrAskToolCallID): it stays counted, and none of its
+// tool calls is handed out, so no result of them is believed.
 func (a *Ask) Generate(ctx context.Context, origin, sessionToken, ticket string, req *modelrouter.Request) (modelrouter.Result, error) {
 	who, err := a.asker(ctx, origin, sessionToken)
 	if err != nil {
@@ -310,9 +313,11 @@ func (a *Ask) Generate(ctx context.Context, origin, sessionToken, ticket string,
 	res, err := a.router.GenerateWithTiers(ctx, modelrouter.RoleAsk, who, took.tiers, &bounded)
 	// Counted even when the caller gave up: the call was made. A call that got
 	// no answer gives its reserved output tokens back and hands out no tool
-	// call, and stays counted.
+	// call, and stays counted. So does an answer whose tool calls the ticket
+	// can't keep by ID, which hands out none of them and is withheld.
+	var unkept error
 	settleErr := a.tickets.UpdateAskTicket(context.WithoutCancel(ctx), id, func(t modelrouter.AskTicket) (modelrouter.AskTicket, error) {
-		t.Settle(took.call, req.Tools, res.ToolCalls, res.Usage.OutputTokens)
+		unkept = t.Settle(took.call, req.Tools, res.ToolCalls, res.Usage.OutputTokens)
 		return t, nil
 	})
 	if err != nil {
@@ -320,6 +325,9 @@ func (a *Ask) Generate(ctx context.Context, origin, sessionToken, ticket string,
 	}
 	if settleErr != nil {
 		return modelrouter.Result{}, fmt.Errorf("counting an answer against the question's ticket: %w", settleErr)
+	}
+	if unkept != nil {
+		return modelrouter.Result{}, a.router.RecordRefusal(context.WithoutCancel(ctx), modelrouter.RoleAsk, who, fmt.Errorf("the Ask box's answer: %w", unkept))
 	}
 	return res, nil
 }

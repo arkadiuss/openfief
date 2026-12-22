@@ -17,6 +17,12 @@ var (
 	// offer tools or tool calls as one question may, or used its output
 	// tokens.
 	ErrAskQuestionSpent = errors.New("the question has used what one question may")
+	// ErrAskToolCallID reports an answer of the Ask box's model with a tool
+	// call that has no ID, or an ID the question already holds, from the same
+	// answer or an earlier one: a tool result names its call by ID alone, so
+	// the core could no longer say which tool made it (AskRequestTiers), and
+	// the answer is withheld.
+	ErrAskToolCallID = errors.New("a tool call of the model's answer has no ID or one the question already holds")
 )
 
 // AskCap names one of the caps of a question.
@@ -150,9 +156,23 @@ func (t *AskTicket) Take(now time.Time, session string, offersTools bool, reques
 // asked for, which it keeps by ID with the tool's name when offered lists it,
 // and its output tokens in place of those the call reserved. A provider that
 // reports more than the call's limit is counted at what it reports.
-func (t *AskTicket) Settle(call AskCall, offered []Tool, toolCalls []ToolCall, outputTokens int64) {
+//
+// A tool call without an ID, or with one the question already holds, from
+// this answer or an earlier one, refuses the answer (ErrAskToolCallID): a
+// result is placed by its call's ID (AskRequestTiers), so a second call under
+// one ID would tier the first one's result by the second's tool. The call was
+// made, so it stays counted, its tool calls and output tokens as for an
+// answer, but none of its tool calls is kept: no result of them is believed.
+func (t *AskTicket) Settle(call AskCall, offered []Tool, toolCalls []ToolCall, outputTokens int64) error {
 	t.ToolCalls += len(toolCalls)
 	t.OutputTokens += max(outputTokens, 0) - call.MaxOutputTokens
+	seen := make(map[string]bool, len(toolCalls))
+	for _, tc := range toolCalls {
+		if _, held := t.HandedCalls[tc.ID]; tc.ID == "" || held || seen[tc.ID] {
+			return ErrAskToolCallID
+		}
+		seen[tc.ID] = true
+	}
 	if len(toolCalls) > 0 && t.HandedCalls == nil {
 		t.HandedCalls = make(map[string]string, len(toolCalls))
 	}
@@ -163,6 +183,7 @@ func (t *AskTicket) Settle(call AskCall, offered []Tool, toolCalls []ToolCall, o
 		}
 		t.HandedCalls[tc.ID] = name
 	}
+	return nil
 }
 
 // refusal returns why a call may not go now, or nil.

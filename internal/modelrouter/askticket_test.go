@@ -2,10 +2,12 @@ package modelrouter_test
 
 import (
 	"errors"
+	"maps"
 	"testing"
 	"time"
 
 	"github.com/google/go-cmp/cmp"
+	"github.com/google/go-cmp/cmp/cmpopts"
 
 	"github.com/arkadiuss/openfief/internal/modelrouter"
 )
@@ -93,7 +95,9 @@ func TestAskTicketSettleCountsWhatTheAnswerUsed(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	tk.Settle(call, []modelrouter.Tool{{Name: "show"}}, []modelrouter.ToolCall{{ID: "a", Name: "show"}, {ID: "b", Name: "quote"}, {ID: "c", Name: "show"}}, 120)
+	if err = tk.Settle(call, []modelrouter.Tool{{Name: "show"}}, []modelrouter.ToolCall{{ID: "a", Name: "show"}, {ID: "b", Name: "quote"}, {ID: "c", Name: "show"}}, 120); err != nil {
+		t.Fatalf("Settle: %v", err)
+	}
 	if diff := cmp.Diff(map[string]string{"a": "show", "b": "", "c": "show"}, tk.HandedCalls); diff != "" {
 		t.Errorf("calls handed out (-want +got), a tool the call did not offer unnamed:\n%s", diff)
 	}
@@ -104,6 +108,69 @@ func TestAskTicketSettleCountsWhatTheAnswerUsed(t *testing.T) {
 	if err != nil || next.MaxOutputTokens != 680 {
 		t.Errorf("next call's limit = %d, %v; want the 680 left", next.MaxOutputTokens, err)
 	}
+}
+
+// TestAskTicketSettleRefusesAToolCallIDItCantKeep checks D-231's placing of
+// a tool result by its call's ID: an answer with a tool call that has no ID,
+// or an ID the question already holds, from the same answer or an earlier
+// one, is refused, keeps none of its tool calls, so a later call can't rename
+// an earlier one's tool, and is still counted.
+func TestAskTicketSettleRefusesAToolCallIDItCantKeep(t *testing.T) {
+	t.Parallel()
+	issued := time.Date(2026, 11, 27, 10, 0, 0, 0, time.UTC)
+	offered := []modelrouter.Tool{{Name: "quote"}, {Name: "calc"}}
+	tests := []struct {
+		name    string
+		earlier []modelrouter.ToolCall
+		calls   []modelrouter.ToolCall
+	}{
+		{name: "an empty ID", calls: []modelrouter.ToolCall{{ID: "", Name: "quote"}}},
+		{name: "an empty ID after a good one", calls: []modelrouter.ToolCall{{ID: "q", Name: "quote"}, {ID: "", Name: "calc"}}},
+		{name: "a market price then the calculator under one ID in one answer", calls: []modelrouter.ToolCall{{ID: "q", Name: "quote"}, {ID: "q", Name: "calc"}}},
+		{name: "a market price then a tool not offered under one ID in one answer", calls: []modelrouter.ToolCall{{ID: "q", Name: "quote"}, {ID: "q", Name: "mystery"}}},
+		{name: "the calculator under the ID of an earlier answer's market price", earlier: []modelrouter.ToolCall{{ID: "q", Name: "quote"}}, calls: []modelrouter.ToolCall{{ID: "q", Name: "calc"}}},
+		{name: "a tool not offered under the ID of an earlier answer's market price", earlier: []modelrouter.ToolCall{{ID: "q", Name: "quote"}}, calls: []modelrouter.ToolCall{{ID: "n", Name: "calc"}, {ID: "q", Name: "mystery"}}},
+		{name: "the ID of an earlier answer's tool that was not offered", earlier: []modelrouter.ToolCall{{ID: "n", Name: "mystery"}}, calls: []modelrouter.ToolCall{{ID: "n", Name: "quote"}}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			tk := answered(t, issued, offered, tt.earlier)
+			before := tk
+			before.HandedCalls = maps.Clone(tk.HandedCalls)
+			call, err := tk.Take(issued, "s", true, 100)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err := tk.Settle(call, offered, tt.calls, 20); !errors.Is(err, modelrouter.ErrAskToolCallID) {
+				t.Errorf("Settle = %v, want ErrAskToolCallID", err)
+			}
+			want := before
+			want.ModelCalls, want.ToolRounds = before.ModelCalls+1, before.ToolRounds+1
+			want.ToolCalls, want.OutputTokens = before.ToolCalls+len(tt.calls), before.OutputTokens+20
+			if diff := cmp.Diff(want, tk, cmpopts.EquateEmpty()); diff != "" {
+				t.Errorf("after a refused answer (-want +got), counted as made and keeping none of its calls:\n%s", diff)
+			}
+		})
+	}
+}
+
+// answered is a ticket of the session "s" issued at issued whose question had
+// one answer asking for calls, offering offered, or none when calls is nil.
+func answered(t *testing.T, issued time.Time, offered []modelrouter.Tool, calls []modelrouter.ToolCall) modelrouter.AskTicket {
+	t.Helper()
+	tk := ticketAt(issued)
+	if calls == nil {
+		return tk
+	}
+	call, err := tk.Take(issued, "s", true, 100)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := tk.Settle(call, offered, calls, 10); err != nil {
+		t.Fatalf("the earlier answer: %v", err)
+	}
+	return tk
 }
 
 func TestAskTicketRefusesPastEachCap(t *testing.T) {

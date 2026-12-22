@@ -4,10 +4,10 @@
   "sourceFile": "internal/modelrouter/connectapi/ask.go",
   "symbol": "askService.fail",
   "verdict": "keeps",
-  "note": "Per-piece tiers from the core's own tool catalog and handed-out calls, never a caller label; caps unchanged. Author approved directly 27 Nov.",
+  "note": "Only adds an INTERNAL mapping for the tool-call ID refusal; cap and ticket refusals map as before. Author approved directly.",
   "statementHash": "sha256:3ee4a33fd4864ee3a3c85fb245b033d781128d87aa48c9b8984fdc3e01e1be18",
-  "codeHash": "sha256:14b1ef48f8a8065bb9c606d73f6d4748c3ffc2bd0e6290fcee5f67fce08fd82b",
-  "startLine": 220,
-  "endLine": 242,
-  "recordedAt": "2026-11-27T11:34:26.070Z"
+  "codeHash": "sha256:b15e6eeefafd9db52f928864d5fc4f173e00468ca50bd167a0a28d8af3044e5f",
+  "startLine": 243,
+  "endLine": 269,
+  "recordedAt": "2026-12-22T17:53:01.117Z"
 }

@@ -182400,6 +182400,8 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-models-app-router
+      - type: executable_for
+        target: TEST-models-ask-door-tool-call-ids
   - id: SYM-models-modelrouter-app-fakes-test-fake-audit
     title: fakeAudit
     status: active
@@ -192740,7 +192742,11 @@ symbols:
       - type: covered_by
         target: TEST-models-ask-door-tiers-and-tickets
       - type: covered_by
+        target: TEST-models-ask-door-tool-call-ids
+      - type: covered_by
         target: TEST-models-ask-service-tiers-and-tickets
+      - type: covered_by
+        target: TEST-models-ask-service-tool-call-ids
       - type: implements
         target: REQ-decision-d231-3-tier-from-provenance-never-a-label
       - type: implements
@@ -193071,6 +193077,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-models-ask-service-tiers-and-tickets
+      - type: covered_by
+        target: TEST-models-ask-service-tool-call-ids
       - type: covered_by
         target: TEST-models-connectapi-ask
       - type: implements
@@ -255790,9 +255798,15 @@ symbols:
       - type: covered_by
         target: TEST-models-ask-door-tiers-and-tickets
       - type: covered_by
+        target: TEST-models-ask-door-tool-call-ids
+      - type: covered_by
         target: TEST-models-ask-ticket-caps
       - type: covered_by
+        target: TEST-models-ask-ticket-tool-call-ids
+      - type: covered_by
         target: TEST-models-ask-tickets-persisted
+      - type: covered_by
+        target: TEST-models-ask-tickets-pg-tool-call-ids
       - type: covered_by
         target: TEST-models-ask-tiers-placed
       - type: implements
@@ -257400,3 +257414,87 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-identity-grants-app
+  - id: SYM-d231-internal-modelrouter-askticket-test-testaskticketsettlerefusesatoolcalliditcantkeep
+    title: TestAskTicketSettleRefusesAToolCallIDItCantKeep
+    status: active
+    sourceFile: internal/modelrouter/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'alpha.2 review finding: a collision in a model''s tool-call IDs lowers a result''s tier (D-231), relayed by the orchestrator, 2026-12-22'
+      recorded_at: 2026-12-22T17:01:25.768Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-ticket-tool-call-ids
+  - id: SYM-d231-internal-modelrouter-app-askticket-test-testaskgenerateneverletsalatercallrenameamarketprice
+    title: TestAskGenerateNeverLetsALaterCallRenameAMarketPrice
+    status: active
+    sourceFile: internal/modelrouter/app/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'alpha.2 review finding: a collision in a model''s tool-call IDs lowers a result''s tier (D-231), relayed by the orchestrator, 2026-12-22'
+      recorded_at: 2026-12-22T17:01:35.628Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-door-tool-call-ids
+  - id: SYM-d231-internal-modelrouter-app-askticket-test-testaskgeneraterefusesatoolcallwithoutanid
+    title: TestAskGenerateRefusesAToolCallWithoutAnID
+    status: active
+    sourceFile: internal/modelrouter/app/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'alpha.2 review finding: a collision in a model''s tool-call IDs lowers a result''s tier (D-231), relayed by the orchestrator, 2026-12-22'
+      recorded_at: 2026-12-22T17:01:45.557Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-door-tool-call-ids
+  - id: SYM-d231-internal-modelrouter-connectapi-ask-test-testaskservicewithholdsananswerthatreusesacallid
+    title: TestAskServiceWithholdsAnAnswerThatReusesACallID
+    status: active
+    sourceFile: internal/modelrouter/connectapi/ask_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'alpha.2 review finding: a collision in a model''s tool-call IDs lowers a result''s tier (D-231), relayed by the orchestrator, 2026-12-22'
+      recorded_at: 2026-12-22T17:01:54.716Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-service-tool-call-ids
+  - id: SYM-d231-internal-modelrouter-postgres-asktickets-test-testaskticketsareusedtoolcallidkeepsnothing
+    title: TestAskTicketsAReusedToolCallIDKeepsNothing
+    status: active
+    sourceFile: internal/modelrouter/postgres/asktickets_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'alpha.2 review finding: a collision in a model''s tool-call IDs lowers a result''s tier (D-231), relayed by the orchestrator, 2026-12-22'
+      recorded_at: 2026-12-22T17:02:05.518Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-tickets-pg-tool-call-ids
+  - id: SYM-d231-internal-modelrouter-askticket-test-answered
+    title: answered
+    status: active
+    sourceFile: internal/modelrouter/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'alpha.2 review finding: a collision in a model''s tool-call IDs lowers a result''s tier (D-231), relayed by the orchestrator, 2026-12-22'
+      recorded_at: 2026-12-22T17:03:56.192Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-ticket-tool-call-ids
+  - id: SYM-d231-internal-modelrouter-postgres-asktickets-test-answerwith
+    title: answerWith
+    status: active
+    sourceFile: internal/modelrouter/postgres/asktickets_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'alpha.2 review finding: a collision in a model''s tool-call IDs lowers a result''s tier (D-231), relayed by the orchestrator, 2026-12-22'
+      recorded_at: 2026-12-22T17:04:04.854Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-tickets-pg-tool-call-ids

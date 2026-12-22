@@ -4,10 +4,10 @@
   "sourceFile": "internal/modelrouter/app/ask.go",
   "symbol": "Ask.Generate",
   "verdict": "keeps",
-  "note": "Per-piece tiers from the core's own tool catalog and handed-out calls, never a caller label; caps unchanged. Author approved directly 27 Nov.",
+  "note": "Withholds and audits an answer whose call IDs would rename an earlier result's tool, so every result keeps its handed-out tool's tier. Author approved directly.",
   "statementHash": "sha256:0ba87fd0fd406a1afc4169c524c98c95729c4c2275eb84f99ae9c86f852741bd",
-  "codeHash": "sha256:ef74889991d0593a995d61dd50445b9d4a07d55902445ba380b02b6d8ef5034e",
-  "startLine": 271,
-  "endLine": 308,
-  "recordedAt": "2026-11-27T11:34:26.070Z"
+  "codeHash": "sha256:c11398832e7f6215bdb15820665e0d3c8413ca0266ad0c859ab69c44a644fe64",
+  "startLine": 291,
+  "endLine": 333,
+  "recordedAt": "2026-12-22T17:53:01.117Z"
 }

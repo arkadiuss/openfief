@@ -131,8 +131,12 @@ type fakeProviders struct {
 	toolCalls    int
 	toolName     string
 	outputTokens int64
-	mu           sync.Mutex
-	called       []string
+	// toolCallIDs, when set, are the IDs of each answer's tool calls, in
+	// order; otherwise every tool call of the fake has an ID of its own.
+	toolCallIDs []string
+	handedOut   int
+	mu          sync.Mutex
+	called      []string
 	// limits are the output limits of the requests sent, in order.
 	limits []int64
 }
@@ -172,7 +176,14 @@ func (f *fakeProviders) Generate(_ context.Context, provider, model string, req 
 		if name == "" {
 			name = "show"
 		}
-		out.ToolCalls = append(out.ToolCalls, modelrouter.ToolCall{ID: fmt.Sprintf("call-%d", i), Name: name, ArgumentsJSON: "{}"})
+		f.mu.Lock()
+		f.handedOut++
+		id := fmt.Sprintf("call-%d", f.handedOut)
+		f.mu.Unlock()
+		if i < len(f.toolCallIDs) {
+			id = f.toolCallIDs[i]
+		}
+		out.ToolCalls = append(out.ToolCalls, modelrouter.ToolCall{ID: id, Name: name, ArgumentsJSON: "{}"})
 	}
 	if f.toolCalls > 0 {
 		out.Finish = modelrouter.FinishToolCalls

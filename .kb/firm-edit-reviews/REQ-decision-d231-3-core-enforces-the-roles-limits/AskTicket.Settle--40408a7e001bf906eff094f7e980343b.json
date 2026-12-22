@@ -4,10 +4,10 @@
   "sourceFile": "internal/modelrouter/askticket.go",
   "symbol": "AskTicket.Settle",
   "verdict": "keeps",
-  "note": "Per-piece tiers from the core's own tool catalog and handed-out calls, never a caller label; caps unchanged. Author approved directly 27 Nov.",
+  "note": "A refused answer still counts its model call, tool calls and output tokens, so the caps hold. Author approved directly.",
   "statementHash": "sha256:3ee4a33fd4864ee3a3c85fb245b033d781128d87aa48c9b8984fdc3e01e1be18",
-  "codeHash": "sha256:1d69f7f8a227267ba0f757e0c5cd51343c90f8452d659e023e45fab0ecb960be",
-  "startLine": 153,
-  "endLine": 166,
-  "recordedAt": "2026-11-27T11:34:26.070Z"
+  "codeHash": "sha256:a8b513b6a345b7ad1d5b09263d8eb518201260b38a6297842b0ce017c5cd9350",
+  "startLine": 166,
+  "endLine": 187,
+  "recordedAt": "2026-12-22T17:53:01.117Z"
 }

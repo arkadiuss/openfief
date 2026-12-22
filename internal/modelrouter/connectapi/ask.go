@@ -251,6 +251,10 @@ func (s *askService) fail(ctx context.Context, err error) *connect.Error {
 		errors.Is(err, modelrouter.ErrUnknownAskToolCall),
 		errors.Is(err, app.ErrProviderRejected):
 		return connect.NewError(connect.CodeInvalidArgument, errBadAsk)
+	case errors.Is(err, modelrouter.ErrAskToolCallID):
+		// The model's answer broke what the core needs of it, not the
+		// caller's request: it is withheld, and its error says why.
+		return connect.NewError(connect.CodeInternal, modelrouter.ErrAskToolCallID)
 	case errors.Is(err, modelrouter.ErrDataTierDenied), errors.Is(err, modelrouter.ErrNoCapableModel):
 		return connect.NewError(connect.CodePermissionDenied, modelrouter.ErrDataTierDenied)
 	case errors.Is(err, modelrouter.ErrSwitchOff), errors.Is(err, modelrouter.ErrFeatureOff), errors.Is(err, modelrouter.ErrNoRoute):

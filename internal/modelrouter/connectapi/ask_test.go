@@ -567,3 +567,24 @@ func TestAskServiceRefusesAResultOfACallItNeverHandedOut(t *testing.T) {
 	}
 	f.checkNoText(t, err)
 }
+
+// TestAskServiceWithholdsAnAnswerThatReusesACallID checks that an answer whose
+// tool call reuses the ID of a call the core already handed out in the
+// question is INTERNAL, with no answer returned: the model broke what the
+// core needs of it, not the caller.
+func TestAskServiceWithholdsAnAnswerThatReusesACallID(t *testing.T) {
+	t.Parallel()
+	f := newAskFixture(t)
+	h := f.handOut(t, "owner", "quote")
+	f.provider.mu.Lock()
+	f.provider.reply = modelrouter.Result{Finish: modelrouter.FinishToolCalls, ToolCalls: []modelrouter.ToolCall{{ID: h.call, Name: "show"}}}
+	f.provider.mu.Unlock()
+	resp, err := f.generateWith("owner", h.ticket, userMessage("T0"))
+	if connect.CodeOf(err) != connect.CodeInternal || !strings.Contains(err.Error(), modelrouter.ErrAskToolCallID.Error()) {
+		t.Fatalf("code = %v (%v), want Internal with ErrAskToolCallID", connect.CodeOf(err), err)
+	}
+	if resp != nil {
+		t.Errorf("the answer reached the caller: %+v", resp)
+	}
+	f.checkNoText(t, err)
+}
