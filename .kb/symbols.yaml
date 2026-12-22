@@ -257634,3 +257634,101 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-owner-changes-audited
+  - id: SYM-ask-followups-internal-modelrouter-postgres-asktickets-store-forgetexpiredasktickets
+    title: Store.ForgetExpiredAskTickets
+    status: active
+    sourceFile: internal/modelrouter/postgres/asktickets.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 6: tickets swept only on the next Admit), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:24:14.891Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-tickets-pg-sweep
+      - type: implements
+        target: REQ-models-ask-question-limits
+  - id: SYM-ask-followups-cmd-core-modelrouter-sweepasktickets
+    title: sweepAskTickets
+    status: active
+    sourceFile: cmd/core/modelrouter.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 6: tickets swept only on the next Admit), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:24:24.353Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-ask-ticket-sweep-schedule
+      - type: implements
+        target: REQ-models-ask-question-limits
+  - id: SYM-ask-followups-internal-modelrouter-postgres-asktickets-test-testaskticketsthesweepforgetsonlyexpiredtickets
+    title: TestAskTicketsTheSweepForgetsOnlyExpiredTickets
+    status: active
+    sourceFile: internal/modelrouter/postgres/asktickets_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 6: tickets swept only on the next Admit), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:24:34.385Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-tickets-pg-sweep
+  - id: SYM-ask-followups-cmd-core-asktickets-sweep-test-testsweepasktickets
+    title: TestSweepAskTicketsRunsAtOnceAndOnItsScheduleUntilStopped
+    status: active
+    sourceFile: cmd/core/asktickets_sweep_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 6: tickets swept only on the next Admit), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:24:44.489Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-ask-ticket-sweep-schedule
+  - id: SYM-ask-followups-cmd-core-asktickets-sweep-test-sweepcalls
+    title: sweepCalls
+    status: active
+    sourceFile: cmd/core/asktickets_sweep_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 6: tickets swept only on the next Admit), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:28:30.759Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-ask-ticket-sweep-schedule
+  - id: SYM-ask-followups-cmd-core-asktickets-sweep-test-sweepcalls-forgetexpiredasktickets
+    title: sweepCalls.ForgetExpiredAskTickets
+    status: active
+    sourceFile: cmd/core/asktickets_sweep_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 6: tickets swept only on the next Admit), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:28:38.076Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-ask-ticket-sweep-schedule
+  - id: SYM-ask-followups-cmd-core-modelrouter-askticketsweeper
+    title: askTicketSweeper
+    status: active
+    sourceFile: cmd/core/modelrouter.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 6: tickets swept only on the next Admit), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:28:44.986Z
+  - id: SYM-ask-followups-cmd-core-asktickets-sweep-test-nextsweep
+    title: nextSweep
+    status: active
+    sourceFile: cmd/core/asktickets_sweep_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 6: tickets swept only on the next Admit), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:40:16.501Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-ask-ticket-sweep-schedule

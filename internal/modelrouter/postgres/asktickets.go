@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"time"
 
 	"github.com/jackc/pgx/v5"
 
@@ -78,4 +79,17 @@ func handedCalls(calls map[string]string) map[string]string {
 		return map[string]string{}
 	}
 	return calls
+}
+
+// ForgetExpiredAskTickets deletes the tickets that have expired by now, with
+// the tool-call IDs each holds, and returns how many it deleted. IssueAskTicket
+// forgets them too, but only when a new question is admitted; the core also
+// runs this on its own schedule, so a quiet install keeps no expired ticket
+// for long. An expired ticket is refused anyway (modelrouter.AskTicket.Take).
+func (s *Store) ForgetExpiredAskTickets(ctx context.Context, now time.Time) (int64, error) {
+	tag, err := s.pool.Exec(ctx, "DELETE FROM modelrouter.ask_tickets WHERE expires_at <= $1", now)
+	if err != nil {
+		return 0, fmt.Errorf("forgetting expired tickets: %w", err)
+	}
+	return tag.RowsAffected(), nil
 }
