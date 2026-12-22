@@ -257623,3 +257623,14 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-plugins-model-openai-tool-call-ids-round-trip
+  - id: SYM-cmd-core-ownerchanges-test-wait-for-grant-cutover
+    title: waitForGrantCutover
+    status: active
+    sourceFile: cmd/core/ownerchanges_test.go
+    origin:
+      kind: agent
+      ref: the flaky owner-changes test fix, 2026-12-22
+      recorded_at: 2026-12-22T22:26:29.157Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-owner-changes-audited

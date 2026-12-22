@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"io/fs"
@@ -614,6 +615,7 @@ func newChangeEnv(t *testing.T) *changeEnv {
 	dsn := emptyDatabase(t)
 	code := enrollCode(t, enrollCmd(t, dsn))
 	c, srv, pool := startCoreForUI(t, dsn, func(*serveConfig) {})
+	waitForGrantCutover(t, pool)
 	ac := authClient(srv.URL, srv.Client(), uiCaller)
 	e := &changeEnv{t: t, srv: srv, pool: pool, session: passkeyLogin(t, ac, passkeyEnroll(t, ac, code))}
 	e.withClients()
@@ -653,6 +655,35 @@ func newChangeEnv(t *testing.T) *changeEnv {
 		t.Fatalf("attention items = %v, want a suggested transfer and a flagged assertion", items.GetItems())
 	}
 	return e
+}
+
+// waitForGrantCutover waits until the start's grant cutover has committed. It
+// runs in the background, once the installed plugins are read, and writes an
+// audit entry for the view plugin ui (D-209), which would otherwise land among
+// the entries of whichever change a test is making then. The cutover's mark
+// commits with that entry's outbox job, so lastSeq sees it from here on. The
+// sweep that follows ends nothing in a new database.
+func waitForGrantCutover(t *testing.T, pool *pgxpool.Pool) {
+	t.Helper()
+	ctx, cancel := context.WithTimeout(t.Context(), time.Minute)
+	defer cancel()
+	tick := time.NewTicker(20 * time.Millisecond)
+	defer tick.Stop()
+	store := identitypg.New(pool)
+	for {
+		done, err := store.GrantCutoverDone(ctx)
+		if err != nil {
+			t.Fatalf("GrantCutoverDone: %v", err)
+		}
+		if done {
+			return
+		}
+		select {
+		case <-ctx.Done():
+			t.Fatal("the grant cutover did not run")
+		case <-tick.C:
+		}
+	}
 }
 
 // recordDemoInputs records the demo dataset's valuation inputs, as loadDemo
