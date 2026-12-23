@@ -2,7 +2,7 @@
 title: A fief moves only along P-24's edges and every other transition is refused with a typed error
 status: open
 firmness: exploratory
-semantic_text: A fief moves only along the edges of P-24's lifecycle diagram, and every other transition is refused with a typed transition error; only an active fief reserves, closing requires no reservation and no holdings left and never sells, and a revoked fief starts no sale but books the fills of orders still at the broker until it hands its holdings over to the owner, after which nothing is booked to it; the hand-over stays an operation in revoked that runs only once every one of the fief's orders is confirmed cancelled or filled and is refused otherwise, and it is idempotent and records the time it is given as HandedOverAt.
+semantic_text: 'A fief moves only along the edges of P-24''s lifecycle diagram, and every other transition is refused with a typed transition error; only an active fief reserves, closing requires no reservation and no holdings left and never sells, and a revoked fief starts no sale but books the fills of orders still at the broker until it hands its holdings over to the owner, after which nothing is booked to it; the hand-over stays an operation in revoked that runs only once every one of the fief''s orders is confirmed done: cancelled, filled or reconciled and is refused otherwise, and it is idempotent and records the time it is given as HandedOverAt.'
 tags:
   - control-plane
   - proposal:P-24
@@ -29,26 +29,26 @@ semantic_inventory:
       end: 398
     subjects:
       - fiefs.lifecycle
-  - claim_key: CLAIM-E98D8059046DB616
-    claim_text: the hand-over stays an operation in revoked that runs only once every one of the fief's orders is confirmed cancelled or filled and is refused otherwise, and it is idempotent and records the time it is given as HandedOverAt
+  - claim_key: CLAIM-AFFE7C17B800A0A8
+    claim_text: 'the hand-over stays an operation in revoked that runs only once every one of the fief''s orders is confirmed done: cancelled, filled or reconciled and is refused otherwise, and it is idempotent and records the time it is given as HandedOverAt'
     role: descriptive
     status: missing
     span:
       start: 400
-      end: 623
+      end: 641
     subjects:
       - fiefs.lifecycle
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 681781672b4d60224837e16615dd222660f217119397e2e6bb253b6547a90875
+semantic_source_hash: ec0a50c50b61a9747fd8e04a4822f9a5e184fb3fb70616a2ec5d4445f6776a7d
 logic_claims:
   - CLAIM-BC42E53933226935
   - CLAIM-3E20EFB76D975403
-  - CLAIM-E98D8059046DB616
+  - CLAIM-AFFE7C17B800A0A8
 id: REQ-fiefs-lifecycle
 type: req
 ---
-A fief moves only along the edges of P-24's lifecycle diagram, and every other transition is refused with a typed transition error; only an active fief reserves, closing requires no reservation and no holdings left and never sells, and a revoked fief starts no sale but books the fills of orders still at the broker until it hands its holdings over to the owner, after which nothing is booked to it; the hand-over stays an operation in revoked that runs only once every one of the fief's orders is confirmed cancelled or filled and is refused otherwise, and it is idempotent and records the time it is given as HandedOverAt.
+A fief moves only along the edges of P-24's lifecycle diagram, and every other transition is refused with a typed transition error; only an active fief reserves, closing requires no reservation and no holdings left and never sells, and a revoked fief starts no sale but books the fills of orders still at the broker until it hands its holdings over to the owner, after which nothing is booked to it; the hand-over stays an operation in revoked that runs only once every one of the fief's orders is confirmed done: cancelled, filled or reconciled and is refused otherwise, and it is idempotent and records the time it is given as HandedOverAt.
 
 ## Context
 
