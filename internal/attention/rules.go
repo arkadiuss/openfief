@@ -96,6 +96,24 @@ func Reconcile(kind Kind, items []Item, conds []Condition, at time.Time) ([]Step
 	return out, nil
 }
 
+// StepsAfter returns those of steps, in order, that directly continue the
+// history of their item in seen, or raise an item seen doesn't hold. The
+// others' items changed after seen was read, so a check that started then
+// may have found less than those changes know, and its step would undo them.
+func StepsAfter(seen []Item, steps []Step) []Step {
+	last := make(map[string]int, len(seen))
+	for i := range seen {
+		last[seen[i].Subject] = seen[i].Current().Seq
+	}
+	var out []Step
+	for i := range steps {
+		if steps[i].Change.Seq == last[steps[i].Subject]+1 {
+			out = append(out, steps[i])
+		}
+	}
+	return out
+}
+
 // bySubject returns conds by subject, each valid and of kind, with no
 // subject twice; otherwise an error wrapping ErrInvalidCondition.
 func bySubject(kind Kind, conds []Condition) (map[string]*Condition, error) {
