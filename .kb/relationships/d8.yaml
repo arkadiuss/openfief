@@ -1280,3 +1280,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-493711a06977
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvaltaking-test-approvalworld-holdchain
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-23T19:45:35.925Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ae1fb6c91b8

@@ -1210,3 +1210,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c97506a111ee
+  - type: verified_by
+    from: SCEN-identity-approval-entered-before-use
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T19:43:41.882Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15f72470d5f0
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable-holdapproval
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-23T19:45:10.848Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc2c2ae4868a
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-approvaltable-holdapproval
+    to: REQ-identity-approval-withdrawal-final
+    created_at: 2026-12-23T19:45:10.884Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9697ce6cc83

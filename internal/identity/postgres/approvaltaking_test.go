@@ -237,6 +237,50 @@ func (w *approvalWorld) killFirst(t *testing.T, item *identity.ApprovalItem) {
 	}
 }
 
+// holdChain holds the audit chain's lock, so a change is stored and then waits
+// to commit, until the returned function is called.
+func (w *approvalWorld) holdChain(t *testing.T) func() {
+	t.Helper()
+	chain, err := w.db.Pool.Begin(t.Context())
+	if err != nil {
+		t.Fatalf("Begin: %v", err)
+	}
+	if _, err := chain.Exec(t.Context(), `SELECT pg_advisory_xact_lock($1)`, auditChainLock); err != nil {
+		t.Fatalf("holding the audit chain: %v", err)
+	}
+	return sync.OnceFunc(func() {
+		if err := chain.Rollback(context.WithoutCancel(t.Context())); err != nil {
+			t.Errorf("letting the audit chain go: %v", err)
+		}
+	})
+}
+
+// TestWithdrawAgainstAnApprovalBeingFinished checks that a withdrawal that meets
+// an approval about to commit waits for it and ends it: it never says that
+// nothing is left while an approval can still be used.
+func TestWithdrawAgainstAnApprovalBeingFinished(t *testing.T) {
+	t.Parallel()
+	w := newApprovalWorld(t)
+	item := testItem("subject-1", "b")
+	id := w.request(t, item)
+	proof := w.sign(t, id)
+	release := w.holdChain(t)
+	defer release()
+	finished, withdrawn := make(chan error, 1), make(chan error, 1)
+	go func() { finished <- w.finish(t.Context(), proof) }()
+	w.awaitBlocked(t)
+	go func() { withdrawn <- w.approvals.Withdraw(t.Context(), id) }()
+	w.awaitWaiting(t, 2)
+	release()
+	if err := errors.Join(<-finished, <-withdrawn); err != nil {
+		t.Errorf("finishing and withdrawing: %v", err)
+	}
+	w.wantState(t, id, identity.ApprovalWithdrawn)
+	if err := w.approvals.Use(t.Context(), id, item, w.apply); !errors.Is(err, identity.ErrNotApproved) || w.lines(t, "applied") != 0 {
+		t.Errorf("Use after the withdrawal: %v, with %d changes", err, w.lines(t, "applied"))
+	}
+}
+
 // TestKillAgainstAnApprovalToUseLater is the same for a kind that is used later:
 // an approval that commits while the kill waits for it is voided, and one that
 // comes after the kill is refused.
@@ -248,20 +292,8 @@ func TestKillAgainstAnApprovalToUseLater(t *testing.T) {
 		item := testItem("subject-1", "b")
 		id := w.request(t, item)
 		proof := w.sign(t, id)
-		// The approval is stored, then waits for the audit chain to commit.
-		chain, err := w.db.Pool.Begin(t.Context())
-		if err != nil {
-			t.Fatalf("Begin: %v", err)
-		}
-		release := sync.OnceFunc(func() {
-			if err := chain.Rollback(context.WithoutCancel(t.Context())); err != nil {
-				t.Errorf("letting the audit chain go: %v", err)
-			}
-		})
+		release := w.holdChain(t)
 		defer release()
-		if _, err := chain.Exec(t.Context(), `SELECT pg_advisory_xact_lock($1)`, auditChainLock); err != nil {
-			t.Fatalf("holding the audit chain: %v", err)
-		}
 		finished, killed := make(chan error, 1), make(chan error, 1)
 		go func() { finished <- w.finish(t.Context(), proof) }()
 		w.awaitBlocked(t)

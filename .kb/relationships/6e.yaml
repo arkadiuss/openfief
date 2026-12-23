@@ -1364,3 +1364,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-991bf43b3d62
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalstore-test-memauthstore-approvalentered
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T19:45:05.491Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c0af53abba0
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvaltaking-test-testwithdrawagainstanapprovalbeingfinished
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-23T19:45:42.923Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b48dec138d2e

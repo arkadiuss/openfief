@@ -9,6 +9,7 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode"
 	"unicode/utf8"
 )
 
@@ -59,8 +60,9 @@ type ApprovalKind string
 // ApprovalContent is exactly what the owner approves, as the consumer encodes
 // it: canonical bytes, so the same thing always has the same ones, and the
 // versioned name of the encoding, such as "execution.intent.v1". The bytes are
-// UTF-8 text, so a page that doesn't know the format can still show them as
-// they are.
+// UTF-8 text without a character that hides or reorders others, so what is read
+// is what is signed. An encoding that escapes characters, as JSON does, refuses
+// the same ones itself: here the escape is only plain letters.
 type ApprovalContent struct {
 	Format string
 	Bytes  []byte
@@ -75,7 +77,7 @@ func (c *ApprovalContent) Equal(d *ApprovalContent) bool {
 }
 
 // Validate returns nil when c names its format and holds 1 to
-// MaxApprovalContent bytes of UTF-8 text.
+// MaxApprovalContent bytes of UTF-8 text that shows all it holds.
 func (c *ApprovalContent) Validate() error {
 	switch {
 	case !isApprovalName(c.Format):
@@ -84,8 +86,21 @@ func (c *ApprovalContent) Validate() error {
 		return fmt.Errorf("%w: want 1 to %d bytes of content", ErrInvalidApproval, MaxApprovalContent)
 	case !utf8.Valid(c.Bytes):
 		return fmt.Errorf("%w: the content is not UTF-8 text", ErrInvalidApproval)
+	case bytes.ContainsFunc(c.Bytes, misleads):
+		return fmt.Errorf("%w: the content has a control or an invisible character", ErrInvalidApproval)
 	}
 	return nil
+}
+
+// misleads reports whether r can make a text show something else than it holds:
+// a control character but newline and tab, a format character, which every
+// bidirectional override and zero-width character is, a line or paragraph
+// separator, or another character that shows as nothing.
+func misleads(r rune) bool {
+	if r == '\n' || r == '\t' {
+		return false
+	}
+	return unicode.In(r, unicode.Cc, unicode.Cf, unicode.Zl, unicode.Zp, unicode.Other_Default_Ignorable_Code_Point, unicode.Variation_Selector)
 }
 
 // ApprovalItem is what an approval is of: the kind, the record it is about by

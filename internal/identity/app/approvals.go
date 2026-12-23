@@ -79,13 +79,20 @@ func (a *Approvals) Request(ctx context.Context, item *identity.ApprovalItem, un
 // one. item is what the caller is about to apply, encoded anew, never what the
 // request holds: it must be exactly what the owner signed.
 //
-// It verifies the stored signature again, marks the approval used in one
-// conditional write, and runs change. So of two callers with one approval only
+// It verifies the stored signature again, finds the entry of the owner's
+// approval in the audit log, so a row that some other way than FinishApproval
+// put there makes no change, marks the approval used in one conditional write,
+// and runs change. So of two callers with one approval only
 // one makes its change, and when change fails, or the transaction rolls back,
 // the approval is still there to use. Without the owner's approval in force it
 // fails with an error wrapping identity.ErrNotApproved,
 // identity.ErrApprovalExpired or identity.ErrApprovalMismatch, and change is
 // not run.
+//
+// A database restored from a backup brings back approvals as they were then:
+// one that was used, withdrawn or voided since is approved and unused again.
+// Nothing here can tell, so whoever restores withdraws every unused approval
+// before the core acts on any.
 func (a *Approvals) Use(ctx context.Context, id identity.ApprovalID, item *identity.ApprovalItem, change func(ctx context.Context) error) error {
 	err := within(ctx, a.store, func(ctx context.Context) error {
 		stored, err := a.Approval(ctx, id)
@@ -99,6 +106,9 @@ func (a *Approvals) Use(ctx context.Context, id identity.ApprovalID, item *ident
 		}
 		if err := a.verifier.VerifyApproval(&stored.Request, stored.Signature); err != nil {
 			return fmt.Errorf("%w: the signature kept with approval %s does not verify: %w", identity.ErrNotApproved, id, err)
+		}
+		if err := a.checkEntered(ctx, &stored); err != nil {
+			return err
 		}
 		if err := a.move(ctx, stored.State, &used, now); err != nil {
 			if errors.Is(err, ErrApprovalMoved) {
@@ -115,19 +125,19 @@ func (a *Approvals) Use(ctx context.Context, id identity.ApprovalID, item *ident
 }
 
 // Withdraw ends the pending approval id, because what it asks for no longer
-// stands, such as the intent of a fief a kill suspended. It fails with an error
-// wrapping identity.ErrApprovalDecided when there is nothing left to end.
+// stands, such as the intent of a fief a kill suspended. An approval being
+// finished at that moment is waited for and withdrawn too. So when it fails with
+// an error wrapping identity.ErrApprovalDecided, there was nothing left to end,
+// and nothing that may still be used. As for Void, the caller locked its own
+// records first.
 func (a *Approvals) Withdraw(ctx context.Context, id identity.ApprovalID) error {
 	err := within(ctx, a.store, func(ctx context.Context) error {
-		stored, err := a.Approval(ctx, id)
+		stored, err := a.store.HoldApproval(ctx, id)
 		if err != nil {
-			return err
+			return fmt.Errorf("reading approval %s: %w", id, err)
 		}
 		return a.drop(ctx, &stored, identity.ApprovalWithdrawn, a.now().UTC())
 	})
-	if errors.Is(err, ErrApprovalMoved) {
-		err = fmt.Errorf("%w: %w", identity.ErrApprovalDecided, err)
-	}
 	if err != nil {
 		return fmt.Errorf("withdrawing an approval: %w", err)
 	}
@@ -141,6 +151,11 @@ func (a *Approvals) Withdraw(ctx context.Context, id identity.ApprovalID) error 
 // after it locked its own records and wrote what stops new requests: an
 // approval that is being finished at that moment is then either finished first,
 // and voided here unless it was used, or finds its request ended.
+//
+// That needs the transaction to be READ COMMITTED, PostgreSQL's default: a
+// statement that waited for the other transaction then sees what it left. At a
+// stricter level this fails with a serialization error instead, and the caller
+// would have to start its kill over.
 func (a *Approvals) Void(ctx context.Context, subjects ...identity.ApprovalSubject) ([]identity.ApprovalID, error) {
 	// One order for every caller, so two that void at once don't wait for each
 	// other in a circle.
@@ -207,6 +222,18 @@ func (a *Approvals) ExpireDue(ctx context.Context, limit int) ([]identity.Approv
 		out = append(out, expired)
 	}
 	return out, nil
+}
+
+// checkEntered returns nil when the audit log holds the owner's approval stored.
+func (a *Approvals) checkEntered(ctx context.Context, stored *identity.Approval) error {
+	entered, err := a.store.ApprovalEntered(ctx, stored)
+	if err != nil {
+		return fmt.Errorf("looking for the audit entry of approval %s: %w", stored.Request.ID, err)
+	}
+	if !entered {
+		return fmt.Errorf("%w: the audit log has no entry of the owner approving %s", identity.ErrNotApproved, stored.Request.ID)
+	}
+	return nil
 }
 
 // supersede ends the pending approval of item's kind for its subject, if there

@@ -112,6 +112,30 @@ func (t approvalTable) Approval(ctx context.Context, id identity.ApprovalID) (id
 	return t.one(ctx, `SELECT `+approvalColumns+` FROM identity.approvals WHERE id = $1`, string(id))
 }
 
+// HoldApproval is Approval with the row locked until the transaction ends.
+func (t approvalTable) HoldApproval(ctx context.Context, id identity.ApprovalID) (identity.Approval, error) {
+	return t.one(ctx, `SELECT `+approvalColumns+` FROM identity.approvals WHERE id = $1 FOR NO KEY UPDATE`, string(id))
+}
+
+// ApprovalEntered reports whether the audit log holds the owner's approval of a
+// in the session and with the passkey a names. The core's role can add to the
+// log but not change it, and its chain shows what was added by hand.
+func (t approvalTable) ApprovalEntered(ctx context.Context, a *identity.Approval) (bool, error) {
+	if a.Signature == nil {
+		return false, nil
+	}
+	key := identity.Passkey{CredentialID: a.Signature.CredentialID}
+	var entered bool
+	err := t.on(ctx).QueryRow(ctx, `SELECT EXISTS (SELECT FROM identity.audit_log
+		WHERE action = 'approval_approved' AND outcome = 'ok' AND actor_kind = 'owner' AND actor_id = $1
+			AND refs @> jsonb_build_array(jsonb_build_object('kind', 'approval', 'id', $2::text), jsonb_build_object('kind', 'passkey', 'id', $3::text)))`,
+		string(a.DecidedIn), string(a.Request.ID), key.ID()).Scan(&entered)
+	if err != nil {
+		return false, fmt.Errorf("reading the audit entry of approval %s: %w", a.Request.ID, err)
+	}
+	return entered, nil
+}
+
 // PendingApproval returns the pending approval of kind for subject, or an error
 // wrapping app.ErrUnknownApproval. It takes the pair's advisory lock, then the
 // row's, until the transaction ends: the first so two first requests for one

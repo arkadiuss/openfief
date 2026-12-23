@@ -1273,3 +1273,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1540966b951f
+  - type: covered_by
+    from: SYM-approval-identity-app-approvaltaking-auth-asktaker
+    to: TEST-identity-approval-taking-app
+    created_at: 2026-12-23T19:48:08.808Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-287824e8c191
+  - type: implements
+    from: SYM-approval-identity-app-approvaltaking-auth-asktaker
+    to: REQ-identity-approval-rules-checked-again
+    created_at: 2026-12-23T19:48:08.850Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c95dc3aaeee

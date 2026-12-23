@@ -47,9 +47,16 @@ CREATE UNIQUE INDEX approvals_pending_key ON identity.approvals (kind, subject) 
 -- What waits for the owner, and what is due to expire.
 CREATE INDEX approvals_pending_expiry_idx ON identity.approvals (expires_at) WHERE state IN ('open', 'approved');
 
--- What was asked never changes, evidence is written once, and nothing is deleted or leaves a final state.
+-- Every approval begins as a request that is open and without evidence. What was asked never changes, evidence is
+-- written once, and nothing is deleted or leaves a final state.
 CREATE FUNCTION identity.approvals_guard() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
+    IF TG_OP = 'INSERT' THEN
+        IF NEW.state <> 'open' THEN
+            RAISE EXCEPTION 'an approval begins as an open request' USING ERRCODE = 'restrict_violation';
+        END IF;
+        RETURN NEW;
+    END IF;
     IF TG_OP <> 'UPDATE' THEN
         RAISE EXCEPTION 'identity.approvals keeps every approval' USING ERRCODE = 'restrict_violation';
     END IF;
@@ -65,7 +72,7 @@ BEGIN
     RETURN NEW;
 END
 $$;
-CREATE TRIGGER approvals_guard BEFORE UPDATE OR DELETE ON identity.approvals
+CREATE TRIGGER approvals_guard BEFORE INSERT OR UPDATE OR DELETE ON identity.approvals
     FOR EACH ROW EXECUTE FUNCTION identity.approvals_guard();
 CREATE TRIGGER approvals_no_truncate BEFORE TRUNCATE ON identity.approvals
     FOR EACH STATEMENT EXECUTE FUNCTION identity.approvals_guard();

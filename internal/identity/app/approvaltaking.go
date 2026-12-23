@@ -18,7 +18,10 @@ var errVerdictNotTaken = errors.New("the approval was not taken")
 
 // Approve marks the approval as given and used for item, what a taker is about
 // to apply, encoded anew. It fails, and the taker must then fail too, when item
-// is not what the owner signed or something else ended the request first.
+// is not what the owner signed or something else ended the request first. ctx is
+// the taker's own or made from it: another one is not in the approval's
+// transaction, and what it wrote could stay when the rest rolls back, so it is
+// refused, as is a call after the taker returned.
 type Approve func(ctx context.Context, item *identity.ApprovalItem) error
 
 // ApprovalTaker is the part of the context that asked for an approval in the
@@ -35,7 +38,11 @@ type Approve func(ctx context.Context, item *identity.ApprovalItem) error
 //     What it wrote is rolled back, and the request stays open.
 //
 // An error rolls back everything, and the request stays open too. In no case
-// but the first is the signature kept or ever accepted again.
+// but the first is the signature kept or ever accepted again, and the audit log
+// says that it was spent.
+//
+// A kind that authorizes orders must have a taker: without one the approval
+// waits to be used, and no rule is checked at the moment the owner gives it.
 type ApprovalTaker interface {
 	TakeApproval(ctx context.Context, request *identity.ApprovalRequest, approve Approve) (identity.ApprovalVerdict, error)
 }
@@ -52,33 +59,18 @@ func WithApprovalTaker(kind identity.ApprovalKind, taker ApprovalTaker) AuthOpti
 	}
 }
 
+// takingKey is the context key of the approval being taken, a *taking.
+type takingKey struct{}
+
+// taking is one call of a taker: over when it returned.
+type taking struct{ over bool }
+
 // takeApproval has taker act on signed, a verified approval of stored in the
 // session s, inside the transaction ctx carries, and returns the approval as it
 // is then.
 func (a *Auth) takeApproval(ctx context.Context, taker ApprovalTaker, s *identity.Session, stored *identity.Approval, signed *signedApproval) (identity.Approval, error) {
 	id := stored.Request.ID
-	var verdict identity.ApprovalVerdict
-	err := within(ctx, a.store, func(ctx context.Context) error {
-		called := false
-		var err error
-		verdict, err = taker.TakeApproval(ctx, &stored.Request, func(ctx context.Context, item *identity.ApprovalItem) error {
-			called = true
-			return a.approveAndUse(ctx, s, stored, signed, item)
-		})
-		if err != nil {
-			return fmt.Errorf("taking approval %s: %w", id, err)
-		}
-		if err := verdict.Validate(); err != nil {
-			return fmt.Errorf("%w: approval %s: %w", ErrApprovalTaker, id, err)
-		}
-		if verdict.Outcome == identity.ApprovalNotTaken {
-			return errVerdictNotTaken
-		}
-		if called != (verdict.Outcome == identity.ApprovalTaken) {
-			return fmt.Errorf("%w: approval %s: it is taken when, and only when, approve was called", ErrApprovalTaker, id)
-		}
-		return nil
-	})
+	verdict, err := a.askTaker(ctx, taker, s, stored, signed)
 	switch {
 	case errors.Is(err, errVerdictNotTaken):
 		signed.notTaken = &verdict
@@ -93,6 +85,46 @@ func (a *Auth) takeApproval(ctx context.Context, taker ApprovalTaker, s *identit
 		return a.refuseByRule(ctx, stored, verdict.Rule)
 	}
 	return a.takenApproval(ctx, id)
+}
+
+// askTaker returns taker's verdict, with what it wrote kept or, on an error,
+// which errVerdictNotTaken is, rolled back.
+func (a *Auth) askTaker(ctx context.Context, taker ApprovalTaker, s *identity.Session, stored *identity.Approval, signed *signedApproval) (identity.ApprovalVerdict, error) {
+	id := stored.Request.ID
+	var verdict identity.ApprovalVerdict
+	err := within(ctx, a.store, func(ctx context.Context) error {
+		called, this := false, &taking{}
+		var err error
+		verdict, err = taker.TakeApproval(context.WithValue(ctx, takingKey{}, this), &stored.Request, func(ctx context.Context, item *identity.ApprovalItem) error {
+			if in, ok := ctx.Value(takingKey{}).(*taking); !ok || in != this || this.over {
+				return fmt.Errorf("%w: approve was called outside the approval's transaction", ErrApprovalTaker)
+			}
+			called = true
+			return a.approveAndUse(ctx, s, stored, signed, item)
+		})
+		this.over = true
+		if err != nil {
+			return fmt.Errorf("taking approval %s: %w", id, err)
+		}
+		return checkVerdict(id, verdict, called)
+	})
+	return verdict, err
+}
+
+// checkVerdict returns nil when verdict, the answer about the approval id, is
+// one that keeps what the taker wrote and says what it did: called tells
+// whether it called approve.
+func checkVerdict(id identity.ApprovalID, verdict identity.ApprovalVerdict, called bool) error {
+	if err := verdict.Validate(); err != nil {
+		return fmt.Errorf("%w: approval %s: %w", ErrApprovalTaker, id, err)
+	}
+	if verdict.Outcome == identity.ApprovalNotTaken {
+		return errVerdictNotTaken
+	}
+	if called != (verdict.Outcome == identity.ApprovalTaken) {
+		return fmt.Errorf("%w: approval %s: it is taken when, and only when, approve was called", ErrApprovalTaker, id)
+	}
+	return nil
 }
 
 // approveAndUse stores signed's approval of stored and its use for item.

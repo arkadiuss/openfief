@@ -29,6 +29,14 @@ type ApprovalStore interface {
 	// Approval returns the approval id, or an error wrapping
 	// ErrUnknownApproval.
 	Approval(ctx context.Context, id identity.ApprovalID) (identity.Approval, error)
+	// HoldApproval is Approval that, inside a transaction, has every other step
+	// of the approval wait until it ends.
+	HoldApproval(ctx context.Context, id identity.ApprovalID) (identity.Approval, error)
+	// ApprovalEntered reports whether the audit log holds the entry of the owner
+	// approving a, in the session and with the passkey a names. FinishApproval
+	// writes it in the transaction that stores the signature, so an approval
+	// without it was not given there.
+	ApprovalEntered(ctx context.Context, a *identity.Approval) (bool, error)
 	// PendingApproval returns the pending approval of kind for subject, or an
 	// error wrapping ErrUnknownApproval. Inside a transaction it has every
 	// other request of that kind for that subject wait until it ends, and any

@@ -411,6 +411,76 @@ func TestApprovalRecordNeverChanges(t *testing.T) {
 	}
 }
 
+// TestApprovalWrittenByHand checks that an approval is good only as the store's
+// own steps leave it: no row begins approved, and one that was moved there with
+// a signature that verifies, but without the entry of the owner's approval in
+// the audit log, makes no change.
+func TestApprovalWrittenByHand(t *testing.T) {
+	t.Parallel()
+	w := newApprovalWorld(t)
+	good := w.approved(t, testItem("subject-1", "b"))
+	if _, err := w.db.Exec(t.Context(), `INSERT INTO identity.approvals (id, kind, subject, content_format, content, requested_at, expires_at, state,
+			decided_at, decided_in, nonce, signed_origin, credential_id, public_key, authenticator_data, client_data_json, signature)
+		SELECT '00112233445566ff', kind, 'subject-2', content_format, content, requested_at, expires_at, state,
+			decided_at, decided_in, nonce, signed_origin, credential_id, public_key, authenticator_data, client_data_json, signature
+		FROM identity.approvals WHERE id = $1`, string(good)); err == nil {
+		t.Error("the table let a row begin approved")
+	}
+
+	item := testItem("subject-3", "b")
+	id := w.request(t, item)
+	forged := w.signBesideTheCore(t, id)
+	if err := w.store.MoveApproval(t.Context(), identity.ApprovalOpen, &forged); err != nil {
+		t.Fatalf("MoveApproval: %v", err)
+	}
+	if err := webauthn.VerifyApproval(&forged.Request, forged.Signature); err != nil {
+		t.Fatalf("VerifyApproval: %v, want a signature that is good by itself", err)
+	}
+	if err := w.approvals.Use(t.Context(), id, item, w.apply); !errors.Is(err, identity.ErrNotApproved) || w.lines(t, "applied") != 0 {
+		t.Errorf("Use of an approval the log doesn't know = %v, with %d changes; want %v", err, w.lines(t, "applied"), identity.ErrNotApproved)
+	}
+}
+
+// signBesideTheCore returns the request id approved with a signature of the
+// owner's device that no FinishApproval saw.
+func (w *approvalWorld) signBesideTheCore(t *testing.T, id identity.ApprovalID) identity.Approval {
+	t.Helper()
+	keys, err := w.store.Passkeys(t.Context())
+	if err != nil {
+		t.Fatalf("Passkeys: %v", err)
+	}
+	owner, err := w.store.Owner(t.Context())
+	if err != nil {
+		t.Fatalf("Owner: %v", err)
+	}
+	stored, err := w.store.Approval(t.Context(), id)
+	if err != nil {
+		t.Fatalf("Approval: %v", err)
+	}
+	c, nonce, person := webauthn.New("OpenFief"), make([]byte, identity.ApprovalNonceBytes), identity.OwnerPerson(&owner)
+	options, err := c.BeginApproval(localOrigin(t), keys, &stored.Request, nonce)
+	if err != nil {
+		t.Fatalf("BeginApproval: %v", err)
+	}
+	cred, err := w.dev.Get(options, localUI)
+	if err != nil {
+		t.Fatalf("Get: %v", err)
+	}
+	_, sig, err := c.FinishApproval(localOrigin(t), &person, keys, &stored.Request, nonce, cred)
+	if err != nil {
+		t.Fatalf("FinishApproval: %v", err)
+	}
+	session, _, err := identity.ParseSessionToken(w.session)
+	if err != nil {
+		t.Fatalf("ParseSessionToken: %v", err)
+	}
+	next, err := stored.Approve(w.clock(), session, &sig)
+	if err != nil {
+		t.Fatalf("Approve: %v", err)
+	}
+	return next
+}
+
 // TestRequestsForOneSubject checks that requests made at once for one subject
 // leave one pending, and the rest superseded.
 func TestRequestsForOneSubject(t *testing.T) {
@@ -509,8 +579,7 @@ func TestFinishApprovalOnce(t *testing.T) {
 	w := newApprovalWorld(t)
 	id := w.request(t, testItem("subject-1", "b"))
 	errs := make(chan error, 2)
-	for range 2 {
-		signed := w.sign(t, id)
+	for _, signed := range []app.Proof{w.sign(t, id), w.sign(t, id)} {
 		go func() {
 			_, err := w.auth.FinishApproval(t.Context(), localUI, w.session, signed.CeremonyID, signed.Credential)
 			errs <- err

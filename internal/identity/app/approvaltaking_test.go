@@ -89,7 +89,7 @@ func TestApprovalNotTakenIsGivenAgain(t *testing.T) {
 		entries []string
 	}{
 		{"a rule can't be checked", noQuote, nil, &noQuote, []string{"owner approval_not_taken refused"}},
-		{"the taker fails", identity.ApprovalVerdict{}, errChange, nil, nil},
+		{"the taker fails", identity.ApprovalVerdict{}, errChange, nil, []string{"owner approval_not_taken refused"}},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
@@ -157,7 +157,7 @@ func TestApprovalRefusedByARule(t *testing.T) {
 // what it says and what it did differ, or it applies something not signed.
 func TestTakerThatBreaksItsContract(t *testing.T) {
 	t.Parallel()
-	item := changeItem("subject-1", "b")
+	item, outside := changeItem("subject-1", "b"), t.Context()
 	ruledOut := identity.ApprovalVerdict{Outcome: identity.ApprovalRuledOut, Rule: "price.band"}
 	for name, tt := range map[string]struct {
 		take func(ctx context.Context, approve app.Approve) (identity.ApprovalVerdict, error)
@@ -166,6 +166,9 @@ func TestTakerThatBreaksItsContract(t *testing.T) {
 		"another content": {takes(changeItem("subject-1", "c")), identity.ErrApprovalMismatch},
 		"taken without approve": {func(context.Context, app.Approve) (identity.ApprovalVerdict, error) {
 			return identity.ApprovalVerdict{Outcome: identity.ApprovalTaken}, nil
+		}, app.ErrApprovalTaker},
+		"approve outside the transaction": {func(_ context.Context, approve app.Approve) (identity.ApprovalVerdict, error) {
+			return identity.ApprovalVerdict{Outcome: identity.ApprovalTaken}, approve(outside, item)
 		}, app.ErrApprovalTaker},
 		"ruled out after approve": {func(ctx context.Context, approve app.Approve) (identity.ApprovalVerdict, error) {
 			return ruledOut, approve(ctx, item)
@@ -191,9 +194,26 @@ func TestTakerThatBreaksItsContract(t *testing.T) {
 			_, err := f.finish(t, f.sign(t, id))
 			wantErr(t, "FinishApproval", err, tt.want)
 			f.wantOpen(t, id)
-			f.wantEntries(t, id, "system approval_requested ok")
+			f.wantEntries(t, id, "system approval_requested ok", "owner approval_not_taken refused")
 		})
 	}
+}
+
+// TestApproveAfterTheTakerReturned checks that a taker that kept approve can't
+// use it once its approval is over.
+func TestApproveAfterTheTakerReturned(t *testing.T) {
+	t.Parallel()
+	f, k := newTakenFixture(t)
+	item := changeItem("subject-1", "b")
+	id := f.request(t, item)
+	var kept func() error
+	k.take = func(ctx context.Context, approve app.Approve) (identity.ApprovalVerdict, error) {
+		kept = func() error { return approve(ctx, item) }
+		return identity.ApprovalVerdict{Outcome: identity.ApprovalNotTaken, Rule: "price.band", Reason: "no_quote"}, nil
+	}
+	f.approve(t, id)
+	wantErr(t, "approve after the taker returned", kept(), app.ErrApprovalTaker)
+	f.wantOpen(t, id)
 }
 
 // TestVoid checks that a kill ends what is pending for its subjects, open or

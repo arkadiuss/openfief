@@ -1322,3 +1322,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a4dc18a5d28d
+  - type: specified_by
+    from: REQ-identity-approval-withdrawal-final
+    to: SCEN-identity-approval-withdrawal-final
+    created_at: 2026-12-23T19:43:50.447Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec57c8dbaba8

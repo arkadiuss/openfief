@@ -1308,3 +1308,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-37cc50c6eea3
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-use
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T19:44:16.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5143876ce60
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-use
+    to: REQ-identity-approval-entered-before-use
+    created_at: 2026-12-23T19:44:16.653Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61a5af9ef930

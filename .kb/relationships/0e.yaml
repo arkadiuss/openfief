@@ -1203,3 +1203,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a27fcc31fa30
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-approvalspent
+    to: TEST-identity-approval-taking-app
+    created_at: 2026-12-23T19:44:37.157Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86a6219cc703
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-approvalspent
+    to: REQ-identity-approval-audited
+    created_at: 2026-12-23T19:44:37.198Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b441da75cf2d

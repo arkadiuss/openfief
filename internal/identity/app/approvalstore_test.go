@@ -27,6 +27,19 @@ func (m *memAuthStore) Approval(_ context.Context, id identity.ApprovalID) (iden
 	return a, nil
 }
 
+func (m *memAuthStore) HoldApproval(ctx context.Context, id identity.ApprovalID) (identity.Approval, error) {
+	return m.Approval(ctx, id)
+}
+
+func (m *memAuthStore) ApprovalEntered(_ context.Context, a *identity.Approval) (bool, error) {
+	key := identity.Passkey{CredentialID: a.Signature.CredentialID}
+	return slices.ContainsFunc(m.entries(), func(e identity.AuditEntry) bool {
+		return e.Action == identity.ActionApprovalApproved && e.Outcome == identity.OutcomeOK && e.Actor.ID == string(a.DecidedIn) &&
+			slices.Contains(e.Refs, identity.Ref{Kind: identity.RefApproval, ID: string(a.Request.ID)}) &&
+			slices.Contains(e.Refs, identity.Ref{Kind: identity.RefPasskey, ID: key.ID()})
+	}), nil
+}
+
 func (m *memAuthStore) PendingApproval(_ context.Context, kind identity.ApprovalKind, subject string) (identity.Approval, error) {
 	found := m.approvalsWhere(func(a *identity.Approval) bool {
 		return a.State.Pending() && a.Request.Item.Kind == kind && a.Request.Item.Subject == subject

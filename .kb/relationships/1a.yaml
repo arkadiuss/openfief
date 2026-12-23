@@ -1238,3 +1238,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-14ead359c1fe
+  - type: executable_for
+    from: SYM-approval-identity-approval-test-testcontentthatmisleads
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T19:44:08.981Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b810ba76d730
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-checkentered
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T19:44:22.952Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e32a19e0266
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-checkentered
+    to: REQ-identity-approval-entered-before-use
+    created_at: 2026-12-23T19:44:22.993Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da113ca4635b

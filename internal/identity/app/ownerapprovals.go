@@ -152,10 +152,12 @@ func (a *Auth) FinishApproval(ctx context.Context, origin, token, ceremonyID str
 	if err == nil {
 		err = a.storeApproval(ctx, &s, &stored, signed)
 	}
-	if errors.Is(err, ErrAuthenticationFailed) {
+	switch {
+	case errors.Is(err, ErrAuthenticationFailed):
 		return FinishedApproval{}, a.approvalRefused(ctx, &s, c.Approval, err)
-	}
-	if err != nil {
+	case err != nil && signed != nil:
+		return FinishedApproval{}, a.approvalSpent(ctx, &s, c.Approval, signed, err)
+	case err != nil:
 		return FinishedApproval{}, err
 	}
 	return FinishedApproval{Approval: signed.approval, NotTaken: signed.notTaken}, nil
@@ -281,6 +283,18 @@ func approvalNotStored(err error) error {
 func (a *Auth) approvalRefused(ctx context.Context, s *identity.Session, id identity.ApprovalID, err error) error {
 	if auditErr := a.record(ctx, ownerActor(s), identity.ActionApprovalApproved, identity.OutcomeRefused, approvalRef(id)); auditErr != nil {
 		return fmt.Errorf("%w (the refusal could not be audited: %w)", err, auditErr)
+	}
+	return err
+}
+
+// approvalSpent returns err, for which the good signature signed of the approval
+// id was dropped, after entering in the audit log that it was spent and changed
+// nothing. The entry is written even when the owner's browser gave up.
+func (a *Auth) approvalSpent(ctx context.Context, s *identity.Session, id identity.ApprovalID, signed *signedApproval, err error) error {
+	auditErr := a.record(context.WithoutCancel(ctx), ownerActor(s), identity.ActionApprovalNotTaken, identity.OutcomeRefused,
+		approvalRef(id), identity.Ref{Kind: identity.RefPasskey, ID: signed.used.ID()})
+	if auditErr != nil {
+		return fmt.Errorf("%w (the spent signature could not be audited: %w)", err, auditErr)
 	}
 	return err
 }

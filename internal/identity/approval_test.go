@@ -77,6 +77,9 @@ func TestNewApprovalRequest(t *testing.T) {
 			i.Content.Bytes = bytes.Repeat([]byte("a"), identity.MaxApprovalContent+1)
 		}},
 		{name: "no content", edit: func(_ *identity.ApprovalID, i *identity.ApprovalItem, _ *time.Time) { i.Content.Bytes = nil }},
+		{name: "a line and a tab", ok: true, edit: func(_ *identity.ApprovalID, i *identity.ApprovalItem, _ *time.Time) {
+			i.Content.Bytes = []byte("{\n\t\"to\": \"zażółć\"}")
+		}},
 		{name: "content that isn't text", edit: func(_ *identity.ApprovalID, i *identity.ApprovalItem, _ *time.Time) {
 			i.Content.Bytes = []byte{0xff}
 		}},
@@ -357,6 +360,24 @@ func TestApprovalSignatureNeedsEveryPart(t *testing.T) {
 		edit(sig)
 		if _, err := a.Approve(approvalStart(), approvalSession, sig); !errors.Is(err, identity.ErrInvalidApproval) {
 			t.Errorf("Approve without the %s = %v, want %v", name, err, identity.ErrInvalidApproval)
+		}
+	}
+}
+
+// TestContentThatMisleads checks that no content holds a character that hides
+// or reorders others on the page the owner reads.
+func TestContentThatMisleads(t *testing.T) {
+	t.Parallel()
+	for name, r := range map[string]rune{
+		"a null": 0, "a carriage return": '\r', "an escape": 0x1b, "a backspace": '\b', "delete": 0x7f, "a C1 control": 0x85,
+		"a right-to-left override": 0x202e, "a left-to-right embedding": 0x202a, "a pop": 0x202c, "an isolate": 0x2066, "its end": 0x2069,
+		"a right-to-left mark": 0x200f, "an Arabic letter mark": 0x061c,
+		"a zero-width space": 0x200b, "a zero-width joiner": 0x200d, "a word joiner": 0x2060, "a byte order mark": 0xfeff, "a soft hyphen": 0xad,
+		"a line separator": 0x2028, "a filler": 0x3164, "a variation selector": 0xfe0f, "a tag": 0xe0041,
+	} {
+		c := identity.ApprovalContent{Format: "test.change.v1", Bytes: []byte("1" + string(r) + "000")}
+		if err := c.Validate(); !errors.Is(err, identity.ErrInvalidApproval) {
+			t.Errorf("content with %s (%U) = %v, want %v", name, r, err, identity.ErrInvalidApproval)
 		}
 	}
 }

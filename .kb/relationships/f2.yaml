@@ -1098,3 +1098,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0ee6f7a95678
+  - type: implements
+    from: SYM-approval-identity-approval-approvalcontent-validate
+    to: REQ-identity-approval-readable-content
+    created_at: 2026-12-23T19:43:55.217Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c813c93fe08d

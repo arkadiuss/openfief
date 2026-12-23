@@ -28,8 +28,9 @@ const (
 	// it. The rule is in the approval's record.
 	ActionApprovalRefused AuditAction = "approval_refused"
 	// ActionApprovalNotTaken is the owner's approval, with the passkey named,
-	// not being taken, because a rule could not be checked: always refused. The
-	// request stays open.
+	// not being taken, because a rule could not be checked, the context that asked
+	// failed, or something else ended the request first: always refused. The
+	// signature is spent.
 	ActionApprovalNotTaken AuditAction = "approval_not_taken"
 )
 
