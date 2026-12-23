@@ -194,6 +194,13 @@ Don't create code for these before their milestone.
 | Policy decision | The result of evaluating an intent: allow, deny or needs approval, with the rules matched. |
 | Audit event | One append-only record of a state change. |
 | Invalidation condition | A condition stated up front that would prove a thesis wrong, such as a price level or a fundamental change. |
+| Fief mode | How much a fief's agent may do by itself, set by the owner: draft-only, manual, approve-each or autotrade (D-235). |
+| Gains setting | What happens to a fief's realized gains: sweep, back to the offensive sleeve above the lease, or compound, raising the lease up to a ceiling (D-237). |
+| Drawdown limit | The fall from a fief's highest value so far, as a percentage, that suspends it (D-246). |
+| Reader | The core's role that turns untrusted public text, such as news and filings, into notes (D-258). |
+| Note | A short typed claim the reader made from public text, with its instrument, source and date. |
+| Watchlist | The instruments and topics the reader's news is fetched for: holdings, theses, the owner's additions and agents' requests (D-259). |
+| External agent, core-routed agent | An agent that brings its own model, or one whose every model call goes through the core (D-254). |
 
 ### Rules
 
@@ -206,6 +213,7 @@ Don't create code for these before their milestone.
 | Term | Meaning |
 |---|---|
 | A2A | Agent2Agent protocol: an open protocol for agents to talk to each other and to orchestrators. Introduced by Google in 2025, now hosted by the Linux Foundation. MCP connects an agent to tools; A2A connects agents to agents. |
+| AI Partition | A part of an IBKR account set aside for a connected AI to trade by itself, in cash only, within limits IBKR enforces. |
 | ADV | Average daily volume: mean shares (or value) traded per day. A minimum ADV filter keeps agents out of instruments a small order could move. |
 | AGPL-3.0 | GNU Affero General Public License v3: copyleft that also triggers on network use, so running modified code as a service obliges you to publish the source. |
 | API | Application programming interface. |
