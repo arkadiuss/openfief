@@ -178,7 +178,7 @@ func NewPolicy(version string, params map[RuleID]RuleParams) (Policy, error) {
 //
 // Each allows or denies an intent, a buy or a sale alike. One that lacks what
 // it must read from the state, or finds it unusable, denies the intent and so
-// names itself, apart from a quote or a turnover that isn't there, which is
+// names itself, apart from a quote that isn't there or is too old, or a turnover that isn't there, which is
 // missing data (MissingDataError) for the evaluation to judge; one that lacks its parameters, or can't read them, fails with
 // ErrInvalidParams, and the evaluation with it (D-248). Comparisons are exact in
 // decimal: no rule rounds or divides.
@@ -274,9 +274,9 @@ func limitOnly(params RuleParams) (verdict, error) {
 // width, above or below and for a buy or a sale; a limit exactly at an edge is
 // within it. The width is a percentage of the quote, compared without dividing:
 // |limit - quote| * 100 <= width * quote. The quote is the latest price the
-// connector has, the last close included; one more than five trading days old
-// denies (P-71). With none, or one in another currency than the limit, the quote is
-// missing.
+// connector has, the last close included. With none, or one in another currency
+// than the limit, the quote is missing, and so is it, with its age, when the price
+// is more than five trading days old (P-71).
 func priceBand(params RuleParams) (verdict, error) {
 	if err := params.only(ParamWidthPercent); err != nil {
 		return nil, err
@@ -298,7 +298,7 @@ func priceBand(params RuleParams) (verdict, error) {
 			return false, &MissingDataError{Data: DataQuote}
 		}
 		if q.TooOld() {
-			return false, nil
+			return false, &MissingDataError{Data: DataQuoteTooOld, AgeTradingDays: q.AgeTradingDays}
 		}
 		gap := i.Limit.Amount().Sub(q.Price.Amount())
 		if gap.Sign() < 0 {

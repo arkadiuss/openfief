@@ -116,7 +116,7 @@ A missing fill that turns up later, from the broker or in an imported transactio
 
 - **`routed`**: every rule still allows it.
 - **`denied`**: a rule denies it now. The intent is released, on the edge a denial by the owner takes (D-249), and its reservation is to release. This holds even when another rule's data is missing, since that data couldn't change it.
-- **`not_taken`**: no rule denies, but one can't be checked because its data is missing. Nothing is released and nothing recorded, the intent keeps waiting, and `Missing` names each such rule and what it lacked: the quote, or the turnover. The owner approves again later.
+- **`not_taken`**: no rule denies, but one can't be checked because its data is missing. Nothing is released and nothing recorded, the intent keeps waiting, and `Missing` names each such rule and what it lacked: the quote (`quote`), a quote that isn't too old (`quote_too_old`, with the latest price's age in trading days), or the turnover (`turnover`). The owner approves again later.
 
 Both decisions stay on the intent: `Intent.Decision`, made when it was sent, and `Intent.RoutingDecision`, whose rules the agent and the owner are told. The rate limit isn't in the second one: it is judged when an intent is sent and not again. The rules see the fief without the intent's own reservation, so nothing counts twice. When an intent is sent, missing data still denies it. A turnover of fewer than 20 days isn't missing: the rule denies it at both checks (D-273).
 
@@ -148,7 +148,7 @@ What a rule reads besides the intent, the fief, the time, the quotes, the turnov
 | `last_close` | no session is open, or it had no trade yet: every morning | measures from it |
 | `last_close_in_session` | a session is open and the connector serves no price from it | measures from it, as P-71 proposes; this case is undecided |
 
-A price more than five trading days old denies, whichever it is. Every decision the band has a part in keeps the quote it judged, with its basis and age, in `PolicyDecision.BandQuote`, so a decision made from the last close during a session says so.
+A price more than five trading days old, whichever it is, counts as not known, the same as no quote: it denies an intent when it is sent, and when the owner approves one that waited, the approval isn't taken. Every decision the band has a part in keeps the quote it judged, or found too old, with its basis and age, in `PolicyDecision.BandQuote`, so a decision made from the last close during a session says so.
 
 The owner's sell-all isn't an agent's intent, so none of these rules is evaluated for it.
 

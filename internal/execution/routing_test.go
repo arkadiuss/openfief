@@ -125,9 +125,10 @@ func TestApproveChecksTheRulesAgain(t *testing.T) {
 		{"the last close, the session without a quote", execution.SideBuy, func(s *execution.RuleState) {
 			s.Quotes[instrument(t)] = lastClose(t, fiefs.QuoteLastCloseInSession, 1)
 		}, nil},
-		{"a price six trading days old", execution.SideBuy, func(s *execution.RuleState) {
+		{"a price six trading days old, and a turnover of fewer than 20 days", execution.SideBuy, func(s *execution.RuleState) {
 			s.Quotes[instrument(t)] = lastClose(t, fiefs.QuoteLastCloseInSession, 6)
-		}, []execution.RuleID{execution.RulePriceBand}},
+			s.Turnovers[instrument(t)] = execution.Turnover{}
+		}, []execution.RuleID{execution.RuleMinimumLiquidity}},
 		{"the quote moved, and no turnover", execution.SideSell, func(s *execution.RuleState) {
 			moved(s)
 			s.Turnovers = nil
@@ -165,6 +166,7 @@ func TestApproveChecksTheRulesAgain(t *testing.T) {
 func TestApproveWithMissingData(t *testing.T) {
 	t.Parallel()
 	quote := execution.Missing{Rule: execution.RulePriceBand, Data: execution.DataQuote}
+	tooOld := execution.Missing{Rule: execution.RulePriceBand, Data: execution.DataQuoteTooOld, AgeTradingDays: 6}
 	turnover := execution.Missing{Rule: execution.RuleMinimumLiquidity, Data: execution.DataTurnover}
 	tests := map[string]struct {
 		change func(s *execution.RuleState)
@@ -174,6 +176,13 @@ func TestApproveWithMissingData(t *testing.T) {
 		"a quote in another currency": {func(s *execution.RuleState) {
 			s.Quotes[instrument(t)] = fiefs.Quote{Price: inUSD(t, "100"), Basis: fiefs.QuoteSession}
 		}, []execution.Missing{quote}},
+		"a price six trading days old": {func(s *execution.RuleState) {
+			s.Quotes[instrument(t)] = lastClose(t, fiefs.QuoteLastClose, 6)
+		}, []execution.Missing{tooOld}},
+		"a price six trading days old and no turnover": {func(s *execution.RuleState) {
+			s.Quotes[instrument(t)] = lastClose(t, fiefs.QuoteLastCloseInSession, 6)
+			s.Turnovers = nil
+		}, []execution.Missing{tooOld, turnover}},
 		"no turnover": {func(s *execution.RuleState) { s.Turnovers = nil }, []execution.Missing{turnover}},
 		"neither":     {func(s *execution.RuleState) { s.Quotes, s.Turnovers = nil, nil }, []execution.Missing{quote, turnover}},
 	}

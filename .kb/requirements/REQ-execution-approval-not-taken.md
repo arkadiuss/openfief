@@ -1,7 +1,7 @@
 ---
 title: An approval isn't taken while a rule can't be checked for want of data
 status: open
-semantic_text: 'When the owner approves an intent and no rule denies it but one can''t be checked because its data is missing, the approval has no effect: nothing is released, the intent keeps waiting as it was, and the result names each such rule and the data it lacked, a quote or a turnover, so the owner can approve again later; a rule whose data is missing when an intent is sent denies it.'
+semantic_text: 'When the owner approves an intent and no rule denies it but one can''t be checked because its data is missing, the approval has no effect: nothing is released, the intent keeps waiting as it was, and the result names each such rule and the data it lacked, a quote, a quote no more than five trading days old, with the age of the latest price, or a turnover, so the owner can approve again later; a rule whose data is missing when an intent is sent denies it.'
 tags:
   - control-plane
   - proposal:P-85
@@ -13,7 +13,7 @@ origin:
 rationale: Reason not stated beyond the texts quoted in its source
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 049ac14b5d44fedb6f7f0e3997826a257b17bb5bdb7d9242a534b3ecb7224dd1
+semantic_source_hash: 803290d3a79768a84484306ef46fa6e799fca61b2f32a0fbe9defa681fb5e378
 semantic_inventory:
   - claim_key: CLAIM-2EADAB45C63B3C73
     claim_text: When the owner approves an intent
@@ -24,13 +24,13 @@ semantic_inventory:
       end: 33
     subjects:
       - execution.approval_outcome
-  - claim_key: CLAIM-E36C1DF51B779FB4
-    claim_text: 'no rule denies it but one can''t be checked because its data is missing, the approval has no effect: nothing is released, the intent keeps waiting as it was, and the result names each such rule and the data it lacked, a quote or a turnover, so the owner can approve again later'
+  - claim_key: CLAIM-8FD19190C334475D
+    claim_text: 'no rule denies it but one can''t be checked because its data is missing, the approval has no effect: nothing is released, the intent keeps waiting as it was, and the result names each such rule and the data it lacked, a quote, a quote no more than five trading days old, with the age of the latest price, or a turnover, so the owner can approve again later'
     role: normative
     status: missing
     span:
       start: 38
-      end: 314
+      end: 393
     subjects:
       - execution.approval_outcome
   - claim_key: CLAIM-90898C3FCA572FED
@@ -38,18 +38,18 @@ semantic_inventory:
     role: normative
     status: missing
     span:
-      start: 316
-      end: 377
+      start: 395
+      end: 456
     subjects:
       - execution.approval_outcome
 logic_claims:
   - CLAIM-2EADAB45C63B3C73
-  - CLAIM-E36C1DF51B779FB4
+  - CLAIM-8FD19190C334475D
   - CLAIM-90898C3FCA572FED
 id: REQ-execution-approval-not-taken
 type: req
 ---
-When the owner approves an intent and no rule denies it but one can't be checked because its data is missing, the approval has no effect: nothing is released, the intent keeps waiting as it was, and the result names each such rule and the data it lacked, a quote or a turnover, so the owner can approve again later; a rule whose data is missing when an intent is sent denies it.
+When the owner approves an intent and no rule denies it but one can't be checked because its data is missing, the approval has no effect: nothing is released, the intent keeps waiting as it was, and the result names each such rule and the data it lacked, a quote, a quote no more than five trading days old, with the age of the latest price, or a turnover, so the owner can approve again later; a rule whose data is missing when an intent is sent denies it.
 
 ## Context
 

@@ -4,10 +4,10 @@
   "sourceFile": "internal/execution/policy.go",
   "symbol": "PolicyDecision",
   "verdict": "keeps",
-  "note": "Evaluate names the same rules and version as before; the decision only gains the quote the band used.",
+  "note": "Every decision still names the rules that matched and the policy version; only what a rule lacked now carries the price's age.",
   "statementHash": "sha256:4fc05359de08105db26797ced646291b7a2f78630a0d10c1c2db5cbde5ad4f95",
-  "codeHash": "sha256:2fdb17bd84cad9c82bf457d877a4b844b52842bcd6c87b2f91d4fe063f7d4950",
+  "codeHash": "sha256:d73b7e724d6b281c76f2b066b4015103b4c98a81c17d28d1d358bd4d8e162dd4",
   "startLine": 39,
   "endLine": 49,
-  "recordedAt": "2026-12-23T18:55:38.380Z"
+  "recordedAt": "2026-12-23T19:16:04.825Z"
 }

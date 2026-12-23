@@ -43,7 +43,7 @@ type PolicyDecision struct {
 	Reservation   fiefs.ReservationID
 	// BandQuote is the quote the price band judged the intent against: the price,
 	// what it is and how old (P-71), the last close used during a session with no
-	// quote included. It is there when the band denied for the price's age too, and
+	// quote included. It is there when the price was too old to judge by too, and
 	// is the zero Quote when the policy has no price band or there was no quote.
 	BandQuote fiefs.Quote
 }
@@ -118,23 +118,33 @@ type Data string
 
 // The kinds of data, a closed set.
 const (
-	// DataQuote: the instrument's latest quote.
+	// DataQuote: the instrument's latest quote, of which there is none.
 	DataQuote Data = "quote"
+	// DataQuoteTooOld: a current quote, as the latest price is more than five
+	// trading days old (P-71).
+	DataQuoteTooOld Data = "quote_too_old"
 	// DataTurnover: what the instrument traded on its last trading days.
 	DataTurnover Data = "turnover"
 )
 
 // MissingDataError reports a rule that can't judge an intent now, because the data
 // it reads is missing.
-type MissingDataError struct{ Data Data }
+type MissingDataError struct {
+	Data Data
+	// AgeTradingDays is how old the latest price is, for DataQuoteTooOld, as
+	// fiefs.Quote counts it. Zero for any other data.
+	AgeTradingDays int
+}
 
 // Error names the data.
 func (e *MissingDataError) Error() string { return "missing data: " + string(e.Data) }
 
-// Missing is one rule that couldn't be checked, and the data it lacked.
+// Missing is one rule that couldn't be checked, and the data it lacked, with the
+// latest price's age when that is a quote too old.
 type Missing struct {
-	Rule RuleID
-	Data Data
+	Rule           RuleID
+	Data           Data
+	AgeTradingDays int
 }
 
 // Rule is one rule of a fief's policy (D-242): a Go function with an ID, a
@@ -189,7 +199,7 @@ func (p *Policy) Evaluate(intent *Intent, state *RuleState) (PolicyDecision, err
 	if err != nil {
 		return PolicyDecision{}, err
 	}
-	d, err := p.decide(rulings, func(r *ruling) bool { return r.outcome == OutcomeDeny || r.missing != "" })
+	d, err := p.decide(rulings, func(r *ruling) bool { return r.outcome == OutcomeDeny || r.lacks.Data != "" })
 	if err != nil {
 		return PolicyDecision{}, err
 	}
@@ -237,9 +247,12 @@ func (p *Policy) EvaluateAtRouting(intent *Intent, s *RuleState) (PolicyDecision
 }
 
 // bandQuote returns the quote the price band among rulings judged the intent
-// against, and the zero Quote when none did.
+// against, or found too old to, and the zero Quote when it had none.
 func bandQuote(rulings []ruling, i *Intent, s *RuleState) fiefs.Quote {
-	if !slices.ContainsFunc(rulings, func(r ruling) bool { return r.id == RulePriceBand && r.missing == "" }) {
+	hadQuote := func(r ruling) bool {
+		return r.id == RulePriceBand && (r.lacks.Data == "" || r.lacks.Data == DataQuoteTooOld)
+	}
+	if !slices.ContainsFunc(rulings, hadQuote) {
 		return fiefs.Quote{}
 	}
 	return s.Quotes[i.Instrument]
@@ -249,15 +262,15 @@ func bandQuote(rulings []ruling, i *Intent, s *RuleState) fiefs.Quote {
 type ruling struct {
 	id      RuleID
 	outcome Outcome
-	missing Data
+	lacks   MissingDataError
 }
 
 // missingOf returns the rulings that lacked data, and what each lacked.
 func missingOf(rulings []ruling) []Missing {
 	var missing []Missing
 	for _, r := range rulings {
-		if r.missing != "" {
-			missing = append(missing, Missing{Rule: r.id, Data: r.missing})
+		if r.lacks.Data != "" {
+			missing = append(missing, Missing{Rule: r.id, Data: r.lacks.Data, AgeTradingDays: r.lacks.AgeTradingDays})
 		}
 	}
 	return missing
@@ -278,7 +291,7 @@ func (p *Policy) judge(rules []Rule, intent *Intent, state *RuleState) ([]ruling
 		var lacks *MissingDataError
 		switch {
 		case errors.As(err, &lacks) && lacks.Data != "":
-			rulings = append(rulings, ruling{id: r.ID(), missing: lacks.Data})
+			rulings = append(rulings, ruling{id: r.ID(), lacks: *lacks})
 			continue
 		case err != nil:
 			return nil, fmt.Errorf("%w: rule %s: %w", ErrInvalidDecision, r.ID(), err)
