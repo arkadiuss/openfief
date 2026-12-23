@@ -23,7 +23,7 @@ semantic_inventory:
       start: 0
       end: 97
     subjects:
-      - fiefs.usage_past_lease
+      - fiefs.fill_overspend
 logic_claims:
   - CLAIM-6F661CF4279A8EC2
 id: REQ-decision-d236-5-only-a-fill-passes-the-lease
