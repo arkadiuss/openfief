@@ -28,6 +28,10 @@ func New(store Store, cash SleeveCash, valuer Valuer, outbox Outbox, now func() 
 
 // Proposal is a new fief as the owner or an agent proposes it: a lease of a
 // sleeve's to one agent for one thesis (D-239).
+//
+// Agent must be the ID of the agent's instance, which whoever creates the
+// proposal has to see to: it is stored as given, and a kill of an agent reaches
+// every fief with that ID. A plugin's name would kill all its instances at once.
 type Proposal struct {
 	ID     fiefs.ID
 	Agent  AgentID

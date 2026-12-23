@@ -43,7 +43,8 @@ var (
 	ErrFillElsewhere = errors.New("the execution ID is booked to another order")
 )
 
-// AgentID identifies the agent a fief is leased to.
+// AgentID identifies the agent a fief is leased to: one instance, never the
+// plugin it runs (Proposal).
 type AgentID string
 
 // OwnerSessionID is the ID of the session the owner acts in, which a step only
