@@ -104,6 +104,9 @@ func intentMethods(t *testing.T, mode fiefs.Mode) map[execution.Event]func(*exec
 		execution.EventExpire:        (*execution.Intent).Expire,
 		execution.EventKill:          (*execution.Intent).Kill,
 		execution.EventBrokerReject:  (*execution.Intent).BrokerReject,
+		execution.EventNothingFilled: func(i *execution.Intent) (execution.Intent, error) {
+			return i.ReleaseCancelled(&execution.Order{Intent: i.ID, State: execution.OrderCancelled})
+		},
 	}
 }
 
@@ -254,7 +257,7 @@ func orderIn(t *testing.T, state execution.OrderState) *execution.Order {
 		execution.OrderWorking:         nil,
 		execution.OrderPartiallyFilled: {execution.EventPartialFill},
 		execution.OrderFilled:          filled,
-		execution.OrderCancelled:       {execution.EventCancel},
+		execution.OrderCancelled:       {execution.EventPartialFill, execution.EventCancel},
 		execution.OrderCommitted:       committed,
 		execution.OrderReconciled:      slices.Concat(committed, []execution.Event{execution.EventReconcile}),
 	}
@@ -632,7 +635,7 @@ func TestOrderLateFillsPastTheOrder(t *testing.T) {
 		}, execution.OrderCommitted},
 		{"past an order committed after its cancel", func(t *testing.T) *execution.Order {
 			t.Helper()
-			o, err := cancelled(t)(working(t, request(t)).Cancel(units(0))).Commit()
+			o, err := cancelled(t)(mustOrder(t)(working(t, request(t)).Fill(fill(t, 4, "100"))).Cancel(units(4))).Commit()
 			if err != nil {
 				t.Fatal(err)
 			}

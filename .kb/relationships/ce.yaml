@@ -1658,3 +1658,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a21e9881758a
+  - type: validates
+    from: TEST-execution-mode
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T15:34:11.880Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-042b1e3b15d2

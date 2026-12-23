@@ -47,7 +47,10 @@ func d249Intent(mode fiefs.Mode) map[execution.State]map[execution.Event]executi
 		execution.StateSubmitted:        submitted,
 		execution.StateReserved:         reserved,
 		execution.StateAwaitingApproval: awaiting,
-		execution.StateRouted:           {execution.EventBrokerReject: execution.StateReleased},
+		execution.StateRouted: {
+			execution.EventBrokerReject:  execution.StateReleased,
+			execution.EventNothingFilled: execution.StateReleased,
+		},
 	}
 }
 
@@ -187,7 +190,7 @@ func checkEdge[S ~string](t *testing.T, got S, err error, want S, allowed bool, 
 }
 
 // TestTransitionCountsD249Edges guards the cross products above: the intent's
-// machine draws D-249's 10 edges in manual, approve_each and autotrade, 7 that end an intent under any mode, one outside the set
+// machine draws D-249's 11 edges in manual, approve_each and autotrade, 8 that end an intent under any mode, one outside the set
 // included, and 2 more in draft_only, which release what a higher mode left;
 // the order's machine draws 17, a late fill in cancelled, filled, committed and
 // reconciled among them; their link 3 for each route; and no edge leads out of a
@@ -195,7 +198,7 @@ func checkEdge[S ~string](t *testing.T, got S, err error, want S, allowed bool, 
 func TestTransitionCountsD249Edges(t *testing.T) {
 	t.Parallel()
 	want := map[fiefs.Mode]int{
-		fiefs.ModeDraftOnly: 9, fiefs.ModeManual: 10, fiefs.ModeApproveEach: 10, fiefs.ModeAutotrade: 10, "yolo": 7,
+		fiefs.ModeDraftOnly: 10, fiefs.ModeManual: 11, fiefs.ModeApproveEach: 11, fiefs.ModeAutotrade: 11, "yolo": 8,
 	}
 	for _, mode := range modes() {
 		transition := func(from execution.State, event execution.Event) (execution.State, error) {

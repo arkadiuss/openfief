@@ -206,7 +206,9 @@ func (o *Order) Confirmed() bool {
 // confirmed fills are not all reported yet is refused with ErrFillsPending:
 // its reservation stays held for them, as only what the broker confirms unfilled
 // is released (D-249), so they are booked with no breach when they come, and the
-// last of them lets the order commit.
+// last of them lets the order commit. One cancelled with nothing filled is
+// refused with ErrNothingFilled: it has nothing to commit, and its reservation is
+// released (Intent.ReleaseCancelled).
 func (o *Order) Commit() (Order, error) {
 	next, err := o.move(EventCommit)
 	if err != nil {
@@ -214,6 +216,9 @@ func (o *Order) Commit() (Order, error) {
 	}
 	if o.Pending().Sign() > 0 {
 		return Order{}, ErrFillsPending
+	}
+	if o.Filled().IsZero() {
+		return Order{}, ErrNothingFilled
 	}
 	return next, nil
 }

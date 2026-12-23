@@ -39,6 +39,9 @@ var (
 	// ErrFillsPending reports committing a cancelled order whose cancel
 	// confirmed fills the broker has not reported yet.
 	ErrFillsPending = errors.New("the order's confirmed fills are not all booked")
+	// ErrNothingFilled reports committing a cancelled order nothing of which is
+	// filled: its reservation is released instead (Intent.ReleaseCancelled).
+	ErrNothingFilled = errors.New("nothing of the cancelled order is filled")
 )
 
 // IntentID identifies an intent.
@@ -265,6 +268,29 @@ func (i *Intent) Kill() (Intent, error) { return i.move("", EventKill) }
 // released outright.
 func (i *Intent) BrokerReject() (Intent, error) { return i.move("", EventBrokerReject) }
 
+// ReleaseCancelled ends a routed intent whose order o is cancelled with nothing
+// filled (D-249): there is nothing to commit, so the intent is released, as one
+// the broker rejected is, and the caller releases the whole reservation
+// (fiefs.Budget.Release). The order stays cancelled, which is confirmed done
+// (Order.Confirmed). A fill the broker still reports for it is booked by
+// Order.Fill, past the order, and the order is then committed.
+//
+// It fails with ErrFillsPending while the broker confirmed fills it has not
+// reported, and with ErrInvalidOrder for an order that is not the intent's, not
+// cancelled, or filled in part, which is committed instead (Order.Commit).
+func (i *Intent) ReleaseCancelled(o *Order) (Intent, error) {
+	next, err := i.move("", EventNothingFilled)
+	switch {
+	case err != nil:
+		return Intent{}, err
+	case o.Intent != i.ID || o.State != OrderCancelled || !o.Filled().IsZero():
+		return Intent{}, fmt.Errorf("%w: not the intent's order, cancelled with nothing filled", ErrInvalidOrder)
+	case o.Pending().Sign() > 0:
+		return Intent{}, ErrFillsPending
+	}
+	return next, nil
+}
+
 // Accept returns the working order the broker accepted for a routed intent,
 // which must be for the intent's quantity and limit price (D-249's link from
 // the intent's machine to the order's).
@@ -290,7 +316,7 @@ func (i *Intent) HandIn(o *Order) (Order, error) {
 
 // CancelBeforeAccept returns the cancelled order of a routed intent whose kill
 // or expiry (event) the broker confirmed before it accepted the order. Nothing
-// is filled, so committing it releases the whole reservation. Any other event
+// is filled, so the whole reservation is released (ReleaseCancelled). Any other event
 // is refused with a *TransitionError.
 func (i *Intent) CancelBeforeAccept(event Event) (Order, error) {
 	if event != EventKill && event != EventExpire {

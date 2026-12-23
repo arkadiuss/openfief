@@ -268009,3 +268009,65 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-intent-releasecancelled
+    title: Intent.ReleaseCancelled
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: D-235, D-236, D-239, D-246, D-247, D-249, D-265 and D-267 to D-274 in docs/DESIGN.md as c35f7ad2 adopts them, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T15:33:44.299Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: covered_by
+        target: TEST-execution-mode
+      - type: implements
+        target: REQ-decision-d249-8-cancelled-released-or-committed
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-mode-test-confirmedcancel
+    title: confirmedCancel
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: D-235, D-236, D-239, D-246, D-247, D-249, D-265 and D-267 to D-274 in docs/DESIGN.md as c35f7ad2 adopts them, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T15:33:50.211Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-mode-test-checknothingfilled
+    title: checkNothingFilled
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: D-235, D-236, D-239, D-246, D-247, D-249, D-265 and D-267 to D-274 in docs/DESIGN.md as c35f7ad2 adopts them, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T15:33:55.828Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-mode-test-checkfilledafterall
+    title: checkFilledAfterAll
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: D-235, D-236, D-239, D-246, D-247, D-249, D-265 and D-267 to D-274 in docs/DESIGN.md as c35f7ad2 adopts them, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T15:34:01.364Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-mode-test-testreleasecancelledrefuses
+    title: TestReleaseCancelledRefuses
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: D-235, D-236, D-239, D-246, D-247, D-249, D-265 and D-267 to D-274 in docs/DESIGN.md as c35f7ad2 adopts them, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T15:34:06.603Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
