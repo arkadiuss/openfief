@@ -2,6 +2,7 @@ package plugins_test
 
 import (
 	"errors"
+	"strings"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
@@ -14,27 +15,38 @@ import (
 // component is not a valid instance name.
 const imageOther = "registry.example.com/openfief/sample_plugin@" + digestB
 
-// digestC is a third synthetic digest.
-const digestC = "sha256:c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3"
+// digestC is a third synthetic digest, and digestE a fifth one that differs from it in the last character.
+const (
+	digestC = "sha256:c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3"
+	digestE = "sha256:c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c4"
+)
 
 // installCatalog has one entry for "sample", pinning imageA, and two
 // versions of "twice".
 func installCatalog(t *testing.T) plugins.Catalog {
 	t.Helper()
 	pub := plugins.Signer{Name: "example", Kind: plugins.SignerPublisher, Identity: keyless(issuerExample, subjectCI)}
-	entry := func(name, image string) plugins.CatalogEntry {
+	entry := func(name, version, image string) plugins.CatalogEntry {
 		img, err := plugins.ParseImageRef(image)
 		if err != nil {
 			t.Fatalf("image: %v", err)
 		}
-		return plugins.CatalogEntry{Name: name, Image: img, Publisher: pub}
+		return plugins.CatalogEntry{Name: name, Version: version, Image: img, Publisher: pub}
 	}
 	return plugins.Catalog{Entries: []plugins.CatalogEntry{
-		entry("sample", imageA),
-		entry("twice", "registry.example.com/openfief/twice@"+digestC),
-		entry("twice", "registry.example.com/openfief/twice@"+digestC[:len(digestC)-1]+"4"),
+		entry("sample", "", imageA),
+		entry("twice", "2026.11.0-alpha.1", twiceOld),
+		entry("twice", "2026.11.0-alpha.2", twiceNew),
+		entry("copied", "2026.11.0-alpha.2", twiceOld),
+		entry("copied", "2026.11.0-alpha.2", twiceNew),
 	}}
 }
+
+// The two images of the catalog name that two releases share.
+const (
+	twiceOld = "registry.example.com/openfief/twice@" + digestC
+	twiceNew = "registry.example.com/openfief/twice@" + digestE
+)
 
 // installOutcome is what a resolved source says, for comparison.
 type installOutcome struct {
@@ -90,6 +102,69 @@ func TestResolveInstallSource(t *testing.T) {
 				t.Errorf("source (-want +got):\n%s", diff)
 			}
 		})
+	}
+}
+
+func TestResolveInstallVersion(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name    string
+		arg     string
+		version string
+		want    installOutcome
+		wantErr error
+	}{
+		{
+			name: "the version picks one of the releases that share a name", arg: "twice", version: "2026.11.0-alpha.2",
+			want: installOutcome{Image: twiceNew, Entry: "twice", Name: "twice"},
+		},
+		{
+			name: "the earlier release stays installable", arg: "twice", version: "2026.11.0-alpha.1",
+			want: installOutcome{Image: twiceOld, Entry: "twice", Name: "twice"},
+		},
+		{name: "a version the catalog never reviewed", arg: "twice", version: "2026.12.0", wantErr: plugins.ErrNotInCatalog},
+		{name: "an entry with no version matches no version", arg: "sample", version: "2026.11.0-alpha.2", wantErr: plugins.ErrNotInCatalog},
+		{name: "an unknown name", arg: "missing", version: "2026.11.0-alpha.2", wantErr: plugins.ErrNotInCatalog},
+		{name: "an image names its version by digest", arg: twiceNew, version: "2026.11.0-alpha.2", wantErr: plugins.ErrVersionOfImage},
+		{name: "a tag is no catalog name either", arg: "registry.example.com/openfief/twice:1.0", version: "1.0", wantErr: plugins.ErrVersionOfImage},
+		{
+			name: "two entries of one name and version are still refused (D-90)", arg: "copied", version: "2026.11.0-alpha.2",
+			wantErr: plugins.ErrAmbiguousCatalogName,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			c := installCatalog(t)
+			src, err := plugins.ResolveInstallVersion(&c, tt.arg, tt.version)
+			if !errors.Is(err, tt.wantErr) {
+				t.Fatalf("error = %v, want %v", err, tt.wantErr)
+			}
+			if err != nil {
+				return
+			}
+			got := installOutcome{Image: src.Image.String(), Name: plugins.DefaultInstanceName(&src)}
+			if src.Entry != nil {
+				got.Entry = src.Entry.Name
+			}
+			if diff := cmp.Diff(tt.want, got); diff != "" {
+				t.Errorf("source (-want +got):\n%s", diff)
+			}
+		})
+	}
+}
+
+func TestAmbiguousNameNamesTheVersionFlag(t *testing.T) {
+	t.Parallel()
+	c := installCatalog(t)
+	_, err := plugins.ResolveInstallSource(&c, "twice")
+	if !errors.Is(err, plugins.ErrAmbiguousCatalogName) {
+		t.Fatalf("error = %v, want ErrAmbiguousCatalogName", err)
+	}
+	for _, want := range []string{"twice 2026.11.0-alpha.1", "twice 2026.11.0-alpha.2", "--version"} {
+		if !strings.Contains(err.Error(), want) {
+			t.Errorf("error %q does not name %q", err, want)
+		}
 	}
 }
 

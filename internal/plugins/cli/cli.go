@@ -21,7 +21,7 @@ import (
 
 // Usage is the command line's synopsis.
 const Usage = `usage:
-  openfief plugin install <catalog-name|image@sha256:...> [--name NAME] [--config FILE]
+  openfief plugin install <catalog-name|image@sha256:...> [--version VERSION] [--name NAME] [--config FILE]
                           [--cluster-service NAMESPACE/SERVICE:PORT] [--extra-ca]
                           [--trusted-signers FILE] [--yes] [--print]
   openfief plugin upgrade <instance> <catalog-version|image@sha256:...> [--config FILE]
@@ -84,6 +84,7 @@ type Env struct {
 type options struct {
 	kubeconfig, context string
 	name, config        string
+	version             string
 	clusterService      string
 	extraCA, noExtraCA  bool
 	trustedSigners      string
@@ -151,6 +152,7 @@ func parseFlags(cmd string, args []string) (options, []string, error) {
 	fs.StringVar(&o.context, "context", "", "kubeconfig context; default: the current one")
 	switch cmd {
 	case cmdInstall:
+		fs.StringVar(&o.version, "version", "", "the catalog version to install, when the catalog has several of that name")
 		fs.StringVar(&o.name, "name", "", "instance name; default: the catalog name or the image's repository name")
 		fs.StringVar(&o.config, "config", "", "JSON file with the instance's config")
 		fs.StringVar(&o.clusterService, "cluster-service", "",
@@ -255,7 +257,7 @@ func prepare(ctx context.Context, env *Env, o *options, cluster Cluster, arg str
 	if err != nil {
 		return app.Proposal{}, err
 	}
-	p, err := in.Prepare(ctx, app.InstallRequest{Arg: arg, Name: o.name, Config: config, ClusterService: picked, ExtraCA: o.extraCA})
+	p, err := in.Prepare(ctx, &app.InstallRequest{Arg: arg, Version: o.version, Name: o.name, Config: config, ClusterService: picked, ExtraCA: o.extraCA})
 	if err != nil {
 		return app.Proposal{}, fmt.Errorf("install: %w", err)
 	}
