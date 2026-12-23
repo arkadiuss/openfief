@@ -1385,3 +1385,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5db04d8cadff
+  - type: implements
+    from: SYM-d225-sdk-go-gen-openfief-models-v1-ask-pb-getaskmodelresponse-getopinions
+    to: REQ-models-opinions-setting
+    created_at: 2026-11-21T17:37:08.904Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c24b27e6dfe
+  - type: implements
+    from: SYM-d225-sdk-go-gen-openfief-models-v1-ask-pb-getaskmodelresponse-getopinions
+    to: REQ-models-opinions-effect
+    created_at: 2026-11-21T17:37:08.976Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-522b8b92e7b8
+  - type: covered_by
+    from: SYM-d225-sdk-go-gen-openfief-models-v1-ask-pb-getaskmodelresponse-getopinions
+    to: TEST-models-opinions-api
+    created_at: 2026-11-21T17:37:09.027Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcffe369415b
+  - type: implements
+    from: SYM-d225-sdk-go-gen-openfief-thesis-v1-thesis-pb-thesisdraft-protomessage
+    to: REQ-thesis-owner-only
+    created_at: 2026-11-21T17:50:44.038Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-858c18c0bb9b
+  - type: covered_by
+    from: SYM-d225-sdk-go-gen-openfief-thesis-v1-thesis-pb-thesisdraft-protomessage
+    to: TEST-thesis-core
+    created_at: 2026-11-21T17:50:44.107Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c8e6ef266fb
+  - type: implements
+    from: SYM-core-authzwait-spicedb-diagnosis
+    to: REQ-core-spicedb-not-ready-says-why
+    created_at: 2026-11-22T08:40:07.695Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b6a60a8a6ce
+  - type: covered_by
+    from: SYM-core-authzwait-spicedb-diagnosis
+    to: TEST-core-authz-wait
+    created_at: 2026-11-22T08:40:07.758Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f0f8c840d73
+  - type: verified_by
+    from: SCEN-execution-lifecycle
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-22T23:12:57.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0b0ab2c9af8
+  - type: verified_by
+    from: SCEN-execution-lifecycle
+    to: TEST-execution-intent
+    created_at: 2026-12-22T23:12:59.701Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80135038e3a6
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-reservation
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-22T23:38:16.727Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54c4a6e92ac0
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-reservation
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:38:16.807Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9656bf6a5ebc

@@ -202,13 +202,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1735b806d740
-  - type: specified_by
-    from: REQ-identity-read-api-sessions
-    to: SCEN-identity-read-api-sessions
-    created_at: 2026-10-28T19:27:51.876Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0d4fc9c6d10e
   - type: covered_by
     from: SYM-ui-chart-data
     to: TEST-ui-format
@@ -1147,3 +1140,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-63e39ff07213
+  - type: implements
+    from: SYM-d225-sdk-go-gen-openfief-models-v1-ask-pb-askopinions-enumdescriptor
+    to: REQ-models-opinions-setting
+    created_at: 2026-11-21T17:36:39.364Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6186a692bd04
+  - type: implements
+    from: SYM-d225-sdk-go-gen-openfief-models-v1-ask-pb-askopinions-enumdescriptor
+    to: REQ-models-opinions-effect
+    created_at: 2026-11-21T17:36:39.419Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eac9061ddf19
+  - type: covered_by
+    from: SYM-d225-sdk-go-gen-openfief-models-v1-ask-pb-askopinions-enumdescriptor
+    to: TEST-models-opinions-api
+    created_at: 2026-11-21T17:36:39.448Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f14022890e77
+  - type: executable_for
+    from: SYM-d225-tools-askbench-opinions-test-goodthesisrun
+    to: TEST-askbench-opinions
+    created_at: 2026-11-21T18:01:43.413Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ddecd7c90eb
+  - type: implements
+    from: SYM-ask-model-ask-go-ask-message-from
+    to: REQ-decision-d231-3-tier-from-provenance-never-a-label
+    created_at: 2026-11-27T07:47:23.055Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ec71a3efddf
+  - type: covered_by
+    from: SYM-ask-model-ask-go-ask-message-from
+    to: TEST-models-ask-service-tiers-and-tickets
+    created_at: 2026-11-27T07:47:23.118Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe3aacd5d623

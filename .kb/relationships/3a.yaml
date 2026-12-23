@@ -930,3 +930,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b4a09371ed50
+  - type: implements
+    from: SYM-d225-internal-modelrouter-app-settings-settings-demo
+    to: REQ-models-opinions-setting
+    created_at: 2026-11-21T17:11:14.342Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d85f95040f0
+  - type: covered_by
+    from: SYM-d225-internal-modelrouter-app-settings-settings-demo
+    to: TEST-models-opinions-app
+    created_at: 2026-11-21T17:11:14.380Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-260a2c4ef690
+  - type: executable_for
+    from: SYM-views-readclass-unauthorized
+    to: TEST-views-app-read-authorization-class
+    created_at: 2026-11-27T08:31:31.511Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2111014c6c1e
+  - type: executable_for
+    from: SYM-d231-internal-modelrouter-connectapi-ask-test-testaskservicewithholdsananswerthatreusesacallid
+    to: TEST-models-ask-service-tool-call-ids
+    created_at: 2026-12-22T17:02:00.441Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b92caa3a1d84
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-find
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-22T23:40:31.607Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa3a8ed42509
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-find
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:40:31.658Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50ea2fe5386e
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-nonnegative
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-22T23:41:08.781Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-087526b97b6f
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-nonnegative
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:41:08.839Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b748bc63987

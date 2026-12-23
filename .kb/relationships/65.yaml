@@ -1175,3 +1175,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-573ce028a063
+  - type: implements
+    from: SYM-d225-internal-views-ui-askevalnote-modelnote-advice
+    to: REQ-ui-ask-opinions-mode
+    created_at: 2026-11-21T17:22:35.938Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5a36d264f5e
+  - type: covered_by
+    from: SYM-d225-internal-views-ui-askevalnote-modelnote-advice
+    to: TEST-ui-opinions-ask
+    created_at: 2026-11-21T17:22:35.992Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-60079bbcd850
+  - type: implements
+    from: SYM-d225-internal-views-ui-askprompt-askopinionsdeclineclasses
+    to: REQ-ui-ask-opinions-mode
+    created_at: 2026-11-21T17:26:53.041Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-563a4ea336b6
+  - type: covered_by
+    from: SYM-d225-internal-views-ui-askprompt-askopinionsdeclineclasses
+    to: TEST-ui-opinions-ask
+    created_at: 2026-11-21T17:26:53.097Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ece49d871a05
+  - type: covered_by
+    from: SYM-release-notes-internal-scope
+    to: TEST-tooling-release-notes
+    created_at: 2026-11-21T23:07:03.539Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5dd0cc98071e
+  - type: implements
+    from: SYM-release-notes-internal-scope
+    to: REQ-tooling-release-notes-internal-scopes
+    created_at: 2026-11-21T23:07:03.590Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1702de2ff47d
+  - type: executable_for
+    from: SYM-core-authzwait-test-not-ready-says-what-is-missing
+    to: TEST-core-authz-wait
+    created_at: 2026-11-22T08:37:04.007Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a83a4a8bc242
+  - type: verified_by
+    from: SCEN-core-ask-only-the-built-in-ui
+    to: TEST-core-ask-only-the-built-in-ui
+    created_at: 2026-11-27T07:43:27.996Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af644bc54214
+  - type: executable_for
+    from: SYM-models-app-guards-test-cannot-price
+    to: TEST-models-app-guards
+    created_at: 2026-11-27T08:05:10.595Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed93f5fda679
+  - type: implements
+    from: SYM-models-plugins-model-openai-chat-held-call-ids
+    to: REQ-models-openai-compatible-plugin
+    created_at: 2026-12-22T20:57:09.564Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7aee40b4b631
+  - type: covered_by
+    from: SYM-models-plugins-model-openai-chat-held-call-ids
+    to: TEST-plugins-model-openai-tool-call-ids
+    created_at: 2026-12-22T20:57:09.621Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-100e31287c0e
+  - type: covered_by
+    from: SYM-models-plugins-model-openai-chat-held-call-ids
+    to: TEST-plugins-model-openai-tool-call-ids-round-trip
+    created_at: 2026-12-22T20:57:09.662Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af4c10757f3e

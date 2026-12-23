@@ -1217,3 +1217,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5812dedc6096
+  - type: verified_by
+    from: SCEN-ui-ask-opinions-mode
+    to: TEST-ui-opinions-ask
+    created_at: 2026-11-21T15:43:11.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06f6f5fa05a2
+  - type: verified_by
+    from: SCEN-ui-ask-opinions-mode
+    to: TEST-ui-opinions-ask-page
+    created_at: 2026-11-21T15:43:11.167Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9ffc195acff
+  - type: executable_for
+    from: SYM-d225-internal-views-ui-thesis-fakes-test-newfaketheses
+    to: TEST-ui-theses
+    created_at: 2026-11-21T17:34:54.617Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-860fa94620f3
+  - type: specified_by
+    from: REQ-models-ask-question-limits
+    to: SCEN-models-ask-question-ticket-and-caps
+    created_at: 2026-11-27T07:43:22.858Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e224d54459c3
+  - type: implements
+    from: SYM-d231-internal-modelrouter-postgres-asktickets-store-updateaskticket
+    to: REQ-decision-d231-3-core-enforces-the-roles-limits
+    created_at: 2026-11-27T07:49:56.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3de6dd93fa1a
+  - type: covered_by
+    from: SYM-d231-internal-modelrouter-postgres-asktickets-store-updateaskticket
+    to: TEST-models-ask-tickets-persisted
+    created_at: 2026-11-27T07:49:56.854Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73c7657c5d1f
+  - type: executable_for
+    from: SYM-cmd-core-ownerchanges-test-wait-for-grant-cutover
+    to: TEST-core-owner-changes-audited
+    created_at: 2026-12-22T22:26:34.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5b0ef1b9121
+  - type: implements
+    from: SYM-m1-execution-lifecycle-edge
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-22T23:28:04.217Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eecfd18803b4
+  - type: covered_by
+    from: SYM-m1-execution-lifecycle-edge
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-22T23:28:04.269Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7970960c627f

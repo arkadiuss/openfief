@@ -34,6 +34,22 @@ func (m askModelClient) available(ctx context.Context, sess session) (bool, erro
 	return resp.Msg.GetAvailable(), nil
 }
 
+// opinions asks whether the Ask box may give opinions to the person of sess.
+func (m askModelClient) opinions(ctx context.Context, sess session) (opinionsState, error) {
+	resp, err := m.c.GetAskModel(ctx, connect.NewRequest(&modelsv1.GetAskModelRequest{Origin: sess.Origin, SessionToken: sess.Token}))
+	if err != nil {
+		return opinionsOff, fmt.Errorf("GetAskModel: %w", err)
+	}
+	switch resp.Msg.GetOpinions() {
+	case modelsv1.AskOpinions_ASK_OPINIONS_ON:
+		return opinionsOn, nil
+	case modelsv1.AskOpinions_ASK_OPINIONS_ROUTE_INELIGIBLE:
+		return opinionsIneligible, nil
+	case modelsv1.AskOpinions_ASK_OPINIONS_UNSPECIFIED:
+	}
+	return opinionsOff, nil
+}
+
 // permits asks whether a model of the route may receive every one of tiers.
 func (m askModelClient) permits(ctx context.Context, sess session, tiers []string) (bool, error) {
 	resp, err := m.c.CheckAskTiers(ctx, connect.NewRequest(&modelsv1.CheckAskTiersRequest{Origin: sess.Origin, SessionToken: sess.Token, Tiers: tiers}))
@@ -52,7 +68,7 @@ func (m askModelClient) admit(ctx context.Context, sess session, address string)
 	if err != nil {
 		return askAdmission{}, fmt.Errorf("AdmitAskQuestion: %w", err)
 	}
-	out := askAdmission{}
+	out := askAdmission{Ticket: resp.Msg.GetTicket()}
 	if t := resp.Msg.GetResetsAt(); t != nil {
 		out.ResetsAt = t.AsTime()
 	}
@@ -70,11 +86,11 @@ func (m askModelClient) admit(ctx context.Context, sess session, address string)
 	return out, nil
 }
 
-// generate asks the route's models for the next message of the conversation.
-func (m askModelClient) generate(ctx context.Context, sess session, msgs []askMessage, tools []askTool, maxTokens int64, structured bool) (askReply, error) {
-	req := &modelsv1.GenerateAskRequest{Origin: sess.Origin, SessionToken: sess.Token, MaxOutputTokens: maxTokens}
-	if structured {
-		req.ResponseSchemaJson = askAnswerSchemaJSON
+// generate asks the route's models for the next message of the conversation,
+// with the admission ticket of its question, which ctx carries.
+func (m askModelClient) generate(ctx context.Context, sess session, msgs []askMessage, tools []askTool, maxTokens int64, schema string) (askReply, error) {
+	req := &modelsv1.GenerateAskRequest{
+		Origin: sess.Origin, SessionToken: sess.Token, MaxOutputTokens: maxTokens, ResponseSchemaJson: schema, Ticket: askTicketOf(ctx),
 	}
 	for i := range msgs {
 		am, err := askMessageTo(&msgs[i])

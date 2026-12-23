@@ -25,6 +25,7 @@ import (
 	modelspg "github.com/arkadiuss/openfief/internal/modelrouter/postgres"
 	portfolioapp "github.com/arkadiuss/openfief/internal/portfolio/app"
 	portfoliopg "github.com/arkadiuss/openfief/internal/portfolio/postgres"
+	thesispg "github.com/arkadiuss/openfief/internal/thesis/postgres"
 	valuationapp "github.com/arkadiuss/openfief/internal/valuation/app"
 	valuationpg "github.com/arkadiuss/openfief/internal/valuation/postgres"
 	viewsapp "github.com/arkadiuss/openfief/internal/views/app"
@@ -70,6 +71,9 @@ func migrate(ctx context.Context, pool *pgxpool.Pool) error {
 		return fmt.Errorf("migrating: %w", err)
 	}
 	if err := modelspg.Migrate(ctx, pool); err != nil {
+		return fmt.Errorf("migrating: %w", err)
+	}
+	if err := thesispg.Migrate(ctx, pool); err != nil {
 		return fmt.Errorf("migrating: %w", err)
 	}
 	return nil
@@ -194,12 +198,14 @@ func historyOptions(pool *pgxpool.Pool, vstore *valuationpg.Store) viewsapp.Opti
 // onboarding services, the SettingsService (D-78, D-113), the
 // TransferService (D-105), the AttentionService (D-130) and the
 // CashCheckpointService (D-158), to the view
-// plugins callers accepts (D-69, D-79, D-115). The read API
+// plugins callers accepts (D-69, D-79, D-115), and the AskModelService
+// (D-203) to the plugins askCallers accepts, the one that serves browsers
+// alone. The read API
 // lists the installed plugins from installed, and without it, outside a
 // cluster, answers that they are unknown. Start the River client to run
 // the workers.
 func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func() time.Time, log *slog.Logger,
-	callers identityconnect.Callers, installed *viewskube.Plugins,
+	callers, askCallers identityconnect.Callers, installed *viewskube.Plugins,
 ) (*core, error) {
 	vstore, err := joinedStore(pool)
 	if err != nil {
@@ -222,7 +228,7 @@ func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func
 		return nil, err
 	}
 	agents, attn, err := newAgentsAndAttention(pool, changes, auth, cfg.Auth.Origins, l, vstore, checks, now, log,
-		modelGuardSetup{cfg: &cfg.Guards, zone: cfg.EndOfDay.Location}, ungrantedViewPluginsIn(cfg, installed, acc.grants))
+		modelGuardSetup{cfg: &cfg.Guards, zone: cfg.EndOfDay.Location, demo: cfg.Auth.DemoSessions}, ungrantedViewPluginsIn(installed, acc.grants))
 	if err != nil {
 		return nil, err
 	}
@@ -250,15 +256,15 @@ func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func
 		attention: attn.items, names: names, rekeyers: rekeyers(vstore, portfoliopg.New(joined(pool)), names, l),
 		providers: agents.providers,
 	}
-	plugin := withPortfolioServices(withAuthService(apis.plugin, auth, callers, log), models, newMaintainer(pool, rv, agents, attn, views, auth, cfg.Auth.Origins, l, authz, now), callers, log)
-	owners := ingestOwners(auth, cfg.Auth.Origins, authz)
+	plugin, owners := withPortfolioServices(withAuthService(apis.plugin, auth, callers, log), models, newMaintainer(pool, rv, agents, attn, views, auth, cfg.Auth.Origins, l, authz, now), callers, log), ingestOwners(auth, cfg.Auth.Origins, authz)
 	plugin = withIngestServices(plugin, deps, owners, callers, log)
 	plugin = withOnboardingServices(plugin, newSleeves(acc.sleeves, auth, cfg.Auth.Origins),
 		newAccounts(deps, owners, accountTerms{recorder, vstore}), auth, callers, log)
-	plugin = withSettingsService(withAskModelService(withModelSettingsService(plugin, agents.settings, callers, log), agents.ask, callers, log),
+	plugin = withSettingsService(withAskModelService(withModelSettingsService(plugin, agents.settings, callers, log), agents.ask, askCallers, log),
 		newSettings(recorder, vstore, valuationOwners(auth, cfg.Auth.Origins), cfg),
 		newChartStarts(auth, cfg.Auth.Origins, authz, vstore, l), callers, log)
-	plugin = withPluginMetricsFromEnv(withLedgerEntries(plugin, l, ledgerOwners(auth, cfg.Auth.Origins, authz), attn.items, names, callers, log), callers, log)
+	plugin = withPluginMetricsFromEnv(withThesisService(withLedgerEntries(plugin, l, ledgerOwners(auth, cfg.Auth.Origins, authz), attn.items, names, callers, log),
+		newTheses(pool, changes, auth, cfg.Auth.Origins, now), callers, log), callers, log)
 	return &core{agents: agents, browserPort: apis.browser, pluginPort: plugin, river: rv.client, deps: deps, plugins: installed, attention: attn, authz: acc.closer, access: acc}, nil
 }
 
@@ -314,6 +320,10 @@ func newAccess(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, l *led
 	if err != nil {
 		return access{}, err
 	}
+	if az.syncer != nil {
+		// While SpiceDB doesn't answer, readiness and the log say why: its role or database missing, or SpiceDB down.
+		az.start.diagnose = spicedbDiagnosis(pool, cfg.Authz.Endpoint)
+	}
 	store := identitypg.New(pool)
 	dir := &grantDirectory{accounts: l}
 	if installed != nil {
@@ -332,7 +342,12 @@ func newAccess(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, l *led
 	}
 	acc := access{authorization: az, sleeves: sleeves, grants: grants}
 	if az.syncer != nil {
-		acc.reconcile = az.startReconcile(ctx, desiredAccess(l, sleeves, grants, cfg.Auth.DemoSessions), log)
+		load := desiredAccess(l, sleeves, grants, cfg.Auth.DemoSessions)
+		acc.reconcile = az.startReconcile(ctx, load, log)
+		if cfg.Auth.DemoSessions {
+			// The demo's loader reseeds the ledger next to a running core, past the start's reconcile.
+			go az.followDemo(ctx, load, acc.reconcile, demoPollEvery, demoReconcileEvery, log)
+		}
 	}
 	if installed != nil {
 		if err := installed.OnRemoved(grantsOnUninstall(ctx, grants, log)); err != nil {

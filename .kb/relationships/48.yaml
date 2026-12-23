@@ -1294,3 +1294,101 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9051b40a8f58
+  - type: implements
+    from: SYM-d225-internal-views-ui-models-opinionsof
+    to: REQ-ui-opinions-models-page
+    created_at: 2026-11-21T16:02:23.698Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0dfa55a9a239
+  - type: covered_by
+    from: SYM-d225-internal-views-ui-models-opinionsof
+    to: TEST-ui-opinions-models
+    created_at: 2026-11-21T16:02:23.753Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e0bf664e60d
+  - type: covered_by
+    from: SYM-d225-internal-views-ui-models-opinionsof
+    to: TEST-ui-browser-checks
+    created_at: 2026-11-21T16:02:23.795Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-64bd64d77351
+  - type: verified_by
+    from: SCEN-models-ask-question-ticket-and-caps
+    to: TEST-models-ask-door-tiers-and-tickets
+    created_at: 2026-11-27T07:43:26.691Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f35c6e5004a
+  - type: verified_by
+    from: SCEN-models-ask-question-ticket-and-caps
+    to: TEST-models-ask-service-tiers-and-tickets
+    created_at: 2026-11-27T07:43:26.769Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cfcb52e6d35c
+  - type: verified_by
+    from: SCEN-models-ask-question-ticket-and-caps
+    to: TEST-models-ask-ticket-caps
+    created_at: 2026-11-27T07:43:26.827Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b148ef2ce1b
+  - type: verified_by
+    from: SCEN-models-ask-question-ticket-and-caps
+    to: TEST-models-ask-tickets-persisted
+    created_at: 2026-11-27T07:43:26.870Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-37dfaf11397d
+  - type: verified_by
+    from: SCEN-models-ask-tool-call-ids-unique
+    to: TEST-models-ask-ticket-tool-call-ids
+    created_at: 2026-12-22T17:01:03.829Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb5b388ece1c
+  - type: verified_by
+    from: SCEN-models-ask-tool-call-ids-unique
+    to: TEST-models-ask-door-tool-call-ids
+    created_at: 2026-12-22T17:01:03.939Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a508a7d840a
+  - type: verified_by
+    from: SCEN-models-ask-tool-call-ids-unique
+    to: TEST-models-ask-service-tool-call-ids
+    created_at: 2026-12-22T17:01:04.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-469b8383058c
+  - type: verified_by
+    from: SCEN-models-ask-tool-call-ids-unique
+    to: TEST-models-ask-tickets-pg-tool-call-ids
+    created_at: 2026-12-22T17:01:04.102Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a52515c9786
+  - type: executable_for
+    from: SYM-m1-fiefs-lifecycle-test-checktransition
+    to: TEST-fiefs-lifecycle
+    created_at: 2026-12-22T23:42:05.579Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19e6d7183354
+  - type: implements
+    from: SYM-m1-fiefs-lifecycle-state-final
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-22T23:42:53.836Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21ce2a882e4f
+  - type: covered_by
+    from: SYM-m1-fiefs-lifecycle-state-final
+    to: TEST-fiefs-lifecycle
+    created_at: 2026-12-22T23:42:53.944Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-752ae7377101

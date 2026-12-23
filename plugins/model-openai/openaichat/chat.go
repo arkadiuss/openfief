@@ -12,6 +12,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"maps"
 	"net"
 	"net/http"
 	"net/url"
@@ -281,13 +282,76 @@ func (t *Tool) body() map[string]any {
 	return map[string]any{keyType: typeFunction, "function": fn}
 }
 
-// Complete sends req and returns the first choice.
+// Complete sends req and returns the first choice, each of its tool calls with
+// an ID of its own (uniqueCallIDs).
 func (c *Client) Complete(ctx context.Context, req *Request) (*Reply, error) {
 	raw, err := c.post(ctx, req)
 	if err != nil {
 		return nil, err
 	}
-	return parseReply(raw)
+	reply, err := parseReply(raw)
+	if err != nil {
+		return nil, err
+	}
+	uniqueCallIDs(req.Messages, reply.ToolCalls)
+	return reply, nil
+}
+
+// callIDPrefix starts the ID uniqueCallIDs gives a tool call: the prefix and
+// six digits are nine letters and digits, a form every OpenAI-compatible
+// server takes, Mistral's included, which asks for exactly that.
+const callIDPrefix = "ofc"
+
+// uniqueCallIDs gives each of calls, the tool calls of an answer to msgs, an ID
+// that is not empty and that no other call of the answer and no tool call or
+// tool result of msgs holds: the core places a tool's result by its call's ID
+// and refuses an answer whose IDs are empty or taken. A provider's own ID that
+// is neither is kept as it is, so a provider that gives good IDs, as OpenAI
+// and OpenRouter do, sees its own IDs come back and nothing on the wire
+// changes. One that is empty, or that the conversation or an earlier call of
+// the answer already holds, as some local servers give ("call_0" in every
+// answer), is replaced by callIDPrefix and a counter that no ID of msgs or of
+// the answer holds. The conversation carries the replacement from then on, in
+// the assistant's message and in its tool's result, so the provider is sent
+// one ID for each call, and its results match their calls. The plugin keeps
+// no state: every request holds the conversation so far, so the IDs it holds
+// are read from msgs.
+func uniqueCallIDs(msgs []Message, calls []ToolCall) {
+	if len(calls) == 0 {
+		return
+	}
+	held := heldCallIDs(msgs)
+	taken := maps.Clone(held)
+	for _, tc := range calls {
+		taken[tc.ID] = true
+	}
+	kept := map[string]bool{}
+	n := 0
+	for i := range calls {
+		if id := calls[i].ID; id != "" && !held[id] && !kept[id] {
+			kept[id] = true
+			continue
+		}
+		id := ""
+		for id == "" || taken[id] {
+			n++
+			id = fmt.Sprintf("%s%06d", callIDPrefix, n)
+		}
+		taken[id] = true
+		calls[i].ID = id
+	}
+}
+
+// heldCallIDs returns the IDs the tool calls and tool results of msgs hold.
+func heldCallIDs(msgs []Message) map[string]bool {
+	held := map[string]bool{}
+	for i := range msgs {
+		held[msgs[i].ToolCallID] = true
+		for _, tc := range msgs[i].ToolCalls {
+			held[tc.ID] = true
+		}
+	}
+	return held
 }
 
 // openRouterHost is the host of OpenRouter's API, the one OpenAI-compatible

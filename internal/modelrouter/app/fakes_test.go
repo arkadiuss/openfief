@@ -69,6 +69,16 @@ func (f *fakeStore) SaveToggle(ctx context.Context, ft modelrouter.Feature, on b
 	return f.err
 }
 
+func (f *fakeStore) SaveOpinions(ctx context.Context, on bool, within func(context.Context) error) error {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if err := runWithin(ctx, within); err != nil {
+		return err
+	}
+	f.settings.Opinions = on
+	return f.err
+}
+
 func (f *fakeStore) SaveRoute(ctx context.Context, role modelrouter.Role, route []modelrouter.Ref, within func(context.Context) error) error {
 	f.mu.Lock()
 	defer f.mu.Unlock()
@@ -111,16 +121,34 @@ type fakeProviders struct {
 	// instances holds the error Instance returns for a provider instance;
 	// nil, or none, for an instance that runs.
 	instances map[string]error
+	// locations is where each provider's models run; a third party's cloud
+	// when none is listed.
+	locations map[string]modelrouter.Location
 	listErr   error
-	mu        sync.Mutex
-	called    []string
+	// toolCalls and outputTokens are what each answer asks for and uses, its
+	// calls of the tool toolName ("show" when empty); an answer uses 2 output
+	// tokens when outputTokens is zero.
+	toolCalls    int
+	toolName     string
+	outputTokens int64
+	// toolCallIDs, when set, are the IDs of each answer's tool calls, in
+	// order; otherwise every tool call of the fake has an ID of its own.
+	toolCallIDs []string
+	handedOut   int
+	mu          sync.Mutex
+	called      []string
+	// limits are the output limits of the requests sent, in order.
+	limits []int64
 }
 
 func (f *fakeProviders) Instance(_ context.Context, instance string) error {
 	return f.instances[instance]
 }
 
-func (f *fakeProviders) Describe(context.Context, string) (modelrouter.ProviderInstance, error) {
+func (f *fakeProviders) Describe(_ context.Context, provider string) (modelrouter.ProviderInstance, error) {
+	if loc, ok := f.locations[provider]; ok {
+		return modelrouter.ProviderInstance{Location: loc}, nil
+	}
 	return modelrouter.ProviderInstance{Location: modelrouter.LocationThirdPartyCloud}, nil
 }
 
@@ -129,16 +157,38 @@ func (f *fakeProviders) Models(_ context.Context, provider string) ([]modelroute
 	return f.entries[provider], f.listErr
 }
 
-func (f *fakeProviders) Generate(_ context.Context, provider, model string, _ *modelrouter.Request) (modelrouter.Result, error) {
+func (f *fakeProviders) Generate(_ context.Context, provider, model string, req *modelrouter.Request) (modelrouter.Result, error) {
 	key := provider + "/" + model
 	f.ev.add("generate " + key)
 	f.mu.Lock()
 	f.called = append(f.called, key)
+	f.limits = append(f.limits, req.MaxOutputTokens)
 	f.mu.Unlock()
 	if err := f.answers[key]; err != nil {
 		return modelrouter.Result{}, err
 	}
-	return modelrouter.Result{Content: "answer from " + key, Finish: modelrouter.FinishStop, Usage: modelrouter.Usage{InputTokens: 3, OutputTokens: 2}}, nil
+	out := modelrouter.Result{Content: "answer from " + key, Finish: modelrouter.FinishStop, Usage: modelrouter.Usage{InputTokens: 3, OutputTokens: 2}}
+	if f.outputTokens > 0 {
+		out.Usage.OutputTokens = f.outputTokens
+	}
+	for i := range f.toolCalls {
+		name := f.toolName
+		if name == "" {
+			name = "show"
+		}
+		f.mu.Lock()
+		f.handedOut++
+		id := fmt.Sprintf("call-%d", f.handedOut)
+		f.mu.Unlock()
+		if i < len(f.toolCallIDs) {
+			id = f.toolCallIDs[i]
+		}
+		out.ToolCalls = append(out.ToolCalls, modelrouter.ToolCall{ID: id, Name: name, ArgumentsJSON: "{}"})
+	}
+	if f.toolCalls > 0 {
+		out.Finish = modelrouter.FinishToolCalls
+	}
+	return out, nil
 }
 
 // fakeAudit records the two entries of calls, and fails when err is set (both

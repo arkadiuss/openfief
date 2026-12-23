@@ -1098,3 +1098,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-99f0adc74d35
+  - type: executable_for
+    from: SYM-d225-internal-modelrouter-app-opinions-test-testademoneverturnsopinionson
+    to: TEST-models-opinions-app
+    created_at: 2026-11-21T17:10:37.702Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e328553612f
+  - type: executable_for
+    from: SYM-d225-internal-thesis-postgres-migrations-test-testembeddedmigrationsload
+    to: TEST-thesis-store
+    created_at: 2026-11-21T17:17:44.440Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-685e4c580feb
+  - type: implements
+    from: SYM-d231-internal-modelrouter-app-router-router-generate
+    to: REQ-decision-d231-3-tier-from-provenance-never-a-label
+    created_at: 2026-11-27T07:46:56.378Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dfc379d347af
+  - type: covered_by
+    from: SYM-d231-internal-modelrouter-app-router-router-generate
+    to: TEST-models-ask-door-tiers-and-tickets
+    created_at: 2026-11-27T07:46:56.452Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-536b1ed19c15
+  - type: implements
+    from: SYM-m1-execution-intent-intent-autoapprove
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-22T23:24:17.295Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-775e83124b24
+  - type: covered_by
+    from: SYM-m1-execution-intent-intent-autoapprove
+    to: TEST-execution-intent
+    created_at: 2026-12-22T23:24:17.342Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1cde134e3f7f

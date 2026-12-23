@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"connectrpc.com/connect"
+	"github.com/google/go-cmp/cmp"
 
 	modelsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/models/v1"
 	"github.com/arkadiuss/openfief/sdk/go/openfief"
@@ -152,6 +153,10 @@ func TestAskBoxAsksForAdmissionOncePerQuestionWithTheBrowsersAddress(t *testing.
 	}
 	if len(h.askModel.admitted) != 1 || h.askModel.admitted[0] != "198.51.100.7" {
 		t.Errorf("admission asked for %v, want once, with the address the core handed over", h.askModel.admitted)
+	}
+	// Every call of the loop presents the ticket the core admitted the question with.
+	if diff := cmp.Diff([]string{"ticket-1", "ticket-1"}, h.askModel.tickets); diff != "" {
+		t.Errorf("tickets presented (-want +got):\n%s", diff)
 	}
 	// A browser that sends the header itself gets nothing from it: the core replaces it, so the UI
 	// reads what it is given; with none, the address is empty and the core leaves the limit out.

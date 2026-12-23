@@ -1287,3 +1287,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f33df388325c
+  - type: executable_for
+    from: SYM-d225-internal-views-ui-askopinions-page-test-testaroutethatkeepsopinionsoffsayssoontheownersrefusal
+    to: TEST-ui-opinions-ask-page
+    created_at: 2026-11-21T17:23:13.885Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24f3422f1327
+  - type: executable_for
+    from: SYM-d225-internal-views-ui-askevalnote-test-testresultsoftheopinionssetnevercountfortheevalsowncases
+    to: TEST-ui-ask-opinions-evaluated
+    created_at: 2026-11-22T01:40:22.308Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0380bdb2f659
+  - type: verified_by
+    from: SCEN-fiefs-lease-within-limit
+    to: TEST-fiefs-fief
+    created_at: 2026-12-22T23:12:49.501Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2da18c1e8050
+  - type: verified_by
+    from: SCEN-fiefs-lease-within-limit
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:12:52.201Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ecfca669c53
+  - type: verified_by
+    from: SCEN-fiefs-lease-within-limit
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-22T23:12:55.374Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-660612edaddc
+  - type: implements
+    from: SYM-m1-fiefs-lease-sum
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-22T23:41:17.746Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f90110a1619
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-sum
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:41:17.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4dc19b3f152

@@ -608,13 +608,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-31e5bcaafa6f
-  - type: validates
-    from: TEST-identity-app-access
-    to: REQ-identity-authz-readers-view-every-account
-    created_at: 2026-11-01T22:45:55.267Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-42c4558fcb6f
   - type: executable_for
     from: SYM-views-app-test-authz-test-views-when-the-authorizer-fails
     to: TEST-views-app-authz
@@ -1224,3 +1217,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1a0dedb36844
+  - type: implements
+    from: SYM-d225-sdk-go-gen-openfief-thesis-v1-thesis-pb-getthesisresponse-getthesis
+    to: REQ-thesis-owner-only
+    created_at: 2026-11-21T17:43:17.728Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8ef29bdfd45
+  - type: covered_by
+    from: SYM-d225-sdk-go-gen-openfief-thesis-v1-thesis-pb-getthesisresponse-getthesis
+    to: TEST-thesis-core
+    created_at: 2026-11-21T17:43:17.799Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-435643a37324
+  - type: validates
+    from: TEST-identity-app-access
+    to: REQ-identity-authz-demo-holds-household
+    created_at: 2026-11-21T22:21:44.057Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d62fc8f8fc16
+  - type: specified_by
+    from: REQ-decision-d231-3-tier-from-provenance-never-a-label
+    to: SCEN-models-ask-tiers-from-provenance
+    created_at: 2026-11-27T07:43:12.573Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84b611c0bee9
+  - type: specified_by
+    from: REQ-decision-d231-3-tier-from-provenance-never-a-label
+    to: SCEN-models-ask-tool-call-ids-unique
+    created_at: 2026-12-22T17:00:56.044Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66ce05fc4af1

@@ -1539,3 +1539,101 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-52f1c2983efa
+  - type: implements
+    from: SYM-d225-cmd-core-thesis-thesisaudit
+    to: REQ-thesis-audited
+    created_at: 2026-11-21T17:09:44.963Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26844c199b37
+  - type: implements
+    from: SYM-d225-cmd-core-thesis-thesisaudit
+    to: REQ-thesis-owner-only
+    created_at: 2026-11-21T17:09:45.027Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e998b706bf8b
+  - type: covered_by
+    from: SYM-d225-cmd-core-thesis-thesisaudit
+    to: TEST-thesis-core
+    created_at: 2026-11-21T17:09:45.085Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fd6f7e4f40d
+  - type: implements
+    from: SYM-d225-sdk-go-gen-openfief-models-v1-settings-pb-setopinionsenabledrequest-string
+    to: REQ-models-opinions-setting
+    created_at: 2026-11-21T17:38:46.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e9dafc98ae8
+  - type: implements
+    from: SYM-d225-sdk-go-gen-openfief-models-v1-settings-pb-setopinionsenabledrequest-string
+    to: REQ-models-opinions-effect
+    created_at: 2026-11-21T17:38:46.465Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70066e2dafd0
+  - type: covered_by
+    from: SYM-d225-sdk-go-gen-openfief-models-v1-settings-pb-setopinionsenabledrequest-string
+    to: TEST-models-opinions-api
+    created_at: 2026-11-21T17:38:46.524Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d12540736ea
+  - type: executable_for
+    from: SYM-core-authzwait-test-new-demo-ledger
+    to: TEST-core-authz-wait
+    created_at: 2026-11-22T09:29:47.328Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7aecbcc7847d
+  - type: executable_for
+    from: SYM-m1-fiefs-fief-test-reserved
+    to: TEST-fiefs-fief
+    created_at: 2026-12-22T23:30:04.129Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f0e90a5df6f
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-approve
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-22T23:30:41.301Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ea14982fa7c
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-approve
+    to: TEST-fiefs-fief
+    created_at: 2026-12-22T23:30:41.361Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6474e518d943
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-22T23:37:44.312Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-979e8a7648ee
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:37:44.396Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ae378944026e
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-lease
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-22T23:38:00.592Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf09128de6c9
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-lease
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:38:00.662Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-733c4225be60

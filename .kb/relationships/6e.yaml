@@ -230,13 +230,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8eca19c21ef6
-  - type: implements
-    from: SYM-identity-app-auth-auth-authenticate
-    to: REQ-identity-read-api-sessions
-    created_at: 2026-10-28T19:32:14.843Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f90fa030b68e
   - type: covered_by
     from: SYM-identity-app-auth-auth-authenticate
     to: TEST-identity-auth-app
@@ -1252,3 +1245,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-069381a0d485
+  - type: verified_by
+    from: SCEN-ui-ask-thesis-card
+    to: TEST-ui-opinions-ask
+    created_at: 2026-11-21T15:43:12.636Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f4423598edc
+  - type: verified_by
+    from: SCEN-ui-ask-thesis-card
+    to: TEST-ui-opinions-ask-page
+    created_at: 2026-11-21T15:43:12.715Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2fe250db71b1
+  - type: verified_by
+    from: SCEN-ui-ask-thesis-card
+    to: TEST-ui-browser-checks
+    created_at: 2026-11-21T15:43:12.780Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07154554f83d
+  - type: implements
+    from: SYM-d225-sdk-go-gen-openfief-models-v1-settings-pb-setopinionsenabledrequest-protoreflect
+    to: REQ-models-opinions-setting
+    created_at: 2026-11-21T17:38:31.139Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a8784b48f99
+  - type: implements
+    from: SYM-d225-sdk-go-gen-openfief-models-v1-settings-pb-setopinionsenabledrequest-protoreflect
+    to: REQ-models-opinions-effect
+    created_at: 2026-11-21T17:38:31.192Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6a8f4cf12c0
+  - type: covered_by
+    from: SYM-d225-sdk-go-gen-openfief-models-v1-settings-pb-setopinionsenabledrequest-protoreflect
+    to: TEST-models-opinions-api
+    created_at: 2026-11-21T17:38:31.229Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ceabaccbfa04
+  - type: executable_for
+    from: SYM-d225-tools-askbench-opinions-run-test-testamodelthatbreaksaruleoftheopinionssetfailsitscase
+    to: TEST-askbench-opinions-run
+    created_at: 2026-11-21T17:58:24.134Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07a539acaf11
+  - type: validates
+    from: TEST-models-ask-ticket-caps
+    to: REQ-decision-d231-3-tier-from-provenance-never-a-label
+    created_at: 2026-11-27T07:43:31.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b85123d107c3
+  - type: validates
+    from: TEST-models-ask-ticket-caps
+    to: REQ-decision-d231-3-core-enforces-the-roles-limits
+    created_at: 2026-11-27T07:43:31.874Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-212fc721491f
+  - type: validates
+    from: TEST-models-ask-ticket-caps
+    to: SCEN-models-ask-tiers-from-provenance
+    created_at: 2026-11-27T07:43:31.929Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-998469fe67b8
+  - type: validates
+    from: TEST-models-ask-ticket-caps
+    to: SCEN-models-ask-question-ticket-and-caps
+    created_at: 2026-11-27T07:43:31.972Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-355091a8e2c3
+  - type: implements
+    from: SYM-identity-app-auth-auth-authenticate
+    to: REQ-identity-read-api-sessions-v2
+    created_at: 2026-11-27T10:02:23.915Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-466ccbaebc08

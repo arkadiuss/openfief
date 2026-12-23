@@ -1133,3 +1133,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b076d1b28fff
+  - type: executable_for
+    from: SYM-d225-internal-thesis-postgres-store-test-draft
+    to: TEST-thesis-store
+    created_at: 2026-11-21T17:19:40.748Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-065db59a9fa3
+  - type: implements
+    from: SYM-d225-internal-views-ui-askrun-asknote
+    to: REQ-askbench-opinions-set
+    created_at: 2026-11-21T17:27:36.388Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8fd1a7cd5300
+  - type: covered_by
+    from: SYM-d225-internal-views-ui-askrun-asknote
+    to: TEST-askbench-opinions
+    created_at: 2026-11-21T17:27:36.435Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7c873b93ff4
+  - type: implements
+    from: SYM-m1-execution-brokertest-brokertest-broker-fillable
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-22T23:18:49.707Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a3fa2c90b21
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-brokertest-broker-fillable
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:18:49.756Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd8eab473d52
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-property-test-testbudgetinvariantsholdoverrandomsequences
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-22T23:34:23.825Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b0f8bf8e322

@@ -1581,3 +1581,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-61624605df3c
+  - type: implements
+    from: SYM-d225-internal-thesis-thesis-tidyline
+    to: REQ-thesis-no-lease-size
+    created_at: 2026-11-21T17:21:22.460Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edde42e2c083
+  - type: covered_by
+    from: SYM-d225-internal-thesis-thesis-tidyline
+    to: TEST-thesis-domain
+    created_at: 2026-11-21T17:21:22.531Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3390f1e693f1
+  - type: implements
+    from: SYM-d225-internal-views-ui-askprompt-askpromptnonpublicfor
+    to: REQ-ui-ask-opinions-mode
+    created_at: 2026-11-21T17:27:07.778Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4267d5dcc479
+  - type: covered_by
+    from: SYM-d225-internal-views-ui-askprompt-askpromptnonpublicfor
+    to: TEST-ui-opinions-ask
+    created_at: 2026-11-21T17:27:07.838Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b4fddef65ea
+  - type: executable_for
+    from: SYM-core-authzwait-test-locked-buffer-write
+    to: TEST-core-authz-wait
+    created_at: 2026-11-22T08:58:23.460Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e7f7e7305a6
+  - type: implements
+    from: SYM-d231-internal-modelrouter-askticket-askticket-take
+    to: REQ-decision-d231-3-core-enforces-the-roles-limits
+    created_at: 2026-11-27T07:47:49.805Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10dc800d1273
+  - type: covered_by
+    from: SYM-d231-internal-modelrouter-askticket-askticket-take
+    to: TEST-models-ask-ticket-caps
+    created_at: 2026-11-27T07:47:49.878Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eeb39c0b29ee
+  - type: covered_by
+    from: SYM-d231-internal-modelrouter-askticket-askticket-take
+    to: TEST-models-ask-door-tiers-and-tickets
+    created_at: 2026-11-27T07:47:49.926Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9cb7f676f191
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-testdrivesanintent
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:15:38.020Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a90c056c050

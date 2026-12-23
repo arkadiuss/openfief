@@ -1357,3 +1357,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-319d839c372e
+  - type: executable_for
+    from: SYM-d225-internal-views-ui-thesis-test-draftbody
+    to: TEST-ui-theses
+    created_at: 2026-11-21T17:35:57.531Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48d0f4c859a3
+  - type: implements
+    from: SYM-models-ask-guard-refusal
+    to: REQ-models-budget-refuses-unpriced-model
+    created_at: 2026-11-27T08:04:59.938Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-22ee858108cc
+  - type: implements
+    from: SYM-models-ask-guard-refusal
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-11-27T08:05:00.032Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a46f040faf8
+  - type: covered_by
+    from: SYM-models-ask-guard-refusal
+    to: TEST-models-connectapi-ask-guards
+    created_at: 2026-11-27T08:05:00.105Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-263d07005515
+  - type: implements
+    from: SYM-m1-fiefs-lease-usage
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-22T23:37:08.284Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d3cf96b5b13
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-usage
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:37:08.379Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffac127ba701

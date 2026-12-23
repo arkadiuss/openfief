@@ -1504,3 +1504,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c4fa68411d12
+  - type: implements
+    from: SYM-d225-internal-thesis-postgres-migrate-appliedversions
+    to: REQ-thesis-versions-kept
+    created_at: 2026-11-21T17:17:11.365Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e010d4386ca5
+  - type: covered_by
+    from: SYM-d225-internal-thesis-postgres-migrate-appliedversions
+    to: TEST-thesis-store
+    created_at: 2026-11-21T17:17:11.439Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7227090ad190
+  - type: executable_for
+    from: SYM-d231-internal-views-ui-askmodel-test-testmodelloopofferstoolsforfiveroundsunderthecalllimit
+    to: TEST-ui-ask-model-loop
+    created_at: 2026-11-27T07:58:42.083Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-742e4bb75e2a
+  - type: executable_for
+    from: SYM-d231-internal-modelrouter-connectapi-ask-guards-test-guardedask-ticket
+    to: TEST-models-connectapi-ask-guards
+    created_at: 2026-11-27T09:06:39.155Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07860824603b
+  - type: implements
+    from: SYM-m1-execution-lifecycle-state-final
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-22T23:27:15.976Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-342e1bb68972
+  - type: covered_by
+    from: SYM-m1-execution-lifecycle-state-final
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-22T23:27:16.164Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edcf15933a72

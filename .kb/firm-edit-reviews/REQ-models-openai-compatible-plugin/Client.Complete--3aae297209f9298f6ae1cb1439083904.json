@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-models-openai-compatible-plugin",
+  "sourceFile": "plugins/model-openai/openaichat/chat.go",
+  "symbol": "Client.Complete",
+  "verdict": "keeps",
+  "note": "Same OpenAI-compatible request and reply; tool-call IDs come back non-empty and unique. Author approved directly.",
+  "statementHash": "sha256:fe21b10435ca928d10f89b33f0ca76d13867898e73044ce97ebf083b336b7a96",
+  "codeHash": "sha256:81306c2268847676553d18bfddd61e1365d3172b2525403295fd9787a39fbd42",
+  "startLine": 287,
+  "endLine": 298,
+  "recordedAt": "2026-12-22T21:18:18.267Z"
+}

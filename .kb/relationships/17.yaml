@@ -1021,3 +1021,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4b890868fb7e
+  - type: implements
+    from: SYM-d225-sdk-go-gen-openfief-thesis-v1-thesis-pb-thesisdraft-reset
+    to: REQ-thesis-owner-only
+    created_at: 2026-11-21T17:50:59.380Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1ead75e6978
+  - type: covered_by
+    from: SYM-d225-sdk-go-gen-openfief-thesis-v1-thesis-pb-thesisdraft-reset
+    to: TEST-thesis-core
+    created_at: 2026-11-21T17:50:59.431Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffe4fe033dd1
+  - type: executable_for
+    from: SYM-core-authzwait-test-demo-sweeps
+    to: TEST-core-authz-wait
+    created_at: 2026-11-22T09:30:35.519Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-374afedb3e10
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-errof
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:16:14.890Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-704eb3ed5d29
+  - type: implements
+    from: SYM-m1-execution-brokertest-brokertest-broker-fillrest
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-22T23:17:46.066Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-883a8dbbd0b1
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-brokertest-broker-fillrest
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:17:46.115Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f4fe56e6d47
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-test-testnewleaserefusesnonpositive
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:35:56.686Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b93ac3018863
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-available
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-22T23:38:45.887Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1d3f63b0491
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-available
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:38:46.011Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-500a3ab26179

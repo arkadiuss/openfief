@@ -1231,3 +1231,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-edabe1170419
+  - type: implements
+    from: SYM-d225-internal-views-ui-thesis-draftformof
+    to: REQ-ui-theses-page
+    created_at: 2026-11-21T17:31:37.900Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c59e2b8d4fce
+  - type: covered_by
+    from: SYM-d225-internal-views-ui-thesis-draftformof
+    to: TEST-ui-theses
+    created_at: 2026-11-21T17:31:37.947Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fee57c67e26a
+  - type: executable_for
+    from: SYM-d225-internal-views-ui-askevalnote-test-testanopinionisevaluatedonlybytheopinionsset
+    to: TEST-ui-ask-opinions-evaluated
+    created_at: 2026-11-22T01:40:14.645Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4cd03f793dad
+  - type: implements
+    from: SYM-d231-internal-modelrouter-app-asktickets-newmemorytickets
+    to: REQ-decision-d231-3-core-enforces-the-roles-limits
+    created_at: 2026-11-27T07:49:11.710Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edc7fbc56270
+  - type: covered_by
+    from: SYM-d231-internal-modelrouter-app-asktickets-newmemorytickets
+    to: TEST-models-ask-door-tiers-and-tickets
+    created_at: 2026-11-27T07:49:11.768Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f60801c40f27
+  - type: implements
+    from: SYM-m1-execution-brokertest-brokertest-broker
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-22T23:16:49.245Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72d750573f72
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-brokertest-broker
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:16:49.293Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20dd28c90e25
+  - type: implements
+    from: SYM-m1-execution-intent-intent
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-22T23:23:10.408Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28ba849208cb
+  - type: covered_by
+    from: SYM-m1-execution-intent-intent
+    to: TEST-execution-intent
+    created_at: 2026-12-22T23:23:10.465Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8cd5d2b70fe6

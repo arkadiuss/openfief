@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-models-router-roles-fallbacks",
+  "sourceFile": "cmd/core/modelrouter.go",
+  "symbol": "agentModels.attend",
+  "verdict": "keeps",
+  "note": "Routes and fallbacks unchanged; only adds viewer limits beside the ticket store and tool catalog. Author approved directly.",
+  "statementHash": "sha256:8f7c1fe0e1cab47ca3a90f9e88694ff7c361fcc59fb0422f5e2f4920f3bc052e",
+  "codeHash": "sha256:381d15d2e444283f0e34a227f4bf382d316f923758b5ed52d9b93683214af826",
+  "startLine": 393,
+  "endLine": 400,
+  "recordedAt": "2026-11-29T19:19:59.929Z"
+}

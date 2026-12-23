@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d203-1-ask-box-model",
+  "sourceFile": "internal/views/ui/askmodelclient.go",
+  "symbol": "askModelClient.generate",
+  "verdict": "keeps",
+  "note": "Still sends every non-command question to the router via GenerateAsk; it only adds the question's admission ticket. Author approved directly 27 Nov.",
+  "statementHash": "sha256:bb8706bd250ed2bbd545fa2ef12231fb41c175ab7eb71482125238d1ee7704f9",
+  "codeHash": "sha256:2859cb065effcc50c24c76e87d12845f70403b9168a4e19f55af64939bfccceb",
+  "startLine": 91,
+  "endLine": 114,
+  "recordedAt": "2026-11-27T08:43:33.898Z"
+}

@@ -1553,3 +1553,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a295e538cfd1
+  - type: implements
+    from: SYM-d225-sdk-go-gen-openfief-thesis-v1-thesis-pb-horizon-number
+    to: REQ-thesis-owner-only
+    created_at: 2026-11-21T17:44:27.371Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38d201af859d
+  - type: covered_by
+    from: SYM-d225-sdk-go-gen-openfief-thesis-v1-thesis-pb-horizon-number
+    to: TEST-thesis-core
+    created_at: 2026-11-21T17:44:27.439Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a63567cd729e
+  - type: implements
+    from: SYM-d231-internal-modelrouter-app-router-router-generatewithtiers
+    to: REQ-decision-d231-3-tier-from-provenance-never-a-label
+    created_at: 2026-11-27T07:46:47.481Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6cd4d1c2772d
+  - type: covered_by
+    from: SYM-d231-internal-modelrouter-app-router-router-generatewithtiers
+    to: TEST-models-ask-door-tiers-and-tickets
+    created_at: 2026-11-27T07:46:47.573Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29e27ac17c5e
+  - type: executable_for
+    from: SYM-d231-internal-modelrouter-askticket-test-answered
+    to: TEST-models-ask-ticket-tool-call-ids
+    created_at: 2026-12-22T17:04:00.897Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec1ff88addc5

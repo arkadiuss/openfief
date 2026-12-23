@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-models-openai-compatible-plugin",
+  "sourceFile": "plugins/model-openai/openaichat/chat.go",
+  "symbol": "heldCallIDs",
+  "verdict": "keeps",
+  "note": "Pure helper reading the IDs already in the request's conversation. Author approved directly.",
+  "statementHash": "sha256:fe21b10435ca928d10f89b33f0ca76d13867898e73044ce97ebf083b336b7a96",
+  "codeHash": "sha256:0aa0928443d03691b7f02f5eb93707c7cb1950d5ef01a35a97ba6e28011ab2f4",
+  "startLine": 346,
+  "endLine": 355,
+  "recordedAt": "2026-12-22T21:18:18.267Z"
+}

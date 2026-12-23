@@ -77,6 +77,9 @@ const (
 	ctxAttention    = "attention"
 	ctxPortfolio    = "portfolio"
 	ctxModelRouter  = "modelrouter"
+	ctxThesis       = "thesis"
+	ctxFiefs        = "fiefs"
+	ctxExecution    = "execution"
 	ctxJurisdiction = "jurisdiction"
 )
 
@@ -138,10 +141,13 @@ func contextMap() map[string][]string {
 		ctxIdentity:     nil,
 		ctxJurisdiction: nil,
 		ctxModelRouter:  nil,
+		ctxThesis:       nil,
 		ctxValuation:    {ctxLedger, ctxJurisdiction},
 		ctxIngest:       {ctxLedger, ctxValuation, ctxPlugins, ctxJurisdiction},
 		ctxPortfolio:    {ctxLedger, ctxValuation},
 		ctxAttention:    {ctxLedger, ctxValuation, ctxIngest, ctxJurisdiction},
+		ctxFiefs:        {ctxLedger},
+		ctxExecution:    {ctxLedger, ctxFiefs},
 		ctxViews:        {ctxLedger, ctxValuation, ctxPortfolio, ctxAttention, ctxIngest, ctxPlugins, ctxIdentity, ctxJurisdiction},
 	}
 }

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d222-3-commands-show-no-model-note",
+  "sourceFile": "internal/views/ui/askevalnote.go",
+  "symbol": "noteAnswerer.answer",
+  "verdict": "keeps",
+  "note": "The note is still set only when the card has a model, so a command answer shows none. Reviewed and approved by the author in chat with the orchestrator, 2026-11-22.",
+  "statementHash": "sha256:e15e0052a09b19cbcc29858525f7ad8c3280db6407775e95c4081f0eda8c35a7",
+  "codeHash": "sha256:7de448ee3c58866b73c83fe2aa8683df288af53d80720c533b6bad9be40036a1",
+  "startLine": 126,
+  "endLine": 140,
+  "recordedAt": "2026-11-22T14:57:00.045Z"
+}

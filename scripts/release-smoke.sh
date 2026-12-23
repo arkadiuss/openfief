@@ -28,6 +28,9 @@
 # check, for releases that predate the command (2026.11.0-alpha.1). Needs gh (GH_TOKEN), cosign, kubectl, node,
 # sha256sum and install on PATH.
 set -euo pipefail
+
+# The script cds into the asset directory below, so a path relative to $0 must be resolved first.
+scripts_dir="$(cd "$(dirname "$0")" && pwd)"
 shopt -s inherit_errexit
 
 issuer='https://token.actions.githubusercontent.com'
@@ -120,7 +123,7 @@ verify_image() {
 
 # 1. Download the assets.
 say "1. downloading $VERSION's assets from $REPO"
-bash "$(dirname "$0")/retry.sh" gh release download "$VERSION" --repo "$REPO" \
+bash "$scripts_dir/retry.sh" gh release download "$VERSION" --repo "$REPO" \
   --pattern "openfief-crds-$VERSION.yaml" --pattern "openfief-install-$VERSION.yaml" \
   --pattern "openfief-db-$VERSION.yaml" --pattern "$cnpg" \
   --pattern "$cli" --pattern "$cli.sigstore.json" \

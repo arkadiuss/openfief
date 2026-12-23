@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-3-tier-from-provenance-never-a-label",
+  "sourceFile": "internal/modelrouter/asktiers.go",
+  "symbol": "AskRequestTiers",
+  "verdict": "keeps",
+  "note": "Per-piece tiers from the core's own tool catalog and handed-out calls, never a caller label; caps unchanged. Author approved directly 27 Nov.",
+  "statementHash": "sha256:0ba87fd0fd406a1afc4169c524c98c95729c4c2275eb84f99ae9c86f852741bd",
+  "codeHash": "sha256:4fd46ed203655009c949de245a69980321cd7540ea7310c4743c0da2a7d9ec18",
+  "startLine": 37,
+  "endLine": 57,
+  "recordedAt": "2026-11-27T11:34:26.070Z"
+}

@@ -881,13 +881,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8aaad4e2904d
-  - type: implements
-    from: SYM-identity-caller
-    to: REQ-identity-authz-readers-view-every-account
-    created_at: 2026-11-01T22:47:57.214Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c4cd9f4271fa
   - type: covered_by
     from: SYM-identity-caller
     to: TEST-identity-access
@@ -1385,3 +1378,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ea981bef8e62
+  - type: executable_for
+    from: SYM-d225-internal-views-ui-modelsopinions-test-testmodelspagesayswhyopinionshavenoeffectwhiletheyareon
+    to: TEST-ui-opinions-models
+    created_at: 2026-11-21T17:31:09.945Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9161747d2ed6
+  - type: executable_for
+    from: SYM-d231-internal-modelrouter-app-askticket-test-checkcap
+    to: TEST-models-ask-door-tiers-and-tickets
+    created_at: 2026-11-27T09:05:48.844Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d857d4337d06
+  - type: executable_for
+    from: SYM-d231-internal-modelrouter-connectapi-ask-guards-test-usagelater-record
+    to: TEST-models-connectapi-ask-guards
+    created_at: 2026-11-27T09:06:21.457Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52c81bdd96f9
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-step
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:15:52.717Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab9550a32a30

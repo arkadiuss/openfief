@@ -1287,3 +1287,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9038df120171
+  - type: executable_for
+    from: SYM-d231-internal-modelrouter-askticket-test-ticketat
+    to: TEST-models-ask-ticket-caps
+    created_at: 2026-11-27T09:05:57.004Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-356f250543ec
+  - type: executable_for
+    from: SYM-d231-internal-modelrouter-asktiers-test-testaskrequesttiersplaceseachpiecebywhereitcamefrom
+    to: TEST-models-ask-tiers-placed
+    created_at: 2026-11-27T09:53:01.284Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-616ff888b3dd
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-testinstrumentsaresynthetic
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:14:23.310Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a776c824386
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-fillscost
+    to: TEST-execution-intent
+    created_at: 2026-12-22T23:21:29.408Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e8fcede5d36

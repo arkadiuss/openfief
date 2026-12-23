@@ -1112,3 +1112,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-edcebf4009ea
+  - type: implements
+    from: SYM-d225-tools-askbench-opinions-isathesis
+    to: REQ-askbench-opinions-set
+    created_at: 2026-11-21T17:56:54.379Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ce59a512b1a
+  - type: covered_by
+    from: SYM-d225-tools-askbench-opinions-isathesis
+    to: TEST-askbench-opinions
+    created_at: 2026-11-21T17:56:54.427Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3b246eadab8
+  - type: executable_for
+    from: SYM-core-authzwait-test-placements-ignore-order
+    to: TEST-core-authz-wait
+    created_at: 2026-11-22T09:30:43.549Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6057e75aec34
+  - type: executable_for
+    from: SYM-d231-internal-modelrouter-connectapi-ask-test-testaskservicecapsanoutputlimitofzero
+    to: TEST-models-ask-service-tiers-and-tickets
+    created_at: 2026-11-27T07:53:57.818Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2daded968a7
+  - type: executable_for
+    from: SYM-d231-internal-modelrouter-postgres-asktickets-test-testaskticketsareusedtoolcallidkeepsnothing
+    to: TEST-models-ask-tickets-pg-tool-call-ids
+    created_at: 2026-12-22T17:02:10.997Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-849e7eba72d8
+  - type: implements
+    from: SYM-m1-fiefs-lifecycle-lifecycle
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-22T23:44:08.824Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e8d4315f55e
+  - type: covered_by
+    from: SYM-m1-fiefs-lifecycle-lifecycle
+    to: TEST-fiefs-lifecycle
+    created_at: 2026-12-22T23:44:08.881Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0bdaddefe9f

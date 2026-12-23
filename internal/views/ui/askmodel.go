@@ -46,7 +46,8 @@ type AskLimits struct {
 	// with no tools offered, so the model has to answer with what it read.
 	ToolRounds int
 	// ToolCalls is how many tool calls one question runs in all; a call
-	// beyond it gets a refusal and runs nothing.
+	// beyond it gets a refusal and runs nothing, and once the model has asked
+	// for as many, the next round is the last, without tools.
 	ToolCalls int
 	// OutputTokens is the most tokens the model may write for one question,
 	// all its calls together: each call is limited to what is left, and no
@@ -137,11 +138,16 @@ type askModelPort interface {
 	// per address, which count the question when it is let go. address is the
 	// browser's, or "" when the core could not tell.
 	admit(ctx context.Context, sess session, address string) (askAdmission, error)
+	// opinions says whether the Ask box may give this person opinions and suggest
+	// a thesis (D-225, D-229): the core decides, from the owner's setting, the
+	// switch, who asks, whether this is a demo and the route's data tiers.
+	opinions(ctx context.Context, sess session) (opinionsState, error)
 	// generate asks the route's models for the next message, of at most
-	// maxTokens output tokens. With structured set the message is the structured
-	// answer (askAnswerSchemaJSON): strict structured output for a model
-	// whose entry has it, a JSON object (JSON mode) for one that has not.
-	generate(ctx context.Context, sess session, msgs []askMessage, tools []askTool, maxTokens int64, structured bool) (askReply, error)
+	// maxTokens output tokens. With a schema the message is the structured
+	// answer (askAnswerSchemaJSON, or askOpinionsSchemaJSON with opinions on):
+	// strict structured output for a model whose entry has it, a JSON object
+	// (JSON mode) for one that has not.
+	generate(ctx context.Context, sess session, msgs []askMessage, tools []askTool, maxTokens int64, schema string) (askReply, error)
 }
 
 // toolRunner runs a command as a tool: the commands' own answerer, reading
@@ -209,16 +215,17 @@ func (a *modelAnswerer) loop(r *http.Request, sess session, question string, con
 	if err != nil {
 		return a.failure(r, question, err)
 	}
+	mode := a.opinionsOf(ctx, sess)
 	*conv = askConversation{
-		a: a, r: r, sess: sess, tiers: map[string]bool{tierT0: true}, tools: offered.tools,
+		a: a, r: r, sess: sess, tiers: startTiers(mode), tools: offered.tools, opinions: mode,
 		msgs: []askMessage{
-			{Role: roleSystem, Content: withNotice(askSystemPrompt(a.today()), offered.notice), Tier: tierInstructions},
+			{Role: roleSystem, Content: withNotice(askSystemPromptFor(a.today(), mode == opinionsOn), offered.notice), Tier: tierInstructions},
 			{Role: roleUser, Content: historyMessage(historyOf(r), question), Tier: tierT0},
 		},
 	}
 	for round := 1; round <= a.limits.ToolRounds+1; round++ {
 		tools := conv.tools
-		final := round > a.limits.ToolRounds
+		final := conv.lastRound(round)
 		if final {
 			tools = nil
 		}
@@ -242,6 +249,16 @@ func (a *modelAnswerer) loop(r *http.Request, sess session, question string, con
 	return unfinishedAnswer(question), nil
 }
 
+// startTiers are the data tiers a question holds from its start: its own T0, and
+// with opinions on the T1 of the thesis a model writes, which the route was
+// checked for (D-229).
+func startTiers(mode opinionsState) map[string]bool {
+	if mode == opinionsOn {
+		return map[string]bool{tierT0: true, tierT1: true}
+	}
+	return map[string]bool{tierT0: true}
+}
+
 // askConversation is one question's conversation with the model: its
 // messages, the data tiers they hold, the cards its tool calls produced and
 // those withheld.
@@ -252,7 +269,10 @@ type askConversation struct {
 	// tools are the tools the model was told: a market tool is among them only
 	// where it can be asked and the route may receive its data (offer).
 	tools []askTool
-	msgs  []askMessage
+	// opinions is whether the model may give opinions and suggest a thesis in
+	// this question (D-225), decided once when it starts.
+	opinions opinionsState
+	msgs     []askMessage
 	// tiers are the data tiers the messages hold so far.
 	tiers map[string]bool
 	calls int
@@ -290,6 +310,14 @@ type askTrace struct {
 	Card int
 }
 
+// lastRound reports whether round is the question's last, which offers no
+// tools: past the rounds that may call tools, or once the model has asked for
+// as many tool calls as a question runs, since the core refuses a call that
+// offers tools past its own cap of tool calls (D-208).
+func (c *askConversation) lastRound(round int) bool {
+	return round > c.a.limits.ToolRounds || c.calls >= c.a.limits.ToolCalls
+}
+
 // generate asks the router for the next message, offering tools and no more
 // output tokens than the question has left, and counts the call and its tokens.
 // With structured set the message is asked as the structured answer.
@@ -297,7 +325,14 @@ func (c *askConversation) generate(ctx context.Context, tools []askTool, structu
 	ctx, cancel := context.WithTimeout(ctx, askCallTimeout)
 	defer cancel()
 	c.rounds++
-	reply, err := c.a.model.generate(ctx, c.sess, c.msgs, tools, c.a.limits.OutputTokens-c.tokens, structured)
+	schema := ""
+	if structured {
+		schema = askAnswerSchemaJSON
+		if c.opinions == opinionsOn {
+			schema = askOpinionsSchemaJSON
+		}
+	}
+	reply, err := c.a.model.generate(ctx, c.sess, c.msgs, tools, c.a.limits.OutputTokens-c.tokens, schema)
 	if err == nil {
 		c.tokens += reply.OutputTokens
 	}
@@ -459,7 +494,7 @@ func (c *askConversation) answered(question string, a *structuredAnswer, model s
 	if utf8.RuneCountInString(text) > maxModelAnswerRunes {
 		text = string([]rune(text)[:maxModelAnswerRunes]) + "…"
 	}
-	card := answerCard{Question: question, Text: text, Model: model, Kind: a.Kind, Withheld: c.withheld}
+	card := answerCard{Question: question, Text: text, Model: model, Kind: a.Kind, Withheld: c.withheld, Opinions: c.opinions == opinionsOn}
 	seen := map[string]bool{}
 	for _, id := range a.Cards {
 		n, _ := cardNumber(id)
@@ -475,6 +510,11 @@ func (c *askConversation) answered(question string, a *structuredAnswer, model s
 	case answerKindRefuse:
 		// The commands are the box's own, never the model's (D-194).
 		card.Suggestions = refusalSuggestions(c.a.today())
+		if c.opinions == opinionsIneligible {
+			card.OpinionsNote = opinionsIneligibleNote
+		}
+	case answerKindThesis:
+		card.Thesis = cardOfThesis(a.Thesis)
 	}
 	return card
 }
@@ -483,9 +523,15 @@ func (c *askConversation) answered(question string, a *structuredAnswer, model s
 // names against what the model read: parseStructuredAnswer's checks, then the
 // candidates of a clarifying answer.
 func (c *askConversation) parse(content string) (structuredAnswer, error) {
-	a, err := parseStructuredAnswer(content, len(c.used))
+	opinions := c.opinions == opinionsOn
+	a, err := parseAnswer(content, len(c.used), opinions)
 	if err != nil {
 		return structuredAnswer{}, err
+	}
+	if opinions {
+		if err := a.checkThesis(c.used); err != nil {
+			return structuredAnswer{}, err
+		}
 	}
 	if a.Kind == answerKindClarify {
 		a.Candidates = readNames(a.Candidates, c.used)
@@ -651,15 +697,40 @@ func (a routedAnswerer) answer(r *http.Request, sess session, question string) (
 		// a sibling host on the same site still gets).
 		return askFromTheBoxAnswer(question), nil
 	}
-	card, stopped, pass, err := a.guard(r, sess, question)
+	card, stopped, admitted, err := a.guard(r, sess, question)
 	if stopped || err != nil {
 		return card, err
 	}
-	card, err = a.model.ask(r, sess, question)
+	card, err = a.model.ask(r.WithContext(withAskTicket(r.Context(), admitted.ticket)), sess, question)
 	if err == nil {
-		card.pass = pass
+		card.pass = admitted.pass
 	}
 	return card, err
+}
+
+// askAdmitted is what a question that goes on to the model takes from its
+// guard: the Turnstile pass cookie to set, and the core's admission ticket,
+// which every call of its loop presents (D-208).
+type askAdmitted struct {
+	pass   *http.Cookie
+	ticket string
+}
+
+// askTicketKey is the context key of a question's admission ticket.
+type askTicketKey struct{}
+
+// withAskTicket returns ctx carrying the admission ticket of the question it
+// asks.
+func withAskTicket(ctx context.Context, ticket string) context.Context {
+	return context.WithValue(ctx, askTicketKey{}, ticket)
+}
+
+// askTicketOf returns the admission ticket ctx carries, "" for none.
+func askTicketOf(ctx context.Context) string {
+	if ticket, ok := ctx.Value(askTicketKey{}).(string); ok {
+		return ticket
+	}
+	return ""
 }
 
 // checked runs the Turnstile check, when the installation has one: the card that
@@ -697,25 +768,26 @@ func (a routedAnswerer) checked(r *http.Request, sess session, question string) 
 // an error ends the request, as a session that is no longer valid does. For a
 // question that goes on it also returns the pass cookie to set, which the core's
 // refusal withholds: the pass is renewed by a question that reaches the model.
-func (a routedAnswerer) guard(r *http.Request, sess session, question string) (answerCard, bool, *http.Cookie, error) {
+// A question that goes on also gets the core's admission ticket.
+func (a routedAnswerer) guard(r *http.Request, sess session, question string) (answerCard, bool, askAdmitted, error) {
 	card, stopped, pass := a.checked(r, sess, question)
 	if stopped {
-		return card, true, nil, nil
+		return card, true, askAdmitted{}, nil
 	}
 	adm, err := a.model.model.admit(r.Context(), sess, clientAddress(r))
 	if err != nil {
 		if connect.CodeOf(err) == connect.CodeUnauthenticated {
-			return answerCard{}, true, nil, fmt.Errorf("admitting a question to the model: %w", err)
+			return answerCard{}, true, askAdmitted{}, fmt.Errorf("admitting a question to the model: %w", err)
 		}
 		a.log.WarnContext(r.Context(), "ask admission failed", "code", connect.CodeOf(err).String())
 		return modelCard(question, "The model couldn't be checked",
-			"The box couldn't confirm that the model may answer now. Try again in a moment; the commands answer from your own record."), true, nil, nil
+			"The box couldn't confirm that the model may answer now. Try again in a moment; the commands answer from your own record."), true, askAdmitted{}, nil
 	}
 	card, refused := admissionAnswer(question, adm, a.model.clock())
 	if refused {
-		return card, true, nil, nil
+		return card, true, askAdmitted{}, nil
 	}
-	return card, false, pass, nil
+	return card, false, askAdmitted{pass: pass, ticket: adm.Ticket}, nil
 }
 
 // askHasModel reports whether the Ask box has a model for sess, so the box

@@ -1175,3 +1175,101 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f65fa7da7d92
+  - type: implements
+    from: SYM-d225-internal-views-ui-thesis-postedlines
+    to: REQ-ui-theses-page
+    created_at: 2026-11-21T17:32:06.503Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6057c4075bd2
+  - type: covered_by
+    from: SYM-d225-internal-views-ui-thesis-postedlines
+    to: TEST-ui-theses
+    created_at: 2026-11-21T17:32:06.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94b327645f55
+  - type: implements
+    from: SYM-d225-sdk-go-gen-openfief-thesis-v1-thesis-pb-horizon-string
+    to: REQ-thesis-owner-only
+    created_at: 2026-11-21T17:44:34.844Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-491a22e2f62d
+  - type: covered_by
+    from: SYM-d225-sdk-go-gen-openfief-thesis-v1-thesis-pb-horizon-string
+    to: TEST-thesis-core
+    created_at: 2026-11-21T17:44:34.893Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0595ce6a7a31
+  - type: implements
+    from: SYM-d231-internal-modelrouter-askticket-askticket-settle
+    to: REQ-decision-d231-3-core-enforces-the-roles-limits
+    created_at: 2026-11-27T07:47:58.972Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e78b47d64ec
+  - type: covered_by
+    from: SYM-d231-internal-modelrouter-askticket-askticket-settle
+    to: TEST-models-ask-ticket-caps
+    created_at: 2026-11-27T07:47:59.054Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99755a977006
+  - type: covered_by
+    from: SYM-d231-internal-modelrouter-askticket-askticket-settle
+    to: TEST-models-ask-door-tiers-and-tickets
+    created_at: 2026-11-27T07:47:59.120Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10429be5b497
+  - type: implements
+    from: SYM-m5-internal-views-ui-askmodelclient-go-askmodelclient-admit
+    to: REQ-decision-d231-3-core-enforces-the-roles-limits
+    created_at: 2026-11-27T07:50:38.566Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf6c14a3df4f
+  - type: implements
+    from: SYM-d231-internal-modelrouter-askticket-askticket-settle
+    to: REQ-decision-d231-3-tier-from-provenance-never-a-label
+    created_at: 2026-11-27T09:51:50.745Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11ffb002c2e1
+  - type: covered_by
+    from: SYM-d231-internal-modelrouter-askticket-askticket-settle
+    to: TEST-models-ask-tiers-placed
+    created_at: 2026-11-27T09:51:50.865Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f99cde343470
+  - type: covered_by
+    from: SYM-d231-internal-modelrouter-askticket-askticket-settle
+    to: TEST-models-ask-tickets-persisted
+    created_at: 2026-11-27T09:51:50.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19a36793e4f7
+  - type: covered_by
+    from: SYM-d231-internal-modelrouter-askticket-askticket-settle
+    to: TEST-models-ask-ticket-tool-call-ids
+    created_at: 2026-12-22T17:02:20.313Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13ab179e51d0
+  - type: covered_by
+    from: SYM-d231-internal-modelrouter-askticket-askticket-settle
+    to: TEST-models-ask-door-tool-call-ids
+    created_at: 2026-12-22T17:02:20.397Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13277902d6b5
+  - type: covered_by
+    from: SYM-d231-internal-modelrouter-askticket-askticket-settle
+    to: TEST-models-ask-tickets-pg-tool-call-ids
+    created_at: 2026-12-22T17:02:20.448Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-faa1f0809d44

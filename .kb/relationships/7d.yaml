@@ -1392,3 +1392,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c93c5086e449
+  - type: executable_for
+    from: SYM-d225-tools-askbench-opinions-test-testeverypayloadwordachecklooksforisinapayload
+    to: TEST-askbench-opinions
+    created_at: 2026-11-21T18:00:50.074Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dbd8a0e53f1f
+  - type: implements
+    from: SYM-core-authzkey-remind-after
+    to: REQ-core-spicedb-not-ready-says-why
+    created_at: 2026-11-22T08:40:22.764Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ca076c9a9f0
+  - type: covered_by
+    from: SYM-core-authzkey-remind-after
+    to: TEST-core-authz-key-wait
+    created_at: 2026-11-22T08:40:22.828Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e71d22e02f9
+  - type: validates
+    from: TEST-models-ask-tiers-placed
+    to: REQ-decision-d231-3-tier-from-provenance-never-a-label
+    created_at: 2026-11-27T09:55:18.785Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e764f28f5c1
+  - type: validates
+    from: TEST-models-ask-tiers-placed
+    to: REQ-models-market-price-tier-v2
+    created_at: 2026-11-27T09:55:18.888Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8920d1c3365f
+  - type: validates
+    from: TEST-models-ask-tiers-placed
+    to: SCEN-models-ask-tiers-from-provenance
+    created_at: 2026-11-27T09:55:18.960Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c82e7a864ed4
+  - type: implements
+    from: SYM-m1-execution-brokertest-brokertest-instruments
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-22T23:17:02.864Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-402e8ed73e76
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-brokertest-instruments
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:17:02.928Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ef58d24c455

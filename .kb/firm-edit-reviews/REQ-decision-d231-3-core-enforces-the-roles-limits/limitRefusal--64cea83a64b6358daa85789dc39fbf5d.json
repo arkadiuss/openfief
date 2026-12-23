@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-3-core-enforces-the-roles-limits",
+  "sourceFile": "internal/modelrouter/connectapi/ask.go",
+  "symbol": "limitRefusal",
+  "verdict": "keeps",
+  "note": "No ticket stays FAILED_PRECONDITION and a reached cap RESOURCE_EXHAUSTED with its metadata; budget and unpriced cases delegate to guardRefusal. Author approved directly.",
+  "statementHash": "sha256:3ee4a33fd4864ee3a3c85fb245b033d781128d87aa48c9b8984fdc3e01e1be18",
+  "codeHash": "sha256:aa9c9b08f4d531b193f478d47af6dbdfcf8957c9b05a9c44693bccdf87e47149",
+  "startLine": 271,
+  "endLine": 286,
+  "recordedAt": "2026-11-29T19:19:59.929Z"
+}

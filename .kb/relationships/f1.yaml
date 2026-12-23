@@ -1217,3 +1217,115 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e4c0a2ceecfe
+  - type: implements
+    from: SYM-d225-internal-thesis-app-theses-theses-save
+    to: REQ-thesis-owner-only
+    created_at: 2026-11-21T15:58:54.018Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1fcecf50f7ae
+  - type: implements
+    from: SYM-d225-internal-thesis-app-theses-theses-save
+    to: REQ-thesis-audited
+    created_at: 2026-11-21T15:58:54.074Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61c32d4d8f21
+  - type: covered_by
+    from: SYM-d225-internal-thesis-app-theses-theses-save
+    to: TEST-thesis-app
+    created_at: 2026-11-21T15:58:54.140Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4aa59bb472af
+  - type: covered_by
+    from: SYM-d225-internal-thesis-app-theses-theses-save
+    to: TEST-thesis-core
+    created_at: 2026-11-21T15:58:54.170Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5092eb75e499
+  - type: validates
+    from: TEST-identity-authz-schema
+    to: REQ-identity-authz-grants-hold-under-either-mode
+    created_at: 2026-11-21T21:49:47.177Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-218dabc0b743
+  - type: validates
+    from: TEST-identity-authz-schema
+    to: REQ-identity-authz-owner-acts-every-account
+    created_at: 2026-11-21T22:21:39.509Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6545927f0418
+  - type: validates
+    from: TEST-identity-authz-schema
+    to: REQ-identity-authz-demo-holds-household
+    created_at: 2026-11-21T22:21:47.528Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-daae2220d50b
+  - type: implements
+    from: SYM-d225-internal-views-ui-askevalnote-evaluatedopinionmodels
+    to: REQ-decision-d225-2-opinions-not-evaluated-until-the-opinions-eval-passes
+    created_at: 2026-11-22T01:39:51.917Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c19f7ef3bbcb
+  - type: covered_by
+    from: SYM-d225-internal-views-ui-askevalnote-evaluatedopinionmodels
+    to: TEST-ui-ask-opinions-evaluated
+    created_at: 2026-11-22T01:39:51.971Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ae391b35479
+  - type: implements
+    from: SYM-internal-askmodel-model-answerer-loop
+    to: REQ-decision-d231-3-core-enforces-the-roles-limits
+    created_at: 2026-11-27T07:50:56.833Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c89faef58c78
+  - type: implements
+    from: SYM-d231-internal-modelrouter-connectapi-ask-limitrefusal
+    to: REQ-decision-d231-3-core-enforces-the-roles-limits
+    created_at: 2026-11-27T07:56:58.811Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5201880c0ebf
+  - type: covered_by
+    from: SYM-d231-internal-modelrouter-connectapi-ask-limitrefusal
+    to: TEST-models-ask-service-tiers-and-tickets
+    created_at: 2026-11-27T07:56:58.878Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24fef0d33839
+  - type: covered_by
+    from: SYM-d231-internal-modelrouter-connectapi-ask-limitrefusal
+    to: TEST-models-connectapi-ask-guards
+    created_at: 2026-11-27T07:56:58.968Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4988a6a5b410
+  - type: implements
+    from: SYM-d231-internal-modelrouter-connectapi-ask-limitrefusal
+    to: REQ-models-daily-budget
+    created_at: 2026-11-27T07:57:59.530Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e190f5c0918
+  - type: implements
+    from: SYM-d231-internal-modelrouter-connectapi-ask-limitrefusal
+    to: REQ-models-ask-concurrent-calls
+    created_at: 2026-11-27T07:58:07.598Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c056c998305d
+  - type: implements
+    from: SYM-d226-internal-modelrouter-tier-go-parsemessagetier
+    to: REQ-models-market-price-tier-v2
+    created_at: 2026-11-27T09:50:01.580Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b8076473dfb

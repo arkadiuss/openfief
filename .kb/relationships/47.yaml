@@ -1147,3 +1147,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f34dd1560dfe
+  - type: implements
+    from: SYM-d225-sdk-go-gen-openfief-models-v1-settings-pb-setopinionsenabledrequest-getsessiontoken
+    to: REQ-models-opinions-setting
+    created_at: 2026-11-21T17:38:16.103Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e77058a7ac60
+  - type: implements
+    from: SYM-d225-sdk-go-gen-openfief-models-v1-settings-pb-setopinionsenabledrequest-getsessiontoken
+    to: REQ-models-opinions-effect
+    created_at: 2026-11-21T17:38:16.160Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-688a30ef8a20
+  - type: covered_by
+    from: SYM-d225-sdk-go-gen-openfief-models-v1-settings-pb-setopinionsenabledrequest-getsessiontoken
+    to: TEST-models-opinions-api
+    created_at: 2026-11-21T17:38:16.201Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5f77bc9bb8f
+  - type: executable_for
+    from: SYM-d225-tools-askbench-opinions-test-testeverycheckoftheopinionssetexists
+    to: TEST-askbench-opinions
+    created_at: 2026-11-21T18:00:42.264Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9075d68aa9b1
+  - type: implements
+    from: SYM-ask-model-ask-go-new-ask
+    to: REQ-decision-d231-3-core-enforces-the-roles-limits
+    created_at: 2026-11-27T07:48:49.224Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf600b123b0e
+  - type: covered_by
+    from: SYM-ask-model-ask-go-new-ask
+    to: TEST-models-ask-door-tiers-and-tickets
+    created_at: 2026-11-27T07:48:49.290Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fb64d130a2e
+  - type: implements
+    from: SYM-m1-execution-intent-request
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-22T23:22:41.085Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-211f1aaf904c
+  - type: covered_by
+    from: SYM-m1-execution-intent-request
+    to: TEST-execution-intent
+    created_at: 2026-12-22T23:22:41.138Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c804bafe04d
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-22T23:30:26.566Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-948d344f45c4
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief
+    to: TEST-fiefs-fief
+    created_at: 2026-12-22T23:30:26.622Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16d6e123129a

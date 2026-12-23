@@ -1189,3 +1189,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-480c4946c3d2
+  - type: implements
+    from: SYM-d225-sdk-go-gen-openfief-thesis-v1-thesis-pb-thesisversion-protoreflect
+    to: REQ-thesis-owner-only
+    created_at: 2026-11-21T17:53:33.663Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-feb0d678161c
+  - type: covered_by
+    from: SYM-d225-sdk-go-gen-openfief-thesis-v1-thesis-pb-thesisversion-protoreflect
+    to: TEST-thesis-core
+    created_at: 2026-11-21T17:53:33.721Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54b51de6b097
+  - type: implements
+    from: SYM-d225-sdk-go-gen-openfief-thesis-v1-thesisv1connect-thesis-connect-newthesisservicehandler
+    to: REQ-thesis-owner-only
+    created_at: 2026-11-21T17:54:31.772Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e5654df828b
+  - type: covered_by
+    from: SYM-d225-sdk-go-gen-openfief-thesis-v1-thesisv1connect-thesis-connect-newthesisservicehandler
+    to: TEST-thesis-core
+    created_at: 2026-11-21T17:54:31.829Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6802e4ca15fc
+  - type: implements
+    from: SYM-d225-tools-askbench-opinions-clip
+    to: REQ-askbench-opinions-set
+    created_at: 2026-11-21T17:56:31.638Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f1bd2c9a13a
+  - type: covered_by
+    from: SYM-d225-tools-askbench-opinions-clip
+    to: TEST-askbench-opinions
+    created_at: 2026-11-21T17:56:31.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a51f8fd1696
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-reserveddecision
+    to: TEST-execution-intent
+    created_at: 2026-12-22T23:20:34.270Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-664867540f3d
+  - type: implements
+    from: SYM-m1-fiefs-lifecycle-events
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-22T23:43:09.962Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6f6633b715e
+  - type: covered_by
+    from: SYM-m1-fiefs-lifecycle-events
+    to: TEST-fiefs-lifecycle
+    created_at: 2026-12-22T23:43:10.030Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e23c05b701f3

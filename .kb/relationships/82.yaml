@@ -1035,3 +1035,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e21ce9d120bf
+  - type: implements
+    from: SYM-d225-sdk-go-gen-openfief-thesis-v1-thesisv1connect-thesis-connect-unimplementedthesisservicehandler-editthesis
+    to: REQ-thesis-owner-only
+    created_at: 2026-11-21T17:55:00.574Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2116e5e103f9
+  - type: covered_by
+    from: SYM-d225-sdk-go-gen-openfief-thesis-v1-thesisv1connect-thesis-connect-unimplementedthesisservicehandler-editthesis
+    to: TEST-thesis-core
+    created_at: 2026-11-21T17:55:00.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d6ba07b96ae
+  - type: validates
+    from: TEST-models-ask-tickets-persisted
+    to: REQ-decision-d231-3-core-enforces-the-roles-limits
+    created_at: 2026-11-27T07:43:33.062Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b551614b9ad
+  - type: validates
+    from: TEST-models-ask-tickets-persisted
+    to: SCEN-models-ask-question-ticket-and-caps
+    created_at: 2026-11-27T07:43:33.133Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5739d478fb82
+  - type: validates
+    from: TEST-models-ask-tickets-persisted
+    to: REQ-models-ask-question-limits
+    created_at: 2026-11-27T07:43:33.192Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4621cd8dd713
+  - type: implements
+    from: SYM-m1-execution-lifecycle-states
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-22T23:27:04.899Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a76c973e0b7
+  - type: covered_by
+    from: SYM-m1-execution-lifecycle-states
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-22T23:27:04.947Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c6320c7de46
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-move
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-22T23:32:24.005Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73018272c56a
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-move
+    to: TEST-fiefs-fief
+    created_at: 2026-12-22T23:32:24.052Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f2c5b3e5763

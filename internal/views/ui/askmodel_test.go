@@ -46,6 +46,11 @@ type scriptedPort struct {
 	used        int64
 	refused     int
 	permitted   [][]string
+	// opinionsAre and opinionsErr are what opinions answers; schemas are the
+	// response schema of each call ("" for none).
+	opinionsAre opinionsState
+	opinionsErr error
+	schemas     []string
 }
 
 func (p *scriptedPort) available(context.Context, session) (bool, error) {
@@ -75,12 +80,20 @@ func (p *scriptedPort) permits(_ context.Context, _ session, tiers []string) (bo
 	return true, nil
 }
 
-func (p *scriptedPort) generate(_ context.Context, _ session, msgs []askMessage, tools []askTool, maxTokens int64, structured bool) (askReply, error) {
+// opinions answers the state the test set: off, as a core with opinions off.
+func (p *scriptedPort) opinions(context.Context, session) (opinionsState, error) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	return p.opinionsAre, p.opinionsErr
+}
+
+func (p *scriptedPort) generate(_ context.Context, _ session, msgs []askMessage, tools []askTool, maxTokens int64, schema string) (askReply, error) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	p.requests = append(p.requests, slices.Clone(msgs))
 	p.offered = append(p.offered, len(tools))
-	p.answers = append(p.answers, structured)
+	p.answers = append(p.answers, schema != "")
+	p.schemas = append(p.schemas, schema)
 	p.maxTokens = append(p.maxTokens, maxTokens)
 	for i := range msgs {
 		// The router refuses a conversation with a tier no model of the
@@ -348,7 +361,8 @@ func toolMessages(msgs []askMessage) []askMessage {
 // TestModelLoopIsBounded checks the loop's limits (D-203, D-208): up to five
 // calls of the model that offer the tools and one last that offers none so
 // the model must answer, and at most ten tools run, the calls beyond that
-// refused.
+// refused; once the model has asked for ten, no round offers tools again,
+// which the core would refuse past its own cap of tool calls.
 func TestModelLoopIsBounded(t *testing.T) {
 	t.Parallel()
 	f := newLoopFixture(t, tierT0, tierT2)
@@ -361,12 +375,9 @@ func TestModelLoopIsBounded(t *testing.T) {
 		t.Fatal(err)
 	}
 	limits := DefaultAskLimits()
-	// Every round offers the tools but the last, which must answer with what it has.
-	wantOffered := make([]int, 0, limits.ToolRounds+1)
-	for range limits.ToolRounds {
-		wantOffered = append(wantOffered, f.toldWithoutPrices())
-	}
-	wantOffered = append(wantOffered, 0)
+	// Each round offers the tools while the model has asked for fewer than ten
+	// calls, three a round: rounds 1 to 4; the rest offer none.
+	wantOffered := []int{f.toldWithoutPrices(), f.toldWithoutPrices(), f.toldWithoutPrices(), f.toldWithoutPrices(), 0, 0}
 	if diff := cmp.Diff(wantOffered, f.port.offered); diff != "" {
 		t.Errorf("tools offered per round (-want +got):\n%s", diff)
 	}
@@ -381,6 +392,25 @@ func TestModelLoopIsBounded(t *testing.T) {
 		return strings.Contains(m.Content, "too many tool calls")
 	}) {
 		t.Errorf("no tool call was refused for the limit")
+	}
+}
+
+// TestModelLoopOffersToolsForFiveRoundsUnderTheCallLimit checks that a model
+// that asks for one tool a round is offered the tools for the five rounds and
+// not after.
+func TestModelLoopOffersToolsForFiveRoundsUnderTheCallLimit(t *testing.T) {
+	t.Parallel()
+	f := newLoopFixture(t, tierT0, tierT2)
+	one := askCall{ID: "c", Name: "value", Args: `{}`}
+	for range 10 {
+		f.port.replies = append(f.port.replies, calling(one))
+	}
+	if _, err := f.ask("endless"); err != nil {
+		t.Fatal(err)
+	}
+	told := f.toldWithoutPrices()
+	if diff := cmp.Diff([]int{told, told, told, told, told, 0}, f.port.offered); diff != "" {
+		t.Errorf("tools offered per round (-want +got):\n%s", diff)
 	}
 }
 

@@ -1147,3 +1147,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-55960b777b5d
+  - type: executable_for
+    from: SYM-d225-internal-modelrouter-connectapi-opinions-test-ownerorviewer-asker
+    to: TEST-models-opinions-api
+    created_at: 2026-11-21T17:12:18.542Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f021951702d4
+  - type: implements
+    from: SYM-d225-sdk-go-gen-openfief-thesis-v1-thesis-pb-getthesisrequest-protomessage
+    to: REQ-thesis-owner-only
+    created_at: 2026-11-21T17:42:32.223Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-902c5862903b
+  - type: covered_by
+    from: SYM-d225-sdk-go-gen-openfief-thesis-v1-thesis-pb-getthesisrequest-protomessage
+    to: TEST-thesis-core
+    created_at: 2026-11-21T17:42:32.288Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1145582bfc67
+  - type: validates
+    from: TEST-identity-grant-policy
+    to: REQ-identity-authz-grants-hold-under-either-mode
+    created_at: 2026-11-21T21:49:48.413Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-208b7936abc9
+  - type: validates
+    from: TEST-identity-grant-policy
+    to: REQ-identity-authz-owner-acts-every-account
+    created_at: 2026-11-21T22:21:37.247Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67a1259d325b
+  - type: validates
+    from: TEST-identity-grant-policy
+    to: REQ-identity-authz-demo-holds-household
+    created_at: 2026-11-21T22:21:46.008Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8162e6c8a058
+  - type: executable_for
+    from: SYM-d231-internal-modelrouter-connectapi-ask-test-result
+    to: TEST-models-ask-service-tiers-and-tickets
+    created_at: 2026-11-27T09:54:38.592Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-726765e736f6
+  - type: implements
+    from: SYM-m1-fiefs-lease-usage-total
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-22T23:37:17.858Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34cec0592359
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-usage-total
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:37:17.947Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99869d52472a
