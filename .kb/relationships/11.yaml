@@ -1252,3 +1252,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-42d93467a772
+  - type: implements
+    from: SYM-m1-fiefs-postgres-flows-store-unvaluedflows
+    to: REQ-fiefs-flows-and-decisions-kept
+    created_at: 2026-12-23T13:20:06.343Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e317809068f6
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-flows-store-unvaluedflows
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T13:20:06.361Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d8fc4aa4d33

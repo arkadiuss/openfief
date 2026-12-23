@@ -1427,3 +1427,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-19ab8df80631
+  - type: implements
+    from: SYM-m1-fiefs-postgres-flows-store-saveflowvalue
+    to: REQ-fiefs-flows-and-decisions-kept
+    created_at: 2026-12-23T13:20:16.181Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f9c0040e4aa
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-flows-store-saveflowvalue
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T13:20:16.201Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7b41fabfab2

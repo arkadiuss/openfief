@@ -1028,20 +1028,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b0c14ca17467
-  - type: implements
-    from: SYM-m1-fiefs-app-flows-change-valueflow
-    to: REQ-fiefs-flows-and-decisions-kept
-    created_at: 2026-12-23T11:43:32.448Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a0dfb34ad95a
-  - type: covered_by
-    from: SYM-m1-fiefs-app-flows-change-valueflow
-    to: TEST-core-budget-ledger
-    created_at: 2026-12-23T11:43:32.464Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2be885a0182c
   - type: validates
     from: TEST-execution-intent
     to: REQ-decision-d235-4-approve-each-waits-for-the-owner

@@ -1126,3 +1126,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6c68423f93ac
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-ledgersources-beforeflow
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T13:18:45.695Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d06444de01af

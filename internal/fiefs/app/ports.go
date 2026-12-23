@@ -59,6 +59,12 @@ type Record struct {
 	// Version counts the changes to the fief. A change is stored only over the
 	// version it was computed from.
 	Version int64
+	// Peak is the peak the fief's last flow with a value left it, zero when none
+	// has: what a later peak is never below (D-267).
+	Peak kernel.Money
+	// Unvalued says that a flow of the fief moved money and has no value yet, so
+	// its peak isn't known (Fiefs.ValueFlow).
+	Unvalued bool
 }
 
 // Change is a fief's next state, computed from Was, which must be the record
@@ -73,8 +79,8 @@ type Change struct {
 	// the change is one. The store keeps each with what it set.
 	Decision *Decision
 	// Value is the fief's value around the change's cash flow, if one moves
-	// value (ValueFlow). Only a fill is stored without it, its flow's value then
-	// unknown, since a fill is booked whatever else fails.
+	// value. Only a fill is stored without it: its sweep waits for its value
+	// (Fiefs.ValueFlow), since a fill never waits for a valuation.
 	Value *FlowValue
 	At    time.Time
 }
@@ -99,6 +105,7 @@ type Fill struct {
 // runs in that one transaction.
 type Store interface {
 	GlobalKills
+	FlowStore
 
 	// InTx runs fn in one database transaction, committed when fn returns nil
 	// and rolled back otherwise.
@@ -119,6 +126,15 @@ type Store interface {
 	// of the fief except: those of every fief approved and not yet closed or
 	// handed over, a suspended one's among them, since its capital is still out.
 	Leased(ctx context.Context, sleeve SleeveID, c kernel.Currency, except fiefs.ID) (kernel.Money, error)
+}
+
+// FlowStore keeps the values of the cash flows, apart from the flows.
+type FlowStore interface {
+	// UnvaluedFlows returns the fief's flows that moved money and have no value,
+	// oldest first, or with no fief those of every fief.
+	UnvaluedFlows(ctx context.Context, fief fiefs.ID) ([]StoredFlow, error)
+	// SaveFlowValue stores the value of a flow that has none.
+	SaveFlowValue(ctx context.Context, id FlowID, v *FlowValue, at time.Time) error
 }
 
 // Scope is which fiefs a kill reaches (D-245): those of an agent, those of a
@@ -142,7 +158,7 @@ type SleeveCash interface {
 type Event struct {
 	// Kind is what changed and how: "fief." with the lifecycle's event,
 	// "intent." or "order." with the state it is in now, "fill.booked" or
-	// "breach." with the breach. "global_kill.stands" and "global_kill.cleared"
+	// "breach." with the breach, "flow.valued". "global_kill.stands" and "global_kill.cleared"
 	// are of no one fief.
 	Kind string
 	Fief fiefs.ID

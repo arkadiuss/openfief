@@ -269894,17 +269894,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-fiefs-budget-record
-  - id: SYM-m1-cmd-core-budgetledger-test-ledgersources-valueflow
-    title: ledgerSources.ValueFlow
-    status: active
-    sourceFile: cmd/core/budgetledger_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T11:42:09.878Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-budget-ledger
   - id: SYM-m1-cmd-core-budgetledger-test-testcashflowsanddecisionsarekept
     title: TestCashFlowsAndDecisionsAreKept
     status: active
@@ -269957,20 +269946,6 @@ symbols:
       kind: agent
       ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
       recorded_at: 2026-12-23T11:42:42.258Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: implements
-        target: REQ-fiefs-flows-and-decisions-kept
-  - id: SYM-m1-execution-app-ledger-budgetledger-valueflow
-    title: BudgetLedger.valueFlow
-    status: active
-    sourceFile: internal/execution/app/ledger.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T11:42:47.489Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -270036,21 +270011,6 @@ symbols:
         target: TEST-core-budget-ledger
       - type: implements
         target: REQ-fiefs-flows-and-decisions-kept
-  - id: SYM-m1-fiefs-app-flows-flowvaluer
-    title: FlowValuer
-    status: active
-    sourceFile: internal/fiefs/app/flows.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T11:43:13.558Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: implements
-        target: REQ-fiefs-flows-and-decisions-kept
   - id: SYM-m1-fiefs-app-flows-change-flows
     title: Change.Flows
     status: active
@@ -270073,20 +270033,6 @@ symbols:
       kind: agent
       ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
       recorded_at: 2026-12-23T11:43:23.857Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: implements
-        target: REQ-fiefs-flows-and-decisions-kept
-  - id: SYM-m1-fiefs-app-flows-change-valueflow
-    title: Change.ValueFlow
-    status: active
-    sourceFile: internal/fiefs/app/flows.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T11:43:29.188Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -270116,20 +270062,6 @@ symbols:
       kind: agent
       ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
       recorded_at: 2026-12-23T11:43:49.769Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: implements
-        target: REQ-fiefs-flows-and-decisions-kept
-  - id: SYM-m1-fiefs-postgres-save-flowvalue
-    title: flowValue
-    status: active
-    sourceFile: internal/fiefs/postgres/save.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T11:43:55.023Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -271299,3 +271231,287 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-test-ledgersources-beforeflow
+    title: ledgerSources.BeforeFlow
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:18:42.709Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-test-testflowisvaluedonceinorder
+    title: TestFlowIsValuedOnceInOrder
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:18:47.493Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-test-ledgerfixture-valueatonce
+    title: ledgerFixture.valueAtOnce
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:18:52.144Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-test-ledgerfixture-raise
+    title: ledgerFixture.raise
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:18:56.817Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-test-ledgerfixture-sweep
+    title: ledgerFixture.sweep
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:19:01.203Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-execution-app-ports-valuations
+    title: Valuations
+    status: active
+    sourceFile: internal/execution/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:19:05.400Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-fiefs-app-flows-flow-moved
+    title: Flow.moved
+    status: active
+    sourceFile: internal/fiefs/app/flows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:19:09.622Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-fiefs-app-flows-flowid
+    title: FlowID
+    status: active
+    sourceFile: internal/fiefs/app/flows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:19:14.042Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-fiefs-app-flows-storedflow
+    title: StoredFlow
+    status: active
+    sourceFile: internal/fiefs/app/flows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:19:18.480Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-fiefs-app-flows-valuearound
+    title: ValueAround
+    status: active
+    sourceFile: internal/fiefs/app/flows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:19:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-fiefs-app-flows-valuer
+    title: Valuer
+    status: active
+    sourceFile: internal/fiefs/app/flows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:19:27.294Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-fiefs-app-flows-fiefs-valuation
+    title: Fiefs.Valuation
+    status: active
+    sourceFile: internal/fiefs/app/flows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:19:31.687Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-fiefs-app-flows-record-checkpeak
+    title: Record.checkPeak
+    status: active
+    sourceFile: internal/fiefs/app/flows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:19:36.096Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-fiefs-app-flows-fiefs-unvaluedflows
+    title: Fiefs.UnvaluedFlows
+    status: active
+    sourceFile: internal/fiefs/app/flows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:19:40.807Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-fiefs-app-flows-fiefs-valueflow
+    title: Fiefs.ValueFlow
+    status: active
+    sourceFile: internal/fiefs/app/flows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:19:45.205Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-fiefs-app-flows-nextflow
+    title: nextFlow
+    status: active
+    sourceFile: internal/fiefs/app/flows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:19:49.583Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-fiefs-app-flows-fiefs-valueflows
+    title: Fiefs.ValueFlows
+    status: active
+    sourceFile: internal/fiefs/app/flows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:19:53.921Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-fiefs-app-ports-flowstore
+    title: FlowStore
+    status: active
+    sourceFile: internal/fiefs/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:19:58.425Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-fiefs-postgres-flows-store-unvaluedflows
+    title: Store.UnvaluedFlows
+    status: active
+    sourceFile: internal/fiefs/postgres/flows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:20:02.982Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-fiefs-postgres-flows-scanflow
+    title: scanFlow
+    status: active
+    sourceFile: internal/fiefs/postgres/flows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:20:07.817Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-fiefs-postgres-flows-store-saveflowvalue
+    title: Store.SaveFlowValue
+    status: active
+    sourceFile: internal/fiefs/postgres/flows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:20:12.666Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept

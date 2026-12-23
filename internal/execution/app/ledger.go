@@ -19,16 +19,16 @@ type BudgetLedger struct {
 	fiefs   Fiefs
 	store   Store
 	sources Sources
-	flows   fiefsapp.FlowValuer
+	values  Valuations
 	outbox  fiefsapp.Outbox
 	now     func() time.Time
 }
 
 // New returns the use cases over the two stores, which must join one
-// transaction, with intents checked against sources, a fief's value
-// around a cash flow told by flows, the events put in outbox and the time taken from now.
-func New(f Fiefs, store Store, sources Sources, flows fiefsapp.FlowValuer, outbox fiefsapp.Outbox, now func() time.Time) *BudgetLedger {
-	return &BudgetLedger{fiefs: f, store: store, sources: sources, flows: flows, outbox: outbox, now: now}
+// transaction, with intents checked against sources, what a
+// fief is worth told by values, the events put in outbox and the time taken from now.
+func New(f Fiefs, store Store, sources Sources, values Valuations, outbox fiefsapp.Outbox, now func() time.Time) *BudgetLedger {
+	return &BudgetLedger{fiefs: f, store: store, sources: sources, values: values, outbox: outbox, now: now}
 }
 
 // step is what one use case does to a locked fief.
@@ -46,6 +46,9 @@ type step struct {
 	// decision is the decision on the fief's mode or settings it is, if it is
 	// one (decide).
 	decision *fiefsapp.Decision
+	// value is the fief's value around the cash flow the step is, if it is one
+	// and not a fill's.
+	value *fiefsapp.FlowValue
 	// same says it changed nothing, so nothing is stored or published.
 	same bool
 }
@@ -172,10 +175,7 @@ func (s *step) release(p *Placed, end func(*execution.Intent) (execution.Intent,
 // commit stores the step and its events.
 func (l *BudgetLedger) commit(ctx context.Context, s *step, out *Outcome) error {
 	at := l.now().UTC()
-	c := &fiefsapp.Change{Was: s.was, Next: s.next, Lots: s.lots, Fill: s.fill, Decision: s.decision, At: at}
-	if err := l.valueFlow(ctx, c, out); err != nil {
-		return err
-	}
+	c := &fiefsapp.Change{Was: s.was, Next: s.next, Lots: s.lots, Fill: s.fill, Decision: s.decision, Value: s.value, At: at}
 	if err := l.fiefs.Save(ctx, c); err != nil {
 		return fmt.Errorf("storing the fief: %w", err)
 	}
@@ -189,22 +189,6 @@ func (l *BudgetLedger) commit(ctx context.Context, s *step, out *Outcome) error 
 		}
 	}
 	return l.publish(ctx, s.events(at))
-}
-
-// valueFlow values the fief around c's cash flow. A change that can't be valued
-// is refused, but a fill is the broker's fact: it is booked all the same, and
-// out says that its flow has no value. It is valued in a savepoint, so a
-// failure leaves the transaction usable.
-func (l *BudgetLedger) valueFlow(ctx context.Context, c *fiefsapp.Change, out *Outcome) error {
-	err := l.fiefs.InTx(ctx, func(ctx context.Context) error { return c.ValueFlow(ctx, l.flows) })
-	if err != nil && c.Fill != nil {
-		out.Unvalued = true
-		return nil
-	}
-	if err != nil {
-		return fmt.Errorf("valuing the fief: %w", err)
-	}
-	return nil
 }
 
 // publish puts events in the outbox.

@@ -14,15 +14,15 @@ import (
 type Fiefs struct {
 	store  Store
 	cash   SleeveCash
-	flows  FlowValuer
+	valuer Valuer
 	outbox Outbox
 	now    func() time.Time
 }
 
 // New returns the use cases over store, with the sleeves' cash told by cash,
-// a fief's value around a lease change by flows, the events put in outbox and the time taken from now.
-func New(store Store, cash SleeveCash, flows FlowValuer, outbox Outbox, now func() time.Time) *Fiefs {
-	return &Fiefs{store: store, cash: cash, flows: flows, outbox: outbox, now: now}
+// what a fief is worth by valuer, the events put in outbox and the time taken from now.
+func New(store Store, cash SleeveCash, valuer Valuer, outbox Outbox, now func() time.Time) *Fiefs {
+	return &Fiefs{store: store, cash: cash, valuer: valuer, outbox: outbox, now: now}
 }
 
 // Proposal is a new fief as the owner or an agent proposes it: a lease of a
@@ -75,20 +75,23 @@ func (s *Fiefs) Get(ctx context.Context, id fiefs.ID) (Record, error) {
 // connection doesn't allow fails with fiefs.ErrModeConnection (P-75), and terms
 // that don't say what connection it has with fiefs.ErrUnknownConnection.
 func (s *Fiefs) Approve(ctx context.Context, id fiefs.ID, terms *fiefs.Terms) error {
-	return s.fund(ctx, id, &Decision{Event: fiefs.EventApprove, Approval: terms.Approval, Connection: terms.Account}, func(_ context.Context, r *Record) (fiefs.Fief, error) { return r.Fief.Approve(terms) })
+	return s.fund(ctx, id, &Decision{Event: fiefs.EventApprove, Approval: terms.Approval, Connection: terms.Account}, func(_ context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
+		next, err := r.Fief.Approve(terms)
+		return next, nil, err //nolint:wrapcheck // the caller says which change failed
+	})
 }
 
 // ChangeLease changes an active fief's lease on the owner's approval by
 // (fiefs.Fief.ChangeLease). A raise is checked against the sleeve's cash as a
 // new fief is; lowering isn't, since it only makes room.
 func (s *Fiefs) ChangeLease(ctx context.Context, id fiefs.ID, l fiefs.Lease, by fiefs.Approval) error {
-	return s.fund(ctx, id, &Decision{Event: fiefs.EventChangeLease, Approval: by}, func(ctx context.Context, r *Record) (fiefs.Fief, error) {
-		now, err := s.flows.Valuation(ctx, r)
+	return s.fund(ctx, id, &Decision{Event: fiefs.EventChangeLease, Approval: by}, func(ctx context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
+		now, err := s.Valuation(ctx, r)
 		if err != nil {
-			return fiefs.Fief{}, fmt.Errorf("%w: %w", ErrFlowUnvalued, err)
+			return fiefs.Fief{}, nil, err
 		}
-		next, _, err := r.Fief.ChangeLease(l, by, &now)
-		return next, err //nolint:wrapcheck // the caller says which change failed
+		next, after, err := r.Fief.ChangeLease(l, by, &now)
+		return next, ValueAround(&now, &after), err
 	})
 }
 
@@ -124,7 +127,10 @@ func (s *Fiefs) Close(ctx context.Context, id fiefs.ID) error {
 func (s *Fiefs) move(ctx context.Context, id fiefs.ID, event fiefs.Event, change func(*fiefs.Fief) (fiefs.Fief, error)) error {
 	e := &Event{Kind: "fief." + string(event)}
 	return s.inTx(ctx, event, func(ctx context.Context) error {
-		return s.apply(ctx, id, e, nil, func(_ context.Context, r *Record) (fiefs.Fief, error) { return change(&r.Fief) })
+		return s.apply(ctx, id, e, nil, func(_ context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
+			next, err := change(&r.Fief)
+			return next, nil, err
+		})
 	})
 }
 
@@ -140,15 +146,15 @@ func (s *Fiefs) fund(ctx context.Context, id fiefs.ID, d *Decision, change chang
 		if err := s.store.LockSleeve(ctx, r.Sleeve); err != nil {
 			return fmt.Errorf("locking the sleeve: %w", err)
 		}
-		return s.apply(ctx, id, &Event{Kind: "fief." + string(d.Event), Approval: d.Approval}, d, func(ctx context.Context, r *Record) (fiefs.Fief, error) {
-			next, err := change(ctx, r)
+		return s.apply(ctx, id, &Event{Kind: "fief." + string(d.Event), Approval: d.Approval}, d, func(ctx context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
+			next, value, err := change(ctx, r)
 			if err != nil {
-				return fiefs.Fief{}, err
+				return fiefs.Fief{}, nil, err
 			}
 			if err := s.checkCash(ctx, r, &next); err != nil {
-				return fiefs.Fief{}, err
+				return fiefs.Fief{}, nil, err
 			}
-			return next, nil
+			return next, value, nil
 		})
 	})
 }
@@ -184,8 +190,8 @@ func (s *Fiefs) checkCash(ctx context.Context, was *Record, next *fiefs.Fief) er
 }
 
 // changeFunc computes a fief's next state inside the transaction that stores
-// it.
-type changeFunc func(ctx context.Context, r *Record) (fiefs.Fief, error)
+// it, with the value around the flow it is, if it may be one.
+type changeFunc func(ctx context.Context, r *Record) (fiefs.Fief, *FlowValue, error)
 
 // inTx runs fn in one transaction and says which change failed.
 func (s *Fiefs) inTx(ctx context.Context, event fiefs.Event, fn func(context.Context) error) error {
@@ -206,7 +212,7 @@ func (s *Fiefs) apply(ctx context.Context, id fiefs.ID, e *Event, d *Decision, c
 	if err != nil {
 		return fmt.Errorf("locking the fief: %w", err)
 	}
-	next, err := change(ctx, &r)
+	next, value, err := change(ctx, &r)
 	if err != nil {
 		return err
 	}
@@ -214,11 +220,7 @@ func (s *Fiefs) apply(ctx context.Context, id fiefs.ID, e *Event, d *Decision, c
 		return err
 	}
 	at := s.now().UTC()
-	c := &Change{Was: &r, Next: next, Lots: r.Lots, Decision: d, At: at}
-	if err := c.ValueFlow(ctx, s.flows); err != nil {
-		return err
-	}
-	if err := s.store.Save(ctx, c); err != nil {
+	if err := s.store.Save(ctx, &Change{Was: &r, Next: next, Lots: r.Lots, Decision: d, Value: value, At: at}); err != nil {
 		return fmt.Errorf("storing the fief: %w", err)
 	}
 	e.Fief, e.At = id, at

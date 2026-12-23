@@ -39,15 +39,21 @@ func (l *BudgetLedger) ChangeMode(ctx context.Context, fief fiefs.ID, to fiefs.M
 
 // ChangeSettings changes a fief's gains setting, ceiling and drawdown limit, on
 // the owner's approval by when it loosens one (fiefs.Fief.ChangeSettings,
-// D-265). now is the fief's peak and value, which a narrowed drawdown limit
-// needs: a fief already past it is suspended at once, and the check says to
+// D-265). A narrowed drawdown limit needs the fief's peak and value, which are
+// read here: a fief already past it is suspended at once, and the check says to
 // raise an attention item.
-func (l *BudgetLedger) ChangeSettings(ctx context.Context, fief fiefs.ID, to *fiefs.Settings, by fiefs.Approval, now *fiefs.Valuation) (Outcome, fiefs.DrawdownCheck, error) {
+func (l *BudgetLedger) ChangeSettings(ctx context.Context, fief fiefs.ID, to *fiefs.Settings, by fiefs.Approval) (Outcome, fiefs.DrawdownCheck, error) {
 	var check fiefs.DrawdownCheck
-	out, err := l.change(ctx, fief, func(_ context.Context, s *step) error {
+	out, err := l.change(ctx, fief, func(ctx context.Context, s *step) error {
+		// Without them the domain still takes every change that doesn't need them.
+		var now *fiefs.Valuation
+		v, unvalued := l.values.Valuation(ctx, s.was)
+		if unvalued == nil {
+			now = &v
+		}
 		next, found, err := s.was.Fief.ChangeSettings(to, by, now)
 		if err != nil {
-			return fmt.Errorf("the fief: %w", err)
+			return fmt.Errorf("the fief: %w", errors.Join(err, unvalued))
 		}
 		check = found
 		s.next = next
@@ -177,9 +183,9 @@ func (l *BudgetLedger) Reapprove(ctx context.Context, fief fiefs.ID, r *fiefs.Re
 		if err != nil {
 			return fmt.Errorf("reading the fief's open intents: %w", err)
 		}
-		now, err := l.flows.Valuation(ctx, s.was)
+		now, err := l.values.Valuation(ctx, s.was)
 		if err != nil {
-			return fmt.Errorf("%w: %w", fiefsapp.ErrFlowUnvalued, err)
+			return fmt.Errorf("valuing the fief: %w", err)
 		}
 		asked := *r
 		asked.Now = &now
@@ -187,7 +193,7 @@ func (l *BudgetLedger) Reapprove(ctx context.Context, fief fiefs.ID, r *fiefs.Re
 		if err != nil {
 			return fmt.Errorf("the fief: %w", err)
 		}
-		s.next, rest = next, did.Rest
+		s.next, rest, s.value = next, did.Rest, fiefsapp.ValueAround(&now, &did.Now)
 		s.decide(&fiefsapp.Decision{Event: fiefs.EventReapprove, Approval: r.Approval, Connection: r.Account})
 		return nil
 	})

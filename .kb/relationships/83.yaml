@@ -1203,13 +1203,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0e9c4e6a5c55
-  - type: executable_for
-    from: SYM-m1-cmd-core-budgetledger-test-ledgersources-valueflow
-    to: TEST-core-budget-ledger
-    created_at: 2026-12-23T11:42:13.450Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-21606b6290a3
   - type: implements
     from: SYM-ask-followups-internal-modelrouter-app-router-unsenterror-unwrap
     to: REQ-decision-d231-3-core-enforces-the-roles-limits
