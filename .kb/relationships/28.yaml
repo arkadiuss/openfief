@@ -1490,3 +1490,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0bdcde70ca2c
+  - type: implements
+    from: SYM-m1-fiefs-postgres-globalkill-store-globalkillstands
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T12:37:50.836Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c04de6a7a61
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-globalkill-store-globalkillstands
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T12:37:50.853Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa5c604a8413
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-globalkill-store-globalkillstands
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T12:37:50.871Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fdbce7f1cf12

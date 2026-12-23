@@ -98,7 +98,8 @@ func (s *Fiefs) Withdraw(ctx context.Context, id fiefs.ID) error {
 	return s.move(ctx, id, fiefs.EventWithdraw, (*fiefs.Fief).Withdraw)
 }
 
-// Activate opens an approved fief's lease.
+// Activate opens an approved fief's lease. It fails with ErrGlobalKill while a
+// global kill stands.
 func (s *Fiefs) Activate(ctx context.Context, id fiefs.ID) error {
 	return s.move(ctx, id, fiefs.EventActivate, (*fiefs.Fief).Activate)
 }
@@ -193,12 +194,19 @@ func (s *Fiefs) inTx(ctx context.Context, event fiefs.Event, fn func(context.Con
 // apply locks the fief id, changes it and stores it with the event e and the
 // decision d, if it is one.
 func (s *Fiefs) apply(ctx context.Context, id fiefs.ID, e *Event, d *Decision, change changeFunc) error {
+	stands, err := s.store.GlobalKillStands(ctx)
+	if err != nil {
+		return fmt.Errorf("reading the global kill: %w", err)
+	}
 	r, err := s.store.Lock(ctx, id)
 	if err != nil {
 		return fmt.Errorf("locking the fief: %w", err)
 	}
 	next, err := change(ctx, &r)
 	if err != nil {
+		return err
+	}
+	if err := CheckActivation(stands, &r.Fief, &next); err != nil {
 		return err
 	}
 	at := s.now().UTC()

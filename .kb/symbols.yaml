@@ -269840,3 +269840,225 @@ symbols:
         target: TEST-core-budget-ledger
       - type: implements
         target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-cmd-core-budgetledger-race-test-testnofiefescapesaglobalkill
+    title: TestNoFiefEscapesAGlobalKill
+    status: active
+    sourceFile: cmd/core/budgetledger_race_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:36:59.949Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger-races
+  - id: SYM-m1-cmd-core-budgetledger-race-test-ledgerfixture-activateandsubmit
+    title: ledgerFixture.activateAndSubmit
+    status: active
+    sourceFile: cmd/core/budgetledger_race_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:37:04.422Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger-races
+  - id: SYM-m1-cmd-core-budgetledger-test-testglobalkillstandsuntiltheownerclearsit
+    title: TestGlobalKillStandsUntilTheOwnerClearsIt
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:37:08.793Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-test-testfailedglobalkillleavesnoauthority
+    title: TestFailedGlobalKillLeavesNoAuthority
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:37:12.805Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-execution-app-control-budgetledger-clearglobalkill
+    title: BudgetLedger.ClearGlobalKill
+    status: active
+    sourceFile: internal/execution/app/control.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:37:16.804Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-global-kill-stands
+  - id: SYM-m1-execution-app-control-budgetledger-setglobalkill
+    title: BudgetLedger.setGlobalKill
+    status: active
+    sourceFile: internal/execution/app/control.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:37:21.151Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-global-kill-stands
+  - id: SYM-m1-execution-app-ledger-step-checkkill
+    title: step.checkKill
+    status: active
+    sourceFile: internal/execution/app/ledger.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:37:25.450Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-global-kill-stands
+  - id: SYM-m1-execution-app-ledger-placed-routes
+    title: Placed.routes
+    status: active
+    sourceFile: internal/execution/app/ledger.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:37:29.841Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-global-kill-stands
+  - id: SYM-m1-fiefs-app-globalkill-globalkill
+    title: GlobalKill
+    status: active
+    sourceFile: internal/fiefs/app/globalkill.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:37:34.369Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-global-kill-stands
+  - id: SYM-m1-fiefs-app-globalkill-globalkills
+    title: GlobalKills
+    status: active
+    sourceFile: internal/fiefs/app/globalkill.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:37:38.951Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-global-kill-stands
+  - id: SYM-m1-fiefs-app-globalkill-checkactivation
+    title: CheckActivation
+    status: active
+    sourceFile: internal/fiefs/app/globalkill.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:37:43.472Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-global-kill-stands
+  - id: SYM-m1-fiefs-postgres-globalkill-store-globalkillstands
+    title: Store.GlobalKillStands
+    status: active
+    sourceFile: internal/fiefs/postgres/globalkill.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:37:47.841Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-global-kill-stands
+  - id: SYM-m1-fiefs-postgres-globalkill-store-setglobalkill
+    title: Store.SetGlobalKill
+    status: active
+    sourceFile: internal/fiefs/postgres/globalkill.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:37:52.296Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-global-kill-stands
+  - id: SYM-m1-fiefs-postgres-globalkill-store-stands
+    title: Store.stands
+    status: active
+    sourceFile: internal/fiefs/postgres/globalkill.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:37:56.736Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-global-kill-stands
+  - id: SYM-m1-fiefs-postgres-globalkill-store-noneactive
+    title: Store.noneActive
+    status: active
+    sourceFile: internal/fiefs/postgres/globalkill.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:38:01.396Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-global-kill-stands

@@ -157,7 +157,7 @@ func TestKillRacingReservationsLeavesNoneOpen(t *testing.T) {
 				_, errs[i] = f.ledger.Kill(t.Context(), fiefsapp.Scope{})
 				return
 			}
-			if _, err := f.ledger.Submit(t.Context(), subs[i]); !errors.Is(err, fiefs.ErrNotActive) {
+			if _, err := f.ledger.Submit(t.Context(), subs[i]); !errors.Is(err, fiefs.ErrNotActive) && !errors.Is(err, fiefsapp.ErrGlobalKill) {
 				errs[i] = err
 			}
 		})
@@ -169,7 +169,67 @@ func TestKillRacingReservationsLeavesNoneOpen(t *testing.T) {
 		if n := one[int](t, f, "SELECT count(*) FROM execution.intent WHERE fief_id = $1 AND state <> 'released'", string(fief)); n != 0 {
 			t.Errorf("run %d: %d intents survived the kill", run, n)
 		}
+		noErr(t, "clearing", f.ledger.ClearGlobalKill(t.Context(), ownerApproval))
 	}
+}
+
+// TestNoFiefEscapesAGlobalKill races a global kill against fiefs being activated,
+// suspended ones being reapproved, and an intent for each of them: none is active
+// afterwards, and nothing is left reserved.
+func TestNoFiefEscapesAGlobalKill(t *testing.T) {
+	t.Parallel()
+	const runs, each = 20, 10
+	f := newLedgerFixture(t)
+	f.sources.cash = zloty(t, "10000000")
+	for run := range runs {
+		ids := make([]fiefs.ID, 2*each)
+		for i := range ids {
+			ids[i] = fiefs.ID(fmt.Sprintf("fief-%d-%d", run, i))
+			if i < each {
+				f.propose(t, ids[i], "5000")
+				noErr(t, "approving", f.fiefs.Approve(t.Context(), ids[i], terms(fiefs.ModeAutotrade), fiefsapp.ConnectionTrading))
+				continue
+			}
+			f.open(t, ids[i], "5000", fiefs.ModeAutotrade)
+			_, err := f.ledger.Suspend(t.Context(), ids[i], fiefs.SuspensionReconciliation)
+			noErr(t, "suspending", err)
+		}
+		errs := make([]error, len(ids)+1)
+		atOnce(len(ids)+1, func(i int) {
+			if i == len(ids) {
+				_, errs[i] = f.ledger.Kill(t.Context(), fiefsapp.Scope{})
+				return
+			}
+			errs[i] = f.activateAndSubmit(t, ids[i], i < each)
+		})
+		noErr(t, "killing, activating or submitting", errors.Join(errs...))
+		if n := one[int](t, f, "SELECT count(*) FROM fiefs.fief WHERE state = 'active'"); n != 0 {
+			t.Fatalf("run %d: %d fiefs are active under a global kill", run, n)
+		}
+		if n := one[int](t, f, "SELECT count(*) FROM fiefs.reservation WHERE released_at IS NULL"); n != 0 {
+			t.Errorf("run %d: %d reservations are open under a global kill", run, n)
+		}
+		noErr(t, "clearing", f.ledger.ClearGlobalKill(t.Context(), ownerApproval))
+	}
+}
+
+// activateAndSubmit activates an approved fief, or reapproves a suspended one,
+// and submits an intent of it. A refusal by a kill is no error.
+func (f *ledgerFixture) activateAndSubmit(t *testing.T, id fiefs.ID, approved bool) error {
+	t.Helper()
+	var err error
+	if approved {
+		err = f.fiefs.Activate(t.Context(), id)
+	} else {
+		_, err = f.ledger.Reapprove(t.Context(), id, &fiefs.Reactivation{Approval: ownerApproval}, fiefsapp.ConnectionTrading)
+	}
+	if err == nil {
+		_, err = f.ledger.Submit(t.Context(), f.submission(t, id, string(id)+"-buy", execution.SideBuy, 1))
+	}
+	if errors.Is(err, fiefsapp.ErrGlobalKill) || errors.Is(err, fiefs.ErrNotActive) {
+		return nil
+	}
+	return err //nolint:wrapcheck // the test reads the ledger's own error
 }
 
 func TestModeLoweredWhileIntentsReserveAppliesToAllOfThem(t *testing.T) {

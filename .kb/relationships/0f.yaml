@@ -1413,3 +1413,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f98f1620bcdb
+  - type: implements
+    from: SYM-m1-fiefs-postgres-globalkill-store-noneactive
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T12:38:04.718Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e3cf36bfb9f
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-globalkill-store-noneactive
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T12:38:04.762Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9cf554b2aee1
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-globalkill-store-noneactive
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T12:38:04.785Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d9f9d69488c

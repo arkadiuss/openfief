@@ -86,13 +86,25 @@ func (l *BudgetLedger) Suspend(ctx context.Context, fief fiefs.ID, why fiefs.Sus
 // orders to cancel (D-245). It sells nothing. Each fief is a transaction of its
 // own, so one that fails keeps none of the others going: the error names those
 // that failed, and the outcomes are those of the rest. Killing again is safe.
+//
+// A global kill is stored first, in a transaction of its own, and stands until
+// ClearGlobalKill: no fief is activated, no intent is reserved and none of an
+// agent's is routed meanwhile, so a fief that this doesn't find active can't
+// become so. An agent's or a sleeve's kill isn't stored: a fief of theirs that is
+// activated at the same moment may be missed.
 func (l *BudgetLedger) Kill(ctx context.Context, scope fiefsapp.Scope) (map[fiefs.ID]Outcome, error) {
+	var failed []error
+	if scope == (fiefsapp.Scope{}) {
+		// One that can't be stored still suspends the fiefs it finds.
+		if err := l.setGlobalKill(ctx, &fiefsapp.GlobalKill{Stands: true, At: l.now().UTC()}); err != nil {
+			failed = append(failed, fmt.Errorf("storing the global kill: %w", err))
+		}
+	}
 	ids, err := l.fiefs.InScope(ctx, scope)
 	if err != nil {
-		return nil, fmt.Errorf("killing: %w", err)
+		return nil, fmt.Errorf("killing: %w", errors.Join(append(failed, err)...))
 	}
 	out := make(map[fiefs.ID]Outcome, len(ids))
-	var failed []error
 	for _, id := range ids {
 		killed, err := l.Suspend(ctx, id, fiefs.SuspensionKill)
 		if err != nil {
@@ -102,6 +114,20 @@ func (l *BudgetLedger) Kill(ctx context.Context, scope fiefsapp.Scope) (map[fief
 		out[id] = killed
 	}
 	return out, errors.Join(failed...)
+}
+
+// ClearGlobalKill ends a global kill on the owner's approval by. It activates
+// no fief: each stays suspended until the owner approves it again (Reapprove).
+// It fails with fiefsapp.ErrFiefActive while a fief is still active, which a kill
+// that failed for it leaves behind. With no global kill it changes nothing.
+func (l *BudgetLedger) ClearGlobalKill(ctx context.Context, by fiefs.Approval) error {
+	if by == "" {
+		return fmt.Errorf("clearing the global kill: %w", fiefs.ErrApprovalNeeded)
+	}
+	if err := l.setGlobalKill(ctx, &fiefsapp.GlobalKill{Approval: by, At: l.now().UTC()}); err != nil {
+		return fmt.Errorf("clearing the global kill: %w", err)
+	}
+	return nil
 }
 
 // Revoke withdraws a fief's authority for good (fiefs.Fief.Revoke). Its
@@ -164,4 +190,19 @@ func (l *BudgetLedger) Reapprove(ctx context.Context, fief fiefs.ID, r *fiefs.Re
 		return kernel.Money{}, err
 	}
 	return rest, nil
+}
+
+// setGlobalKill stores g with its event, unless the global kill is so already.
+func (l *BudgetLedger) setGlobalKill(ctx context.Context, g *fiefsapp.GlobalKill) error {
+	return l.fiefs.InTx(ctx, func(ctx context.Context) error { //nolint:wrapcheck // the caller says what failed
+		changed, err := l.fiefs.SetGlobalKill(ctx, g)
+		if err != nil || !changed {
+			return err //nolint:wrapcheck // the caller says what failed
+		}
+		kind := "global_kill.cleared"
+		if g.Stands {
+			kind = "global_kill.stands"
+		}
+		return l.publish(ctx, []fiefsapp.Event{{Kind: kind, Approval: g.Approval, At: g.At}})
+	})
 }

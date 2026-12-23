@@ -60,12 +60,19 @@ type stepFunc func(ctx context.Context, s *step) error
 func (l *BudgetLedger) change(ctx context.Context, id fiefs.ID, do stepFunc) (Outcome, error) {
 	var out Outcome
 	err := l.fiefs.InTx(ctx, func(ctx context.Context) error {
+		stands, err := l.fiefs.GlobalKillStands(ctx)
+		if err != nil {
+			return fmt.Errorf("reading the global kill: %w", err)
+		}
 		r, err := l.fiefs.Lock(ctx, id)
 		if err != nil {
 			return fmt.Errorf("locking the fief: %w", err)
 		}
 		s := &step{was: &r, next: r.Fief, lots: r.Lots}
 		if err := do(ctx, s); err != nil {
+			return err
+		}
+		if err := s.checkKill(stands); err != nil {
 			return err
 		}
 		if err := l.halt(ctx, s, &out); err != nil {
@@ -81,6 +88,26 @@ func (l *BudgetLedger) change(ctx context.Context, id fiefs.ID, do stepFunc) (Ou
 	}
 	return out, nil
 }
+
+// checkKill refuses a step that activates the fief or routes its agent's intent
+// while a global kill stands, here for every use case. The owner's own sale, a
+// sell-all's, is what D-245 offers after a kill, so it is routed all the same.
+func (s *step) checkKill(stands bool) error {
+	if err := fiefsapp.CheckActivation(stands, &s.was.Fief, &s.next); err != nil {
+		return err //nolint:wrapcheck // it says what was refused
+	}
+	for i := range s.changed {
+		p := &s.changed[i]
+		if stands && p.routes() && p.Intent.Origin != execution.OriginSellAll {
+			return fmt.Errorf("routing the intent: %w", fiefsapp.ErrGlobalKill)
+		}
+	}
+	return nil
+}
+
+// routes says whether the intent, as a step moved it, is one just routed: a
+// step that finds it routed already gives it an order or changes that.
+func (p *Placed) routes() bool { return p.Intent.State == execution.StateRouted && p.Order == nil }
 
 // halt completes a step that leaves the fief suspended or revoked. If the step
 // is what stopped it, its agent's intents not yet routed are released with

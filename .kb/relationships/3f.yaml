@@ -1413,3 +1413,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-696f213b4ec2
+  - type: implements
+    from: SYM-m1-execution-app-ledger-step-checkkill
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T12:37:28.369Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4c7ff78f13b
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-step-checkkill
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T12:37:28.386Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21648dc37dd5
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-step-checkkill
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T12:37:28.405Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0626011372ce

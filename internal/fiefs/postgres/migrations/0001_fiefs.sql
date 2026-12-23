@@ -170,6 +170,17 @@ CREATE TABLE fiefs.handed_over (
     PRIMARY KEY (fief_id, isin, symbol)
 );
 
+-- The global kill (D-245): a row each time it began to stand and each time the owner cleared it. The last one says
+-- whether it stands; with none it never did. Whatever gives a fief authority reads it under the lock its writer takes.
+CREATE TABLE fiefs.global_kill (
+    generation   bigint  PRIMARY KEY CHECK (generation >= 1),
+    stands       boolean NOT NULL,
+    approval_ref text    NOT NULL,
+    at           timestamptz NOT NULL,
+    CONSTRAINT global_kill_alternates CHECK (stands = (generation % 2 = 1)),
+    CONSTRAINT global_kill_cleared_by_owner CHECK (stands = (approval_ref = ''))
+);
+
 -- What happened is never changed or removed, as in the ledger schema: a trigger binds every role, the owner included.
 CREATE FUNCTION fiefs.refuse_change() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
@@ -184,6 +195,8 @@ CREATE TRIGGER breach_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON fiefs.b
 CREATE TRIGGER handed_over_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON fiefs.handed_over
     FOR EACH STATEMENT EXECUTE FUNCTION fiefs.refuse_change();
 CREATE TRIGGER cash_flow_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON fiefs.cash_flow
+    FOR EACH STATEMENT EXECUTE FUNCTION fiefs.refuse_change();
+CREATE TRIGGER global_kill_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON fiefs.global_kill
     FOR EACH STATEMENT EXECUTE FUNCTION fiefs.refuse_change();
 CREATE TRIGGER decision_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON fiefs.decision
     FOR EACH STATEMENT EXECUTE FUNCTION fiefs.refuse_change();

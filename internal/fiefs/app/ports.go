@@ -120,6 +120,8 @@ type Fill struct {
 // Store keeps the fiefs. Every method called with the context InTx hands on
 // runs in that one transaction.
 type Store interface {
+	GlobalKills
+
 	// InTx runs fn in one database transaction, committed when fn returns nil
 	// and rolled back otherwise.
 	InTx(ctx context.Context, fn func(ctx context.Context) error) error
@@ -162,7 +164,8 @@ type SleeveCash interface {
 type Event struct {
 	// Kind is what changed and how: "fief." with the lifecycle's event,
 	// "intent." or "order." with the state it is in now, "fill.booked" or
-	// "breach." with the breach.
+	// "breach." with the breach. "global_kill.stands" and "global_kill.cleared"
+	// are of no one fief.
 	Kind string
 	Fief fiefs.ID
 	// Intent is the intent the change is of, if any.
