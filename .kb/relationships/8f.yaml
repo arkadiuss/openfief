@@ -1070,3 +1070,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d0dfba7f4a97
+  - type: covered_by
+    from: SYM-enrolsig-internal-views-ui-enrollment-enrollmenttosign
+    to: TEST-ui-enrollment
+    created_at: 2026-12-23T20:55:05.240Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4deeeec1d486
+  - type: implements
+    from: SYM-enrolsig-internal-views-ui-enrollment-enrollmenttosign
+    to: REQ-ui-signature-pages
+    created_at: 2026-12-23T20:55:05.256Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2398311bdafc
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishenrollmentlinkrequest-string
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:04:45.710Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef1942a98a56
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishenrollmentlinkrequest-string
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:04:45.726Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b959249a52b

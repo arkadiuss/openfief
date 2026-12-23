@@ -21,8 +21,8 @@ func passErr[T any](_ T, err error) error { return err }
 // the code from the link.
 func (f *grantFixture) invite(t *testing.T, owner *app.NewSession, name string, targets ...identity.GrantTarget) string {
 	t.Helper()
-	l, err := f.auth.InviteViewer(t.Context(), local, owner.Token, name, targets, "", 0)
-	must(t, "InviteViewer", err)
+	l, err := f.issue(t, owner.Token, app.NewLink{Viewer: &identity.ViewerInvite{Name: name, Targets: targets}})
+	must(t, "issuing a viewer's link", err)
 	code, ok := strings.CutPrefix(l.URL, local+identity.EnrollPath+"#code=")
 	if !ok {
 		t.Fatalf("link %q is not an enrollment link on %s", l.URL, local)
@@ -163,8 +163,7 @@ func TestExpiredViewerLinkRefused(t *testing.T) {
 	}
 }
 
-// TestInviteViewerRefusals checks that only an owner session with a passkey
-// check invites, and that a bad name or a target that isn't there stores no
+// TestInviteViewerRefusals checks that only an owner session invites, and that a bad name or a target that isn't there stores no
 // link.
 func TestInviteViewerRefusals(t *testing.T) {
 	t.Parallel()
@@ -185,16 +184,12 @@ func TestInviteViewerRefusals(t *testing.T) {
 		{"an unknown sleeve", owner.Token, "Eve", []identity.GrantTarget{sleeve("nowhere")}, app.ErrNotFound},
 	} {
 		before := len(f.store.codes)
-		if _, err := f.auth.InviteViewer(t.Context(), local, tt.token, tt.who, tt.targets, "", 0); !errors.Is(err, tt.want) {
-			t.Errorf("InviteViewer with %s = %v, want %v", tt.name, err, tt.want)
+		if _, err := f.auth.BeginEnrollmentLink(t.Context(), local, tt.token, app.NewLink{Viewer: &identity.ViewerInvite{Name: tt.who, Targets: tt.targets}}); !errors.Is(err, tt.want) {
+			t.Errorf("a viewer's link with %s = %v, want %v", tt.name, err, tt.want)
 		}
 		if len(f.store.codes) != before {
-			t.Errorf("InviteViewer with %s stored a code", tt.name)
+			t.Errorf("a viewer's link with %s stored a code", tt.name)
 		}
-	}
-	f.clock.set(authStart().Add(identity.PasskeyCheckWindow + time.Minute))
-	if _, err := f.auth.InviteViewer(t.Context(), local, owner.Token, "Eve", nil, "", 0); !errors.Is(err, app.ErrPasskeyCheckRequired) {
-		t.Errorf("InviteViewer without a recent passkey check = %v, want %v", err, app.ErrPasskeyCheckRequired)
 	}
 }
 
@@ -218,18 +213,30 @@ func TestViewerSessionChangesNothing(t *testing.T) {
 		"RevokeScriptToken":    func() error { return passErr(0, a.RevokeScriptToken(ctx, local, token, tok.ID)) },
 		"ListPasskeys":         func() error { return passErr(a.Passkeys(ctx, local, token)) },
 		"RemovePasskey":        func() error { return passErr(a.RemovePasskey(ctx, local, token, "x")) },
-		"CreateEnrollmentLink": func() error { return passErr(a.CreateEnrollmentLink(ctx, local, token, "", 0)) },
-		"InviteViewer":         func() error { return passErr(a.InviteViewer(ctx, local, token, "Eve", nil, "", 0)) },
-		"BeginPasskeyCheck":    func() error { return passErr(a.BeginPasskeyCheck(ctx, local, token)) },
-		"SignOutEverywhere":    func() error { return passErr(a.SignOutEverywhere(ctx, local, token)) },
-		"ListAuditEntries":     func() error { return passErr(a.AuditEntries(ctx, local, token, &identity.AuditFilter{})) },
-		"CreateGrant":          func() error { return passErr(a.CreateGrant(ctx, local, token, tok, identity.Household())) },
-		"RevokeGrant":          func() error { return passErr(0, a.RevokeGrant(ctx, local, token, tok, identity.Household())) },
-		"ListGrants":           func() error { return passErr(a.ListGrants(ctx, local, token, identity.GrantMatch{}, true)) },
-		"UpdateGrants":         func() error { return passErr(a.UpdateGrants(ctx, local, token, tok, all, nil)) },
-		"ListViewPlugins":      func() error { return passErr(a.ViewPlugins(ctx, local, token)) },
-		"ListPeople":           func() error { return passErr(a.People(ctx, local, token)) },
-		"RevokePerson":         func() error { return passErr(a.RevokePerson(ctx, local, token, viewer.Session.Session.Person())) },
+		"CreateEnrollmentLink": func() error { return passErr(0, a.RefuseUnsignedLink(ctx, local, token)) },
+		"BeginRegistration": func() error {
+			return passErr(a.BeginRegistration(ctx, local, app.RegistrationGrant{SessionToken: token}))
+		},
+		"BeginPasskeyEnrollment": func() error { return passErr(a.BeginPasskeyEnrollment(ctx, local, token)) },
+		"SignPasskeyEnrollment":  func() error { return passErr(a.SignPasskeyEnrollment(ctx, local, token, "x", nil, "")) },
+		"FinishPasskeyEnrollment": func() error {
+			return passErr(a.FinishPasskeyEnrollment(ctx, local, token, "x", nil))
+		},
+		"BeginEnrollmentLink":  func() error { return passErr(a.BeginEnrollmentLink(ctx, local, token, app.NewLink{})) },
+		"FinishEnrollmentLink": func() error { return passErr(a.FinishEnrollmentLink(ctx, local, token, "x", nil)) },
+		"MayDismissAddedPasskey": func() error {
+			return passErr(a.MayDismissAddedPasskey(ctx, local, token, "0123456789abcdef"))
+		},
+		"BeginPasskeyCheck": func() error { return passErr(a.BeginPasskeyCheck(ctx, local, token)) },
+		"SignOutEverywhere": func() error { return passErr(a.SignOutEverywhere(ctx, local, token)) },
+		"ListAuditEntries":  func() error { return passErr(a.AuditEntries(ctx, local, token, &identity.AuditFilter{})) },
+		"CreateGrant":       func() error { return passErr(a.CreateGrant(ctx, local, token, tok, identity.Household())) },
+		"RevokeGrant":       func() error { return passErr(0, a.RevokeGrant(ctx, local, token, tok, identity.Household())) },
+		"ListGrants":        func() error { return passErr(a.ListGrants(ctx, local, token, identity.GrantMatch{}, true)) },
+		"UpdateGrants":      func() error { return passErr(a.UpdateGrants(ctx, local, token, tok, all, nil)) },
+		"ListViewPlugins":   func() error { return passErr(a.ViewPlugins(ctx, local, token)) },
+		"ListPeople":        func() error { return passErr(a.People(ctx, local, token)) },
+		"RevokePerson":      func() error { return passErr(a.RevokePerson(ctx, local, token, viewer.Session.Session.Person())) },
 	}
 	for name, call := range calls {
 		if err := call(); !errors.Is(err, app.ErrForbidden) {

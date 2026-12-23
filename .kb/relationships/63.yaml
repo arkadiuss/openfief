@@ -1035,3 +1035,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7177885c54a8
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentrequest-getname
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:59:18.034Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a9f76cb481d
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentrequest-getname
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:59:18.057Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-096f14cfe2ff

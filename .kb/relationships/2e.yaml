@@ -1385,3 +1385,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ae2f57248992
+  - type: covered_by
+    from: SYM-enrolsig-internal-views-ui-enrollment-server-passkeyenrollmentsign
+    to: TEST-ui-enrollment
+    created_at: 2026-12-23T20:55:28.382Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b6c441d2f8f
+  - type: implements
+    from: SYM-enrolsig-internal-views-ui-enrollment-server-passkeyenrollmentsign
+    to: REQ-ui-signature-pages
+    created_at: 2026-12-23T20:55:28.400Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c9fcf715cf3

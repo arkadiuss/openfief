@@ -1273,3 +1273,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4993ad448db8
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-addedpasskey-newaddedpasskey
+    to: TEST-identity-signature-domain
+    created_at: 2026-12-23T20:39:41.531Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a232a35d8ce
+  - type: implements
+    from: SYM-enrolsig-internal-identity-addedpasskey-newaddedpasskey
+    to: REQ-attention-new-passkey-notice
+    created_at: 2026-12-23T20:39:41.546Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fbfd971f7745
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-createdpasskey
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:41:40.917Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bad41709e938
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-createdpasskey
+    to: REQ-decision-d183-2-enrolling-needs-a-signature
+    created_at: 2026-12-23T20:41:40.934Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2df40b3a66b
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-createdpasskey
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:41:40.950Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e440ba29851
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-usesigner
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:41:55.357Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d6cbe78d69e3
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-usesigner
+    to: REQ-decision-d183-2-enrolling-needs-a-signature
+    created_at: 2026-12-23T20:41:55.377Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-348341e5b942
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-usesigner
+    to: REQ-decision-d183-2-a-link-needs-a-signature
+    created_at: 2026-12-23T20:41:55.415Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20c190fa66c1
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-usesigner
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:41:55.465Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e618f0086944
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-signature-signedtime
+    to: TEST-identity-signature-domain
+    created_at: 2026-12-23T20:47:36.226Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-717e8a28be59
+  - type: implements
+    from: SYM-enrolsig-internal-identity-signature-signedtime
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:47:36.244Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-95ce079796ca

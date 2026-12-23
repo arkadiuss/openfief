@@ -1217,3 +1217,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8e02487afcd8
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-linkcode
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:41:31.418Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0636233b819
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-linkcode
+    to: REQ-decision-d183-2-a-link-needs-a-signature
+    created_at: 2026-12-23T20:41:31.434Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24ea243e3df2
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-linkcode
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:41:31.449Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26fb3becd74c
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-linkcode
+    to: REQ-identity-passkey-new-hostname
+    created_at: 2026-12-23T21:11:59.176Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6982c56db875
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-linkcode
+    to: REQ-identity-viewer-invite-link
+    created_at: 2026-12-23T21:11:59.256Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39f77a2c364d

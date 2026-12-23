@@ -27,8 +27,10 @@ const (
 type settingsData struct {
 	Origin     string
 	Passkeys   []*identityv1.Passkey
-	Enrollment *identityv1.CreateEnrollmentLinkResponse
-	Error      string
+	Enrollment *identityv1.FinishEnrollmentLinkResponse
+	// ToSign is an enrollment link waiting for the owner's signature (D-183).
+	ToSign *linkToSign
+	Error  string
 	// PasskeyCheck is an action the core refused for want of a recent
 	// passkey check (D-183), to post again once the owner confirms.
 	PasskeyCheck *pendingAction
@@ -192,21 +194,4 @@ func tokenDays(raw string) (int, bool) {
 		return 0, false
 	}
 	return days, true
-}
-
-// createEnrollmentLink issues a one-time link for creating a passkey on
-// another allowed origin, or on this one when the form names none (D-60),
-// and shows it this once.
-func (s *server) createEnrollmentLink(w http.ResponseWriter, r *http.Request, sess session) {
-	resp, err := s.auth.CreateEnrollmentLink(r.Context(), connect.NewRequest(&identityv1.CreateEnrollmentLinkRequest{
-		Origin: sess.Origin, SessionToken: sess.Token, TargetOrigin: r.PostFormValue("target_origin"),
-	}))
-	if err != nil {
-		s.protectedFailed(w, r, sess, "CreateEnrollmentLink", err, &pendingAction{
-			What: "Creating an enrollment link", Action: r.URL.Path,
-			Fields: []formField{{Name: "target_origin", Value: r.PostFormValue("target_origin")}},
-		})
-		return
-	}
-	s.renderSettings(w, r, sess, http.StatusOK, &settingsData{Enrollment: resp.Msg})
 }

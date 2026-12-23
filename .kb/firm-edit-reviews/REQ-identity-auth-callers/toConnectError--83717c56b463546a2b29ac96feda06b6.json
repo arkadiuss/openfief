@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-auth-callers",
+  "sourceFile": "internal/identity/connectapi/handler.go",
+  "symbol": "toConnectError",
+  "verdict": "keeps",
+  "note": "Only maps the new errors to their codes. The caller check, in the interceptor, is not touched. Agent's review, not shown to the author.",
+  "statementHash": "sha256:75671b5881e24a5c11f41d32b87d734f7eba81c9d338fe623bba825e9ddaf38d",
+  "codeHash": "sha256:16f3417454a4846d0eedff6c787880080e7593945b57fc967cadf4fb69c1a2ae",
+  "startLine": 138,
+  "endLine": 171,
+  "recordedAt": "2026-12-23T21:21:19.385Z"
+}

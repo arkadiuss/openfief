@@ -1315,3 +1315,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f18e2e8a2276
+  - type: specified_by
+    from: REQ-identity-unsigned-enrollment-refused
+    to: SCEN-identity-unsigned-calls-refused
+    created_at: 2026-12-23T20:33:57.757Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-863eb723c9a9
+  - type: depends_on
+    from: REQ-identity-unsigned-enrollment-refused
+    to: REQ-decision-d183-3-no-way-in-without-a-tap
+    created_at: 2026-12-23T20:33:57.853Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32fc466d9d26

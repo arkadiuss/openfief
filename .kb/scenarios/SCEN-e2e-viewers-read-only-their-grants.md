@@ -8,4 +8,4 @@ origin:
 id: SCEN-e2e-viewers-read-only-their-grants
 type: scenario
 ---
-Given the stack whose core answers from SpiceDB and an owner session, when the owner creates a script token with one sleeve grant it lists that sleeve's accounts alone; when the owner invites a viewer with the same grant, the viewer enrolls a passkey through the link (which is then spent), signs in, lists only that sleeve's accounts through the read API and the UI, is refused a change and the Access page; when the owner revokes the viewer their session stops working.
+Given the stack whose core answers from SpiceDB and an owner session, when the owner creates a script token with one sleeve grant it lists that sleeve's accounts alone; when the owner invites a viewer with the same grant, by a link the owner's passkey signs and that the session alone is refused, the viewer enrolls a passkey through the link (which is then spent), signs in, lists only that sleeve's accounts through the read API and the UI, is refused a change and the Access page; when the owner revokes the viewer their session stops working.

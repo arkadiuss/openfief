@@ -1028,3 +1028,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3f2e05a3766f
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-app-enrollment-test-authfixture-tosign
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:43:09.397Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af15f655180c

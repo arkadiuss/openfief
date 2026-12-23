@@ -1133,3 +1133,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c75fb614512f
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-app-enrollment-test-authfixture-addpasskey
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:43:25.339Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-955f7d1e1319

@@ -94,6 +94,7 @@ func newBehindWatch(t *testing.T) (*behindWatch, *pgxpool.Pool) {
 	t.Helper()
 	dsn := emptyDatabase(t)
 	c, srv, pool, secret := startCoreAsOwner(t, dsn)
+	forgetNewPasskeys(t, pool)
 	w := &behindWatch{t: t, c: c}
 	w.list = func() *viewsv1.ListAttentionItemsResponse {
 		var got viewsv1.ListAttentionItemsResponse

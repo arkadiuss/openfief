@@ -1259,3 +1259,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-53125ecc9e00
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkrequest-protoreflect
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:02:59.936Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a1d9a27d05a
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkrequest-protoreflect
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:02:59.961Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c094aeeafb4

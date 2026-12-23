@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-script-token-from-session",
+  "sourceFile": "internal/identity/app/owner.go",
+  "symbol": "Auth.CreateScriptToken",
+  "verdict": "keeps",
+  "note": "Only a helper's unused result went. It still needs an owner session with a recent passkey check. Agent's review, not shown to the author.",
+  "statementHash": "sha256:cce48febf9b4d70b2935b84258597c42191091f94e82f47bfceda4ccb003d6f4",
+  "codeHash": "sha256:dbf3d2be66877acb9806538575f82ffc9119f28723bbe00ef2b722c7936cc1b9",
+  "startLine": 26,
+  "endLine": 53,
+  "recordedAt": "2026-12-23T21:21:19.385Z"
+}

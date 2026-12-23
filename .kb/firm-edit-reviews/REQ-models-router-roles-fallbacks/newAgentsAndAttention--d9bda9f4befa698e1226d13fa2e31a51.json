@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/modelrouter.go",
   "symbol": "newAgentsAndAttention",
   "verdict": "keeps",
-  "note": "Only passes viewer question limits to the Ask door; routes and fallbacks unchanged. Author approved directly 27 Nov.",
+  "note": "Only hands the auth service on to the attention checks. The router's wiring is unchanged. Agent's review, not shown to the author.",
   "statementHash": "sha256:8f7c1fe0e1cab47ca3a90f9e88694ff7c361fcc59fb0422f5e2f4920f3bc052e",
-  "codeHash": "sha256:fb4868db00a325c16450a55c09585bc4eda22cf6cebc4c939fce1d4d5bd8618b",
-  "startLine": 353,
-  "endLine": 366,
-  "recordedAt": "2026-11-27T09:40:43.985Z"
+  "codeHash": "sha256:3eae1874ce21e3fe643a36f9cafa58d1280486b64920d7da28db191f35a6d307",
+  "startLine": 357,
+  "endLine": 370,
+  "recordedAt": "2026-12-23T21:21:19.385Z"
 }

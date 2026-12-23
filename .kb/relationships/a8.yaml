@@ -1490,3 +1490,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1e96e613ef33
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-app-enrollment-test-testaddpasskeywithasignature
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:44:00.469Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45b2abd23006

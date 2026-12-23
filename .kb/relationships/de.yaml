@@ -1259,3 +1259,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2dbfd8dae0cc
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-maydismissaddedpasskey
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:41:26.681Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0537499f139
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-maydismissaddedpasskey
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:41:26.699Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c70cdc3b712
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-maydismissaddedpasskey
+    to: REQ-attention-new-passkey-notice
+    created_at: 2026-12-23T20:41:26.717Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee6143715cd4
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-app-enrollment-test-testviewersignsnothing
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:44:48.512Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a7694623fad

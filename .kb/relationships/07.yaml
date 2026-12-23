@@ -1091,3 +1091,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a717bc974e0e
+  - type: implements
+    from: SYM-identity-connectapi-service-auth-service-create-enrollment-link
+    to: REQ-identity-unsigned-enrollment-refused
+    created_at: 2026-12-23T21:11:26.775Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb79ca6c9956
+  - type: covered_by
+    from: SYM-identity-connectapi-service-auth-service-create-enrollment-link
+    to: TEST-identity-enrollment-connectapi
+    created_at: 2026-12-23T21:11:26.832Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb1e60191a1e

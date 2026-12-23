@@ -1119,3 +1119,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3c5334fb0484
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-app-enrollment-test-authfixture-finishkey
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:43:16.437Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fed03cd51bb5
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentrequest-protoreflect
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:57:19.137Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c29d9b73789e
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentrequest-protoreflect
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:57:19.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-047c2c7de121
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishenrollmentlinkresponse-descriptor
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:05:54.213Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a077747d80c6
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishenrollmentlinkresponse-descriptor
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:05:54.235Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a672787e7620

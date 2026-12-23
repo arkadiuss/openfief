@@ -1301,3 +1301,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-17375371e5a5
+  - type: specified_by
+    from: REQ-decision-d183-5-new-passkey-is-an-attention-item
+    to: SCEN-identity-new-passkey-announced
+    created_at: 2026-12-23T20:33:46.359Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db5645c8f117
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-app-enrollment-test-testfreshsessionaddsnopasskey
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:43:43.565Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ece4ac0898b8
+  - type: executable_for
+    from: SYM-enrolsig-internal-views-ui-people-test-harness-linkrequest
+    to: TEST-ui-people
+    created_at: 2026-12-23T20:56:55.988Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1f601f3a190

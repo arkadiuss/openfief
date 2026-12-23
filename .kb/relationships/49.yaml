@@ -979,3 +979,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bc65f9e9c358
+  - type: covered_by
+    from: SYM-enrolsig-internal-attention-app-newpasskeys-newpasskey
+    to: TEST-attention-new-passkeys
+    created_at: 2026-12-23T20:38:00.470Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dbf0295c19b0
+  - type: implements
+    from: SYM-enrolsig-internal-attention-app-newpasskeys-newpasskey
+    to: REQ-attention-new-passkey-notice
+    created_at: 2026-12-23T20:38:00.571Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d2539075ad5
+  - type: implements
+    from: SYM-enrolsig-internal-attention-app-newpasskeys-newpasskey
+    to: REQ-decision-d183-5-new-passkey-is-an-attention-item
+    created_at: 2026-12-23T20:38:00.619Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-76a5790d5e25
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-postgres-auth-store-addedpasskeys
+    to: TEST-identity-enrollment-postgres
+    created_at: 2026-12-23T20:46:22.112Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-271c9355a62b
+  - type: implements
+    from: SYM-enrolsig-internal-identity-postgres-auth-store-addedpasskeys
+    to: REQ-attention-new-passkey-notice
+    created_at: 2026-12-23T20:46:22.126Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2cc4298b8fc8
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-identityv1connect-auth-connect-unimplementedauthservicehandler-finishpasskeyenrollment
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:06:51.289Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c847caa689a
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-identityv1connect-auth-connect-unimplementedauthservicehandler-finishpasskeyenrollment
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:06:51.305Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d307eea3550
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-identityv1connect-auth-connect-unimplementedauthservicehandler-beginenrollmentlink
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:06:56.440Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03c274eea002
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-identityv1connect-auth-connect-unimplementedauthservicehandler-beginenrollmentlink
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:06:56.455Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f322a2d2ed0

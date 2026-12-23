@@ -1378,3 +1378,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f3d4bfd5243b
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-connectapi-passkeycheck-test-freshownersession
+    to: TEST-identity-enrollment-connectapi
+    created_at: 2026-12-23T20:46:04.905Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e261a605c274
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishenrollmentlinkrequest-reset
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:04:40.235Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-76da685096b1
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishenrollmentlinkrequest-reset
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:04:40.258Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5648675a4248

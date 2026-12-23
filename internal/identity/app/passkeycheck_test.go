@@ -10,15 +10,13 @@ import (
 	"github.com/arkadiuss/openfief/internal/identity/webauthn/virtual"
 )
 
-// protectedActions are the actions D-183 protects with a recent passkey
-// check: enrolling a passkey with a session, issuing an enrollment link and
-// creating a script token. Removing a passkey is checked in
-// TestPasskeyCheckGuardsRemoval, since it needs a second passkey.
+// protectedActions are the actions D-183 protects with a recent passkey check:
+// creating a script token here, and removing a passkey, which is checked in
+// TestPasskeyCheckGuardsRemoval since it needs a second passkey.
 func protectedActions() []ownerAction {
 	var out []ownerAction
 	for _, a := range ownerActions() {
-		switch a.name {
-		case "CreateScriptToken", "CreateEnrollmentLink", "BeginRegistration":
+		if a.name == "CreateScriptToken" {
 			out = append(out, a)
 		}
 	}
@@ -111,7 +109,7 @@ func TestPasskeyCheckGuardsRemoval(t *testing.T) {
 	t.Parallel()
 	f := newAuthFixture(t, demoConfig{})
 	dev, ns := f.enroll(t)
-	if _, _, err := f.register(t, local, app.RegistrationGrant{SessionToken: ns.Token}); err != nil {
+	if _, _, err := f.addPasskey(t, ns.Token); err != nil {
 		t.Fatalf("adding a passkey: %v", err)
 	}
 	second := f.store.passkeys[1].ID()
@@ -175,9 +173,7 @@ func TestPasskeyCheckCeremonyRefused(t *testing.T) {
 	if _, err := f.passkeyCheck(t, &elsewhere, ns.Token); !errors.Is(err, app.ErrAuthenticationFailed) {
 		t.Errorf("a check with an assertion for another host = %v, want %v", err, app.ErrAuthenticationFailed)
 	}
-	if _, err := f.auth.CreateEnrollmentLink(t.Context(), local, ns.Token, "", 0); !errors.Is(err, app.ErrPasskeyCheckRequired) {
-		t.Errorf("CreateEnrollmentLink after a failed check = %v, want %v", err, app.ErrPasskeyCheckRequired)
-	}
+	f.wantProtected(t, "after a failed check", ns.Token, app.ErrPasskeyCheckRequired)
 }
 
 // TestSignOutEverywhere checks that the owner can revoke every session at

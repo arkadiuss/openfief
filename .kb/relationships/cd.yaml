@@ -1427,3 +1427,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9f89224be62d
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-owner-newlinkcode
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:45:23.680Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-296a48e21fc8
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-owner-newlinkcode
+    to: REQ-decision-d183-2-a-link-needs-a-signature
+    created_at: 2026-12-23T20:45:23.699Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c76b557165d8

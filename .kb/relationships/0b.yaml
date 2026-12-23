@@ -1231,3 +1231,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9264ea2adc65
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-postgres-enrollment-test-testsigningceremonyneedsasession
+    to: TEST-identity-enrollment-postgres
+    created_at: 2026-12-23T20:47:00.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-461941db5a6d
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-signature-linkissue-challenge
+    to: TEST-identity-signature-domain
+    created_at: 2026-12-23T20:47:21.711Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07489a173b0f
+  - type: implements
+    from: SYM-enrolsig-internal-identity-signature-linkissue-challenge
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:47:21.737Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc71c703a0ea

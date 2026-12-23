@@ -364,7 +364,7 @@ func newAgentsAndAttention(pool *pgxpool.Pool, out *outbox, auth *identityapp.Au
 		return nil, nil, err
 	}
 	agents.guards, agents.limits, agents.viewerLimits = guards, setup.cfg.limits(), setup.cfg.viewerLimits()
-	attn := newAttention(pool, l, vstore, checks, attentionOwners(auth, origins), now, log, append([]attentionapp.Check{agents.routeCheck()}, extra...)...)
+	attn := newAttention(pool, l, vstore, checks, auth, attentionOwners(auth, origins), now, log, append([]attentionapp.Check{agents.routeCheck()}, extra...)...)
 	agents.attend(attn.items)
 	return agents, attn, nil
 }

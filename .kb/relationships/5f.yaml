@@ -1084,3 +1084,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f7be2618cc54
+  - type: executable_for
+    from: SYM-enrolsig-internal-views-app-uiv2-test-testnewpasskeysnoticeistheowners
+    to: TEST-views-app-uiv2
+    created_at: 2026-12-23T20:54:55.515Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c4508973056

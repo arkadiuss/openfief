@@ -1245,3 +1245,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-102df434f4f2
+  - type: covered_by
+    from: SYM-enrolsig-internal-attention-item-owneronly
+    to: TEST-attention-new-passkeys
+    created_at: 2026-12-23T20:39:21.870Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c508113dcc2b
+  - type: implements
+    from: SYM-enrolsig-internal-attention-item-owneronly
+    to: REQ-attention-new-passkey-notice
+    created_at: 2026-12-23T20:39:21.887Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7342cef7f8a9
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentrequest-reset
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:57:05.176Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39479ceaf78e
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentrequest-reset
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:57:05.193Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-138bbbcf1439
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkresponse-getexpiresat
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:04:19.933Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-668f6a10220b
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkresponse-getexpiresat
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:04:19.955Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e95a4bd27e42
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishenrollmentlinkrequest-getorigin
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:05:06.671Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d9f7c3dff40
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishenrollmentlinkrequest-getorigin
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:05:06.688Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0062eb4d8185

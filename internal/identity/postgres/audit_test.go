@@ -500,16 +500,9 @@ func (a *authed) ownerActions(t *testing.T) []string {
 	t.Helper()
 	ctx := t.Context()
 	loginOver(t, a.auth, a.dev)
-	// A second passkey, created and removed in the owner session.
-	dev2, err := virtual.New(nil)
-	must(t, "virtual.New", err)
-	st, err := a.auth.BeginRegistration(ctx, localUI, app.RegistrationGrant{SessionToken: a.session})
-	must(t, "BeginRegistration", err)
-	cred, err := dev2.Create(st.Options, localUI)
-	must(t, "Create", err)
-	added, err := a.auth.FinishRegistration(ctx, localUI, st.CeremonyID, cred, "phone")
-	must(t, "FinishRegistration", err)
-	_, err = a.auth.RemovePasskey(ctx, localUI, a.session, added.Passkey.ID())
+	// A second passkey, created, signed by the first and removed in the owner session.
+	added := a.addPasskey(t, "phone")
+	_, err := a.auth.RemovePasskey(ctx, localUI, a.session, added.ID())
 	must(t, "RemovePasskey", err)
 	tok, secret, err := a.auth.CreateScriptToken(ctx, localUI, a.session, app.NewToken{Name: "nightly"})
 	must(t, "CreateScriptToken", err)
@@ -591,9 +584,10 @@ func TestAuditFailsClosedOnCreate(t *testing.T) {
 	if !errors.Is(err, errTest) {
 		t.Errorf("CreateScriptToken = %v, want %v", err, errTest)
 	}
-	_, err = a.down.CreateEnrollmentLink(ctx, localUI, a.session, "", 0)
+	signed := a.signedLink(t, app.NewLink{})
+	_, err = a.down.FinishEnrollmentLink(ctx, localUI, a.session, signed.CeremonyID, signed.Credential)
 	if !errors.Is(err, errTest) {
-		t.Errorf("CreateEnrollmentLink = %v, want %v", err, errTest)
+		t.Errorf("FinishEnrollmentLink = %v, want %v", err, errTest)
 	}
 	st, err := a.auth.BeginLogin(ctx, localUI)
 	must(t, "BeginLogin", err)

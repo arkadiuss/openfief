@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ui-access-people",
+  "sourceFile": "internal/views/ui/people.go",
+  "symbol": "server.peopleRoutes",
+  "verdict": "keeps",
+  "note": "One route more, which issues the signed invitation, the owner's alone; listing, grants and revoking are unchanged. Agent's review, not shown to the author.",
+  "statementHash": "sha256:07a9c0e8af5bbd4af13de095c13939e49e5aa0a4e5e4c40c3dc17922ceccd2a7",
+  "codeHash": "sha256:2ea9a687fdbfdfe92a745827396e8b74b763d92ddcb5739b9fd4508c7c475399",
+  "startLine": 93,
+  "endLine": 99,
+  "recordedAt": "2026-12-23T21:21:19.385Z"
+}

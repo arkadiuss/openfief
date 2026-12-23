@@ -1504,3 +1504,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0ad3733cfcd0
+  - type: specified_by
+    from: REQ-decision-d183-2-a-link-needs-a-signature
+    to: SCEN-identity-link-signed
+    created_at: 2026-12-23T20:33:34.996Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1cde9f15877
+  - type: supersedes
+    from: REQ-decision-d183-2-a-link-needs-a-signature
+    to: REQ-identity-protected-actions-recent-passkey-check
+    created_at: 2026-12-23T20:33:35.102Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0418ff0f0b63
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-signature-test-testpasskeyenrollmentchallenge
+    to: TEST-identity-signature-domain
+    created_at: 2026-12-23T20:48:05.311Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c88924ab76de

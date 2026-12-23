@@ -1196,3 +1196,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-be5617be44b4
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-keptinvite
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:40:23.314Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29ff4f372813
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-keptinvite
+    to: REQ-decision-d183-2-a-link-needs-a-signature
+    created_at: 2026-12-23T20:40:23.335Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-624f808c63a6
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-keptinvite
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:40:23.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7666f9e2a381

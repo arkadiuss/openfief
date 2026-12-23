@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ui-attention-items-one-place",
+  "sourceFile": "internal/views/ui/attention.go",
+  "symbol": "attentionKindOf",
+  "verdict": "keeps",
+  "note": "Adds the new kind's label, title and link. The items stay in the one Inbox. Agent's review, not shown to the author.",
+  "statementHash": "sha256:600ccca09ef504512d1614ab638349775d10157588ce23a859f23ca7bc93bd4b",
+  "codeHash": "sha256:177522b884c91ce533a226f60c19be154f7407536b0c0d9126b981141d016314",
+  "startLine": 59,
+  "endLine": 79,
+  "recordedAt": "2026-12-23T21:21:19.385Z"
+}

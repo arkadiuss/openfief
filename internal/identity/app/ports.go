@@ -95,6 +95,11 @@ type PasskeyStore interface {
 	// an error wrapping ErrUnknownPasskey, or ErrLastPasskey when it is the
 	// only one, atomically.
 	DeletePasskey(ctx context.Context, id []byte, at time.Time) error
+	// SaveAddedPasskey stores the record that the owner got a new passkey.
+	SaveAddedPasskey(ctx context.Context, a *identity.AddedPasskey) error
+	// AddedPasskeys returns every such record, oldest first, also of passkeys
+	// removed since.
+	AddedPasskeys(ctx context.Context) ([]identity.AddedPasskey, error)
 }
 
 // CeremonyStore keeps WebAuthn ceremonies between begin and finish.
@@ -169,6 +174,14 @@ type Ceremonies interface {
 	// handles of people and the passkeys of each (those whose PersonID is
 	// theirs), and returns what it proved.
 	FinishLogin(origin identity.Origin, people []identity.Person, passkeys []identity.Passkey, state, credential []byte) (Assertion, error)
+	// BeginSignature returns the request options for one of passkeys, the
+	// owner's on origin's host, to sign challenge with the user verified. There
+	// is no state to keep: the finish step gets the challenge again.
+	BeginSignature(origin identity.Origin, passkeys []identity.Passkey, challenge []byte) ([]byte, error)
+	// FinishSignature verifies that the assertion credential is a signature of
+	// challenge on origin, the user verified, by one of passkeys, the owner's on
+	// its host.
+	FinishSignature(origin identity.Origin, owner *identity.Person, passkeys []identity.Passkey, challenge, credential []byte) (Assertion, error)
 }
 
 // Begun is a ceremony's begin step: the options for the browser, and the

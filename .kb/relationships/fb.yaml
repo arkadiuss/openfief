@@ -741,13 +741,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cd28b2ffa82b
-  - type: implements
-    from: SYM-identity-connectapi-service-auth-service-finish-passkey-check
-    to: REQ-identity-protected-actions-recent-passkey-check
-    created_at: 2026-11-03T04:40:50.886Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-33bcc13421b5
   - type: covered_by
     from: SYM-identity-connectapi-service-auth-service-finish-passkey-check
     to: TEST-identity-passkey-check-connectapi
@@ -1427,3 +1420,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4660d88e063e
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishpasskeyenrollmentrequest-descriptor
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:00:53.973Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c82ac8608035
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishpasskeyenrollmentrequest-descriptor
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:00:53.991Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f9ec974eb67
+  - type: implements
+    from: SYM-identity-connectapi-service-auth-service-finish-passkey-check
+    to: REQ-decision-d183-1-removal-and-token-need-recent-check
+    created_at: 2026-12-23T21:09:50.056Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc6d89fb953f

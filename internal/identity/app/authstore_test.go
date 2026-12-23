@@ -35,6 +35,10 @@ type memAuthStore struct {
 	codes      map[identity.EnrollmentCodeID]memCode
 	sessions   map[identity.SessionID]memSession
 	audit      []identity.AuditEntry
+	added      []identity.AddedPasskey
+	// forgetOnUse makes UpdatePasskeyUse find no passkey, as when it was removed
+	// after its signature was checked.
+	forgetOnUse bool
 	// auditFail, when set, is what AppendAudit returns instead of writing.
 	auditFail error
 	grants    []identity.Grant
@@ -81,6 +85,19 @@ func (m *memAuthStore) SavePasskey(_ context.Context, p *identity.Passkey) error
 	return nil
 }
 
+func (m *memAuthStore) SaveAddedPasskey(_ context.Context, a *identity.AddedPasskey) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	m.added = append(m.added, *a)
+	return nil
+}
+
+func (m *memAuthStore) AddedPasskeys(context.Context) ([]identity.AddedPasskey, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	return slices.Clone(m.added), nil
+}
+
 func (m *memAuthStore) Passkeys(context.Context) ([]identity.Passkey, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
@@ -91,7 +108,7 @@ func (m *memAuthStore) UpdatePasskeyUse(_ context.Context, p *identity.Passkey) 
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	for i := range m.passkeys {
-		if m.passkeys[i].SameCredential(p) {
+		if m.passkeys[i].SameCredential(p) && !m.forgetOnUse {
 			m.passkeys[i].SignCount, m.passkeys[i].BackupState, m.passkeys[i].LastUsedAt = p.SignCount, p.BackupState, p.LastUsedAt
 			return nil
 		}
@@ -286,6 +303,7 @@ type snapshot struct {
 	grants     []identity.Grant
 	cutover    bool
 	viewers    []identity.Person
+	added      []identity.AddedPasskey
 }
 
 // Atomically runs fn and, when it fails, puts every table back as it was
@@ -295,7 +313,7 @@ func (m *memAuthStore) Atomically(ctx context.Context, fn func(ctx context.Conte
 	before := snapshot{
 		owner: m.owner, passkeys: slices.Clone(m.passkeys), ceremonies: maps.Clone(m.ceremonies),
 		codes: maps.Clone(m.codes), sessions: maps.Clone(m.sessions), audit: slices.Clone(m.audit),
-		grants: slices.Clone(m.grants), cutover: m.cutover, viewers: slices.Clone(m.viewers),
+		grants: slices.Clone(m.grants), cutover: m.cutover, viewers: slices.Clone(m.viewers), added: slices.Clone(m.added),
 	}
 	m.mu.Unlock()
 	err := fn(ctx)
@@ -303,7 +321,7 @@ func (m *memAuthStore) Atomically(ctx context.Context, fn func(ctx context.Conte
 		m.mu.Lock()
 		m.owner, m.passkeys, m.ceremonies, m.codes, m.sessions, m.audit =
 			before.owner, before.passkeys, before.ceremonies, before.codes, before.sessions, before.audit
-		m.grants, m.cutover, m.viewers = before.grants, before.cutover, before.viewers
+		m.grants, m.cutover, m.viewers, m.added = before.grants, before.cutover, before.viewers, before.added
 		m.mu.Unlock()
 	}
 	return err

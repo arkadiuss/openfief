@@ -24,9 +24,9 @@ type Started struct {
 }
 
 // RegistrationGrant is what allows creating a passkey: exactly one of a
-// one-time enrollment code issued for the origin, or an owner session on
-// the origin's host (D-60) with a passkey check in the last five minutes
-// (D-183).
+// one-time enrollment code issued for the origin (D-60), or an owner session,
+// which BeginRegistration refuses: a session adds a passkey with
+// BeginPasskeyEnrollment, which asks for a signature (D-183).
 type RegistrationGrant struct {
 	EnrollmentCode string
 	SessionToken   string
@@ -39,7 +39,7 @@ func (a *Auth) BeginRegistration(ctx context.Context, origin string, grant Regis
 	if err != nil {
 		return Started{}, err
 	}
-	code, session, invite, err := a.checkGrant(ctx, o, grant)
+	code, invite, err := a.checkGrant(ctx, o, grant)
 	if err != nil {
 		return Started{}, err
 	}
@@ -64,7 +64,7 @@ func (a *Auth) BeginRegistration(ctx context.Context, origin string, grant Regis
 	if err != nil {
 		return Started{}, fmt.Errorf("beginning a registration: %w", err)
 	}
-	c, err := a.saveCeremony(ctx, identity.CeremonyRegistration, o, begun.State, code, session, viewer)
+	c, err := a.saveCeremony(ctx, identity.CeremonyRegistration, o, begun.State, code, viewer)
 	if err != nil {
 		return Started{}, err
 	}
@@ -93,11 +93,11 @@ func (a *Auth) newViewer(name string) (identity.Person, error) {
 	return p, nil
 }
 
-// Registered is a passkey just created, and, when an enrollment code
-// allowed it, the owner session that comes with it.
+// Registered is a passkey just created with an enrollment code, and the
+// session that comes with it.
 type Registered struct {
 	Passkey identity.Passkey
-	// Session is set only for a registration begun with an enrollment code.
+	// Session is the session the new passkey signs in.
 	Session *NewSession
 	// NotProjected is set when a viewer's grants are stored and audited but
 	// could not be passed on to the authorization model: the registration
@@ -107,8 +107,8 @@ type Registered struct {
 
 // FinishRegistration verifies credential for the registration ceremony
 // ceremonyID on the allowed origin text and stores the passkey as name
-// (empty names it after the host). A registration begun with an enrollment
-// code uses the code up and logs the owner in.
+// (empty names it after the host). It uses up the enrollment code the
+// registration began with and logs the owner in.
 func (a *Auth) FinishRegistration(ctx context.Context, origin, ceremonyID string, credential []byte, name string) (Registered, error) {
 	o, err := a.origin(origin)
 	if err != nil {
@@ -126,9 +126,9 @@ func (a *Auth) FinishRegistration(ctx context.Context, origin, ceremonyID string
 	if err != nil {
 		return Registered{}, fmt.Errorf("loading the owner: %w", err)
 	}
-	if c.EnrollmentCode == "" && c.Session == "" {
-		// Begun before the audit log named who begins a registration: begin again.
-		return Registered{}, fmt.Errorf("%w: the registration names neither a code nor a session", ErrCeremony)
+	if c.EnrollmentCode == "" {
+		// Begun by a session before D-183 asked for a signature: begin again.
+		return Registered{}, fmt.Errorf("%w: the registration names no enrollment code", ErrCeremony)
 	}
 	person, invite, err := a.registrationPerson(ctx, &c, &owner)
 	if err != nil {
@@ -198,7 +198,7 @@ func (a *Auth) BeginLogin(ctx context.Context, origin string) (Started, error) {
 	if err != nil {
 		return Started{}, fmt.Errorf("beginning a login: %w", err)
 	}
-	c, err := a.saveCeremony(ctx, identity.CeremonyLogin, o, begun.State, "", "", nil)
+	c, err := a.saveCeremony(ctx, identity.CeremonyLogin, o, begun.State, "", nil)
 	if err != nil {
 		return Started{}, err
 	}
@@ -314,7 +314,7 @@ func (a *Auth) BeginPasskeyCheck(ctx context.Context, origin, token string) (Sta
 	if err != nil {
 		return Started{}, fmt.Errorf("beginning a passkey check: %w", err)
 	}
-	c, err := a.saveCeremony(ctx, identity.CeremonyPasskeyCheck, o, begun.State, "", "", nil)
+	c, err := a.saveCeremony(ctx, identity.CeremonyPasskeyCheck, o, begun.State, "", nil)
 	if err != nil {
 		return Started{}, err
 	}
@@ -386,7 +386,7 @@ func (a *Auth) Passkeys(ctx context.Context, origin, token string) ([]identity.P
 // passkey ends with it. The last passkey can't be removed. It reports
 // whether the session of token was among those revoked.
 func (a *Auth) RemovePasskey(ctx context.Context, origin, token, id string) (bool, error) {
-	_, s, err := a.recentOwner(ctx, origin, token)
+	s, err := a.recentOwner(ctx, origin, token)
 	if err != nil {
 		return false, err
 	}
@@ -409,30 +409,27 @@ func (a *Auth) RemovePasskey(ctx context.Context, origin, token, id string) (boo
 	return s.SignedInBy(credID), nil
 }
 
-// checkGrant checks that grant allows creating a passkey on o, and returns
-// the enrollment code's ID when it is a code, or the owner session's ID when
-// it is a session.
-func (a *Auth) checkGrant(ctx context.Context, o identity.Origin, grant RegistrationGrant) (identity.EnrollmentCodeID, identity.SessionID, *identity.ViewerInvite, error) {
+// checkGrant checks that grant allows creating a passkey on o, and returns the
+// enrollment code's ID, and the viewer it invites if any. A session never does,
+// however recent its passkey check: signing in counts as one, so whoever took a
+// fresh session could add a key of their own (D-183).
+func (a *Auth) checkGrant(ctx context.Context, o identity.Origin, grant RegistrationGrant) (identity.EnrollmentCodeID, *identity.ViewerInvite, error) {
 	switch {
 	case grant.EnrollmentCode != "" && grant.SessionToken != "":
-		return "", "", nil, fmt.Errorf("%w: an enrollment code or a session, not both", ErrInvalidRequest)
+		return "", nil, fmt.Errorf("%w: an enrollment code or a session, not both", ErrInvalidRequest)
 	case grant.EnrollmentCode != "":
 		c, err := a.enrollmentCode(ctx, o, grant.EnrollmentCode)
 		if err != nil {
-			return "", "", nil, err
+			return "", nil, err
 		}
-		return c.ID, "", c.Viewer, nil
+		return c.ID, c.Viewer, nil
 	case grant.SessionToken != "":
-		s, err := a.Session(ctx, o, grant.SessionToken, identity.SessionScopeOwner)
-		if err != nil {
-			return "", "", nil, err
+		if _, err := a.Session(ctx, o, grant.SessionToken, identity.SessionScopeOwner); err != nil {
+			return "", nil, err
 		}
-		if err := s.CheckRecentPasskey(a.now().UTC()); err != nil {
-			return "", "", nil, fmt.Errorf("%w: %w", ErrPasskeyCheckRequired, err)
-		}
-		return "", s.ID, nil, nil
+		return "", nil, ErrSignatureRequired
 	}
-	return "", "", nil, fmt.Errorf("%w: creating a passkey needs an enrollment code or an owner session", ErrForbidden)
+	return "", nil, fmt.Errorf("%w: creating a passkey needs an enrollment code", ErrForbidden)
 }
 
 // enrollmentCode returns the stored code text stands for when it may be
@@ -465,46 +462,60 @@ func (a *Auth) enrollmentCode(ctx context.Context, o identity.Origin, text strin
 	return c, nil
 }
 
-// storeRegistration uses up the enrollment code of c, if any, stores p and,
-// for a code, logs owner in on c's origin, all in one transaction with the
-// audit entries that record them (D-211): the code's use and the passkey's
-// creation, by whoever began the registration, and the sign-in.
+// storeRegistration uses up the enrollment code of c, stores p and logs owner
+// in on c's origin, all in one transaction with the audit entries that record
+// them (D-211): the code's use and the passkey's creation, by the code, and the
+// sign-in; and with the record that announces the new passkey (D-183).
 func (a *Auth) storeRegistration(ctx context.Context, c *identity.Ceremony, owner *identity.Owner, p *identity.Passkey) (Registered, error) {
+	code, _, err := a.store.EnrollmentCode(ctx, c.EnrollmentCode)
+	if err != nil {
+		return Registered{}, fmt.Errorf("loading the enrollment code: %w", err)
+	}
 	var out Registered
-	err := within(ctx, a.store, func(ctx context.Context) error {
-		actor := identity.Actor{Kind: identity.ActorOwner, ID: string(c.Session)}
-		if c.EnrollmentCode != "" {
-			actor = identity.Actor{Kind: identity.ActorEnrollmentCode, ID: string(c.EnrollmentCode)}
-			if err := a.useCode(ctx, c, p, actor); err != nil {
-				return err
-			}
+	err = within(ctx, a.store, func(ctx context.Context) error {
+		actor := identity.Actor{Kind: identity.ActorEnrollmentCode, ID: string(c.EnrollmentCode)}
+		if useErr := a.useCode(ctx, c, p, actor); useErr != nil {
+			return useErr
 		}
-		if err := a.store.SavePasskey(ctx, p); err != nil {
-			return fmt.Errorf("storing a passkey: %w", err)
-		}
-		passkey := identity.Ref{Kind: identity.RefPasskey, ID: p.ID()}
-		if err := a.record(ctx, actor, identity.ActionPasskeyAdded, identity.OutcomeOK, passkey); err != nil {
-			return err
-		}
-		out = Registered{Passkey: *p}
-		if c.EnrollmentCode == "" {
-			return nil
+		if addErr := a.addOwnerPasskey(ctx, actor, p, code.Way()); addErr != nil {
+			return addErr
 		}
 		// Creating the passkey verified the owner on it, so it signs the session
 		// in and counts as its first passkey check (D-183).
-		s, err := a.issueSession(ctx, &Authenticated{
+		s, issueErr := a.issueSession(ctx, &Authenticated{
 			Owner: *owner, Scope: identity.SessionScopeOwner, Authenticator: identity.AuthenticatorPasskey, Passkey: p.CredentialID,
 		}, c.Origin)
-		if err != nil {
-			return err
+		if issueErr != nil {
+			return issueErr
 		}
-		out.Session = &s
+		out = Registered{Passkey: *p, Session: &s}
 		return nil
 	})
 	if err != nil {
 		return Registered{}, err
 	}
 	return out, nil
+}
+
+// addOwnerPasskey stores the owner's new passkey p, added in way by actor, with
+// its audit entry and the record the attention item is raised from (D-183),
+// inside the transaction ctx carries: no passkey is added unannounced.
+func (a *Auth) addOwnerPasskey(ctx context.Context, actor identity.Actor, p *identity.Passkey, way identity.PasskeyWay) error {
+	id, err := a.randomHex(identity.IDBytes)
+	if err != nil {
+		return err
+	}
+	added, err := identity.NewAddedPasskey(id, p, way)
+	if err != nil {
+		return fmt.Errorf("announcing a passkey: %w", err)
+	}
+	if err := a.store.SavePasskey(ctx, p); err != nil {
+		return fmt.Errorf("storing a passkey: %w", err)
+	}
+	if err := a.store.SaveAddedPasskey(ctx, &added); err != nil {
+		return fmt.Errorf("announcing a passkey: %w", err)
+	}
+	return a.record(ctx, actor, identity.ActionPasskeyAdded, identity.OutcomeOK, identity.Ref{Kind: identity.RefPasskey, ID: p.ID()})
 }
 
 // codeRefused reports whether err is the store refusing to use up an
@@ -544,14 +555,14 @@ func (a *Auth) hostPasskeys(ctx context.Context, o identity.Origin) ([]identity.
 }
 
 // saveCeremony stores a new ceremony of kind on o with state, begun with
-// the enrollment code or the owner session, for a registration.
-func (a *Auth) saveCeremony(ctx context.Context, kind identity.CeremonyKind, o identity.Origin, state []byte, code identity.EnrollmentCodeID, session identity.SessionID, viewer *identity.Person) (identity.Ceremony, error) {
+// the enrollment code, for a registration.
+func (a *Auth) saveCeremony(ctx context.Context, kind identity.CeremonyKind, o identity.Origin, state []byte, code identity.EnrollmentCodeID, viewer *identity.Person) (identity.Ceremony, error) {
 	id, err := a.randomHex(identity.CeremonyIDBytes)
 	if err != nil {
 		return identity.Ceremony{}, fmt.Errorf("beginning a %s: %w", kind, err)
 	}
 	c := identity.NewCeremony(id, kind, o, state, a.now().UTC())
-	c.EnrollmentCode, c.Session = code, session
+	c.EnrollmentCode = code
 	if viewer != nil {
 		c.PersonID, c.PersonHandle = viewer.ID, viewer.Handle
 	}

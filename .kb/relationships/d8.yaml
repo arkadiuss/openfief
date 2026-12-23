@@ -1266,3 +1266,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-64e23b3de785
+  - type: executable_for
+    from: SYM-enrolsig-cmd-core-newpasskeys-test-readnotices
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:36:52.435Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48176caa76ad

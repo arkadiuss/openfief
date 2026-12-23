@@ -410,37 +410,42 @@ func coveredElsewhere() map[string]struct{ test, why string } {
 func auditedByTheirOwn() map[string]string {
 	const trail = "TestAuditTrail: "
 	return map[string]string{
-		identityv1connect.AuthServiceFinishRegistrationProcedure:     trail + "passkey_added, enrollment_link_used",
-		identityv1connect.AuthServiceFinishLoginProcedure:            trail + "sign_in",
-		identityv1connect.AuthServiceCreateDemoSessionProcedure:      trail + "sign_in",
-		identityv1connect.AuthServiceLogoutProcedure:                 trail + "sign_out",
-		identityv1connect.AuthServiceSignOutEverywhereProcedure:      trail + "sign_out_everywhere",
-		identityv1connect.AuthServiceRemovePasskeyProcedure:          trail + "passkey_removed",
-		identityv1connect.AuthServiceCreateScriptTokenProcedure:      trail + "script_token_created",
-		identityv1connect.AuthServiceRevokeScriptTokenProcedure:      trail + "script_token_revoked",
-		identityv1connect.AuthServiceCreateEnrollmentLinkProcedure:   trail + "enrollment_link_issued",
-		identityv1connect.AuthServiceInviteViewerProcedure:           trail + "enrollment_link_issued",
-		identityv1connect.AuthServiceCancelInviteProcedure:           "TestPendingInvitesAndCancel: enrollment_link_cancelled",
-		identityv1connect.AuthServiceRevokePersonProcedure:           "TestRevokeViewer: person_revoked, grant_revoked, passkey_removed",
-		identityv1connect.AuthServiceCreateGrantProcedure:            "TestCreateGrant: grant_created",
-		identityv1connect.AuthServiceRevokeGrantProcedure:            "TestRevokeGrant: grant_revoked",
-		identityv1connect.AuthServiceUpdateGrantsProcedure:           "TestUpdateGrants: grant_created, grant_revoked",
-		modelsv1connect.AskModelServiceAskQuestionProcedure:          "TestRouterAuditsBeforeCalling: model_call, model_call_result",
-		portfoliov1connect.MaintainerServiceAskMaintainerProcedure:   "TestMaintainerRunsOnARealCore: maintainer_run",
-		portfoliov1connect.MaintainerServiceApplyProposalProcedure:   "TestApplyChangesTheTargetsAndTradesNothing: maintainer_proposal_applied",
-		portfoliov1connect.MaintainerServiceDismissProposalProcedure: "TestDismissLeavesTheModelAndIsAudited: maintainer_proposal_dismissed",
+		identityv1connect.AuthServiceFinishRegistrationProcedure:      trail + "passkey_added, enrollment_link_used",
+		identityv1connect.AuthServiceFinishLoginProcedure:             trail + "sign_in",
+		identityv1connect.AuthServiceCreateDemoSessionProcedure:       trail + "sign_in",
+		identityv1connect.AuthServiceLogoutProcedure:                  trail + "sign_out",
+		identityv1connect.AuthServiceSignOutEverywhereProcedure:       trail + "sign_out_everywhere",
+		identityv1connect.AuthServiceRemovePasskeyProcedure:           trail + "passkey_removed",
+		identityv1connect.AuthServiceCreateScriptTokenProcedure:       trail + "script_token_created",
+		identityv1connect.AuthServiceRevokeScriptTokenProcedure:       trail + "script_token_revoked",
+		identityv1connect.AuthServiceFinishEnrollmentLinkProcedure:    trail + "enrollment_link_issued",
+		identityv1connect.AuthServiceFinishPasskeyEnrollmentProcedure: "TestEnrollmentBySessionNamesTheSession: passkey_added",
+		identityv1connect.AuthServiceCancelInviteProcedure:            "TestPendingInvitesAndCancel: enrollment_link_cancelled",
+		identityv1connect.AuthServiceRevokePersonProcedure:            "TestRevokeViewer: person_revoked, grant_revoked, passkey_removed",
+		identityv1connect.AuthServiceCreateGrantProcedure:             "TestCreateGrant: grant_created",
+		identityv1connect.AuthServiceRevokeGrantProcedure:             "TestRevokeGrant: grant_revoked",
+		identityv1connect.AuthServiceUpdateGrantsProcedure:            "TestUpdateGrants: grant_created, grant_revoked",
+		modelsv1connect.AskModelServiceAskQuestionProcedure:           "TestRouterAuditsBeforeCalling: model_call, model_call_result",
+		portfoliov1connect.MaintainerServiceAskMaintainerProcedure:    "TestMaintainerRunsOnARealCore: maintainer_run",
+		portfoliov1connect.MaintainerServiceApplyProposalProcedure:    "TestApplyChangesTheTargetsAndTradesNothing: maintainer_proposal_applied",
+		portfoliov1connect.MaintainerServiceDismissProposalProcedure:  "TestDismissLeavesTheModelAndIsAudited: maintainer_proposal_dismissed",
 	}
 }
 
 // unauditedByDesign are the procedures that begin or check something and
 // change no record of the owner's: a ceremony kept for minutes, a fresh
-// check of the owner's passkey. Their finishing calls above are audited.
+// check of the owner's passkey, or a call that only refuses. Their finishing calls above are audited.
 func unauditedByDesign() map[string]string {
 	return map[string]string{
-		identityv1connect.AuthServiceBeginRegistrationProcedure:  "stores a ceremony that expires in minutes; FinishRegistration is audited",
-		identityv1connect.AuthServiceBeginLoginProcedure:         "stores a ceremony that expires in minutes; FinishLogin is audited",
-		identityv1connect.AuthServiceBeginPasskeyCheckProcedure:  "stores a ceremony that expires in minutes; it changes nothing the owner keeps",
-		identityv1connect.AuthServiceFinishPasskeyCheckProcedure: "stamps the session as freshly checked, which changes no record the owner keeps; a refused check is no change",
+		identityv1connect.AuthServiceBeginRegistrationProcedure:      "stores a ceremony that expires in minutes; FinishRegistration is audited",
+		identityv1connect.AuthServiceBeginPasskeyEnrollmentProcedure: "stores a ceremony that expires in minutes; FinishPasskeyEnrollment is audited",
+		identityv1connect.AuthServiceSignPasskeyEnrollmentProcedure:  "keeps the new passkey aside in a ceremony that expires in minutes; FinishPasskeyEnrollment is audited",
+		identityv1connect.AuthServiceBeginEnrollmentLinkProcedure:    "stores a ceremony that expires in minutes; FinishEnrollmentLink is audited",
+		identityv1connect.AuthServiceCreateEnrollmentLinkProcedure:   "always refuses, for a UI from before D-183's signature",
+		identityv1connect.AuthServiceInviteViewerProcedure:           "always refuses, for a UI from before D-183's signature",
+		identityv1connect.AuthServiceBeginLoginProcedure:             "stores a ceremony that expires in minutes; FinishLogin is audited",
+		identityv1connect.AuthServiceBeginPasskeyCheckProcedure:      "stores a ceremony that expires in minutes; it changes nothing the owner keeps",
+		identityv1connect.AuthServiceFinishPasskeyCheckProcedure:     "stamps the session as freshly checked, which changes no record the owner keeps; a refused check is no change",
 	}
 }
 

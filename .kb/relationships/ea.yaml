@@ -1105,3 +1105,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-70b69e02947b
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-signpasskeyenrollment
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:40:46.848Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a45d3e5d319
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-signpasskeyenrollment
+    to: REQ-decision-d183-2-enrolling-needs-a-signature
+    created_at: 2026-12-23T20:40:46.864Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-296bdfa9f3ea
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-signpasskeyenrollment
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:40:46.880Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15c332035101

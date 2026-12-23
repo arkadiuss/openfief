@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-core-refuses-enroll-origin",
+  "sourceFile": "internal/identity/app/owner.go",
+  "symbol": "IssueEnrollmentLink",
+  "verdict": "keeps",
+  "note": "The refusal of an origin not on the list moved to newLinkCode, which it calls before anything is stored; a session's links go through the same function. Agent's review, not shown to the author.",
+  "statementHash": "sha256:6d4798ec366a1fb7e95d6a30d136d648e3b880cf51b69cf76337f87250c5ed3c",
+  "codeHash": "sha256:b4139f07f60fdc02d82f290fc0aae6a7b986e09fc6f07064e60fc2b78e88de6a",
+  "startLine": 176,
+  "endLine": 188,
+  "recordedAt": "2026-12-23T21:21:19.385Z"
+}

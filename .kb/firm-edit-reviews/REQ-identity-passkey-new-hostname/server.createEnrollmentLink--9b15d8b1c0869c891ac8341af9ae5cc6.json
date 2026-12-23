@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-passkey-new-hostname",
+  "sourceFile": "internal/views/ui/enrollment.go",
+  "symbol": "server.createEnrollmentLink",
+  "verdict": "keeps",
+  "note": "The settings form still asks for a link for another host; the page now shows it for signing first. Agent's review, not shown to the author.",
+  "statementHash": "sha256:0b021fe24d31725881c4f926d0dcbe7942ae62a2a2ef7626188ff8facfa7636e",
+  "codeHash": "sha256:e01faba2d5f3025882fb45d330bb73bb32a5d624d5b10040d4f038716d00c519",
+  "startLine": 130,
+  "endLine": 139,
+  "recordedAt": "2026-12-23T21:21:19.385Z"
+}

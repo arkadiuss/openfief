@@ -1378,3 +1378,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ca2df9b76ce2
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-postgres-enrollment-test-authed-sign
+    to: TEST-identity-enrollment-postgres
+    created_at: 2026-12-23T20:46:26.428Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ac75bd6907f

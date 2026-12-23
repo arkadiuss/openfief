@@ -72,9 +72,8 @@ async function createPasskey(page, link, name) {
   await page.click('[data-webauthn="register"]');
 }
 
-// enrollmentLink creates, from the settings page on the first origin, a one-time link for the second origin. Creating
-// one needs a passkey check in the last five minutes (D-183): when the page asks for it, it confirms with the passkey
-// and the page posts the form again.
+// enrollmentLink creates, from the settings page on the first origin, a one-time link for the second origin. The page
+// first says what the link is for, with no link, and makes it once the passkey signs exactly that (D-183).
 async function enrollmentLink(page) {
   await page.goto(`${firstOrigin}/settings`, { timeout });
   await page.fill('#target-origin', second);
@@ -82,16 +81,16 @@ async function enrollmentLink(page) {
     page.waitForURL(`${firstOrigin}/settings/enrollment-links`, { timeout }),
     page.click('form[action="/settings/enrollment-links"] button[type="submit"]'),
   ]);
-  if (await page.locator('#passkey-check-retry').count()) {
-    console.log('secondhost: the settings page asks for a passkey check first (D-183); confirming');
-    // The page is already at the refused post's answer, so wait for the post again, not the URL.
-    const posted = page.waitForResponse(
-      (r) => r.url() === `${firstOrigin}/settings/enrollment-links` && r.request().method() === 'POST',
-      { timeout },
-    );
-    await page.click('[data-webauthn="check"]');
-    await posted;
+  const toSign = page.locator('section:has(#sign-title)');
+  await toSign.waitFor({ timeout });
+  if (!(await toSign.textContent()).includes(secondHost) || (await page.content()).includes('/enroll#code=')) {
+    throw new Error(`the settings page does not ask to confirm a link for ${secondHost} before making it`);
   }
+  console.log('secondhost: the settings page asks to sign the link with the passkey first (D-183); confirming');
+  await Promise.all([
+    page.waitForURL(`${firstOrigin}/settings/enrollment-links/issue`, { timeout }),
+    page.click('[data-webauthn="sign"]'),
+  ]);
   const code = page.locator('section:has(#link-title) code.secret');
   await code.waitFor({ timeout });
   const url = (await code.textContent()).trim();

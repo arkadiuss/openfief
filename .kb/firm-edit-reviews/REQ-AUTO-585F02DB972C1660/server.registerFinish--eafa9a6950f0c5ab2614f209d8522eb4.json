@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-585F02DB972C1660",
+  "sourceFile": "internal/views/ui/auth.go",
+  "symbol": "server.registerFinish",
+  "verdict": "keeps",
+  "note": "Relays the finished registration and always signs the person in with the core's session, since only a code gets here now. Still a built-in passkey. Agent's review, not shown to the author.",
+  "statementHash": "sha256:52a50688d07699034b52dbab9c252197fb5f44f14b175ec7fb545eacc7dc0a29",
+  "codeHash": "sha256:e03bb2f1a755ec1b2cec8b30f4046399f4d2c925e00e2632597b87b6e1cbeb17",
+  "startLine": 153,
+  "endLine": 172,
+  "recordedAt": "2026-12-23T21:21:19.385Z"
+}

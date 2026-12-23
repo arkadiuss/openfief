@@ -636,13 +636,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-120f04dd332b
-  - type: implements
-    from: SYM-identity-app-passkeys-auth-begin-passkey-check
-    to: REQ-identity-protected-actions-recent-passkey-check
-    created_at: 2026-11-03T04:39:21.101Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b1dc33aa948c
   - type: covered_by
     from: SYM-identity-app-passkeys-auth-begin-passkey-check
     to: TEST-identity-passkey-check-app
@@ -1462,3 +1455,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0da50ab29d29
+  - type: implements
+    from: SYM-identity-app-passkeys-auth-begin-passkey-check
+    to: REQ-decision-d183-1-removal-and-token-need-recent-check
+    created_at: 2026-12-23T21:09:26.757Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7cc5dbb80508

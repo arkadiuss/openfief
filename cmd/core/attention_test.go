@@ -39,6 +39,7 @@ func attentionClient(srv *httptest.Server, token string) attentionAPI {
 func TestAttentionService(t *testing.T) {
 	t.Parallel()
 	oc := ownerSession(t)
+	const noSuchItem = 1 << 40
 	tests := []struct {
 		name, caller, session string
 		want                  connect.Code
@@ -49,7 +50,7 @@ func TestAttentionService(t *testing.T) {
 	}
 	for _, tt := range tests {
 		_, err := attentionClient(oc.srv, tt.caller).AcknowledgeAttentionItem(t.Context(), connect.NewRequest(&attentionv1.AcknowledgeAttentionItemRequest{
-			Origin: localUI, SessionToken: tt.session, ItemId: 1,
+			Origin: localUI, SessionToken: tt.session, ItemId: noSuchItem,
 		}))
 		if connect.CodeOf(err) != tt.want {
 			t.Errorf("%s: AcknowledgeAttentionItem = %v, want %s", tt.name, err, tt.want)
@@ -79,6 +80,7 @@ func TestAttentionChecksRaiseItems(t *testing.T) {
 	t.Parallel()
 	dsn := emptyDatabase(t)
 	c, srv, pool, secret := startCoreAsOwner(t, dsn)
+	forgetNewPasskeys(t, pool)
 	day, err := kernel.ParseDate("2026-10-27")
 	if err != nil {
 		t.Fatalf("ParseDate: %v", err)

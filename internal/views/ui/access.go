@@ -103,6 +103,10 @@ type accessData struct {
 	// PasskeyCheck is an action the core refused for want of a recent
 	// passkey check (D-183), to post again once the owner confirms.
 	PasskeyCheck *pendingAction
+	// ToSign is an invitation waiting for the owner's signature (D-183), and
+	// toGrant what the viewer starts with.
+	ToSign  *linkToSign
+	toGrant []*identityv1.GrantTarget
 	// Posted is a new token's form as it was posted, shown again when the
 	// core refused it.
 	Posted *postedToken
@@ -154,6 +158,9 @@ func (s *server) renderAccess(w http.ResponseWriter, r *http.Request, sess sessi
 	}
 	data.People = peopleRows(in.People.GetPeople(), in.Sleeves, in.Accounts)
 	data.Pending = inviteRows(in.Invites.GetInvites(), in.Sleeves, in.Accounts)
+	if data.ToSign != nil {
+		data.ToSign.describe(data.toGrant, in.Sleeves, in.Accounts)
+	}
 	data.History = s.loadHistory(r, sess, in)
 	data.Invite.Choices = newChoices("new-viewer", in.Sleeves, in.Accounts, data.Invite.Grants)
 	data.Invite.Lifetimes = selectLifetime(inviteLifetimes(), data.Invite.Minutes)

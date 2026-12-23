@@ -1119,3 +1119,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eefef1cc4e1f
+  - type: covered_by
+    from: SYM-enrolsig-internal-attention-app-newpasskeys-cut
+    to: TEST-attention-new-passkeys
+    created_at: 2026-12-23T20:38:42.460Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56dd95495482
+  - type: implements
+    from: SYM-enrolsig-internal-attention-app-newpasskeys-cut
+    to: REQ-attention-new-passkey-notice
+    created_at: 2026-12-23T20:38:42.476Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf7495cf97e2
+  - type: implements
+    from: SYM-enrolsig-internal-attention-app-newpasskeys-cut
+    to: REQ-decision-d183-5-new-passkey-is-an-attention-item
+    created_at: 2026-12-23T20:38:42.489Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a61f0bc5418d
