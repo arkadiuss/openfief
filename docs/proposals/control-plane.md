@@ -86,6 +86,7 @@ Every decided layer (D-240) runs on the OpenFief host. Only a limit at the broke
 - **[P-83] An anchor for the audit chain.** A hash chain kept only in the database shows a changed entry, but whoever can rewrite the table can rewrite the whole chain (D-250). So the chain's latest hash also leaves the database: the audit page shows it, the verify command prints it, and the core writes it to its log once a day. An owner who keeps any one of those can tell a rewritten chain from the real one.
 - **[P-84] How long an approval request lives.** It depends on what is asked (D-244). A request to approve an order lives until the close of the trading session the order would trade in, or until the intent's own expiry if that comes first; for an intent sent after the close, that session is the next one. A request for a new fief, a lease change, a mode change or a looser setting lives seven days. Any change to what is asked makes a new request, since the signature covers its exact hash. A passkey signature is used once, at the moment it is given: it is kept with the approval as evidence and never accepted again.
 - **[P-85] Rules are checked again at routing.** An intent that waited for the owner is checked against the pre-trade rules once more when it is routed, since the quote and the day's order count may have moved while it waited (D-242, D-243). A denial then releases its reservation and tells the agent and the owner which rule it was.
+- **[P-86] A kill stands until the owner clears it.** At every scope, a kill is not one moment but a state (D-245). While it stands, nothing in its scope is activated or re-approved, no intent is accepted or routed, and no agent in it is woken; the owner's own sale still works (D-271). Clearing a kill is an approval (D-244) and re-activates nothing: each fief still needs its own re-approval (D-239). Where a kill covers a single fief, the screen may ask for both in one approval. One behaviour at all three scopes, so that nothing killed a moment ago can be approved or activated again by an approval already under way.
 
 ## Capital and venues
 
@@ -131,6 +132,7 @@ Every decided layer (D-240) runs on the OpenFief host. Only a limit at the broke
 
 ## Open questions
 
+- **[OQ-36]** Does a kill at agent scope stop one agent, which is one instance working one thesis, or every instance of that agent plugin at once? A new version that misbehaves would call for the second, which D-245's three scopes don't name.
 - **[OQ-3]** Can each IB Ireland linked account be a cash account with no margin, and is Autonomous Trading open to IB Ireland clients yet (R-35, R-36)?
 - **[OQ-33]** How does a fief appear in the ledger: as a dimension of the ledger accounts inside an account (a sub-book), or as an account of its own, as a linked account per fief would make it (P-11)? M0's ledger holds no fiefs, so either is added without migrating what's stored.
 - **[OQ-19]** Does live execution use the TWS API through IB Gateway, as paper trading does (D-251), with a person's login each week (R-34), or IBKR's AI connection inside an AI Partition (R-36)?
