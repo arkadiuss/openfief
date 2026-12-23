@@ -1196,3 +1196,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b164fe89e30a
+  - type: implements
+    from: SYM-m1-execution-brokertest-brokertest-cancelack
+    to: REQ-execution-late-fills
+    created_at: 2026-12-23T02:43:55.420Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d654f5668f1f
+  - type: implements
+    from: SYM-m1-execution-brokertest-brokertest-cancelack
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T02:43:55.481Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8bf158cb78b9
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-brokertest-cancelack
+    to: TEST-execution-brokertest
+    created_at: 2026-12-23T02:43:55.510Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39b382dc8d84

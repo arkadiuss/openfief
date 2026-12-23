@@ -1329,3 +1329,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b57ced4fc7c5
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-book
+    to: REQ-execution-fills-idempotent
+    created_at: 2026-12-23T02:46:36.001Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d935232253b9

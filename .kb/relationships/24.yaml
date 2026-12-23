@@ -1140,3 +1140,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-99447392da3b
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-withbudget
+    to: REQ-fiefs-sale-fee-nets-own-fill
+    created_at: 2026-12-23T02:47:10.650Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-654122b0c92a
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-withbudget
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T02:47:10.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6dca969f16f2

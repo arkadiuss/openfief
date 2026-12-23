@@ -1308,3 +1308,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d96f4ca75f33
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-then
+    to: TEST-execution-intent
+    created_at: 2026-12-23T02:49:32.869Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba2ba89e7530

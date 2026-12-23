@@ -1112,3 +1112,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aab7aadc9cdc
+  - type: implements
+    from: SYM-m1-execution-order-order-commit
+    to: REQ-execution-late-fills
+    created_at: 2026-12-23T02:45:16.160Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e60871c2b5e

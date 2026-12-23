@@ -1035,3 +1035,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c7b2c4c9c29d
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-releaseunfilled
+    to: REQ-execution-late-fills
+    created_at: 2026-12-23T02:45:30.302Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d33268ca5a8
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-releaseunfilled
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T02:45:30.337Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4b1bcdc6fb4
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-releaseunfilled
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T02:45:30.360Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc80c75688c6

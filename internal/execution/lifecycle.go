@@ -15,7 +15,9 @@ var ErrTransition = errors.New("transition not allowed by the intent or order li
 // released, and the order's, from the broker's answer until its fills are
 // reconciled. A routed intent's order starts working when the broker accepts
 // it, or starts cancelled when a kill or an expiry is confirmed before the
-// broker accepted it (OrderStart).
+// broker accepted it (OrderStart). A cancelled or filled order still takes a
+// late fill, which the broker made before its cancel took hold or reports
+// after its final fill.
 
 // State is where an intent is in its lifecycle, the first of P-25's two
 // machines.
@@ -60,10 +62,12 @@ const (
 	OrderWorking OrderState = "working"
 	// OrderPartiallyFilled: some of the order is filled.
 	OrderPartiallyFilled OrderState = "partially_filled"
-	// OrderFilled: all of the order is filled.
+	// OrderFilled: all of the order is filled. A fill reported after that is
+	// still booked, past the order.
 	OrderFilled OrderState = "filled"
 	// OrderCancelled: the broker confirmed the cancel of the rest of the
-	// order; what it left unfilled is to release.
+	// order, with the cumulative quantity it filled; what it left unfilled is
+	// to release, and a fill it confirmed but reports later is still booked.
 	OrderCancelled OrderState = "cancelled"
 	// OrderCommitted: the fills are booked to the ledger and the unfilled
 	// rest of the reservation released.
@@ -100,9 +104,11 @@ const (
 	EventBrokerReject  Event = "broker_reject"
 	EventPartialFill   Event = "partial_fill"
 	EventFinalFill     Event = "final_fill"
-	EventCancel        Event = "cancel"
-	EventCommit        Event = "commit"
-	EventReconcile     Event = "reconcile"
+	// EventLateFill: a fill reported after the order is cancelled or filled.
+	EventLateFill  Event = "late_fill"
+	EventCancel    Event = "cancel"
+	EventCommit    Event = "commit"
+	EventReconcile Event = "reconcile"
 )
 
 // Events returns every event, in the order of P-25's diagram.
@@ -110,7 +116,7 @@ func Events() []Event {
 	return []Event{
 		EventReject, EventReserve, EventAwaitApproval, EventAutoApprove, EventApprove, EventDeny,
 		EventExpire, EventKill, EventBrokerAccept, EventBrokerReject, EventPartialFill, EventFinalFill,
-		EventCancel, EventCommit, EventReconcile,
+		EventLateFill, EventCancel, EventCommit, EventReconcile,
 	}
 }
 
@@ -188,6 +194,8 @@ func orderLifecycle() map[orderEdge]OrderState {
 		{OrderPartiallyFilled, EventCancel}:      OrderCancelled,
 		{OrderPartiallyFilled, EventKill}:        OrderCancelled,
 		{OrderPartiallyFilled, EventExpire}:      OrderCancelled,
+		{OrderCancelled, EventLateFill}:          OrderCancelled,
+		{OrderFilled, EventLateFill}:             OrderFilled,
 		{OrderFilled, EventCommit}:               OrderCommitted,
 		{OrderCancelled, EventCommit}:            OrderCommitted,
 		{OrderCommitted, EventReconcile}:         OrderReconciled,

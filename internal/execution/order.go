@@ -13,9 +13,12 @@ import (
 // BrokerOrderID is the broker's own ID of an order.
 type BrokerOrderID string
 
-// Fill is one execution against an order (glossary: Fill; P-26): its
-// quantity, its price per unit, its fee and when the broker made it.
+// Fill is one execution against an order (glossary: Fill; P-26): the
+// broker's execution ID, its quantity, its price per unit, its fee and when
+// the broker made it. It is one record, booked at once, and its ID keys it:
+// the same fill reported again changes nothing.
 type Fill struct {
+	ID       fiefs.FillID
 	Quantity kernel.Quantity
 	Price    kernel.Money
 	Fee      kernel.Money
@@ -41,6 +44,23 @@ type Order struct {
 
 	State OrderState
 	Fills []Fill
+	// ConfirmedFilled is the cumulative filled quantity the broker's cancel
+	// confirmation carries: what it filled before the cancel took hold.
+	ConfirmedFilled kernel.Quantity
+	// ForReconciler marks an order the reconciler has to look at: one of its
+	// fills was for more units than the order had, or than its cancel
+	// confirmed, or its cancel confirmed fewer units than were already
+	// reported.
+	ForReconciler bool
+}
+
+// FillBooking is what booking one fill against an order did: the breaches it
+// raises, for the fief to book with it (fiefs.Purchase.Breaches), or, for a
+// fill already booked under its ID, Repeated, in which case nothing changed
+// and nothing is to book.
+type FillBooking struct {
+	Breaches []fiefs.Breach
+	Repeated bool
 }
 
 // Filled returns how many units the fills have filled.
@@ -62,60 +82,170 @@ func (o *Order) Remaining() kernel.Quantity {
 	return left
 }
 
-// Fill books one fill of the working order: a partial fill while units are
-// left, the final fill when it fills the rest. A fill is the broker's fact,
-// so it is booked whatever its price or size; it returns the breaches it
-// raises, for the fief to book with it (fiefs.Purchase.Breaches): one priced
-// past the limit (a buy above it, a sale below it) raises
-// fiefs.BreachPastLimit, and one for more units than are left
-// fiefs.BreachPastOrder. It fails only for a fill it cannot book: no units, no
-// price, a negative fee or another currency.
-func (o *Order) Fill(f *Fill) (Order, []fiefs.Breach, error) {
-	event := EventPartialFill
-	if f.Quantity.Cmp(o.Remaining()) >= 0 {
-		event = EventFinalFill
+// Fill books one fill of the order: a partial fill while units are left, the
+// final fill when it fills the rest, and a late fill once the order is
+// cancelled or filled, as a fill the broker made before a cancel took hold
+// can be reported after the cancel's confirmation. A fill is the broker's
+// fact, so it is booked whatever its price or size; it returns the breaches
+// it raises: one priced past the limit (a buy above it, a sale below it)
+// raises fiefs.BreachPastLimit, and one for more units than are left, or,
+// once the order is cancelled, than its cancel confirmed filled, raises
+// fiefs.BreachPastOrder and marks the order for the reconciler. A late fill
+// within the confirmed quantity is normal and raises nothing. A fill whose ID
+// is already booked changes nothing and comes back Repeated. It fails only for
+// a fill it cannot book: no ID, no units, no price, a negative fee or another
+// currency, or one in a state that takes no fill.
+func (o *Order) Fill(f *Fill) (Order, FillBooking, error) {
+	if f.ID != "" && o.has(f.ID) {
+		next := *o
+		next.Fills = slices.Clone(o.Fills)
+		return next, FillBooking{Repeated: true}, nil
 	}
-	next, err := o.move(event)
+	next, err := o.move(o.fillEvent(f))
 	if err != nil {
-		return Order{}, nil, err
+		return Order{}, FillBooking{}, err
 	}
 	if err := o.checkFill(f); err != nil {
-		return Order{}, nil, err
+		return Order{}, FillBooking{}, err
 	}
-	var breaches []fiefs.Breach
+	var booking FillBooking
 	beyond := f.Price.Amount().Cmp(o.Limit.Amount())
 	if (o.Side == SideBuy && beyond > 0) || (o.Side == SideSell && beyond < 0) {
-		breaches = append(breaches, fiefs.BreachPastLimit)
+		booking.Breaches = append(booking.Breaches, fiefs.BreachPastLimit)
 	}
-	if f.Quantity.Cmp(o.Remaining()) > 0 {
-		breaches = append(breaches, fiefs.BreachPastOrder)
+	if f.Quantity.Cmp(o.room()) > 0 {
+		booking.Breaches = append(booking.Breaches, fiefs.BreachPastOrder)
+		next.ForReconciler = true
 	}
 	next.Fills = append(next.Fills, *f)
-	return next, breaches, nil
+	return next, booking, nil
 }
 
 // Cancel records the broker's confirmation that the rest of the working order
-// is cancelled on the agent's request.
-func (o *Order) Cancel() (Order, error) { return o.move(EventCancel) }
+// is cancelled on the agent's request; filled is the cumulative filled
+// quantity the confirmation carries. Only what it confirms unfilled is
+// released (Unfilled); fills it confirmed and the broker has not reported yet
+// are booked when they come (Pending).
+func (o *Order) Cancel(filled kernel.Quantity) (Order, error) { return o.cancel(EventCancel, filled) }
 
 // Kill records the broker's confirmation that a kill (P-17) cancelled the
-// rest of the working order. Only what the broker confirms unfilled is
-// released.
-func (o *Order) Kill() (Order, error) { return o.move(EventKill) }
+// rest of the working order, as Cancel does.
+func (o *Order) Kill(filled kernel.Quantity) (Order, error) { return o.cancel(EventKill, filled) }
 
 // Expire records the broker's confirmation that the rest of the working
-// order is cancelled at its expiry.
-func (o *Order) Expire() (Order, error) { return o.move(EventExpire) }
+// order is cancelled at its expiry, as Cancel does.
+func (o *Order) Expire(filled kernel.Quantity) (Order, error) { return o.cancel(EventExpire, filled) }
+
+// Unfilled returns what a cancelled order's confirmation left unfilled, to
+// release from its reservation (fiefs.Budget.ReleaseUnfilled): the units
+// neither confirmed nor reported filled, and their notional at the limit
+// price. It is nothing for an order that is not cancelled.
+func (o *Order) Unfilled() fiefs.Unfilled {
+	var units kernel.Quantity
+	if o.State == OrderCancelled {
+		units = o.Quantity.Sub(larger(o.ConfirmedFilled, o.Filled()))
+		if units.Sign() < 0 {
+			units = kernel.Quantity{}
+		}
+	}
+	return fiefs.Unfilled{Units: units, Notional: o.Limit.Mul(units.Decimal())}
+}
+
+// Pending returns the units a cancelled order's confirmation says are filled
+// that the broker has not reported yet: what stays reserved until they are
+// booked. It is none for an order that is not cancelled.
+func (o *Order) Pending() kernel.Quantity {
+	if o.State != OrderCancelled {
+		return kernel.Quantity{}
+	}
+	left := o.ConfirmedFilled.Sub(o.Filled())
+	if left.Sign() < 0 {
+		return kernel.Quantity{}
+	}
+	return left
+}
+
+// Confirmed says whether the broker confirmed the order cancelled or filled,
+// which a revoked fief's hand-over waits for (fiefs.Fief.HandOver).
+func (o *Order) Confirmed() bool {
+	switch o.State {
+	case OrderFilled, OrderCancelled, OrderCommitted, OrderReconciled:
+		return true
+	case OrderWorking, OrderPartiallyFilled:
+		return false
+	}
+	return false
+}
 
 // Commit records that a filled or cancelled order's fills are booked to the
-// ledger and the unfilled rest of its reservation released.
-func (o *Order) Commit() (Order, error) { return o.move(EventCommit) }
+// ledger and the rest of its reservation released. A cancelled order whose
+// confirmed fills are not all reported yet is refused with ErrFillsPending:
+// its reservation stays held for them.
+func (o *Order) Commit() (Order, error) {
+	next, err := o.move(EventCommit)
+	if err != nil {
+		return Order{}, err
+	}
+	if o.Pending().Sign() > 0 {
+		return Order{}, ErrFillsPending
+	}
+	return next, nil
+}
 
 // Reconcile records that a committed order's fills match the broker's.
 func (o *Order) Reconcile() (Order, error) { return o.move(EventReconcile) }
 
+// fillEvent is the event a fill is in the order's state: a late fill once it
+// is cancelled or filled, else a partial or the final fill.
+func (o *Order) fillEvent(f *Fill) Event {
+	switch {
+	case o.State == OrderCancelled || o.State == OrderFilled:
+		return EventLateFill
+	case f.Quantity.Cmp(o.Remaining()) >= 0:
+		return EventFinalFill
+	}
+	return EventPartialFill
+}
+
+// room returns how many units the order can still be filled without a
+// breach: what is left of it, or, once it is cancelled, what is left of what
+// its cancel confirmed filled.
+func (o *Order) room() kernel.Quantity {
+	if o.State == OrderCancelled {
+		return o.Pending()
+	}
+	return o.Remaining()
+}
+
+// has says whether a fill with ID id is booked.
+func (o *Order) has(id fiefs.FillID) bool {
+	return slices.ContainsFunc(o.Fills, func(f Fill) bool { return f.ID == id })
+}
+
+// cancel records the broker's confirmation of a cancel on event, with the
+// cumulative filled quantity it carries, which must be between none and the
+// order's quantity. One below the units already reported marks the order for
+// the reconciler.
+func (o *Order) cancel(event Event, filled kernel.Quantity) (Order, error) {
+	next, err := o.move(event)
+	if err != nil {
+		return Order{}, err
+	}
+	if filled.Sign() < 0 || filled.Cmp(o.Quantity) > 0 {
+		return Order{}, fmt.Errorf("%w: a cancel confirms between none and all of the order filled", ErrInvalidOrder)
+	}
+	next.ConfirmedFilled = filled
+	if filled.Cmp(o.Filled()) < 0 {
+		next.ForReconciler = true
+	}
+	return next, nil
+}
+
 // checkFill checks that f can be booked against the order.
 func (o *Order) checkFill(f *Fill) error {
+	if f.ID == "" {
+		return fmt.Errorf("%w: a fill needs the broker's execution ID", ErrInvalidFill)
+	}
 	if f.Quantity.Sign() <= 0 || f.Price.Sign() <= 0 || f.Fee.Sign() < 0 {
 		return fmt.Errorf("%w: a fill needs a positive quantity and price and no negative fee", ErrInvalidFill)
 	}
@@ -135,4 +265,12 @@ func (o *Order) move(event Event) (Order, error) {
 	next.Fills = slices.Clone(o.Fills)
 	next.State = to
 	return next, nil
+}
+
+// larger returns the larger of a and b.
+func larger(a, b kernel.Quantity) kernel.Quantity {
+	if a.Cmp(b) >= 0 {
+		return a
+	}
+	return b
 }

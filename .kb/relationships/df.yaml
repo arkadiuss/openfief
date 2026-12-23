@@ -1217,3 +1217,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7c374f9da496
+  - type: implements
+    from: SYM-m1-execution-order-order-expire
+    to: REQ-execution-late-fills
+    created_at: 2026-12-23T02:45:11.310Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80143c48d115

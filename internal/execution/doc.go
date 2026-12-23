@@ -12,9 +12,11 @@
 //     the order: the intent's (Transition and the methods of Intent), until
 //     it is routed or its reservation released, and the order's
 //     (OrderTransition and the methods of Order), from the broker's answer
-//     until its fills are reconciled. A fill is the broker's fact: it is
-//     always booked, and one past the limit or the order's remaining units
-//     raises a breach for the fief (fiefs.Breach).
+//     until its fills are reconciled. A fill is the broker's fact, keyed by
+//     its execution ID: it is booked once, also after the order's cancel
+//     confirmation or final fill, and one past the limit, the order's
+//     remaining units or what the cancel confirmed filled raises a breach for
+//     the fief (fiefs.Breach).
 //   - P-26, the control-plane entities: the fields of Intent, Order, Fill and
 //     PolicyDecision.
 //   - P-11 (d), limit orders only: an intent always carries a limit price,

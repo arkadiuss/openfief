@@ -198,7 +198,7 @@ func checkFills(t *testing.T, got, want []execution.Fill) {
 	t.Helper()
 	for k := range got {
 		g, w := &got[k], &want[k]
-		if !g.Quantity.Equal(w.Quantity) || !g.Price.Equal(w.Price) || !g.Fee.Equal(w.Fee) || !g.At.Equal(w.At) {
+		if g.ID == "" || !g.Quantity.Equal(w.Quantity) || !g.Price.Equal(w.Price) || !g.Fee.Equal(w.Fee) || !g.At.Equal(w.At) {
 			t.Errorf("fill %d = %+v; want %+v", k, *g, *w)
 		}
 	}
@@ -239,9 +239,9 @@ func TestCancel(t *testing.T) {
 	}
 	mustSetPrice(t, b, ins[0], "100")
 	mustFill(t, b, o.BrokerID, 30)
-	cancelled, err := b.Cancel(o.BrokerID)
-	if err != nil || !cancelled.Equal(units(60)) {
-		t.Fatalf("Cancel = %s, %v; want 60 units", cancelled, err)
+	ack, err := b.Cancel(o.BrokerID)
+	if err != nil || !ack.Cancelled.Equal(units(60)) || !ack.Filled.Equal(units(30)) || ack.Order != o.BrokerID {
+		t.Fatalf("Cancel = %+v, %v; want 30 units filled and 60 cancelled", ack, err)
 	}
 	if _, err := b.Place(ins[0], execution.SideBuy, units(60), pln(t, "100")); err != nil {
 		t.Fatalf("the cancelled order still holds cash: %v", err)
@@ -313,7 +313,7 @@ func TestDrivesAnIntent(t *testing.T) {
 		o = bookFill(t, f, &o, i.Instrument, &fill)
 	}
 	o = step(t)(o.Commit())
-	settled, rest, err := f.Release("res-1")
+	settled, released, err := f.Release("res-1")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -321,9 +321,89 @@ func TestDrivesAnIntent(t *testing.T) {
 	if o.State != execution.OrderReconciled || !o.Filled().Equal(units(5)) || !settled.Budget.Units(ins[0]).Equal(units(5)) {
 		t.Fatalf("order %s with %s filled, fief holding %s; want reconciled with 5", o.State, o.Filled(), settled.Budget.Units(ins[0]))
 	}
-	if u := settled.Budget.Usage(); !u.Cost.Equal(pln(t, "95")) || !u.Shortfall.Equal(pln(t, "2")) || !rest.Equal(pln(t, "5")) {
-		t.Errorf("cost %s, shortfall %s, released %s; want 95, 2 and 5", u.Cost, u.Shortfall, rest)
+	if u := settled.Budget.Usage(); !u.Cost.Equal(pln(t, "95")) || !u.Shortfall.Equal(pln(t, "2")) || !released.Notional.Equal(pln(t, "5")) {
+		t.Errorf("cost %s, shortfall %s, released %s; want 95, 2 and 5", u.Cost, u.Shortfall, released.Notional)
 	}
+}
+
+// TestCancelAckOvertakesAReport runs a revoked fief's buy through a cancel
+// whose confirmation overtakes an execution report (P-24, P-25): the
+// confirmation carries the cumulative filled quantity, only what it confirms
+// unfilled is released, the hand-over waits, the late report is booked
+// against what stays reserved with no breach, the same report delivered again
+// changes nothing, and then the fief hands its holdings over.
+func TestCancelAckOvertakesAReport(t *testing.T) {
+	t.Parallel()
+	b, ins := newBroker(t)
+	f := activeFief(t)
+	i := routedIntent(t, ins[0])
+	o := cancelledBeforeAReport(t, b, f, &i)
+	if _, _, err := f.HandOver(start(), []fiefs.BrokerOrder{&o}); !errors.Is(err, fiefs.ErrNotSettled) {
+		t.Fatalf("handing over before the late report: err = %v; want ErrNotSettled", err)
+	}
+	reports := b.Deliver()
+	if len(reports) != 1 || reports[0].Order != o.BrokerID || len(b.Deliver()) != 0 {
+		t.Fatalf("reports = %+v; want the one held back, once", reports)
+	}
+	late := reports[0].Fill
+	o = bookFill(t, f, &o, i.Instrument, &late)
+	checkRepeated(t, f, &o, i.Instrument, &late)
+	o = step(t)(o.Commit())
+	settled, _, err := f.Release("res-1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	handed, held, err := settled.HandOver(start(), []fiefs.BrokerOrder{&o})
+	if err != nil || !held.Units[ins[0]].Equal(units(3)) || !handed.HandedOverAt.Equal(start()) {
+		t.Fatalf("HandOver = %v, %v; want 3 units handed over", held.Units, err)
+	}
+}
+
+// cancelledBeforeAReport places i's buy of 5 units for fief f with broker b,
+// books a fill of 2, has the broker fill 1 more and hold its report back,
+// revokes f, and has the cancel's confirmation of 3 filled overtake that
+// report: it returns the cancelled order, whose unfilled 2 units f released.
+func cancelledBeforeAReport(t *testing.T, b *brokertest.Broker, f *fiefs.Fief, i *execution.Intent) execution.Order {
+	t.Helper()
+	o := reserveAndPlace(t, b, f, i)
+	mustSetPrice(t, b, i.Instrument, "20")
+	first := mustFill(t, b, o.BrokerID, 2)
+	o = bookFill(t, f, &o, i.Instrument, &first)
+	if err := b.FillLate(o.BrokerID, units(1)); err != nil {
+		t.Fatal(err)
+	}
+	*f = keep(t)(f.Revoke())
+	ack, err := b.Cancel(o.BrokerID)
+	if err != nil || !ack.Filled.Equal(units(3)) || !ack.Cancelled.Equal(units(2)) {
+		t.Fatalf("Cancel = %+v, %v; want 3 filled and 2 cancelled", ack, err)
+	}
+	o = step(t)(o.Kill(ack.Filled))
+	unfilled := o.Unfilled()
+	next, released, err := f.ReleaseUnfilled("res-1", &unfilled)
+	if err != nil || !released.Notional.Equal(pln(t, "40")) {
+		t.Fatalf("ReleaseUnfilled = %s, %v; want 40", released.Notional, err)
+	}
+	*f = next
+	return o
+}
+
+// checkRepeated checks that fill, already booked to order o and fief f,
+// changes neither when it is reported again.
+func checkRepeated(t *testing.T, f *fiefs.Fief, o *execution.Order, in ledger.Instrument, fill *execution.Fill) {
+	t.Helper()
+	again, booking, err := o.Fill(fill)
+	if err != nil || !booking.Repeated || len(again.Fills) != len(o.Fills) {
+		t.Errorf("the report again to the order: %+v, %v", booking, err)
+	}
+	if _, fb, err := f.Commit("res-1", purchaseOf(in, fill, nil)); err != nil || !fb.Repeated {
+		t.Errorf("the report again to the fief: %+v, %v", fb, err)
+	}
+}
+
+// purchaseOf is the fief's purchase of fill, of instrument in, with the
+// breaches the order raised.
+func purchaseOf(in ledger.Instrument, fill *execution.Fill, breaches []fiefs.Breach) *fiefs.Purchase {
+	return &fiefs.Purchase{ID: fill.ID, Instrument: in, Units: fill.Quantity, Cost: fill.Cost(), Fee: fill.Fee, Breaches: breaches}
 }
 
 // reserveAndPlace reserves routed intent i's notional and its broker's 2 PLN
@@ -351,11 +431,11 @@ func reserveAndPlace(t *testing.T, b *brokertest.Broker, f *fiefs.Fief, i *execu
 // gateway would, and returns the order.
 func bookFill(t *testing.T, f *fiefs.Fief, o *execution.Order, in ledger.Instrument, fill *execution.Fill) execution.Order {
 	t.Helper()
-	next, breaches, err := o.Fill(fill)
-	if err != nil {
-		t.Fatal(err)
+	next, fb, err := o.Fill(fill)
+	if err != nil || fb.Repeated {
+		t.Fatalf("booking a fill to its order: %+v, %v", fb, err)
 	}
-	booked, booking, err := f.Commit("res-1", &fiefs.Purchase{Instrument: in, Units: fill.Quantity, Cost: fill.Cost(), Fee: fill.Fee, Breaches: breaches})
+	booked, booking, err := f.Commit("res-1", purchaseOf(in, fill, fb.Breaches))
 	if err != nil || booking.Breached() {
 		t.Fatalf("booking a fill: %v, %v", booking.Breaches, err)
 	}

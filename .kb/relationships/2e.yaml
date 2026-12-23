@@ -1364,3 +1364,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3462ac303ab7
+  - type: implements
+    from: SYM-m1-execution-lifecycle-orderlifecycle
+    to: REQ-execution-late-fills
+    created_at: 2026-12-23T02:45:20.795Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90817fd7bf17

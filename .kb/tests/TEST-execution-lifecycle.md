@@ -10,4 +10,4 @@ origin:
 id: TEST-execution-lifecycle
 type: test
 ---
-Checks every pair of an intent state and an event against the intent machine's eleven edges, every pair of an order state and an event against the order machine's thirteen edges, and every event against the three edges from a routed intent to its order, all written out in the test, and that every other pair is refused with a *TransitionError or *OrderTransitionError naming it; counts the edges and checks the final states have none out.
+Checks every pair of an intent state and an event against the intent machine's eleven edges, every pair of an order state and an event against the order machine's fifteen edges, and every event against the three edges from a routed intent to its order, all written out in the test, and that every other pair is refused with a *TransitionError or *OrderTransitionError naming it; counts the edges and checks the final states have none out.

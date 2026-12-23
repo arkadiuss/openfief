@@ -9,16 +9,20 @@
 // its tests uses it:
 //
 //   - P-24, the fief lifecycle: Transition and the methods of Fief, with a
-//     revoked fief's hand-over of its holdings to the owner.
+//     revoked fief's hand-over of its holdings to the owner, once every one
+//     of its orders is confirmed cancelled or filled.
 //   - P-12, the lease accounting basis: Budget, P-11 (c)'s budget ledger for
 //     one fief, with its usage and its available amount, gains that add no
 //     buying power, losses and fees as one shortfall, and sale proceeds that
 //     fill the shortfall first with whatever passes the lease swept to the
 //     sleeve.
 //   - P-13, reserve before approval: Budget.Reserve, Budget.ReserveSale,
-//     Budget.Commit, Budget.Sell and Budget.Release. A fill is the broker's
-//     fact: it is always booked, and one past its reservation or the lease
-//     raises a Breach that suspends an active fief.
+//     Budget.Commit, Budget.Sell, Budget.ReleaseUnfilled and Budget.Release.
+//     A fill is the broker's fact, one record keyed by its execution ID: it is
+//     booked once, and one past its reservation, the lease or the fief's
+//     holdings raises a Breach that suspends an active fief. A sale's fee nets
+//     against its own fill's proceeds, its reserved fee covering it, and a
+//     breach is judged on the fill's net effect.
 //   - P-26, the control-plane entities: the fields of Fief and Lease.
 //
 // The package is pure: no I/O, no clock, no logging. Amounts are

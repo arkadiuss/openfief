@@ -3,7 +3,10 @@
 // account (not decided). It holds one cash balance in one currency, the
 // units of made-up instruments, and limit orders that the test fills, in part
 // or in full, at prices it scripts; it accepts or rejects each order as a
-// cash account without margin would. ManualTrade books a trade no order made,
+// cash account without margin would. Every fill carries an execution ID. A
+// test can hold a fill's execution report back (FillLate) so that a cancel's
+// confirmation, which carries the cumulative filled quantity, overtakes it,
+// and deliver it afterwards (Deliver). ManualTrade books a trade no order made,
 // as an owner placing one directly at the broker would, for reconciliation
 // tests (P-27 6). It opens no connection and reads no clock: every fill is
 // dated from the start time it is given.
@@ -22,6 +25,7 @@ import (
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/execution"
+	"github.com/arkadiuss/openfief/internal/fiefs"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
@@ -68,6 +72,21 @@ type OrderStatus struct {
 // Remaining returns the units of the order not filled.
 func (s *OrderStatus) Remaining() kernel.Quantity { return s.Order.Quantity.Sub(s.Filled) }
 
+// Report is an execution report: one fill of one order.
+type Report struct {
+	Order execution.BrokerOrderID
+	Fill  execution.Fill
+}
+
+// CancelAck is the broker's confirmation of a cancel: the order, the
+// cumulative quantity it filled before the cancel took hold, which counts
+// fills whose reports are still held back, and the quantity cancelled.
+type CancelAck struct {
+	Order     execution.BrokerOrderID
+	Filled    kernel.Quantity
+	Cancelled kernel.Quantity
+}
+
 // Trade is a trade booked directly at the broker, with no order: what
 // ManualTrade made.
 type Trade struct {
@@ -103,8 +122,10 @@ type Broker struct {
 	ids      []execution.BrokerOrderID
 	rejects  []error
 	manual   []Trade
+	held     []Report
 	next     time.Time
 	sequence int
+	execs    int
 }
 
 // New returns a broker as cfg starts it. The fee must be in the cash's
@@ -202,25 +223,37 @@ func (b *Broker) Place(in ledger.Instrument, side execution.Side, qty kernel.Qua
 
 // Fill fills qty units of a working order at the instrument's current price,
 // which must reach the order's limit (at or below it for a buy, at or above
-// it for a sale), and charges the broker's fee on the order's first fill
-// only. It is the final fill when it fills the rest of the order.
+// it for a sale), charges the broker's fee on the order's first fill only,
+// and returns the execution report's fill, with its execution ID. It is the
+// final fill when it fills the rest of the order.
 func (b *Broker) Fill(id execution.BrokerOrderID, qty kernel.Quantity) (execution.Fill, error) {
 	b.mu.Lock()
 	defer b.mu.Unlock()
-	o, price, err := b.fillable(id, qty)
+	return b.execute(id, qty)
+}
+
+// FillLate fills qty units of a working order as Fill does, but holds its
+// execution report back until Deliver, so that a cancel's confirmation can
+// overtake it.
+func (b *Broker) FillLate(id execution.BrokerOrderID, qty kernel.Quantity) error {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	f, err := b.execute(id, qty)
 	if err != nil {
-		return execution.Fill{}, err
+		return err
 	}
-	fee := kernel.NewMoney(kernel.Decimal{}, b.cash.Currency())
-	if o.Filled.IsZero() {
-		fee = b.fee
-	}
-	b.book(o.Instrument, o.Side, qty, price, fee)
-	o.Filled = o.Filled.Add(qty)
-	if o.Remaining().IsZero() {
-		o.State = OrderFilled
-	}
-	return execution.Fill{Quantity: qty, Price: price, Fee: fee, At: b.tick()}, nil
+	b.held = append(b.held, Report{Order: id, Fill: f})
+	return nil
+}
+
+// Deliver returns the execution reports FillLate held back, oldest first,
+// and holds none after that.
+func (b *Broker) Deliver() []Report {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	out := b.held
+	b.held = nil
+	return out
 }
 
 // FillRest fills what is left of a working order, as Fill does.
@@ -233,19 +266,20 @@ func (b *Broker) FillRest(id execution.BrokerOrderID) (execution.Fill, error) {
 }
 
 // Cancel cancels the rest of a working order, releases what it held and
-// returns how many units it cancelled.
-func (b *Broker) Cancel(id execution.BrokerOrderID) (kernel.Quantity, error) {
+// returns its confirmation: the cumulative quantity filled, reports held back
+// included, and the quantity cancelled.
+func (b *Broker) Cancel(id execution.BrokerOrderID) (CancelAck, error) {
 	b.mu.Lock()
 	defer b.mu.Unlock()
 	o, ok := b.orders[id]
 	if !ok {
-		return kernel.Quantity{}, ErrNoOrder
+		return CancelAck{}, ErrNoOrder
 	}
 	if o.State != OrderWorking {
-		return kernel.Quantity{}, ErrNotOpen
+		return CancelAck{}, ErrNotOpen
 	}
 	o.State = OrderCancelled
-	return o.Remaining(), nil
+	return CancelAck{Order: id, Filled: o.Filled, Cancelled: o.Remaining()}, nil
 }
 
 // ManualTrade books a trade no order made, as the owner trading directly at
@@ -320,6 +354,27 @@ func (b *Broker) ManualTrades() []Trade {
 	b.mu.Lock()
 	defer b.mu.Unlock()
 	return slices.Clone(b.manual)
+}
+
+// execute fills qty units of order id and returns the fill, with its
+// execution ID. The caller holds the lock.
+func (b *Broker) execute(id execution.BrokerOrderID, qty kernel.Quantity) (execution.Fill, error) {
+	o, price, err := b.fillable(id, qty)
+	if err != nil {
+		return execution.Fill{}, err
+	}
+	fee := kernel.NewMoney(kernel.Decimal{}, b.cash.Currency())
+	if o.Filled.IsZero() {
+		fee = b.fee
+	}
+	b.book(o.Instrument, o.Side, qty, price, fee)
+	o.Filled = o.Filled.Add(qty)
+	if o.Remaining().IsZero() {
+		o.State = OrderFilled
+	}
+	b.execs++
+	exec := fiefs.FillID(string(id) + "-exec-" + strconv.Itoa(b.execs))
+	return execution.Fill{ID: exec, Quantity: qty, Price: price, Fee: fee, At: b.tick()}, nil
 }
 
 // fillable returns order id and the price it fills qty units at, or why it

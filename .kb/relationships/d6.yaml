@@ -1651,3 +1651,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-06579e2338e5
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-repeated
+    to: REQ-execution-fills-idempotent
+    created_at: 2026-12-23T02:46:15.539Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4f59e0bffba
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-repeated
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T02:46:15.592Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-587e9f5a215c
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-repeated
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T02:46:15.625Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68eda9be91ae
+  - type: executable_for
+    from: SYM-m1-fiefs-fief-test-order
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T02:50:07.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ecb871980a10

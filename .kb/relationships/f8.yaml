@@ -1266,3 +1266,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-434b37a30c67
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-testordercancelconfirmation
+    to: TEST-execution-intent
+    created_at: 2026-12-23T02:49:17.115Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-590107e3e023
