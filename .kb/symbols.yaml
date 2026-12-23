@@ -263501,17 +263501,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-fiefs-budget
-  - id: SYM-m1-fiefs-lease-test-testrestoreexitreserveofasalestillreserved
-    title: TestRestoreExitReserveOfASaleStillReserved
-    status: active
-    sourceFile: internal/fiefs/lease_test.go
-    origin:
-      kind: agent
-      ref: Design session rulings on seven edge cases of proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
-      recorded_at: 2026-12-23T05:18:42.200Z
-    relationships:
-      - type: executable_for
-        target: TEST-fiefs-budget
   - id: SYM-m1-fiefs-lease-test-testcancelkeepstheagentshigherfeeestimate
     title: TestCancelKeepsTheAgentsHigherFeeEstimate
     status: active
@@ -263520,6 +263509,44 @@ symbols:
       kind: agent
       ref: Design session rulings on seven edge cases of proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
       recorded_at: 2026-12-23T05:24:47.310Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-fief-fief-settledorders
+    title: Fief.settledOrders
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Design session rulings on the buy fee floor and the reactivation gate, proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T05:48:16.723Z
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-lifecycle
+      - type: implements
+        target: REQ-fiefs-reactivation-needs-exit-reserve
+  - id: SYM-m1-fiefs-fief-test-testreactivationneedssettledbooks
+    title: TestReactivationNeedsSettledBooks
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the buy fee floor and the reactivation gate, proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T05:48:22.490Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-lease-test-testrestoreexitreserveneedssettledbooks
+    title: TestRestoreExitReserveNeedsSettledBooks
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the buy fee floor and the reactivation gate, proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T05:51:52.160Z
     relationships:
       - type: executable_for
         target: TEST-fiefs-budget

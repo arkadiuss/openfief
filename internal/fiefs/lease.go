@@ -83,7 +83,7 @@ type ReservationID string
 
 // Reservation is what the lease holds for one intent until it is filled,
 // released or killed (P-13, not decided). A buy's holds its notional with its
-// fee allowance, and the exit-fee reserve of the units it buys; a sale's holds
+// estimated fee, and the exit-fee reserve of the units it buys; a sale's holds
 // the units it sells, so two sales never sell the same units, the exit-fee
 // reserve it claimed for them from the holding, and the part of its estimated
 // fee that reserve does not cover.
@@ -98,7 +98,7 @@ type Reservation struct {
 	// sale's bring.
 	Limit kernel.Money
 	// Notional is what the reservation itself still holds of the lease: for a
-	// buy, its units at the limit price and its fee allowance, less what its
+	// buy, its units at the limit price and its estimated fee, less what its
 	// fills cost; for a sale, what is left of the part of its estimated fee
 	// the exit-fee reserve does not cover, which is what the agent reserved
 	// for an extra order.
@@ -125,9 +125,11 @@ type Reservation struct {
 func (r *Reservation) Uses() kernel.Money { return sum(r.Notional, r.Exit) }
 
 // BuyReservation is what a buy asks the lease for: the units of one
-// instrument it buys, the limit price each costs at most, and the most its
-// fills may charge in fees. The lease adds the exit-fee reserve, the fee
-// schedule's fee for selling those units at the limit.
+// instrument it buys, the limit price each costs at most, and the fee the
+// agent expects its fills to charge. The lease reserves the larger of that
+// and the fee schedule's fee for the units at the limit, and adds the
+// exit-fee reserve, the fee schedule's fee for selling those units at the
+// limit.
 type BuyReservation struct {
 	Instrument ledger.Instrument
 	Units      kernel.Quantity
@@ -268,12 +270,14 @@ func (b *Budget) Available() kernel.Money {
 	return difference(b.lease.amount, b.Used())
 }
 
-// Reserve holds a buy's notional, its units at the limit price and its fee
-// allowance, and the exit-fee reserve of its units, the fee schedule's fee for
-// selling them at the limit (P-13). It fails with ErrNotAvailable when the two
-// together are more than is available, so two intents can never both be
-// funded past the lease, and a fief never uses its whole lease without the
-// exit of what it holds covered.
+// Reserve holds a buy's notional, its units at the limit price and its fee,
+// and the exit-fee reserve of its units, the fee schedule's fee for selling
+// them at the limit (P-13). Its fee is the larger of the agent's estimate and
+// the fee schedule's fee for buying its units at the limit: the agent's
+// estimate is a label, and a label never lowers a control. It fails with
+// ErrNotAvailable when the two together are more than is available, so two
+// intents can never both be funded past the lease, and a fief never uses its
+// whole lease without the exit of what it holds covered.
 func (b *Budget) Reserve(id ReservationID, r *BuyReservation, fees FeeSchedule) (Budget, error) {
 	if err := b.positive(r.Limit); err != nil {
 		return Budget{}, err
@@ -284,11 +288,13 @@ func (b *Budget) Reserve(id ReservationID, r *BuyReservation, fees FeeSchedule) 
 	if r.Units.Sign() <= 0 {
 		return Budget{}, fmt.Errorf("%w: a buy of no units", ErrInvalidAmount)
 	}
-	exit, err := b.scheduled(fees, r.Units, r.Limit)
+	// One execution's fee, buying the units or selling them, at the limit.
+	scheduled, err := b.scheduled(fees, r.Units, r.Limit)
 	if err != nil {
 		return Budget{}, err
 	}
-	res := Reservation{ID: id, Instrument: r.Instrument, Units: r.Units, Limit: r.Limit, Notional: sum(r.Limit.Mul(r.Units.Decimal()), r.Fee), Exit: exit}
+	fee := larger(r.Fee, scheduled)
+	res := Reservation{ID: id, Instrument: r.Instrument, Units: r.Units, Limit: r.Limit, Notional: sum(r.Limit.Mul(r.Units.Decimal()), fee), Exit: scheduled}
 	return b.add(&res, res.Uses())
 }
 
@@ -378,7 +384,7 @@ func (b *Budget) Release(id ReservationID) (Budget, Released, error) {
 // rata (shareRounding). For a sale, it gives back the unfilled units, at most
 // what it still holds, to the holding (Reservation.Unsold).
 //
-// Either way it keeps the order's whole reserved fee: a buy's fee allowance,
+// Either way it keeps the order's whole reserved fee: a buy's estimated fee,
 // in its notional, and a sale's claimed exit-fee reserve and own fee, the
 // agent's estimate where it was higher than the schedule's. Nothing is
 // recomputed down mid-flight, not even to the fee schedule's fee for the

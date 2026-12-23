@@ -184,8 +184,9 @@ func (o *Order) Pending() kernel.Quantity {
 	return left
 }
 
-// Confirmed says whether the broker confirmed the order cancelled or filled,
-// which a revoked fief's hand-over waits for (fiefs.Fief.HandOver).
+// Confirmed says whether the order is confirmed done, cancelled, filled or
+// reconciled, which a revoked fief's hand-over and a suspended fief's
+// reactivation wait for (fiefs.Fief.HandOver, fiefs.Fief.ReapproveWith).
 func (o *Order) Confirmed() bool {
 	switch o.State {
 	case OrderFilled, OrderCancelled, OrderCommitted, OrderReconciled:

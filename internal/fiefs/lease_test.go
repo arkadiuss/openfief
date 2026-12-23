@@ -161,12 +161,20 @@ func TestBudgetFollowsP12(t *testing.T) {
 			want: want{"0", "600", "0", "4400", "50"},
 		},
 		{
-			name: "a buy reserves its fee and the exit-fee reserve of selling its units",
+			name: "a buy's fee is the fee schedule's when the agent expects less, with the exit-fee reserve of selling its units",
 			run: func(t *testing.T, b fiefs.Budget) (fiefs.Budget, kernel.Money) {
 				t.Helper()
 				return must(t)(b.Reserve("i-1", buyReservation(t, 10, "100", "1"), minFee())), kernel.Money{}
 			},
-			want: want{"1011", "0", "0", "3989", ""},
+			want: want{"1020", "0", "0", "3980", ""},
+		},
+		{
+			name: "a buy's fee is the agent's when it expects more than the fee schedule",
+			run: func(t *testing.T, b fiefs.Budget) (fiefs.Budget, kernel.Money) {
+				t.Helper()
+				return must(t)(b.Reserve("i-1", buyReservation(t, 10, "100", "15"), minFee())), kernel.Money{}
+			},
+			want: want{"1025", "0", "0", "3975", ""},
 		},
 		{
 			name: "a sale reservation uses its whole estimated fee, nothing offset by its proceeds",
@@ -190,10 +198,10 @@ func TestBudgetFollowsP12(t *testing.T) {
 			name: "a fief that used its whole lease, its exit-fee reserve included, can still exit",
 			run: func(t *testing.T, b fiefs.Budget) (fiefs.Budget, kernel.Money) {
 				t.Helper()
-				b = buyWith(t, &b, 1000, "4990", "0", minFee())
-				return must(t)(b.ReserveSale("s-1", saleReservation(t, 1000, "5", "0"), minFee())), kernel.Money{}
+				b = buyWith(t, &b, 996, "4980", "10", minFee())
+				return must(t)(b.ReserveSale("s-1", saleReservation(t, 996, "5", "0"), minFee())), kernel.Money{}
 			},
-			want: want{"10", "4990", "0", "0", ""},
+			want: want{"10", "4980", "10", "0", ""},
 		},
 		{
 			name: "a top-up fills the shortfall, keeps the rest in the sleeve and leaves the lease as it was",
@@ -400,12 +408,20 @@ func TestBudgetBooksBreaches(t *testing.T) {
 		}, []fiefs.Breach{fiefs.BreachPastFeeSchedule}, "102"},
 		{"a buy's fee past its reservation, split at the fee schedule", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
 			t.Helper()
-			// 5 PLN reserved for the fee, which the schedule makes 10 PLN:
-			// of the 12 PLN charged, 2 PLN pass the schedule and 5 PLN
-			// within it pass the reservation.
+			// Reserved under a schedule that charged nothing, so 5 PLN, the
+			// agent's estimate, for the fee; filled once the schedule makes
+			// it 10 PLN: of the 12 PLN charged, 2 PLN pass the schedule and
+			// 5 PLN within it pass the reservation, a bug signal.
 			b = must(t)(b.Reserve("i-1", buyReservation(t, 1, "100", "5"), noFees()))
 			return mustBook(t)(b.Commit("i-1", purchase(t, 1, "100", "12"), minFee()))
 		}, []fiefs.Breach{fiefs.BreachPastFeeSchedule, fiefs.BreachPastReservation}, "112"},
+		{"a buy reserves the fee schedule's fee whatever the agent expects", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
+			t.Helper()
+			// The agent expects 5 PLN; the schedule's 10 PLN is reserved,
+			// and of the 12 PLN charged only the 2 PLN past it breaches.
+			b = must(t)(b.Reserve("i-1", buyReservation(t, 1, "100", "5"), minFee()))
+			return mustBook(t)(b.Commit("i-1", purchase(t, 1, "100", "12"), minFee()))
+		}, []fiefs.Breach{fiefs.BreachPastFeeSchedule}, "122"},
 		{"a sale of more units than the fief holds", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
 			t.Helper()
 			b = buy(t, &b, 10, "1000", "0")
@@ -566,21 +582,23 @@ func TestLateFillAfterACancelCarriesTheWholeMinimumFee(t *testing.T) {
 }
 
 // TestExitFeeReserveCoversTheRoundTrip follows the round trip P-13 reserves.
-// A buy of 998 units at a 5 PLN limit under a fee schedule of 0.1% with a
-// 10 PLN minimum reserves its notional, 4,990 PLN, and the 10 PLN fee of
-// selling its units, which leaves the 5,000 PLN lease fully used; the buy's
-// fill moves the reserve to the holding. A sale of all 998 at a 5 PLN limit
-// claims it and reserves nothing more. The broker fills 1 unit first and
-// charges the whole 10 PLN fee on it, which the reserve pays: no breach. The
-// order is cancelled: the end state is consistent, with nothing left of the
-// reserve for the 997 units still held, whose complete exit reserves what is
-// available, while a split order whose fee does not fit is refused.
+// A buy of 996 units at a 5 PLN limit under a fee schedule of 0.1% with a
+// 10 PLN minimum reserves its notional, 4,980 PLN, the schedule's 10 PLN fee
+// of buying them, though the agent expects none, and the 10 PLN fee of
+// selling them, which leaves the 5,000 PLN lease fully used; the buy's fill
+// charges its 10 PLN fee and moves the exit-fee reserve to the holding. A
+// sale of all 996 at a 5 PLN limit claims it and reserves nothing more. The
+// broker fills 1 unit first and charges the whole 10 PLN fee on it, which
+// the reserve pays: no breach. The order is cancelled: the end state is
+// consistent, with nothing left of the reserve for the 995 units still held,
+// whose complete exit reserves what is available, while a split order whose
+// fee does not fit is refused.
 func TestExitFeeReserveCoversTheRoundTrip(t *testing.T) {
 	t.Parallel()
 	b := newBudget(t)
-	b = must(t)(b.Reserve("b-1", buyReservation(t, 998, "5", "0"), minFee()))
+	b = must(t)(b.Reserve("b-1", buyReservation(t, 996, "5", "0"), minFee()))
 	(&want{"5000", "0", "0", "0", ""}).check(t, &b, kernel.Money{})
-	b, booking := mustBook(t)(b.Commit("b-1", purchase(t, 998, "4990", "0"), minFee()))
+	b, booking := mustBook(t)(b.Commit("b-1", purchase(t, 996, "4980", "10"), minFee()))
 	if booking.Breached() {
 		t.Fatalf("the buy breached: %v", booking.Breaches)
 	}
@@ -588,7 +606,7 @@ func TestExitFeeReserveCoversTheRoundTrip(t *testing.T) {
 	equalMoney(t, "exit-fee reserve", b.ExitReserve(testa(t)), pln(t, "10"))
 	equalMoney(t, "used", b.Used(), pln(t, "5000"))
 
-	b = must(t)(b.ReserveSale("s-1", saleReservation(t, 998, "5", "0"), minFee()))
+	b = must(t)(b.ReserveSale("s-1", saleReservation(t, 996, "5", "0"), minFee()))
 	r, _ := b.Reservation("s-1")
 	equalMoney(t, "claimed", r.Exit, pln(t, "10"))
 	equalMoney(t, "own fee", r.Notional, pln(t, "0"))
@@ -598,34 +616,37 @@ func TestExitFeeReserveCoversTheRoundTrip(t *testing.T) {
 	if booking.Breached() {
 		t.Fatalf("the partial fill breached: %v", booking.Breaches)
 	}
-	b, released, err := b.ReleaseUnfilled("s-1", &fiefs.Unfilled{Units: units(997)})
-	if err != nil || !released.Units.Equal(units(997)) || !released.Returned.IsZero() {
+	b, released, err := b.ReleaseUnfilled("s-1", &fiefs.Unfilled{Units: units(995)})
+	if err != nil || !released.Units.Equal(units(995)) || !released.Returned.IsZero() {
 		t.Fatalf("the cancel: %+v, %v", released, err)
 	}
 	b = mustRelease(t)(b.Release("s-1"))
-	(&want{"0", "4985", "10", "5", ""}).check(t, &b, kernel.Money{})
-	if !b.Units(testa(t)).Equal(units(997)) || !b.ExitReserve(testa(t)).IsZero() || len(b.Reservations()) != 0 {
+	(&want{"0", "4975", "20", "5", ""}).check(t, &b, kernel.Money{})
+	if !b.Units(testa(t)).Equal(units(995)) || !b.ExitReserve(testa(t)).IsZero() || len(b.Reservations()) != 0 {
 		t.Errorf("after the cancel: %s units, exit-fee reserve %s, %d reservations", b.Units(testa(t)), b.ExitReserve(testa(t)), len(b.Reservations()))
 	}
 	if _, err := b.ReserveSale("s-2", saleReservation(t, 500, "5", "0"), minFee()); !errors.Is(err, fiefs.ErrNotAvailable) {
 		t.Errorf("a split order whose fee does not fit: err = %v; want ErrNotAvailable", err)
 	}
-	exit := must(t)(b.ReserveSale("s-2", saleReservation(t, 997, "5", "0"), minFee()))
+	exit := must(t)(b.ReserveSale("s-2", saleReservation(t, 995, "5", "0"), minFee()))
 	equalMoney(t, "the complete exit's own fee", exit.Usage().Reserved, pln(t, "5"))
 }
 
 // TestFiefCannotUseItsWholeLeaseWithoutItsExit checks that a buy whose
-// notional fits the lease but whose exit-fee reserve does not is refused, so
-// no fief reaches a fully used lease with the exit of what it bought
-// uncovered, and that a buy that leaves the lease fully used holds the
-// reserve.
+// notional fits the lease but whose own fee or exit-fee reserve does not is
+// refused, so no fief reaches a fully used lease with the exit of what it
+// bought uncovered: the agent's estimate of no fee does not lower the
+// schedule's. A buy that leaves the lease fully used holds the reserve.
 func TestFiefCannotUseItsWholeLeaseWithoutItsExit(t *testing.T) {
 	t.Parallel()
 	b := newBudget(t)
 	if _, err := b.Reserve("b-1", buyReservation(t, 1000, "5", "0"), minFee()); !errors.Is(err, fiefs.ErrNotAvailable) {
 		t.Fatalf("a buy of the whole lease with no room for its exit: err = %v; want ErrNotAvailable", err)
 	}
-	b = buyWith(t, &b, 998, "4990", "0", minFee())
+	if _, err := b.Reserve("b-1", buyReservation(t, 998, "5", "0"), minFee()); !errors.Is(err, fiefs.ErrNotAvailable) {
+		t.Fatalf("a buy with room for its exit but not for the schedule's fee of buying: err = %v; want ErrNotAvailable", err)
+	}
+	b = buyWith(t, &b, 996, "4980", "10", minFee())
 	u := b.Usage()
 	equalMoney(t, "exit-fee reserve", u.ExitReserve, pln(t, "10"))
 	equalMoney(t, "available", b.Available(), pln(t, "0"))
@@ -1135,28 +1156,28 @@ func TestCompleteExitAboveItsLimitNeverBreaches(t *testing.T) {
 // TestExitShortfalls checks what a holding's exit-fee reserve lacks once a
 // sale's fill spent it on its fee and a cancel gave the unsold units back:
 // the 10 PLN spent less the sold unit's share of the 10 PLN claimed, rounded
-// down, with none held. Restoring it takes what is available and
-// is refused when that is not enough.
+// down, with none held. Restoring it takes what is available and is refused
+// when that is not enough.
 func TestExitShortfalls(t *testing.T) {
 	t.Parallel()
 	b := newBudget(t)
-	b = buyWith(t, &b, 998, "4990", "0", minFee())
+	b = buyWith(t, &b, 996, "4980", "10", minFee())
 	if gaps := b.ExitShortfalls(); len(gaps) != 0 {
 		t.Fatalf("a whole reserve lacks %v", gaps)
 	}
-	b = must(t)(b.ReserveSale("s-1", saleReservation(t, 998, "5", "0"), minFee()))
+	b = must(t)(b.ReserveSale("s-1", saleReservation(t, 996, "5", "0"), minFee()))
 	if gaps := b.ExitShortfalls(); len(gaps) != 0 {
 		t.Fatalf("a reserve a sale claimed lacks %v", gaps)
 	}
 	b, _ = mustBook(t)(b.Sell("s-1", sale(t, 1, "5", "5", "10"), minFee()))
-	b = mustRelease(t)(b.ReleaseUnfilled("s-1", &fiefs.Unfilled{Units: units(997)}))
+	b = mustRelease(t)(b.ReleaseUnfilled("s-1", &fiefs.Unfilled{Units: units(995)}))
 	b = mustRelease(t)(b.Release("s-1"))
 	gaps := b.ExitShortfalls()
-	if len(gaps) != 1 || gaps[0].Instrument != testa(t) || !gaps[0].Units.Equal(units(997)) {
-		t.Fatalf("ExitShortfalls = %+v; want one, of 997 units of TESTA", gaps)
+	if len(gaps) != 1 || gaps[0].Instrument != testa(t) || !gaps[0].Units.Equal(units(995)) {
+		t.Fatalf("ExitShortfalls = %+v; want one, of 995 units of TESTA", gaps)
 	}
 	equalMoney(t, "reserve", gaps[0].Reserve, pln(t, "0"))
-	equalMoney(t, "lacks", gaps[0].Lacks, pln(t, "9.98997996"))
+	equalMoney(t, "lacks", gaps[0].Lacks, pln(t, "9.98995984"))
 	equalMoney(t, "available", b.Available(), pln(t, "5"))
 	if _, _, err := b.RestoreExitReserve(); !errors.Is(err, fiefs.ErrNotAvailable) {
 		t.Errorf("restoring more than is available: err = %v; want ErrNotAvailable", err)
@@ -1166,10 +1187,29 @@ func TestExitShortfalls(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	equalMoney(t, "given", given, pln(t, "9.98997996"))
-	equalMoney(t, "exit-fee reserve", restored.ExitReserve(testa(t)), pln(t, "9.98997996"))
+	equalMoney(t, "given", given, pln(t, "9.98995984"))
+	equalMoney(t, "exit-fee reserve", restored.ExitReserve(testa(t)), pln(t, "9.98995984"))
 	if gaps := restored.ExitShortfalls(); len(gaps) != 0 {
 		t.Errorf("after restoring: %+v", gaps)
+	}
+}
+
+// TestRestoreExitReserveNeedsSettledBooks checks that a sale still reserved
+// counts what it spent past its sold units' share as soon as its fill is
+// booked, and that restoring the exit-fee reserve is refused while it is
+// still reserved, however much is available.
+func TestRestoreExitReserveNeedsSettledBooks(t *testing.T) {
+	t.Parallel()
+	b := newBudget(t)
+	b = buyWith(t, &b, 996, "4980", "10", minFee())
+	b = must(t)(b.ReserveSale("s-1", saleReservation(t, 996, "5", "0"), minFee()))
+	b, _ = mustBook(t)(b.Sell("s-1", sale(t, 1, "5", "5", "10"), minFee()))
+	if gaps := b.ExitShortfalls(); len(gaps) != 1 || !gaps[0].Lacks.Equal(pln(t, "9.98995984")) {
+		t.Errorf("with the sale still reserved: %+v; want 9.98995984 PLN lacking", gaps)
+	}
+	b = must(t)(b.ChangeLease(lease(t, "6000")))
+	if _, _, err := b.RestoreExitReserve(); !errors.Is(err, fiefs.ErrNotSettled) {
+		t.Errorf("restoring with the sale still reserved: err = %v; want ErrNotSettled", err)
 	}
 }
 
@@ -1191,34 +1231,4 @@ func TestExitShortfallsHaveNoRoundingDust(t *testing.T) {
 		t.Errorf("ExitShortfalls = %+v; want none", gaps)
 	}
 	equalMoney(t, "exit-fee reserve", b.ExitReserve(testa(t)), pln(t, "6.66666666"))
-}
-
-// TestRestoreExitReserveOfASaleStillReserved checks that a sale still
-// reserved counts what it spent past its sold units' share as soon as its
-// fill is booked, and that restoring the exit-fee reserve then gives the sale back what it
-// spent past its sold units' share, so once its cancel is released the
-// holding lacks nothing.
-func TestRestoreExitReserveOfASaleStillReserved(t *testing.T) {
-	t.Parallel()
-	b := newBudget(t)
-	b = buyWith(t, &b, 998, "4990", "0", minFee())
-	b = must(t)(b.ReserveSale("s-1", saleReservation(t, 998, "5", "0"), minFee()))
-	b, _ = mustBook(t)(b.Sell("s-1", sale(t, 1, "5", "5", "10"), minFee()))
-	if gaps := b.ExitShortfalls(); len(gaps) != 1 || !gaps[0].Lacks.Equal(pln(t, "9.98997996")) {
-		t.Errorf("with the sale still reserved: %+v; want 9.98997996 PLN lacking", gaps)
-	}
-	b = must(t)(b.ChangeLease(lease(t, "5010")))
-	b, given, err := b.RestoreExitReserve()
-	if err != nil {
-		t.Fatal(err)
-	}
-	equalMoney(t, "given", given, pln(t, "9.98997996"))
-	r, _ := b.Reservation("s-1")
-	equalMoney(t, "the sale's exit-fee reserve", r.Exit, pln(t, "9.98997996"))
-	b = mustRelease(t)(b.ReleaseUnfilled("s-1", &fiefs.Unfilled{Units: units(997)}))
-	b = mustRelease(t)(b.Release("s-1"))
-	if gaps := b.ExitShortfalls(); len(gaps) != 0 {
-		t.Errorf("ExitShortfalls = %+v; want none", gaps)
-	}
-	equalMoney(t, "exit-fee reserve", b.ExitReserve(testa(t)), pln(t, "9.98997996"))
 }

@@ -9,11 +9,11 @@
 // its tests uses it:
 //
 //   - P-24, the fief lifecycle: Transition and the methods of Fief, with a
-//     revoked fief's hand-over of its holdings to the owner, once every one
-//     of its orders is confirmed cancelled or filled, and a suspended fief's
-//     reactivation, refused while a holding lacks its exit-fee reserve
-//     (Budget.ExitShortfalls) unless the step restores it
-//     (Fief.ReapproveWith).
+//     revoked fief's hand-over of its holdings to the owner and a suspended
+//     fief's reactivation, each once every one of its orders is confirmed
+//     done and no reservation is open, the reactivation refused while a
+//     holding lacks its exit-fee reserve (Budget.ExitShortfalls) unless the
+//     step restores it (Fief.ReapproveWith).
 //   - P-12, the lease accounting basis: Budget, P-11 (c)'s budget ledger for
 //     one fief, with its usage and its available amount, gains that add no
 //     buying power, losses and fees as one shortfall, and sale proceeds that
@@ -21,8 +21,10 @@
 //     sleeve.
 //   - P-13, reserve before approval: Budget.Reserve, Budget.ReserveSale,
 //     Budget.Commit, Budget.Sell, Budget.ReleaseUnfilled and Budget.Release,
-//     with the round trip reserved: a buy reserves the exit-fee reserve of
-//     its units as a FeeSchedule the caller passes in estimates, which stays
+//     with the round trip reserved: a buy reserves at least a FeeSchedule's
+//     fee for its units, whatever the agent estimated, and the exit-fee
+//     reserve of its units as the FeeSchedule the caller passes in
+//     estimates, which stays
 //     with the holding while the fief holds them and pays a sale's fee first,
 //     so a sale reserves only what its estimated fee is more than its units'
 //     share of it, nothing offset by expected proceeds. A fill is the
