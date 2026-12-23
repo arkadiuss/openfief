@@ -233,9 +233,9 @@ func installPublished(ctx context.Context, k *kube, logf func(string, ...any)) e
 		func() error { return k.removeClusterScoped(ctx, logf) },
 		func() error {
 			logf("e2e: installing CloudNativePG from the published release")
-			return applyCNPG(ctx, k, b.cnpg)
+			return installPublishedCNPG(ctx, k, logf, b.cnpg)
 		},
-		func() error { return kubectlApply(ctx, logf, "the published release's CRDs", b.crds) },
+		func() error { return kubectlApply(ctx, logf, "the published release's CRDs", b.crds, false) },
 		func() error {
 			signer, trustErr := trustSigner(ctx, k, reg, logf)
 			if trustErr != nil {
@@ -243,14 +243,14 @@ func installPublished(ctx context.Context, k *kube, logf func(string, ...any)) e
 			}
 			return buildCLI(ctx, reg, signer, logf)
 		},
-		func() error { return kubectlApply(ctx, logf, "the published release's database", b.database) },
+		func() error { return kubectlApply(ctx, logf, "the published release's database", b.database, false) },
 		func() error { return waitDatabase(ctx, k, logf) },
 		func() error {
 			install, editErr := withoutDefaultSleeves(b.install)
 			if editErr != nil {
 				return editErr
 			}
-			return kubectlApply(ctx, logf, "the published release's install, its core without default sleeves", install)
+			return kubectlApply(ctx, logf, "the published release's install, its core without default sleeves", install, false)
 		},
 		func() error { return waitDeployments(ctx, k, b) },
 	}
@@ -260,6 +260,16 @@ func installPublished(ctx context.Context, k *kube, logf func(string, ...any)) e
 		}
 	}
 	return nil
+}
+
+// installPublishedCNPG installs CloudNativePG from the published release with kubectl, as its owner did, so the
+// upgrade applies the candidate's manifest over fields kubectl owns. It forces them: the bundle run before this one
+// leaves the checkout's CloudNativePG, whose fields belong to the suite. The upgrade itself forces nothing.
+func installPublishedCNPG(ctx context.Context, k *kube, logf func(string, ...any), manifest []byte) error {
+	if err := kubectlApply(ctx, logf, "the published release's CloudNativePG", manifest, true); err != nil {
+		return err
+	}
+	return waitCNPG(ctx, k)
 }
 
 // withoutDefaultSleeves returns install with the core started with --ensure-defaults=false, as the published
@@ -328,12 +338,16 @@ func waitDeployments(ctx context.Context, k *kube, b *bundle) error {
 }
 
 // kubectlApply runs `kubectl apply --server-side -f -` over manifest, the install guide's command for one file of
-// the bundle, with the kubeconfig the suite uses.
-func kubectlApply(ctx context.Context, logf func(string, ...any), what string, manifest []byte) error {
+// the bundle, with the kubeconfig the suite uses, taking over fields another field
+// manager owns only with force, which the guide's command never does.
+func kubectlApply(ctx context.Context, logf func(string, ...any), what string, manifest []byte, force bool) error {
 	logf("e2e: kubectl apply --server-side: %s", what)
 	ctx, cancel := context.WithTimeout(ctx, kubectlTimeout)
 	defer cancel()
 	cmd := exec.CommandContext(ctx, "kubectl", "apply", "--server-side", "-f", "-")
+	if force {
+		cmd.Args = append(cmd.Args, "--force-conflicts")
+	}
 	cmd.Stdin = bytes.NewReader(manifest)
 	out, err := cmd.CombinedOutput()
 	if err != nil {
@@ -524,15 +538,15 @@ func upgradeAsGuided(t *testing.T, k *kube, published, candidate *bundle) {
 			if bytes.Equal(published.cnpg, candidate.cnpg) {
 				return nil
 			}
-			if err := kubectlApply(ctx, t.Logf, "the candidate's CloudNativePG", candidate.cnpg); err != nil {
+			if err := kubectlApply(ctx, t.Logf, "the candidate's CloudNativePG", candidate.cnpg, false); err != nil {
 				return err
 			}
-			return waitFor(ctx, rolloutTimeout, k.deploymentAvailable("cnpg-system", "cnpg-controller-manager"))
+			return waitCNPG(ctx, k)
 		},
-		func() error { return kubectlApply(ctx, t.Logf, "the candidate's CRDs", candidate.crds) },
-		func() error { return kubectlApply(ctx, t.Logf, "the candidate's database", candidate.database) },
+		func() error { return kubectlApply(ctx, t.Logf, "the candidate's CRDs", candidate.crds, false) },
+		func() error { return kubectlApply(ctx, t.Logf, "the candidate's database", candidate.database, false) },
 		func() error { return waitDatabase(ctx, k, t.Logf) },
-		func() error { return kubectlApply(ctx, t.Logf, "the candidate's install", candidate.install) },
+		func() error { return kubectlApply(ctx, t.Logf, "the candidate's install", candidate.install, false) },
 		func() error { return waitDeployments(ctx, k, candidate) },
 	} {
 		if err := step(); err != nil {
