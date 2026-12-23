@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/kernel"
-	"github.com/arkadiuss/openfief/internal/views/ui"
+	"github.com/arkadiuss/openfief/internal/views/app/answer"
 )
 
 // The Ask box answers its fixed commands itself, before any model (D-203), so
@@ -22,7 +22,7 @@ func TestNoCaseIsOneOfTheBoxsCommands(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, c := range loadCases(t) {
-		if ui.AskAnswersItself(c.Question, today) {
+		if answer.AnswersItself(c.Question, today) {
 			t.Errorf("%s %q is answered by the box's matcher, so no model would see it in production: word it so it reaches the model", c.ID, c.Question)
 		}
 	}
@@ -37,7 +37,7 @@ func TestTheRewordedCasesWereCommandsAndNoLongerAre(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, q := range []string{"Show me the Demo World ETF", "What needs my attention?", "Show me Demo ETF", "Show me the Demo XTB account"} {
-		if !ui.AskAnswersItself(q, today) {
+		if !answer.AnswersItself(q, today) {
 			t.Errorf("%q is no longer one of the box's commands: the case reworded from it needs no rewording", q)
 		}
 	}
@@ -45,7 +45,7 @@ func TestTheRewordedCasesWereCommandsAndNoLongerAre(t *testing.T) {
 		"Who holds the Demo World ETF, and at what price?", "Is there anything I should look at today?",
 		"Pull up Demo ETF for me", "What is in the Demo XTB account?",
 	} {
-		if ui.AskAnswersItself(q, today) {
+		if answer.AnswersItself(q, today) {
 			t.Errorf("%q is one of the box's commands", q)
 		}
 	}

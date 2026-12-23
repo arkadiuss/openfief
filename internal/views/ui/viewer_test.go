@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	modelsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/models/v1"
+	"github.com/arkadiuss/openfief/internal/modelrouter"
 )
 
 // TestUIReadsAsTheSignedInPerson pins what D-163 and D-210 rest on: the UI
@@ -145,15 +145,15 @@ func TestAskBoxOfAViewerSeesOnlyTheirGrantedAccounts(t *testing.T) {
 	// The model path: the tool names the other account, finds nothing, and what
 	// the model is sent never holds its name.
 	h.askModel.say(
-		scriptedReply{calls: []*modelsv1.ToolCall{toolCall("show", `{"name":"Synthetic brokerage","kind":"account"}`)}},
+		scriptedReply{calls: []modelrouter.ToolCall{toolCall("show", `{"name":"Synthetic brokerage","kind":"account"}`)}},
 		scriptedReply{text: "I found no such account."},
 	)
 	rec = h.asks(t, viewerSession, "tell me about the synthetic brokerage in full")
 	wantStatus(t, rec, http.StatusOK)
 	for _, req := range h.askModel.requests {
 		for _, m := range req {
-			if strings.Contains(m.GetMessage().GetContent(), `"label":"Synthetic brokerage"`) && m.GetMessage().GetRole() == modelsv1.MessageRole_MESSAGE_ROLE_TOOL {
-				t.Errorf("the model was sent the other account's name in a tool result: %s", m.GetMessage().GetContent())
+			if strings.Contains(m.Content, `"label":"Synthetic brokerage"`) && m.Role == modelrouter.MessageTool {
+				t.Errorf("the model was sent the other account's name in a tool result: %s", m.Content)
 			}
 		}
 	}

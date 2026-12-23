@@ -763,13 +763,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-abbdcd93307c
   - type: executable_for
-    from: SYM-ask-model-ask-test-go-no-attention-raise
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:23:32.264Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b926f41d67cb
-  - type: executable_for
     from: SYM-viewers-internal-identity-app-people-test-testrevokeviewer
     to: TEST-identity-people-app
     created_at: 2026-11-13T20:35:34.201Z
@@ -924,13 +917,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-52719c35f9c9
   - type: executable_for
-    from: SYM-d224-askhistory-test-go-repeated
-    to: TEST-ui-ask-history
-    created_at: 2026-11-21T10:37:59.898Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-19a7a6f61e5d
-  - type: executable_for
     from: SYM-d226-plugins-eodhd-quote-test-go-testlookupquoterefuses
     to: TEST-valuation-eodhd-quote-lookup
     created_at: 2026-11-21T14:00:00.000Z
@@ -1035,3 +1021,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8aebdb38768a
+  - type: executable_for
+    from: SYM-a1-internal-ask-app-ask-test-test-the-routers-errors-are-outcomes
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:15:21.793Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-debfbdeea383

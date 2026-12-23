@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-3-no-plugin-reaches-the-router",
+  "sourceFile": "internal/ask/app/ports.go",
+  "symbol": "Router",
+  "verdict": "keeps",
+  "note": "Is a Go port inside the core; no RPC exposes its Generate or Permits to a plugin. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:ab63c92ce2e6f55393efeb5418a7936cdcf58b7b14b72b2a1f6355bc7d6bcaea",
+  "codeHash": "sha256:f0d02b986a0fd49bb45f063510ceab8463d30c34089875ebcfb1f710c8902f3b",
+  "startLine": 39,
+  "endLine": 53,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

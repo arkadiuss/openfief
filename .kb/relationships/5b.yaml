@@ -1147,3 +1147,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4b48c99ff2d1
+  - type: covered_by
+    from: SYM-d225-internal-views-ui-askrun-askcheckthesis
+    to: TEST-ui-opinions-ask
+    created_at: 2026-12-23T10:31:01.205Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bbe997b80d5f
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-request-get-origin
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:41:10.234Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ead04e1eb5db
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-request-get-origin
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:41:10.249Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f950b5ed5df

@@ -1035,20 +1035,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-523e42cf473c
-  - type: implements
-    from: SYM-ask-model-ask-pb-go-generate-ask-request-get-tools
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:38:11.963Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-cdf587eeb037
-  - type: covered_by
-    from: SYM-ask-model-ask-pb-go-generate-ask-request-get-tools
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:38:12.001Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-bf9667b5d5f0
   - type: covered_by
     from: SYM-ms1-ui-models-tier-row
     to: TEST-ui-models
@@ -1245,3 +1231,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f30e9e933314
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-withheld-proto-message
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:44:50.268Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34f276ea8faf
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-withheld-proto-message
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:44:50.284Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2529e7a581e3

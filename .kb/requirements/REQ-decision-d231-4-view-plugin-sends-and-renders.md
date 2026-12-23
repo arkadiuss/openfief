@@ -29,7 +29,7 @@ A view plugin sends the question, with the tab's conversation for the Ask box (D
 
 ## Context
 
-Author decision D-231 (2026-11-27), imported from docs/DESIGN.md: every model conversation runs in the core, so that a tier is set by the component that fetched the data. Not built yet: it lands with A1, after the 2026.11.0-alpha.2 tag, when the Ask box's tool loop moves from the built-in UI into the core. Until then the UI runs the loop and assembles the messages, and no code implements this requirement.
+Author decision D-231 (2026-11-27), imported from docs/DESIGN.md: every model conversation runs in the core, so that a tier is set by the component that fetched the data. Built with A1 (2026-12-23) for the Ask box, in internal/ask: the UI sends the question, the session, the browser's address and the tab's earlier turns, and draws the answer, its cards and its outcome.
 
 ## Source
 

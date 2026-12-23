@@ -1315,62 +1315,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-64bd64d77351
-  - type: verified_by
-    from: SCEN-models-ask-question-ticket-and-caps
-    to: TEST-models-ask-door-tiers-and-tickets
-    created_at: 2026-11-27T07:43:26.691Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3f35c6e5004a
-  - type: verified_by
-    from: SCEN-models-ask-question-ticket-and-caps
-    to: TEST-models-ask-service-tiers-and-tickets
-    created_at: 2026-11-27T07:43:26.769Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-cfcb52e6d35c
-  - type: verified_by
-    from: SCEN-models-ask-question-ticket-and-caps
-    to: TEST-models-ask-ticket-caps
-    created_at: 2026-11-27T07:43:26.827Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7b148ef2ce1b
-  - type: verified_by
-    from: SCEN-models-ask-question-ticket-and-caps
-    to: TEST-models-ask-tickets-persisted
-    created_at: 2026-11-27T07:43:26.870Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-37dfaf11397d
-  - type: verified_by
-    from: SCEN-models-ask-tool-call-ids-unique
-    to: TEST-models-ask-ticket-tool-call-ids
-    created_at: 2026-12-22T17:01:03.829Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-fb5b388ece1c
-  - type: verified_by
-    from: SCEN-models-ask-tool-call-ids-unique
-    to: TEST-models-ask-door-tool-call-ids
-    created_at: 2026-12-22T17:01:03.939Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5a508a7d840a
-  - type: verified_by
-    from: SCEN-models-ask-tool-call-ids-unique
-    to: TEST-models-ask-service-tool-call-ids
-    created_at: 2026-12-22T17:01:04.035Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-469b8383058c
-  - type: verified_by
-    from: SCEN-models-ask-tool-call-ids-unique
-    to: TEST-models-ask-tickets-pg-tool-call-ids
-    created_at: 2026-12-22T17:01:04.102Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4a52515c9786
   - type: implements
     from: SYM-ask-followups-internal-modelrouter-app-guards-router-checkprices
     to: REQ-models-daily-budget
@@ -1392,3 +1336,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-faaa8016095f
+  - type: implements
+    from: SYM-ask-model-askmodel-go-ask-model-port
+    to: REQ-decision-d231-3-no-plugin-reaches-the-router
+    created_at: 2026-12-23T10:23:00.737Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f76f46d60a31
+  - type: covered_by
+    from: SYM-ask-model-askmodel-go-ask-model-port
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:23:00.754Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3284ee92d13b

@@ -882,27 +882,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-313379f36995
   - type: implements
-    from: SYM-ask-model-ask-pb-go-generate-ask-response-get-content
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:38:50.200Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-49e17cc04c56
-  - type: covered_by
-    from: SYM-ask-model-ask-pb-go-generate-ask-response-get-content
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:38:50.252Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0a24909f3d54
-  - type: executable_for
-    from: SYM-ask-model-ask-test-go-test-check-ask-tiers
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:58:42.692Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d568bbd533d1
-  - type: implements
     from: SYM-ask-model-asktools-go-tier-words
     to: REQ-decision-d203-1-ask-box-model
     created_at: 2026-11-13T18:59:09.370Z
@@ -1168,3 +1147,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-20c0787e7d6a
+  - type: covered_by
+    from: SYM-ask-model-asktools-go-tier-words
+    to: TEST-ui-ask-model-loop
+    created_at: 2026-12-23T10:24:35.830Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e1473da4b0b
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-thesis-string
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:43:42.660Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e47df3b97a44
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-thesis-string
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:43:42.688Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea0d53c227f4
+  - type: implements
+    from: SYM-a1-tools-askbench-modelclient-bench-ref
+    to: REQ-askbench-drives-the-boxs-loop
+    created_at: 2026-12-23T10:46:57.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b6414aa191d6
+  - type: covered_by
+    from: SYM-a1-tools-askbench-modelclient-bench-ref
+    to: TEST-askbench-runner
+    created_at: 2026-12-23T10:46:57.580Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0de929a102d

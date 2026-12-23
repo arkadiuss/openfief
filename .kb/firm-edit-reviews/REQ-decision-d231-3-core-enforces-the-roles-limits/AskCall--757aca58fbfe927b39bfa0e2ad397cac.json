@@ -4,10 +4,10 @@
   "sourceFile": "internal/modelrouter/askticket.go",
   "symbol": "AskCall",
   "verdict": "keeps",
-  "note": "Adds OffersTools so Release can return the tool round Take counted; the reserved output tokens are unchanged.",
+  "note": "Removed: it was one call's reservation in a ticket; the loop passes what is left as each call's maximum. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
   "statementHash": "sha256:3ee4a33fd4864ee3a3c85fb245b033d781128d87aa48c9b8984fdc3e01e1be18",
-  "codeHash": "sha256:746ee4eac228aeef5723a2260bb9564bc0cb92a109d6a96440a8dffb56ff4eec",
-  "startLine": 140,
-  "endLine": 143,
-  "recordedAt": "2026-12-23T08:33:05.589Z"
+  "codeHash": "removed",
+  "startLine": 0,
+  "endLine": 0,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
 }

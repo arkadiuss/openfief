@@ -909,20 +909,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-608386158054
-  - type: implements
-    from: SYM-ask-model-ask-pb-go-generate-ask-request-get-origin
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:37:55.418Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e8e19e33b418
-  - type: covered_by
-    from: SYM-ask-model-ask-pb-go-generate-ask-request-get-origin
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:37:55.479Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2bdd456272ac
   - type: executable_for
     from: SYM-audit-internal-views-ui-auditfakes_test-auditinrange
     to: TEST-ui-audit
@@ -1154,3 +1140,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-37496d80d489
+  - type: executable_for
+    from: SYM-a1-internal-ask-connectapi-ask-test-asking
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:27:14.430Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4e5f01b7dc8
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-page-enum
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:40:31.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5581a0b346d7
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-page-enum
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:40:31.607Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-565f92275129

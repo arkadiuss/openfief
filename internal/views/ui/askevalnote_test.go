@@ -37,7 +37,7 @@ func TestModelAnswersShowWhoAnsweredWithADisclaimerAndTheEvalLink(t *testing.T) 
 			want: []string{"Answered by m (not evaluated by OpenFief) · used none of your data.", noteDisclaimer, noteLinkText, noteDefaultURL},
 		},
 		{
-			name: "a refusal the model wrote is from it, as the header says", model: "p/m", reply: answerJSON(answerKindRefuse, "I can only read.", nil, nil, nil),
+			name: "a refusal the model wrote is from it, as the header says", model: "p/m", reply: answerJSON(answerKindRefuse, "I can only read.", nil, nil),
 			want: []string{"From m (not evaluated by OpenFief).", noteDisclaimer, noteLinkText},
 		},
 	}

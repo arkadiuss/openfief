@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-2-core-assembles-what-a-model-sees",
+  "sourceFile": "internal/ask/prompt.go",
+  "symbol": "SystemPrompt",
+  "verdict": "keeps",
+  "note": "The role's instructions are fixed text in the core; only the date and whether opinions are on vary. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:4842979db684934bf135dbd1c094a113064e34f3073a5125d5dc47bc26318918",
+  "codeHash": "sha256:1afa0a529abe69c984f1b8f4a06f51f2101b1c835d3ce16953b94472f0d0454d",
+  "startLine": 166,
+  "endLine": 173,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

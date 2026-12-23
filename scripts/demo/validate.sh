@@ -33,13 +33,14 @@ unknown_variables() {
 
 # guard_failures prints one line for each way the demo's spend guards (D-208) are wrong in the built demo with its model layer
 # ($1, a manifest stream), and nothing when they are right: the core's flags set the budget (a positive amount), the limits
-# per session and per address (10 an hour, 30 a day), 3 calls at once, the proxy whose address header it believes and
-# Turnstile's place in its policy; and the built-in UI's config has D-208's limits of one question and a site key, with its
+# per session and per address (10 an hour, 30 a day), 3 calls at once, D-208's limits of one question, the proxy whose address header it believes and
+# Turnstile's place in its policy; and the built-in UI's config has a site key, with its
 # grant approving the host of turnstileVerifyUrl as an egress host and the Secret ui--turnstile-secret.
 guard_failures() {
   local out="$1" args want flag budget
   args="$(gojq -r --yaml-input 'select(.kind == "Deployment" and .metadata.name == "openfief-core") | .spec.template.spec.containers[0].args[]' "$out")"
-  for want in --ask-questions-per-hour=10 --ask-questions-per-day=30 --ask-concurrent-calls=3 --allow-turnstile; do
+  for want in --ask-questions-per-hour=10 --ask-questions-per-day=30 --ask-concurrent-calls=3 --ask-tool-rounds=5 --ask-tool-calls=10 \
+    --ask-output-tokens=800 --ask-deadline=2m --allow-turnstile; do
     grep -qxF -- "$want" <<<"$args" || echo "the core's flags lack $want (D-208's guard)"
   done
   for flag in --client-ip-header --trusted-proxies --ask-queue-wait; do
@@ -57,9 +58,7 @@ guard_failures() {
         (if ($c.turnstileSiteKey // "") == "" then "the UI has no Turnstile site key (D-208)" else empty end),
         (if ($host // "") == "" or (($g.egress // []) | index($host)) == null
           then "the UI grant does not approve the host of turnstileVerifyUrl as an egress host (D-208, D-75)" else empty end),
-        (if (($g.secrets // []) | index("ui--turnstile-secret")) == null then "the UI grant does not name the Secret ui--turnstile-secret (D-208)" else empty end),
-        (if $c.askToolRounds != 5 or $c.askToolCalls != 10 or $c.askOutputTokens != 800 or $c.askDeadline != "2m"
-          then "the UI'"'"'s limits of one question are not D-208'"'"'s: 5 rounds, 10 tool calls, 800 output tokens and 2m" else empty end)
+        (if (($g.secrets // []) | index("ui--turnstile-secret")) == null then "the UI grant does not name the Secret ui--turnstile-secret (D-208)" else empty end)
       ] | .[]' "$out"
 }
 

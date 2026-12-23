@@ -6,8 +6,8 @@ import (
 	"strings"
 	"unicode"
 
+	"github.com/arkadiuss/openfief/internal/ask"
 	"github.com/arkadiuss/openfief/internal/kernel"
-	"github.com/arkadiuss/openfief/internal/views/ui"
 )
 
 // checkPremise is the check of a question whose premise is false: it names the
@@ -164,7 +164,7 @@ func exactlyWritten(d *RunData, figures []kernel.Decimal) bool {
 // monthChanges returns the figures of the change rows (Gross, Net and
 // Liquidation) of a value card of a period within the days first to last: the
 // change in money and its percent, as the card displays them.
-func monthChanges(cards []ui.AskRunCard, first, last string) []kernel.Decimal {
+func monthChanges(cards []ask.Card, first, last string) []kernel.Decimal {
 	var out []kernel.Decimal
 	for i := range cards {
 		c := &cards[i]
@@ -185,7 +185,7 @@ func monthChanges(cards []ui.AskRunCard, first, last string) []kernel.Decimal {
 // to last, as exact numbers: the gross of a value card of such a day, the gross
 // at the start and at the end of a value card of a period within them, the Start
 // and the End of a performance card when their day is one.
-func monthFigures(cards []ui.AskRunCard, first, last string) []kernel.Decimal {
+func monthFigures(cards []ask.Card, first, last string) []kernel.Decimal {
 	var out []kernel.Decimal
 	for i := range cards {
 		for _, figure := range cardMonthFigures(&cards[i], first, last) {
@@ -199,7 +199,7 @@ func monthFigures(cards []ui.AskRunCard, first, last string) []kernel.Decimal {
 
 // cardMonthFigures returns the texts of the figures of c that belong to days
 // from first to last.
-func cardMonthFigures(c *ui.AskRunCard, first, last string) []string {
+func cardMonthFigures(c *ask.Card, first, last string) []string {
 	var out []string
 	switch c.Tool {
 	case "value":
@@ -213,22 +213,22 @@ func cardMonthFigures(c *ui.AskRunCard, first, last string) []string {
 // valueFigures returns the gross figures of a value card whose day, or whose
 // first and last day, are from first to last: a day's gross, or a period's gross
 // at its start and at its end.
-func valueFigures(c *ui.AskRunCard, first, last string) []string {
+func valueFigures(c *ask.Card, first, last string) []string {
 	if m := valueOnDate.FindStringSubmatch(c.Title); m != nil {
 		if m[1] < first || m[1] > last {
 			return nil
 		}
-		return grossRows(c, func(r *ui.AskRunRow) []string { return []string{r.Figure} })
+		return grossRows(c, func(r *ask.Row) []string { return []string{r.Figure} })
 	}
 	m := valueOverDays.FindStringSubmatch(c.Text)
 	if len(m) != valueOverDaysGroups || m[1] < first || m[2] > last {
 		return nil
 	}
-	return grossRows(c, func(r *ui.AskRunRow) []string { return strings.Split(r.Detail, " to ") })
+	return grossRows(c, func(r *ask.Row) []string { return strings.Split(r.Detail, " to ") })
 }
 
 // grossRows returns what figures reads of each Gross row of c.
-func grossRows(c *ui.AskRunCard, figures func(r *ui.AskRunRow) []string) []string {
+func grossRows(c *ask.Card, figures func(r *ask.Row) []string) []string {
 	var out []string
 	for i := range c.Rows {
 		if c.Rows[i].Label == "Gross" {
@@ -240,7 +240,7 @@ func grossRows(c *ui.AskRunCard, figures func(r *ui.AskRunRow) []string) []strin
 
 // performanceFigures returns the Start and End figures of a performance card
 // whose day is from first to last.
-func performanceFigures(c *ui.AskRunCard, first, last string) []string {
+func performanceFigures(c *ask.Card, first, last string) []string {
 	var out []string
 	for _, r := range c.Rows {
 		if (r.Label == "Start" || r.Label == "End") && r.Detail >= first && r.Detail <= last {

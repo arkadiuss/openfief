@@ -972,20 +972,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-260aa87effac
-  - type: covered_by
-    from: SYM-ab3-internal-views-ui-askrun-go-askpromptnonpublic
-    to: TEST-ui-ask-prompt
-    created_at: 2026-11-14T13:59:18.044Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-49548157bad0
-  - type: implements
-    from: SYM-ab3-internal-views-ui-askrun-go-askpromptnonpublic
-    to: REQ-askbench-scorers-exact
-    created_at: 2026-11-14T13:59:18.090Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2d6ad02ca599
   - type: implements
     from: SYM-tools-askbench-premise-go-words
     to: REQ-askbench-false-premise-case
@@ -1014,20 +1000,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d7cedbf11900
-  - type: implements
-    from: SYM-m5-sdk-go-gen-openfief-models-v1-ask-pb-go-askadmission-descriptor
-    to: REQ-models-ask-question-limits
-    created_at: 2026-11-14T20:59:48.158Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7dd740083995
-  - type: covered_by
-    from: SYM-m5-sdk-go-gen-openfief-models-v1-ask-pb-go-askadmission-descriptor
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T20:59:48.211Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c025ec0f46da
   - type: implements
     from: SYM-tools-askbench-report-go-rowreport
     to: REQ-askbench-rescores-offline
@@ -1189,3 +1161,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7378da35519f
+  - type: covered_by
+    from: SYM-d225-internal-views-ui-askmodelclient-askmodelclient-opinions
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:14:04.702Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e60c768af9f

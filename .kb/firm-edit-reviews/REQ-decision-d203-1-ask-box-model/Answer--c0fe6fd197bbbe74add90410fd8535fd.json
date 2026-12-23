@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d203-1-ask-box-model",
+  "sourceFile": "internal/ask/ask.go",
+  "symbol": "Answer",
+  "verdict": "keeps",
+  "note": "Carries the cards the answer names back to the page, so it still shows what the model used; it is returned and never stored. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:bb8706bd250ed2bbd545fa2ef12231fb41c175ab7eb71482125238d1ee7704f9",
+  "codeHash": "sha256:8f4248eec596d864f1b5d6b2b6584cc181b4fc375948a5b03b2180e3e386bbc2",
+  "startLine": 198,
+  "endLine": 221,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

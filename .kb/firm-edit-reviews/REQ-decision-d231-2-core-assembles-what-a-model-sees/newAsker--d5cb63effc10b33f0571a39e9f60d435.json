@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-2-core-assembles-what-a-model-sees",
+  "sourceFile": "cmd/core/modelrouter.go",
+  "symbol": "newAsker",
+  "verdict": "keeps",
+  "note": "Gives the loop the core's read API in-process, which checks the asker's token and grants on every read. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:4842979db684934bf135dbd1c094a113064e34f3073a5125d5dc47bc26318918",
+  "codeHash": "sha256:11009d5efe93984ad76c9960334e456f169384263bc0dc5e4dc90390e5e829aa",
+  "startLine": 409,
+  "endLine": 415,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

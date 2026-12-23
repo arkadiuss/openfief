@@ -1063,13 +1063,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-410a4e8cc370
-  - type: executable_for
-    from: SYM-d225-internal-modelrouter-connectapi-opinions-test-opinionsfixture-opinions
-    to: TEST-models-opinions-api
-    created_at: 2026-11-21T17:12:04.549Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-59b8c07f5389
   - type: implements
     from: SYM-d225-sdk-go-gen-openfief-thesis-v1-thesis-pb-thesissummary-protomessage
     to: REQ-thesis-owner-only
@@ -1098,3 +1091,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ac0c0c6e6495
+  - type: implements
+    from: SYM-a1-internal-ask-app-ask-bounded
+    to: REQ-decision-d231-2-core-assembles-what-a-model-sees
+    created_at: 2026-12-23T10:14:24.305Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4bde43110f3
+  - type: covered_by
+    from: SYM-a1-internal-ask-app-ask-bounded
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:14:24.319Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e4bf503052a
+  - type: implements
+    from: SYM-a1-internal-views-app-answer-links-page-refs
+    to: REQ-ui-ask-model-answer-drawn-from-fields
+    created_at: 2026-12-23T13:12:26.196Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c70c6f449969
+  - type: covered_by
+    from: SYM-a1-internal-views-app-answer-links-page-refs
+    to: TEST-ui-ask-history
+    created_at: 2026-12-23T13:12:26.209Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19155af53d05

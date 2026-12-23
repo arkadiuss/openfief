@@ -1203,3 +1203,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5dc6e4295df8
+  - type: implements
+    from: SYM-a1-internal-ask-ask-withheld
+    to: REQ-models-ask-box-tool-results-tiered
+    created_at: 2026-12-23T10:25:25.221Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75a5d0b30af4
+  - type: covered_by
+    from: SYM-a1-internal-ask-ask-withheld
+    to: TEST-ask-core-limits
+    created_at: 2026-12-23T10:25:25.237Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6864a8e53740
+  - type: executable_for
+    from: SYM-a1-tools-askbench-argdefaults-test-test-arg-defaults-say-what-leaving-an-argument-out-means
+    to: TEST-askbench-runner
+    created_at: 2026-12-23T10:45:21.855Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb1799bca737

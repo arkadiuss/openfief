@@ -1042,20 +1042,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cb791c9123f0
-  - type: implements
-    from: SYM-m5-sdk-go-gen-openfief-models-v1-ask-pb-go-askadmission-string
-    to: REQ-models-ask-question-limits
-    created_at: 2026-11-14T20:59:40.616Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a6d1e432f38b
-  - type: covered_by
-    from: SYM-m5-sdk-go-gen-openfief-models-v1-ask-pb-go-askadmission-string
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T20:59:40.657Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-28e88680ceef
   - type: covered_by
     from: SYM-m5-internal-views-ui-turnstile-go-decodesiteverify
     to: TEST-ui-turnstile
@@ -1154,3 +1140,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f7c873b93ff4
+  - type: covered_by
+    from: SYM-d225-internal-views-ui-askrun-asknote
+    to: TEST-ui-ask-eval-note
+    created_at: 2026-12-23T10:34:51.773Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f10866a737a6

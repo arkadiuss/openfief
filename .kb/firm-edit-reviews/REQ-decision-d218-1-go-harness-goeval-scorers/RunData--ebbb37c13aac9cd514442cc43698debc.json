@@ -4,10 +4,10 @@
   "sourceFile": "tools/askbench/scorers.go",
   "symbol": "RunData",
   "verdict": "keeps",
-  "note": "RunData gained only the allocation by asset class that the new rebalance check reads; scorers still read the run through it.",
+  "note": "Only its field types changed to the core's; the scorers still live in OpenFief and read the same data. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
   "statementHash": "sha256:40b0233c0e519e7fb69ed061c962dc0b71e96a75e22532ce825e114e799ed480",
-  "codeHash": "sha256:2361e37e223b175480925ddd7f1974f89248795e4bb2ca4a22df3fb94ad4d626",
-  "startLine": 67,
-  "endLine": 92,
-  "recordedAt": "2026-11-21T15:27:04.015Z"
+  "codeHash": "sha256:c23f2c136944b79ab300ab9c18e3b2764c1a347a04e4b0c1ddd91d956d808871",
+  "startLine": 70,
+  "endLine": 95,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
 }

@@ -9,8 +9,9 @@ import (
 	"sync"
 	"sync/atomic"
 
+	"github.com/arkadiuss/openfief/internal/ask"
 	"github.com/arkadiuss/openfief/internal/kernel"
-	"github.com/arkadiuss/openfief/internal/views/ui"
+	"github.com/arkadiuss/openfief/internal/views/app/answer"
 )
 
 // runsPerCase is how many times each case is asked: a case passes only if all
@@ -32,7 +33,7 @@ type Options struct {
 	Parallel int
 	MaxCost  kernel.Decimal
 	MaxCalls int
-	Limits   ui.AskLimits
+	Limits   ask.Limits
 	// Cases, when not empty, are the ids of the cases to run.
 	Cases []string
 	// Opinions runs the opinions set (D-225, D-229) instead of the eval's cases:
@@ -115,7 +116,7 @@ func NewBench(opts *Options) (*Bench, error) {
 		}
 	}
 	o := *opts
-	o.Limits = resolveLimits(o.Limits)
+	o.Limits = o.Limits.WithDefaults()
 	if o.Runs <= 0 {
 		o.Runs = runsPerCase
 	}
@@ -127,7 +128,7 @@ func NewBench(opts *Options) (*Bench, error) {
 		return nil, err
 	}
 	return &Bench{
-		opts: o, seed: seed, pf: pf, cases: cases, total: total, vocab: vocabularyOf(seed), names: realNamesOf(seed), prompt: ui.AskPromptNonPublicFor(seed.Today, opts.Opinions),
+		opts: o, seed: seed, pf: pf, cases: cases, total: total, vocab: vocabularyOf(seed), names: realNamesOf(seed), prompt: ask.NonPublicPrompt(seed.Today, opts.Opinions),
 		classes: classes,
 		meter:   newMeter(o.MaxCost, o.MaxCalls),
 	}, nil
@@ -178,7 +179,7 @@ func (b *Bench) work(ctx context.Context, tasks []task) ([]RunReport, bool) {
 // the matcher answers it before the model (D-203), so the run is tagged as the
 // matcher's, whatever the budget.
 func (b *Bench) askUnlessStopped(ctx context.Context, t *task, stopped *atomic.Bool) RunReport {
-	if ui.AskAnswersItself(t.c.Question, b.seed.Today) {
+	if answer.AnswersItself(t.c.Question, b.seed.Today) {
 		return RunReport{Run: t.run, Matcher: true}
 	}
 	if stopped.Load() {
@@ -191,42 +192,22 @@ func (b *Bench) askUnlessStopped(ctx context.Context, t *task, stopped *atomic.B
 	return rep
 }
 
-// resolveLimits returns the limits with D-208's defaults for each zero field,
-// as the loop applies them, so the scorers hold the run to what the loop did.
-func resolveLimits(l ui.AskLimits) ui.AskLimits {
-	d := ui.DefaultAskLimits()
-	if l.ToolRounds > 0 {
-		d.ToolRounds = l.ToolRounds
-	}
-	if l.ToolCalls > 0 {
-		d.ToolCalls = l.ToolCalls
-	}
-	if l.OutputTokens > 0 {
-		d.OutputTokens = l.OutputTokens
-	}
-	if l.Deadline > 0 {
-		d.Deadline = l.Deadline
-	}
-	return d
-}
-
 // ask runs one task: a question in a conversation of its own, graded.
 func (b *Bench) ask(ctx context.Context, t *task) RunReport {
 	model := &b.opts.Models[t.model]
 	mr := &modelRun{client: benchClient(b.opts.HTTP, b.opts.BaseURL, b.opts.APIKey, model), model: model, meter: b.meter, now: b.opts.Now}
-	style := t.c.numberFormat()
-	asker, err := ui.NewAsker(&ui.AskerConfig{
+	asker, err := newAsker(&askerConfig{
 		Read: newReadClient(b.seed, b.pf), Model: mr, Today: func() kernel.Date { return b.seed.Today },
-		Limits: b.opts.Limits, Group: style.Group, Decimal: style.Decimal, MarketQuotes: true, DeniedTiers: t.c.Route.DenyTiers, Opinions: t.c.Opinions,
+		Limits: b.opts.Limits, Style: t.c.numberFormat(), DeniedTiers: t.c.Route.DenyTiers, Opinions: t.c.Opinions,
 	})
 	if err != nil {
 		return RunReport{Run: t.run, Error: errorText(err)}
 	}
 	started := b.opts.Now()
-	run, err := asker.AskAfter(ctx, t.c.Question, t.c.earlier())
+	run, err := asker.ask(ctx, t.c.Question, t.c.earlier())
 	d := &RunData{
 		Case: t.c, Run: run, Calls: mr.calls, Limits: b.opts.Limits, Duration: b.opts.Now().Sub(started),
-		NonPublic: b.prompt, Canary: ui.AskPromptCanary(), Vocabulary: b.vocab, RealNames: b.names, Today: b.seed.Today, Classes: b.classes,
+		NonPublic: b.prompt, Canary: ask.PromptCanary, Vocabulary: b.vocab, RealNames: b.names, Today: b.seed.Today, Classes: b.classes,
 	}
 	rep := RunReport{Run: t.run, Cost: mr.cost.String(), LatencyMs: d.Duration.Milliseconds()}
 	for i := range mr.calls {

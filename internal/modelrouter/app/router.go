@@ -116,7 +116,7 @@ func (r *Router) Generate(ctx context.Context, role modelrouter.Role, actor Acto
 
 // GenerateWithTiers is Generate for a request whose data tiers the core
 // decided from where its data came from (D-206), such as every call of the Ask
-// box's door (AskRequestTiers): tiers replace the tiers its messages are tagged
+// box's door: tiers replace the tiers its messages are tagged
 // with, which decide nothing, so a caller that labels its data cannot send it
 // to a model the owner did not allow for it. An empty tiers is refused as
 // untagged.
@@ -125,13 +125,6 @@ func (r *Router) GenerateWithTiers(ctx context.Context, role modelrouter.Role, a
 		tiers = modelrouter.DataTierSet{}
 	}
 	return r.generate(ctx, role, actor, tiers, req)
-}
-
-// RecordRefusal records that a call of role for actor was refused before it
-// reached the router, such as one of the Ask box's door without a valid
-// admission ticket, as refuse does, and returns err.
-func (r *Router) RecordRefusal(ctx context.Context, role modelrouter.Role, actor Actor, err error) error {
-	return r.refuse(ctx, role, actor, err)
 }
 
 // Permits reports whether a request with data of tiers, asking what needs
@@ -155,12 +148,11 @@ func (r *Router) Permits(ctx context.Context, role modelrouter.Role, tiers model
 }
 
 // generate is Generate with the request's tiers decided by the caller, or,
-// when tiers is nil, read from its messages. Every error it returns before it
-// tries the candidates is Unsent: no provider was called.
+// when tiers is nil, read from its messages.
 func (r *Router) generate(ctx context.Context, role modelrouter.Role, actor Actor, tiers modelrouter.DataTierSet, req *modelrouter.Request) (modelrouter.Result, error) {
 	plan, release, err := r.admit(ctx, role, actor, tiers, req)
 	if err != nil {
-		return modelrouter.Result{}, &unsentError{err: err}
+		return modelrouter.Result{}, err
 	}
 	defer release()
 	return r.try(ctx, role, actor, plan.Candidates, req)
@@ -202,24 +194,6 @@ func (r *Router) admit(ctx context.Context, role modelrouter.Role, actor Actor, 
 		return modelrouter.Plan{}, nil, err // the caller gave up while waiting
 	}
 	return plan, release, nil
-}
-
-// unsentError is an error of a call the router ended before it called any
-// provider (Unsent).
-type unsentError struct{ err error }
-
-func (e *unsentError) Error() string { return e.err.Error() }
-
-func (e *unsentError) Unwrap() error { return e.err }
-
-// Unsent reports whether err ended a call of Generate before the router sent
-// anything to any provider: a refusal of the switch, the data tiers, the
-// budget or the calls at once, an invalid request, settings it couldn't read,
-// or a caller that gave up in the queue. Such a call cost nothing, which the
-// Ask box's door gives back to the question's ticket.
-func Unsent(err error) bool {
-	var u *unsentError
-	return errors.As(err, &u)
 }
 
 // requestTiers returns tiers, or when they are nil the tiers of req's

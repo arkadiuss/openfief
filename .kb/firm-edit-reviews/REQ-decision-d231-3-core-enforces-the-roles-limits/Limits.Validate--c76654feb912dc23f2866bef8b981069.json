@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-3-core-enforces-the-roles-limits",
+  "sourceFile": "internal/ask/ask.go",
+  "symbol": "Limits.Validate",
+  "verdict": "keeps",
+  "note": "Refuses flags outside the same maximums the UI's config had, so no installation runs an endless loop. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:3ee4a33fd4864ee3a3c85fb245b033d781128d87aa48c9b8984fdc3e01e1be18",
+  "codeHash": "sha256:5df45556a4ed8ac9c495830db106fd08b36cb4976d51ba115a933a1239ae3df9",
+  "startLine": 89,
+  "endLine": 106,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

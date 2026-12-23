@@ -1066,7 +1066,6 @@ func newHarnessWith(t *testing.T, log *slog.Logger, mod func(*Config)) *harness 
 	mux.Handle(thesisv1connect.NewThesisServiceHandler(h.theses))
 	mux.Handle(modelsv1connect.NewModelSettingsServiceHandler(h.modelSettings))
 	mux.Handle(portfoliov1connect.NewMaintainerServiceHandler(h.maintainer))
-	mux.Handle(modelsv1connect.NewAskModelServiceHandler(h.askModel))
 	mux.Handle(identityv1connect.NewAuthServiceHandler(h.auth))
 	mux.Handle(portfoliov1connect.NewModelPortfolioServiceHandler(h.model))
 	mux.Handle(ingestv1connect.NewBondLotServiceHandler(h.bondLots))
@@ -1085,6 +1084,7 @@ func newHarnessWith(t *testing.T, log *slog.Logger, mod func(*Config)) *harness 
 	mux.Handle(viewsv1connect.NewReadServiceHandler(h.read))
 	core := httptest.NewServer(mux)
 	t.Cleanup(core.Close)
+	mux.Handle(h.askModel.mount(t, viewsv1connect.NewReadServiceClient(core.Client(), core.URL), log))
 	h.tokenFile = filepath.Join(t.TempDir(), "token")
 	h.writeToken(t, pluginToken)
 	cfg := &Config{

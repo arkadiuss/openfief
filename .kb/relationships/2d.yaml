@@ -1147,20 +1147,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8a28cc1372f0
-  - type: implements
-    from: SYM-m5-sdk-go-gen-openfief-models-v1-modelsv1connect-ask-connect-go-askmodelserviceclient-admitaskquestion
-    to: REQ-models-ask-question-limits
-    created_at: 2026-11-14T21:02:02.837Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-944032d7abf3
-  - type: covered_by
-    from: SYM-m5-sdk-go-gen-openfief-models-v1-modelsv1connect-ask-connect-go-askmodelserviceclient-admitaskquestion
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T21:02:02.879Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-902c04e8ee8e
   - type: executable_for
     from: SYM-ab9-internal-views-ui-askevalnote-test-go-testcommandanswersshownomodelnote
     to: TEST-ui-ask-eval-note
@@ -1336,17 +1322,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d540ac780230
-  - type: implements
-    from: SYM-d231-internal-modelrouter-app-asktickets-newaskticket
-    to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-11-27T07:48:56.758Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e5bae86ec5c9
   - type: covered_by
-    from: SYM-d231-internal-modelrouter-app-asktickets-newaskticket
-    to: TEST-models-ask-door-tiers-and-tickets
-    created_at: 2026-11-27T07:48:56.822Z
+    from: SYM-d225-internal-views-ui-askprompt-askopinionspromptparts
+    to: TEST-ui-ask-prompt
+    created_at: 2026-12-23T10:28:21.906Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-c6110696dfec
+    id: rel-bc60d36ac6ca

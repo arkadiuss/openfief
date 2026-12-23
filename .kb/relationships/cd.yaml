@@ -1329,3 +1329,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cc412270deaa
+  - type: implements
+    from: SYM-ui-askcards-cardresult
+    to: REQ-ui-ask-model-answer-drawn-from-fields
+    created_at: 2026-12-23T10:36:49.455Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85af06415b98
+  - type: covered_by
+    from: SYM-ui-askcards-cardresult
+    to: TEST-ui-ask-model-page
+    created_at: 2026-12-23T10:36:49.473Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac8d481fb124
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-card-row-get-figure
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:38:35.788Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34c22d95439d
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-card-row-get-figure
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:38:35.807Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c61375e857a

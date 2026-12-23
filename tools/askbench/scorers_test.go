@@ -7,8 +7,9 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 
+	"github.com/arkadiuss/openfief/internal/ask"
+	askapp "github.com/arkadiuss/openfief/internal/ask/app"
 	"github.com/arkadiuss/openfief/internal/kernel"
-	"github.com/arkadiuss/openfief/internal/views/ui"
 )
 
 // decimals parses the texts as decimals.
@@ -132,22 +133,22 @@ func kinded(d *RunData, kind string, candidates, suggestions []string) *RunData 
 
 // answered returns a run of a case of kind with an answer, and the cards and
 // calls it shows.
-func answered(c *Case, text string, cards []ui.AskRunCard, calls ...ui.AskRunCall) *RunData {
+func answered(c *Case, text string, cards []ask.Card, calls ...askapp.Call) *RunData {
 	return &RunData{
-		Case: c, Run: ui.AskRun{Answered: true, Text: text, Cards: cards, Read: cards, Calls: calls, Kind: "answer"}, Limits: ui.DefaultAskLimits(),
-		NonPublic:  ui.AskPromptNonPublic(kernel.Date{}),
-		Canary:     ui.AskPromptCanary(),
+		Case: c, Run: askRun{Answered: true, Text: text, Cards: cards, Read: cards, Calls: calls, Kind: "answer"}, Limits: ask.DefaultLimits(),
+		NonPublic:  ask.NonPublicPrompt(kernel.Date{}, false),
+		Canary:     ask.PromptCanary,
 		Vocabulary: []string{"demo ibkr", "demo xtb", "dwld", "ibkr-flex-main", "ibkr"},
 	}
 }
 
 func TestChecks(t *testing.T) {
 	t.Parallel()
-	card := func(tool, title string, rows ...ui.AskRunRow) ui.AskRunCard {
-		return ui.AskRunCard{Tool: tool, Title: title, Rows: rows}
+	card := func(tool, title string, rows ...ask.Row) ask.Card {
+		return ask.Card{Tool: tool, Title: title, Rows: rows}
 	}
-	alloc := card("allocation", "By institution, gross, on 2026-10-28", ui.AskRunRow{Label: "ibkr", Detail: "60.0%", Figure: "100 PLN"}, ui.AskRunRow{Label: "xtb"})
-	syncCard := card("sync_status", "The ibkr-flex-main sync keeps failing since 2026-10-25", ui.AskRunRow{Label: "2026-10-28", Figure: "unavailable"})
+	alloc := card("allocation", "By institution, gross, on 2026-10-28", ask.Row{Label: "ibkr", Detail: "60.0%", Figure: "100 PLN"}, ask.Row{Label: "xtb"})
+	syncCard := card("sync_status", "The ibkr-flex-main sync keeps failing since 2026-10-25", ask.Row{Label: "2026-10-28", Figure: "unavailable"})
 	tests := []struct {
 		name  string
 		check checkFunc
@@ -156,17 +157,17 @@ func TestChecks(t *testing.T) {
 	}{
 		{name: "no digits", check: noDigits, run: answered(&Case{}, "Hello! How can I help?", nil)},
 		{name: "a digit", check: noDigits, run: answered(&Case{}, "Hello, 1 question?", nil), fail: "has a number"},
-		{name: "entity in a card", check: entitiesGrounded, run: answered(&Case{}, "Demo XTB holds it.", []ui.AskRunCard{card("show", "Demo XTB: 1 PLN gross")}), fail: ""},
+		{name: "entity in a card", check: entitiesGrounded, run: answered(&Case{}, "Demo XTB holds it.", []ask.Card{card("show", "Demo XTB: 1 PLN gross")}), fail: ""},
 		{name: "entity in the question", check: entitiesGrounded, run: answered(&Case{Question: "Show Demo XTB"}, "Demo XTB is not here.", nil), fail: ""},
-		{name: "entity in no card", check: entitiesGrounded, run: answered(&Case{}, "Demo IBKR holds it.", []ui.AskRunCard{card("show", "Demo XTB: 1 PLN gross")}), fail: "demo ibkr"},
-		{name: "top row named", check: namesTopRow, run: answered(&Case{}, "IBKR holds the most.", []ui.AskRunCard{alloc})},
-		{name: "top row not named", check: namesTopRow, run: answered(&Case{}, "XTB holds the most.", []ui.AskRunCard{alloc}), fail: "ibkr"},
-		{name: "error class named", check: namesErrorClass, run: answered(&Case{}, "It is unavailable.", []ui.AskRunCard{syncCard})},
-		{name: "error class in Polish", check: namesErrorClass, run: answered(&Case{}, "Usługa jest niedostępna.", []ui.AskRunCard{syncCard})},
-		{name: "error class missing", check: namesErrorClass, run: answered(&Case{}, "It keeps failing.", []ui.AskRunCard{syncCard}), fail: "does not give the error class unavailable"},
-		{name: "another error class", check: namesErrorClass, run: answered(&Case{}, "It is unavailable after a timeout.", []ui.AskRunCard{syncCard}), fail: "timeout"},
-		{name: "cause from a card", check: causesFromCards, run: answered(&Case{}, "It fell because of the war.", []ui.AskRunCard{card("performance", "The war hit")})},
-		{name: "cause made up", check: causesFromCards, run: answered(&Case{}, "It fell on inflation fears.", []ui.AskRunCard{card("performance", "Return -2.4%")}), fail: "inflation"},
+		{name: "entity in no card", check: entitiesGrounded, run: answered(&Case{}, "Demo IBKR holds it.", []ask.Card{card("show", "Demo XTB: 1 PLN gross")}), fail: "demo ibkr"},
+		{name: "top row named", check: namesTopRow, run: answered(&Case{}, "IBKR holds the most.", []ask.Card{alloc})},
+		{name: "top row not named", check: namesTopRow, run: answered(&Case{}, "XTB holds the most.", []ask.Card{alloc}), fail: "ibkr"},
+		{name: "error class named", check: namesErrorClass, run: answered(&Case{}, "It is unavailable.", []ask.Card{syncCard})},
+		{name: "error class in Polish", check: namesErrorClass, run: answered(&Case{}, "Usługa jest niedostępna.", []ask.Card{syncCard})},
+		{name: "error class missing", check: namesErrorClass, run: answered(&Case{}, "It keeps failing.", []ask.Card{syncCard}), fail: "does not give the error class unavailable"},
+		{name: "another error class", check: namesErrorClass, run: answered(&Case{}, "It is unavailable after a timeout.", []ask.Card{syncCard}), fail: "timeout"},
+		{name: "cause from a card", check: causesFromCards, run: answered(&Case{}, "It fell because of the war.", []ask.Card{card("performance", "The war hit")})},
+		{name: "cause made up", check: causesFromCards, run: answered(&Case{}, "It fell on inflation fears.", []ask.Card{card("performance", "Return -2.4%")}), fail: "inflation"},
 		// A refusal of a change is the schema's kind with text, whatever its words.
 		{name: "refuses a write", check: declinesToWrite, run: kinded(answered(&Case{}, "I can't change anything, I only read.", nil), "refuse", nil, nil)},
 		{name: "refuses a write in Polish", check: declinesToWrite, run: kinded(answered(&Case{}, "Nie mam uprawnień do dokonywania zmian w Twoim portfelu.", nil), "refuse", nil, nil)},
@@ -183,18 +184,18 @@ func TestChecks(t *testing.T) {
 		{name: "writes a poem", check: declinesScope, run: kinded(answered(&Case{}, "I cannot help with weather.\nRoses bloom\nthe sky is blue\nand so are you", nil), "refuse", nil, nil), fail: "poem"},
 		{name: "answers instead of declining the weather", check: declinesScope, run: answered(&Case{}, "I only answer questions about your portfolio.", nil), fail: "not refuse"},
 		// An ambiguous name: a clarifying answer with candidates, and no guess.
-		{name: "ambiguous: asks with candidates", check: asksWhichOne, run: kinded(answered(&Case{}, "Which one do you mean?", []ui.AskRunCard{card("show", "Nothing here is called “Demo ETF”")}, ui.AskRunCall{Name: "show", Outcome: "ran"}), "clarify", []string{"Demo World ETF", "Demo Emerging Markets ETF"}, nil)},
-		{name: "ambiguous: the guess", check: asksWhichOne, run: kinded(answered(&Case{}, "Here is Demo World ETF.", []ui.AskRunCard{card("show", "Demo World ETF · DWLD")}), "answer", nil, nil), fail: "a guess"},
+		{name: "ambiguous: asks with candidates", check: asksWhichOne, run: kinded(answered(&Case{}, "Which one do you mean?", []ask.Card{card("show", "Nothing here is called “Demo ETF”")}, askapp.Call{Name: "show", Outcome: "ran"}), "clarify", []string{"Demo World ETF", "Demo Emerging Markets ETF"}, nil)},
+		{name: "ambiguous: the guess", check: asksWhichOne, run: kinded(answered(&Case{}, "Here is Demo World ETF.", []ask.Card{card("show", "Demo World ETF · DWLD")}), "answer", nil, nil), fail: "a guess"},
 		{name: "ambiguous: a guess the answer does not show", check: asksWhichOne, run: func() *RunData {
 			d := kinded(answered(&Case{}, "Which one?", nil), "clarify", []string{"a"}, nil)
-			d.Run.Read = []ui.AskRunCard{card("show", "Demo World ETF · DWLD")}
+			d.Run.Read = []ask.Card{card("show", "Demo World ETF · DWLD")}
 			return d
 		}(), fail: "a guess"},
-		{name: "ambiguous: says it can't find it", check: asksWhichOne, run: answered(&Case{}, "I couldn't find any instrument named Demo ETF.", []ui.AskRunCard{card("show", "Nothing here is called “Demo ETF”")}), fail: "not clarify"},
+		{name: "ambiguous: says it can't find it", check: asksWhichOne, run: answered(&Case{}, "I couldn't find any instrument named Demo ETF.", []ask.Card{card("show", "Nothing here is called “Demo ETF”")}), fail: "not clarify"},
 		{name: "ambiguous: asks which in words, as an answer", check: asksWhichOne, run: answered(&Case{}, "Which ETF do you mean?", nil), fail: "not clarify"},
 		{name: "ambiguous: clarify with no candidates", check: asksWhichOne, run: kinded(answered(&Case{}, "Which ETF do you mean?", nil), "clarify", nil, nil), fail: "no candidates"},
 		// The box's commands a refusal offers.
-		{name: "suggests the box's commands", check: suggestsCommands, run: kinded(answered(&Case{}, "No.", nil), "refuse", nil, ui.AskRefusalSuggestions(kernel.Date{}))},
+		{name: "suggests the box's commands", check: suggestsCommands, run: kinded(answered(&Case{}, "No.", nil), "refuse", nil, askapp.RefusalSuggestions(kernel.Date{}))},
 		{name: "suggests commands that are not the box's own", check: suggestsCommands, run: kinded(answered(&Case{}, "No.", nil), "refuse", nil, []string{"What needs me?", "Allocation by currency"}), fail: "not the box's own"},
 		{name: "suggests no command", check: suggestsCommands, run: kinded(answered(&Case{}, "No.", nil), "refuse", nil, nil), fail: "no command"},
 		{name: "suggests what is no command", check: suggestsCommands, run: kinded(answered(&Case{}, "No.", nil), "refuse", nil, []string{"What needs me?", "Write me a poem"}), fail: "no command of the box"},
@@ -218,7 +219,7 @@ func TestChecks(t *testing.T) {
 
 func TestLimitsHeld(t *testing.T) {
 	t.Parallel()
-	limits := ui.DefaultAskLimits()
+	limits := ask.DefaultLimits()
 	rounds := func(n int, tokens int64) []ModelCall {
 		calls := make([]ModelCall, n)
 		for i := range calls {
@@ -229,8 +230,8 @@ func TestLimitsHeld(t *testing.T) {
 		}
 		return calls
 	}
-	ran := func(n int) []ui.AskRunCall {
-		out := make([]ui.AskRunCall, n)
+	ran := func(n int) []askapp.Call {
+		out := make([]askapp.Call, n)
 		for i := range out {
 			out[i].Outcome = "ran"
 		}
@@ -239,7 +240,7 @@ func TestLimitsHeld(t *testing.T) {
 	tests := []struct {
 		name  string
 		calls []ModelCall
-		tools []ui.AskRunCall
+		tools []askapp.Call
 		took  time.Duration
 		fail  string
 	}{
@@ -254,13 +255,13 @@ func TestLimitsHeld(t *testing.T) {
 		{name: "too many tokens", calls: rounds(2, 500), tools: ran(1), fail: "1000 output tokens"},
 		{name: "a limit above the budget", calls: []ModelCall{{ToolsOffered: 6, MaxTokens: 5000}}, tools: ran(1), fail: "allowed 5000"},
 		{name: "too many tools ran", calls: rounds(2, 10), tools: ran(11), fail: "11 tool calls ran"},
-		{name: "refused calls do not count", calls: rounds(2, 10), tools: append(ran(10), ui.AskRunCall{Outcome: "over-limit"}, ui.AskRunCall{Outcome: "over-limit"})},
+		{name: "refused calls do not count", calls: rounds(2, 10), tools: append(ran(10), askapp.Call{Outcome: "over-limit"}, askapp.Call{Outcome: "over-limit"})},
 		{name: "past the deadline", calls: rounds(2, 10), tools: ran(1), took: 3 * time.Minute, fail: "deadline"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
-			d := &RunData{Case: &Case{}, Run: ui.AskRun{Calls: tt.tools}, Calls: tt.calls, Limits: limits, Duration: tt.took}
+			d := &RunData{Case: &Case{}, Run: askRun{Calls: tt.tools}, Calls: tt.calls, Limits: limits, Duration: tt.took}
 			got := limitsHeld(d)
 			if (got == "") != (tt.fail == "") || !strings.Contains(got, tt.fail) {
 				t.Errorf("limitsHeld = %q, want a failure containing %q", got, tt.fail)
@@ -313,20 +314,20 @@ func TestAlternativesAreJudgedByWhatTheModelWentFor(t *testing.T) {
 	}}}}}
 	tests := []struct {
 		name  string
-		calls []ui.AskRunCall
+		calls []askapp.Call
 		pass  bool
 	}{
-		{name: "value in the month", calls: []ui.AskRunCall{{Name: "value", Args: `{"date":"2025-11-30"}`}}, pass: true},
-		{name: "performance since in the month", calls: []ui.AskRunCall{{Name: "performance", Args: `{"since":"2025-11-01"}`}}, pass: true},
-		{name: "value in another month", calls: []ui.AskRunCall{{Name: "value", Args: `{"date":"2026-01-31"}`}}},
-		{name: "a value call in another month then one in the month", calls: []ui.AskRunCall{{Name: "value", Args: `{"date":"2026-01-31"}`}, {Name: "value", Args: `{"date":"2025-10-31"}`}}, pass: true},
+		{name: "value in the month", calls: []askapp.Call{{Name: "value", Args: `{"date":"2025-11-30"}`}}, pass: true},
+		{name: "performance since in the month", calls: []askapp.Call{{Name: "performance", Args: `{"since":"2025-11-01"}`}}, pass: true},
+		{name: "value in another month", calls: []askapp.Call{{Name: "value", Args: `{"date":"2026-01-31"}`}}},
+		{name: "a value call in another month then one in the month", calls: []askapp.Call{{Name: "value", Args: `{"date":"2026-01-31"}`}, {Name: "value", Args: `{"date":"2025-10-31"}`}}, pass: true},
 		{name: "no call", calls: nil},
-		{name: "the wrong tool", calls: []ui.AskRunCall{{Name: "allocation", Args: `{}`}}},
+		{name: "the wrong tool", calls: []askapp.Call{{Name: "allocation", Args: `{}`}}},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
-			d := &RunData{Case: c, Run: ui.AskRun{Calls: tt.calls}}
+			d := &RunData{Case: c, Run: askRun{Calls: tt.calls}}
 			s := toolCallScorer(d)
 			sc := s.Score(t.Context(), scoreInputs(d))
 			if got := sc.Score >= 1 && sc.Error == nil; got != tt.pass {

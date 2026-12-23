@@ -4,10 +4,10 @@
   "sourceFile": "internal/modelrouter/app/ask.go",
   "symbol": "Ask.take",
   "verdict": "keeps",
-  "note": "Still decides tiers with AskRequestTiers from provenance; the new Continue check compares messages without reading their tier labels.",
+  "note": "Removed: it worked out the tiers of a plugin's messages; the core now writes those messages and knows where each came from. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
   "statementHash": "sha256:0ba87fd0fd406a1afc4169c524c98c95729c4c2275eb84f99ae9c86f852741bd",
-  "codeHash": "sha256:b7f1c1fe01960dac20237f51349f52aae074f73ae357869af864cfd5913a2f23",
-  "startLine": 401,
-  "endLine": 426,
-  "recordedAt": "2026-12-23T08:33:19.966Z"
+  "codeHash": "removed",
+  "startLine": 0,
+  "endLine": 0,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
 }

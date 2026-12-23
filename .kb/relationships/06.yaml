@@ -1259,10 +1259,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e97ed2a9e513
-  - type: executable_for
-    from: SYM-d231-internal-modelrouter-app-askticket-test-withresult
-    to: TEST-models-ask-door-tiers-and-tickets
-    created_at: 2026-11-27T09:53:36.727Z
+  - type: covered_by
+    from: SYM-d225-internal-views-ui-askrun-askthesislimitsof
+    to: TEST-ui-opinions-ask
+    created_at: 2026-12-23T10:31:36.205Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-2dd44566927f
+    id: rel-d73a0cca19eb

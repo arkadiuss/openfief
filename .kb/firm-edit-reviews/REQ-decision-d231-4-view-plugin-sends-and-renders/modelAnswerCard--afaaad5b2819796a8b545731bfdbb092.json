@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-4-view-plugin-sends-and-renders",
+  "sourceFile": "internal/views/ui/askoutcome.go",
+  "symbol": "modelAnswerCard",
+  "verdict": "keeps",
+  "note": "Only draws what the core returned: the text, the cards, the choices and the thesis. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:5ebc928d835b41b24fc2d17bf1c27037c0b8e6289693fed36d5ac179399a611d",
+  "codeHash": "sha256:71f907e297a54f96e62522d3b149b189f54444ec7e7a357eb9f9245cd816292d",
+  "startLine": 21,
+  "endLine": 37,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

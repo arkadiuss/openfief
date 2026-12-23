@@ -4,10 +4,10 @@
   "sourceFile": "internal/modelrouter/app/ask.go",
   "symbol": "Ask.Generate",
   "verdict": "keeps",
-  "note": "Tiers still come from AskRequestTiers on the ticket's provenance; the change only releases the slot of an unsent call.",
+  "note": "Takes the tiers from the core's loop, its only caller, which placed each piece; the router refuses an empty set. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
   "statementHash": "sha256:0ba87fd0fd406a1afc4169c524c98c95729c4c2275eb84f99ae9c86f852741bd",
-  "codeHash": "sha256:b38fad51a7f42d34daca1311d017d96e45004e926edf1b7e7ee57b95d8d24734",
-  "startLine": 294,
-  "endLine": 341,
-  "recordedAt": "2026-12-23T08:33:19.966Z"
+  "codeHash": "sha256:b82cd5951e9b2d63aab85308cd16657b25087b8fa818342c69e31cb978323afd",
+  "startLine": 220,
+  "endLine": 230,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
 }

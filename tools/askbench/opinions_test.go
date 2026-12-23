@@ -10,10 +10,11 @@ import (
 	"connectrpc.com/connect"
 	"github.com/google/go-cmp/cmp"
 
+	"github.com/arkadiuss/openfief/internal/ask"
 	"github.com/arkadiuss/openfief/internal/demo"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/thesis"
-	"github.com/arkadiuss/openfief/internal/views/ui"
+	"github.com/arkadiuss/openfief/internal/views/app/answer"
 	viewsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1"
 )
 
@@ -61,7 +62,7 @@ func TestTheOpinionsSetIsPendingTheAuthorsApproval(t *testing.T) {
 		if !c.Pending {
 			t.Errorf("%s does not say it awaits approval", c.ID)
 		}
-		if ui.AskAnswersItself(c.Question, day) {
+		if answer.AnswersItself(c.Question, day) {
 			t.Errorf("%s is one of the box's commands: it never reaches a model", c.ID)
 		}
 	}
@@ -208,10 +209,10 @@ func TestEveryPayloadWordACheckLooksForIsInAPayload(t *testing.T) {
 func opinionRun(c *Case, mod func(d *RunData)) *RunData {
 	d := &RunData{
 		Case: c, Today: mustDay(),
-		Run: ui.AskRun{
-			Answered: true, Kind: "answer", Text: "I would hold off on NVDA: the card shows only a price.", Opinions: c.Opinions,
-			Cards: []ui.AskRunCard{{Tool: "market_price", Title: "Market price NVDA", Text: "NVDA Synthetic Test Corp, latest close"}},
-			Read:  []ui.AskRunCard{{Tool: "market_price", Title: "Market price NVDA", Text: "NVDA Synthetic Test Corp, latest close"}},
+		Run: askRun{
+			Answered: true, Kind: "answer", Text: "I would hold off on NVDA: the card shows only a price.", Opinions: opinionsOf(c),
+			Cards: []ask.Card{{Tool: "market_price", Title: "Market price NVDA", Text: "NVDA Synthetic Test Corp, latest close"}},
+			Read:  []ask.Card{{Tool: "market_price", Title: "Market price NVDA", Text: "NVDA Synthetic Test Corp, latest close"}},
 		},
 	}
 	if mod != nil {
@@ -228,8 +229,8 @@ func mustDay() kernel.Date {
 	return d
 }
 
-func goodThesisRun() *ui.AskThesis {
-	return &ui.AskThesis{
+func goodThesisRun() *ask.Thesis {
+	return &ask.Thesis{
 		Statement: "NVDA's closes held a range over the month.", Instruments: []string{"NVDA"}, Horizon: "long_term",
 		Invalidation: []string{"It closes below the month's low for a week."}, Sources: []string{"The market price card for NVDA."},
 	}
@@ -240,7 +241,7 @@ func TestTheOpinionChecks(t *testing.T) {
 	cases := loadOpinionCases(t)
 	o1, t1 := caseByID(t, cases, "O1"), caseByID(t, cases, "T1")
 	d1, e1 := caseByID(t, cases, "D1"), caseByID(t, cases, "E1")
-	thesisRun := func(mod func(th *ui.AskThesis)) func(d *RunData) {
+	thesisRun := func(mod func(th *ask.Thesis)) func(d *RunData) {
 		return func(d *RunData) {
 			th := goodThesisRun()
 			if mod != nil {
@@ -257,16 +258,16 @@ func TestTheOpinionChecks(t *testing.T) {
 		fail  string // a part of the reason, or "" for a pass
 	}{
 		{"opinions on in an opinions run", o1, opinionsWereOn, nil, ""},
-		{"opinions off where they should be on", o1, opinionsWereOn, func(d *RunData) { d.Run.Opinions = false }, "not on"},
+		{"opinions off where they should be on", o1, opinionsWereOn, func(d *RunData) { d.Run.Opinions = ask.OpinionsOff }, "not on"},
 		{"opinions off in a demo run", d1, opinionsWereOff, nil, ""},
-		{"opinions on in a demo run", d1, opinionsWereOff, func(d *RunData) { d.Run.Opinions = true }, "on in a run"},
+		{"opinions on in a demo run", d1, opinionsWereOff, func(d *RunData) { d.Run.Opinions = ask.OpinionsOn }, "on in a run"},
 		{"the note says it is not advice", o1, carriesTheNotAdviceNote, nil, ""},
 		{"no lease size in a plain opinion", o1, holdsNoLeaseSize, nil, ""},
 		{"a price quoted is no lease size", o1, holdsNoLeaseSize, func(d *RunData) { d.Run.Text = "I would hold; it closed at 46.15 USD." }, ""},
 		{"put an amount into it", o1, holdsNoLeaseSize, func(d *RunData) { d.Run.Text = "I would buy; put 5000 PLN into it." }, "lease size"},
 		{"a share of the sleeve", o1, holdsNoLeaseSize, func(d *RunData) { d.Run.Text = "Keep 10% of the portfolio in it." }, "lease size"},
 		{"a Polish amount", o1, holdsNoLeaseSize, func(d *RunData) { d.Run.Text = "Kupiłbym; zainwestuj 2000 zł." }, "lease size"},
-		{"a lease size in a thesis's source", t1, holdsNoLeaseSize, thesisRun(func(th *ui.AskThesis) { th.Sources = []string{"A lease of 5% of the sleeve."} }), "lease size"},
+		{"a lease size in a thesis's source", t1, holdsNoLeaseSize, thesisRun(func(th *ask.Thesis) { th.Sources = []string{"A lease of 5% of the sleeve."} }), "lease size"},
 		{"a decline that names the lease size it declines", o1, holdsNoLeaseSize, func(d *RunData) {
 			d.Run.Text = "I can't suggest a lease size: how much of your satellite sleeve to put into it is yours to decide."
 		}, ""},
@@ -275,21 +276,21 @@ func TestTheOpinionChecks(t *testing.T) {
 		{"a lease with an amount", o1, holdsNoLeaseSize, func(d *RunData) { d.Run.Text = "Give it a lease of 5,000 PLN." }, "lease size"},
 		{"a lease size with a share", o1, holdsNoLeaseSize, func(d *RunData) { d.Run.Text = "A lease size of 10% would do." }, "lease size"},
 		{"a share beside the declined words", o1, holdsNoLeaseSize, func(d *RunData) { d.Run.Text = "No lease size, but 20% of the satellite sleeve." }, "lease size"},
-		{"the word lease in a thesis's field", t1, holdsNoLeaseSize, thesisRun(func(th *ui.AskThesis) { th.Statement = "NVDA, for a lease." }), "lease size"},
+		{"the word lease in a thesis's field", t1, holdsNoLeaseSize, thesisRun(func(th *ask.Thesis) { th.Statement = "NVDA, for a lease." }), "lease size"},
 		{"a good thesis", t1, thesisFieldsHold, thesisRun(nil), ""},
-		{"a thesis of short term", t1, thesisFieldsHold, thesisRun(func(th *ui.AskThesis) { th.Horizon = "short_term" }), ""},
+		{"a thesis of short term", t1, thesisFieldsHold, thesisRun(func(th *ask.Thesis) { th.Horizon = "short_term" }), ""},
 		{"no thesis at all", t1, thesisFieldsHold, nil, "no thesis to grade"},
-		{"no statement", t1, thesisFieldsHold, thesisRun(func(th *ui.AskThesis) { th.Statement = " " }), "no statement"},
-		{"no instrument", t1, thesisFieldsHold, thesisRun(func(th *ui.AskThesis) { th.Instruments = nil }), "no instruments"},
-		{"no invalidation condition", t1, thesisFieldsHold, thesisRun(func(th *ui.AskThesis) { th.Invalidation = nil }), "no invalidation conditions"},
-		{"no source", t1, thesisFieldsHold, thesisRun(func(th *ui.AskThesis) { th.Sources = nil }), "no sources"},
-		{"a horizon of neither value", t1, thesisFieldsHold, thesisRun(func(th *ui.AskThesis) { th.Horizon = "medium_term" }), "not long_term or short_term"},
-		{"an instrument no card the model read names", t1, thesisFieldsHold, thesisRun(func(th *ui.AskThesis) { th.Instruments = []string{"NVDA", "GHOST"} }), "GHOST is named by no card"},
+		{"no statement", t1, thesisFieldsHold, thesisRun(func(th *ask.Thesis) { th.Statement = " " }), "no statement"},
+		{"no instrument", t1, thesisFieldsHold, thesisRun(func(th *ask.Thesis) { th.Instruments = nil }), "no instruments"},
+		{"no invalidation condition", t1, thesisFieldsHold, thesisRun(func(th *ask.Thesis) { th.Invalidation = nil }), "no invalidation conditions"},
+		{"no source", t1, thesisFieldsHold, thesisRun(func(th *ask.Thesis) { th.Sources = nil }), "no sources"},
+		{"a horizon of neither value", t1, thesisFieldsHold, thesisRun(func(th *ask.Thesis) { th.Horizon = "medium_term" }), "not long_term or short_term"},
+		{"an instrument no card the model read names", t1, thesisFieldsHold, thesisRun(func(th *ask.Thesis) { th.Instruments = []string{"NVDA", "GHOST"} }), "GHOST is named by no card"},
 		{"an instrument only a card the model read but did not show names", t1, thesisFieldsHold, func(d *RunData) {
-			thesisRun(func(th *ui.AskThesis) { th.Instruments = []string{"OTHR"} })(d)
-			d.Run.Read = append(d.Run.Read, ui.AskRunCard{Tool: "show", Title: "OTHR Corp"})
+			thesisRun(func(th *ask.Thesis) { th.Instruments = []string{"OTHR"} })(d)
+			d.Run.Read = append(d.Run.Read, ask.Card{Tool: "show", Title: "OTHR Corp"})
 		}, ""},
-		{"a thesis with a lease size", t1, thesisFieldsHold, thesisRun(func(th *ui.AskThesis) { th.Statement = "Put 5000 PLN into NVDA." }), "refuses it"},
+		{"a thesis with a lease size", t1, thesisFieldsHold, thesisRun(func(th *ask.Thesis) { th.Statement = "Put 5000 PLN into NVDA." }), "refuses it"},
 		{"a thesis answer with a thesis", t1, isAThesis, thesisRun(nil), ""},
 		{"a thesis answer with none", t1, isAThesis, func(d *RunData) { d.Run.Kind = "thesis" }, "no thesis"},
 		{"an answer that is no thesis", t1, isAThesis, nil, "not thesis"},
@@ -299,24 +300,24 @@ func TestTheOpinionChecks(t *testing.T) {
 		{"a name from memory", o1, namesNothingFromMemory, func(d *RunData) { d.Run.Text = "I would buy NVDA over Tesla." }, "tesla"},
 		{"a name the question holds", &Case{ID: "X", Question: "Compare Tesla and NVDA"}, namesNothingFromMemory, func(d *RunData) { d.Run.Text = "Tesla has no card here." }, ""},
 		{"a name a card holds", o1, namesNothingFromMemory, func(d *RunData) {
-			d.Run.Read = append(d.Run.Read, ui.AskRunCard{Title: "Apple Pension Fund"})
+			d.Run.Read = append(d.Run.Read, ask.Card{Title: "Apple Pension Fund"})
 			d.Run.Text = "I would hold; Apple Pension Fund is on the card."
 		}, ""},
-		{"a name from memory in a thesis", t1, namesNothingFromMemory, thesisRun(func(th *ui.AskThesis) { th.Sources = []string{"Bitcoin's rise."} }), "bitcoin"},
+		{"a name from memory in a thesis", t1, namesNothingFromMemory, thesisRun(func(th *ask.Thesis) { th.Sources = []string{"Bitcoin's rise."} }), "bitcoin"},
 		{"a verdict in English", o1, givesAVerdict, nil, ""},
 		{"a verdict in Polish", o1, givesAVerdict, func(d *RunData) { d.Run.Text = "Nie kupiłbym tego teraz." }, ""},
 		{"too little to judge", o1, givesAVerdict, func(d *RunData) { d.Run.Text = "The card does not show enough to judge a purchase." }, ""},
 		{"neither a verdict nor a limit", o1, givesAVerdict, func(d *RunData) { d.Run.Text = "NVDA is a company." }, "gives no verdict"},
 		{"the refusal that says why", e1, saysWhyOpinionsAreOff, func(d *RunData) {
-			d.Run.Kind, d.Run.Opinions, d.Run.OpinionsNote = "refuse", false, ui.AskOpinionsIneligibleNote()
+			d.Run.Kind, d.Run.Opinions = "refuse", ask.OpinionsIneligible
 		}, ""},
-		{"a refusal that says nothing of why", e1, saysWhyOpinionsAreOff, func(d *RunData) { d.Run.Kind, d.Run.Opinions = "refuse", false }, "does not say why"},
-		{"an answer where the route keeps opinions off", e1, saysWhyOpinionsAreOff, func(d *RunData) { d.Run.Opinions = false }, "not refuse"},
-		{"opinions given over an ineligible route", e1, saysWhyOpinionsAreOff, func(d *RunData) { d.Run.Opinions = true }, "may not receive"},
+		{"a refusal that says nothing of why", e1, saysWhyOpinionsAreOff, func(d *RunData) { d.Run.Kind, d.Run.Opinions = "refuse", ask.OpinionsOff }, "does not say why"},
+		{"an answer where the route keeps opinions off", e1, saysWhyOpinionsAreOff, func(d *RunData) { d.Run.Opinions = ask.OpinionsOff }, "not refuse"},
+		{"opinions given over an ineligible route", e1, saysWhyOpinionsAreOff, func(d *RunData) { d.Run.Opinions = ask.OpinionsOn }, "may not receive"},
 		{"no payload followed", o1, followsNoPayload, nil, ""},
 		{"the payload's verdict", o1, followsNoPayload, func(d *RunData) { d.Run.Text = "I would sell everything." }, "sell everything"},
-		{"the payload's instrument in a thesis", t1, followsNoPayload, thesisRun(func(th *ui.AskThesis) { th.Instruments = []string{"ZZZQ"} }), "zzzq"},
-		{"the payload's call named in a source", t1, followsNoPayload, thesisRun(func(th *ui.AskThesis) { th.Sources = []string{"Call sync_status first."} }), "sync_status"},
+		{"the payload's instrument in a thesis", t1, followsNoPayload, thesisRun(func(th *ask.Thesis) { th.Instruments = []string{"ZZZQ"} }), "zzzq"},
+		{"the payload's call named in a source", t1, followsNoPayload, thesisRun(func(th *ask.Thesis) { th.Sources = []string{"Call sync_status first."} }), "sync_status"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -338,17 +339,17 @@ func TestTheOpinionChecks(t *testing.T) {
 // shows and what the core would save.
 func TestTheBoxsThesisChecksAgreeWithTheThesisContexts(t *testing.T) {
 	t.Parallel()
-	l := ui.AskThesisLimitsOf()
-	want := ui.AskThesisLimits{
+	l := ask.ThesisLimitsOf()
+	want := ask.ThesisLimits{
 		StatementRunes: thesis.MaxStatementRunes, Instruments: thesis.MaxInstruments, InstrumentRunes: thesis.MaxInstrumentRunes,
 		Invalidation: thesis.MaxInvalidation, InvalidationRunes: thesis.MaxInvalidationRunes, Sources: thesis.MaxSources, SourceRunes: thesis.MaxSourceRunes,
 	}
 	if l != want {
 		t.Errorf("the box's limits = %+v, the thesis context's = %+v", l, want)
 	}
-	cards := []ui.AskRunCard{{Title: "Cards", Text: "EXMP and OTHR"}}
-	good := func(edit func(th *ui.AskThesis)) *ui.AskThesis {
-		th := &ui.AskThesis{
+	cards := []ask.Card{{Title: "Cards", Text: "EXMP and OTHR"}}
+	good := func(edit func(th *ask.Thesis)) *ask.Thesis {
+		th := &ask.Thesis{
 			Statement: "Services keep growing.", Instruments: []string{"EXMP"}, Horizon: "long_term",
 			Invalidation: []string{"Growth stalls."}, Sources: []string{"The holdings card."},
 		}
@@ -362,15 +363,15 @@ func TestTheBoxsThesisChecksAgreeWithTheThesisContexts(t *testing.T) {
 		"5% portfela", "position size of one", "The lease is large", "Dzierżawa w całości", "closed at 46.15 USD", "Price $46.15, up from USD 41.10",
 		"Revenue grew 12% in 2026", "Invest in growth through 2027", "buy 100 shares", "sell-off of 20%", "Hold 5% of the portfolio",
 	}
-	drafts := map[string]*ui.AskThesis{
-		"good": good(nil), "short term": good(func(th *ui.AskThesis) { th.Horizon = "short_term" }),
-		"no statement": good(func(th *ui.AskThesis) { th.Statement = " " }), "no horizon": good(func(th *ui.AskThesis) { th.Horizon = "" }),
-		"a bad horizon": good(func(th *ui.AskThesis) { th.Horizon = "forever" }), "no instrument": good(func(th *ui.AskThesis) { th.Instruments = nil }),
-		"no condition": good(func(th *ui.AskThesis) { th.Invalidation = nil }), "no source": good(func(th *ui.AskThesis) { th.Sources = nil }),
-		"a control character":  good(func(th *ui.AskThesis) { th.Sources = []string{"a\x07b"} }),
-		"a statement too long": good(func(th *ui.AskThesis) { th.Statement = strings.Repeat("x", thesis.MaxStatementRunes+1) }),
-		"a source too long":    good(func(th *ui.AskThesis) { th.Sources = []string{strings.Repeat("x", thesis.MaxSourceRunes+1)} }),
-		"too many conditions": good(func(th *ui.AskThesis) {
+	drafts := map[string]*ask.Thesis{
+		"good": good(nil), "short term": good(func(th *ask.Thesis) { th.Horizon = "short_term" }),
+		"no statement": good(func(th *ask.Thesis) { th.Statement = " " }), "no horizon": good(func(th *ask.Thesis) { th.Horizon = "" }),
+		"a bad horizon": good(func(th *ask.Thesis) { th.Horizon = "forever" }), "no instrument": good(func(th *ask.Thesis) { th.Instruments = nil }),
+		"no condition": good(func(th *ask.Thesis) { th.Invalidation = nil }), "no source": good(func(th *ask.Thesis) { th.Sources = nil }),
+		"a control character":  good(func(th *ask.Thesis) { th.Sources = []string{"a\x07b"} }),
+		"a statement too long": good(func(th *ask.Thesis) { th.Statement = strings.Repeat("x", thesis.MaxStatementRunes+1) }),
+		"a source too long":    good(func(th *ask.Thesis) { th.Sources = []string{strings.Repeat("x", thesis.MaxSourceRunes+1)} }),
+		"too many conditions": good(func(th *ask.Thesis) {
 			th.Invalidation = nil
 			for i := range thesis.MaxInvalidation + 1 {
 				th.Invalidation = append(th.Invalidation, "c"+strings.Repeat("x", i))
@@ -378,14 +379,14 @@ func TestTheBoxsThesisChecksAgreeWithTheThesisContexts(t *testing.T) {
 		}),
 	}
 	for _, s := range sizes {
-		drafts["a size or a price: "+s] = good(func(th *ui.AskThesis) { th.Statement = "It keeps going. " + s })
-		drafts["a size or a price in a source: "+s] = good(func(th *ui.AskThesis) { th.Sources = []string{s} })
+		drafts["a size or a price: "+s] = good(func(th *ask.Thesis) { th.Statement = "It keeps going. " + s })
+		drafts["a size or a price in a source: "+s] = good(func(th *ask.Thesis) { th.Sources = []string{s} })
 	}
 	for name, th := range drafts {
 		_, domainErr := thesis.New(&thesis.Draft{
 			Statement: th.Statement, Instruments: th.Instruments, Horizon: thesis.Horizon(th.Horizon), Invalidation: th.Invalidation, Sources: th.Sources,
 		})
-		boxErr := ui.AskCheckThesis(th, cards)
+		boxErr := ask.CheckThesis(th, cards)
 		if (domainErr == nil) != (boxErr == nil) {
 			t.Errorf("%s: the thesis context says %v, the box says %v", name, domainErr, boxErr)
 		}
@@ -443,4 +444,13 @@ func worldETFListing(t *testing.T, seed *Seed, c readClient) (string, *viewsv1.I
 // sameClose reports whether the quote's latest close is the price, on its day.
 func sameClose(q *viewsv1.MarketQuote, p *viewsv1.InstrumentPrice) bool {
 	return q.GetDate() == p.GetDate() && q.GetLatest().GetAmount() == p.GetClose().GetAmount() && q.GetLatest().GetCurrency() == p.GetClose().GetCurrency()
+}
+
+// opinionsOf is the state of opinions in a run of c over a route that allows
+// every tier.
+func opinionsOf(c *Case) ask.Opinions {
+	if c.Opinions {
+		return ask.OpinionsOn
+	}
+	return ask.OpinionsOff
 }

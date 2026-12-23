@@ -993,13 +993,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-52175d741cff
-  - type: executable_for
-    from: SYM-ask-model-ask-test-go-askers
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:22:34.573Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-23d6f2ef2000
   - type: verified_by
     from: SCEN-tooling-kibi-install-tracks-pins
     to: TEST-tooling-kibi-install-tracks-pins
@@ -1134,13 +1127,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-efd17763fef4
   - type: executable_for
-    from: SYM-m5-internal-modelrouter-connectapi-ask-guards-test-go-guardedask
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T20:50:28.839Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-59f5c7528f83
-  - type: executable_for
     from: SYM-ab9-internal-views-ui-askevalnote-test-go-testevaluatedmodelscountsonlyfullrunswithaverdict
     to: TEST-ui-ask-eval-note
     created_at: 2026-11-15T09:53:27.156Z
@@ -1231,3 +1217,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9c9bf3e91705
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-response-get-kind
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:41:57.196Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f7f7331a1ab
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-response-get-kind
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:41:57.212Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-169def141200

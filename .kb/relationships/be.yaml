@@ -1210,13 +1210,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3d0f1faa5667
-  - type: executable_for
-    from: SYM-m5-internal-modelrouter-connectapi-ask-guards-test-go-testgenerateaskrefusedasbusywhenthecallsatoncearetaken
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T20:51:14.141Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2bb396ae2262
   - type: implements
     from: SYM-ab9-tools-docgen-askeval-go-trimreport
     to: REQ-askeval-results-page-from-committed-results
@@ -1343,3 +1336,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-05bbf7aa09f5
+  - type: implements
+    from: SYM-ask-model-askmodel-go-model-answerer
+    to: REQ-decision-d231-1-conversations-run-in-the-core
+    created_at: 2026-12-23T10:13:37.464Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0439eb22be4
+  - type: covered_by
+    from: SYM-ask-model-askmodel-go-model-answerer
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:13:37.480Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09ca5a42e470
+  - type: executable_for
+    from: SYM-a1-internal-ask-connectapi-ask-test-test-errors-are-codes-and-hold-nothing-of-the-question
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:26:57.707Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-044bbab80f3c
+  - type: executable_for
+    from: SYM-a1-internal-views-ui-askoutcome-test-test-page-href-is-the-uis-own-link
+    to: TEST-ui-ask-model-page
+    created_at: 2026-12-23T10:37:03.046Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-009e1924ffa0
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-thesis-proto-message
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:43:27.358Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38c52deef63b
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-thesis-proto-message
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:43:27.378Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40a669e40fad

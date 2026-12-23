@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d203-1-ask-box-model",
+  "sourceFile": "internal/ask/app/ask.go",
+  "symbol": "Asker",
+  "verdict": "keeps",
+  "note": "Answers what goes beyond the commands with a model whose tools are only the shared read-only answerers; it changes nothing and logs no question or answer. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:bb8706bd250ed2bbd545fa2ef12231fb41c175ab7eb71482125238d1ee7704f9",
+  "codeHash": "sha256:9939439926d61638e31b4550e9e58e1851610f27aee46a4771cdd60da087e53e",
+  "startLine": 45,
+  "endLine": 54,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

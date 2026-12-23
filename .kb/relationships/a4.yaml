@@ -1343,3 +1343,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ab84047d1b16
+  - type: executable_for
+    from: SYM-a1-internal-views-ui-askguards-test-test-outcome-card-each-refusal-says-why-and-when-and-keeps-the-commands
+    to: TEST-ui-ask-guards
+    created_at: 2026-12-23T10:34:55.957Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34afbd93ec1e

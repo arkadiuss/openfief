@@ -29,7 +29,7 @@ The core assembles what a model sees: the role's instructions, the person's own 
 
 ## Context
 
-Author decision D-231 (2026-11-27), imported from docs/DESIGN.md: every model conversation runs in the core, so that a tier is set by the component that fetched the data. Not built yet: it lands with A1, after the 2026.11.0-alpha.2 tag, when the Ask box's tool loop moves from the built-in UI into the core. Until then the UI runs the loop and assembles the messages, and no code implements this requirement.
+Author decision D-231 (2026-11-27), imported from docs/DESIGN.md: every model conversation runs in the core, so that a tier is set by the component that fetched the data. Built with A1 (2026-12-23) for the Ask box, in internal/ask: the core writes the role's instructions, quotes the person's question and the tab's earlier turns as their own words, and runs the tools over its read API with the asking person's session, so their grants limit what the model sees. The contract has no field for a message, a tool's result or an instruction.
 
 ## Source
 

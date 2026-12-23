@@ -888,3 +888,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7afd7c8b0f22
+  - type: implements
+    from: SYM-ui-ask-history-message
+    to: REQ-decision-d231-2-core-assembles-what-a-model-sees
+    created_at: 2026-12-23T10:19:42.146Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53090d1ce5a6

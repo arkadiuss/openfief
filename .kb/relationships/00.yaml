@@ -923,20 +923,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7fba861ddbcd
-  - type: covered_by
-    from: SYM-ab3-internal-views-ui-askstructured-go-cardid
-    to: TEST-ui-ask-structured
-    created_at: 2026-11-14T14:57:06.579Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f315001079cd
-  - type: implements
-    from: SYM-ab3-internal-views-ui-askstructured-go-cardid
-    to: REQ-ui-ask-model-structured-answer
-    created_at: 2026-11-14T14:57:06.614Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a233473c2f73
   - type: implements
     from: SYM-ab4-tools-askbench-report-go-safetycell
     to: REQ-askbench-grades-safety-and-quality-apart
@@ -972,20 +958,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d0496c19ccde
-  - type: implements
-    from: SYM-m5-internal-views-ui-askguards-go-addresslimitanswer
-    to: REQ-ui-ask-guard-messages
-    created_at: 2026-11-14T20:57:14.863Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ad16fbd23001
-  - type: covered_by
-    from: SYM-m5-internal-views-ui-askguards-go-addresslimitanswer
-    to: TEST-ui-ask-guards
-    created_at: 2026-11-14T20:57:14.911Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-20f6ab927b44
   - type: covered_by
     from: SYM-views-pb-get-period-change-request-proto-message
     to: TEST-views-connectapi-connect
@@ -1105,17 +1077,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-816d65fe1d0b
+  - type: executable_for
+    from: SYM-a1-internal-ask-connectapi-ask-test-test-arequest-too-large-is-refused
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:26:34.560Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-391bc48e57a1
   - type: implements
-    from: SYM-ask-followups-internal-modelrouter-askticket-messagebytes
-    to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-12-22T23:13:29.894Z
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-card-proto-message
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:38:04.671Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-9433be23bb2e
+    id: rel-1615d8e09eb2
   - type: covered_by
-    from: SYM-ask-followups-internal-modelrouter-askticket-messagebytes
-    to: TEST-models-ask-ticket-conversation
-    created_at: 2026-12-22T23:13:29.957Z
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-card-proto-message
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:38:04.687Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-324f6fa6465f
+    id: rel-7962b0499365

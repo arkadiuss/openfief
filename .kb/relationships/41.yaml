@@ -1203,3 +1203,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-52fb44c713f4
+  - type: implements
+    from: SYM-a1-internal-views-app-answer-links-page-refs-plugins
+    to: REQ-ui-ask-model-answer-drawn-from-fields
+    created_at: 2026-12-23T10:34:30.485Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5365e1f876e5
+  - type: covered_by
+    from: SYM-a1-internal-views-app-answer-links-page-refs-plugins
+    to: TEST-ui-ask-history
+    created_at: 2026-12-23T10:34:30.499Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19a99ba7b0f8
+  - type: implements
+    from: SYM-a1-internal-views-ui-askmodel-routed-answerer-failure
+    to: REQ-ui-ask-guard-messages
+    created_at: 2026-12-23T10:35:08.815Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc8e485eeae1
+  - type: covered_by
+    from: SYM-a1-internal-views-ui-askmodel-routed-answerer-failure
+    to: TEST-ui-ask-model-page
+    created_at: 2026-12-23T10:35:08.831Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-83efd2018e94

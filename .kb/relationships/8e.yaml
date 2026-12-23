@@ -1399,3 +1399,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-574efd3f8927
+  - type: executable_for
+    from: SYM-a1-cmd-core-askmodel-test-check-viewer-asks-over-their-own-grants
+    to: TEST-core-ask-viewer-grants
+    created_at: 2026-12-23T10:13:04.362Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52a1cc19682b
+  - type: executable_for
+    from: SYM-a1-internal-views-ui-askmodel-fakes-test-fake-ask-model-admit
+    to: TEST-ui-ask-model-page
+    created_at: 2026-12-23T10:35:23.148Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-201dea11bc98
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-page-type
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:40:49.330Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f45eb9e5a7f
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-page-type
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:40:49.348Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-583ced978c66

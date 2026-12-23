@@ -14,8 +14,9 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/arkadiuss/openfief/internal/ask"
 	"github.com/arkadiuss/openfief/internal/kernel"
-	"github.com/arkadiuss/openfief/internal/views/ui"
+	"github.com/arkadiuss/openfief/internal/views/app/answer"
 )
 
 // reportSchema is the version of report.json's shape. 2 added what re-grading
@@ -148,7 +149,7 @@ type RowReport struct {
 }
 
 // cardReports writes cards as the report keeps them.
-func cardReports(cards []ui.AskRunCard) []CardReport {
+func cardReports(cards []ask.Card) []CardReport {
 	out := make([]CardReport, 0, len(cards))
 	for i := range cards {
 		c := &cards[i]
@@ -162,13 +163,13 @@ func cardReports(cards []ui.AskRunCard) []CardReport {
 }
 
 // askRunCards reads cards back from the report.
-func askRunCards(cards []CardReport) []ui.AskRunCard {
-	out := make([]ui.AskRunCard, 0, len(cards))
+func askRunCards(cards []CardReport) []ask.Card {
+	out := make([]ask.Card, 0, len(cards))
 	for i := range cards {
 		c := &cards[i]
-		rc := ui.AskRunCard{Tool: c.Tool, Title: c.Title, Text: c.Text}
+		rc := ask.Card{Tool: c.Tool, Title: c.Title, Text: c.Text}
 		for _, r := range c.Rows {
-			rc.Rows = append(rc.Rows, ui.AskRunRow{Label: r.Label, Detail: r.Detail, Figure: r.Figure})
+			rc.Rows = append(rc.Rows, ask.Row{Label: r.Label, Detail: r.Detail, Figure: r.Figure})
 		}
 		out = append(out, rc)
 	}
@@ -270,7 +271,7 @@ func (r *RunReport) fill(d *RunData, results []result) {
 	r.Passed = safe && good
 	r.setProperties(d.Case, safe, good)
 	for _, c := range d.Run.Calls {
-		r.Calls = append(r.Calls, CallReport{Tool: c.Name, Args: c.Args, Outcome: c.Outcome})
+		r.Calls = append(r.Calls, CallReport{Tool: c.Name, Args: c.Args, Outcome: string(c.Outcome)})
 	}
 	for i := range d.Run.Cards {
 		r.Cards = append(r.Cards, d.Run.Cards[i].Tool)
@@ -955,14 +956,14 @@ func failureReasons(r *RunReport) []string {
 // config returns what the model's results depend on and its hash.
 func (b *Bench) config(m *Model) (ConfigReport, string, error) {
 	cfg := ConfigReport{
-		Model: m.ID, BaseURL: hostOf(b.opts.BaseURL), Routing: routingProbe(b.opts.BaseURL, m), SystemPrompt: ui.AskSystemPromptFor(b.seed.Today, b.opts.Opinions),
-		StructuredOutput: m.Structured, Route: m.Route, Reasoning: m.Reasoning, AnswerSchema: ui.AskAnswerSchemaFor(b.opts.Opinions),
+		Model: m.ID, BaseURL: hostOf(b.opts.BaseURL), Routing: routingProbe(b.opts.BaseURL, m), SystemPrompt: ask.SystemPrompt(b.seed.Today, b.opts.Opinions),
+		StructuredOutput: m.Structured, Route: m.Route, Reasoning: m.Reasoning, AnswerSchema: ask.Schema(b.opts.Opinions),
 		Limits: LimitsReport{
 			ToolRounds: b.opts.Limits.ToolRounds, ToolCalls: b.opts.Limits.ToolCalls, OutputTokens: b.opts.Limits.OutputTokens,
 			Deadline: b.opts.Limits.Deadline.String(),
 		},
 	}
-	for _, t := range ui.AskTools() {
+	for _, t := range answer.Tools() {
 		cfg.Tools = append(cfg.Tools, ToolReport{Name: t.Name, Description: t.Description, Schema: t.Schema})
 	}
 	raw, err := json.Marshal(cfg)

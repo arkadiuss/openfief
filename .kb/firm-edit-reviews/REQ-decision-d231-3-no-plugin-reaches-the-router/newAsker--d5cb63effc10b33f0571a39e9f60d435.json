@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-3-no-plugin-reaches-the-router",
+  "sourceFile": "cmd/core/modelrouter.go",
+  "symbol": "newAsker",
+  "verdict": "keeps",
+  "note": "Hands the router's door to the core's own loop; only that loop is served to the UI. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:ab63c92ce2e6f55393efeb5418a7936cdcf58b7b14b72b2a1f6355bc7d6bcaea",
+  "codeHash": "sha256:11009d5efe93984ad76c9960334e456f169384263bc0dc5e4dc90390e5e829aa",
+  "startLine": 409,
+  "endLine": 415,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

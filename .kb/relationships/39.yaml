@@ -909,27 +909,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dac29b47268d
-  - type: verified_by
-    from: SCEN-models-ask-question-limits
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T20:38:03.616Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b2d2b3524a7f
-  - type: executable_for
-    from: SYM-m5-internal-modelrouter-connectapi-ask-guards-test-go-testadmitaskquestionbydecision
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T20:51:01.319Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-43967f28c0f2
-  - type: executable_for
-    from: SYM-m5-internal-views-ui-askmodel-fakes-test-go-fakeaskmodel-admitaskquestion
-    to: TEST-ui-ask-guards
-    created_at: 2026-11-14T20:58:35.221Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7434d2efd586
   - type: implements
     from: SYM-m5-internal-views-ui-turnstile-go-turnstileconfig
     to: REQ-ui-turnstile-verification
@@ -993,13 +972,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fa70f045a131
-  - type: executable_for
-    from: SYM-d226-internal-views-ui-askmarket-test-go-loopfixture-askwith
-    to: TEST-ask-market-price-offer
-    created_at: 2026-11-21T14:00:00.000Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6894dc093f1e
   - type: specified_by
     from: REQ-models-market-price-tier
     to: SCEN-models-market-price-tier
@@ -1042,10 +1014,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d580ca31018d
-  - type: executable_for
-    from: SYM-d231-internal-modelrouter-askticket-test-testasktickettakerefusesanothersessionoranexpiredticket
-    to: TEST-models-ask-ticket-caps
-    created_at: 2026-11-27T07:51:37.992Z
+  - type: verified_by
+    from: SCEN-models-ask-question-limits
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:11:28.717Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-5e85a911963b
+    id: rel-5b515bca0b7a
+  - type: executable_for
+    from: SYM-a1-cmd-core-askmodel-test-reading-model-opinions
+    to: TEST-core-ask-viewer-grants
+    created_at: 2026-12-23T10:13:25.672Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c5fa24b2688

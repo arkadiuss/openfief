@@ -13,6 +13,9 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"github.com/arkadiuss/openfief/internal/ask"
+	askapp "github.com/arkadiuss/openfief/internal/ask/app"
+	askconnect "github.com/arkadiuss/openfief/internal/ask/connectapi"
 	attentiondomain "github.com/arkadiuss/openfief/internal/attention"
 	attentionapp "github.com/arkadiuss/openfief/internal/attention/app"
 	"github.com/arkadiuss/openfief/internal/identity"
@@ -20,7 +23,6 @@ import (
 	identityconnect "github.com/arkadiuss/openfief/internal/identity/connectapi"
 	identitypg "github.com/arkadiuss/openfief/internal/identity/postgres"
 	ingestkube "github.com/arkadiuss/openfief/internal/ingest/kube"
-	"github.com/arkadiuss/openfief/internal/kernel"
 	ledgerapp "github.com/arkadiuss/openfief/internal/ledger/app"
 	modelsdomain "github.com/arkadiuss/openfief/internal/modelrouter"
 	modelsapp "github.com/arkadiuss/openfief/internal/modelrouter/app"
@@ -29,7 +31,7 @@ import (
 	modelspg "github.com/arkadiuss/openfief/internal/modelrouter/postgres"
 	valuationapp "github.com/arkadiuss/openfief/internal/valuation/app"
 	valuationpg "github.com/arkadiuss/openfief/internal/valuation/postgres"
-	viewsanswer "github.com/arkadiuss/openfief/internal/views/app/answer"
+	"github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1/viewsv1connect"
 )
 
 // modelProviderInstances is the model router's ProviderInstances (D-205): the model-provider
@@ -396,30 +398,29 @@ func (a *agentModels) attend(items attentionItems) {
 		Settings: a.store, Providers: a.providers, Audit: modelAudit{log: identitypg.New(a.pool)},
 		Attention: valuationAttention{items: items}, CallIDs: newCallID, Now: a.now, Guards: a.guards,
 	})
-	a.ask = modelsapp.NewAsk(a.askers, a.store, a.router).WithQuestionLimits(a.store, a.limits).WithViewerLimits(a.viewerLimits).WithDemo(a.demo).WithTickets(a.store).
-		WithToolTiers(askToolTiers())
+	a.ask = modelsapp.NewAsk(a.askers, a.store, a.router).WithQuestionLimits(a.store, a.limits).WithViewerLimits(a.viewerLimits).WithDemo(a.demo)
 }
 
-// askToolTiers is the core's catalog of the Ask box's read-only tools, the
-// answerers the built-in UI and the MCP server share (D-203), with the tier of
-// what each reads: the tier the core gives a result of each tool, whatever the
-// plugin labels it (D-231).
-func askToolTiers() modelsdomain.AskToolTiers {
-	tools := viewsanswer.Tools()
-	out := make(modelsdomain.AskToolTiers, len(tools))
-	for i := range tools {
-		out[tools[i].Name] = modelsdomain.DataTier(tools[i].Tier)
+// newAsker returns the Ask box's conversation loop (D-231) over the door to
+// the model router and api, the core's read API: its tools read there in this
+// process with the asking person's own session token, as the built-in UI's
+// commands do, so their grants limit what the model sees (D-209).
+// limits are those of one question (D-208).
+func newAsker(door askapp.Router, api http.Handler, limits ask.Limits, log *slog.Logger) (*askapp.Asker, error) {
+	a, err := askapp.New(&askapp.Config{Router: door, Read: viewsv1connect.NewReadServiceClient(inProcess(api), "http://core.invalid"), Limits: limits, Log: log})
+	if err != nil {
+		return nil, fmt.Errorf("the Ask box: %w", err)
 	}
-	return out
+	return a, nil
 }
 
 // withAskModelService returns h with the AskModelService mounted next to it
-// (D-203): its calls go to the Ask box's door to the router, admitted for
+// (D-203, D-231): its calls go to the Ask box's conversation loop, admitted for
 // the plugins callers accepts, which serve says is the plugin that serves
 // browsers alone (newBrowserCallers), every other path to h. Nothing may
 // store its responses.
-func withAskModelService(h http.Handler, ask *modelsapp.Ask, callers identityconnect.Callers, log *slog.Logger) http.Handler {
-	path, handler := modelsconnect.NewAsk(ask, identityconnect.NewCallerInterceptor(callers, log), log)
+func withAskModelService(h http.Handler, asker askconnect.Asker, callers identityconnect.Callers, log *slog.Logger) http.Handler {
+	path, handler := askconnect.New(asker, identityconnect.NewCallerInterceptor(callers, log), log)
 	mux := http.NewServeMux()
 	mux.Handle(path, noStore(handler))
 	mux.Handle("/", h)
@@ -436,37 +437,4 @@ func withModelSettingsService(h http.Handler, settings *modelsapp.Settings, call
 	mux.Handle(path, noStore(handler))
 	mux.Handle("/", h)
 	return mux
-}
-
-// askTicketSweepEvery is how often the core forgets the Ask box's expired
-// admission tickets (sweepAskTickets): twice a ticket's lifetime, so none
-// outlives its question by more than about five minutes.
-const askTicketSweepEvery = 5 * time.Minute
-
-// askTicketSweeper forgets the admission tickets that have expired by now,
-// with the tool-call IDs each holds; *modelspg.Store answers it.
-type askTicketSweeper interface {
-	ForgetExpiredAskTickets(ctx context.Context, now time.Time) (int64, error)
-}
-
-// sweepAskTickets forgets the Ask box's expired admission tickets at once
-// and then every every, until ctx ends: a new question forgets them too, but
-// a quiet install admits none, and a ticket holds the IDs the model wrote for
-// its tool calls. Every replica sweeps; a delete that another already made
-// deletes nothing. A failure is logged by its kind only, and the next sweep
-// tries again.
-func sweepAskTickets(ctx context.Context, tickets askTicketSweeper, now func() time.Time, every time.Duration, log *slog.Logger) {
-	ticker := time.NewTicker(every)
-	defer ticker.Stop()
-	for {
-		if _, err := tickets.ForgetExpiredAskTickets(ctx, now()); err != nil && ctx.Err() == nil {
-			log.Warn("the Ask box's expired tickets could not be forgotten; the next sweep tries again",
-				"error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded))
-		}
-		select {
-		case <-ctx.Done():
-			return
-		case <-ticker.C:
-		}
-	}
 }

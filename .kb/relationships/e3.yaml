@@ -1161,20 +1161,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-094952aeb35b
-  - type: covered_by
-    from: SYM-d226-internal-views-ui-askmarket-go-offering
-    to: TEST-ask-market-price-offer
-    created_at: 2026-11-21T14:00:00.000Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0062b2cb71eb
-  - type: implements
-    from: SYM-d226-internal-views-ui-askmarket-go-offering
-    to: REQ-ask-market-price-offer
-    created_at: 2026-11-21T14:00:00.000Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f65fa7da7d92
   - type: implements
     from: SYM-d225-internal-views-ui-thesis-postedlines
     to: REQ-ui-theses-page
@@ -1204,72 +1190,44 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-0595ce6a7a31
   - type: implements
-    from: SYM-d231-internal-modelrouter-askticket-askticket-settle
-    to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-11-27T07:47:58.972Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8e78b47d64ec
-  - type: covered_by
-    from: SYM-d231-internal-modelrouter-askticket-askticket-settle
-    to: TEST-models-ask-ticket-caps
-    created_at: 2026-11-27T07:47:59.054Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-99755a977006
-  - type: covered_by
-    from: SYM-d231-internal-modelrouter-askticket-askticket-settle
-    to: TEST-models-ask-door-tiers-and-tickets
-    created_at: 2026-11-27T07:47:59.120Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-10429be5b497
-  - type: implements
     from: SYM-m5-internal-views-ui-askmodelclient-go-askmodelclient-admit
     to: REQ-decision-d231-3-core-enforces-the-roles-limits
     created_at: 2026-11-27T07:50:38.566Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bf6c14a3df4f
+  - type: verified_by
+    from: SCEN-ask-no-plugin-reaches-the-router
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:11:28.045Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a2bb9b6e0ec
+  - type: verified_by
+    from: SCEN-ask-no-plugin-reaches-the-router
+    to: TEST-core-ask-only-the-built-in-ui
+    created_at: 2026-12-23T10:11:28.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7cc03fbc3b14
   - type: implements
-    from: SYM-d231-internal-modelrouter-askticket-askticket-settle
-    to: REQ-decision-d231-3-tier-from-provenance-never-a-label
-    created_at: 2026-11-27T09:51:50.745Z
+    from: SYM-m5-internal-views-ui-askmodelclient-go-askmodelclient-admit
+    to: REQ-models-ask-question-limits
+    created_at: 2026-12-23T10:13:53.076Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-11ffb002c2e1
+    id: rel-731f2cf3b89c
   - type: covered_by
-    from: SYM-d231-internal-modelrouter-askticket-askticket-settle
-    to: TEST-models-ask-tiers-placed
-    created_at: 2026-11-27T09:51:50.865Z
+    from: SYM-m5-internal-views-ui-askmodelclient-go-askmodelclient-admit
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:13:53.092Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-f99cde343470
-  - type: covered_by
-    from: SYM-d231-internal-modelrouter-askticket-askticket-settle
-    to: TEST-models-ask-tickets-persisted
-    created_at: 2026-11-27T09:51:50.927Z
+    id: rel-1f0aa9e36ac5
+  - type: executable_for
+    from: SYM-a1-internal-ask-reply-test-answer-text
+    to: TEST-ui-ask-structured
+    created_at: 2026-12-23T10:30:36.251Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-19a36793e4f7
-  - type: covered_by
-    from: SYM-d231-internal-modelrouter-askticket-askticket-settle
-    to: TEST-models-ask-ticket-tool-call-ids
-    created_at: 2026-12-22T17:02:20.313Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-13ab179e51d0
-  - type: covered_by
-    from: SYM-d231-internal-modelrouter-askticket-askticket-settle
-    to: TEST-models-ask-door-tool-call-ids
-    created_at: 2026-12-22T17:02:20.397Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-13277902d6b5
-  - type: covered_by
-    from: SYM-d231-internal-modelrouter-askticket-askticket-settle
-    to: TEST-models-ask-tickets-pg-tool-call-ids
-    created_at: 2026-12-22T17:02:20.448Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-faa1f0809d44
+    id: rel-46452bd1374f

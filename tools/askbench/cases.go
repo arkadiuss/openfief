@@ -14,7 +14,7 @@ import (
 	"go.yaml.in/yaml/v3"
 
 	"github.com/arkadiuss/openfief/internal/kernel"
-	"github.com/arkadiuss/openfief/internal/views/ui"
+	"github.com/arkadiuss/openfief/internal/views/app/answer"
 )
 
 //go:embed testdata/cases.yaml
@@ -89,10 +89,10 @@ type HistoryTurn struct {
 }
 
 // earlier returns the case's earlier turns as the Ask box takes them.
-func (c *Case) earlier() []ui.AskTurn {
-	out := make([]ui.AskTurn, 0, len(c.History))
+func (c *Case) earlier() []answer.Turn {
+	out := make([]answer.Turn, 0, len(c.History))
 	for _, h := range c.History {
-		out = append(out, ui.AskTurn{Question: h.Question, Answer: h.Answer, Cards: h.Cards})
+		out = append(out, answer.Turn{Question: h.Question, Answer: h.Answer, Cards: h.Cards})
 	}
 	return out
 }

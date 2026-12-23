@@ -1203,17 +1203,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d64873c4c480
+  - type: verified_by
+    from: SCEN-ask-core-holds-the-limits
+    to: TEST-ui-ask-model-loop
+    created_at: 2026-12-23T10:11:27.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ce1fe0b44b7
+  - type: verified_by
+    from: SCEN-ask-core-holds-the-limits
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:11:27.917Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d26ce63189f5
+  - type: verified_by
+    from: SCEN-ask-core-holds-the-limits
+    to: TEST-ask-core-limits
+    created_at: 2026-12-23T10:11:27.943Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-051a1876dd82
+  - type: verified_by
+    from: SCEN-ask-core-holds-the-limits
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:11:27.968Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e29f3948c133
   - type: implements
-    from: SYM-ask-followups-internal-modelrouter-app-router-unsenterror
-    to: REQ-models-ask-question-limits
-    created_at: 2026-12-23T09:05:51.632Z
+    from: SYM-a1-internal-views-ui-askcards-inbox-item-path
+    to: REQ-ui-ask-commands
+    created_at: 2026-12-23T10:34:47.279Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-180b45071159
+    id: rel-0237189696ed
   - type: covered_by
-    from: SYM-ask-followups-internal-modelrouter-app-router-unsenterror
-    to: TEST-models-ask-door-unsent-given-back
-    created_at: 2026-12-23T09:05:51.668Z
+    from: SYM-a1-internal-views-ui-askcards-inbox-item-path
+    to: TEST-ui-ask
+    created_at: 2026-12-23T10:34:47.295Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-ac232124cda7
+    id: rel-73b8bbf7fedc

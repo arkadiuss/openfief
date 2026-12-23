@@ -1364,3 +1364,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a7da2d7839f1
+  - type: executable_for
+    from: SYM-a1-internal-ask-thesis-test-good-thesis
+    to: TEST-ui-opinions-ask
+    created_at: 2026-12-23T10:32:34.831Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-394dca37f1ba
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-withheld-proto-reflect
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:44:54.871Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5735393a3702
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-withheld-proto-reflect
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:44:54.887Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d6bd6a43e91

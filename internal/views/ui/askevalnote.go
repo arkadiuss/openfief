@@ -147,3 +147,8 @@ func modelName(ref string) string {
 	}
 	return ref
 }
+
+// AskNote returns the sentence the page says under a model's answer about
+// advice, with opinions on or off (D-225): every model answer carries it, and
+// the Ask box bench checks that it says so.
+func AskNote(opinions bool) string { return (&modelNote{Opinions: opinions}).Advice() }

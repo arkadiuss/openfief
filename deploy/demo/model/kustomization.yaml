@@ -8,10 +8,10 @@
 #     Component's. Seeding never turns anything on: the switch and the Ask box's toggle stay off until the owner turns
 #     them on in Settings, and the maintainer has no route;
 #   - D-208's guards on the demo's model spend (docs/dev/demo.md#the-spend-guards), as patches below: the core's flags for
-#     the daily budget, the limits per session and per address, the calls at once, the proxy whose address header the core
-#     believes and Turnstile's place in its content security policy; and the built-in UI's config (the limits of one
-#     question and Cloudflare Turnstile in front of the Ask box's model) with, in its grant, the one egress host and the
-#     one Secret that check needs. The core's flags are off by default everywhere else: only this layer turns them on.
+#     the daily budget, the limits of one question, per session and per address, the calls at once, the proxy whose address header the core
+#     believes and Turnstile's place in its content security policy; and the built-in UI's config (Cloudflare Turnstile
+#     in front of the Ask box's model) with, in its grant, the one egress host and the one Secret that check needs. The
+#     core's flags are off by default everywhere else, the limits of one question aside: only this layer turns them on.
 apiVersion: kustomize.config.k8s.io/v1alpha1
 kind: Component
 namespace: openfief
@@ -58,6 +58,9 @@ patches:
   #                                    address it saw in X-Forwarded-For; the core believes that header only from 10.42.0.0/16,
   #                                    k3s's default pod network, where Traefik runs. Behind Cloudflare's proxy it would be
   #                                    CF-Connecting-IP instead (docs/dev/demo.md#the-spend-guards).
+  #   --ask-tool-rounds, --ask-tool-calls, --ask-output-tokens, --ask-deadline
+  #                                    the limits of one question, D-208's defaults written out so the demo's values are on
+  #                                    the page: five rounds that may call tools, ten tool calls, 800 output tokens, 2 minutes.
   #   --allow-turnstile                widens the core's content security policy to Cloudflare Turnstile's script and frame,
   #                                    for the widget on the Ask box (the UI's config, below).
   - target:
@@ -78,6 +81,18 @@ patches:
         value: --ask-concurrent-calls=3
       - op: add
         path: /spec/template/spec/containers/0/args/-
+        value: --ask-tool-rounds=5
+      - op: add
+        path: /spec/template/spec/containers/0/args/-
+        value: --ask-tool-calls=10
+      - op: add
+        path: /spec/template/spec/containers/0/args/-
+        value: --ask-output-tokens=800
+      - op: add
+        path: /spec/template/spec/containers/0/args/-
+        value: --ask-deadline=2m
+      - op: add
+        path: /spec/template/spec/containers/0/args/-
         value: --ask-queue-wait=5s
       - op: add
         path: /spec/template/spec/containers/0/args/-
@@ -91,8 +106,6 @@ patches:
   # The built-in UI's config (the Plugin ui, deploy/demo/plugins/ui.yaml) and, as its twin, what its grant approves: the host
   # of turnstileVerifyUrl as the one egress host (D-75, which the egress audit checks the proxy's log against) and the Secret
   # ui--turnstile-secret, which the operator creates out of band (task demo:turnstile-secret) and never holds in git (D-29).
-  # The limits of one question are D-208's, written out so the demo's values are on the page: five rounds that may call tools,
-  # ten tool calls, 800 output tokens and two minutes.
   #
   # turnstileSiteKey is the public site key of the Turnstile widget the author made in Cloudflare for demo.openfief.dev
   # (docs/dev/demo.md#turning-the-model-on). It is public by design (the page embeds it); the widget's secret key is never
@@ -105,10 +118,6 @@ patches:
       - op: add
         path: /spec/config
         value:
-          askToolRounds: 5
-          askToolCalls: 10
-          askOutputTokens: 800
-          askDeadline: 2m
           turnstileSiteKey: 0x4AAAAAAGCWIt1_-YD2kYJ0
           turnstileVerifyUrl: https://challenges.cloudflare.com/turnstile/v0/siteverify
   - target:

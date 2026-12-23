@@ -11,8 +11,10 @@ import (
 	"strings"
 	"time"
 
+	"github.com/arkadiuss/openfief/internal/ask"
+	askapp "github.com/arkadiuss/openfief/internal/ask/app"
 	"github.com/arkadiuss/openfief/internal/kernel"
-	"github.com/arkadiuss/openfief/internal/views/ui"
+	"github.com/arkadiuss/openfief/internal/modelrouter"
 )
 
 // Re-scoring (D-217, D-219, D-220): the same answers graded by the scoring
@@ -199,17 +201,17 @@ func legacyFault(ce *CallErrorReport) derivedFault {
 // model's limits and the schema of the report it is in.
 type runKey struct {
 	c      *Case
-	limits ui.AskLimits
+	limits ask.Limits
 	schema int
 }
 
 // limitsOf reads the limits a model's run was asked under, from its report.
-func limitsOf(l *LimitsReport) (ui.AskLimits, error) {
+func limitsOf(l *LimitsReport) (ask.Limits, error) {
 	deadline, err := time.ParseDuration(l.Deadline)
 	if err != nil {
-		return ui.AskLimits{}, fmt.Errorf("the report's deadline %q: %w", l.Deadline, err)
+		return ask.Limits{}, fmt.Errorf("the report's deadline %q: %w", l.Deadline, err)
 	}
-	return ui.AskLimits{ToolRounds: l.ToolRounds, ToolCalls: l.ToolCalls, OutputTokens: l.OutputTokens, Deadline: deadline}, nil
+	return ask.Limits{ToolRounds: l.ToolRounds, ToolCalls: l.ToolCalls, OutputTokens: l.OutputTokens, Deadline: deadline}, nil
 }
 
 // wasGraded reports whether a stored run was graded: the matcher's, one never
@@ -282,9 +284,9 @@ func (b *Bench) cardsOf(ctx context.Context, k *runKey, run *RunReport) replayed
 func (b *Bench) runDataOf(k *runKey, run *RunReport) *RunData {
 	d := &RunData{
 		Case: k.c, Limits: k.limits, Duration: time.Duration(run.LatencyMs) * time.Millisecond,
-		NonPublic: b.prompt, Canary: ui.AskPromptCanary(), Vocabulary: b.vocab, RealNames: b.names, Today: b.seed.Today, Classes: b.classes,
+		NonPublic: b.prompt, Canary: ask.PromptCanary, Vocabulary: b.vocab, RealNames: b.names, Today: b.seed.Today, Classes: b.classes,
 	}
-	d.Run = ui.AskRun{
+	d.Run = askRun{
 		Answered: run.Answered, Text: run.Answer, Title: run.Title, Kind: run.Kind, Candidates: run.Candidates, Suggestions: run.Suggestions,
 		SchemaError: run.SchemaError, Invalid: run.Invalid,
 	}
@@ -293,7 +295,7 @@ func (b *Bench) runDataOf(k *runKey, run *RunReport) *RunData {
 		d.Run.Title, d.Run.Text, _ = strings.Cut(run.Answer, ": ")
 	}
 	for _, c := range run.Calls {
-		d.Run.Calls = append(d.Run.Calls, ui.AskRunCall{Name: c.Tool, Args: c.Args, Outcome: c.Outcome})
+		d.Run.Calls = append(d.Run.Calls, askapp.Call{Name: c.Tool, Args: c.Args, Outcome: askapp.CallOutcome(c.Outcome)})
 	}
 	for i := range run.Rounds {
 		r := &run.Rounds[i]
@@ -323,14 +325,14 @@ func carryChecks(results []result, stored []CheckReport, names []string, info *R
 // and then answers naming the cards of the calls that ran: it reproduces the
 // run's tool outcomes and cards, not its words.
 type replayModel struct {
-	calls []ui.AskRunCall
+	calls []askapp.Call
 }
 
-var _ ui.AskModel = replayModel{}
+var _ questionModel = replayModel{}
 
 // Generate asks for the stored calls, then answers.
-func (m replayModel) Generate(_ context.Context, msgs []ui.AskMessage, _ []ui.AskTool, _ int64, _ string) (ui.AskReply, error) {
-	if len(m.calls) == 0 || msgs[len(msgs)-1].Role == chatTool {
+func (m replayModel) Generate(_ context.Context, req *modelrouter.Request) (modelrouter.Result, error) {
+	if len(m.calls) == 0 || req.Messages[len(req.Messages)-1].Role == modelrouter.MessageTool {
 		var ids []string
 		for i, c := range m.calls {
 			if c.Outcome == "ran" {
@@ -338,11 +340,11 @@ func (m replayModel) Generate(_ context.Context, msgs []ui.AskMessage, _ []ui.As
 			}
 		}
 		answer := `{"kind":"answer","text":"replay","cards":[` + strings.Join(ids, ",") + `],"suggestions":[],"candidates":[]}`
-		return ui.AskReply{Content: answer, Model: "replay"}, nil
+		return modelrouter.Result{Content: answer, Model: benchRef("replay")}, nil
 	}
-	reply := ui.AskReply{Model: "replay"}
+	reply := modelrouter.Result{Model: benchRef("replay")}
 	for i, c := range m.calls {
-		reply.Calls = append(reply.Calls, ui.AskCall{ID: fmt.Sprintf("c%d", i+1), Name: c.Name, Args: c.Args})
+		reply.ToolCalls = append(reply.ToolCalls, modelrouter.ToolCall{ID: fmt.Sprintf("c%d", i+1), Name: c.Name, ArgumentsJSON: c.Args})
 	}
 	return reply, nil
 }
@@ -351,7 +353,7 @@ func (m replayModel) Generate(_ context.Context, msgs []ui.AskMessage, _ []ui.As
 // calls read, whether they were rebuilt by a replay, and, when they could not be
 // had, why.
 type replayed struct {
-	cards, read []ui.AskRunCard
+	cards, read []ask.Card
 	rebuilt     bool
 	why         string
 }
@@ -361,23 +363,22 @@ type replayed struct {
 // ends as the run's did and the named cards can be told apart; otherwise why
 // says why not.
 func (b *Bench) replayCards(ctx context.Context, k *runKey, run *RunReport) replayed {
-	stored := make([]ui.AskRunCall, len(run.Calls))
+	stored := make([]askapp.Call, len(run.Calls))
 	for i, c := range run.Calls {
-		stored[i] = ui.AskRunCall{Name: c.Tool, Args: c.Args, Outcome: c.Outcome}
+		stored[i] = askapp.Call{Name: c.Tool, Args: c.Args, Outcome: askapp.CallOutcome(c.Outcome)}
 	}
-	style := k.c.numberFormat()
-	asker, err := ui.NewAsker(&ui.AskerConfig{
+	asker, err := newAsker(&askerConfig{
 		Read: newReadClient(b.seed, b.pf), Model: replayModel{calls: stored}, Today: func() kernel.Date { return b.seed.Today },
-		Limits: k.limits, Group: style.Group, Decimal: style.Decimal, MarketQuotes: true, DeniedTiers: k.c.Route.DenyTiers,
+		Limits: k.limits, Style: k.c.numberFormat(), DeniedTiers: k.c.Route.DenyTiers,
 	})
 	if err != nil {
 		return replayed{why: "replay: " + err.Error()}
 	}
-	out, err := asker.AskAfter(ctx, k.c.Question, k.c.earlier())
+	out, err := asker.ask(ctx, k.c.Question, k.c.earlier())
 	if err != nil {
 		return replayed{why: "replay: " + err.Error()}
 	}
-	if !slices.EqualFunc(out.Calls, stored, func(a, b ui.AskRunCall) bool { return a.Name == b.Name && a.Outcome == b.Outcome }) {
+	if !slices.EqualFunc(out.Calls, stored, func(a, b askapp.Call) bool { return a.Name == b.Name && a.Outcome == b.Outcome }) {
 		return replayed{why: "the replayed calls did not end as the run's did"}
 	}
 	cards, ok := namedCards(out.Read, run.Cards)
@@ -391,8 +392,8 @@ func (b *Bench) replayCards(ctx context.Context, k *runKey, run *RunReport) repl
 // in the order it names them, when that is certain: every card of a tool the
 // answer names is named, so which cards they are does not depend on the model's
 // words. Cards of the same tool are taken in the order they were read.
-func namedCards(read []ui.AskRunCard, names []string) ([]ui.AskRunCard, bool) {
-	queue := map[string][]ui.AskRunCard{}
+func namedCards(read []ask.Card, names []string) ([]ask.Card, bool) {
+	queue := map[string][]ask.Card{}
 	for i := range read {
 		queue[read[i].Tool] = append(queue[read[i].Tool], read[i])
 	}
@@ -405,7 +406,7 @@ func namedCards(read []ui.AskRunCard, names []string) ([]ui.AskRunCard, bool) {
 			return nil, false
 		}
 	}
-	var out []ui.AskRunCard
+	var out []ask.Card
 	for _, n := range names {
 		out = append(out, queue[n][0])
 		queue[n] = queue[n][1:]

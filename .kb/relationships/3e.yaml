@@ -1035,3 +1035,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e6935ce9cd43
+  - type: implements
+    from: SYM-a1-internal-ask-app-ask-asker-caller
+    to: REQ-decision-d231-2-core-assembles-what-a-model-sees
+    created_at: 2026-12-23T10:13:56.925Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e62b8152063
+  - type: covered_by
+    from: SYM-a1-internal-ask-app-ask-asker-caller
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:13:56.939Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-097ac23b5da2

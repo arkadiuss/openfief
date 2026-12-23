@@ -13,11 +13,6 @@ import (
 // the page's loop, the model's tools and the MCP server's tools all run the
 // same answerers. The page adds what only it draws, below.
 type (
-	// askQuery is a question the Ask box understood: its command and what the
-	// command names.
-	askQuery = answer.Query
-	// askTool is one tool the Ask box's model may call (D-203).
-	askTool = answer.Tool
 	// answerRow is one row of an answer's table.
 	answerRow = answer.Row
 	// answerLink is an answer's link to the page it summarizes.
@@ -63,8 +58,8 @@ type answerCard struct {
 	// card the model read holds, the suggestions the box's own commands.
 	Candidates  []string
 	Suggestions []string
-	// Used are the cards the model read and named in its answer, shown under
-	// its text: each one its tool calls produced and it was sent.
+	// Used are the cards the model's answer names, shown under its text: each
+	// one the core's tools made and the model was sent.
 	Used []answerCard
 	// CheckNeeded is set on the card of a model question that came with no
 	// Turnstile token: the response then tells the page to run the check and
@@ -146,18 +141,6 @@ func (a commandAnswerer) answer(r *http.Request, sess session, question string) 
 	return out, nil
 }
 
-// run answers the command q understood, reading with sess. It is what the
-// model's tools call too (D-203): the same read-only answerers, with the
-// asking person's own session. A query that is no command gets the commands
-// the box understands.
-func (a commandAnswerer) run(r *http.Request, sess session, q *askQuery) (answerCard, error) {
-	card, err := a.commands().Run(r.Context(), callerOf(r, sess), q)
-	if err != nil {
-		return answerCard{}, fmt.Errorf("running a command: %w", err)
-	}
-	return cardOf(&card), nil
-}
-
 // pageLinks is where the cards' links go: the UI's pages.
 type pageLinks struct{}
 
@@ -167,7 +150,7 @@ var _ answer.Links = pageLinks{}
 func (pageLinks) Inbox() string { return inboxPath }
 
 // InboxItem is one item of the Inbox.
-func (pageLinks) InboxItem(id int64) string { return inboxPath + "#item-" + strconv.FormatInt(id, 10) }
+func (l pageLinks) InboxItem(id int64) string { return inboxItemPath(strconv.FormatInt(id, 10)) }
 
 // Plugins is the installed plugins' page.
 func (pageLinks) Plugins() string { return pluginsPath }
@@ -205,8 +188,5 @@ func unknownAnswer(question string) answerCard {
 	return out
 }
 
-// cardResult returns card as the JSON text of a tool's result, with the id the
-// model names it by: the card's data and nothing the page needs to draw it.
-func cardResult(card *answerCard, id string) string {
-	return answer.CardResult(&answer.Card{Title: card.Title, Text: card.Text, Rows: card.Rows}, id)
-}
+// inboxItemPath is the Inbox at the item with the ID.
+func inboxItemPath(id string) string { return inboxPath + "#item-" + url.PathEscape(id) }

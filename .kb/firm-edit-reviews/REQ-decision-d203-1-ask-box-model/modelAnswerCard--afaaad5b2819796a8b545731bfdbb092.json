@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d203-1-ask-box-model",
+  "sourceFile": "internal/views/ui/askoutcome.go",
+  "symbol": "modelAnswerCard",
+  "verdict": "keeps",
+  "note": "Draws the core's answer with the cards it names under its text, so the box still shows the cards it used. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:bb8706bd250ed2bbd545fa2ef12231fb41c175ab7eb71482125238d1ee7704f9",
+  "codeHash": "sha256:71f907e297a54f96e62522d3b149b189f54444ec7e7a357eb9f9245cd816292d",
+  "startLine": 21,
+  "endLine": 37,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

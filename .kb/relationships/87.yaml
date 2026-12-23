@@ -1007,13 +1007,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-59d9edc22850
-  - type: executable_for
-    from: SYM-ask-model-ask-test-go-audit-record-sent
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:23:16.835Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e29f226d5c98
   - type: covered_by
     from: SYM-ask-limits-with-defaults
     to: TEST-ui-ask-model-loop
@@ -1232,13 +1225,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-c7675a419d03
   - type: executable_for
-    from: SYM-d225-internal-modelrouter-connectapi-opinions-test-testgetaskmodelsayswhetheropinionswork
-    to: TEST-models-opinions-api
-    created_at: 2026-11-21T17:11:28.935Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b0141212426e
-  - type: executable_for
     from: SYM-d225-internal-thesis-app-theses-test-day
     to: TEST-thesis-app
     created_at: 2026-11-21T17:15:05.287Z
@@ -1259,3 +1245,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2091042ae95d
+  - type: covered_by
+    from: SYM-ask-limits-with-defaults
+    to: TEST-ask-core-limits
+    created_at: 2026-12-23T10:25:06.059Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-940171c2f385

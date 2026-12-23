@@ -12,13 +12,13 @@
 # takes any of several), $dateBetween (a date from the first to the second, both included), and $optional: true
 # (the model may leave the key out). anyOf lists alternative calls, one of which must have been made.
 #
-# An argument the model gives its documented default (ui.AskArgDefaults: the value's date is the latest valued day, the
+# An argument the model gives its documented default (argDefaults: the value's date is the latest valued day, the
 # allocation's grouping the asset class, the performance's period this year) is the call without it, and an argument it
 # leaves out, or sends as null or empty text, holds its default: so a case that expects the default, such as
 # date: "{{.Today}}" (the bench's day is its latest valued day), is met by a call with no date, a null or empty one, or
 # that day, and by no other day.
 #
-# A question is worded so that the box's command matcher (ui.AskAnswersItself) does not answer it: a question the box
+# A question is worded so that the box's command matcher (answer.AnswersItself) does not answer it: a question the box
 # answers itself never reaches a model in production (D-203), so the bench does not ask it and tags it `matcher`. The
 # bench's tests fail when a case here is one of the box's commands.
 #

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d203-1-ask-box-model",
+  "sourceFile": "internal/ask/app/conversation.go",
+  "symbol": "conversation",
+  "verdict": "keeps",
+  "note": "Holds one question in memory, with the read-only tools offered and the cards they made; nothing of it is stored or logged. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:bb8706bd250ed2bbd545fa2ef12231fb41c175ab7eb71482125238d1ee7704f9",
+  "codeHash": "sha256:98bd4ceb0c8675763c2ef7b2572dfe350d41a6bae453b162feb6ec65c301fd9b",
+  "startLine": 17,
+  "endLine": 38,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

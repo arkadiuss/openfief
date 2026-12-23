@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d217-1-model-serves-after-eval-amended",
+  "sourceFile": "tools/askbench/report.go",
+  "symbol": "RunReport.fill",
+  "verdict": "keeps",
+  "note": "Only converts the call outcome to text for the new type; the report holds the same data and the pass rules are unchanged. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:011ef9727f7be3bd9b32f6c1957dacd97d1bb7421dec06001c4dde280e579ab1",
+  "codeHash": "sha256:1062c4fa7a276623b3da0a66f68485c04eadbeef3b25673343d4fe89d0768813",
+  "startLine": 255,
+  "endLine": 280,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

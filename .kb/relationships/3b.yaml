@@ -1238,27 +1238,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-860fa94620f3
-  - type: specified_by
-    from: REQ-models-ask-question-limits
-    to: SCEN-models-ask-question-ticket-and-caps
-    created_at: 2026-11-27T07:43:22.858Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e224d54459c3
-  - type: implements
-    from: SYM-d231-internal-modelrouter-postgres-asktickets-store-updateaskticket
-    to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-11-27T07:49:56.750Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3de6dd93fa1a
-  - type: covered_by
-    from: SYM-d231-internal-modelrouter-postgres-asktickets-store-updateaskticket
-    to: TEST-models-ask-tickets-persisted
-    created_at: 2026-11-27T07:49:56.854Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-73c7657c5d1f
   - type: executable_for
     from: SYM-cmd-core-ownerchanges-test-wait-for-grant-cutover
     to: TEST-core-owner-changes-audited
@@ -1268,29 +1247,29 @@ relationships:
     id: rel-a5b0ef1b9121
   - type: specified_by
     from: REQ-models-ask-question-limits
-    to: SCEN-models-ask-expired-tickets-swept
-    created_at: 2026-12-22T22:24:06.837Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4ee577b5a466
-  - type: specified_by
-    from: REQ-models-ask-question-limits
     to: SCEN-models-ask-admit-refuses-what-the-budget-cant-count
     created_at: 2026-12-22T22:55:56.646Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-639ee560b8b5
-  - type: specified_by
-    from: REQ-models-ask-question-limits
-    to: SCEN-models-ask-ticket-serves-one-conversation
-    created_at: 2026-12-22T23:13:00.936Z
+  - type: executable_for
+    from: SYM-a1-internal-views-ui-askoutcome-test-test-outcome-card-says-why-the-model-gave-no-answer
+    to: TEST-ui-ask-model-page
+    created_at: 2026-12-23T10:36:58.426Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-4e2f42fa1eae
-  - type: specified_by
-    from: REQ-models-ask-question-limits
-    to: SCEN-models-ask-unsent-call-given-back
-    created_at: 2026-12-22T23:13:01.037Z
+    id: rel-64be2fb6abfb
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-answer-kind-number
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:37:24.609Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-8ae145f01a74
+    id: rel-ed067c1b826f
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-answer-kind-number
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:37:24.626Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1cdab1cfbaac
