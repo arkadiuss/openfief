@@ -12,7 +12,6 @@ import (
 	"net"
 	"net/http"
 	"os"
-	"regexp"
 	"slices"
 	"sort"
 	"strconv"
@@ -76,8 +75,9 @@ const (
 	// probeMaxTime bounds one curl call in seconds, name lookup included.
 	probeMaxTime = "20"
 	// probeWriteOut is what curl writes after each call: the HTTP status,
-	// the proxy's answer to CONNECT, curl's exit code and its error.
-	probeWriteOut = "\n%{http_code} %{http_connect} %{exitcode} %{errormsg}\n"
+	// the proxy's answer to CONNECT, curl's exit code, the seconds until the
+	// name was resolved and its error.
+	probeWriteOut = "\n%{http_code} %{http_connect} %{exitcode} %{time_namelookup} %{errormsg}\n"
 	// probeTimeout bounds the start of a probe container and the retries of
 	// one call whose exec stream failed.
 	probeTimeout = 3 * time.Minute
@@ -109,8 +109,6 @@ var (
 	errNoEndpoint = errors.New("no ready endpoint")
 	// errNoPort reports a Service without the named port.
 	errNoPort = errors.New("no such port")
-	// resolvingTimedOut is curl's error for a name lookup that timed out.
-	resolvingTimedOut = regexp.MustCompile(`^Resolving timed out`)
 )
 
 // TestPluginIsolation checks plugin isolation, egress through the proxy and
@@ -675,18 +673,20 @@ type probeResult struct {
 	// exit is curl's exit code and message its error.
 	exit    int
 	message string
+	// resolved says curl got past the name lookup, which an address passes at once.
+	resolved bool
 }
 
 // String describes r for a failure message.
 func (r probeResult) String() string {
-	return fmt.Sprintf("HTTP %d, CONNECT %d, curl exit %d %q", r.status, r.connect, r.exit, r.message)
+	return fmt.Sprintf("HTTP %d, CONNECT %d, curl exit %d %q, name resolved %t", r.status, r.connect, r.exit, r.message, r.resolved)
 }
 
 // parseProbe reads the write-out line curl ends its output with.
 func parseProbe(out []byte) (probeResult, error) {
 	s := strings.TrimSpace(string(out))
 	line := s[strings.LastIndexByte(s, '\n')+1:]
-	const minFields, allFields = 3, 4
+	const minFields, allFields = 4, 5
 	fields := strings.SplitN(line, " ", allFields)
 	if len(fields) < minFields {
 		return probeResult{}, errNoProbeOutput
@@ -698,8 +698,13 @@ func parseProbe(out []byte) (probeResult, error) {
 			return probeResult{}, fmt.Errorf("%w: %w", errNoProbeOutput, err)
 		}
 	}
+	lookup, err := strconv.ParseFloat(fields[3], 64)
+	if err != nil {
+		return probeResult{}, fmt.Errorf("%w: %w", errNoProbeOutput, err)
+	}
+	r.resolved = lookup > 0
 	if len(fields) == allFields {
-		r.message = fields[3]
+		r.message = fields[4]
 	}
 	return r, nil
 }
@@ -724,9 +729,11 @@ func lookupFails() outcome {
 	return outcome{desc: "a failed name lookup", ok: func(r probeResult) bool { return r.status == 0 && dnsFailed(r) }}
 }
 
-// dnsFailed reports whether curl failed to look up the name.
+// dnsFailed reports whether curl failed to look up the name. A call that timed
+// out failed there when its lookup never ended: since 8.24 curl's error is the
+// same for a lookup and a connection that time out.
 func dnsFailed(r probeResult) bool {
-	return r.exit == curlCouldntResolve || (r.exit == curlTimedOut && resolvingTimedOut.MatchString(r.message))
+	return r.exit == curlCouldntResolve || (r.exit == curlTimedOut && !r.resolved)
 }
 
 // answered is a probe that got an HTTP answer of any status.

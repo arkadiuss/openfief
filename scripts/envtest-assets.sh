@@ -2,7 +2,7 @@
 # Installs the Kubernetes API server and etcd that the operator's envtest suite runs against
 # (internal/plugins/operator), from controller-tools' envtest releases, checked against pinned SHA-512 sums.
 # Run once by `task tools`; tests then run offline with KUBEBUILDER_ASSETS pointing at the result.
-# Usage: envtest-assets.sh <kubernetes version, e.g. 1.36.2> <directory>; installs into <directory>/<version>.
+# Usage: envtest-assets.sh <kubernetes version, e.g. 1.37.0> <directory>; installs into <directory>/<version>.
 # The sums come from controller-tools' envtest-releases.yaml; bump them together with ENVTEST_K8S_VERSION.
 set -euo pipefail
 
@@ -12,10 +12,10 @@ dir="${2:?install directory}"
 platform="$(go env GOOS)-$(go env GOARCH)"
 # The pinned SHA-512 of the envtest archive for this platform.
 case "$version/$platform" in
-1.36.2/linux-amd64) want=ea743186c8a799f5cf8faf16969f86189d003cb7d130e0ac4b58789f1e5748dcf30ebe91c837a10d5ac415383da3e10b9e64d65785c938c23e739781cfb76f08 ;;
-1.36.2/linux-arm64) want=2d72ee985a8e262a3c57dc9f7f0fd891f6a8c7bf7ebaa2db6dc6d8eac8ae28181afe51c1f368b67756cdb40b10de9b205609e1726e5f27f7c6d824dd9c6649ac ;;
-1.36.2/darwin-amd64) want=b4fe9f973cd1992e3880f8b230ed32c0c243b83371591e3e3315f4404df2cdbef8ee94eeb9bb245b7e5feb987d5c4a76c43e0877654ab73f00d7bbc2b9984514 ;;
-1.36.2/darwin-arm64) want=9278f9e5af556b2f1f2d139769c1f0d717c7b4426917fdebdba898bcb725a916e4910d6160886194ff9be9589ea7c5c32c2b8ae0754703874b7c8ba8ddfc41ce ;;
+1.37.0/linux-amd64) want=1d1c453633b72c161a5d5a886cde7ac850be1a2ac796a9e1d4ffacacc64868295bdd2d57aa66cd0c158f5ce510f5dfe3fbc61ac21bd3dcfb875bd70658aa663a ;;
+1.37.0/linux-arm64) want=ae6a670502988200b0131c943758cfd3d3a58cf4e6247ef7f0e6a6467f1cd9a333c802e86101f0446b1b92a0e327387224e1e44fe1a4693da0929c6e529cfe9a ;;
+1.37.0/darwin-amd64) want=19a2a5376a8aa57a7b25ec5198834db29bf2ba0d6ff572d7f45ba683b13fb14c3ebec8069e92db66c39f1c7a9cff1bc2be879e2aacdc9fa8b8a7e861959bdf7b ;;
+1.37.0/darwin-arm64) want=fb38cfacdd71b5e97a4d4cceac861af5f55069cf783f0e49cf181bfc32eb3e557c2091a534dc5d38f1b92c5ba142bc1979f215a5385b3630ea6a661be6fa161b ;;
 *)
   echo "envtest-assets: no pinned checksum for envtest $version on $platform" >&2
   exit 1

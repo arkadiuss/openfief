@@ -21,17 +21,17 @@ type Items struct {
 	audit  ChangeAuditor
 }
 
+// New returns the use cases over store, with the owner's sessions checked
+// by owners, changes timed by now, and checks swept by Sweep.
+func New(store Store, owners Owners, now func() time.Time, checks ...Check) *Items {
+	return &Items{store: store, owners: owners, now: now, checks: checks}
+}
+
 // WithAudit has every acknowledgement and resolution of the owner entered in
 // the audit log through a (D-211), and returns s.
 func (s *Items) WithAudit(a ChangeAuditor) *Items {
 	s.audit = a
 	return s
-}
-
-// New returns the use cases over store, with the owner's sessions checked
-// by owners, changes timed by now, and checks swept by Sweep.
-func New(store Store, owners Owners, now func() time.Time, checks ...Check) *Items {
-	return &Items{store: store, owners: owners, now: now, checks: checks}
 }
 
 // List returns every item, in ID order, with its history.
