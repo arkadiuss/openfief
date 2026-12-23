@@ -69,10 +69,10 @@ func fiefMethods(t *testing.T) map[fiefs.Event]func(*fiefs.Fief) (fiefs.Fief, er
 	}
 }
 
-// TestFiefMethodsFollowP24 exercises every edge of D-239's diagram through the
+// TestFiefMethodsFollowD239 exercises every edge of D-239's diagram through the
 // Fief method that takes it, and checks that the same method is refused in
 // every state the diagram draws no such edge from.
-func TestFiefMethodsFollowP24(t *testing.T) {
+func TestFiefMethodsFollowD239(t *testing.T) {
 	t.Parallel()
 	for _, from := range fiefs.States() {
 		for _, event := range fiefs.Events() {
@@ -89,7 +89,7 @@ func TestFiefMethodsFollowP24(t *testing.T) {
 func checkFiefMethod(t *testing.T, from fiefs.State, event fiefs.Event) {
 	t.Helper()
 	got, err := fiefMethods(t)[event](fiefIn(t, from))
-	want, allowed := p24()[from][event]
+	want, allowed := d239()[from][event]
 	if !allowed {
 		if !errors.Is(err, fiefs.ErrTransition) {
 			t.Fatalf("err = %v; want ErrTransition", err)
@@ -227,7 +227,7 @@ func reserved(t *testing.T, f *fiefs.Fief, amount string) *fiefs.Fief {
 // before the suspension exits its holdings so that it can close.
 func TestSuspendedFiefStillBooksTheBroker(t *testing.T) {
 	t.Parallel()
-	f := reserved(t, fiefIn(t, fiefs.StateActive), "1000")
+	f := then(t)(fiefIn(t, fiefs.StateActive).Reserve("i-1", buyReservation(t, 10, "100", "0"), noFees()))
 	f = booked(t)(f.Commit("i-1", purchase(t, 3, "300", "1"), minFee()))
 	f = then(t)(f.ReserveSale("s-1", saleReservation(t, 3, "100", "1"), noFees()))
 	f = then(t)(f.Suspend(fiefs.SuspensionKill))
@@ -357,7 +357,7 @@ func revokedAwaitingALateFill(t *testing.T) (*fiefs.Fief, *fiefs.Purchase) {
 	t.Helper()
 	f := fiefIn(t, fiefs.StateActive)
 	f.Budget = buy(t, &f.Budget, 10, "1000", "0")
-	f = then(t)(f.Reserve("i-1", notional(t, "501"), noFees()))
+	f = then(t)(f.Reserve("i-1", buyReservation(t, 5, "100", "1"), noFees()))
 	f = then(t)(f.ReserveSale("s-1", saleReservation(t, 4, "100", "1"), noFees()))
 	f = then(t)(f.Revoke())
 	f = booked(t)(f.Commit("i-1", purchase(t, 2, "200", "1"), minFee()))

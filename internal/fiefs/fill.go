@@ -12,8 +12,8 @@ import (
 // Breach is the kind of a breach: why a booked fill breached the fief's lease
 // or disagreed with what the fief, its order or its fee schedule recorded. A
 // fill is the broker's fact: it is booked whatever it is, and a breach
-// suspends an active fief for the cause Breach.Cause names (D-239; not
-// decided). Breaches are judged on fills, and on a cancel's confirmation of
+// suspends an active fief for the cause Breach.Cause names (D-239,
+// D-247). Breaches are judged on fills, and on a cancel's confirmation of
 // more units than its order had; a release never raises one.
 //
 // The kinds are a closed set: Cause switches over every one of them with no
@@ -29,11 +29,11 @@ const (
 	// BreachPastOrder: the fill is for more units than its order had left.
 	// The execution context finds it.
 	BreachPastOrder Breach = "past_order"
-	// BreachPastReservation: a sale's fill is for more units than its
-	// reservation still held, or a fill took more than its reservation held
+	// BreachPastReservation: a fill is for more units than its reservation
+	// still held, whatever they cost, or took more than its reservation held
 	// for it, judged on its net effect, by a part of its fee within the fee
 	// schedule's fee for the fill (feeBreaches), or, for a buy, by its cost.
-	// The reservation's estimate fell short of what the schedule charges,
+	// By its fee, the reservation's estimate fell short of what the schedule charges,
 	// which nothing should let happen: a buy reserves at least the
 	// schedule's fee for its units at its limit (Budget.Reserve), whatever
 	// the agent estimated, so for a buy it is only ever a bug signal. Treat
@@ -208,7 +208,8 @@ func (b *Booking) Breached() bool { return len(b.Breaches) > 0 }
 // under its limit may charge a larger fee. A fill whose cost and fee are more
 // than the reservation still holds is booked all the same, its reservation
 // emptied, with the breaches feeBreaches names for what it took past it, the
-// rule a sale's fee follows too, and with BreachPastLease if the usage then
+// rule a sale's fee follows too, one of more units than it still held with
+// BreachPastReservation whatever they cost, and with BreachPastLease if the usage then
 // passes the lease. A fill whose ID is already booked changes nothing and comes
 // back Repeated. It fails only for a fill it cannot book: one without its ID or
 // with an unknown breach, an unknown, sale or other instrument's reservation,
@@ -233,7 +234,7 @@ func (b *Budget) Commit(id ReservationID, p *Purchase, fees FeeSchedule) (Budget
 	if err != nil {
 		return Budget{}, Booking{}, err
 	}
-	booking.Breaches = append(booking.Breaches, past...)
+	booking.Breaches = append(booking.Breaches, pastReservation(r, p.Units, past)...)
 	left := fewer(r.Units, p.Units)
 	stays, err := share(r.Exit, left, r.Units)
 	if err != nil {
@@ -361,7 +362,7 @@ func (b *Budget) Sell(id ReservationID, s *Sale, fees FeeSchedule) (Budget, Book
 	if err != nil {
 		return Budget{}, Booking{}, err
 	}
-	booking.Breaches = append(booking.Breaches, pastReservation(r, s, past)...)
+	booking.Breaches = append(booking.Breaches, pastReservation(r, s.Units, past)...)
 	if err := out.cutLack(s.Instrument, sold); err != nil {
 		return Budget{}, Booking{}, err
 	}
@@ -395,12 +396,13 @@ func (b *Budget) saleBooking(s *Sale, sold kernel.Quantity, proceeds kernel.Mone
 	return booking
 }
 
-// pastReservation returns the breaches of the sale s against its
-// reservation r, before r gives up its units: BreachPastReservation for more
-// units than r held, and past, its fee's breaches, each kind once.
-func pastReservation(r *Reservation, s *Sale, past []Breach) []Breach {
+// pastReservation returns the breaches of a fill of units, a buy's or a
+// sale's, against its reservation r, before r gives up its units:
+// BreachPastReservation for more units than r held (D-247), and past, its
+// fee's breaches, each kind once.
+func pastReservation(r *Reservation, units kernel.Quantity, past []Breach) []Breach {
 	var out []Breach
-	if s.Units.Cmp(r.Units) > 0 && !slices.Contains(past, BreachPastReservation) {
+	if units.Cmp(r.Units) > 0 && !slices.Contains(past, BreachPastReservation) {
 		out = append(out, BreachPastReservation)
 	}
 	return append(out, past...)

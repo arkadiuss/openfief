@@ -15,7 +15,9 @@ import (
 // attention item (D-130) that offers one (DrawdownCheck.RaiseSellAll; D-245,
 // D-246).
 type SellAllRequest struct {
-	// ID names this sell-all; each sale's reservation is ID/ISIN.
+	// ID names this sell-all; each sale's reservation is ID/ISIN, or
+	// ID/ISIN/symbol for a further holding of the same ISIN under another
+	// symbol.
 	ID string
 	// Approval is the owner's passkey approval of this sell-all alone.
 	Approval Approval
@@ -65,7 +67,9 @@ func (f *Fief) SellAll(r *SellAllRequest, fees FeeSchedule) (Fief, []Exit, error
 	for in := range f.Budget.units {
 		held = append(held, in)
 	}
-	slices.SortFunc(held, func(x, y ledger.Instrument) int { return cmp.Compare(x.ISIN.String(), y.ISIN.String()) })
+	slices.SortFunc(held, func(x, y ledger.Instrument) int {
+		return cmp.Or(cmp.Compare(x.ISIN.String(), y.ISIN.String()), cmp.Compare(x.Symbol, y.Symbol))
+	})
 	next := *f
 	next.Budget = f.Budget.clone()
 	exits := make([]Exit, 0, len(held))
@@ -78,7 +82,7 @@ func (f *Fief) SellAll(r *SellAllRequest, fees FeeSchedule) (Fief, []Exit, error
 		if err != nil {
 			return Fief{}, nil, err
 		}
-		id := ReservationID(r.ID + "/" + in.ISIN.String())
+		id := r.reservationFor(in, exits)
 		budget, err := next.Budget.ReserveSale(id, &SaleReservation{Instrument: in, Units: free, Limit: limit, Fee: next.Budget.zero()}, fees)
 		if err != nil {
 			return Fief{}, nil, err
@@ -87,6 +91,17 @@ func (f *Fief) SellAll(r *SellAllRequest, fees FeeSchedule) (Fief, []Exit, error
 		exits = append(exits, Exit{Reservation: id, Instrument: in, Units: free, Limit: limit})
 	}
 	return next, exits, nil
+}
+
+// reservationFor returns the ID of the reservation of in's sale, given the
+// exits before it, in order: one ISIN held under two symbols is two holdings,
+// and each sale needs an ID of its own.
+func (r *SellAllRequest) reservationFor(in ledger.Instrument, before []Exit) ReservationID {
+	id := r.ID + "/" + in.ISIN.String()
+	if n := len(before); n > 0 && before[n-1].Instrument.ISIN.Equal(in.ISIN) {
+		id += "/" + in.Symbol
+	}
+	return ReservationID(id)
 }
 
 // canSellAll fails unless r carries the owner's approval and an ID, and the

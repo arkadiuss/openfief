@@ -9,13 +9,13 @@ import (
 	"github.com/arkadiuss/openfief/internal/fiefs"
 )
 
-// p25Intent is every edge of the intent's machine of D-249 under mode, the
+// d249Intent is every edge of the intent's machine of D-249 under mode, the
 // path the fief's mode gives it (D-235), written out here so the test does
 // not read the table it checks. Under any mode, and one outside the set, an
 // intent can end; draft_only mode only releases what a higher one left. Only
 // approve_each and manual lead to the owner; under autotrade an approval routes
 // an intent that awaited them before the mode was raised.
-func p25Intent(mode fiefs.Mode) map[execution.State]map[execution.Event]execution.State {
+func d249Intent(mode fiefs.Mode) map[execution.State]map[execution.Event]execution.State {
 	submitted := map[execution.Event]execution.State{execution.EventReject: execution.StateRejected}
 	reserved := map[execution.Event]execution.State{
 		execution.EventKill:   execution.StateReleased,
@@ -55,9 +55,9 @@ func p25Intent(mode fiefs.Mode) map[execution.State]map[execution.Event]executio
 // only end.
 func modes() []fiefs.Mode { return append(fiefs.Modes(), "yolo") }
 
-// p25Order is every edge of the order's machine of D-249, written out here so
+// d249Order is every edge of the order's machine of D-249, written out here so
 // the test does not read the table it checks.
-func p25Order() map[execution.OrderState]map[execution.Event]execution.OrderState {
+func d249Order() map[execution.OrderState]map[execution.Event]execution.OrderState {
 	working := map[execution.Event]execution.OrderState{
 		execution.EventPartialFill: execution.OrderPartiallyFilled,
 		execution.EventFinalFill:   execution.OrderFilled,
@@ -83,11 +83,11 @@ func p25Order() map[execution.OrderState]map[execution.Event]execution.OrderStat
 // routes is every route and one outside the set.
 func routes() []execution.Route { return append(execution.Routes(), "pigeon", "") }
 
-// p25Start is how a routed intent's order starts, given its route, the edges
+// d249Start is how a routed intent's order starts, given its route, the edges
 // that link the two machines: working once the broker accepts it, or once the
 // order placed by hand is handed in, and cancelled on a kill or an expiry
 // confirmed before that.
-func p25Start(route execution.Route) map[execution.Event]execution.OrderState {
+func d249Start(route execution.Route) map[execution.Event]execution.OrderState {
 	starts := map[execution.Event]execution.OrderState{
 		execution.EventKill:   execution.OrderCancelled,
 		execution.EventExpire: execution.OrderCancelled,
@@ -103,11 +103,11 @@ func p25Start(route execution.Route) map[execution.Event]execution.OrderState {
 	return starts
 }
 
-// TestTransitionFollowsP25 checks every triple of a fief's mode, an intent's
+// TestTransitionFollowsD249 checks every triple of a fief's mode, an intent's
 // state and an event: each edge of the intent's machine leads where D-249 and
 // the mode's path say, and every other triple is refused with a
 // *TransitionError naming it.
-func TestTransitionFollowsP25(t *testing.T) {
+func TestTransitionFollowsD249(t *testing.T) {
 	t.Parallel()
 	for _, mode := range modes() {
 		for _, from := range execution.States() {
@@ -115,7 +115,7 @@ func TestTransitionFollowsP25(t *testing.T) {
 				t.Run(string(mode)+"/"+string(from)+"/"+string(event), func(t *testing.T) {
 					t.Parallel()
 					got, err := execution.Transition(mode, from, event)
-					want, allowed := p25Intent(mode)[from][event]
+					want, allowed := d249Intent(mode)[from][event]
 					checkEdge(t, got, err, want, allowed, func(err error) bool {
 						te, ok := errors.AsType[*execution.TransitionError](err)
 						return ok && te.Mode == mode && te.From == from && te.Event == event
@@ -126,17 +126,17 @@ func TestTransitionFollowsP25(t *testing.T) {
 	}
 }
 
-// TestOrderTransitionFollowsP25 checks every pair of an order's state and an
-// event against the order's machine, as TestTransitionFollowsP25 does for
+// TestOrderTransitionFollowsD249 checks every pair of an order's state and an
+// event against the order's machine, as TestTransitionFollowsD249 does for
 // the intent's.
-func TestOrderTransitionFollowsP25(t *testing.T) {
+func TestOrderTransitionFollowsD249(t *testing.T) {
 	t.Parallel()
 	for _, from := range execution.OrderStates() {
 		for _, event := range execution.Events() {
 			t.Run(string(from)+"/"+string(event), func(t *testing.T) {
 				t.Parallel()
 				got, err := execution.OrderTransition(from, event)
-				want, allowed := p25Order()[from][event]
+				want, allowed := d249Order()[from][event]
 				checkEdge(t, got, err, want, allowed, func(err error) bool {
 					te, ok := errors.AsType[*execution.OrderTransitionError](err)
 					return ok && te.From == from && te.Event == event
@@ -146,17 +146,17 @@ func TestOrderTransitionFollowsP25(t *testing.T) {
 	}
 }
 
-// TestOrderStartFollowsP25 checks every pair of an intent's route and an event
+// TestOrderStartFollowsD249 checks every pair of an intent's route and an event
 // against the edges from a routed intent to its order, and that every other
 // pair is refused with a *TransitionError from routed naming it.
-func TestOrderStartFollowsP25(t *testing.T) {
+func TestOrderStartFollowsD249(t *testing.T) {
 	t.Parallel()
 	for _, route := range routes() {
 		for _, event := range execution.Events() {
 			t.Run(string(route)+"/"+string(event), func(t *testing.T) {
 				t.Parallel()
 				got, err := execution.OrderStart(route, event)
-				want, allowed := p25Start(route)[event]
+				want, allowed := d249Start(route)[event]
 				checkEdge(t, got, err, want, allowed, func(err error) bool {
 					te, ok := errors.AsType[*execution.TransitionError](err)
 					return ok && te.Route == route && te.From == execution.StateRouted && te.Event == event
@@ -182,12 +182,12 @@ func checkEdge[S ~string](t *testing.T, got S, err error, want S, allowed bool, 
 	}
 }
 
-// TestTransitionCountsP25Edges guards the cross products above: the intent's
+// TestTransitionCountsD249Edges guards the cross products above: the intent's
 // machine draws D-249's 10 edges in manual, approve_each and autotrade, 7 that end an intent under any mode, one outside the set
 // included, and 2 more in draft_only, which release what a higher mode left;
 // the order's machine draws 15, a late fill in cancelled and in filled among
 // them; their link 3 for each route; and the final states have none out.
-func TestTransitionCountsP25Edges(t *testing.T) {
+func TestTransitionCountsD249Edges(t *testing.T) {
 	t.Parallel()
 	want := map[fiefs.Mode]int{
 		fiefs.ModeDraftOnly: 9, fiefs.ModeManual: 10, fiefs.ModeApproveEach: 10, fiefs.ModeAutotrade: 10, "yolo": 7,

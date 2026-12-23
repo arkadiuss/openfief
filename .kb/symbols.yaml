@@ -258410,7 +258410,7 @@ symbols:
       - type: executable_for
         target: TEST-execution-intent
   - id: SYM-m1-execution-intent-test-testintentmethodsfollowp25
-    title: TestIntentMethodsFollowP25
+    title: TestIntentMethodsFollowD249
     status: active
     sourceFile: internal/execution/intent_test.go
     origin:
@@ -258753,7 +258753,7 @@ symbols:
       - type: implements
         target: REQ-execution-lifecycle
   - id: SYM-m1-execution-lifecycle-test-testtransitionfollowsp25
-    title: TestTransitionFollowsP25
+    title: TestTransitionFollowsD249
     status: active
     sourceFile: internal/execution/lifecycle_test.go
     origin:
@@ -258764,7 +258764,7 @@ symbols:
       - type: executable_for
         target: TEST-execution-lifecycle
   - id: SYM-m1-execution-lifecycle-test-testtransitioncountsp25edges
-    title: TestTransitionCountsP25Edges
+    title: TestTransitionCountsD249Edges
     status: active
     sourceFile: internal/execution/lifecycle_test.go
     origin:
@@ -259040,7 +259040,7 @@ symbols:
       - type: executable_for
         target: TEST-fiefs-fief
   - id: SYM-m1-fiefs-fief-test-testfiefmethodsfollowp24
-    title: TestFiefMethodsFollowP24
+    title: TestFiefMethodsFollowD239
     status: active
     sourceFile: internal/fiefs/fief_test.go
     origin:
@@ -259569,7 +259569,7 @@ symbols:
       - type: executable_for
         target: TEST-fiefs-budget
   - id: SYM-m1-fiefs-lease-test-testbudgetfollowsp12
-    title: TestBudgetFollowsP12
+    title: TestBudgetFollowsD236
     status: active
     sourceFile: internal/fiefs/lease_test.go
     origin:
@@ -260089,7 +260089,7 @@ symbols:
       - type: implements
         target: REQ-fiefs-gains-swept
   - id: SYM-m1-fiefs-lifecycle-test-p24
-    title: p24
+    title: d239
     status: active
     sourceFile: internal/fiefs/lifecycle_test.go
     origin:
@@ -260100,7 +260100,7 @@ symbols:
       - type: executable_for
         target: TEST-fiefs-lifecycle
   - id: SYM-m1-fiefs-lifecycle-test-testtransitionfollowsp24
-    title: TestTransitionFollowsP24
+    title: TestTransitionFollowsD239
     status: active
     sourceFile: internal/fiefs/lifecycle_test.go
     origin:
@@ -260122,7 +260122,7 @@ symbols:
       - type: executable_for
         target: TEST-fiefs-lifecycle
   - id: SYM-m1-fiefs-lifecycle-test-testtransitioncountsp24edges
-    title: TestTransitionCountsP24Edges
+    title: TestTransitionCountsD239Edges
     status: active
     sourceFile: internal/fiefs/lifecycle_test.go
     origin:
@@ -260446,7 +260446,7 @@ symbols:
       - type: executable_for
         target: TEST-execution-intent
   - id: SYM-m1-execution-intent-test-testordermethodsfollowp25
-    title: TestOrderMethodsFollowP25
+    title: TestOrderMethodsFollowD249
     status: active
     sourceFile: internal/execution/intent_test.go
     origin:
@@ -260712,7 +260712,7 @@ symbols:
       - type: implements
         target: REQ-execution-lifecycle
   - id: SYM-m1-execution-lifecycle-test-testorderstartfollowsp25
-    title: TestOrderStartFollowsP25
+    title: TestOrderStartFollowsD249
     status: active
     sourceFile: internal/execution/lifecycle_test.go
     origin:
@@ -260723,7 +260723,7 @@ symbols:
       - type: executable_for
         target: TEST-execution-lifecycle
   - id: SYM-m1-execution-lifecycle-test-testordertransitionfollowsp25
-    title: TestOrderTransitionFollowsP25
+    title: TestOrderTransitionFollowsD249
     status: active
     sourceFile: internal/execution/lifecycle_test.go
     origin:
@@ -260756,7 +260756,7 @@ symbols:
       - type: executable_for
         target: TEST-execution-lifecycle
   - id: SYM-m1-execution-lifecycle-test-p25intent
-    title: p25Intent
+    title: d249Intent
     status: active
     sourceFile: internal/execution/lifecycle_test.go
     origin:
@@ -260767,7 +260767,7 @@ symbols:
       - type: executable_for
         target: TEST-execution-lifecycle
   - id: SYM-m1-execution-lifecycle-test-p25order
-    title: p25Order
+    title: d249Order
     status: active
     sourceFile: internal/execution/lifecycle_test.go
     origin:
@@ -260778,7 +260778,7 @@ symbols:
       - type: executable_for
         target: TEST-execution-lifecycle
   - id: SYM-m1-execution-lifecycle-test-p25start
-    title: p25Start
+    title: d249Start
     status: active
     sourceFile: internal/execution/lifecycle_test.go
     origin:
@@ -266462,3 +266462,42 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-attention-app-items
+  - id: SYM-m1-fiefs-sellall-sellallrequest-reservationfor
+    title: SellAllRequest.reservationFor
+    status: active
+    sourceFile: internal/fiefs/sellall.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Review of the phase 3 fief domain branch before it lands on main, 2026-12-23
+      recorded_at: 2026-12-23T10:48:33.745Z
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-sellall
+      - type: implements
+        target: REQ-fiefs-sell-all
+  - id: SYM-m1-execution-policy-policy-checkrules
+    title: Policy.checkRules
+    status: active
+    sourceFile: internal/execution/policy.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Review of the phase 3 fief domain branch before it lands on main, 2026-12-23
+      recorded_at: 2026-12-23T10:48:39.197Z
+    relationships:
+      - type: covered_by
+        target: TEST-execution-policy
+      - type: implements
+        target: REQ-execution-policy-decision
+  - id: SYM-m1-fiefs-sellall-test-testsellallofoneisinundertwosymbols
+    title: TestSellAllOfOneISINUnderTwoSymbols
+    status: active
+    sourceFile: internal/fiefs/sellall_test.go
+    origin:
+      kind: agent
+      ref: Review of the phase 3 fief domain branch before it lands on main, 2026-12-23
+      recorded_at: 2026-12-23T10:48:44.634Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-sellall

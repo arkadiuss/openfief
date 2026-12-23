@@ -3,6 +3,7 @@ package fiefs_test
 import (
 	"errors"
 	"fmt"
+	"slices"
 	"testing"
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
@@ -189,6 +190,33 @@ func TestSellAll(t *testing.T) {
 				t.Errorf("a second sell-all: %v, %v", more, err)
 			}
 		})
+	}
+}
+
+// TestSellAllOfOneISINUnderTwoSymbols checks that a fief holding one ISIN under
+// two venue symbols, two holdings of the ledger, still sells both: each exit
+// has a reservation of its own, always the same one.
+func TestSellAllOfOneISINUnderTwoSymbols(t *testing.T) {
+	t.Parallel()
+	renamed := testa(t)
+	renamed.Symbol = "TESTANEW"
+	f := holdingTwo(t)
+	f = then(t)(f.Reserve("b-2", &fiefs.BuyReservation{Instrument: renamed, Units: units(1), Limit: pln(t, "10"), Fee: pln(t, "0")}, noFees()))
+	p := &fiefs.Purchase{ID: fillID(), Instrument: renamed, Units: units(1), Price: pln(t, "10"), Cost: pln(t, "10"), Fee: pln(t, "0")}
+	f = booked(t)(f.Commit("b-2", p, noFees()))
+	f = then(t)(f.Suspend(fiefs.SuspensionKill))
+	quotes := map[ledger.Instrument]fiefs.Quote{testa(t): quote(t, "10"), testb(t): quote(t, "18"), renamed: quote(t, "10")}
+	_, exits, err := f.SellAll(&fiefs.SellAllRequest{ID: "sa-1", Approval: "passkey-2", BelowPercent: percent(50), Quotes: quotes}, noFees())
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := []fiefs.ReservationID{"sa-1/PLTEST000010", "sa-1/PLTEST000010/TESTANEW", "sa-1/PLTEST000028"}
+	got := make([]fiefs.ReservationID, 0, len(exits))
+	for _, e := range exits {
+		got = append(got, e.Reservation)
+	}
+	if !slices.Equal(got, want) {
+		t.Errorf("reservations = %v; want %v", got, want)
 	}
 }
 

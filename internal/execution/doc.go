@@ -4,8 +4,8 @@
 // (glossary: Policy decision).
 //
 // It follows the decisions of DESIGN.md section 4.3, each cited where it is
-// used, with the finer points the design session ruled on; nothing outside
-// this package and its tests uses it yet:
+// used; the finer points they leave open are exploratory requirements in kibi.
+// Nothing outside this package and its tests uses it yet:
 //
 //   - D-249, the intent, order and fill lifecycle, as two machines linked by
 //     the order, the intent's path following the mode its fief has at each
@@ -17,7 +17,7 @@
 //     confirmation or final fill, and one past the limit, the order's
 //     remaining units or what the cancel confirmed filled raises a breach for
 //     the fief (fiefs.Breach).
-//   - P-75, a ruling the author may overrule: a changed mode's effect on the
+//   - P-75, still a proposal: a changed mode's effect on the
 //     intents not yet routed (ChangeMode).
 //   - P-26, the control-plane entities, still a proposal: the fields of
 //     Intent, Order, Fill and PolicyDecision.

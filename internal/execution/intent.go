@@ -54,8 +54,7 @@ const (
 // fief, the instrument, the side, the quantity and the limit price, every
 // order being a limit order (D-242), and the thesis version it acts on. It
 // doesn't carry the fief's mode, which is read when the intent would route.
-// The
-// other attributes P-26 lists, such as its time in force, invalidation
+// The other attributes P-26 lists, such as its time in force, invalidation
 // conditions and source references, come with the code that uses them.
 type Request struct {
 	ID            IntentID
@@ -288,8 +287,12 @@ func (i *Intent) HandIn(o *Order) (Order, error) {
 
 // CancelBeforeAccept returns the cancelled order of a routed intent whose kill
 // or expiry (event) the broker confirmed before it accepted the order. Nothing
-// is filled, so committing it releases the whole reservation.
+// is filled, so committing it releases the whole reservation. Any other event
+// is refused with a *TransitionError.
 func (i *Intent) CancelBeforeAccept(event Event) (Order, error) {
+	if event != EventKill && event != EventExpire {
+		return Order{}, &TransitionError{Route: i.Route, From: i.State, Event: event}
+	}
 	return i.start(event, &Order{Quantity: i.Quantity, Limit: i.Limit})
 }
 

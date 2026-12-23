@@ -4,8 +4,9 @@
 // Reservation, Budget), the one number GR-6 holds.
 //
 // It follows the decisions of DESIGN.md section 4.2 and 4.3, each cited where
-// it is used, with the finer points the design session ruled on; nothing
-// outside this package and its tests uses it yet:
+// it is used; the finer points they leave open are exploratory requirements in
+// kibi. Nothing outside this package, internal/execution and their tests uses
+// it yet:
 //
 //   - D-239, the fief lifecycle: Transition and the methods of Fief, with a
 //     revoked fief's hand-over of its holdings to the owner and a suspended
