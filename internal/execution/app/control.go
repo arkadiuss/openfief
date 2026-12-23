@@ -172,7 +172,8 @@ func (l *BudgetLedger) HandOver(ctx context.Context, fief fiefs.ID) (fiefs.Holdi
 // (fiefs.Fief.ReapproveWith), once its orders are done and settled. It returns
 // what of a top-up stays in the sleeve. The mode and settings r carries are kept
 // with its approval as one decision (D-267, P-75). The fief's peak and value are
-// read here, so r.Now is ignored.
+// read here, so r.Now is ignored, and a drawdown limit the domain doesn't find
+// wide enough for them fails with fiefs.ErrLimitNotWider.
 //
 // No intent waits then: what suspended the fief released its agent's, and a
 // sell-all's still open fails it with fiefs.ErrNotSettled.

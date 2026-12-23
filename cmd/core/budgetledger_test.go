@@ -594,6 +594,39 @@ func TestSuspendedFiefIsReapproved(t *testing.T) {
 	f.submit(t, "fief-1", "buy-1", execution.SideBuy, 1)
 }
 
+// TestReapprovalNeedsALimitWiderThanTheFall checks that a reactivation is judged
+// on the fief's peak and value as they are then, whatever the caller says they
+// are, and keeps the limit the owner set with their approval (D-267).
+func TestReapprovalNeedsALimitWiderThanTheFall(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	_, err := f.ledger.Suspend(t.Context(), "fief-1", fiefs.SuspensionDrawdownLimit)
+	noErr(t, "suspending", err)
+	noFall := &fiefs.Valuation{Peak: zloty(t, "5000"), Value: zloty(t, "5000")}
+	reapprove := func(limit int64) error {
+		to := &fiefs.Settings{Gains: fiefs.GainsSweep, DrawdownLimit: kernel.NewDecimal(limit, 0)}
+		_, err := f.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Approval: ownerApproval, Account: fiefs.ConnectionTrading, Settings: to, Now: noFall})
+		return err //nolint:wrapcheck // the test reads the ledger's own error
+	}
+	// The fixture's fief has fallen by a ninth, 11.1%.
+	if err := reapprove(11); !errors.Is(err, fiefs.ErrLimitNotWider) {
+		t.Errorf("reapproving at a limit of 11%%: %v, want ErrLimitNotWider", err)
+	}
+	f.sources.down = "value"
+	if err := reapprove(30); !errors.Is(err, fiefsapp.ErrFlowUnvalued) {
+		t.Errorf("reapproving a fief that can't be valued: %v, want ErrFlowUnvalued", err)
+	}
+	f.sources.down = ""
+	if r := f.get(t, "fief-1"); r.Fief.State != fiefs.StateSuspended || !r.Fief.DrawdownLimit.Equal(kernel.NewDecimal(20, 0)) {
+		t.Errorf("a refused reapproval left the fief %s", r.Fief.State)
+	}
+	noErr(t, "reapproving at a limit of 30%", reapprove(30))
+	if got := one[string](t, f, "SELECT event || ' ' || drawdown_limit FROM fiefs.decision ORDER BY decision_id DESC LIMIT 1"); got != "reapprove 30" {
+		t.Errorf("the last decision is %q, want the reapproval with its limit", got)
+	}
+}
+
 func TestSettingsRoundTrip(t *testing.T) {
 	t.Parallel()
 	f := newLedgerFixture(t)

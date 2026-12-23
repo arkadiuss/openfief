@@ -12,7 +12,7 @@ tags:
 origin:
   kind: agent
   ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-  recorded_at: '2026-12-23T13:16:58.978Z'
+  recorded_at: '2026-12-23T13:26:39.134Z'
 semantic_text: Every sweep, compounded gain, top-up and lease change of a fief is kept as its own dated row with its amount, and one that moves money gets the fief's value before and after it and the resulting peak, once; a fill's sweep is kept before it is valued, and until it is, a change that needs the fief's peak is refused; every decision on a fief's mode, settings or lease is kept with its approval.
 rationale: The drawdown limit's peak follows the fief's flows (P-78, a proposal) and is never reset (D-267), a fill is always booked (D-247), and a re-approval carries its mode and settings, so totals and current values alone are not enough.
 semantic_inventory_version: kibi.semantic-inventory.v1
