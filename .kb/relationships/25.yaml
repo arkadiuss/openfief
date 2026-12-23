@@ -1231,3 +1231,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5c4b5a0822c6
+  - type: covered_by
+    from: SYM-approval-identity-approvalverdict-approvalverdict
+    to: TEST-identity-approval-verdict-domain
+    created_at: 2026-12-23T18:19:04.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-971dc9feda3b
+  - type: implements
+    from: SYM-approval-identity-approvalverdict-approvalverdict
+    to: REQ-identity-approval-rules-checked-again
+    created_at: 2026-12-23T18:19:04.900Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c6c9ac86466

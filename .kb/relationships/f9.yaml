@@ -1399,3 +1399,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6fbaa1ed906c
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvaltaking-test-approvalworld-finish
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-23T18:23:59.574Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9b410f50c22

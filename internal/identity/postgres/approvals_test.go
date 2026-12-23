@@ -89,6 +89,8 @@ type approvalWorld struct {
 	approvals *app.Approvals
 	dev       *virtual.Authenticator
 	session   string
+	// take is the consumer's part in the approvals of test.order.
+	take func(ctx context.Context, approve app.Approve) (identity.ApprovalVerdict, error)
 
 	mu  sync.Mutex
 	now time.Time
@@ -111,7 +113,8 @@ func (w *approvalWorld) set(t time.Time) {
 func newApprovalWorld(t *testing.T) *approvalWorld {
 	t.Helper()
 	pool := newPool(t, true)
-	if _, err := pool.Exec(t.Context(), `CREATE TABLE consumer_log (n bigserial, line text NOT NULL)`); err != nil {
+	if _, err := pool.Exec(t.Context(), `CREATE TABLE consumer_log (n bigserial, line text NOT NULL);
+		CREATE TABLE consumer_fief (killed boolean NOT NULL); INSERT INTO consumer_fief VALUES (false)`); err != nil {
 		t.Fatalf("the consumer's table: %v", err)
 	}
 	w := &approvalWorld{db: consumerDB{pool}, store: postgres.New(pool), now: issuedAt()}
@@ -121,10 +124,11 @@ func newApprovalWorld(t *testing.T) *approvalWorld {
 	}
 	ceremonies := webauthn.New("OpenFief")
 	cfg := app.AuthConfig{Origins: origins, Sessions: identity.DefaultSessionPolicy()}
-	if w.auth, err = app.NewAuth(w.store, ceremonies, app.NewTokens(w.store, w.clock, nil), nil, cfg, w.clock, nil); err != nil {
+	if w.auth, err = app.NewAuth(w.store, ceremonies, app.NewTokens(w.store, w.clock, nil), nil, cfg, w.clock, nil,
+		app.WithApprovalTaker("test.order", postgres.NewJoinedTaker(w.db, w))); err != nil {
 		t.Fatalf("NewAuth: %v", err)
 	}
-	w.approvals = app.NewApprovals(postgres.NewApprovals(w.db), ceremonies, w.db, identity.ApprovalLifetimes{"test.change": time.Hour}, w.clock, nil)
+	w.approvals = app.NewApprovals(postgres.NewApprovals(w.db), ceremonies, w.db, identity.ApprovalLifetimes{"test.change": time.Hour, "test.order": time.Hour}, w.clock, nil)
 	l, err := app.IssueEnrollmentLink(t.Context(), w.store, nil, w.clock(), origins, localOrigin(t), 0, identity.Actor{Kind: identity.ActorSystem, ID: identity.SystemActorID})
 	if err != nil {
 		t.Fatalf("IssueEnrollmentLink: %v", err)
@@ -209,9 +213,15 @@ func (w *approvalWorld) apply(ctx context.Context) error {
 // lock.
 func (w *approvalWorld) awaitBlocked(t *testing.T) {
 	t.Helper()
+	w.awaitWaiting(t, 1)
+}
+
+// awaitWaiting returns once n statements in the test's database wait for locks.
+func (w *approvalWorld) awaitWaiting(t *testing.T, n int) {
+	t.Helper()
 	ctx, cancel := context.WithTimeout(t.Context(), 30*time.Second)
 	defer cancel()
-	for waiting := 0; waiting == 0; {
+	for waiting := 0; waiting < n; {
 		err := w.db.QueryRow(ctx, `SELECT count(*) FROM pg_locks JOIN pg_stat_activity USING (pid), pg_sleep(0.01)
 			WHERE datname = current_database() AND NOT granted`).Scan(&waiting)
 		if err != nil {
@@ -228,7 +238,7 @@ func TestApprovalStoredWhole(t *testing.T) {
 	w := newApprovalWorld(t)
 	id := w.request(t, testItem("subject-1", "b"))
 	signed := w.sign(t, id)
-	want, err := w.auth.FinishApproval(t.Context(), localUI, w.session, signed.CeremonyID, signed.Credential)
+	done, err := w.auth.FinishApproval(t.Context(), localUI, w.session, signed.CeremonyID, signed.Credential)
 	if err != nil {
 		t.Fatalf("FinishApproval: %v", err)
 	}
@@ -240,7 +250,7 @@ func TestApprovalStoredWhole(t *testing.T) {
 		if err != nil {
 			t.Fatalf("Approval on the %s: %v", name, err)
 		}
-		if diff := cmp.Diff(want, got, cmp.AllowUnexported(identity.Origin{})); diff != "" {
+		if diff := cmp.Diff(done.Approval, got, cmp.AllowUnexported(identity.Origin{})); diff != "" {
 			t.Errorf("Approval on the %s (-want +got):\n%s", name, diff)
 		}
 		if err := webauthn.VerifyApproval(&got.Request, got.Signature); err != nil {

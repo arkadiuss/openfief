@@ -1,0 +1,289 @@
+package postgres_test
+
+import (
+	"context"
+	"errors"
+	"sync"
+	"testing"
+
+	"github.com/arkadiuss/openfief/internal/identity"
+	"github.com/arkadiuss/openfief/internal/identity/app"
+	"github.com/arkadiuss/openfief/internal/identity/postgres"
+	"github.com/arkadiuss/openfief/internal/identity/webauthn"
+)
+
+// auditChainLock is the store's own (auditchain.go): holding it keeps a change
+// from committing after all its other writes.
+const auditChainLock int64 = 0x6175646974
+
+// TakeApproval is the consumer's part in an approval of test.order.
+func (w *approvalWorld) TakeApproval(ctx context.Context, _ *identity.ApprovalRequest, approve app.Approve) (identity.ApprovalVerdict, error) {
+	return w.take(ctx, approve)
+}
+
+func orderItem() *identity.ApprovalItem {
+	item := testItem("subject-1", "b")
+	item.Kind = "test.order"
+	return item
+}
+
+// lockFief locks the consumer's fief, as its every change does first.
+func (w *approvalWorld) lockFief(ctx context.Context) error {
+	_, err := w.db.Exec(ctx, `SELECT FROM consumer_fief FOR UPDATE`)
+	return err
+}
+
+// takes is a consumer that locks its fief, then applies item, then does last.
+func (w *approvalWorld) takes(item *identity.ApprovalItem, last func() error) func(context.Context, app.Approve) (identity.ApprovalVerdict, error) {
+	return func(ctx context.Context, approve app.Approve) (identity.ApprovalVerdict, error) {
+		err := w.lockFief(ctx)
+		for _, step := range []func() error{
+			func() error { return approve(ctx, item) }, func() error { return w.apply(ctx) }, last,
+		} {
+			if err == nil {
+				err = step()
+			}
+		}
+		return identity.ApprovalVerdict{Outcome: identity.ApprovalTaken}, err
+	}
+}
+
+// kill suspends the consumer's fief and voids item's approval, then waits for
+// hold before it commits.
+func (w *approvalWorld) kill(ctx context.Context, item *identity.ApprovalItem, hold func()) ([]identity.ApprovalID, error) {
+	var voided []identity.ApprovalID
+	err := postgres.NewApprovals(w.db).Atomically(ctx, func(ctx context.Context) error {
+		err := w.lockFief(ctx)
+		if err == nil {
+			voided, err = w.approvals.Void(ctx, identity.ApprovalSubject{Kind: item.Kind, ID: item.Subject})
+		}
+		hold()
+		return wrap(err)
+	})
+	return voided, wrap(err)
+}
+
+func nothing() error { return nil }
+
+// finish finishes the ceremony of proof.
+func (w *approvalWorld) finish(ctx context.Context, proof app.Proof) error {
+	_, err := w.auth.FinishApproval(ctx, localUI, w.session, proof.CeremonyID, proof.Credential)
+	return wrap(err)
+}
+
+// TestConsumerRollbackLeavesTheRequestOpen checks that when the consumer fails
+// after it approved and applied, or can't take the approval, nothing of the
+// approval stays, its ceremony is spent, and the owner approves again.
+func TestConsumerRollbackLeavesTheRequestOpen(t *testing.T) {
+	t.Parallel()
+	for _, tt := range []struct {
+		name  string
+		take  func(w *approvalWorld, item *identity.ApprovalItem) func(context.Context, app.Approve) (identity.ApprovalVerdict, error)
+		fails error
+	}{
+		{"it fails", func(w *approvalWorld, item *identity.ApprovalItem) func(context.Context, app.Approve) (identity.ApprovalVerdict, error) {
+			return w.takes(item, func() error { return errConsumer })
+		}, errConsumer},
+		{"it can't check a rule", func(w *approvalWorld, item *identity.ApprovalItem) func(context.Context, app.Approve) (identity.ApprovalVerdict, error) {
+			return func(ctx context.Context, approve app.Approve) (identity.ApprovalVerdict, error) {
+				_, err := w.takes(item, nothing)(ctx, approve)
+				return identity.ApprovalVerdict{Outcome: identity.ApprovalNotTaken, Rule: "price.band", Reason: "no_quote"}, err
+			}
+		}, nil},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			w := newApprovalWorld(t)
+			item := orderItem()
+			id := w.request(t, item)
+			w.take = tt.take(w, item)
+			old := w.sign(t, id)
+			if err := w.finish(t.Context(), old); !errors.Is(err, tt.fails) {
+				t.Fatalf("FinishApproval: %v, want %v", err, tt.fails)
+			}
+			if got := w.wantApplied(t, id, identity.ApprovalOpen, 0); got.Signature != nil {
+				t.Errorf("the signature is kept: %+v", got)
+			}
+			w.take = w.takes(item, nothing)
+			w.approveAgain(t, id, old)
+		})
+	}
+}
+
+// approveAgain checks that the ceremony of old is spent, and that a new one
+// approves id, whose change is then made once.
+func (w *approvalWorld) approveAgain(t *testing.T, id identity.ApprovalID, old app.Proof) {
+	t.Helper()
+	if err := w.finish(t.Context(), old); !errors.Is(err, app.ErrCeremony) {
+		t.Errorf("the spent ceremony again: %v, want %v", err, app.ErrCeremony)
+	}
+	if err := w.finish(t.Context(), w.sign(t, id)); err != nil {
+		t.Fatalf("approving again: %v", err)
+	}
+	got := w.wantApplied(t, id, identity.ApprovalUsed, 1)
+	if err := webauthn.VerifyApproval(&got.Request, got.Signature); err != nil {
+		t.Errorf("VerifyApproval: %v", err)
+	}
+}
+
+// wantApplied checks the state of the approval id, which it returns, and how
+// many changes the consumer made.
+func (w *approvalWorld) wantApplied(t *testing.T, id identity.ApprovalID, state identity.ApprovalState, changes int) identity.Approval {
+	t.Helper()
+	w.wantState(t, id, state)
+	if n := w.lines(t, "applied"); n != changes {
+		t.Errorf("%d changes made, want %d", n, changes)
+	}
+	got, err := w.store.Approval(t.Context(), id)
+	if err != nil {
+		t.Fatalf("Approval: %v", err)
+	}
+	return got
+}
+
+// TestRuleRefusalStored checks that a refusal by a rule is stored with the
+// rule and what the consumer wrote with it, and no signature.
+func TestRuleRefusalStored(t *testing.T) {
+	t.Parallel()
+	w := newApprovalWorld(t)
+	id := w.request(t, orderItem())
+	w.take = func(ctx context.Context, _ app.Approve) (identity.ApprovalVerdict, error) {
+		_, err := w.db.Exec(ctx, `INSERT INTO consumer_log (line) VALUES ('released')`)
+		return identity.ApprovalVerdict{Outcome: identity.ApprovalRuledOut, Rule: "price.band"}, err
+	}
+	if err := w.finish(t.Context(), w.sign(t, id)); err != nil {
+		t.Fatalf("FinishApproval: %v", err)
+	}
+	got, err := w.store.Approval(t.Context(), id)
+	if err != nil || got.State != identity.ApprovalRefused || got.RefusedBy != "price.band" || got.Signature != nil {
+		t.Errorf("Approval = %+v, %v", got, err)
+	}
+	if n := w.lines(t, "released"); n != 1 {
+		t.Errorf("the consumer's release is there %d times, want 1", n)
+	}
+}
+
+// TestKillAgainstAnApprovalBeingTaken has a kill and an approval of one
+// subject meet, each coming first once: either the change is made and the kill
+// finds nothing to void, or the kill voids the request and no change is made.
+// Neither waits for the other in a circle.
+func TestKillAgainstAnApprovalBeingTaken(t *testing.T) {
+	t.Parallel()
+	t.Run("the approval first", func(t *testing.T) {
+		t.Parallel()
+		w := newApprovalWorld(t)
+		item := orderItem()
+		id := w.request(t, item)
+		inside, held := make(chan struct{}), make(chan struct{})
+		release := sync.OnceFunc(func() { close(held) })
+		defer release()
+		w.take = w.takes(item, func() error { close(inside); <-held; return nil })
+		proof, finished := w.sign(t, id), make(chan error, 1)
+		go func() { finished <- w.finish(t.Context(), proof) }()
+		<-inside
+		killed := make(chan error, 1)
+		var voided []identity.ApprovalID
+		go func() {
+			var err error
+			voided, err = w.kill(t.Context(), item, func() {})
+			killed <- err
+		}()
+		w.awaitBlocked(t)
+		release()
+		if err := errors.Join(<-finished, <-killed); err != nil || len(voided) != 0 {
+			t.Errorf("the kill voided %q, %v; want nothing", voided, err)
+		}
+		w.wantState(t, id, identity.ApprovalUsed)
+		if n := w.lines(t, "applied"); n != 1 {
+			t.Errorf("%d changes, want 1", n)
+		}
+	})
+	t.Run("the kill first", func(t *testing.T) {
+		t.Parallel()
+		w := newApprovalWorld(t)
+		item := orderItem()
+		w.take = w.takes(item, nothing)
+		w.killFirst(t, item)
+	})
+}
+
+// killFirst has a kill of item's subject hold its transaction while the owner
+// finishes the approval, which must then fail and change nothing.
+func (w *approvalWorld) killFirst(t *testing.T, item *identity.ApprovalItem) {
+	t.Helper()
+	id := w.request(t, item)
+	proof, inside, held := w.sign(t, id), make(chan struct{}), make(chan struct{})
+	release := sync.OnceFunc(func() { close(held) })
+	defer release()
+	killed := make(chan error, 1)
+	go func() {
+		_, err := w.kill(t.Context(), item, func() { close(inside); <-held })
+		killed <- err
+	}()
+	<-inside
+	finished := make(chan error, 1)
+	go func() { finished <- w.finish(t.Context(), proof) }()
+	w.awaitBlocked(t)
+	release()
+	if err := <-killed; err != nil {
+		t.Fatalf("the kill: %v", err)
+	}
+	if err := <-finished; !errors.Is(err, app.ErrApprovalNotOpen) {
+		t.Errorf("FinishApproval against the kill: %v, want %v", err, app.ErrApprovalNotOpen)
+	}
+	w.wantState(t, id, identity.ApprovalWithdrawn)
+	if n := w.lines(t, "applied"); n != 0 {
+		t.Errorf("%d changes after the kill, want none", n)
+	}
+}
+
+// TestKillAgainstAnApprovalToUseLater is the same for a kind that is used later:
+// an approval that commits while the kill waits for it is voided, and one that
+// comes after the kill is refused.
+func TestKillAgainstAnApprovalToUseLater(t *testing.T) {
+	t.Parallel()
+	t.Run("the approval first", func(t *testing.T) {
+		t.Parallel()
+		w := newApprovalWorld(t)
+		item := testItem("subject-1", "b")
+		id := w.request(t, item)
+		proof := w.sign(t, id)
+		// The approval is stored, then waits for the audit chain to commit.
+		chain, err := w.db.Pool.Begin(t.Context())
+		if err != nil {
+			t.Fatalf("Begin: %v", err)
+		}
+		release := sync.OnceFunc(func() {
+			if err := chain.Rollback(context.WithoutCancel(t.Context())); err != nil {
+				t.Errorf("letting the audit chain go: %v", err)
+			}
+		})
+		defer release()
+		if _, err := chain.Exec(t.Context(), `SELECT pg_advisory_xact_lock($1)`, auditChainLock); err != nil {
+			t.Fatalf("holding the audit chain: %v", err)
+		}
+		finished, killed := make(chan error, 1), make(chan error, 1)
+		go func() { finished <- w.finish(t.Context(), proof) }()
+		w.awaitBlocked(t)
+		var voided []identity.ApprovalID
+		go func() {
+			var err error
+			voided, err = w.kill(t.Context(), item, func() {})
+			killed <- err
+		}()
+		w.awaitWaiting(t, 2)
+		release()
+		if err := errors.Join(<-finished, <-killed); err != nil || len(voided) != 1 {
+			t.Errorf("the kill voided %q, %v; want the approval", voided, err)
+		}
+		w.wantState(t, id, identity.ApprovalWithdrawn)
+		if err := w.approvals.Use(t.Context(), id, item, w.apply); !errors.Is(err, identity.ErrNotApproved) || w.lines(t, "applied") != 0 {
+			t.Errorf("Use after the kill: %v, with %d changes", err, w.lines(t, "applied"))
+		}
+	})
+	t.Run("the kill first", func(t *testing.T) {
+		t.Parallel()
+		w := newApprovalWorld(t)
+		w.killFirst(t, testItem("subject-1", "b"))
+	})
+}

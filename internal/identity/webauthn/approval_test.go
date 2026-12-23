@@ -3,9 +3,13 @@ package webauthn_test
 import (
 	"bytes"
 	"cmp"
+	"crypto/ecdsa"
+	"crypto/elliptic"
+	"crypto/sha256"
 	"encoding/base64"
 	"encoding/json"
 	"errors"
+	"slices"
 	"testing"
 	"time"
 
@@ -234,6 +238,54 @@ func TestVerifyApprovalFromTheRecordAlone(t *testing.T) {
 			t.Errorf("VerifyApproval with another %s = %v, want %v", name, err, app.ErrCredentialRefused)
 		}
 	}
+}
+
+// TestStoredApprovalVerifiesWithoutThisLibrary checks the evidence as anyone
+// with the record could, with the standard library's cryptography: the client
+// data answers the challenge the request makes, on the origin kept, and the key
+// kept signed it with the authenticator data.
+func TestStoredApprovalVerifiesWithoutThisLibrary(t *testing.T) {
+	t.Parallel()
+	s, r := newSigner(t), approvalRequest(t, nil)
+	_, sig, err := s.c.FinishApproval(s.origin, &s.person, s.keys, r, approvalNonce(), s.assertion(t, r, approvalOrigin))
+	if err != nil {
+		t.Fatalf("FinishApproval: %v", err)
+	}
+	challenge, err := r.Challenge(sig.Nonce)
+	if err != nil {
+		t.Fatalf("Challenge: %v", err)
+	}
+	for _, want := range []string{`"type":"webauthn.get"`, `"challenge":"` + b64(challenge) + `"`, `"origin":"` + sig.Origin.String() + `"`} {
+		if !bytes.Contains(sig.ClientDataJSON, []byte(want)) {
+			t.Errorf("client data = %s, want %s in it", sig.ClientDataJSON, want)
+		}
+	}
+	// An ES256 key in COSE: the two 32-byte coordinates follow the labels -2 and -3.
+	x, y := coordinate(t, sig.PublicKey, 0x21), coordinate(t, sig.PublicKey, 0x22)
+	key, err := ecdsa.ParseUncompressedPublicKey(elliptic.P256(), slices.Concat([]byte{4}, x, y))
+	if err != nil {
+		t.Fatalf("the public key: %v", err)
+	}
+	clientHash := sha256.Sum256(sig.ClientDataJSON)
+	digest := sha256.Sum256(slices.Concat(sig.AuthenticatorData, clientHash[:]))
+	if !ecdsa.VerifyASN1(key, digest[:], sig.Signature) {
+		t.Error("the signature kept does not verify")
+	}
+	host := sha256.Sum256([]byte(sig.Origin.RPID()))
+	// Then the flags: the user present and verified.
+	if !bytes.HasPrefix(sig.AuthenticatorData, append(host[:], 0x05)) {
+		t.Errorf("authenticator data = %x, want the host's hash, presence and verification", sig.AuthenticatorData)
+	}
+}
+
+// coordinate returns the 32 bytes that follow label in the COSE key.
+func coordinate(t *testing.T, key []byte, label byte) []byte {
+	t.Helper()
+	_, rest, found := bytes.Cut(key, []byte{label, 0x58, 32})
+	if !found || len(rest) < 32 {
+		t.Fatalf("no coordinate %x in %x", label, key)
+	}
+	return rest[:32]
 }
 
 func b64(b []byte) string { return base64.RawURLEncoding.EncodeToString(b) }

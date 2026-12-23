@@ -1343,3 +1343,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aa6543ed817d
+  - type: covered_by
+    from: SYM-approval-identity-approvalverdict-approvalsubject
+    to: TEST-identity-approval-verdict-domain
+    created_at: 2026-12-23T18:19:22.809Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73d227cd848e
+  - type: implements
+    from: SYM-approval-identity-approvalverdict-approvalsubject
+    to: REQ-identity-approval-kill-voids
+    created_at: 2026-12-23T18:19:22.861Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb2e408ae0f7

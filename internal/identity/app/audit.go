@@ -64,6 +64,11 @@ func within(ctx context.Context, store Atomic, fn func(ctx context.Context) erro
 	return nil
 }
 
+// systemActor is the core acting by itself, in an audit entry.
+func systemActor() identity.Actor {
+	return identity.Actor{Kind: identity.ActorSystem, ID: identity.SystemActorID}
+}
+
 // ownerActor is whoever session s is of: the owner, or a viewer.
 func ownerActor(s *identity.Session) identity.Actor {
 	if s.OfViewer() {

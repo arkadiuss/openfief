@@ -752,6 +752,11 @@ enum AuditAction {
   AUDIT_ACTION_APPROVAL_SUPERSEDED = 73;
   // The core no longer asks.
   AUDIT_ACTION_APPROVAL_WITHDRAWN = 74;
+  // A rule denied a request when the owner approved it.
+  AUDIT_ACTION_APPROVAL_REFUSED = 75;
+  // The owner approved a request with the passkey named, and it was not taken,
+  // because a rule could not be checked. The request stays open.
+  AUDIT_ACTION_APPROVAL_NOT_TAKEN = 76;
 }
 
 // AuditOutcome is how the recorded change ended.

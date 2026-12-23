@@ -126,41 +126,57 @@ func (a *Auth) ownerHostPasskeys(ctx context.Context, o identity.Origin) ([]iden
 // entry commit together, and only while the request is open and not expired, the
 // session is not revoked and the passkey is as it was read. An assertion that
 // is refused is entered in the log as such, and changes nothing.
-func (a *Auth) FinishApproval(ctx context.Context, origin, token, ceremonyID string, credential []byte) (identity.Approval, error) {
+//
+// When the kind has an ApprovalTaker, it acts in the same transaction, and may
+// find that a rule denies the request, which ends it, or that it can't take the
+// approval just now, which leaves it open (FinishedApproval). However it ends,
+// the ceremony is over and its signature is never accepted again; an open
+// request is approved from BeginApproval on.
+func (a *Auth) FinishApproval(ctx context.Context, origin, token, ceremonyID string, credential []byte) (FinishedApproval, error) {
 	o, s, err := a.sessionOn(ctx, origin, token, identity.SessionScopeOwner)
 	if err != nil {
-		return identity.Approval{}, err
+		return FinishedApproval{}, err
 	}
 	c, err := a.takeCeremony(ctx, ceremonyID, identity.CeremonyApproval, o)
 	if err != nil {
-		return identity.Approval{}, err
+		return FinishedApproval{}, err
 	}
 	if c.Session != s.ID {
-		return identity.Approval{}, fmt.Errorf("%w: another session began it", ErrCeremony)
+		return FinishedApproval{}, fmt.Errorf("%w: another session began it", ErrCeremony)
 	}
 	stored, err := a.openApproval(ctx, c.Approval)
 	if err != nil {
-		return identity.Approval{}, err
+		return FinishedApproval{}, err
 	}
 	signed, err := a.signedApproval(ctx, o, &stored, c.State, credential)
 	if err == nil {
 		err = a.storeApproval(ctx, &s, &stored, signed)
 	}
 	if errors.Is(err, ErrAuthenticationFailed) {
-		return identity.Approval{}, a.approvalRefused(ctx, &s, c.Approval, err)
+		return FinishedApproval{}, a.approvalRefused(ctx, &s, c.Approval, err)
 	}
 	if err != nil {
-		return identity.Approval{}, err
+		return FinishedApproval{}, err
 	}
-	return signed.approval, nil
+	return FinishedApproval{Approval: signed.approval, NotTaken: signed.notTaken}, nil
+}
+
+// FinishedApproval is what a good signature led to: the request approved, used
+// at once by its taker, refused by a rule, or still open.
+type FinishedApproval struct {
+	Approval identity.Approval
+	// NotTaken says why the request is still open; nil otherwise.
+	NotTaken *identity.ApprovalVerdict
 }
 
 // signedApproval is what a verified assertion makes: the evidence, the passkey
-// before and after its use, and, once storeApproval stored it, the approval.
+// before and after its use, and, once storeApproval stored it, the approval and
+// why it wasn't taken, if it wasn't.
 type signedApproval struct {
 	signature identity.ApprovalSignature
 	was, used identity.Passkey
 	approval  identity.Approval
+	notTaken  *identity.ApprovalVerdict
 }
 
 // signedApproval verifies credential as a signature of stored's request with
@@ -189,20 +205,31 @@ func (a *Auth) signedApproval(ctx context.Context, o identity.Origin, stored *id
 }
 
 // storeApproval approves stored with signed in the session s, in one
-// transaction. It takes the passkey, then the session, then the approval, the
-// order removing a passkey takes the first two in, so neither waits for the
-// other in a circle.
+// transaction, and has the kind's taker act on it, if it has one. It takes the
+// passkey, then the session, the order removing a passkey takes them in, then
+// the taker's records and last the approval, the order a kill takes those in,
+// so none waits for another in a circle. The passkey's use is kept even when
+// the approval is not taken: its counter moved.
 func (a *Auth) storeApproval(ctx context.Context, s *identity.Session, stored *identity.Approval, signed *signedApproval) error {
-	now := a.now().UTC()
-	next, err := stored.Approve(now, s.ID, &signed.signature)
+	next, err := stored.Approve(a.now().UTC(), s.ID, &signed.signature)
 	if err != nil {
 		return fmt.Errorf("%w: %w", ErrApprovalNotOpen, err)
 	}
+	signed.approval = next
 	err = within(ctx, a.store, func(ctx context.Context) error {
 		if useErr := a.store.UsePasskey(ctx, &signed.was, &signed.used); useErr != nil {
 			return fmt.Errorf("recording the passkey's use: %w", useErr)
 		}
-		return a.decide(ctx, s, stored.State, &next, identity.Ref{Kind: identity.RefPasskey, ID: signed.used.ID()})
+		if holdErr := a.holdSession(ctx, s); holdErr != nil {
+			return holdErr
+		}
+		taker, ok := a.takers[stored.Request.Item.Kind]
+		if !ok {
+			return a.decide(ctx, s, stored.State, &next, identity.Ref{Kind: identity.RefPasskey, ID: signed.used.ID()})
+		}
+		var takeErr error
+		next, takeErr = a.takeApproval(ctx, taker, s, stored, signed)
+		return takeErr
 	})
 	if errors.Is(err, ErrUnknownPasskey) {
 		return fmt.Errorf("%w: %w", ErrAuthenticationFailed, err)
@@ -215,12 +242,9 @@ func (a *Auth) storeApproval(ctx context.Context, s *identity.Session, stored *i
 }
 
 // decide stores next, the owner's decision in the session s on an approval in
-// the state was, with its audit entry, which names refs too. Called inside a
-// transaction, it has a revocation of the session wait for it.
+// the state was, with its audit entry, which names refs too. The caller
+// holds the session (holdSession) in the same transaction.
 func (a *Auth) decide(ctx context.Context, s *identity.Session, was identity.ApprovalState, next *identity.Approval, refs ...identity.Ref) error {
-	if err := a.store.HoldSession(ctx, s.ID); err != nil {
-		return fmt.Errorf("holding the session: %w", err)
-	}
 	if err := a.store.MoveApproval(ctx, was, next); err != nil {
 		return fmt.Errorf("deciding on an approval: %w", err)
 	}
@@ -231,10 +255,19 @@ func (a *Auth) decide(ctx context.Context, s *identity.Session, was identity.App
 	return a.record(ctx, ownerActor(s), action, identity.OutcomeOK, append([]identity.Ref{approvalRef(next.Request.ID)}, refs...)...)
 }
 
+// holdSession has a revocation of the session s wait for the transaction ctx
+// carries, or fails when it came first.
+func (a *Auth) holdSession(ctx context.Context, s *identity.Session) error {
+	if err := a.store.HoldSession(ctx, s.ID); err != nil {
+		return fmt.Errorf("holding the session: %w", err)
+	}
+	return nil
+}
+
 // approvalNotStored classes an error of a decision that was not stored.
 func approvalNotStored(err error) error {
 	switch {
-	case errors.Is(err, ErrApprovalMoved):
+	case errors.Is(err, ErrApprovalMoved), errors.Is(err, identity.ErrApprovalExpired):
 		return fmt.Errorf("%w: %w", ErrApprovalNotOpen, err)
 	case errors.Is(err, ErrUnknownSession):
 		return fmt.Errorf("%w: revoked meanwhile: %w", ErrInvalidSession, err)
@@ -268,7 +301,12 @@ func (a *Auth) DenyApproval(ctx context.Context, origin, token string, id identi
 	if err != nil {
 		return identity.Approval{}, fmt.Errorf("%w: %w", ErrApprovalNotOpen, err)
 	}
-	if err := within(ctx, a.store, func(ctx context.Context) error { return a.decide(ctx, &s, stored.State, &next) }); err != nil {
+	if err := within(ctx, a.store, func(ctx context.Context) error {
+		if holdErr := a.holdSession(ctx, &s); holdErr != nil {
+			return holdErr
+		}
+		return a.decide(ctx, &s, stored.State, &next)
+	}); err != nil {
 		return identity.Approval{}, approvalNotStored(err)
 	}
 	return next, nil

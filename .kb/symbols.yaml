@@ -261088,3 +261088,657 @@ symbols:
         target: TEST-ui-audit-names-changes
       - type: implements
         target: REQ-identity-approval-audited
+  - id: SYM-approval-identity-approvalverdict-approvaloutcome
+    title: ApprovalOutcome
+    status: active
+    sourceFile: internal/identity/approvalverdict.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:18:52.852Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-verdict-domain
+      - type: implements
+        target: REQ-identity-approval-rules-checked-again
+  - id: SYM-approval-identity-approvalverdict-approvalverdict
+    title: ApprovalVerdict
+    status: active
+    sourceFile: internal/identity/approvalverdict.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:19:00.485Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-verdict-domain
+      - type: implements
+        target: REQ-identity-approval-rules-checked-again
+  - id: SYM-approval-identity-approvalverdict-approvalverdict-validate
+    title: ApprovalVerdict.Validate
+    status: active
+    sourceFile: internal/identity/approvalverdict.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:19:07.817Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-verdict-domain
+      - type: implements
+        target: REQ-identity-approval-rules-checked-again
+  - id: SYM-approval-identity-approvalverdict-approval-refuse
+    title: Approval.Refuse
+    status: active
+    sourceFile: internal/identity/approvalverdict.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:19:13.573Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-verdict-domain
+      - type: implements
+        target: REQ-identity-approval-rules-checked-again
+  - id: SYM-approval-identity-approvalverdict-approvalsubject
+    title: ApprovalSubject
+    status: active
+    sourceFile: internal/identity/approvalverdict.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:19:19.460Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-verdict-domain
+      - type: implements
+        target: REQ-identity-approval-kill-voids
+  - id: SYM-approval-identity-approvalverdict-approvalsubject-compare
+    title: ApprovalSubject.Compare
+    status: active
+    sourceFile: internal/identity/approvalverdict.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:19:25.748Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-verdict-domain
+      - type: implements
+        target: REQ-identity-approval-kill-voids
+  - id: SYM-approval-identity-approvalverdict-test-testapprovalverdict
+    title: TestApprovalVerdict
+    status: active
+    sourceFile: internal/identity/approvalverdict_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:19:32.639Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-verdict-domain
+  - id: SYM-approval-identity-approvalverdict-test-testapprovalrefusedbyarule
+    title: TestApprovalRefusedByARule
+    status: active
+    sourceFile: internal/identity/approvalverdict_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:19:40.089Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-verdict-domain
+  - id: SYM-approval-identity-app-approvaltaking-approve
+    title: Approve
+    status: active
+    sourceFile: internal/identity/app/approvaltaking.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:19:47.264Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-taking-app
+      - type: implements
+        target: REQ-identity-approval-rules-checked-again
+  - id: SYM-approval-identity-app-approvaltaking-approvaltaker
+    title: ApprovalTaker
+    status: active
+    sourceFile: internal/identity/app/approvaltaking.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:19:55.645Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-taking-app
+      - type: implements
+        target: REQ-identity-approval-rules-checked-again
+  - id: SYM-approval-identity-app-approvaltaking-withapprovaltaker
+    title: WithApprovalTaker
+    status: active
+    sourceFile: internal/identity/app/approvaltaking.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:20:04.955Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-taking-app
+      - type: implements
+        target: REQ-identity-approval-rules-checked-again
+  - id: SYM-approval-identity-app-approvaltaking-auth-takeapproval
+    title: Auth.takeApproval
+    status: active
+    sourceFile: internal/identity/app/approvaltaking.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:20:13.004Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-taking-app
+      - type: implements
+        target: REQ-identity-approval-rules-checked-again
+  - id: SYM-approval-identity-app-approvaltaking-auth-approveanduse
+    title: Auth.approveAndUse
+    status: active
+    sourceFile: internal/identity/app/approvaltaking.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:20:21.037Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-taking-app
+      - type: implements
+        target: REQ-identity-approval-rules-checked-again
+  - id: SYM-approval-identity-app-approvaltaking-auth-refusebyrule
+    title: Auth.refuseByRule
+    status: active
+    sourceFile: internal/identity/app/approvaltaking.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:20:32.864Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-taking-app
+      - type: implements
+        target: REQ-identity-approval-rules-checked-again
+  - id: SYM-approval-identity-app-approvaltaking-auth-endapproval
+    title: Auth.endApproval
+    status: active
+    sourceFile: internal/identity/app/approvaltaking.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:20:44.918Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-taking-app
+      - type: implements
+        target: REQ-identity-approval-rules-checked-again
+  - id: SYM-approval-identity-app-approvaltaking-auth-takenapproval
+    title: Auth.takenApproval
+    status: active
+    sourceFile: internal/identity/app/approvaltaking.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:20:52.350Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-taking-app
+      - type: implements
+        target: REQ-identity-approval-rules-checked-again
+  - id: SYM-approval-identity-app-approvaltaking-test-taker
+    title: taker
+    status: active
+    sourceFile: internal/identity/app/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:20:58.434Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-app
+  - id: SYM-approval-identity-app-approvaltaking-test-taker-takeapproval
+    title: taker.TakeApproval
+    status: active
+    sourceFile: internal/identity/app/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:21:06.284Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-app
+  - id: SYM-approval-identity-app-approvaltaking-test-takes
+    title: takes
+    status: active
+    sourceFile: internal/identity/app/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:21:13.631Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-app
+  - id: SYM-approval-identity-app-approvaltaking-test-approvalfixture-says
+    title: approvalFixture.says
+    status: active
+    sourceFile: internal/identity/app/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:21:22.278Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-app
+  - id: SYM-approval-identity-app-approvaltaking-test-approvalfixture-takerwrote
+    title: approvalFixture.takerWrote
+    status: active
+    sourceFile: internal/identity/app/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:21:29.255Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-app
+  - id: SYM-approval-identity-app-approvaltaking-test-newtakenfixture
+    title: newTakenFixture
+    status: active
+    sourceFile: internal/identity/app/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:21:36.272Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-app
+  - id: SYM-approval-identity-app-approvaltaking-test-testtakeractswiththeapproval
+    title: TestTakerActsWithTheApproval
+    status: active
+    sourceFile: internal/identity/app/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:21:43.710Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-app
+  - id: SYM-approval-identity-app-approvaltaking-test-testapprovalnottakenisgivenagain
+    title: TestApprovalNotTakenIsGivenAgain
+    status: active
+    sourceFile: internal/identity/app/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:21:50.903Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-app
+  - id: SYM-approval-identity-app-approvaltaking-test-approvalfixture-approveagain
+    title: approvalFixture.approveAgain
+    status: active
+    sourceFile: internal/identity/app/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:21:57.909Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-app
+  - id: SYM-approval-identity-app-approvaltaking-test-testapprovalrefusedbyarule
+    title: TestApprovalRefusedByARule
+    status: active
+    sourceFile: internal/identity/app/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:22:05.051Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-app
+  - id: SYM-approval-identity-app-approvaltaking-test-testtakerthatbreaksitscontract
+    title: TestTakerThatBreaksItsContract
+    status: active
+    sourceFile: internal/identity/app/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:22:12.396Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-app
+  - id: SYM-approval-identity-app-approvaltaking-test-testvoid
+    title: TestVoid
+    status: active
+    sourceFile: internal/identity/app/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:22:19.809Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-app
+  - id: SYM-approval-identity-app-approvals-approvals-void
+    title: Approvals.Void
+    status: active
+    sourceFile: internal/identity/app/approvals.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:22:26.592Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-taking-app
+      - type: implements
+        target: REQ-identity-approval-kill-voids
+  - id: SYM-approval-identity-app-ownerapprovals-finishedapproval
+    title: FinishedApproval
+    status: active
+    sourceFile: internal/identity/app/ownerapprovals.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:22:33.090Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-taking-app
+      - type: implements
+        target: REQ-identity-approval-rules-checked-again
+  - id: SYM-approval-identity-app-ownerapprovals-auth-holdsession
+    title: Auth.holdSession
+    status: active
+    sourceFile: internal/identity/app/ownerapprovals.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:22:40.349Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-app
+      - type: implements
+        target: REQ-identity-approval-owner-passkey-only
+  - id: SYM-approval-identity-postgres-approvals-joinedtaker
+    title: JoinedTaker
+    status: active
+    sourceFile: internal/identity/postgres/approvals.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:22:46.913Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-taking-postgres
+      - type: implements
+        target: REQ-identity-approval-rules-checked-again
+  - id: SYM-approval-identity-postgres-approvals-newjoinedtaker
+    title: NewJoinedTaker
+    status: active
+    sourceFile: internal/identity/postgres/approvals.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:22:54.063Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-taking-postgres
+      - type: implements
+        target: REQ-identity-approval-rules-checked-again
+  - id: SYM-approval-identity-postgres-approvals-joinedtaker-takeapproval
+    title: JoinedTaker.TakeApproval
+    status: active
+    sourceFile: internal/identity/postgres/approvals.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:23:01.313Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-taking-postgres
+      - type: implements
+        target: REQ-identity-approval-rules-checked-again
+  - id: SYM-approval-identity-postgres-approvals-test-approvalworld-awaitwaiting
+    title: approvalWorld.awaitWaiting
+    status: active
+    sourceFile: internal/identity/postgres/approvals_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:23:08.957Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-postgres
+  - id: SYM-approval-identity-postgres-approvaltaking-test-approvalworld-takeapproval
+    title: approvalWorld.TakeApproval
+    status: active
+    sourceFile: internal/identity/postgres/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:23:15.403Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-postgres
+  - id: SYM-approval-identity-postgres-approvaltaking-test-orderitem
+    title: orderItem
+    status: active
+    sourceFile: internal/identity/postgres/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:23:21.914Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-postgres
+  - id: SYM-approval-identity-postgres-approvaltaking-test-approvalworld-lockfief
+    title: approvalWorld.lockFief
+    status: active
+    sourceFile: internal/identity/postgres/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:23:28.634Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-postgres
+  - id: SYM-approval-identity-postgres-approvaltaking-test-approvalworld-takes
+    title: approvalWorld.takes
+    status: active
+    sourceFile: internal/identity/postgres/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:23:35.190Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-postgres
+  - id: SYM-approval-identity-postgres-approvaltaking-test-approvalworld-kill
+    title: approvalWorld.kill
+    status: active
+    sourceFile: internal/identity/postgres/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:23:41.821Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-postgres
+  - id: SYM-approval-identity-postgres-approvaltaking-test-nothing
+    title: nothing
+    status: active
+    sourceFile: internal/identity/postgres/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:23:48.785Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-postgres
+  - id: SYM-approval-identity-postgres-approvaltaking-test-approvalworld-finish
+    title: approvalWorld.finish
+    status: active
+    sourceFile: internal/identity/postgres/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:23:56.145Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-postgres
+  - id: SYM-approval-identity-postgres-approvaltaking-test-testconsumerrollbackleavestherequestopen
+    title: TestConsumerRollbackLeavesTheRequestOpen
+    status: active
+    sourceFile: internal/identity/postgres/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:24:02.559Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-postgres
+  - id: SYM-approval-identity-postgres-approvaltaking-test-approvalworld-approveagain
+    title: approvalWorld.approveAgain
+    status: active
+    sourceFile: internal/identity/postgres/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:24:09.186Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-postgres
+  - id: SYM-approval-identity-postgres-approvaltaking-test-approvalworld-wantapplied
+    title: approvalWorld.wantApplied
+    status: active
+    sourceFile: internal/identity/postgres/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:24:16.035Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-postgres
+  - id: SYM-approval-identity-postgres-approvaltaking-test-testrulerefusalstored
+    title: TestRuleRefusalStored
+    status: active
+    sourceFile: internal/identity/postgres/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:24:22.780Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-postgres
+  - id: SYM-approval-identity-postgres-approvaltaking-test-testkillagainstanapprovalbeingtaken
+    title: TestKillAgainstAnApprovalBeingTaken
+    status: active
+    sourceFile: internal/identity/postgres/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:24:29.676Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-postgres
+  - id: SYM-approval-identity-postgres-approvaltaking-test-approvalworld-killfirst
+    title: approvalWorld.killFirst
+    status: active
+    sourceFile: internal/identity/postgres/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:24:36.764Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-postgres
+  - id: SYM-approval-identity-postgres-approvaltaking-test-testkillagainstanapprovaltouselater
+    title: TestKillAgainstAnApprovalToUseLater
+    status: active
+    sourceFile: internal/identity/postgres/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:24:42.696Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-postgres
+  - id: SYM-approval-identity-auditapproval-test-testapprovalnottakenentry
+    title: TestApprovalNotTakenEntry
+    status: active
+    sourceFile: internal/identity/auditapproval_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:24:48.619Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-audit-domain
+  - id: SYM-approval-identity-webauthn-approval-test-teststoredapprovalverifieswithoutthislibrary
+    title: TestStoredApprovalVerifiesWithoutThisLibrary
+    status: active
+    sourceFile: internal/identity/webauthn/approval_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:24:54.516Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-webauthn
+  - id: SYM-approval-identity-webauthn-approval-test-coordinate
+    title: coordinate
+    status: active
+    sourceFile: internal/identity/webauthn/approval_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:25:00.095Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-webauthn
+  - id: SYM-approval-identity-app-audit-systemactor
+    title: systemActor
+    status: active
+    sourceFile: internal/identity/app/audit.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:25:05.573Z
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-app
+      - type: implements
+        target: REQ-identity-approval-audited

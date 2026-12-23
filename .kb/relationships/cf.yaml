@@ -1385,3 +1385,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b9e2248a0ff5
+  - type: executable_for
+    from: SYM-approval-identity-approvalverdict-test-testapprovalrefusedbyarule
+    to: TEST-identity-approval-verdict-domain
+    created_at: 2026-12-23T18:19:44.200Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32ed9ea7893e
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvaltaking-test-testkillagainstanapprovalbeingtaken
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-23T18:24:33.867Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00c42e0e7661
