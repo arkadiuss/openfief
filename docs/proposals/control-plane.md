@@ -80,6 +80,11 @@ Every decided layer (D-240) runs on the OpenFief host. Only a limit at the broke
 - **[P-70] Matching a hand-placed order.** In manual mode (D-235) the intent keeps its reservation while it waits. The owner marks it placed, and the imported transaction that matches its instrument, side and quantity within a few days becomes its fill, at the price and fee the import reports. A transaction that matches no waiting intent is a reconciliation difference (D-247). The owner can cancel a waiting intent, which releases its reservation.
 - **[P-71] A price band without a fresh quote.** When the owner's market-data connector has no quote from the current trading day for an instrument, which R-37 leaves possible for Warsaw, the price band (D-243) is measured from the last close (D-21) and the policy decision says so.
 
+## Gateway and audit
+
+- **[P-82] An order the broker over-reports.** A broker may confirm a cancelled order as filled for more than the fills it ever delivers, which leaves the order unable to commit and its reservation open (D-249). A later confirmation from the broker for the same order corrects an earlier one: down to no less than what has been booked, up to no more than the order. Each correction is kept as its own record and audited. If none comes, nothing is released on a timer. Reconciliation shows the difference from the broker's holdings (D-247), and the owner settles the order at what has been booked, which releases the rest and is the owner's audited action. A missing fill that turns up afterwards, from the broker or in the account's imported transactions under its execution ID, is still booked, as any fill is.
+- **[P-83] An anchor for the audit chain.** A hash chain kept only in the database shows a changed entry, but whoever can rewrite the table can rewrite the whole chain (D-250). So the chain's latest hash also leaves the database: the audit page shows it, the verify command prints it, and the core writes it to its log once a day. An owner who keeps any one of those can tell a rewritten chain from the real one.
+
 ## Capital and venues
 
 - **[P-21] Capital by track record.** Allocate capital the way multi-manager funds run "pods": paper trading first, then a small live lease, then scale up or cut.
