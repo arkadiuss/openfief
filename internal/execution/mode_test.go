@@ -662,27 +662,108 @@ func wrap(what string, err error) error {
 }
 
 // TestCancelWithNothingFilled checks that an order cancelled with nothing filled
-// has its whole reservation released, with no commit needed (D-249).
+// ends in its reservation released, not in a commit (D-249): the commit is
+// refused, its intent is released, and its whole reservation with it. An order
+// killed before the broker accepted it ends the same way.
 func TestCancelWithNothingFilled(t *testing.T) {
 	t.Parallel()
-	f, i := placedByHand(t)
-	o, err := i.HandIn(brokerOrder(i))
-	if err != nil {
-		t.Fatal(err)
+	for name, cancelled := range map[string]func(t *testing.T, i *execution.Intent) execution.Order{
+		"cancelled working": func(t *testing.T, i *execution.Intent) execution.Order {
+			t.Helper()
+			o, err := i.HandIn(brokerOrder(i))
+			if err != nil {
+				t.Fatal(err)
+			}
+			return confirmedCancel(t)(o.Kill(units(0)))
+		},
+		"killed before its order was accepted": func(t *testing.T, i *execution.Intent) execution.Order {
+			t.Helper()
+			o, err := i.CancelBeforeAccept(execution.EventKill)
+			if err != nil {
+				t.Fatal(err)
+			}
+			return o
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f, i := placedByHand(t)
+			o := cancelled(t, i)
+			checkNothingFilled(t, f, i, &o)
+			checkFilledAfterAll(t, &o)
+		})
 	}
-	o, breaches, err := o.Kill(units(0))
-	if err != nil || len(breaches) != 0 {
-		t.Fatalf("Kill = %v, %v", breaches, err)
+}
+
+// checkNothingFilled checks that o, i's order cancelled with nothing filled, is
+// not committed but releases i, and the whole of its reservation in f.
+func checkNothingFilled(t *testing.T, f *fiefs.Fief, i *execution.Intent, o *execution.Order) {
+	t.Helper()
+	if _, err := o.Commit(); !errors.Is(err, execution.ErrNothingFilled) {
+		t.Errorf("Commit: err = %v; want ErrNothingFilled", err)
+	}
+	ended, err := i.ReleaseCancelled(o)
+	if err != nil || ended.State != execution.StateReleased || !o.Confirmed() {
+		t.Fatalf("ReleaseCancelled = %s, %v; want released", ended.State, err)
 	}
 	unfilled := o.Unfilled()
-	if !unfilled.Units.Equal(i.Quantity) || !o.Pending().IsZero() || !o.Confirmed() {
-		t.Errorf("unfilled %s, pending %s, confirmed %t; want all of it unfilled", unfilled.Units, o.Pending(), o.Confirmed())
-	}
 	freed, _, err := f.ReleaseUnfilled("res-1", &unfilled)
 	if err != nil {
 		t.Fatal(err)
 	}
 	if freed, _, err = freed.Release("res-1"); err != nil || !freed.Budget.Used().IsZero() {
 		t.Errorf("used = %s, %v; want nothing", freed.Budget.Used(), err)
+	}
+}
+
+// confirmedCancel returns the order of a cancel's confirmation that raised no breach.
+func confirmedCancel(t *testing.T) func(execution.Order, []fiefs.Breach, error) execution.Order {
+	t.Helper()
+	return func(o execution.Order, breaches []fiefs.Breach, err error) execution.Order {
+		t.Helper()
+		if err != nil || len(breaches) != 0 {
+			t.Fatalf("the cancel: %v, %v", breaches, err)
+		}
+		return o
+	}
+}
+
+// checkFilledAfterAll checks that o, which the broker said filled nothing, still
+// takes a fill, past the order, and is then committed as any filled part is.
+func checkFilledAfterAll(t *testing.T, o *execution.Order) {
+	t.Helper()
+	late, booking, err := o.Fill(fill(t, 1, "100"))
+	if err != nil || !slices.Equal(booking.Breaches, []fiefs.Breach{fiefs.BreachPastOrder}) || !late.ForReconciler {
+		t.Fatalf("a fill after all: %v, %v; want past_order", booking.Breaches, err)
+	}
+	if committed, err := late.Commit(); err != nil || committed.State != execution.OrderCommitted {
+		t.Errorf("Commit = %s, %v; want committed", committed.State, err)
+	}
+}
+
+// TestReleaseCancelledRefuses checks that only a cancelled order of the intent
+// that filled nothing, and has nothing the broker confirmed left to report,
+// releases it.
+func TestReleaseCancelledRefuses(t *testing.T) {
+	t.Parallel()
+	_, i := placedByHand(t)
+	nothing := execution.Order{Intent: i.ID, State: execution.OrderCancelled, Quantity: i.Quantity, Limit: i.Limit}
+	with := func(change func(o *execution.Order)) *execution.Order {
+		o := nothing
+		change(&o)
+		return &o
+	}
+	for name, tt := range map[string]struct {
+		order *execution.Order
+		want  error
+	}{
+		"another intent's order": {with(func(o *execution.Order) { o.Intent = "i-other" }), execution.ErrInvalidOrder},
+		"a working order":        {with(func(o *execution.Order) { o.State = execution.OrderWorking }), execution.ErrInvalidOrder},
+		"some of it filled":      {with(func(o *execution.Order) { o.Fills = []execution.Fill{*fill(t, 1, "100")} }), execution.ErrInvalidOrder},
+		"a fill pending":         {with(func(o *execution.Order) { o.ConfirmedFilled = units(1) }), execution.ErrFillsPending},
+	} {
+		if _, err := i.ReleaseCancelled(tt.order); !errors.Is(err, tt.want) {
+			t.Errorf("%s: err = %v; want %v", name, err, tt.want)
+		}
 	}
 }

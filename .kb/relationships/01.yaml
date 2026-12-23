@@ -1448,3 +1448,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-87e67b0eb792
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-unreservedexit
+    to: REQ-fiefs-round-trip-reserve
+    created_at: 2026-12-23T15:08:19.222Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc2606fe535d
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-unreservedexit
+    to: REQ-decision-d241-3-buy-reserves-its-exit-fee
+    created_at: 2026-12-23T15:08:19.399Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c99f440f0ee6
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-unreservedexit
+    to: TEST-fiefs-overbuy
+    created_at: 2026-12-23T15:08:19.623Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bcdf71ba3af5

@@ -1168,3 +1168,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ef3d033c2665
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-testreleasecancelledrefuses
+    to: TEST-execution-mode
+    created_at: 2026-12-23T15:34:09.526Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9068111d501

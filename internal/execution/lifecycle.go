@@ -140,6 +140,9 @@ const (
 	EventDraftOnly    Event = "draft_only"
 	EventBrokerAccept Event = "broker_accept"
 	EventBrokerReject Event = "broker_reject"
+	// EventNothingFilled: the intent's order is cancelled with nothing filled,
+	// which releases its reservation.
+	EventNothingFilled Event = "nothing_filled"
 	// EventHandIn: in manual mode, the order the owner placed by hand is
 	// handed in with its first fill. How an imported transaction is matched
 	// to its intent is not decided (P-70), and nothing here matches.
@@ -158,7 +161,7 @@ const (
 func Events() []Event {
 	return []Event{
 		EventReject, EventReserve, EventAwaitApproval, EventAutoApprove, EventApprove, EventPlaceByHand,
-		EventDeny, EventExpire, EventKill, EventDraftOnly, EventBrokerAccept, EventBrokerReject, EventHandIn,
+		EventDeny, EventExpire, EventKill, EventDraftOnly, EventBrokerAccept, EventBrokerReject, EventNothingFilled, EventHandIn,
 		EventPartialFill, EventFinalFill, EventLateFill, EventCancel, EventCommit, EventReconcile,
 	}
 }
@@ -212,7 +215,7 @@ type edge struct {
 
 // anyMode is the part of the intent's machine no mode changes: an intent is
 // rejected, denied, expired or killed, and the broker rejects one routed
-// before, whatever the fief's mode is now. None of these edges routes.
+// before, or its order is cancelled with nothing filled, whatever the fief's mode is now. None of these edges routes.
 func anyMode() map[edge]State {
 	return map[edge]State{
 		{StateSubmitted, EventReject}:        StateRejected,
@@ -222,6 +225,7 @@ func anyMode() map[edge]State {
 		{StateAwaitingApproval, EventExpire}: StateReleased,
 		{StateAwaitingApproval, EventKill}:   StateReleased,
 		{StateRouted, EventBrokerReject}:     StateReleased,
+		{StateRouted, EventNothingFilled}:    StateReleased,
 	}
 }
 

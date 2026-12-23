@@ -55,7 +55,10 @@ const (
 	// BreachFeeNotChecked: a fill took more than its reservation held for it,
 	// and the fee schedule, which would say whose that is, could not be read.
 	// The fill is booked with the broker's fee, unchecked (D-247). What even
-	// its whole fee doesn't explain is BreachPastReservation besides.
+	// its whole fee doesn't explain is BreachPastReservation besides. A buy's
+	// fill raises it too when the exit-fee reserve of units its reservation
+	// didn't hold could not be estimated for the same reason
+	// (Budget.unreservedExit).
 	BreachFeeNotChecked Breach = "fee_not_checked"
 )
 
@@ -212,8 +215,10 @@ func (b *Booking) Breached() bool { return len(b.Breaches) > 0 }
 // exit-fee reserve moves to the holding's, pro rata to the units the buy
 // still buys: the reservation keeps its other units' share, rounded down
 // (shareRounding), and the holding gets the rest, exactly, all of it on the
-// fill of the last unit. What the reservation still holds stays reserved
-// until Release.
+// fill of the last unit. Units it bought past those the reservation still held
+// had no share, so unreservedExit reserves their exit fee now: every unit the
+// fief holds has its own, even when that takes the usage past the lease (D-241).
+// What the reservation still holds stays reserved until Release.
 //
 // A fill is judged on its net effect, its cost and fee together, so one priced
 // under its limit may charge a larger fee. A fill whose cost and fee are more
@@ -251,7 +256,11 @@ func (b *Budget) Commit(id ReservationID, p *Purchase, fees FeeSchedule) (Budget
 	if err != nil {
 		return Budget{}, Booking{}, err
 	}
-	out.setExit(p.Instrument, sum(out.ExitReserve(p.Instrument), difference(r.Exit, stays)))
+	exit, checked := b.unreservedExit(r, p, fees)
+	if !checked && !slices.Contains(booking.Breaches, BreachFeeNotChecked) {
+		booking.Breaches = append(booking.Breaches, BreachFeeNotChecked)
+	}
+	out.setExit(p.Instrument, sum(out.ExitReserve(p.Instrument), difference(r.Exit, stays), exit))
 	r.Notional = difference(r.Notional, used)
 	r.Exit, r.Units = stays, left
 	out.cost = sum(out.cost, p.Cost)
@@ -260,6 +269,26 @@ func (b *Budget) Commit(id ReservationID, p *Purchase, fees FeeSchedule) (Budget
 	out.markBooked(p.ID)
 	out.checkLease(&booking)
 	return out, booking, nil
+}
+
+// unreservedExit returns the exit-fee reserve of the units p bought past those
+// its reservation r still held, all of them when r is gone (Commit): the fee
+// schedule's fee for selling them at the larger of r's limit and the fill's
+// price, as Budget.Reserve estimates it at the limit. When the schedule fails,
+// it is the broker's own fee for the whole fill, the one fee known for units at
+// that price, and it returns false, for Commit to raise BreachFeeNotChecked: so
+// the owner sees that the reserve is no estimate of the schedule's, and may be
+// too small, or nothing when the broker charged none.
+func (b *Budget) unreservedExit(r *Reservation, p *Purchase, fees FeeSchedule) (kernel.Money, bool) {
+	extra := fewer(p.Units, r.Units)
+	if extra.Sign() <= 0 {
+		return b.zero(), true
+	}
+	exit, err := b.scheduled(fees, extra, larger(p.Price, r.Limit))
+	if err != nil {
+		return p.Fee, false
+	}
+	return exit, true
 }
 
 // feeBreaches is the one rule every fee breach follows, a buy's and a sale's

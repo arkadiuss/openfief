@@ -1077,3 +1077,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-98a81bdaed64
+  - type: executable_for
+    from: SYM-m1-fiefs-overbuy-test-sellwhole
+    to: TEST-fiefs-overbuy
+    created_at: 2026-12-23T15:08:53.429Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-732f0708c360

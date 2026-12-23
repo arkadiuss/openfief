@@ -104,6 +104,9 @@ func intentMethods(t *testing.T, mode fiefs.Mode) map[execution.Event]func(*exec
 		execution.EventExpire:        (*execution.Intent).Expire,
 		execution.EventKill:          (*execution.Intent).Kill,
 		execution.EventBrokerReject:  (*execution.Intent).BrokerReject,
+		execution.EventNothingFilled: func(i *execution.Intent) (execution.Intent, error) {
+			return i.ReleaseCancelled(&execution.Order{Intent: i.ID, State: execution.OrderCancelled})
+		},
 	}
 }
 
@@ -254,7 +257,7 @@ func orderIn(t *testing.T, state execution.OrderState) *execution.Order {
 		execution.OrderWorking:         nil,
 		execution.OrderPartiallyFilled: {execution.EventPartialFill},
 		execution.OrderFilled:          filled,
-		execution.OrderCancelled:       {execution.EventCancel},
+		execution.OrderCancelled:       {execution.EventPartialFill, execution.EventCancel},
 		execution.OrderCommitted:       committed,
 		execution.OrderReconciled:      slices.Concat(committed, []execution.Event{execution.EventReconcile}),
 	}
@@ -550,6 +553,46 @@ func TestOrderLateFills(t *testing.T) {
 	reconcile(t, o)
 }
 
+// TestConfirmedFillsStayExpected checks that a late fill is measured against what
+// the broker confirmed filled in every state an order can be in after its cancel
+// (D-249): with 6 of its 10 units confirmed filled and 4 reported, the other 2
+// are pending and raise nothing, and a third unit is past the order. The commit
+// is refused until they are booked, so an order read back as committed or
+// reconciled without them is one whose record disagrees with itself: they are
+// expected all the same.
+func TestConfirmedFillsStayExpected(t *testing.T) {
+	t.Parallel()
+	for _, state := range []execution.OrderState{execution.OrderCancelled, execution.OrderCommitted, execution.OrderReconciled} {
+		t.Run(string(state), func(t *testing.T) {
+			t.Parallel()
+			o := cancelled(t)(mustOrder(t)(working(t, request(t)).Fill(fill(t, 4, "100"))).Cancel(units(6)))
+			if _, err := o.Commit(); !errors.Is(err, execution.ErrFillsPending) {
+				t.Fatalf("committing with 2 fills pending: err = %v; want ErrFillsPending", err)
+			}
+			o.State = state
+			checkTwoPending(t, o)
+		})
+	}
+}
+
+// checkTwoPending checks that o, a cancelled order with 2 confirmed units still
+// to be reported, takes a fill of them with no breach, and one of 3 past the
+// order, and keeps its state.
+func checkTwoPending(t *testing.T, o *execution.Order) {
+	t.Helper()
+	got, booking, err := o.Fill(fill(t, 2, "100"))
+	if err != nil || len(booking.Breaches) != 0 || got.ForReconciler || got.State != o.State {
+		t.Errorf("the confirmed fill: %v, %v, %s; want it booked with no breach", booking.Breaches, err, got.State)
+	}
+	if !o.Pending().Equal(units(2)) || !got.Pending().IsZero() {
+		t.Errorf("pending = %s, then %s; want 2, then none", o.Pending(), got.Pending())
+	}
+	got, booking, err = o.Fill(fill(t, 3, "100"))
+	if err != nil || !slices.Equal(booking.Breaches, []fiefs.Breach{fiefs.BreachPastOrder}) || !got.ForReconciler {
+		t.Errorf("a unit past the confirmed: %v, %v; want past_order", booking.Breaches, err)
+	}
+}
+
 // cancelledAhead returns an order of 10 units with first, of 3, booked, whose
 // cancel's confirmation says 5 are filled: the broker filled 2 more units
 // and confirmed the cancel before it reported them. It checks that only the
@@ -592,7 +635,7 @@ func TestOrderLateFillsPastTheOrder(t *testing.T) {
 		}, execution.OrderCommitted},
 		{"past an order committed after its cancel", func(t *testing.T) *execution.Order {
 			t.Helper()
-			o, err := cancelled(t)(working(t, request(t)).Cancel(units(0))).Commit()
+			o, err := cancelled(t)(mustOrder(t)(working(t, request(t)).Fill(fill(t, 4, "100"))).Cancel(units(4))).Commit()
 			if err != nil {
 				t.Fatal(err)
 			}
