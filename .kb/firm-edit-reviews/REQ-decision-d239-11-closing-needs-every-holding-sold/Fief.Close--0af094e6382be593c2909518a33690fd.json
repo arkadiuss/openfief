@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d239-11-closing-needs-every-holding-sold",
+  "sourceFile": "internal/fiefs/fief.go",
+  "symbol": "Fief.Close",
+  "verdict": "keeps",
+  "note": "A close still fails while a holding is left; it now also needs the owner as its actor.",
+  "statementHash": "sha256:bf288b11d384dc8ed9e792c6da80470b48bcbebf3b16fd52d9dd66922757db86",
+  "codeHash": "sha256:d378579a669a464e230b253255f7339741fcc7ecfd9c4e2ffe777f5fe5ba70b5",
+  "startLine": 345,
+  "endLine": 357,
+  "recordedAt": "2026-12-23T14:22:01.578Z"
+}

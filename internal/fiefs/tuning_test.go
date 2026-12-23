@@ -169,7 +169,7 @@ func TestChangeSettingsRefuses(t *testing.T) {
 		{"no drawdown limit", f, compounding(t, "6000", 0), fiefs.ErrInvalidFief},
 		{"a drawdown limit above 100", f, compounding(t, "6000", 101), fiefs.ErrInvalidFief},
 		{"loosening a suspended fief's", then(t)(f.Suspend(fiefs.SuspensionKill)), compounding(t, "6000", 21), fiefs.ErrNotActive},
-		{"a revoked fief", then(t)(f.Revoke()), compounding(t, "6000", 20), fiefs.ErrTransition},
+		{"a revoked fief", then(t)(f.Revoke(owner(t))), compounding(t, "6000", 20), fiefs.ErrTransition},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

@@ -208,7 +208,7 @@ func fullyUsed(t *testing.T, state fiefs.State) *fiefs.Fief {
 	if state == fiefs.StateSuspended {
 		return then(t)(f.Suspend(fiefs.SuspensionKill))
 	}
-	return then(t)(f.Revoke())
+	return then(t)(f.Revoke(owner(t)))
 }
 
 // TestSellAll checks the owner's sell-all of a suspended or revoked fief:

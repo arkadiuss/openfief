@@ -329,14 +329,23 @@ func (f *Fief) ReapproveWith(r *Reactivation, orders []BrokerOrder) (Fief, Toppe
 // reserves nothing, so it starts no sale; only the owner's sell-all
 // (SellAll) sells from it. Once every order is confirmed done and
 // no reservation is left, HandOver passes its holdings to the owner, outside
-// any fief.
-func (f *Fief) Revoke() (Fief, error) { return f.move(EventRevoke) }
+// any fief. Only the owner revokes, as by, whom the audit entry names (D-250):
+// it fails with ErrOwnerNeeded without them, and needs no passkey approval.
+func (f *Fief) Revoke(by OwnerActor) (Fief, error) {
+	if err := by.check(); err != nil {
+		return Fief{}, err
+	}
+	return f.move(EventRevoke)
+}
 
 // Close ends an active or suspended fief whose holdings are exited and
 // capital returned, and fails with ErrNotSettled while its budget holds a
 // reservation or holdings. It never sells: exiting the holdings is the
-// owner's or the agent's own sale.
-func (f *Fief) Close() (Fief, error) {
+// owner's or the agent's own sale. Only the owner closes, as by, as for Revoke.
+func (f *Fief) Close(by OwnerActor) (Fief, error) {
+	if err := by.check(); err != nil {
+		return Fief{}, err
+	}
 	next, err := f.move(EventClose)
 	if err != nil {
 		return Fief{}, err

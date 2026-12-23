@@ -73,8 +73,8 @@ func fiefMethods(t *testing.T) map[fiefs.Event]func(*fiefs.Fief) (fiefs.Fief, er
 		fiefs.EventReapprove: func(f *fiefs.Fief) (fiefs.Fief, error) {
 			return f.Reapprove("passkey-2", fiefs.ConnectionTrading, worth(t, "5000"), nil)
 		},
-		fiefs.EventRevoke: (*fiefs.Fief).Revoke,
-		fiefs.EventClose:  (*fiefs.Fief).Close,
+		fiefs.EventRevoke: func(f *fiefs.Fief) (fiefs.Fief, error) { return f.Revoke(owner(t)) },
+		fiefs.EventClose:  func(f *fiefs.Fief) (fiefs.Fief, error) { return f.Close(owner(t)) },
 	}
 }
 
@@ -125,7 +125,7 @@ func TestFiefGuards(t *testing.T) {
 		{"closing an active fief with a reservation", func(t *testing.T) error {
 			t.Helper()
 			f := reserved(t, fiefIn(t, fiefs.StateActive), "10")
-			return errOf(f.Close())
+			return errOf(f.Close(owner(t)))
 		}, fiefs.ErrNotSettled},
 		{"closing a suspended fief with holdings", func(t *testing.T) error {
 			t.Helper()
@@ -135,7 +135,7 @@ func TestFiefGuards(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			return errOf(s.Close())
+			return errOf(s.Close(owner(t)))
 		}, fiefs.ErrNotSettled},
 		{"reserving in a suspended fief", func(t *testing.T) error {
 			t.Helper()
@@ -163,7 +163,7 @@ func TestFiefGuards(t *testing.T) {
 		}, fiefs.ErrBudgetClosed},
 		{"handing over while a reservation is open", func(t *testing.T) error {
 			t.Helper()
-			f, err := reserved(t, fiefIn(t, fiefs.StateActive), "10").Revoke()
+			f, err := reserved(t, fiefIn(t, fiefs.StateActive), "10").Revoke(owner(t))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -247,7 +247,7 @@ func TestSuspendedFiefStillBooksTheBroker(t *testing.T) {
 	}
 	equalMoney(t, "swept", booking.Swept, pln(t, "48"))
 	s = *then(t)(s.Release("s-1"))
-	if s, err = s.Close(); err != nil || s.State != fiefs.StateClosed {
+	if s, err = s.Close(owner(t)); err != nil || s.State != fiefs.StateClosed {
 		t.Fatalf("Close = %q, %v; want closed", s.State, err)
 	}
 }
@@ -324,7 +324,7 @@ func reservedIn(t *testing.T, state fiefs.State) *fiefs.Fief {
 		return then(t)(f.Suspend(fiefs.SuspensionKill))
 	}
 	if state == fiefs.StateRevoked {
-		return then(t)(f.Revoke())
+		return then(t)(f.Revoke(owner(t)))
 	}
 	return f
 }
@@ -364,7 +364,7 @@ func revokedAwaitingALateFill(t *testing.T) (*fiefs.Fief, *fiefs.Purchase) {
 	f.Budget = buy(t, &f.Budget, 10, "1000", "0")
 	f = then(t)(f.Reserve("i-1", buyReservation(t, 5, "100", "1"), noFees()))
 	f = then(t)(f.ReserveSale("s-1", saleReservation(t, 4, "100", "1"), noFees()))
-	f = then(t)(f.Revoke())
+	f = then(t)(f.Revoke(owner(t)))
 	f = booked(t)(f.Commit("i-1", purchase(t, 2, "200", "1"), minFee()))
 	f = booked(t)(f.Sell("s-1", sale(t, 4, "400", "420", "1"), noFees()))
 	f = then(t)(f.ReleaseUnfilled("i-1", &fiefs.Unfilled{Units: units(2), Notional: pln(t, "200")}))
@@ -446,7 +446,7 @@ func TestFillAfterItsReservationIsReleased(t *testing.T) {
 	bring := map[fiefs.State]func(f *fiefs.Fief) *fiefs.Fief{
 		fiefs.StateActive:    func(f *fiefs.Fief) *fiefs.Fief { return f },
 		fiefs.StateSuspended: func(f *fiefs.Fief) *fiefs.Fief { return then(t)(f.Suspend(fiefs.SuspensionKill)) },
-		fiefs.StateRevoked:   func(f *fiefs.Fief) *fiefs.Fief { return then(t)(f.Revoke()) },
+		fiefs.StateRevoked:   func(f *fiefs.Fief) *fiefs.Fief { return then(t)(f.Revoke(owner(t))) },
 	}
 	for from, to := range bring {
 		t.Run(string(from), func(t *testing.T) {
