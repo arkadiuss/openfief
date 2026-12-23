@@ -19,16 +19,16 @@ type BudgetLedger struct {
 	fiefs   Fiefs
 	store   Store
 	sources Sources
-	values  Valuations
+	money   Money
 	outbox  fiefsapp.Outbox
 	now     func() time.Time
 }
 
 // New returns the use cases over the two stores, which must join one
 // transaction, with intents checked against sources, what a
-// fief is worth told by values, the events put in outbox and the time taken from now.
-func New(f Fiefs, store Store, sources Sources, values Valuations, outbox fiefsapp.Outbox, now func() time.Time) *BudgetLedger {
-	return &BudgetLedger{fiefs: f, store: store, sources: sources, values: values, outbox: outbox, now: now}
+// fief is worth told by money, the events put in outbox and the time taken from now.
+func New(f Fiefs, store Store, sources Sources, money Money, outbox fiefsapp.Outbox, now func() time.Time) *BudgetLedger {
+	return &BudgetLedger{fiefs: f, store: store, sources: sources, money: money, outbox: outbox, now: now}
 }
 
 // step is what one use case does to a locked fief.

@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // Fiefs are the use cases that change a fief and none of its intents. Each
@@ -129,6 +130,15 @@ func (s *Fiefs) Close(ctx context.Context, id fiefs.ID, ownerSession OwnerSessio
 	return s.moveAs(ctx, id, fiefs.EventClose, ownerSession, func(f *fiefs.Fief) (fiefs.Fief, error) { return f.Close(by) })
 }
 
+// CheckTopUp fails with ErrSleeveCash when the sleeve can't afford a top-up of
+// the fief r (D-238): when its leases, this fief's among them, are more than its
+// cash. A top-up only gives the fief back what its lease lost, so what the
+// leases may hold together covers every top-up of theirs. It changes neither the
+// leases nor what the cash counts, so it needs no lock on the sleeve.
+func (s *Fiefs) CheckTopUp(ctx context.Context, r *Record) error {
+	return s.fits(ctx, r, r.Fief.Budget.Lease().Amount())
+}
+
 // move applies change, which needs no approval and no cash.
 func (s *Fiefs) move(ctx context.Context, id fiefs.ID, event fiefs.Event, change func(*fiefs.Fief) (fiefs.Fief, error)) error {
 	return s.moveAs(ctx, id, event, "", change)
@@ -177,16 +187,22 @@ func (s *Fiefs) checkCash(ctx context.Context, was *Record, next *fiefs.Fief) er
 	if was.Fief.State != fiefs.StateProposed && after.Amount().Cmp(before.Amount()) <= 0 {
 		return nil
 	}
-	c := after.Currency()
-	others, err := s.store.Leased(ctx, was.Sleeve, c, next.ID)
+	return s.fits(ctx, was, after)
+}
+
+// fits fails with ErrSleeveCash unless the fief r's lease, as lease, and the
+// sleeve's others are within the sleeve's cash.
+func (s *Fiefs) fits(ctx context.Context, r *Record, lease kernel.Money) error {
+	c := lease.Currency()
+	others, err := s.store.Leased(ctx, r.Sleeve, c, r.Fief.ID)
 	if err != nil {
 		return fmt.Errorf("adding up the sleeve's leases: %w", err)
 	}
-	total, err := others.Add(after)
+	total, err := others.Add(lease)
 	if err != nil {
 		return fmt.Errorf("adding up the sleeve's leases: %w", err)
 	}
-	cash, err := s.cash.SleeveCash(ctx, was.Sleeve, c)
+	cash, err := s.cash.SleeveCash(ctx, r.Sleeve, c)
 	if err != nil {
 		return fmt.Errorf("asking for the sleeve's cash: %w", err)
 	}

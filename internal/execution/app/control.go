@@ -47,7 +47,7 @@ func (l *BudgetLedger) ChangeSettings(ctx context.Context, fief fiefs.ID, to *fi
 	out, err := l.change(ctx, fief, func(ctx context.Context, s *step) error {
 		// Without them the domain still takes every change that doesn't need them.
 		var now *fiefs.Valuation
-		v, unvalued := l.values.Valuation(ctx, s.was)
+		v, unvalued := l.money.Valuation(ctx, s.was)
 		if unvalued == nil {
 			now = &v
 		}
@@ -177,7 +177,8 @@ func (l *BudgetLedger) HandOver(ctx context.Context, fief fiefs.ID) (fiefs.Holdi
 
 // Reapprove makes a suspended fief active again on the owner's approval of r
 // (fiefs.Fief.ReapproveWith), once its orders are done and settled. It returns
-// what of a top-up stays in the sleeve. The mode and settings r carries are kept
+// what of a top-up stays in the sleeve, and fails with fiefsapp.ErrSleeveCash
+// for one while the sleeve's leases are more than its cash (D-238). The mode and settings r carries are kept
 // with its approval as one decision (D-267, D-270). The fief's peak and value are
 // read here, so r.Now is ignored, and a drawdown limit the domain doesn't find
 // wide enough for them fails with fiefs.ErrLimitNotWider.
@@ -191,7 +192,7 @@ func (l *BudgetLedger) Reapprove(ctx context.Context, fief fiefs.ID, r *fiefs.Re
 		if err != nil {
 			return fmt.Errorf("reading the fief's open intents: %w", err)
 		}
-		now, err := l.values.Valuation(ctx, s.was)
+		now, err := l.money.Valuation(ctx, s.was)
 		if err != nil {
 			return fmt.Errorf("valuing the fief: %w", err)
 		}
@@ -200,6 +201,11 @@ func (l *BudgetLedger) Reapprove(ctx context.Context, fief fiefs.ID, r *fiefs.Re
 		next, did, err := s.was.Fief.ReapproveWith(&asked, ordersOf(open))
 		if err != nil {
 			return fmt.Errorf("the fief: %w", err)
+		}
+		if r.TopUp.Sign() > 0 {
+			if err := l.money.CheckTopUp(ctx, s.was); err != nil {
+				return fmt.Errorf("topping up: %w", err)
+			}
 		}
 		s.next, rest, s.value = next, did.Rest, fiefsapp.ValueAround(&now, &did.Now)
 		s.decide(&fiefsapp.Decision{Event: fiefs.EventReapprove, Approval: r.Approval, Connection: r.Account})

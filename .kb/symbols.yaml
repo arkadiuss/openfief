@@ -271442,21 +271442,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-budget-ledger
-  - id: SYM-m1-execution-app-ports-valuations
-    title: Valuations
-    status: active
-    sourceFile: internal/execution/app/ports.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T13:19:05.400Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: implements
-        target: REQ-fiefs-flows-and-decisions-kept
   - id: SYM-m1-fiefs-app-flows-flow-moved
     title: Flow.moved
     status: active
@@ -272337,3 +272322,57 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-test-testtopupstayswithinthesleevescash
+    title: TestTopUpStaysWithinTheSleevesCash
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T16:08:50.255Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-execution-app-ports-money
+    title: Money
+    status: active
+    sourceFile: internal/execution/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T16:08:55.061Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-sleeve-cash
+  - id: SYM-m1-fiefs-app-fiefs-fiefs-checktopup
+    title: Fiefs.CheckTopUp
+    status: active
+    sourceFile: internal/fiefs/app/fiefs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T16:08:59.365Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-sleeve-cash
+  - id: SYM-m1-fiefs-app-fiefs-fiefs-fits
+    title: Fiefs.fits
+    status: active
+    sourceFile: internal/fiefs/app/fiefs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T16:09:03.709Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-sleeve-cash

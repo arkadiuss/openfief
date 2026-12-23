@@ -1294,3 +1294,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c70ff67cc567
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-testtopupstayswithinthesleevescash
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T16:08:53.278Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a9a52815bf8

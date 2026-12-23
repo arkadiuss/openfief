@@ -29,7 +29,7 @@ var (
 	// thesis.
 	ErrInvalidProposal = errors.New("invalid proposal")
 	// ErrSleeveCash reports a new fief or a raised lease that would take the
-	// sleeve's leases above its cash (D-238).
+	// sleeve's leases above its cash, or a top-up while they are (D-238).
 	ErrSleeveCash = errors.New("the sleeve's leases would be more than its cash")
 	// ErrStale reports a change computed from a fief that has changed since.
 	// Nothing of it is stored.
@@ -164,8 +164,9 @@ type Scope struct {
 type SleeveCash interface {
 	// SleeveCash returns the sleeve's cash in c. It counts what the sleeve's
 	// fiefs have already spent on holdings as cash, since a lease stays whole
-	// while it is spent. It is asked inside the approval's transaction, so it
-	// makes no network call; an error refuses the approval.
+	// while it is spent, and what they lost as gone. It is asked inside the
+	// approval's transaction, so it makes no network call; an error refuses the
+	// approval.
 	SleeveCash(ctx context.Context, sleeve SleeveID, c kernel.Currency) (kernel.Money, error)
 }
 

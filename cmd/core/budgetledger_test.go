@@ -785,6 +785,41 @@ func TestSleeveLeasesStayWithinItsCash(t *testing.T) {
 	noErr(t, "raising into what the closed fief gave back", f.fiefs.ChangeLease(t.Context(), "fief-1", lease("5000"), ownerApproval))
 }
 
+// TestTopUpStaysWithinTheSleevesCash checks that a reactivation's top-up is
+// refused while the sleeve's leases are more than its cash, or that isn't known,
+// and that a reactivation without one asks nothing of it (D-238).
+func TestTopUpStaysWithinTheSleevesCash(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	f.open(t, "fief-2", "3000", fiefs.ModeAutotrade)
+	f.sellAt(t, "lost", "95")
+	reapprove := func(topUp string) error {
+		_, err := f.ledger.Suspend(t.Context(), "fief-1", fiefs.SuspensionReconciliation)
+		noErr(t, "suspending", err)
+		_, err = f.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Approval: ownerApproval, Account: fiefs.ConnectionTrading, TopUp: zloty(t, topUp)})
+		return err //nolint:wrapcheck // the test reads the ledger's own error
+	}
+	before := f.usage(t, "fief-1")
+	f.sources.cash = zloty(t, "7999")
+	if err := reapprove("52"); !errors.Is(err, fiefsapp.ErrSleeveCash) {
+		t.Errorf("topping up past the cash: %v, want ErrSleeveCash", err)
+	}
+	f.sources.down = "cash"
+	if err := reapprove("52"); !errors.Is(err, errSourceDown) {
+		t.Errorf("topping up with the cash unknown: %v, want it refused", err)
+	}
+	noErr(t, "reapproving without a top-up", reapprove("0"))
+	if got := f.usage(t, "fief-1"); got != before {
+		t.Errorf("with no top-up the usage went from %s to %s", before, got)
+	}
+	f.sources.down, f.sources.cash = "", zloty(t, "8000")
+	noErr(t, "topping up", reapprove("52"))
+	if got := f.usage(t, "fief-1"); got != "0 0 0 0" {
+		t.Errorf("topped up, usage is %s, want no shortfall", got)
+	}
+}
+
 // TestReservationUpdateChecksEachGuard checks that the reservation's update
 // refuses, whatever the version says, what the fief as stored has no room or no
 // authority for.
@@ -841,17 +876,17 @@ func TestCashFlowsAndDecisionsAreKept(t *testing.T) {
 	f := newLedgerFixture(t)
 	ctx := t.Context()
 	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
-	f.sellAt(t, "fief-1", "swept", "105")
+	f.sellAt(t, "swept", "105")
 	to := fiefs.Settings{Gains: fiefs.GainsCompound, Ceiling: zloty(t, "6000"), DrawdownLimit: kernel.NewDecimal(20, 0)}
 	_, _, err := f.ledger.ChangeSettings(ctx, "fief-1", &to, "approval-2")
 	noErr(t, "changing the settings", err)
-	f.sellAt(t, "fief-1", "compounded", "105")
+	f.sellAt(t, "compounded", "105")
 	for _, amount := range []string{"5500", "5200"} {
 		l, bad := fiefs.NewLease(zloty(t, amount))
 		noErr(t, "the lease", bad)
 		noErr(t, "changing the lease", f.fiefs.ChangeLease(ctx, "fief-1", l, "approval-3"))
 	}
-	f.sellAt(t, "fief-1", "lost", "95")
+	f.sellAt(t, "lost", "95")
 	_, err = f.ledger.Suspend(ctx, "fief-1", fiefs.SuspensionDrawdownLimit)
 	noErr(t, "suspending", err)
 	to.DrawdownLimit = kernel.NewDecimal(30, 0)
@@ -891,11 +926,11 @@ func wantFlows() []string {
 	}
 }
 
-// sellAt buys 10 units at 100 PLN and sells them at price.
-func (f *ledgerFixture) sellAt(t *testing.T, fief fiefs.ID, id, price string) {
+// sellAt buys 10 units for fief-1 at 100 PLN and sells them at price.
+func (f *ledgerFixture) sellAt(t *testing.T, id, price string) {
 	t.Helper()
-	f.buy(t, fief, "buy-"+id, 10)
-	s := f.submission(t, fief, "sell-"+id, execution.SideSell, 10)
+	f.buy(t, "fief-1", "buy-"+id, 10)
+	s := f.submission(t, "fief-1", "sell-"+id, execution.SideSell, 10)
 	s.Request.Limit = zloty(t, price)
 	i, err := f.ledger.Submit(t.Context(), s)
 	noErr(t, "submitting the sale", err)

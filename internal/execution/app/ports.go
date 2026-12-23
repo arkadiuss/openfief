@@ -118,13 +118,17 @@ type Fiefs interface {
 	InScope(ctx context.Context, scope fiefsapp.Scope) ([]fiefs.ID, error)
 }
 
-// Valuations is what the use cases need of the fiefs' own (fiefsapp.Fiefs).
-type Valuations interface {
+// Money is what the use cases ask about a fief's money of the fiefs' own
+// (fiefsapp.Fiefs).
+type Money interface {
 	// Valuation returns the fief's peak and value now, or fails with
 	// fiefsapp.ErrFlowUnvalued.
 	Valuation(ctx context.Context, r *fiefsapp.Record) (fiefs.Valuation, error)
 	// ValueFlows gives the fief's cash flows that have no value theirs.
 	ValueFlows(ctx context.Context, fief fiefs.ID) error
+	// CheckTopUp fails with fiefsapp.ErrSleeveCash when the fief's sleeve can't
+	// afford to top it up (D-238).
+	CheckTopUp(ctx context.Context, r *fiefsapp.Record) error
 }
 
 // Policy is what the owner set for a fief's rules (D-242): the parameters of

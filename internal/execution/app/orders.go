@@ -132,7 +132,7 @@ func (l *BudgetLedger) Fill(ctx context.Context, id execution.IntentID, o *execu
 		booked.OutsideFief, booked.Unexplained = unbooked.Why == WhyOutsideFief, unbooked.Why == WhyUnexplained
 	}
 	if booked.Booking.Swept.Sign() > 0 {
-		booked.Unvalued = l.values.ValueFlows(ctx, fief) != nil
+		booked.Unvalued = l.money.ValueFlows(ctx, fief) != nil
 	}
 	return booked, nil
 }
