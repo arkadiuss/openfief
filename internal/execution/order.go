@@ -90,12 +90,13 @@ func (o *Order) Remaining() kernel.Quantity {
 // final fill when it fills the rest, and a late fill once the order is
 // cancelled or filled, as a fill the broker made before a cancel took hold
 // can be reported after the cancel's confirmation, or committed or reconciled
-// since, when every fill it expected is booked and any other is past the order
-// (D-247). A fill is the broker's
+// since. The commit waits for every fill the cancel confirmed, so a fill after
+// it is past the order (D-247). A fill is the broker's
 // fact, so it is booked whatever its price or size; it returns the breaches
 // it raises: one priced past the limit (a buy above it, a sale below it)
 // raises fiefs.BreachPastLimit, and one for more units than are left, or,
-// once the order is cancelled, than its cancel confirmed filled, raises
+// once the order is cancelled, whatever its state since, than are left of what
+// its cancel confirmed filled, raises
 // fiefs.BreachPastOrder and marks the order for the reconciler. A late fill
 // within the confirmed quantity is normal and raises nothing. A fill whose ID
 // is already booked changes nothing and comes back Repeated. It fails only for
@@ -169,16 +170,13 @@ func (o *Order) Unfilled() fiefs.Unfilled {
 	return fiefs.Unfilled{Units: units, Notional: o.Limit.Mul(units.Decimal())}
 }
 
-// Pending returns the units a cancelled order's confirmation says are filled
+// Pending returns the units the confirmation of the order's cancel says are filled
 // that the broker has not reported yet, counting no more than the order's
 // quantity: what stays reserved until they are booked. A confirmation of more
 // than the order had is the reconciler's to settle, and a fill past the
 // order's quantity raises fiefs.BreachPastOrder. It is none for an order that
-// is not cancelled.
+// was not cancelled, and once it is committed, as the commit waits for them.
 func (o *Order) Pending() kernel.Quantity {
-	if o.State != OrderCancelled {
-		return kernel.Quantity{}
-	}
 	confirmed := o.ConfirmedFilled
 	if confirmed.Cmp(o.Quantity) > 0 {
 		confirmed = o.Quantity
@@ -206,7 +204,9 @@ func (o *Order) Confirmed() bool {
 // Commit records that a filled or cancelled order's fills are booked to the
 // ledger and the rest of its reservation released. A cancelled order whose
 // confirmed fills are not all reported yet is refused with ErrFillsPending:
-// its reservation stays held for them.
+// its reservation stays held for them, as only what the broker confirms unfilled
+// is released (D-249), so they are booked with no breach when they come, and the
+// last of them lets the order commit.
 func (o *Order) Commit() (Order, error) {
 	next, err := o.move(EventCommit)
 	if err != nil {
@@ -235,14 +235,12 @@ func (o *Order) fillEvent(f *Fill) Event {
 
 // room returns how many units the order can still be filled without a
 // breach: what is left of it, or, once it is cancelled, what is left of what
-// its cancel confirmed filled, or nothing once it is committed, which it is only
-// with every fill booked.
+// its cancel confirmed filled, after its commit too. A filled order has nothing
+// left, committed or not.
 func (o *Order) room() kernel.Quantity {
 	switch o.State {
-	case OrderCancelled:
+	case OrderCancelled, OrderCommitted, OrderReconciled:
 		return o.Pending()
-	case OrderCommitted, OrderReconciled:
-		return kernel.Quantity{}
 	case OrderWorking, OrderPartiallyFilled, OrderFilled:
 	}
 	return o.Remaining()

@@ -10,10 +10,10 @@ origin:
   kind: agent
   ref: Proposal P-25 of docs/proposals/control-plane.md, pending the author's decision; design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over, 2026-12-23; design session rulings on cancels, the oversell remainder, the two causes of a suspension and cancel confirmations outside the order's quantity, 2026-12-23
   recorded_at: '2026-12-23T03:27:54.111Z'
-semantic_text: An order is cancelled on the broker's cancel confirmation, which carries the cumulative filled quantity; only what the confirmation shows unfilled is released, and the reservation for the confirmed-filled units stays held until their fills are booked; a cancelled, filled, committed or reconciled order accepts a late fill and keeps its state, and one within the confirmed quantity is booked against the held reservation with no breach; a fill beyond the confirmed quantity, beyond a filled order's quantity, or once the order is committed or reconciled, is booked with a past_order breach, suspends the fief and marks the order for the reconciler; a cancel confirmation of more units than the order had is accepted, marks the order for the reconciler and raises a past_order breach that suspends the fief for a reconciliation mismatch, while a negative one is refused as invalid input.
+semantic_text: An order is cancelled on the broker's cancel confirmation, which carries the cumulative filled quantity; only what the confirmation shows unfilled is released, and the reservation for the confirmed-filled units stays held until their fills are booked, the order's commit being refused until then; a cancelled, filled, committed or reconciled order accepts a late fill and keeps its state, and one within the confirmed quantity is booked against the held reservation with no breach; a fill beyond the confirmed quantity or a filled order's quantity is booked with a past_order breach, suspends the fief and marks the order for the reconciler; a cancel confirmation of more units than the order had is accepted, marks the order for the reconciler and raises a past_order breach that suspends the fief for a reconciliation mismatch, while a negative one is refused as invalid input.
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: ba946aa7bc02d13bfd0ecffed74ec712cf0b0401822e0c70d8c9aa2b168d270d
+semantic_source_hash: d7d0f86d8e3117601a22f0b4de7ef97cfe328ca08e8bc7342d40363f80900e1e
 semantic_inventory:
   - claim_key: CLAIM-84458D89E64DE5EA
     claim_text: An order is cancelled on the broker's cancel confirmation, which carries the cumulative filled quantity
@@ -24,13 +24,13 @@ semantic_inventory:
       end: 103
     subjects:
       - execution.late_fills
-  - claim_key: CLAIM-5AB2E7A2B63376DC
-    claim_text: only what the confirmation shows unfilled is released, and the reservation for the confirmed-filled units stays held until their fills are booked
+  - claim_key: CLAIM-3A9D72A182CC9749
+    claim_text: only what the confirmation shows unfilled is released, and the reservation for the confirmed-filled units stays held until their fills are booked, the order's commit being refused until then
     role: descriptive
     status: missing
     span:
       start: 105
-      end: 250
+      end: 295
     subjects:
       - execution.late_fills
   - claim_key: CLAIM-7C882B8604818A26
@@ -38,17 +38,17 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 252
-      end: 435
+      start: 297
+      end: 480
     subjects:
       - execution.late_fills
-  - claim_key: CLAIM-54C6D685BBE7059F
-    claim_text: a fill beyond the confirmed quantity, beyond a filled order's quantity, or once the order is committed or reconciled, is booked with a past_order breach, suspends the fief and marks the order for the reconciler
+  - claim_key: CLAIM-8C13EAA4D3597B08
+    claim_text: a fill beyond the confirmed quantity or a filled order's quantity is booked with a past_order breach, suspends the fief and marks the order for the reconciler
     role: descriptive
     status: missing
     span:
-      start: 437
-      end: 647
+      start: 482
+      end: 640
     subjects:
       - execution.late_fills
   - claim_key: CLAIM-1EC49B67BAAD3780
@@ -56,21 +56,21 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 649
-      end: 885
+      start: 642
+      end: 878
     subjects:
       - execution.late_fills
 logic_claims:
   - CLAIM-84458D89E64DE5EA
-  - CLAIM-5AB2E7A2B63376DC
+  - CLAIM-3A9D72A182CC9749
   - CLAIM-7C882B8604818A26
-  - CLAIM-54C6D685BBE7059F
+  - CLAIM-8C13EAA4D3597B08
   - CLAIM-1EC49B67BAAD3780
 rationale: Reason not stated
 id: REQ-execution-late-fills
 type: req
 ---
-An order is cancelled on the broker's cancel confirmation, which carries the cumulative filled quantity; only what the confirmation shows unfilled is released, and the reservation for the confirmed-filled units stays held until their fills are booked; a cancelled, filled, committed or reconciled order accepts a late fill and keeps its state, and one within the confirmed quantity is booked against the held reservation with no breach; a fill beyond the confirmed quantity, beyond a filled order's quantity, or once the order is committed or reconciled, is booked with a past_order breach, suspends the fief and marks the order for the reconciler; a cancel confirmation of more units than the order had is accepted, marks the order for the reconciler and raises a past_order breach that suspends the fief for a reconciliation mismatch, while a negative one is refused as invalid input.
+An order is cancelled on the broker's cancel confirmation, which carries the cumulative filled quantity; only what the confirmation shows unfilled is released, and the reservation for the confirmed-filled units stays held until their fills are booked, the order's commit being refused until then; a cancelled, filled, committed or reconciled order accepts a late fill and keeps its state, and one within the confirmed quantity is booked against the held reservation with no breach; a fill beyond the confirmed quantity or a filled order's quantity is booked with a past_order breach, suspends the fief and marks the order for the reconciler; a cancel confirmation of more units than the order had is accepted, marks the order for the reconciler and raises a past_order breach that suspends the fief for a reconciliation mismatch, while a negative one is refused as invalid input.
 
 ## Context
 
