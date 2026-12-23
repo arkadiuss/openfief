@@ -266190,3 +266190,151 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-execution-rules
+  - id: SYM-m1-fiefs-record-budgetrecord
+    title: BudgetRecord
+    status: active
+    sourceFile: internal/fiefs/record.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T11:31:42.965Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget-record
+      - type: implements
+        target: REQ-fiefs-budget-stored-whole
+  - id: SYM-m1-fiefs-record-reservationrecord
+    title: ReservationRecord
+    status: active
+    sourceFile: internal/fiefs/record.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T11:31:47.354Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget-record
+      - type: implements
+        target: REQ-fiefs-budget-stored-whole
+  - id: SYM-m1-fiefs-record-holdingrecord
+    title: HoldingRecord
+    status: active
+    sourceFile: internal/fiefs/record.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T11:31:52.147Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget-record
+      - type: implements
+        target: REQ-fiefs-budget-stored-whole
+  - id: SYM-m1-fiefs-record-budget-record
+    title: Budget.Record
+    status: active
+    sourceFile: internal/fiefs/record.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T11:31:56.829Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget-record
+      - type: implements
+        target: REQ-fiefs-budget-stored-whole
+  - id: SYM-m1-fiefs-record-restorebudget
+    title: RestoreBudget
+    status: active
+    sourceFile: internal/fiefs/record.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T11:32:01.541Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget-record
+      - type: implements
+        target: REQ-fiefs-budget-stored-whole
+  - id: SYM-m1-fiefs-record-budget-restorereservation
+    title: Budget.restoreReservation
+    status: active
+    sourceFile: internal/fiefs/record.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T11:32:06.018Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget-record
+      - type: implements
+        target: REQ-fiefs-budget-stored-whole
+  - id: SYM-m1-fiefs-record-budget-restoreholding
+    title: Budget.restoreHolding
+    status: active
+    sourceFile: internal/fiefs/record.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T11:32:10.645Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget-record
+      - type: implements
+        target: REQ-fiefs-budget-stored-whole
+  - id: SYM-m1-fiefs-record-budget-recorded
+    title: Budget.recorded
+    status: active
+    sourceFile: internal/fiefs/record.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T11:32:15.345Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget-record
+      - type: implements
+        target: REQ-fiefs-budget-stored-whole
+  - id: SYM-m1-fiefs-record-test-testrestoredbudgetbehavesastherecordedone
+    title: TestRestoredBudgetBehavesAsTheRecordedOne
+    status: active
+    sourceFile: internal/fiefs/record_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T11:32:20.084Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-record
+  - id: SYM-m1-fiefs-record-test-equalvalues
+    title: equalValues
+    status: active
+    sourceFile: internal/fiefs/record_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T11:32:25.097Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-record
+  - id: SYM-m1-fiefs-record-test-testrestorebudgetrefuseswhatnobudgethas
+    title: TestRestoreBudgetRefusesWhatNoBudgetHas
+    status: active
+    sourceFile: internal/fiefs/record_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T11:32:29.799Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-record

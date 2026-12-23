@@ -1329,3 +1329,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-db17561dfcca
+  - type: verified_by
+    from: SCEN-fiefs-budget-stored-whole
+    to: TEST-fiefs-budget-record
+    created_at: 2026-12-23T11:07:00.196Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c09d38f0676a

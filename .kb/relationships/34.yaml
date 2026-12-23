@@ -1182,3 +1182,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c2c94e4b7931
+  - type: implements
+    from: SYM-m1-fiefs-record-restorebudget
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:32:04.464Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f007d31e7bd
+  - type: covered_by
+    from: SYM-m1-fiefs-record-restorebudget
+    to: TEST-fiefs-budget-record
+    created_at: 2026-12-23T11:32:04.480Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cbfd1b0e7a35

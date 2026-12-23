@@ -1035,3 +1035,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-718cfc052a60
+  - type: specified_by
+    from: REQ-fiefs-budget-stored-whole
+    to: SCEN-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:07:20.540Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2872158d8972

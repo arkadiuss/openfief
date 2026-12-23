@@ -1287,3 +1287,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-29d7f4f11c95
+  - type: executable_for
+    from: SYM-m1-fiefs-record-test-testrestorebudgetrefuseswhatnobudgethas
+    to: TEST-fiefs-budget-record
+    created_at: 2026-12-23T11:32:32.937Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8c186d42b27
