@@ -833,12 +833,40 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-b12bf231bb91
   - type: executable_for
-    from: SYM-d231-internal-modelrouter-askticket-test-testaskticketsettlerefusesatoolcalliditcantkeep
-    to: TEST-models-ask-ticket-tool-call-ids
-    created_at: 2026-12-22T17:01:30.870Z
+    from: SYM-a1-internal-ask-app-harness-test-loop-fixture-ask-quotes
+    to: TEST-ui-ask-model-loop
+    created_at: 2026-12-23T10:17:50.093Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-283d7c0e678a
+    id: rel-585e1350c0b9
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-card-get-rows
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:37:51.180Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4454688a1156
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-card-get-rows
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:37:51.191Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-381c3b5860af
+  - type: executable_for
+    from: SYM-auditchain-identity-auditchain-test-testauditchainreport
+    to: TEST-identity-audit-chain-domain
+    created_at: 2026-12-23T16:09:51.980Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c59a90ce587
+  - type: executable_for
+    from: SYM-d230-tools-askbench-turneddown-test-testacaseaddsup
+    to: TEST-askbench-rejection-reasons
+    created_at: 2026-12-23T15:26:55.561Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4bb22f2e5321
   - type: implements
     from: SYM-m1-execution-intent-intent-kill
     to: REQ-execution-lifecycle
@@ -916,3 +944,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a76d99f447db
+  - type: implements
+    from: SYM-m1-execution-intent-intent-kill
+    to: REQ-decision-d275-1-kill-voids-approvals
+    created_at: 2026-12-23T20:24:31.450Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d77cb8610aea
+  - type: implements
+    from: SYM-m1-execution-intent-intent-kill
+    to: REQ-decision-d249-9-awaiting-intent-released
+    created_at: 2026-12-23T20:49:09.490Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44fc54cc574d

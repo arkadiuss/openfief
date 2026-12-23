@@ -89,7 +89,7 @@ func authorities() map[string]authority {
 // open at its last event while a kill of each scope begins, and the kill open
 // while the change begins. The second waits for the first, so a change that went
 // through is found by the kill, and one that comes after it is refused: also an
-// approval under way when the kill began (P-86). Which of the two is first is
+// approval under way when the kill began (D-275). Which of the two is first is
 // fixed, so without the lock of a scope both cases of it fail.
 func TestKillAndAuthorityWaitForEachOther(t *testing.T) {
 	t.Parallel()
@@ -203,7 +203,7 @@ func (f *ledgerFixture) wantKilled(t *testing.T) {
 // TestKillStandsUntilTheOwnerClearsIt checks at each scope that nothing in it
 // gets authority and its agent isn't woken while the kill stands, that another
 // agent's fief of another sleeve is held up by the global one alone, and that
-// clearing gives no authority back (P-86).
+// clearing gives no authority back (D-275).
 func TestKillStandsUntilTheOwnerClearsIt(t *testing.T) {
 	t.Parallel()
 	for _, scope := range killScopes() {

@@ -1007,6 +1007,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d3e544885e66
+  - type: executable_for
+    from: SYM-a1-internal-views-ui-askmodel-fakes-test-answer-text
+    to: TEST-ui-ask-model-page
+    created_at: 2026-12-23T10:35:18.188Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78dc28784216
+  - type: implements
+    from: SYM-ask-model-askmodel-go-model-answerer-ask
+    to: REQ-decision-d231-4-view-plugin-sends-and-renders
+    created_at: 2026-12-23T10:36:18.190Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c441ad4c41e1
+  - type: implements
+    from: SYM-ask-model-askmodel-go-model-answerer-ask
+    to: REQ-ui-ask-model-answer-drawn-from-fields
+    created_at: 2026-12-23T10:36:18.206Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a29581966c6
+  - type: covered_by
+    from: SYM-ask-model-askmodel-go-model-answerer-ask
+    to: TEST-ui-ask-model-page
+    created_at: 2026-12-23T10:36:18.227Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0b8b8208c3b
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-request-descriptor
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:40:57.778Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81d687314d13
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-request-descriptor
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:40:57.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77b9f4cca992
+  - type: covered_by
+    from: SYM-ask-model-askmodel-go-model-answerer-ask
+    to: TEST-ui-ask-note-keyed-by-host
+    created_at: 2026-12-23T15:41:16.091Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef2e7f8715e1
   - type: implements
     from: SYM-m1-fiefs-lease-budget-settled
     to: REQ-fiefs-lease-within-limit

@@ -4,7 +4,7 @@ status: active
 origin:
   kind: agent
   ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-  recorded_at: '2026-12-23T19:30:41.155Z'
+  recorded_at: '2026-12-23T21:20:36.004Z'
 id: SCEN-execution-decision-quote-stored
 type: scenario
 ---

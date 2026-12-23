@@ -73,7 +73,7 @@ func TestSalePrice(t *testing.T) {
 	}
 }
 
-// TestQuoteUsable checks which quotes price an order (P-71): one from the open
+// TestQuoteUsable checks which quotes price an order (D-278): one from the open
 // session, and the last close up to five trading days old, with a basis that fits
 // its age; and that an older one is well formed and too old, not malformed.
 func TestQuoteUsable(t *testing.T) {

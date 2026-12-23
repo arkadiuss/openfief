@@ -10,4 +10,4 @@ verification_scope: unit
 id: TEST-askbench-read-service
 type: test
 ---
-Drives ui.Asker with a scripted model for each tool and argument the cases use: value on a day and the latest, the four allocations and that each adds up to the value, performance, show of an instrument, an account, the bonds account, a sleeve and an ambiguous name, what needs me, and a failing and a working sync; and that the variant's planted name reaches the account card and the clean seed's does not.
+Drives the core's Ask box loop (askapp.Asker) with a scripted model for each tool and argument the cases use: value on a day and the latest, the four allocations and that each adds up to the value, performance, show of an instrument, an account, the bonds account, a sleeve and an ambiguous name, what needs me, and a failing and a working sync; and that the variant's planted name reaches the account card and the clean seed's does not.

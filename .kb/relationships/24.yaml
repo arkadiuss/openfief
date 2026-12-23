@@ -1126,6 +1126,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cb635ec5eb6e
+  - type: implements
+    from: SYM-ask-model-asktools-go-most-sensitive
+    to: REQ-decision-d231-3-tier-from-provenance-never-a-label
+    created_at: 2026-12-23T10:16:05.330Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25b62e88d206
+  - type: covered_by
+    from: SYM-ask-model-asktools-go-most-sensitive
+    to: TEST-ui-ask-model-loop
+    created_at: 2026-12-23T10:16:05.352Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d74a07c44e88
+  - type: implements
+    from: SYM-a1-internal-ask-app-conversation-conversation-tiers
+    to: REQ-decision-d231-3-tier-from-provenance-never-a-label
+    created_at: 2026-12-23T10:16:24.910Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0962df1db598
+  - type: implements
+    from: SYM-a1-internal-ask-app-conversation-conversation-tiers
+    to: REQ-ui-ask-opinions-mode
+    created_at: 2026-12-23T10:16:24.924Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3cdddb56d741
+  - type: covered_by
+    from: SYM-a1-internal-ask-app-conversation-conversation-tiers
+    to: TEST-ui-ask-model-loop
+    created_at: 2026-12-23T10:16:24.950Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-641fe63e2b35
+  - type: executable_for
+    from: SYM-a1-internal-views-ui-askmodel-fakes-test-answer-json
+    to: TEST-ui-ask-model-page
+    created_at: 2026-12-23T10:35:13.487Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5315908086f
+  - type: executable_for
+    from: SYM-a1-tools-askbench-argdefaults-test-args-day
+    to: TEST-askbench-runner
+    created_at: 2026-12-23T10:45:26.614Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f1760ddc1013
+  - type: covered_by
+    from: SYM-d230-tools-askbench-report-writerejections
+    to: TEST-askbench-rejection-reasons
+    created_at: 2026-12-23T15:26:41.222Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30a3f44c4218
+  - type: implements
+    from: SYM-d230-tools-askbench-report-writerejections
+    to: REQ-askbench-report
+    created_at: 2026-12-23T15:26:41.249Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d804f55c892
   - type: executable_for
     from: SYM-m1-execution-brokertest-brokertest-test-reserveandplace
     to: TEST-execution-brokertest

@@ -1330,6 +1330,48 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-cc412270deaa
   - type: implements
+    from: SYM-ui-askcards-cardresult
+    to: REQ-ui-ask-model-answer-drawn-from-fields
+    created_at: 2026-12-23T10:36:49.455Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85af06415b98
+  - type: covered_by
+    from: SYM-ui-askcards-cardresult
+    to: TEST-ui-ask-model-page
+    created_at: 2026-12-23T10:36:49.473Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac8d481fb124
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-card-row-get-figure
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:38:35.788Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34c22d95439d
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-card-row-get-figure
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:38:35.807Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c61375e857a
+  - type: executable_for
+    from: SYM-auditchain-identity-auditchain-test-check
+    to: TEST-identity-audit-chain-domain
+    created_at: 2026-12-23T16:09:35.036Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd519ec6f8a2
+  - type: covered_by
+    from: SYM-askbench-report-case-report-func
+    to: TEST-askbench-rejection-reasons
+    created_at: 2026-12-23T15:27:28.957Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d53612dcc8af
+  - type: implements
     from: SYM-m1-execution-order-order-kill
     to: REQ-execution-lifecycle
     created_at: 2026-12-23T01:47:05.585Z
@@ -1385,3 +1427,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9f89224be62d
+  - type: specified_by
+    from: REQ-fiefs-voided-approval
+    to: SCEN-fiefs-voided-approval
+    created_at: 2026-12-23T20:24:38.685Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-668ba82d5ea5
+  - type: depends_on
+    from: REQ-fiefs-voided-approval
+    to: REQ-decision-d239-13-approved-back-to-proposed
+    created_at: 2026-12-23T20:24:38.763Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50676035cd39
+  - type: depends_on
+    from: REQ-fiefs-voided-approval
+    to: REQ-decision-d275-1-kill-voids-approvals
+    created_at: 2026-12-23T20:24:38.817Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c06ee8f93d56

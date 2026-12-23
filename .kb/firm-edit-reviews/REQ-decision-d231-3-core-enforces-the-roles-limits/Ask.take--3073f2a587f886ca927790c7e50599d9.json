@@ -4,10 +4,10 @@
   "sourceFile": "internal/modelrouter/app/ask.go",
   "symbol": "Ask.take",
   "verdict": "keeps",
-  "note": "Still counts the call against the ticket's caps under the row lock; it now also refuses a call that doesn't continue the ticket's conversation, which only narrows what passes.",
+  "note": "Removed: it counted a plugin's call against a ticket; the core's loop counts its own rounds, calls and tokens. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
   "statementHash": "sha256:3ee4a33fd4864ee3a3c85fb245b033d781128d87aa48c9b8984fdc3e01e1be18",
-  "codeHash": "sha256:b7f1c1fe01960dac20237f51349f52aae074f73ae357869af864cfd5913a2f23",
-  "startLine": 401,
-  "endLine": 426,
-  "recordedAt": "2026-12-23T08:33:05.589Z"
+  "codeHash": "removed",
+  "startLine": 0,
+  "endLine": 0,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
 }

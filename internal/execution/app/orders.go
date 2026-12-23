@@ -23,7 +23,7 @@ type Approved struct {
 
 // Approve takes the owner's approval by of an intent that awaits them. The fief's
 // rules check it once more, on the market data and the agent's intents as they
-// are now (P-85, execution.Intent.Approve), and what comes of that is the domain's
+// are now (D-277, execution.Intent.Approve), and what comes of that is the domain's
 // to say. ApprovalRouted routes it, and sending its order is the gateway's.
 // ApprovalDenied is no error: it releases the intent and its reservation.
 // ApprovalNotTaken writes nothing: the intent keeps waiting, and Result.Missing says

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-2-core-assembles-what-a-model-sees",
+  "sourceFile": "internal/ask/app/ask.go",
+  "symbol": "Asker.start",
+  "verdict": "keeps",
+  "note": "Builds the first messages itself: the role's instructions, then the person's words. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:4842979db684934bf135dbd1c094a113064e34f3073a5125d5dc47bc26318918",
+  "codeHash": "sha256:23ea9669a4684668e7cea92a2d69e5f3f0a35fd5baa87eedbe897f3a55322742",
+  "startLine": 191,
+  "endLine": 202,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

@@ -44,6 +44,9 @@ type evalReliability struct {
 	Failed            bool    `json:"failed"`
 }
 
+// openRouterBaseURL is the bench's default server, which a result does not name.
+const openRouterBaseURL = "https://openrouter.ai/api/v1"
+
 // evalResult is one model on one host in one bench run.
 type evalResult struct {
 	// Run names the run, such as "9-1"; Date is its UTC day, YYYY-MM-DD.
@@ -51,8 +54,13 @@ type evalResult struct {
 	Date string `json:"date"`
 	// Model is the OpenRouter model id and Host the provider slug it was
 	// pinned to, empty for default routing.
-	Model     string `json:"model"`
-	Host      string `json:"host,omitempty"`
+	Model string `json:"model"`
+	Host  string `json:"host,omitempty"`
+	// BaseURL is the server the bench called when it was not OpenRouter's:
+	// empty for OpenRouter, as in every run before the field existed. The Ask
+	// box's note reads it with Host for an answer given with opinions on: a
+	// pass of the opinions set counts only where it ran (D-225).
+	BaseURL   string `json:"baseUrl,omitempty"`
 	Reasoning string `json:"reasoning,omitempty"`
 	Verdict   string `json:"verdict"`
 	// Diagnostic lists the cases of a run of some cases only (-case), which
@@ -103,12 +111,17 @@ func (r *evalResult) scorerText() string {
 	return fmt.Sprintf("scorer %d", r.ScorerVersion)
 }
 
-// label is "model@host", or the model alone for default routing.
+// label is "model@host", or the model alone for default routing, and names the
+// server of a run that was not on OpenRouter, whose result is that server's.
 func (r *evalResult) label() string {
-	if r.Host == "" {
-		return r.Model
+	out := r.Model
+	if r.Host != "" {
+		out += "@" + r.Host
 	}
-	return r.Model + "@" + r.Host
+	if r.BaseURL != "" {
+		out += " (at " + r.BaseURL + ")"
+	}
+	return out
 }
 
 // full reports whether the run asked every case, so that its verdict stands.

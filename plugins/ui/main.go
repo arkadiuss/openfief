@@ -9,9 +9,7 @@
 // wires them to the plugin's environment.
 //
 // The manifest asks for the view capability and no fixed egress host. Its config
-// is optional: the limits of one question the Ask box sends a model
-// (askToolRounds, askToolCalls, askOutputTokens and askDeadline, D-208's
-// defaults when unset), and Cloudflare Turnstile in front of it
+// is optional: Cloudflare Turnstile in front of the Ask box's model
 // (turnstileSiteKey and turnstileVerifyUrl, whose host is the one egress host
 // the manifest asks for, from config, and the instance's Secret
 // ui--turnstile-secret). With neither set it asks for nothing: no egress host,
@@ -47,10 +45,10 @@ import (
 const (
 	// coreTimeout bounds one call to the core.
 	coreTimeout = 30 * time.Second
-	// askTimeout bounds one call to the core's model router for the Ask box
-	// (D-203): the core may try several models, each under its provider
-	// instance's own timeout.
-	askTimeout = 60 * time.Second
+	// askTimeout bounds one question to the Ask box's model: the core runs the
+	// whole conversation in one call (D-231) and ends it after its own deadline,
+	// two minutes (D-208) and five at most, so this leaves it time to say so.
+	askTimeout = 330 * time.Second
 	// uploadTimeout bounds one statement upload, the file streamed to the
 	// core and the connector's import together: up to 64 MiB, on a slow
 	// link from the owner's browser.
@@ -126,16 +124,11 @@ func newHandler(log *slog.Logger) (http.Handler, error) {
 	if loadErr := openfief.LoadConfig(&raw); loadErr != nil {
 		return nil, fmt.Errorf("config: %w", loadErr)
 	}
-	askLimits, err := raw.askLimits()
-	if err != nil {
-		return nil, fmt.Errorf("config: %w", err)
-	}
 	turnstile, err := raw.turnstile()
 	if err != nil {
 		return nil, fmt.Errorf("config: %w", err)
 	}
 	h, err := ui.New(&ui.Config{
-		AskLimits:       askLimits,
 		Turnstile:       turnstile,
 		Auth:            identityv1connect.NewAuthServiceClient(authClient(openfief.TokenFile{}), coreURL),
 		Model:           portfoliov1connect.NewModelPortfolioServiceClient(authClient(openfief.TokenFile{}), coreURL),
@@ -203,8 +196,8 @@ func uploadClient(tokens openfief.TokenSource) *http.Client {
 	return c
 }
 
-// askClient is authClient for the Ask box's model calls, which may take up
-// to askTimeout.
+// askClient is authClient for the Ask box's questions to the model, which may
+// take up to askTimeout.
 func askClient(tokens openfief.TokenSource) *http.Client {
 	c := authClient(tokens)
 	c.Timeout = askTimeout

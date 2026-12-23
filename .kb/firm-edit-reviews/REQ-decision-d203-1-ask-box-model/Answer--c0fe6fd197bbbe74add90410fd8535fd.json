@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d203-1-ask-box-model",
+  "sourceFile": "internal/ask/ask.go",
+  "symbol": "Answer",
+  "verdict": "keeps",
+  "note": "Adds only where the answering model was served; the cards, the text and what reaches the model are unchanged.",
+  "statementHash": "sha256:bb8706bd250ed2bbd545fa2ef12231fb41c175ab7eb71482125238d1ee7704f9",
+  "codeHash": "sha256:65820aed18e518f7e0728a3593ae90e0ff3d107e2e80d00ad002cf1b6d682c92",
+  "startLine": 200,
+  "endLine": 227,
+  "recordedAt": "2026-12-23T16:34:32.605Z"
+}

@@ -1399,13 +1399,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-88c9e58e5ae5
-  - type: executable_for
-    from: SYM-d231-internal-modelrouter-connectapi-ask-test-testaskserviceneedsthequestionsticket
-    to: TEST-models-ask-service-tiers-and-tickets
-    created_at: 2026-11-27T07:53:49.177Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f847ffbefe5a
   - type: implements
     from: SYM-m1-execution-brokertest-brokertest-broker-manualtrade
     to: REQ-execution-simulated-broker
@@ -1484,13 +1477,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-1c174e68e172
   - type: executable_for
-    from: SYM-ask-followups-cmd-core-asktickets-sweep-test-testsweepasktickets
-    to: TEST-core-ask-ticket-sweep-schedule
-    created_at: 2026-12-22T22:24:49.404Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e059927f10c0
-  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-race-test-atonce
     to: TEST-core-budget-ledger-races
     created_at: 2026-12-23T11:08:15.774Z
@@ -1567,3 +1553,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6d791bd0cb0a
+  - type: implements
+    from: SYM-m1-execution-policy-bandquote
+    to: REQ-decision-d278-4-decision-says-its-price-and-age
+    created_at: 2026-12-23T20:51:20.942Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1dd2ba645b5

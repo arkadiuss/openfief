@@ -1175,3 +1175,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5f974c33115e
+  - type: covered_by
+    from: SYM-ask-model-askmodelclient-go-ask-message-to
+    to: TEST-ui-ask-model-loop
+    created_at: 2026-12-23T10:16:33.122Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f75d5e312a0a

@@ -111,8 +111,8 @@ sed -i 's/value: \[ui--turnstile-secret\]/value: [ui--other]/' "$work/repo/deplo
 expect "a grant that does not name the Turnstile Secret" fail "the UI grant does not name the Secret ui--turnstile-secret"
 
 fresh
-sed -i 's/askOutputTokens: 800/askOutputTokens: 1600/' "$work/repo/deploy/demo/model/kustomization.yaml"
-expect "limits of one question that are not D-208's" fail "the UI's limits of one question are not D-208's"
+sed -i 's/value: --ask-output-tokens=800/value: --ask-output-tokens=1600/' "$work/repo/deploy/demo/model/kustomization.yaml"
+expect "limits of one question that are not D-208's" fail "the core's flags lack --ask-output-tokens=800"
 
 fresh
 sed -i 's/turnstileSiteKey: .*/turnstileSiteKey: REPLACE-WITH-THE-TURNSTILE-SITE-KEY/' "$work/repo/deploy/demo/model/kustomization.yaml"

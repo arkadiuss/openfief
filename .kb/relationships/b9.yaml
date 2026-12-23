@@ -1280,20 +1280,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-36031101a6e2
-  - type: implements
-    from: SYM-ask-model-ask-pb-go-ask-message-proto-message
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:36:46.138Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d91be2ec28e8
-  - type: covered_by
-    from: SYM-ask-model-ask-pb-go-ask-message-proto-message
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:36:46.182Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ce7e95812dfd
   - type: verified_by
     from: SCEN-maintainer-note-and-proposals
     to: TEST-portfolio-app-maintainer
@@ -1406,20 +1392,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-93364ae6c2ec
-  - type: implements
-    from: SYM-internal-askrun-ask-commands
-    to: REQ-askbench-drives-the-boxs-loop
-    created_at: 2026-11-14T08:30:51.043Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-15992ed54f5b
-  - type: covered_by
-    from: SYM-internal-askrun-ask-commands
-    to: TEST-askbench-read-service
-    created_at: 2026-11-14T08:30:51.091Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-023fa56898e8
   - type: executable_for
     from: SYM-ab3-tools-askbench-cost-test-go-testthereportholdsthecostperquestion
     to: TEST-askbench-cost
@@ -1525,13 +1497,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-742e4bb75e2a
-  - type: executable_for
-    from: SYM-d231-internal-modelrouter-connectapi-ask-guards-test-guardedask-ticket
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-27T09:06:39.155Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-07860824603b
   - type: implements
     from: SYM-m1-execution-lifecycle-state-final
     to: REQ-execution-lifecycle
@@ -1602,3 +1567,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-074ddd854385
+  - type: executable_for
+    from: SYM-auditchain-identity-postgres-auditchain-test-wantdamage
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:12:15.088Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d23806de47a
+  - type: covered_by
+    from: SYM-d230-tools-askbench-seedworld-bench-worldof
+    to: TEST-askbench-opinions-clean-seed
+    created_at: 2026-12-23T15:26:20.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-60304964098b
+  - type: implements
+    from: SYM-d230-tools-askbench-seedworld-bench-worldof
+    to: REQ-askbench-opinions-set
+    created_at: 2026-12-23T15:26:20.667Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0ceeac175eb

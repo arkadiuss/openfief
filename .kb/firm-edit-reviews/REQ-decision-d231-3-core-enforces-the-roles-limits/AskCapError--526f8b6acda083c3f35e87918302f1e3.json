@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-3-core-enforces-the-roles-limits",
+  "sourceFile": "internal/modelrouter/askticket.go",
+  "symbol": "AskCapError",
+  "verdict": "keeps",
+  "note": "Removed: it refused a plugin's call past a cap; the core's loop never makes such a call. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:3ee4a33fd4864ee3a3c85fb245b033d781128d87aa48c9b8984fdc3e01e1be18",
+  "codeHash": "removed",
+  "startLine": 0,
+  "endLine": 0,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

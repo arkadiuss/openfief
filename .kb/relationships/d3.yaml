@@ -1196,13 +1196,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-adae1a6c75a4
-  - type: executable_for
-    from: SYM-m5-plugins-ui-config-test-go-testasklimitsfromconfig
-    to: TEST-plugins-ui-config
-    created_at: 2026-11-14T20:59:15.356Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-be50a9e0cc4a
   - type: implements
     from: SYM-ab3-internal-views-ui-askstructured-go-retrytext
     to: REQ-ui-ask-final-round-keeps-reply-meaning
@@ -1231,13 +1224,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-59725e7668de
-  - type: executable_for
-    from: SYM-d224-askhistory-test-go-testcaphistorydropstheoldestturnsfirstoverthecharactercap
-    to: TEST-ui-ask-history
-    created_at: 2026-11-21T10:38:25.813Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f053340cb9cb
   - type: implements
     from: SYM-d224-askhistory-go-historyturn
     to: REQ-ui-ask-history-untrusted
@@ -1399,20 +1385,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-513a39b232a2
-  - type: implements
-    from: SYM-d231-internal-views-ui-askmodel-askticketof
-    to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-11-27T07:57:24.716Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-df81602f2e32
-  - type: covered_by
-    from: SYM-d231-internal-views-ui-askmodel-askticketof
-    to: TEST-ui-ask-guards
-    created_at: 2026-11-27T07:57:24.865Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0d7bfcd355fa
   - type: verified_by
     from: SCEN-fiefs-fee-breach-one-rule
     to: TEST-fiefs-budget
@@ -1441,6 +1413,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c4db062ce8b2
+  - type: implements
+    from: SYM-ask-limits-over-budget-answer
+    to: REQ-decision-d231-3-core-enforces-the-roles-limits
+    created_at: 2026-12-23T10:16:20.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1b771ea159c
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-turn-proto-reflect
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:44:14.011Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7ba8d27ca15
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-turn-proto-reflect
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:44:14.028Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85c3fa303fd4
   - type: covered_by
     from: SYM-m1-fiefs-fief-reactivation
     to: TEST-fiefs-settings
@@ -1504,3 +1497,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-381764ca2ef5
+  - type: validates
+    from: TEST-execution-correction
+    to: REQ-decision-d279-1-later-confirmation-corrects
+    created_at: 2026-12-23T20:52:12.360Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-369731257a5c
+  - type: validates
+    from: TEST-execution-correction
+    to: REQ-decision-d279-2-each-correction-its-own-record
+    created_at: 2026-12-23T20:52:29.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab7db95e856b
+  - type: validates
+    from: TEST-execution-correction
+    to: REQ-decision-d279-3-older-confirmation-undoes-nothing
+    created_at: 2026-12-23T20:52:41.978Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce436becb4dc
+  - type: validates
+    from: TEST-execution-correction
+    to: REQ-decision-d279-4-nothing-released-on-a-timer
+    created_at: 2026-12-23T20:53:05.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa0768fa50c1
+  - type: validates
+    from: TEST-execution-correction
+    to: REQ-decision-d279-5-owner-settles-at-what-is-booked
+    created_at: 2026-12-23T20:53:19.265Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d73a6b2caef
+  - type: validates
+    from: TEST-execution-correction
+    to: REQ-decision-d279-6-settling-is-the-one-exception
+    created_at: 2026-12-23T20:53:32.206Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e488ccf4e45f
+  - type: validates
+    from: TEST-execution-correction
+    to: REQ-decision-d279-7-missing-fill-found-is-booked
+    created_at: 2026-12-23T20:54:06.579Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4dbb65757e63

@@ -1112,34 +1112,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b5b4715feb6d
-  - type: implements
-    from: SYM-m5-internal-views-ui-askguards-go-busyanswer
-    to: REQ-ui-ask-guard-messages
-    created_at: 2026-11-14T20:57:23.731Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9f4d4bca9bbc
-  - type: covered_by
-    from: SYM-m5-internal-views-ui-askguards-go-busyanswer
-    to: TEST-ui-ask-guards
-    created_at: 2026-11-14T20:57:23.809Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-23bc58d2f6de
-  - type: implements
-    from: SYM-m5-sdk-go-gen-openfief-models-v1-ask-pb-go-admitaskquestionresponse-reset
-    to: REQ-models-ask-question-limits
-    created_at: 2026-11-14T21:01:17.683Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c61a66791aa5
-  - type: covered_by
-    from: SYM-m5-sdk-go-gen-openfief-models-v1-ask-pb-go-admitaskquestionresponse-reset
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T21:01:17.750Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-106078e66f59
   - type: specified_by
     from: REQ-askbench-failed-call-has-a-class
     to: SCEN-askbench-failed-call-has-a-class
@@ -1197,26 +1169,12 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-8bd221eafec8
   - type: executable_for
-    from: SYM-d226-internal-views-ui-askmarket-test-go-testmarkettoolsaretheonesthetooltablemarks
-    to: TEST-ask-market-price-offer
-    created_at: 2026-11-21T14:00:00.000Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b5c478bac90e
-  - type: executable_for
     from: SYM-pass-turnstilepass-test-go-testacommandneverneedsapass
     to: TEST-ui-turnstile-pass
     created_at: 2026-11-21T12:35:30.649Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d1142eb2d447
-  - type: executable_for
-    from: SYM-d225-internal-views-ui-askopinions-test-testthethesisschemahasnofieldforaleasesizeandfitsthecoreslimit
-    to: TEST-ui-opinions-ask
-    created_at: 2026-11-21T17:25:30.788Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d7ce6fbbd7d6
   - type: implements
     from: SYM-d225-tools-askbench-opinions-sayswhyopinionsareoff
     to: REQ-askbench-opinions-set
@@ -1280,41 +1238,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c44ca00e76fe
-  - type: implements
-    from: SYM-ask-followups-internal-modelrouter-askticket-askticket-continue
-    to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-12-22T23:13:15.640Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9843f63ac63c
-  - type: implements
-    from: SYM-ask-followups-internal-modelrouter-askticket-askticket-continue
-    to: REQ-models-ask-question-limits
-    created_at: 2026-12-22T23:13:15.691Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a9195c238689
-  - type: covered_by
-    from: SYM-ask-followups-internal-modelrouter-askticket-askticket-continue
-    to: TEST-models-ask-ticket-conversation
-    created_at: 2026-12-22T23:13:15.729Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ec0e1098e201
-  - type: covered_by
-    from: SYM-ask-followups-internal-modelrouter-askticket-askticket-continue
-    to: TEST-models-ask-door-conversation
-    created_at: 2026-12-22T23:13:15.754Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-dbc216af63f0
-  - type: covered_by
-    from: SYM-ask-followups-internal-modelrouter-askticket-askticket-continue
-    to: TEST-models-ask-tickets-pg-conversation
-    created_at: 2026-12-22T23:13:15.778Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5619bc25d09a
   - type: specified_by
     from: REQ-decision-d268-2-lowering-applies-to-every-unrouted-intent
     to: SCEN-execution-mode-at-routing

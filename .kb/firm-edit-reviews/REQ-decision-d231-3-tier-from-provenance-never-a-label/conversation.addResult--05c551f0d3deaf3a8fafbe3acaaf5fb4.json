@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-3-tier-from-provenance-never-a-label",
+  "sourceFile": "internal/ask/app/tools.go",
+  "symbol": "conversation.addResult",
+  "verdict": "keeps",
+  "note": "Stores the tier its callers in the core give: the tool's own, or instructions for a fixed refusal. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:0ba87fd0fd406a1afc4169c524c98c95729c4c2275eb84f99ae9c86f852741bd",
+  "codeHash": "sha256:8d9eb70338cb076cb6981c25e40c4c749265bb4e664ef2d1ad7f197abfe36f70",
+  "startLine": 137,
+  "endLine": 140,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

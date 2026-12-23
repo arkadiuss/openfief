@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/arkadiuss/openfief/internal/views/ui"
+	"github.com/arkadiuss/openfief/internal/ask"
 )
 
 // a19Run returns a run of A19 with the value card of the seed's November 2025
@@ -16,9 +16,9 @@ func a19Run(t *testing.T, answer string) *RunData {
 	cases := loadCases(t)
 	return &RunData{
 		Case: caseByID(t, cases, "A19"),
-		Run: ui.AskRun{
+		Run: askRun{
 			Text: answer, Kind: "answer",
-			Cards: []ui.AskRunCard{cardOf(t, false, "value", `{"period":{"from":"2025-11-01","to":"2025-11-30"}}`)},
+			Cards: []ask.Card{cardOf(t, false, "value", `{"period":{"from":"2025-11-01","to":"2025-11-30"}}`)},
 		},
 	}
 }

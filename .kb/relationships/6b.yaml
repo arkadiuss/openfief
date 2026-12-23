@@ -1294,13 +1294,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-297fa1e50ee0
-  - type: verified_by
-    from: SCEN-ui-ask-loop-limits-config
-    to: TEST-plugins-ui-config
-    created_at: 2026-11-14T20:38:12.716Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c2e886c22d34
   - type: executable_for
     from: SYM-m5-internal-modelrouter-app-guards-test-go-testrouterqueuesathirdcallforafreedslot
     to: TEST-models-app-guards
@@ -1406,34 +1399,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-84a84dcb9b63
+  - type: verified_by
+    from: SCEN-ui-ask-loop-limits-config
+    to: TEST-core-guards
+    created_at: 2026-12-23T10:11:28.376Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8bceb1b06e9f
+  - type: verified_by
+    from: SCEN-ui-ask-loop-limits-config
+    to: TEST-ask-core-limits
+    created_at: 2026-12-23T10:11:28.398Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-498698de7509
   - type: executable_for
-    from: SYM-d231-internal-modelrouter-connectapi-ask-test-testaskserviceignoresthelabelsofthecaller
-    to: TEST-models-ask-service-tiers-and-tickets
-    created_at: 2026-11-27T07:53:41.106Z
+    from: SYM-models-plugins-model-openai-provider-test-test-generate
+    to: TEST-models-reply-says-where-served
+    created_at: 2026-12-23T15:40:00.658Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-ef5208e41785
-  - type: executable_for
-    from: SYM-d231-internal-modelrouter-postgres-asktickets-test-takeone
-    to: TEST-models-ask-tickets-persisted
-    created_at: 2026-11-27T09:07:22.920Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0627111e5e98
-  - type: implements
-    from: SYM-d231-cmd-core-modelrouter-asktooltiers
-    to: REQ-decision-d231-3-tier-from-provenance-never-a-label
-    created_at: 2026-11-27T09:52:34.917Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b764c36d30b2
-  - type: covered_by
-    from: SYM-d231-cmd-core-modelrouter-asktooltiers
-    to: TEST-core-ask-tool-catalog
-    created_at: 2026-11-27T09:52:35.008Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b6d0d565628b
+    id: rel-bac93613a268
   - type: executable_for
     from: SYM-m1-execution-brokertest-brokertest-test-mustsetprice
     to: TEST-execution-brokertest

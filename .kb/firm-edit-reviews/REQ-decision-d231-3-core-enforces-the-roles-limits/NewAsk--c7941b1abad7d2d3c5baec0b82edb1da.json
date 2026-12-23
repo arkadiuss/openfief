@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-3-core-enforces-the-roles-limits",
+  "sourceFile": "internal/modelrouter/app/ask.go",
+  "symbol": "NewAsk",
+  "verdict": "keeps",
+  "note": "No longer sets up tickets and caps; the budget, the question limits and the calls at once are still enforced behind it. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:3ee4a33fd4864ee3a3c85fb245b033d781128d87aa48c9b8984fdc3e01e1be18",
+  "codeHash": "sha256:a638d7dfbe1a5b004424e9a080a1b21688ca17a7c04c154f9a82c7bc4f205b5e",
+  "startLine": 52,
+  "endLine": 54,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

@@ -1057,13 +1057,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-75fbced47d2c
   - type: executable_for
-    from: SYM-ask-model-askmodel-fakes-test-go-fake-ask-model-model-ref
-    to: TEST-ui-ask-model-page
-    created_at: 2026-11-15T09:56:58.293Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-cdd6c19b277f
-  - type: executable_for
     from: SYM-views-period-test-test-change-over-refuses-another-currency
     to: TEST-views-period
     created_at: 2026-11-15T12:30:25.253Z
@@ -1140,20 +1133,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3ae778ea610b
-  - type: covered_by
-    from: SYM-ask-model-ask-go-ask-generate
-    to: TEST-models-ask-door-tiers-and-tickets
-    created_at: 2026-11-27T07:47:05.649Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e55838315012
-  - type: covered_by
-    from: SYM-ask-model-ask-go-ask-generate
-    to: TEST-models-ask-service-tiers-and-tickets
-    created_at: 2026-11-27T07:47:05.681Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-eebce211b23a
   - type: implements
     from: SYM-ask-model-ask-go-ask-generate
     to: REQ-models-market-price-tier-v2
@@ -1161,20 +1140,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-950f6ca7a320
-  - type: covered_by
-    from: SYM-ask-model-ask-go-ask-generate
-    to: TEST-models-ask-door-tool-call-ids
-    created_at: 2026-12-22T17:02:30.214Z
+  - type: implements
+    from: SYM-a1-cmd-core-modelrouter-new-asker
+    to: REQ-decision-d231-1-conversations-run-in-the-core
+    created_at: 2026-12-23T10:13:33.600Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-9390012b501b
-  - type: covered_by
-    from: SYM-ask-model-ask-go-ask-generate
-    to: TEST-models-ask-service-tool-call-ids
-    created_at: 2026-12-22T17:02:30.276Z
+    id: rel-585fbdda0d62
+  - type: implements
+    from: SYM-a1-cmd-core-modelrouter-new-asker
+    to: REQ-decision-d231-2-core-assembles-what-a-model-sees
+    created_at: 2026-12-23T10:13:33.614Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-856b1a85586c
+    id: rel-c65986671ff1
+  - type: implements
+    from: SYM-a1-cmd-core-modelrouter-new-asker
+    to: REQ-decision-d231-3-no-plugin-reaches-the-router
+    created_at: 2026-12-23T10:13:33.628Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ceaee25ea187
+  - type: covered_by
+    from: SYM-a1-cmd-core-modelrouter-new-asker
+    to: TEST-core-ask-viewer-grants
+    created_at: 2026-12-23T10:13:33.644Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-248bd963b22a
+  - type: implements
+    from: SYM-a1-internal-ask-reply-kind
+    to: REQ-ui-ask-model-structured-answer
+    created_at: 2026-12-23T10:29:16.564Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f18a0e779da5
+  - type: covered_by
+    from: SYM-a1-internal-ask-reply-kind
+    to: TEST-ui-ask-structured
+    created_at: 2026-12-23T10:29:16.579Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6974c34b1cfa
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-response-string
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:42:48.739Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13eae0f36dea
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-response-string
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:42:48.756Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-326fe3bd7c66
   - type: implements
     from: SYM-m1-execution-policy-newpolicydecision
     to: REQ-execution-policy-decision
@@ -1420,3 +1441,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-13c78c9f7601
+  - type: validates
+    from: TEST-fiefs-fief
+    to: REQ-decision-d239-13-approved-back-to-proposed
+    created_at: 2026-12-23T20:24:01.229Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e6bfd2f8fff
+  - type: validates
+    from: TEST-fiefs-fief
+    to: REQ-decision-d275-1-kill-voids-approvals
+    created_at: 2026-12-23T20:24:27.048Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6184b9c33431
+  - type: validates
+    from: TEST-fiefs-fief
+    to: REQ-fiefs-voided-approval
+    created_at: 2026-12-23T20:24:44.183Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fe434a20daf

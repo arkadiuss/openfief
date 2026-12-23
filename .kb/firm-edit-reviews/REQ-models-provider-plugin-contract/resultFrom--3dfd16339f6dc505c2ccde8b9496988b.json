@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-models-provider-plugin-contract",
+  "sourceFile": "internal/modelrouter/connectrpc/client.go",
+  "symbol": "resultFrom",
+  "verdict": "keeps",
+  "note": "Reads the two new optional fields; content, tool calls, finish reason and usage are read as before.",
+  "statementHash": "sha256:057eb1f55893d2c7685a96b1eb60419a845a79924eeb4f0bc7f5477c95a63ccf",
+  "codeHash": "sha256:2380f5bad7d7dc8322eba75b7b6b31bfcb871defd027e2fa302d8e4127c2262f",
+  "startLine": 273,
+  "endLine": 291,
+  "recordedAt": "2026-12-23T16:34:32.605Z"
+}

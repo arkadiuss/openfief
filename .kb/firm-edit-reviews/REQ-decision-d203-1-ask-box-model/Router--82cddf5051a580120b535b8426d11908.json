@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d203-1-ask-box-model",
+  "sourceFile": "internal/ask/app/ports.go",
+  "symbol": "Router",
+  "verdict": "keeps",
+  "note": "The loop's port to the model router: it can ask for availability, opinions, admission, tiers and an answer, and can change no record. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:bb8706bd250ed2bbd545fa2ef12231fb41c175ab7eb71482125238d1ee7704f9",
+  "codeHash": "sha256:f0d02b986a0fd49bb45f063510ceab8463d30c34089875ebcfb1f710c8902f3b",
+  "startLine": 39,
+  "endLine": 53,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

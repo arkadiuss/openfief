@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d203-1-ask-box-model",
+  "sourceFile": "internal/ask/app/ask.go",
+  "symbol": "ended",
+  "verdict": "keeps",
+  "note": "Builds a result that ended before any model was asked; it holds only the outcome, so it shows, changes and logs nothing. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:bb8706bd250ed2bbd545fa2ef12231fb41c175ab7eb71482125238d1ee7704f9",
+  "codeHash": "sha256:86b5cb7db3165b1792c78e48e62f7ab94826f457b94a66bbcebef8b6742d64ed",
+  "startLine": 232,
+  "endLine": 232,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-2-core-assembles-what-a-model-sees",
+  "sourceFile": "internal/ask/app/ask.go",
+  "symbol": "bounded",
+  "verdict": "keeps",
+  "note": "Keeps the person's words as typed and only folds white space in a question that is too long. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:4842979db684934bf135dbd1c094a113064e34f3073a5125d5dc47bc26318918",
+  "codeHash": "sha256:e9909adcc1230f8edfd7cdb9f79838cd139e92fabb740f8b227025942df0aef2",
+  "startLine": 224,
+  "endLine": 229,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

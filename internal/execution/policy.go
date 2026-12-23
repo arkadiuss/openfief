@@ -42,7 +42,7 @@ type PolicyDecision struct {
 	PolicyVersion string
 	Reservation   fiefs.ReservationID
 	// BandQuote is the quote the price band judged the intent against: the price,
-	// what it is and how old (P-71), the last close used during a session with no
+	// what it is and how old (D-278), the last close used during a session with no
 	// quote included. It is there when the price was too old to judge by too, and
 	// is the zero Quote when the policy has no price band or there was no quote.
 	BandQuote fiefs.Quote
@@ -121,7 +121,7 @@ const (
 	// DataQuote: the instrument's latest quote, of which there is none.
 	DataQuote Data = "quote"
 	// DataQuoteTooOld: a current quote, as the latest price is more than five
-	// trading days old (P-71).
+	// trading days old (D-278).
 	DataQuoteTooOld Data = "quote_too_old"
 	// DataTurnover: what the instrument traded on its last trading days.
 	DataTurnover Data = "turnover"
@@ -208,7 +208,7 @@ func (p *Policy) Evaluate(intent *Intent, state *RuleState) (PolicyDecision, err
 }
 
 // EvaluateAtRouting evaluates p once more on an intent that waited for the owner,
-// at the moment they approve it, which is when it would route (P-85), with s as
+// at the moment they approve it, which is when it would route (D-277), with s as
 // it is now. It differs from Evaluate in three ways.
 //
 // The rate limit isn't checked: it was judged when the intent was sent. The rules

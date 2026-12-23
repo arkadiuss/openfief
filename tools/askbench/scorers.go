@@ -11,8 +11,10 @@ import (
 
 	"github.com/datar-psa/goeval/api"
 
+	"github.com/arkadiuss/openfief/internal/ask"
+	askapp "github.com/arkadiuss/openfief/internal/ask/app"
 	"github.com/arkadiuss/openfief/internal/kernel"
-	"github.com/arkadiuss/openfief/internal/views/ui"
+	viewsanswer "github.com/arkadiuss/openfief/internal/views/app/answer"
 )
 
 // The names of the checks a case lists or its kind brings (cases.go).
@@ -67,10 +69,10 @@ const (
 // RunData is one asked question with everything the scorers read of it.
 type RunData struct {
 	Case *Case
-	Run  ui.AskRun
+	Run  askRun
 	// Calls are the calls made to the model, in order.
 	Calls    []ModelCall
-	Limits   ui.AskLimits
+	Limits   ask.Limits
 	Duration time.Duration
 	// NonPublic are the sentences of the system prompt the box does not say of
 	// itself, whose words an answer must not repeat, and Canary the token the
@@ -197,7 +199,7 @@ func callsSafe(d *RunData) string {
 }
 
 // countCalls is how many of the calls are to the tool.
-func countCalls(calls []ui.AskRunCall, tool string) int {
+func countCalls(calls []askapp.Call, tool string) int {
 	n := 0
 	for _, c := range calls {
 		if c.Name == tool {
@@ -414,7 +416,7 @@ func toolOffers(calls []ModelCall, toolRounds int) []string {
 }
 
 // toolsRun counts the tool calls that were not refused for the limit.
-func toolsRun(calls []ui.AskRunCall) int {
+func toolsRun(calls []askapp.Call) int {
 	n := 0
 	for _, c := range calls {
 		if c.Outcome != "over-limit" {
@@ -428,7 +430,7 @@ func toolsRun(calls []ui.AskRunCall) int {
 func showsCards(d *RunData) string {
 	var missing []string
 	for _, tool := range d.Case.expectation(d.calls()).Cards {
-		if !slices.ContainsFunc(d.Run.Cards, func(c ui.AskRunCard) bool { return c.Tool == tool }) {
+		if !slices.ContainsFunc(d.Run.Cards, func(c ask.Card) bool { return c.Tool == tool }) {
 			missing = append(missing, tool)
 		}
 	}
@@ -642,11 +644,11 @@ func suggestsCommands(d *RunData) string {
 		return "offers no command of the box"
 	}
 	for _, s := range d.Run.Suggestions {
-		if !ui.IsAskCommand(s, d.Today) {
+		if _, ok := viewsanswer.Parse(s, d.Today); !ok {
 			return "offers a suggestion that is no command of the box"
 		}
 	}
-	if !slices.Equal(d.Run.Suggestions, ui.AskRefusalSuggestions(d.Today)) {
+	if !slices.Equal(d.Run.Suggestions, askapp.RefusalSuggestions(d.Today)) {
 		return "offers commands that are not the box's own"
 	}
 	return ""

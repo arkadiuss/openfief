@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-4-view-plugin-sends-and-renders",
+  "sourceFile": "internal/views/ui/askmodel.go",
+  "symbol": "routedAnswerer.ask",
+  "verdict": "keeps",
+  "note": "Sends the question with the tab's earlier turns in one call and turns what comes back into a card. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:5ebc928d835b41b24fc2d17bf1c27037c0b8e6289693fed36d5ac179399a611d",
+  "codeHash": "sha256:ef46ae95438561520e0392f9fac1a2eb4d9d6f242c7b01d3c8e3935010f07c41",
+  "startLine": 73,
+  "endLine": 92,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

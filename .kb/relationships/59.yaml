@@ -1042,20 +1042,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1ed5eb1a0050
-  - type: implements
-    from: SYM-d231-sdk-go-gen-openfief-models-v1-ask-pb-generateaskrequest-getticket
-    to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-11-27T09:05:15.992Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f03f06c8f889
-  - type: covered_by
-    from: SYM-d231-sdk-go-gen-openfief-models-v1-ask-pb-generateaskrequest-getticket
-    to: TEST-models-ask-service-tiers-and-tickets
-    created_at: 2026-11-27T09:05:16.063Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-33b0474ab071
   - type: executable_for
     from: SYM-m1-fiefs-helpers-test-feetable-string
     to: TEST-fiefs-budget
@@ -1112,3 +1098,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-35293e11f899
+  - type: verified_by
+    from: SCEN-ask-core-runs-the-conversation
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:11:27.498Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4af71a8c9f5a
+  - type: verified_by
+    from: SCEN-ask-core-runs-the-conversation
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:11:27.553Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bfbae9969c4d
+  - type: verified_by
+    from: SCEN-ask-core-runs-the-conversation
+    to: TEST-ui-ask-model-page
+    created_at: 2026-12-23T10:11:27.600Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4f1be1f7d57
+  - type: executable_for
+    from: SYM-a1-internal-ask-app-harness-test-today
+    to: TEST-ui-ask-model-loop
+    created_at: 2026-12-23T10:19:31.109Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3ac3189c16d
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-response-get-opinions
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:42:05.769Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e54987ec47f2
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-response-get-opinions
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:42:05.784Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9777b14be09
+  - type: specified_by
+    from: REQ-askbench-opinions-set
+    to: SCEN-askbench-opinions-t4-clean-seed
+    created_at: 2026-12-23T15:26:03.420Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eefef1cc4e1f
+  - type: depends_on
+    from: REQ-execution-band-quote-recorded
+    to: REQ-decision-d278-4-decision-says-its-price-and-age
+    created_at: 2026-12-23T20:51:28.125Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9274845a2a84

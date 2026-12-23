@@ -5,7 +5,7 @@ origin:
   kind: agent
   ref: Design session approval of the empty-reply fix after bench traces (D-205, D-217), 2026-11-15
   recorded_at: '2026-11-15T12:26:14.635Z'
-sourceFile: internal/views/ui/askfinal_test.go
+sourceFile: internal/ask/app/final_test.go
 verification_scope: unit
 id: TEST-ui-ask-final-round-empty-reply
 type: test

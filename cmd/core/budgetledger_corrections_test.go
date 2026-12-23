@@ -49,7 +49,7 @@ func (f *ledgerFixture) reservedFor(t *testing.T, filled int64) string {
 
 // TestCorrectionDownThenUpFreesUnitsOnce corrects a cancel's confirmation down, up
 // and down again: each unit is released once and none is held again, whatever is
-// delivered twice or late (P-82).
+// delivered twice or late (D-279).
 func TestCorrectionDownThenUpFreesUnitsOnce(t *testing.T) {
 	t.Parallel()
 	f := newLedgerFixture(t)
@@ -205,7 +205,7 @@ func (f *ledgerFixture) wantThreeBooked(t *testing.T, fief fiefs.ID, breached bo
 
 // TestSettlingAtBookedRacingAFill settles an order whose confirmed fill is missing
 // while that fill comes, each twice: the fill is booked once and the order's
-// reservation released once, whichever is first (P-82).
+// reservation released once, whichever is first (D-279).
 func TestSettlingAtBookedRacingAFill(t *testing.T) {
 	t.Parallel()
 	const runs = 20
@@ -339,7 +339,7 @@ func (f *ledgerFixture) quoteAt(t *testing.T, price string) {
 
 // TestRulesAreCheckedAgainAtApproval approves an intent that waited: the rules
 // that denied it are stored and its reservation released, an allow is stored and
-// routes it, and it waits on while they can't be read (P-85).
+// routes it, and it waits on while they can't be read (D-277).
 func TestRulesAreCheckedAgainAtApproval(t *testing.T) {
 	t.Parallel()
 	for name, tt := range map[string]struct {
@@ -442,7 +442,7 @@ func (f *ledgerFixture) everything(t *testing.T) string {
 
 // TestApprovalNotTakenWritesNothing approves an intent while a rule's data is
 // missing: every table stays as it was, the caller learns what was missing, and a
-// second approval works once the data is there (P-85).
+// second approval works once the data is there (D-277).
 func TestApprovalNotTakenWritesNothing(t *testing.T) {
 	t.Parallel()
 	for name, tt := range map[string]struct {
@@ -505,7 +505,7 @@ func TestShortTurnoverDeniesAnApproval(t *testing.T) {
 
 // TestDecisionsKeepTheirQuote checks that each decision reads back with the quote
 // its price band judged: the one it was sent on, the one it was approved on, and
-// that of an intent the rules or the lease rejected (P-71).
+// that of an intent the rules or the lease rejected (D-278).
 func TestDecisionsKeepTheirQuote(t *testing.T) {
 	t.Parallel()
 	f := newLedgerFixture(t)

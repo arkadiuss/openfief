@@ -1399,6 +1399,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-574efd3f8927
+  - type: executable_for
+    from: SYM-a1-cmd-core-askmodel-test-check-viewer-asks-over-their-own-grants
+    to: TEST-core-ask-viewer-grants
+    created_at: 2026-12-23T10:13:04.362Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52a1cc19682b
+  - type: executable_for
+    from: SYM-a1-internal-views-ui-askmodel-fakes-test-fake-ask-model-admit
+    to: TEST-ui-ask-model-page
+    created_at: 2026-12-23T10:35:23.148Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-201dea11bc98
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-page-type
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:40:49.330Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f45eb9e5a7f
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-page-type
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:40:49.348Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-583ced978c66
+  - type: specified_by
+    from: REQ-identity-audit-chain-link
+    to: SCEN-identity-audit-chain-link
+    created_at: 2026-12-23T16:06:30.770Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5564fde037f8
   - type: implements
     from: SYM-m1-execution-intent-intent-notional
     to: REQ-execution-lifecycle
@@ -1490,3 +1525,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8993a1e40b77
+  - type: depends_on
+    from: REQ-identity-audit-chain-link
+    to: REQ-decision-d250-2-entry-carries-the-previous-hash
+    created_at: 2026-12-23T18:29:24.594Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc5c8645c8fb

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-3-tier-from-provenance-never-a-label",
+  "sourceFile": "internal/ask/app/ask.go",
+  "symbol": "Asker.start",
+  "verdict": "keeps",
+  "note": "Tags the core's instructions as such and the person's words, the earlier turns among them, as T0. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:0ba87fd0fd406a1afc4169c524c98c95729c4c2275eb84f99ae9c86f852741bd",
+  "codeHash": "sha256:23ea9669a4684668e7cea92a2d69e5f3f0a35fd5baa87eedbe897f3a55322742",
+  "startLine": 191,
+  "endLine": 202,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

@@ -1238,20 +1238,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-627b63f684fb
-  - type: implements
-    from: SYM-m5-sdk-go-gen-openfief-models-v1-ask-pb-go-admitaskquestionrequest
-    to: REQ-models-ask-question-limits
-    created_at: 2026-11-14T21:00:14.841Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7997d1f979a3
-  - type: covered_by
-    from: SYM-m5-sdk-go-gen-openfief-models-v1-ask-pb-go-admitaskquestionrequest
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T21:00:14.919Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-dc154d1fc237
   - type: covered_by
     from: SYM-views-pb-get-period-change-response-proto-message
     to: TEST-views-connectapi-connect
@@ -1343,34 +1329,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-51d8a3600854
-  - type: implements
-    from: SYM-d231-internal-modelrouter-app-asktickets-memorytickets-issueaskticket
-    to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-11-27T07:49:19.763Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d4a0d6a225e0
-  - type: covered_by
-    from: SYM-d231-internal-modelrouter-app-asktickets-memorytickets-issueaskticket
-    to: TEST-models-ask-door-tiers-and-tickets
-    created_at: 2026-11-27T07:49:19.836Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c8d7eee7f8d9
-  - type: implements
-    from: SYM-d231-internal-modelrouter-askticket-askticket
-    to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-11-27T09:04:33.295Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2ad5109478ca
-  - type: covered_by
-    from: SYM-d231-internal-modelrouter-askticket-askticket
-    to: TEST-models-ask-ticket-caps
-    created_at: 2026-11-27T09:04:33.369Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3c5402f7f91e
   - type: specified_by
     from: REQ-execution-lifecycle
     to: SCEN-execution-lifecycle
@@ -1420,6 +1378,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-22ccf5cf2372
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-withheld-get-tier
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:44:45.829Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d3e3101e4b6
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-withheld-get-tier
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:44:45.846Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1eba6f50ead4
+  - type: covered_by
+    from: SYM-d225-tools-askbench-seed-buildopinionsseed
+    to: TEST-askbench-opinions-clean-seed
+    created_at: 2026-12-23T15:27:50.199Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06785ee220d4
   - type: specified_by
     from: REQ-execution-lifecycle
     to: SCEN-execution-manual-mode
@@ -1511,3 +1490,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-96b15dc47d62
+  - type: depends_on
+    from: REQ-execution-lifecycle
+    to: REQ-decision-d275-1-kill-voids-approvals
+    created_at: 2026-12-23T20:24:35.353Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5dc32c80ecf2
+  - type: depends_on
+    from: REQ-execution-lifecycle
+    to: REQ-decision-d249-9-awaiting-intent-released
+    created_at: 2026-12-23T20:49:11.970Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d30c4950d10
+  - type: implements
+    from: SYM-m1-execution-rules-priceband
+    to: REQ-decision-d278-2-last-close-outside-a-session
+    created_at: 2026-12-23T20:50:49.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2e6ec806174
+  - type: implements
+    from: SYM-m1-execution-rules-priceband
+    to: REQ-decision-d278-3-last-close-in-a-session-without-a-quote
+    created_at: 2026-12-23T20:51:07.374Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef8400bb7229
+  - type: implements
+    from: SYM-m1-execution-rules-priceband
+    to: REQ-decision-d278-5-five-trading-days-old-is-no-quote
+    created_at: 2026-12-23T20:51:39.518Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cfcf71fb2af8

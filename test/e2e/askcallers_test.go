@@ -28,15 +28,15 @@ func checkOnlyTheUIAsks(t *testing.T, k *kube) {
 	ask := func(plugin string) connectrpc.Code {
 		bearer := connectrpc.WithInterceptors(withBearer(k.token(t, plugins.ServiceAccountName(plugin), plugins.CoreAudience)))
 		c := modelsv1connect.NewAskModelServiceClient(http.DefaultClient, base, bearer)
-		_, err := c.AdmitAskQuestion(t.Context(), connectrpc.NewRequest(&modelsv1.AdmitAskQuestionRequest{
-			Origin: "http://" + enrollHost, SessionToken: unissued,
+		_, err := c.AskQuestion(t.Context(), connectrpc.NewRequest(&modelsv1.AskQuestionRequest{
+			Origin: "http://" + enrollHost, SessionToken: unissued, Question: "how much is it worth?",
 		}))
 		return connectrpc.CodeOf(err)
 	}
 	if got := ask(gfInstance); got != connectrpc.CodePermissionDenied {
-		t.Errorf("the Ghostfolio view plugin's AdmitAskQuestion: code %v, want permission_denied", got)
+		t.Errorf("the Ghostfolio view plugin's AskQuestion: code %v, want permission_denied", got)
 	}
 	if got := ask(uiPlugin); got != connectrpc.CodeUnauthenticated {
-		t.Errorf("the built-in UI's AdmitAskQuestion with no session: code %v, want unauthenticated, past the plugin check", got)
+		t.Errorf("the built-in UI's AskQuestion with no session: code %v, want unauthenticated, past the plugin check", got)
 	}
 }

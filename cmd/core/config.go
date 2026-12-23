@@ -44,6 +44,7 @@ const (
 	cmdEnrollLink  = "enroll-link"
 	cmdCheck       = "check balances"
 	cmdCheckLedger = "check ledger"
+	cmdAuditVerify = "audit verify"
 	// cmdInitCredentials creates the platform's credentials (D-216). It
 	// needs no database, so it reads no DSN.
 	cmdInitCredentials = "init-credentials"
@@ -72,7 +73,7 @@ const (
 
 var (
 	// errUsage reports a command line the core does not understand.
-	errUsage = errors.New("usage: core [serve|migrate|token issue|token list|token revoke ID|connector bind|connector sync|enroll-link|check balances|check ledger|init-credentials] [flags]")
+	errUsage = errors.New("usage: core [serve|migrate|token issue|token list|token revoke ID|connector bind|connector sync|enroll-link|check balances|check ledger|audit verify|init-credentials] [flags]")
 	// errNoDSN reports a missing connection string.
 	errNoDSN = errors.New(dsnEnv + " is not set")
 	// errSyncWorkers reports --sync-workers below one.
@@ -121,6 +122,9 @@ type command struct {
 	// LedgerAccount is check ledger's --account: the account whose stored
 	// versions the report lists; empty lists none.
 	LedgerAccount ledger.AccountID
+	// KeptHead is audit verify's --expect-head: the head of the audit log the
+	// owner kept; nil without one.
+	KeptHead *identity.AuditHead
 }
 
 // enrollArgs are enroll-link's flags: the origin the passkey is for, and
@@ -237,7 +241,7 @@ func parseCommand(name string, rest []string, getenv func(string) string) (comma
 		cmd.Connector, err = parseConnector(name, rest)
 	case cmdEnrollLink:
 		cmd.Enroll, err = parseEnrollLink(rest, getenv)
-	case cmdCheck, cmdCheckLedger:
+	case cmdCheck, cmdCheckLedger, cmdAuditVerify:
 		err = parseChecks(&cmd, rest)
 	default:
 		err = fmt.Errorf("%w: unknown command %q", errUsage, name)
@@ -259,7 +263,7 @@ func splitCommand(args []string) commandLine {
 	switch {
 	case len(args) == 0 || strings.HasPrefix(args[0], "-"):
 		return commandLine{name: cmdServe, args: args}
-	case (args[0] == "token" || args[0] == "connector" || args[0] == "check") && len(args) > 1:
+	case (args[0] == "token" || args[0] == "connector" || args[0] == "check" || args[0] == "audit") && len(args) > 1:
 		return commandLine{name: args[0] + " " + args[1], args: args[2:]}
 	}
 	return commandLine{name: args[0], args: args[1:]}
@@ -509,15 +513,41 @@ func parseNone(name string, args []string) error {
 	return nil
 }
 
-// parseChecks parses the flags of the check command cmd names into cmd.
+// parseChecks parses the flags of the check command cmd names, a check of
+// balances, the ledger or the audit log, into cmd.
 func parseChecks(cmd *command, args []string) error {
 	var err error
-	if cmd.Name == cmdCheckLedger {
+	switch cmd.Name {
+	case cmdCheckLedger:
 		cmd.LedgerAccount, err = parseCheckLedger(args)
-		return err
+	case cmdAuditVerify:
+		cmd.KeptHead, err = parseAuditVerify(args)
+	default:
+		cmd.AllChecks, err = parseCheck(args)
 	}
-	cmd.AllChecks, err = parseCheck(args)
 	return err
+}
+
+// parseAuditVerify parses audit verify's flags: --expect-head.
+func parseAuditVerify(args []string) (*identity.AuditHead, error) {
+	fs := newFlags(cmdAuditVerify)
+	kept := fs.String("expect-head", "", "a head an earlier run printed, ID:HASH, which the log must still hold")
+	if err := fs.Parse(args); err != nil {
+		return nil, fmt.Errorf("%s: %w", cmdAuditVerify, err)
+	}
+	if fs.NArg() > 0 {
+		return nil, fmt.Errorf("%w: unexpected %q", errUsage, fs.Arg(0))
+	}
+	given := false
+	fs.Visit(func(*flag.Flag) { given = true })
+	if !given {
+		return nil, nil //nolint:nilnil // no head was given, which is no error
+	}
+	h, err := identity.ParseAuditHead(*kept)
+	if err != nil {
+		return nil, fmt.Errorf("--expect-head: %w", err)
+	}
+	return &h, nil
 }
 
 // parseCheckLedger parses check ledger's flags: --account.

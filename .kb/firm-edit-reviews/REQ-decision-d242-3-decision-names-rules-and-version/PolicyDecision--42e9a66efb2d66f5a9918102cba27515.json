@@ -4,10 +4,10 @@
   "sourceFile": "internal/execution/policy.go",
   "symbol": "PolicyDecision",
   "verdict": "keeps",
-  "note": "Every decision still names the rules that matched and the policy version; only what a rule lacked now carries the price's age.",
+  "note": "Only the D-number a field comment of PolicyDecision cites changed; the decision still has the rules that matched and the policy version.",
   "statementHash": "sha256:4fc05359de08105db26797ced646291b7a2f78630a0d10c1c2db5cbde5ad4f95",
-  "codeHash": "sha256:d73b7e724d6b281c76f2b066b4015103b4c98a81c17d28d1d358bd4d8e162dd4",
+  "codeHash": "sha256:c815b61a416a96547d06c5faf557d055d2ecac1e316b4cd79d5a970d9fd725b5",
   "startLine": 39,
   "endLine": 49,
-  "recordedAt": "2026-12-23T19:16:04.825Z"
+  "recordedAt": "2026-12-23T20:14:39.741Z"
 }

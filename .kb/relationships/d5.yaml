@@ -972,6 +972,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-63332f8331c3
+  - type: covered_by
+    from: SYM-ab9-tools-docgen-askevalresults-go-evalresult
+    to: TEST-askeval-result-names-server
+    created_at: 2026-12-23T15:40:23.426Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9668b0bfaec7
   - type: executable_for
     from: SYM-m1-fiefs-lease-test-limitof
     to: TEST-fiefs-budget
@@ -1007,3 +1014,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c83666ccf121
+  - type: executable_for
+    from: SYM-auditchain-cmd-core-auditupgrade-test-beforethechain
+    to: TEST-core-audit-upgrade
+    created_at: 2026-12-23T18:34:06.881Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10154b406238

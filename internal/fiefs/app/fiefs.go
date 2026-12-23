@@ -80,7 +80,7 @@ func (s *Fiefs) Get(ctx context.Context, id fiefs.ID) (Record, error) {
 // connection doesn't allow fails with fiefs.ErrModeConnection (D-269), and terms
 // that don't say what connection it has with fiefs.ErrUnknownConnection. While a
 // kill stands over the fief it fails with ErrKilled, also for an approval that
-// was under way when the kill began (P-86).
+// was under way when the kill began (D-275).
 func (s *Fiefs) Approve(ctx context.Context, id fiefs.ID, terms *fiefs.Terms) error {
 	return s.fund(ctx, id, &Decision{Event: fiefs.EventApprove, Approval: terms.Approval, Connection: terms.Account}, func(_ context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
 		next, err := r.Fief.Approve(terms)

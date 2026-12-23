@@ -979,20 +979,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-79db22e8f431
-  - type: implements
-    from: SYM-ask-model-askmodelclient-go-ask-model-client-permits
-    to: REQ-decision-d203-1-ask-box-model
-    created_at: 2026-11-13T18:30:44.185Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-008b18c10b37
-  - type: covered_by
-    from: SYM-ask-model-askmodelclient-go-ask-model-client-permits
-    to: TEST-ui-ask-model-page
-    created_at: 2026-11-13T18:30:44.222Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-812672c2c517
   - type: executable_for
     from: SYM-ask-limits-test-rewritehost-roundtrip
     to: TEST-plugins-model-openai-chat
@@ -1280,6 +1266,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-088673f6a9da
+  - type: implements
+    from: SYM-ask-model-ask-go-ask-response-to
+    to: REQ-decision-d231-4-view-plugin-sends-and-renders
+    created_at: 2026-12-23T10:25:47.785Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b956981141b
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-link-reset
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:39:37.611Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ce39c27294b
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-link-reset
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:39:37.630Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e5eee2a9f2e
+  - type: verified_by
+    from: SCEN-identity-audit-chain-one-writer
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:06:26.132Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a78321d6b8b
+  - type: verified_by
+    from: SCEN-identity-audit-chain-one-writer
+    to: TEST-core-audit-verify
+    created_at: 2026-12-23T16:06:26.230Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-83d7339d465b
+  - type: executable_for
+    from: SYM-hostlabel-ui-test-hosta
+    to: TEST-ui-ask-note-keyed-by-host
+    created_at: 2026-12-23T15:39:30.795Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1365b6e2e40e
+  - type: covered_by
+    from: SYM-ask-model-ask-go-ask-response-to
+    to: TEST-models-reply-says-where-served
+    created_at: 2026-12-23T15:40:05.155Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b566603056ed
   - type: implements
     from: SYM-m1-execution-lifecycle-events
     to: REQ-execution-lifecycle

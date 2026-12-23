@@ -1063,6 +1063,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a16d7e085e35
+  - type: covered_by
+    from: SYM-internal-askrun-ask-run
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:23:04.876Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3d4c2e70930
+  - type: executable_for
+    from: SYM-auditchain-identity-auditchain-test-testauditchaincheckofakepthead
+    to: TEST-identity-audit-chain-domain
+    created_at: 2026-12-23T16:09:46.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d576eb6e50b
+  - type: covered_by
+    from: SYM-internal-askrun-ask-run
+    to: TEST-askbench-rejection-reasons
+    created_at: 2026-12-23T15:27:24.045Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3258793e7f1
   - type: executable_for
     from: SYM-m1-fiefs-lease-test-want
     to: TEST-fiefs-budget
@@ -1112,13 +1133,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cd4b95726677
-  - type: executable_for
-    from: SYM-ask-followups-app-askticket-test-testaskgenerategivesbackacalltheroutereversent
-    to: TEST-models-ask-door-unsent-given-back
-    created_at: 2026-12-22T23:14:44.485Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c30e87a393c5
   - type: implements
     from: SYM-m1-fiefs-settings-mode-valid
     to: REQ-decision-d235-1-every-fief-has-a-mode

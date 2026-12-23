@@ -1154,3 +1154,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5e1d0c438d0d
+  - type: specified_by
+    from: REQ-decision-d277-1-rules-checked-again-at-approval
+    to: SCEN-execution-rules-at-routing
+    created_at: 2026-12-23T20:49:18.417Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-310d4a8aac3f

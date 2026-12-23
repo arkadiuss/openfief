@@ -15,6 +15,7 @@
 //	OPENFIEF_DSN=postgres://... core connector sync --instance NAME [--mode opening|transactions]
 //	OPENFIEF_DSN=postgres://... core enroll-link [--host localhost:8080] [--ttl 15m]
 //	OPENFIEF_DSN=postgres://... core check balances [--all]
+//	OPENFIEF_DSN=postgres://... core audit verify [--expect-head ID:HASH]
 //	core init-credentials
 //
 // `token issue` prints the new token's secret once, on stdout, and nowhere
@@ -25,6 +26,12 @@
 // owner's balance check (D-200, criterion 1) as JSON on stdout, for
 // `openfief check balances`, which runs it through Kubernetes exec with
 // the owner's kubeconfig; it logs only that the check ran, with counts.
+//
+// `audit verify` checks the audit log against its hash chain (D-250), changing
+// nothing: it prints the log's head, the newest entry's ID and hash, for the
+// owner to keep elsewhere, or the first damaged entry's ID and what is wrong
+// with it, and then exits with status 1. With --expect-head it also checks
+// that the log still holds a head kept before.
 //
 // `init-credentials` is the install's one-shot Job (D-216), run from this
 // image with its own ServiceAccount, which may only create Secrets: it makes
@@ -65,6 +72,7 @@ import (
 	"syscall"
 	"time"
 
+	identitypg "github.com/arkadiuss/openfief/internal/identity/postgres"
 	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
@@ -148,6 +156,8 @@ func run(ctx context.Context, cmd *command, out io.Writer, log *slog.Logger) err
 		})
 	case cmdCheck, cmdCheckLedger:
 		return withPool(ctx, cmd.DSN, func(d *deps) error { return runCheck(ctx, d, cmd, out, log) })
+	case cmdAuditVerify:
+		return withPool(ctx, cmd.DSN, func(d *deps) error { return verifyAudit(ctx, identitypg.New(d.pool), cmd.KeptHead, out) })
 	case cmdBind, cmdSync:
 		cl := clusterOrNil(log)
 		return withTracing(ctx, func() error {

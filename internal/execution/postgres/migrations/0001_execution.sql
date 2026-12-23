@@ -36,7 +36,7 @@ CREATE TABLE execution.policy_decision (
     rules          text[] NOT NULL,
     policy_version text   NOT NULL CHECK (policy_version <> ''),
     reservation_id text   UNIQUE,
-    -- The quote the price band judged the intent against, all missing when it judged none (P-71): what one unit costs, what
+    -- The quote the price band judged the intent against, all missing when it judged none (D-278): what one unit costs, what
     -- that price is, how many trading days old, and the smallest step, zero when it isn't known.
     band_price     execution.amount CHECK (band_price > 0),
     band_currency  text CHECK (band_currency ~ '^[A-Z]{3}$'),
@@ -49,14 +49,14 @@ CREATE TABLE execution.policy_decision (
     CONSTRAINT decision_quotes_whole CHECK (num_nulls(band_price, band_currency, band_basis, band_age_days, band_tick) IN (0, 5))
 );
 
--- The rules' second decision, on an intent the owner approved, never changed (P-85): an allow that routed it or the deny
+-- The rules' second decision, on an intent the owner approved, never changed (D-277): an allow that routed it or the deny
 -- that released it. The first one names its reservation.
 CREATE TABLE execution.routing_decision (
     intent_id      text PRIMARY KEY REFERENCES execution.intent (intent_id),
     outcome        text   NOT NULL CHECK (outcome IN ('allow', 'deny')),
     rules          text[] NOT NULL,
     policy_version text   NOT NULL CHECK (policy_version <> ''),
-    -- The quote the price band judged the intent against, all missing when it judged none (P-71): what one unit costs, what
+    -- The quote the price band judged the intent against, all missing when it judged none (D-278): what one unit costs, what
     -- that price is, how many trading days old, and the smallest step, zero when it isn't known.
     band_price     execution.amount CHECK (band_price > 0),
     band_currency  text CHECK (band_currency ~ '^[A-Z]{3}$'),
@@ -88,7 +88,7 @@ CREATE TABLE execution.broker_order (
 CREATE UNIQUE INDEX broker_order_broker_id ON execution.broker_order (account_id, broker_order_id) WHERE broker_order_id <> '';
 
 -- Every confirmation of an order's cancel that was taken, in the order they were: the first, and those that corrected
--- it (P-82). broker_at is the broker's own time of one, where it gives it, and received the order the connector got
+-- it (D-279). broker_at is the broker's own time of one, where it gives it, and received the order the connector got
 -- them in.
 CREATE TABLE execution.confirmation (
     intent_id   text NOT NULL REFERENCES execution.broker_order (intent_id),

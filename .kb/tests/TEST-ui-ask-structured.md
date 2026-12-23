@@ -1,7 +1,7 @@
 ---
 title: 'The structured answer: validation, the loop''s one retry and final round, and the page''s three kinds'
 status: active
-sourceFile: internal/views/ui/askstructured_test.go
+sourceFile: internal/ask/app/structured_test.go
 verification_scope: unit
 origin:
   kind: agent

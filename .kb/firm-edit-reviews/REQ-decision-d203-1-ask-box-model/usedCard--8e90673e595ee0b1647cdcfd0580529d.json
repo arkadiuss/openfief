@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d203-1-ask-box-model",
+  "sourceFile": "internal/views/ui/askoutcome.go",
+  "symbol": "usedCard",
+  "verdict": "keeps",
+  "note": "Draws one card the answer used, with its rows and links to this UI's pages; it reads and changes nothing. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:bb8706bd250ed2bbd545fa2ef12231fb41c175ab7eb71482125238d1ee7704f9",
+  "codeHash": "sha256:2fbbadb47137483373e56c4eddfa1b139ee478a6786c97bcbad942ddf96b3d75",
+  "startLine": 56,
+  "endLine": 65,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

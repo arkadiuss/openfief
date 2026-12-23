@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-models-router-roles-fallbacks",
+  "sourceFile": "internal/modelrouter/request.go",
+  "symbol": "Result",
+  "verdict": "keeps",
+  "note": "A result also carries where its model was served; the router picks a primary and its fallbacks as before.",
+  "statementHash": "sha256:8f7c1fe0e1cab47ca3a90f9e88694ff7c361fcc59fb0422f5e2f4920f3bc052e",
+  "codeHash": "sha256:86e1986a1f31aaed9953359de1b2404eb3acb4b7340c479166bb06d37e361994",
+  "startLine": 162,
+  "endLine": 172,
+  "recordedAt": "2026-12-23T16:34:32.605Z"
+}

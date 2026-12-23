@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-audit-every-change",
+  "sourceFile": "internal/identity/postgres/store.go",
+  "symbol": "Store.Atomically",
+  "verdict": "keeps",
+  "note": "The outermost transaction writes the queued entries before it commits and rolls back if that fails; a rolled-back savepoint drops its own entries with its changes, a kept one hands them to the outer change.",
+  "statementHash": "sha256:76bda3d68b663230d6c32dc1fc9044d5b5901518976a1dc3b8395be0cced9c11",
+  "codeHash": "sha256:f57e2bb1bc63a9767647b90975cda5ef731c74e287f7de30344ee167c12c6b83",
+  "startLine": 65,
+  "endLine": 88,
+  "recordedAt": "2026-12-23T16:20:25.548Z"
+}

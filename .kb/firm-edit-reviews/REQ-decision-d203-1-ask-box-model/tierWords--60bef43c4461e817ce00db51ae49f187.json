@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d203-1-ask-box-model",
+  "sourceFile": "internal/ask/app/tools.go",
+  "symbol": "tierWords",
+  "verdict": "keeps",
+  "note": "Moved from the UI with the same words for a withheld card's data; it names a kind of data and never the data. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:bb8706bd250ed2bbd545fa2ef12231fb41c175ab7eb71482125238d1ee7704f9",
+  "codeHash": "sha256:d81a586051e3fa0aaad2a7a1c87fca856968f780efe1eacc581cc6188a909ca3",
+  "startLine": 167,
+  "endLine": 180,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

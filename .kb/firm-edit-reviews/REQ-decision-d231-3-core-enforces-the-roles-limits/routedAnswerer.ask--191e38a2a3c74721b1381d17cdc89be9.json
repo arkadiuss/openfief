@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-3-core-enforces-the-roles-limits",
+  "sourceFile": "internal/views/ui/askmodel.go",
+  "symbol": "routedAnswerer.ask",
+  "verdict": "keeps",
+  "note": "Sends the question once and sets no limit; the core decides and enforces them all. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:3ee4a33fd4864ee3a3c85fb245b033d781128d87aa48c9b8984fdc3e01e1be18",
+  "codeHash": "sha256:ef46ae95438561520e0392f9fac1a2eb4d9d6f242c7b01d3c8e3935010f07c41",
+  "startLine": 73,
+  "endLine": 92,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

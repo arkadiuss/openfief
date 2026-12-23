@@ -8,13 +8,13 @@ tags:
   - decision:D-245
   - decision:D-248
   - decision:D-271
-  - P-86
+  - decision:D-275
 origin:
   kind: agent
   ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-  recorded_at: '2026-12-23T17:22:14.770Z'
+  recorded_at: '2026-12-23T21:20:40.296Z'
 semantic_text: While a kill of an agent, a sleeve or everything stands, no fief in its scope is approved, activated or reapproved, no intent of one is reserved, no agent's intent is routed and no agent in it is woken; a change that gives a fief authority at the same moment as a kill is refused or found by it; only the owner's approval clears a kill, once no fief in its scope is active, and clearing it activates no fief and leaves every other kill standing.
-rationale: A kill is a state, not a moment (P-86, proposed), so an approval already under way can't undo it (D-245).
+rationale: A kill is a state, not a moment (D-275), so an approval already under way can't undo it (D-245).
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
 semantic_source_hash: dbb4d483129db51d2d5c1586a7e2b92440545ddcc983dc594351c99a465bc56b
@@ -57,7 +57,7 @@ While a kill of an agent, a sleeve or everything stands, no fief in its scope is
 
 ## Context
 
-A kill is a state, not a moment (P-86, proposed), so an approval already under way can't undo it (D-245). This requirement is exploratory: it records how the implementation reads the decisions its tags name, for the author to confirm or change.
+A kill is a state, not a moment (D-275), so an approval already under way can't undo it (D-245). This requirement is exploratory: it records how the implementation reads the decisions its tags name, for the author to confirm or change.
 
 ## Source
 

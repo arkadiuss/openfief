@@ -934,11 +934,19 @@ func (x *Usage) GetOutputTokens() int64 {
 }
 
 type GenerateResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Content       string                 `protobuf:"bytes,1,opt,name=content,proto3" json:"content,omitempty"`
-	ToolCalls     []*ToolCall            `protobuf:"bytes,2,rep,name=tool_calls,json=toolCalls,proto3" json:"tool_calls,omitempty"`
-	FinishReason  FinishReason           `protobuf:"varint,3,opt,name=finish_reason,json=finishReason,proto3,enum=openfief.models.v1.FinishReason" json:"finish_reason,omitempty"`
-	Usage         *Usage                 `protobuf:"bytes,4,opt,name=usage,proto3" json:"usage,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	Content      string                 `protobuf:"bytes,1,opt,name=content,proto3" json:"content,omitempty"`
+	ToolCalls    []*ToolCall            `protobuf:"bytes,2,rep,name=tool_calls,json=toolCalls,proto3" json:"tool_calls,omitempty"`
+	FinishReason FinishReason           `protobuf:"varint,3,opt,name=finish_reason,json=finishReason,proto3,enum=openfief.models.v1.FinishReason" json:"finish_reason,omitempty"`
+	Usage        *Usage                 `protobuf:"bytes,4,opt,name=usage,proto3" json:"usage,omitempty"`
+	// Where the model was served (D-225): the base URL of the server the
+	// plugin called, as scheme, host and path with no credentials or query,
+	// such as "https://openrouter.ai/api/v1", and at OpenRouter the hosts the
+	// entry is pinned to, by their provider slugs, in order; empty when it is
+	// not pinned. The Ask box names a model evaluated for opinions only on the
+	// host it passed the opinions eval on. A plugin that sets neither reads as served from an unknown host.
+	BaseUrl       string   `protobuf:"bytes,5,opt,name=base_url,json=baseUrl,proto3" json:"base_url,omitempty"`
+	Hosts         []string `protobuf:"bytes,6,rep,name=hosts,proto3" json:"hosts,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1001,6 +1009,20 @@ func (x *GenerateResponse) GetUsage() *Usage {
 	return nil
 }
 
+func (x *GenerateResponse) GetBaseUrl() string {
+	if x != nil {
+		return x.BaseUrl
+	}
+	return ""
+}
+
+func (x *GenerateResponse) GetHosts() []string {
+	if x != nil {
+		return x.Hosts
+	}
+	return nil
+}
+
 var File_openfief_models_v1_provider_proto protoreflect.FileDescriptor
 
 const file_openfief_models_v1_provider_proto_rawDesc = "" +
@@ -1052,13 +1074,15 @@ const file_openfief_models_v1_provider_proto_rawDesc = "" +
 	"\x12json_mode_fallback\x18\x06 \x01(\bR\x10jsonModeFallback\"O\n" +
 	"\x05Usage\x12!\n" +
 	"\finput_tokens\x18\x01 \x01(\x03R\vinputTokens\x12#\n" +
-	"\routput_tokens\x18\x02 \x01(\x03R\foutputTokens\"\xe1\x01\n" +
+	"\routput_tokens\x18\x02 \x01(\x03R\foutputTokens\"\x92\x02\n" +
 	"\x10GenerateResponse\x12\x18\n" +
 	"\acontent\x18\x01 \x01(\tR\acontent\x12;\n" +
 	"\n" +
 	"tool_calls\x18\x02 \x03(\v2\x1c.openfief.models.v1.ToolCallR\ttoolCalls\x12E\n" +
 	"\rfinish_reason\x18\x03 \x01(\x0e2 .openfief.models.v1.FinishReasonR\ffinishReason\x12/\n" +
-	"\x05usage\x18\x04 \x01(\v2\x19.openfief.models.v1.UsageR\x05usage*R\n" +
+	"\x05usage\x18\x04 \x01(\v2\x19.openfief.models.v1.UsageR\x05usage\x12\x19\n" +
+	"\bbase_url\x18\x05 \x01(\tR\abaseUrl\x12\x14\n" +
+	"\x05hosts\x18\x06 \x03(\tR\x05hosts*R\n" +
 	"\fWireProtocol\x12\x1d\n" +
 	"\x19WIRE_PROTOCOL_UNSPECIFIED\x10\x00\x12#\n" +
 	"\x1fWIRE_PROTOCOL_OPENAI_COMPATIBLE\x10\x01*a\n" +

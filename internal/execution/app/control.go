@@ -92,7 +92,7 @@ func (l *BudgetLedger) Suspend(ctx context.Context, fief fiefs.ID, why fiefs.Sus
 // outcome's orders cancelled whatever the error. Killing again is safe.
 //
 // The kill is stored first, in a transaction of its own, and stands until
-// ClearKill, whatever its scope (P-86): no fief in it is approved, activated or
+// ClearKill, whatever its scope (D-275): no fief in it is approved, activated or
 // reapproved, no intent of one is reserved and none of an agent's is routed
 // meanwhile, so a fief that this doesn't find active can't become so. A scope of
 // an agent and a sleeve at once fails with fiefsapp.ErrInvalidScope.
@@ -204,7 +204,7 @@ func (l *BudgetLedger) HandOver(ctx context.Context, fief fiefs.ID) (fiefs.Holdi
 //
 // No intent waits then: what suspended the fief released its agent's, and a
 // sell-all's still open fails it with fiefs.ErrNotSettled. While a kill stands over
-// the fief it fails with fiefsapp.ErrKilled (P-86).
+// the fief it fails with fiefsapp.ErrKilled (D-275).
 func (l *BudgetLedger) Reapprove(ctx context.Context, fief fiefs.ID, r *fiefs.Reactivation) (kernel.Money, error) {
 	var rest kernel.Money
 	_, err := l.change(ctx, fief, func(ctx context.Context, s *step) error {

@@ -916,34 +916,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ef96104fc68a
-  - type: implements
-    from: SYM-ask-model-ask-pb-go-check-ask-tiers-response-get-allowed
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:36:24.544Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-662e7d20ee08
-  - type: covered_by
-    from: SYM-ask-model-ask-pb-go-check-ask-tiers-response-get-allowed
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:36:24.581Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3f60f6c870d4
-  - type: implements
-    from: SYM-ask-model-ask-connect-go-ask-model-service-client-check-ask-tiers
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:39:56.798Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-27e16401063e
-  - type: covered_by
-    from: SYM-ask-model-ask-connect-go-ask-model-service-client-check-ask-tiers
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:39:56.855Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b24fa68874ec
   - type: specified_by
     from: REQ-ui-model-page-maintainer-note
     to: SCEN-ui-model-page-maintainer-note
@@ -1042,27 +1014,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9b0ac2cd2ed6
+  - type: specified_by
+    from: REQ-decision-d231-1-conversations-run-in-the-core
+    to: SCEN-ask-core-runs-the-conversation
+    created_at: 2026-12-23T10:11:34.463Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f80f582001e
   - type: implements
-    from: SYM-d231-internal-views-ui-askmodel-askticketkey
-    to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-11-27T09:04:58.783Z
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-link-string
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:39:43.370Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-d9cbe4dec6f2
+    id: rel-bfa338c580ad
   - type: covered_by
-    from: SYM-d231-internal-views-ui-askmodel-askticketkey
-    to: TEST-ui-ask-guards
-    created_at: 2026-11-27T09:04:58.836Z
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-link-string
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:39:43.387Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-322261f08870
+    id: rel-b0a0d3f58308
   - type: executable_for
-    from: SYM-models-modelrouter-app-fakes-test-fake-providers-generate
-    to: TEST-models-ask-door-tool-call-ids
-    created_at: 2026-12-22T17:04:21.825Z
+    from: SYM-auditchain-identity-postgres-auditchain-test-verify
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:11:23.295Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-1381219e8965
+    id: rel-c554ec8e6164
+  - type: executable_for
+    from: SYM-auditchain-identity-postgres-auditchain-test-testauditentryischainedlast
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:11:33.553Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c105996b687c
   - type: covered_by
     from: SYM-m1-execution-lifecycle-anymode
     to: TEST-execution-lifecycle

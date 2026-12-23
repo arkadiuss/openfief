@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-audit-every-change",
+  "sourceFile": "internal/identity/app/audit.go",
+  "symbol": "Auditor",
+  "verdict": "keeps",
+  "note": "Only the comment changed: in a transaction e.Seq is set when the entry is written, right before the commit. The entry still commits with its change or not at all.",
+  "statementHash": "sha256:76bda3d68b663230d6c32dc1fc9044d5b5901518976a1dc3b8395be0cced9c11",
+  "codeHash": "sha256:479cb0717ea5fdba0f53cdb9c756202d45a490acfce4696e2af186ec4bab890b",
+  "startLine": 14,
+  "endLine": 22,
+  "recordedAt": "2026-12-23T16:20:25.548Z"
+}

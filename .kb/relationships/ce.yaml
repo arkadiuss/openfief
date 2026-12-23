@@ -1357,6 +1357,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0260553c7201
+  - type: executable_for
+    from: SYM-a1-internal-ask-reply-test-opinions-json
+    to: TEST-ui-ask-structured
+    created_at: 2026-12-23T10:30:52.759Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2b00668c449
   - type: implements
     from: SYM-m1-execution-brokertest-brokertest-broker-checkcash
     to: REQ-execution-simulated-broker

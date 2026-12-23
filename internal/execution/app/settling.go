@@ -34,7 +34,7 @@ type Confirmed struct {
 // and hasn't reported yet stay reserved for their fills. It asks no rule, no
 // market data and no fees, so it goes through whatever else is down (D-248).
 //
-// The broker may confirm again, and otherwise (P-82): a newer confirmation
+// The broker may confirm again, and otherwise (D-279): a newer confirmation
 // corrects the one before it (execution.Order.Correct), and what it frees on top
 // is released, each unit once, however often the figure goes down and up. The
 // caller needn't know which of two comes first. One recorded before changes
@@ -161,7 +161,7 @@ type SettledAtBooked struct {
 }
 
 // SettleAtBooked settles a cancelled order at what is booked though fills its
-// cancel confirmed never came (execution.Order.SettleAtBooked, P-82): it ends as
+// cancel confirmed never came (execution.Order.SettleAtBooked, D-279): it ends as
 // Settle ends one, and the rest of its reservation is released. Only the owner
 // does: ownerSession is the ID of their session, which the caller authenticated,
 // and it fails with fiefs.ErrOwnerNeeded without, and with

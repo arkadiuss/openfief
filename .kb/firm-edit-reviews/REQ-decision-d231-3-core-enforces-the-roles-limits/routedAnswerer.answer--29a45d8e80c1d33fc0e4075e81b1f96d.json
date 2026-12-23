@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-3-core-enforces-the-roles-limits",
+  "sourceFile": "internal/views/ui/askmodel.go",
+  "symbol": "routedAnswerer.answer",
+  "verdict": "keeps",
+  "note": "Still answers commands itself; it no longer runs a loop or its limits and leaves both to the core. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:3ee4a33fd4864ee3a3c85fb245b033d781128d87aa48c9b8984fdc3e01e1be18",
+  "codeHash": "sha256:1b9249fdd1be7deaaf309edb6a69c037e81bcb58ff47697fa01498509ad9d296",
+  "startLine": 40,
+  "endLine": 68,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

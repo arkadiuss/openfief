@@ -1,7 +1,7 @@
 ---
 title: The final round and the retry keep the whole conversation
 status: active
-sourceFile: internal/views/ui/askfinal_test.go
+sourceFile: internal/ask/app/final_test.go
 verification_scope: unit
 origin:
   kind: agent

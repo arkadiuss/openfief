@@ -3,7 +3,6 @@ package postgres
 import (
 	"context"
 	"encoding/json"
-	"errors"
 	"fmt"
 	"strconv"
 	"strings"
@@ -23,30 +22,22 @@ type refJSON struct {
 	ID   string `json:"id"`
 }
 
-// AppendAudit adds e to the audit log, in the transaction ctx carries (see
-// Atomically) or, without one, on its own. It validates e first and fails
-// without writing when it is no record the domain accepts. The table gives
-// the core's role INSERT and SELECT only (migration 0004).
+// AppendAudit adds e to the audit log, at the end of its chain (D-250). In a
+// transaction (see Atomically) it is written when that transaction is about to
+// commit, with it or not at all, and e.Seq is set then; without one, it is
+// written now. It validates e first and fails without writing when it is no
+// record the domain accepts. The table gives the core's role INSERT and SELECT
+// only (migration 0004).
 func (s *Store) AppendAudit(ctx context.Context, e *identity.AuditEntry) error {
 	if err := e.Validate(); err != nil {
 		return fmt.Errorf("appending an audit entry: %w", err)
 	}
-	refs := make([]refJSON, 0, len(e.Refs))
-	for _, r := range e.Refs {
-		refs = append(refs, refJSON{Kind: string(r.Kind), ID: r.ID})
+	p := pendingAudit{entry: *e, seq: &e.Seq}
+	if c, ok := ctx.Value(txKey{}).(*change); ok {
+		c.entries = append(c.entries, p)
+		return nil
 	}
-	blob, err := json.Marshal(refs)
-	if err != nil {
-		return fmt.Errorf("appending an audit entry: %w", err)
-	}
-	err = s.db(ctx).QueryRow(ctx, `
-		INSERT INTO identity.audit_log (at, actor_kind, actor_id, action, outcome, refs)
-		VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`,
-		e.At, string(e.Actor.Kind), e.Actor.ID, string(e.Action), string(e.Outcome), blob).Scan(&e.Seq)
-	if err != nil {
-		return fmt.Errorf("appending an audit entry (%s): %w", e.Action, err)
-	}
-	return nil
+	return s.appendNow(ctx, &p)
 }
 
 // AppendAuditOnce adds e to the audit log under key, the ID of the River job
@@ -54,30 +45,20 @@ func (s *Store) AppendAudit(ctx context.Context, e *identity.AuditEntry) error {
 // key is left as it is, so a worker that runs twice, or whose commit was not
 // acknowledged, writes the entry once (D-211). e keeps the time of the change
 // it records. It validates e first and fails without writing when it is no
-// record the domain accepts; e.Seq is set when the entry was written.
+// record the domain accepts; e.Seq is set when the entry was written. It is a
+// transaction of its own.
 func (s *Store) AppendAuditOnce(ctx context.Context, key int64, e *identity.AuditEntry) (bool, error) {
 	if err := e.Validate(); err != nil {
 		return false, fmt.Errorf("appending an audit entry: %w", err)
 	}
-	refs := make([]refJSON, 0, len(e.Refs))
-	for _, r := range e.Refs {
-		refs = append(refs, refJSON{Kind: string(r.Kind), ID: r.ID})
+	var seq int64
+	if err := s.appendNow(ctx, &pendingAudit{entry: *e, seq: &seq, job: &key}); err != nil {
+		return false, err
 	}
-	blob, err := json.Marshal(refs)
-	if err != nil {
-		return false, fmt.Errorf("appending an audit entry: %w", err)
-	}
-	err = s.db(ctx).QueryRow(ctx, `
-		INSERT INTO identity.audit_log (at, actor_kind, actor_id, action, outcome, refs, outbox_job_id)
-		VALUES ($1, $2, $3, $4, $5, $6, $7)
-		ON CONFLICT (outbox_job_id) DO NOTHING RETURNING id`,
-		e.At, string(e.Actor.Kind), e.Actor.ID, string(e.Action), string(e.Outcome), blob, key).Scan(&e.Seq)
-	if errors.Is(err, pgx.ErrNoRows) {
+	if seq == 0 {
 		return false, nil
 	}
-	if err != nil {
-		return false, fmt.Errorf("appending an audit entry (%s): %w", e.Action, err)
-	}
+	e.Seq = seq
 	return true, nil
 }
 

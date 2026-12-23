@@ -28,7 +28,7 @@ var (
 )
 
 // Confirmation is what the broker confirms filled of an order it cancelled: the
-// cumulative filled quantity, and what says which of two is the newer (P-82).
+// cumulative filled quantity, and what says which of two is the newer (D-279).
 //
 // Reference names one confirmation, so the same one delivered again is known;
 // where the broker gives none, the connector makes one that stays the same for a
@@ -119,7 +119,7 @@ type Settlement struct {
 }
 
 // Correct takes a later confirmation from the broker for an order whose cancel it
-// confirmed (P-82), which replaces the figure before it (ConfirmedFilled) and is
+// confirmed (D-279), which replaces the figure before it (ConfirmedFilled) and is
 // recorded in Confirmations. It is refused with ErrCorrectionBounds below what is
 // booked or above the order's quantity, and with ErrNoConfirmation for an order
 // with no confirmed cancel.
@@ -166,7 +166,7 @@ func (o *Order) Correct(c *Confirmation) (Order, Corrected, error) {
 }
 
 // SettleAtBooked is the owner's settling of a cancelled order at what has been
-// booked, when fills its cancel confirmed never came (P-82). The order awaits
+// booked, when fills its cancel confirmed never came (D-279). The order awaits
 // them no longer (Pending), so it commits (Commit), or its intent is released
 // when nothing of it is booked (Intent.ReleaseCancelled), and the caller releases
 // the rest of its reservation (fiefs.Fief.Release). What the broker confirmed

@@ -958,20 +958,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-24fdd8e13fac
-  - type: implements
-    from: SYM-ask-model-ask-pb-go-generate-ask-response-proto-message
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:38:32.558Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e134d80add72
-  - type: covered_by
-    from: SYM-ask-model-ask-pb-go-generate-ask-response-proto-message
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:38:32.596Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-48b31411fb88
   - type: covered_by
     from: SYM-maintainer-portfolio-maintainer-parse-answer
     to: TEST-portfolio-domain-maintainer
@@ -1077,20 +1063,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e0cde2204903
-  - type: validates
-    from: TEST-models-ask-service-tool-call-ids
-    to: REQ-decision-d231-3-tier-from-provenance-never-a-label
-    created_at: 2026-12-22T17:01:00.922Z
+  - type: executable_for
+    from: SYM-a1-internal-views-app-answer-conversation-test-test-cap-turns
+    to: TEST-ui-ask-history
+    created_at: 2026-12-23T10:33:16.011Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-3222b03ca42f
-  - type: validates
-    from: TEST-models-ask-service-tool-call-ids
-    to: SCEN-models-ask-tool-call-ids-unique
-    created_at: 2026-12-22T17:01:01.019Z
+    id: rel-f45d47c5213b
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-card-row-get-link
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:38:44.489Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-897825208c76
+    id: rel-b57804a24813
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-card-row-get-link
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:38:44.505Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf0b680df49f
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-thesis-proto-reflect
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:43:32.416Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f983f6185f4
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-thesis-proto-reflect
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:43:32.438Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1885880fc5a5
+  - type: verified_by
+    from: SCEN-identity-audit-chain-link
+    to: TEST-identity-audit-chain-domain
+    created_at: 2026-12-23T16:06:24.985Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90759543963f
+  - type: verified_by
+    from: SCEN-identity-audit-chain-link
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:06:25.115Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6739568583a1
   - type: implements
     from: SYM-m1-fiefs-lifecycle-suspensions
     to: REQ-fiefs-lifecycle
@@ -1105,13 +1126,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-39c90e3d5fb2
-  - type: executable_for
-    from: SYM-ask-followups-internal-modelrouter-connectapi-ask-test-provider-runson
-    to: TEST-models-ask-service-admit-priced
-    created_at: 2026-12-22T22:56:59.275Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-235e924f2b24
   - type: implements
     from: SYM-m1-fiefs-sellall-sellallrequest
     to: REQ-fiefs-sell-all

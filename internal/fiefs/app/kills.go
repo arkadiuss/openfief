@@ -13,7 +13,7 @@ import (
 var (
 	// ErrKilled reports a change that would give a fief authority, an approval,
 	// an activation, a reservation or an order, or an agent woken, while a kill
-	// stands over it (D-245, P-86).
+	// stands over it (D-245, D-275).
 	ErrKilled = errors.New("a kill stands")
 	// ErrFiefActive reports a kill that can't be cleared yet, since a fief in its
 	// scope is still active: the kill couldn't suspend it, and is to be repeated.
@@ -126,7 +126,7 @@ func CheckAuthority(kills Standing, was, next *fiefs.Fief) error {
 	return nil
 }
 
-// CheckWake fails with ErrKilled while a kill stands over the agent (P-86).
+// CheckWake fails with ErrKilled while a kill stands over the agent (D-275).
 // Whatever wakes an agent asks it first. It says how things are now: a kill that
 // begins just after finds the agent awake, and then refuses its intents.
 func (s *Fiefs) CheckWake(ctx context.Context, agent AgentID) error {

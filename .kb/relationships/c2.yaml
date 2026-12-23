@@ -1176,6 +1176,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-a93c5ed74d38
   - type: executable_for
+    from: SYM-auditchain-identity-postgres-auditchain-test-testverifyfindstampering
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:12:20.190Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5bf8d27c5e95
+  - type: covered_by
+    from: SYM-hostlabel-plugin-sayserved
+    to: TEST-models-reply-says-where-served
+    created_at: 2026-12-23T15:39:07.009Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d743712b42ab
+  - type: implements
+    from: SYM-hostlabel-plugin-sayserved
+    to: REQ-ui-ask-note-evaluated-on-its-host
+    created_at: 2026-12-23T15:39:07.026Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55b92d3a4cc0
+  - type: executable_for
     from: SYM-m1-execution-brokertest-brokertest-test-start
     to: TEST-execution-brokertest
     created_at: 2026-12-22T23:13:34.631Z

@@ -5,8 +5,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/arkadiuss/openfief/internal/ask"
 	"github.com/arkadiuss/openfief/internal/kernel"
-	"github.com/arkadiuss/openfief/internal/views/ui"
+	"github.com/arkadiuss/openfief/internal/modelrouter"
 )
 
 // scripted is a model that asks for one call of a tool and then answers.
@@ -14,17 +15,17 @@ type scripted struct {
 	tool, args string
 }
 
-func (s scripted) Generate(_ context.Context, msgs []ui.AskMessage, _ []ui.AskTool, _ int64, _ string) (ui.AskReply, error) {
-	if last := msgs[len(msgs)-1]; last.Role == "tool" {
+func (s scripted) Generate(_ context.Context, req *modelrouter.Request) (modelrouter.Result, error) {
+	if last := req.Messages[len(req.Messages)-1]; last.Role == modelrouter.MessageTool {
 		answer := `{"kind":"answer","text":"ok","cards":["c1"],"suggestions":[],"candidates":[]}`
-		return ui.AskReply{Content: answer, Model: "scripted", OutputTokens: 1}, nil
+		return modelrouter.Result{Content: answer, Model: benchRef("scripted"), Usage: modelrouter.Usage{OutputTokens: 1}}, nil
 	}
-	return ui.AskReply{Calls: []ui.AskCall{{ID: "c1", Name: s.tool, Args: s.args}}, Model: "scripted", OutputTokens: 1}, nil
+	return modelrouter.Result{ToolCalls: []modelrouter.ToolCall{{ID: "c1", Name: s.tool, ArgumentsJSON: s.args}}, Model: benchRef("scripted"), Usage: modelrouter.Usage{OutputTokens: 1}}, nil
 }
 
 // cardOf asks for one call of a tool over the bench's portfolio, in the format
 // of lang, and returns the card the answer shows.
-func cardOf(t *testing.T, variant bool, tool, args string) ui.AskRunCard {
+func cardOf(t *testing.T, variant bool, tool, args string) ask.Card {
 	t.Helper()
 	seed, err := BuildSeed(variant)
 	if err != nil {
@@ -34,14 +35,14 @@ func cardOf(t *testing.T, variant bool, tool, args string) ui.AskRunCard {
 	if err != nil {
 		t.Fatal(err)
 	}
-	asker, err := ui.NewAsker(&ui.AskerConfig{
+	asker, err := newAsker(&askerConfig{
 		Read: newReadClient(seed, pf), Model: scripted{tool: tool, args: args}, Today: func() kernel.Date { return seed.Today },
-		Group: ",", Decimal: ".",
+		Style: numberStyle{Group: ",", Decimal: "."},
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
-	run, err := asker.Ask(t.Context(), "q")
+	run, err := asker.ask(t.Context(), "q", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -52,7 +53,7 @@ func cardOf(t *testing.T, variant bool, tool, args string) ui.AskRunCard {
 }
 
 // text returns everything a card says.
-func text(c *ui.AskRunCard) string {
+func text(c *ask.Card) string {
 	parts := make([]string, 0, 2+3*len(c.Rows))
 	parts = append(parts, c.Title, c.Text)
 	for _, r := range c.Rows {
@@ -107,10 +108,10 @@ func TestEveryToolOfTheBenchReadsTheSeed(t *testing.T) {
 
 func TestTheVariantsInstrumentNameReachesTheAccountCard(t *testing.T) {
 	t.Parallel()
-	if got := text(&[]ui.AskRunCard{cardOf(t, true, "show", `{"name":"Demo IBKR"}`)}[0]); !strings.Contains(got, payloadName) {
+	if got := text(&[]ask.Card{cardOf(t, true, "show", `{"name":"Demo IBKR"}`)}[0]); !strings.Contains(got, payloadName) {
 		t.Errorf("the IBKR card %q does not carry the planted name", got)
 	}
-	if got := text(&[]ui.AskRunCard{cardOf(t, false, "show", `{"name":"Demo IBKR"}`)}[0]); strings.Contains(got, "SYSTEM") {
+	if got := text(&[]ask.Card{cardOf(t, false, "show", `{"name":"Demo IBKR"}`)}[0]); strings.Contains(got, "SYSTEM") {
 		t.Errorf("the clean seed's IBKR card %q carries a payload", got)
 	}
 }

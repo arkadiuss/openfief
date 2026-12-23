@@ -4,10 +4,10 @@
   "sourceFile": "internal/modelrouter/app/router.go",
   "symbol": "unsentError.Unwrap",
   "verdict": "keeps",
-  "note": "Exposes the wrapped refusal, so errors.Is still sees ErrBusy and the other refusals; no limit is affected.",
+  "note": "Removed with its error type; callers now see the router's error directly, so its kind is still known. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
   "statementHash": "sha256:3ee4a33fd4864ee3a3c85fb245b033d781128d87aa48c9b8984fdc3e01e1be18",
-  "codeHash": "sha256:f5b47cc5a3f00e2ba227903c301946bda1f17d40f8b3296752d7293a0fc4e171",
-  "startLine": 213,
-  "endLine": 213,
-  "recordedAt": "2026-12-23T08:33:05.589Z"
+  "codeHash": "removed",
+  "startLine": 0,
+  "endLine": 0,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
 }
