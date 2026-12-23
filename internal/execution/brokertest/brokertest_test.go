@@ -377,7 +377,10 @@ func cancelledBeforeAReport(t *testing.T, b *brokertest.Broker, f *fiefs.Fief, i
 	if err != nil || !ack.Filled.Equal(units(3)) || !ack.Cancelled.Equal(units(2)) {
 		t.Fatalf("Cancel = %+v, %v; want 3 filled and 2 cancelled", ack, err)
 	}
-	o = step(t)(o.Kill(ack.Filled))
+	o, breaches, err := o.Kill(ack.Filled)
+	if err != nil || len(breaches) > 0 {
+		t.Fatalf("Kill = %v, %v", breaches, err)
+	}
 	unfilled := o.Unfilled()
 	next, released, err := f.ReleaseUnfilled("res-1", &unfilled)
 	if err != nil || !released.Notional.Equal(pln(t, "40")) {

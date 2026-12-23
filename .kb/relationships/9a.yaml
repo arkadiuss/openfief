@@ -1252,3 +1252,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e23c05b701f3
+  - type: implements
+    from: SYM-m1-fiefs-fill-unattributed
+    to: REQ-fiefs-sale-past-holdings
+    created_at: 2026-12-23T03:31:31.104Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1fde0391119
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-unattributed
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T03:31:31.140Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a99a12d8591
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-unattributed
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T03:31:31.169Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ccd86f68a55

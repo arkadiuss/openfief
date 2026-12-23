@@ -259285,6 +259285,8 @@ symbols:
       - type: implements
         target: REQ-fiefs-lease-within-limit
       - type: implements
+        target: REQ-fiefs-release-never-breaches
+      - type: implements
         target: REQ-fiefs-sale-fee-nets-own-fill
   - id: SYM-m1-fiefs-fief-fief-sell
     title: Fief.Sell
@@ -259860,6 +259862,8 @@ symbols:
         target: TEST-fiefs-budget-property
       - type: implements
         target: REQ-fiefs-lease-within-limit
+      - type: implements
+        target: REQ-fiefs-release-never-breaches
       - type: implements
         target: REQ-fiefs-sale-fee-nets-own-fill
   - id: SYM-m1-fiefs-lease-budget-topup
@@ -261011,6 +261015,8 @@ symbols:
         target: REQ-execution-fills-within-order
       - type: implements
         target: REQ-fiefs-lease-within-limit
+      - type: implements
+        target: REQ-fiefs-suspension-causes
   - id: SYM-m1-fiefs-fief-holdings
     title: Holdings
     status: active
@@ -261104,8 +261110,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-budget-property
       - type: implements
         target: REQ-execution-fills-within-order
+      - type: implements
+        target: REQ-fiefs-sale-past-holdings
   - id: SYM-m1-fiefs-fill-booking-breached
     title: Booking.Breached
     status: active
@@ -261177,12 +261187,16 @@ symbols:
         target: TEST-fiefs-budget
       - type: covered_by
         target: TEST-fiefs-budget-property
+      - type: covered_by
+        target: TEST-fiefs-fief
       - type: implements
         target: REQ-execution-fills-idempotent
       - type: implements
         target: REQ-execution-fills-within-order
       - type: implements
         target: REQ-fiefs-gains-swept
+      - type: implements
+        target: REQ-fiefs-release-never-breaches
       - type: implements
         target: REQ-fiefs-sale-fee-nets-own-fill
       - type: implements
@@ -261432,6 +261446,8 @@ symbols:
         target: TEST-fiefs-budget
       - type: covered_by
         target: TEST-fiefs-budget-property
+      - type: implements
+        target: REQ-fiefs-release-never-breaches
       - type: implements
         target: REQ-fiefs-sale-fee-nets-own-fill
       - type: implements
@@ -261744,6 +261760,8 @@ symbols:
         target: TEST-fiefs-budget-property
       - type: implements
         target: REQ-execution-late-fills
+      - type: implements
+        target: REQ-fiefs-release-never-breaches
   - id: SYM-m1-fiefs-lease-smallerquantity
     title: smallerQuantity
     status: active
@@ -261774,6 +261792,8 @@ symbols:
         target: TEST-fiefs-fief
       - type: implements
         target: REQ-execution-late-fills
+      - type: implements
+        target: REQ-fiefs-release-never-breaches
   - id: SYM-m1-execution-order-fillbooking
     title: FillBooking
     status: active
@@ -261885,38 +261905,6 @@ symbols:
         target: TEST-fiefs-budget-property
       - type: implements
         target: REQ-fiefs-sale-fee-nets-own-fill
-  - id: SYM-m1-fiefs-lease-released-breached
-    title: Released.Breached
-    status: active
-    sourceFile: internal/fiefs/lease.go
-    origin:
-      kind: agent
-      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
-      recorded_at: 2026-12-23T02:46:43.064Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-fiefs-budget
-      - type: covered_by
-        target: TEST-fiefs-budget-property
-      - type: implements
-        target: REQ-fiefs-sale-fee-nets-own-fill
-  - id: SYM-m1-fiefs-lease-budget-checkrelease
-    title: Budget.checkRelease
-    status: active
-    sourceFile: internal/fiefs/lease.go
-    origin:
-      kind: agent
-      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
-      recorded_at: 2026-12-23T02:46:48.203Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-fiefs-budget
-      - type: covered_by
-        target: TEST-fiefs-budget-property
-      - type: implements
-        target: REQ-fiefs-sale-fee-nets-own-fill
   - id: SYM-m1-fiefs-fief-fief-withbudget
     title: Fief.withBudget
     status: active
@@ -261931,6 +261919,8 @@ symbols:
         target: TEST-fiefs-fief
       - type: implements
         target: REQ-fiefs-sale-fee-nets-own-fill
+      - type: implements
+        target: REQ-fiefs-suspension-causes
   - id: SYM-m1-fiefs-fill-budget-attributed
     title: Budget.attributed
     status: active
@@ -261943,6 +261933,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-budget-property
       - type: implements
         target: REQ-fiefs-sale-past-holdings
   - id: SYM-m1-fiefs-fief-brokerorder
@@ -262002,6 +261994,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-release-never-breaches
       - type: implements
         target: REQ-fiefs-sale-fee-nets-own-fill
   - id: SYM-m1-execution-brokertest-brokertest-test-testcancelackovertakesareport
@@ -262136,17 +262130,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-execution-intent
-  - id: SYM-m1-execution-intent-test-then
-    title: then
-    status: active
-    sourceFile: internal/execution/intent_test.go
-    origin:
-      kind: agent
-      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
-      recorded_at: 2026-12-23T02:49:30.279Z
-    relationships:
-      - type: executable_for
-        target: TEST-execution-intent
   - id: SYM-m1-fiefs-fief-test-revokedawaitingalatefill
     title: revokedAwaitingALateFill
     status: active
@@ -262188,17 +262171,6 @@ symbols:
       kind: agent
       ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
       recorded_at: 2026-12-23T02:49:50.334Z
-    relationships:
-      - type: executable_for
-        target: TEST-fiefs-fief
-  - id: SYM-m1-fiefs-fief-test-testfiefsuspendsonabreachingrelease
-    title: TestFiefSuspendsOnABreachingRelease
-    status: active
-    sourceFile: internal/fiefs/fief_test.go
-    origin:
-      kind: agent
-      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
-      recorded_at: 2026-12-23T02:49:55.350Z
     relationships:
       - type: executable_for
         target: TEST-fiefs-fief
@@ -262384,3 +262356,306 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-reservation-salevalue
+    title: Reservation.saleValue
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: Design session rulings on cancels, the oversell remainder, the two causes of a suspension and cancel confirmations outside the order's quantity, of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T03:30:45.044Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-budget-property
+      - type: implements
+        target: REQ-fiefs-release-never-breaches
+  - id: SYM-m1-fiefs-fill-unattributed
+    title: Unattributed
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: Design session rulings on cancels, the oversell remainder, the two causes of a suspension and cancel confirmations outside the order's quantity, of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T03:31:28.419Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-budget-property
+      - type: implements
+        target: REQ-fiefs-sale-past-holdings
+  - id: SYM-m1-fiefs-fill-breach-cause
+    title: Breach.Cause
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: Design session rulings on cancels, the oversell remainder, the two causes of a suspension and cancel confirmations outside the order's quantity, of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T03:31:38.434Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-suspension-causes
+  - id: SYM-m1-fiefs-fill-suspensionfor
+    title: SuspensionFor
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: Design session rulings on cancels, the oversell remainder, the two causes of a suspension and cancel confirmations outside the order's quantity, of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T03:31:43.625Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-suspension-causes
+  - id: SYM-m1-fiefs-fief-fief-raise
+    title: Fief.Raise
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: Design session rulings on cancels, the oversell remainder, the two causes of a suspension and cancel confirmations outside the order's quantity, of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T03:31:57.602Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-execution-late-fills
+      - type: implements
+        target: REQ-fiefs-suspension-causes
+  - id: SYM-m1-execution-intent-test-testordercancelconfirmsmorethantheorder
+    title: TestOrderCancelConfirmsMoreThanTheOrder
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on cancels, the oversell remainder, the two causes of a suspension and cancel confirmations outside the order's quantity, of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T03:32:25.656Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-activefief
+    title: activeFief
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on cancels, the oversell remainder, the two causes of a suspension and cancel confirmations outside the order's quantity, of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T03:32:31.187Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-cancelled
+    title: cancelled
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on cancels, the oversell remainder, the two causes of a suspension and cancel confirmations outside the order's quantity, of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T03:32:36.924Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-fiefs-fief-test-testfiefbreachesonthefillnottherelease
+    title: TestFiefBreachesOnTheFillNotTheRelease
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on cancels, the oversell remainder, the two causes of a suspension and cancel confirmations outside the order's quantity, of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T03:32:42.185Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-fief-test-testsuspensionfor
+    title: TestSuspensionFor
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on cancels, the oversell remainder, the two causes of a suspension and cancel confirmations outside the order's quantity, of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T03:32:47.374Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-lease-property-test-releaseraises
+    title: releaseRaises
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on cancels, the oversell remainder, the two causes of a suspension and cancel confirmations outside the order's quantity, of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T03:32:52.747Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-property-test-testreleasesneverraiseusage
+    title: TestReleasesNeverRaiseUsage
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on cancels, the oversell remainder, the two causes of a suspension and cancel confirmations outside the order's quantity, of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T03:32:58.319Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-property-test-releasesequence-releaseraises
+    title: releaseSequence.releaseRaises
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on cancels, the oversell remainder, the two causes of a suspension and cancel confirmations outside the order's quantity, of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T03:33:03.851Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-property-test-releasesequence
+    title: releaseSequence
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on cancels, the oversell remainder, the two causes of a suspension and cancel confirmations outside the order's quantity, of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T03:33:09.358Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-property-test-releasesequence-string
+    title: releaseSequence.String
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on cancels, the oversell remainder, the two causes of a suspension and cancel confirmations outside the order's quantity, of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T03:33:15.213Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-property-test-releasesequence-unfillednotional
+    title: releaseSequence.unfilledNotional
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on cancels, the oversell remainder, the two causes of a suspension and cancel confirmations outside the order's quantity, of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T03:33:20.826Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-property-test-releasesequence-prepare
+    title: releaseSequence.prepare
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on cancels, the oversell remainder, the two causes of a suspension and cancel confirmations outside the order's quantity, of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T03:33:26.335Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-property-test-releasesequences
+    title: releaseSequences
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on cancels, the oversell remainder, the two causes of a suspension and cancel confirmations outside the order's quantity, of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T03:33:31.731Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-test-testsalepastholdingsattributesprorata
+    title: TestSalePastHoldingsAttributesProRata
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on cancels, the oversell remainder, the two causes of a suspension and cancel confirmations outside the order's quantity, of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T03:33:37.097Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-execution-intent-test-checkoverconfirmed
+    title: checkOverConfirmed
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on cancels, the oversell remainder, the two causes of a suspension and cancel confirmations outside the order's quantity, of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T03:46:08.029Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-fiefs-fief-test-checkraised
+    title: checkRaised
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on cancels, the oversell remainder, the two causes of a suspension and cancel confirmations outside the order's quantity, of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T03:46:14.040Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-lease-property-test-unfilledraises
+    title: unfilledRaises
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on cancels, the oversell remainder, the two causes of a suspension and cancel confirmations outside the order's quantity, of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T03:46:19.817Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-property-test-holding
+    title: holding
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on cancels, the oversell remainder, the two causes of a suspension and cancel confirmations outside the order's quantity, of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T03:46:25.247Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-property-test-salesequences
+    title: saleSequences
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on cancels, the oversell remainder, the two causes of a suspension and cancel confirmations outside the order's quantity, of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T03:46:30.948Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-property-test-fillsequences
+    title: fillSequences
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on cancels, the oversell remainder, the two causes of a suspension and cancel confirmations outside the order's quantity, of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T03:46:36.745Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property

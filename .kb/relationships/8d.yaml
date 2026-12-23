@@ -1336,3 +1336,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d935232253b9
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-book
+    to: REQ-fiefs-suspension-causes
+    created_at: 2026-12-23T03:31:55.682Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee74968acbe8

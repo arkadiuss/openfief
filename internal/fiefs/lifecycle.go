@@ -84,10 +84,20 @@ type Suspension string
 
 // The causes of a suspension, a closed set.
 const (
-	SuspensionKill            Suspension = "kill"
-	SuspensionLeaseBreach     Suspension = "lease_breach"
+	// SuspensionKill: the owner's kill.
+	SuspensionKill Suspension = "kill"
+	// SuspensionLeaseBreach: a fill took the usage past the lease
+	// (BreachPastLease) or past what its reservation held
+	// (BreachPastReservation).
+	SuspensionLeaseBreach Suspension = "lease_breach"
+	// SuspensionDrawdownBreaker: the drawdown breaker tripped.
 	SuspensionDrawdownBreaker Suspension = "drawdown_breaker"
-	SuspensionReconciliation  Suspension = "reconciliation_mismatch"
+	// SuspensionReconciliation: the broker's report disagrees with what the
+	// fief and its orders recorded: a fill past its limit (BreachPastLimit),
+	// past its order or a cancel's confirmation of more than the order had
+	// (BreachPastOrder), or past the fief's holdings (BreachPastHoldings). It
+	// takes precedence over a lease breach raised with it (SuspensionFor).
+	SuspensionReconciliation Suspension = "reconciliation_mismatch"
 )
 
 // Suspensions returns every cause of a suspension.
