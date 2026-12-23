@@ -411,13 +411,13 @@ async function opinionsAndTheses(browser) {
     let body = await page.textContent('body');
     check(body.includes('Opinions in the Ask box') && body.includes('Turn opinions on') && !body.includes('Turn opinions off'), `${label}: the Models page does not offer opinions off`);
     check(await sideways(page) <= 0, `${label}: the Models page scrolls sideways`);
-    await Promise.all([page.waitForLoadState('networkidle'), page.click('form[action="/settings/models/opinions"] button[type="submit"]')]);
+    await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle' }), page.click('form[action="/settings/models/opinions"] button[type="submit"]')]);
     body = await page.textContent('body');
     check(body.includes('Opinions are on. The Ask box sends your question and the cards it reads (T0), prices (T2) and a suggested thesis (T1) to its model')
       && body.includes('Turn opinions off'), `${label}: turning opinions on does not name the tiers`);
     check(await sideways(page) <= 0, `${label}: the Models page scrolls sideways with opinions on`);
     await page.screenshot({ path: path.join(out, `phone${width}-light-opinions-on.png`), fullPage: true });
-    await Promise.all([page.waitForLoadState('networkidle'), page.click('form[action="/settings/models/opinions"] button[type="submit"]')]);
+    await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle' }), page.click('form[action="/settings/models/opinions"] button[type="submit"]')]);
     check((await page.textContent('body')).includes('Opinions are off.'), `${label}: opinions did not turn off again`);
 
     // The Ask box: a thesis answer is a card with its save button, and saving keeps the conversation.
@@ -1021,7 +1021,7 @@ async function passkeyCheck(browser) {
   });
   await page.goto(base + '/access', { waitUntil: 'networkidle' });
   await page.fill('#token-name', 'nightly');
-  await Promise.all([page.waitForLoadState('networkidle'), page.click('form[action="/access/tokens"] button[type="submit"]')]);
+  await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle' }), page.click('form[action="/access/tokens"] button[type="submit"]')]);
   const confirm = page.locator('[data-webauthn="check"]');
   check(await confirm.isVisible(), 'passkey check: no "Confirm with your passkey" after a refused action');
   await page.screenshot({ path: path.join(out, 'desktop-light-passkey-check.png'), fullPage: true });
@@ -1054,13 +1054,13 @@ async function people(browser) {
   check(history.includes('Access granted') && history.includes('Alice') && history.includes('Invitation cancelled'), 'history: the section lacks the grants, Alice or the cancelled invitation');
   check(await page.locator('#history-title ~ p a[href="/settings/audit"]').count() === 1, 'history: no link to the whole audit log');
   await page.fill('#viewer-name', 'Dana');
-  await Promise.all([page.waitForLoadState('networkidle'), page.click('form[action="/access/people"] button[type="submit"]')]);
+  await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle' }), page.click('form[action="/access/people"] button[type="submit"]')]);
   let body = await page.textContent('body');
   check(body.includes('Invitation for Dana created') && body.includes('/enroll#code='), 'people: no invitation link after inviting a viewer');
   check(await sideways(page) <= 0, 'people: the invitation link scrolls the page sideways at 360 px');
   await page.screenshot({ path: path.join(out, 'phone360-light-people-invited.png'), fullPage: true });
   await page.goto(base + '/access', { waitUntil: 'networkidle' });
-  await Promise.all([page.waitForLoadState('networkidle'), page.click('form[action$="/revoke"] button.danger')]);
+  await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle' }), page.click('form[action$="/revoke"] button.danger')]);
   body = await page.textContent('body');
   check(body.includes('Revoke Alice?') && body.includes('Yes, revoke Alice'), 'people: Revoke did not ask for a confirmation');
   await page.screenshot({ path: path.join(out, 'phone360-light-people-revoke.png'), fullPage: true });
@@ -1078,7 +1078,7 @@ async function auditLog(browser) {
     check(all === 12, `audit ${label}: ${all} rows, want the fake log's 12`);
     check((await page.textContent('tbody')).includes('Alice'), `audit ${label}: the viewer's sign-in is not named`);
     await page.selectOption('#audit-outcome', 'refused');
-    await Promise.all([page.waitForLoadState('networkidle'), page.click('form[aria-label="Filter the audit log"] button[type="submit"]')]);
+    await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle' }), page.click('form[aria-label="Filter the audit log"] button[type="submit"]')]);
     const refused = await page.locator('tbody tr').count();
     check(refused === 2, `audit ${label}: ${refused} refused rows, want 2`);
     check(await sideways(page) <= 0, `audit ${label}: scrolls sideways`);
