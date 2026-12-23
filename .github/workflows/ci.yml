@@ -142,7 +142,7 @@ jobs:
 
   test-race:
     # The Go tests of the packages that run goroutines, under the race detector (task test:race): the egress proxy,
-    # the operator, ingest/app, identity, modelrouter, and with a throwaway PostgreSQL valuation/postgres and cmd/core.
+    # the operator, ingest/app, identity, modelrouter, fiefs, execution, and with a throwaway PostgreSQL valuation/postgres and cmd/core.
     name: task test:race
     needs: plan
     if: needs.plan.outputs.code == 'true'

@@ -86,7 +86,9 @@ type Booked struct {
 //
 // It fails and stores nothing only when it can't be booked at all, so the
 // gateway reports it again. The fee schedule is needed only for a fill that took
-// more than its reservation held.
+// more than its reservation held. What the fill swept moves the fief's peak
+// (P-78), but a fill never waits for a valuation: the sweep is given its value
+// once the fill is stored, and Outcome.Unvalued says when it couldn't be.
 func (l *BudgetLedger) Fill(ctx context.Context, id execution.IntentID, f *execution.Fill) (Booked, error) {
 	var booked Booked
 	fief, err := l.store.Fief(ctx, id)
@@ -103,6 +105,9 @@ func (l *BudgetLedger) Fill(ctx context.Context, id execution.IntentID, f *execu
 	})
 	if err != nil {
 		return Booked{}, fmt.Errorf("booking a fill: %w", err)
+	}
+	if booked.Booking.Swept.Sign() > 0 {
+		booked.Unvalued = l.values.ValueFlows(ctx, fief) != nil
 	}
 	return booked, nil
 }

@@ -1567,17 +1567,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dad3907cb39a
-  - type: implements
-    from: SYM-m1-fiefs-postgres-save-flowvalue
-    to: REQ-fiefs-flows-and-decisions-kept
-    created_at: 2026-12-23T11:43:58.729Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4b081fd025f4
-  - type: covered_by
-    from: SYM-m1-fiefs-postgres-save-flowvalue
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-ledgerfixture-valueatonce
     to: TEST-core-budget-ledger
-    created_at: 2026-12-23T11:43:58.752Z
+    created_at: 2026-12-23T13:18:55.269Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-0a9ef3e08e5b
+    id: rel-173f0b0b60d9

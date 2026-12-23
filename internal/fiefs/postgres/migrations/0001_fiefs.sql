@@ -125,21 +125,25 @@ CREATE TABLE fiefs.cash_flow (
     fief_id      text NOT NULL REFERENCES fiefs.fief (fief_id),
     kind         text NOT NULL CHECK (kind IN ('opened', 'raised', 'lowered', 'compounded', 'swept', 'topped_up')),
     amount       fiefs.amount NOT NULL CHECK (amount > 0),
-    -- The fief's value just before and just after a flow that moved money, at the same prices, and the drawdown limit's
-    -- peak after it (P-78). Empty for the lease that opened, a compounded gain, and a sweep whose fill was booked while
-    -- the fief couldn't be valued.
-    value_before fiefs.amount,
-    value_after  fiefs.amount,
-    peak_after   fiefs.amount,
+    -- Whether it moved money into or out of an open fief, which moves the drawdown limit's peak too (P-78).
+    moves_value  boolean NOT NULL GENERATED ALWAYS AS (kind IN ('raised', 'lowered', 'swept', 'topped_up')) STORED,
     -- The fill whose gain it is.
     execution_id text REFERENCES fiefs.booking (execution_id),
     at           timestamptz NOT NULL,
-    CONSTRAINT cash_flow_valued_whole CHECK (num_nulls(value_before, value_after, peak_after) IN (0, 3)),
-    CONSTRAINT cash_flow_valued_when_moved CHECK (
-        kind = 'swept' OR (kind IN ('raised', 'lowered', 'topped_up')) = (value_before IS NOT NULL)),
     CONSTRAINT cash_flow_gain_has_fill CHECK ((kind IN ('compounded', 'swept')) = (execution_id IS NOT NULL))
 );
 CREATE INDEX cash_flow_fief ON fiefs.cash_flow (fief_id, flow_id);
+
+-- The fief's value just before and just after each flow that moved money, at the same prices, and the drawdown limit's
+-- peak after it (P-78), given once. A sweep is stored without waiting for it, so one with no row here is still to be
+-- valued, and until it is, nothing that needs the fief's peak goes through.
+CREATE TABLE fiefs.flow_value (
+    flow_id      bigint PRIMARY KEY REFERENCES fiefs.cash_flow (flow_id),
+    value_before fiefs.amount NOT NULL,
+    value_after  fiefs.amount NOT NULL,
+    peak_after   fiefs.amount NOT NULL CHECK (peak_after > 0),
+    valued_at    timestamptz NOT NULL
+);
 
 -- Every decision that set a fief's mode, settings or lease, with the approval it was made on and all of them as they
 -- were after it (D-244, D-265, D-267): the fief's row has only the current ones.
@@ -170,6 +174,17 @@ CREATE TABLE fiefs.handed_over (
     PRIMARY KEY (fief_id, isin, symbol)
 );
 
+-- The global kill (D-245): a row each time it began to stand and each time the owner cleared it. The last one says
+-- whether it stands; with none it never did. Whatever gives a fief authority reads it under the lock its writer takes.
+CREATE TABLE fiefs.global_kill (
+    generation   bigint  PRIMARY KEY CHECK (generation >= 1),
+    stands       boolean NOT NULL,
+    approval_ref text    NOT NULL,
+    at           timestamptz NOT NULL,
+    CONSTRAINT global_kill_alternates CHECK (stands = (generation % 2 = 1)),
+    CONSTRAINT global_kill_cleared_by_owner CHECK (stands = (approval_ref = ''))
+);
+
 -- What happened is never changed or removed, as in the ledger schema: a trigger binds every role, the owner included.
 CREATE FUNCTION fiefs.refuse_change() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
@@ -184,6 +199,10 @@ CREATE TRIGGER breach_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON fiefs.b
 CREATE TRIGGER handed_over_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON fiefs.handed_over
     FOR EACH STATEMENT EXECUTE FUNCTION fiefs.refuse_change();
 CREATE TRIGGER cash_flow_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON fiefs.cash_flow
+    FOR EACH STATEMENT EXECUTE FUNCTION fiefs.refuse_change();
+CREATE TRIGGER flow_value_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON fiefs.flow_value
+    FOR EACH STATEMENT EXECUTE FUNCTION fiefs.refuse_change();
+CREATE TRIGGER global_kill_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON fiefs.global_kill
     FOR EACH STATEMENT EXECUTE FUNCTION fiefs.refuse_change();
 CREATE TRIGGER decision_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON fiefs.decision
     FOR EACH STATEMENT EXECUTE FUNCTION fiefs.refuse_change();

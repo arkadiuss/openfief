@@ -38,7 +38,11 @@ const readFief = `
 			FROM fiefs.breach b WHERE b.fief_id = f.fief_id),
 		(SELECT COALESCE(json_agg(json_build_object('isin', o.isin, 'symbol', o.symbol, 'units', o.units::text)), '[]')
 			FROM fiefs.handed_over o WHERE o.fief_id = f.fief_id),
-		(SELECT COALESCE(array_agg(k.execution_id), '{}') FROM fiefs.booking k WHERE k.fief_id = f.fief_id)
+		(SELECT COALESCE(array_agg(k.execution_id), '{}') FROM fiefs.booking k WHERE k.fief_id = f.fief_id),
+		COALESCE((SELECT v.peak_after FROM fiefs.flow_value v JOIN fiefs.cash_flow c USING (flow_id) WHERE c.fief_id = f.fief_id
+			ORDER BY c.flow_id DESC LIMIT 1), 0)::text,
+		EXISTS (SELECT FROM fiefs.cash_flow c WHERE c.fief_id = f.fief_id AND c.moves_value
+			AND NOT EXISTS (SELECT FROM fiefs.flow_value v WHERE v.flow_id = c.flow_id))
 	FROM fiefs.fief f WHERE f.fief_id = $1`
 
 // fiefRow is a fief as readFief returns it.
@@ -55,6 +59,8 @@ type fiefRow struct {
 	lots                              []lotRow
 	breaches                          []breachRow
 	booked                            []string
+	peak                              string
+	unvalued                          bool
 }
 
 type reservationRow struct {
@@ -101,7 +107,7 @@ func (s *Store) Read(ctx context.Context, id fiefs.ID) (app.Record, error) {
 	err := s.db.QueryRow(ctx, readFief, string(id)).Scan(
 		&r.agent, &r.sleeve, &r.thesis, &r.version, &r.state, &r.mode, &r.suspension, &r.drawdown, &r.currency, &r.lease,
 		&r.gains, &r.ceiling, &r.reserved, &r.cost, &r.exit, &r.shortfall, &r.handedOverAt, &r.handedCost, &r.handedExit,
-		&r.reservations, &r.holdings, &r.lots, &r.breaches, &r.handedOver, &r.booked,
+		&r.reservations, &r.holdings, &r.lots, &r.breaches, &r.handedOver, &r.booked, &r.peak, &r.unvalued,
 	)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return app.Record{}, app.ErrUnknownFief
@@ -145,7 +151,7 @@ func (r *fiefRow) record(d *decoder, id fiefs.ID) app.Record {
 		f.Breaches = append(f.Breaches, fiefs.BreachRecord{Kind: fiefs.Breach(x.Kind), Cause: fiefs.StoredCause(x.Kind), Fill: fiefs.FillID(x.Fill)})
 	}
 	r.handOver(d, &f)
-	out := app.Record{Fief: f, Agent: app.AgentID(r.agent), Sleeve: app.SleeveID(r.sleeve), Thesis: r.thesis, Version: r.version}
+	out := app.Record{Fief: f, Agent: app.AgentID(r.agent), Sleeve: app.SleeveID(r.sleeve), Thesis: r.thesis, Version: r.version, Peak: d.money(r.peak), Unvalued: r.unvalued}
 	for i := range r.lots {
 		l := &r.lots[i]
 		out.Lots = append(out.Lots, ledger.Lot{

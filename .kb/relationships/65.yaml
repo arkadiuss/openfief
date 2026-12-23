@@ -1287,3 +1287,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4b50e568adbc
+  - type: implements
+    from: SYM-m1-execution-app-control-budgetledger-setglobalkill
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T12:37:23.955Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0d00036552c
+  - type: covered_by
+    from: SYM-m1-execution-app-control-budgetledger-setglobalkill
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T12:37:23.970Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b78a95bb91b
+  - type: covered_by
+    from: SYM-m1-execution-app-control-budgetledger-setglobalkill
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T12:37:23.989Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72b8b47076db

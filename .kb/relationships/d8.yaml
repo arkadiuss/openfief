@@ -1238,3 +1238,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e2bc07105e81
+  - type: implements
+    from: SYM-m1-fiefs-app-flows-flow-moved
+    to: REQ-fiefs-flows-and-decisions-kept
+    created_at: 2026-12-23T13:19:12.552Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f79f136e5da
+  - type: covered_by
+    from: SYM-m1-fiefs-app-flows-flow-moved
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T13:19:12.568Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42ee995ce5f0

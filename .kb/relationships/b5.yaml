@@ -1287,17 +1287,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bdb68a0d6572
-  - type: implements
-    from: SYM-m1-fiefs-app-flows-flowvaluer
-    to: REQ-fiefs-flows-and-decisions-kept
-    created_at: 2026-12-23T11:43:17.056Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1487109d7848
-  - type: covered_by
-    from: SYM-m1-fiefs-app-flows-flowvaluer
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-tradeddaily
     to: TEST-core-budget-ledger
-    created_at: 2026-12-23T11:43:17.083Z
+    created_at: 2026-12-23T12:55:16.906Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-575792c2c969
+    id: rel-c70ff67cc567

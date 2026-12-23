@@ -1294,3 +1294,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-223803e94779
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-race-test-ledgerfixture-activateandsubmit
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T12:34:34.653Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c901435d5d0b

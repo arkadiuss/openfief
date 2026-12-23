@@ -1504,6 +1504,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e46d4eb57e41
+  - type: implements
+    from: SYM-m1-fiefs-app-globalkill-globalkill
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T12:37:37.411Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe6458620bcc
+  - type: covered_by
+    from: SYM-m1-fiefs-app-globalkill-globalkill
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T12:37:37.431Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9247d5b6dd86
+  - type: covered_by
+    from: SYM-m1-fiefs-app-globalkill-globalkill
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T12:37:37.452Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9eb981984d77
   - type: specified_by
     from: REQ-decision-d266-1-sale-priced-below-the-latest-quote
     to: SCEN-fiefs-sale-price

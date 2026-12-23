@@ -266540,315 +266540,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-execution-rules
-  - id: SYM-ask-followups-internal-modelrouter-askticket-askticket-continue
-    title: AskTicket.Continue
-    status: active
-    sourceFile: internal/modelrouter/askticket.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: 'Ask-door follow-ups brief from the orchestrator (item 1: a ticket not bound to its question), after the alpha.2 reviews, 2026-12-22'
-      recorded_at: 2026-12-22T23:13:11.819Z
-    relationships:
-      - type: covered_by
-        target: TEST-models-ask-door-conversation
-      - type: covered_by
-        target: TEST-models-ask-ticket-conversation
-      - type: covered_by
-        target: TEST-models-ask-tickets-pg-conversation
-      - type: implements
-        target: REQ-decision-d231-3-core-enforces-the-roles-limits
-      - type: implements
-        target: REQ-models-ask-question-limits
-  - id: SYM-ask-followups-internal-modelrouter-askticket-conversationdigests
-    title: conversationDigests
-    status: active
-    sourceFile: internal/modelrouter/askticket.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: 'Ask-door follow-ups brief from the orchestrator (item 1: a ticket not bound to its question), after the alpha.2 reviews, 2026-12-22'
-      recorded_at: 2026-12-22T23:13:19.015Z
-    relationships:
-      - type: covered_by
-        target: TEST-models-ask-ticket-conversation
-      - type: implements
-        target: REQ-decision-d231-3-core-enforces-the-roles-limits
-  - id: SYM-ask-followups-internal-modelrouter-askticket-messagebytes
-    title: messageBytes
-    status: active
-    sourceFile: internal/modelrouter/askticket.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: 'Ask-door follow-ups brief from the orchestrator (item 1: a ticket not bound to its question), after the alpha.2 reviews, 2026-12-22'
-      recorded_at: 2026-12-22T23:13:26.149Z
-    relationships:
-      - type: covered_by
-        target: TEST-models-ask-ticket-conversation
-      - type: implements
-        target: REQ-decision-d231-3-core-enforces-the-roles-limits
-  - id: SYM-ask-followups-internal-modelrouter-askticket-askticket-release
-    title: AskTicket.Release
-    status: active
-    sourceFile: internal/modelrouter/askticket.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: 'Ask-door follow-ups brief from the orchestrator (item 2: a refused call still spends a slot), after the alpha.2 reviews, 2026-12-22'
-      recorded_at: 2026-12-22T23:13:33.394Z
-    relationships:
-      - type: covered_by
-        target: TEST-models-ask-door-unsent-given-back
-      - type: covered_by
-        target: TEST-models-ask-ticket-release
-      - type: implements
-        target: REQ-decision-d231-3-core-enforces-the-roles-limits
-      - type: implements
-        target: REQ-models-ask-question-limits
-  - id: SYM-ask-followups-internal-modelrouter-app-router-router-admit
-    title: Router.admit
-    status: active
-    sourceFile: internal/modelrouter/app/router.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: 'Ask-door follow-ups brief from the orchestrator (item 2: a refused call still spends a slot), after the alpha.2 reviews, 2026-12-22'
-      recorded_at: 2026-12-22T23:13:40.719Z
-    relationships:
-      - type: covered_by
-        target: TEST-models-ask-door-unsent-given-back
-      - type: implements
-        target: REQ-decision-d231-3-core-enforces-the-roles-limits
-      - type: implements
-        target: REQ-models-ask-question-limits
-  - id: SYM-ask-followups-internal-modelrouter-app-router-unsent
-    title: Unsent
-    status: active
-    sourceFile: internal/modelrouter/app/router.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: 'Ask-door follow-ups brief from the orchestrator (item 2: a refused call still spends a slot), after the alpha.2 reviews, 2026-12-22'
-      recorded_at: 2026-12-22T23:13:47.973Z
-    relationships:
-      - type: covered_by
-        target: TEST-models-ask-door-unsent-given-back
-      - type: implements
-        target: REQ-decision-d231-3-core-enforces-the-roles-limits
-      - type: implements
-        target: REQ-models-ask-question-limits
-  - id: SYM-ask-followups-internal-modelrouter-app-router-unsenterror-error
-    title: unsentError.Error
-    status: active
-    sourceFile: internal/modelrouter/app/router.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: 'Ask-door follow-ups brief from the orchestrator (item 2: a refused call still spends a slot), after the alpha.2 reviews, 2026-12-22'
-      recorded_at: 2026-12-22T23:13:55.615Z
-    relationships:
-      - type: covered_by
-        target: TEST-models-ask-door-unsent-given-back
-      - type: implements
-        target: REQ-decision-d231-3-core-enforces-the-roles-limits
-  - id: SYM-ask-followups-internal-modelrouter-app-router-unsenterror-unwrap
-    title: unsentError.Unwrap
-    status: active
-    sourceFile: internal/modelrouter/app/router.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: 'Ask-door follow-ups brief from the orchestrator (item 2: a refused call still spends a slot), after the alpha.2 reviews, 2026-12-22'
-      recorded_at: 2026-12-22T23:14:03.175Z
-    relationships:
-      - type: covered_by
-        target: TEST-models-ask-door-unsent-given-back
-      - type: implements
-        target: REQ-decision-d231-3-core-enforces-the-roles-limits
-  - id: SYM-ask-followups-askticket-test-testaskticketcontinueservesonegrowingconversation
-    title: TestAskTicketContinueServesOneGrowingConversation
-    status: active
-    sourceFile: internal/modelrouter/askticket_test.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: 'Ask-door follow-ups brief from the orchestrator (item 1: a ticket not bound to its question), after the alpha.2 reviews, 2026-12-22'
-      recorded_at: 2026-12-22T23:14:10.440Z
-    relationships:
-      - type: executable_for
-        target: TEST-models-ask-ticket-conversation
-  - id: SYM-ask-followups-askticket-test-checkcontinue
-    title: checkContinue
-    status: active
-    sourceFile: internal/modelrouter/askticket_test.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: 'Ask-door follow-ups brief from the orchestrator (item 1: a ticket not bound to its question), after the alpha.2 reviews, 2026-12-22'
-      recorded_at: 2026-12-22T23:14:17.846Z
-    relationships:
-      - type: executable_for
-        target: TEST-models-ask-ticket-conversation
-  - id: SYM-ask-followups-askticket-test-testaskticketreleasegivesbackwhattakecounted
-    title: TestAskTicketReleaseGivesBackWhatTakeCounted
-    status: active
-    sourceFile: internal/modelrouter/askticket_test.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: 'Ask-door follow-ups brief from the orchestrator (item 2: a refused call still spends a slot), after the alpha.2 reviews, 2026-12-22'
-      recorded_at: 2026-12-22T23:14:25.346Z
-    relationships:
-      - type: executable_for
-        target: TEST-models-ask-ticket-release
-  - id: SYM-ask-followups-app-askticket-test-testaskgeneraterefusesacallofanotherconversation
-    title: TestAskGenerateRefusesACallOfAnotherConversation
-    status: active
-    sourceFile: internal/modelrouter/app/askticket_test.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: 'Ask-door follow-ups brief from the orchestrator (item 1: a ticket not bound to its question), after the alpha.2 reviews, 2026-12-22'
-      recorded_at: 2026-12-22T23:14:32.975Z
-    relationships:
-      - type: executable_for
-        target: TEST-models-ask-door-conversation
-  - id: SYM-ask-followups-app-askticket-test-testaskgenerategivesbackacalltheroutereversent
-    title: TestAskGenerateGivesBackACallTheRouterNeverSent
-    status: active
-    sourceFile: internal/modelrouter/app/askticket_test.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: 'Ask-door follow-ups brief from the orchestrator (item 2: a refused call still spends a slot), after the alpha.2 reviews, 2026-12-22'
-      recorded_at: 2026-12-22T23:14:40.555Z
-    relationships:
-      - type: executable_for
-        target: TEST-models-ask-door-unsent-given-back
-  - id: SYM-ask-followups-app-askticket-test-checkrefused
-    title: checkRefused
-    status: active
-    sourceFile: internal/modelrouter/app/askticket_test.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: 'Ask-door follow-ups brief from the orchestrator (item 2: a refused call still spends a slot), after the alpha.2 reviews, 2026-12-22'
-      recorded_at: 2026-12-22T23:14:47.802Z
-    relationships:
-      - type: executable_for
-        target: TEST-models-ask-door-unsent-given-back
-  - id: SYM-ask-followups-app-askticket-test-checkallcallsleft
-    title: checkAllCallsLeft
-    status: active
-    sourceFile: internal/modelrouter/app/askticket_test.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: 'Ask-door follow-ups brief from the orchestrator (item 2: a refused call still spends a slot), after the alpha.2 reviews, 2026-12-22'
-      recorded_at: 2026-12-22T23:14:55.135Z
-    relationships:
-      - type: executable_for
-        target: TEST-models-ask-door-unsent-given-back
-  - id: SYM-ask-followups-postgres-asktickets-test-testaskticketskeeptheconversationtheyserve
-    title: TestAskTicketsKeepTheConversationTheyServe
-    status: active
-    sourceFile: internal/modelrouter/postgres/asktickets_test.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: 'Ask-door follow-ups brief from the orchestrator (item 1: a ticket not bound to its question), after the alpha.2 reviews, 2026-12-22'
-      recorded_at: 2026-12-22T23:15:02.745Z
-    relationships:
-      - type: executable_for
-        target: TEST-models-ask-tickets-pg-conversation
-  - id: SYM-ask-followups-internal-modelrouter-app-router-unsenterror
-    title: unsentError
-    status: active
-    sourceFile: internal/modelrouter/app/router.go
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    origin:
-      kind: agent
-      recorded_at: 2026-12-23T09:05:48.881Z
-    relationships:
-      - type: covered_by
-        target: TEST-models-ask-door-unsent-given-back
-      - type: implements
-        target: REQ-models-ask-question-limits
-  - id: SYM-attention-steps-after
-    title: StepsAfter
-    status: active
-    sourceFile: internal/attention/rules.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: the flaky cash checkpoint fix, 2026-12-23
-      recorded_at: 2026-12-23T09:25:47.139Z
-    relationships:
-      - type: covered_by
-        target: TEST-attention-rules
-      - type: implements
-        target: REQ-attention-reconcile
-  - id: SYM-attention-test-steps-after
-    title: TestStepsAfter
-    status: active
-    sourceFile: internal/attention/rules_test.go
-    origin:
-      kind: agent
-      ref: the flaky cash checkpoint fix, 2026-12-23
-      recorded_at: 2026-12-23T09:25:56.070Z
-    relationships:
-      - type: executable_for
-        target: TEST-attention-rules
-  - id: SYM-attention-app-test-sweep-keeps-what-is-pushed
-    title: TestSweepKeepsWhatIsPushedWhileItsCheckRuns
-    status: active
-    sourceFile: internal/attention/app/items_test.go
-    origin:
-      kind: agent
-      ref: the flaky cash checkpoint fix, 2026-12-23
-      recorded_at: 2026-12-23T09:26:05.316Z
-    relationships:
-      - type: executable_for
-        target: TEST-attention-app-items
-  - id: SYM-e2e-test-helper-wait-cnpg
-    title: waitCNPG
-    status: active
-    sourceFile: test/e2e/main_test.go
-    origin:
-      kind: agent
-      ref: the alpha.3 dependency updates, 2026-12-23
-      recorded_at: 2026-12-23T11:40:48.000Z
-    relationships:
-      - type: executable_for
-        target: TEST-e2e-bundle-install
-      - type: executable_for
-        target: TEST-e2e-demo-stack
-      - type: executable_for
-        target: TEST-e2e-upgrade-keeps-stored-data
-  - id: SYM-e2e-upgrade-test-install-published-cnpg
-    title: installPublishedCNPG
-    status: active
-    sourceFile: test/e2e/upgrade_test.go
-    origin:
-      kind: agent
-      ref: the alpha.3 dependency updates, 2026-12-23
-      recorded_at: 2026-12-23T11:40:48.000Z
-    relationships:
-      - type: executable_for
-        target: TEST-e2e-upgrade-keeps-stored-data
-  - id: SYM-e2e-upgrade-test-wait-database-restarted
-    title: waitDatabaseRestarted
-    status: active
-    sourceFile: test/e2e/upgrade_test.go
-    origin:
-      kind: agent
-      ref: the alpha.3 dependency updates, 2026-12-23
-      recorded_at: 2026-12-23T12:19:09.000Z
-    relationships:
-      - type: executable_for
-        target: TEST-e2e-upgrade-keeps-stored-data
   - id: SYM-m1-cmd-core-budgetledger-race-test-atonce
     title: atOnce
     status: active
@@ -270203,17 +269894,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-fiefs-budget-record
-  - id: SYM-m1-cmd-core-budgetledger-test-ledgersources-valueflow
-    title: ledgerSources.ValueFlow
-    status: active
-    sourceFile: cmd/core/budgetledger_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T11:42:09.878Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-budget-ledger
   - id: SYM-m1-cmd-core-budgetledger-test-testcashflowsanddecisionsarekept
     title: TestCashFlowsAndDecisionsAreKept
     status: active
@@ -270247,17 +269927,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-budget-ledger
-  - id: SYM-m1-cmd-core-budgetledger-test-testmodeisnotdecidedwithouttheaccountsconnection
-    title: TestModeIsNotDecidedWithoutTheAccountsConnection
-    status: active
-    sourceFile: cmd/core/budgetledger_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T11:42:31.432Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-budget-ledger
   - id: SYM-m1-cmd-core-budgetledger-test-testunvaluedflowstopsallbutafill
     title: TestUnvaluedFlowStopsAllButAFill
     status: active
@@ -270277,20 +269946,6 @@ symbols:
       kind: agent
       ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
       recorded_at: 2026-12-23T11:42:42.258Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: implements
-        target: REQ-fiefs-flows-and-decisions-kept
-  - id: SYM-m1-execution-app-ledger-budgetledger-valueflow
-    title: BudgetLedger.valueFlow
-    status: active
-    sourceFile: internal/execution/app/ledger.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T11:42:47.489Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -270356,21 +270011,6 @@ symbols:
         target: TEST-core-budget-ledger
       - type: implements
         target: REQ-fiefs-flows-and-decisions-kept
-  - id: SYM-m1-fiefs-app-flows-flowvaluer
-    title: FlowValuer
-    status: active
-    sourceFile: internal/fiefs/app/flows.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T11:43:13.558Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: implements
-        target: REQ-fiefs-flows-and-decisions-kept
   - id: SYM-m1-fiefs-app-flows-change-flows
     title: Change.Flows
     status: active
@@ -270399,20 +270039,6 @@ symbols:
         target: TEST-core-budget-ledger
       - type: implements
         target: REQ-fiefs-flows-and-decisions-kept
-  - id: SYM-m1-fiefs-app-flows-change-valueflow
-    title: Change.ValueFlow
-    status: active
-    sourceFile: internal/fiefs/app/flows.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T11:43:29.188Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: implements
-        target: REQ-fiefs-flows-and-decisions-kept
   - id: SYM-m1-fiefs-app-ports-decision
     title: Decision
     status: active
@@ -270428,35 +270054,6 @@ symbols:
         target: TEST-core-budget-ledger
       - type: implements
         target: REQ-fiefs-flows-and-decisions-kept
-  - id: SYM-m1-fiefs-app-ports-connection
-    title: Connection
-    status: active
-    sourceFile: internal/fiefs/app/ports.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T11:43:39.363Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: implements
-        target: REQ-fiefs-flows-and-decisions-kept
-  - id: SYM-m1-fiefs-app-ports-connection-check
-    title: Connection.Check
-    status: active
-    sourceFile: internal/fiefs/app/ports.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T11:43:44.522Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: implements
-        target: REQ-fiefs-flows-and-decisions-kept
   - id: SYM-m1-fiefs-postgres-save-queueflows
     title: queueFlows
     status: active
@@ -270465,20 +270062,6 @@ symbols:
       kind: agent
       ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
       recorded_at: 2026-12-23T11:43:49.769Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: implements
-        target: REQ-fiefs-flows-and-decisions-kept
-  - id: SYM-m1-fiefs-postgres-save-flowvalue
-    title: flowValue
-    status: active
-    sourceFile: internal/fiefs/postgres/save.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T11:43:55.023Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -270499,6 +270082,537 @@ symbols:
         target: TEST-core-budget-ledger
       - type: implements
         target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-cmd-core-budgetledger-race-test-testnofiefescapesaglobalkill
+    title: TestNoFiefEscapesAGlobalKill
+    status: active
+    sourceFile: cmd/core/budgetledger_race_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:36:59.949Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger-races
+  - id: SYM-m1-cmd-core-budgetledger-race-test-ledgerfixture-activateandsubmit
+    title: ledgerFixture.activateAndSubmit
+    status: active
+    sourceFile: cmd/core/budgetledger_race_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:37:04.422Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger-races
+  - id: SYM-m1-cmd-core-budgetledger-test-testglobalkillstandsuntiltheownerclearsit
+    title: TestGlobalKillStandsUntilTheOwnerClearsIt
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:37:08.793Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-test-testfailedglobalkillleavesnoauthority
+    title: TestFailedGlobalKillLeavesNoAuthority
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:37:12.805Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-execution-app-control-budgetledger-clearglobalkill
+    title: BudgetLedger.ClearGlobalKill
+    status: active
+    sourceFile: internal/execution/app/control.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:37:16.804Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-global-kill-stands
+  - id: SYM-m1-execution-app-control-budgetledger-setglobalkill
+    title: BudgetLedger.setGlobalKill
+    status: active
+    sourceFile: internal/execution/app/control.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:37:21.151Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-global-kill-stands
+  - id: SYM-m1-execution-app-ledger-step-checkkill
+    title: step.checkKill
+    status: active
+    sourceFile: internal/execution/app/ledger.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:37:25.450Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-global-kill-stands
+  - id: SYM-m1-execution-app-ledger-placed-routes
+    title: Placed.routes
+    status: active
+    sourceFile: internal/execution/app/ledger.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:37:29.841Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-global-kill-stands
+  - id: SYM-m1-fiefs-app-globalkill-globalkill
+    title: GlobalKill
+    status: active
+    sourceFile: internal/fiefs/app/globalkill.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:37:34.369Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-global-kill-stands
+  - id: SYM-m1-fiefs-app-globalkill-globalkills
+    title: GlobalKills
+    status: active
+    sourceFile: internal/fiefs/app/globalkill.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:37:38.951Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-global-kill-stands
+  - id: SYM-m1-fiefs-app-globalkill-checkactivation
+    title: CheckActivation
+    status: active
+    sourceFile: internal/fiefs/app/globalkill.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:37:43.472Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-global-kill-stands
+  - id: SYM-m1-fiefs-postgres-globalkill-store-globalkillstands
+    title: Store.GlobalKillStands
+    status: active
+    sourceFile: internal/fiefs/postgres/globalkill.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:37:47.841Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-global-kill-stands
+  - id: SYM-m1-fiefs-postgres-globalkill-store-setglobalkill
+    title: Store.SetGlobalKill
+    status: active
+    sourceFile: internal/fiefs/postgres/globalkill.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:37:52.296Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-global-kill-stands
+  - id: SYM-m1-fiefs-postgres-globalkill-store-stands
+    title: Store.stands
+    status: active
+    sourceFile: internal/fiefs/postgres/globalkill.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:37:56.736Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-global-kill-stands
+  - id: SYM-m1-fiefs-postgres-globalkill-store-noneactive
+    title: Store.noneActive
+    status: active
+    sourceFile: internal/fiefs/postgres/globalkill.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:38:01.396Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-global-kill-stands
+  - id: SYM-ask-followups-internal-modelrouter-askticket-askticket-continue
+    title: AskTicket.Continue
+    status: active
+    sourceFile: internal/modelrouter/askticket.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 1: a ticket not bound to its question), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:13:11.819Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-conversation
+      - type: covered_by
+        target: TEST-models-ask-ticket-conversation
+      - type: covered_by
+        target: TEST-models-ask-tickets-pg-conversation
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+      - type: implements
+        target: REQ-models-ask-question-limits
+  - id: SYM-ask-followups-internal-modelrouter-askticket-conversationdigests
+    title: conversationDigests
+    status: active
+    sourceFile: internal/modelrouter/askticket.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 1: a ticket not bound to its question), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:13:19.015Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-ticket-conversation
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-ask-followups-internal-modelrouter-askticket-messagebytes
+    title: messageBytes
+    status: active
+    sourceFile: internal/modelrouter/askticket.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 1: a ticket not bound to its question), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:13:26.149Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-ticket-conversation
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-ask-followups-internal-modelrouter-askticket-askticket-release
+    title: AskTicket.Release
+    status: active
+    sourceFile: internal/modelrouter/askticket.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 2: a refused call still spends a slot), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:13:33.394Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-unsent-given-back
+      - type: covered_by
+        target: TEST-models-ask-ticket-release
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+      - type: implements
+        target: REQ-models-ask-question-limits
+  - id: SYM-ask-followups-internal-modelrouter-app-router-router-admit
+    title: Router.admit
+    status: active
+    sourceFile: internal/modelrouter/app/router.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 2: a refused call still spends a slot), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:13:40.719Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-unsent-given-back
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+      - type: implements
+        target: REQ-models-ask-question-limits
+  - id: SYM-ask-followups-internal-modelrouter-app-router-unsent
+    title: Unsent
+    status: active
+    sourceFile: internal/modelrouter/app/router.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 2: a refused call still spends a slot), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:13:47.973Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-unsent-given-back
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+      - type: implements
+        target: REQ-models-ask-question-limits
+  - id: SYM-ask-followups-internal-modelrouter-app-router-unsenterror-error
+    title: unsentError.Error
+    status: active
+    sourceFile: internal/modelrouter/app/router.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 2: a refused call still spends a slot), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:13:55.615Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-unsent-given-back
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-ask-followups-internal-modelrouter-app-router-unsenterror-unwrap
+    title: unsentError.Unwrap
+    status: active
+    sourceFile: internal/modelrouter/app/router.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 2: a refused call still spends a slot), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:14:03.175Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-unsent-given-back
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-ask-followups-askticket-test-testaskticketcontinueservesonegrowingconversation
+    title: TestAskTicketContinueServesOneGrowingConversation
+    status: active
+    sourceFile: internal/modelrouter/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 1: a ticket not bound to its question), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:14:10.440Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-ticket-conversation
+  - id: SYM-ask-followups-askticket-test-checkcontinue
+    title: checkContinue
+    status: active
+    sourceFile: internal/modelrouter/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 1: a ticket not bound to its question), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:14:17.846Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-ticket-conversation
+  - id: SYM-ask-followups-askticket-test-testaskticketreleasegivesbackwhattakecounted
+    title: TestAskTicketReleaseGivesBackWhatTakeCounted
+    status: active
+    sourceFile: internal/modelrouter/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 2: a refused call still spends a slot), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:14:25.346Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-ticket-release
+  - id: SYM-ask-followups-app-askticket-test-testaskgeneraterefusesacallofanotherconversation
+    title: TestAskGenerateRefusesACallOfAnotherConversation
+    status: active
+    sourceFile: internal/modelrouter/app/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 1: a ticket not bound to its question), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:14:32.975Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-door-conversation
+  - id: SYM-ask-followups-app-askticket-test-testaskgenerategivesbackacalltheroutereversent
+    title: TestAskGenerateGivesBackACallTheRouterNeverSent
+    status: active
+    sourceFile: internal/modelrouter/app/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 2: a refused call still spends a slot), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:14:40.555Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-door-unsent-given-back
+  - id: SYM-ask-followups-app-askticket-test-checkrefused
+    title: checkRefused
+    status: active
+    sourceFile: internal/modelrouter/app/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 2: a refused call still spends a slot), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:14:47.802Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-door-unsent-given-back
+  - id: SYM-ask-followups-app-askticket-test-checkallcallsleft
+    title: checkAllCallsLeft
+    status: active
+    sourceFile: internal/modelrouter/app/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 2: a refused call still spends a slot), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:14:55.135Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-door-unsent-given-back
+  - id: SYM-ask-followups-postgres-asktickets-test-testaskticketskeeptheconversationtheyserve
+    title: TestAskTicketsKeepTheConversationTheyServe
+    status: active
+    sourceFile: internal/modelrouter/postgres/asktickets_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 1: a ticket not bound to its question), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:15:02.745Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-tickets-pg-conversation
+  - id: SYM-ask-followups-internal-modelrouter-app-router-unsenterror
+    title: unsentError
+    status: active
+    sourceFile: internal/modelrouter/app/router.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      recorded_at: 2026-12-23T09:05:48.881Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-unsent-given-back
+      - type: implements
+        target: REQ-models-ask-question-limits
+  - id: SYM-attention-steps-after
+    title: StepsAfter
+    status: active
+    sourceFile: internal/attention/rules.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: the flaky cash checkpoint fix, 2026-12-23
+      recorded_at: 2026-12-23T09:25:47.139Z
+    relationships:
+      - type: covered_by
+        target: TEST-attention-rules
+      - type: implements
+        target: REQ-attention-reconcile
+  - id: SYM-attention-test-steps-after
+    title: TestStepsAfter
+    status: active
+    sourceFile: internal/attention/rules_test.go
+    origin:
+      kind: agent
+      ref: the flaky cash checkpoint fix, 2026-12-23
+      recorded_at: 2026-12-23T09:25:56.070Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-rules
+  - id: SYM-attention-app-test-sweep-keeps-what-is-pushed
+    title: TestSweepKeepsWhatIsPushedWhileItsCheckRuns
+    status: active
+    sourceFile: internal/attention/app/items_test.go
+    origin:
+      kind: agent
+      ref: the flaky cash checkpoint fix, 2026-12-23
+      recorded_at: 2026-12-23T09:26:05.316Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-items
+  - id: SYM-e2e-test-helper-wait-cnpg
+    title: waitCNPG
+    status: active
+    sourceFile: test/e2e/main_test.go
+    origin:
+      kind: agent
+      ref: the alpha.3 dependency updates, 2026-12-23
+      recorded_at: 2026-12-23T11:40:48.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-bundle-install
+      - type: executable_for
+        target: TEST-e2e-demo-stack
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-e2e-upgrade-test-install-published-cnpg
+    title: installPublishedCNPG
+    status: active
+    sourceFile: test/e2e/upgrade_test.go
+    origin:
+      kind: agent
+      ref: the alpha.3 dependency updates, 2026-12-23
+      recorded_at: 2026-12-23T11:40:48.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-e2e-upgrade-test-wait-database-restarted
+    title: waitDatabaseRestarted
+    status: active
+    sourceFile: test/e2e/upgrade_test.go
+    origin:
+      kind: agent
+      ref: the alpha.3 dependency updates, 2026-12-23
+      recorded_at: 2026-12-23T12:19:09.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
   - id: SYM-m1-fiefs-sellall-sellallrequest-reservationfor
     title: SellAllRequest.reservationFor
     status: active
@@ -271099,3 +271213,353 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-execution-rules
+  - id: SYM-m1-cmd-core-budgetledger-test-ledgersources-valuation
+    title: ledgerSources.Valuation
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:55:09.087Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-test-tradeddaily
+    title: tradedDaily
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T12:55:13.816Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-race-test-testnointentisleftwaitingoutsidemanual
+    title: TestNoIntentIsLeftWaitingOutsideManual
+    status: active
+    sourceFile: cmd/core/budgetledger_race_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:05:23.436Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger-races
+  - id: SYM-m1-cmd-core-budgetledger-test-testmodefollowstheaccountsconnection
+    title: TestModeFollowsTheAccountsConnection
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:05:28.180Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-test-testmanualisleftoncenointentwaits
+    title: TestManualIsLeftOnceNoIntentWaits
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:05:32.748Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-test-ledgersources-beforeflow
+    title: ledgerSources.BeforeFlow
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:18:42.709Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-test-testflowisvaluedonceinorder
+    title: TestFlowIsValuedOnceInOrder
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:18:47.493Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-test-ledgerfixture-valueatonce
+    title: ledgerFixture.valueAtOnce
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:18:52.144Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-test-ledgerfixture-raise
+    title: ledgerFixture.raise
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:18:56.817Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-test-ledgerfixture-sweep
+    title: ledgerFixture.sweep
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:19:01.203Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-execution-app-ports-valuations
+    title: Valuations
+    status: active
+    sourceFile: internal/execution/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:19:05.400Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-fiefs-app-flows-flow-moved
+    title: Flow.moved
+    status: active
+    sourceFile: internal/fiefs/app/flows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:19:09.622Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-fiefs-app-flows-flowid
+    title: FlowID
+    status: active
+    sourceFile: internal/fiefs/app/flows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:19:14.042Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-fiefs-app-flows-storedflow
+    title: StoredFlow
+    status: active
+    sourceFile: internal/fiefs/app/flows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:19:18.480Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-fiefs-app-flows-valuearound
+    title: ValueAround
+    status: active
+    sourceFile: internal/fiefs/app/flows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:19:23.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-fiefs-app-flows-valuer
+    title: Valuer
+    status: active
+    sourceFile: internal/fiefs/app/flows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:19:27.294Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-fiefs-app-flows-fiefs-valuation
+    title: Fiefs.Valuation
+    status: active
+    sourceFile: internal/fiefs/app/flows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:19:31.687Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-fiefs-app-flows-record-checkpeak
+    title: Record.checkPeak
+    status: active
+    sourceFile: internal/fiefs/app/flows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:19:36.096Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-fiefs-app-flows-fiefs-unvaluedflows
+    title: Fiefs.UnvaluedFlows
+    status: active
+    sourceFile: internal/fiefs/app/flows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:19:40.807Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-fiefs-app-flows-fiefs-valueflow
+    title: Fiefs.ValueFlow
+    status: active
+    sourceFile: internal/fiefs/app/flows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:19:45.205Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-fiefs-app-flows-nextflow
+    title: nextFlow
+    status: active
+    sourceFile: internal/fiefs/app/flows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:19:49.583Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-fiefs-app-flows-fiefs-valueflows
+    title: Fiefs.ValueFlows
+    status: active
+    sourceFile: internal/fiefs/app/flows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:19:53.921Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-fiefs-app-ports-flowstore
+    title: FlowStore
+    status: active
+    sourceFile: internal/fiefs/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:19:58.425Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-fiefs-postgres-flows-store-unvaluedflows
+    title: Store.UnvaluedFlows
+    status: active
+    sourceFile: internal/fiefs/postgres/flows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:20:02.982Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-fiefs-postgres-flows-scanflow
+    title: scanFlow
+    status: active
+    sourceFile: internal/fiefs/postgres/flows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:20:07.817Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-fiefs-postgres-flows-store-saveflowvalue
+    title: Store.SaveFlowValue
+    status: active
+    sourceFile: internal/fiefs/postgres/flows.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:20:12.666Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-cmd-core-budgetledger-test-testreapprovalneedsalimitwiderthanthefall
+    title: TestReapprovalNeedsALimitWiderThanTheFall
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:27:27.750Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger

@@ -76,6 +76,8 @@ type Store interface {
 // Fiefs is what the use cases need of the fiefs' store
 // (internal/fiefs/app.Store).
 type Fiefs interface {
+	fiefsapp.GlobalKills
+
 	InTx(ctx context.Context, fn func(ctx context.Context) error) error
 	Read(ctx context.Context, id fiefs.ID) (fiefsapp.Record, error)
 	Lock(ctx context.Context, id fiefs.ID) (fiefsapp.Record, error)
@@ -86,6 +88,15 @@ type Fiefs interface {
 	Reserve(ctx context.Context, c *fiefsapp.Change, id fiefs.ReservationID) (bool, error)
 	// InScope returns the fiefs a kill of scope reaches.
 	InScope(ctx context.Context, scope fiefsapp.Scope) ([]fiefs.ID, error)
+}
+
+// Valuations is what the use cases need of the fiefs' own (fiefsapp.Fiefs).
+type Valuations interface {
+	// Valuation returns the fief's peak and value now, or fails with
+	// fiefsapp.ErrFlowUnvalued.
+	Valuation(ctx context.Context, r *fiefsapp.Record) (fiefs.Valuation, error)
+	// ValueFlows gives the fief's cash flows that have no value theirs.
+	ValueFlows(ctx context.Context, fief fiefs.ID) error
 }
 
 // Policy is what the owner set for a fief's rules (D-242): the parameters of
@@ -122,8 +133,9 @@ type Outcome struct {
 	Fief     fiefs.State
 	Released []execution.IntentID
 	Cancel   []execution.IntentID
-	// Unvalued says that a fill's swept gain was stored without the fief's value
-	// around it, which couldn't be read, so the drawdown limit's peak isn't
-	// moved for it (P-78). The caller raises it.
+	// Unvalued says that a gain a fill swept has no value yet, since the fief
+	// couldn't be valued, so the drawdown limit's peak isn't moved for it (P-78).
+	// The caller raises it: until fiefsapp.Fiefs.ValueFlow or ValueFlows gives it
+	// one, nothing that needs the fief's peak goes through.
 	Unvalued bool
 }

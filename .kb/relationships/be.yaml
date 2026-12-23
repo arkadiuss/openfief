@@ -1413,6 +1413,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d0e2e7fb5ba8
+  - type: verified_by
+    from: SCEN-fiefs-global-kill-stands
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T12:36:57.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ad009765e21
+  - type: verified_by
+    from: SCEN-fiefs-global-kill-stands
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T12:36:57.902Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c2216f0499b
   - type: implements
     from: SYM-m1-fiefs-lifecycle-transition
     to: REQ-decision-d239-1-fief-lifecycle-states

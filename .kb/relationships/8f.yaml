@@ -1077,13 +1077,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-771b7a576486
-  - type: executable_for
-    from: SYM-m1-cmd-core-budgetledger-test-testmodeisnotdecidedwithouttheaccountsconnection
-    to: TEST-core-budget-ledger
-    created_at: 2026-12-23T11:42:35.008Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d74c191874ec
   - type: implements
     from: SYM-m1-execution-policy-policydecision
     to: REQ-decision-d242-3-decision-names-rules-and-version

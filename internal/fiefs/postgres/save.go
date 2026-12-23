@@ -247,34 +247,21 @@ func queueFlows(b *pgx.Batch, c *app.Change) error {
 		if err != nil {
 			return err
 		}
-		v := []any{nil, nil, nil}
-		if f.Kind.MovesValue() {
-			if v, err = flowValue(c); err != nil {
-				return err
-			}
+		b.Queue("INSERT INTO fiefs.cash_flow (fief_id, kind, amount, execution_id, at) VALUES ($1, $2, $3, NULLIF($4, ''), $5)",
+			string(c.Next.ID), string(f.Kind), n, fill, c.At)
+		if !f.Kind.MovesValue() || (c.Fill != nil && c.Value == nil) {
+			continue
 		}
-		b.Queue(`
-			INSERT INTO fiefs.cash_flow (fief_id, kind, amount, value_before, value_after, peak_after, execution_id, at)
-			VALUES ($1, $2, $3, $4, $5, $6, NULLIF($7, ''), $8)`,
-			string(c.Next.ID), string(f.Kind), n, v[0], v[1], v[2], fill, c.At)
+		if c.Value == nil {
+			return app.ErrFlowUnvalued
+		}
+		v, err := nums(c.Value.Before.Amount(), c.Value.After.Amount(), c.Value.Peak.Amount())
+		if err != nil {
+			return err
+		}
+		b.Queue("INSERT INTO fiefs.flow_value (flow_id, value_before, value_after, peak_after, valued_at) VALUES (lastval(), $1, $2, $3, $4)", v[0], v[1], v[2], c.At)
 	}
 	return nil
-}
-
-// flowValue returns the fief's value before and after c's flow and its peak
-// after it, all NULL for a fill's that couldn't be valued.
-func flowValue(c *app.Change) ([]any, error) {
-	if c.Value == nil {
-		if c.Fill == nil {
-			return nil, app.ErrFlowUnvalued
-		}
-		return []any{nil, nil, nil}, nil
-	}
-	n, err := nums(c.Value.Before.Amount(), c.Value.After.Amount(), c.Value.Peak.Amount())
-	if err != nil {
-		return nil, err
-	}
-	return []any{n[0], n[1], n[2]}, nil
 }
 
 // queueDecision queues the decision c is, with what the fief's mode, settings
@@ -289,7 +276,7 @@ func queueDecision(b *pgx.Batch, c *app.Change) error {
 	}
 	var trading *bool
 	if c.Decision.Connection != "" {
-		on := c.Decision.Connection == app.ConnectionTrading
+		on := c.Decision.Connection == fiefs.ConnectionTrading
 		trading = &on
 	}
 	b.Queue(`
