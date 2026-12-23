@@ -1294,3 +1294,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2dbfd8dae0cc
+  - type: verified_by
+    from: SCEN-execution-broker-events-once
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:13:29.858Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2bfd1a62ff2
+  - type: verified_by
+    from: SCEN-execution-broker-events-once
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-23T21:13:29.929Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da8337a1708e
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-testreplicasbookeventsonce
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:19:12.780Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9de21ea53cd

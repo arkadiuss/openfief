@@ -1231,3 +1231,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ce9fba02d37d
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-gatewayfixture-wantfief
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:16:50.533Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0cb6937a8e04
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-gateway-publish
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:28:12.915Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-95d87f740e38
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-publish
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T21:28:12.984Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75d34d6348b1

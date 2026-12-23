@@ -965,3 +965,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5e364219d181
+  - type: covered_by
+    from: SYM-gateway-execution-app-gateway-newgateway
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:23:51.721Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-785e5596c357
+  - type: implements
+    from: SYM-gateway-execution-app-gateway-newgateway
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-23T21:23:51.803Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ebf819e89a86

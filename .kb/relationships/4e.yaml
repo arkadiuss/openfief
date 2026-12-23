@@ -1091,3 +1091,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-df83c2b20fa8
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-gateway-stillmine
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:27:39.673Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5628017d9965
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-stillmine
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-23T21:27:39.714Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2295affa1dd0

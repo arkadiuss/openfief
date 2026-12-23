@@ -1511,3 +1511,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7081749d99c1
+  - type: covered_by
+    from: SYM-gateway-execution-app-reconciling-gateway-unfinished
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:33:51.812Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-01f9f439a468
+  - type: implements
+    from: SYM-gateway-execution-app-reconciling-gateway-unfinished
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:33:51.916Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b934faa9ecb

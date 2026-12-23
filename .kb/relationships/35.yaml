@@ -1364,3 +1364,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a4fd617c7d59
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-test-testgatewayunderrandomfaults
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-23T21:21:39.288Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-83840be89122
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-gateway-goes
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:26:33.060Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6539096a461b
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-goes
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-23T21:26:33.170Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe9e7d02f588
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-gateway-receive
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:28:25.108Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3cb597927be0
+  - type: implements
+    from: SYM-gateway-execution-app-receiving-gateway-receive
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T21:28:25.153Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e8ab053c09b
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-forget
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:32:54.192Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a8cfab67928
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-forget
+    to: REQ-execution-cancel-without-ledger
+    created_at: 2026-12-23T21:32:54.304Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a13c328d2b9

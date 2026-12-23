@@ -1182,3 +1182,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-88492e71bad3
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-reconciledsources-reconciled
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:14:25.043Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-76e7e5cd2a3a
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-gateway-call
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:26:40.938Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9af35e6c721
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-call
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-23T21:26:41.021Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3209ccdc8848
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-gateway-touchplacements
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:36:51.785Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d3906bea92f
+  - type: implements
+    from: SYM-gateway-execution-postgres-gateway-touchplacements
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-23T21:36:51.858Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ad22acff99a

@@ -1343,3 +1343,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-357aa8a0beb8
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-testorderthebrokerrejectsreleasesitsintent
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:17:44.372Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1fa1b6531496
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-comparisons-store-compared
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:38:01.568Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-beace49b107b
+  - type: implements
+    from: SYM-gateway-execution-postgres-comparisons-store-compared
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:38:01.674Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6bffddf31b6

@@ -1224,3 +1224,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1342c1427afd
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-rulebook
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:38:55.463Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89236ce997ac
+  - type: implements
+    from: SYM-m1-execution-app-submit-budgetledger-rulebook
+    to: REQ-execution-needs-fresh-reconciliation
+    created_at: 2026-12-23T21:38:55.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16936d87f21d

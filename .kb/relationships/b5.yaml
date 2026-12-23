@@ -1350,3 +1350,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f296d3be0c7c
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-reconcile-test-testmissingcashsuspendsthefiefsthatneedit
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:21:01.421Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a66baa077ee
+  - type: covered_by
+    from: SYM-gateway-execution-app-reconciling-gateway-due
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:33:44.997Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c3044c07e16a
+  - type: implements
+    from: SYM-gateway-execution-app-reconciling-gateway-due
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:33:45.079Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ed61ff8fe6d

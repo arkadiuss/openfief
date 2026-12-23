@@ -1406,3 +1406,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b45716fe4a04
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-reconcile-test-testlatefillisexplainedforawhile
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:20:33.029Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d739affcc007

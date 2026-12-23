@@ -1021,3 +1021,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e245add99d94
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-reconciledsources
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:14:18.945Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e46f659e1c0

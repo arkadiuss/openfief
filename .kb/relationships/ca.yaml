@@ -1427,3 +1427,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6795cd0cfaf6
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-gateway-store-receive
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:36:44.029Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c389e308e9e8
+  - type: implements
+    from: SYM-gateway-execution-postgres-gateway-store-receive
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T21:36:44.143Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a6134d5d991

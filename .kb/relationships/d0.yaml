@@ -1133,3 +1133,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c974550576cf
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-testeventsarebookedoncewhatevertheirorder
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:19:06.471Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff12621d016d
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-gatewayfixture-sellall
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:19:18.881Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9f7753e6457

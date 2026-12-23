@@ -1203,3 +1203,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-367028a291da
+  - type: covered_by
+    from: SYM-gateway-execution-app-gatewaystore-gatewayfiefs
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:26:02.009Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8d13d71cc38
+  - type: implements
+    from: SYM-gateway-execution-app-gatewaystore-gatewayfiefs
+    to: REQ-execution-halt-stops-orders
+    created_at: 2026-12-23T21:26:02.096Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7d8d597b90e

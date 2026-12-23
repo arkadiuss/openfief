@@ -1161,3 +1161,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fb548a9f83c1
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-oneaccount
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:14:01.517Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca0ce3ed39e9

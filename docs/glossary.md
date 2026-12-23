@@ -202,6 +202,10 @@ These follow the author's decisions on the control plane cited in each row; thei
 | Turnover | execution | `execution.Turnover` | The value of an instrument traded on its market in one trading day, its volume times its close. The minimum-liquidity rule compares its average over the last 20 completed trading days with the owner's minimum (D-242, D-273). | volume (units), liquidity |
 | Policy decision | execution | `execution.PolicyDecision` | The result of checking an intent against the pre-trade rules (`execution.Policy`): allow or deny, with the rules matched (D-242), the policy version, and the reservation once one is made. Every rejection names the rule that made it. An intent the owner approved after it waited has a second one, made at that moment (P-85). | verdict |
 
+| Client reference | execution | `execution.ClientRef` | Our own name of an order, which the gateway gives the broker with it: the same for an intent every time, so an order is found again instead of placed twice. An order with another, or none, is the owner's own. | order ID (that is the broker's) |
+| Placement | execution | `app.Placement` | The gateway's record of placing the order of one intent, written before the broker is called. | |
+| Reconciliation | execution | `execution.Compare`, `app.Comparison` | Comparing the ledger with the broker's holdings, cash and open orders of an account, after every fill and on a schedule (D-247). A difference nothing explains suspends the fief. | |
+
 ### Later milestones
 
 Don't create code for these before their milestone.

@@ -1329,3 +1329,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a8db8b3bf1f9
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-gateway-book
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:28:58.987Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5cc582a7a047
+  - type: implements
+    from: SYM-gateway-execution-app-receiving-gateway-book
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T21:28:59.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f44bdda76490
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-cancelopen
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:33:02.136Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8bc709f5664b
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-cancelopen
+    to: REQ-execution-cancel-without-ledger
+    created_at: 2026-12-23T21:33:02.206Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ea6628f93d1
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-gateway-store-cursor
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:36:37.872Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40c595224e44
+  - type: implements
+    from: SYM-gateway-execution-postgres-gateway-store-cursor
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T21:36:37.938Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e23fda1e26f2

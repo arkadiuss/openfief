@@ -1504,3 +1504,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-38560841cacb
+  - type: covered_by
+    from: SYM-gateway-execution-app-reconciling-gateway-books
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:34:31.288Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bed454bf4623
+  - type: implements
+    from: SYM-gateway-execution-app-reconciling-gateway-books
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:34:31.363Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9db26cb7737b

@@ -1119,3 +1119,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fdc3f2bfb7b3
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-gateway-bookone
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:29:05.984Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ddf599fe0a66
+  - type: implements
+    from: SYM-gateway-execution-app-receiving-gateway-bookone
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T21:29:06.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18b50201bb82

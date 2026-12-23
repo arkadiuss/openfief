@@ -1287,3 +1287,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0a9b97f212a5
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-reconcile-test-testdifferenceofamomentsuspendsnobody
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:20:17.204Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f8f635fcbfd

@@ -1315,3 +1315,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-375313a74300
+  - type: specified_by
+    from: REQ-execution-broker-events-once
+    to: SCEN-execution-broker-events-once
+    created_at: 2026-12-23T21:13:32.021Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9eca1bccaca0
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-reconcile-test-gatewayfixture-wantfindings
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:19:48.905Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8f495e2a591
+  - type: covered_by
+    from: SYM-gateway-execution-app-gateway-freshness-check
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:24:22.292Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b208774ff926
+  - type: implements
+    from: SYM-gateway-execution-app-gateway-freshness-check
+    to: REQ-execution-needs-fresh-reconciliation
+    created_at: 2026-12-23T21:24:22.383Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-488f43f410e5
+  - type: covered_by
+    from: SYM-gateway-execution-app-gatewaystore-placement-order
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:24:39.415Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b218e76c44a9
+  - type: implements
+    from: SYM-gateway-execution-app-gatewaystore-placement-order
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-23T21:24:39.456Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c0fa1fa485f

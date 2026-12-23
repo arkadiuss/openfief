@@ -1469,3 +1469,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-94391a060f96
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-flakystore-unmatched
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:15:02.686Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68db79ddb84c
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-test-history-differs
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-23T21:23:21.482Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90b9ff10db26
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-gateway-withdraw
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:27:53.103Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-879347af640c
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-withdraw
+    to: REQ-execution-halt-stops-orders
+    created_at: 2026-12-23T21:27:53.187Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4d5ee4ec105
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-neverplaced
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:32:33.175Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b701de1e92b
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-neverplaced
+    to: REQ-execution-halt-stops-orders
+    created_at: 2026-12-23T21:32:33.239Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-565c710dd32b

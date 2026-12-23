@@ -1469,3 +1469,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-83b5b71f0bba
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-gatewayfixture-routed
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:16:10.941Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8bb160fbd13

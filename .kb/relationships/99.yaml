@@ -1315,3 +1315,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b87b9775c492
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-testclock-now
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:13:49.982Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5420bc42ff0d
+  - type: covered_by
+    from: SYM-gateway-execution-app-reconciling-gateway-match
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:34:18.377Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4af0d20120b3
+  - type: implements
+    from: SYM-gateway-execution-app-reconciling-gateway-match
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:34:18.446Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df93ddac7bec

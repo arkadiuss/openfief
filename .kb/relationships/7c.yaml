@@ -1427,3 +1427,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-effac40596bf
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-gatewayfixture-want
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:16:44.822Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a1c4cda959e

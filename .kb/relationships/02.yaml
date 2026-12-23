@@ -1441,3 +1441,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5c89c5fbf710
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-cancelscope
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:31:01.317Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b5c422b11af
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-cancelscope
+    to: REQ-execution-cancel-without-ledger
+    created_at: 2026-12-23T21:31:01.440Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-afdb9ebf2183
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-comparisons-insertfinding
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:38:09.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb18f2f64f35
+  - type: implements
+    from: SYM-gateway-execution-postgres-comparisons-insertfinding
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:38:09.976Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0734da20cf6

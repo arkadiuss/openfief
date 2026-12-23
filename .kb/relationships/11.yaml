@@ -1287,3 +1287,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-374941872523
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-testcancelsgooutwithouttheledger
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:18:35.414Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7cf0ceb6aa74

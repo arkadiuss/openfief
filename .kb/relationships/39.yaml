@@ -1147,3 +1147,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-baa14786f52b
+  - type: specified_by
+    from: REQ-execution-cancel-without-ledger
+    to: SCEN-execution-cancel-without-ledger
+    created_at: 2026-12-23T21:13:26.771Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca2718fd2352

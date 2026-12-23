@@ -1427,3 +1427,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5f82eb5b186d
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-notsent
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:27:59.735Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3466edcdf1c
+  - type: implements
+    from: SYM-gateway-execution-app-placing-notsent
+    to: REQ-execution-halt-stops-orders
+    created_at: 2026-12-23T21:27:59.791Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4cbdb02c251
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-gateway-store-booked
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:37:21.666Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-321d06ad572c
+  - type: implements
+    from: SYM-gateway-execution-postgres-gateway-store-booked
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T21:37:21.772Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd38f19adccb
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-comparisons-store-latefills
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:38:48.026Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0023b515527f
+  - type: implements
+    from: SYM-gateway-execution-postgres-comparisons-store-latefills
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:38:48.127Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26586a0a7703

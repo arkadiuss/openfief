@@ -1595,3 +1595,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-32f88a2b91be
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-gateway-store-placement
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:35:17.125Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73330ff57b3e
+  - type: implements
+    from: SYM-gateway-execution-postgres-gateway-store-placement
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-23T21:35:17.217Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd639fcec1f2

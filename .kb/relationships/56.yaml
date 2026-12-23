@@ -1245,3 +1245,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-817db4d2795a
+  - type: covered_by
+    from: SYM-gateway-execution-app-reconciling-gateway-suspend
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:34:11.870Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d75e1d82cfd1
+  - type: implements
+    from: SYM-gateway-execution-app-reconciling-gateway-suspend
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:34:11.911Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-278f29f102e3

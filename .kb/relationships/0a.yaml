@@ -1525,3 +1525,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d517cb5e7176
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-ref
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:16:16.456Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-27ef38e1f0ee

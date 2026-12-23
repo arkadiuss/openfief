@@ -1441,3 +1441,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4bc2056e16e5
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-flakystore-fail
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:15:10.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1f42309db85
+  - type: covered_by
+    from: SYM-gateway-execution-app-reconciling-gateway-addshare
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:34:37.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dfc346c10f4b
+  - type: implements
+    from: SYM-gateway-execution-app-reconciling-gateway-addshare
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:34:37.836Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cdce8f0749d7

@@ -1028,3 +1028,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-38c1482e5486
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-flakystore-working
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:14:55.434Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c35f1722648
+  - type: covered_by
+    from: SYM-gateway-execution-app-gateway-gatewayparams-check
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:23:33.560Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7208c2490ff0
+  - type: implements
+    from: SYM-gateway-execution-app-gateway-gatewayparams-check
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-23T21:23:33.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ed877c5b646

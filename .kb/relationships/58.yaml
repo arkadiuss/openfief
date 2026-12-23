@@ -1259,3 +1259,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6232b85c9b91
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-inscope
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:33:18.158Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-250a5ce0dff7
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-inscope
+    to: REQ-execution-cancel-without-ledger
+    created_at: 2026-12-23T21:33:18.222Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce7117abfe40

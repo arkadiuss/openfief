@@ -1329,3 +1329,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-51a60b5da5f2
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-gatewayfixture-placingfails
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:17:14.339Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75451d9cae8f
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-gateway-claim
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:26:54.715Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c4b65194484
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-claim
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-23T21:26:54.800Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d16d97e567c6
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-stopworking
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:31:39.359Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8ffd408bc57
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-stopworking
+    to: REQ-execution-halt-stops-orders
+    created_at: 2026-12-23T21:31:39.441Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bcd11d7357e6

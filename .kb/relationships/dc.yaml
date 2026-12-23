@@ -1133,3 +1133,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-749f11443bb1
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-gateway-lookup
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:27:27.139Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c26fcf94b5ea
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-lookup
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-23T21:27:27.195Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f2630f6ea91

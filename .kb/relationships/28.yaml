@@ -1490,3 +1490,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0bdcde70ca2c
+  - type: specified_by
+    from: REQ-execution-needs-fresh-reconciliation
+    to: SCEN-execution-needs-fresh-reconciliation
+    created_at: 2026-12-23T21:13:37.661Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26cc8bc1e121

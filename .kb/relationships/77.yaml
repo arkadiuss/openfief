@@ -1259,3 +1259,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-114aa53798ca
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-flakystore-check
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:15:17.208Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4dcdaab3754f

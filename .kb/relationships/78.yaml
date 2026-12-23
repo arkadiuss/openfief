@@ -1469,3 +1469,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2d529359b256
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-reconcile-test-testoverreportedcancelwaitsforthecorrection
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:20:40.816Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f55ec83ea221
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-gateway-store-placement-exported
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:35:36.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5f318700b79
+  - type: implements
+    from: SYM-gateway-execution-postgres-gateway-store-placement-exported
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-23T21:35:36.940Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f27392523478

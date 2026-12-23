@@ -1189,3 +1189,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bd9ce250b45a
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-gateway-store-match
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:36:24.101Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c313865561b0
+  - type: implements
+    from: SYM-gateway-execution-postgres-gateway-store-match
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:36:24.187Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4ea2c7a8209

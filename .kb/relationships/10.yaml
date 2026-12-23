@@ -1406,3 +1406,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-317183fbf52b
+  - type: verified_by
+    from: SCEN-execution-cancel-without-ledger
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:13:25.177Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da3e33058c3c
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-replica
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:15:32.473Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-115e26b5ab35
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-gatewayfixture-run
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:15:59.931Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f929916c88d
+  - type: covered_by
+    from: SYM-gateway-execution-app-gateway-freshness-reconciled
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:24:16.025Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a7c3995fd301
+  - type: implements
+    from: SYM-gateway-execution-app-gateway-freshness-reconciled
+    to: REQ-execution-needs-fresh-reconciliation
+    created_at: 2026-12-23T21:24:16.121Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d060cd5dd269

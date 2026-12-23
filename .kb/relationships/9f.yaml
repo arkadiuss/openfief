@@ -1056,3 +1056,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-493c8c906091
+  - type: covered_by
+    from: SYM-gateway-execution-app-gatewaystore-gatewaystore
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:25:55.296Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af483bed4f5b
+  - type: implements
+    from: SYM-gateway-execution-app-gatewaystore-gatewaystore
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-23T21:25:55.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23a5ace0a853

@@ -1455,3 +1455,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-679efb8d0aca
+  - type: verified_by
+    from: SCEN-execution-halt-stops-orders
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:13:20.221Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86c52d3d481d
+  - type: verified_by
+    from: SCEN-execution-halt-stops-orders
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-23T21:13:20.292Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7129b08df399
+  - type: verified_by
+    from: SCEN-execution-needs-fresh-reconciliation
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:13:35.915Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f20b234edcb5

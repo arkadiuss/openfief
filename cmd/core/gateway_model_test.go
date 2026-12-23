@@ -1,0 +1,347 @@
+package main
+
+import (
+	"fmt"
+	"math/rand/v2"
+	"os"
+	"slices"
+	"strconv"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/arkadiuss/openfief/internal/execution"
+	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
+	"github.com/arkadiuss/openfief/internal/execution/brokertest"
+	"github.com/arkadiuss/openfief/internal/fiefs"
+	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	"github.com/arkadiuss/openfief/internal/kernel"
+)
+
+// historySize says how many random histories there are, how many steps each has,
+// and the seed of the first.
+type historySize struct {
+	runs, steps, seed int
+}
+
+// modelSize returns how many random histories to make, how long each is and the
+// seed of the first: few and short ones, unless the environment says otherwise.
+// The long run:
+//
+//	OPENFIEF_GATEWAY_RUNS=200 OPENFIEF_GATEWAY_STEPS=200 task test:pg -- -run TestGatewayUnderRandomFaults
+func modelSize(t *testing.T) historySize {
+	t.Helper()
+	size := historySize{runs: 10, steps: 80, seed: 1}
+	for name, n := range map[string]*int{"OPENFIEF_GATEWAY_RUNS": &size.runs, "OPENFIEF_GATEWAY_STEPS": &size.steps, "OPENFIEF_GATEWAY_SEED": &size.seed} {
+		if v := os.Getenv(name); v != "" {
+			var err error
+			*n, err = strconv.Atoi(v)
+			noErr(t, name, err)
+		}
+	}
+	return size
+}
+
+// TestGatewayUnderRandomFaults makes random histories of two fiefs' intents, the
+// broker's fills and faults, crashes, kills and the owner's own trades. Whatever
+// happens the broker has at most one order for an intent and no fief reserves or
+// spends more than its lease; and once the faults end, the ledger and the broker
+// agree or the fief is suspended.
+func TestGatewayUnderRandomFaults(t *testing.T) {
+	t.Parallel()
+	size := modelSize(t)
+	for run := range size.runs {
+		seed := uint64(size.seed + run) //nolint:gosec // a seed is any number
+		t.Run(fmt.Sprintf("seed %d", seed), func(t *testing.T) {
+			t.Parallel()
+			h := &history{
+				gatewayFixture: newGatewayFixture(t), rng: rand.New(rand.NewPCG(seed, seed)), //nolint:gosec // a test's history is to be repeated
+			}
+			h.trading(t, "fief-1")
+			h.trading(t, "fief-2")
+			h.replicas = []replica{h.replica, h.newReplica(t)}
+			for range size.steps {
+				h.step(t)
+				h.wantBounds(t)
+			}
+			h.settleDown(t)
+			h.wantAgreement(t)
+			if t.Failed() {
+				t.Logf("the history:\n%s", strings.Join(h.did, "\n"))
+			}
+		})
+	}
+}
+
+// history is one random history.
+type history struct {
+	*gatewayFixture
+
+	rng      *rand.Rand
+	replicas []replica
+	sent     []execution.IntentID
+	// delayed is how long an order has been on its way to the broker.
+	delayed time.Duration
+	did     []string
+}
+
+// step does one random thing.
+func (h *history) step(t *testing.T) {
+	t.Helper()
+	steps := []struct {
+		weight int
+		name   string
+		do     func(*testing.T)
+	}{
+		{25, "submit", h.submitOne},
+		{25, "fill", h.fillOne},
+		{30, "run", h.runOne},
+		{10, "wait", h.wait},
+		{15, "fault", h.breakSomething},
+		{5, "cancel", h.cancelOne},
+		{2, "kill", h.killAll},
+		{8, "reapprove", h.reapprove},
+		{4, "owner buys", h.ownerBuys},
+	}
+	total := 0
+	for i := range steps {
+		total += steps[i].weight
+	}
+	n := h.rng.IntN(total)
+	for i := range steps {
+		if n -= steps[i].weight; n < 0 {
+			h.did = append(h.did, steps[i].name)
+			steps[i].do(t)
+			return
+		}
+	}
+}
+
+// notef adds what the step found to the history.
+func (h *history) notef(format string, args ...any) {
+	h.did = append(h.did, "  "+fmt.Sprintf(format, args...))
+}
+
+// submitOne submits and routes an intent, which may be refused.
+func (h *history) submitOne(t *testing.T) {
+	t.Helper()
+	fief := []fiefs.ID{"fief-1", "fief-2"}[h.rng.IntN(2)]
+	side := []execution.Side{execution.SideBuy, execution.SideBuy, execution.SideSell}[h.rng.IntN(3)]
+	id := fmt.Sprintf("intent-%d", len(h.did))
+	i, err := h.replica.ledger.Submit(t.Context(), h.submission(t, fief, id, side, 1+h.rng.Int64N(20)))
+	if err != nil || i.State != execution.StateReserved {
+		h.notef("%s of %s: %s, %v", id, fief, i.State, err)
+		return
+	}
+	if _, err := h.replica.ledger.Route(t.Context(), i.ID); err != nil {
+		h.notef("routing: %v", err)
+		return
+	}
+	h.notef("%s: %s %s for %s", id, side, i.Quantity, fief)
+	h.sent = append(h.sent, i.ID)
+}
+
+// fillOne has the broker fill some of an open order, and report it now or late.
+func (h *history) fillOne(t *testing.T) {
+	t.Helper()
+	open := h.broker.OpenOrders()
+	if len(open) == 0 {
+		return
+	}
+	o := &open[h.rng.IntN(len(open))]
+	left := o.Remaining().Decimal().Cmp(kernel.NewDecimal(1, 0))
+	n := o.Remaining()
+	if left > 0 && h.rng.IntN(2) == 0 {
+		n = quantity(1)
+	}
+	fill := h.conn.Fill
+	if h.rng.IntN(4) == 0 {
+		fill = h.conn.FillLate
+		h.notef("late")
+	}
+	_, err := fill(o.Order.BrokerID, n)
+	noErr(t, "filling", err)
+	h.notef("%s: %s", o.Order.BrokerID, n)
+}
+
+// runOne runs one of the replicas, whose errors are the faults'.
+func (h *history) runOne(t *testing.T) {
+	t.Helper()
+	if err := h.replicas[h.rng.IntN(len(h.replicas))].gateway.Run(t.Context()); err != nil {
+		h.notef("%v", err)
+	}
+	h.replicas[0].store.fail()
+}
+
+// wait has time pass. An order on its way reaches the broker by the time the
+// broker port promises: within Settle of the end of the call.
+func (h *history) wait(*testing.T) {
+	d := time.Duration(1+h.rng.IntN(20)) * time.Second
+	p := gatewayParams()
+	if h.delayed += d; h.conn.Delayed() == 0 || h.delayed >= p.CallTimeout+p.Settle {
+		h.conn.Land()
+		h.delayed = 0
+	}
+	h.clock.pass(d)
+}
+
+// reapprove has the owner clear the kill and approve the fiefs again, where they
+// can.
+func (h *history) reapprove(t *testing.T) {
+	t.Helper()
+	if err := h.replica.ledger.ClearKill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerApproval); err != nil {
+		h.notef("clearing: %v", err)
+	}
+	for _, id := range []fiefs.ID{"fief-1", "fief-2"} {
+		if r := h.get(t, id); r.Fief.State != fiefs.StateSuspended {
+			continue
+		}
+		_, err := h.replica.ledger.Reapprove(t.Context(), id, &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: ownerApproval})
+		h.notef("%s: %v", id, err)
+	}
+}
+
+// breakSomething switches a fault on, or all of them off.
+func (h *history) breakSomething(*testing.T) {
+	faults := []func(){
+		func() { h.conn.FaultNext(brokertest.LoseReply) },
+		func() { h.conn.FaultNext(brokertest.LoseRequest) },
+		func() { h.conn.FaultNext(brokertest.DelayRequest) },
+		func() { h.conn.FaultNextCancel(brokertest.LoseReply) },
+		func() { h.conn.FaultNextCancel(brokertest.LoseRequest) },
+		func() { h.conn.OverReportNext(quantity(1)) },
+		h.conn.Repeat, h.conn.Hold, h.conn.Release, h.conn.Land, h.conn.Disconnect, h.conn.Reconnect, h.conn.Reconnect, h.conn.Freeze, h.conn.Thaw,
+		h.broker.RejectNext,
+		func() { h.replicas[0].store.fail("End") },
+		func() { h.replicas[0].store.fail("Booked") },
+	}
+	n := h.rng.IntN(len(faults))
+	h.notef("fault %d", n)
+	faults[n]()
+}
+
+// cancelOne cancels an intent's order, if it can.
+func (h *history) cancelOne(t *testing.T) {
+	t.Helper()
+	if len(h.sent) == 0 {
+		return
+	}
+	id := h.sent[h.rng.IntN(len(h.sent))]
+	event := []execution.Event{execution.EventCancel, execution.EventExpire}[h.rng.IntN(2)]
+	h.notef("%s of %s: %v", event, id, h.gateway.Cancel(t.Context(), id, event))
+}
+
+func (h *history) killAll(t *testing.T) {
+	t.Helper()
+	h.notef("%v", h.halts()["kill"](t.Context()))
+}
+
+func (h *history) ownerBuys(t *testing.T) {
+	t.Helper()
+	h.ownerTrades(t, execution.SideBuy, 1+h.rng.Int64N(5))
+}
+
+// wantBounds fails the test if the broker has two orders for one intent, or a
+// fief uses more than its lease.
+func (h *history) wantBounds(t *testing.T) {
+	t.Helper()
+	for _, id := range h.sent {
+		for _, fief := range []fiefs.ID{"fief-1", "fief-2"} {
+			if n := len(h.conn.IDs(ref(fief, string(id)))); n > 1 {
+				t.Fatalf("the broker has %d orders for %s\n%s", n, id, strings.Join(h.did, "\n"))
+			}
+		}
+	}
+	for _, id := range []fiefs.ID{"fief-1", "fief-2"} {
+		r := h.get(t, id)
+		u := r.Fief.Budget.Usage()
+		used := u.Reserved.Amount().Add(u.Cost.Amount()).Add(u.ExitReserve.Amount()).Add(u.Shortfall.Amount())
+		if used.Cmp(r.Fief.Budget.Lease().Amount().Amount()) > 0 {
+			t.Fatalf("%s uses %s of its lease\n%s", id, used, strings.Join(h.did, "\n"))
+		}
+	}
+}
+
+// settleDown ends the faults, and lets everything come through.
+func (h *history) settleDown(t *testing.T) {
+	t.Helper()
+	filled := one[int](t, h.ledgerFixture, "SELECT count(*) FROM execution.fill")
+	h.did = append(h.did, fmt.Sprintf("settling down, with %d orders sent and %d fills booked", len(h.sent), filled))
+	t.Log(h.did[len(h.did)-1])
+	h.conn.Reconnect()
+	h.conn.Thaw()
+	h.conn.Land()
+	h.conn.Release()
+	h.conn.ClearFaults()
+	h.replicas[0].store.fail()
+	for range 30 {
+		h.clock.pass(10 * time.Second)
+		if err := h.gateway.Run(t.Context()); err != nil {
+			h.notef("%v", err)
+		}
+	}
+}
+
+// wantAgreement fails the test unless each fief's orders are at the broker what
+// they are in the ledger, or the fief is suspended, and the account's holdings
+// are the fiefs' and the owner's.
+func (h *history) wantAgreement(t *testing.T) {
+	t.Helper()
+	if err := h.gateway.Run(t.Context()); err != nil {
+		t.Errorf("without faults, running: %v", err)
+	}
+	suspended := map[fiefs.ID]bool{}
+	var held kernel.Quantity
+	for _, id := range []fiefs.ID{"fief-1", "fief-2"} {
+		r := h.get(t, id)
+		suspended[id] = r.Fief.State == fiefs.StateSuspended
+		held = held.Add(r.Fief.Budget.Holdings()[h.in])
+	}
+	for _, id := range h.sent {
+		p, err := h.store.Intent(t.Context(), id)
+		noErr(t, "reading the intent", err)
+		if diff := h.differs(t, &p); diff != "" {
+			t.Errorf("%s, of a fief suspended %t: %s", id, suspended[p.Intent.Fief], diff)
+		}
+	}
+	bought := h.broker.ManualTrades()
+	for i := range bought {
+		held = held.Add(bought[i].Quantity)
+	}
+	if has := h.broker.Units(h.in); !has.Equal(held) {
+		t.Errorf("the account holds %s units, and the fiefs and the owner %s", has, held)
+	}
+}
+
+// differs says how the ledger's order differs from the broker's, if it does. That
+// a cancel's confirmation still awaits fills that never were is told by the
+// suspension.
+func (h *history) differs(t *testing.T, p *executionapp.Placed) string {
+	t.Helper()
+	ids := h.conn.IDs(ref(p.Intent.Fief, string(p.Intent.ID)))
+	if len(ids) == 0 {
+		if p.Intent.State != execution.StateReleased {
+			return "the broker has no order, and the intent is " + string(p.Intent.State)
+		}
+		return ""
+	}
+	s, err := h.broker.Status(ids[0])
+	if err != nil {
+		return err.Error()
+	}
+	switch {
+	case p.Order == nil:
+		return "the ledger has no order"
+	case !p.Order.Filled().Equal(s.Filled):
+		return fmt.Sprintf("the ledger has %s filled and the broker %s", p.Order.Filled(), s.Filled)
+	case p.Order.Pending().Sign() > 0:
+		r := h.get(t, p.Intent.Fief)
+		if r.Fief.State != fiefs.StateSuspended {
+			return "it awaits fills that never were, and its fief is " + string(r.Fief.State)
+		}
+		return ""
+	case (s.State == brokertest.OrderWorking) != slices.Contains([]execution.OrderState{execution.OrderWorking, execution.OrderPartiallyFilled}, p.Order.State):
+		return fmt.Sprintf("the ledger's order is %s and the broker's %s", p.Order.State, s.State)
+	}
+	return ""
+}

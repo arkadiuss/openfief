@@ -1105,3 +1105,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a507e802d962
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-testhaltbeforethecallplacesnothing
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:17:56.246Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d7d99637b37

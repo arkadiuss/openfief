@@ -1434,3 +1434,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c7e8a9087aeb
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-testcancelisaskeduntilthebrokerconfirms
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:18:29.740Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a45609fa2eb3

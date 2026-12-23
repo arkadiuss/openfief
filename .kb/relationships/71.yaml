@@ -1308,3 +1308,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c39fbc10e379
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-test-history-wantbounds
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-23T21:23:02.714Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-343e10d38688

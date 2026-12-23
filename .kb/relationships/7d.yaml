@@ -1560,3 +1560,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7575da5d886f
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-test-history-submitone
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-23T21:22:05.528Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-64a7ebc62d6d
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-gateway-scanreceived
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:37:13.134Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6921bf554e4
+  - type: implements
+    from: SYM-gateway-execution-postgres-gateway-scanreceived
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T21:37:13.228Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1033af9cc7a
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-gateway-store-request
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:37:30.370Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a9cf7087bda
+  - type: implements
+    from: SYM-gateway-execution-postgres-gateway-store-request
+    to: REQ-execution-halt-stops-orders
+    created_at: 2026-12-23T21:37:30.455Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-424f85fb90a2

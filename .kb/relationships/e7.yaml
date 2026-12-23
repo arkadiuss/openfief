@@ -1567,3 +1567,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-31f8c20c545d
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-reconcile-test-gatewayfixture-runfor
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:19:37.120Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45f87c830e06
