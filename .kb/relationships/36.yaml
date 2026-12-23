@@ -1112,3 +1112,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-459d9d99d6d2
+  - type: executable_for
+    from: SYM-hostlabel-ask-test-answersayswhere
+    to: TEST-models-reply-says-where-served
+    created_at: 2026-12-23T15:41:02.605Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-642b03eb462c

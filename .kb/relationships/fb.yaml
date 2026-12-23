@@ -1385,3 +1385,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-20489658d914
+  - type: executable_for
+    from: SYM-a1-internal-views-ui-askmodel-fakes-test-fake-ask-model-generate
+    to: TEST-ui-ask-note-keyed-by-host
+    created_at: 2026-12-23T15:41:06.851Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-516c2fbd266c

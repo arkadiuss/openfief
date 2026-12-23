@@ -1105,3 +1105,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-85efd576188e
+  - type: executable_for
+    from: SYM-hostlabel-docgen-test-trimkeepsserver
+    to: TEST-askeval-result-names-server
+    created_at: 2026-12-23T15:39:40.611Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba8dd21b5d88

@@ -168,6 +168,36 @@ func TestAnInvalidFinalAnswerGetsOneRetryWithTheReason(t *testing.T) {
 	}
 }
 
+// TestTheAnswerSaysWhereTheModelThatWroteItWasServed checks that an answer
+// carries the host of the reply it was read from, the retry's when the first
+// reply was turned down.
+func TestTheAnswerSaysWhereTheModelThatWroteItWasServed(t *testing.T) {
+	t.Parallel()
+	served := func(r modelrouter.Result, host string) modelrouter.Result {
+		r.Served = modelrouter.Served{BaseURL: "https://models.example.org/v1", Hosts: []string{host}}
+		return r
+	}
+	tests := []struct {
+		name    string
+		replies []modelrouter.Result
+		want    string
+	}{
+		{"the first reply", []modelrouter.Result{served(say("Hello."), "host-a")}, "host-a"},
+		{"a later reply from another host", []modelrouter.Result{served(modelrouter.Result{Content: "plain", Model: testModel()}, "host-a"), served(say("Hello."), "host-b")}, "host-b"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			f := newLoopFixture(t, tierT0, tierT2)
+			f.port.replies = tt.replies
+			got, _, err := f.askConv("q")
+			if diff := cmp.Diff(modelrouter.Served{BaseURL: "https://models.example.org/v1", Hosts: []string{tt.want}}, got.Served); err != nil || diff != "" {
+				t.Errorf("served (-want +got), %v:\n%s", err, diff)
+			}
+		})
+	}
+}
+
 func TestTwoInvalidAnswersAreAnErrorTheBoxCallsCouldNotAnswer(t *testing.T) {
 	t.Parallel()
 	plain := func(text string) modelrouter.Result { return modelrouter.Result{Content: text, Model: testModel()} }

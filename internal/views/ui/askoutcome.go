@@ -20,7 +20,7 @@ const (
 // returned it.
 func modelAnswerCard(question string, m *modelsv1.AskQuestionResponse) answerCard {
 	card := answerCard{
-		Question: question, Text: m.GetText(), Model: m.GetModel(), Kind: answerKind(m.GetKind()),
+		Question: question, Text: m.GetText(), Model: m.GetModel(), Served: servedFrom(m.GetBaseUrl(), m.GetHosts()), Kind: answerKind(m.GetKind()),
 		Candidates: m.GetCandidates(), Suggestions: m.GetSuggestions(), Thesis: cardOfThesis(m.GetThesis()),
 		Opinions: m.GetOpinions() == modelsv1.AskOpinions_ASK_OPINIONS_ON,
 	}

@@ -5,8 +5,10 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"net/url"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"connectrpc.com/connect"
@@ -72,14 +74,30 @@ func (p *provider) Generate(ctx context.Context, req *connect.Request[modelsv1.G
 	}
 	ctx, cancel := context.WithTimeout(ctx, p.cfg.timeout)
 	defer cancel()
-	reply, err := p.cfg.chatFor(p.chat, req.Msg.GetModel()).Complete(ctx, wire)
+	chat := p.cfg.chatFor(p.chat, req.Msg.GetModel())
+	reply, err := chat.Complete(ctx, wire)
 	switch {
 	case errors.Is(err, openaichat.ErrRejected), errors.Is(err, openaichat.ErrBadReply):
 		return nil, status(connect.CodeInvalidArgument, err)
 	case err != nil:
 		return nil, status(connect.CodeUnavailable, err)
 	}
-	return connect.NewResponse(responseFrom(reply)), nil
+	out := responseFrom(reply)
+	sayServed(out, chat)
+	return connect.NewResponse(out), nil
+}
+
+// sayServed has out say where chat serves its model (D-225): its base URL as
+// scheme, host and path, with no credentials, query or trailing slash, and the
+// OpenRouter hosts it is pinned to, in order. A base URL that does not parse
+// says nothing.
+func sayServed(out *modelsv1.GenerateResponse, chat *openaichat.Client) {
+	u, err := url.Parse(chat.BaseURL)
+	if err != nil || u.Host == "" {
+		return
+	}
+	served := url.URL{Scheme: strings.ToLower(u.Scheme), Host: strings.ToLower(u.Host), Path: strings.TrimSuffix(u.Path, "/")}
+	out.BaseUrl, out.Hosts = served.String(), slices.Clone(chat.Route)
 }
 
 // wireRequest checks req against the entry it names and the contract's

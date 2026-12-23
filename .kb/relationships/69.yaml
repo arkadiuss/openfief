@@ -1049,3 +1049,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-77b9f4cca992
+  - type: covered_by
+    from: SYM-ask-model-askmodel-go-model-answerer-ask
+    to: TEST-ui-ask-note-keyed-by-host
+    created_at: 2026-12-23T15:41:16.091Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef2e7f8715e1

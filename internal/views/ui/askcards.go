@@ -40,8 +40,11 @@ type answerCard struct {
 	// doesn't; empty otherwise.
 	Help []askHelp
 	// Model is the model that wrote Text, as "provider/model", when a model
-	// answered (D-203); empty for the commands' own answers.
-	Model string
+	// answered (D-203); empty for the commands' own answers. Served is where
+	// it was served, which decides whether an answer given with opinions on is
+	// evaluated (D-225).
+	Model  string
+	Served servedAt
 	// Note is what a model's answer says under it: its name, that it can be
 	// wrong and the link to the eval (D-222); nil for the commands' own
 	// answers and for a card about a model that did not answer.

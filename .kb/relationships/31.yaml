@@ -1147,3 +1147,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f10866a737a6
+  - type: covered_by
+    from: SYM-hostlabel-modelrouter-served
+    to: TEST-models-reply-says-where-served
+    created_at: 2026-12-23T15:39:11.444Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e6eafc62a49
+  - type: implements
+    from: SYM-hostlabel-modelrouter-served
+    to: REQ-ui-ask-note-evaluated-on-its-host
+    created_at: 2026-12-23T15:39:11.474Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-201ebaa1c7e5

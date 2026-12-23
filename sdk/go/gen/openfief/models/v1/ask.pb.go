@@ -613,7 +613,13 @@ type AskQuestionResponse struct {
 	Thesis   *AskThesis  `protobuf:"bytes,9,opt,name=thesis,proto3" json:"thesis,omitempty"`
 	Opinions AskOpinions `protobuf:"varint,10,opt,name=opinions,proto3,enum=openfief.models.v1.AskOpinions" json:"opinions,omitempty"`
 	// The cards the model asked for and did not get, for their data tier.
-	Withheld      []*AskWithheld `protobuf:"bytes,11,rep,name=withheld,proto3" json:"withheld,omitempty"`
+	Withheld []*AskWithheld `protobuf:"bytes,11,rep,name=withheld,proto3" json:"withheld,omitempty"`
+	// Where the model was served, as its provider plugin said
+	// (GenerateResponse's base_url and hosts): an answer given with
+	// opinions on names the model evaluated only on the host it passed the
+	// opinions eval on (D-225). Empty when the plugin did not say.
+	BaseUrl       string   `protobuf:"bytes,12,opt,name=base_url,json=baseUrl,proto3" json:"base_url,omitempty"`
+	Hosts         []string `protobuf:"bytes,13,rep,name=hosts,proto3" json:"hosts,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -721,6 +727,20 @@ func (x *AskQuestionResponse) GetOpinions() AskOpinions {
 func (x *AskQuestionResponse) GetWithheld() []*AskWithheld {
 	if x != nil {
 		return x.Withheld
+	}
+	return nil
+}
+
+func (x *AskQuestionResponse) GetBaseUrl() string {
+	if x != nil {
+		return x.BaseUrl
+	}
+	return ""
+}
+
+func (x *AskQuestionResponse) GetHosts() []string {
+	if x != nil {
+		return x.Hosts
 	}
 	return nil
 }
@@ -1087,7 +1107,7 @@ const file_openfief_models_v1_ask_proto_rawDesc = "" +
 	"\aAskTurn\x12\x1a\n" +
 	"\bquestion\x18\x01 \x01(\tR\bquestion\x12\x16\n" +
 	"\x06answer\x18\x02 \x01(\tR\x06answer\x12\x14\n" +
-	"\x05cards\x18\x03 \x03(\tR\x05cards\"\x8f\x04\n" +
+	"\x05cards\x18\x03 \x03(\tR\x05cards\"\xc0\x04\n" +
 	"\x13AskQuestionResponse\x128\n" +
 	"\aoutcome\x18\x01 \x01(\x0e2\x1e.openfief.models.v1.AskOutcomeR\aoutcome\x127\n" +
 	"\tresets_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\bresetsAt\x12\x14\n" +
@@ -1102,7 +1122,9 @@ const file_openfief_models_v1_ask_proto_rawDesc = "" +
 	"\x06thesis\x18\t \x01(\v2\x1d.openfief.models.v1.AskThesisR\x06thesis\x12;\n" +
 	"\bopinions\x18\n" +
 	" \x01(\x0e2\x1f.openfief.models.v1.AskOpinionsR\bopinions\x12;\n" +
-	"\bwithheld\x18\v \x03(\v2\x1f.openfief.models.v1.AskWithheldR\bwithheld\"\x98\x01\n" +
+	"\bwithheld\x18\v \x03(\v2\x1f.openfief.models.v1.AskWithheldR\bwithheld\x12\x19\n" +
+	"\bbase_url\x18\f \x01(\tR\abaseUrl\x12\x14\n" +
+	"\x05hosts\x18\r \x03(\tR\x05hosts\"\x98\x01\n" +
 	"\aAskCard\x12\x14\n" +
 	"\x05title\x18\x01 \x01(\tR\x05title\x12\x12\n" +
 	"\x04text\x18\x02 \x01(\tR\x04text\x122\n" +

@@ -1070,3 +1070,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7717b0e1dd76
+  - type: covered_by
+    from: SYM-ab9-tools-docgen-askeval-go-trimmodel
+    to: TEST-askeval-result-names-server
+    created_at: 2026-12-23T15:40:19.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15c4eb785076

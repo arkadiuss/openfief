@@ -1210,3 +1210,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-00020be17bb5
+  - type: executable_for
+    from: SYM-hostlabel-ui-test-openrouterserved
+    to: TEST-ui-ask-note-keyed-by-host
+    created_at: 2026-12-23T15:39:25.965Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e81a0c77096

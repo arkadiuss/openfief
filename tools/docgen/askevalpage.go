@@ -56,7 +56,7 @@ func resultCells(r *evalResult) []string {
 		reasoning = "default"
 	}
 	host := r.label()
-	if r.Host == "" {
+	if r.Host == "" && r.BaseURL == "" {
 		host += " (default routing)"
 	}
 	verdict := verdictText(r)

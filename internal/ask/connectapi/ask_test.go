@@ -20,6 +20,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/ask"
 	askapp "github.com/arkadiuss/openfief/internal/ask/app"
 	"github.com/arkadiuss/openfief/internal/ask/connectapi"
+	"github.com/arkadiuss/openfief/internal/modelrouter"
 	"github.com/arkadiuss/openfief/internal/views/app/answer"
 	modelsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/models/v1"
 	"github.com/arkadiuss/openfief/sdk/go/gen/openfief/models/v1/modelsv1connect"
@@ -180,7 +181,7 @@ func TestAnAnswerKeepsEveryPart(t *testing.T) {
 	t.Parallel()
 	resets := time.Date(2026, 4, 1, 0, 0, 0, 0, time.UTC)
 	f := &fakeAsker{answer: ask.Answer{
-		Outcome: ask.OutcomeAnswered, ResetsAt: resets, Model: "p/m", Kind: ask.KindThesis, Text: "text",
+		Outcome: ask.OutcomeAnswered, ResetsAt: resets, Model: "p/m", Served: modelrouter.Served{BaseURL: "https://models.example.org/v1", Hosts: []string{"host-a", "host-b"}}, Kind: ask.KindThesis, Text: "text",
 		Cards: []ask.Card{{
 			Tool: "show", Title: "title", Text: "words", Link: &ask.Link{Page: string(answer.PageAccount), Argument: "a-1", Text: "Open"},
 			Rows: []ask.Row{{Label: "l", Detail: "d", Figure: "1,00 PLN", Link: &ask.Link{Page: string(answer.PageInstrument), Argument: "XS0000000009"}}, {Label: "m", Link: &ask.Link{Page: "elsewhere"}}},
@@ -209,6 +210,7 @@ func TestAnAnswerKeepsEveryPart(t *testing.T) {
 			Statement: "s", Instruments: []string{"EXMP"}, Horizon: thesisv1.Horizon_HORIZON_SHORT_TERM, Invalidation: []string{"i"}, Sources: []string{"c"},
 		},
 		Opinions: modelsv1.AskOpinions_ASK_OPINIONS_ON, Withheld: []*modelsv1.AskWithheld{{Label: "Value", Tier: "T0", Data: "amounts"}},
+		BaseUrl: "https://models.example.org/v1", Hosts: []string{"host-a", "host-b"},
 	}
 	if !proto.Equal(want, got.Msg) {
 		t.Errorf("answer = %v, want %v", got.Msg, want)

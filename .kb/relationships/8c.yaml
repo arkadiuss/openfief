@@ -1287,3 +1287,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9e5eee2a9f2e
+  - type: executable_for
+    from: SYM-hostlabel-ui-test-hosta
+    to: TEST-ui-ask-note-keyed-by-host
+    created_at: 2026-12-23T15:39:30.795Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1365b6e2e40e
+  - type: covered_by
+    from: SYM-ask-model-ask-go-ask-response-to
+    to: TEST-models-reply-says-where-served
+    created_at: 2026-12-23T15:40:05.155Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b566603056ed

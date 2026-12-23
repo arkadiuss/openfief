@@ -183747,6 +183747,8 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-models-connectrpc-client
+      - type: executable_for
+        target: TEST-models-reply-says-where-served
   - id: SYM-models-modelrouter-connectrpc-client-test-test-generate-error-classes
     title: TestGenerateErrorClasses
     status: active
@@ -185747,6 +185749,8 @@ symbols:
       kind: agent
       recorded_at: 2026-11-13T12:50:32.314Z
     relationships:
+      - type: executable_for
+        target: TEST-models-reply-says-where-served
       - type: executable_for
         target: TEST-plugins-model-openai-provider
   - id: SYM-models-plugins-model-openai-provider-test-count
@@ -192997,6 +193001,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-models-connectapi-ask
+      - type: covered_by
+        target: TEST-models-reply-says-where-served
       - type: implements
         target: REQ-decision-d231-4-view-plugin-sends-and-renders
       - type: implements
@@ -193089,6 +193095,8 @@ symbols:
       - type: covered_by
         target: TEST-ask-core-limits
       - type: covered_by
+        target: TEST-models-reply-says-where-served
+      - type: covered_by
         target: TEST-ui-ask-model-loop
       - type: implements
         target: REQ-decision-d203-1-ask-box-model
@@ -193144,6 +193152,8 @@ symbols:
         target: TEST-ui-ask-model-loop
       - type: covered_by
         target: TEST-ui-ask-model-page
+      - type: covered_by
+        target: TEST-ui-ask-note-keyed-by-host
       - type: implements
         target: REQ-decision-d203-1-ask-box-model
       - type: implements
@@ -220879,7 +220889,11 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-models-reply-says-where-served
+      - type: covered_by
         target: TEST-ui-ask-model-loop
+      - type: covered_by
+        target: TEST-ui-ask-note-keyed-by-host
       - type: covered_by
         target: TEST-ui-ask-structured
       - type: implements
@@ -228004,6 +228018,8 @@ symbols:
     status: active
     relationships:
       - type: covered_by
+        target: TEST-askeval-result-names-server
+      - type: covered_by
         target: TEST-docgen-askeval
       - type: implements
         target: REQ-askeval-results-page-from-committed-results
@@ -228155,6 +228171,8 @@ symbols:
     status: active
     relationships:
       - type: covered_by
+        target: TEST-askeval-result-names-server
+      - type: covered_by
         target: TEST-docgen-askeval
       - type: implements
         target: REQ-askeval-results-page-from-committed-results
@@ -228287,6 +228305,8 @@ symbols:
     status: active
     relationships:
       - type: covered_by
+        target: TEST-askeval-result-names-server
+      - type: covered_by
         target: TEST-docgen-askeval
       - type: implements
         target: REQ-askeval-results-page-from-committed-results
@@ -228388,6 +228408,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-ui-ask-eval-note
+      - type: covered_by
+        target: TEST-ui-ask-note-keyed-by-host
       - type: implements
         target: REQ-ui-ask-shows-model-and-disclaimer
   - id: SYM-ab9-internal-views-ui-askevalnote-go-evaluatedmodels
@@ -228484,6 +228506,8 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-ui-ask-eval-note
+      - type: executable_for
+        target: TEST-ui-ask-note-keyed-by-host
   - id: SYM-ab9-internal-views-ui-askevalnote-test-go-testcommandanswersshownomodelnote
     title: TestCommandAnswersShowNoModelNote
     sourceFile: internal/views/ui/askevalnote_test.go
@@ -252690,6 +252714,8 @@ symbols:
       recorded_at: 2026-11-21T22:30:00.000Z
     relationships:
       - type: executable_for
+        target: TEST-ui-ask-note-keyed-by-host
+      - type: executable_for
         target: TEST-ui-ask-opinions-evaluated
   - id: SYM-core-authzwait-key-pending-reason
     title: keyPendingReason
@@ -254811,6 +254837,8 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-models-connectapi-ask
+      - type: executable_for
+        target: TEST-models-reply-says-where-served
   - id: SYM-a1-internal-ask-connectapi-ask-test-test-an-outcome-the-contract-lacks-is-afailure
     title: TestAnOutcomeTheContractLacksIsAFailure
     status: active
@@ -255479,6 +255507,8 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-ui-ask-model-page
+      - type: executable_for
+        target: TEST-ui-ask-note-keyed-by-host
   - id: SYM-a1-internal-views-ui-askmodel-fakes-test-fake-ask-model-opinions
     title: fakeAskModel.Opinions
     status: active
@@ -257663,3 +257693,247 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-askbench-rejection-reasons
+  - id: SYM-hostlabel-ui-servedat
+    title: servedAt
+    status: active
+    sourceFile: internal/views/ui/askevalnote.go
+    origin:
+      kind: agent
+      ref: Host-keyed eval labels (D-222, D-225), coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23
+      recorded_at: 2026-12-23T15:38:44.332Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-ask-note-keyed-by-host
+      - type: implements
+        target: REQ-ui-ask-note-evaluated-on-its-host
+  - id: SYM-hostlabel-ui-servedfrom
+    title: servedFrom
+    status: active
+    sourceFile: internal/views/ui/askevalnote.go
+    origin:
+      kind: agent
+      ref: Host-keyed eval labels (D-222, D-225), coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23
+      recorded_at: 2026-12-23T15:38:49.754Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-ask-note-keyed-by-host
+      - type: implements
+        target: REQ-ui-ask-note-evaluated-on-its-host
+  - id: SYM-hostlabel-ui-evalkey
+    title: evalKey
+    status: active
+    sourceFile: internal/views/ui/askevalnote.go
+    origin:
+      kind: agent
+      ref: Host-keyed eval labels (D-222, D-225), coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23
+      recorded_at: 2026-12-23T15:38:54.670Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-ask-note-keyed-by-host
+      - type: implements
+        target: REQ-ui-ask-note-evaluated-on-its-host
+  - id: SYM-hostlabel-ui-evalresultrow-keyof
+    title: evalResultRow.keyOf
+    status: active
+    sourceFile: internal/views/ui/askevalnote.go
+    origin:
+      kind: agent
+      ref: Host-keyed eval labels (D-222, D-225), coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23
+      recorded_at: 2026-12-23T15:38:59.561Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-ask-note-keyed-by-host
+      - type: implements
+        target: REQ-ui-ask-note-evaluated-on-its-host
+  - id: SYM-hostlabel-plugin-sayserved
+    title: sayServed
+    status: active
+    sourceFile: plugins/model-openai/provider.go
+    origin:
+      kind: agent
+      ref: Host-keyed eval labels (D-222, D-225), coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23
+      recorded_at: 2026-12-23T15:39:03.997Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-reply-says-where-served
+      - type: implements
+        target: REQ-ui-ask-note-evaluated-on-its-host
+  - id: SYM-hostlabel-modelrouter-served
+    title: Served
+    status: active
+    sourceFile: internal/modelrouter/request.go
+    origin:
+      kind: agent
+      ref: Host-keyed eval labels (D-222, D-225), coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23
+      recorded_at: 2026-12-23T15:39:08.455Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-reply-says-where-served
+      - type: implements
+        target: REQ-ui-ask-note-evaluated-on-its-host
+  - id: SYM-hostlabel-docgen-benchmodel-baseurl
+    title: benchModel.baseURL
+    status: active
+    sourceFile: tools/docgen/askeval.go
+    origin:
+      kind: agent
+      ref: Host-keyed eval labels (D-222, D-225), coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23
+      recorded_at: 2026-12-23T15:39:13.009Z
+    relationships:
+      - type: covered_by
+        target: TEST-askeval-result-names-server
+      - type: implements
+        target: REQ-ui-ask-note-evaluated-on-its-host
+  - id: SYM-hostlabel-ui-test-thenoteiskeyed
+    title: TestTheNoteIsKeyedByHostOnlyWithOpinionsOn
+    status: active
+    sourceFile: internal/views/ui/askevalnote_test.go
+    origin:
+      kind: agent
+      ref: Host-keyed eval labels (D-222, D-225), coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23
+      recorded_at: 2026-12-23T15:39:18.005Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-ask-note-keyed-by-host
+  - id: SYM-hostlabel-ui-test-openrouterserved
+    title: openRouterServed
+    status: active
+    sourceFile: internal/views/ui/askevalnote_test.go
+    origin:
+      kind: agent
+      ref: Host-keyed eval labels (D-222, D-225), coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23
+      recorded_at: 2026-12-23T15:39:22.891Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-ask-note-keyed-by-host
+  - id: SYM-hostlabel-ui-test-hosta
+    title: hostA
+    status: active
+    sourceFile: internal/views/ui/askevalnote_test.go
+    origin:
+      kind: agent
+      ref: Host-keyed eval labels (D-222, D-225), coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23
+      recorded_at: 2026-12-23T15:39:27.544Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-ask-note-keyed-by-host
+  - id: SYM-hostlabel-plugin-test-sayserved
+    title: TestSayServedSaysWhereTheModelWasServed
+    status: active
+    sourceFile: plugins/model-openai/provider_test.go
+    origin:
+      kind: agent
+      ref: Host-keyed eval labels (D-222, D-225), coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23
+      recorded_at: 2026-12-23T15:39:32.450Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-reply-says-where-served
+  - id: SYM-hostlabel-docgen-test-trimkeepsserver
+    title: TestTrimReportKeepsTheServerOfAModelNotOnOpenRouter
+    status: active
+    sourceFile: tools/docgen/askeval_test.go
+    origin:
+      kind: agent
+      ref: Host-keyed eval labels (D-222, D-225), coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23
+      recorded_at: 2026-12-23T15:39:37.424Z
+    relationships:
+      - type: executable_for
+        target: TEST-askeval-result-names-server
+  - id: SYM-hostlabel-genresp-getbaseurl
+    title: GenerateResponse.GetBaseUrl
+    status: active
+    sourceFile: sdk/go/gen/openfief/models/v1/provider.pb.go
+    origin:
+      kind: agent
+      ref: Host-keyed eval labels (D-222, D-225), coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23
+      recorded_at: 2026-12-23T15:39:42.297Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-reply-says-where-served
+      - type: implements
+        target: REQ-ui-ask-note-evaluated-on-its-host
+  - id: SYM-hostlabel-genresp-gethosts
+    title: GenerateResponse.GetHosts
+    status: active
+    sourceFile: sdk/go/gen/openfief/models/v1/provider.pb.go
+    origin:
+      kind: agent
+      ref: Host-keyed eval labels (D-222, D-225), coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23
+      recorded_at: 2026-12-23T15:39:47.361Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-reply-says-where-served
+      - type: implements
+        target: REQ-ui-ask-note-evaluated-on-its-host
+  - id: SYM-hostlabel-ask-test-answersayswhere
+    title: TestTheAnswerSaysWhereTheModelThatWroteItWasServed
+    status: active
+    sourceFile: internal/ask/app/structured_test.go
+    origin:
+      kind: agent
+      ref: Host-keyed eval labels (D-222, D-225), coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23
+      recorded_at: 2026-12-23T15:40:59.130Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-reply-says-where-served
+  - id: SYM-hostlabel-askquestionresp-getbaseurl
+    title: AskQuestionResponse.GetBaseUrl
+    status: active
+    sourceFile: sdk/go/gen/openfief/models/v1/ask.pb.go
+    origin:
+      kind: agent
+      ref: Host-keyed eval labels (D-222, D-225), coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23
+      recorded_at: 2026-12-23T15:41:21.967Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-reply-says-where-served
+      - type: implements
+        target: REQ-ui-ask-note-evaluated-on-its-host
+  - id: SYM-hostlabel-askquestionresp-gethosts
+    title: AskQuestionResponse.GetHosts
+    status: active
+    sourceFile: sdk/go/gen/openfief/models/v1/ask.pb.go
+    origin:
+      kind: agent
+      ref: Host-keyed eval labels (D-222, D-225), coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23
+      recorded_at: 2026-12-23T15:41:26.706Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-reply-says-where-served
+      - type: implements
+        target: REQ-ui-ask-note-evaluated-on-its-host
+  - id: SYM-hostlabel-ui-test-opinionswording
+    title: TestAnOpinionsAnswerNamesTheModelNotEvaluatedForOpinions
+    status: active
+    sourceFile: internal/views/ui/askevalnote_test.go
+    origin:
+      kind: agent
+      ref: Host-keyed eval label for opinions (D-222, D-225), coordinator brief 2026-12-22, rebuilt on D-231; the author chose opinions answers only and the wording, 2026-12-23
+      recorded_at: 2026-12-23T16:25:35.893Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-ask-note-keyed-by-host
+  - id: SYM-hostlabel-ui-test-cardkeepsserved
+    title: TestAModelsCardKeepsWhereItWasServed
+    status: active
+    sourceFile: internal/views/ui/askevalnote_test.go
+    origin:
+      kind: agent
+      ref: Host-keyed eval label for opinions (D-222, D-225), coordinator brief 2026-12-22, rebuilt on D-231; the author chose opinions answers only and the wording, 2026-12-23
+      recorded_at: 2026-12-23T16:25:43.335Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-ask-note-keyed-by-host
+  - id: SYM-hostlabel-ui-modelnote-unevaluated
+    title: modelNote.Unevaluated
+    status: active
+    sourceFile: internal/views/ui/askevalnote.go
+    origin:
+      kind: agent
+      ref: Host-keyed eval label for opinions (D-222, D-225), coordinator brief 2026-12-22, rebuilt on D-231; the author chose opinions answers only and the wording, 2026-12-23
+      recorded_at: 2026-12-23T16:25:49.566Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-ask-note-keyed-by-host
+      - type: implements
+        target: REQ-ui-ask-note-evaluated-on-its-host

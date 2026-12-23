@@ -101,6 +101,7 @@ func answerTo(a *ask.Answer) *modelsv1.AskQuestionResponse {
 	out := &modelsv1.AskQuestionResponse{
 		Outcome: outcomeTo(a.Outcome), Model: a.Model, Kind: kindTo(a.Kind), Text: a.Text,
 		Candidates: a.Candidates, Suggestions: a.Suggestions, Thesis: thesisTo(a.Thesis), Opinions: opinionsTo(a.Opinions),
+		BaseUrl: a.Served.BaseURL, Hosts: a.Served.Hosts,
 	}
 	if !a.ResetsAt.IsZero() {
 		out.ResetsAt = timestamppb.New(a.ResetsAt)

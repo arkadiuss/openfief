@@ -14,6 +14,8 @@ import (
 	"errors"
 	"fmt"
 	"time"
+
+	"github.com/arkadiuss/openfief/internal/modelrouter"
 )
 
 // D-208's limits of one question.
@@ -204,8 +206,12 @@ type Answer struct {
 	//
 	// Model is the model that wrote Text, as "provider/model".
 	Model string
-	Kind  Kind
-	Text  string
+	// Served is where Model was served, as its provider instance said; with
+	// opinions on, the page names the model evaluated only where it passed the
+	// opinions eval (D-225).
+	Served modelrouter.Served
+	Kind   Kind
+	Text   string
 	// Cards are the cards the answer names among those the model read, in the
 	// order it names them.
 	Cards []Card

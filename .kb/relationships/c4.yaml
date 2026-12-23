@@ -1336,3 +1336,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c2f2faed8d01
+  - type: executable_for
+    from: SYM-d225-internal-views-ui-askevalnote-test-testresultsoftheopinionssetnevercountfortheevalsowncases
+    to: TEST-ui-ask-note-keyed-by-host
+    created_at: 2026-12-23T15:40:37.772Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-782a0b67d2a0

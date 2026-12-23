@@ -60,6 +60,11 @@ const (
 	// on and the route is all that keeps them off (D-206, D-225).
 	opinionsIneligibleNote = "Opinions are on in Settings, but no model on the Ask box's route is allowed to receive your question and cards (T0), " +
 		"a thesis's text (T1) and prices (T2) together, so this answer gives none. Allow one on the Models page."
+	// notEvaluatedNote follows the name of a model no run of the eval has
+	// covered (D-222), and notEvaluatedForOpinionsNote, with opinions on, of
+	// one that has not passed the opinions set on its host (D-225).
+	notEvaluatedNote            = "not evaluated by OpenFief"
+	notEvaluatedForOpinionsNote = "not evaluated for opinions by OpenFief"
 	// notAdviceNote is the sentence every model answer carries (D-222), and with
 	// opinions on it is followed by one that says what an opinion is, so the line
 	// of D-222 stays whole.

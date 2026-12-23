@@ -1077,3 +1077,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2d2fcd3fb78f
+  - type: executable_for
+    from: SYM-ab9-internal-views-ui-askevalnote-test-go-testmodelanswersshowwhoansweredwithadisclaimerandtheevallink
+    to: TEST-ui-ask-note-keyed-by-host
+    created_at: 2026-12-23T15:40:33.013Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de6042598395
