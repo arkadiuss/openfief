@@ -434,7 +434,7 @@ GR-6's guarantee is enforced by the control plane, which never depends on what a
     proposed --> closed: rejected or withdrawn
     approved --> active: scope set, lease opened in the budget ledger
     approved --> closed: not activated before expiry
-    active --> active: lease or mode change approved
+    active --> active: lease, mode or setting changed
     active --> suspended: kill, lease breach, drawdown limit, reconciliation mismatch
     suspended --> active: owner re-approves
     active --> revoked: owner revokes
@@ -450,6 +450,7 @@ GR-6's guarantee is enforced by the control plane, which never depends on what a
   - **suspended:** intents refused, working orders cancelled, holdings kept. Every transition out needs the owner, and the fief returns to active only once the broker has confirmed every order done.
   - **revoked:** authority withdrawn for good. Working orders are cancelled, a fill that arrives first is still booked, and once the broker has confirmed every order done the remaining holdings pass to the owner, outside any fief.
   - **closed:** the orderly end once every holding is sold, since closing never sells; the capital is back in the offensive sleeve.
+- **[D-265]** After a fief is approved, the owner can change its gains setting, its ceiling and its drawdown limit (D-237, D-246). Loosening one, which is a higher ceiling, sweep to compound or a wider drawdown limit, needs an approval (D-244); tightening one doesn't. A drawdown limit narrowed past where the fief already is suspends it at once.
 
 ### 4.3 Execution
 
@@ -467,11 +468,12 @@ GR-6's guarantee is enforced by the control plane, which never depends on what a
 
   Every one of these layers runs on the OpenFief host. A limit at the broker, which would hold if the host were compromised, is chosen before M3 (D-251).
 - **[D-241]** The budget ledger lives in PostgreSQL (D-55): a reservation is one conditional update in the same transaction as its intent's row, and control-plane events leave through the core's outbox. The ledger reserves an intent's notional and fee as soon as the rules allow it, before any approval, and releases it on denial, expiry, cancellation or kill, so the owner only ever approves a trade already funded within the lease. A buy also reserves the fee of selling what it buys, held while the fief holds those units, so a fief at its full lease can still exit each holding in one order. A sell reserves the units it sells, and its fee only as far as it exceeds that held fee, never offset by the proceeds it expects.
-- **[D-242]** The pre-trade rules are a fixed set of rule types that ship with OpenFief as pure Go functions over the intent, the fief and the latest prices: instrument allow-lists, limit orders only, price bands, rate limits, no leverage and minimum liquidity. The owner sets each fief's parameters and writes no rule. Each policy decision names the rules that matched and the rule set's version. Rules the owner writes come in a later milestone, and the rule interface leaves room for them.
+- **[D-242]** The pre-trade rules are a fixed set of rule types that ship with OpenFief as pure Go functions over the intent, the fief and the latest prices: instrument allow-lists, limit orders only, price bands, rate limits, no leverage and minimum liquidity. The owner sets each fief's parameters and writes no rule. Each policy decision names the rules that matched and the rule set's version. A rule allows or denies; none asks for the owner's approval, which only the fief's mode does (D-235). Rules the owner writes come in a later milestone, and the rule interface leaves room for them.
 - **[D-243]** A price band compares an intent's limit price with the latest quote from the owner's own market-data connector (D-22), delayed where that is what the connector serves.
 - **[D-244]** Approvals happen in the built-in UI, in an owner session, with a passkey signature (D-26) bound to the hash of the exact intent or change. A push, e-mail or chat notification carries only a link, never an approve action. Approvals expire. A new fief, a lease change and a move to a more autonomous mode (D-235) always need one, in every mode.
 - **[D-245]** A kill, at agent, sleeve or global scope, cancels working orders and suspends every fief in its scope. It sells nothing. The kill dialog also offers selling everything those fiefs hold, as a second action the owner confirms separately.
 - **[D-246]** Each fief has a drawdown limit, a percentage the owner sets. When the fief's value falls that far below its highest value so far, the fief is suspended and an attention item (D-130) offers the same separately confirmed sale. Nothing sells by itself.
+- **[D-266]** The sale the owner confirms from a kill or a drawdown item (D-245, D-246) places limit orders, each priced a percentage below the instrument's latest quote (D-243): 3% unless the owner changes it in the dialog. It fills at once in an ordinary market and never sells at any price. What is unfilled at the close returns as an attention item to price again.
 - **[D-247]** The gateway compares the ledger with the broker's cash, holdings and open orders after every fill and on a schedule, and any unexplained difference suspends the affected fief. A fill is the broker's fact and is always booked: whole, its fee netted against its own proceeds, and keyed by the broker's execution ID, so a repeat changes nothing. A fill priced past its limit, larger than what is left of its order or its reservation, or selling more than the fief holds is still booked, and suspends the fief. A fief's own requests are refused when they would pass its lease; a cancellation never does.
 - **[D-248]** If the budget ledger, the rules, the audit log or the reconciliation state is unavailable or stale, the gateway rejects every new intent. Cancellations still go through.
 - **[D-249]** An intent's lifecycle, and that of the order it becomes:
