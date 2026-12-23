@@ -193,7 +193,7 @@ The list comes from the `Plugins` port, set with `WithPlugins`. `internal/views/
 
 ### The audit log's contract values
 
-`AuthService.ListAuditEntries` ([auth.proto](../../proto/openfief/identity/v1/auth.proto), not on the read API) names the actor kind `admin` (the administrator at the core's command line, ID `admin`), the action `connector_synced` (a sync the core started that changed state) and the reference kinds `import_batch` and `sync_count` (`transactions:12`, `prices:340`, `fx_rates:4`, `index_levels:250`, `index_readings:1`, `bond_terms:2`, counts and never amounts), next to the values of before ([Identity](identity.md#syncs-and-the-command-line)); the Audit log page words them.
+`AuthService.ListAuditEntries` ([auth.proto](../../proto/openfief/identity/v1/auth.proto), not on the read API) names the actor kind `admin` (the administrator at the core's command line, ID `admin`), the action `connector_synced` (a sync the core started that changed state) and the reference kinds `import_batch` and `sync_count` (`transactions:12`, `prices:340`, `fx_rates:4`, `index_levels:250`, `index_readings:1`, `bond_terms:2`, counts and never amounts), next to the values of before ([Identity](identity.md#syncs-and-the-command-line)); the Audit log page words them. Its response's `head` is the newest entry of the whole log, its `seq` and its `hash` (64 hexadecimal digits), unset for an empty log ([the audit chain](identity.md#the-audit-chain)) **(P)**.
 
 ### Valuations and totals
 

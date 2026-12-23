@@ -1154,3 +1154,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1996a9287202
+  - type: covered_by
+    from: SYM-audit-identity-app-audit-auth-audit-entries
+    to: TEST-identity-audit-connectapi
+    created_at: 2026-12-23T16:46:40.153Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f22357cfd3fc
+  - type: implements
+    from: SYM-audit-identity-app-audit-auth-audit-entries
+    to: REQ-ui-audit-head
+    created_at: 2026-12-23T16:46:40.214Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67f9184f8fe8

@@ -341,6 +341,16 @@ func (m *memAuthStore) AuditEntries(_ context.Context, f *identity.AuditFilter) 
 	return page, nil
 }
 
+// AuditHead returns a head with the ID of the newest entry and a made-up hash.
+func (m *memAuthStore) AuditHead(context.Context) (identity.AuditHead, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if len(m.audit) == 0 {
+		return identity.AuditHead{}, nil
+	}
+	return identity.AuditHead{ID: m.audit[len(m.audit)-1].Seq, Hash: identity.AuditHash{0xab}}, nil
+}
+
 // entries returns the audit log, oldest first.
 func (m *memAuthStore) entries() []identity.AuditEntry {
 	m.mu.Lock()

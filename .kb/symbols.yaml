@@ -173126,8 +173126,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-identity-audit-app
+      - type: covered_by
+        target: TEST-identity-audit-connectapi
       - type: implements
         target: REQ-identity-audit-owner-view
+      - type: implements
+        target: REQ-ui-audit-head
   - id: SYM-audit-identity-app-audit-auth-record
     title: Auth.record
     status: active
@@ -173167,6 +173171,8 @@ symbols:
         target: TEST-identity-audit-connectapi
       - type: implements
         target: REQ-identity-audit-owner-view
+      - type: implements
+        target: REQ-ui-audit-head
   - id: SYM-audit-gen-identity-v1-identityv1connect-auth-connect-auth-service-client-list-audit-entries
     title: authServiceClient.ListAuditEntries
     status: active
@@ -207253,6 +207259,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-ui-audit
+      - type: covered_by
+        target: TEST-ui-audit-head
+      - type: implements
+        target: REQ-ui-audit-head
       - type: implements
         target: REQ-ui-audit-log-page
   - id: SYM-audit-internal-views-ui-audit-historyview
@@ -207395,6 +207405,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-ui-audit
+      - type: covered_by
+        target: TEST-ui-audit-head
+      - type: implements
+        target: REQ-ui-audit-head
       - type: implements
         target: REQ-ui-audit-log-page
   - id: SYM-audit-internal-views-ui-audit-server-loadhistory
@@ -258623,6 +258637,8 @@ symbols:
         target: TEST-identity-audit-chain-postgres
       - type: implements
         target: REQ-core-audit-head-daily
+      - type: implements
+        target: REQ-ui-audit-head
   - id: SYM-auditchain-cmd-core-audithead-test-headreplica
     title: headReplica
     status: active
@@ -258657,3 +258673,202 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-audit-head
+  - id: SYM-auditchain-views-ui-audit-headline
+    title: headLine
+    status: active
+    sourceFile: internal/views/ui/audit.go
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:45:38.464Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-audit-head
+      - type: implements
+        target: REQ-ui-audit-head
+  - id: SYM-auditchain-views-ui-audit-test-testauditlogpageshowsthehead
+    title: TestAuditLogPageShowsTheHead
+    status: active
+    sourceFile: internal/views/ui/audit_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:46:00.616Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-audit-head
+  - id: SYM-auditchain-connectapi-audit-test-namesthehead
+    title: TestListAuditEntriesNamesTheHead
+    status: active
+    sourceFile: internal/identity/connectapi/audit_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:46:07.197Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-audit-connectapi
+  - id: SYM-auditchain-connectapi-handler-test-audithead
+    title: sessionStore.AuditHead
+    status: active
+    sourceFile: internal/identity/connectapi/handler_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:46:14.077Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-audit-connectapi
+  - id: SYM-auditchain-app-authstore-test-audithead
+    title: memAuthStore.AuditHead
+    status: active
+    sourceFile: internal/identity/app/authstore_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:46:21.680Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-audit-app
+  - id: SYM-auditchain-gen-identity-v1-audithead
+    title: AuditHead
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:46:51.434Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-connectapi
+      - type: implements
+        target: REQ-ui-audit-head
+  - id: SYM-auditchain-gen-identity-v1-audithead-reset
+    title: AuditHead.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:46:59.868Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-connectapi
+      - type: implements
+        target: REQ-ui-audit-head
+  - id: SYM-auditchain-gen-identity-v1-audithead-string
+    title: AuditHead.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:47:08.577Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-connectapi
+      - type: implements
+        target: REQ-ui-audit-head
+  - id: SYM-auditchain-gen-identity-v1-audithead-protomessage
+    title: AuditHead.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:47:17.120Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-connectapi
+      - type: implements
+        target: REQ-ui-audit-head
+  - id: SYM-auditchain-gen-identity-v1-audithead-protoreflect
+    title: AuditHead.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:47:25.011Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-connectapi
+      - type: implements
+        target: REQ-ui-audit-head
+  - id: SYM-auditchain-gen-identity-v1-audithead-descriptor
+    title: AuditHead.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:47:31.761Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-connectapi
+      - type: implements
+        target: REQ-ui-audit-head
+  - id: SYM-auditchain-gen-identity-v1-audithead-getseq
+    title: AuditHead.GetSeq
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:47:39.993Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-connectapi
+      - type: implements
+        target: REQ-ui-audit-head
+  - id: SYM-auditchain-gen-identity-v1-audithead-gethash
+    title: AuditHead.GetHash
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:47:49.607Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-connectapi
+      - type: implements
+        target: REQ-ui-audit-head
+  - id: SYM-auditchain-gen-identity-v1-listauditentriesresponse-gethead
+    title: ListAuditEntriesResponse.GetHead
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:47:59.923Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-connectapi
+      - type: implements
+        target: REQ-ui-audit-head
+  - id: SYM-auditchain-identity-app-audit-auth-viewersof
+    title: Auth.viewersOf
+    status: active
+    sourceFile: internal/identity/app/audit.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:50:12.124Z
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-app
+      - type: implements
+        target: REQ-identity-audit-owner-view

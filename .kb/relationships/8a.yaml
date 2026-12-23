@@ -1161,3 +1161,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e99164f65e6a
+  - type: covered_by
+    from: SYM-auditchain-gen-identity-v1-audithead-protoreflect
+    to: TEST-identity-audit-connectapi
+    created_at: 2026-12-23T16:47:28.550Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b5638f699a1
+  - type: implements
+    from: SYM-auditchain-gen-identity-v1-audithead-protoreflect
+    to: REQ-ui-audit-head
+    created_at: 2026-12-23T16:47:28.618Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3eebe600a39f

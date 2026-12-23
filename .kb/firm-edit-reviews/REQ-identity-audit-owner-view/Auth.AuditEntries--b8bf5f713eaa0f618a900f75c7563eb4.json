@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-audit-owner-view",
+  "sourceFile": "internal/identity/app/audit.go",
+  "symbol": "Auth.AuditEntries",
+  "verdict": "keeps",
+  "note": "Same owner check first, same filter and page; the head of the whole log is read as well. Naming a viewer's session moved to viewersOf unchanged.",
+  "statementHash": "sha256:30fa4044defc81449034bfbbfd0c5174601da18c85196f28e942a315aab40ab3",
+  "codeHash": "sha256:736d5d9cf09721835465ebbcdf891e15b33be52f24812aa778f2b20672011928",
+  "startLine": 104,
+  "endLine": 122,
+  "recordedAt": "2026-12-23T16:53:13.085Z"
+}

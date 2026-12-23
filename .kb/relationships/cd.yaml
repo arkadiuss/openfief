@@ -1364,3 +1364,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cd519ec6f8a2
+  - type: covered_by
+    from: SYM-auditchain-gen-identity-v1-audithead-reset
+    to: TEST-identity-audit-connectapi
+    created_at: 2026-12-23T16:47:04.435Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5543aa60fa7
+  - type: implements
+    from: SYM-auditchain-gen-identity-v1-audithead-reset
+    to: REQ-ui-audit-head
+    created_at: 2026-12-23T16:47:04.524Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2f7524cabbe

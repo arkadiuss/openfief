@@ -1175,3 +1175,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2ba34e2e3a64
+  - type: covered_by
+    from: SYM-audit-internal-views-ui-audit-server-auditpage
+    to: TEST-ui-audit-head
+    created_at: 2026-12-23T16:45:49.762Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5faa98405e53
+  - type: implements
+    from: SYM-audit-internal-views-ui-audit-server-auditpage
+    to: REQ-ui-audit-head
+    created_at: 2026-12-23T16:45:49.838Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b14c801d5cf

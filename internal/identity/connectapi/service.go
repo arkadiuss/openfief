@@ -240,6 +240,9 @@ func (s *authService) ListAuditEntries(ctx context.Context, req *connect.Request
 	if page.Next != 0 {
 		out.NextPageToken = strconv.FormatInt(page.Next, 10)
 	}
+	if page.Head != (identity.AuditHead{}) {
+		out.Head = &identityv1.AuditHead{Seq: page.Head.ID, Hash: page.Head.Hash.String()}
+	}
 	return connect.NewResponse(out), nil
 }
 

@@ -39,5 +39,12 @@
   <p class="muted">{{if .Filter.Active}}No entries match this filter.{{else}}Nothing has been recorded yet.{{end}}</p>
   {{end}}
 </section>
+{{with .Head}}
+<section class="card" aria-labelledby="audit-head-title">
+  <h2 id="audit-head-title">Audit head</h2>
+  <p class="muted">The number and hash of the newest entry in the whole log. Each entry carries the hash of the one before it, so this line stands for all of them. Copy it somewhere outside OpenFief, such as a password manager. Later, <code>core audit verify --expect-head</code> with this line shows whether the log was rewritten or cut off since.</p>
+  <p><code class="secret" data-audit-head>{{.}}</code></p>
+</section>
+{{end}}
 {{end}}
 {{end}}

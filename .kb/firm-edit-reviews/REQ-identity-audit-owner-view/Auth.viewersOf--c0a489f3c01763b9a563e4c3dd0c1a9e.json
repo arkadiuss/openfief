@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-audit-owner-view",
+  "sourceFile": "internal/identity/app/audit.go",
+  "symbol": "Auth.viewersOf",
+  "verdict": "keeps",
+  "note": "The loop that names the viewers on a page, moved out of AuditEntries unchanged.",
+  "statementHash": "sha256:30fa4044defc81449034bfbbfd0c5174601da18c85196f28e942a315aab40ab3",
+  "codeHash": "sha256:2caca21a5e8044237620d54393007286f93d1af378fb5a0a37bf5a0d8a87ac8e",
+  "startLine": 126,
+  "endLine": 144,
+  "recordedAt": "2026-12-23T16:53:13.085Z"
+}

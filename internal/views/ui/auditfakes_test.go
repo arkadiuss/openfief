@@ -6,6 +6,7 @@ import (
 	"errors"
 	"slices"
 	"strconv"
+	"strings"
 	"time"
 
 	"connectrpc.com/connect"
@@ -93,7 +94,7 @@ func auditPage(r *identityv1.ListAuditEntriesRequest, size int) (*identityv1.Lis
 		}
 		before = n
 	}
-	out := &identityv1.ListAuditEntriesResponse{}
+	out := &identityv1.ListAuditEntriesResponse{Head: &identityv1.AuditHead{Seq: 12, Hash: strings.Repeat("0a", 32)}}
 	var shown []*identityv1.AuditEntry
 	for _, e := range slices.Backward(fakeAuditLog()) {
 		if e.GetSeq() >= before || !auditMatches(r, e) {

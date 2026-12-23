@@ -1294,3 +1294,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-efc73eb7c4f8
+  - type: executable_for
+    from: SYM-auditchain-views-ui-audit-test-testauditlogpageshowsthehead
+    to: TEST-ui-audit-head
+    created_at: 2026-12-23T16:46:04.282Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1889c73f9663

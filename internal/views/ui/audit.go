@@ -422,6 +422,10 @@ type auditView struct {
 	Older string
 	// Unavailable says the core couldn't be read for the entries.
 	Unavailable bool
+	// Head is the newest entry of the whole log as core audit verify
+	// --expect-head takes it, its number and hash (D-250); empty for an empty
+	// log or one that can't be read.
+	Head string
 	// Behind is what the audit-log-behind attention item says while some
 	// changes' entries are waiting to enter the log; empty otherwise.
 	Behind string
@@ -598,9 +602,19 @@ func (s *server) auditPage(w http.ResponseWriter, r *http.Request, sess session)
 			q.Set(beforeParam, next)
 			view.Older = auditPath + "?" + q.Encode()
 		}
+		view.Head = headLine(resp.Msg.GetHead())
 	}
 	view.Behind = s.auditBehind(r, sess)
 	s.show(w, r, http.StatusOK, "audit", page{Title: "Audit log", Session: &sess, Data: view})
+}
+
+// headLine writes the audit log's head as core audit verify --expect-head takes
+// it: the entry's number, a colon and its hash. It is "" without one.
+func headLine(h *identityv1.AuditHead) string {
+	if h == nil {
+		return ""
+	}
+	return strconv.FormatInt(h.GetSeq(), 10) + ":" + h.GetHash()
 }
 
 // auditBehind returns what the open attention item of kind audit-log-behind

@@ -872,6 +872,9 @@ message ListAuditEntriesResponse {
   repeated AuditEntry entries = 1;
   // Empty on the last page.
   string next_page_token = 2;
+  // The newest entry of the whole log, whatever the filter and the page. Unset
+  // for an empty log.
+  AuditHead head = 3;
 }
 
 // GrantHolderKind is what kind of party holds a grant.
@@ -1089,4 +1092,16 @@ message RevokePersonResponse {
   int32 passkeys_disabled = 2;
   // How many of their grants it ended.
   int32 grants_ended = 3;
+}
+
+// AuditHead is the newest entry of the audit log's hash chain, in which each
+// entry carries the hash of the one before it. Kept outside the core's
+// database, it later shows whether the log was cut off or rewritten: the core's
+// command "audit verify --expect-head" takes it as the seq, a colon and the
+// hash.
+message AuditHead {
+  // The entry's place in the log, as in AuditEntry.
+  int64 seq = 1;
+  // The entry's hash: 64 lower-case hexadecimal digits.
+  string hash = 2;
 }

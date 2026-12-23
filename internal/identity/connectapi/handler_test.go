@@ -86,6 +86,16 @@ func (s *sessionStore) AuditEntries(_ context.Context, f *identity.AuditFilter) 
 	return page, nil
 }
 
+// AuditHead returns a head with the ID of the newest entry and a made-up hash.
+func (s *sessionStore) AuditHead(context.Context) (identity.AuditHead, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if len(s.audit) == 0 {
+		return identity.AuditHead{}, nil
+	}
+	return identity.AuditHead{ID: s.audit[len(s.audit)-1].Seq, Hash: identity.AuditHash{0xab}}, nil
+}
+
 func (s *sessionStore) Owner(context.Context) (identity.Owner, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()

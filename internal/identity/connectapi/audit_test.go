@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"connectrpc.com/connect"
+	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"github.com/arkadiuss/openfief/internal/identity"
@@ -100,6 +101,28 @@ func TestListAuditEntriesNewestFirst(t *testing.T) {
 		if i > 0 && e.GetSeq() >= all.GetEntries()[i-1].GetSeq() {
 			t.Errorf("entry %d is not older than entry %d: want newest first", i, i-1)
 		}
+	}
+}
+
+// TestListAuditEntriesNamesTheHead checks that a page carries the head of the
+// whole log, whatever the filter and the page, and none for an empty log.
+func TestListAuditEntriesNamesTheHead(t *testing.T) {
+	t.Parallel()
+	a := newAuditFixture(t)
+	want := &identityv1.AuditHead{Seq: int64(a.entries), Hash: "ab" + strings.Repeat("0", 62)}
+	for name, req := range map[string]*identityv1.ListAuditEntriesRequest{
+		"the first page":                {PageSize: 4},
+		"an older page":                 {PageSize: 4, PageToken: "3"},
+		"a filter that selects nothing": {ActorKind: identityv1.AuditActorKind_AUDIT_ACTOR_KIND_OWNER},
+	} {
+		if got := a.list(t, req).GetHead(); !proto.Equal(got, want) {
+			t.Errorf("%s: head = %v, want %v", name, got, want)
+		}
+	}
+	c, store := newServed(t, viewCaller)
+	empty := auditFixture{client: c, token: staleOwnerSession(t, store)}
+	if got := empty.list(t, &identityv1.ListAuditEntriesRequest{}); got.GetHead() != nil {
+		t.Errorf("the head of an empty log = %v, want none", got.GetHead())
 	}
 }
 

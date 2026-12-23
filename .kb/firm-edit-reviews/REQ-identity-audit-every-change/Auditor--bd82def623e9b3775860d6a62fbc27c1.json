@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/app/audit.go",
   "symbol": "Auditor",
   "verdict": "keeps",
-  "note": "Only the comment changed: in a transaction e.Seq is set when the entry is written, right before the commit. The entry still commits with its change or not at all.",
+  "note": "Gains a read of the log's head; AppendAudit is as reviewed for the chain.",
   "statementHash": "sha256:76bda3d68b663230d6c32dc1fc9044d5b5901518976a1dc3b8395be0cced9c11",
-  "codeHash": "sha256:479cb0717ea5fdba0f53cdb9c756202d45a490acfce4696e2af186ec4bab890b",
+  "codeHash": "sha256:c70d1acc1adb475a1f03dd1c7a0b1eaa310f46400f8a3abb14f98d7cbf4d6946",
   "startLine": 14,
-  "endLine": 22,
-  "recordedAt": "2026-12-23T16:20:25.548Z"
+  "endLine": 25,
+  "recordedAt": "2026-12-23T16:53:13.085Z"
 }

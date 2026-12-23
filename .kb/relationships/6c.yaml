@@ -1259,3 +1259,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7a6fe15b8ad5
+  - type: implements
+    from: SYM-auditchain-identity-postgres-auditchain-store-audithead
+    to: REQ-ui-audit-head
+    created_at: 2026-12-23T16:46:48.622Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71fcce61d8e0

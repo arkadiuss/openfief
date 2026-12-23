@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-audit-owner-view",
+  "sourceFile": "sdk/go/gen/openfief/identity/v1/auth.pb.go",
+  "symbol": "ListAuditEntriesResponse",
+  "verdict": "keeps",
+  "note": "Generated: the additive field head; entries and next_page_token are unchanged.",
+  "statementHash": "sha256:30fa4044defc81449034bfbbfd0c5174601da18c85196f28e942a315aab40ab3",
+  "codeHash": "sha256:b83e77446234e8e3193ae25bb5f53d06fc6aaf6f286dbc59148d0df1c05e07b9",
+  "startLine": 3769,
+  "endLine": 3779,
+  "recordedAt": "2026-12-23T16:53:13.085Z"
+}

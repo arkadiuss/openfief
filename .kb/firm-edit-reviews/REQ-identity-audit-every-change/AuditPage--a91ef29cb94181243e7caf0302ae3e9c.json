@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-audit-every-change",
+  "sourceFile": "internal/identity/app/audit.go",
+  "symbol": "AuditPage",
+  "verdict": "keeps",
+  "note": "What a read returns gains the head; nothing about what is recorded changes.",
+  "statementHash": "sha256:76bda3d68b663230d6c32dc1fc9044d5b5901518976a1dc3b8395be0cced9c11",
+  "codeHash": "sha256:a3aab78fd9e01e091d46515f26277a2c3e4e01d1377d973feade9daf325b2b77",
+  "startLine": 36,
+  "endLine": 48,
+  "recordedAt": "2026-12-23T16:53:13.085Z"
+}

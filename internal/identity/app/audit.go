@@ -19,6 +19,9 @@ type Auditor interface {
 	AppendAudit(ctx context.Context, e *identity.AuditEntry) error
 	// AuditEntries returns the page f selects, newest first.
 	AuditEntries(ctx context.Context, f *identity.AuditFilter) (AuditPage, error)
+	// AuditHead returns the head of the log's chain (D-250), zero for an
+	// empty log.
+	AuditHead(ctx context.Context) (identity.AuditHead, error)
 }
 
 // Atomic runs a function in one transaction of the core's database, so a
@@ -39,6 +42,9 @@ type AuditPage struct {
 	// page to the person it is of, so the log can name them; a session that
 	// is no longer known is left out. Only an ID, never a name.
 	Persons map[identity.SessionID]string
+	// Head is the head of the whole log's chain (D-250), whatever the filter;
+	// zero for an empty log.
+	Head identity.AuditHead
 }
 
 // record appends the entry for action by actor with outcome, naming refs, as
@@ -90,7 +96,8 @@ func (a *Auth) refused(ctx context.Context, err error) error {
 }
 
 // AuditEntries returns the page of the audit log f selects, newest first,
-// for an owner session (D-211: Settings shows it to the owner, filterable).
+// for an owner session (D-211: Settings shows it to the owner, filterable),
+// with the head of the whole log.
 // It is not on the read API, so no script token or view plugin reads it
 // (D-137), and reading it is itself no audit entry. An invalid filter fails
 // with an error wrapping ErrInvalidRequest.
@@ -105,23 +112,35 @@ func (a *Auth) AuditEntries(ctx context.Context, origin, token string, f *identi
 	if err != nil {
 		return AuditPage{}, fmt.Errorf("listing audit entries: %w", err)
 	}
-	page.Persons = map[identity.SessionID]string{}
-	for i := range page.Entries {
-		actor := page.Entries[i].Actor
-		id := identity.SessionID(actor.ID)
-		if _, known := page.Persons[id]; actor.Kind != identity.ActorViewer || known {
-			continue
-		}
-		s, _, sessionErr := a.store.Session(ctx, id)
-		switch {
-		case errors.Is(sessionErr, ErrUnknownSession):
-		case sessionErr != nil:
-			return AuditPage{}, fmt.Errorf("naming the viewer of a session: %w", sessionErr)
-		default:
-			page.Persons[id] = s.Person()
-		}
+	if page.Head, err = a.store.AuditHead(ctx); err != nil {
+		return AuditPage{}, fmt.Errorf("listing audit entries: %w", err)
+	}
+	if page.Persons, err = a.viewersOf(ctx, page.Entries); err != nil {
+		return AuditPage{}, err
 	}
 	return page, nil
+}
+
+// viewersOf returns the person of each viewer's session that is an actor in
+// entries (see AuditPage.Persons).
+func (a *Auth) viewersOf(ctx context.Context, entries []identity.AuditEntry) (map[identity.SessionID]string, error) {
+	persons := map[identity.SessionID]string{}
+	for i := range entries {
+		actor := entries[i].Actor
+		id := identity.SessionID(actor.ID)
+		if _, known := persons[id]; actor.Kind != identity.ActorViewer || known {
+			continue
+		}
+		s, _, err := a.store.Session(ctx, id)
+		switch {
+		case errors.Is(err, ErrUnknownSession):
+		case err != nil:
+			return nil, fmt.Errorf("naming the viewer of a session: %w", err)
+		default:
+			persons[id] = s.Person()
+		}
+	}
+	return persons, nil
 }
 
 // ChangeOutbox keeps a change of state another context makes together with the

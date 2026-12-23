@@ -1077,6 +1077,12 @@ async function auditLog(browser) {
     const all = await page.locator('tbody tr').count();
     check(all === 12, `audit ${label}: ${all} rows, want the fake log's 12`);
     check((await page.textContent('tbody')).includes('Alice'), `audit ${label}: the viewer's sign-in is not named`);
+    // The head of the log's chain, whole and in one piece to copy, wraps on a phone (P-83).
+    const head = await page.locator('[data-audit-head]').allTextContents();
+    check(head.length === 1 && head[0] === `12:${'0a'.repeat(32)}`, `audit ${label}: the head says ${JSON.stringify(head)}`);
+    check(await sideways(page) <= 0, `audit ${label}: the head scrolls sideways`);
+    await page.locator('#audit-head-title').scrollIntoViewIfNeeded();
+    await page.screenshot({ path: path.join(out, `${label}-audit-head.png`) });
     await page.selectOption('#audit-outcome', 'refused');
     await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle' }), page.click('form[aria-label="Filter the audit log"] button[type="submit"]')]);
     const refused = await page.locator('tbody tr').count();

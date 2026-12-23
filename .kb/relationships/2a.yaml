@@ -1266,3 +1266,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2792a498998f
+  - type: covered_by
+    from: SYM-auditchain-views-ui-audit-headline
+    to: TEST-ui-audit-head
+    created_at: 2026-12-23T16:45:42.271Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99804b1c9376
+  - type: implements
+    from: SYM-auditchain-views-ui-audit-headline
+    to: REQ-ui-audit-head
+    created_at: 2026-12-23T16:45:42.344Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10263e5cd697

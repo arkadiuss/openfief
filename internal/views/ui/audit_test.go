@@ -114,6 +114,27 @@ func TestAuditLogPage(t *testing.T) {
 	wantNoBody(t, rec, "Older entries")
 }
 
+// TestAuditLogPageShowsTheHead checks the Audit head card (D-250, P-83): the
+// head of the whole log as core audit verify takes it, on a filtered page too,
+// and no card while the core has none or can't be read.
+func TestAuditLogPageShowsTheHead(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	card := `data-audit-head>12:` + strings.Repeat("0a", 32) + `</code>`
+	for _, path := range []string{auditPath, auditPath + "?outcome=refused"} {
+		rec := h.serve(t, withSession(request(http.MethodGet, path, ""), ownerSession))
+		wantStatus(t, rec, http.StatusOK)
+		wantBody(t, rec, `id="audit-head-title"`, card)
+	}
+	h.auth.locked(func() { h.auth.auditErr = connect.NewError(connect.CodeUnavailable, nil) })
+	rec := h.serve(t, withSession(request(http.MethodGet, auditPath, ""), ownerSession))
+	wantStatus(t, rec, http.StatusOK)
+	wantNoBody(t, rec, "Audit head")
+	if got := headLine(nil); got != "" {
+		t.Errorf("the line of an empty log = %q, want none", got)
+	}
+}
+
 // TestAuditLogBannerFollowsTheBehindItem checks the banner on the Audit log
 // page (D-211, D-196): while the audit-log-behind attention item is open the
 // page shows what it says, the count of changes waiting, with a word on where

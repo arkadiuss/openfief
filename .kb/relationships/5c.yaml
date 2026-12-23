@@ -1252,3 +1252,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-65a068cc974c
+  - type: covered_by
+    from: SYM-auditchain-gen-identity-v1-audithead-getseq
+    to: TEST-identity-audit-connectapi
+    created_at: 2026-12-23T16:47:44.848Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-842d61d6cccd
+  - type: implements
+    from: SYM-auditchain-gen-identity-v1-audithead-getseq
+    to: REQ-ui-audit-head
+    created_at: 2026-12-23T16:47:44.959Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5286a1fbfe40
