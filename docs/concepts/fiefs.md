@@ -82,7 +82,7 @@ stateDiagram-v2
   reserved --> routed: AutoApprove
   reserved --> released: Kill, Expire, DraftOnly
   awaiting_approval --> routed: Approve, PlaceByHand
-  awaiting_approval --> released: Deny, Approve (a rule denies), Expire, Kill, DraftOnly
+  awaiting_approval --> released: Deny, Approve (a rule denies, P-85), Expire, Kill, DraftOnly
   routed --> released: BrokerReject
   cancelled --> released: ReleaseCancelled (nothing filled)
   routed --> working: Accept, HandIn
@@ -112,11 +112,17 @@ A missing fill that turns up later, from the broker or in an imported transactio
 
 **Rules and the policy decision (D-242, D-248).** A rule is an `execution.Rule`: an ID, a version, and `Evaluate`, a pure function of the parameters the owner set for it on the fief (`execution.RuleParams`), the intent and the fief (`execution.RuleState`). `execution.Policy` holds a fief's rules, their parameters and the rule set's version, and `Policy.Evaluate` makes one `execution.PolicyDecision`: a deny naming every rule that denied if any did, else an allow naming every rule it passed. A rule never asks for the owner's approval; only the fief's mode does. It fails closed: a rule that fails, decides something other than allow or deny, has no ID or version, or shares another's ID makes the evaluation fail with `execution.ErrInvalidDecision`, never an allow, and so does a policy with no rules, such as one that could not be read. The decision keeps its rule IDs and the policy version, and the reservation once the lease made one.
 
-**The rules are checked again when the owner approves (P-85, a proposal).** An intent that waited for the owner is checked once more as it would route: `Intent.Approve` takes the fief's policy and the state as it is then, and evaluates it with `Policy.EvaluateAtRouting`. An allow routes the intent. A deny releases it, on the edge a denial by the owner takes (D-249), and its reservation is to release. Both decisions stay on the intent: `Intent.Decision`, made at submission, and `Intent.RoutingDecision`, whose rules the agent and the owner are told. An evaluation that fails routes and releases nothing, and the intent keeps waiting. Nothing counts twice: the rules see the fief without the intent's own reservation, and the rate limit leaves the intent itself out, but counts the ones the agent sent while it waited.
+**The rules are checked again when the owner approves (P-85, a proposal).** An intent that waited for the owner is checked once more at the moment they approve it, and routes at once when it passes, so no intent waits in an approved state. `Intent.Approve` takes the fief's policy and the state as it is then, evaluates it with `Policy.EvaluateAtRouting`, and returns an `execution.ApprovalResult` with one of three outcomes:
+
+- **`routed`**: every rule still allows it.
+- **`denied`**: a rule denies it now. The intent is released, on the edge a denial by the owner takes (D-249), and its reservation is to release. This holds even when another rule's data is missing, since that data couldn't change it.
+- **`not_taken`**: no rule denies, but one can't be checked because its data is missing. Nothing is released and nothing recorded, the intent keeps waiting, and `Missing` names each such rule and what it lacked: the quote, or the turnover. The owner approves again later.
+
+Both decisions stay on the intent: `Intent.Decision`, made when it was sent, and `Intent.RoutingDecision`, whose rules the agent and the owner are told. The rate limit isn't in the second one: it is judged when an intent is sent and not again. The rules see the fief without the intent's own reservation, so nothing counts twice. When an intent is sent, missing data still denies it. A turnover of fewer than 20 days isn't missing: the rule denies it at both checks (D-273).
 
 | How the intent routes | Checked again? | Why |
 |---|---|---|
-| Approved, in `approve_each`, or in `autotrade` for one waiting since before the raise | Yes | It waited, so the quote, the count and the fief may have moved. |
+| Approved, in `approve_each`, or in `autotrade` for one waiting since before the raise | Yes | It waited, so the quote and the fief may have moved. |
 | `autotrade`, at once | No | It didn't wait: the decision was just made. |
 | `manual`, placed by hand | No | The owner says so after placing the order, so a deny couldn't stop it and would only release the reservation its fills need. A screen can call `Policy.EvaluateAtRouting` before that, as a warning. |
 | The owner's sell-all | No | It is the owner's action and no intent of the agent's (D-271), so no pre-trade rule meets it, at either point. Its own bounds hold instead: a limit from a usable quote or a price the owner confirmed, and only units the fief holds (D-266, D-271). |
@@ -132,7 +138,7 @@ A missing fill that turns up later, from the broker or in an imported transactio
 | `no-leverage` | none | a buy's notional at its limit is at most what the lease has available, in the lease's currency; a sale's units are at most those the fief holds that no other sale reserved |
 | `minimum-liquidity` | `min_turnover`: an amount, 0 to switch the rule off; `currency` | its average daily turnover, each day's volume times its close, over its last 20 completed trading days is at least the minimum, in the same currency (D-273) |
 
-What a rule reads besides the intent, the fief, the time, the quotes, the turnovers and the IDs and times of the agent's intents, is an input (`execution.RuleState`). A rule whose input is missing or unusable denies the intent and names itself: a price band without a quote from the current trading day never measures from the last close, which is only proposed (P-71), a rate limit that wasn't told the fief's activity doesn't take it for none, and a minimum liquidity above 0 denies with fewer than 20 days of volume; at 0 it needs none. A rule whose parameters are missing, unreadable, out of range or not its own fails `NewPolicy`, and an evaluation, with `execution.ErrInvalidParams`. No leverage counts the notional without the fee, which the lease's reservation adds and checks (D-241), and it can't tell that an instrument is itself leveraged, such as a 3x fund or a certificate: only the allow-list keeps those out (D-274). The owner's sell-all isn't an agent's intent, so none of these rules is evaluated for it.
+What a rule reads besides the intent, the fief, the time, the quotes, the turnovers and the IDs and times of the agent's intents, is an input (`execution.RuleState`). A rule whose input is missing or unusable denies a submitted intent and names itself: a price band without a quote from the current trading day never measures from the last close, which is only proposed (P-71), a rate limit that wasn't told the fief's activity doesn't take it for none, and a minimum liquidity above 0 denies with fewer than 20 days of volume; at 0 it needs none. A rule whose parameters are missing, unreadable, out of range or not its own fails `NewPolicy`, and an evaluation, with `execution.ErrInvalidParams`. No leverage counts the notional without the fee, which the lease's reservation adds and checks (D-241), and it can't tell that an instrument is itself leveraged, such as a 3x fund or a certificate: only the allow-list keeps those out (D-274). The owner's sell-all isn't an agent's intent, so none of these rules is evaluated for it.
 
 ## How it works
 

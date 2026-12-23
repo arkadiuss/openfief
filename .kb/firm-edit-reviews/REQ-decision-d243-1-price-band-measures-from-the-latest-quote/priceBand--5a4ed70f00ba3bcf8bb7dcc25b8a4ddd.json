@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d243-1-price-band-measures-from-the-latest-quote",
+  "sourceFile": "internal/execution/rules.go",
+  "symbol": "priceBand",
+  "verdict": "keeps",
+  "note": "The band still compares the limit with the instrument's quote from the state, with the same arithmetic; only the answer when there is no quote changed, from a deny to missing data.",
+  "statementHash": "sha256:e5a39d5ca2413b9d336b7fffe2bd07cfd7c205296774d77fa1d8f424b1660513",
+  "codeHash": "sha256:f6961d6470a34d5fd63e55e2d9e90543f4d84a75b014d90c58bf3f7cba1ba780",
+  "startLine": 274,
+  "endLine": 300,
+  "recordedAt": "2026-12-23T18:32:44.951Z"
+}

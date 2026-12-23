@@ -4,10 +4,10 @@
   "sourceFile": "internal/execution/rules.go",
   "symbol": "rateLimit",
   "verdict": "keeps",
-  "note": "The rule types are the same six pure functions; the rate limit now leaves the intent under evaluation out of its count by its ID.",
+  "note": "The same six types, still pure functions over the intent, the fief and the prices in the state; allowList, limitOnly, noLeverage and rateLimit are only wrapped, and priceBand and minimumLiquidity now say that their data is missing instead of denying themselves.",
   "statementHash": "sha256:1bbef71ddcc9fb967b68e508dccc043729c49831fd045151f2a156b111ec520f",
-  "codeHash": "sha256:8f3280b908f3f294eddcf0757f6a72f041086b4e3440c5c3bc9d1604cbb4bdca",
-  "startLine": 296,
-  "endLine": 314,
-  "recordedAt": "2026-12-23T17:34:00.994Z"
+  "codeHash": "sha256:c775a048b5a3905328703479d3312be0c9ee4e217f87f5422167e57a18343045",
+  "startLine": 308,
+  "endLine": 326,
+  "recordedAt": "2026-12-23T18:32:44.951Z"
 }

@@ -10,4 +10,4 @@ origin:
 id: TEST-execution-routing
 type: test
 ---
-Approves a waiting buy and a waiting sale with nothing moved, with the quote, the agent's intents and another reservation changed and with state missing, and checks the state, the route, both decisions and the reservation; refuses an evaluation that can't be made; and checks that autotrade and manual intents have no second decision.
+Approves a waiting buy and a waiting sale with nothing moved, with the quote, the turnover, the agent's intents and another reservation changed, and with the quote or the turnover missing, and checks the outcome, the state, the route, both decisions, the missing data and the reservation; approves again once the data is back; refuses an evaluation that can't be made; and checks that autotrade and manual intents have no second decision.

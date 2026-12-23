@@ -9,7 +9,7 @@ tags:
   - decision:D-248
   - decision:D-273
   - decision:D-274
-semantic_text: 'A fief''s policy has every one of six rule types, each a pure function with the owner''s parameters: the instrument allow-list allows a listed ISIN; limit orders only allows an intent with a limit price above zero; the price band allows a limit at most a percentage of the latest quote above or below it, edges included; the rate limit allows an intent when fewer than the maximum of the agent''s other intents in the fief were submitted in the window that ends now, one exactly a window old included; no leverage allows a buy whose notional at its limit is at most what the lease has available and a sale of at most the units held that no other sale reserved; minimum liquidity allows an instrument whose average daily turnover is exactly the minimum, and with a minimum of zero needs no turnover; a rule whose state is missing, unusable or in another currency denies and names itself, so a price band without a quote from the current trading day denies and never measures from the last close; a rule whose parameters are missing, unreadable, out of range or not its own fails the evaluation closed.'
+semantic_text: 'A fief''s policy has every one of six rule types, each a pure function with the owner''s parameters: the instrument allow-list allows a listed ISIN; limit orders only allows an intent with a limit price above zero; the price band allows a limit at most a percentage of the latest quote above or below it, edges included; the rate limit allows an intent when fewer than the maximum of the agent''s other intents in the fief were submitted in the window that ends now, one exactly a window old included; no leverage allows a buy whose notional at its limit is at most what the lease has available and a sale of at most the units held that no other sale reserved; minimum liquidity allows an instrument whose average daily turnover is exactly the minimum, and with a minimum of zero needs no turnover; a rule whose state is missing, unusable or in another currency denies an intent that is sent and names itself, so a price band without a quote from the current trading day denies and never measures from the last close; a rule whose parameters are missing, unreadable, out of range or not its own fails the evaluation closed.'
 rationale: Reason not stated beyond the decisions' own text
 origin:
   kind: agent
@@ -70,13 +70,13 @@ semantic_inventory:
       end: 794
     subjects:
       - execution.rule_types
-  - claim_key: CLAIM-B25AE145C1D76FDD
-    claim_text: a rule whose state is missing, unusable or in another currency denies and names itself, so a price band without a quote from the current trading day denies and never measures from the last close
+  - claim_key: CLAIM-2047D0449611CFC0
+    claim_text: a rule whose state is missing, unusable or in another currency denies an intent that is sent and names itself, so a price band without a quote from the current trading day denies and never measures from the last close
     role: descriptive
     status: missing
     span:
       start: 796
-      end: 990
+      end: 1013
     subjects:
       - execution.rule_types
   - claim_key: CLAIM-EFD09F6249CBA80D
@@ -84,13 +84,13 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 992
-      end: 1096
+      start: 1015
+      end: 1119
     subjects:
       - execution.rule_types
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: e1edebab2dfe64e22281f14f33aba66ef6630f58401797ec025d4136b0d2e4e3
+semantic_source_hash: 5bd9d5e6f4d995ef2510c9b4b502c5c7e709d931eb6077b9690c301a31f26c59
 logic_claims:
   - CLAIM-0BF5BFE4F6956D9B
   - CLAIM-60E9D56426F9E53F
@@ -98,12 +98,12 @@ logic_claims:
   - CLAIM-80CC111B66067B61
   - CLAIM-B99C1EFDE80EAA50
   - CLAIM-B31DA4211E3D8862
-  - CLAIM-B25AE145C1D76FDD
+  - CLAIM-2047D0449611CFC0
   - CLAIM-EFD09F6249CBA80D
 id: REQ-execution-rule-types
 type: req
 ---
-A fief's policy has every one of six rule types, each a pure function with the owner's parameters: the instrument allow-list allows a listed ISIN; limit orders only allows an intent with a limit price above zero; the price band allows a limit at most a percentage of the latest quote above or below it, edges included; the rate limit allows an intent when fewer than the maximum of the agent's other intents in the fief were submitted in the window that ends now, one exactly a window old included; no leverage allows a buy whose notional at its limit is at most what the lease has available and a sale of at most the units held that no other sale reserved; minimum liquidity allows an instrument whose average daily turnover is exactly the minimum, and with a minimum of zero needs no turnover; a rule whose state is missing, unusable or in another currency denies and names itself, so a price band without a quote from the current trading day denies and never measures from the last close; a rule whose parameters are missing, unreadable, out of range or not its own fails the evaluation closed.
+A fief's policy has every one of six rule types, each a pure function with the owner's parameters: the instrument allow-list allows a listed ISIN; limit orders only allows an intent with a limit price above zero; the price band allows a limit at most a percentage of the latest quote above or below it, edges included; the rate limit allows an intent when fewer than the maximum of the agent's other intents in the fief were submitted in the window that ends now, one exactly a window old included; no leverage allows a buy whose notional at its limit is at most what the lease has available and a sale of at most the units held that no other sale reserved; minimum liquidity allows an instrument whose average daily turnover is exactly the minimum, and with a minimum of zero needs no turnover; a rule whose state is missing, unusable or in another currency denies an intent that is sent and names itself, so a price band without a quote from the current trading day denies and never measures from the last close; a rule whose parameters are missing, unreadable, out of range or not its own fails the evaluation closed.
 
 ## Context
 

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d242-3-decision-names-rules-and-version",
+  "sourceFile": "internal/execution/policy.go",
+  "symbol": "Policy.Evaluate",
+  "verdict": "keeps",
+  "note": "Evaluate still returns a decision naming every rule that denied, or all when it allows, with the policy version; the loop moved to judge and decide, and TestNewPolicyDecides and TestPolicyEvaluate pass.",
+  "statementHash": "sha256:4fc05359de08105db26797ced646291b7a2f78630a0d10c1c2db5cbde5ad4f95",
+  "codeHash": "sha256:f91d2990b202f57efc7936f5457c28631dd15a38a266b349993a6b7309497675",
+  "startLine": 182,
+  "endLine": 188,
+  "recordedAt": "2026-12-23T18:32:44.951Z"
+}

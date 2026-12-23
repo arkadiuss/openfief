@@ -1203,3 +1203,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d8f00f18da48
+  - type: implements
+    from: SYM-m1-execution-intent-intent-approve
+    to: REQ-execution-approval-not-taken
+    created_at: 2026-12-23T18:17:20.181Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-228ac6b3a54f

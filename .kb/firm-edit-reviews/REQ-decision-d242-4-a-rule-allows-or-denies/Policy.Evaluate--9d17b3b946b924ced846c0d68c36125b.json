@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d242-4-a-rule-allows-or-denies",
+  "sourceFile": "internal/execution/policy.go",
+  "symbol": "Policy.Evaluate",
+  "verdict": "keeps",
+  "note": "A rule's outcome is still allow or deny only; one that lacks its data returns an error, which Evaluate turns into a deny, and nothing asks for the owner's approval.",
+  "statementHash": "sha256:4645eb0bab547610057349e445f5b13d39123596f660c61a2496526eeed3f338",
+  "codeHash": "sha256:f91d2990b202f57efc7936f5457c28631dd15a38a266b349993a6b7309497675",
+  "startLine": 182,
+  "endLine": 188,
+  "recordedAt": "2026-12-23T18:32:44.951Z"
+}

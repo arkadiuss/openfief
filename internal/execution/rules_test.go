@@ -79,8 +79,8 @@ type ruleCase struct {
 	allow  bool
 }
 
-// checkRule evaluates the built-in rule id on each case, with the parameters
-// of ruleParams where a case has none of its own.
+// checkRule evaluates a policy of the built-in rule id alone on each case, with the
+// parameters of ruleParams where a case has none of its own.
 func checkRule(t *testing.T, id execution.RuleID, tests []ruleCase) {
 	t.Helper()
 	rules := execution.BuiltInRules()
@@ -99,8 +99,9 @@ func checkRule(t *testing.T, id execution.RuleID, tests []ruleCase) {
 			if tt.allow {
 				want = execution.OutcomeAllow
 			}
-			if got, err := r.Evaluate(params, i, s); err != nil || got != want {
-				t.Fatalf("Evaluate = %q, %v; want %q", got, err, want)
+			p := execution.Policy{Version: "policy-1", Rules: []execution.Rule{r}, Params: map[execution.RuleID]execution.RuleParams{id: params}}
+			if got, err := p.Evaluate(i, s); err != nil || got.Outcome != want || !slices.Equal(got.Rules, []execution.RuleID{id}) {
+				t.Fatalf("Evaluate = %+v, %v; want %s", got, err, want)
 			}
 		})
 	}

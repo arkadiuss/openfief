@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d273-1-liquidity-over-twenty-days",
+  "sourceFile": "internal/execution/rules.go",
+  "symbol": "minimumLiquidity",
+  "verdict": "keeps",
+  "note": "The comparison of the 20-day average turnover with the minimum is unchanged.",
+  "statementHash": "sha256:2e6a6d6a116043132ee056ce51e409fde6e5457c85f4f22c598711d2c1006055",
+  "codeHash": "sha256:76f43e6d344a66956c0863e361521445744120fc8fc710a40a91b5f9c974efcb",
+  "startLine": 357,
+  "endLine": 381,
+  "recordedAt": "2026-12-23T18:32:44.951Z"
+}

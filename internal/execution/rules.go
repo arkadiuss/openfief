@@ -77,8 +77,8 @@ const percentBase = 100
 // Activity is what the fief's agent submitted.
 type Activity struct {
 	// Submitted has every intent of the agent's submitted by now, whatever became
-	// of it. The one under evaluation may be among them, as it is when it routes:
-	// the rate limit leaves it out by its ID. Those older than the rate limit's
+	// of it. The one under evaluation may be among them: the rate limit leaves it
+	// out by its ID. Those older than the rate limit's
 	// window may be left out, and the owner's sell-all isn't the agent's (D-271).
 	Submitted []Submission
 }
@@ -174,7 +174,8 @@ func NewPolicy(version string, params map[RuleID]RuleParams) (Policy, error) {
 //
 // Each allows or denies an intent, a buy or a sale alike. One that lacks what
 // it must read from the state, or finds it unusable, denies the intent and so
-// names itself; one that lacks its parameters, or can't read them, fails with
+// names itself, apart from a quote or a turnover that isn't there, which is
+// missing data (MissingDataError) for the evaluation to judge; one that lacks its parameters, or can't read them, fails with
 // ErrInvalidParams, and the evaluation with it (D-248). Comparisons are exact in
 // decimal: no rule rounds or divides.
 func BuiltInRules() []Rule {
@@ -194,8 +195,14 @@ type builtInRule struct {
 	read    func(RuleParams) (verdict, error)
 }
 
-// verdict says whether a rule whose parameters are read allows the intent.
-type verdict func(i *Intent, s *RuleState) bool
+// verdict says whether a rule whose parameters are read allows the intent, or
+// fails with a *MissingDataError when it can't.
+type verdict func(i *Intent, s *RuleState) (bool, error)
+
+// always returns the verdict of a rule whose data is never missing.
+func always(allows func(i *Intent, s *RuleState) bool) verdict {
+	return func(i *Intent, s *RuleState) (bool, error) { return allows(i, s), nil }
+}
 
 // builtIn returns the built-in rules.
 func builtIn() []builtInRule {
@@ -218,11 +225,15 @@ func (b builtInRule) check(params RuleParams) error {
 // rule returns b as a RuleFunc.
 func (b builtInRule) rule() RuleFunc {
 	return RuleFunc{RuleID: b.id, RuleVersion: b.version, Fn: func(params RuleParams, i *Intent, s *RuleState) (Outcome, error) {
-		allows, err := b.read(params)
+		judge, err := b.read(params)
 		if err != nil {
 			return "", err
 		}
-		if !allows(i, s) {
+		allows, err := judge(i, s)
+		switch {
+		case err != nil:
+			return "", err
+		case !allows:
 			return OutcomeDeny, nil
 		}
 		return OutcomeAllow, nil
@@ -243,23 +254,23 @@ func allowList(params RuleParams) (verdict, error) {
 		}
 		listed = append(listed, isin)
 	}
-	return func(i *Intent, _ *RuleState) bool {
+	return always(func(i *Intent, _ *RuleState) bool {
 		return slices.ContainsFunc(listed, i.Instrument.ISIN.Equal)
-	}, nil
+	}), nil
 }
 
 // limitOnly allows an intent with a limit price above zero. An intent has no
 // other order type and Submit refuses one without a limit, so this holds for
 // an intent that came to the rules another way.
 func limitOnly(params RuleParams) (verdict, error) {
-	return func(i *Intent, _ *RuleState) bool { return hasLimit(i) }, params.only()
+	return always(func(i *Intent, _ *RuleState) bool { return hasLimit(i) }), params.only()
 }
 
 // priceBand allows a limit price no further from the latest quote than the
 // width, above or below and for a buy or a sale; a limit exactly at an edge is
 // within it. The width is a percentage of the quote, compared without dividing:
-// |limit - quote| * 100 <= width * quote. It denies with no quote from the
-// current trading day, or one in another currency than the limit.
+// |limit - quote| * 100 <= width * quote. With no quote from the current trading
+// day, or one in another currency than the limit, the quote is missing.
 func priceBand(params RuleParams) (verdict, error) {
 	if err := params.only(ParamWidthPercent); err != nil {
 		return nil, err
@@ -272,24 +283,25 @@ func priceBand(params RuleParams) (verdict, error) {
 	if width.Cmp(hundred) >= 0 {
 		return nil, fmt.Errorf("%w: %s is under 100", ErrInvalidParams, ParamWidthPercent)
 	}
-	return func(i *Intent, s *RuleState) bool {
+	return func(i *Intent, s *RuleState) (bool, error) {
+		if !hasLimit(i) {
+			return false, nil
+		}
 		q, ok := s.Quotes[i.Instrument]
-		if !ok || !q.Usable() || !hasLimit(i) {
-			return false
+		if !ok || !q.Usable() || !q.Price.Currency().Equal(i.Limit.Currency()) {
+			return false, &MissingDataError{Data: DataQuote}
 		}
-		gap, err := i.Limit.Sub(q.Price)
-		if err != nil {
-			return false
-		}
+		gap := i.Limit.Amount().Sub(q.Price.Amount())
 		if gap.Sign() < 0 {
 			gap = gap.Neg()
 		}
-		return gap.Amount().Mul(hundred).Cmp(width.Mul(q.Price.Amount())) <= 0
+		return gap.Mul(hundred).Cmp(width.Mul(q.Price.Amount())) <= 0, nil
 	}, nil
 }
 
 // rateLimit allows an intent when fewer than the maximum others were submitted in
-// the window that ends now, so one that waited counts those submitted after it too. One submitted exactly a window ago is still in it, and
+// the window that ends now. It is judged when the intent is sent and not when the
+// owner approves it (Policy.EvaluateAtRouting; P-85). One submitted exactly a window ago is still in it, and
 // one dated after now counts too, as a wrong clock must not make room. It
 // denies when it isn't told the time or the fief's activity, or a submission
 // has no ID or time.
@@ -305,12 +317,12 @@ func rateLimit(params RuleParams) (verdict, error) {
 	if err != nil || window <= 0 {
 		return nil, fmt.Errorf("%w: %s is a duration above 0", ErrInvalidParams, ParamWindow)
 	}
-	return func(i *Intent, s *RuleState) bool {
+	return always(func(i *Intent, s *RuleState) bool {
 		if s.Now.IsZero() || s.Activity == nil || s.Activity.unread() {
 			return false
 		}
 		return s.Activity.others(i.ID, s.Now.Add(-window)) < most
-	}, nil
+	}), nil
 }
 
 // noLeverage allows a buy whose notional at its limit is at most what the lease
@@ -320,7 +332,7 @@ func rateLimit(params RuleParams) (verdict, error) {
 // lease's reservation adds it and refuses what it can't cover (D-241). An
 // instrument that is leveraged itself is for the allow-list to keep out.
 func noLeverage(params RuleParams) (verdict, error) {
-	return func(i *Intent, s *RuleState) bool {
+	return always(func(i *Intent, s *RuleState) bool {
 		if s.Fief == nil || s.Fief.ID != i.Fief || i.Quantity.Sign() <= 0 {
 			return false
 		}
@@ -332,13 +344,14 @@ func noLeverage(params RuleParams) (verdict, error) {
 		}
 		over, err := i.Limit.Mul(i.Quantity.Decimal()).Cmp(s.Fief.Budget.Available())
 		return err == nil && over <= 0
-	}, params.only()
+	}), params.only()
 }
 
 // minimumLiquidity allows an instrument whose average daily turnover over its
 // last 20 completed trading days is at least the minimum, in the same currency,
 // compared without dividing: the days' turnover together is at least 20 times
-// the minimum. It denies with fewer days, or one it can't use (Turnover). A
+// the minimum. It denies with fewer days, or one it can't use (Turnover); a
+// turnover that isn't there at all is missing data. A
 // minimum of zero switches the rule off: it allows every instrument and reads
 // no turnover (D-273).
 func minimumLiquidity(params RuleParams) (verdict, error) {
@@ -354,13 +367,16 @@ func minimumLiquidity(params RuleParams) (verdict, error) {
 		return nil, fmt.Errorf("%w: %s: %w", ErrInvalidParams, ParamCurrency, err)
 	}
 	if least.IsZero() {
-		return func(*Intent, *RuleState) bool { return true }, nil
+		return always(func(*Intent, *RuleState) bool { return true }), nil
 	}
 	least = least.Mul(kernel.NewDecimal(turnoverDays, 0))
-	return func(i *Intent, s *RuleState) bool {
-		t := s.Turnovers[i.Instrument]
+	return func(i *Intent, s *RuleState) (bool, error) {
+		t, read := s.Turnovers[i.Instrument]
+		if !read {
+			return false, &MissingDataError{Data: DataTurnover}
+		}
 		total, ok := t.total(currency)
-		return ok && total.Cmp(least) >= 0
+		return ok && total.Cmp(least) >= 0, nil
 	}, nil
 }
 

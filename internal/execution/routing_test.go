@@ -3,12 +3,12 @@ package execution_test
 import (
 	"errors"
 	"reflect"
+	"slices"
 	"testing"
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/execution"
 	"github.com/arkadiuss/openfief/internal/fiefs"
-	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
 // rulesNow returns the policy of ruleParams.
@@ -37,14 +37,15 @@ func approveNow(t *testing.T) func(*execution.Intent, *fiefs.Fief) (execution.In
 				}
 			}
 		}
-		return i.Approve(rulesNow(t), s)
+		got, err := i.Approve(rulesNow(t), s)
+		return got.Intent, wrap("approving", err)
 	}
 }
 
 // waiting returns the state every rule allows an intent of 10 units of TESTA at
 // 100 PLN in, when the intent, a buy or a sale, has waited for the owner in
 // approve_each mode, and that intent: its own reservation takes all the lease has
-// available, or all the units the fief holds, and it is among the agent's intents.
+// available, or all the units the fief holds.
 func waiting(t *testing.T, side execution.Side) (*execution.Intent, *execution.RuleState) {
 	t.Helper()
 	r := request(t)
@@ -73,7 +74,6 @@ func waiting(t *testing.T, side execution.Side) (*execution.Intent, *execution.R
 	}
 	s := ruleState(t)
 	s.Fief = &reserved
-	s.Activity = &execution.Activity{Submitted: []execution.Submission{{Intent: i.ID, At: ruleNow().Add(-time.Minute)}}}
 	return &i, s
 }
 
@@ -103,13 +103,13 @@ func reserveFor(t *testing.T, f *fiefs.Fief, i *execution.Intent) fiefs.Fief {
 
 // TestApproveChecksTheRulesAgain checks the second evaluation of an intent that
 // waited for the owner (P-85): it routes while every rule still allows it, its own
-// reservation and its own submission not counting against it, and is released,
-// with no route, by a quote that moved, by the agent's later intents and by a
-// state that can't be read, naming the rule each time. The first decision stays.
+// reservation not counting against it, nor any number of intents the agent sent
+// since, and is released, with no route, when a rule denies it now, whatever data
+// another lacks. The first decision stays.
 func TestApproveChecksTheRulesAgain(t *testing.T) {
 	t.Parallel()
-	submitted := func(s *execution.RuleState, id execution.IntentID, ago time.Duration) {
-		s.Activity.Submitted = append(s.Activity.Submitted, execution.Submission{Intent: id, At: ruleNow().Add(-ago)})
+	moved := func(s *execution.RuleState) {
+		s.Quotes[instrument(t)] = fiefs.Quote{Price: pln(t, "90"), CurrentTradingDay: true}
 	}
 	tests := []struct {
 		name   string
@@ -119,14 +119,16 @@ func TestApproveChecksTheRulesAgain(t *testing.T) {
 	}{
 		{"nothing moved, a buy of all that is available", execution.SideBuy, nil, nil},
 		{"nothing moved, a sale of all that is held", execution.SideSell, nil, nil},
-		{"the limit's last intent", execution.SideBuy, func(s *execution.RuleState) { submitted(s, "intent-2", 0) }, nil},
-		{"the agent sent the limit's number since", execution.SideBuy, func(s *execution.RuleState) { submitted(s, "intent-2", 0); submitted(s, "intent-3", 0) }, []execution.RuleID{execution.RuleRateLimit}},
-		{"the quote moved past the band", execution.SideBuy, func(s *execution.RuleState) {
-			s.Quotes[instrument(t)] = fiefs.Quote{Price: pln(t, "90"), CurrentTradingDay: true}
+		{"past the rate limit since", execution.SideBuy, func(s *execution.RuleState) { s.Activity = ago(0, 0, 0) }, nil},
+		{"the agent's intents not read", execution.SideBuy, func(s *execution.RuleState) { s.Activity, s.Now = nil, time.Time{} }, nil},
+		{"the quote moved past the band", execution.SideBuy, moved, []execution.RuleID{execution.RulePriceBand}},
+		{"the quote moved, and no turnover", execution.SideSell, func(s *execution.RuleState) {
+			moved(s)
+			s.Turnovers = nil
 		}, []execution.RuleID{execution.RulePriceBand}},
-		{"no quote and too many intents", execution.SideSell, func(s *execution.RuleState) {
-			s.Quotes, s.Activity = map[ledger.Instrument]fiefs.Quote{}, nil
-		}, []execution.RuleID{execution.RulePriceBand, execution.RuleRateLimit}},
+		{"a turnover of fewer than 20 days", execution.SideBuy, func(s *execution.RuleState) {
+			s.Turnovers[instrument(t)] = execution.Turnover{}
+		}, []execution.RuleID{execution.RuleMinimumLiquidity}},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -143,25 +145,76 @@ func TestApproveChecksTheRulesAgain(t *testing.T) {
 			if _, open := s.Fief.Budget.Reservation("res-1"); !open {
 				t.Error("the evaluation released the caller's reservation")
 			}
-			if _, _, err := s.Fief.Release(got.Decision.Reservation); err != nil {
+			if _, _, err := s.Fief.Release(got.Intent.Decision.Reservation); err != nil {
 				t.Errorf("releasing the intent's reservation: %v", err)
 			}
 		})
 	}
 }
 
-// checkSecondDecision checks that got is before approved: routed under an allow
-// of every rule, or released under a deny naming denied, the first decision kept.
-func checkSecondDecision(t *testing.T, before, got *execution.Intent, denied []execution.RuleID) {
+// TestApproveWithMissingData checks that an approval isn't taken while a rule can't
+// be checked for want of data (P-85): the result says which rule lacks what, the
+// intent keeps waiting as it was, and the same approval given again once the data
+// is back routes it.
+func TestApproveWithMissingData(t *testing.T) {
+	t.Parallel()
+	quote := execution.Missing{Rule: execution.RulePriceBand, Data: execution.DataQuote}
+	turnover := execution.Missing{Rule: execution.RuleMinimumLiquidity, Data: execution.DataTurnover}
+	tests := map[string]struct {
+		change func(s *execution.RuleState)
+		want   []execution.Missing
+	}{
+		"no quote": {func(s *execution.RuleState) { s.Quotes = nil }, []execution.Missing{quote}},
+		"a quote in another currency": {func(s *execution.RuleState) {
+			s.Quotes[instrument(t)] = fiefs.Quote{Price: inUSD(t, "100"), CurrentTradingDay: true}
+		}, []execution.Missing{quote}},
+		"no turnover": {func(s *execution.RuleState) { s.Turnovers = nil }, []execution.Missing{turnover}},
+		"neither":     {func(s *execution.RuleState) { s.Quotes, s.Turnovers = nil, nil }, []execution.Missing{quote, turnover}},
+	}
+	for name, tt := range tests {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			i, s := waiting(t, execution.SideBuy)
+			complete := ruleState(t)
+			complete.Fief = s.Fief
+			tt.change(s)
+			got, err := i.Approve(rulesNow(t), s)
+			if err != nil || got.Outcome != execution.ApprovalNotTaken || !slices.Equal(got.Missing, tt.want) {
+				t.Fatalf("Approve = %s lacking %v, %v; want it not taken, lacking %v", got.Outcome, got.Missing, err, tt.want)
+			}
+			if !reflect.DeepEqual(&got.Intent, i) || got.Intent.State != execution.StateAwaitingApproval {
+				t.Errorf("the intent = %+v; want it as it was", got.Intent)
+			}
+			again, err := got.Intent.Approve(rulesNow(t), complete)
+			if err != nil {
+				t.Fatal(err)
+			}
+			checkSecondDecision(t, i, &again, nil)
+		})
+	}
+}
+
+// rulesAgain are the rules checked when the owner approves an intent.
+func rulesAgain() []execution.RuleID {
+	return slices.DeleteFunc(allRules(), func(id execution.RuleID) bool { return id == execution.RuleRateLimit })
+}
+
+// checkSecondDecision checks what approving before did: routed under an allow of
+// every rule but the rate limit, or released under a deny naming denied, the first
+// decision kept.
+func checkSecondDecision(t *testing.T, before *execution.Intent, result *execution.ApprovalResult, denied []execution.RuleID) {
 	t.Helper()
-	state, route, outcome, rules := execution.StateRouted, execution.RouteBroker, execution.OutcomeAllow, allRules()
+	got := &result.Intent
+	want := execution.PolicyDecision{Outcome: execution.OutcomeAllow, Rules: rulesAgain(), PolicyVersion: "policy-12"}
+	came, state, route := execution.ApprovalRouted, execution.StateRouted, execution.RouteBroker
 	if denied != nil {
-		state, route, outcome, rules = execution.StateReleased, execution.Route(""), execution.OutcomeDeny, denied
+		want.Outcome, want.Rules = execution.OutcomeDeny, denied
+		came, state, route = execution.ApprovalDenied, execution.StateReleased, ""
 	}
-	if got.State != state || got.Route != route {
-		t.Errorf("%s by %q; want %s by %q", got.State, got.Route, state, route)
+	if result.Outcome != came || result.Missing != nil || got.State != state || got.Route != route {
+		t.Errorf("%s, lacking %v, %s by %q; want %s, %s by %q", result.Outcome, result.Missing, got.State, got.Route, came, state, route)
 	}
-	if want := (execution.PolicyDecision{Outcome: outcome, Rules: rules, PolicyVersion: "policy-12"}); !reflect.DeepEqual(got.RoutingDecision, want) {
+	if !reflect.DeepEqual(got.RoutingDecision, want) {
 		t.Errorf("the second decision = %+v; want %+v", got.RoutingDecision, want)
 	}
 	if !reflect.DeepEqual(got.Decision, before.Decision) || before.RoutingDecision.Outcome != "" {
@@ -213,8 +266,8 @@ func TestApproveFailsClosed(t *testing.T) {
 		"no fief":               {rulesNow(t), &execution.RuleState{}, execution.ErrWrongFief},
 		"its reservation gone":  {rulesNow(t), &unreserved, fiefs.ErrNoReservation},
 	} {
-		if got, err := i.Approve(tt.policy, tt.state); !errors.Is(err, tt.want) || got.State != "" {
-			t.Errorf("%s: %s, %v; want %v", name, got.State, err, tt.want)
+		if got, err := i.Approve(tt.policy, tt.state); !errors.Is(err, tt.want) || got.Outcome != "" {
+			t.Errorf("%s: %q, %v; want %v", name, got.Outcome, err, tt.want)
 		}
 	}
 }

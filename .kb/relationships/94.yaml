@@ -1322,3 +1322,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-36e79a0b8092
+  - type: implements
+    from: SYM-m1-execution-intent-approvalresult
+    to: REQ-execution-rules-at-routing
+    created_at: 2026-12-23T18:17:02.953Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e2d0e76bf5f
+  - type: implements
+    from: SYM-m1-execution-intent-approvalresult
+    to: REQ-execution-approval-not-taken
+    created_at: 2026-12-23T18:17:03.059Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3cd010301cb1
+  - type: covered_by
+    from: SYM-m1-execution-intent-approvalresult
+    to: TEST-execution-routing
+    created_at: 2026-12-23T18:17:03.138Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec036f208f65

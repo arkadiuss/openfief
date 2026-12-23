@@ -1371,3 +1371,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a964e8420976
+  - type: implements
+    from: SYM-m1-execution-policy-missing
+    to: REQ-execution-approval-not-taken
+    created_at: 2026-12-23T18:15:29.353Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-919e35690488
+  - type: covered_by
+    from: SYM-m1-execution-policy-missing
+    to: TEST-execution-routing
+    created_at: 2026-12-23T18:15:29.521Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a373f1c917b
+  - type: implements
+    from: SYM-m1-execution-policy-policy-evaluateatrouting
+    to: REQ-execution-approval-not-taken
+    created_at: 2026-12-23T18:17:11.836Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24c7131df1e8

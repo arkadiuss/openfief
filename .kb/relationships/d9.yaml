@@ -1112,3 +1112,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3840854f7c6a
+  - type: validates
+    from: TEST-execution-routing
+    to: REQ-execution-approval-not-taken
+    created_at: 2026-12-23T18:15:05.392Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de7cbebbf910
