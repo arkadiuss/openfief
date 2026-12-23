@@ -124,14 +124,7 @@ func newApprovalWorld(t *testing.T) *approvalWorld {
 	if err != nil {
 		t.Fatalf("NewOrigins: %v", err)
 	}
-	ceremonies := webauthn.New("OpenFief")
-	kinds := app.ApprovalKinds{"test.change": {Lifetime: time.Hour, Ender: w}, "test.order": {Lifetime: time.Hour, Taker: w, Ender: w}}
-	cfg := app.AuthConfig{Origins: origins, Sessions: identity.DefaultSessionPolicy()}
-	if w.auth, err = app.NewAuth(w.store, ceremonies, app.NewTokens(w.store, w.clock, nil), nil, cfg, w.clock, nil,
-		app.WithApprovalKinds(postgres.JoinedKinds(w.db, kinds))); err != nil {
-		t.Fatalf("NewAuth: %v", err)
-	}
-	w.approvals = app.NewApprovals(postgres.NewApprovals(w.db), ceremonies, w.db, kinds, w.clock, nil)
+	w.serve(t, app.ApprovalKinds{"test.change": {Lifetime: time.Hour, Ender: w}, "test.order": {Lifetime: time.Hour, Taker: w, Ender: w}})
 	l, err := app.IssueEnrollmentLink(t.Context(), w.store, nil, w.clock(), origins, localOrigin(t), 0, identity.Actor{Kind: identity.ActorSystem, ID: identity.SystemActorID})
 	if err != nil {
 		t.Fatalf("IssueEnrollmentLink: %v", err)
@@ -139,6 +132,22 @@ func newApprovalWorld(t *testing.T) *approvalWorld {
 	owner := enrollOver(t, w.auth, l.URL[len(localUI+identity.EnrollPath+"#code="):])
 	w.dev, w.session = owner.dev, owner.session
 	return w
+}
+
+// serve has both sides serve kinds.
+func (w *approvalWorld) serve(t *testing.T, kinds app.ApprovalKinds) {
+	t.Helper()
+	origins, err := identity.NewOrigins([]string{localUI})
+	if err != nil {
+		t.Fatalf("NewOrigins: %v", err)
+	}
+	ceremonies := webauthn.New("OpenFief")
+	cfg := app.AuthConfig{Origins: origins, Sessions: identity.DefaultSessionPolicy()}
+	if w.auth, err = app.NewAuth(w.store, ceremonies, app.NewTokens(w.store, w.clock, nil), nil, cfg, w.clock, nil,
+		app.WithApprovalKinds(postgres.JoinedKinds(w.db, kinds))); err != nil {
+		t.Fatalf("NewAuth: %v", err)
+	}
+	w.approvals = app.NewApprovals(postgres.NewApprovals(w.db), ceremonies, w.db, kinds, w.clock, nil)
 }
 
 func testItem(subject, to string) *identity.ApprovalItem {

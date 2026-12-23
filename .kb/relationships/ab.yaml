@@ -1259,3 +1259,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2b0c5e2d652b
+  - type: covered_by
+    from: SYM-approval-identity-approvalend-owedend-overdue
+    to: TEST-identity-approval-owed-end-domain
+    created_at: 2026-12-23T22:41:49.717Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1bd27a2ac34e
+  - type: covered_by
+    from: SYM-approval-identity-approvalend-owedend-overdue
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T22:41:49.759Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d05eb3a761f
+  - type: implements
+    from: SYM-approval-identity-approvalend-owedend-overdue
+    to: REQ-identity-approval-end-stands
+    created_at: 2026-12-23T22:41:49.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb0f728ac4d3

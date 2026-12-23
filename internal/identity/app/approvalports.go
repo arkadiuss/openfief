@@ -15,6 +15,8 @@ var (
 	// ErrApprovalMoved reports an approval that is no longer in the state its
 	// next step starts from, or that expired: something else came first.
 	ErrApprovalMoved = errors.New("the approval changed meanwhile")
+	// ErrEndSettled reports an end that is no longer owed.
+	ErrEndSettled = errors.New("the end of the approval is not owed")
 )
 
 // ApprovalStore keeps approval requests with what became of them (D-244).
@@ -24,6 +26,7 @@ var (
 type ApprovalStore interface {
 	Atomic
 	ApprovalLists
+	ApprovalEnds
 	// AddApproval stores a new open approval. There is at most one pending
 	// approval of a kind for a subject.
 	AddApproval(ctx context.Context, a *identity.Approval) error
@@ -66,6 +69,28 @@ type ApprovalLists interface {
 	// DueApprovals returns up to limit pending approvals whose expiry has come
 	// by at, in the order of their cursors, from the one that follows after.
 	DueApprovals(ctx context.Context, at time.Time, after identity.ApprovalCursor, limit int) ([]identity.Approval, error)
+}
+
+// ApprovalEnds keeps which approvals ended while the context that asked has not
+// yet let go of what it holds for them (identity.OwedEnd).
+type ApprovalEnds interface {
+	// OweEnd notes that the end of the approval id, which came at at, is owed,
+	// to be tried from then on. The caller does it in the transaction that ends
+	// the approval.
+	OweEnd(ctx context.Context, id identity.ApprovalID, at time.Time) error
+	// OwedEnds returns up to limit owed ends whose next try has come by at, those
+	// tried least first, then those that wait longest.
+	OwedEnds(ctx context.Context, at time.Time, limit int) ([]identity.OwedEnd, error)
+	// OwedEndsOf returns the approvals of kind for subject whose end is owed, the
+	// one that ended first first, whenever their next try is.
+	OwedEndsOf(ctx context.Context, kind identity.ApprovalKind, subject string) ([]identity.ApprovalID, error)
+	// ClaimEnd counts one more try of owed and sets the next to next, and reports
+	// whether it did: not when it was tried since owed was read, or is settled.
+	ClaimEnd(ctx context.Context, owed *identity.OwedEnd, next time.Time) (bool, error)
+	// SettleEnd notes that the end of the approval id is no longer owed, or fails
+	// with an error wrapping ErrEndSettled when it wasn't. Inside a transaction it
+	// waits for another that settles it, so only one of two succeeds.
+	SettleEnd(ctx context.Context, id identity.ApprovalID) error
 }
 
 // ApprovalVerifier checks the evidence of an approval again.

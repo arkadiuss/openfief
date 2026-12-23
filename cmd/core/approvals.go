@@ -1,6 +1,7 @@
 package main
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"fmt"
@@ -20,9 +21,10 @@ import (
 )
 
 const (
-	// approvalsQueue is the River queue of the end of expired approvals.
+	// approvalsQueue is the River queue of the end of approvals.
 	approvalsQueue = "approvals"
-	// expireEvery is how often expired approvals are ended. It bounds only how
+	// expireEvery is how often expired approvals are ended, and the contexts that
+	// asked are had to let go of what they hold for ended ones. It bounds only how
 	// long what a context holds for one stays held: none can be approved or used
 	// from its expiry on.
 	expireEvery = time.Minute
@@ -30,9 +32,9 @@ const (
 	expireTimeout = 5 * time.Minute
 )
 
-// errApprovalsLeft reports expired approvals that did not end; the next run
-// tries them again.
-var errApprovalsLeft = errors.New("expired approvals are left to end")
+// errApprovalsLeft reports a run that did not get through; the next one tries
+// again.
+var errApprovalsLeft = errors.New("expired approvals or owed ends are left")
 
 // newApprovals returns the consumers' side of approvals (D-244) in the core's
 // transactions, for kinds, with its audit entries in the core's outbox.
@@ -44,7 +46,8 @@ func newApprovals(pool *pgxpool.Pool, kinds identityapp.ApprovalKinds, now func(
 	return identityapp.NewApprovals(identitypg.NewApprovals(joined(pool)), webauthn.New(rpName), queue, kinds, now, nil), nil
 }
 
-// expireApprovals is the River job that ends the approvals whose expiry came.
+// expireApprovals is the River job that ends the approvals whose expiry came, and
+// has the contexts that asked let go of what they hold for ended ones.
 type expireApprovals struct{}
 
 // Kind names the job kind.
@@ -62,6 +65,7 @@ func (expireApprovals) InsertOpts() river.InsertOpts {
 // expirer is what the job calls: *identityapp.Approvals.
 type expirer interface {
 	ExpireDue(ctx context.Context) ([]identity.ApprovalID, error)
+	SettleEnds(ctx context.Context) ([]identityapp.FailedEnd, error)
 }
 
 // approvalsWorker works expireApprovals jobs.
@@ -69,25 +73,54 @@ type approvalsWorker struct {
 	river.WorkerDefaults[expireApprovals]
 
 	approvals expirer
+	now       func() time.Time
 	log       *slog.Logger
 }
 
 // Timeout bounds a run.
 func (*approvalsWorker) Timeout(*river.Job[expireApprovals]) time.Duration { return expireTimeout }
 
-// Work ends what expired. A failure is logged, and handed to River, without
-// what the context that failed said, which may quote its record (GR-12).
+// Work ends what expired, then has the contexts that asked let go of what they
+// hold for the approvals that ended, whoever ended them. A failure is logged,
+// and handed to River, without what the context that failed said, which may quote
+// its record (GR-12).
 func (w *approvalsWorker) Work(ctx context.Context, _ *river.Job[expireApprovals]) error {
 	ended, err := w.approvals.ExpireDue(ctx)
 	if len(ended) > 0 {
 		w.log.LogAttrs(ctx, slog.LevelInfo, "ended expired approvals", slog.Int("approvals", len(ended)))
 	}
-	if err == nil {
-		return nil
+	if err != nil {
+		w.log.LogAttrs(ctx, slog.LevelError, "expired approvals did not end, and are tried again", slog.String("error", safeEnd(err)))
 	}
-	safe := kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded, identity.ErrUnknownApprovalKind)
-	w.log.LogAttrs(ctx, slog.LevelError, "expired approvals did not end, and are tried again", slog.String("error", safe))
-	return fmt.Errorf("%w: %s", errApprovalsLeft, safe)
+	failed, settleErr := w.approvals.SettleEnds(ctx)
+	for i := range failed {
+		w.logOwed(ctx, &failed[i])
+	}
+	if settleErr != nil {
+		w.log.LogAttrs(ctx, slog.LevelError, "what is held for approvals that ended was not let go, and is tried again", slog.String("error", safeEnd(settleErr)))
+	}
+	if left := cmp.Or(err, settleErr); left != nil {
+		return fmt.Errorf("%w: %s", errApprovalsLeft, safeEnd(left))
+	}
+	return nil
+}
+
+// logOwed says that the context that asked for an approval that ended still
+// holds what it held for it: an error once that lasts, since then it takes a
+// person.
+func (w *approvalsWorker) logOwed(ctx context.Context, failed *identityapp.FailedEnd) {
+	level, waited := slog.LevelWarn, w.now().Sub(failed.Since)
+	if failed.Overdue(w.now()) {
+		level = slog.LevelError
+	}
+	w.log.LogAttrs(ctx, level, "an approval ended, but what is held for it was not let go; it is tried again",
+		slog.String("approval", string(failed.ID)), slog.Int("attempts", failed.Attempts+1), slog.Duration("owed_for", waited.Truncate(time.Second)),
+		slog.String("error", safeEnd(failed.Err)))
+}
+
+// safeEnd returns what a log may say of err.
+func safeEnd(err error) string {
+	return kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded, identity.ErrUnknownApprovalKind, identityapp.ErrEnderPanicked, identityapp.ErrEnderTimeout)
 }
 
 // approvalsJob is the job that ends expired approvals of kinds, to run on the
@@ -100,7 +133,7 @@ func approvalsJob(pool *pgxpool.Pool, kinds identityapp.ApprovalKinds, now func(
 	return valuationpg.Job{
 		Queue: approvalsQueue, MaxWorkers: 1,
 		Register: func(w *river.Workers) error {
-			return river.AddWorkerSafely(w, &approvalsWorker{approvals: approvals, log: log})
+			return river.AddWorkerSafely(w, &approvalsWorker{approvals: approvals, now: now, log: log})
 		},
 		Periodic: []*river.PeriodicJob{river.NewPeriodicJob(river.PeriodicInterval(expireEvery), func() (river.JobArgs, *river.InsertOpts) {
 			return expireApprovals{}, nil

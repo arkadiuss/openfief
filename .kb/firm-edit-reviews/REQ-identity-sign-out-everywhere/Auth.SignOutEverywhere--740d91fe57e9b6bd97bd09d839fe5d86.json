@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/app/auth.go",
   "symbol": "Auth.SignOutEverywhere",
   "verdict": "keeps",
-  "note": "It passes the actor instead of the session to the optional withdrawal; every session is still revoked at once. Agent's review, not shown to the author.",
+  "note": "Every session is still revoked at once in the first statement of the transaction; now no context that asked for an approval can roll that back, since they are asked only after it committed. Agent's review, not shown to the author.",
   "statementHash": "sha256:d59498317ba4ff0303794934cd9ea4f3bfd5ef84c475c4060e5ebd1ed57f92da",
-  "codeHash": "sha256:6a9df3cd7fc3c70c7bf81d5cff4f940f9cd57ec3ab58dd1ef7c6cd20baae6ab7",
+  "codeHash": "sha256:b18746440f3656e63924424952e5e6f077f4d4f7a5ecc9c0a253ec0673880006",
   "startLine": 259,
-  "endLine": 282,
-  "recordedAt": "2026-12-23T21:24:56.367Z"
+  "endLine": 287,
+  "recordedAt": "2026-12-23T22:52:26.252Z"
 }

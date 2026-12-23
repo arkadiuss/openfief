@@ -1168,3 +1168,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-468d8b9dc7bd
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvalends-approvaltable-claimend
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T22:43:57.622Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43e176d8f745
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvalends-approvaltable-claimend
+    to: TEST-identity-approval-ending-postgres
+    created_at: 2026-12-23T22:43:57.667Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85d41cdc9b34
+  - type: implements
+    from: SYM-approval-identity-postgres-approvalends-approvaltable-claimend
+    to: REQ-identity-approval-end-stands
+    created_at: 2026-12-23T22:43:57.696Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f40a72e9587

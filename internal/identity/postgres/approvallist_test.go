@@ -154,23 +154,23 @@ func (w *approvalWorld) againstAUse(t *testing.T, tt withdrawalOrder, takeBack f
 	defer release()
 	wait := func() { close(inside); <-held }
 	first, second := takeBack, w.usesUnderLock(id, item, func() {})
+	firstDone, secondDone := make(chan error, 1), make(chan error, 1)
+	waiting := 1
 	if tt.useFirst {
 		first, second = w.usesUnderLock(id, item, wait), takeBack
-		// A context that fails, finding nothing left to let go of, keeps nobody
-		// from taking back the rest.
-		w.letGo = func(context.Context, *identity.Approval) error { return errConsumer }
 	} else {
-		w.letGo = func(context.Context, *identity.Approval) error { wait(); return nil }
+		// It is stored, and waits to commit.
+		release, waiting = w.holdChain(t), 2
+		defer release()
 	}
-	firstDone, secondDone := make(chan error, 1), make(chan error, 1)
 	go func() { firstDone <- first(t.Context()) }()
-	select {
-	case <-inside:
-	case err := <-firstDone:
-		t.Fatalf("the first ended without coming to the approval: %v", err)
+	if tt.useFirst {
+		<-inside
+	} else {
+		w.awaitBlocked(t)
 	}
 	go func() { secondDone <- second(t.Context()) }()
-	w.awaitBlocked(t)
+	w.awaitWaiting(t, waiting)
 	release()
 	if err := <-firstDone; err != nil {
 		t.Errorf("the first: %v", err)

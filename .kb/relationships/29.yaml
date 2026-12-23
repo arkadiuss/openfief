@@ -1364,3 +1364,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-26bb2d798753
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalcontainment-test-brokenenders
+    to: TEST-identity-approval-containment-app
+    created_at: 2026-12-23T22:37:45.044Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42eb997e843d

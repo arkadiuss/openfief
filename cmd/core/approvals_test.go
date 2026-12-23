@@ -166,6 +166,45 @@ type failingExpirer struct{ err error }
 
 func (f failingExpirer) ExpireDue(context.Context) ([]identity.ApprovalID, error) { return nil, f.err }
 
+func (failingExpirer) SettleEnds(context.Context) ([]identityapp.FailedEnd, error) { return nil, nil }
+
+// owingExpirer is an expirer whose contexts did not let go of owed.
+type owingExpirer struct{ owed []identityapp.FailedEnd }
+
+func (owingExpirer) ExpireDue(context.Context) ([]identity.ApprovalID, error) { return nil, nil }
+
+func (o owingExpirer) SettleEnds(context.Context) ([]identityapp.FailedEnd, error) {
+	return o.owed, nil
+}
+
+// TestOwedEndIsReported checks that each context that did not let go is logged by
+// the approval's ID, without its text (GR-12), as an error once that lasts, and
+// fails no run.
+func TestOwedEndIsReported(t *testing.T) {
+	t.Parallel()
+	var lines bytes.Buffer
+	owed := func(id identity.ApprovalID, since time.Duration, err error) identityapp.FailedEnd {
+		return identityapp.FailedEnd{OwedEnd: identity.OwedEnd{ID: id, Since: coreNow().Add(-since), Attempts: 1}, Err: err}
+	}
+	w := &approvalsWorker{now: coreNow, log: slog.New(slog.NewTextHandler(&lines, nil)), approvals: owingExpirer{[]identityapp.FailedEnd{
+		owed("00112233445566aa", time.Minute, errReservation), owed("00112233445566bb", time.Hour, identityapp.ErrEnderTimeout),
+	}}}
+	if err := w.Work(t.Context(), nil); err != nil {
+		t.Errorf("Work: %v", err)
+	}
+	got := strings.Split(strings.TrimSpace(lines.String()), "\n")
+	if len(got) != 2 || strings.Contains(lines.String(), "63.10") {
+		t.Fatalf("logged %q", got)
+	}
+	for i, want := range [][]string{{"level=WARN", "approval=00112233445566aa", "attempts=2"}, {"level=ERROR", "approval=00112233445566bb", "owed_for=1h0m0s"}} {
+		for _, part := range want {
+			if !strings.Contains(got[i], part) {
+				t.Errorf("line %d is %q, want %s in it", i+1, got[i], part)
+			}
+		}
+	}
+}
+
 // TestExpiryFailureIsReportedWithoutItsText checks that the job fails when an
 // expired approval did not end, and says so without the consumer's text, which
 // may quote a record (GR-12).

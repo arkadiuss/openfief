@@ -43,6 +43,8 @@ type memAuthStore struct {
 	viewers []identity.Person
 	// approvals are the approvals by ID (approvalstore_test.go).
 	approvals map[identity.ApprovalID]identity.Approval
+	// owed are the owed ends of approvals.
+	owed map[identity.ApprovalID]memOwed
 }
 
 func newMemAuthStore() *memAuthStore {
@@ -51,6 +53,7 @@ func newMemAuthStore() *memAuthStore {
 		codes:      map[identity.EnrollmentCodeID]memCode{},
 		sessions:   map[identity.SessionID]memSession{},
 		approvals:  map[identity.ApprovalID]identity.Approval{},
+		owed:       map[identity.ApprovalID]memOwed{},
 	}
 }
 
@@ -290,6 +293,7 @@ type snapshot struct {
 	cutover    bool
 	viewers    []identity.Person
 	approvals  map[identity.ApprovalID]identity.Approval
+	owed       map[identity.ApprovalID]memOwed
 }
 
 // Atomically runs fn and, when it fails, puts every table back as it was
@@ -300,7 +304,7 @@ func (m *memAuthStore) Atomically(ctx context.Context, fn func(ctx context.Conte
 		owner: m.owner, passkeys: slices.Clone(m.passkeys), ceremonies: maps.Clone(m.ceremonies),
 		codes: maps.Clone(m.codes), sessions: maps.Clone(m.sessions), audit: slices.Clone(m.audit),
 		grants: slices.Clone(m.grants), cutover: m.cutover, viewers: slices.Clone(m.viewers),
-		approvals: maps.Clone(m.approvals),
+		approvals: maps.Clone(m.approvals), owed: maps.Clone(m.owed),
 	}
 	m.mu.Unlock()
 	err := fn(ctx)
@@ -308,7 +312,7 @@ func (m *memAuthStore) Atomically(ctx context.Context, fn func(ctx context.Conte
 		m.mu.Lock()
 		m.owner, m.passkeys, m.ceremonies, m.codes, m.sessions, m.audit =
 			before.owner, before.passkeys, before.ceremonies, before.codes, before.sessions, before.audit
-		m.grants, m.cutover, m.viewers, m.approvals = before.grants, before.cutover, before.viewers, before.approvals
+		m.grants, m.cutover, m.viewers, m.approvals, m.owed = before.grants, before.cutover, before.viewers, before.approvals, before.owed
 		m.mu.Unlock()
 	}
 	return err

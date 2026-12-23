@@ -77,6 +77,16 @@ CREATE TRIGGER approvals_guard BEFORE INSERT OR UPDATE OR DELETE ON identity.app
 CREATE TRIGGER approvals_no_truncate BEFORE TRUNCATE ON identity.approvals
     FOR EACH STATEMENT EXECUTE FUNCTION identity.approvals_guard();
 
+-- The approvals that ended while the context that asked has not yet let go of what it holds for them. The end stands
+-- without it: an end is noted here in its own transaction, tried again until that context lets go, and then deleted.
+CREATE TABLE identity.approval_ends_owed (
+    approval_id text PRIMARY KEY REFERENCES identity.approvals (id),
+    owed_since timestamptz NOT NULL,
+    attempts integer NOT NULL DEFAULT 0 CHECK (attempts >= 0),
+    -- The next try: a claim sets it before the try, so no other one starts meanwhile.
+    try_at timestamptz NOT NULL
+);
+
 -- A ceremony that signs an approval names the request and the owner's session that began it.
 ALTER TABLE identity.ceremonies DROP CONSTRAINT ceremonies_kind_check;
 ALTER TABLE identity.ceremonies

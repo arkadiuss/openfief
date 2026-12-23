@@ -1273,3 +1273,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-14ef6b6668df
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalcontainment-test-testbrokenconsumerneverkeepsapasskey
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T22:42:36.529Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9a526adc2e2

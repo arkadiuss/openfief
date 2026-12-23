@@ -261,7 +261,10 @@ func (a *Auth) SignOutEverywhere(ctx context.Context, origin, token string, with
 	if err != nil {
 		return SignedOut{}, err
 	}
-	var out SignedOut
+	var (
+		out       SignedOut
+		withdrawn []identity.ApprovalID
+	)
 	err = within(ctx, a.store, func(ctx context.Context) error {
 		var revokeErr error
 		if out.Sessions, revokeErr = a.store.RevokeSessions(ctx, a.now().UTC()); revokeErr != nil {
@@ -269,7 +272,7 @@ func (a *Auth) SignOutEverywhere(ctx context.Context, origin, token string, with
 		}
 		if withdraw {
 			var dropErr error
-			if out.Approvals, dropErr = a.withdrawApproved(ctx, ownerActor(&s), func(*identity.Approval) bool { return true }); dropErr != nil {
+			if withdrawn, dropErr = a.withdrawApproved(ctx, ownerActor(&s), func(*identity.Approval) bool { return true }); dropErr != nil {
 				return dropErr
 			}
 		}
@@ -278,6 +281,8 @@ func (a *Auth) SignOutEverywhere(ctx context.Context, origin, token string, with
 	if err != nil {
 		return SignedOut{}, fmt.Errorf("signing out everywhere: %w", err)
 	}
+	out.Approvals = len(withdrawn)
+	a.letGoSoon(ctx, withdrawn...)
 	return out, nil
 }
 

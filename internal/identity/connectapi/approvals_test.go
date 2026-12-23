@@ -59,6 +59,11 @@ func (s *approvalStore) MoveApproval(_ context.Context, _ identity.ApprovalState
 	return nil
 }
 
+// ClaimEnd finds nothing owed: the service's kinds hold nothing.
+func (*approvalStore) ClaimEnd(context.Context, *identity.OwedEnd, time.Time) (bool, error) {
+	return false, nil
+}
+
 func (*approvalStore) HoldSession(context.Context, identity.SessionID) error { return nil }
 
 func (*approvalStore) Passkeys(context.Context) ([]identity.Passkey, error) { return nil, nil }

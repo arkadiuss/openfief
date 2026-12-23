@@ -1266,3 +1266,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bb513e08d446
+  - type: executable_for
+    from: SYM-approval-identity-approvalend-test-testowedendpause
+    to: TEST-identity-approval-owed-end-domain
+    created_at: 2026-12-23T22:41:56.913Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7cdec30a2ced

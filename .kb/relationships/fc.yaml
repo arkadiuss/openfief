@@ -1133,3 +1133,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d1c95b3e7e46
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalends-approvals-settleends
+    to: TEST-identity-approval-containment-app
+    created_at: 2026-12-23T22:39:33.599Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31ec6d356906
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalends-approvals-settleends
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T22:39:33.635Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65ec5b6ac8ec
+  - type: implements
+    from: SYM-approval-identity-app-approvalends-approvals-settleends
+    to: REQ-identity-approval-end-stands
+    created_at: 2026-12-23T22:39:33.660Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be9eb3dc935e
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalending-test-approvalworld-holdlog
+    to: TEST-identity-approval-ending-postgres
+    created_at: 2026-12-23T22:43:16.718Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b17034448040

@@ -1357,3 +1357,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bc2f58e58baf
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalcontainment-test-approvalworld-sql
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T22:42:28.190Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fc6a80847de

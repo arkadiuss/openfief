@@ -1,7 +1,9 @@
 package app_test
 
 import (
+	"cmp"
 	"context"
+	"maps"
 	"slices"
 	"time"
 
@@ -103,6 +105,71 @@ func (m *memAuthStore) approvalsWhere(keep func(*identity.Approval) bool) []iden
 		return a.Request.Cursor().Compare(b.Request.Cursor())
 	})
 	return out
+}
+
+// memOwed is an owed end and its next try.
+type memOwed struct {
+	identity.OwedEnd
+
+	next time.Time
+}
+
+func (m *memAuthStore) OweEnd(_ context.Context, id identity.ApprovalID, at time.Time) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	m.owed[id] = memOwed{OwedEnd: identity.OwedEnd{ID: id, Since: at}, next: at}
+	return nil
+}
+
+func (m *memAuthStore) OwedEnds(_ context.Context, at time.Time, limit int) ([]identity.OwedEnd, error) {
+	due := slices.DeleteFunc(m.allOwed(), func(o memOwed) bool { return o.next.After(at) })
+	out := make([]identity.OwedEnd, 0, limit)
+	for _, o := range due[:min(limit, len(due))] {
+		out = append(out, o.OwedEnd)
+	}
+	return out, nil
+}
+
+func (m *memAuthStore) OwedEndsOf(ctx context.Context, kind identity.ApprovalKind, subject string) ([]identity.ApprovalID, error) {
+	var out []identity.ApprovalID
+	for _, o := range m.allOwed() {
+		if a, err := m.Approval(ctx, o.ID); err == nil && a.Request.Item.Kind == kind && a.Request.Item.Subject == subject {
+			out = append(out, o.ID)
+		}
+	}
+	return out, nil
+}
+
+func (m *memAuthStore) ClaimEnd(_ context.Context, owed *identity.OwedEnd, next time.Time) (bool, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	o, ok := m.owed[owed.ID]
+	if !ok || o.Attempts != owed.Attempts {
+		return false, nil
+	}
+	o.Attempts++
+	o.next = next
+	m.owed[owed.ID] = o
+	return true, nil
+}
+
+func (m *memAuthStore) SettleEnd(_ context.Context, id identity.ApprovalID) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if _, ok := m.owed[id]; !ok {
+		return app.ErrEndSettled
+	}
+	delete(m.owed, id)
+	return nil
+}
+
+// allOwed returns the owed ends, those tried least first.
+func (m *memAuthStore) allOwed() []memOwed {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	return slices.SortedFunc(maps.Values(m.owed), func(a, b memOwed) int {
+		return cmp.Or(cmp.Compare(a.Attempts, b.Attempts), a.next.Compare(b.next), cmp.Compare(a.ID, b.ID))
+	})
 }
 
 func (m *memAuthStore) UsePasskey(ctx context.Context, was, used *identity.Passkey) error {

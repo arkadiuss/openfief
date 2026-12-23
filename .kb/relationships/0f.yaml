@@ -1427,3 +1427,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9cd325dccc82
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalcontainment-test-testbrokenender
+    to: TEST-identity-approval-containment-app
+    created_at: 2026-12-23T22:37:58.522Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-051eb748c389

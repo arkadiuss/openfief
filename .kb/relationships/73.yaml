@@ -1042,3 +1042,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1f13036a7b66
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-denyapproval
+    to: TEST-identity-approval-containment-app
+    created_at: 2026-12-23T22:40:58.406Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffb1af0300b9
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-denyapproval
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T22:40:58.440Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb71c12523d8
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-denyapproval
+    to: REQ-identity-approval-end-stands
+    created_at: 2026-12-23T22:40:58.465Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c3f20af2221e

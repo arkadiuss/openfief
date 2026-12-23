@@ -1252,3 +1252,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-391d22c176ef
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-withdrawsignedwith
+    to: TEST-identity-approval-containment-app
+    created_at: 2026-12-23T22:41:22.008Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41c13757aa37
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-withdrawsignedwith
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T22:41:22.049Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86f66d43fc95
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-withdrawsignedwith
+    to: REQ-identity-approval-end-stands
+    created_at: 2026-12-23T22:41:22.077Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-825518d36ea4

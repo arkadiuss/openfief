@@ -95,17 +95,11 @@ func TestOwnerWithdraws(t *testing.T) {
 	}
 	wantErr(t, "withdrawing an open request", withdraw(), app.ErrApprovalNotOpen)
 	f.approve(t, id)
-	f.ended.stuck = func(string) bool { return true }
-	wantErr(t, "withdrawing what the context can't let go", withdraw(), errStuck)
-	f.wantState(t, id, identity.ApprovalApproved)
-	f.ended.stuck = nil
 	wantErr(t, "withdrawing", withdraw(), nil)
 	f.wantUse(t, "it", id, item, identity.ErrNotApproved)
 	f.wantListed(t)
 	f.wantEntries(t, id, "system approval_requested ok", "owner approval_approved ok", "owner approval_withdrawn ok")
-	if want := []string{string(id) + " withdrawn"}; !slices.Equal(f.ended.told, want) {
-		t.Errorf("the consumer was told %q, want %q", f.ended.told, want)
-	}
+	f.wantTold(t, string(id)+" withdrawn")
 	wantErr(t, "withdrawing again", withdraw(), app.ErrApprovalNotOpen)
 
 	id = f.request(t, item)
@@ -117,8 +111,8 @@ func TestOwnerWithdraws(t *testing.T) {
 }
 
 // TestSignOutEverywhereWithdraws checks that signing out everywhere takes back
-// what was approved and not used only when it is asked to, all or nothing with
-// the sessions, and leaves what is open to the next session.
+// what was approved and not used only when it is asked to, and leaves what is
+// open to the next session.
 func TestSignOutEverywhereWithdraws(t *testing.T) {
 	t.Parallel()
 	f := newApprovalFixture(t)
@@ -138,11 +132,6 @@ func TestSignOutEverywhereWithdraws(t *testing.T) {
 		t.Errorf("SignOutEverywhere = %+v, %v; want 2 sessions", out, err)
 	}
 	f.wantState(t, approved, identity.ApprovalApproved)
-	f.ended.stuck = func(string) bool { return true }
-	_, err := signOut(true)
-	wantErr(t, "signing out with what the context can't let go", err, errStuck)
-	f.wantState(t, approved, identity.ApprovalApproved)
-	f.ended.stuck = nil
 	if out, err := signOut(true); err != nil || out.Approvals != 1 {
 		t.Errorf("SignOutEverywhere that withdraws = %+v, %v; want 1 approval", out, err)
 	}

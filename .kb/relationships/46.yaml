@@ -1266,3 +1266,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b72fc98d39f3
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalcontainment-test-testnewrequestsettlestheoldone
+    to: TEST-identity-approval-containment-app
+    created_at: 2026-12-23T22:38:11.488Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4891954ec01e

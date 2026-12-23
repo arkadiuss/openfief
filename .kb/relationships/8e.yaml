@@ -1497,3 +1497,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-29713cc4532d
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalstore-test-memauthstore-owedends
+    to: TEST-identity-approval-containment-app
+    created_at: 2026-12-23T22:40:23.948Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4463c091e834
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalcontainment-test-approvalworld-wantcontained
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T22:42:46.515Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68bfb5e56bb3
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalcontainment-test-testkindnobodyservesneverkeepsapasskey
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T22:42:53.314Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ff35e689942

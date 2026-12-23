@@ -1,35 +1,35 @@
 ---
-title: The context that asked is told of every request that ends without its change
+title: The context that asked is told once of every request that ends without its change
 status: open
 firmness: exploratory
 tags:
   - approvals
   - decision:D-244
-semantic_text: When an approval request ends by a denial, an expiry, a later request or a withdrawal, the core must have the context that asked for it let go of what it holds for the request in the same transaction, and must leave the request as it was when that context fails.
+semantic_text: The core must have the context that asked for an approval let go, once, of what it holds for a request that ends by a denial, an expiry, a later request or a withdrawal.
 rationale: A context may hold something for a request, such as an order's reservation, that nobody else knows to release. A job of the core ends what expired, since nothing else happens at an expiry.
 origin:
   kind: agent
-  ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
-  recorded_at: '2026-12-23T20:00:16.452Z'
+  ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+  recorded_at: '2026-12-23T22:34:33.230Z'
 semantic_inventory:
-  - claim_key: CLAIM-96CB2BB0402A9762
-    claim_text: When an approval request ends by a denial, an expiry, a later request or a withdrawal, the core must have the context that asked for it let go of what it holds for the request in the same transaction, and must leave the request as it was when that context fails
-    role: condition
-    status: missing
+  - claim_key: CLAIM-F6F3DDD380760C78
+    claim_text: The core must have the context that asked for an approval let go, once, of what it holds for a request that ends by a denial, an expiry, a later request or a withdrawal
+    role: normative
+    status: ontology_gap
     span:
       start: 0
-      end: 261
+      end: 168
     subjects:
       - approval.end
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: c7d41854fa1c36d2272fa3c58424884645eb186aa81747057d91a7f5d2c599a9
+semantic_source_hash: f998c5e9fa5d8dbd6fb56d0d6d1faa67be25b6a14767aa03058e996e2225983d
 logic_claims:
-  - CLAIM-96CB2BB0402A9762
+  - CLAIM-F6F3DDD380760C78
 id: REQ-identity-approval-end-told
 type: req
 ---
-When an approval request ends by a denial, an expiry, a later request or a withdrawal, the core must have the context that asked for it let go of what it holds for the request in the same transaction, and must leave the request as it was when that context fails.
+The core must have the context that asked for an approval let go, once, of what it holds for a request that ends by a denial, an expiry, a later request or a withdrawal.
 
 ## Context
 

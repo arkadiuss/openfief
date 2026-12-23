@@ -80,7 +80,7 @@ func (a *Auth) approval(ctx context.Context, id identity.ApprovalID) (identity.A
 }
 
 // openApproval loads the approval id, which the owner must still be able to
-// decide on, of a kind the core serves.
+// decide on, whether the core serves its kind or not.
 func (a *Auth) openApproval(ctx context.Context, id identity.ApprovalID) (identity.Approval, error) {
 	stored, err := a.approval(ctx, id)
 	if err != nil {
@@ -88,6 +88,16 @@ func (a *Auth) openApproval(ctx context.Context, id identity.ApprovalID) (identi
 	}
 	if err := stored.CheckOpen(a.now().UTC()); err != nil {
 		return identity.Approval{}, fmt.Errorf("%w: %w", ErrApprovalNotOpen, err)
+	}
+	return stored, nil
+}
+
+// approvable is openApproval for a kind the core serves: only such a one can be
+// approved.
+func (a *Auth) approvable(ctx context.Context, id identity.ApprovalID) (identity.Approval, error) {
+	stored, err := a.openApproval(ctx, id)
+	if err != nil {
+		return identity.Approval{}, err
 	}
 	if err := a.kinds.check(stored.Request.Item.Kind); err != nil {
 		return identity.Approval{}, fmt.Errorf("approval %s: %w", id, err)
@@ -108,7 +118,7 @@ func (a *Auth) BeginApproval(ctx context.Context, origin, token string, id ident
 	if err != nil {
 		return Started{}, err
 	}
-	stored, err := a.openApproval(ctx, id)
+	stored, err := a.approvable(ctx, id)
 	if err != nil {
 		return Started{}, err
 	}
@@ -178,7 +188,7 @@ func (a *Auth) FinishApproval(ctx context.Context, origin, token, ceremonyID str
 	if c.Session != s.ID {
 		return FinishedApproval{}, fmt.Errorf("%w: another session began it", ErrCeremony)
 	}
-	stored, err := a.openApproval(ctx, c.Approval)
+	stored, err := a.approvable(ctx, c.Approval)
 	if err != nil {
 		return FinishedApproval{}, err
 	}
@@ -334,9 +344,10 @@ func (a *Auth) approvalSpent(ctx context.Context, s *identity.Session, id identi
 }
 
 // DenyApproval denies the open request id in the owner session of token on the
-// allowed origin text, and has the context that asked let go of what it held
-// for it in the same transaction (ApprovalEnder). It needs no passkey: a denial
-// only keeps things as they are.
+// allowed origin text, and then has the context that asked let go of what it
+// held for it. The denial stands whether it does or not (ApprovalEnder), also for
+// a kind the core doesn't serve. It needs no passkey: a denial only keeps things
+// as they are.
 func (a *Auth) DenyApproval(ctx context.Context, origin, token string, id identity.ApprovalID) (identity.Approval, error) {
 	_, s, err := a.sessionOn(ctx, origin, token, identity.SessionScopeOwner)
 	if err != nil {
@@ -354,20 +365,18 @@ func (a *Auth) DenyApproval(ctx context.Context, origin, token string, id identi
 		if holdErr := a.holdSession(ctx, &s); holdErr != nil {
 			return holdErr
 		}
-		if endErr := a.kinds.ended(ctx, &next); endErr != nil {
-			return endErr
-		}
-		return a.decide(ctx, ownerActor(&s), stored.State, &next)
+		return a.endOwing(ctx, ownerActor(&s), stored.State, &next, next.DecidedAt)
 	}); err != nil {
 		return identity.Approval{}, approvalNotStored(err)
 	}
+	a.letGoSoon(ctx, id)
 	return next, nil
 }
 
 // WithdrawApproval takes back the owner's approval id, given and not used yet,
-// in the owner session of token on the allowed origin text, with the context
-// that asked letting go of what it held for it (ApprovalEnder). Like a denial it
-// needs no passkey. An open request is denied instead (DenyApproval), and what
+// in the owner session of token on the allowed origin text, and then has the
+// context that asked let go of what it held for it. Like a denial it stands
+// whether that context does or not, and needs no passkey. An open request is denied instead (DenyApproval), and what
 // was made with an approval stands.
 func (a *Auth) WithdrawApproval(ctx context.Context, origin, token string, id identity.ApprovalID) (identity.Approval, error) {
 	_, s, err := a.sessionOn(ctx, origin, token, identity.SessionScopeOwner)
@@ -393,7 +402,19 @@ func (a *Auth) WithdrawApproval(ctx context.Context, origin, token string, id id
 	}); err != nil {
 		return identity.Approval{}, approvalNotStored(err)
 	}
+	a.letGoSoon(ctx, id)
 	return next, nil
+}
+
+// endOwing stores next, an approval that by ends at now without its change, with
+// its audit entry and the note that the context that asked is still to let go.
+// That context is not asked here, so nothing it does can keep the approval in
+// force.
+func (a *Auth) endOwing(ctx context.Context, by identity.Actor, was identity.ApprovalState, next *identity.Approval, now time.Time) error {
+	if err := a.decide(ctx, by, was, next); err != nil {
+		return err
+	}
+	return oweEnd(ctx, a.store, a.kinds, next, now)
 }
 
 // withdraw has by take back the approval stored at now, in the transaction ctx
@@ -403,57 +424,48 @@ func (a *Auth) withdraw(ctx context.Context, by identity.Actor, stored *identity
 	if err != nil {
 		return identity.Approval{}, fmt.Errorf("approval %s: %w", stored.Request.ID, err)
 	}
-	if err := a.kinds.ended(ctx, &next); err != nil {
-		return identity.Approval{}, err
-	}
-	if err := a.decide(ctx, by, stored.State, &next); err != nil {
+	if err := a.endOwing(ctx, by, stored.State, &next, now); err != nil {
 		return identity.Approval{}, err
 	}
 	return next, nil
 }
 
 // withdrawApproved has by take back every approval given and not used yet that
-// which picks, and returns how many. The caller first
-// did, in the transaction ctx carries, what stops another approval from being
-// finished. One that was used or ended meanwhile is left as it is. When a
-// context can't let go of what it holds, this fails, and with it what the
-// caller is doing.
-func (a *Auth) withdrawApproved(ctx context.Context, by identity.Actor, which func(*identity.Approval) bool) (int, error) {
-	now, n := a.now().UTC(), 0
+// which picks, and returns them, for letGoSoon once the caller committed. The
+// caller first did, in the transaction ctx carries, what stops another approval
+// from being finished. One that was used or ended meanwhile is left as it is.
+func (a *Auth) withdrawApproved(ctx context.Context, by identity.Actor, which func(*identity.Approval) bool) ([]identity.ApprovalID, error) {
+	now := a.now().UTC()
 	approved, err := a.store.ApprovedApprovals(ctx, now)
 	if err != nil {
-		return 0, fmt.Errorf("listing the approvals to withdraw: %w", err)
+		return nil, fmt.Errorf("listing the approvals to withdraw: %w", err)
 	}
+	var withdrawn []identity.ApprovalID
 	for i := range approved {
 		stored := &approved[i]
 		if !which(stored) {
 			continue
 		}
-		// A step of its own, so one that came too late leaves nothing behind.
-		err := within(ctx, a.store, func(ctx context.Context) error {
-			_, dropErr := a.withdraw(ctx, by, stored, now)
-			return dropErr
-		})
-		if err == nil {
-			n++
-			continue
-		}
-		if current, readErr := a.store.Approval(ctx, stored.Request.ID); readErr != nil || current.State.Pending() {
-			return 0, fmt.Errorf("withdrawing approval %s: %w", stored.Request.ID, err)
+		_, err := a.withdraw(ctx, by, stored, now)
+		switch {
+		case errors.Is(err, ErrApprovalMoved): // nothing was written
+		case err != nil:
+			return nil, fmt.Errorf("withdrawing approval %s: %w", stored.Request.ID, err)
+		default:
+			withdrawn = append(withdrawn, stored.Request.ID)
 		}
 	}
-	return n, nil
+	return withdrawn, nil
 }
 
 // withdrawSignedWith has by take back every approval not used yet that the
-// passkey with credential ID id signed (D-276). Whatever ends a passkey calls it,
-// in the same transaction and after the passkey stopped working: an approval
-// that was being finished with it is then either stored, and taken back here, or
-// refused (UsePasskey). One that was used stands, and its evidence still
-// verifies.
-func (a *Auth) withdrawSignedWith(ctx context.Context, by identity.Actor, id []byte) error {
-	_, err := a.withdrawApproved(ctx, by, func(approved *identity.Approval) bool {
+// passkey with credential ID id signed (D-276), and returns them as
+// withdrawApproved does. Whatever ends a passkey calls it, in the same
+// transaction and after the passkey stopped working: an approval that was being
+// finished with it is then either stored, and taken back here, or refused
+// (UsePasskey). One that was used stands, and its evidence still verifies.
+func (a *Auth) withdrawSignedWith(ctx context.Context, by identity.Actor, id []byte) ([]identity.ApprovalID, error) {
+	return a.withdrawApproved(ctx, by, func(approved *identity.Approval) bool {
 		return approved.Signature != nil && bytes.Equal(approved.Signature.CredentialID, id)
 	})
-	return err
 }

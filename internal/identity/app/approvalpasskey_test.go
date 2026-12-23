@@ -1,8 +1,8 @@
 package app_test
 
 import (
-	"slices"
 	"testing"
+	"time"
 
 	"github.com/arkadiuss/openfief/internal/identity"
 	"github.com/arkadiuss/openfief/internal/identity/app"
@@ -11,8 +11,9 @@ import (
 
 // TestRemovedPasskeyTakesItsUnusedApprovals checks that removing a passkey takes
 // back every approval it signed that wasn't used, by the owner, with the context
-// that asked letting go, and no other; that all of it happens or none; and that
-// one used before stands, with evidence that still verifies.
+// that asked letting go, and no other; that the passkey goes also when that
+// context can't; and that one used before stands, with evidence that still
+// verifies.
 func TestRemovedPasskeyTakesItsUnusedApprovals(t *testing.T) {
 	t.Parallel()
 	f := newApprovalFixture(t)
@@ -34,14 +35,16 @@ func TestRemovedPasskeyTakesItsUnusedApprovals(t *testing.T) {
 	}
 
 	f.ended.stuck = func(string) bool { return true }
-	wantErr(t, "removing it when the context can't let go", remove(), errStuck)
-	f.wantState(t, unused, identity.ApprovalApproved)
-	if keys, keysErr := f.store.Passkeys(t.Context()); keysErr != nil || len(keys) != 2 {
-		t.Errorf("%d passkeys, %v; want both", len(keys), keysErr)
+	must(t, "removing it when the context can't let go", remove())
+	if keys, keysErr := f.store.Passkeys(t.Context()); keysErr != nil || len(keys) != 1 {
+		t.Errorf("%d passkeys, %v; want the other one", len(keys), keysErr)
 	}
-
+	f.wantTold(t)
 	f.ended.stuck = nil
-	must(t, "removing it", remove())
+	f.clock.set(f.clock.now().Add(time.Minute))
+	if failed, settleErr := f.approvals.SettleEnds(t.Context()); settleErr != nil || len(failed) != 0 {
+		t.Errorf("SettleEnds left %d, %v; want none", len(failed), settleErr)
+	}
 	for id, want := range map[identity.ApprovalID]identity.ApprovalState{
 		unused: identity.ApprovalWithdrawn, used: identity.ApprovalUsed, others: identity.ApprovalApproved, open: identity.ApprovalOpen,
 	} {
@@ -50,9 +53,7 @@ func TestRemovedPasskeyTakesItsUnusedApprovals(t *testing.T) {
 	f.wantUse(t, "one of the removed passkey", unused, changeItem("subject-1", "b"), identity.ErrNotApproved)
 	f.wantUse(t, "one of the other passkey", others, changeItem("subject-3", "b"), nil)
 	f.wantEntries(t, unused, "system approval_requested ok", "owner approval_approved ok", "owner approval_withdrawn ok")
-	if want := []string{string(unused) + " withdrawn"}; !slices.Equal(f.ended.told, want) {
-		t.Errorf("the consumer was told %q, want %q", f.ended.told, want)
-	}
+	f.wantTold(t, string(unused)+" withdrawn")
 	for _, id := range []identity.ApprovalID{unused, used} {
 		stored, err := f.approvals.Approval(t.Context(), id)
 		must(t, "Approval", err)

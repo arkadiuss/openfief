@@ -1266,3 +1266,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0c6775d2a3f4
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalkinds-approvalkinds-owes
+    to: TEST-identity-approval-containment-app
+    created_at: 2026-12-23T22:39:55.564Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-972f8723db38
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalkinds-approvalkinds-owes
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T22:39:55.602Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-321d1b482475
+  - type: implements
+    from: SYM-approval-identity-app-approvalkinds-approvalkinds-owes
+    to: REQ-identity-approval-end-stands
+    created_at: 2026-12-23T22:39:55.632Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ae68f7946146

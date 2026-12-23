@@ -1476,3 +1476,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bdd687540bc4
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalending-test-approvalworld-holdfief
+    to: TEST-identity-approval-ending-postgres
+    created_at: 2026-12-23T22:43:22.393Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e06867ca33d4

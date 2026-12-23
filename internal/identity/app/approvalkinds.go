@@ -1,6 +1,7 @@
 package app
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"fmt"
@@ -41,6 +42,9 @@ type ApprovalRules struct {
 	// Ender lets go of what the context holds for a request that ends without
 	// its change. Nil is for a kind that holds nothing.
 	Ender ApprovalEnder
+	// EnderTimeout is how long Ender may take; zero is DefaultEnderTimeout, and
+	// more than half a minute counts as that.
+	EnderTimeout time.Duration
 }
 
 // ApprovalEnder is the part of the context that asked for an approval when it
@@ -49,24 +53,33 @@ type ApprovalRules struct {
 // used, or that a rule refuses, ends with the ApprovalTaker's part, or the
 // change Approvals.Use runs, and not here.
 //
-// It runs in the transaction that ends the request, which ctx carries, before
-// the end is stored, so that it locks the context's own records first and the
-// approval last, as a taker and a kill do. ended is the approval as it will be:
-// its State says how it ends. When it fails, the request does not end: it stays
-// as it was, and the step that ended it fails or, for an expiry, comes again. A
-// request past its expiry can't be approved or used meanwhile.
+// No failure of it keeps an approval in force. What the owner ends, a denial, a
+// withdrawal, signing out everywhere or a passkey that goes, and an expiry are
+// stored first, with the note that this is still owed. Then it runs in a
+// transaction of its own, which ctx carries and which commits only with the
+// note that it is done: so it counts once. When it fails, panics or doesn't
+// return in its time (ApprovalRules.EnderTimeout), what it wrote is rolled back
+// and it is tried again, less and less often, for as long as it takes. What the
+// context holds stays held meanwhile. So does what a kind the core no longer
+// serves holds.
 //
-// It does nothing outside the transaction, which may still roll back: another
-// step can have ended the request first. And it returns nil when it finds
-// nothing left to let go of, as after a kill that released the record before it
-// voided its approval.
+// What the context itself ends, by a new request, Approvals.Withdraw or
+// Approvals.Void, it lets go of in its own transaction, before the end is
+// stored: there it fails with it. A new request also waits for what is still
+// owed for the same subject.
+//
+// ended is the approval as it ends: its State says how. It lets go of what is
+// held for that approval's ID and no other, after locking the context's own
+// records, as a taker and a kill do. It does nothing outside the transaction,
+// and heeds ctx. And it returns nil when it finds nothing left to let go of, as
+// after a kill that released the record before it voided its approval.
 type ApprovalEnder interface {
 	ApprovalEnded(ctx context.Context, ended *identity.Approval) error
 }
 
 // WithApprovalKinds has the owner's side serve kinds. An approval of a kind that
-// is not among them can't be begun, used or
-// ended: nothing would tell who asked.
+// is not among them can't be begun or used. It can be ended, which its context
+// hears of once the core serves the kind again.
 func WithApprovalKinds(kinds ApprovalKinds) AuthOption {
 	return func(a *Auth) { a.kinds = kinds }
 }
@@ -96,18 +109,26 @@ func (k ApprovalKinds) check(kind identity.ApprovalKind) error {
 	return nil
 }
 
+// owes reports whether the end of an approval of kind leaves something for the
+// context that asked to do: it does unless the kind is served and holds nothing.
+func (k ApprovalKinds) owes(kind identity.ApprovalKind) bool {
+	rules, served := k[kind]
+	return !served || rules.Ender != nil
+}
+
 // ended has the context that asked let go of what it holds for next, a request
-// about to end, in the transaction ctx carries. It fails for a kind the core
-// doesn't serve, rather than end a request whose context isn't told.
+// that ended or is about to, in the transaction ctx carries. It fails for a kind
+// the core doesn't serve.
 func (k ApprovalKinds) ended(ctx context.Context, next *identity.Approval) error {
 	kind := next.Request.Item.Kind
 	if err := k.check(kind); err != nil {
 		return err
 	}
-	if k[kind].Ender == nil {
+	rules := k[kind]
+	if rules.Ender == nil {
 		return nil
 	}
-	if err := k[kind].Ender.ApprovalEnded(ctx, next); err != nil {
+	if err := askEnder(ctx, rules.Ender, next, min(cmp.Or(rules.EnderTimeout, DefaultEnderTimeout), maxEnderTimeout)); err != nil {
 		return fmt.Errorf("the context that asked for approval %s, as it ends: %w", next.Request.ID, err)
 	}
 	return nil
