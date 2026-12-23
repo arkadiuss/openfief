@@ -1140,3 +1140,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9318bda3316c
+  - type: specified_by
+    from: REQ-decision-d241-3-buy-reserves-its-exit-fee
+    to: SCEN-fiefs-round-trip-reserve
+    created_at: 2026-12-23T10:59:37.129Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8aa9f48c3f19
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-close
+    to: REQ-decision-d239-11-closing-needs-every-holding-sold
+    created_at: 2026-12-23T11:06:39.296Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0388391ff0ab

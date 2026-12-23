@@ -1056,3 +1056,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e1e2d2e5ff39
+  - type: implements
+    from: SYM-m1-execution-intent-intent-reject
+    to: REQ-decision-d249-3-intent-rejected-when-denied-or-unreserved
+    created_at: 2026-12-23T11:02:09.221Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7177885c54a8

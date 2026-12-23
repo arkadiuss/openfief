@@ -10,4 +10,4 @@ origin:
 id: FACT-SUBJECT-FIEFS-SALE-FILL-FEE
 type: fact
 ---
-How one fill of a fief's sale books its fee under proposals P-13 and P-25: the fill is one record booked whole, its fee is paid from the sale's exit-fee reserve first and then from its own reservation, and a fee past both is split between past_fee_schedule, the broker charging past the fee schedule, and past_reservation, the agent's reservation holding too little.
+How one fill of a fief's sale books its fee under D-241 and D-247: the fill is one record booked whole, its fee is paid from the sale's exit-fee reserve first and then from its own reservation, and a fee past both is split between past_fee_schedule, the broker charging past the fee schedule, and past_reservation, the agent's reservation holding too little.

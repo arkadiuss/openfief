@@ -1287,3 +1287,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b4ff78e7650f
+  - type: validates
+    from: TEST-fiefs-budget-property
+    to: REQ-decision-d236-3-what-usage-is
+    created_at: 2026-12-23T11:00:28.638Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00fb28da79cc
+  - type: validates
+    from: TEST-fiefs-budget-property
+    to: REQ-decision-d241-3-buy-reserves-its-exit-fee
+    created_at: 2026-12-23T11:00:28.694Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77bbb200b0f5
+  - type: validates
+    from: TEST-fiefs-budget-property
+    to: REQ-decision-d247-4-own-requests-refused-past-the-lease
+    created_at: 2026-12-23T11:00:28.735Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-caf97de83b40
+  - type: validates
+    from: TEST-fiefs-budget-property
+    to: REQ-decision-d247-5-a-cancellation-never-passes-the-lease
+    created_at: 2026-12-23T11:00:28.774Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a12065f1fda5

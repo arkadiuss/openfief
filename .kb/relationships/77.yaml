@@ -1231,3 +1231,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-090eb428b9ab
+  - type: specified_by
+    from: REQ-decision-d239-9-revoked-fief-books-a-fill-that-arrives-first
+    to: SCEN-fiefs-lifecycle
+    created_at: 2026-12-23T10:59:28.793Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-846b158d3167
+  - type: specified_by
+    from: REQ-decision-d249-5-cancel-releases-only-the-confirmed-unfilled
+    to: SCEN-execution-late-fills
+    created_at: 2026-12-23T11:00:12.284Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-141c986ac480

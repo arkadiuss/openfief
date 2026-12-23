@@ -1175,3 +1175,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-74a335924192
+  - type: implements
+    from: SYM-m1-execution-intent-intent-toreserve
+    to: REQ-decision-d241-1-reserved-before-approval
+    created_at: 2026-12-23T11:02:19.418Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fea44d691bfe
+  - type: implements
+    from: SYM-m1-execution-rules-limitonly
+    to: REQ-decision-d242-1-six-rule-types-as-pure-functions
+    created_at: 2026-12-23T11:05:10.042Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f690f5f4714f
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-budgetopen
+    to: REQ-decision-d239-9-revoked-fief-books-a-fill-that-arrives-first
+    created_at: 2026-12-23T11:06:19.283Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d41a4278a23e

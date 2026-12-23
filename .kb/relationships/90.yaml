@@ -1189,3 +1189,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cefd5aaba8a8
+  - type: implements
+    from: SYM-m1-execution-order-order-fill
+    to: REQ-decision-d247-2-fill-keyed-by-execution-id
+    created_at: 2026-12-23T11:03:35.701Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d7035ee3752
+  - type: implements
+    from: SYM-m1-execution-order-order-fill
+    to: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+    created_at: 2026-12-23T11:03:35.781Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab6552e5a15b
+  - type: implements
+    from: SYM-m1-execution-order-order-fill
+    to: REQ-decision-d249-6-late-fill-booked-against-the-confirmed
+    created_at: 2026-12-23T11:03:35.841Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a7402cb4ec63

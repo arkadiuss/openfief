@@ -1322,3 +1322,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-616d412ad6dd
+  - type: depends_on
+    from: REQ-fiefs-reactivation-needs-exit-reserve
+    to: REQ-decision-d239-7-reactivation-needs-the-owner-and-orders-done
+    created_at: 2026-12-23T11:00:54.574Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fdefcf412d4e
+  - type: executable_for
+    from: SYM-m1-fiefs-sellall-test-soldonly
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-23T11:44:17.185Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bebe56738cfb

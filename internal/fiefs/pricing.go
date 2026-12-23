@@ -71,31 +71,32 @@ func SalePrice(q *Quote, below kernel.Decimal) (kernel.Money, error) {
 	case -1:
 		return kernel.Money{}, fmt.Errorf("%w: a negative tick", ErrInvalidAmount)
 	case 1:
-		ticks, err := price.Quo(q.Tick, 0, kernel.RoundDown)
+		ticks, err := quoUp(price, q.Tick, 0)
 		if err != nil {
 			return kernel.Money{}, fmt.Errorf("rounding to a tick: %w", err)
-		}
-		if ticks.Mul(q.Tick).Cmp(price) < 0 {
-			ticks = ticks.Add(kernel.NewDecimal(1, 0))
 		}
 		price = ticks.Mul(q.Tick)
 	}
 	return kernel.NewMoney(price, q.Price.Currency()), nil
 }
 
-// limitFor returns the limit price of the sale of in: SalePrice of its quote,
-// or, with no quote from the current trading day, the price the owner
-// confirmed for it, as it is. It fails with ErrNoQuote with neither, and with
-// ErrInvalidAmount with both, since the owner confirmed a price they were
-// shown for want of a quote.
-func (r *SellAllRequest) limitFor(in ledger.Instrument) (kernel.Money, error) {
+// limitFor returns the limit price of the sale of in, by a fief whose lease is
+// in currency c: SalePrice of its quote, or, with no quote that prices it, the
+// price the owner confirmed for it, as it is. A quote prices it if it is from
+// the current trading day, positive, in c and with no negative tick. It fails
+// with ErrNoQuote with neither, and with ErrInvalidAmount with both, since the
+// owner confirmed a price they were shown for want of a quote.
+func (r *SellAllRequest) limitFor(in ledger.Instrument, c kernel.Currency) (kernel.Money, error) {
 	quote := r.Quotes[in]
+	prices := quote.Usable() && quote.Price.Currency().Equal(c) && quote.Tick.Sign() >= 0
 	confirmed, ok := r.Confirmed[in]
 	switch {
-	case ok && quote.Usable():
+	case ok && prices:
 		return kernel.Money{}, fmt.Errorf("%w: a confirmed price for an instrument with a quote", ErrInvalidAmount)
 	case ok:
 		return confirmed, nil
+	case !prices:
+		return kernel.Money{}, ErrNoQuote
 	}
 	return SalePrice(&quote, r.BelowPercent)
 }

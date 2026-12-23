@@ -1,6 +1,6 @@
 ---
 title: An intent books every fill the broker reports, and one past its limit, its order or its reservation raises a breach that suspends the fief
-status: open
+status: closed
 firmness: exploratory
 semantic_text: An intent books every fill the broker reports; a fill past the limit price, or larger than its order's remaining units or its reservation, is still booked and raises a breach that suspends the fief.
 tags:

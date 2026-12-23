@@ -1070,3 +1070,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b2d567a6c609
+  - type: specified_by
+    from: REQ-decision-d239-11-closing-needs-every-holding-sold
+    to: SCEN-fiefs-lifecycle
+    created_at: 2026-12-23T10:59:32.313Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec4faacb191a
+  - type: implements
+    from: SYM-m1-fiefs-fill-fillid
+    to: REQ-decision-d247-2-fill-keyed-by-execution-id
+    created_at: 2026-12-23T11:09:43.538Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf8fd5309304

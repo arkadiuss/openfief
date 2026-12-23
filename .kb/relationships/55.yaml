@@ -1133,3 +1133,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5d35fa4e54a0
+  - type: specified_by
+    from: REQ-decision-d235-2-draft-only-places-nothing
+    to: SCEN-fiefs-mode
+    created_at: 2026-12-23T10:58:45.172Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a534a3f9f776
+  - type: specified_by
+    from: REQ-decision-d235-2-draft-only-places-nothing
+    to: SCEN-execution-manual-mode
+    created_at: 2026-12-23T10:58:45.227Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a93d29ff444

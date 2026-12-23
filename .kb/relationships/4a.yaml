@@ -1252,3 +1252,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f24addee05d0
+  - type: specified_by
+    from: REQ-decision-d249-7-draft-only-submits-no-intent
+    to: SCEN-execution-manual-mode
+    created_at: 2026-12-23T11:00:15.764Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c3c6688e4f0
+  - type: specified_by
+    from: REQ-decision-d249-7-draft-only-submits-no-intent
+    to: SCEN-execution-lifecycle
+    created_at: 2026-12-23T11:00:15.855Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f56007de1ebf
+  - type: implements
+    from: SYM-m1-fiefs-valuation-valuation-fallpercent
+    to: REQ-fiefs-reactivation-limit
+    created_at: 2026-12-23T11:40:19.426Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bdc652cf16eb
+  - type: covered_by
+    from: SYM-m1-fiefs-valuation-valuation-fallpercent
+    to: TEST-fiefs-valuation
+    created_at: 2026-12-23T11:40:19.521Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2fe3c299573e

@@ -1056,3 +1056,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c037ab0c5f8c
+  - type: specified_by
+    from: REQ-decision-d239-2-new-fief-needs-approval
+    to: SCEN-fiefs-lifecycle
+    created_at: 2026-12-23T10:59:17.079Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa95488ec493
+  - type: specified_by
+    from: REQ-decision-d239-2-new-fief-needs-approval
+    to: SCEN-fiefs-passkey-approval
+    created_at: 2026-12-23T10:59:17.132Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ded66fb8b3f
+  - type: depends_on
+    from: REQ-execution-mode-at-routing
+    to: REQ-decision-d239-4-only-active-accepts-intents
+    created_at: 2026-12-23T11:00:37.208Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f6f937511e5
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-releaseunfilled
+    to: REQ-decision-d249-5-cancel-releases-only-the-confirmed-unfilled
+    created_at: 2026-12-23T11:07:22.648Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ce4e19ad137

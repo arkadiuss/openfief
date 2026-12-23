@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d239-1-fief-lifecycle-states",
+  "sourceFile": "internal/fiefs/lifecycle.go",
+  "symbol": "lifecycle",
+  "verdict": "keeps",
+  "note": "No state is reached by a new way: the added edge keeps a suspended fief suspended when a setting is tightened, as lowering its mode does. The diagram draws neither.",
+  "statementHash": "sha256:13206627cf10a6b57aeaa04a4f3f4f266dd22a705678720d8040b08eed775f7d",
+  "codeHash": "sha256:a0a2497dd08ed1d9c2284f535b8191d66ad0d484d4f943c4afe7d1a3bf6f9a15",
+  "startLine": 146,
+  "endLine": 165,
+  "recordedAt": "2026-12-23T11:56:50.313Z"
+}

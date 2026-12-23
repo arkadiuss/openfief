@@ -1231,3 +1231,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cdb289956018
+  - type: validates
+    from: TEST-fiefs-settings
+    to: REQ-decision-d235-1-every-fief-has-a-mode
+    created_at: 2026-12-23T11:00:32.196Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-037ea9320a08
+  - type: validates
+    from: TEST-fiefs-settings
+    to: REQ-decision-d235-2-draft-only-places-nothing
+    created_at: 2026-12-23T11:00:32.254Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ad17bf11374
+  - type: validates
+    from: TEST-fiefs-settings
+    to: REQ-decision-d235-6-mode-picked-at-approval
+    created_at: 2026-12-23T11:00:32.294Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73f567900192
+  - type: validates
+    from: TEST-fiefs-settings
+    to: REQ-decision-d235-7-more-autonomy-needs-approval
+    created_at: 2026-12-23T11:00:32.328Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-318c4642d18d
+  - type: validates
+    from: TEST-fiefs-settings
+    to: REQ-decision-d237-1-sweep-is-the-default
+    created_at: 2026-12-23T11:00:32.352Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69f856b50458
+  - type: validates
+    from: TEST-fiefs-settings
+    to: REQ-decision-d237-3-compound-raises-the-lease-to-its-ceiling
+    created_at: 2026-12-23T11:00:32.377Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd4d0d591b98
+  - type: validates
+    from: TEST-fiefs-settings
+    to: REQ-decision-d237-4-shortfall-filled-before-sweeping
+    created_at: 2026-12-23T11:00:32.400Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d10661750b9f
+  - type: validates
+    from: TEST-fiefs-settings
+    to: REQ-decision-d239-2-new-fief-needs-approval
+    created_at: 2026-12-23T11:00:32.417Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eba7b7f3e4ed
+  - type: validates
+    from: TEST-fiefs-settings
+    to: REQ-decision-d246-1-fief-has-a-drawdown-limit
+    created_at: 2026-12-23T11:00:32.432Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28380932798b
+  - type: validates
+    from: TEST-fiefs-settings
+    to: REQ-decision-d246-2-reaching-the-limit-suspends
+    created_at: 2026-12-23T11:00:32.448Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca928755868a
+  - type: validates
+    from: TEST-fiefs-settings
+    to: REQ-decision-d246-3-drawdown-sells-nothing-by-itself
+    created_at: 2026-12-23T11:00:32.464Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-786476d9e69a

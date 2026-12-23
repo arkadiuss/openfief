@@ -1700,3 +1700,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9fc15bdb8bb7
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-repeated
+    to: REQ-decision-d247-2-fill-keyed-by-execution-id
+    created_at: 2026-12-23T11:09:19.290Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7f6fc196388

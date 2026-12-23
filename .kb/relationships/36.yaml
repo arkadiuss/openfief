@@ -1210,3 +1210,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d2e4a96e93c7
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-topup
+    to: REQ-decision-d237-5-top-up-keeps-the-lease
+    created_at: 2026-12-23T11:08:06.998Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-073d077709fa
+  - type: implements
+    from: SYM-m1-fiefs-fief-propose
+    to: REQ-decision-d239-3-proposed-holds-no-reservation
+    created_at: 2026-12-23T11:08:22.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-128884ad6ef2

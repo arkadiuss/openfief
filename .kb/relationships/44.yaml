@@ -1637,5 +1637,32 @@ relationships:
         created_by: kibi/upsert,
         source: mcp://kibi/upsert,
         id: rel-61cc927584ea
+      },
+    {
+        type: validates,
+        from: TEST-fiefs-tuning,
+        to: REQ-decision-d265-1-settings-change-after-approval,
+        created_at: 2026-12-23T12:18:04.400Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-0faa11842eb2
+      },
+    {
+        type: validates,
+        from: TEST-fiefs-tuning,
+        to: REQ-decision-d265-2-loosening-needs-an-approval,
+        created_at: 2026-12-23T12:18:24.008Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-7b3aeedb4850
+      },
+    {
+        type: validates,
+        from: TEST-fiefs-tuning,
+        to: REQ-decision-d265-3-narrowed-limit-suspends-at-once,
+        created_at: 2026-12-23T12:18:45.252Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-f8bdae4ddef2
       }
   ]

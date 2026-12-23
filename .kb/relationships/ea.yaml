@@ -1140,3 +1140,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3d2e05339b8b
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-topup
+    to: REQ-decision-d237-5-top-up-keeps-the-lease
+    created_at: 2026-12-23T11:11:07.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70b69e02947b

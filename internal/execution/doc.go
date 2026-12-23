@@ -4,8 +4,8 @@
 // (glossary: Policy decision).
 //
 // It follows the decisions of DESIGN.md section 4.3, each cited where it is
-// used, with the finer points the design session ruled on; nothing outside
-// this package and its tests uses it yet:
+// used; the finer points they leave open are exploratory requirements in kibi.
+// Nothing outside this package and its tests uses it yet:
 //
 //   - D-249, the intent, order and fill lifecycle, as two machines linked by
 //     the order, the intent's path following the mode its fief has at each
@@ -17,8 +17,8 @@
 //     confirmation or final fill, and one past the limit, the order's
 //     remaining units or what the cancel confirmed filled raises a breach for
 //     the fief (fiefs.Breach).
-//   - P-75, a ruling the author may overrule: a changed mode's effect on the
-//     intents not yet routed (ChangeMode).
+//   - P-75, still a proposal: a changed mode's effect on the intents not yet
+//     routed, and none waiting when a fief leaves manual (ChangeMode).
 //   - P-26, the control-plane entities, still a proposal: the fields of
 //     Intent, Order, Fill and PolicyDecision.
 //   - D-242, limit orders only: an intent always carries a limit price,
@@ -27,8 +27,9 @@
 // D-242's rules are Rule values a Policy evaluates into a PolicyDecision,
 // which names the rules that made it and the rule set's version. NewPolicy
 // makes a fief's policy of the six rule types that ship with OpenFief
-// (BuiltInRules) and the owner's parameters. SellAll makes the sale intents of the owner's
-// sell-all (D-245, D-266), which the fief's mode doesn't apply to (P-76), and
+// (BuiltInRules) and the owner's parameters; minimum liquidity averages 20
+// trading days (P-79, still a proposal). SellAll makes the sale intents of the
+// owner's sell-all (D-245, D-266), which the fief's mode doesn't apply to (P-76), and
 // UnsoldOf says what their orders left unsold.
 //
 // The package is pure: no I/O, no clock, no logging. Amounts and prices are

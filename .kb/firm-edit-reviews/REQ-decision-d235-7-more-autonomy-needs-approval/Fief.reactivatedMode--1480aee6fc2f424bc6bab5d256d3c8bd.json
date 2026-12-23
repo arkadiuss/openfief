@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d235-7-more-autonomy-needs-approval",
+  "sourceFile": "internal/fiefs/fief.go",
+  "symbol": "Fief.reactivatedMode",
+  "verdict": "keeps",
+  "note": "A raise is still refused without an approval and a lowering takes none; a reactivation still always needs one. reactivatedMode became reactivated.",
+  "statementHash": "sha256:ad90f8de8a9d653774b9e0bdd3ddc47a57d16601cf3d2830e5d489282a21441b",
+  "codeHash": "removed",
+  "startLine": 0,
+  "endLine": 0,
+  "recordedAt": "2026-12-23T11:56:50.313Z"
+}

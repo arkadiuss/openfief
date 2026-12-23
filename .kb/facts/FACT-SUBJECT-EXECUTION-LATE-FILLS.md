@@ -10,4 +10,4 @@ origin:
 id: FACT-SUBJECT-EXECUTION-LATE-FILLS
 type: fact
 ---
-What happens under proposal P-25 to a fill the broker reports after an order's cancel confirmation or final fill: the confirmation's cumulative filled quantity, what is released and what stays reserved, and when a late fill is normal and when it breaches the order.
+What happens under D-249 to a fill the broker reports after an order's cancel confirmation or final fill: the confirmation's cumulative filled quantity, what is released and what stays reserved, and when a late fill is normal and when it breaches the order.

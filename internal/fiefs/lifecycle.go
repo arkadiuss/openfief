@@ -145,21 +145,22 @@ type edge struct {
 // is refused.
 func lifecycle() map[edge]State {
 	return map[edge]State{
-		{StateProposed, EventApprove}:      StateApproved,
-		{StateProposed, EventReject}:       StateClosed,
-		{StateProposed, EventWithdraw}:     StateClosed,
-		{StateApproved, EventActivate}:     StateActive,
-		{StateApproved, EventExpire}:       StateClosed,
-		{StateActive, EventChangeLease}:    StateActive,
-		{StateActive, EventChangeMode}:     StateActive,
-		{StateActive, EventChangeSettings}: StateActive,
-		{StateActive, EventSuspend}:        StateSuspended,
-		{StateSuspended, EventChangeMode}:  StateSuspended,
-		{StateSuspended, EventReapprove}:   StateActive,
-		{StateActive, EventRevoke}:         StateRevoked,
-		{StateSuspended, EventRevoke}:      StateRevoked,
-		{StateActive, EventClose}:          StateClosed,
-		{StateSuspended, EventClose}:       StateClosed,
+		{StateProposed, EventApprove}:         StateApproved,
+		{StateProposed, EventReject}:          StateClosed,
+		{StateProposed, EventWithdraw}:        StateClosed,
+		{StateApproved, EventActivate}:        StateActive,
+		{StateApproved, EventExpire}:          StateClosed,
+		{StateActive, EventChangeLease}:       StateActive,
+		{StateActive, EventChangeMode}:        StateActive,
+		{StateActive, EventChangeSettings}:    StateActive,
+		{StateActive, EventSuspend}:           StateSuspended,
+		{StateSuspended, EventChangeMode}:     StateSuspended,
+		{StateSuspended, EventChangeSettings}: StateSuspended,
+		{StateSuspended, EventReapprove}:      StateActive,
+		{StateActive, EventRevoke}:            StateRevoked,
+		{StateSuspended, EventRevoke}:         StateRevoked,
+		{StateActive, EventClose}:             StateClosed,
+		{StateSuspended, EventClose}:          StateClosed,
 	}
 }
 

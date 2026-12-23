@@ -169,8 +169,8 @@ type Released struct {
 	Units    kernel.Quantity
 }
 
-// Usage is how much of a lease a fief uses, following D-236, D-237 and D-241 (not
-// decided): what its reservations use, the cost of its holdings' lots, their
+// Usage is how much of a lease a fief uses, following D-236, D-237 and
+// D-241: what its reservations use, the cost of its holdings' lots, their
 // exit-fee reserve, and its shortfall, the fees and realized losses not yet
 // won back or topped up, one number with no order between them. Market value
 // never counts, so a gain adds no buying power.

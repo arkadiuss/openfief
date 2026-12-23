@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d238-1-lease-not-below-usage",
+  "sourceFile": "internal/fiefs/fief.go",
+  "symbol": "Fief.ChangeLease",
+  "verdict": "keeps",
+  "note": "Budget.ChangeLease still refuses a lease below the usage, before the valuation is scaled.",
+  "statementHash": "sha256:0dfd7a7e987efcecbe2c181f7d09d71db0126f5edb134774fd09cb7a8b9a8403",
+  "codeHash": "sha256:943ded0b8eea593a4a3163a3dfaa86e919135e31bc64307d15c23ea11fad97b2",
+  "startLine": 155,
+  "endLine": 173,
+  "recordedAt": "2026-12-23T11:56:50.313Z"
+}

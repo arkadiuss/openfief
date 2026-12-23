@@ -1399,3 +1399,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e5d6fae22bff
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-changemode
+    to: REQ-decision-d235-1-every-fief-has-a-mode
+    created_at: 2026-12-23T11:06:32.914Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2b7bb093b05
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-changemode
+    to: REQ-decision-d235-7-more-autonomy-needs-approval
+    created_at: 2026-12-23T11:06:32.979Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02ea381a2dd5

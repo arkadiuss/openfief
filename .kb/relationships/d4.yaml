@@ -1252,3 +1252,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-32f95d840676
+  - type: implements
+    from: SYM-m1-execution-intent-intent-handin
+    to: REQ-decision-d235-3-manual-placed-by-hand
+    created_at: 2026-12-23T11:01:44.812Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0232920c989b

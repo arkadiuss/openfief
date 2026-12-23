@@ -1413,3 +1413,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fe28491f4b04
+  - type: validates
+    from: TEST-execution-rules
+    to: REQ-decision-d242-1-six-rule-types-as-pure-functions
+    created_at: 2026-12-23T11:00:26.566Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a5af829c1ec
+  - type: validates
+    from: TEST-execution-rules
+    to: REQ-decision-d242-2-owner-sets-parameters-writes-no-rule
+    created_at: 2026-12-23T11:00:26.636Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ff9ac83d6bc
+  - type: validates
+    from: TEST-execution-rules
+    to: REQ-decision-d243-1-price-band-measures-from-the-latest-quote
+    created_at: 2026-12-23T11:00:26.675Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e51d7afbf871
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-revoke
+    to: REQ-decision-d239-8-revocation-is-for-good
+    created_at: 2026-12-23T11:07:38.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78dd25dacdc7

@@ -1168,3 +1168,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a3a3331d0120
+  - type: depends_on
+    from: REQ-fiefs-round-trip-reserve
+    to: REQ-decision-d241-3-buy-reserves-its-exit-fee
+    created_at: 2026-12-23T11:00:57.983Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54b389c4f25a
+  - type: implements
+    from: SYM-m1-execution-intent-intent-awaitapproval
+    to: REQ-decision-d235-4-approve-each-waits-for-the-owner
+    created_at: 2026-12-23T11:01:28.392Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c9f17dd91d6
+  - type: implements
+    from: SYM-m1-fiefs-settings-gains
+    to: REQ-decision-d237-1-sweep-is-the-default
+    created_at: 2026-12-23T11:12:49.163Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd9ce250b45a

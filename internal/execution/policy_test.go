@@ -87,7 +87,8 @@ var errRule = errors.New("unreadable parameters")
 // (D-242), which keeps the IDs of the rules that made it: a deny names every
 // rule that denied, and an allow every rule it passed. A rule that fails, decides something outside
 // the set, has no ID or version, or shares its ID fails the evaluation
-// closed (D-248).
+// closed, and so does a policy with no rules, as one that was not read
+// (D-248).
 func TestPolicyEvaluate(t *testing.T) {
 	t.Parallel()
 	allowA, allowB := rule("scope.instrument", execution.OutcomeAllow, nil), rule("price-band", execution.OutcomeAllow, nil)
@@ -99,7 +100,7 @@ func TestPolicyEvaluate(t *testing.T) {
 		ids     []execution.RuleID
 		wantErr bool
 	}{
-		{"no rules", nil, execution.OutcomeAllow, nil, false},
+		{"no rules", nil, "", nil, true},
 		{"every rule allows", []execution.Rule{allowA, allowB}, execution.OutcomeAllow, []execution.RuleID{"scope.instrument", "price-band"}, false},
 		{"denies outrank allows", []execution.Rule{denyC, allowA, denyD}, execution.OutcomeDeny, []execution.RuleID{"order.limit-only", "max-notional"}, false},
 		{"a rule fails", []execution.Rule{allowA, rule("broken", "", errRule)}, "", nil, true},

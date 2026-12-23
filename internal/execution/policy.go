@@ -16,7 +16,7 @@ var ErrInvalidDecision = errors.New("invalid policy decision")
 // Outcome is what the policy engine decided about an intent.
 type Outcome string
 
-// The outcomes, a closed set (P-26). None asks for the owner's approval: only
+// The outcomes, a closed set. None asks for the owner's approval: only
 // the fief's mode does (D-235, D-242).
 const (
 	OutcomeAllow Outcome = "allow"
@@ -33,7 +33,7 @@ func Outcomes() []Outcome { return []Outcome{OutcomeAllow, OutcomeDeny} }
 type RuleID string
 
 // PolicyDecision is the result of evaluating an intent (glossary: Policy
-// decision; P-26): allow or deny, the rules it matched and the version of the policy that decided. Once the lease reserved
+// decision): allow or deny, the rules it matched and the version of the policy that decided. Once the lease reserved
 // the intent's notional it also names the reservation. Policy.Evaluate makes
 // one from the fief's rules (NewPolicy).
 type PolicyDecision struct {
@@ -97,7 +97,7 @@ type RuleState struct {
 	Now time.Time
 	// Quotes has each instrument's latest quote (D-243).
 	Quotes map[ledger.Instrument]fiefs.Quote
-	// Turnovers has what each instrument traded on its last trading day.
+	// Turnovers has what each instrument traded on its last trading days.
 	Turnovers map[ledger.Instrument]Turnover
 	// Activity is what the fief's agent submitted before the intent. Nil means
 	// it wasn't read, unlike an empty one, which means nothing.
@@ -145,20 +145,17 @@ type Policy struct {
 // decision, which keeps the IDs of the rules that made it: a deny naming
 // every rule that denied, else an allow naming every rule it passed. A rule's
 // error, an outcome outside the set, a rule without an ID or version, a rule ID
-// named twice, or no intent or state fails with ErrInvalidDecision, never an
-// allow.
+// named twice, no rules at all, as in a policy that was not read, or no intent
+// or state fails with ErrInvalidDecision, never an allow (D-248).
 func (p *Policy) Evaluate(intent *Intent, state *RuleState) (PolicyDecision, error) {
 	if intent == nil || state == nil {
 		return PolicyDecision{}, fmt.Errorf("%w: no intent or no state to evaluate", ErrInvalidDecision)
 	}
+	if err := p.checkRules(); err != nil {
+		return PolicyDecision{}, err
+	}
 	by := map[Outcome][]RuleID{}
-	for i, r := range p.Rules {
-		if r.ID() == "" || r.Version() == "" {
-			return PolicyDecision{}, fmt.Errorf("%w: a rule without its ID or version", ErrInvalidDecision)
-		}
-		if slices.ContainsFunc(p.Rules[:i], func(o Rule) bool { return o.ID() == r.ID() }) {
-			return PolicyDecision{}, fmt.Errorf("%w: a rule ID named twice", ErrInvalidDecision)
-		}
+	for _, r := range p.Rules {
 		out, err := r.Evaluate(p.Params[r.ID()], intent, state)
 		if err != nil {
 			return PolicyDecision{}, fmt.Errorf("%w: rule %s: %w", ErrInvalidDecision, r.ID(), err)
@@ -172,4 +169,21 @@ func (p *Policy) Evaluate(intent *Intent, state *RuleState) (PolicyDecision, err
 		return NewPolicyDecision(OutcomeDeny, p.Version, by[OutcomeDeny]...)
 	}
 	return NewPolicyDecision(OutcomeAllow, p.Version, by[OutcomeAllow]...)
+}
+
+// checkRules fails with ErrInvalidDecision unless the policy has rules, each
+// with a version and an ID of its own.
+func (p *Policy) checkRules() error {
+	if len(p.Rules) == 0 {
+		return fmt.Errorf("%w: a policy with no rules", ErrInvalidDecision)
+	}
+	for i, r := range p.Rules {
+		if r.ID() == "" || r.Version() == "" {
+			return fmt.Errorf("%w: a rule without its ID or version", ErrInvalidDecision)
+		}
+		if slices.ContainsFunc(p.Rules[:i], func(o Rule) bool { return o.ID() == r.ID() }) {
+			return fmt.Errorf("%w: a rule ID named twice", ErrInvalidDecision)
+		}
+	}
+	return nil
 }

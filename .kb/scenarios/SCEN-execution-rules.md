@@ -8,6 +8,6 @@ origin:
 id: SCEN-execution-rules
 type: scenario
 ---
-Given rules that allow or deny, when an intent is evaluated, then no rule or only allows give an allow naming every rule, and any deny gives a deny naming every rule that denied; a rule that fails, decides anything but allow or deny, has no ID or version, or shares an ID gives ErrInvalidDecision; a rule reads the parameters the owner set for it and the fief.
+Given rules that allow or deny, when an intent is evaluated, then only allows give an allow naming every rule, and any deny gives a deny naming every rule that denied; a rule that fails, decides anything but allow or deny, has no ID or version, or shares an ID, and a policy with no rules, give ErrInvalidDecision; a rule reads the parameters the owner set for it and the fief.
 
 Amounts and instruments are synthetic, and the fee schedules are test fakes, no broker's fee table.

@@ -8,6 +8,6 @@ origin:
 id: SCEN-execution-rule-fails-closed
 type: scenario
 ---
-Given a policy of the six rules, when there is no quote from the current trading day, no turnover of the last one, no time, no activity or no fief, then the decision is a deny naming each rule that lacked it; when a rule's parameters are missing, unreadable, zero, negative, out of range or not its own, then the policy can't be made and an evaluation fails with ErrInvalidDecision.
+Given a policy of the six rules, when there is no quote from the current trading day, no turnover of the last 20, no time, no activity or no fief, then the decision is a deny naming each rule that lacked it; when a rule's parameters are missing, unreadable, negative, out of range, zero where the rule needs more or not its own, then the policy can't be made and an evaluation fails with ErrInvalidDecision.
 
 Amounts and instruments are synthetic, and the fee schedules are test fakes, no broker's fee table.

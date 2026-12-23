@@ -60,22 +60,18 @@ func (s *Settings) check(l Lease) error {
 	return nil
 }
 
-// Valuation is a fief's highest value so far and its value now, in its lease's
-// currency, which the caller computes.
-type Valuation struct {
-	Peak  kernel.Money
-	Value kernel.Money
-}
-
 // Settings returns the fief's settings the owner may change (D-265).
 func (f *Fief) Settings() Settings {
 	return Settings{Gains: f.Budget.gains, Ceiling: f.Budget.ceiling, DrawdownLimit: f.DrawdownLimit}
 }
 
-// ChangeSettings replaces an active fief's gains setting, ceiling and drawdown
-// limit with to, all three as they are to be (D-265). A change that loosens any
-// of them (Settings.Loosens) needs the owner's passkey approval by, and fails
-// with ErrApprovalNeeded without one; one that only tightens doesn't.
+// ChangeSettings replaces an active or suspended fief's gains setting, ceiling
+// and drawdown limit with to, all three as they are to be (D-265). A change that
+// loosens any of them (Settings.Loosens) needs the owner's passkey approval by,
+// and fails with ErrApprovalNeeded without one; one that only tightens doesn't.
+// A suspended fief's settings are only tightened here, and it stays suspended
+// for the same cause: loosening one fails with ErrNotActive, approved or not,
+// since only its reactivation may (Reactivation.Settings; P-75).
 //
 // The settings are checked as a new fief's are: a ceiling lowered below the
 // lease as it is now, compounded gains included, fails with ErrInvalidFief,
@@ -95,7 +91,11 @@ func (f *Fief) ChangeSettings(to *Settings, by Approval, now *Valuation) (Fief, 
 		return Fief{}, DrawdownCheck{}, err
 	}
 	was := f.Settings()
-	if was.Loosens(to) && by == "" {
+	loosens := was.Loosens(to)
+	switch {
+	case loosens && f.State == StateSuspended:
+		return Fief{}, DrawdownCheck{}, fmt.Errorf("%w: a suspended fief's setting is loosened only by its reactivation", ErrNotActive)
+	case loosens && by == "":
 		return Fief{}, DrawdownCheck{}, fmt.Errorf("%w: loosening a setting", ErrApprovalNeeded)
 	}
 	next.Budget = f.Budget.clone()

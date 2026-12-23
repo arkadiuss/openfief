@@ -1322,3 +1322,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e940e3e00724
+  - type: specified_by
+    from: REQ-decision-d241-5-sell-reserves-only-the-fee-past-the-held-one
+    to: SCEN-fiefs-sale-reserves-units
+    created_at: 2026-12-23T10:59:40.704Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7194c95900e

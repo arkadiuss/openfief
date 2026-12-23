@@ -8,8 +8,8 @@ import (
 )
 
 // ChangeMode changes the fief f's mode to to, with the owner's passkey approval
-// by where a raise needs one (fiefs.Fief.ChangeMode, which says when it is
-// refused), and applies the change to its agent's intents not yet routed. It
+// by where a raise needs one and on an account with the trading connection
+// account (fiefs.Fief.ChangeMode, which says when it is refused), and applies the change to its agent's intents not yet routed. It
 // returns the fief, with the reservations it released, and the intents that
 // moved, in intents' order, which the caller stores in the same transaction.
 //
@@ -20,26 +20,35 @@ import (
 // it can only be rejected. Raising moves nothing: an intent already awaiting
 // stays there until the owner decides or it expires.
 //
+// Moving out of manual, up or down, fails with ErrIntentWaits while any intent
+// awaits the owner, a sell-all's included: only the owner knows which of them
+// they placed by hand at the institution, so they mark or deny each one first
+// (P-75).
+//
 // An intent already routed, and its order, is never touched, nor is a
 // sell-all's, which the mode doesn't apply to. intents are all of the fief's
 // intents that may hold a reservation, routed ones included: when the mode is
-// lowered, an open reservation none of them names fails with
+// lowered or moves out of manual, an open reservation none of them names fails with
 // ErrIntentMissing, so none is left behind to be routed once the mode is
 // raised again (P-75). An intent of another fief fails with ErrWrongFief. A refused
 // change changes nothing.
-func ChangeMode(f *fiefs.Fief, to fiefs.Mode, by fiefs.Approval, intents []Intent) (fiefs.Fief, []Intent, error) {
-	next, effect, err := f.ChangeMode(to, by)
+func ChangeMode(f *fiefs.Fief, to fiefs.Mode, account fiefs.Connection, by fiefs.Approval, intents []Intent) (fiefs.Fief, []Intent, error) {
+	next, effect, err := f.ChangeMode(to, account, by)
 	if err != nil {
 		return fiefs.Fief{}, nil, fmt.Errorf("changing the mode: %w", err)
 	}
 	if slices.ContainsFunc(intents, func(i Intent) bool { return i.Fief != f.ID }) {
 		return fiefs.Fief{}, nil, ErrWrongFief
 	}
-	if effect == fiefs.PendingUnchanged {
+	leaves := f.Mode == fiefs.ModeManual && to != fiefs.ModeManual
+	if effect == fiefs.PendingUnchanged && !leaves {
 		return next, nil, nil
 	}
 	if err := checkEveryIntent(f, intents); err != nil {
 		return fiefs.Fief{}, nil, err
+	}
+	if leaves && slices.ContainsFunc(intents, func(i Intent) bool { return i.State == StateAwaitingApproval }) {
+		return fiefs.Fief{}, nil, ErrIntentWaits
 	}
 	return moveUnrouted(&next, effect, intents)
 }

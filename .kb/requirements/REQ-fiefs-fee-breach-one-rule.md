@@ -1,5 +1,5 @@
 ---
-title: 'A fill''''s fee past its reservation breaches by one rule for buys and sales: past_fee_schedule beyond the fee schedule''''s fee, past_reservation within it'
+title: 'A fill''''''''s fee past its reservation breaches by one rule for buys and sales: past_fee_schedule beyond the fee schedule''''''''s fee, past_reservation within it'
 status: open
 firmness: exploratory
 tags:

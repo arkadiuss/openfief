@@ -1231,3 +1231,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b8038f33c899
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-testleavingmanual
+    to: TEST-execution-mode
+    created_at: 2026-12-23T11:44:30.014Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c21310d7e110

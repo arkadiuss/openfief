@@ -1441,3 +1441,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c7bffb562b64
+  - type: specified_by
+    from: REQ-decision-d236-1-lease-one-amount-one-currency
+    to: SCEN-fiefs-lease-within-limit
+    created_at: 2026-12-23T10:58:56.454Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87e67b0eb792

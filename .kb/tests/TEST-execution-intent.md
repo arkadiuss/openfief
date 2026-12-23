@@ -1,5 +1,5 @@
 ---
-title: Table tests of the Intent and Order methods along P-25's two machines, the fills and the guards
+title: Table tests of the Intent and Order methods along D-249's two machines, the fills and the guards
 status: active
 sourceFile: internal/execution/intent_test.go
 verification_scope: unit

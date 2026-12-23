@@ -107,7 +107,8 @@ func Propose(id ID, lease Lease) (Fief, error) {
 // terms the owner set:
 // its mode (DefaultMode, approve_each, when empty), its gains setting (sweep
 // when empty) with the ceiling of a lease whose gains compound, and its
-// drawdown limit. Terms that are not well formed fail with ErrInvalidFief,
+// drawdown limit. A mode the account's trading connection doesn't allow fails
+// with ErrModeConnection (Mode.AllowedOn). Terms that are not well formed fail with ErrInvalidFief,
 // or a *kernel.CurrencyMismatchError for a ceiling in another currency than
 // the lease's.
 func (f *Fief) Approve(t *Terms) (Fief, error) {
@@ -147,20 +148,28 @@ func (f *Fief) Expire() (Fief, error) { return f.move(EventExpire) }
 // what the fief uses fails with ErrNotAvailable (D-238), and one
 // above the ceiling of a fief whose gains compound with ErrAboveCeiling;
 // Budget.ChangeLease says the rest.
-func (f *Fief) ChangeLease(l Lease, by Approval) (Fief, error) {
+//
+// The difference between the leases moves into the fief, or out of it, so it
+// needs the fief's valuation now and returns it scaled (Valuation.Flow, P-78),
+// which refuses a larger lease for a fief whose value is zero (ErrNoValue).
+func (f *Fief) ChangeLease(l Lease, by Approval, now *Valuation) (Fief, Valuation, error) {
 	next, err := f.move(EventChangeLease)
 	if err != nil {
-		return Fief{}, err
+		return Fief{}, Valuation{}, err
 	}
 	if by == "" {
-		return Fief{}, fmt.Errorf("%w: a lease change", ErrApprovalNeeded)
+		return Fief{}, Valuation{}, fmt.Errorf("%w: a lease change", ErrApprovalNeeded)
 	}
 	budget, err := f.Budget.ChangeLease(l)
 	if err != nil {
-		return Fief{}, err
+		return Fief{}, Valuation{}, err
+	}
+	after, err := f.flowIn(now, kernel.NewMoney(l.Amount().Amount().Sub(f.Budget.Lease().Amount().Amount()), l.Currency()))
+	if err != nil {
+		return Fief{}, Valuation{}, err
 	}
 	next.Budget = budget
-	return next, nil
+	return next, after, nil
 }
 
 // ChangeMode changes an active or suspended fief's mode to to, and returns
@@ -175,15 +184,20 @@ func (f *Fief) ChangeLease(l Lease, by Approval) (Fief, error) {
 // ErrInvalidFief. A suspended fief's mode is only lowered here, and it stays
 // suspended for the same cause: raising it fails with ErrNotActive, approved
 // or not, since only its reactivation may (Reactivation.Mode).
-func (f *Fief) ChangeMode(to Mode, by Approval) (Fief, PendingEffect, error) {
+//
+// account says whether the fief's account has a trading connection now, which
+// decides the modes it can have: one it doesn't allow fails with
+// ErrModeConnection (Mode.AllowedOn, P-75).
+func (f *Fief) ChangeMode(to Mode, account Connection, by Approval) (Fief, PendingEffect, error) {
 	next, err := f.move(EventChangeMode)
 	if err != nil {
 		return Fief{}, "", err
 	}
+	if err := to.AllowedOn(account); err != nil {
+		return Fief{}, "", err
+	}
 	raises := f.Mode.Raises(to)
 	switch {
-	case !to.Valid():
-		return Fief{}, "", fmt.Errorf("%w: unknown mode", ErrInvalidFief)
 	case raises && f.State == StateSuspended:
 		return Fief{}, "", fmt.Errorf("%w: a suspended fief's mode is raised only by its reactivation", ErrNotActive)
 	case raises && by == "":
@@ -208,16 +222,19 @@ func (f *Fief) Suspend(why Suspension) (Fief, error) {
 
 // Reapprove makes a suspended fief active again, on the owner's passkey
 // approval by, with nothing else in the step: ReapproveWith with the fief's
-// mode kept, no top-up and no restoring, so it fails with ErrNotSettled while one of orders is not
+// mode and settings kept, no top-up and no restoring, so it fails with
+// ErrLimitNotWider for a fief suspended at its drawdown limit, it fails with ErrNotSettled while one of orders is not
 // confirmed done or a reservation is open, and with ErrExitUncovered while a
 // holding lacks its exit-fee reserve.
-func (f *Fief) Reapprove(by Approval, orders []BrokerOrder) (Fief, error) {
-	next, _, err := f.ReapproveWith(&Reactivation{Approval: by}, orders)
+func (f *Fief) Reapprove(by Approval, account Connection, now *Valuation, orders []BrokerOrder) (Fief, error) {
+	next, _, err := f.ReapproveWith(&Reactivation{Approval: by, Account: account, Now: now}, orders)
 	return next, err
 }
 
 // Reactivation is what the owner approves with a suspended fief's
-// reactivation, and the approval itself (D-236, D-237, D-239, D-241).
+// reactivation, its mode and its settings as one approval (P-75), and the
+// approval itself (D-236, D-237, D-239, D-241, D-267), with what the step needs
+// to know of the fief.
 type Reactivation struct {
 	// Approval is the owner's passkey approval of the reactivation and of
 	// everything in it.
@@ -225,6 +242,16 @@ type Reactivation struct {
 	// Mode is the mode the fief is active again in, higher or lower than the
 	// one it was suspended in, since the approval covers it. Empty keeps it.
 	Mode Mode
+	// Account says whether the fief's account has a trading connection now.
+	// The mode, a kept one too, must be one it allows (Mode.AllowedOn).
+	Account Connection
+	// Settings are the fief's gains setting, ceiling and drawdown limit once
+	// active again, all three as they are to be, tighter or looser. Nil keeps
+	// them.
+	Settings *Settings
+	// Now is the fief's peak and value now, which the drawdown limit is
+	// compared with. Its FallPercent is what the owner is shown.
+	Now *Valuation
 	// TopUp is a top-up the owner approved in the same step, booked first:
 	// it fills the shortfall (Budget.TopUp), and the exit-fee reserve is
 	// then restored from what is available. Zero for none.
@@ -232,6 +259,17 @@ type Reactivation struct {
 	// Restore restores every holding's exit-fee reserve from what is
 	// available (Budget.RestoreExitReserve), with or without a top-up.
 	Restore bool
+}
+
+// ToppedUp is what a top-up did, alone or in a reactivation, whose top-up may
+// be none.
+type ToppedUp struct {
+	// Rest is what of the top-up was more than the shortfall, which stays in
+	// the offensive sleeve.
+	Rest kernel.Money
+	// Now is the fief's valuation after the top-up, scaled by what of it moved
+	// into the fief (Valuation.Flow).
+	Now Valuation
 }
 
 // ReapproveWith makes a suspended fief active again, on the owner's passkey
@@ -248,35 +286,38 @@ type Reactivation struct {
 // the owner approved, booked first, which restores it from what is available
 // after it. Restoring more than is available fails with
 // ErrNotAvailable. Nothing tops up or restores without the owner's approval
-// in the step. It returns what of the top-up was more than the shortfall,
-// which stays in the offensive sleeve. A refused step changes nothing.
-func (f *Fief) ReapproveWith(r *Reactivation, orders []BrokerOrder) (Fief, kernel.Money, error) {
-	next, err := f.move(EventReapprove)
+// in the step.
+//
+// The drawdown limit the fief is active again with, r's or the one it had, must
+// be wider than its fall from its peak now, and for a fief suspended at its
+// drawdown limit wider than that limit too, or the step fails with
+// ErrLimitNotWider (D-267): the peak is never reset, so the fief would
+// otherwise be suspended again at once. That holds whatever suspended the fief,
+// and a top-up changes nothing about it, since it moves the peak with the value
+// (P-78). A refused step changes nothing.
+func (f *Fief) ReapproveWith(r *Reactivation, orders []BrokerOrder) (Fief, ToppedUp, error) {
+	next, err := f.reactivated(r)
 	if err != nil {
-		return Fief{}, kernel.Money{}, err
-	}
-	if next.Mode, err = f.reactivatedMode(r); err != nil {
-		return Fief{}, kernel.Money{}, err
+		return Fief{}, ToppedUp{}, err
 	}
 	if bad := f.settledOrders(orders); bad != nil {
-		return Fief{}, kernel.Money{}, bad
+		return Fief{}, ToppedUp{}, bad
 	}
-	rest, restore := f.Budget.zero(), r.Restore
+	did := ToppedUp{Rest: f.Budget.zero(), Now: *r.Now}
 	if !r.TopUp.IsZero() {
-		if next.Budget, rest, err = f.Budget.TopUp(r.TopUp); err != nil {
-			return Fief{}, kernel.Money{}, err
+		if next.Budget, did, err = next.topUp(r.TopUp, r.Now); err != nil {
+			return Fief{}, ToppedUp{}, err
 		}
-		restore = true
 	}
-	if restore {
+	if r.Restore || !r.TopUp.IsZero() {
 		if next.Budget, _, err = next.Budget.RestoreExitReserve(); err != nil {
-			return Fief{}, kernel.Money{}, err
+			return Fief{}, ToppedUp{}, err
 		}
 	}
 	if len(next.Budget.ExitShortfalls()) > 0 {
-		return Fief{}, kernel.Money{}, ErrExitUncovered
+		return Fief{}, ToppedUp{}, ErrExitUncovered
 	}
-	return next, rest, nil
+	return next, did, nil
 }
 
 // Revoke withdraws an active or suspended fief's authority for good. The
@@ -406,32 +447,79 @@ func (f *Fief) Raise(breaches []Breach) (Fief, error) {
 
 // TopUp books a top-up the owner approved for an active or suspended fief:
 // it fills the shortfall and never raises the lease; Budget.TopUp says the
-// rest.
-func (f *Fief) TopUp(amount kernel.Money) (Fief, kernel.Money, error) {
+// rest. What fills the shortfall moves into the fief, so it needs the fief's
+// valuation now and returns it scaled (Valuation.Flow, P-78), which refuses it
+// for a fief whose value is zero (ErrNoValue). It never makes a suspended fief
+// active.
+func (f *Fief) TopUp(amount kernel.Money, now *Valuation) (Fief, ToppedUp, error) {
 	if err := f.budgetOpen(StateActive, StateSuspended); err != nil {
-		return Fief{}, kernel.Money{}, err
+		return Fief{}, ToppedUp{}, err
 	}
-	budget, rest, err := f.Budget.TopUp(amount)
+	budget, did, err := f.topUp(amount, now)
 	if err != nil {
-		return Fief{}, kernel.Money{}, err
+		return Fief{}, ToppedUp{}, err
 	}
 	next := *f
 	next.Budget = budget
-	return next, rest, nil
+	return next, did, nil
 }
 
-// reactivatedMode returns the mode a reactivation r leaves the fief in, and
-// fails without the owner's approval or for a mode outside the set.
-func (f *Fief) reactivatedMode(r *Reactivation) (Mode, error) {
-	switch {
-	case r.Approval == "":
-		return "", fmt.Errorf("%w: a reactivation", ErrApprovalNeeded)
-	case r.Mode == "":
-		return f.Mode, nil
-	case !r.Mode.Valid():
-		return "", fmt.Errorf("%w: unknown mode", ErrInvalidFief)
+// topUp returns the fief's budget after a top-up of amount, what of it was more
+// than the shortfall, and the valuation now scaled by the rest of it.
+func (f *Fief) topUp(amount kernel.Money, now *Valuation) (Budget, ToppedUp, error) {
+	budget, rest, err := f.Budget.TopUp(amount)
+	if err != nil {
+		return Budget{}, ToppedUp{}, err
 	}
-	return r.Mode, nil
+	after, err := f.flowIn(now, difference(amount, rest))
+	if err != nil {
+		return Budget{}, ToppedUp{}, err
+	}
+	return budget, ToppedUp{Rest: rest, Now: after}, nil
+}
+
+// reactivated returns the suspended fief active again in the mode and with the
+// settings of r, or its own. It fails without the owner's approval, for a mode
+// its account doesn't allow, for settings a new fief couldn't have, and for a
+// drawdown limit not wide enough.
+func (f *Fief) reactivated(r *Reactivation) (Fief, error) {
+	next, err := f.move(EventReapprove)
+	if err != nil {
+		return Fief{}, err
+	}
+	if r.Approval == "" {
+		return Fief{}, fmt.Errorf("%w: a reactivation", ErrApprovalNeeded)
+	}
+	if r.Mode != "" {
+		next.Mode = r.Mode
+	}
+	if err := next.Mode.AllowedOn(r.Account); err != nil {
+		return Fief{}, err
+	}
+	if r.Settings != nil {
+		if err := r.Settings.check(f.Budget.Lease()); err != nil {
+			return Fief{}, err
+		}
+		next.Budget = f.Budget.clone()
+		next.Budget.gains, next.Budget.ceiling, next.DrawdownLimit = r.Settings.Gains, r.Settings.Ceiling, r.Settings.DrawdownLimit
+	}
+	return next, f.limitWidened(next.DrawdownLimit, r.Now)
+}
+
+// limitWidened fails with ErrLimitNotWider unless limit is wider than the fief's
+// fall now, and than the limit it has if that is what suspended it (D-267).
+func (f *Fief) limitWidened(limit kernel.Decimal, now *Valuation) error {
+	if now == nil {
+		return fmt.Errorf("%w: a reactivation needs the fief's peak and value", ErrInvalidAmount)
+	}
+	if err := now.check(f.Budget.Lease().Currency()); err != nil {
+		return err
+	}
+	kept := f.Suspension == SuspensionDrawdownLimit && limit.Cmp(f.DrawdownLimit) <= 0
+	if kept || now.fell(limit) {
+		return ErrLimitNotWider
+	}
+	return nil
 }
 
 // withReservation applies a reservation to an active fief's budget, unless

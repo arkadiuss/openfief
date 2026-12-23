@@ -272,11 +272,11 @@ func orderIn(t *testing.T, state execution.OrderState) *execution.Order {
 	return o
 }
 
-// TestIntentMethodsFollowP25 exercises every edge of the intent's machine,
+// TestIntentMethodsFollowD249 exercises every edge of the intent's machine,
 // under each fief mode, through the Intent method that takes it, and checks
 // that the same method is refused with a *TransitionError in every state the
 // mode's path reaches and draws no such edge from.
-func TestIntentMethodsFollowP25(t *testing.T) {
+func TestIntentMethodsFollowD249(t *testing.T) {
 	t.Parallel()
 	for _, mode := range fiefs.Modes() {
 		for _, from := range reachable(mode) {
@@ -285,7 +285,7 @@ func TestIntentMethodsFollowP25(t *testing.T) {
 					t.Parallel()
 					before, _ := intentInMode(t, mode, from)
 					got, err := method(before)
-					want, allowed := p25Intent(mode)[from][event]
+					want, allowed := d249Intent(mode)[from][event]
 					checkMethod(t, got.State, err, want, allowed, isTransitionError[*execution.TransitionError])
 					if before.State != from {
 						t.Errorf("the method changed the intent it was called on: %s", before.State)
@@ -301,7 +301,7 @@ func TestIntentMethodsFollowP25(t *testing.T) {
 func TestIntentPathsReachEveryState(t *testing.T) {
 	t.Parallel()
 	for _, mode := range fiefs.Modes() {
-		for from, edges := range p25Intent(mode) {
+		for from, edges := range d249Intent(mode) {
 			for _, to := range edges {
 				for _, s := range []execution.State{from, to} {
 					if _, ok := intentPaths()[mode][s]; !ok {
@@ -313,10 +313,10 @@ func TestIntentPathsReachEveryState(t *testing.T) {
 	}
 }
 
-// TestOrderMethodsFollowP25 does the same for the order's machine and the
+// TestOrderMethodsFollowD249 does the same for the order's machine and the
 // methods of Order, Order.Fill taking each fill as the event its state makes
 // of it (fillEvent).
-func TestOrderMethodsFollowP25(t *testing.T) {
+func TestOrderMethodsFollowD249(t *testing.T) {
 	t.Parallel()
 	for _, from := range execution.OrderStates() {
 		for event, method := range orderMethods(t) {
@@ -324,7 +324,7 @@ func TestOrderMethodsFollowP25(t *testing.T) {
 				t.Parallel()
 				before := orderIn(t, from)
 				got, err := method(before)
-				want, allowed := p25Order()[from][fillEvent(from, event)]
+				want, allowed := d249Order()[from][fillEvent(from, event)]
 				checkMethod(t, got.State, err, want, allowed, isTransitionError[*execution.OrderTransitionError])
 				if before.State != from {
 					t.Errorf("the method changed the order it was called on: %s", before.State)
@@ -381,7 +381,7 @@ func checkStart(t *testing.T, mode fiefs.Mode, from execution.State, event execu
 	t.Helper()
 	i, _ := intentInMode(t, mode, from)
 	o, err := start(i)
-	want, allowed := p25Start(i.Route)[event]
+	want, allowed := d249Start(i.Route)[event]
 	checkMethod(t, o.State, err, want, allowed && from == execution.StateRouted, isTransitionError[*execution.TransitionError])
 	if err == nil && (o.Intent != "intent-1" || o.Side != execution.SideBuy || !o.Remaining().Equal(units(10))) {
 		t.Errorf("order %+v; want intent-1's buy of 10 units", o)
@@ -681,7 +681,7 @@ func activeFief(t *testing.T) *fiefs.Fief {
 		t.Fatal(err)
 	}
 	approve := func(f *fiefs.Fief) (fiefs.Fief, error) {
-		return f.Approve(&fiefs.Terms{Approval: "passkey-0", Mode: fiefs.ModeAutotrade, DrawdownLimit: kernel.NewDecimal(50, 0)})
+		return f.Approve(&fiefs.Terms{Approval: "passkey-0", Account: fiefs.ConnectionTrading, Mode: fiefs.ModeAutotrade, DrawdownLimit: kernel.NewDecimal(50, 0)})
 	}
 	for _, step := range []func(*fiefs.Fief) (fiefs.Fief, error){approve, (*fiefs.Fief).Activate} {
 		if f, err = step(&f); err != nil {
@@ -780,6 +780,10 @@ func TestIntentGuards(t *testing.T) {
 			i := intentIn(t, execution.StateRouted)
 			return errOf(i.Accept(&execution.Order{BrokerID: "b-1", Quantity: units(11), Limit: i.Limit}))
 		}, execution.ErrInvalidOrder},
+		{"cancelling before acceptance on the broker's acceptance", func(t *testing.T) error {
+			t.Helper()
+			return errOf(intentIn(t, execution.StateRouted).CancelBeforeAccept(execution.EventBrokerAccept))
+		}, execution.ErrTransition},
 		{"auto-approving in approve_each", func(t *testing.T) error {
 			t.Helper()
 			i, _ := intentInMode(t, fiefs.ModeApproveEach, execution.StateReserved)

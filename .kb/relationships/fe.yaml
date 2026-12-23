@@ -916,3 +916,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-87376434765d
+  - type: executable_for
+    from: SYM-m1-fiefs-sellall-test-testsellallwithnoprices
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-23T11:44:04.682Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12b7b6a6d871
+  - type: specified_by
+    from: REQ-decision-d265-3-narrowed-limit-suspends-at-once
+    to: SCEN-fiefs-settings-change
+    created_at: 2026-12-23T12:18:40.710Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2f8aa5851af

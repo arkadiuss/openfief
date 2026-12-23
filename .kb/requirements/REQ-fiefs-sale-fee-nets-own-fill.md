@@ -1,5 +1,5 @@
 ---
-title: 'A sale''''s fill is booked whole and judged on its net effect: its fee is paid from the exit-fee reserve, the sale''''s own reservation and what it brought above its limit'
+title: 'A sale''''''''s fill is booked whole and judged on its net effect: its fee is paid from the exit-fee reserve, the sale''''''''s own reservation and what it brought above its limit'
 status: open
 firmness: exploratory
 tags:

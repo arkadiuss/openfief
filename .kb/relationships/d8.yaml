@@ -1231,3 +1231,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6158387c646b
+  - type: implements
+    from: SYM-m1-execution-sellall-exitintent
+    to: REQ-decision-d266-1-sale-priced-below-the-latest-quote
+    created_at: 2026-12-23T12:19:21.459Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2bc07105e81
