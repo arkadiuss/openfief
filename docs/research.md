@@ -87,6 +87,10 @@ External facts the design and proposals draw on, as found on the date shown. Thi
   - IBKR's API market data, for a non-professional: under a yearly API acknowledgement, only for trading one's own IBKR accounts. Storing it locally for that is allowed, and showing it to anyone else is not. Subscriptions belong to a username. Delayed data (15 to 20 minutes) is free for many venues, Warsaw included; Warsaw's level 1 costs about PLN 11 a month.
   - EODHD serves delayed (15 to 20 minutes) live prices from its USD 29.99 a month plan; its intraday history settles only hours after the close. Its non-professional terms allow storing and analysing the data for private use, automation included, with no redistribution, as long as the person is its only user. https://eodhd.com/pricing https://eodhd.com/help/ai-tools
   - Twelve Data's individual plans are for personal or internal use, with real-time European data from USD 99 a month. https://twelvedata.com/pricing
+- **[R-38]** (2026-12-23) How often IBKR's TWS API refreshes an account's values, read from the TWS API documentation, which is marked deprecated in favour of IBKR Campus.
+  - Account updates: "unless there is a position change this information is updated at a fixed interval of three minutes". https://interactivebrokers.github.io/tws-api/account_updates.html
+  - Account summary: the changed values are returned every three minutes, and that frequency "cannot be changed". https://interactivebrokers.github.io/tws-api/account_summary.html
+  - Not stated: whether a position change also refreshes the cash values at once. Not measured: nothing here was run against a paper account.
 - **[R-5]** (2026-10-25) Polish treasury bonds have no API from obligacjeskarbowe.pl or PKO BP. Valuation is deterministic from series terms plus GUS CPI data. Open-source valuers: https://github.com/maciekmm/obligacje (MIT) and https://github.com/krbob/edo-calculator
 
 - **[R-16]** (2026-10-28) End-of-day market data for Warsaw, LSE, Xetra and Euronext holdings, bring-your-own-key:
