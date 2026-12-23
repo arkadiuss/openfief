@@ -1266,3 +1266,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-17375371e5a5
+  - type: executable_for
+    from: SYM-tooling-test-reusable-signing-guard-pr-writes
+    to: TEST-tooling-pr-runs-read-only
+    created_at: 2026-12-23T00:53:41.577Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d345fbb421f
