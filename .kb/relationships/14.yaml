@@ -1385,3 +1385,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-47ee3d53512a
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsresponse-reset
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:45:38.417Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a35a56cddfd4
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsresponse-reset
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:45:38.461Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0599e82bec22

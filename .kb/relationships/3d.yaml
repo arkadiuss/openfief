@@ -1238,3 +1238,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9e81a0c77096
+  - type: covered_by
+    from: SYM-approval-identity-connectapi-approvals-approvalservice-finishapproval
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:36:42.731Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-17467494cb60
+  - type: implements
+    from: SYM-approval-identity-connectapi-approvals-approvalservice-finishapproval
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:36:42.777Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4b3c754a454

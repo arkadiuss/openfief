@@ -1595,3 +1595,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-88018e7782b3
+  - type: verified_by
+    from: SCEN-identity-approval-shown-is-signed
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:35:56.985Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c3d9da2b1200
+  - type: verified_by
+    from: SCEN-identity-approval-shown-is-signed
+    to: TEST-core-approvals
+    created_at: 2026-12-23T18:35:57.221Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d5f7f290865
+  - type: verified_by
+    from: SCEN-identity-approval-shown-is-signed
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T18:35:57.375Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-804fe8d082ab
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-finishapprovalrequest-getceremonyid
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:51:07.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d44867a02718
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-finishapprovalrequest-getceremonyid
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:51:07.199Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2634c8bc12d1

@@ -1119,3 +1119,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d9cfbec6ae12
+  - type: executable_for
+    from: SYM-approval-identity-connectapi-approvals-test-approvalclient
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:38:04.781Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f375e899ad6a

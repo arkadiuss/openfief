@@ -271952,3 +271952,2328 @@ symbols:
         target: TEST-identity-approval-app
       - type: implements
         target: REQ-identity-approval-audited
+  - id: SYM-approval-identity-connectapi-approvals-internal-test-testfinishedapprovalonthecontract
+    title: TestFinishedApprovalOnTheContract
+    status: active
+    sourceFile: internal/identity/connectapi/approvals_internal_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:36:10.898Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-connectapi-mapping
+  - id: SYM-approval-identity-connectapi-approvals-approvalservice
+    title: approvalService
+    status: active
+    sourceFile: internal/identity/connectapi/approvals.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:36:16.097Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-built-in-ui-only
+  - id: SYM-approval-identity-connectapi-approvals-approvalservice-listapprovals
+    title: approvalService.ListApprovals
+    status: active
+    sourceFile: internal/identity/connectapi/approvals.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:36:21.736Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-identity-connectapi-approvals-approvalservice-getapproval
+    title: approvalService.GetApproval
+    status: active
+    sourceFile: internal/identity/connectapi/approvals.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:36:27.222Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-identity-connectapi-approvals-approvalservice-beginapproval
+    title: approvalService.BeginApproval
+    status: active
+    sourceFile: internal/identity/connectapi/approvals.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:36:32.822Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-identity-connectapi-approvals-approvalservice-finishapproval
+    title: approvalService.FinishApproval
+    status: active
+    sourceFile: internal/identity/connectapi/approvals.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:36:39.101Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-identity-connectapi-approvals-pbfinished
+    title: pbFinished
+    status: active
+    sourceFile: internal/identity/connectapi/approvals.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:36:45.972Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi-mapping
+      - type: implements
+        target: REQ-identity-approval-rules-checked-again
+  - id: SYM-approval-identity-connectapi-approvals-approvalservice-denyapproval
+    title: approvalService.DenyApproval
+    status: active
+    sourceFile: internal/identity/connectapi/approvals.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:36:52.469Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-identity-connectapi-approvals-pbapprovalstates
+    title: pbApprovalStates
+    status: active
+    sourceFile: internal/identity/connectapi/approvals.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:36:58.935Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-identity-connectapi-approvals-pbapproval
+    title: pbApproval
+    status: active
+    sourceFile: internal/identity/connectapi/approvals.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:37:05.868Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-identity-connectapi-approvals-pbtimeornone
+    title: pbTimeOrNone
+    status: active
+    sourceFile: internal/identity/connectapi/approvals.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:37:12.551Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-identity-connectapi-approvals-test-approvalstore
+    title: approvalStore
+    status: active
+    sourceFile: internal/identity/connectapi/approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:37:19.967Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-connectapi
+  - id: SYM-approval-identity-connectapi-approvals-test-approvalstore-approval
+    title: approvalStore.Approval
+    status: active
+    sourceFile: internal/identity/connectapi/approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:37:26.154Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-connectapi
+  - id: SYM-approval-identity-connectapi-approvals-test-approvalstore-openapprovals
+    title: approvalStore.OpenApprovals
+    status: active
+    sourceFile: internal/identity/connectapi/approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:37:31.222Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-connectapi
+  - id: SYM-approval-identity-connectapi-approvals-test-approvalstore-moveapproval
+    title: approvalStore.MoveApproval
+    status: active
+    sourceFile: internal/identity/connectapi/approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:37:37.204Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-connectapi
+  - id: SYM-approval-identity-connectapi-approvals-test-approvalstore-holdsession
+    title: approvalStore.HoldSession
+    status: active
+    sourceFile: internal/identity/connectapi/approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:37:42.858Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-connectapi
+  - id: SYM-approval-identity-connectapi-approvals-test-approvalstore-passkeys
+    title: approvalStore.Passkeys
+    status: active
+    sourceFile: internal/identity/connectapi/approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:37:49.075Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-connectapi
+  - id: SYM-approval-identity-connectapi-approvals-test-approvalcontent
+    title: approvalContent
+    status: active
+    sourceFile: internal/identity/connectapi/approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:37:55.482Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-connectapi
+  - id: SYM-approval-identity-connectapi-approvals-test-approvalclient
+    title: approvalClient
+    status: active
+    sourceFile: internal/identity/connectapi/approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:38:01.542Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-connectapi
+  - id: SYM-approval-identity-connectapi-approvals-test-approvalnow
+    title: approvalNow
+    status: active
+    sourceFile: internal/identity/connectapi/approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:38:07.663Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-connectapi
+  - id: SYM-approval-identity-connectapi-approvals-test-newapprovalservice
+    title: newApprovalService
+    status: active
+    sourceFile: internal/identity/connectapi/approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:38:13.986Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-connectapi
+  - id: SYM-approval-identity-connectapi-approvals-test-approvalstore-takeceremony
+    title: approvalStore.TakeCeremony
+    status: active
+    sourceFile: internal/identity/connectapi/approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:38:20.337Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-connectapi
+  - id: SYM-approval-identity-connectapi-approvals-test-approvalof
+    title: approvalOf
+    status: active
+    sourceFile: internal/identity/connectapi/approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:38:26.670Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-connectapi
+  - id: SYM-approval-identity-connectapi-approvals-test-testapprovalserviceshowswhatissigned
+    title: TestApprovalServiceShowsWhatIsSigned
+    status: active
+    sourceFile: internal/identity/connectapi/approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:38:33.754Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-connectapi
+  - id: SYM-approval-identity-connectapi-approvals-test-testapprovalservicecodes
+    title: TestApprovalServiceCodes
+    status: active
+    sourceFile: internal/identity/connectapi/approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:38:40.173Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-connectapi
+  - id: SYM-approval-identity-connectapi-approvals-test-testapprovalservicerefusesothercallers
+    title: TestApprovalServiceRefusesOtherCallers
+    status: active
+    sourceFile: internal/identity/connectapi/approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:38:46.510Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-connectapi
+  - id: SYM-approval-cmd-core-approvals-test-testapprovalonarealcore
+    title: TestApprovalOnARealCore
+    status: active
+    sourceFile: cmd/core/approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:38:52.905Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals
+  - id: SYM-approval-cmd-core-approvals-test-approveinui
+    title: approveInUI
+    status: active
+    sourceFile: cmd/core/approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:38:59.383Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals
+  - id: SYM-approval-cmd-core-approvals-test-testapprovalserviceisthebuiltinuisalone
+    title: TestApprovalServiceIsTheBuiltInUIsAlone
+    status: active
+    sourceFile: cmd/core/approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:39:05.418Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals
+  - id: SYM-approval-cmd-core-approvals-test-refuseall
+    title: refuseAll
+    status: active
+    sourceFile: cmd/core/approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:39:10.715Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals
+  - id: SYM-approval-cmd-core-approvals-test-refuseall-verifycaller
+    title: refuseAll.VerifyCaller
+    status: active
+    sourceFile: cmd/core/approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:39:16.380Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals
+  - id: SYM-approval-cmd-core-auth-withapprovalservice
+    title: withApprovalService
+    status: active
+    sourceFile: cmd/core/auth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:39:22.439Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-approvals
+      - type: implements
+        target: REQ-identity-approval-built-in-ui-only
+  - id: SYM-approval-identity-connectapi-handler-newapprovals
+    title: NewApprovals
+    status: active
+    sourceFile: internal/identity/connectapi/handler.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:39:29.358Z
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-built-in-ui-only
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalstate
+    title: ApprovalState
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:41:53.761Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalstate-enum
+    title: ApprovalState.Enum
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:42:00.147Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalstate-string
+    title: ApprovalState.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:42:06.610Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalstate-descriptor
+    title: ApprovalState.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:42:13.168Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalstate-type
+    title: ApprovalState.Type
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:42:20.109Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalstate-number
+    title: ApprovalState.Number
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:42:26.619Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalstate-enumdescriptor
+    title: ApprovalState.EnumDescriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:42:34.072Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval
+    title: Approval
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:42:40.392Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-reset
+    title: Approval.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:42:47.073Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-string
+    title: Approval.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:42:53.334Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-protomessage
+    title: Approval.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:43:00.269Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-protoreflect
+    title: Approval.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:43:11.563Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-descriptor
+    title: Approval.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:43:20.069Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-getid
+    title: Approval.GetId
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:43:29.550Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-getkind
+    title: Approval.GetKind
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:43:35.393Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-getsubject
+    title: Approval.GetSubject
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:43:41.611Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-getcontentformat
+    title: Approval.GetContentFormat
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:43:47.402Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-getcontent
+    title: Approval.GetContent
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:43:53.658Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-getcontentsha256
+    title: Approval.GetContentSha256
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:43:59.942Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-getrequestedat
+    title: Approval.GetRequestedAt
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:44:06.187Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-getexpiresat
+    title: Approval.GetExpiresAt
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:44:12.657Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-getstate
+    title: Approval.GetState
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:44:19.097Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-getdecidedat
+    title: Approval.GetDecidedAt
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:44:25.619Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-getrefusedbyrule
+    title: Approval.GetRefusedByRule
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:44:31.953Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsrequest
+    title: ListApprovalsRequest
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:44:37.615Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsrequest-reset
+    title: ListApprovalsRequest.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:44:44.408Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsrequest-string
+    title: ListApprovalsRequest.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:44:50.637Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsrequest-protomessage
+    title: ListApprovalsRequest.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:44:56.983Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsrequest-protoreflect
+    title: ListApprovalsRequest.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:45:03.960Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsrequest-descriptor
+    title: ListApprovalsRequest.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:45:10.644Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsrequest-getorigin
+    title: ListApprovalsRequest.GetOrigin
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:45:16.812Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsrequest-getsessiontoken
+    title: ListApprovalsRequest.GetSessionToken
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:45:22.959Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsresponse
+    title: ListApprovalsResponse
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:45:28.987Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsresponse-reset
+    title: ListApprovalsResponse.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:45:34.916Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsresponse-string
+    title: ListApprovalsResponse.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:45:41.380Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsresponse-protomessage
+    title: ListApprovalsResponse.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:45:47.933Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsresponse-protoreflect
+    title: ListApprovalsResponse.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:45:54.247Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsresponse-descriptor
+    title: ListApprovalsResponse.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:46:00.173Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsresponse-getapprovals
+    title: ListApprovalsResponse.GetApprovals
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:46:05.989Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-getapprovalrequest
+    title: GetApprovalRequest
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:46:11.769Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-getapprovalrequest-reset
+    title: GetApprovalRequest.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:46:17.642Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-getapprovalrequest-string
+    title: GetApprovalRequest.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:46:23.552Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-getapprovalrequest-protomessage
+    title: GetApprovalRequest.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:46:29.820Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-getapprovalrequest-protoreflect
+    title: GetApprovalRequest.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:46:36.756Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-getapprovalrequest-descriptor
+    title: GetApprovalRequest.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:46:43.186Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-getapprovalrequest-getorigin
+    title: GetApprovalRequest.GetOrigin
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:46:49.308Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-getapprovalrequest-getsessiontoken
+    title: GetApprovalRequest.GetSessionToken
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:46:56.135Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-getapprovalrequest-getapprovalid
+    title: GetApprovalRequest.GetApprovalId
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:47:02.451Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-getapprovalresponse
+    title: GetApprovalResponse
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:47:08.283Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-getapprovalresponse-reset
+    title: GetApprovalResponse.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:47:15.151Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-getapprovalresponse-string
+    title: GetApprovalResponse.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:47:22.297Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-getapprovalresponse-protomessage
+    title: GetApprovalResponse.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:47:29.084Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-getapprovalresponse-protoreflect
+    title: GetApprovalResponse.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:47:36.271Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-getapprovalresponse-descriptor
+    title: GetApprovalResponse.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:47:43.952Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-getapprovalresponse-getapproval
+    title: GetApprovalResponse.GetApproval
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:47:50.536Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalrequest
+    title: BeginApprovalRequest
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:48:00.329Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalrequest-reset
+    title: BeginApprovalRequest.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:48:06.873Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalrequest-string
+    title: BeginApprovalRequest.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:48:14.928Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalrequest-protomessage
+    title: BeginApprovalRequest.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:48:25.464Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalrequest-protoreflect
+    title: BeginApprovalRequest.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:48:34.356Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalrequest-descriptor
+    title: BeginApprovalRequest.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:48:41.350Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalrequest-getorigin
+    title: BeginApprovalRequest.GetOrigin
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:48:48.136Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalrequest-getsessiontoken
+    title: BeginApprovalRequest.GetSessionToken
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:48:55.267Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalrequest-getapprovalid
+    title: BeginApprovalRequest.GetApprovalId
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:49:01.380Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalrequest-getcontentsha256
+    title: BeginApprovalRequest.GetContentSha256
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:49:08.088Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalresponse
+    title: BeginApprovalResponse
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:49:13.932Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalresponse-reset
+    title: BeginApprovalResponse.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:49:20.199Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalresponse-string
+    title: BeginApprovalResponse.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:49:26.962Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalresponse-protomessage
+    title: BeginApprovalResponse.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:49:34.504Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalresponse-protoreflect
+    title: BeginApprovalResponse.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:49:41.109Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalresponse-descriptor
+    title: BeginApprovalResponse.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:49:48.476Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalresponse-getceremonyid
+    title: BeginApprovalResponse.GetCeremonyId
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:49:55.532Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalresponse-getoptionsjson
+    title: BeginApprovalResponse.GetOptionsJson
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:50:01.707Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalresponse-getexpiresat
+    title: BeginApprovalResponse.GetExpiresAt
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:50:07.767Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-finishapprovalrequest
+    title: FinishApprovalRequest
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:50:13.717Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-finishapprovalrequest-reset
+    title: FinishApprovalRequest.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:50:20.042Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-finishapprovalrequest-string
+    title: FinishApprovalRequest.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:50:26.451Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-finishapprovalrequest-protomessage
+    title: FinishApprovalRequest.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:50:32.924Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-finishapprovalrequest-protoreflect
+    title: FinishApprovalRequest.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:50:39.271Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-finishapprovalrequest-descriptor
+    title: FinishApprovalRequest.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:50:45.318Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-finishapprovalrequest-getorigin
+    title: FinishApprovalRequest.GetOrigin
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:50:50.894Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-finishapprovalrequest-getsessiontoken
+    title: FinishApprovalRequest.GetSessionToken
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:50:57.254Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-finishapprovalrequest-getceremonyid
+    title: FinishApprovalRequest.GetCeremonyId
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:51:03.686Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-finishapprovalrequest-getcredentialjson
+    title: FinishApprovalRequest.GetCredentialJson
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:51:10.238Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-finishapprovalresponse
+    title: FinishApprovalResponse
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:51:16.411Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-finishapprovalresponse-reset
+    title: FinishApprovalResponse.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:51:22.854Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-finishapprovalresponse-string
+    title: FinishApprovalResponse.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:51:29.282Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-finishapprovalresponse-protomessage
+    title: FinishApprovalResponse.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:51:35.501Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-finishapprovalresponse-protoreflect
+    title: FinishApprovalResponse.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:51:41.364Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-finishapprovalresponse-descriptor
+    title: FinishApprovalResponse.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:51:47.386Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-finishapprovalresponse-getapproval
+    title: FinishApprovalResponse.GetApproval
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:51:53.679Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-finishapprovalresponse-getnottaken
+    title: FinishApprovalResponse.GetNotTaken
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:52:00.089Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalnottaken
+    title: ApprovalNotTaken
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:52:06.384Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalnottaken-reset
+    title: ApprovalNotTaken.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:52:12.764Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalnottaken-string
+    title: ApprovalNotTaken.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:52:19.597Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalnottaken-protomessage
+    title: ApprovalNotTaken.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:52:25.996Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalnottaken-protoreflect
+    title: ApprovalNotTaken.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:52:32.380Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalnottaken-descriptor
+    title: ApprovalNotTaken.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:52:38.981Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalnottaken-getrule
+    title: ApprovalNotTaken.GetRule
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:52:45.399Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalnottaken-getreason
+    title: ApprovalNotTaken.GetReason
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:52:52.058Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-denyapprovalrequest
+    title: DenyApprovalRequest
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:52:58.275Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-denyapprovalrequest-reset
+    title: DenyApprovalRequest.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:53:04.643Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-denyapprovalrequest-string
+    title: DenyApprovalRequest.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:53:11.026Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-denyapprovalrequest-protomessage
+    title: DenyApprovalRequest.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:53:17.547Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-denyapprovalrequest-protoreflect
+    title: DenyApprovalRequest.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:53:23.365Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-denyapprovalrequest-descriptor
+    title: DenyApprovalRequest.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:53:28.761Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-denyapprovalrequest-getorigin
+    title: DenyApprovalRequest.GetOrigin
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:53:34.371Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-denyapprovalrequest-getsessiontoken
+    title: DenyApprovalRequest.GetSessionToken
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:53:40.348Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-denyapprovalrequest-getapprovalid
+    title: DenyApprovalRequest.GetApprovalId
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:53:46.442Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-denyapprovalresponse
+    title: DenyApprovalResponse
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:53:52.104Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-denyapprovalresponse-reset
+    title: DenyApprovalResponse.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:53:57.939Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-denyapprovalresponse-string
+    title: DenyApprovalResponse.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:54:03.833Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-denyapprovalresponse-protomessage
+    title: DenyApprovalResponse.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:54:09.659Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-denyapprovalresponse-protoreflect
+    title: DenyApprovalResponse.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:54:15.334Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-denyapprovalresponse-descriptor
+    title: DenyApprovalResponse.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:54:20.897Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-denyapprovalresponse-getapproval
+    title: DenyApprovalResponse.GetApproval
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:54:26.566Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-file_openfief_identity_v1_approval_proto_rawdescgzip-unexported
+    title: file_openfief_identity_v1_approval_proto_rawDescGZIP
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:54:32.213Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-init-unexported
+    title: init
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:54:37.825Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-file_openfief_identity_v1_approval_proto_init-unexported
+    title: file_openfief_identity_v1_approval_proto_init
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:54:43.519Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-approvalserviceclient
+    title: ApprovalServiceClient
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/approval.connect.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:54:49.348Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-newapprovalserviceclient
+    title: NewApprovalServiceClient
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/approval.connect.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:54:55.419Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-approvalserviceclient-unexported
+    title: approvalServiceClient
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/approval.connect.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:55:01.425Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-approvalserviceclient-listapprovals-unexported
+    title: approvalServiceClient.ListApprovals
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/approval.connect.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:55:07.799Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-approvalserviceclient-getapproval-unexported
+    title: approvalServiceClient.GetApproval
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/approval.connect.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:55:13.789Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-approvalserviceclient-beginapproval-unexported
+    title: approvalServiceClient.BeginApproval
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/approval.connect.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:55:19.838Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-approvalserviceclient-finishapproval-unexported
+    title: approvalServiceClient.FinishApproval
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/approval.connect.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:55:25.878Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-approvalserviceclient-denyapproval-unexported
+    title: approvalServiceClient.DenyApproval
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/approval.connect.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:55:32.061Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-approvalservicehandler
+    title: ApprovalServiceHandler
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/approval.connect.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:55:37.678Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-newapprovalservicehandler
+    title: NewApprovalServiceHandler
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/approval.connect.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:55:43.427Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-unimplementedapprovalservicehandler
+    title: UnimplementedApprovalServiceHandler
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/approval.connect.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:55:49.348Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-unimplementedapprovalservicehandler-listapprovals
+    title: UnimplementedApprovalServiceHandler.ListApprovals
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/approval.connect.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:55:55.534Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-unimplementedapprovalservicehandler-getapproval
+    title: UnimplementedApprovalServiceHandler.GetApproval
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/approval.connect.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:56:02.547Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-unimplementedapprovalservicehandler-beginapproval
+    title: UnimplementedApprovalServiceHandler.BeginApproval
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/approval.connect.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:56:09.157Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-unimplementedapprovalservicehandler-finishapproval
+    title: UnimplementedApprovalServiceHandler.FinishApproval
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/approval.connect.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:56:16.526Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-unimplementedapprovalservicehandler-denyapproval
+    title: UnimplementedApprovalServiceHandler.DenyApproval
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/approval.connect.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T18:56:23.625Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-x
+    title: x
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T19:06:28.367Z
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed

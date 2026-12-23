@@ -1329,3 +1329,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ecd8a8951ae3
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-getapprovalresponse-protomessage
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:47:33.087Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce68e2937684
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-getapprovalresponse-protomessage
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:47:33.150Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8b63c37644f
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-file_openfief_identity_v1_approval_proto_rawdescgzip-unexported
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:54:35.209Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd606fdf54c2
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-file_openfief_identity_v1_approval_proto_rawdescgzip-unexported
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:54:35.249Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fcbf0540521f
