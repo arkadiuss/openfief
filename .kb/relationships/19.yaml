@@ -1189,3 +1189,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9868f7e71a40
+  - type: implements
+    from: SYM-m1-fiefs-sellall-fief-sellall
+    to: REQ-decision-d271-2-own-sale-confirmed-with-a-passkey
+    created_at: 2026-12-23T13:43:55.993Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b64425df0e70
+  - type: implements
+    from: SYM-m1-fiefs-sellall-fief-sellall
+    to: REQ-decision-d271-4-unpriced-holding-holds-back-none
+    created_at: 2026-12-23T13:44:29.854Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be5617be44b4

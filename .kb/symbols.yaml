@@ -258671,6 +258671,8 @@ symbols:
       - type: implements
         target: REQ-decision-d235-5-autotrade-routes-directly
       - type: implements
+        target: REQ-decision-d268-1-mode-read-when-routing
+      - type: implements
         target: REQ-execution-lifecycle
       - type: implements
         target: REQ-execution-mode-at-routing
@@ -258690,6 +258692,8 @@ symbols:
         target: TEST-execution-mode
       - type: implements
         target: REQ-decision-d235-4-approve-each-waits-for-the-owner
+      - type: implements
+        target: REQ-decision-d268-1-mode-read-when-routing
       - type: implements
         target: REQ-execution-lifecycle
       - type: implements
@@ -260411,6 +260415,8 @@ symbols:
       - type: implements
         target: REQ-decision-d239-1-fief-lifecycle-states
       - type: implements
+        target: REQ-decision-d239-12-suspended-change-stays-suspended
+      - type: implements
         target: REQ-fiefs-lifecycle
   - id: SYM-m1-fiefs-lifecycle-transition
     title: Transition
@@ -260426,6 +260432,8 @@ symbols:
         target: TEST-fiefs-lifecycle
       - type: implements
         target: REQ-decision-d239-1-fief-lifecycle-states
+      - type: implements
+        target: REQ-decision-d239-12-suspended-change-stays-suspended
       - type: implements
         target: REQ-fiefs-lifecycle
   - id: SYM-m1-execution-brokertest-brokertest-test-activefief
@@ -261457,6 +261465,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-budget
       - type: implements
+        target: REQ-decision-d236-5-only-a-fill-passes-the-lease
+      - type: implements
         target: REQ-fiefs-lease-within-limit
   - id: SYM-m1-fiefs-fill-budget-checksale
     title: Budget.checkSale
@@ -262199,6 +262209,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-decision-d236-5-only-a-fill-passes-the-lease
       - type: implements
         target: REQ-fiefs-sale-fee-nets-own-fill
       - type: implements
@@ -263619,6 +263631,8 @@ symbols:
       - type: implements
         target: REQ-decision-d267-2-reactivated-only-with-a-wider-limit
       - type: implements
+        target: REQ-decision-d270-2-reactivation-is-one-approval
+      - type: implements
         target: REQ-fiefs-mode
       - type: implements
         target: REQ-fiefs-reactivation-needs-exit-reserve
@@ -263644,6 +263658,8 @@ symbols:
         target: REQ-decision-d267-2-limit-wider-than-the-fall-then
       - type: implements
         target: REQ-decision-d267-2-reactivated-only-with-a-wider-limit
+      - type: implements
+        target: REQ-decision-d270-2-reactivation-is-one-approval
       - type: implements
         target: REQ-fiefs-mode
       - type: implements
@@ -264315,6 +264331,10 @@ symbols:
       - type: implements
         target: REQ-decision-d246-1-fief-has-a-drawdown-limit
       - type: implements
+        target: REQ-decision-d246-4-limit-above-zero-at-most-100
+      - type: implements
+        target: REQ-decision-d269-1-account-decides-the-modes
+      - type: implements
         target: REQ-fiefs-drawdown-limit
       - type: implements
         target: REQ-fiefs-gains-swept
@@ -264352,6 +264372,8 @@ symbols:
       - type: implements
         target: REQ-decision-d246-3-drawdown-sells-nothing-by-itself
       - type: implements
+        target: REQ-decision-d246-5-at-100-only-a-total-loss-suspends
+      - type: implements
         target: REQ-fiefs-drawdown-limit
   - id: SYM-m1-fiefs-fief-fief-changemode
     title: Fief.ChangeMode
@@ -264371,6 +264393,10 @@ symbols:
         target: REQ-decision-d235-1-every-fief-has-a-mode
       - type: implements
         target: REQ-decision-d235-7-more-autonomy-needs-approval
+      - type: implements
+        target: REQ-decision-d269-1-account-decides-the-modes
+      - type: implements
+        target: REQ-decision-d270-1-suspended-fief-lowered-or-tightened
       - type: implements
         target: REQ-execution-mode-at-routing
       - type: implements
@@ -264484,6 +264510,10 @@ symbols:
       - type: implements
         target: REQ-decision-d266-1-sale-priced-below-the-latest-quote
       - type: implements
+        target: REQ-decision-d271-2-own-sale-confirmed-with-a-passkey
+      - type: implements
+        target: REQ-decision-d271-4-unpriced-holding-holds-back-none
+      - type: implements
         target: REQ-fiefs-sell-all
   - id: SYM-m1-fiefs-sellall-fief-cansellall
     title: Fief.canSellAll
@@ -264504,6 +264534,8 @@ symbols:
       - type: implements
         target: REQ-decision-d245-2-selling-everything-is-confirmed-separately
       - type: implements
+        target: REQ-decision-d271-2-own-sale-confirmed-with-a-passkey
+      - type: implements
         target: REQ-fiefs-passkey-approval
       - type: implements
         target: REQ-fiefs-sell-all
@@ -264521,6 +264553,12 @@ symbols:
         target: TEST-execution-mode
       - type: implements
         target: REQ-decision-d245-2-selling-everything-is-confirmed-separately
+      - type: implements
+        target: REQ-decision-d271-1-own-sale-is-the-owners-action
+      - type: implements
+        target: REQ-decision-d271-3-own-sale-routed-or-placed-by-hand
+      - type: implements
+        target: REQ-decision-d271-4-unpriced-holding-holds-back-none
       - type: implements
         target: REQ-fiefs-sell-all
   - id: SYM-m1-execution-intent-intent-placebyhand
@@ -265125,6 +265163,10 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-settings
       - type: implements
+        target: REQ-decision-d268-2-lowering-applies-to-every-unrouted-intent
+      - type: implements
+        target: REQ-decision-d268-4-raising-leaves-waiting-intents
+      - type: implements
         target: REQ-execution-mode-at-routing
   - id: SYM-m1-fiefs-settings-suggesteddrawdownlimit
     title: SuggestedDrawdownLimit
@@ -265200,6 +265242,10 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-tuning
       - type: implements
+        target: REQ-decision-d246-4-limit-above-zero-at-most-100
+      - type: implements
+        target: REQ-decision-d265-4-ceiling-not-below-the-lease
+      - type: implements
         target: REQ-fiefs-settings-change
   - id: SYM-m1-fiefs-tuning-valuation
     title: Valuation
@@ -265216,6 +265262,8 @@ symbols:
         target: TEST-fiefs-tuning
       - type: covered_by
         target: TEST-fiefs-valuation
+      - type: implements
+        target: REQ-decision-d272-1-fall-measured-per-unit
       - type: implements
         target: REQ-fiefs-drawdown-per-unit
       - type: implements
@@ -265252,6 +265300,12 @@ symbols:
         target: REQ-decision-d265-2-loosening-needs-an-approval
       - type: implements
         target: REQ-decision-d265-3-narrowed-limit-suspends-at-once
+      - type: implements
+        target: REQ-decision-d265-4-ceiling-not-below-the-lease
+      - type: implements
+        target: REQ-decision-d265-5-compound-to-sweep-keeps-the-lease
+      - type: implements
+        target: REQ-decision-d270-1-suspended-fief-lowered-or-tightened
       - type: implements
         target: REQ-fiefs-settings-change
   - id: SYM-m1-fiefs-pricing-quote
@@ -265363,6 +265417,10 @@ symbols:
         target: REQ-decision-d267-2-limit-wider-than-the-fall-then
       - type: implements
         target: REQ-decision-d267-2-reactivated-only-with-a-wider-limit
+      - type: implements
+        target: REQ-decision-d269-1-account-decides-the-modes
+      - type: implements
+        target: REQ-decision-d270-2-reactivation-is-one-approval
       - type: implements
         target: REQ-fiefs-mode
       - type: implements
@@ -265615,6 +265673,14 @@ symbols:
       - type: covered_by
         target: TEST-execution-mode
       - type: implements
+        target: REQ-decision-d268-2-lowering-applies-to-every-unrouted-intent
+      - type: implements
+        target: REQ-decision-d268-3-lowering-leaves-routed-orders
+      - type: implements
+        target: REQ-decision-d268-4-raising-leaves-waiting-intents
+      - type: implements
+        target: REQ-decision-d269-2-leaving-manual-waits-for-hand-placed-orders
+      - type: implements
         target: REQ-execution-mode-at-routing
   - id: SYM-m1-execution-mode-moveunrouted
     title: moveUnrouted
@@ -265628,6 +265694,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-mode
+      - type: implements
+        target: REQ-decision-d268-2-lowering-applies-to-every-unrouted-intent
       - type: implements
         target: REQ-execution-mode-at-routing
   - id: SYM-m1-execution-mode-intent-lowered
@@ -265643,6 +265711,10 @@ symbols:
       - type: covered_by
         target: TEST-execution-mode
       - type: implements
+        target: REQ-decision-d268-2-lowering-applies-to-every-unrouted-intent
+      - type: implements
+        target: REQ-decision-d268-3-lowering-leaves-routed-orders
+      - type: implements
         target: REQ-execution-mode-at-routing
   - id: SYM-m1-execution-mode-checkeveryintent
     title: checkEveryIntent
@@ -265656,6 +265728,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-mode
+      - type: implements
+        target: REQ-decision-d269-2-leaving-manual-waits-for-hand-placed-orders
       - type: implements
         target: REQ-execution-mode-at-routing
   - id: SYM-m1-execution-sellall-connection
@@ -265691,6 +265765,10 @@ symbols:
         target: TEST-execution-mode
       - type: implements
         target: REQ-decision-d266-1-sale-priced-below-the-latest-quote
+      - type: implements
+        target: REQ-decision-d271-1-own-sale-is-the-owners-action
+      - type: implements
+        target: REQ-decision-d271-3-own-sale-routed-or-placed-by-hand
       - type: implements
         target: REQ-fiefs-sell-all
   - id: SYM-m1-execution-sellall-unsold
@@ -265766,6 +265844,8 @@ symbols:
       - type: implements
         target: REQ-decision-d239-4-only-active-accepts-intents
       - type: implements
+        target: REQ-decision-d268-1-mode-read-when-routing
+      - type: implements
         target: REQ-execution-mode-at-routing
   - id: SYM-m1-execution-intent-intent-movein
     title: Intent.moveIn
@@ -265779,6 +265859,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-mode
+      - type: implements
+        target: REQ-decision-d268-1-mode-read-when-routing
       - type: implements
         target: REQ-execution-mode-at-routing
   - id: SYM-m1-execution-lifecycle-route
@@ -266065,6 +266147,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-rules
       - type: implements
+        target: REQ-decision-d273-1-liquidity-over-twenty-days
+      - type: implements
         target: REQ-execution-rule-types
   - id: SYM-m1-execution-rules-newpolicy
     title: NewPolicy
@@ -266187,6 +266271,8 @@ symbols:
       - type: implements
         target: REQ-decision-d242-1-six-rule-types-as-pure-functions
       - type: implements
+        target: REQ-decision-d274-2-leveraged-products-kept-out-by-the-list
+      - type: implements
         target: REQ-execution-rule-types
   - id: SYM-m1-execution-rules-limitonly
     title: limitOnly
@@ -266253,6 +266339,10 @@ symbols:
       - type: implements
         target: REQ-decision-d242-1-six-rule-types-as-pure-functions
       - type: implements
+        target: REQ-decision-d274-1-no-leverage-no-borrowing-no-short
+      - type: implements
+        target: REQ-decision-d274-2-leveraged-products-kept-out-by-the-list
+      - type: implements
         target: REQ-execution-rule-types
   - id: SYM-m1-execution-rules-minimumliquidity
     title: minimumLiquidity
@@ -266268,6 +266358,12 @@ symbols:
         target: TEST-execution-rules
       - type: implements
         target: REQ-decision-d242-1-six-rule-types-as-pure-functions
+      - type: implements
+        target: REQ-decision-d273-1-liquidity-over-twenty-days
+      - type: implements
+        target: REQ-decision-d273-2-liquidity-threshold-zero-is-off
+      - type: implements
+        target: REQ-decision-d273-3-liquidity-too-few-days-denies
       - type: implements
         target: REQ-execution-rule-types
   - id: SYM-m1-execution-rules-haslimit
@@ -266886,6 +266982,14 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-valuation
       - type: implements
+        target: REQ-decision-d272-1-fall-measured-per-unit
+      - type: implements
+        target: REQ-decision-d272-2-money-scales-the-highest-value
+      - type: implements
+        target: REQ-decision-d272-3-sweep-no-fall-top-up-no-high
+      - type: implements
+        target: REQ-decision-d272-4-worthless-fief-takes-no-money
+      - type: implements
         target: REQ-fiefs-drawdown-per-unit
   - id: SYM-m1-fiefs-valuation-valuation-fallpercent
     title: Valuation.FallPercent
@@ -266932,6 +267036,10 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-valuation
       - type: implements
+        target: REQ-decision-d246-5-at-100-only-a-total-loss-suspends
+      - type: implements
+        target: REQ-decision-d272-1-fall-measured-per-unit
+      - type: implements
         target: REQ-fiefs-drawdown-limit
       - type: implements
         target: REQ-fiefs-reactivation-limit
@@ -266947,6 +267055,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-valuation
+      - type: implements
+        target: REQ-decision-d272-2-money-scales-the-highest-value
       - type: implements
         target: REQ-fiefs-drawdown-per-unit
   - id: SYM-m1-fiefs-valuation-quoup
@@ -266980,6 +267090,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-settings
       - type: implements
+        target: REQ-decision-d269-1-account-decides-the-modes
+      - type: implements
         target: REQ-fiefs-mode
   - id: SYM-m1-fiefs-settings-mode-allowedon
     title: Mode.AllowedOn
@@ -266993,6 +267105,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-decision-d269-1-account-decides-the-modes
       - type: implements
         target: REQ-fiefs-mode
   - id: SYM-m1-fiefs-fief-toppedup
@@ -267022,6 +267136,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-valuation
+      - type: implements
+        target: REQ-decision-d272-2-money-scales-the-highest-value
+      - type: implements
+        target: REQ-decision-d272-3-sweep-no-fall-top-up-no-high
       - type: implements
         target: REQ-fiefs-drawdown-per-unit
   - id: SYM-m1-fiefs-fief-fief-limitwidened
@@ -267056,6 +267174,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-sellall
       - type: implements
+        target: REQ-decision-d271-4-unpriced-holding-holds-back-none
+      - type: implements
         target: REQ-fiefs-sell-all
   - id: SYM-m1-fiefs-sellall-budget-instruments
     title: Budget.instruments
@@ -267084,6 +267204,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-rules
       - type: implements
+        target: REQ-decision-d273-2-liquidity-threshold-zero-is-off
+      - type: implements
         target: REQ-execution-rule-types
   - id: SYM-m1-execution-rules-tradingday
     title: TradingDay
@@ -267099,6 +267221,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-rules
       - type: implements
+        target: REQ-decision-d273-1-liquidity-over-twenty-days
+      - type: implements
         target: REQ-execution-rule-types
   - id: SYM-m1-execution-rules-turnover-total
     title: Turnover.total
@@ -267112,6 +267236,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-rules
+      - type: implements
+        target: REQ-decision-d273-1-liquidity-over-twenty-days
       - type: implements
         target: REQ-execution-rule-types
   - id: SYM-m1-fiefs-valuation-test-testfallpercent

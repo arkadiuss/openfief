@@ -1,5 +1,5 @@
 ---
-title: A kill sells nothing; the owner's separately confirmed sell-all reserves a complete exit of each holding of a suspended or revoked fief
+title: The owner's sell-all of a suspended or revoked fief reserves a complete exit of each priced holding, never refused for its fee
 status: open
 firmness: exploratory
 tags:
@@ -9,42 +9,33 @@ tags:
   - decision:D-241
   - decision:D-266
   - decision:D-271
-semantic_text: A kill sells nothing; the owner's sell-all, confirmed on its own with a passkey approval, applies only to a suspended fief or a revoked one whose holdings are not handed over, and reserves a complete exit of each priced holding's units not already reserved for a sale, from the exit-fee reserve the holding keeps, never refused for its fee and never started by anything else; it is the owner's action, so the fief's mode does not apply, and its sale intents, allowed by the owner's sell-all naming its reservation, are routed on an account with a trading connection and await the owner to place them by hand on one without; a holding with no price holds back none of the others and is returned with its units, nothing reserved, for the owner to price; what its orders left unsold is reported for the owner to price again.
+semantic_text: The owner's sell-all applies only to a suspended fief or a revoked one whose holdings are not handed over, and reserves a complete exit of each priced holding's units not already reserved for a sale, from the exit-fee reserve the holding keeps, never refused for its fee and never started by anything else; its sale intents are allowed by the owner's sell-all naming its reservation; a holding with no price is returned with its units and nothing reserved; what its orders left unsold is reported for the owner to price again.
 semantic_inventory:
-  - claim_key: CLAIM-A8544C8A2D981FC5
-    claim_text: A kill sells nothing
+  - claim_key: CLAIM-E04F03A5433489FC
+    claim_text: The owner's sell-all applies only to a suspended fief or a revoked one whose holdings are not handed over, and reserves a complete exit of each priced holding's units not already reserved for a sale, from the exit-fee reserve the holding keeps, never refused for its fee and never started by anything else
     role: descriptive
     status: missing
     span:
       start: 0
-      end: 20
+      end: 305
     subjects:
       - fiefs.sell_all
-  - claim_key: CLAIM-845FE8C4A8F93EBB
-    claim_text: the owner's sell-all, confirmed on its own with a passkey approval, applies only to a suspended fief or a revoked one whose holdings are not handed over, and reserves a complete exit of each priced holding's units not already reserved for a sale, from the exit-fee reserve the holding keeps, never refused for its fee and never started by anything else
+  - claim_key: CLAIM-E8AA7F97FEEF7E5C
+    claim_text: its sale intents are allowed by the owner's sell-all naming its reservation
     role: descriptive
     status: missing
     span:
-      start: 22
-      end: 374
+      start: 307
+      end: 382
     subjects:
       - fiefs.sell_all
-  - claim_key: CLAIM-D1936DDA33E71137
-    claim_text: it is the owner's action, so the fief's mode does not apply, and its sale intents, allowed by the owner's sell-all naming its reservation, are routed on an account with a trading connection and await the owner to place them by hand on one without
+  - claim_key: CLAIM-51AEB8404A00626F
+    claim_text: a holding with no price is returned with its units and nothing reserved
     role: descriptive
     status: missing
     span:
-      start: 376
-      end: 622
-    subjects:
-      - fiefs.sell_all
-  - claim_key: CLAIM-7EDAE154BF552258
-    claim_text: a holding with no price holds back none of the others and is returned with its units, nothing reserved, for the owner to price
-    role: descriptive
-    status: missing
-    span:
-      start: 624
-      end: 750
+      start: 384
+      end: 455
     subjects:
       - fiefs.sell_all
   - claim_key: CLAIM-838563AC2CF63A28
@@ -52,18 +43,17 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 752
-      end: 820
+      start: 457
+      end: 525
     subjects:
       - fiefs.sell_all
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: e198266713bd9b369dbc2b07df2626ccf9c272d7591acc129f8bc891a7e08a33
+semantic_source_hash: e138f30c5dc62981bb1505af6973c0fdc07eaf880464a8d66386e8aeb84acb89
 logic_claims:
-  - CLAIM-A8544C8A2D981FC5
-  - CLAIM-845FE8C4A8F93EBB
-  - CLAIM-D1936DDA33E71137
-  - CLAIM-7EDAE154BF552258
+  - CLAIM-E04F03A5433489FC
+  - CLAIM-E8AA7F97FEEF7E5C
+  - CLAIM-51AEB8404A00626F
   - CLAIM-838563AC2CF63A28
 origin:
   kind: agent
@@ -73,7 +63,7 @@ rationale: Reason not stated beyond the decisions' own text
 id: REQ-fiefs-sell-all
 type: req
 ---
-A kill sells nothing; the owner's sell-all, confirmed on its own with a passkey approval, applies only to a suspended fief or a revoked one whose holdings are not handed over, and reserves a complete exit of each priced holding's units not already reserved for a sale, from the exit-fee reserve the holding keeps, never refused for its fee and never started by anything else; it is the owner's action, so the fief's mode does not apply, and its sale intents, allowed by the owner's sell-all naming its reservation, are routed on an account with a trading connection and await the owner to place them by hand on one without; a holding with no price holds back none of the others and is returned with its units, nothing reserved, for the owner to price; what its orders left unsold is reported for the owner to price again.
+The owner's sell-all applies only to a suspended fief or a revoked one whose holdings are not handed over, and reserves a complete exit of each priced holding's units not already reserved for a sale, from the exit-fee reserve the holding keeps, never refused for its fee and never started by anything else; its sale intents are allowed by the owner's sell-all naming its reservation; a holding with no price is returned with its units and nothing reserved; what its orders left unsold is reported for the owner to price again.
 
 ## Context
 

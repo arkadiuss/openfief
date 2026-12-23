@@ -1399,3 +1399,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-02ea381a2dd5
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-changemode
+    to: REQ-decision-d269-1-account-decides-the-modes
+    created_at: 2026-12-23T13:42:05.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-199d42e36235
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-changemode
+    to: REQ-decision-d270-1-suspended-fief-lowered-or-tightened
+    created_at: 2026-12-23T13:42:39.184Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b1d7cf864ab
+  - type: specified_by
+    from: REQ-decision-d274-2-leveraged-products-kept-out-by-the-list
+    to: SCEN-execution-rule-types
+    created_at: 2026-12-23T13:49:36.329Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9dfc43759942

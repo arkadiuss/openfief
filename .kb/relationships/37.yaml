@@ -1322,3 +1322,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-77ec5eff1b62
+  - type: implements
+    from: SYM-m1-execution-mode-changemode
+    to: REQ-decision-d268-2-lowering-applies-to-every-unrouted-intent
+    created_at: 2026-12-23T13:40:49.978Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7910bae39bc8
+  - type: implements
+    from: SYM-m1-execution-mode-changemode
+    to: REQ-decision-d268-3-lowering-leaves-routed-orders
+    created_at: 2026-12-23T13:41:19.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20bbd28ae2fa
+  - type: implements
+    from: SYM-m1-execution-mode-changemode
+    to: REQ-decision-d268-4-raising-leaves-waiting-intents
+    created_at: 2026-12-23T13:41:33.938Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1cb4fffd534d
+  - type: implements
+    from: SYM-m1-execution-mode-changemode
+    to: REQ-decision-d269-2-leaving-manual-waits-for-hand-placed-orders
+    created_at: 2026-12-23T13:42:22.528Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec4429540b89

@@ -1091,3 +1091,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ca2dc5d8b302
+  - type: specified_by
+    from: REQ-decision-d269-2-leaving-manual-waits-for-hand-placed-orders
+    to: SCEN-execution-mode-at-routing
+    created_at: 2026-12-23T13:42:15.821Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70800a1bab8e

@@ -958,3 +958,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b77c3d55dbb1
+  - type: specified_by
+    from: REQ-decision-d268-4-raising-leaves-waiting-intents
+    to: SCEN-execution-mode-at-routing
+    created_at: 2026-12-23T13:41:27.842Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e364219d181

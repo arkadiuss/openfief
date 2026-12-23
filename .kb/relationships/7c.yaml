@@ -1385,3 +1385,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4523ab544269
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-topup-valued
+    to: REQ-decision-d272-2-money-scales-the-highest-value
+    created_at: 2026-12-23T13:48:05.206Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ae2b8af3c38
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-topup-valued
+    to: REQ-decision-d272-3-sweep-no-fall-top-up-no-high
+    created_at: 2026-12-23T13:48:21.007Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca2df9b76ce2

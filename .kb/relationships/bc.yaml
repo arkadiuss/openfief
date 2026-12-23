@@ -1546,3 +1546,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d17b5067e87c
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-reactivatedmode
+    to: REQ-decision-d269-1-account-decides-the-modes
+    created_at: 2026-12-23T13:42:11.030Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21c1af3863ea
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-reactivatedmode
+    to: REQ-decision-d270-2-reactivation-is-one-approval
+    created_at: 2026-12-23T13:43:06.676Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70e737f9c9e5

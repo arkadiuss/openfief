@@ -1469,3 +1469,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1ade835c962d
+  - type: implements
+    from: SYM-m1-fiefs-fief-reactivation
+    to: REQ-decision-d270-2-reactivation-is-one-approval
+    created_at: 2026-12-23T13:42:57.235Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3acf8ef73d94

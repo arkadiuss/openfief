@@ -1574,3 +1574,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-109c6c1cfd3d
+  - type: validates
+    from: TEST-execution-mode
+    to: REQ-decision-d268-1-mode-read-when-routing
+    created_at: 2026-12-23T13:40:18.113Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8fea02519df3
+  - type: validates
+    from: TEST-execution-mode
+    to: REQ-decision-d268-2-lowering-applies-to-every-unrouted-intent
+    created_at: 2026-12-23T13:40:46.472Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51a404ed69b1
+  - type: validates
+    from: TEST-execution-mode
+    to: REQ-decision-d268-3-lowering-leaves-routed-orders
+    created_at: 2026-12-23T13:41:15.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a36e6978aec
+  - type: validates
+    from: TEST-execution-mode
+    to: REQ-decision-d268-4-raising-leaves-waiting-intents
+    created_at: 2026-12-23T13:41:30.509Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35ea00984eab
+  - type: validates
+    from: TEST-execution-mode
+    to: REQ-decision-d269-2-leaving-manual-waits-for-hand-placed-orders
+    created_at: 2026-12-23T13:42:19.036Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09a8c5f6d502
+  - type: validates
+    from: TEST-execution-mode
+    to: REQ-decision-d271-1-own-sale-is-the-owners-action
+    created_at: 2026-12-23T13:43:31.990Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc04fac9b92c
+  - type: validates
+    from: TEST-execution-mode
+    to: REQ-decision-d271-3-own-sale-routed-or-placed-by-hand
+    created_at: 2026-12-23T13:44:05.183Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c70c143ba56b
+  - type: validates
+    from: TEST-execution-mode
+    to: REQ-decision-d271-4-unpriced-holding-holds-back-none
+    created_at: 2026-12-23T13:44:21.425Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1467f428b61
+  - type: validates
+    from: TEST-fiefs-budget
+    to: REQ-decision-d236-5-only-a-fill-passes-the-lease
+    created_at: 2026-12-23T13:49:55.307Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d56d2518f0b2

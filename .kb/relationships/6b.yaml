@@ -1504,3 +1504,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f263b3405e34
+  - type: implements
+    from: SYM-m1-execution-sellall-sellall
+    to: REQ-decision-d271-1-own-sale-is-the-owners-action
+    created_at: 2026-12-23T13:43:35.410Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2f9cac683d5
+  - type: implements
+    from: SYM-m1-execution-sellall-sellall
+    to: REQ-decision-d271-3-own-sale-routed-or-placed-by-hand
+    created_at: 2026-12-23T13:44:08.724Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-940724c21113
+  - type: implements
+    from: SYM-m1-execution-sellall-sellall
+    to: REQ-decision-d271-4-unpriced-holding-holds-back-none
+    created_at: 2026-12-23T13:44:34.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fab19bf15822

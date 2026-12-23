@@ -1,5 +1,5 @@
 ---
-title: A change of a fief's settings that loosens any is a loosening, a suspended fief is only tightened, and a ceiling is at least the lease
+title: A change of a fief's settings that loosens any is a loosening, a limit narrowed to exactly the fall suspends, and a suspended fief's settings are loosened only by its reactivation
 status: open
 firmness: exploratory
 tags:
@@ -8,7 +8,7 @@ tags:
   - decision:D-237
   - decision:D-246
   - decision:D-270
-semantic_text: A change of a fief's settings that loosens any of them is a loosening whatever it tightens besides; a drawdown limit narrowed to exactly the fief's fall suspends it as one narrowed past it does; a suspended fief's settings are only tightened that way and leave it suspended, and are loosened only by its reactivation, whose one approval carries its mode and settings; a ceiling below the lease as it is now, compounded gains included, is refused, and a move from compound to sweep leaves the lease as it is.
+semantic_text: A change of a fief's settings that loosens any of them is a loosening whatever it tightens besides; a drawdown limit narrowed to exactly the fief's fall suspends it as one narrowed past it does; a suspended fief's settings are loosened only by its reactivation; a ceiling below the lease is refused with the whole change.
 rationale: Reason not stated beyond the decisions' own text
 origin:
   kind: agent
@@ -33,36 +33,36 @@ semantic_inventory:
       end: 193
     subjects:
       - fiefs.settings_change
-  - claim_key: CLAIM-012074EEE855634D
-    claim_text: a suspended fief's settings are only tightened that way and leave it suspended, and are loosened only by its reactivation, whose one approval carries its mode and settings
+  - claim_key: CLAIM-86767E708367DE62
+    claim_text: a suspended fief's settings are loosened only by its reactivation
     role: descriptive
     status: missing
     span:
       start: 195
-      end: 366
+      end: 260
     subjects:
       - fiefs.settings_change
-  - claim_key: CLAIM-5B01353D1CB49F5B
-    claim_text: a ceiling below the lease as it is now, compounded gains included, is refused, and a move from compound to sweep leaves the lease as it is
+  - claim_key: CLAIM-6A8D0943F1BB60CE
+    claim_text: a ceiling below the lease is refused with the whole change
     role: descriptive
     status: missing
     span:
-      start: 368
-      end: 506
+      start: 262
+      end: 320
     subjects:
       - fiefs.settings_change
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 38511c30cd1edad5ae334070010c46016bf5cc5f33c46d529c4de88e91490d4e
+semantic_source_hash: f849b4036d569b1ccfde01040f1892b1e553d71610e4e6a03a294c023b6b83cd
 logic_claims:
   - CLAIM-8820134B42C3011A
   - CLAIM-C0AF1D298EA12FFF
-  - CLAIM-012074EEE855634D
-  - CLAIM-5B01353D1CB49F5B
+  - CLAIM-86767E708367DE62
+  - CLAIM-6A8D0943F1BB60CE
 id: REQ-fiefs-settings-change
 type: req
 ---
-A change of a fief's settings that loosens any of them is a loosening whatever it tightens besides; a drawdown limit narrowed to exactly the fief's fall suspends it as one narrowed past it does; a suspended fief's settings are only tightened that way and leave it suspended, and are loosened only by its reactivation, whose one approval carries its mode and settings; a ceiling below the lease as it is now, compounded gains included, is refused, and a move from compound to sweep leaves the lease as it is.
+A change of a fief's settings that loosens any of them is a loosening whatever it tightens besides; a drawdown limit narrowed to exactly the fief's fall suspends it as one narrowed past it does; a suspended fief's settings are loosened only by its reactivation; a ceiling below the lease is refused with the whole change.
 
 ## Context
 

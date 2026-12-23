@@ -930,3 +930,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-98f7231a8cbb
+  - type: depends_on
+    from: REQ-fiefs-mode
+    to: REQ-decision-d269-1-account-decides-the-modes
+    created_at: 2026-12-23T13:42:13.005Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cbcf40ead857
+  - type: depends_on
+    from: REQ-fiefs-mode
+    to: REQ-decision-d270-1-suspended-fief-lowered-or-tightened
+    created_at: 2026-12-23T13:42:46.358Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d0658b92c81
+  - type: depends_on
+    from: REQ-fiefs-mode
+    to: REQ-decision-d270-2-reactivation-is-one-approval
+    created_at: 2026-12-23T13:43:08.522Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-08e7352680ba
+  - type: specified_by
+    from: REQ-decision-d272-2-money-scales-the-highest-value
+    to: SCEN-fiefs-drawdown-per-unit
+    created_at: 2026-12-23T13:47:50.131Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50f508e82210

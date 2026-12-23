@@ -6,33 +6,24 @@ tags:
   - control-plane
   - decision:D-246
   - decision:D-239
-semantic_text: Each fief has a drawdown limit, a percentage above 0 and up to 100 the owner sets when approving it, with 20 suggested on the form and never applied for them; given its highest value so far and its value now, in the lease's currency, a fall from the peak that reaches the limit suspends an active fief for the drawdown limit and asks for an attention item offering the owner's sell-all, and sells nothing; at a limit of 100 only a fief whose value is zero is suspended; a fief that is not active is left as it is.
+semantic_text: The approval form suggests a drawdown limit of 20 percent, which is never applied for the owner; given a fief's highest value so far and its value now, in the lease's currency, a fall from the peak that reaches the limit suspends an active fief for the drawdown limit and asks for an attention item offering the owner's sell-all, and sells nothing; a fief that is not active is left as it is.
 semantic_inventory:
-  - claim_key: CLAIM-C2792472E554018F
-    claim_text: Each fief has a drawdown limit, a percentage above 0 and up to 100 the owner sets when approving it, with 20 suggested on the form and never applied for them
-    role: normative
-    status: ontology_gap
+  - claim_key: CLAIM-955268941E3457F5
+    claim_text: The approval form suggests a drawdown limit of 20 percent, which is never applied for the owner
+    role: descriptive
+    status: missing
     span:
       start: 0
-      end: 157
+      end: 95
     subjects:
       - fiefs.drawdown
-  - claim_key: CLAIM-7948CFAFBA4CB42C
-    claim_text: given its highest value so far and its value now, in the lease's currency, a fall from the peak that reaches the limit suspends an active fief for the drawdown limit and asks for an attention item offering the owner's sell-all, and sells nothing
+  - claim_key: CLAIM-9A01DC9B7DE6B4FF
+    claim_text: given a fief's highest value so far and its value now, in the lease's currency, a fall from the peak that reaches the limit suspends an active fief for the drawdown limit and asks for an attention item offering the owner's sell-all, and sells nothing
     role: descriptive
     status: missing
     span:
-      start: 159
-      end: 404
-    subjects:
-      - fiefs.drawdown
-  - claim_key: CLAIM-EFBC453AB5E640CC
-    claim_text: at a limit of 100 only a fief whose value is zero is suspended
-    role: descriptive
-    status: missing
-    span:
-      start: 406
-      end: 468
+      start: 97
+      end: 347
     subjects:
       - fiefs.drawdown
   - claim_key: CLAIM-9ECB4DFB6DAA806C
@@ -40,17 +31,16 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 470
-      end: 512
+      start: 349
+      end: 391
     subjects:
       - fiefs.drawdown
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: ae87b1112e66c3e47ded0f95b4eef4a7c92f08f9528df561d6074edeb621a55a
+semantic_source_hash: 2e3ea4305abad9450b8747ba676c6d9ece6d5439eb18aabeb1b2a28831568465
 logic_claims:
-  - CLAIM-C2792472E554018F
-  - CLAIM-7948CFAFBA4CB42C
-  - CLAIM-EFBC453AB5E640CC
+  - CLAIM-955268941E3457F5
+  - CLAIM-9A01DC9B7DE6B4FF
   - CLAIM-9ECB4DFB6DAA806C
 origin:
   kind: agent
@@ -60,7 +50,7 @@ rationale: Reason not stated beyond the decisions' own text
 id: REQ-fiefs-drawdown-limit
 type: req
 ---
-Each fief has a drawdown limit, a percentage above 0 and up to 100 the owner sets when approving it, with 20 suggested on the form and never applied for them; given its highest value so far and its value now, in the lease's currency, a fall from the peak that reaches the limit suspends an active fief for the drawdown limit and asks for an attention item offering the owner's sell-all, and sells nothing; at a limit of 100 only a fief whose value is zero is suspended; a fief that is not active is left as it is.
+The approval form suggests a drawdown limit of 20 percent, which is never applied for the owner; given a fief's highest value so far and its value now, in the lease's currency, a fall from the peak that reaches the limit suspends an active fief for the drawdown limit and asks for an attention item offering the owner's sell-all, and sells nothing; a fief that is not active is left as it is.
 
 ## Context
 

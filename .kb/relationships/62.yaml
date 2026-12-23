@@ -1644,3 +1644,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f9b5b2d01e3d
+  - type: specified_by
+    from: REQ-decision-d269-1-account-decides-the-modes
+    to: SCEN-fiefs-mode
+    created_at: 2026-12-23T13:41:43.382Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e006ee318e18
+  - type: specified_by
+    from: REQ-decision-d271-1-own-sale-is-the-owners-action
+    to: SCEN-fiefs-sell-all
+    created_at: 2026-12-23T13:43:28.689Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-22f4cd42819a

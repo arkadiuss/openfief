@@ -1182,3 +1182,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a7402cb4ec63
+  - type: implements
+    from: SYM-m1-execution-mode-checkeveryintent
+    to: REQ-decision-d269-2-leaving-manual-waits-for-hand-placed-orders
+    created_at: 2026-12-23T13:42:27.176Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8671f74e2aa

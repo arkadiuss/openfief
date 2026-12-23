@@ -1063,3 +1063,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-89a23d65bea0
+  - type: implements
+    from: SYM-m1-fiefs-settings-connection-check
+    to: REQ-decision-d269-1-account-decides-the-modes
+    created_at: 2026-12-23T13:41:55.302Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-434a131eb656

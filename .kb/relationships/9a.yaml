@@ -1308,3 +1308,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8b28cea0241a
+  - type: implements
+    from: SYM-m1-fiefs-tuning-fief-changesettings
+    to: REQ-decision-d270-1-suspended-fief-lowered-or-tightened
+    created_at: 2026-12-23T13:42:43.904Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2803b6da94a
+  - type: implements
+    from: SYM-m1-fiefs-tuning-fief-changesettings
+    to: REQ-decision-d265-4-ceiling-not-below-the-lease
+    created_at: 2026-12-23T13:50:18.842Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b43f3916818
+  - type: implements
+    from: SYM-m1-fiefs-tuning-fief-changesettings
+    to: REQ-decision-d265-5-compound-to-sweep-keeps-the-lease
+    created_at: 2026-12-23T13:50:33.595Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b8c29ad0798

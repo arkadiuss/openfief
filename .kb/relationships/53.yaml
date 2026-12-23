@@ -1210,3 +1210,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8d7c3ec7c41c
+  - type: validates
+    from: TEST-fiefs-lifecycle
+    to: REQ-decision-d239-12-suspended-change-stays-suspended
+    created_at: 2026-12-23T13:43:15.771Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55866108080d

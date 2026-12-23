@@ -1105,3 +1105,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-12f4732b65df
+  - type: implements
+    from: SYM-m1-execution-mode-intent-lowered
+    to: REQ-decision-d268-2-lowering-applies-to-every-unrouted-intent
+    created_at: 2026-12-23T13:41:00.770Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0fcc0167a47
+  - type: implements
+    from: SYM-m1-execution-mode-intent-lowered
+    to: REQ-decision-d268-3-lowering-leaves-routed-orders
+    created_at: 2026-12-23T13:41:23.492Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ea4ef3c2c93

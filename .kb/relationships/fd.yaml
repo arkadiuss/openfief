@@ -1357,3 +1357,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-91c7e60d5011
+  - type: depends_on
+    from: REQ-execution-rule-types
+    to: REQ-decision-d273-1-liquidity-over-twenty-days
+    created_at: 2026-12-23T13:48:57.324Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7a7896e270b
+  - type: depends_on
+    from: REQ-execution-rule-types
+    to: REQ-decision-d273-2-liquidity-threshold-zero-is-off
+    created_at: 2026-12-23T13:49:12.670Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b7ec5b559c0
+  - type: depends_on
+    from: REQ-execution-rule-types
+    to: REQ-decision-d273-3-liquidity-too-few-days-denies
+    created_at: 2026-12-23T13:49:23.326Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8131b592d083
+  - type: depends_on
+    from: REQ-execution-rule-types
+    to: REQ-decision-d274-1-no-leverage-no-borrowing-no-short
+    created_at: 2026-12-23T13:49:33.720Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d66f4ae4992b
+  - type: depends_on
+    from: REQ-execution-rule-types
+    to: REQ-decision-d274-2-leveraged-products-kept-out-by-the-list
+    created_at: 2026-12-23T13:49:49.413Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2167c823c271

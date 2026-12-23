@@ -1294,3 +1294,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-786476d9e69a
+  - type: validates
+    from: TEST-fiefs-settings
+    to: REQ-decision-d269-1-account-decides-the-modes
+    created_at: 2026-12-23T13:41:46.268Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3687097fc52f
+  - type: validates
+    from: TEST-fiefs-settings
+    to: REQ-decision-d270-1-suspended-fief-lowered-or-tightened
+    created_at: 2026-12-23T13:42:34.858Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b53896524999
+  - type: validates
+    from: TEST-fiefs-settings
+    to: REQ-decision-d246-4-limit-above-zero-at-most-100
+    created_at: 2026-12-23T13:50:40.776Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b5bf18a9e1d
+  - type: validates
+    from: TEST-fiefs-settings
+    to: REQ-decision-d246-5-at-100-only-a-total-loss-suspends
+    created_at: 2026-12-23T13:50:55.882Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc565673f3bd

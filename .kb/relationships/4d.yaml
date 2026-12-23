@@ -1385,3 +1385,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5e0e14db6ea5
+  - type: depends_on
+    from: REQ-fiefs-sell-all
+    to: REQ-decision-d271-1-own-sale-is-the-owners-action
+    created_at: 2026-12-23T13:43:42.033Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cdb6743910e2
+  - type: depends_on
+    from: REQ-fiefs-sell-all
+    to: REQ-decision-d271-2-own-sale-confirmed-with-a-passkey
+    created_at: 2026-12-23T13:43:57.921Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2e629c372aa7
+  - type: depends_on
+    from: REQ-fiefs-sell-all
+    to: REQ-decision-d271-3-own-sale-routed-or-placed-by-hand
+    created_at: 2026-12-23T13:44:15.150Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e0f5f2f8cc5
+  - type: depends_on
+    from: REQ-fiefs-sell-all
+    to: REQ-decision-d271-4-unpriced-holding-holds-back-none
+    created_at: 2026-12-23T13:44:36.052Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8694516d5709
+  - type: implements
+    from: SYM-m1-execution-rules-noleverage
+    to: REQ-decision-d274-1-no-leverage-no-borrowing-no-short
+    created_at: 2026-12-23T13:49:31.990Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fcdaea2e15d
+  - type: implements
+    from: SYM-m1-execution-rules-noleverage
+    to: REQ-decision-d274-2-leveraged-products-kept-out-by-the-list
+    created_at: 2026-12-23T13:49:43.195Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71291913e807

@@ -1266,3 +1266,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d0bf6c2dc2e4
+  - type: implements
+    from: SYM-m1-execution-intent-intent-modein
+    to: REQ-decision-d268-1-mode-read-when-routing
+    created_at: 2026-12-23T13:40:21.994Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c806533c632
