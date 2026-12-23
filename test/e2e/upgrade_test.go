@@ -57,7 +57,7 @@ const (
 	// stableSnapshots is how many snapshots in a row must be equal before the data counts as at rest.
 	stableSnapshots = 3
 	// upgradeTimeout bounds the new release's rollout.
-	upgradeTimeout = 10 * time.Minute
+	upgradeTimeout = 15 * time.Minute
 	// ownerDB is the database the install's openfief-db cluster creates.
 	ownerDB = "openfief"
 	// householdID is the one household target (identity.GrantTarget).
@@ -95,6 +95,8 @@ var (
 	errQuery = errors.New("unexpected database answer")
 	// errCoreArgs reports an install without the core container whose args the test extends.
 	errCoreArgs = errors.New("the install has no core container to start without default sleeves")
+	// errCNPGManifest reports a CloudNativePG manifest without exactly one Deployment, its operator.
+	errCNPGManifest = errors.New("the CloudNativePG manifest has not exactly one Deployment")
 	// errSeedJob reports a loader Job that isn't the one the test expects.
 	errSeedJob = errors.New("the loader's Job has not exactly one container")
 )
@@ -270,6 +272,36 @@ func installPublishedCNPG(ctx context.Context, k *kube, logf func(string, ...any
 		return err
 	}
 	return waitCNPG(ctx, k)
+}
+
+// waitDatabaseRestarted waits, as the guide has an owner do, until the CloudNativePG of manifest has restarted the
+// database: its pod's bootstrap container then runs the operator's own image, and the pod is ready. The operator
+// restarts it some time after its own rollout, while the cluster still counts as ready.
+func waitDatabaseRestarted(ctx context.Context, k *kube, logf func(string, ...any), manifest []byte) error {
+	operators, err := deploymentsIn(manifest)
+	if err != nil {
+		return err
+	}
+	if len(operators) != 1 {
+		return fmt.Errorf("%w: %d Deployments", errCNPGManifest, len(operators))
+	}
+	want := operators[0].Spec.Template.Spec.Containers[0].Image
+	logf("e2e: waiting for the database to restart with %s", want)
+	err = waitFor(ctx, databaseTimeout, func(ctx context.Context) (string, bool, error) {
+		pod, getErr := k.clients.CoreV1().Pods(namespace).Get(ctx, "openfief-db-1", metav1.GetOptions{})
+		if apierrors.IsNotFound(getErr) {
+			return "no pod", false, nil
+		}
+		if getErr != nil {
+			return "", false, fmt.Errorf("%w: %w", errRetry, getErr)
+		}
+		got := pod.Spec.InitContainers[0].Image
+		return fmt.Sprintf("bootstrap image %s, ready %t", got, podReady(pod)), got == want && podReady(pod), nil
+	})
+	if err != nil {
+		return fmt.Errorf("waiting for the database to restart: %w", err)
+	}
+	return nil
 }
 
 // withoutDefaultSleeves returns install with the core started with --ensure-defaults=false, as the published
@@ -541,7 +573,10 @@ func upgradeAsGuided(t *testing.T, k *kube, published, candidate *bundle) {
 			if err := kubectlApply(ctx, t.Logf, "the candidate's CloudNativePG", candidate.cnpg, false); err != nil {
 				return err
 			}
-			return waitCNPG(ctx, k)
+			if err := waitCNPG(ctx, k); err != nil {
+				return err
+			}
+			return waitDatabaseRestarted(ctx, k, t.Logf, candidate.cnpg)
 		},
 		func() error { return kubectlApply(ctx, t.Logf, "the candidate's CRDs", candidate.crds, false) },
 		func() error { return kubectlApply(ctx, t.Logf, "the candidate's database", candidate.database, false) },
