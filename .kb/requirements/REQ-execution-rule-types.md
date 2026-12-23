@@ -9,7 +9,7 @@ tags:
   - decision:D-248
   - decision:D-273
   - decision:D-274
-semantic_text: 'A fief''s policy has every one of six rule types, each a pure function with the owner''s parameters: the instrument allow-list allows a listed ISIN; limit orders only allows an intent with a limit price above zero; the price band allows a limit at most a percentage of the latest quote above or below it, edges included; the rate limit allows an intent when fewer than the maximum of the fief''s earlier intents were submitted in the window that ends now, one exactly a window old included; no leverage allows a buy whose notional at its limit is at most what the lease has available and a sale of at most the units held that no other sale reserved; minimum liquidity allows an instrument whose average daily turnover is exactly the minimum, and with a minimum of zero needs no turnover; a rule whose state is missing, unusable or in another currency denies and names itself, so a price band without a quote from the current trading day denies and never measures from the last close; a rule whose parameters are missing, unreadable, out of range or not its own fails the evaluation closed.'
+semantic_text: 'A fief''s policy has every one of six rule types, each a pure function with the owner''s parameters: the instrument allow-list allows a listed ISIN; limit orders only allows an intent with a limit price above zero; the price band allows a limit at most a percentage of the latest quote above or below it, edges included; the rate limit allows an intent when fewer than the maximum of the agent''s other intents in the fief were submitted in the window that ends now, one exactly a window old included; no leverage allows a buy whose notional at its limit is at most what the lease has available and a sale of at most the units held that no other sale reserved; minimum liquidity allows an instrument whose average daily turnover is exactly the minimum, and with a minimum of zero needs no turnover; a rule whose state is missing, unusable or in another currency denies and names itself, so a price band without a quote from the current trading day denies and never measures from the last close; a rule whose parameters are missing, unreadable, out of range or not its own fails the evaluation closed.'
 rationale: Reason not stated beyond the decisions' own text
 origin:
   kind: agent
@@ -43,13 +43,13 @@ semantic_inventory:
       end: 317
     subjects:
       - execution.rule_types
-  - claim_key: CLAIM-C134963C99BADE77
-    claim_text: the rate limit allows an intent when fewer than the maximum of the fief's earlier intents were submitted in the window that ends now, one exactly a window old included
+  - claim_key: CLAIM-80CC111B66067B61
+    claim_text: the rate limit allows an intent when fewer than the maximum of the agent's other intents in the fief were submitted in the window that ends now, one exactly a window old included
     role: normative
-    status: ontology_gap
+    status: missing
     span:
       start: 319
-      end: 486
+      end: 497
     subjects:
       - execution.rule_types
   - claim_key: CLAIM-B99C1EFDE80EAA50
@@ -57,8 +57,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 488
-      end: 645
+      start: 499
+      end: 656
     subjects:
       - execution.rule_types
   - claim_key: CLAIM-B31DA4211E3D8862
@@ -66,8 +66,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 647
-      end: 783
+      start: 658
+      end: 794
     subjects:
       - execution.rule_types
   - claim_key: CLAIM-B25AE145C1D76FDD
@@ -75,8 +75,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 785
-      end: 979
+      start: 796
+      end: 990
     subjects:
       - execution.rule_types
   - claim_key: CLAIM-EFD09F6249CBA80D
@@ -84,18 +84,18 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 981
-      end: 1085
+      start: 992
+      end: 1096
     subjects:
       - execution.rule_types
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: a732ab4cc5fba6e0948a19bf8640107a18f2a32978d5e40921a4e70907a6ee29
+semantic_source_hash: e1edebab2dfe64e22281f14f33aba66ef6630f58401797ec025d4136b0d2e4e3
 logic_claims:
   - CLAIM-0BF5BFE4F6956D9B
   - CLAIM-60E9D56426F9E53F
   - CLAIM-DEE1DC8230005A04
-  - CLAIM-C134963C99BADE77
+  - CLAIM-80CC111B66067B61
   - CLAIM-B99C1EFDE80EAA50
   - CLAIM-B31DA4211E3D8862
   - CLAIM-B25AE145C1D76FDD
@@ -103,7 +103,7 @@ logic_claims:
 id: REQ-execution-rule-types
 type: req
 ---
-A fief's policy has every one of six rule types, each a pure function with the owner's parameters: the instrument allow-list allows a listed ISIN; limit orders only allows an intent with a limit price above zero; the price band allows a limit at most a percentage of the latest quote above or below it, edges included; the rate limit allows an intent when fewer than the maximum of the fief's earlier intents were submitted in the window that ends now, one exactly a window old included; no leverage allows a buy whose notional at its limit is at most what the lease has available and a sale of at most the units held that no other sale reserved; minimum liquidity allows an instrument whose average daily turnover is exactly the minimum, and with a minimum of zero needs no turnover; a rule whose state is missing, unusable or in another currency denies and names itself, so a price band without a quote from the current trading day denies and never measures from the last close; a rule whose parameters are missing, unreadable, out of range or not its own fails the evaluation closed.
+A fief's policy has every one of six rule types, each a pure function with the owner's parameters: the instrument allow-list allows a listed ISIN; limit orders only allows an intent with a limit price above zero; the price band allows a limit at most a percentage of the latest quote above or below it, edges included; the rate limit allows an intent when fewer than the maximum of the agent's other intents in the fief were submitted in the window that ends now, one exactly a window old included; no leverage allows a buy whose notional at its limit is at most what the lease has available and a sale of at most the units held that no other sale reserved; minimum liquidity allows an instrument whose average daily turnover is exactly the minimum, and with a minimum of zero needs no turnover; a rule whose state is missing, unusable or in another currency denies and names itself, so a price band without a quote from the current trading day denies and never measures from the last close; a rule whose parameters are missing, unreadable, out of range or not its own fails the evaluation closed.
 
 ## Context
 

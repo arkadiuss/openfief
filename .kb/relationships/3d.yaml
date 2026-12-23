@@ -1252,3 +1252,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d525054ae58b
+  - type: implements
+    from: SYM-m1-execution-postgres-store-names
+    to: REQ-execution-approval-rechecks-rules
+    created_at: 2026-12-23T18:44:05.585Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99fffda76650
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-names
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:44:05.602Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c61178a5b2ff

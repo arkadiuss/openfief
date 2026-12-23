@@ -1364,3 +1364,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5b871f42ba68
+  - type: executable_for
+    from: SYM-m1-execution-correction-test-testsettleatbookedrefuses
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:09:52.902Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a1b0c3716f3

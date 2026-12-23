@@ -1294,3 +1294,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-33a26a9aa83c
+  - type: specified_by
+    from: REQ-execution-corrections
+    to: SCEN-execution-corrections
+    created_at: 2026-12-23T16:04:44.944Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-053edaf4fc6f

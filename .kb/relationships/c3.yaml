@@ -1295,20 +1295,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-e049adaafd56
   - type: implements
-    from: SYM-m1-execution-app-orders-cancellation
-    to: REQ-execution-lifecycle
-    created_at: 2026-12-23T11:17:06.708Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c2cf7efdd638
-  - type: covered_by
-    from: SYM-m1-execution-app-orders-cancellation
-    to: TEST-core-budget-ledger
-    created_at: 2026-12-23T11:17:06.727Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-894169175946
-  - type: implements
     from: SYM-m1-execution-postgres-store-decode
     to: REQ-execution-ledger-fails-closed
     created_at: 2026-12-23T11:24:11.301Z

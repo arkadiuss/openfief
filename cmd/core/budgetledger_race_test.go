@@ -324,7 +324,7 @@ func TestFillRacingACancelIsBookedOnce(t *testing.T) {
 		errs, first := make([]error, reports), make([]bool, reports)
 		atOnce(reports, func(n int) {
 			if n < 2 {
-				_, errs[n] = f.ledger.ConfirmCancel(t.Context(), i, executionapp.Cancellation{Event: execution.EventCancel, Filled: quantity(4)})
+				_, errs[n] = f.ledger.ConfirmCancel(t.Context(), i, cancelOf(execution.EventCancel, 4))
 				return
 			}
 			booked, err := f.fill(t, i, fill)

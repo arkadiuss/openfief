@@ -1217,3 +1217,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3685213a6023
+  - type: executable_for
+    from: SYM-m1-execution-correction-test-overreported
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:09:03.322Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61da3faa97d5
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-corrections-test-ledgerfixture-intentevents
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:41:12.637Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c3120745d022

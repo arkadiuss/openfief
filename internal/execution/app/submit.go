@@ -95,18 +95,19 @@ func (s *Submission) check() error {
 	return nil
 }
 
-// judge is what an intent is judged with, read before the transaction.
-type judge struct {
-	submission *Submission
-	policy     execution.Policy
-	window     time.Duration
-	market     Market
-	fees       fiefs.FeeSchedule
+// rulebook is what the rules check an intent for an instrument with, read before
+// the transaction.
+type rulebook struct {
+	policy execution.Policy
+	window time.Duration
+	in     ledger.Instrument
+	market Market
 }
 
-// judge reads what the intent of s is checked against.
-func (l *BudgetLedger) judge(ctx context.Context, s *Submission) (*judge, error) {
-	set, err := l.sources.Policy(ctx, s.Request.Fief)
+// rulebook reads the fief's rules and the instrument's market data, or fails with
+// ErrUnavailable.
+func (l *BudgetLedger) rulebook(ctx context.Context, fief fiefs.ID, in ledger.Instrument) (*rulebook, error) {
+	set, err := l.sources.Policy(ctx, fief)
 	if err != nil {
 		return nil, fmt.Errorf("%w: reading the rules: %w", ErrUnavailable, err)
 	}
@@ -118,15 +119,51 @@ func (l *BudgetLedger) judge(ctx context.Context, s *Submission) (*judge, error)
 	if err != nil {
 		return nil, fmt.Errorf("%w: reading the rate limit: %w", ErrUnavailable, err)
 	}
-	market, err := l.sources.Market(ctx, s.Request.Instrument)
+	market, err := l.sources.Market(ctx, in)
 	if err != nil {
 		return nil, fmt.Errorf("%w: reading the market data: %w", ErrUnavailable, err)
+	}
+	return &rulebook{policy: policy, window: window, in: in, market: market}, nil
+}
+
+// state returns what the rules read of the fief rec at the time at.
+func (l *BudgetLedger) state(ctx context.Context, b *rulebook, rec *fiefsapp.Record, at time.Time) (*execution.RuleState, error) {
+	submitted, err := l.store.SubmittedSince(ctx, rec.Fief.ID, at.Add(-b.window))
+	if err != nil {
+		return nil, fmt.Errorf("%w: %w", errStore, err)
+	}
+	s := &execution.RuleState{
+		Fief: &rec.Fief, Now: at, Activity: &execution.Activity{Submitted: submitted},
+		Quotes: map[ledger.Instrument]fiefs.Quote{}, Turnovers: map[ledger.Instrument]execution.Turnover{},
+	}
+	if b.market.Quote != nil {
+		s.Quotes[b.in] = *b.market.Quote
+	}
+	if b.market.Turnover != nil {
+		s.Turnovers[b.in] = *b.market.Turnover
+	}
+	return s, nil
+}
+
+// judge is what an intent submitted is judged with.
+type judge struct {
+	*rulebook
+
+	submission *Submission
+	fees       fiefs.FeeSchedule
+}
+
+// judge reads what the intent of s is checked against.
+func (l *BudgetLedger) judge(ctx context.Context, s *Submission) (*judge, error) {
+	book, err := l.rulebook(ctx, s.Request.Fief, s.Request.Instrument)
+	if err != nil {
+		return nil, err
 	}
 	fees, err := l.sources.Fees(ctx, s.Request.Fief)
 	if err != nil {
 		return nil, fmt.Errorf("%w: reading the fees: %w", ErrUnavailable, err)
 	}
-	return &judge{submission: s, policy: policy, window: window, market: market, fees: fees}, nil
+	return &judge{rulebook: book, submission: s, fees: fees}, nil
 }
 
 // ruling is a judged intent, and the fief with its reservation, or as it was
@@ -212,20 +249,9 @@ var errStore = errors.New("reading what the intent is judged on")
 // rule judges the intent on the fief rec.
 func (l *BudgetLedger) rule(ctx context.Context, j *judge, rec *fiefsapp.Record) (ruling, error) {
 	at := l.now().UTC()
-	earlier, err := l.store.SubmittedSince(ctx, rec.Fief.ID, at.Add(-j.window))
+	state, err := l.state(ctx, j.rulebook, rec, at)
 	if err != nil {
-		return ruling{}, fmt.Errorf("%w: %w", errStore, err)
-	}
-	state := &execution.RuleState{
-		Fief: &rec.Fief, Now: at, Activity: &execution.Activity{SubmittedAt: earlier},
-		Quotes: map[ledger.Instrument]fiefs.Quote{}, Turnovers: map[ledger.Instrument]execution.Turnover{},
-	}
-	in := j.submission.Request.Instrument
-	if j.market.Quote != nil {
-		state.Quotes[in] = *j.market.Quote
-	}
-	if j.market.Turnover != nil {
-		state.Turnovers[in] = *j.market.Turnover
+		return ruling{}, err
 	}
 	r, err := j.rule(state)
 	r.at = at

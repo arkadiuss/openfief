@@ -1007,3 +1007,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-482793701b82
+  - type: executable_for
+    from: SYM-m1-execution-routing-test-checkseconddecision
+    to: TEST-execution-routing
+    created_at: 2026-12-23T17:26:17.517Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3fffd15f753

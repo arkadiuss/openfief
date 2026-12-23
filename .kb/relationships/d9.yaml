@@ -1105,3 +1105,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0501157b938d
+  - type: validates
+    from: TEST-execution-routing
+    to: REQ-execution-rules-at-routing
+    created_at: 2026-12-23T17:24:41.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3840854f7c6a

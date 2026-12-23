@@ -13,16 +13,54 @@ import (
 	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
-// Approve routes an intent that awaits the owner, on their approval by
-// (execution.Intent.Approve). Sending its order is the gateway's.
-func (l *BudgetLedger) Approve(ctx context.Context, id execution.IntentID, by fiefs.Approval) (Outcome, error) {
-	return l.onIntent(ctx, id, func(_ context.Context, s *step, p *Placed) error {
-		if by == "" {
-			return fmt.Errorf("%w: an intent", fiefs.ErrApprovalNeeded)
+// Approved is what the owner's approval of an intent did: the intent as it is
+// now, routed, or released when the rules denied it, which its RoutingDecision
+// names.
+type Approved struct {
+	Outcome
+
+	Intent execution.Intent
+}
+
+// Approve takes the owner's approval by of an intent that awaits them. The fief's
+// rules check it once more, on the market data and the agent's intents as they
+// are now (P-85, execution.Intent.Approve): an allow routes it, and sending its
+// order is the gateway's. A deny is no error: it releases the intent and its
+// reservation. When the rules or the market data can't be read it fails with
+// ErrUnavailable, and the intent stays awaiting the owner (D-248).
+func (l *BudgetLedger) Approve(ctx context.Context, id execution.IntentID, by fiefs.Approval) (Approved, error) {
+	if by == "" {
+		return Approved{}, fmt.Errorf("%w: an intent", fiefs.ErrApprovalNeeded)
+	}
+	// An intent never changes its fief or its instrument.
+	was, err := l.store.Intent(ctx, id)
+	if err != nil {
+		return Approved{}, fmt.Errorf("reading the intent: %w", err)
+	}
+	book, err := l.rulebook(ctx, was.Intent.Fief, was.Intent.Instrument)
+	if err != nil {
+		return Approved{}, fmt.Errorf("approving the intent: %w", err)
+	}
+	var out Approved
+	out.Outcome, err = l.onIntent(ctx, id, func(ctx context.Context, s *step, p *Placed) error {
+		state, bad := l.state(ctx, book, s.was, l.now().UTC())
+		if bad != nil {
+			return bad
 		}
 		s.approval = by
-		return s.move(p, func(i *execution.Intent) (execution.Intent, error) { return i.Approve(&s.was.Fief) })
+		if out.Intent, bad = p.Intent.Approve(&book.policy, state); bad != nil {
+			return fmt.Errorf("approving the intent: %w", bad)
+		}
+		decided := func(*execution.Intent) (execution.Intent, error) { return out.Intent, nil }
+		if out.Intent.State == execution.StateReleased {
+			return s.release(p, decided)
+		}
+		return s.move(p, decided)
 	})
+	if err != nil {
+		return Approved{}, err
+	}
+	return out, nil
 }
 
 // Route routes a reserved intent of a fief in autotrade mode
@@ -336,118 +374,6 @@ type noFees struct{ err error }
 // Fee fails.
 func (n noFees) Fee(kernel.Quantity, kernel.Money) (kernel.Money, error) {
 	return kernel.Money{}, fmt.Errorf("%w: reading the fees: %w", ErrUnavailable, n.err)
-}
-
-// Cancellation is the broker's confirmation that the rest of an order is
-// cancelled: on the agent's request, a kill or its expiry (Event), and how many
-// units it had filled in all by then.
-type Cancellation struct {
-	Event  execution.Event
-	Filled kernel.Quantity
-}
-
-// ConfirmCancel records the broker's confirmation of a cancel (D-249). Only
-// what it confirms unfilled is released: units it says are filled and hasn't
-// reported yet stay reserved for their fills. It asks no rule, no market data
-// and no fees, so it goes through whatever else is down (D-248). The same
-// confirmation again changes nothing, as does one of an order that was filled
-// in full first.
-func (l *BudgetLedger) ConfirmCancel(ctx context.Context, id execution.IntentID, c Cancellation) (Outcome, error) {
-	return l.onIntent(ctx, id, func(_ context.Context, s *step, p *Placed) error {
-		if p.Order != nil && confirmed(p.Order, c.Filled) {
-			s.same = true
-			return nil
-		}
-		order, breaches, err := c.apply(p)
-		if err != nil {
-			return fmt.Errorf("cancelling the order: %w", err)
-		}
-		if s.next, err = s.next.Raise(breaches); err != nil {
-			return fmt.Errorf("raising the breach: %w", err)
-		}
-		left := order.Unfilled()
-		if s.next, _, err = s.next.ReleaseUnfilled(p.Intent.Decision.Reservation, &left); err != nil {
-			return fmt.Errorf("releasing the unfilled part: %w", err)
-		}
-		s.changed = append(s.changed, Placed{Intent: p.Intent, Order: &order})
-		return nil
-	})
-}
-
-// confirmed says whether the order is done already as the broker says, with
-// filled units filled in all. A second cancel that says otherwise is no repeat.
-func confirmed(o *execution.Order, filled kernel.Quantity) bool {
-	switch o.State {
-	case execution.OrderCancelled:
-		return o.ConfirmedFilled.Equal(filled)
-	case execution.OrderFilled, execution.OrderCommitted, execution.OrderReconciled:
-		return o.Filled().Equal(filled)
-	case execution.OrderWorking, execution.OrderPartiallyFilled:
-	}
-	return false
-}
-
-// apply returns p's order, cancelled.
-func (c *Cancellation) apply(p *Placed) (execution.Order, []fiefs.Breach, error) {
-	if p.Order == nil {
-		if c.Filled.Sign() != 0 {
-			return execution.Order{}, nil, ErrNoOrder
-		}
-		o, err := p.Intent.CancelBeforeAccept(c.Event)
-		return o, nil, err //nolint:wrapcheck // the caller says what failed
-	}
-	switch c.Event { //nolint:exhaustive // the three cancels; anything else is refused
-	case execution.EventCancel:
-		return p.Order.Cancel(c.Filled) //nolint:wrapcheck // the caller says what failed
-	case execution.EventKill:
-		return p.Order.Kill(c.Filled) //nolint:wrapcheck // the caller says what failed
-	case execution.EventExpire:
-		return p.Order.Expire(c.Filled) //nolint:wrapcheck // the caller says what failed
-	default:
-		return execution.Order{}, nil, &execution.OrderTransitionError{From: p.Order.State, Event: c.Event}
-	}
-}
-
-// Settle ends a filled or cancelled order once every fill the broker confirmed
-// is booked, and releases what its reservation still holds, if the fief has it
-// still: a rejection or an earlier settlement released it already. The order is
-// committed (execution.Order.Commit), but for one cancelled with nothing filled,
-// which stays as it is while its intent is released
-// (execution.Intent.ReleaseCancelled); a late fill of it can be settled in turn.
-// A fill reported afterwards is still booked, but as
-// one the order had no room and the fief no reservation for, so it suspends the
-// fief (D-247): when to settle is the caller's to decide.
-func (l *BudgetLedger) Settle(ctx context.Context, id execution.IntentID) (Outcome, error) {
-	return l.onIntent(ctx, id, func(_ context.Context, s *step, p *Placed) error {
-		if p.Order == nil {
-			return ErrNoOrder
-		}
-		next, err := p.settle()
-		if err != nil {
-			return fmt.Errorf("settling the order: %w", err)
-		}
-		if _, held := s.next.Budget.Reservation(p.Intent.Decision.Reservation); held {
-			if s.next, _, err = s.next.Release(p.Intent.Decision.Reservation); err != nil {
-				return fmt.Errorf("releasing the reservation: %w", err)
-			}
-		}
-		s.changed = append(s.changed, next)
-		return nil
-	})
-}
-
-// settle returns p with its order committed, or its intent released when the
-// order is cancelled with nothing filled and nothing to come.
-func (p *Placed) settle() (Placed, error) {
-	next := *p
-	if p.Order.State == execution.OrderCancelled && p.Order.Filled().IsZero() && p.Order.Pending().IsZero() {
-		intent, err := p.Intent.ReleaseCancelled(p.Order)
-		next.Intent = intent
-		return next, err //nolint:wrapcheck // the caller says what failed
-	}
-	order, err := p.Order.Commit()
-	next.Order = &order
-	return next, err //nolint:wrapcheck // the caller says what failed
 }
 
 // onIntent runs a use case on one intent, under its fief's lock.

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d249-5-cancel-releases-only-the-confirmed-unfilled",
+  "sourceFile": "internal/execution/order.go",
+  "symbol": "Order.Unfilled",
+  "verdict": "keeps",
+  "note": "What a cancel releases is computed as before: Order.Unfilled only takes its notional from a shared helper and says that a later confirmation's release is Corrected.Release.",
+  "statementHash": "sha256:c5b75c40d06951fa6e49692059816d73fc01f7019ec5349fabc842df5e0038e3",
+  "codeHash": "sha256:b15ee0728c6306422a5fb3beda02464e5bc54b13f41bf95452a72bc680cd0ba7",
+  "startLine": 170,
+  "endLine": 179,
+  "recordedAt": "2026-12-23T16:18:59.084Z"
+}

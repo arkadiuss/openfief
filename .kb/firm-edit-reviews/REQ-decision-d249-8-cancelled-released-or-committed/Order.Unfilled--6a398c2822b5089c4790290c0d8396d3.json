@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d249-8-cancelled-released-or-committed",
+  "sourceFile": "internal/execution/order.go",
+  "symbol": "Order.Unfilled",
+  "verdict": "keeps",
+  "note": "Order.Unfilled returns what it did before; the change moves its notional to a shared helper.",
+  "statementHash": "sha256:076de95582cab65dd67cc3ecf18ce21453dcc28d70a68a77885eddac8322ff9a",
+  "codeHash": "sha256:b15ee0728c6306422a5fb3beda02464e5bc54b13f41bf95452a72bc680cd0ba7",
+  "startLine": 170,
+  "endLine": 179,
+  "recordedAt": "2026-12-23T16:18:59.084Z"
+}

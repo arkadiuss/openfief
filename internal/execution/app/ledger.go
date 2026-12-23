@@ -45,8 +45,12 @@ type step struct {
 	// owner's approval of it.
 	event    string
 	approval fiefs.Approval
-	// session is the owner's session behind a revoke.
+	// session is the owner's session behind a revoke or a settling.
 	session fiefsapp.OwnerSessionID
+	// note is an event of the order it changed besides those of the states, if
+	// any, and unmoved says that no state changed.
+	note    string
+	unmoved bool
 	// decision is the decision on the fief's mode or settings it is, if it is
 	// one (decide).
 	decision *fiefsapp.Decision
@@ -239,7 +243,10 @@ func (s *step) events(at time.Time) []fiefsapp.Event {
 		add(s.unbooked.event())
 	}
 	for i := range s.changed {
-		add(s.changed[i].event(s.approval))
+		done := s.changes(&s.changed[i])
+		for j := range done {
+			add(done[j])
+		}
 	}
 	for _, b := range s.next.Breaches[len(s.was.Fief.Breaches):] {
 		add(fiefsapp.Event{Kind: "breach." + string(b.Kind), Fill: fill})
@@ -250,6 +257,19 @@ func (s *step) events(at time.Time) []fiefsapp.Event {
 	suspend := string(fiefs.EventSuspend)
 	if s.next.State == fiefs.StateSuspended && s.was.Fief.State != fiefs.StateSuspended && s.event != suspend {
 		add(fiefsapp.Event{Kind: "fief." + suspend, Fill: fill})
+	}
+	return out
+}
+
+// changes returns what the step did to p: its note, if it has one, and where p is
+// now, if it moved.
+func (s *step) changes(p *Placed) []fiefsapp.Event {
+	var out []fiefsapp.Event
+	if s.note != "" {
+		out = append(out, fiefsapp.Event{Kind: s.note, Intent: string(p.Intent.ID), Session: s.session})
+	}
+	if !s.unmoved {
+		out = append(out, p.event(s.approval))
 	}
 	return out
 }

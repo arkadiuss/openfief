@@ -258690,6 +258690,8 @@ symbols:
         target: TEST-execution-intent
       - type: covered_by
         target: TEST-execution-mode
+      - type: covered_by
+        target: TEST-execution-routing
       - type: implements
         target: REQ-decision-d235-4-approve-each-waits-for-the-owner
       - type: implements
@@ -258698,6 +258700,8 @@ symbols:
         target: REQ-execution-lifecycle
       - type: implements
         target: REQ-execution-mode-at-routing
+      - type: implements
+        target: REQ-execution-rules-at-routing
   - id: SYM-m1-execution-intent-intent-deny
     title: Intent.Deny
     status: active
@@ -266139,20 +266143,6 @@ symbols:
         target: TEST-execution-rules
       - type: implements
         target: REQ-execution-rule-types
-  - id: SYM-m1-execution-rules-activity-since
-    title: Activity.since
-    status: active
-    sourceFile: internal/execution/rules.go
-    origin:
-      kind: agent
-      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
-      recorded_at: 2026-12-23T10:26:05.056Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-execution-rules
-      - type: implements
-        target: REQ-execution-rule-types
   - id: SYM-m1-execution-rules-turnover
     title: Turnover
     status: active
@@ -267748,77 +267738,6 @@ symbols:
         target: TEST-core-budget-ledger-races
       - type: implements
         target: REQ-execution-fill-booked-in-one-transaction
-  - id: SYM-m1-execution-app-orders-cancellation
-    title: Cancellation
-    status: active
-    sourceFile: internal/execution/app/orders.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T11:17:02.411Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: implements
-        target: REQ-execution-lifecycle
-  - id: SYM-m1-execution-app-orders-budgetledger-confirmcancel
-    title: BudgetLedger.ConfirmCancel
-    status: active
-    sourceFile: internal/execution/app/orders.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T11:17:08.591Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: implements
-        target: REQ-execution-lifecycle
-  - id: SYM-m1-execution-app-orders-confirmed
-    title: confirmed
-    status: active
-    sourceFile: internal/execution/app/orders.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T11:17:14.932Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: implements
-        target: REQ-execution-lifecycle
-  - id: SYM-m1-execution-app-orders-cancellation-apply
-    title: Cancellation.apply
-    status: active
-    sourceFile: internal/execution/app/orders.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T11:17:21.388Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: implements
-        target: REQ-execution-lifecycle
-  - id: SYM-m1-execution-app-orders-budgetledger-settle
-    title: BudgetLedger.Settle
-    status: active
-    sourceFile: internal/execution/app/orders.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T11:17:27.341Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: implements
-        target: REQ-execution-lifecycle
   - id: SYM-m1-execution-app-orders-budgetledger-onintent
     title: BudgetLedger.onIntent
     status: active
@@ -272385,20 +272304,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-budget-ledger
-  - id: SYM-m1-execution-app-orders-placed-settle
-    title: Placed.settle
-    status: active
-    sourceFile: internal/execution/app/orders.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T16:26:30.343Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: implements
-        target: REQ-execution-lifecycle
   - id: SYM-m1-cmd-core-budgetledger-race-test-testretriedfillracingthebookingcallisbookedonce
     title: TestRetriedFillRacingTheBookingCallIsBookedOnce
     status: active
@@ -273664,3 +273569,1236 @@ symbols:
         target: TEST-core-budget-ledger
       - type: implements
         target: REQ-execution-fill-booked-in-one-transaction
+  - id: SYM-m1-execution-correction-confirmation
+    title: Confirmation
+    status: active
+    sourceFile: internal/execution/correction.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:05:00.711Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-corrections
+  - id: SYM-m1-execution-correction-correction
+    title: Correction
+    status: active
+    sourceFile: internal/execution/correction.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:05:06.618Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-corrections
+  - id: SYM-m1-execution-correction-corrected
+    title: Corrected
+    status: active
+    sourceFile: internal/execution/correction.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:05:12.395Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-corrections
+  - id: SYM-m1-execution-correction-settlement
+    title: Settlement
+    status: active
+    sourceFile: internal/execution/correction.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:05:18.491Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-owner-settles
+  - id: SYM-m1-execution-correction-order-correct
+    title: Order.Correct
+    status: active
+    sourceFile: internal/execution/correction.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:05:25.408Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-corrections
+  - id: SYM-m1-execution-correction-order-settleatbooked
+    title: Order.SettleAtBooked
+    status: active
+    sourceFile: internal/execution/correction.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:05:31.535Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-owner-settles
+  - id: SYM-m1-execution-correction-order-cancelconfirmed
+    title: Order.cancelConfirmed
+    status: active
+    sourceFile: internal/execution/correction.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:05:37.316Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-corrections
+  - id: SYM-m1-execution-correction-order-kept
+    title: Order.kept
+    status: active
+    sourceFile: internal/execution/correction.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:05:48.468Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-corrections
+  - id: SYM-m1-execution-correction-order-unfilled
+    title: Order.unfilled
+    status: active
+    sourceFile: internal/execution/correction.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:05:55.395Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-corrections
+  - id: SYM-m1-execution-correction-order-checkcorrection
+    title: Order.checkCorrection
+    status: active
+    sourceFile: internal/execution/correction.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:06:09.954Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-corrections
+  - id: SYM-m1-execution-order-order-unreported
+    title: Order.unreported
+    status: active
+    sourceFile: internal/execution/order.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:06:17.057Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-settled-late-fill
+  - id: SYM-m1-execution-order-smaller
+    title: smaller
+    status: active
+    sourceFile: internal/execution/order.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:06:23.865Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-corrections
+  - id: SYM-m1-execution-correction-test-confirmedat
+    title: confirmedAt
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:06:30.359Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-confirms
+    title: confirms
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:06:37.490Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-overreported
+    title: overReported
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:09:00.506Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-testcorrect
+    title: TestCorrect
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:09:06.160Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-checkrecorded
+    title: checkRecorded
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:09:11.609Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-corrected
+    title: corrected
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:09:27.752Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-testcorrectrefuses
+    title: TestCorrectRefuses
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:09:33.188Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-owneractor
+    title: ownerActor
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:09:38.594Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-testsettleatbooked
+    title: TestSettleAtBooked
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:09:44.281Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-testsettleatbookedrefuses
+    title: TestSettleAtBookedRefuses
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:09:49.883Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-testcorrectaftersettling
+    title: TestCorrectAfterSettling
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:09:55.475Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-stuck
+    title: stuck
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:10:00.985Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-bookon
+    title: bookOn
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:10:06.678Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-bookedon
+    title: bookedOn
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:10:12.473Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-end
+    title: end
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:10:17.564Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-teststuckorderends
+    title: TestStuckOrderEnds
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:10:23.175Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-checkunblocked
+    title: checkUnblocked
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:10:28.749Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-settledandactive
+    title: settledAndActive
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:10:34.126Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-testmissingfillturnsup
+    title: TestMissingFillTurnsUp
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:10:40.655Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-testcorrectionsreleaseonce
+    title: TestCorrectionsReleaseOnce
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:10:46.659Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-tooling-test-reusable-signing-guard-pr-writes
+    title: pr_writes
+    status: active
+    sourceFile: scripts/tests/reusable-signing-guard.test.sh
+    origin:
+      kind: agent
+      recorded_at: 2026-12-23T00:53:37.895Z
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-pr-runs-read-only
+  - id: SYM-tooling-test-reusable-signing-guard-check-pr
+    title: check_pr
+    status: active
+    sourceFile: scripts/tests/reusable-signing-guard.test.sh
+    origin:
+      kind: agent
+      recorded_at: 2026-12-23T00:53:44.697Z
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-pr-runs-read-only
+  - id: SYM-m1-execution-correction-confirmation-check
+    title: Confirmation.check
+    status: active
+    sourceFile: internal/execution/correction.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:50:06.750Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-newest-confirmation
+  - id: SYM-m1-execution-correction-confirmation-same
+    title: Confirmation.same
+    status: active
+    sourceFile: internal/execution/correction.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:50:13.852Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-newest-confirmation
+  - id: SYM-m1-execution-correction-confirmation-after
+    title: Confirmation.after
+    status: active
+    sourceFile: internal/execution/correction.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:50:21.276Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-newest-confirmation
+  - id: SYM-m1-execution-correction-confirmation-newest
+    title: Confirmation.newest
+    status: active
+    sourceFile: internal/execution/correction.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:50:29.226Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-newest-confirmation
+  - id: SYM-m1-execution-correction-test-untimed
+    title: untimed
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:51:27.359Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-sameconfirmation
+    title: sameConfirmation
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:51:35.022Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-testnewestconfirmationcounts
+    title: TestNewestConfirmationCounts
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:51:43.845Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-checktaken
+    title: checkTaken
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:51:56.222Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-testcancelbeforeacceptrefuses
+    title: TestCancelBeforeAcceptRefuses
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:52:05.409Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-nextconfirmation
+    title: nextConfirmation
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T17:12:16.357Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-policy-policy-evaluateatrouting
+    title: Policy.EvaluateAtRouting
+    status: active
+    sourceFile: internal/execution/policy.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T17:24:44.723Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-routing
+      - type: implements
+        target: REQ-execution-rules-at-routing
+  - id: SYM-m1-execution-rules-submission
+    title: Submission
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T17:24:57.665Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-activity-others
+    title: Activity.others
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T17:25:04.907Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-activity-unread
+    title: Activity.unread
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T17:25:11.827Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-routing-test-rulesnow
+    title: rulesNow
+    status: active
+    sourceFile: internal/execution/routing_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T17:25:39.370Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-routing
+  - id: SYM-m1-execution-routing-test-approvenow
+    title: approveNow
+    status: active
+    sourceFile: internal/execution/routing_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T17:25:46.419Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-routing
+  - id: SYM-m1-execution-routing-test-waiting
+    title: waiting
+    status: active
+    sourceFile: internal/execution/routing_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T17:25:53.476Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-routing
+  - id: SYM-m1-execution-routing-test-reservefor
+    title: reserveFor
+    status: active
+    sourceFile: internal/execution/routing_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T17:26:00.234Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-routing
+  - id: SYM-m1-execution-routing-test-testapprovecheckstherulesagain
+    title: TestApproveChecksTheRulesAgain
+    status: active
+    sourceFile: internal/execution/routing_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T17:26:06.626Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-routing
+  - id: SYM-m1-execution-routing-test-checkseconddecision
+    title: checkSecondDecision
+    status: active
+    sourceFile: internal/execution/routing_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T17:26:13.680Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-routing
+  - id: SYM-m1-execution-routing-test-testapprovecountsotherreservations
+    title: TestApproveCountsOtherReservations
+    status: active
+    sourceFile: internal/execution/routing_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T17:26:21.001Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-routing
+  - id: SYM-m1-execution-routing-test-testapprovefailsclosed
+    title: TestApproveFailsClosed
+    status: active
+    sourceFile: internal/execution/routing_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T17:26:28.387Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-routing
+  - id: SYM-m1-execution-routing-test-testsecondcheckisforapprovedintentsalone
+    title: TestSecondCheckIsForApprovedIntentsAlone
+    status: active
+    sourceFile: internal/execution/routing_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T17:26:35.488Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-routing
+  - id: SYM-m1-cmd-core-budgetledger-corrections-test-ledgerfixture-confirms
+    title: ledgerFixture.confirms
+    status: active
+    sourceFile: cmd/core/budgetledger_corrections_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:40:43.983Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-corrections-test-ledgerfixture-confirm
+    title: ledgerFixture.confirm
+    status: active
+    sourceFile: cmd/core/budgetledger_corrections_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:40:49.275Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-corrections-test-ledgerfixture-reservedfor
+    title: ledgerFixture.reservedFor
+    status: active
+    sourceFile: cmd/core/budgetledger_corrections_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:40:54.132Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-corrections-test-testcorrectiondownthenupfreesunitsonce
+    title: TestCorrectionDownThenUpFreesUnitsOnce
+    status: active
+    sourceFile: cmd/core/budgetledger_corrections_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:40:59.227Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-corrections-test-ledgerfixture-delivertwice
+    title: ledgerFixture.deliverTwice
+    status: active
+    sourceFile: cmd/core/budgetledger_corrections_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:41:04.197Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-corrections-test-ledgerfixture-intentevents
+    title: ledgerFixture.intentEvents
+    status: active
+    sourceFile: cmd/core/budgetledger_corrections_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:41:09.088Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-corrections-test-ledgerfixture-wantcorrectedfills
+    title: ledgerFixture.wantCorrectedFills
+    status: active
+    sourceFile: cmd/core/budgetledger_corrections_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:41:14.283Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-corrections-test-testcorrectionracingafilladdsup
+    title: TestCorrectionRacingAFillAddsUp
+    status: active
+    sourceFile: cmd/core/budgetledger_corrections_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:41:19.124Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-corrections-test-succeeded
+    title: succeeded
+    status: active
+    sourceFile: cmd/core/budgetledger_corrections_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:41:24.115Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-corrections-test-ledgerfixture-wantthreebooked
+    title: ledgerFixture.wantThreeBooked
+    status: active
+    sourceFile: cmd/core/budgetledger_corrections_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:41:28.771Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-corrections-test-testsettlingatbookedracingafill
+    title: TestSettlingAtBookedRacingAFill
+    status: active
+    sourceFile: cmd/core/budgetledger_corrections_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:41:32.895Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-corrections-test-testownersettlesatwhatisbooked
+    title: TestOwnerSettlesAtWhatIsBooked
+    status: active
+    sourceFile: cmd/core/budgetledger_corrections_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:41:37.361Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-corrections-test-ledgerfixture-settlethree
+    title: ledgerFixture.settleThree
+    status: active
+    sourceFile: cmd/core/budgetledger_corrections_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:41:41.723Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-corrections-test-ledgerfixture-wantended
+    title: ledgerFixture.wantEnded
+    status: active
+    sourceFile: cmd/core/budgetledger_corrections_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:41:46.222Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-corrections-test-testcorrectionafterthereleaseissettled
+    title: TestCorrectionAfterTheReleaseIsSettled
+    status: active
+    sourceFile: cmd/core/budgetledger_corrections_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:41:50.745Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-corrections-test-ledgerfixture-waiting
+    title: ledgerFixture.waiting
+    status: active
+    sourceFile: cmd/core/budgetledger_corrections_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:41:55.591Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-corrections-test-ledgerfixture-quoteat
+    title: ledgerFixture.quoteAt
+    status: active
+    sourceFile: cmd/core/budgetledger_corrections_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:42:00.658Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-corrections-test-testrulesarecheckedagainatapproval
+    title: TestRulesAreCheckedAgainAtApproval
+    status: active
+    sourceFile: cmd/core/budgetledger_corrections_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:42:05.615Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-corrections-test-ledgerfixture-wantwaitingwhiledown
+    title: ledgerFixture.wantWaitingWhileDown
+    status: active
+    sourceFile: cmd/core/budgetledger_corrections_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:42:10.601Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-corrections-test-ledgerfixture-wantapprovedonce
+    title: ledgerFixture.wantApprovedOnce
+    status: active
+    sourceFile: cmd/core/budgetledger_corrections_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:42:15.323Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-corrections-test-testtwoapprovalsofoneintentcountonce
+    title: TestTwoApprovalsOfOneIntentCountOnce
+    status: active
+    sourceFile: cmd/core/budgetledger_corrections_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:42:21.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-test-cancelof
+    title: cancelOf
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:42:25.916Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-execution-app-ledger-step-changes
+    title: step.changes
+    status: active
+    sourceFile: internal/execution/app/ledger.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:42:31.561Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-corrections-stored
+  - id: SYM-m1-execution-app-orders-approved
+    title: Approved
+    status: active
+    sourceFile: internal/execution/app/orders.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:42:36.589Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-approval-rechecks-rules
+  - id: SYM-m1-execution-app-settling-cancellation
+    title: Cancellation
+    status: active
+    sourceFile: internal/execution/app/settling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:42:41.675Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-corrections-stored
+  - id: SYM-m1-execution-app-settling-confirmed
+    title: Confirmed
+    status: active
+    sourceFile: internal/execution/app/settling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:42:46.761Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-corrections-stored
+  - id: SYM-m1-execution-app-settling-budgetledger-confirmcancel
+    title: BudgetLedger.ConfirmCancel
+    status: active
+    sourceFile: internal/execution/app/settling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:42:52.047Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-corrections-stored
+  - id: SYM-m1-execution-app-settling-step-cancel
+    title: step.cancel
+    status: active
+    sourceFile: internal/execution/app/settling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:42:57.156Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-corrections-stored
+  - id: SYM-m1-execution-app-settling-cancelled
+    title: cancelled
+    status: active
+    sourceFile: internal/execution/app/settling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:43:05.770Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-corrections-stored
+  - id: SYM-m1-execution-app-settling-step-correct
+    title: step.correct
+    status: active
+    sourceFile: internal/execution/app/settling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:43:12.839Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-corrections-stored
+  - id: SYM-m1-execution-app-settling-budgetledger-settle
+    title: BudgetLedger.Settle
+    status: active
+    sourceFile: internal/execution/app/settling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:43:19.773Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-app-settling-settledatbooked
+    title: SettledAtBooked
+    status: active
+    sourceFile: internal/execution/app/settling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:43:27.353Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-corrections-stored
+  - id: SYM-m1-execution-app-settling-budgetledger-settleatbooked
+    title: BudgetLedger.SettleAtBooked
+    status: active
+    sourceFile: internal/execution/app/settling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:43:32.963Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-corrections-stored
+  - id: SYM-m1-execution-app-settling-step-close
+    title: step.close
+    status: active
+    sourceFile: internal/execution/app/settling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:43:37.693Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-corrections-stored
+  - id: SYM-m1-execution-app-settling-placed-settle
+    title: Placed.settle
+    status: active
+    sourceFile: internal/execution/app/settling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:43:42.305Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-app-submit-rulebook
+    title: rulebook
+    status: active
+    sourceFile: internal/execution/app/submit.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:43:47.186Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-approval-rechecks-rules
+  - id: SYM-m1-execution-app-submit-budgetledger-rulebook
+    title: BudgetLedger.rulebook
+    status: active
+    sourceFile: internal/execution/app/submit.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:43:52.265Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-approval-rechecks-rules
+  - id: SYM-m1-execution-app-submit-budgetledger-state
+    title: BudgetLedger.state
+    status: active
+    sourceFile: internal/execution/app/submit.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:43:57.336Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-approval-rechecks-rules
+  - id: SYM-m1-execution-postgres-store-names
+    title: names
+    status: active
+    sourceFile: internal/execution/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:44:02.239Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-approval-rechecks-rules
+  - id: SYM-m1-execution-postgres-store-queueconfirmations
+    title: queueConfirmations
+    status: active
+    sourceFile: internal/execution/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:44:07.183Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-corrections-stored
+  - id: SYM-m1-execution-postgres-store-routingrow
+    title: routingRow
+    status: active
+    sourceFile: internal/execution/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:44:12.409Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-approval-rechecks-rules
+  - id: SYM-m1-execution-postgres-store-confirmationrow
+    title: confirmationRow
+    status: active
+    sourceFile: internal/execution/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:44:17.414Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-corrections-stored
+  - id: SYM-m1-execution-postgres-store-intentrow-confirm
+    title: intentRow.confirm
+    status: active
+    sourceFile: internal/execution/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T18:44:22.928Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-corrections-stored

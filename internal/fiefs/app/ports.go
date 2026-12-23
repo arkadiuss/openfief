@@ -171,9 +171,11 @@ type SleeveCash interface {
 // an amount or a quantity (GR-12).
 type Event struct {
 	// Kind is what changed and how: "fief." with the lifecycle's event,
-	// "intent." or "order." with the state it is in now, "fill.booked",
-	// "fill.outside_fief", "fill.unexplained" or "fill.unreadable", "breach." with the breach, "flow.valued". "kill.stands" and "kill.cleared"
-	// are of a Scope and of no one fief.
+	// "intent." or "order." with the state it is in now, "order.corrected" and
+	// "order.settled_at_booked", "fill.booked", or "fill." with why no fief took
+	// it, "breach." with the breach, "flow.valued". "kill.stands" and
+	// "kill.cleared" are of a Scope and of no one fief, as is a fill of an unknown
+	// intent.
 	Kind string
 	Fief fiefs.ID
 	// Intent is the intent the change is of, if any.
@@ -184,8 +186,8 @@ type Event struct {
 	Fill fiefs.FillID
 	// Approval is the owner's approval of the change, if it had one.
 	Approval fiefs.Approval
-	// Session is the owner's session behind a revoke or a close, which need no
-	// approval, for the audit entry (D-250).
+	// Session is the owner's session behind a revoke, a close or an order settled
+	// at what is booked, which need no approval, for the audit entry (D-250).
 	Session OwnerSessionID
 	At      time.Time
 }

@@ -372,9 +372,11 @@ jobs:
 
   images:
     # Multi-arch images with an SBOM, pushed and cosign-signed on main (D-17). Only the images a change can
-    # affect are built: on main, an unchanged image keeps the digest signed for an earlier commit, tagged for this
-    # one; on a pull request, it isn't built (images.yml, select). all_images on a manual run builds them all.
+    # affect are built: an unchanged image keeps the digest signed for an earlier commit, tagged for this one
+    # (images.yml, select). all_images on a manual run builds them all. Only main runs it: the write permissions
+    # below never reach a pull request's run (docs/dev/pipeline.md#permissions).
     name: images
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: check
     permissions:
       contents: read
@@ -382,7 +384,21 @@ jobs:
       id-token: write
     uses: ./.github/workflows/images.yml
     with:
+      # Repeats the job's if, so the push can't widen with it.
       push: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+      select: ${{ !(github.event_name == 'workflow_dispatch' && inputs.all_images) }}
+
+  images-build:
+    # Everywhere else, a pull request above all, the same images are built and nothing is pushed or signed: a
+    # separate workflow, because GitHub refuses to start a called workflow whose jobs ask for more than the caller
+    # grants (images-build.yml). An image the pull request can't affect isn't built.
+    name: images (build only)
+    if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
+    needs: check
+    permissions:
+      contents: read
+    uses: ./.github/workflows/images-build.yml
+    with:
       select: ${{ !(github.event_name == 'workflow_dispatch' && inputs.all_images) }}
       base: ${{ github.event.pull_request.base.sha || '' }}
 

@@ -1484,20 +1484,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-db1ce86f162a
   - type: implements
-    from: SYM-m1-execution-app-orders-budgetledger-confirmcancel
-    to: REQ-execution-lifecycle
-    created_at: 2026-12-23T11:17:13.015Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7f893104e658
-  - type: covered_by
-    from: SYM-m1-execution-app-orders-budgetledger-confirmcancel
-    to: TEST-core-budget-ledger
-    created_at: 2026-12-23T11:17:13.044Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f6e2b4f99e0a
-  - type: implements
     from: SYM-m1-execution-app-submit-judge-rule
     to: REQ-execution-policy-decision
     created_at: 2026-12-23T11:20:16.597Z
@@ -1546,3 +1532,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-10db2a22d752
+  - type: implements
+    from: SYM-m1-execution-app-settling-confirmed
+    to: REQ-execution-corrections-stored
+    created_at: 2026-12-23T18:42:50.453Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35e16b9a88b0
+  - type: covered_by
+    from: SYM-m1-execution-app-settling-confirmed
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:42:50.480Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fa9f30f747e

@@ -109,11 +109,11 @@ type Store interface {
 	// the orders and the intents alone: what else of them, or of the fief, can't be
 	// read doesn't matter.
 	OpenOrders(ctx context.Context, fief fiefs.ID) (OpenOrders, error)
-	// SubmittedSince returns when each intent of the fief's agent since from was
-	// submitted, whatever became of it.
-	SubmittedSince(ctx context.Context, fief fiefs.ID, from time.Time) ([]time.Time, error)
-	// Save stores where an intent and its order are now and the order's new
-	// fills. It fails with fiefsapp.ErrFillElsewhere for a fill whose execution
+	// SubmittedSince returns the intents the fief's agent submitted since from,
+	// whatever became of them.
+	SubmittedSince(ctx context.Context, fief fiefs.ID, from time.Time) ([]execution.Submission, error)
+	// Save stores where an intent and its order are now, the intent's routing
+	// decision, and the order's new fills and confirmations. It fails with fiefsapp.ErrFillElsewhere for a fill whose execution
 	// ID is booked to another order.
 	Save(ctx context.Context, p *Placed, at time.Time) error
 	// KeepUnbooked stores a fill no fief took, and says whether it did: false

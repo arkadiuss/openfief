@@ -35,7 +35,7 @@ type lateFill struct {
 func cancelled(t *testing.T, f *ledgerFixture) execution.IntentID {
 	t.Helper()
 	i := f.place(t, "fief-1", "buy-1", execution.SideBuy, 2)
-	_, err := f.ledger.ConfirmCancel(t.Context(), i, executionapp.Cancellation{Event: execution.EventCancel})
+	_, err := f.ledger.ConfirmCancel(t.Context(), i, cancelOf(execution.EventCancel, 0))
 	noErr(t, "cancelling", err)
 	return i
 }
@@ -82,7 +82,7 @@ func lateFills() map[string]lateFill {
 		"after a kill before the acceptance": suspends(func(t *testing.T, f *ledgerFixture) execution.IntentID {
 			t.Helper()
 			i := f.route(t, "fief-1", "buy-1", execution.SideBuy, 1)
-			_, err := f.ledger.ConfirmCancel(t.Context(), i.ID, executionapp.Cancellation{Event: execution.EventKill})
+			_, err := f.ledger.ConfirmCancel(t.Context(), i.ID, cancelOf(execution.EventKill, 0))
 			noErr(t, "killing", err)
 			return i.ID
 		}),
@@ -207,7 +207,7 @@ func TestCancelledOrderWithNothingFilledIsReleased(t *testing.T) {
 		"killed before the acceptance": func(t *testing.T, f *ledgerFixture) execution.IntentID {
 			t.Helper()
 			i := f.route(t, "fief-1", "buy-1", execution.SideBuy, 2)
-			_, err := f.ledger.ConfirmCancel(t.Context(), i.ID, executionapp.Cancellation{Event: execution.EventKill})
+			_, err := f.ledger.ConfirmCancel(t.Context(), i.ID, cancelOf(execution.EventKill, 0))
 			noErr(t, "killing", err)
 			return i.ID
 		},
@@ -296,7 +296,7 @@ func TestCommittedOrderTakesAFillItsCancelConfirmed(t *testing.T) {
 	f := newLedgerFixture(t)
 	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
 	i := f.place(t, "fief-1", "buy-1", execution.SideBuy, 2)
-	_, err := f.ledger.ConfirmCancel(t.Context(), i, executionapp.Cancellation{Event: execution.EventCancel, Filled: quantity(1)})
+	_, err := f.ledger.ConfirmCancel(t.Context(), i, cancelOf(execution.EventCancel, 1))
 	noErr(t, "cancelling", err)
 	if _, err = f.ledger.Settle(t.Context(), i); !errors.Is(err, execution.ErrFillsPending) {
 		t.Errorf("settling before the confirmed fill came: %v, want ErrFillsPending", err)

@@ -1259,3 +1259,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-03f993556e1b
+  - type: implements
+    from: SYM-m1-execution-correction-order-settleatbooked
+    to: REQ-execution-owner-settles
+    created_at: 2026-12-23T16:05:34.837Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd71a6369473
+  - type: covered_by
+    from: SYM-m1-execution-correction-order-settleatbooked
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:05:34.874Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5cb750c389b
+  - type: specified_by
+    from: REQ-execution-rules-at-routing
+    to: SCEN-execution-rules-at-routing
+    created_at: 2026-12-23T17:24:36.525Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6e143543337

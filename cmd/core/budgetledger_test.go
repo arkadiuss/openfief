@@ -294,6 +294,11 @@ func orderOf(i *execution.Intent) *execution.Order {
 	return &execution.Order{BrokerID: "order-" + execution.BrokerOrderID(i.ID), Account: "account-1", Quantity: i.Quantity, Limit: i.Limit}
 }
 
+// cancelOf is the first confirmation of a cancel, with filled units filled.
+func cancelOf(event execution.Event, filled int64) *executionapp.Cancellation {
+	return &executionapp.Cancellation{Event: event, Confirmation: execution.Confirmation{Filled: quantity(filled), Reference: "cancel-1", Received: 1}}
+}
+
 // fill reports a fill of the intent id's order.
 func (f *ledgerFixture) fill(t *testing.T, id execution.IntentID, fill *execution.Fill) (executionapp.Booked, error) {
 	t.Helper()
@@ -387,7 +392,7 @@ func buyPart(t *testing.T, f *ledgerFixture) {
 		_, err = f.fill(t, "buy-1", f.fillOf(t, id, 6))
 		noErr(t, "filling", err)
 	}
-	_, err = f.ledger.ConfirmCancel(ctx, "buy-1", executionapp.Cancellation{Event: execution.EventCancel, Filled: quantity(6)})
+	_, err = f.ledger.ConfirmCancel(ctx, "buy-1", cancelOf(execution.EventCancel, 6))
 	noErr(t, "cancelling", err)
 	_, err = f.ledger.Settle(ctx, "buy-1")
 	noErr(t, "settling", err)
@@ -598,7 +603,7 @@ func TestExitsWorkWhileTheSourcesAreDown(t *testing.T) {
 			if diff := cmp.Diff(want, out); diff != "" {
 				t.Errorf("the kill (-want +got):\n%s", diff)
 			}
-			_, err = f.ledger.ConfirmCancel(t.Context(), i, executionapp.Cancellation{Event: execution.EventKill, Filled: quantity(1)})
+			_, err = f.ledger.ConfirmCancel(t.Context(), i, cancelOf(execution.EventKill, 1))
 			noErr(t, "confirming the cancel", err)
 			_, err = f.ledger.Settle(t.Context(), i)
 			noErr(t, "settling", err)
@@ -728,7 +733,16 @@ func TestConstraintsRefuseWhatTheDomainNeverWrites(t *testing.T) {
 	f := newLedgerFixture(t)
 	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
 	f.buy(t, "fief-1", "buy-1", 2)
+	cancelled := f.place(t, "fief-1", "buy-3", execution.SideBuy, 1)
+	_, err := f.ledger.ConfirmCancel(t.Context(), cancelled, cancelOf(execution.EventCancel, 0))
+	noErr(t, "cancelling", err)
 	f.submit(t, "fief-1", "buy-2", execution.SideBuy, 1)
+	unbooked := func(values string) string {
+		return "INSERT INTO execution.unbooked_fill (account_id, execution_id, broker_order_id, units, price, fee, order_units, order_limit, currency, filled_at, kept_at, " +
+			"why, fief_id, intent_id, side, isin, symbol) SELECT account_id, execution_id, 'order-1', 1, 1, 0, 1, 1, 'PLN', filled_at, booked_at, " + values + ", '' FROM execution.fill"
+	}
+	_, err = f.pool.Exec(t.Context(), unbooked("'unexplained', 'fief-1', intent_id, 'buy', ''"))
+	noErr(t, "keeping a fill that is in order", err)
 	for _, sql := range []string{
 		"UPDATE fiefs.fief SET cost = -1",
 		"UPDATE fiefs.fief SET lease = 'NaN'",
@@ -751,8 +765,13 @@ func TestConstraintsRefuseWhatTheDomainNeverWrites(t *testing.T) {
 		"DELETE FROM fiefs.booking",
 		"UPDATE execution.fill SET units = 5",
 		"INSERT INTO execution.fill SELECT account_id, execution_id, intent_id, 2, units, price, fee, filled_at, booked_at FROM execution.fill",
-		"INSERT INTO execution.unbooked_fill SELECT 'account-1', execution_id, intent_id, 'lost', 'fief-1', 'order-1', 'buy', '', '', 1, 1, 0, 1, 1, 'PLN', now(), now() FROM execution.fill",
-		"INSERT INTO execution.unbooked_fill SELECT 'account-1', execution_id, intent_id, 'unexplained', 'fief-1', 'order-1', 'buy', NULL, '', 1, 1, 0, 1, 1, 'PLN', now(), now() FROM execution.fill",
+		unbooked("'lost', 'fief-1', intent_id, 'buy', ''"),
+		unbooked("'unexplained', 'fief-1', intent_id, 'buy', NULL"),
+		unbooked("'other_account', NULL, intent_id, 'buy', ''"),
+		unbooked("'other_account', 'fief-1', 'buy-9', 'buy', ''"),
+		"UPDATE execution.confirmation SET filled = 1",
+		"INSERT INTO execution.confirmation SELECT intent_id, 2, filled, 'cancel-2', broker_at, received, recorded_at FROM execution.confirmation",
+		"INSERT INTO execution.routing_decision VALUES ('buy-1', 'deny', '{}', 'test-1', now())",
 		"INSERT INTO execution.fill SELECT 'account-2', execution_id, intent_id, 2, units, price, fee, filled_at, booked_at FROM execution.fill",
 		"UPDATE execution.policy_decision SET outcome = 'deny'",
 		"UPDATE execution.intent SET units = 0",

@@ -1428,20 +1428,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-95ac910dc479
   - type: covered_by
-    from: SYM-m1-execution-rules-activity-since
-    to: TEST-execution-rules
-    created_at: 2026-12-23T10:26:08.105Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-89321652c41b
-  - type: implements
-    from: SYM-m1-execution-rules-activity-since
-    to: REQ-execution-rule-types
-    created_at: 2026-12-23T10:26:08.148Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4b0001b64565
-  - type: covered_by
     from: SYM-m1-execution-rules-priceband
     to: TEST-execution-rules
     created_at: 2026-12-23T10:27:11.616Z
@@ -1511,3 +1497,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e71d47f089fd
+  - type: executable_for
+    from: SYM-m1-execution-correction-test-end
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:10:20.556Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-021ce076748e

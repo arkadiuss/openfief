@@ -27,6 +27,9 @@ var _ app.Store = (*Store)(nil)
 // errTooLong reports a number longer than the kernel reads back.
 var errTooLong = errors.New("a number too long to store")
 
+// errConfirmed reports an order that doesn't say what its last confirmation does.
+var errConfirmed = errors.New("the order and its last confirmation disagree")
+
 // Store keeps the intents in the execution schema. It implements app.Store.
 type Store struct {
 	db DB
@@ -86,6 +89,15 @@ func nums(ds ...kernel.Decimal) ([]string, error) {
 	return out, nil
 }
 
+// names returns the rules' names, never nil.
+func names(rules []execution.RuleID) []string {
+	out := make([]string, 0, len(rules))
+	for _, r := range rules {
+		out = append(out, string(r))
+	}
+	return out
+}
+
 // Insert stores the intent i with its decision.
 func (s *Store) Insert(ctx context.Context, i *execution.Intent, at time.Time) error {
 	n, err := nums(i.Quantity.Decimal(), i.Limit.Amount())
@@ -99,14 +111,10 @@ func (s *Store) Insert(ctx context.Context, i *execution.Intent, at time.Time) e
 		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $13)`,
 		string(i.ID), string(i.Fief), string(i.Origin), string(i.Side), i.Instrument.ISIN.String(), i.Instrument.Symbol, n[0], n[1],
 		i.Limit.Currency().String(), i.ThesisVersion, string(i.State), string(i.Route), at)
-	rules := make([]string, 0, len(i.Decision.Rules))
-	for _, r := range i.Decision.Rules {
-		rules = append(rules, string(r))
-	}
 	b.Queue(`
 		INSERT INTO execution.policy_decision (intent_id, outcome, rules, policy_version, reservation_id, decided_at)
 		VALUES ($1, $2, $3, $4, NULLIF($5, ''), $6)`,
-		string(i.ID), string(i.Decision.Outcome), rules, i.Decision.PolicyVersion, string(i.Decision.Reservation), at)
+		string(i.ID), string(i.Decision.Outcome), names(i.Decision.Rules), i.Decision.PolicyVersion, string(i.Decision.Reservation), at)
 	err = s.send(ctx, b)
 	if violates(err, "intent_pkey") {
 		return app.ErrIntentExists
@@ -127,26 +135,33 @@ func (s *Store) Fief(ctx context.Context, id execution.IntentID) (fiefs.ID, erro
 	return fiefs.ID(fief), nil
 }
 
-// SubmittedSince returns when the fief's agent submitted each intent since from.
-func (s *Store) SubmittedSince(ctx context.Context, fief fiefs.ID, from time.Time) ([]time.Time, error) {
+// SubmittedSince returns the intents the fief's agent submitted since from.
+func (s *Store) SubmittedSince(ctx context.Context, fief fiefs.ID, from time.Time) ([]execution.Submission, error) {
 	rows, err := s.db.Query(ctx, `
-		SELECT submitted_at FROM execution.intent WHERE fief_id = $1 AND submitted_at >= $2 AND origin = 'agent' ORDER BY submitted_at`,
+		SELECT intent_id, submitted_at FROM execution.intent WHERE fief_id = $1 AND submitted_at >= $2 AND origin = 'agent' ORDER BY submitted_at`,
 		string(fief), from)
 	if err != nil {
 		return nil, fmt.Errorf("reading the fief's activity: %w", err)
 	}
-	out, err := pgx.CollectRows(rows, pgx.RowTo[time.Time])
+	out, err := pgx.CollectRows(rows, pgx.RowToStructByPos[execution.Submission])
 	if err != nil {
 		return nil, fmt.Errorf("reading the fief's activity: %w", err)
 	}
 	return out, nil
 }
 
-// Save stores where p's intent and order are now, and the order's new fills.
+// Save stores where p's intent and order are now, the intent's routing decision
+// and the order's new fills and confirmations.
 func (s *Store) Save(ctx context.Context, p *app.Placed, at time.Time) error {
 	b := &pgx.Batch{}
 	b.Queue("UPDATE execution.intent SET state = $2, route = $3, changed_at = $4 WHERE intent_id = $1",
 		string(p.Intent.ID), string(p.Intent.State), string(p.Intent.Route), at)
+	if d := &p.Intent.RoutingDecision; d.Outcome != "" {
+		b.Queue(`
+			INSERT INTO execution.routing_decision (intent_id, outcome, rules, policy_version, decided_at)
+			VALUES ($1, $2, $3, $4, $5) ON CONFLICT (intent_id) DO NOTHING`,
+			string(p.Intent.ID), string(d.Outcome), names(d.Rules), d.PolicyVersion, at)
+	}
 	if p.Order != nil {
 		if err := s.queueOrder(ctx, b, p.Order, at); err != nil {
 			return err
@@ -303,13 +318,17 @@ func (s *Store) Account(ctx context.Context, fief fiefs.ID) (ledger.AccountID, e
 const readIntents = `
 	SELECT i.intent_id, i.fief_id, i.origin, i.side, i.isin, i.symbol, i.units::text, i.limit_price::text, i.currency, i.thesis_version, i.state, i.route,
 		d.outcome, d.rules, d.policy_version, COALESCE(d.reservation_id, ''),
+		COALESCE(r.outcome, ''), r.rules, COALESCE(r.policy_version, ''),
 		(SELECT json_build_object('account', o.account_id, 'broker', o.broker_order_id, 'units', o.units::text, 'limit', o.limit_price::text,
-				'state', o.state, 'confirmed', o.confirmed_filled::text, 'forReconciler', o.for_reconciler)
+				'state', o.state, 'confirmed', o.confirmed_filled::text, 'settled', o.settled, 'forReconciler', o.for_reconciler)
 			FROM execution.broker_order o WHERE o.intent_id = i.intent_id),
 		(SELECT COALESCE(json_agg(json_build_object('id', f.execution_id, 'units', f.units::text, 'price', f.price::text, 'fee', f.fee::text,
 				'at', f.filled_at) ORDER BY f.seq), '[]')
-			FROM execution.fill f WHERE f.intent_id = i.intent_id)
-	FROM execution.intent i LEFT JOIN execution.policy_decision d USING (intent_id)`
+			FROM execution.fill f WHERE f.intent_id = i.intent_id),
+		(SELECT COALESCE(json_agg(json_build_object('filled', c.filled::text, 'reference', c.reference, 'at', c.broker_at, 'received', c.received)
+				ORDER BY c.seq), '[]')
+			FROM execution.confirmation c WHERE c.intent_id = i.intent_id)
+	FROM execution.intent i LEFT JOIN execution.policy_decision d USING (intent_id) LEFT JOIN execution.routing_decision r USING (intent_id)`
 
 // Intent returns the intent id.
 func (s *Store) Intent(ctx context.Context, id execution.IntentID) (app.Placed, error) {
@@ -374,7 +393,8 @@ func (s *Store) send(ctx context.Context, b *pgx.Batch) error {
 	return nil
 }
 
-// queueOrder queues the order o and those of its fills that aren't stored yet.
+// queueOrder queues the order o and those of its fills and confirmations that
+// aren't stored yet.
 func (s *Store) queueOrder(ctx context.Context, b *pgx.Batch, o *execution.Order, at time.Time) error {
 	n, err := nums(o.Quantity.Decimal(), o.Limit.Amount(), o.ConfirmedFilled.Decimal())
 	if err != nil {
@@ -382,17 +402,24 @@ func (s *Store) queueOrder(ctx context.Context, b *pgx.Batch, o *execution.Order
 	}
 	b.Queue(`
 		INSERT INTO execution.broker_order (
-			intent_id, account_id, broker_order_id, units, limit_price, state, confirmed_filled, for_reconciler, created_at, changed_at)
-		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $9)
+			intent_id, account_id, broker_order_id, units, limit_price, state, confirmed_filled, settled, for_reconciler, created_at, changed_at)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $10)
 		ON CONFLICT (intent_id) DO UPDATE SET
 			account_id = EXCLUDED.account_id, broker_order_id = EXCLUDED.broker_order_id,
-			state = EXCLUDED.state, confirmed_filled = EXCLUDED.confirmed_filled, for_reconciler = EXCLUDED.for_reconciler, changed_at = EXCLUDED.changed_at`,
-		string(o.Intent), string(o.Account), string(o.BrokerID), n[0], n[1], string(o.State), n[2], o.ForReconciler, at)
-	var stored int
-	if err := s.db.QueryRow(ctx, "SELECT count(*) FROM execution.fill WHERE intent_id = $1", string(o.Intent)).Scan(&stored); err != nil {
-		return fmt.Errorf("counting the order's fills: %w", err)
+			state = EXCLUDED.state, confirmed_filled = EXCLUDED.confirmed_filled,
+			settled = EXCLUDED.settled, for_reconciler = EXCLUDED.for_reconciler, changed_at = EXCLUDED.changed_at`,
+		string(o.Intent), string(o.Account), string(o.BrokerID), n[0], n[1], string(o.State), n[2], o.Settled, o.ForReconciler, at)
+	var fills, confirmations int
+	err = s.db.QueryRow(ctx, `
+		SELECT (SELECT count(*) FROM execution.fill WHERE intent_id = $1), (SELECT count(*) FROM execution.confirmation WHERE intent_id = $1)`,
+		string(o.Intent)).Scan(&fills, &confirmations)
+	if err != nil {
+		return fmt.Errorf("counting the order's fills and confirmations: %w", err)
 	}
-	for j := stored; j < len(o.Fills); j++ {
+	if err := queueConfirmations(b, o, confirmations, at); err != nil {
+		return err
+	}
+	for j := fills; j < len(o.Fills); j++ {
 		f := &o.Fills[j]
 		n, err := nums(f.Quantity.Decimal(), f.Price.Amount(), f.Fee.Amount())
 		if err != nil {
@@ -402,6 +429,25 @@ func (s *Store) queueOrder(ctx context.Context, b *pgx.Batch, o *execution.Order
 			INSERT INTO execution.fill (account_id, execution_id, intent_id, seq, units, price, fee, filled_at, booked_at)
 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
 			string(o.Account), string(f.ID), string(o.Intent), j+1, n[0], n[1], n[2], f.At, at)
+	}
+	return nil
+}
+
+// queueConfirmations queues the order's confirmations but the first stored ones.
+func queueConfirmations(b *pgx.Batch, o *execution.Order, stored int, at time.Time) error {
+	for j := stored; j < len(o.Confirmations); j++ {
+		c := &o.Confirmations[j]
+		n, err := nums(c.Filled.Decimal())
+		if err != nil {
+			return err
+		}
+		var brokerAt *time.Time
+		if !c.At.IsZero() {
+			brokerAt = &c.At
+		}
+		b.Queue(`
+			INSERT INTO execution.confirmation (intent_id, seq, filled, reference, broker_at, received, recorded_at)
+			VALUES ($1, $2, $3, $4, $5, $6, $7)`, string(o.Intent), j+1, n[0], c.Reference, brokerAt, c.Received, at)
 	}
 	return nil
 }
@@ -435,8 +481,17 @@ type intentRow struct {
 	outcome                                                      string
 	rules                                                        []execution.RuleID
 	policyVersion, reservation                                   string
+	routing                                                      routingRow
 	order                                                        *orderRow
 	fills                                                        []fillRow
+	confirmations                                                []confirmationRow
+}
+
+// routingRow is an intent's routing decision, all empty when it has none.
+type routingRow struct {
+	outcome       string
+	rules         []execution.RuleID
+	policyVersion string
 }
 
 type orderRow struct {
@@ -446,7 +501,15 @@ type orderRow struct {
 	Limit         string `json:"limit"`
 	State         string `json:"state"`
 	Confirmed     string `json:"confirmed"`
+	Settled       bool   `json:"settled"`
 	ForReconciler bool   `json:"forReconciler"`
+}
+
+type confirmationRow struct {
+	Filled    string     `json:"filled"`
+	Reference string     `json:"reference"`
+	At        *time.Time `json:"at"`
+	Received  int64      `json:"received"`
 }
 
 type fillRow struct {
@@ -460,7 +523,8 @@ type fillRow struct {
 func scanIntent(row pgx.CollectableRow) (intentRow, error) {
 	var r intentRow
 	err := row.Scan(&r.id, &r.fief, &r.origin, &r.side, &r.isin, &r.symbol, &r.units, &r.limit, &r.currency, &r.thesisVersion, &r.state, &r.route,
-		&r.outcome, &r.rules, &r.policyVersion, &r.reservation, &r.order, &r.fills)
+		&r.outcome, &r.rules, &r.policyVersion, &r.reservation,
+		&r.routing.outcome, &r.routing.rules, &r.routing.policyVersion, &r.order, &r.fills, &r.confirmations)
 	if err != nil {
 		return intentRow{}, fmt.Errorf("scanning an intent: %w", err)
 	}
@@ -481,18 +545,36 @@ func (r *intentRow) placed() (app.Placed, error) {
 		Decision: execution.PolicyDecision{
 			Outcome: execution.Outcome(r.outcome), Rules: r.rules, PolicyVersion: r.policyVersion, Reservation: fiefs.ReservationID(r.reservation),
 		},
+		RoutingDecision: execution.PolicyDecision{Outcome: execution.Outcome(r.routing.outcome), Rules: r.routing.rules, PolicyVersion: r.routing.policyVersion},
 	}}
 	if o := r.order; o != nil {
 		p.Order = &execution.Order{
 			Intent: p.Intent.ID, Side: p.Intent.Side, BrokerID: execution.BrokerOrderID(o.Broker), Account: ledger.AccountID(o.Account),
 			Quantity: decode(d, o.Units, kernel.ParseQuantity), Limit: d.money(o.Limit), State: execution.OrderState(o.State),
-			ConfirmedFilled: decode(d, o.Confirmed, kernel.ParseQuantity), ForReconciler: o.ForReconciler,
+			ConfirmedFilled: decode(d, o.Confirmed, kernel.ParseQuantity), Settled: o.Settled, ForReconciler: o.ForReconciler,
 		}
 		for i := range r.fills {
 			p.Order.Fills = append(p.Order.Fills, r.fills[i].fill(d))
 		}
+		r.confirm(d, p.Order)
 	}
 	return p, d.err
+}
+
+// confirm gives the order its confirmations, the last of which has to say what
+// the order does.
+func (r *intentRow) confirm(d *decoder, o *execution.Order) {
+	for i := range r.confirmations {
+		row := &r.confirmations[i]
+		c := execution.Confirmation{Filled: decode(d, row.Filled, kernel.ParseQuantity), Reference: row.Reference, Received: row.Received}
+		if row.At != nil {
+			c.At = row.At.UTC()
+		}
+		o.Confirmations = append(o.Confirmations, c)
+	}
+	if n := len(o.Confirmations); n > 0 && !o.Confirmations[n-1].Filled.Equal(o.ConfirmedFilled) && d.err == nil {
+		d.err = errConfirmed
+	}
 }
 
 // fill decodes the row.

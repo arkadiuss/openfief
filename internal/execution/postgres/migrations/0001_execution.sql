@@ -41,6 +41,17 @@ CREATE TABLE execution.policy_decision (
     CONSTRAINT decision_only_allow_reserves CHECK ((outcome = 'allow') = (reservation_id IS NOT NULL))
 );
 
+-- The rules' second decision, on an intent the owner approved, never changed (P-85): an allow that routed it or the deny
+-- that released it. The first one names its reservation.
+CREATE TABLE execution.routing_decision (
+    intent_id      text PRIMARY KEY REFERENCES execution.intent (intent_id),
+    outcome        text   NOT NULL CHECK (outcome IN ('allow', 'deny')),
+    rules          text[] NOT NULL,
+    policy_version text   NOT NULL CHECK (policy_version <> ''),
+    decided_at     timestamptz NOT NULL,
+    CONSTRAINT routing_deny_names_rule CHECK (outcome <> 'deny' OR cardinality(rules) > 0)
+);
+
 -- The one order of a routed intent. An order cancelled before the broker accepted it has no broker ID.
 CREATE TABLE execution.broker_order (
     intent_id        text PRIMARY KEY REFERENCES execution.intent (intent_id),
@@ -49,14 +60,31 @@ CREATE TABLE execution.broker_order (
     units            execution.units  NOT NULL CHECK (units > 0),
     limit_price      execution.amount NOT NULL CHECK (limit_price > 0),
     state            text NOT NULL CHECK (state IN ('working', 'partially_filled', 'filled', 'cancelled', 'committed', 'reconciled')),
-    -- What the broker's cancel confirmed filled in all.
+    -- What the broker's cancel confirmed filled in all, as its last confirmation says.
     confirmed_filled execution.units NOT NULL,
+    -- The owner settled it at what was booked: the confirmed fills that never came are awaited no longer.
+    settled          boolean NOT NULL,
     for_reconciler   boolean NOT NULL,
     created_at       timestamptz NOT NULL,
     changed_at       timestamptz NOT NULL,
     UNIQUE (intent_id, account_id)
 );
 CREATE UNIQUE INDEX broker_order_broker_id ON execution.broker_order (account_id, broker_order_id) WHERE broker_order_id <> '';
+
+-- Every confirmation of an order's cancel that was taken, in the order they were: the first, and those that corrected
+-- it (P-82). broker_at is the broker's own time of one, where it gives it, and received the order the connector got
+-- them in.
+CREATE TABLE execution.confirmation (
+    intent_id   text NOT NULL REFERENCES execution.broker_order (intent_id),
+    seq         integer NOT NULL CHECK (seq >= 1),
+    filled      execution.units NOT NULL,
+    reference   text NOT NULL CHECK (reference <> ''),
+    broker_at   timestamptz,
+    received    bigint NOT NULL CHECK (received >= 1),
+    recorded_at timestamptz NOT NULL,
+    PRIMARY KEY (intent_id, seq),
+    UNIQUE (intent_id, received)
+);
 
 -- One row per fill the broker reported, under its account and execution ID, so a fill reported again is not a second
 -- one (D-247), and one of another broker's with the same ID is not taken for it.
@@ -124,6 +152,10 @@ END
 $$;
 
 CREATE TRIGGER policy_decision_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON execution.policy_decision
+    FOR EACH STATEMENT EXECUTE FUNCTION execution.refuse_change();
+CREATE TRIGGER routing_decision_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON execution.routing_decision
+    FOR EACH STATEMENT EXECUTE FUNCTION execution.refuse_change();
+CREATE TRIGGER confirmation_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON execution.confirmation
     FOR EACH STATEMENT EXECUTE FUNCTION execution.refuse_change();
 CREATE TRIGGER fill_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON execution.fill
     FOR EACH STATEMENT EXECUTE FUNCTION execution.refuse_change();

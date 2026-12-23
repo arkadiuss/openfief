@@ -1518,3 +1518,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0ad3733cfcd0
+  - type: verified_by
+    from: SCEN-execution-approval-rechecks-rules
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:37:37.226Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d517cb5e7176

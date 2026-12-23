@@ -1343,3 +1343,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2cbe21229644
+  - type: implements
+    from: SYM-m1-execution-app-ledger-step-changes
+    to: REQ-execution-corrections-stored
+    created_at: 2026-12-23T18:42:34.899Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8215e467fb1c
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-step-changes
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:42:34.919Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ace02154e78
+  - type: implements
+    from: SYM-m1-execution-app-submit-budgetledger-state
+    to: REQ-execution-approval-rechecks-rules
+    created_at: 2026-12-23T18:44:00.596Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fc1836980d6
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-state
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:44:00.615Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1cf421dbc754
+  - type: implements
+    from: SYM-m1-execution-postgres-store-intentrow-confirm
+    to: REQ-execution-corrections-stored
+    created_at: 2026-12-23T18:44:26.682Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0aa1c77a8ba8
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-intentrow-confirm
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:44:26.702Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3bfed39a142

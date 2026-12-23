@@ -38,11 +38,12 @@ type imageChoice struct {
 }
 
 // imageInputs are the paths every image is built from besides its own package closure and Dockerfile:
-// module files the Dockerfiles copy, the workflow and action that build them, and this selector.
+// module files the Dockerfiles copy, the workflows and action that build them, and this selector.
 func imageInputs() []string {
 	return []string{
 		"go.mod", "go.sum", "go.work", "go.work.sum", "sdk/go/go.mod", "sdk/go/go.sum", ".dockerignore",
-		".github/workflows/images.yml", ".github/actions/setup", "scripts/ci-images.sh", "tools/affected",
+		".github/workflows/images.yml", ".github/workflows/images-build.yml", ".github/actions/setup",
+		"scripts/ci-images.sh", "tools/affected",
 	}
 }
 

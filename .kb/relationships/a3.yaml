@@ -1567,3 +1567,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-22d84d8157f3
+  - type: implements
+    from: SYM-m1-execution-app-settling-step-close
+    to: REQ-execution-corrections-stored
+    created_at: 2026-12-23T18:43:40.741Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75e751140893
+  - type: covered_by
+    from: SYM-m1-execution-app-settling-step-close
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:43:40.773Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09f062ee4ef2
+  - type: implements
+    from: SYM-m1-execution-postgres-store-queueconfirmations
+    to: REQ-execution-corrections-stored
+    created_at: 2026-12-23T18:44:10.676Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9f320c76ad0
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-queueconfirmations
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:44:10.703Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32f88a2b91be

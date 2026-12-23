@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d242-1-six-rule-types-as-pure-functions",
+  "sourceFile": "internal/execution/rules.go",
+  "symbol": "rateLimit",
+  "verdict": "keeps",
+  "note": "The rule types are the same six pure functions; the rate limit now leaves the intent under evaluation out of its count by its ID.",
+  "statementHash": "sha256:1bbef71ddcc9fb967b68e508dccc043729c49831fd045151f2a156b111ec520f",
+  "codeHash": "sha256:8f3280b908f3f294eddcf0757f6a72f041086b4e3440c5c3bc9d1604cbb4bdca",
+  "startLine": 296,
+  "endLine": 314,
+  "recordedAt": "2026-12-23T17:34:00.994Z"
+}

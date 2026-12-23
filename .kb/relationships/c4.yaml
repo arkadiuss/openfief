@@ -1427,3 +1427,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9c6a7f263219
+  - type: implements
+    from: SYM-m1-execution-app-settling-placed-settle
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T18:43:45.616Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f23c6be3b397
+  - type: covered_by
+    from: SYM-m1-execution-app-settling-placed-settle
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:43:45.635Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c4805445cf5
