@@ -91,6 +91,11 @@ External facts the design and proposals draw on, as found on the date shown. Thi
   - Account updates: "unless there is a position change this information is updated at a fixed interval of three minutes". https://interactivebrokers.github.io/tws-api/account_updates.html
   - Account summary: the changed values are returned every three minutes, and that frequency "cannot be changed". https://interactivebrokers.github.io/tws-api/account_summary.html
   - Not stated: whether a position change also refreshes the cash values at once. Not measured: nothing here was run against a paper account.
+- **[R-39]** (2026-12-23) Corrected executions and fees at IBKR, read from the TWS API documentation (marked deprecated in favour of IBKR Campus) and IBKR's commission page.
+  - A correction arrives as one more execution "with all parameters identical except for the execID", which "will differ only in the digits after the final period": an ID ending in ".02" corrects the one ending in ".01". https://interactivebrokers.github.io/tws-api/executions_commissions.html https://interactivebrokers.github.io/tws-api/classIBApi_1_1Execution.html
+  - A commission report names a currency of its own, "the reporting currency", apart from the contract's. https://interactivebrokers.github.io/tws-api/classIBApi_1_1CommissionReport.html
+  - IBKR quotes its commission for shares in Poland in PLN: tiered, 0.05% of the trade's value with a minimum of PLN 5 and a maximum of PLN 125 an order; fixed, 0.1% with a minimum of PLN 15. The tiered structure passes on some of the venues' fees and rebates. https://www.interactivebrokers.com/en/pricing/commissions-stocks-europe.php
+  - Not found: how a cancelled execution is reported through the API, and whether a share commission is ever charged in the account's base currency and not the instrument's.
 - **[R-5]** (2026-10-25) Polish treasury bonds have no API from obligacjeskarbowe.pl or PKO BP. Valuation is deterministic from series terms plus GUS CPI data. Open-source valuers: https://github.com/maciekmm/obligacje (MIT) and https://github.com/krbob/edo-calculator
 
 - **[R-16]** (2026-10-28) End-of-day market data for Warsaw, LSE, Xetra and Euronext holdings, bring-your-own-key:
