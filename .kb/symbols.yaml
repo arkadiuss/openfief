@@ -254962,6 +254962,8 @@ symbols:
       - type: implements
         target: REQ-decision-d245-1-a-kill-sells-nothing
       - type: implements
+        target: REQ-decision-d275-1-kill-voids-approvals
+      - type: implements
         target: REQ-execution-lifecycle
   - id: SYM-m1-execution-intent-intent-brokerreject
     title: Intent.BrokerReject
@@ -256646,6 +256648,8 @@ symbols:
       - type: implements
         target: REQ-decision-d239-12-suspended-change-stays-suspended
       - type: implements
+        target: REQ-decision-d239-13-approved-back-to-proposed
+      - type: implements
         target: REQ-fiefs-lifecycle
   - id: SYM-m1-fiefs-lifecycle-transition
     title: Transition
@@ -256663,6 +256667,8 @@ symbols:
         target: REQ-decision-d239-1-fief-lifecycle-states
       - type: implements
         target: REQ-decision-d239-12-suspended-change-stays-suspended
+      - type: implements
+        target: REQ-decision-d239-13-approved-back-to-proposed
       - type: implements
         target: REQ-fiefs-lifecycle
   - id: SYM-m1-execution-brokertest-brokertest-test-activefief
@@ -269840,3 +269846,61 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-audit-upgrade
+  - id: SYM-m1-fiefs-lifecycle-voiding
+    title: Voiding
+    status: active
+    sourceFile: internal/fiefs/lifecycle.go
+    origin:
+      kind: agent
+      ref: D-239, D-275 and D-276 in docs/DESIGN.md as 8b73b36e adopts them, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T20:24:45.653Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-voided-approval
+  - id: SYM-m1-fiefs-lifecycle-voidings
+    title: Voidings
+    status: active
+    sourceFile: internal/fiefs/lifecycle.go
+    origin:
+      kind: agent
+      ref: D-239, D-275 and D-276 in docs/DESIGN.md as 8b73b36e adopts them, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T20:24:52.110Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-voided-approval
+  - id: SYM-m1-fiefs-fief-fief-voidapproval
+    title: Fief.VoidApproval
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: D-239, D-275 and D-276 in docs/DESIGN.md as 8b73b36e adopts them, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T20:24:59.859Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-decision-d239-13-approved-back-to-proposed
+      - type: implements
+        target: REQ-decision-d275-1-kill-voids-approvals
+      - type: implements
+        target: REQ-fiefs-voided-approval
+  - id: SYM-m1-fiefs-fief-test-testvoidapproval
+    title: TestVoidApproval
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: D-239, D-275 and D-276 in docs/DESIGN.md as 8b73b36e adopts them, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T20:25:09.503Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief

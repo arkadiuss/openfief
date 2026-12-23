@@ -1462,3 +1462,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-96b15dc47d62
+  - type: depends_on
+    from: REQ-execution-lifecycle
+    to: REQ-decision-d275-1-kill-voids-approvals
+    created_at: 2026-12-23T20:24:35.353Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5dc32c80ecf2

@@ -1364,3 +1364,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-19ab8df80631
+  - type: validates
+    from: TEST-execution-lifecycle
+    to: REQ-decision-d275-1-kill-voids-approvals
+    created_at: 2026-12-23T20:24:27.761Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6218a238c84b

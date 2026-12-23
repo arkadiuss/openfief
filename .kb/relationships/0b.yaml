@@ -1231,3 +1231,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9264ea2adc65
+  - type: depends_on
+    from: REQ-fiefs-lifecycle
+    to: REQ-decision-d239-13-approved-back-to-proposed
+    created_at: 2026-12-23T20:24:20.211Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57d68620eac1
+  - type: depends_on
+    from: REQ-fiefs-lifecycle
+    to: REQ-decision-d275-1-kill-voids-approvals
+    created_at: 2026-12-23T20:24:33.363Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94d3be4126a4

@@ -1301,3 +1301,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-17375371e5a5
+  - type: specified_by
+    from: REQ-decision-d275-1-kill-voids-approvals
+    to: SCEN-fiefs-voided-approval
+    created_at: 2026-12-23T20:24:23.531Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a760ed39374
+  - type: specified_by
+    from: REQ-decision-d275-1-kill-voids-approvals
+    to: SCEN-execution-lifecycle
+    created_at: 2026-12-23T20:24:23.603Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ddbd354ed65

@@ -43,10 +43,11 @@ func fiefMethods(t *testing.T) map[fiefs.Event]func(*fiefs.Fief) (fiefs.Fief, er
 		fiefs.EventApprove: func(f *fiefs.Fief) (fiefs.Fief, error) {
 			return f.Approve(&fiefs.Terms{Approval: "passkey-0", Account: fiefs.ConnectionTrading, Mode: fiefs.ModeApproveEach, DrawdownLimit: kernel.NewDecimal(50, 0)})
 		},
-		fiefs.EventReject:   (*fiefs.Fief).Reject,
-		fiefs.EventWithdraw: (*fiefs.Fief).Withdraw,
-		fiefs.EventActivate: (*fiefs.Fief).Activate,
-		fiefs.EventExpire:   (*fiefs.Fief).Expire,
+		fiefs.EventReject:       (*fiefs.Fief).Reject,
+		fiefs.EventWithdraw:     (*fiefs.Fief).Withdraw,
+		fiefs.EventActivate:     (*fiefs.Fief).Activate,
+		fiefs.EventExpire:       (*fiefs.Fief).Expire,
+		fiefs.EventVoidApproval: func(f *fiefs.Fief) (fiefs.Fief, error) { return f.VoidApproval(fiefs.VoidingKill) },
 		fiefs.EventChangeLease: func(f *fiefs.Fief) (fiefs.Fief, error) {
 			next, _, err := f.ChangeLease(lease(t, "6000"), "passkey-1", worth(t, "5000"))
 			if err != nil {
@@ -113,6 +114,39 @@ func checkFiefMethod(t *testing.T, from fiefs.State, event fiefs.Event) {
 	}
 }
 
+// TestVoidApproval checks that a kill and the removal of the approving passkey
+// each return an approved fief to proposed as it was before that approval, apart
+// from the reason, which is recorded until it leaves proposed (D-239): its lease
+// stays, and its mode, gains, ceiling and drawdown limit are gone. It can't be
+// activated without a new approval, whose own terms then hold.
+func TestVoidApproval(t *testing.T) {
+	t.Parallel()
+	for _, why := range fiefs.Voidings() {
+		t.Run(string(why), func(t *testing.T) {
+			t.Parallel()
+			proposed := fiefIn(t, fiefs.StateProposed)
+			first := then(t)(proposed.Approve(&fiefs.Terms{
+				Approval: "passkey-0", Account: fiefs.ConnectionTrading, Mode: fiefs.ModeAutotrade,
+				Gains: fiefs.GainsCompound, Ceiling: pln(t, "9000"), DrawdownLimit: percent(50),
+			}))
+			voided := then(t)(first.VoidApproval(why))
+			want := *proposed
+			want.Voided = why
+			if !reflect.DeepEqual(*voided, want) {
+				t.Errorf("voided = %+v; want %+v", *voided, want)
+			}
+			if _, err := voided.Activate(); !errors.Is(err, fiefs.ErrTransition) {
+				t.Errorf("activating it: err = %v; want ErrTransition", err)
+			}
+			terms := fiefs.Terms{Approval: "passkey-1", Account: fiefs.ConnectionTrading, Mode: fiefs.ModeDraftOnly, DrawdownLimit: percent(10)}
+			again, fresh := then(t)(voided.Approve(&terms)), then(t)(proposed.Approve(&terms))
+			if !reflect.DeepEqual(again, fresh) {
+				t.Errorf("approved again = %+v; want %+v, as if approved once", again, fresh)
+			}
+		})
+	}
+}
+
 // TestFiefGuards checks what an edge or an operation needs of the fief beyond
 // its state.
 func TestFiefGuards(t *testing.T) {
@@ -122,6 +156,10 @@ func TestFiefGuards(t *testing.T) {
 		run  func(t *testing.T) error
 		want error
 	}{
+		{"voiding an approval for an unknown cause", func(t *testing.T) error {
+			t.Helper()
+			return errOf(fiefIn(t, fiefs.StateApproved).VoidApproval("boredom"))
+		}, fiefs.ErrInvalidFief},
 		{"closing an active fief with a reservation", func(t *testing.T) error {
 			t.Helper()
 			f := reserved(t, fiefIn(t, fiefs.StateActive), "10")

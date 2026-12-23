@@ -1364,3 +1364,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-af217411d3ee
+  - type: executable_for
+    from: SYM-m1-fiefs-fief-test-testvoidapproval
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T20:25:13.510Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0220217e3a52

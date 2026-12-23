@@ -993,3 +993,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-33a5dcd625a5
+  - type: specified_by
+    from: REQ-decision-d239-13-approved-back-to-proposed
+    to: SCEN-fiefs-voided-approval
+    created_at: 2026-12-23T20:23:55.677Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c183d09153b3

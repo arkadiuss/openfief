@@ -1154,3 +1154,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ddbae3d0eca2
+  - type: implements
+    from: SYM-m1-fiefs-lifecycle-voiding
+    to: REQ-fiefs-voided-approval
+    created_at: 2026-12-23T20:24:49.023Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-689d6f7c226d
+  - type: covered_by
+    from: SYM-m1-fiefs-lifecycle-voiding
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T20:24:49.075Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b982170d63c

@@ -930,3 +930,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a76d99f447db
+  - type: implements
+    from: SYM-m1-execution-intent-intent-kill
+    to: REQ-decision-d275-1-kill-voids-approvals
+    created_at: 2026-12-23T20:24:31.450Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d77cb8610aea

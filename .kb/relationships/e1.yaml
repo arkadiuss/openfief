@@ -1105,3 +1105,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8ea4ef3c2c93
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-voidapproval
+    to: REQ-fiefs-voided-approval
+    created_at: 2026-12-23T20:25:05.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f58c3e01208
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-voidapproval
+    to: REQ-decision-d239-13-approved-back-to-proposed
+    created_at: 2026-12-23T20:25:05.503Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff6fb4e0adfc
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-voidapproval
+    to: REQ-decision-d275-1-kill-voids-approvals
+    created_at: 2026-12-23T20:25:05.559Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c1e1457e9f8
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-voidapproval
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T20:25:05.622Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2578a310e2b
