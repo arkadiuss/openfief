@@ -1203,3 +1203,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c6fc9a2daf59
+  - type: executable_for
+    from: SYM-approval-identity-webauthn-approval-test-signer
+    to: TEST-identity-approval-webauthn
+    created_at: 2026-12-23T17:35:02.198Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c43264d88687
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable-addapproval
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:47:27.675Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b558d1822555
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-approvaltable-addapproval
+    to: REQ-identity-approval-changed-content
+    created_at: 2026-12-23T17:47:27.713Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ba2ecedf0b7

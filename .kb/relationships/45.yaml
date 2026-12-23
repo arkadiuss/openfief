@@ -1427,3 +1427,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9fbdc2646057
+  - type: covered_by
+    from: SYM-approval-identity-auditapproval-approvalaction
+    to: TEST-identity-approval-audit-domain
+    created_at: 2026-12-23T17:33:25.770Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b487c7b6167a
+  - type: implements
+    from: SYM-approval-identity-auditapproval-approvalaction
+    to: REQ-identity-approval-audited
+    created_at: 2026-12-23T17:33:25.947Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-181835b8d41a
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-store-holdsession
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:48:50.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac553323bd2c
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-store-holdsession
+    to: REQ-identity-approval-owner-passkey-only
+    created_at: 2026-12-23T17:48:50.134Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4f86b0e5fca

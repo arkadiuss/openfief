@@ -46,6 +46,7 @@ type AuthStore interface {
 	CeremonyStore
 	EnrollmentStore
 	SessionStore
+	ApprovalStore
 }
 
 // OwnerStore keeps the owner.
@@ -90,6 +91,11 @@ type PasskeyStore interface {
 	Passkeys(ctx context.Context) ([]identity.Passkey, error)
 	// UpdatePasskeyUse stores p's sign count, backup state and last use.
 	UpdatePasskeyUse(ctx context.Context, p *identity.Passkey) error
+	// UsePasskey stores used, the passkey was after one use, in one
+	// conditional write: it fails with an error wrapping ErrUnknownPasskey
+	// unless the passkey still works and its counter is still was's, so of two
+	// uses of one counter, or a use and a removal, only one succeeds.
+	UsePasskey(ctx context.Context, was, used *identity.Passkey) error
 	// DeletePasskey deletes the passkey with credential ID id and revokes,
 	// as of at, every session it signed in (Session.PasskeyID), failing with
 	// an error wrapping ErrUnknownPasskey, or ErrLastPasskey when it is the
@@ -148,6 +154,10 @@ type SessionStore interface {
 	// PasskeyCheckSession stores at as the session's last passkey check
 	// (D-183), never moving it back.
 	PasskeyCheckSession(ctx context.Context, id identity.SessionID, at time.Time) error
+	// HoldSession has any revocation of the session wait until the transaction
+	// ctx carries ends, or fails with an error wrapping ErrUnknownSession when
+	// it is revoked already.
+	HoldSession(ctx context.Context, id identity.SessionID) error
 }
 
 // Ceremonies runs the WebAuthn side of passkey ceremonies for one origin at
@@ -169,6 +179,18 @@ type Ceremonies interface {
 	// handles of people and the passkeys of each (those whose PersonID is
 	// theirs), and returns what it proved.
 	FinishLogin(origin identity.Origin, people []identity.Person, passkeys []identity.Passkey, state, credential []byte) (Assertion, error)
+	// BeginApproval returns the request options for one of passkeys, the
+	// owner's on origin's host, to sign request with nonce
+	// (identity.ApprovalRequest.Challenge). There is no state to keep but
+	// nonce. With no passkeys it fails with ErrCredentialRefused.
+	BeginApproval(origin identity.Origin, passkeys []identity.Passkey, request *identity.ApprovalRequest, nonce []byte) ([]byte, error)
+	// FinishApproval verifies that the assertion credential is a signature of
+	// request with nonce by one of passkeys, the owner's on origin's host, and
+	// returns what it proved and the evidence to keep.
+	FinishApproval(origin identity.Origin, owner *identity.Person, passkeys []identity.Passkey, request *identity.ApprovalRequest, nonce, credential []byte) (Assertion, identity.ApprovalSignature, error)
+	// VerifyApproval verifies stored evidence again: it returns nil when sig
+	// is a signature of request.
+	VerifyApproval(request *identity.ApprovalRequest, sig *identity.ApprovalSignature) error
 }
 
 // Begun is a ceremony's begin step: the options for the browser, and the

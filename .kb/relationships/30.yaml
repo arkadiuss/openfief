@@ -1133,3 +1133,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-51a7d59920e2
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvals-test-consumerdb-query
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:49:18.500Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e60f1da22455

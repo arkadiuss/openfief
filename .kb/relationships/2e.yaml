@@ -1329,3 +1329,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eeb8e4daf87e
+  - type: executable_for
+    from: SYM-approval-identity-auditapproval-test-testapprovalauditentries
+    to: TEST-identity-approval-audit-domain
+    created_at: 2026-12-23T17:33:47.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-242112860dba
+  - type: executable_for
+    from: SYM-approval-identity-app-approvals-test-testapproveanduse
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:43:07.833Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9af4f8998710
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-signaturecolumns
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:48:20.592Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cfc50cb5852f
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-signaturecolumns
+    to: REQ-identity-approval-verifiable-later
+    created_at: 2026-12-23T17:48:20.639Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a35276be30c
+  - type: covered_by
+    from: SYM-approval-views-ui-audit-approvalactionwords
+    to: TEST-ui-audit-names-changes
+    created_at: 2026-12-23T17:59:30.710Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f411f7460a2
+  - type: implements
+    from: SYM-approval-views-ui-audit-approvalactionwords
+    to: REQ-identity-approval-audited
+    created_at: 2026-12-23T17:59:30.749Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db708161f3a6

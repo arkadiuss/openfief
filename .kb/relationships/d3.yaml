@@ -1413,3 +1413,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-85c3fa303fd4
+  - type: covered_by
+    from: SYM-approval-identity-webauthn-approval-ceremonies-finishapproval
+    to: TEST-identity-approval-webauthn
+    created_at: 2026-12-23T17:34:12.135Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b488f20b6ed
+  - type: implements
+    from: SYM-approval-identity-webauthn-approval-ceremonies-finishapproval
+    to: REQ-identity-approval-binds-content
+    created_at: 2026-12-23T17:34:12.270Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c1b19fbd970

@@ -1231,3 +1231,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a4e7b5568a7d
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-scanapproval
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:48:26.357Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-551d27ff957b
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-scanapproval
+    to: REQ-identity-approval-verifiable-later
+    created_at: 2026-12-23T17:48:26.417Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb513e08d446

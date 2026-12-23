@@ -1007,3 +1007,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4c39ddf91df2
+  - type: verified_by
+    from: SCEN-identity-approval-owner-passkey-only
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:32:39.280Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b855d2b2797
+  - type: verified_by
+    from: SCEN-identity-approval-owner-passkey-only
+    to: TEST-identity-approval-webauthn
+    created_at: 2026-12-23T17:32:39.396Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b9abf3f8e34
+  - type: verified_by
+    from: SCEN-identity-approval-owner-passkey-only
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:32:39.549Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f16b07990b0

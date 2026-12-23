@@ -965,3 +965,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-33cf8b964670
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-denyapproval
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:40:35.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0a352df975a
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-denyapproval
+    to: REQ-identity-approval-owner-passkey-only
+    created_at: 2026-12-23T17:40:35.203Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f13036a7b66

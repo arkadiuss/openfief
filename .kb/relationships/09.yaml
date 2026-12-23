@@ -1266,3 +1266,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-87c2099d5f09
+  - type: specified_by
+    from: REQ-identity-approval-verifiable-later
+    to: SCEN-identity-approval-verifiable-later
+    created_at: 2026-12-23T17:32:51.211Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab4bcb0bd94d

@@ -1196,3 +1196,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-326fe3bd7c66
+  - type: verified_by
+    from: SCEN-identity-approval-verifiable-later
+    to: TEST-identity-approval-webauthn
+    created_at: 2026-12-23T17:32:41.303Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3376eacf6175
+  - type: verified_by
+    from: SCEN-identity-approval-verifiable-later
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:32:41.439Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1fd58ba72ccc
+  - type: executable_for
+    from: SYM-approval-identity-webauthn-approval-test-signer-assertion
+    to: TEST-identity-approval-webauthn
+    created_at: 2026-12-23T17:35:22.340Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1def40799182

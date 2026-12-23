@@ -1,0 +1,103 @@
+package app_test
+
+import (
+	"cmp"
+	"context"
+	"slices"
+	"time"
+
+	"github.com/arkadiuss/openfief/internal/identity"
+	"github.com/arkadiuss/openfief/internal/identity/app"
+)
+
+func (m *memAuthStore) AddApproval(_ context.Context, a *identity.Approval) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	m.approvals[a.Request.ID] = *a
+	return nil
+}
+
+func (m *memAuthStore) Approval(_ context.Context, id identity.ApprovalID) (identity.Approval, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	a, ok := m.approvals[id]
+	if !ok {
+		return identity.Approval{}, app.ErrUnknownApproval
+	}
+	return a, nil
+}
+
+func (m *memAuthStore) PendingApproval(_ context.Context, kind identity.ApprovalKind, subject string) (identity.Approval, error) {
+	found := m.approvalsWhere(func(a *identity.Approval) bool {
+		return a.State.Pending() && a.Request.Item.Kind == kind && a.Request.Item.Subject == subject
+	})
+	if len(found) == 0 {
+		return identity.Approval{}, app.ErrUnknownApproval
+	}
+	return found[0], nil
+}
+
+func (m *memAuthStore) MoveApproval(_ context.Context, was identity.ApprovalState, next *identity.Approval) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if a, ok := m.approvals[next.Request.ID]; !ok || a.State != was {
+		return app.ErrApprovalMoved
+	}
+	m.approvals[next.Request.ID] = *next
+	return nil
+}
+
+func (m *memAuthStore) OpenApprovals(_ context.Context, at time.Time) ([]identity.Approval, error) {
+	return m.approvalsWhere(func(a *identity.Approval) bool {
+		return a.State == identity.ApprovalOpen && !a.Request.ExpiredAt(at)
+	}), nil
+}
+
+func (m *memAuthStore) DueApprovals(_ context.Context, at time.Time, limit int) ([]identity.Approval, error) {
+	due := m.approvalsWhere(func(a *identity.Approval) bool { return a.State.Pending() && a.Request.ExpiredAt(at) })
+	return due[:min(limit, len(due))], nil
+}
+
+// approvalsWhere returns the approvals keep picks, by expiry.
+func (m *memAuthStore) approvalsWhere(keep func(*identity.Approval) bool) []identity.Approval {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	var out []identity.Approval
+	for id := range m.approvals {
+		if a := m.approvals[id]; keep(&a) {
+			out = append(out, a)
+		}
+	}
+	slices.SortFunc(out, func(a, b identity.Approval) int {
+		return cmp.Or(a.Request.ExpiresAt.Compare(b.Request.ExpiresAt), cmp.Compare(a.Request.ID, b.Request.ID))
+	})
+	return out
+}
+
+func (m *memAuthStore) UsePasskey(ctx context.Context, was, used *identity.Passkey) error {
+	keys, err := m.Passkeys(ctx)
+	if err != nil {
+		return err
+	}
+	if !slices.ContainsFunc(keys, func(k identity.Passkey) bool { return k.SameCredential(was) && k.SignCount == was.SignCount }) {
+		return app.ErrUnknownPasskey
+	}
+	return m.UpdatePasskeyUse(ctx, used)
+}
+
+func (m *memAuthStore) HoldSession(ctx context.Context, id identity.SessionID) error {
+	s, _, err := m.Session(ctx, id)
+	if err != nil {
+		return err
+	}
+	if !s.RevokedAt.IsZero() {
+		return app.ErrUnknownSession
+	}
+	return nil
+}
+
+// Enqueue makes the store the app.EntryQueue of the approvals: the entry is in
+// the log at once.
+func (m *memAuthStore) Enqueue(ctx context.Context, e *identity.AuditEntry) error {
+	return m.AppendAudit(ctx, e)
+}

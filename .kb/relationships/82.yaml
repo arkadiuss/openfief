@@ -1077,3 +1077,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-09c507c7160a
+  - type: covered_by
+    from: SYM-approval-identity-auditapproval-validateapprovalentry
+    to: TEST-identity-approval-audit-domain
+    created_at: 2026-12-23T17:33:35.973Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0137c2e939d0
+  - type: implements
+    from: SYM-approval-identity-auditapproval-validateapprovalentry
+    to: REQ-identity-approval-audited
+    created_at: 2026-12-23T17:33:36.044Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1fb05edb91c8
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-read-approval
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:59:20.479Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e650d376507c
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-read-approval
+    to: REQ-identity-approval-owner-passkey-only
+    created_at: 2026-12-23T17:59:20.515Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a15c6827d1e

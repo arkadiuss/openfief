@@ -160,9 +160,11 @@ const (
 	// CeremonyPasskeyCheck asserts a passkey again in a session that is
 	// signed in already, before an action D-183 protects.
 	CeremonyPasskeyCheck
+	// CeremonyApproval signs one approval request with a passkey (D-244).
+	CeremonyApproval
 )
 
-// String returns "registration", "login" or "passkey-check".
+// String returns "registration", "login", "passkey-check" or "approval".
 func (k CeremonyKind) String() string {
 	switch k {
 	case CeremonyRegistration:
@@ -171,13 +173,15 @@ func (k CeremonyKind) String() string {
 		return "login"
 	case CeremonyPasskeyCheck:
 		return "passkey-check"
+	case CeremonyApproval:
+		return "approval"
 	}
 	return fmt.Sprintf("CeremonyKind(%d)", int(k))
 }
 
 // ParseCeremonyKind parses a kind as String writes it.
 func ParseCeremonyKind(s string) (CeremonyKind, error) {
-	for _, k := range []CeremonyKind{CeremonyRegistration, CeremonyLogin, CeremonyPasskeyCheck} {
+	for _, k := range []CeremonyKind{CeremonyRegistration, CeremonyLogin, CeremonyPasskeyCheck, CeremonyApproval} {
 		if s == k.String() {
 			return k, nil
 		}
@@ -192,14 +196,19 @@ type Ceremony struct {
 	ID     string
 	Kind   CeremonyKind
 	Origin Origin
-	// State is the WebAuthn library's ceremony state, opaque here.
+	// State is the WebAuthn library's ceremony state, opaque here. An
+	// approval's is the nonce of its challenge, which the finish step makes
+	// again from the stored request (ApprovalRequest.Challenge).
 	State []byte
 	// EnrollmentCode is the code a registration began with; empty when an
 	// owner session began it.
 	EnrollmentCode EnrollmentCodeID
 	// Session is the owner session that began a registration without a
-	// code, for the audit log (D-211); empty otherwise.
+	// code, for the audit log (D-211), or an approval, which only that session
+	// may finish; empty otherwise.
 	Session SessionID
+	// Approval is the request an approval's ceremony signs; empty otherwise.
+	Approval ApprovalID
 	// PersonID and PersonHandle name the viewer a registration begun with a
 	// viewer's enrollment code creates, and the user handle the browser was
 	// told to give their passkey; empty for the owner's.

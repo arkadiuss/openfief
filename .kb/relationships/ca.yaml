@@ -1273,3 +1273,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-87a0d3678969
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-signedapproval
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:39:41.004Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11b323462797
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-signedapproval
+    to: REQ-identity-approval-owner-passkey-only
+    created_at: 2026-12-23T17:39:41.091Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cfc34df59cdd

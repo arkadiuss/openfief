@@ -1301,3 +1301,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f61f619b6a66
+  - type: executable_for
+    from: SYM-approval-identity-webauthn-approval-test-b64
+    to: TEST-identity-approval-webauthn
+    created_at: 2026-12-23T17:36:26.305Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b2c86c12f37
+  - type: covered_by
+    from: SYM-approval-identity-connectapi-service-pbapprovalactions
+    to: TEST-identity-audit-connectapi
+    created_at: 2026-12-23T17:59:25.597Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3683b671901f
+  - type: implements
+    from: SYM-approval-identity-connectapi-service-pbapprovalactions
+    to: REQ-identity-approval-audited
+    created_at: 2026-12-23T17:59:25.638Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9174d8582f4

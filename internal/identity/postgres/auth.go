@@ -183,6 +183,7 @@ func (s *Store) SaveCeremony(ctx context.Context, c *identity.Ceremony) error {
 	}
 	var person *string
 	var handle []byte
+	approval := textOrNull(string(c.Approval))
 	if c.PersonID != "" {
 		person, handle = &c.PersonID, c.PersonHandle
 	}
@@ -191,8 +192,9 @@ func (s *Store) SaveCeremony(ctx context.Context, c *identity.Ceremony) error {
 		if _, err := tx.Exec(ctx, `DELETE FROM identity.ceremonies WHERE expires_at <= $1`, c.CreatedAt); err != nil {
 			return fmt.Errorf("deleting expired ceremonies: %w", err)
 		}
-		_, err := tx.Exec(ctx, `INSERT INTO identity.ceremonies (id, kind, origin, state, enrollment_code_id, session_id, person_id, person_handle, created_at, expires_at)
-			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`, c.ID, c.Kind.String(), c.Origin.String(), c.State, code, session, person, handle, c.CreatedAt, c.ExpiresAt)
+		_, err := tx.Exec(ctx, `INSERT INTO identity.ceremonies (id, kind, origin, state, enrollment_code_id, session_id, person_id, person_handle, created_at, expires_at, approval_id)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)`,
+			c.ID, c.Kind.String(), c.Origin.String(), c.State, code, session, person, handle, c.CreatedAt, c.ExpiresAt, approval)
 		if err != nil {
 			return fmt.Errorf("storing a ceremony: %w", err)
 		}
@@ -212,10 +214,11 @@ func (s *Store) TakeCeremony(ctx context.Context, id string) (identity.Ceremony,
 		kind, origin  string
 		code, session *string
 		person        *string
+		approval      *string
 	)
 	err := s.db(ctx).QueryRow(ctx, `DELETE FROM identity.ceremonies WHERE id = $1
-		RETURNING id, kind, origin, state, enrollment_code_id, session_id, person_id, person_handle, created_at, expires_at`, id).
-		Scan(&c.ID, &kind, &origin, &c.State, &code, &session, &person, &c.PersonHandle, &c.CreatedAt, &c.ExpiresAt)
+		RETURNING id, kind, origin, state, enrollment_code_id, session_id, person_id, person_handle, created_at, expires_at, approval_id`, id).
+		Scan(&c.ID, &kind, &origin, &c.State, &code, &session, &person, &c.PersonHandle, &c.CreatedAt, &c.ExpiresAt, &approval)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return identity.Ceremony{}, app.ErrUnknownCeremony
 	}
@@ -236,6 +239,9 @@ func (s *Store) TakeCeremony(ctx context.Context, id string) (identity.Ceremony,
 	}
 	if person != nil {
 		c.PersonID = *person
+	}
+	if approval != nil {
+		c.Approval = identity.ApprovalID(*approval)
 	}
 	c.CreatedAt, c.ExpiresAt = c.CreatedAt.UTC(), c.ExpiresAt.UTC()
 	return c, nil

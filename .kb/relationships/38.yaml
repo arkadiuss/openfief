@@ -1350,3 +1350,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3163e41b0894
+  - type: covered_by
+    from: SYM-approval-identity-auditapproval-approvalactionkinds
+    to: TEST-identity-approval-audit-domain
+    created_at: 2026-12-23T17:33:05.495Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f17a41d05db1
+  - type: implements
+    from: SYM-approval-identity-auditapproval-approvalactionkinds
+    to: REQ-identity-approval-audited
+    created_at: 2026-12-23T17:33:05.575Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f825643a61af
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvals-test-newapprovalworld
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:50:09.138Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5b0fd995f2c

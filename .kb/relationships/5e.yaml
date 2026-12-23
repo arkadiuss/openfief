@@ -1315,3 +1315,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-12f8cd5cc74a
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable-moveapproval
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:47:45.431Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f031419fc40
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-approvaltable-moveapproval
+    to: REQ-identity-approval-used-once
+    created_at: 2026-12-23T17:47:45.473Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-658f0c09f00b

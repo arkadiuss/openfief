@@ -1483,3 +1483,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-78a3715f3fbb
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalports-approvalstore
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:36:33.531Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fdb16c4ecbb8
+  - type: implements
+    from: SYM-approval-identity-app-approvalports-approvalstore
+    to: REQ-identity-approval-used-once
+    created_at: 2026-12-23T17:36:33.579Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af6f602ebad7
+  - type: executable_for
+    from: SYM-approval-identity-app-approvals-test-approvalfixture-request
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:41:28.108Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7d6a4122102

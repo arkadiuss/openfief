@@ -1245,3 +1245,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0c8dc6f32328
+  - type: executable_for
+    from: SYM-approval-identity-app-approvals-test-wanterr
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:42:51.541Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1a137a91ec8

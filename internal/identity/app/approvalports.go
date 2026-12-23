@@ -1,0 +1,62 @@
+package app
+
+import (
+	"context"
+	"errors"
+	"time"
+
+	"github.com/arkadiuss/openfief/internal/identity"
+)
+
+// Errors the ApprovalStore returns, wrapped.
+var (
+	// ErrUnknownApproval reports an approval ID that is not stored.
+	ErrUnknownApproval = errors.New("unknown approval")
+	// ErrApprovalMoved reports an approval that is no longer in the state its
+	// next step starts from, or that expired: something else came first.
+	ErrApprovalMoved = errors.New("the approval changed meanwhile")
+)
+
+// ApprovalStore keeps approval requests with what became of them (D-244).
+// *identity/postgres.Store implements it for the owner's side, and
+// *identity/postgres.Approvals for the contexts that ask, in their own
+// transactions.
+type ApprovalStore interface {
+	Atomic
+	// AddApproval stores a new open approval. There is at most one pending
+	// approval of a kind for a subject.
+	AddApproval(ctx context.Context, a *identity.Approval) error
+	// Approval returns the approval id, or an error wrapping
+	// ErrUnknownApproval.
+	Approval(ctx context.Context, id identity.ApprovalID) (identity.Approval, error)
+	// PendingApproval returns the pending approval of kind for subject, or an
+	// error wrapping ErrUnknownApproval. Inside a transaction it has every
+	// other request of that kind for that subject wait until it ends, and any
+	// other step of the approval.
+	PendingApproval(ctx context.Context, kind identity.ApprovalKind, subject string) (identity.Approval, error)
+	// MoveApproval stores next, the approval's next step, in one conditional
+	// write: it fails with an error wrapping ErrApprovalMoved unless the
+	// approval is in state was, with the same content, and, for a decision of
+	// the owner or a use, not expired at that step's time. So of two steps from
+	// one state only one succeeds.
+	MoveApproval(ctx context.Context, was identity.ApprovalState, next *identity.Approval) error
+	// OpenApprovals returns the approvals that wait for the owner at at, the
+	// one that expires first first.
+	OpenApprovals(ctx context.Context, at time.Time) ([]identity.Approval, error)
+	// DueApprovals returns up to limit pending approvals whose expiry has come
+	// by at, the one that expired first first.
+	DueApprovals(ctx context.Context, at time.Time, limit int) ([]identity.Approval, error)
+}
+
+// ApprovalVerifier checks the evidence of an approval again.
+// *identity/webauthn.Ceremonies implements it.
+type ApprovalVerifier interface {
+	VerifyApproval(request *identity.ApprovalRequest, sig *identity.ApprovalSignature) error
+}
+
+// EntryQueue enqueues an audit entry in the transaction ctx carries, for a
+// worker to write to the log (D-211). cmd/core's outbox implements it. It fails
+// outside a transaction, so no step of an approval goes without its entry.
+type EntryQueue interface {
+	Enqueue(ctx context.Context, e *identity.AuditEntry) error
+}

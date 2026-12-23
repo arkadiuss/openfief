@@ -1154,3 +1154,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0982adb4246d
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-timeornull
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:48:32.556Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fbda3739a27d
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-timeornull
+    to: REQ-identity-approval-verifiable-later
+    created_at: 2026-12-23T17:48:32.623Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9aed1e02392f
