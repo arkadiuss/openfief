@@ -4,10 +4,10 @@
   "sourceFile": "internal/modelrouter/askticket.go",
   "symbol": "AskTicket",
   "verdict": "keeps",
-  "note": "Per-piece tiers from the core's own tool catalog and handed-out calls, never a caller label; caps unchanged. Author approved directly 27 Nov.",
+  "note": "Adds the conversation digest and message count; the caps and counters the limits use are unchanged.",
   "statementHash": "sha256:3ee4a33fd4864ee3a3c85fb245b033d781128d87aa48c9b8984fdc3e01e1be18",
-  "codeHash": "sha256:768f935dc94d5e0904b5550e96273ac844ac04e64c217f7326d8ea921cfd2c49",
-  "startLine": 93,
-  "endLine": 109,
-  "recordedAt": "2026-11-27T11:34:26.070Z"
+  "codeHash": "sha256:848896ddac3465e68f7c657a777f759d1c6ca0ed7ed3efa30b2bb2ba6629f237",
+  "startLine": 108,
+  "endLine": 129,
+  "recordedAt": "2026-12-23T08:33:05.589Z"
 }

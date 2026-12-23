@@ -279,7 +279,12 @@ func (a *Ask) Permits(ctx context.Context, origin, sessionToken string, tiers []
 // (modelrouter.ErrNoAskTicket), and is counted against its caps before
 // anything is called (a *modelrouter.AskCapError past one); its output limit
 // is set to what the question has left when it asks for none or more, and it
-// ends when the ticket expires. Each refusal is audited like the router's.
+// ends when the ticket expires. It must continue the conversation of the
+// question's previous call (modelrouter.AskTicket.Continue): a call whose
+// messages don't start with those is refused as one without a valid ticket
+// (modelrouter.ErrAskOtherConversation). Each refusal is audited like the
+// router's, and a call the router refused before it sent anything (Unsent)
+// gives back the model call, round and output tokens it took.
 // An answered call's tool calls and output tokens are counted against the
 // ticket, and an answer that can't be counted is withheld; a call that got
 // no answer gives its reserved tokens back. An answer with a tool call that
@@ -312,9 +317,14 @@ func (a *Ask) Generate(ctx context.Context, origin, sessionToken, ticket string,
 	// Counted even when the caller gave up: the call was made. A call that got
 	// no answer gives its reserved output tokens back and hands out no tool
 	// call, and stays counted. So does an answer whose tool calls the ticket
-	// can't keep by ID, which hands out none of them and is withheld.
+	// can't keep by ID, which hands out none of them and is withheld. A call
+	// the router refused before it sent anything gives back all it took.
 	var unkept error
 	settleErr := a.tickets.UpdateAskTicket(context.WithoutCancel(ctx), id, func(t modelrouter.AskTicket) (modelrouter.AskTicket, error) {
+		if Unsent(err) {
+			t.Release(took.call)
+			return t, nil
+		}
 		unkept = t.Settle(took.call, req.Tools, res.ToolCalls, res.Usage.OutputTokens)
 		return t, nil
 	})
@@ -395,6 +405,9 @@ func (a *Ask) take(ctx context.Context, id string, who Actor, req *modelrouter.R
 		c, takeErr := t.Take(a.router.now(), who.ID, len(req.Tools) > 0, req.MaxOutputTokens)
 		if takeErr != nil {
 			return before, fmt.Errorf("the Ask box's question: %w", takeErr)
+		}
+		if bindErr := t.Continue(req.Messages); bindErr != nil {
+			return before, fmt.Errorf("the Ask box's question: %w", bindErr)
 		}
 		tiers, tierErr := modelrouter.AskRequestTiers(&t, req.Messages, a.toolTiers, t.Opinions || opinionsNow)
 		if tierErr != nil {

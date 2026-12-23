@@ -18,7 +18,7 @@ An alpha is a GitHub pre-release, so the releases page lists it, but `latest` ne
 | `openfief-crds-<version>.yaml` | The `openfief` namespace with its default compute resources (a LimitRange) and the `Plugin` and `PluginGrant` custom resource definitions, the part a cluster admin applies (D-15) |
 | `openfief-install-<version>.yaml` | The operator, the egress proxy, the core and [SpiceDB](../concepts/identity.md#authorization), each of ours pinned to the digest the release signed (D-17), and SpiceDB's third-party image to the tag and digest this release was built with |
 | `openfief-db-<version>.yaml` | The database: a minimal [CloudNativePG](https://cloudnative-pg.io) cluster `openfief-db`, for you to edit (D-14), with SpiceDB's database and role in it (D-164) |
-| `cnpg-1.30.1.yaml` | CloudNativePG's own release manifest, byte for byte, at the version the end-to-end tests run |
+| `cnpg-1.30.2.yaml` | CloudNativePG's own release manifest, byte for byte, at the version the end-to-end tests run |
 | `openfief-<version>-<os>-<arch>` | The `openfief` CLI for `linux` and `darwin` (macOS) on `amd64` and `arm64` |
 | `openfief-<version>.cdx.json` | The CLI's software bill of materials, in CycloneDX |
 | `openfief-<version>-SHA256SUMS` | The checksums of the CLI files and the SBOM |
@@ -51,12 +51,12 @@ OS=linux     # or darwin
 ARCH=amd64   # or arm64
 gh release download "$VERSION" --repo arkadiuss/openfief \
   --pattern "openfief-crds-$VERSION.yaml" --pattern "openfief-install-$VERSION.yaml" \
-  --pattern "openfief-db-$VERSION.yaml" --pattern "cnpg-1.30.1.yaml" \
+  --pattern "openfief-db-$VERSION.yaml" --pattern "cnpg-1.30.2.yaml" \
   --pattern "openfief-$VERSION-$OS-$ARCH" --pattern "openfief-$VERSION-$OS-$ARCH.sigstore.json" \
   --pattern "openfief-$VERSION-SHA256SUMS" --pattern "openfief-$VERSION-SHA256SUMS.sigstore.json"
 ```
 
-Without `gh`, each asset is at `https://github.com/arkadiuss/openfief/releases/download/$VERSION/<asset>`. If your cluster already runs CloudNativePG, leave out `cnpg-1.30.1.yaml`.
+Without `gh`, each asset is at `https://github.com/arkadiuss/openfief/releases/download/$VERSION/<asset>`. If your cluster already runs CloudNativePG, leave out `cnpg-1.30.2.yaml`.
 
 ## 2. Verify the CLI
 
@@ -103,17 +103,17 @@ It takes every image of OpenFief's the file runs and prints `verified` for three
 
 ## 4. Install CloudNativePG
 
-OpenFief keeps its record in PostgreSQL run by CloudNativePG (D-14). If your cluster already runs CloudNativePG, skip this step: step 5's database is a plain `postgresql.cnpg.io/v1` Cluster, and the end-to-end tests run it on 1.30.1.
+OpenFief keeps its record in PostgreSQL run by CloudNativePG (D-14). If your cluster already runs CloudNativePG, skip this step: step 5's database is a plain `postgresql.cnpg.io/v1` Cluster, and the end-to-end tests run it on 1.30.2.
 
 Otherwise install the operator from the release's copy of CloudNativePG's manifest. The release ships it unchanged, and its checksum is pinned in OpenFief's repository (`CNPG_MANIFEST_SHA256` in `Taskfile.yml`), the same sum as the file CloudNativePG publishes for that version, so check it first:
 
 ```bash
-echo "37237f145d8138256ea25ae830f87759255665ff08f8d552fdd8224a5ec032fb  cnpg-1.30.1.yaml" | sha256sum --check   # macOS: shasum -a 256 --check
-kubectl apply --server-side -f cnpg-1.30.1.yaml
+echo "ea4cc355b394e10661d30c6b409cefb19029dd973bccb76b1ed8c789985bc68c  cnpg-1.30.2.yaml" | sha256sum --check   # macOS: shasum -a 256 --check
+kubectl apply --server-side -f cnpg-1.30.2.yaml
 kubectl -n cnpg-system rollout status deployment/cnpg-controller-manager --timeout=5m
 ```
 
-The checksum prints `OK`; anything else, stop. The manifest is the same file as `https://github.com/cloudnative-pg/cloudnative-pg/releases/download/v1.30.1/cnpg-1.30.1.yaml`, so you can apply that instead, after the same check.
+The checksum prints `OK`; anything else, stop. The manifest is the same file as `https://github.com/cloudnative-pg/cloudnative-pg/releases/download/v1.30.2/cnpg-1.30.2.yaml`, so you can apply that instead, after the same check.
 
 ## 5. Apply the CRDs, the database and the install
 
