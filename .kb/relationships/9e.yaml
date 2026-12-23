@@ -1329,3 +1329,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4c7b59c1d042
+  - type: specified_by
+    from: REQ-identity-approval-expires
+    to: SCEN-identity-approval-expires
+    created_at: 2026-12-23T17:09:18.600Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f6aaef054b7

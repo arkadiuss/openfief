@@ -1161,3 +1161,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5ff171f201be
+  - type: covered_by
+    from: SYM-approval-identity-approval-approval-checkopen
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T17:13:36.169Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-070a8442ea78
+  - type: implements
+    from: SYM-approval-identity-approval-approval-checkopen
+    to: REQ-identity-approval-expires
+    created_at: 2026-12-23T17:13:36.264Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-306ae1304a7b

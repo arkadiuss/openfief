@@ -1245,3 +1245,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-102df434f4f2
+  - type: covered_by
+    from: SYM-approval-identity-approval-approval-expire
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T17:14:26.227Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8406efcee986
+  - type: implements
+    from: SYM-approval-identity-approval-approval-expire
+    to: REQ-identity-approval-expires
+    created_at: 2026-12-23T17:14:26.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a415befed91

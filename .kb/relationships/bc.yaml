@@ -1574,3 +1574,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-70e737f9c9e5
+  - type: covered_by
+    from: SYM-approval-identity-approval-approvalitem
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T17:10:28.462Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7d6ac3f1b7e
+  - type: implements
+    from: SYM-approval-identity-approval-approvalitem
+    to: REQ-identity-approval-binds-content
+    created_at: 2026-12-23T17:10:28.601Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1e868c5963b
+  - type: covered_by
+    from: SYM-approval-identity-approval-approvalstate-pending
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T17:13:09.829Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a17da788e1e3
+  - type: implements
+    from: SYM-approval-identity-approval-approvalstate-pending
+    to: REQ-identity-approval-used-once
+    created_at: 2026-12-23T17:13:09.948Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0540d16efd7

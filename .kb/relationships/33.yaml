@@ -1168,3 +1168,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4dece66e39fe
+  - type: specified_by
+    from: REQ-identity-approval-used-once
+    to: SCEN-identity-approval-used-once
+    created_at: 2026-12-23T17:09:12.894Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-206f44f69074
