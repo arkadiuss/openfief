@@ -4,10 +4,10 @@
   "sourceFile": "internal/modelrouter/app/ask.go",
   "symbol": "Ask.Generate",
   "verdict": "keeps",
-  "note": "Withholds and audits an answer whose call IDs would rename an earlier result's tool, so every result keeps its handed-out tool's tier. Author approved directly.",
+  "note": "Tiers still come from AskRequestTiers on the ticket's provenance; the change only releases the slot of an unsent call.",
   "statementHash": "sha256:0ba87fd0fd406a1afc4169c524c98c95729c4c2275eb84f99ae9c86f852741bd",
-  "codeHash": "sha256:c11398832e7f6215bdb15820665e0d3c8413ca0266ad0c859ab69c44a644fe64",
-  "startLine": 291,
-  "endLine": 333,
-  "recordedAt": "2026-12-22T17:53:01.117Z"
+  "codeHash": "sha256:b38fad51a7f42d34daca1311d017d96e45004e926edf1b7e7ee57b95d8d24734",
+  "startLine": 294,
+  "endLine": 341,
+  "recordedAt": "2026-12-23T08:33:19.966Z"
 }

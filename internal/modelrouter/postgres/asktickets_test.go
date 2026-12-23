@@ -3,6 +3,7 @@ package postgres_test
 import (
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -273,5 +274,46 @@ func TestAskTicketsTheSweepForgetsOnlyExpiredTickets(t *testing.T) {
 				t.Errorf("the sweep deleted %d and the ticket then reads %v; want %d deleted and gone %v", n, updateErr, want, tt.gone)
 			}
 		})
+	}
+}
+
+// TestAskTicketsKeepTheConversationTheyServe checks that the database keeps
+// the conversation a ticket is bound to, as the process's tickets do: a call
+// through another store must still continue it, and one that doesn't is
+// refused with the ticket left as it was.
+func TestAskTicketsKeepTheConversationTheyServe(t *testing.T) {
+	t.Parallel()
+	pool := newPool(t)
+	tk := modelrouter.NewAskTicket("session-a", false, issuedAt(), modelrouter.DefaultAskCaps())
+	if err := postgres.New(pool).IssueAskTicket(t.Context(), ticketID("c"), &tk); err != nil {
+		t.Fatal(err)
+	}
+	question := []modelrouter.Message{
+		{Role: modelrouter.MessageSystem, Content: "the box's instructions"},
+		{Role: modelrouter.MessageUser, Content: "SECRET-QUESTION-TEXT"},
+	}
+	continueWith := func(msgs []modelrouter.Message) error {
+		return postgres.New(pool).UpdateAskTicket(t.Context(), ticketID("c"), func(tk modelrouter.AskTicket) (modelrouter.AskTicket, error) {
+			if err := tk.Continue(msgs); err != nil {
+				return tk, fmt.Errorf("continuing: %w", err)
+			}
+			return tk, nil
+		})
+	}
+	tests := []struct {
+		name string
+		msgs []modelrouter.Message
+		want error
+	}{
+		{name: "the first call binds it", msgs: question},
+		{name: "another question is refused", msgs: []modelrouter.Message{question[0], {Role: modelrouter.MessageUser, Content: "SECRET-OTHER-QUESTION"}}, want: modelrouter.ErrAskOtherConversation},
+		{name: "the next round continues it", msgs: append(slices.Clone(question), modelrouter.Message{Role: modelrouter.MessageAssistant, Content: "SECRET-ANSWER"})},
+		{name: "the first call's messages alone no longer do", msgs: question, want: modelrouter.ErrAskOtherConversation},
+	}
+	for _, tt := range tests { // in order: each step reads the one before
+		err := continueWith(tt.msgs)
+		if (tt.want == nil) != (err == nil) || (tt.want != nil && !errors.Is(err, tt.want)) {
+			t.Errorf("%s: UpdateAskTicket = %v, want %v", tt.name, err, tt.want)
+		}
 	}
 }

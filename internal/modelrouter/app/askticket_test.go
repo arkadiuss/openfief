@@ -7,6 +7,7 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 
+	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/modelrouter"
 	"github.com/arkadiuss/openfief/internal/modelrouter/app"
 )
@@ -365,4 +366,153 @@ func TestAskAdmitIssuesATicketOnlyToAnAllowedQuestion(t *testing.T) {
 	if err != nil || refused.Decision != app.AdmitSessionLimit || refused.Ticket != "" {
 		t.Errorf("a refused question = %+v, %v; want the session limit and no ticket", refused, err)
 	}
+}
+
+// TestAskGenerateRefusesACallOfAnotherConversation checks that a question's
+// ticket serves the conversation its first call starts: a call that presents
+// the ticket with another question, or drops the messages before it, is
+// refused as one without a valid ticket, audited and sent nowhere, and the
+// question's own next round still goes.
+func TestAskGenerateRefusesACallOfAnotherConversation(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name string
+		req  func() *modelrouter.Request
+	}{
+		{name: "another question", req: func() *modelrouter.Request {
+			req := offering("show")
+			req.Messages[1].Content = "SECRET-OTHER-QUESTION"
+			return req
+		}},
+		{name: "the system prompt changed", req: func() *modelrouter.Request {
+			req := offering("show")
+			req.Messages[0].Content = "other instructions"
+			return req
+		}},
+		{name: "a new conversation of one message", req: func() *modelrouter.Request {
+			req := offering("show")
+			req.Messages = req.Messages[1:]
+			return req
+		}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			f, ask := newAskFixture(t)
+			ticket := admit(t, ask, askerToken)
+			call := handOut(t, f, ask, ticket, "show", "show")
+			called, audited := len(f.providers.called), len(f.audit.results)
+			_, err := ask.Generate(t.Context(), "o", askerToken, ticket, tt.req())
+			if !errors.Is(err, modelrouter.ErrAskOtherConversation) || !errors.Is(err, modelrouter.ErrNoAskTicket) {
+				t.Errorf("Generate = %v, want ErrAskOtherConversation, an ErrNoAskTicket", err)
+			}
+			if len(f.providers.called) != called {
+				t.Errorf("a call of another conversation reached %v", f.providers.called[called:])
+			}
+			if got := f.audit.results[audited:]; len(got) != 1 || got[0].Outcome != app.OutcomeRefused {
+				t.Errorf("audit results = %+v, want one refusal", got)
+			}
+			if _, err := ask.Generate(t.Context(), "o", askerToken, ticket, withResult(call, modelrouter.DataTierT0)); err != nil {
+				t.Errorf("the question's own next round: %v", err)
+			}
+		})
+	}
+}
+
+// TestAskGenerateGivesBackACallTheRouterNeverSent checks that a call the
+// router refuses before it sends anything (the switch, the data tiers, the
+// day's budget, a price it can't count) gives back to the question the model
+// call, round and output tokens it took, so the question still has all seven
+// calls once the refusal is over, and that a call a provider was sent stays
+// counted however it ends.
+func TestAskGenerateGivesBackACallTheRouterNeverSent(t *testing.T) {
+	t.Parallel()
+	today := "2026-01-02"
+	tests := []struct {
+		name   string
+		refuse func(t *testing.T, f *routerFixture, usage *fakeUsage) (undo func())
+	}{
+		{name: "the switch is off", refuse: func(_ *testing.T, f *routerFixture, _ *fakeUsage) func() {
+			f.store.settings.Switch.Enabled = false
+			return func() { f.store.settings.Switch.Enabled = true }
+		}},
+		{name: "no model may take the question's data", refuse: func(_ *testing.T, f *routerFixture, _ *fakeUsage) func() {
+			policy := f.store.settings.Policy
+			f.store.settings.Policy = policyOf(f)
+			return func() { f.store.settings.Policy = policy }
+		}},
+		{name: "the day's budget is spent", refuse: func(t *testing.T, _ *routerFixture, usage *fakeUsage) func() {
+			t.Helper()
+			usage.mu.Lock()
+			defer usage.mu.Unlock()
+			usage.byDay = map[string]kernel.Decimal{today: decimalOf(t, "1")}
+			return func() {
+				usage.mu.Lock()
+				defer usage.mu.Unlock()
+				usage.byDay = nil
+			}
+		}},
+		{name: "the budget can't price the model", refuse: func(_ *testing.T, f *routerFixture, _ *fakeUsage) func() {
+			locations := f.providers.locations
+			f.providers.locations = nil
+			return func() { f.providers.locations = locations }
+		}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			usage := &fakeUsage{}
+			f := guardedFixture(t, app.Guards{Budget: budgetOf(t, "1"), Usage: usage})
+			f.providers.outputTokens = 1
+			ask := app.NewAsk(fakeAskers{askerToken: {Kind: app.ActorOwner, ID: "session-owner"}}, f.store, f.router).WithToolTiers(toolTiers())
+			ticket := admit(t, ask, askerToken)
+			undo := tt.refuse(t, f, usage)
+			checkRefused(t, f, ask, ticket, 8)
+			undo()
+			checkAllCallsLeft(t, f, ask, ticket)
+		})
+	}
+	t.Run("a call a provider was sent stays counted", func(t *testing.T) {
+		t.Parallel()
+		f, ask := newAskFixture(t)
+		f.providers.answers["ollama/qwen3:8b"] = errBoom
+		ticket := admit(t, ask, askerToken)
+		for i := range 7 {
+			if _, err := ask.Generate(t.Context(), "o", askerToken, ticket, request(modelrouter.DataTierT0)); err == nil {
+				t.Fatalf("call %d to a failing provider answered", i+1)
+			}
+		}
+		checkCap(t, f, ask, ticket, request(modelrouter.DataTierT0), modelrouter.CapModelCalls)
+	})
+}
+
+// checkRefused checks that n calls of the question of ticket that offer tools
+// are each refused and none reaches a provider.
+func checkRefused(t *testing.T, f *routerFixture, ask *app.Ask, ticket string, n int) {
+	t.Helper()
+	for i := range n {
+		if _, err := ask.Generate(t.Context(), "o", askerToken, ticket, withTools()); err == nil {
+			t.Fatalf("refused call %d went", i+1)
+		}
+	}
+	if len(f.providers.called) != 0 {
+		t.Fatalf("refused calls reached %v", f.providers.called)
+	}
+}
+
+// checkAllCallsLeft checks that the question of ticket still has all its
+// calls: five rounds that offer tools and two that don't, and no more.
+func checkAllCallsLeft(t *testing.T, f *routerFixture, ask *app.Ask, ticket string) {
+	t.Helper()
+	for i := range 5 {
+		if _, err := ask.Generate(t.Context(), "o", askerToken, ticket, withTools()); err != nil {
+			t.Fatalf("round %d with tools: %v", i+1, err)
+		}
+	}
+	for i := range 2 {
+		if _, err := ask.Generate(t.Context(), "o", askerToken, ticket, request(modelrouter.DataTierT0)); err != nil {
+			t.Fatalf("call %d without tools: %v", 6+i, err)
+		}
+	}
+	checkCap(t, f, ask, ticket, request(modelrouter.DataTierT0), modelrouter.CapModelCalls)
 }

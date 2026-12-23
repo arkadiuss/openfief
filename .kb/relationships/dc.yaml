@@ -1021,3 +1021,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-87403825eb33
+  - type: executable_for
+    from: SYM-ask-followups-askticket-test-checkcontinue
+    to: TEST-models-ask-ticket-conversation
+    created_at: 2026-12-22T23:14:21.886Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f99caa354a03

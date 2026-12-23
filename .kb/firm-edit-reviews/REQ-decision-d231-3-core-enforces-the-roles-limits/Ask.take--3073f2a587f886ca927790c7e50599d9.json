@@ -4,10 +4,10 @@
   "sourceFile": "internal/modelrouter/app/ask.go",
   "symbol": "Ask.take",
   "verdict": "keeps",
-  "note": "Per-piece tiers from the core's own tool catalog and handed-out calls, never a caller label; caps unchanged. Author approved directly 27 Nov.",
+  "note": "Still counts the call against the ticket's caps under the row lock; it now also refuses a call that doesn't continue the ticket's conversation, which only narrows what passes.",
   "statementHash": "sha256:3ee4a33fd4864ee3a3c85fb245b033d781128d87aa48c9b8984fdc3e01e1be18",
-  "codeHash": "sha256:47828f4da116bc097184425c597c98dabd79e90427ffe18e34d3bb40cd767d7e",
-  "startLine": 324,
-  "endLine": 346,
-  "recordedAt": "2026-11-27T11:34:26.070Z"
+  "codeHash": "sha256:b7f1c1fe01960dac20237f51349f52aae074f73ae357869af864cfd5913a2f23",
+  "startLine": 401,
+  "endLine": 426,
+  "recordedAt": "2026-12-23T08:33:05.589Z"
 }

@@ -126,6 +126,33 @@ func TestReconcile(t *testing.T) {
 	}
 }
 
+func TestStepsAfter(t *testing.T) {
+	t.Parallel()
+	const kind = attention.KindCashCheckpointMismatch
+	step := func(subject string, id int64, seq int) attention.Step {
+		return attention.Step{Kind: kind, Subject: subject, ItemID: id, Change: attention.Change{Seq: seq, State: attention.StateOpen, At: t1()}}
+	}
+	seen := []attention.Item{{ID: 1, Kind: kind, Subject: "a", Changes: []attention.Change{{Seq: 1, State: attention.StateOpen, At: t0()}}}}
+	tests := []struct {
+		name  string
+		steps []attention.Step
+		want  []attention.Step
+	}{
+		{name: "an unchanged item's step stays", steps: []attention.Step{step("a", 1, 2)}, want: []attention.Step{step("a", 1, 2)}},
+		{name: "a new item's step stays", steps: []attention.Step{step("b", 0, 1)}, want: []attention.Step{step("b", 0, 1)}},
+		{name: "a step on an item changed since goes", steps: []attention.Step{step("a", 1, 3), step("b", 0, 1)}, want: []attention.Step{step("b", 0, 1)}},
+		{name: "a step on an item raised since goes", steps: []attention.Step{step("b", 2, 2)}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			if diff := cmp.Diff(tt.want, attention.StepsAfter(seen, tt.steps)); diff != "" {
+				t.Errorf("StepsAfter (-want +got):\n%s", diff)
+			}
+		})
+	}
+}
+
 func TestOwnerActions(t *testing.T) {
 	t.Parallel()
 	tests := []struct {

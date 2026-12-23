@@ -1315,3 +1315,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0eefe02f247f
+  - type: executable_for
+    from: SYM-plugins-test-install-test-resolve-install-version
+    to: TEST-plugins-install-version
+    created_at: 2026-12-23T08:49:48.727Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcc568c78e50
