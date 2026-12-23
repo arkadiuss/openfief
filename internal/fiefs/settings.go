@@ -195,7 +195,7 @@ type Terms struct {
 	Ceiling kernel.Money
 	// DrawdownLimit is the fief's drawdown limit: the percentage below its
 	// peak value at which it is suspended (Fief.CheckDrawdown), above zero
-	// and at most 100, which switches it off. Every fief has one
+	// and at most 100, which only a fief that has lost everything reaches. Every fief has one
 	// (D-246), so zero is refused and never defaulted; a form may suggest SuggestedDrawdownLimit.
 	DrawdownLimit kernel.Decimal
 }

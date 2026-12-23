@@ -4,10 +4,10 @@
   "sourceFile": "internal/fiefs/settings.go",
   "symbol": "Terms",
   "verdict": "keeps",
-  "note": "Only a comment changed: it cites D-246 instead of the proposal it came from.",
+  "note": "Only a comment on the drawdown limit changed.",
   "statementHash": "sha256:56c4a0b97c894ba07ff39104c371b2273a3e449df222d092e15457706871ca2a",
-  "codeHash": "sha256:6f2a64f4472d14f6972951bf2ccb3fe780061d8e34c80a3a19ead11d6f3c07a5",
+  "codeHash": "sha256:c26015fedce4a03b1fd7f51a9775180bab9f479ef4ffaa0151c2c1ad30c67e63",
   "startLine": 182,
   "endLine": 201,
-  "recordedAt": "2026-12-23T13:17:48.400Z"
+  "recordedAt": "2026-12-23T13:37:50.748Z"
 }

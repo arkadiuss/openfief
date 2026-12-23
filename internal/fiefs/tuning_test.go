@@ -41,7 +41,7 @@ func TestChangeSettings(t *testing.T) {
 	}{
 		{"nothing changes", sweeping(20), sweeping(20), false},
 		{"a wider drawdown limit", sweeping(20), sweeping(21), true},
-		{"a drawdown limit switched off", sweeping(20), sweeping(100), true},
+		{"a drawdown limit of 100%", sweeping(20), sweeping(100), true},
 		{"a narrower drawdown limit", sweeping(20), sweeping(19), false},
 		{"sweep to compound", sweeping(20), compounding(t, "5000", 20), true},
 		{"compound to sweep", compounding(t, "6000", 20), sweeping(20), false},

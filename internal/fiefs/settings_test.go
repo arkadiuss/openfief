@@ -382,7 +382,8 @@ func TestCompoundingFillsTheShortfallFirst(t *testing.T) {
 // peak of 1,000 PLN, a value of 800 PLN or less suspends an active fief with
 // cause drawdown_limit and asks for an attention item offering a sell-all,
 // while 800.01
-// PLN does nothing. A limit of 100% switches the check off. Nothing is sold: the budget is as it was. A fief already
+// PLN does nothing. A limit of 100% suspends only a fief that has lost
+// everything. Nothing is sold: the budget is as it was. A fief already
 // suspended is left as it is, and one not yet approved has no limit to check.
 func TestCheckDrawdown(t *testing.T) {
 	t.Parallel()
@@ -398,7 +399,8 @@ func TestCheckDrawdown(t *testing.T) {
 		{"above the limit", activeWith(t, &fiefs.Terms{DrawdownLimit: percent(20)}), "800.01", false, false, fiefs.StateActive, ""},
 		{"at the limit", activeWith(t, &fiefs.Terms{DrawdownLimit: percent(20)}), "800", true, true, fiefs.StateSuspended, fiefs.SuspensionDrawdownLimit},
 		{"past the limit", activeWith(t, &fiefs.Terms{DrawdownLimit: percent(20)}), "0", true, true, fiefs.StateSuspended, fiefs.SuspensionDrawdownLimit},
-		{"switched off, with nothing left", activeWith(t, &fiefs.Terms{DrawdownLimit: percent(100)}), "0", false, false, fiefs.StateActive, ""},
+		{"at 100%, with nothing left", activeWith(t, &fiefs.Terms{DrawdownLimit: percent(100)}), "0", true, true, fiefs.StateSuspended, fiefs.SuspensionDrawdownLimit},
+		{"at 100%, with a grosz left", activeWith(t, &fiefs.Terms{DrawdownLimit: percent(100)}), "0.01", false, false, fiefs.StateActive, ""},
 		{"at 99.99%", activeWith(t, &fiefs.Terms{DrawdownLimit: kernel.NewDecimal(9999, -2)}), "0.1", true, true, fiefs.StateSuspended, fiefs.SuspensionDrawdownLimit},
 		{"a killed fief", killed, "500", true, false, fiefs.StateSuspended, fiefs.SuspensionKill},
 	}
