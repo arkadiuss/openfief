@@ -4,10 +4,10 @@
   "sourceFile": "internal/fiefs/settings.go",
   "symbol": "Terms.withDefaults",
   "verdict": "keeps",
-  "note": "The owner still sets the mode at approval with approve-each the default; the terms only gained the account's connection.",
+  "note": "The owner picks the mode at approval, now without exception: a missing one is refused instead of being taken as approve_each. SuggestedMode, approve_each, is there for the approval form, which is not built yet.",
   "statementHash": "sha256:56c4a0b97c894ba07ff39104c371b2273a3e449df222d092e15457706871ca2a",
-  "codeHash": "sha256:d7577dde77a7e069ef4da3e946177d4c972a5e7cdd1dad6036f0b670d3f05f03",
-  "startLine": 205,
-  "endLine": 221,
-  "recordedAt": "2026-12-23T11:56:50.313Z"
+  "codeHash": "sha256:fc02adae430517650c486e1f5ee069a80a81a1e35cc615e73cbb81e251f72c33",
+  "startLine": 207,
+  "endLine": 220,
+  "recordedAt": "2026-12-23T14:28:33.575Z"
 }

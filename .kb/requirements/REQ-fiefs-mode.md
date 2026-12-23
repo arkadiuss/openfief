@@ -1,5 +1,5 @@
 ---
-title: A fief's four modes are ordered by the agent's autonomy, approve_each is the default, and the account's modes hold at approval, at a change of mode and at reactivation
+title: A fief's four modes are ordered by the agent's autonomy, the owner always names it, and the account's modes hold at approval, at a change of mode and at reactivation
 status: open
 firmness: exploratory
 tags:
@@ -9,15 +9,15 @@ tags:
   - decision:D-244
   - decision:D-269
   - decision:D-270
-semantic_text: A fief's modes are draft_only, manual, approve_each and autotrade in order of the agent's autonomy, with approve_each the default at approval; what its account allows is checked at its approval, at a change of mode and at its reactivation, a kept mode included; a suspended fief's mode is raised only by its reactivation, which may set any mode the account allows; a draft_only fief reserves nothing.
+semantic_text: A fief's modes are draft_only, manual, approve_each and autotrade in order of the agent's autonomy, and the owner names the mode at approval, which is refused without one and never defaulted; what its account allows is checked at its approval, at a change of mode and at its reactivation, a kept mode included; a suspended fief's mode is raised only by its reactivation, which may set any mode the account allows; a draft_only fief reserves nothing.
 semantic_inventory:
-  - claim_key: CLAIM-AFDEF1DBA4C852B5
-    claim_text: A fief's modes are draft_only, manual, approve_each and autotrade in order of the agent's autonomy, with approve_each the default at approval
+  - claim_key: CLAIM-8C9954013C0EB664
+    claim_text: A fief's modes are draft_only, manual, approve_each and autotrade in order of the agent's autonomy, and the owner names the mode at approval, which is refused without one and never defaulted
     role: descriptive
     status: missing
     span:
       start: 0
-      end: 141
+      end: 190
     subjects:
       - fiefs.mode
   - claim_key: CLAIM-0FC1242E76A3E76C
@@ -25,8 +25,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 143
-      end: 260
+      start: 192
+      end: 309
     subjects:
       - fiefs.mode
   - claim_key: CLAIM-BF44743294E66412
@@ -34,8 +34,8 @@ semantic_inventory:
     role: normative
     status: missing
     span:
-      start: 262
-      end: 363
+      start: 311
+      end: 412
     subjects:
       - fiefs.mode
   - claim_key: CLAIM-D54BE8F595953B19
@@ -43,15 +43,15 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 365
-      end: 399
+      start: 414
+      end: 448
     subjects:
       - fiefs.mode
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 427dd5d3a62dcf4c26100529b03695fab9a8f98b1d25102ccdfb7a5fe0293758
+semantic_source_hash: 1b98af8709f574a9658a5dbe3d5a09baa13ed626b684ebbe6f02504748359b86
 logic_claims:
-  - CLAIM-AFDEF1DBA4C852B5
+  - CLAIM-8C9954013C0EB664
   - CLAIM-0FC1242E76A3E76C
   - CLAIM-BF44743294E66412
   - CLAIM-D54BE8F595953B19
@@ -63,7 +63,7 @@ rationale: Reason not stated beyond the decisions' own text
 id: REQ-fiefs-mode
 type: req
 ---
-A fief's modes are draft_only, manual, approve_each and autotrade in order of the agent's autonomy, with approve_each the default at approval; what its account allows is checked at its approval, at a change of mode and at its reactivation, a kept mode included; a suspended fief's mode is raised only by its reactivation, which may set any mode the account allows; a draft_only fief reserves nothing.
+A fief's modes are draft_only, manual, approve_each and autotrade in order of the agent's autonomy, and the owner names the mode at approval, which is refused without one and never defaulted; what its account allows is checked at its approval, at a change of mode and at its reactivation, a kept mode included; a suspended fief's mode is raised only by its reactivation, which may set any mode the account allows; a draft_only fief reserves nothing.
 
 ## Context
 

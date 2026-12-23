@@ -105,13 +105,13 @@ func Propose(id ID, lease Lease) (Fief, error) {
 
 // Approve moves a proposed fief to approved, with the owner's passkey
 // approval (D-244), which it fails with ErrApprovalNeeded without, and the
-// terms the owner set:
-// its mode (DefaultMode, approve_each, when empty), its gains setting (sweep
-// when empty) with the ceiling of a lease whose gains compound, and its
+// terms the owner set: its mode, which has no default, its gains setting
+// (sweep when empty) with the ceiling of a lease whose gains compound, and its
 // drawdown limit. A mode the account's trading connection doesn't allow fails
-// with ErrModeConnection (Mode.AllowedOn). Terms that are not well formed fail with ErrInvalidFief,
-// or a *kernel.CurrencyMismatchError for a ceiling in another currency than
-// the lease's.
+// with ErrModeConnection (Mode.AllowedOn). Terms that are not well formed, one
+// without a mode included, fail with ErrInvalidFief, or a
+// *kernel.CurrencyMismatchError for a ceiling in another currency than the
+// lease's.
 func (f *Fief) Approve(t *Terms) (Fief, error) {
 	next, err := f.move(EventApprove)
 	if err != nil {

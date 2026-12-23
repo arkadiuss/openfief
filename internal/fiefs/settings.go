@@ -79,15 +79,17 @@ const (
 	// its fill.
 	ModeManual Mode = "manual"
 	// ModeApproveEach: every order waits for the owner's approval. The
-	// suggested default for a new fief (DefaultMode).
+	// approval form's suggestion for a new fief (SuggestedMode).
 	ModeApproveEach Mode = "approve_each"
 	// ModeAutotrade: orders within the lease and the rules go straight to
 	// routing.
 	ModeAutotrade Mode = "autotrade"
 )
 
-// DefaultMode is the mode suggested when the owner approves a new fief.
-const DefaultMode = ModeApproveEach
+// SuggestedMode is the mode the approval form of a new fief suggests (D-235).
+// Nothing applies it: the owner names the fief's mode, and Fief.Approve refuses
+// terms without one.
+const SuggestedMode = ModeApproveEach
 
 // Modes returns every mode, from the least autonomy to the most.
 func Modes() []Mode { return []Mode{ModeDraftOnly, ModeManual, ModeApproveEach, ModeAutotrade} }
@@ -185,8 +187,8 @@ type Terms struct {
 	// Account says whether the fief's account has a trading connection, which
 	// decides the modes it can have (Mode.AllowedOn).
 	Account Connection
-	// Mode is the fief's mode; empty takes DefaultMode, which an account with
-	// no trading connection refuses, so its mode is always named.
+	// Mode is the fief's mode. The owner always names it: empty is refused and
+	// never defaulted; a form may suggest SuggestedMode.
 	Mode Mode
 	// Gains is the fief's gains setting; empty takes GainsSweep.
 	Gains Gains
@@ -200,13 +202,10 @@ type Terms struct {
 	DrawdownLimit kernel.Decimal
 }
 
-// withDefaults returns t with its empty mode and gains setting defaulted,
-// checked against the lease l.
+// withDefaults returns t with its empty gains setting defaulted, checked
+// against the lease l.
 func (t *Terms) withDefaults(l Lease) (Terms, error) {
 	out := *t
-	if out.Mode == "" {
-		out.Mode = DefaultMode
-	}
 	if out.Gains == "" {
 		out.Gains = GainsSweep
 	}

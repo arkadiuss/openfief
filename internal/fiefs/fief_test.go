@@ -41,7 +41,7 @@ func fiefMethods(t *testing.T) map[fiefs.Event]func(*fiefs.Fief) (fiefs.Fief, er
 	t.Helper()
 	return map[fiefs.Event]func(*fiefs.Fief) (fiefs.Fief, error){
 		fiefs.EventApprove: func(f *fiefs.Fief) (fiefs.Fief, error) {
-			return f.Approve(&fiefs.Terms{Approval: "passkey-0", Account: fiefs.ConnectionTrading, DrawdownLimit: kernel.NewDecimal(50, 0)})
+			return f.Approve(&fiefs.Terms{Approval: "passkey-0", Account: fiefs.ConnectionTrading, Mode: fiefs.ModeApproveEach, DrawdownLimit: kernel.NewDecimal(50, 0)})
 		},
 		fiefs.EventReject:   (*fiefs.Fief).Reject,
 		fiefs.EventWithdraw: (*fiefs.Fief).Withdraw,

@@ -21,6 +21,9 @@ func activeWith(t *testing.T, terms *fiefs.Terms) *fiefs.Fief {
 	if approved.Approval == "" {
 		approved.Approval = "passkey-0"
 	}
+	if approved.Mode == "" {
+		approved.Mode = fiefs.ModeApproveEach
+	}
 	if approved.Account == "" {
 		approved.Account = accountFor(approved.Mode)
 	}
@@ -56,17 +59,18 @@ func TestApproveSetsTheTerms(t *testing.T) {
 		wantGains fiefs.Gains
 		wantErr   error
 	}{
-		{"no terms take the defaults", fiefs.Terms{}, fiefs.ModeApproveEach, fiefs.GainsSweep, nil},
+		{"the suggested mode, sweeping by default", fiefs.Terms{Mode: fiefs.SuggestedMode}, fiefs.ModeApproveEach, fiefs.GainsSweep, nil},
+		{"no mode", fiefs.Terms{}, "", "", fiefs.ErrInvalidFief},
 		{"autotrade, compounding to a ceiling, with a drawdown limit", fiefs.Terms{Mode: fiefs.ModeAutotrade, Gains: fiefs.GainsCompound, Ceiling: pln(t, "6000"), DrawdownLimit: percent(20)}, fiefs.ModeAutotrade, fiefs.GainsCompound, nil},
 		{"a ceiling equal to the lease", fiefs.Terms{Mode: fiefs.ModeDraftOnly, Gains: fiefs.GainsCompound, Ceiling: pln(t, "5000")}, fiefs.ModeDraftOnly, fiefs.GainsCompound, nil},
 		{"a drawdown limit of 100", fiefs.Terms{Mode: fiefs.ModeManual, DrawdownLimit: percent(100)}, fiefs.ModeManual, fiefs.GainsSweep, nil},
 		{"an unknown mode", fiefs.Terms{Mode: "yolo"}, "", "", fiefs.ErrInvalidFief},
-		{"an unknown gains setting", fiefs.Terms{Gains: "reinvest"}, "", "", fiefs.ErrInvalidFief},
-		{"a ceiling while sweeping", fiefs.Terms{Ceiling: pln(t, "6000")}, "", "", fiefs.ErrInvalidFief},
-		{"compounding to a ceiling below the lease", fiefs.Terms{Gains: fiefs.GainsCompound, Ceiling: pln(t, "4999.99")}, "", "", fiefs.ErrInvalidFief},
-		{"a negative drawdown limit", fiefs.Terms{DrawdownLimit: percent(-1)}, "", "", fiefs.ErrInvalidFief},
-		{"a drawdown limit of less than nothing", fiefs.Terms{DrawdownLimit: kernel.NewDecimal(-1, -2)}, "", "", fiefs.ErrInvalidFief},
-		{"a drawdown limit above 100", fiefs.Terms{DrawdownLimit: percent(101)}, "", "", fiefs.ErrInvalidFief},
+		{"an unknown gains setting", fiefs.Terms{Mode: fiefs.ModeApproveEach, Gains: "reinvest"}, "", "", fiefs.ErrInvalidFief},
+		{"a ceiling while sweeping", fiefs.Terms{Mode: fiefs.ModeApproveEach, Ceiling: pln(t, "6000")}, "", "", fiefs.ErrInvalidFief},
+		{"compounding to a ceiling below the lease", fiefs.Terms{Mode: fiefs.ModeApproveEach, Gains: fiefs.GainsCompound, Ceiling: pln(t, "4999.99")}, "", "", fiefs.ErrInvalidFief},
+		{"a negative drawdown limit", fiefs.Terms{Mode: fiefs.ModeApproveEach, DrawdownLimit: percent(-1)}, "", "", fiefs.ErrInvalidFief},
+		{"a drawdown limit of less than nothing", fiefs.Terms{Mode: fiefs.ModeApproveEach, DrawdownLimit: kernel.NewDecimal(-1, -2)}, "", "", fiefs.ErrInvalidFief},
+		{"a drawdown limit above 100", fiefs.Terms{Mode: fiefs.ModeApproveEach, DrawdownLimit: percent(101)}, "", "", fiefs.ErrInvalidFief},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -107,21 +111,21 @@ func TestApproveRefuses(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := fiefIn(t, fiefs.StateProposed).Approve(&fiefs.Terms{Approval: "passkey-0", Account: fiefs.ConnectionTrading}); !errors.Is(err, fiefs.ErrInvalidFief) {
+	if _, err := fiefIn(t, fiefs.StateProposed).Approve(&fiefs.Terms{Approval: "passkey-0", Account: fiefs.ConnectionTrading, Mode: fiefs.ModeApproveEach}); !errors.Is(err, fiefs.ErrInvalidFief) {
 		t.Errorf("a new fief with no drawdown limit: err = %v; want ErrInvalidFief (D-246)", err)
 	}
 	if _, err := fiefIn(t, fiefs.StateProposed).Approve(&fiefs.Terms{DrawdownLimit: percent(50)}); !errors.Is(err, fiefs.ErrApprovalNeeded) {
 		t.Errorf("a new fief with no passkey approval: err = %v; want ErrApprovalNeeded", err)
 	}
-	if _, err := fiefIn(t, fiefs.StateProposed).Approve(&fiefs.Terms{Approval: "passkey-0", Account: fiefs.ConnectionTrading, Gains: fiefs.GainsCompound, Ceiling: usd, DrawdownLimit: percent(50)}); !isMismatch(err) {
+	if _, err := fiefIn(t, fiefs.StateProposed).Approve(&fiefs.Terms{Approval: "passkey-0", Account: fiefs.ConnectionTrading, Mode: fiefs.ModeApproveEach, Gains: fiefs.GainsCompound, Ceiling: usd, DrawdownLimit: percent(50)}); !isMismatch(err) {
 		t.Errorf("a ceiling in USD: err = %v; want a currency mismatch", err)
 	}
 }
 
 // TestModesOfAnAccount checks which modes a fief can have on an account with a
 // trading connection and without one (D-269), at approval and in a change of
-// mode: manual only without, approve_each, the default, and autotrade only
-// with, and draft_only on both.
+// mode: manual only without, approve_each and autotrade only with, and
+// draft_only on both. No mode at all is refused on either.
 func TestModesOfAnAccount(t *testing.T) {
 	t.Parallel()
 	const trading, none = fiefs.ConnectionTrading, fiefs.ConnectionNone
@@ -138,7 +142,8 @@ func TestModesOfAnAccount(t *testing.T) {
 		{fiefs.ModeApproveEach, none, fiefs.ErrModeConnection},
 		{fiefs.ModeAutotrade, trading, nil},
 		{fiefs.ModeAutotrade, none, fiefs.ErrModeConnection},
-		{"", none, fiefs.ErrModeConnection},
+		{"", trading, fiefs.ErrInvalidFief},
+		{"", none, fiefs.ErrInvalidFief},
 		{fiefs.ModeDraftOnly, "", fiefs.ErrUnknownConnection},
 	}
 	for _, tt := range tests {
@@ -147,9 +152,6 @@ func TestModesOfAnAccount(t *testing.T) {
 			terms := fiefs.Terms{Approval: "passkey-0", Mode: tt.mode, Account: tt.account, DrawdownLimit: percent(20)}
 			if _, err := fiefIn(t, fiefs.StateProposed).Approve(&terms); !errors.Is(err, tt.want) {
 				t.Errorf("Approve: err = %v; want %v", err, tt.want)
-			}
-			if tt.mode == "" {
-				return
 			}
 			if _, _, err := fiefIn(t, fiefs.StateActive).ChangeMode(tt.mode, tt.account, "passkey-1"); !errors.Is(err, tt.want) {
 				t.Errorf("ChangeMode: err = %v; want %v", err, tt.want)
