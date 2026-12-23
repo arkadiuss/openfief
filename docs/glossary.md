@@ -179,19 +179,29 @@ The ubiquitous language: one term, one meaning, one code name. Use these names i
 | Demo dataset | demo (not a context: tooling) | `demo.Dataset` | A synthetic portfolio with about a year of history and its valuation inputs, generated from a seed and a date, for showing OpenFief on a demo database. Its instruments have synthetic ISINs; only public data is real: bond series terms, GUS CPI and NBP rates. Loaded by `cmd/demo-seed`, which refuses any database without its demo marker that already holds data. | sample data, test portfolio |
 | Demo marker | demo (not a context: tooling) | `demo.DatabaseState` | The row `demo = true` in the `demo` schema that marks a database as a demo database. Only the demo loader writes it, and only a marked database may be reset. | |
 
+### M1
+
+Not decided: these follow the control-plane proposals cited in each row, which await the author, and their code is not used yet.
+
+| Term | Context | Go name (P) | Meaning | Don't say |
+|---|---|---|---|---|
+| Fief | fiefs | `fiefs.Fief` | A revocable capital lease from the offensive sleeve to one agent for one thesis, with hard limits. Its states (proposed, approved, active, suspended, revoked, closed) follow P-24. In feudal Europe, a fief was land a lord granted to a vassal in return for service, revocable on breach. | lease (for the whole fief) |
+| Lease | fiefs | `fiefs.Lease` | A fief's amount and currency: the limit GR-6 holds. The fief's usage, the notional its reservations hold plus the cost of its holdings' lots plus its fees and losses not won back, never exceeds it; market value never counts (P-12). | allocation, limit (alone) |
+| Reservation | fiefs | `fiefs.Reservation` | Notional held against a lease for one intent until it's filled, released or killed: made when the policy allows the intent, before any approval (P-13). A fill moves its cost and fee into the fief's holdings and fees; releasing it returns the rest. | hold, block |
+| Budget | fiefs | `fiefs.Budget` | A fief's lease with its reservations, the cost of its holdings' lots, and its fees and losses: P-11 (c)'s budget ledger for one fief. A sale's proceeds return to it up to the lease and the rest is swept to the offensive sleeve (P-12). | book (that is a ledger account) |
+| Intent | execution | `execution.Intent` | An agent's structured request to trade (instrument, side, quantity, limit price, thesis), sent to the gateway instead of a broker order, with where it is in P-25's lifecycle. Always a limit order. | order (before the broker has it), trade |
+| Order | execution | `execution.Order` | The broker order the gateway creates from an approved intent: the broker's ID, the account, the quantity and the limit price (P-26). | |
+| Fill | execution | `execution.Fill` | One execution against an order: its quantity, price, fee and time. A partial fill leaves units of the order open; the final fill closes it (P-25). | trade, execution |
+| Policy decision | execution | `execution.PolicyDecision` | The result of evaluating an intent: allow, deny or needs approval, with the rule IDs matched, the policy version, and the reservation once one is made (P-26). Every rejection names the rule that made it. | verdict |
+
 ### Later milestones
 
 Don't create code for these before their milestone.
 
 | Term | Meaning |
 |---|---|
-| Fief (lease) | A revocable capital lease from the offensive sleeve to one agent for one thesis, with hard limits. In feudal Europe, a fief was land a lord granted to a vassal in return for service, revocable on breach. |
 | Thesis | An investment idea with a horizon and invalidation conditions that one or more agents work on. Until the control plane exists, a thesis is a draft the owner saves from an Ask box suggestion (D-229). |
 | Agent | One running instance of an agent plugin, spawned for one thesis. |
-| Intent | An agent's structured request to trade (instrument, side, size, limit price, thesis, invalidation conditions), sent to the gateway instead of a broker order. |
-| Order | The broker order the gateway creates from an approved intent. |
-| Fill | One execution against an order. |
-| Policy decision | The result of evaluating an intent: allow, deny or needs approval, with the rules matched. |
 | Audit event | One append-only record of a state change. |
 | Invalidation condition | A condition stated up front that would prove a thesis wrong, such as a price level or a fundamental change. |
 
