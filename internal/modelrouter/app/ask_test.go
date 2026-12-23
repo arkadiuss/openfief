@@ -34,13 +34,7 @@ func newAskFixture(t *testing.T) (*routerFixture, *app.Ask) {
 		askerToken:  {Kind: app.ActorOwner, ID: "session-owner"},
 		readerToken: {Kind: app.ActorViewer, ID: "session-read"},
 	}
-	return f, app.NewAsk(askers, f.store, f.router).WithToolTiers(toolTiers())
-}
-
-// toolTiers is the tests' catalog of the Ask box's tools: show reads holdings
-// (T0), quote a market price (T2) and calc nothing.
-func toolTiers() modelrouter.AskToolTiers {
-	return modelrouter.AskToolTiers{"show": modelrouter.DataTierT0, "quote": modelrouter.DataTierT2, "calc": modelrouter.DataTierInstructions}
+	return f, app.NewAsk(askers, f.store, f.router)
 }
 
 func TestAskAvailable(t *testing.T) {
@@ -85,10 +79,10 @@ func TestAskNeedsAValidSession(t *testing.T) {
 	if _, err := ask.Available(ctx, "o", "nobody"); !errors.Is(err, app.ErrNoSession) {
 		t.Errorf("Available with no session: %v, want ErrNoSession", err)
 	}
-	if _, err := ask.Permits(ctx, "o", "nobody", []string{"T2"}); !errors.Is(err, app.ErrNoSession) {
+	if _, err := ask.Permits(ctx, "o", "nobody", modelrouter.DataTierSet{modelrouter.DataTierT2}); !errors.Is(err, app.ErrNoSession) {
 		t.Errorf("Permits with no session: %v, want ErrNoSession", err)
 	}
-	if _, err := ask.Generate(ctx, "o", "nobody", "", request(modelrouter.DataTierT2)); !errors.Is(err, app.ErrNoSession) {
+	if _, err := ask.Generate(ctx, "o", "nobody", modelrouter.DataTierSet{modelrouter.DataTierT2}, request(modelrouter.DataTierT2)); !errors.Is(err, app.ErrNoSession) {
 		t.Errorf("Generate with no session: %v, want ErrNoSession", err)
 	}
 	if len(f.audit.sent)+len(f.audit.results) != 0 || len(f.providers.called) != 0 {
@@ -100,19 +94,19 @@ func TestAskPermits(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
 		name    string
-		tiers   []string
+		tiers   modelrouter.DataTierSet
 		mod     func(s *modelrouter.Settings)
 		want    bool
 		wantErr error
 	}{
-		{name: "public data goes to the cloud model", tiers: []string{"T2"}, want: true},
-		{name: "the portfolio's data goes to the local model", tiers: []string{"T0", "T2"}, want: true},
+		{name: "public data goes to the cloud model", tiers: modelrouter.DataTierSet{modelrouter.DataTierT2}, want: true},
+		{name: "the portfolio's data goes to the local model", tiers: modelrouter.DataTierSet{modelrouter.DataTierT0, modelrouter.DataTierT2}, want: true},
 		{
-			name: "no model of the route may receive the tier", tiers: []string{"T0"},
+			name: "no model of the route may receive the tier", tiers: modelrouter.DataTierSet{modelrouter.DataTierT0},
 			mod: func(s *modelrouter.Settings) { s.Policy = modelrouter.DataTierPolicy{} },
 		},
 		{
-			name: "every tier together or none: the model allowed for one is not enough", tiers: []string{"T0", "T2"},
+			name: "every tier together or none: the model allowed for one is not enough", tiers: modelrouter.DataTierSet{modelrouter.DataTierT0, modelrouter.DataTierT2},
 			mod: func(s *modelrouter.Settings) {
 				s.Policy = modelrouter.DataTierPolicy{
 					modelrouter.DataTierT0: {{Instance: "ollama", Model: "qwen3:8b"}},
@@ -120,10 +114,8 @@ func TestAskPermits(t *testing.T) {
 				}
 			},
 		},
-		{name: "an unknown tier", tiers: []string{"T9"}, wantErr: app.ErrInvalidInput},
-		{name: "no tier at all", wantErr: app.ErrInvalidInput},
 		{
-			name: "the switch went off", tiers: []string{"T2"},
+			name: "the switch went off", tiers: modelrouter.DataTierSet{modelrouter.DataTierT2},
 			mod:     func(s *modelrouter.Settings) { s.Switch.Enabled = false },
 			wantErr: modelrouter.ErrSwitchOff,
 		},
@@ -155,20 +147,10 @@ func TestAskPermitsNeedsAModelThatServesTools(t *testing.T) {
 	f.providers.entries = map[string][]modelrouter.ModelEntry{
 		"openrouter": {{ID: "qwen"}}, "ollama": {{ID: "qwen3:8b"}},
 	}
-	got, err := ask.Permits(t.Context(), "o", askerToken, []string{"T2"})
+	got, err := ask.Permits(t.Context(), "o", askerToken, modelrouter.DataTierSet{modelrouter.DataTierT2})
 	if err != nil || got {
 		t.Errorf("Permits with no model that serves tools = %v, %v; want false and no error", got, err)
 	}
-}
-
-// admit admits a question of the session token and returns its ticket.
-func admit(t *testing.T, ask *app.Ask, token string) string {
-	t.Helper()
-	got, err := ask.Admit(t.Context(), "o", token, "")
-	if err != nil || got.Decision != app.AdmitAllowed || got.Ticket == "" {
-		t.Fatalf("Admit = %+v, %v; want allowed with a ticket", got, err)
-	}
-	return got.Ticket
 }
 
 // TestAskGenerateIsTheAskRolesCallForTheSession checks that the Ask box's door
@@ -177,11 +159,11 @@ func admit(t *testing.T, ask *app.Ask, token string) string {
 func TestAskGenerateIsTheAskRolesCallForTheSession(t *testing.T) {
 	t.Parallel()
 	f, ask := newAskFixture(t)
-	res, err := ask.Generate(t.Context(), "o", readerToken, admit(t, ask, readerToken), request(modelrouter.DataTierT2))
+	res, err := ask.Generate(t.Context(), "o", readerToken, modelrouter.DataTierSet{modelrouter.DataTierT0, modelrouter.DataTierT2}, request(modelrouter.DataTierT2))
 	if err != nil {
 		t.Fatalf("Generate: %v", err)
 	}
-	// The call holds T0 whatever it is labelled, which only the local model may receive.
+	// The tiers of the call decide, whatever its messages are labelled: only the local model may receive.
 	if res.Model != f.local {
 		t.Errorf("answered by %s, want %s, the one model allowed T0 and T2", res.Model, f.local)
 	}
@@ -204,9 +186,8 @@ func TestAskGenerateIsTheAskRolesCallForTheSession(t *testing.T) {
 func TestAskGenerateRefusesDataTheTiersDeny(t *testing.T) {
 	t.Parallel()
 	f, ask := newAskFixture(t)
-	ticket := admit(t, ask, askerToken)
 	f.store.settings.Policy = modelrouter.DataTierPolicy{}
-	_, err := ask.Generate(t.Context(), "o", askerToken, ticket, request(modelrouter.DataTierT0))
+	_, err := ask.Generate(t.Context(), "o", askerToken, modelrouter.DataTierSet{modelrouter.DataTierT0}, request(modelrouter.DataTierT0))
 	if !errors.Is(err, modelrouter.ErrDataTierDenied) {
 		t.Fatalf("Generate error = %v, want ErrDataTierDenied", err)
 	}
@@ -218,6 +199,19 @@ func TestAskGenerateRefusesDataTheTiersDeny(t *testing.T) {
 	}
 	if strings.Contains(err.Error(), "SECRET-QUESTION-TEXT") {
 		t.Errorf("the error quotes the question: %v", err)
+	}
+}
+
+// TestAskGenerateRefusesACallWithNoTiers checks that a call whose tiers nobody
+// said is refused and not taken for public data (D-206).
+func TestAskGenerateRefusesACallWithNoTiers(t *testing.T) {
+	t.Parallel()
+	f, ask := newAskFixture(t)
+	if _, err := ask.Generate(t.Context(), "o", askerToken, nil, request(modelrouter.DataTierT2)); !errors.Is(err, modelrouter.ErrUntagged) {
+		t.Errorf("Generate with no tiers = %v, want ErrUntagged", err)
+	}
+	if len(f.providers.called) != 0 {
+		t.Errorf("called %v, want no model", f.providers.called)
 	}
 }
 

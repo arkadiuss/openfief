@@ -1,7 +1,7 @@
 ---
 title: The opinions prompt, schema and thesis checks, the loop in each mode, the ineligible note, a thesis answer's history, th
 status: active
-sourceFile: internal/views/ui/askopinions_test.go
+sourceFile: internal/ask/app/opinions_test.go
 verification_scope: unit
 origin:
   kind: agent

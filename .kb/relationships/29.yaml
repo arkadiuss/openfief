@@ -1155,20 +1155,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-8dec190ca884
   - type: covered_by
-    from: SYM-ab3-sdk-go-gen-openfief-models-v1-ask-pb-go-generateaskrequest-getresponseschemajson
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-14T15:00:26.055Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4bc3cb479841
-  - type: implements
-    from: SYM-ab3-sdk-go-gen-openfief-models-v1-ask-pb-go-generateaskrequest-getresponseschemajson
-    to: REQ-models-structured-answer-path
-    created_at: 2026-11-14T15:00:26.096Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-589e478d354d
-  - type: covered_by
     from: SYM-ab3-tools-askbench-main-go-routedvariants
     to: TEST-askbench-route
     created_at: 2026-11-14T15:52:58.396Z
@@ -1224,20 +1210,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-734953eb3d28
-  - type: executable_for
-    from: SYM-m5-internal-modelrouter-connectapi-ask-guards-test-go-newguardedask
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T20:50:35.386Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-94ec75539ebe
-  - type: executable_for
-    from: SYM-m5-internal-modelrouter-connectapi-ask-guards-test-go-guardedask-admit
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T20:50:41.637Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-99b9daca9ac4
   - type: verified_by
     from: SCEN-askbench-month-cases-ask-the-period
     to: TEST-askbench-period
@@ -1288,16 +1260,58 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-9038df120171
   - type: executable_for
-    from: SYM-d231-internal-modelrouter-askticket-test-ticketat
-    to: TEST-models-ask-ticket-caps
-    created_at: 2026-11-27T09:05:57.004Z
+    from: SYM-a1-internal-ask-app-harness-test-final-instruction
+    to: TEST-ui-ask-model-loop
+    created_at: 2026-12-23T10:17:20.492Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-356f250543ec
+    id: rel-6c75d362b5e7
+  - type: covered_by
+    from: SYM-ab5-internal-views-ui-askrun-go-askanswersitself
+    to: TEST-ui-ask-history
+    created_at: 2026-12-23T10:32:52.036Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-acf12989a585
   - type: executable_for
-    from: SYM-d231-internal-modelrouter-asktiers-test-testaskrequesttiersplaceseachpiecebywhereitcamefrom
-    to: TEST-models-ask-tiers-placed
-    created_at: 2026-11-27T09:53:01.284Z
+    from: SYM-m1-execution-brokertest-brokertest-test-testinstrumentsaresynthetic
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:14:23.310Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-616ff888b3dd
+    id: rel-0a776c824386
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-fillscost
+    to: TEST-execution-intent
+    created_at: 2026-12-22T23:21:29.408Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e8fcede5d36
+  - type: implements
+    from: SYM-m1-execution-order-order-cancel-unexported
+    to: REQ-execution-late-fills
+    created_at: 2026-12-23T02:48:16.558Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eaa024364e4a
+  - type: covered_by
+    from: SYM-m1-execution-order-order-cancel-unexported
+    to: TEST-execution-intent
+    created_at: 2026-12-23T02:48:16.604Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65ef06d03806
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-test-percentfee
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T05:13:19.134Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65860c131a6f
+  - type: executable_for
+    from: SYM-m1-fiefs-overbuy-test-testoveritsleasesellseachholdinginoneorder
+    to: TEST-fiefs-overbuy
+    created_at: 2026-12-23T15:08:39.395Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-103ce485b350

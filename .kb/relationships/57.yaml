@@ -875,13 +875,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-55fd20adbd34
   - type: executable_for
-    from: SYM-ask-model-ask-test-go-provider-generate
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:23:06.044Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f4772c8b5aea
-  - type: executable_for
     from: SYM-viewers-internal-identity-app-grantpolicy-test-fakecover-targetaccounts
     to: TEST-identity-grant-policy
     created_at: 2026-11-13T20:09:46.383Z
@@ -923,20 +916,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b0ab33af4e59
-  - type: implements
-    from: SYM-internal-askrun-ask-system-prompt
-    to: REQ-askbench-drives-the-boxs-loop
-    created_at: 2026-11-14T08:30:40.200Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e02022590b4b
-  - type: covered_by
-    from: SYM-internal-askrun-ask-system-prompt
-    to: TEST-askbench-read-service
-    created_at: 2026-11-14T08:30:40.241Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e41188f60b8c
   - type: implements
     from: SYM-askbench-readservice-money
     to: REQ-askbench-drives-the-boxs-loop
@@ -1112,6 +1091,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3236dbd543df
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-close
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-22T23:31:48.168Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a666ff1ccfd3
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-close
+    to: TEST-fiefs-fief
+    created_at: 2026-12-22T23:31:48.216Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89323e1bd481
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-purchaseof
+    to: TEST-execution-brokertest
+    created_at: 2026-12-23T02:48:46.907Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34d02db2b9aa
   - type: exempts
     from: REQ-decision-d231-5-agents-own-model-calls-excepted
     to: REQ-decision-d231-1-conversations-run-in-the-core
@@ -1119,3 +1119,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9318bda3316c
+  - type: executable_for
+    from: SYM-a1-internal-ask-connectapi-ask-test-test-an-answer-keeps-every-part
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:26:43.947Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e45e39497a7
+  - type: executable_for
+    from: SYM-a1-internal-ask-connectapi-ask-test-test-an-answer-keeps-every-part
+    to: TEST-models-reply-says-where-served
+    created_at: 2026-12-23T15:40:57.481Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-225815a1a9c0
+  - type: specified_by
+    from: REQ-decision-d241-3-buy-reserves-its-exit-fee
+    to: SCEN-fiefs-round-trip-reserve
+    created_at: 2026-12-23T10:59:37.129Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8aa9f48c3f19
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-close
+    to: REQ-decision-d239-11-closing-needs-every-holding-sold
+    created_at: 2026-12-23T11:06:39.296Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0388391ff0ab
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-close
+    to: REQ-fiefs-ended-by-the-owner
+    created_at: 2026-12-23T14:17:03.152Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52dc16a6e341
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-close
+    to: TEST-fiefs-owner
+    created_at: 2026-12-23T14:17:03.185Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ff171f201be

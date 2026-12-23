@@ -854,13 +854,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-c406eeef43ac
   - type: executable_for
-    from: SYM-ask-model-ask-test-go-test-get-ask-model
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:58:37.378Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-15ebdf3219ce
-  - type: executable_for
     from: SYM-s8-cmd-core-ownerchanges-test-check-one-entry
     to: TEST-core-owner-changes-audited
     created_at: 2026-11-14T02:51:18.639Z
@@ -923,20 +916,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0190836cf85c
-  - type: implements
-    from: SYM-m5-internal-views-ui-askguards-go-budgetspentanswer
-    to: REQ-ui-ask-guard-messages
-    created_at: 2026-11-14T20:57:01.060Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5667b5620e8c
-  - type: covered_by
-    from: SYM-m5-internal-views-ui-askguards-go-budgetspentanswer
-    to: TEST-ui-ask-guards
-    created_at: 2026-11-14T20:57:01.106Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0dd7df9fc366
   - type: executable_for
     from: SYM-askbench-finalround-test-go-checknoreasoningtextinreport
     to: TEST-askbench-reasoning-length-trace
@@ -994,20 +973,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-bdadba41eeb0
   - type: implements
-    from: SYM-d225-internal-views-ui-askrun-asker-opinions
-    to: REQ-askbench-opinions-set
-    created_at: 2026-11-21T17:28:33.301Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2d7f85299294
-  - type: covered_by
-    from: SYM-d225-internal-views-ui-askrun-asker-opinions
-    to: TEST-askbench-opinions
-    created_at: 2026-11-21T17:28:33.359Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-93b66abace99
-  - type: implements
     from: SYM-d225-sdk-go-gen-openfief-thesis-v1-thesisv1connect-thesis-connect-thesisserviceclient-listtheses
     to: REQ-thesis-owner-only
     created_at: 2026-11-21T17:55:53.151Z
@@ -1029,16 +994,114 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-1dae392b71d5
   - type: implements
-    from: SYM-d231-internal-modelrouter-askticket-askcaps
-    to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-11-27T09:04:25.049Z
+    from: SYM-a1-internal-ask-connectapi-ask-thesis-to
+    to: REQ-ui-ask-thesis-card
+    created_at: 2026-12-23T10:26:29.730Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-62531a5e45cd
+    id: rel-67bce9ea9fd9
   - type: covered_by
-    from: SYM-d231-internal-modelrouter-askticket-askcaps
-    to: TEST-models-ask-ticket-caps
-    created_at: 2026-11-27T09:04:25.128Z
+    from: SYM-a1-internal-ask-connectapi-ask-thesis-to
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:26:29.746Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-aeea51148575
+    id: rel-4c39ddf91df2
+  - type: implements
+    from: SYM-m1-execution-policy-outcomes
+    to: REQ-execution-policy-decision
+    created_at: 2026-12-22T23:28:45.513Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c664f45e15c1
+  - type: covered_by
+    from: SYM-m1-execution-policy-outcomes
+    to: TEST-execution-policy
+    created_at: 2026-12-22T23:28:45.558Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23717553d15a
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-topup
+    to: REQ-fiefs-gains-swept
+    created_at: 2026-12-22T23:39:34.762Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5916ff83dd7f
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-topup
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:39:34.842Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d96e7924465
+  - type: verified_by
+    from: SCEN-execution-late-fills
+    to: TEST-execution-intent
+    created_at: 2026-12-23T02:37:51.206Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59a8406bcfd8
+  - type: verified_by
+    from: SCEN-execution-late-fills
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-23T02:37:51.259Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-acb1d54a639a
+  - type: verified_by
+    from: SCEN-execution-late-fills
+    to: TEST-execution-brokertest
+    created_at: 2026-12-23T02:37:51.301Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7359004ca6b
+  - type: verified_by
+    from: SCEN-execution-late-fills
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T02:37:51.327Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ce92ab41372
+  - type: verified_by
+    from: SCEN-execution-late-fills
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T02:37:51.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5d1ab9091f9
+  - type: implements
+    from: SYM-m1-fiefs-lease-released
+    to: REQ-fiefs-sale-fee-nets-own-fill
+    created_at: 2026-12-23T02:46:40.650Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9ec4fae503b
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-released
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T02:46:40.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06a732a6b028
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-released
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T02:46:40.711Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f37068ab1a0d
+  - type: executable_for
+    from: SYM-m1-fiefs-sellall-test-testsellallataconfirmedprice
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-23T09:59:13.928Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3fab8fa1800c
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-topup
+    to: REQ-decision-d237-5-top-up-keeps-the-lease
+    created_at: 2026-12-23T11:11:07.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70b69e02947b

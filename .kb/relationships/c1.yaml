@@ -1330,16 +1330,44 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-dddf7de6d97d
   - type: executable_for
-    from: SYM-d231-internal-modelrouter-connectapi-ask-guards-test-usagelater
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-27T09:06:04.883Z
+    from: SYM-m1-fiefs-helpers-test-pln
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:32:45.587Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-8fc7102f72d2
-  - type: executable_for
-    from: SYM-ask-followups-askticket-test-testaskticketcontinueservesonegrowingconversation
-    to: TEST-models-ask-ticket-conversation
-    created_at: 2026-12-22T23:14:14.346Z
+    id: rel-fe2026f5fa7a
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-settledorders
+    to: REQ-fiefs-reactivation-needs-exit-reserve
+    created_at: 2026-12-23T05:48:19.767Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-5202445bbf05
+    id: rel-241e9563ace0
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-settledorders
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-23T05:48:19.809Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d0bfd4d5830
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-settledorders
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T05:48:19.842Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36def534d892
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-settledorders
+    to: REQ-decision-d239-7-reactivation-needs-the-owner-and-orders-done
+    created_at: 2026-12-23T11:07:51.785Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f64c174ec452
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-settledorders
+    to: REQ-decision-d239-10-revoked-holdings-pass-to-the-owner
+    created_at: 2026-12-23T11:07:51.852Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c425c7bf46db

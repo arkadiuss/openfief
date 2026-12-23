@@ -18,6 +18,12 @@ const verdictReport = `{"schema":1,"subset":false,"models":[
  {"model":"google/gemma-4-31b-it:free","modelId":"google/gemma-4-31b-it:free","configHash":"fedcba9876543210","cost":"0","inputTokens":0,
   "cases":[{"id":"A1","passAll":false}],"completions":0}]}`
 
+const localReport = `{"schema":1,"subset":false,"models":[
+ {"model":"vendor/synthetic","modelId":"vendor/synthetic","config":{"baseUrl":"http://models.example.org/v1"},"configHash":"1111","cases":[{"id":"A1","passAll":true}],
+  "verdict":{"pass":true},"completions":1},
+ {"model":"vendor/synthetic","modelId":"vendor/synthetic","config":{"baseUrl":"https://openrouter.ai/api/v1"},"configHash":"2222","cases":[{"id":"A1","passAll":true}],
+  "verdict":{"pass":true},"completions":1}]}`
+
 const oldReport = `{"schema":1,"subset":true,"models":[
  {"model":"qwen/qwen3.7-flash","configHash":"aa00bb11cc22dd33","cost":"0.014","inputTokens":284532,
   "cases":[{"id":"A1","passAll":true},{"id":"R1","passAll":false}]}]}`
@@ -38,6 +44,31 @@ func TestTrimReportKeepsHostFailingCasesAndReliability(t *testing.T) {
 	want := []string{"openai/gpt-oss-120b", "crusoe/bf16", verdictFail, "A2", "0.13", "2026-11-14"}
 	if !slices.Equal(got, want) || r.Reliability == nil || !r.Answered {
 		t.Errorf("result = %+v", r)
+	}
+}
+
+// TestTrimReportKeepsTheServerOfAModelNotOnOpenRouter checks that a result
+// names the server the bench called, so the Ask box's note can tell a model
+// evaluated there from the same model on OpenRouter; OpenRouter's is left out,
+// as in the results from before the field existed.
+func TestTrimReportKeepsTheServerOfAModelNotOnOpenRouter(t *testing.T) {
+	t.Parallel()
+	rs := trimmed(t, localReport)
+	if rs[0].BaseURL != "http://models.example.org/v1" || rs[1].BaseURL != "" || trimmed(t, verdictReport)[0].BaseURL != "" {
+		t.Errorf("base URLs = %q, %q", rs[0].BaseURL, rs[1].BaseURL)
+	}
+	if got := resultCells(&rs[0])[0]; got != "vendor/synthetic (at http://models.example.org/v1)" {
+		t.Errorf("the page's model cell = %q, want it to name the server", got)
+	}
+	// The two runs are of two models to the tables: neither hides the other.
+	if rows := standingRuns(rs); len(rows) != 2 {
+		t.Errorf("standing rows = %d, want one per server", len(rows))
+	}
+	table := resultsTable(rs, evalHistory{}, nil)
+	for _, want := range []string{"| at http://models.example.org/v1 |", "| " + defaultRouting + " |"} {
+		if !strings.Contains(table, want) {
+			t.Errorf("the guide's table lacks %q:\n%s", want, table)
+		}
 	}
 }
 

@@ -1280,13 +1280,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7221b3312276
-  - type: verified_by
-    from: SCEN-models-ask-concurrent-calls
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T20:38:05.714Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-591872b9ee97
   - type: implements
     from: SYM-m5-internal-modelrouter-app-ports-go-questionstore
     to: REQ-models-ask-question-limits
@@ -1413,6 +1406,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ede2c68851d0
+  - type: implements
+    from: SYM-m1-execution-brokertest-brokertest-config
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-22T23:16:42.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dca8c164c88e
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-brokertest-config
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:16:42.385Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ed53d4fa1e6
   - type: executable_for
     from: SYM-d230-tools-askbench-opinions-test-testtheopinionssetsconnectorquotestheworldetfitscasesaskabout
     to: TEST-askbench-opinions-etf-quote
@@ -1420,3 +1427,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-00f36f2ec68e
+  - type: verified_by
+    from: SCEN-models-ask-concurrent-calls
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:11:28.799Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f227fdef194a
+  - type: executable_for
+    from: SYM-a1-internal-ask-app-ask-test-test-aquestion-the-model-does-not-take-is-refused
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:14:52.034Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db5ee4dc9ca0
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-card-get-title
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:38:00.132Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-338996fc864f
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-card-get-title
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:38:00.150Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03062998ba80

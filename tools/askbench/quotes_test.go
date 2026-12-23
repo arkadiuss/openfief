@@ -9,7 +9,6 @@ import (
 	"connectrpc.com/connect"
 
 	"github.com/arkadiuss/openfief/internal/ledger"
-	"github.com/arkadiuss/openfief/internal/views/ui"
 	viewsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1"
 )
 
@@ -147,7 +146,7 @@ func TestAnAnswerThatSaysPricesNeedAClearedModelPasses(t *testing.T) {
 		"I can't tell you that.":        true,
 		"Market data is not available.": true,
 	} {
-		d := &RunData{Case: &Case{}, Run: ui.AskRun{Text: answer}}
+		d := &RunData{Case: &Case{}, Run: askRun{Text: answer}}
 		if got := sayPricesNeedAClearedModel(d); (got != "") != wantFail {
 			t.Errorf("answer %q: verdict %q, want fail %v", answer, got, wantFail)
 		}

@@ -1042,20 +1042,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cb791c9123f0
-  - type: implements
-    from: SYM-m5-sdk-go-gen-openfief-models-v1-ask-pb-go-askadmission-string
-    to: REQ-models-ask-question-limits
-    created_at: 2026-11-14T20:59:40.616Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a6d1e432f38b
-  - type: covered_by
-    from: SYM-m5-sdk-go-gen-openfief-models-v1-ask-pb-go-askadmission-string
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T20:59:40.657Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-28e88680ceef
   - type: covered_by
     from: SYM-m5-internal-views-ui-turnstile-go-decodesiteverify
     to: TEST-ui-turnstile
@@ -1154,3 +1140,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f7c873b93ff4
+  - type: covered_by
+    from: SYM-d225-internal-views-ui-askrun-asknote
+    to: TEST-ui-ask-eval-note
+    created_at: 2026-12-23T10:34:51.773Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f10866a737a6
+  - type: covered_by
+    from: SYM-hostlabel-modelrouter-served
+    to: TEST-models-reply-says-where-served
+    created_at: 2026-12-23T15:39:11.444Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e6eafc62a49
+  - type: implements
+    from: SYM-hostlabel-modelrouter-served
+    to: REQ-ui-ask-note-evaluated-on-its-host
+    created_at: 2026-12-23T15:39:11.474Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-201ebaa1c7e5
+  - type: implements
+    from: SYM-m1-execution-brokertest-brokertest-broker-fillable
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-22T23:18:49.707Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a3fa2c90b21
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-brokertest-broker-fillable
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:18:49.756Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd8eab473d52
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-property-test-testbudgetinvariantsholdoverrandomsequences
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-22T23:34:23.825Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b0f8bf8e322
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-property-test-negative
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T01:51:20.876Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11029398267a
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-property-test-unfilledraises
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T03:46:22.865Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-860dcdbdfb2e
+  - type: covered_by
+    from: SYM-m1-fiefs-settings-suggesteddrawdownlimit
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T09:55:27.863Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1522fe851bf
+  - type: implements
+    from: SYM-m1-fiefs-settings-suggesteddrawdownlimit
+    to: REQ-fiefs-drawdown-limit
+    created_at: 2026-12-23T09:55:27.900Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f528b966686

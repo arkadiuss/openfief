@@ -228,6 +228,8 @@ An upgrade puts a newer release over the one you run, with the same files, the s
    kubectl -n openfief wait plugin.openfief.io/ui --for=condition=Ready --timeout=5m
    ```
 
+   An upgrade keeps the instance's config. If it stops with `config rejected` and names keys that are `not allowed`, the new version no longer has those settings, and nothing was changed: save the config without them to a file and run the same command with `--config <file>`. For the built-in UI's Ask box limits, [Models](../concepts/models.md) (Upgrading across A1) says where they went.
+
 8. **Check.** `kubectl -n openfief get pods` lists everything running and `openfief check balances` agrees with your institutions as before. Two things happen on their own, and neither needs you:
    - The **first start of the first core that has grants**, the first release after `2026.11.0-alpha.1`, gives the household grant to every script token that may still be used and to every installed view plugin, once, each with its audit entry, and writes it to SpiceDB, so none loses access (D-209). A token you create afterwards has no grant until you give it one on the Access page. A restart, or the next upgrade, changes no grant.
    - **Agents and models stay off.** The one switch in Settings is off unless you turned it on, and an upgrade doesn't turn it on (D-212).

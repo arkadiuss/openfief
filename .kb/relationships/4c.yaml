@@ -1162,20 +1162,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-f9e59e348e43
   - type: implements
-    from: SYM-m5-sdk-go-gen-openfief-models-v1-ask-pb-go-askadmission-enum
-    to: REQ-models-ask-question-limits
-    created_at: 2026-11-14T20:59:33.819Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3c5528dd3e30
-  - type: covered_by
-    from: SYM-m5-sdk-go-gen-openfief-models-v1-ask-pb-go-askadmission-enum
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T20:59:33.865Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-593aa52112b7
-  - type: implements
     from: SYM-ab9-tools-docgen-askeval-go-parseimportargs
     to: REQ-askeval-results-page-from-committed-results
     created_at: 2026-11-15T09:07:15.413Z
@@ -1301,3 +1287,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8be1f508c04a
+  - type: implements
+    from: SYM-a1-internal-views-app-answer-links-page-refs-allocation
+    to: REQ-ui-ask-model-answer-drawn-from-fields
+    created_at: 2026-12-23T10:34:04.205Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb6228f07a81
+  - type: covered_by
+    from: SYM-a1-internal-views-app-answer-links-page-refs-allocation
+    to: TEST-ui-ask-history
+    created_at: 2026-12-23T10:34:04.220Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f61f619b6a66
+  - type: implements
+    from: SYM-m1-execution-order-order-remaining
+    to: REQ-execution-fills-within-order
+    created_at: 2026-12-23T01:47:17.916Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-132c3dcbb228
+  - type: covered_by
+    from: SYM-m1-execution-order-order-remaining
+    to: TEST-execution-intent
+    created_at: 2026-12-23T01:47:17.962Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ede194da955c
+  - type: implements
+    from: SYM-m1-fiefs-drawdown-fief-checkdrawdown
+    to: REQ-fiefs-drawdown-limit
+    created_at: 2026-12-23T08:51:38.794Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6862aa927811
+  - type: covered_by
+    from: SYM-m1-fiefs-drawdown-fief-checkdrawdown
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T08:51:38.905Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0032f19232b
+  - type: implements
+    from: SYM-m1-execution-order-order-remaining
+    to: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+    created_at: 2026-12-23T11:04:07.110Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df0299439f3b
+  - type: implements
+    from: SYM-m1-fiefs-drawdown-fief-checkdrawdown
+    to: REQ-decision-d246-2-reaching-the-limit-suspends
+    created_at: 2026-12-23T11:05:54.993Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28032446e18e
+  - type: implements
+    from: SYM-m1-fiefs-drawdown-fief-checkdrawdown
+    to: REQ-decision-d246-3-drawdown-sells-nothing-by-itself
+    created_at: 2026-12-23T11:05:55.058Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f04b39fa8d3e
+  - type: executable_for
+    from: SYM-m1-fiefs-valuation-test-testfallpercent
+    to: TEST-fiefs-valuation
+    created_at: 2026-12-23T11:41:53.561Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-502f00d0d8a1
+  - type: executable_for
+    from: SYM-m1-fiefs-tuning-test-testlooseningasuspendedfief
+    to: TEST-fiefs-tuning
+    created_at: 2026-12-23T11:43:38.408Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70882c71b474
+  - type: implements
+    from: SYM-m1-fiefs-drawdown-fief-checkdrawdown
+    to: REQ-decision-d246-5-at-100-only-a-total-loss-suspends
+    created_at: 2026-12-23T13:50:59.435Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-01bce8e0648f

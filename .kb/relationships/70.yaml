@@ -783,13 +783,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6281566b233b
-  - type: executable_for
-    from: SYM-d226-internal-views-ui-askmarket-test-go-flipport-permits
-    to: TEST-ask-market-price-offer
-    created_at: 2026-11-21T14:00:00.000Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-aaf865a81230
   - type: implements
     from: SYM-d225-internal-thesis-connectapi-thesis-service-editthesis
     to: REQ-thesis-owner-only
@@ -826,16 +819,51 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-92026d12810a
   - type: implements
-    from: SYM-d231-internal-modelrouter-askticket-askcap
-    to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-11-27T09:04:07.602Z
+    from: SYM-m1-execution-intent-intent-expire
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-22T23:24:40.192Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-0152cca5c7c3
+    id: rel-7d11e920ea11
   - type: covered_by
-    from: SYM-d231-internal-modelrouter-askticket-askcap
-    to: TEST-models-ask-ticket-caps
-    created_at: 2026-11-27T09:04:07.660Z
+    from: SYM-m1-execution-intent-intent-expire
+    to: TEST-execution-intent
+    created_at: 2026-12-22T23:24:40.259Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-1681c924e9ea
+    id: rel-b3dbd8cf0a1d
+  - type: specified_by
+    from: REQ-execution-late-fills
+    to: SCEN-execution-late-fills
+    created_at: 2026-12-23T02:37:58.689Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35ef3def6a47
+  - type: depends_on
+    from: REQ-execution-late-fills
+    to: REQ-decision-d249-5-cancel-releases-only-the-confirmed-unfilled
+    created_at: 2026-12-23T11:00:33.720Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54b14c0a3020
+  - type: depends_on
+    from: REQ-execution-late-fills
+    to: REQ-decision-d249-6-late-fill-booked-against-the-confirmed
+    created_at: 2026-12-23T11:00:33.756Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa784e9ea8fa
+  - type: implements
+    from: SYM-m1-execution-intent-intent-expire
+    to: REQ-decision-d241-2-reservation-released-on-denial-expiry-cancel-kill
+    created_at: 2026-12-23T11:01:39.298Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca4c7eaaf7c1
+  - type: depends_on
+    from: REQ-execution-late-fills
+    to: REQ-decision-d249-8-cancelled-released-or-committed
+    created_at: 2026-12-23T14:02:55.124Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad60a67a4f89

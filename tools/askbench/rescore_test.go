@@ -13,7 +13,7 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 
-	"github.com/arkadiuss/openfief/internal/views/ui"
+	"github.com/arkadiuss/openfief/internal/ask"
 )
 
 // graded is a run's checks as name, pass and reason, in order, for comparing
@@ -257,8 +257,8 @@ func TestACheckThatNeedsWhatTheReportLacksAndWasNotStoredFailsTheRescore(t *test
 
 func TestNamedCardsAreOnlyChosenWhenTheAnswerLeavesNoChoice(t *testing.T) {
 	t.Parallel()
-	card := func(tool, title string) ui.AskRunCard { return ui.AskRunCard{Tool: tool, Title: title} }
-	read := []ui.AskRunCard{card("value", "v1"), card("show", "s"), card("value", "v2")}
+	card := func(tool, title string) ask.Card { return ask.Card{Tool: tool, Title: title} }
+	read := []ask.Card{card("value", "v1"), card("show", "s"), card("value", "v2")}
 	tests := []struct {
 		name  string
 		names []string

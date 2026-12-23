@@ -13,6 +13,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/riverqueue/river"
 
+	askapp "github.com/arkadiuss/openfief/internal/ask/app"
 	attentionpg "github.com/arkadiuss/openfief/internal/attention/postgres"
 	"github.com/arkadiuss/openfief/internal/identity"
 	identityapp "github.com/arkadiuss/openfief/internal/identity/app"
@@ -244,7 +245,7 @@ func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func
 	opts := append(viewOptions(models, checks, installed), viewsapp.WithConnections(ingestpg.New(joined(pool))), viewsapp.WithInstrumentNames(names),
 		viewsapp.WithJurisdiction(jurisdictionPack(), vstore), viewsapp.WithAttention(attn.items), viewsapp.WithAuthorizer(authz),
 		viewsapp.WithPortfolio(acc.sleeves), viewsapp.WithPayoutSettings(ingestpg.New(joined(pool))), viewsapp.WithChartStarts(vstore), historyOptions(pool, vstore), marketQuoteOption(cfg, entries, vstore, now))
-	views, apis, err := newViews(l, vstore, cfg, auth, callers, log, opts)
+	views, apis, err := newViews(l, vstore, cfg, auth, callers, log, opts, agents.ask)
 	if err != nil {
 		return nil, err
 	}
@@ -260,7 +261,7 @@ func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func
 	plugin = withIngestServices(plugin, deps, owners, callers, log)
 	plugin = withOnboardingServices(plugin, newSleeves(acc.sleeves, auth, cfg.Auth.Origins),
 		newAccounts(deps, owners, accountTerms{recorder, vstore}), auth, callers, log)
-	plugin = withSettingsService(withAskModelService(withModelSettingsService(plugin, agents.settings, callers, log), agents.ask, askCallers, log),
+	plugin = withSettingsService(withAskModelService(withModelSettingsService(plugin, agents.settings, callers, log), apis.asker, askCallers, log),
 		newSettings(recorder, vstore, valuationOwners(auth, cfg.Auth.Origins), cfg),
 		newChartStarts(auth, cfg.Auth.Origins, authz, vstore, l), callers, log)
 	plugin = withPluginMetricsFromEnv(withThesisService(withLedgerEntries(plugin, l, ledgerOwners(auth, cfg.Auth.Origins, authz), attn.items, names, callers, log),
@@ -269,9 +270,10 @@ func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func
 }
 
 // newViews returns the views over the ledger l and vstore with opts, and the
-// read APIs they serve, with sessions checked by auth.
+// read APIs they serve, with sessions checked by auth, and the Ask box's loop,
+// which reads there and reaches the model router through door (D-231).
 func newViews(l *ledgerapp.Ledger, vstore *valuationpg.Store, cfg *serveConfig, auth *identityapp.Auth, callers identityconnect.Callers,
-	log *slog.Logger, opts []viewsapp.Option,
+	log *slog.Logger, opts []viewsapp.Option, door askapp.Router,
 ) (*viewsapp.Views, portAPIs, error) {
 	views, err := viewsapp.New(l, vstore, vstore, vstore, jurisdictionPack().ReportingCurrency(), cfg.Reporting, opts...)
 	if err != nil {
@@ -279,6 +281,9 @@ func newViews(l *ledgerapp.Ledger, vstore *valuationpg.Store, cfg *serveConfig, 
 	}
 	apis, err := readAPIs(views, auth, callers, log)
 	if err != nil {
+		return nil, portAPIs{}, err
+	}
+	if apis.asker, err = newAsker(door, apis.browser, cfg.Guards.Question, log); err != nil {
 		return nil, portAPIs{}, err
 	}
 	return views, apis, nil
@@ -417,6 +422,8 @@ func readAPIs(views *viewsapp.Views, auth tokenAuthenticator, callers identityco
 // portAPIs are the read API of the browser port and of the plugin port.
 type portAPIs struct {
 	browser, plugin http.Handler
+	// asker is the Ask box's conversation loop over the browser port's read API.
+	asker *askapp.Asker
 }
 
 // browserReadTokens is the browser port's read API verifier: the owner's

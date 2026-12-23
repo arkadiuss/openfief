@@ -819,20 +819,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-c44c85a98c38
   - type: implements
-    from: SYM-ask-model-ask-pb-go-check-ask-tiers-response-descriptor
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:36:18.253Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-810b6c931157
-  - type: covered_by
-    from: SYM-ask-model-ask-pb-go-check-ask-tiers-response-descriptor
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:36:18.303Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c8ab1825998f
-  - type: implements
     from: SYM-viewers-cmd-core-grants-targetcover-targetaccounts
     to: REQ-identity-viewer-views-granted-accounts
     created_at: 2026-11-13T20:07:47.258Z
@@ -1063,17 +1049,122 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1b5769c33ee9
-  - type: validates
-    from: TEST-models-ask-tickets-pg-tool-call-ids
-    to: REQ-decision-d231-3-tier-from-provenance-never-a-label
-    created_at: 2026-12-22T17:01:02.353Z
+  - type: covered_by
+    from: SYM-internal-askrun-asker-config
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:14:12.400Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-0c44ee93982a
-  - type: validates
-    from: TEST-models-ask-tickets-pg-tool-call-ids
-    to: SCEN-models-ask-tool-call-ids-unique
-    created_at: 2026-12-22T17:01:02.436Z
+    id: rel-d8af6b37660c
+  - type: executable_for
+    from: SYM-a1-internal-ask-app-harness-test-scripted-port-permits
+    to: TEST-ui-ask-model-loop
+    created_at: 2026-12-23T10:18:58.751Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-b780d29fe349
+    id: rel-33c6f47ae66d
+  - type: covered_by
+    from: SYM-internal-askrun-ask-run-row
+    to: TEST-ask-core-limits
+    created_at: 2026-12-23T10:25:21.530Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7717b0e1dd76
+  - type: covered_by
+    from: SYM-ab9-tools-docgen-askeval-go-trimmodel
+    to: TEST-askeval-result-names-server
+    created_at: 2026-12-23T15:40:19.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15c4eb785076
+  - type: implements
+    from: SYM-m1-execution-intent-intent-awaitapproval
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-22T23:24:10.050Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82e3ce2795cb
+  - type: covered_by
+    from: SYM-m1-execution-intent-intent-awaitapproval
+    to: TEST-execution-intent
+    created_at: 2026-12-22T23:24:10.098Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30d1ce9976fa
+  - type: specified_by
+    from: REQ-fiefs-round-trip-reserve
+    to: SCEN-fiefs-round-trip-reserve
+    created_at: 2026-12-23T04:38:29.302Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea73bc7749a7
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-test-testrestoreexitreserveneedssettledbooks
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T05:51:55.348Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34b660b4c737
+  - type: implements
+    from: SYM-m1-fiefs-settings-gains
+    to: REQ-fiefs-gains-swept
+    created_at: 2026-12-23T08:51:03.804Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97eb86447bec
+  - type: covered_by
+    from: SYM-m1-fiefs-settings-gains
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T08:51:03.886Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73a86c6c657d
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-testmanualintentisbookedfromafillhandedin
+    to: TEST-execution-mode
+    created_at: 2026-12-23T08:54:27.576Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46ee0371a60b
+  - type: covered_by
+    from: SYM-m1-execution-intent-intent-awaitapproval
+    to: TEST-execution-mode
+    created_at: 2026-12-23T10:01:20.384Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97c2b98dd86c
+  - type: implements
+    from: SYM-m1-execution-intent-intent-awaitapproval
+    to: REQ-execution-mode-at-routing
+    created_at: 2026-12-23T10:01:20.436Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d91f3ca1f587
+  - type: executable_for
+    from: SYM-m1-execution-rules-test-testpricebandrule
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:28:53.543Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05f2c451eef8
+  - type: depends_on
+    from: REQ-fiefs-round-trip-reserve
+    to: REQ-decision-d241-3-buy-reserves-its-exit-fee
+    created_at: 2026-12-23T11:00:57.983Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54b389c4f25a
+  - type: implements
+    from: SYM-m1-execution-intent-intent-awaitapproval
+    to: REQ-decision-d235-4-approve-each-waits-for-the-owner
+    created_at: 2026-12-23T11:01:28.392Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c9f17dd91d6
+  - type: implements
+    from: SYM-m1-fiefs-settings-gains
+    to: REQ-decision-d237-1-sweep-is-the-default
+    created_at: 2026-12-23T11:12:49.163Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd9ce250b45a

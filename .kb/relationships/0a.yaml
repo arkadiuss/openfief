@@ -1287,20 +1287,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9e228a8d7d74
-  - type: implements
-    from: SYM-m5-sdk-go-gen-openfief-models-v1-ask-pb-go-admitaskquestionrequest-getsessiontoken
-    to: REQ-models-ask-question-limits
-    created_at: 2026-11-14T21:00:59.198Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d6e4309d42a7
-  - type: covered_by
-    from: SYM-m5-sdk-go-gen-openfief-models-v1-ask-pb-go-admitaskquestionrequest-getsessiontoken
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T21:00:59.246Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8e6b629a50b9
   - type: executable_for
     from: SYM-docgen-askevaltable-test-teststandingrunssortpassesfirstthencasespassedthencost
     to: TEST-docgen-askeval-table
@@ -1350,20 +1336,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-86fc80eef218
-  - type: implements
-    from: SYM-d224-askhistory-go-historykey
-    to: REQ-ui-ask-history-untrusted
-    created_at: 2026-11-21T10:40:42.289Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d6fc5fcf1e83
-  - type: covered_by
-    from: SYM-d224-askhistory-go-historykey
-    to: TEST-ui-ask-history
-    created_at: 2026-11-21T10:40:42.368Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6a28d3c73afb
   - type: covered_by
     from: SYM-d226-sdk-go-gen-openfief-views-v1-read-service-pb-go-marketquote-string
     to: TEST-views-market-quote
@@ -1420,6 +1392,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d5bdb21a89b6
+  - type: implements
+    from: SYM-m1-execution-brokertest-brokertest-broker-tick
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-22T23:19:33.310Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5434b16bb014
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-brokertest-broker-tick
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:19:33.370Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad384ca63229
+  - type: implements
+    from: SYM-m1-execution-policy-policydecision-validate
+    to: REQ-execution-policy-decision
+    created_at: 2026-12-22T23:29:21.050Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23a639170997
+  - type: covered_by
+    from: SYM-m1-execution-policy-policydecision-validate
+    to: TEST-execution-policy
+    created_at: 2026-12-22T23:29:21.107Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49ca9d6f499d
   - type: specified_by
     from: REQ-plugins-cli-install-version
     to: SCEN-plugins-cli-install-picks-version
@@ -1448,3 +1448,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1716694d8cbf
+  - type: implements
+    from: SYM-internal-askrun-asker-ask
+    to: REQ-decision-d231-1-conversations-run-in-the-core
+    created_at: 2026-12-23T10:13:41.486Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c96452c70adb
+  - type: covered_by
+    from: SYM-internal-askrun-asker-ask
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:13:41.503Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19ee0306c71f
+  - type: covered_by
+    from: SYM-m1-execution-sellall-unsoldof
+    to: TEST-execution-mode
+    created_at: 2026-12-23T10:00:44.449Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-665b728c9d12
+  - type: implements
+    from: SYM-m1-execution-sellall-unsoldof
+    to: REQ-fiefs-sell-all
+    created_at: 2026-12-23T10:00:44.550Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ecd2bf58323
+  - type: specified_by
+    from: REQ-decision-d266-1-sale-priced-below-the-latest-quote
+    to: SCEN-fiefs-sale-price
+    created_at: 2026-12-23T12:18:55.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66d09fb27875
+  - type: specified_by
+    from: REQ-decision-d266-1-sale-priced-below-the-latest-quote
+    to: SCEN-fiefs-sell-all
+    created_at: 2026-12-23T12:18:55.424Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ad3733cfcd0

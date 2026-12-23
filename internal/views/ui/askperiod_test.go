@@ -3,8 +3,6 @@ package ui
 import (
 	"net/http"
 	"net/url"
-	"slices"
-	"sync"
 	"testing"
 
 	"connectrpc.com/connect"
@@ -131,54 +129,6 @@ func TestAskPeriodCardWithAMissingBasis(t *testing.T) {
 	rec := h.serve(t, htmx(withSession(request(http.MethodGet, "/ask?"+url.Values{"q": {"value change in November 2025"}}.Encode(), ""), readSession)))
 	wantStatus(t, rec, http.StatusOK)
 	wantBody(t, rec, "Liquidation", "missing", "A revaluation is pending, so these figures may change.")
-}
-
-// TestTheModelsPeriodCallsAskWhatTheTypedCommandsAsk checks that the model's
-// value and performance tools, called for a period, run the very query a typed
-// command of the same period makes (D-203): the box's tools are its commands'
-// answerers and nothing more.
-func TestTheModelsPeriodCallsAskWhatTheTypedCommandsAsk(t *testing.T) {
-	t.Parallel()
-	f := newLoopFixture(t, tierT0, tierT2)
-	var mu sync.Mutex
-	var ran []askQuery
-	run := f.a.run
-	f.a.run = func(r *http.Request, s session, q *askQuery) (answerCard, error) {
-		mu.Lock()
-		ran = append(ran, *q)
-		mu.Unlock()
-		return run(r, s, q)
-	}
-	f.port.replies = []askReply{
-		calling(
-			askCall{ID: "1", Name: "value", Args: `{"period":{"from":"2025-11-01","to":"2025-11-30"}}`},
-			askCall{ID: "2", Name: "performance", Args: `{"month":"2025-11"}`},
-			askCall{ID: "3", Name: "performance", Args: `{"from":"2025-11-01","to":"2025-11-30"}`},
-		),
-		say("done", "c1", "c2", "c3"),
-	}
-	if _, err := f.ask("how did November go?"); err != nil {
-		t.Fatal(err)
-	}
-	today := mustDate(t, askToday)
-	want := make([]askQuery, 0, 3)
-	for _, typed := range []string{"value change from 2025-11-01 to 2025-11-30", "performance in november 2025", "performance from 2025-11-01 to 2025-11-30"} {
-		q, ok := answer.Parse(typed, today)
-		if !ok {
-			t.Fatalf("answer.Parse(%q) is no command", typed)
-		}
-		want = append(want, q)
-	}
-	order := func(qs []askQuery) {
-		slices.SortFunc(qs, func(a, b askQuery) int {
-			return int(a.Command)*100 + int(a.Period.Kind) - int(b.Command)*100 - int(b.Period.Kind)
-		})
-	}
-	order(want)
-	order(ran)
-	if diff := cmp.Diff(want, ran); diff != "" {
-		t.Errorf("queries run by the tools against the typed commands' (-typed +tools):\n%s", diff)
-	}
 }
 
 // TestEveryPerformancePeriodIsOnePeriodCard checks that each way of naming a

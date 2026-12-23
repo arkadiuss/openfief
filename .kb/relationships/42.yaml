@@ -1147,13 +1147,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-07c311bc499e
-  - type: executable_for
-    from: SYM-m5-internal-modelrouter-connectapi-ask-guards-test-go-usageof-spent
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T20:49:49.740Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2d0c1af428bf
   - type: implements
     from: SYM-tools-askbench-rescore-go-loadreport
     to: REQ-askbench-rescores-offline
@@ -1259,3 +1252,94 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9b16a2b86205
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-outcome-number
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:40:07.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-355c5ef9a750
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-outcome-number
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:40:07.307Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b952f177a83d
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-turn-descriptor
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:43:52.261Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-477347ea5c7e
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-turn-descriptor
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:43:52.282Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-234694edab07
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-instrument
+    to: TEST-execution-intent
+    created_at: 2026-12-22T23:20:11.017Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e101094bbe8
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-checksale
+    to: REQ-fiefs-gains-swept
+    created_at: 2026-12-23T01:49:32.158Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-37bbb9078a30
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-checksale
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T01:49:32.198Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f567d9071314
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-checksale
+    to: REQ-fiefs-sale-past-holdings
+    created_at: 2026-12-23T02:47:25.942Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e439d75e81c4
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-test-priceof
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:36:48.173Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cfd31c5a238f
+  - type: covered_by
+    from: SYM-m1-execution-rules-allowlist
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:27:01.083Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c26d4117fbe
+  - type: implements
+    from: SYM-m1-execution-rules-allowlist
+    to: REQ-execution-rule-types
+    created_at: 2026-12-23T10:27:01.132Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d65979dbdcd3
+  - type: implements
+    from: SYM-m1-execution-rules-allowlist
+    to: REQ-decision-d242-1-six-rule-types-as-pure-functions
+    created_at: 2026-12-23T11:04:55.578Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a36fe0b7a674
+  - type: implements
+    from: SYM-m1-execution-rules-allowlist
+    to: REQ-decision-d274-2-leveraged-products-kept-out-by-the-list
+    created_at: 2026-12-23T13:49:47.607Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58945f79f71a

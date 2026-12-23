@@ -15,7 +15,6 @@ import (
 
 	"github.com/arkadiuss/openfief/design"
 	"github.com/arkadiuss/openfief/internal/kernel"
-	"github.com/arkadiuss/openfief/internal/views/app/answer"
 	"github.com/arkadiuss/openfief/sdk/go/gen/openfief/attention/v1/attentionv1connect"
 	"github.com/arkadiuss/openfief/sdk/go/gen/openfief/identity/v1/identityv1connect"
 	"github.com/arkadiuss/openfief/sdk/go/gen/openfief/ingest/v1/ingestv1connect"
@@ -106,9 +105,6 @@ type Config struct {
 	// plugin's own token, the asking person's session in each request. It is
 	// optional: without it the Ask box answers its commands alone.
 	AskModel modelsv1connect.AskModelServiceClient
-	// AskLimits are the limits of one question the Ask box sends a model;
-	// zero fields take DefaultAskLimits' (D-208).
-	AskLimits AskLimits
 	// Turnstile, when set, puts Cloudflare Turnstile in front of the Ask box's
 	// model (D-208): the page shows the widget, a question that goes to a model
 	// passes only with a token Cloudflare accepts, and the page's content
@@ -195,9 +191,9 @@ type server struct {
 	// ask answers the Ask box's questions (D-194, D-203): the commands, and
 	// with a model configured, the model for anything else.
 	ask answerer
-	// askModel is the core's router as the Ask box uses it; nil without
+	// askModel is the core's side of the Ask box's model; nil without
 	// Config.AskModel.
-	askModel askModelPort
+	askModel modelsv1connect.AskModelServiceClient
 	// turnstile is the check in front of the Ask box's model; nil without
 	// Config.Turnstile.
 	turnstile *turnstileCheck
@@ -253,11 +249,9 @@ func New(cfg *Config) (http.Handler, error) {
 		return nil, err
 	}
 	if cfg.AskModel != nil {
-		s.askModel = askModelClient{c: cfg.AskModel}
-		commands := commandAnswerer{s: s}
+		s.askModel = cfg.AskModel
 		s.ask = routedAnswerer{
-			commands: commands, today: s.today, log: s.log, turnstile: s.turnstile,
-			model: &modelAnswerer{model: s.askModel, tools: answer.Tools(), run: commands.run, today: s.today, log: s.log, limits: cfg.AskLimits.withDefaults()},
+			commands: commandAnswerer{s: s}, model: s.askModel, today: s.today, now: s.now, log: s.log, turnstile: s.turnstile,
 		}
 	}
 	if err := s.noteModelAnswers(cfg.AskEvalURL); err != nil {

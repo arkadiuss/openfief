@@ -10,4 +10,4 @@ origin:
 id: TEST-ui-ask-model-page
 type: test
 ---
-Serves the UI over fake Connect services, one standing for the core's router: the page for a model's answer, a command answered at once, a withheld card, each fallback, the cards for a model that can't answer, and the log.
+Serves the UI over the core's own Ask box loop, with a scripted model router and a fake read service: the page for a model's answer, a command answered at once, a withheld card, each fallback, the cards for a model that can't answer, and the log.

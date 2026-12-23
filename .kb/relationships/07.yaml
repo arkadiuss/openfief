@@ -1014,3 +1014,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a1f87530f068
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-card-get-link
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:37:46.769Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b77d10684f23
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-card-get-link
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:37:46.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-37114e6699dc
+  - type: implements
+    from: SYM-m1-fiefs-lease-unfilled
+    to: REQ-execution-late-fills
+    created_at: 2026-12-23T02:45:25.194Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53c5acac5f0d
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-unfilled
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T02:45:25.227Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e103a1986469
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-unfilled
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T02:45:25.249Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3131a2797502
+  - type: implements
+    from: SYM-m1-fiefs-fill-fillid
+    to: REQ-execution-fills-idempotent
+    created_at: 2026-12-23T02:46:03.955Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc3f8c9138e2
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-fillid
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T02:46:03.994Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54acb90bf3a8
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-fillid
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T02:46:04.020Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ce69d359381
+  - type: specified_by
+    from: REQ-decision-d239-11-closing-needs-every-holding-sold
+    to: SCEN-fiefs-lifecycle
+    created_at: 2026-12-23T10:59:32.313Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec4faacb191a
+  - type: implements
+    from: SYM-m1-fiefs-fill-fillid
+    to: REQ-decision-d247-2-fill-keyed-by-execution-id
+    created_at: 2026-12-23T11:09:43.538Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf8fd5309304
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-testconfirmedfillsstayexpected
+    to: TEST-execution-intent
+    created_at: 2026-12-23T15:17:56.705Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a717bc974e0e

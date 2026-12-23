@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-models-provider-plugin-contract",
+  "sourceFile": "sdk/go/gen/openfief/models/v1/provider.pb.go",
+  "symbol": "GenerateResponse",
+  "verdict": "keeps",
+  "note": "Two optional fields added; tools, structured output and usage are unchanged, and the base URL carries no credentials or query, so the key stays in the plugin.",
+  "statementHash": "sha256:057eb1f55893d2c7685a96b1eb60419a845a79924eeb4f0bc7f5477c95a63ccf",
+  "codeHash": "sha256:40e049b9aaf5dd76036ddbc370d2e0b1f97b18006e3eec29bf3f09eb9993944c",
+  "startLine": 936,
+  "endLine": 952,
+  "recordedAt": "2026-12-23T16:34:32.605Z"
+}

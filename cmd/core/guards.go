@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/arkadiuss/openfief/internal/ask"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/modelrouter"
 	modelsapp "github.com/arkadiuss/openfief/internal/modelrouter/app"
@@ -18,8 +19,9 @@ var errGuards = errors.New("invalid model guard setting")
 
 // guardConfig is D-208's guards on the model router, set by flags. Each is off
 // in its zero value, which is what an installation that sets none gets, except a
-// viewer's question limits, which default to 10 an hour and 30 a day: the demo
-// sets the others (deploy/demo/model).
+// viewer's question limits, which default to 10 an hour and 30 a day, and the
+// limits of one question, which are D-208's: the demo sets the others
+// (deploy/demo/model).
 type guardConfig struct {
 	// DailyBudgetUSD is the most the day's model calls may cost, in US dollars,
 	// as decimal text; empty or zero is no budget.
@@ -34,6 +36,9 @@ type guardConfig struct {
 	// when the flags above say so and a viewer's always are. Zero is no limit.
 	ViewerQuestionsPerHour int
 	ViewerQuestionsPerDay  int
+	// Question are the limits of one question to a model: rounds that may call
+	// tools, tool calls, output tokens and time.
+	Question ask.Limits
 	// AskCalls is how many calls of the Ask box's role may be in flight at once
 	// in this process, and QueueWait how long a call past it waits for a free
 	// one before it is refused as busy.
@@ -58,6 +63,13 @@ func guardFlags(fs *flag.FlagSet, g *guardConfig) {
 		"the most questions to a model one viewer's Ask box session, and one address, may ask in a rolling hour, besides --ask-questions-per-hour, which counts for everyone; the owner's sessions have only that one; 0 is no limit")
 	fs.IntVar(&g.ViewerQuestionsPerDay, "ask-viewer-questions-per-day", viewer.PerDay,
 		"the most questions to a model one viewer's Ask box session, and one address, may ask in a rolling day, besides --ask-questions-per-day; 0 is no limit")
+	question := ask.DefaultLimits()
+	fs.IntVar(&g.Question.ToolRounds, "ask-tool-rounds", question.ToolRounds,
+		"the most rounds of one Ask box question that may call tools, before one last round without (D-208), from 1 to 10")
+	fs.IntVar(&g.Question.ToolCalls, "ask-tool-calls", question.ToolCalls, "the most tool calls one Ask box question runs in all (D-208), from 1 to 50")
+	fs.Int64Var(&g.Question.OutputTokens, "ask-output-tokens", question.OutputTokens,
+		"the most output tokens the model may write for one Ask box question, all its calls together (D-208), from 1 to 4000")
+	fs.DurationVar(&g.Question.Deadline, "ask-deadline", question.Deadline, "the longest one Ask box question may take (D-208), from 10s to 5m")
 	fs.IntVar(&g.AskCalls, "ask-concurrent-calls", 0, "the most calls of the Ask box's role in flight at once in this process (D-208); 0 is no limit")
 	fs.DurationVar(&g.QueueWait, "ask-queue-wait", modelsapp.DefaultQueueWait, "how long an Ask box call waits for a free one of --ask-concurrent-calls before it is refused as busy")
 	fs.StringVar(&g.ClientIPHeader, "client-ip-header", "",
@@ -79,6 +91,9 @@ func (g *guardConfig) validate() error {
 	}
 	if err := g.viewerLimits().Validate(); err != nil {
 		return fmt.Errorf("%w: --ask-viewer-questions-per-hour and --ask-viewer-questions-per-day: %w", errGuards, err)
+	}
+	if err := g.Question.Validate(); err != nil {
+		return fmt.Errorf("%w: --ask-tool-rounds, --ask-tool-calls, --ask-output-tokens and --ask-deadline: %w", errGuards, err)
 	}
 	if g.AskCalls < 0 {
 		return fmt.Errorf("%w: --ask-concurrent-calls is not negative", errGuards)

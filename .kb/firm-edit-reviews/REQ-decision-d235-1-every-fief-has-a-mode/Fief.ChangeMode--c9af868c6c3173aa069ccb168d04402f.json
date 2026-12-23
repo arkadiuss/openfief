@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d235-1-every-fief-has-a-mode",
+  "sourceFile": "internal/fiefs/fief.go",
+  "symbol": "Fief.ChangeMode",
+  "verdict": "keeps",
+  "note": "The mode set is unchanged; a change now also checks that the account's connection allows the new mode.",
+  "statementHash": "sha256:34d61cf16da0854f482046249798e4f731585674cfad3b74c69356fa96899183",
+  "codeHash": "sha256:8a94ff31125d8f8810c3d5046458da30779a112ec7e9fb9ca50c9c1f7d12b01b",
+  "startLine": 191,
+  "endLine": 208,
+  "recordedAt": "2026-12-23T11:56:50.313Z"
+}

@@ -1,7 +1,7 @@
 ---
 title: The system prompt's sentences, which of them are public, and its canary
 status: active
-sourceFile: internal/views/ui/askprompt_test.go
+sourceFile: internal/ask/prompt_test.go
 verification_scope: unit
 origin:
   kind: agent

@@ -1119,10 +1119,157 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dfc379d347af
-  - type: covered_by
-    from: SYM-d231-internal-modelrouter-app-router-router-generate
-    to: TEST-models-ask-door-tiers-and-tickets
-    created_at: 2026-11-27T07:46:56.452Z
+  - type: implements
+    from: SYM-d228-views-ui-askmodel-ask-conversation-admit
+    to: REQ-decision-d231-3-tier-from-provenance-never-a-label
+    created_at: 2026-12-23T10:24:28.377Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-536b1ed19c15
+    id: rel-e566c60203c4
+  - type: implements
+    from: SYM-a1-internal-views-app-answer-links-parse-page-ref
+    to: REQ-ui-ask-model-answer-drawn-from-fields
+    created_at: 2026-12-23T10:34:38.794Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f1b21dd8c500
+  - type: covered_by
+    from: SYM-a1-internal-views-app-answer-links-parse-page-ref
+    to: TEST-ui-ask-history
+    created_at: 2026-12-23T10:34:38.811Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94a6283eb719
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-request-get-session-token
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:41:18.464Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f852e74785c
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-request-get-session-token
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:41:18.479Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2e943c0588bf
+  - type: covered_by
+    from: SYM-d231-internal-modelrouter-app-router-router-generate
+    to: TEST-models-app-ask
+    created_at: 2026-12-23T12:54:54.884Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e99164f65e6a
+  - type: implements
+    from: SYM-m1-execution-intent-intent-autoapprove
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-22T23:24:17.295Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-775e83124b24
+  - type: covered_by
+    from: SYM-m1-execution-intent-intent-autoapprove
+    to: TEST-execution-intent
+    created_at: 2026-12-22T23:24:17.342Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1cde134e3f7f
+  - type: implements
+    from: SYM-m1-fiefs-fill-booking
+    to: REQ-execution-fills-within-order
+    created_at: 2026-12-23T01:48:48.059Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac0d8f398d3b
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-booking
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T01:48:48.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-167ad3d9a98d
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-test-testrepeatedfillchangesnothing
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T02:51:23.056Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ab113512df1
+  - type: implements
+    from: SYM-m1-fiefs-fill-booking
+    to: REQ-fiefs-sale-past-holdings
+    created_at: 2026-12-23T03:31:36.313Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-167d22569e6b
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-booking
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T03:31:36.356Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d3eb0e4ee8c
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-activefief
+    to: TEST-execution-intent
+    created_at: 2026-12-23T03:32:33.926Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd5d30ba25a4
+  - type: implements
+    from: SYM-m1-fiefs-fill-storedcause
+    to: REQ-fiefs-suspension-causes
+    created_at: 2026-12-23T04:34:06.794Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74c5c45be834
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-storedcause
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T04:34:06.829Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-044d62f5e824
+  - type: covered_by
+    from: SYM-m1-execution-intent-intent-autoapprove
+    to: TEST-execution-mode
+    created_at: 2026-12-23T10:01:27.596Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af7fcf22c2ce
+  - type: implements
+    from: SYM-m1-execution-intent-intent-autoapprove
+    to: REQ-execution-mode-at-routing
+    created_at: 2026-12-23T10:01:27.670Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a62d290a9d0
+  - type: implements
+    from: SYM-m1-execution-intent-intent-autoapprove
+    to: REQ-decision-d235-4-approve-each-waits-for-the-owner
+    created_at: 2026-12-23T11:01:23.031Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11cba05a3677
+  - type: implements
+    from: SYM-m1-execution-intent-intent-autoapprove
+    to: REQ-decision-d235-5-autotrade-routes-directly
+    created_at: 2026-12-23T11:01:23.070Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-977e72fb997b
+  - type: implements
+    from: SYM-m1-fiefs-fill-booking
+    to: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+    created_at: 2026-12-23T11:08:30.703Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-391cd0c0980f
+  - type: implements
+    from: SYM-m1-execution-intent-intent-autoapprove
+    to: REQ-decision-d268-1-mode-read-when-routing
+    created_at: 2026-12-23T13:40:32.036Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4993ad448db8

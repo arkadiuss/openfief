@@ -930,20 +930,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-003e5952ddb9
-  - type: covered_by
-    from: SYM-ask-limits-pb-getoutputtokens
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T20:01:52.665Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d9e6765d1ae7
-  - type: implements
-    from: SYM-ask-limits-pb-getoutputtokens
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T20:01:52.700Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-637eb41ed1dc
   - type: implements
     from: SYM-viewers-sdk-go-gen-openfief-identity-v1-auth-pb-inviteviewerrequest-protoreflect
     to: REQ-identity-viewer-invite-link
@@ -1133,24 +1119,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6057e75aec34
-  - type: executable_for
-    from: SYM-d231-internal-modelrouter-connectapi-ask-test-testaskservicecapsanoutputlimitofzero
-    to: TEST-models-ask-service-tiers-and-tickets
-    created_at: 2026-11-27T07:53:57.818Z
+  - type: implements
+    from: SYM-ab3-internal-views-ui-askstructured-go-askanswerschema
+    to: REQ-ui-ask-opinions-mode
+    created_at: 2026-12-23T10:29:42.162Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-a2daded968a7
-  - type: executable_for
-    from: SYM-d231-internal-modelrouter-postgres-asktickets-test-testaskticketsareusedtoolcallidkeepsnothing
-    to: TEST-models-ask-tickets-pg-tool-call-ids
-    created_at: 2026-12-22T17:02:10.997Z
+    id: rel-655e82822f4b
+  - type: implements
+    from: SYM-m1-fiefs-lifecycle-lifecycle
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-22T23:44:08.824Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-849e7eba72d8
-  - type: executable_for
-    from: SYM-ask-followups-app-askticket-test-checkrefused
-    to: TEST-models-ask-door-unsent-given-back
-    created_at: 2026-12-22T23:14:51.718Z
+    id: rel-1e8d4315f55e
+  - type: covered_by
+    from: SYM-m1-fiefs-lifecycle-lifecycle
+    to: TEST-fiefs-lifecycle
+    created_at: 2026-12-22T23:44:08.881Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-241b47a97a09
+    id: rel-c0bdaddefe9f
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-property-test-releasesequences
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T03:33:34.620Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9adb3a362dff
+  - type: implements
+    from: SYM-m1-fiefs-lifecycle-lifecycle
+    to: REQ-decision-d239-1-fief-lifecycle-states
+    created_at: 2026-12-23T11:11:59.422Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3822d760d49b
+  - type: specified_by
+    from: REQ-decision-d239-12-suspended-change-stays-suspended
+    to: SCEN-fiefs-lifecycle
+    created_at: 2026-12-23T13:43:12.900Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82d65a990711
+  - type: implements
+    from: SYM-m1-fiefs-lifecycle-lifecycle
+    to: REQ-decision-d239-12-suspended-change-stays-suspended
+    created_at: 2026-12-23T13:43:19.396Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a5078285551

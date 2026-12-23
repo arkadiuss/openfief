@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	modelsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/models/v1"
+	modelsapp "github.com/arkadiuss/openfief/internal/modelrouter/app"
 	"github.com/arkadiuss/openfief/sdk/go/openfief"
 )
 
@@ -193,12 +193,12 @@ func TestLimitsAndTheBudgetStillStopAQuestionWithAPass(t *testing.T) {
 	}
 	for _, tt := range []struct {
 		name      string
-		admission modelsv1.AskAdmission
+		admission modelsapp.AdmitDecision
 		want      string
 	}{
-		{"the session's limit", modelsv1.AskAdmission_ASK_ADMISSION_SESSION_LIMIT, "You&#39;ve asked the model enough for now"},
-		{"the address's limit", modelsv1.AskAdmission_ASK_ADMISSION_ADDRESS_LIMIT, "Too many questions from your network"},
-		{"the day's budget", modelsv1.AskAdmission_ASK_ADMISSION_BUDGET_SPENT, "budget"},
+		{"the session's limit", modelsapp.AdmitSessionLimit, "You&#39;ve asked the model enough for now"},
+		{"the address's limit", modelsapp.AdmitAddressLimit, "Too many questions from your network"},
+		{"the day's budget", modelsapp.AdmitBudgetSpent, "budget"},
 	} {
 		h.askModel.admission = tt.admission
 		before := h.askModel.generated()

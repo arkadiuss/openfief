@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d239-7-reactivation-needs-the-owner-and-orders-done",
+  "sourceFile": "internal/fiefs/fief.go",
+  "symbol": "Fief.Reapprove",
+  "verdict": "keeps",
+  "note": "Approval and settled orders are still required; the wider drawdown limit is a further condition.",
+  "statementHash": "sha256:79702a11c40d490276b9da66ad422838b51faab12c2e54779911ae0456083e42",
+  "codeHash": "sha256:6600dd1fd7d878fd75f4ea96004223c3bc2d123cade32d995862560f6e7c41ae",
+  "startLine": 229,
+  "endLine": 232,
+  "recordedAt": "2026-12-23T11:56:50.313Z"
+}

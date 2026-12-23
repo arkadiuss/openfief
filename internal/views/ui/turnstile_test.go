@@ -11,10 +11,10 @@ import (
 	"sync"
 	"testing"
 
-	"connectrpc.com/connect"
 	"github.com/google/go-cmp/cmp"
 
-	modelsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/models/v1"
+	modelsapp "github.com/arkadiuss/openfief/internal/modelrouter/app"
+	"github.com/arkadiuss/openfief/internal/views/app/answer"
 	"github.com/arkadiuss/openfief/sdk/go/openfief"
 )
 
@@ -568,7 +568,7 @@ func TestAskBoxCommandsNeedNoTokenAndNeverCallCloudflare(t *testing.T) {
 func TestAskBoxChecksBeforeTheCoreCountsAndTheCoreStillRefuses(t *testing.T) {
 	t.Parallel()
 	h, f, _ := turnstileHarness(t)
-	h.askModel.admission = modelsv1.AskAdmission_ASK_ADMISSION_SESSION_LIMIT
+	h.askModel.admission = modelsapp.AdmitSessionLimit
 	rec := h.asksWithToken(t, ownerSession, "how diversified am I?", "ok-1")
 	wantBody(t, rec, "You&#39;ve asked the model enough for now")
 	if n := len(f.calls()); n != 1 {
@@ -582,7 +582,7 @@ func TestAskBoxChecksBeforeTheCoreCountsAndTheCoreStillRefuses(t *testing.T) {
 func TestAskBoxTurnstileWithACoreThatFailsStillKeepsTheCheckFirst(t *testing.T) {
 	t.Parallel()
 	h, _, _ := turnstileHarness(t)
-	h.askModel.admitErr = codeErr(connect.CodeInternal, nil)
+	h.askModel.admitErr = errRouterFailed
 	rec := h.asksWithToken(t, ownerSession, "how diversified am I?", "ok-1")
 	wantBody(t, rec, "The model couldn&#39;t be checked")
 }
@@ -627,7 +627,7 @@ func TestOnlyAModelQuestionWithNoTokenIsToldAChecksNeeded(t *testing.T) {
 		"a good token":        h.asksWithToken(t, ownerSession, "how diversified am I?", "ok-1"),
 		"a forged token":      h.asksWithToken(t, ownerSession, "how diversified am I?", "forged"),
 		"a reused token":      h.asksWithToken(t, ownerSession, "how diversified am I?", "ok-1"),
-		"a question too long": h.asksWithToken(t, ownerSession, strings.Repeat("x", maxModelQuestionRunes+1), ""),
+		"a question too long": h.asksWithToken(t, ownerSession, strings.Repeat("x", answer.MaxQuestionRunes+1), ""),
 	} {
 		if got := trigger(rec); got != "" {
 			t.Errorf("%s: HX-Trigger = %q, want none", name, got)

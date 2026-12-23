@@ -1399,17 +1399,129 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-88c9e58e5ae5
-  - type: executable_for
-    from: SYM-d231-internal-modelrouter-connectapi-ask-test-testaskserviceneedsthequestionsticket
-    to: TEST-models-ask-service-tiers-and-tickets
-    created_at: 2026-11-27T07:53:49.177Z
+  - type: implements
+    from: SYM-m1-execution-brokertest-brokertest-broker-manualtrade
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-22T23:18:00.459Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-f847ffbefe5a
-  - type: executable_for
-    from: SYM-ask-followups-cmd-core-asktickets-sweep-test-testsweepasktickets
-    to: TEST-core-ask-ticket-sweep-schedule
-    created_at: 2026-12-22T22:24:49.404Z
+    id: rel-5e7a72d5ae98
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-brokertest-broker-manualtrade
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:18:00.516Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-e059927f10c0
+    id: rel-cfa8eb6902fe
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-commit
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-23T01:49:09.889Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c83b7445d3fd
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-commit
+    to: REQ-execution-fills-within-order
+    created_at: 2026-12-23T01:49:09.939Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3b3b1e70834
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-commit
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T01:49:09.973Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73b10d7b8694
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-commit
+    to: REQ-execution-fills-idempotent
+    created_at: 2026-12-23T02:46:26.363Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f296d72338e
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-commit
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T02:46:26.409Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e69d68ac59b
+  - type: executable_for
+    from: SYM-m1-fiefs-fief-test-revokedawaitingalatefill
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T02:49:37.840Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a87044124cf
+  - type: executable_for
+    from: SYM-m1-fiefs-fief-test-testeverybreachhasacause
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T04:35:19.114Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b6cebe38a12
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-commit
+    to: REQ-fiefs-round-trip-reserve
+    created_at: 2026-12-23T04:37:28.083Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a3d73ae12eb
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-commit
+    to: REQ-fiefs-fee-breach-one-rule
+    created_at: 2026-12-23T05:12:50.695Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c174e68e172
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-commit
+    to: REQ-decision-d241-3-buy-reserves-its-exit-fee
+    created_at: 2026-12-23T11:08:55.490Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd1255749b4f
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-commit
+    to: REQ-decision-d247-1-fill-booked-whole-net-of-its-fee
+    created_at: 2026-12-23T11:08:55.587Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1268ae8d4193
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-commit
+    to: REQ-decision-d247-2-fill-keyed-by-execution-id
+    created_at: 2026-12-23T11:08:55.666Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7585126213fe
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-commit
+    to: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+    created_at: 2026-12-23T11:08:55.703Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c418124fcd3
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-commit
+    to: REQ-decision-d249-4-each-fill-commits-its-notional
+    created_at: 2026-12-23T11:08:55.731Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f7063440615
+  - type: specified_by
+    from: REQ-decision-d274-1-no-leverage-no-borrowing-no-short
+    to: SCEN-execution-rule-types
+    created_at: 2026-12-23T13:49:25.979Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea685e07d86e
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-commit
+    to: REQ-decision-d249-8-cancelled-released-or-committed
+    created_at: 2026-12-23T14:02:52.909Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-422deea48371

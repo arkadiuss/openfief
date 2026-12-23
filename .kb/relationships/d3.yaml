@@ -1196,13 +1196,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-adae1a6c75a4
-  - type: executable_for
-    from: SYM-m5-plugins-ui-config-test-go-testasklimitsfromconfig
-    to: TEST-plugins-ui-config
-    created_at: 2026-11-14T20:59:15.356Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-be50a9e0cc4a
   - type: implements
     from: SYM-ab3-internal-views-ui-askstructured-go-retrytext
     to: REQ-ui-ask-final-round-keeps-reply-meaning
@@ -1231,13 +1224,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-59725e7668de
-  - type: executable_for
-    from: SYM-d224-askhistory-test-go-testcaphistorydropstheoldestturnsfirstoverthecharactercap
-    to: TEST-ui-ask-history
-    created_at: 2026-11-21T10:38:25.813Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f053340cb9cb
   - type: implements
     from: SYM-d224-askhistory-go-historyturn
     to: REQ-ui-ask-history-untrusted
@@ -1399,20 +1385,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-513a39b232a2
+  - type: verified_by
+    from: SCEN-fiefs-fee-breach-one-rule
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T05:05:54.668Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2223675200d4
   - type: implements
-    from: SYM-d231-internal-views-ui-askmodel-askticketof
-    to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-11-27T07:57:24.716Z
+    from: SYM-m1-fiefs-fief-reactivation
+    to: REQ-fiefs-reactivation-needs-exit-reserve
+    created_at: 2026-12-23T05:12:32.814Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-df81602f2e32
+    id: rel-72b7fbcdb3fe
   - type: covered_by
-    from: SYM-d231-internal-views-ui-askmodel-askticketof
-    to: TEST-ui-ask-guards
-    created_at: 2026-11-27T07:57:24.865Z
+    from: SYM-m1-fiefs-fief-reactivation
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T05:12:32.860Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-0d7bfcd355fa
+    id: rel-c50e4e02cb6e
   - type: executable_for
     from: SYM-ask-followups-internal-modelrouter-app-guards-test-checkpricedadmission
     to: TEST-models-ask-admit-priced
@@ -1420,3 +1413,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c4db062ce8b2
+  - type: implements
+    from: SYM-ask-limits-over-budget-answer
+    to: REQ-decision-d231-3-core-enforces-the-roles-limits
+    created_at: 2026-12-23T10:16:20.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1b771ea159c
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-turn-proto-reflect
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:44:14.011Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7ba8d27ca15
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-turn-proto-reflect
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:44:14.028Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85c3fa303fd4
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-reactivation
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T09:57:13.141Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3bc3ad961cf
+  - type: implements
+    from: SYM-m1-fiefs-fief-reactivation
+    to: REQ-fiefs-mode
+    created_at: 2026-12-23T09:57:13.182Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-494a26587c15
+  - type: implements
+    from: SYM-m1-fiefs-fief-reactivation
+    to: REQ-decision-d267-2-reactivated-only-with-a-wider-limit
+    created_at: 2026-12-23T12:20:22.492Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cda3333d3bbb
+  - type: implements
+    from: SYM-m1-fiefs-fief-reactivation
+    to: REQ-decision-d267-2-limit-wider-than-the-fall-then
+    created_at: 2026-12-23T13:21:35.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ade835c962d
+  - type: implements
+    from: SYM-m1-fiefs-fief-reactivation
+    to: REQ-decision-d270-2-reactivation-is-one-approval
+    created_at: 2026-12-23T13:42:57.235Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3acf8ef73d94

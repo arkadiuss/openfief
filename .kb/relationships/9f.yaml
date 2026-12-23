@@ -749,20 +749,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-b2d67a56efb9
   - type: implements
-    from: SYM-ask-model-ask-pb-go-check-ask-tiers-request-get-tiers
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:35:36.020Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-46b9d8da03fb
-  - type: covered_by
-    from: SYM-ask-model-ask-pb-go-check-ask-tiers-request-get-tiers
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:35:36.049Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4dec790c9d2c
-  - type: implements
     from: SYM-viewers-internal-identity-app-grantpolicy-grantpolicy-vieweraccounts
     to: REQ-identity-viewer-views-granted-accounts
     created_at: 2026-11-13T20:09:18.426Z
@@ -882,20 +868,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-e4ef7386e41b
   - type: implements
-    from: SYM-ui-ask-conversation-parse
-    to: REQ-ui-ask-clarify-names-come-from-cards
-    created_at: 2026-11-15T10:33:08.303Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a2bc10fa1d44
-  - type: covered_by
-    from: SYM-ui-ask-conversation-parse
-    to: TEST-ui-ask-structured
-    created_at: 2026-11-15T10:33:08.319Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0eff214840d2
-  - type: implements
     from: SYM-viewers-internal-identity-app-grantpolicy-grantpolicy-vieweraccounts
     to: REQ-identity-grants-limit-tokens-under-policy
     created_at: 2026-11-18T16:31:32.806Z
@@ -993,6 +965,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a424eec722a2
+  - type: implements
+    from: SYM-ask-model-askmodel-go-ask-conversation-call-tool
+    to: REQ-decision-d231-2-core-assembles-what-a-model-sees
+    created_at: 2026-12-23T10:24:17.226Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3453bc93fa40
   - type: executable_for
     from: SYM-tooling-test-reusable-signing-guard-check-pr
     to: TEST-tooling-pr-runs-read-only
@@ -1000,3 +979,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-493c8c906091
+  - type: executable_for
+    from: SYM-m1-fiefs-helpers-test-mustbook
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T01:49:59.418Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-703c69f719b2
+  - type: implements
+    from: SYM-m1-fiefs-fill-checkid
+    to: REQ-execution-fills-idempotent
+    created_at: 2026-12-23T02:46:09.794Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8734bdeec78b
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-checkid
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T02:46:09.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-37a5dc1ac928
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-checkid
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T02:46:09.861Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e030cbe37060
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-property-test-fillsequences
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T03:46:39.912Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6993425e03c
+  - type: covered_by
+    from: SYM-m1-execution-intent-newintent
+    to: TEST-execution-intent
+    created_at: 2026-12-23T10:01:06.657Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66c9a5ef600f
+  - type: implements
+    from: SYM-m1-execution-intent-newintent
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T10:01:06.713Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e248b42e7264
+  - type: implements
+    from: SYM-m1-fiefs-fill-checkid
+    to: REQ-decision-d247-2-fill-keyed-by-execution-id
+    created_at: 2026-12-23T11:09:37.826Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-262b0a7b7cd9

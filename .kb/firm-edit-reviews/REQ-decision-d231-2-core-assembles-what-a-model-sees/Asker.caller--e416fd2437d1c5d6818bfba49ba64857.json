@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-2-core-assembles-what-a-model-sees",
+  "sourceFile": "internal/ask/app/ask.go",
+  "symbol": "Asker.caller",
+  "verdict": "keeps",
+  "note": "Makes the tools' caller from the person's session token, never from an identity of the core or of a plugin. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:4842979db684934bf135dbd1c094a113064e34f3073a5125d5dc47bc26318918",
+  "codeHash": "sha256:3aebc5232e0d237f54e4298442f67db7f52a2af610f4df4d7d5ae64d36519842",
+  "startLine": 147,
+  "endLine": 157,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

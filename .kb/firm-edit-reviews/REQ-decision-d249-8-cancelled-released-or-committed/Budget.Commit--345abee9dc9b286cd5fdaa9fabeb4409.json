@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d249-8-cancelled-released-or-committed",
+  "sourceFile": "internal/fiefs/fill.go",
+  "symbol": "Budget.Commit",
+  "verdict": "keeps",
+  "note": "The filled part of a cancelled order still becomes the cost of lots.",
+  "statementHash": "sha256:076de95582cab65dd67cc3ecf18ce21453dcc28d70a68a77885eddac8322ff9a",
+  "codeHash": "sha256:2148c98cbf6321699fa6a8df2776c46f9f2fe52ff5c7cb4152a4100610d599ce",
+  "startLine": 238,
+  "endLine": 272,
+  "recordedAt": "2026-12-23T15:14:28.300Z"
+}

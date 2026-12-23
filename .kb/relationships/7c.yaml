@@ -1204,20 +1204,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-e2ea88bbb67f
   - type: implements
-    from: SYM-m5-plugins-ui-config-go-rawconfig-asklimits
-    to: REQ-ui-ask-model-loop-limits
-    created_at: 2026-11-14T20:59:09.073Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2967c36f756d
-  - type: covered_by
-    from: SYM-m5-plugins-ui-config-go-rawconfig-asklimits
-    to: TEST-plugins-ui-config
-    created_at: 2026-11-14T20:59:09.141Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8cf63ff6aa8e
-  - type: implements
     from: SYM-ab9-internal-views-ui-askevalnote-go-noteanswerer
     to: REQ-ui-ask-shows-model-and-disclaimer
     created_at: 2026-11-15T09:52:00.756Z
@@ -1350,17 +1336,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ded54820dfa7
-  - type: executable_for
-    from: SYM-d231-internal-modelrouter-postgres-asktickets-test-testaskticketstwocallsatoncecantbothtakethelastplace
-    to: TEST-models-ask-tickets-persisted
-    created_at: 2026-11-27T07:54:38.055Z
+  - type: covered_by
+    from: SYM-internal-askrun-run-card
+    to: TEST-ui-ask-model-loop
+    created_at: 2026-12-23T10:24:09.545Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-b8cb766a6cf6
+    id: rel-aa6543ed817d
   - type: executable_for
-    from: SYM-ask-followups-app-askticket-test-testaskgeneraterefusesacallofanotherconversation
-    to: TEST-models-ask-door-conversation
-    created_at: 2026-12-22T23:14:37.026Z
+    from: SYM-m1-execution-intent-test-intentin
+    to: TEST-execution-intent
+    created_at: 2026-12-22T23:20:58.941Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-06a9168465c9
+    id: rel-7ca2a1c51ce5
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-topup-valued
+    to: REQ-fiefs-drawdown-per-unit
+    created_at: 2026-12-23T11:41:07.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f4b5ced7666
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-topup-valued
+    to: TEST-fiefs-valuation
+    created_at: 2026-12-23T11:41:07.931Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4523ab544269
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-topup-valued
+    to: REQ-decision-d272-2-money-scales-the-highest-value
+    created_at: 2026-12-23T13:48:05.206Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ae2b8af3c38
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-topup-valued
+    to: REQ-decision-d272-3-sweep-no-fall-top-up-no-high
+    created_at: 2026-12-23T13:48:21.007Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca2df9b76ce2

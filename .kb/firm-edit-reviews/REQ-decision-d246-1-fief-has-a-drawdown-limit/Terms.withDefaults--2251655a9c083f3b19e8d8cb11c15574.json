@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d246-1-fief-has-a-drawdown-limit",
+  "sourceFile": "internal/fiefs/settings.go",
+  "symbol": "Terms.withDefaults",
+  "verdict": "keeps",
+  "note": "Terms still requires a drawdown limit; only its mode's comment and default changed.",
+  "statementHash": "sha256:07895ea9886d61188740802fe4ddaae7f4fef95f22f795cad352f4b84c626924",
+  "codeHash": "sha256:fc02adae430517650c486e1f5ee069a80a81a1e35cc615e73cbb81e251f72c33",
+  "startLine": 207,
+  "endLine": 220,
+  "recordedAt": "2026-12-23T14:28:33.575Z"
+}

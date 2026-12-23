@@ -1126,3 +1126,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-578e3961ef7a
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-thesis-get-invalidation
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:43:11.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dadef6061d2d
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-thesis-get-invalidation
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:43:11.836Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90dcbd4b2546
+  - type: covered_by
+    from: SYM-m1-execution-intent-origin
+    to: TEST-execution-mode
+    created_at: 2026-12-23T10:00:52.690Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90419edbc6ca
+  - type: implements
+    from: SYM-m1-execution-intent-origin
+    to: REQ-execution-mode-at-routing
+    created_at: 2026-12-23T10:00:52.740Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f65fee38748d
+  - type: specified_by
+    from: REQ-decision-d243-1-price-band-measures-from-the-latest-quote
+    to: SCEN-execution-rule-fails-closed
+    created_at: 2026-12-23T10:59:46.673Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db569c6ba7b8
+  - type: specified_by
+    from: REQ-decision-d273-1-liquidity-over-twenty-days
+    to: SCEN-execution-rule-types
+    created_at: 2026-12-23T13:48:36.211Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b39402c9d1d8
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-outside
+    to: REQ-fiefs-fill-out-of-turn
+    created_at: 2026-12-23T14:03:09.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5853d08ea14
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-outside
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T14:03:09.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8304616e60c9

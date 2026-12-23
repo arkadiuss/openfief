@@ -77,7 +77,10 @@ const (
 	ctxAttention    = "attention"
 	ctxPortfolio    = "portfolio"
 	ctxModelRouter  = "modelrouter"
+	ctxAsk          = "ask"
 	ctxThesis       = "thesis"
+	ctxFiefs        = "fiefs"
+	ctxExecution    = "execution"
 	ctxJurisdiction = "jurisdiction"
 )
 
@@ -139,12 +142,17 @@ func contextMap() map[string][]string {
 		ctxIdentity:     nil,
 		ctxJurisdiction: nil,
 		ctxModelRouter:  nil,
-		ctxThesis:       nil,
-		ctxValuation:    {ctxLedger, ctxJurisdiction},
-		ctxIngest:       {ctxLedger, ctxValuation, ctxPlugins, ctxJurisdiction},
-		ctxPortfolio:    {ctxLedger, ctxValuation},
-		ctxAttention:    {ctxLedger, ctxValuation, ctxIngest, ctxJurisdiction},
-		ctxViews:        {ctxLedger, ctxValuation, ctxPortfolio, ctxAttention, ctxIngest, ctxPlugins, ctxIdentity, ctxJurisdiction},
+		// ask runs the Ask box's conversation: it calls the model router and reads through the box's answerers
+		// (views/app/answer), as D-231 decides.
+		ctxAsk:       {ctxModelRouter, ctxViews},
+		ctxThesis:    nil,
+		ctxValuation: {ctxLedger, ctxJurisdiction},
+		ctxIngest:    {ctxLedger, ctxValuation, ctxPlugins, ctxJurisdiction},
+		ctxPortfolio: {ctxLedger, ctxValuation},
+		ctxAttention: {ctxLedger, ctxValuation, ctxIngest, ctxJurisdiction},
+		ctxFiefs:     {ctxLedger},
+		ctxExecution: {ctxLedger, ctxFiefs},
+		ctxViews:     {ctxLedger, ctxValuation, ctxPortfolio, ctxAttention, ctxIngest, ctxPlugins, ctxIdentity, ctxJurisdiction},
 	}
 }
 

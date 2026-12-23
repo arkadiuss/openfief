@@ -1315,62 +1315,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-64bd64d77351
-  - type: verified_by
-    from: SCEN-models-ask-question-ticket-and-caps
-    to: TEST-models-ask-door-tiers-and-tickets
-    created_at: 2026-11-27T07:43:26.691Z
+  - type: executable_for
+    from: SYM-m1-fiefs-lifecycle-test-checktransition
+    to: TEST-fiefs-lifecycle
+    created_at: 2026-12-22T23:42:05.579Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-3f35c6e5004a
-  - type: verified_by
-    from: SCEN-models-ask-question-ticket-and-caps
-    to: TEST-models-ask-service-tiers-and-tickets
-    created_at: 2026-11-27T07:43:26.769Z
+    id: rel-19e6d7183354
+  - type: implements
+    from: SYM-m1-fiefs-lifecycle-state-final
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-22T23:42:53.836Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-cfcb52e6d35c
-  - type: verified_by
-    from: SCEN-models-ask-question-ticket-and-caps
-    to: TEST-models-ask-ticket-caps
-    created_at: 2026-11-27T07:43:26.827Z
+    id: rel-21ce2a882e4f
+  - type: covered_by
+    from: SYM-m1-fiefs-lifecycle-state-final
+    to: TEST-fiefs-lifecycle
+    created_at: 2026-12-22T23:42:53.944Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-7b148ef2ce1b
-  - type: verified_by
-    from: SCEN-models-ask-question-ticket-and-caps
-    to: TEST-models-ask-tickets-persisted
-    created_at: 2026-11-27T07:43:26.870Z
+    id: rel-752ae7377101
+  - type: executable_for
+    from: SYM-m1-fiefs-helpers-test-nofees
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:35:39.276Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-37dfaf11397d
-  - type: verified_by
-    from: SCEN-models-ask-tool-call-ids-unique
-    to: TEST-models-ask-ticket-tool-call-ids
-    created_at: 2026-12-22T17:01:03.829Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-fb5b388ece1c
-  - type: verified_by
-    from: SCEN-models-ask-tool-call-ids-unique
-    to: TEST-models-ask-door-tool-call-ids
-    created_at: 2026-12-22T17:01:03.939Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5a508a7d840a
-  - type: verified_by
-    from: SCEN-models-ask-tool-call-ids-unique
-    to: TEST-models-ask-service-tool-call-ids
-    created_at: 2026-12-22T17:01:04.035Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-469b8383058c
-  - type: verified_by
-    from: SCEN-models-ask-tool-call-ids-unique
-    to: TEST-models-ask-tickets-pg-tool-call-ids
-    created_at: 2026-12-22T17:01:04.102Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4a52515c9786
+    id: rel-6e2d1be74757
   - type: implements
     from: SYM-ask-followups-internal-modelrouter-app-guards-router-checkprices
     to: REQ-models-daily-budget
@@ -1392,3 +1364,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-faaa8016095f
+  - type: implements
+    from: SYM-ask-model-askmodel-go-ask-model-port
+    to: REQ-decision-d231-3-no-plugin-reaches-the-router
+    created_at: 2026-12-23T10:23:00.737Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f76f46d60a31
+  - type: covered_by
+    from: SYM-ask-model-askmodel-go-ask-model-port
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:23:00.754Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3284ee92d13b
+  - type: implements
+    from: SYM-m1-fiefs-settings-mode
+    to: REQ-fiefs-mode
+    created_at: 2026-12-23T08:50:38.505Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-704776ddecb1
+  - type: covered_by
+    from: SYM-m1-fiefs-settings-mode
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T08:50:38.612Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5f0ba76ed13
+  - type: covered_by
+    from: SYM-m1-fiefs-settings-mode
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T08:50:38.668Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-763c1f163ad3
+  - type: implements
+    from: SYM-m1-fiefs-lifecycle-state-final
+    to: REQ-decision-d239-8-revocation-is-for-good
+    created_at: 2026-12-23T11:12:05.325Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-22000fefdb17
+  - type: implements
+    from: SYM-m1-fiefs-settings-mode
+    to: REQ-decision-d235-1-every-fief-has-a-mode
+    created_at: 2026-12-23T11:12:57.170Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-679efb8d0aca

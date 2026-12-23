@@ -1385,17 +1385,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9161747d2ed6
-  - type: executable_for
-    from: SYM-d231-internal-modelrouter-app-askticket-test-checkcap
-    to: TEST-models-ask-door-tiers-and-tickets
-    created_at: 2026-11-27T09:05:48.844Z
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-request
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T13:12:30.567Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-d857d4337d06
-  - type: executable_for
-    from: SYM-d231-internal-modelrouter-connectapi-ask-guards-test-usagelater-record
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-27T09:06:21.457Z
+    id: rel-238efb667ad6
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-request
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T13:12:30.584Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-52c81bdd96f9
+    id: rel-4930196b0423
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-step
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:15:52.717Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab9550a32a30
+  - type: specified_by
+    from: REQ-fiefs-fee-breach-one-rule
+    to: SCEN-fiefs-fee-breach-one-rule
+    created_at: 2026-12-23T05:05:58.636Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2e1d15becfd
+  - type: covered_by
+    from: SYM-m1-execution-rules-builtinrule-rule
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:26:54.795Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e52bffff0cc4
+  - type: implements
+    from: SYM-m1-execution-rules-builtinrule-rule
+    to: REQ-execution-rule-types
+    created_at: 2026-12-23T10:26:54.855Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e556ca924196
+  - type: specified_by
+    from: REQ-decision-d235-4-approve-each-waits-for-the-owner
+    to: SCEN-execution-lifecycle
+    created_at: 2026-12-23T10:58:48.803Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-512f05fb7c9c
+  - type: specified_by
+    from: REQ-decision-d241-4-sell-reserves-its-units
+    to: SCEN-fiefs-sale-reserves-units
+    created_at: 2026-12-23T10:59:39.051Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d20c1c41c956
+  - type: depends_on
+    from: REQ-fiefs-fee-breach-one-rule
+    to: REQ-decision-d247-1-fill-booked-whole-net-of-its-fee
+    created_at: 2026-12-23T11:00:44.103Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a20f12b7dab
+  - type: implements
+    from: SYM-m1-execution-rules-tradingday
+    to: REQ-execution-rule-types
+    created_at: 2026-12-23T11:41:40.451Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a44af785c61
+  - type: covered_by
+    from: SYM-m1-execution-rules-tradingday
+    to: TEST-execution-rules
+    created_at: 2026-12-23T11:41:40.559Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56be2a9032c2
+  - type: implements
+    from: SYM-m1-execution-rules-tradingday
+    to: REQ-decision-d273-1-liquidity-over-twenty-days
+    created_at: 2026-12-23T13:48:55.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-333df840f878

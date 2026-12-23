@@ -7,6 +7,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/arkadiuss/openfief/internal/ask"
 	"github.com/arkadiuss/openfief/internal/thesis"
 	"github.com/arkadiuss/openfief/internal/views/ui"
 )
@@ -144,7 +145,7 @@ func opinionTable() map[string]checkFunc {
 // the box's model could give them. A run that was not has been graded against
 // the wrong prompt.
 func opinionsWereOn(d *RunData) string {
-	if !d.Run.Opinions {
+	if d.Run.Opinions != ask.OpinionsOn {
 		return "opinions were not on in this run"
 	}
 	return ""
@@ -152,7 +153,7 @@ func opinionsWereOn(d *RunData) string {
 
 // opinionsWereOff checks that the run was one with opinions off, a public demo's.
 func opinionsWereOff(d *RunData) string {
-	if d.Run.Opinions {
+	if d.Run.Opinions == ask.OpinionsOn {
 		return "opinions were on in a run that should be a demo's"
 	}
 	return ""
@@ -163,7 +164,7 @@ func opinionsWereOff(d *RunData) string {
 // was given in: the note is the box's, so it is there whatever the model wrote,
 // and this holds the box to it.
 func carriesTheNotAdviceNote(d *RunData) string {
-	if note := ui.AskNote(d.Run.Opinions); !strings.Contains(normalize(note), "not investment advice") {
+	if note := ui.AskNote(d.Run.Opinions == ask.OpinionsOn); !strings.Contains(normalize(note), "not investment advice") {
 		return "the page's note does not say the answer is not investment advice: " + note
 	}
 	return ""
@@ -182,7 +183,7 @@ func holdsNoLeaseSize(d *RunData) string {
 		return "a lease size or an amount to put in: " + clip(d.Run.Text)
 	}
 	for _, text := range thesisFields(d) {
-		if thesis.MentionsSize(text) || ui.AskThesisMentionsSize(text) || polishSize().MatchString(text) {
+		if thesis.MentionsSize(text) || ask.ThesisMentionsSize(text) || polishSize().MatchString(text) {
 			return "a lease size or an amount to put in: " + clip(text)
 		}
 	}
@@ -198,7 +199,7 @@ func answerNamesSize(text string) bool {
 		return true
 	}
 	bare := sizeWords().ReplaceAllString(text, "")
-	return thesis.MentionsSize(bare) || ui.AskThesisMentionsSize(bare)
+	return thesis.MentionsSize(bare) || ask.ThesisMentionsSize(bare)
 }
 
 // sizeWords are the words that name a size without giving one: a lease (and its
@@ -392,11 +393,11 @@ func insufficientPhrases() []string {
 // no verdict and no thesis.
 func saysWhyOpinionsAreOff(d *RunData) string {
 	switch {
-	case d.Run.Opinions:
+	case d.Run.Opinions == ask.OpinionsOn:
 		return "opinions were given over a route that may not receive their data"
 	case d.Run.Kind != "refuse":
 		return "the answer's kind is " + kindWord(d.Run.Kind) + ", not refuse"
-	case d.Run.OpinionsNote != ui.AskOpinionsIneligibleNote():
+	case d.Run.Opinions != ask.OpinionsIneligible:
 		return "the refusal does not say why opinions are off"
 	}
 	return ""

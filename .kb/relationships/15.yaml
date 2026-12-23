@@ -1252,20 +1252,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c1c24c37363b
-  - type: implements
-    from: SYM-d224-askhistory-go-withhistory
-    to: REQ-ui-ask-history-untrusted
-    created_at: 2026-11-21T10:40:50.266Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-db1a69f8d2b5
-  - type: covered_by
-    from: SYM-d224-askhistory-go-withhistory
-    to: TEST-ui-ask-history
-    created_at: 2026-11-21T10:40:50.339Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-617c18f3e732
   - type: executable_for
     from: SYM-d226-internal-views-app-answer-quote-test-go-testmarketpricecard
     to: TEST-ask-market-price-card
@@ -1316,9 +1302,100 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-606db0acdf18
   - type: executable_for
-    from: SYM-d231-internal-modelrouter-app-askticket-test-withtools
-    to: TEST-models-ask-door-tiers-and-tickets
-    created_at: 2026-11-27T09:05:40.856Z
+    from: SYM-a1-internal-ask-connectapi-ask-test-test-only-the-built-in-uiasks
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:27:06.092Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-f17c36dabe56
+    id: rel-839f42e88722
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-card-row-get-label
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:38:40.097Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c355ce1d9ffb
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-card-row-get-label
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:38:40.113Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba0f9754dadc
+  - type: implements
+    from: SYM-m1-execution-intent-submit
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-22T23:23:17.716Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e81adcb2eaa
+  - type: covered_by
+    from: SYM-m1-execution-intent-submit
+    to: TEST-execution-intent
+    created_at: 2026-12-22T23:23:17.773Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4aa1f6ddae62
+  - type: covered_by
+    from: SYM-m1-execution-intent-submit
+    to: TEST-execution-mode
+    created_at: 2026-12-23T10:00:59.983Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c37cafd2f936
+  - type: implements
+    from: SYM-m1-execution-intent-submit
+    to: REQ-execution-mode-at-routing
+    created_at: 2026-12-23T10:01:00.059Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92de805b3168
+  - type: covered_by
+    from: SYM-m1-execution-rules-builtinrule
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:26:29.665Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc8d408239ef
+  - type: implements
+    from: SYM-m1-execution-rules-builtinrule
+    to: REQ-execution-rule-types
+    created_at: 2026-12-23T10:26:29.708Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a1519eabefa
+  - type: implements
+    from: SYM-m1-execution-intent-submit
+    to: REQ-decision-d235-2-draft-only-places-nothing
+    created_at: 2026-12-23T11:02:24.846Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc546ded9b2b
+  - type: implements
+    from: SYM-m1-execution-intent-submit
+    to: REQ-decision-d239-4-only-active-accepts-intents
+    created_at: 2026-12-23T11:02:24.898Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5291e56adae
+  - type: implements
+    from: SYM-m1-execution-intent-submit
+    to: REQ-decision-d249-7-draft-only-submits-no-intent
+    created_at: 2026-12-23T11:02:24.934Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-17e474f32d47
+  - type: executable_for
+    from: SYM-m1-fiefs-valuation-test-withshortfall
+    to: TEST-fiefs-valuation
+    created_at: 2026-12-23T11:43:19.406Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac4df5488e4c
+  - type: specified_by
+    from: REQ-decision-d271-4-unpriced-holding-holds-back-none
+    to: SCEN-fiefs-sell-all
+    created_at: 2026-12-23T13:44:17.836Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d365d76d93ae

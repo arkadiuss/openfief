@@ -1133,20 +1133,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-98a345a68c8a
-  - type: executable_for
-    from: SYM-m5-internal-modelrouter-connectapi-ask-guards-test-go-usageof
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T20:49:43.273Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-41de30958d3d
-  - type: executable_for
-    from: SYM-m5-plugins-ui-config-test-go-testasklimitsdefaultsared208s
-    to: TEST-plugins-ui-config
-    created_at: 2026-11-14T20:59:21.457Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-47f82d8139fd
   - type: implements
     from: SYM-m5-internal-views-ui-turnstile-go-hostonly
     to: REQ-ui-turnstile-verification
@@ -1252,3 +1238,101 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-41de22135604
+  - type: specified_by
+    from: REQ-decision-d231-3-no-plugin-reaches-the-router
+    to: SCEN-ask-no-plugin-reaches-the-router
+    created_at: 2026-12-23T10:11:36.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3f45aea7d28
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-response-get-resets-at
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:42:14.436Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d82ef3aa3b2
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-response-get-resets-at
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:42:14.452Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4537614ee48
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-suspend
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-22T23:31:26.539Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97b98224929d
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-suspend
+    to: TEST-fiefs-fief
+    created_at: 2026-12-22T23:31:26.594Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67077d584b14
+  - type: implements
+    from: SYM-m1-execution-order-order-confirmed
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-23T02:47:44.507Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dffcccc9dd12
+  - type: covered_by
+    from: SYM-m1-execution-order-order-confirmed
+    to: TEST-execution-brokertest
+    created_at: 2026-12-23T02:47:44.544Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2bf1ff6f0c0
+  - type: covered_by
+    from: SYM-m1-execution-order-order-confirmed
+    to: TEST-execution-intent
+    created_at: 2026-12-23T02:47:44.571Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29d7f4f11c95
+  - type: specified_by
+    from: REQ-decision-d237-1-sweep-is-the-default
+    to: SCEN-fiefs-gains-swept
+    created_at: 2026-12-23T10:59:02.966Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-940423a1f863
+  - type: specified_by
+    from: REQ-decision-d237-1-sweep-is-the-default
+    to: SCEN-fiefs-gains-compound
+    created_at: 2026-12-23T10:59:03.038Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc625a0ad873
+  - type: specified_by
+    from: REQ-decision-d239-6-suspension-keeps-holdings
+    to: SCEN-fiefs-lifecycle
+    created_at: 2026-12-23T10:59:23.769Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-748928c47c1f
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-suspend
+    to: REQ-decision-d239-5-what-suspends-a-fief
+    created_at: 2026-12-23T11:07:59.222Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f15d1a6009d
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-suspend
+    to: REQ-decision-d239-6-suspension-keeps-holdings
+    created_at: 2026-12-23T11:07:59.300Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-181ee25378bf
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-suspend
+    to: REQ-decision-d245-1-a-kill-sells-nothing
+    created_at: 2026-12-23T11:07:59.371Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b40ca971ae4a

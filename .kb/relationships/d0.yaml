@@ -1056,6 +1056,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c67015c4756a
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-used
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-22T23:38:35.743Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f200c6fbda37
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-used
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:38:35.848Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fdfc79b3aa09
   - type: validates
     from: TEST-plugins-install-version
     to: REQ-plugins-cli-ambiguous-catalog-name
@@ -1070,3 +1084,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9bd057f4c6b6
+  - type: covered_by
+    from: SYM-ab3-internal-views-ui-askmodel-go-askconversation-answered
+    to: TEST-ui-ask-model-loop
+    created_at: 2026-12-23T10:15:36.607Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc4fa886fa7d
+  - type: executable_for
+    from: SYM-a1-internal-ask-thesis-test-test-check-thesis-is-the-loops-check
+    to: TEST-ui-opinions-ask
+    created_at: 2026-12-23T10:32:22.278Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aee25ac1f6f4
+  - type: covered_by
+    from: SYM-ab3-internal-views-ui-askmodel-go-askconversation-answered
+    to: TEST-ui-ask-note-keyed-by-host
+    created_at: 2026-12-23T15:40:09.717Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1affd64a49b6
+  - type: covered_by
+    from: SYM-ab3-internal-views-ui-askmodel-go-askconversation-answered
+    to: TEST-models-reply-says-where-served
+    created_at: 2026-12-23T15:41:11.593Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce01e9c0a55e
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-used
+    to: REQ-decision-d236-3-what-usage-is
+    created_at: 2026-12-23T11:11:20.889Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ddbae3d0eca2

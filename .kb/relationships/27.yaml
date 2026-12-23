@@ -1134,16 +1134,16 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-caed36e0379c
   - type: implements
-    from: SYM-d231-internal-modelrouter-app-ask-ask-admitted
-    to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-11-27T07:48:25.265Z
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-response-get-cards
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:41:52.840Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-e7241104c059
+    id: rel-46fa560ed3f9
   - type: covered_by
-    from: SYM-d231-internal-modelrouter-app-ask-ask-admitted
-    to: TEST-models-ask-door-tiers-and-tickets
-    created_at: 2026-11-27T07:48:25.337Z
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-response-get-cards
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:41:52.857Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-244a2a0d4b35
+    id: rel-5a15bfc826f2

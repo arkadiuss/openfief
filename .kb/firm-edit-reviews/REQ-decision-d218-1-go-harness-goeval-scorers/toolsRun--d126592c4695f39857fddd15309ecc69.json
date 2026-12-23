@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d218-1-go-harness-goeval-scorers",
+  "sourceFile": "tools/askbench/scorers.go",
+  "symbol": "toolsRun",
+  "verdict": "keeps",
+  "note": "Only the call type changed; it counts the calls that were not over the limit as before. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:40b0233c0e519e7fb69ed061c962dc0b71e96a75e22532ce825e114e799ed480",
+  "codeHash": "sha256:97a9219c356a47634c68905d41ed26c3850fe5fc526a133a4f2af0b66cc02b48",
+  "startLine": 419,
+  "endLine": 427,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

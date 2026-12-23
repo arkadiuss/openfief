@@ -762,27 +762,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-02ab08c70a2b
-  - type: executable_for
-    from: SYM-ask-model-ask-test-go-new-ask-fixture-l103
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:23:47.506Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6500971fc46e
-  - type: implements
-    from: SYM-ask-model-ask-pb-go-generate-ask-request
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:37:12.850Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8d24c5d99d25
-  - type: covered_by
-    from: SYM-ask-model-ask-pb-go-generate-ask-request
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:37:12.887Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-872729559169
   - type: verified_by
     from: SCEN-models-openrouter-require-parameters
     to: TEST-plugins-model-openai-chat
@@ -790,20 +769,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2d5bcbf3ad70
-  - type: covered_by
-    from: SYM-ask-limits-pb-getmaxoutputtokens
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T20:01:47.558Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4419d090eb6f
-  - type: implements
-    from: SYM-ask-limits-pb-getmaxoutputtokens
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T20:01:47.591Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f5502d02eb1e
   - type: executable_for
     from: SYM-viewers-internal-identity-app-people-test-grantfixture-enrollviewer
     to: TEST-identity-people-app
@@ -1000,38 +965,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-33cf8b964670
-  - type: implements
-    from: SYM-d225-internal-views-ui-askrun-askanswerschemafor
-    to: REQ-askbench-opinions-set
-    created_at: 2026-11-21T17:27:22.074Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ecbb2e22c96a
   - type: covered_by
-    from: SYM-d225-internal-views-ui-askrun-askanswerschemafor
-    to: TEST-askbench-opinions
-    created_at: 2026-11-21T17:27:22.116Z
+    from: SYM-d230-tools-askbench-seed-cleanseed
+    to: TEST-askbench-opinions-clean-seed
+    created_at: 2026-12-23T15:26:31.183Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-e7201c3612f4
+    id: rel-b14d2a0c0bde
+  - type: implements
+    from: SYM-d230-tools-askbench-seed-cleanseed
+    to: REQ-askbench-opinions-set
+    created_at: 2026-12-23T15:26:31.197Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62ce39713b0d
+  - type: implements
+    from: SYM-m1-fiefs-fill-suspensionfor
+    to: REQ-fiefs-suspension-causes
+    created_at: 2026-12-23T03:31:46.321Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b35e8437f3a1
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-suspensionfor
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T03:31:46.353Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3150ead39070
   - type: executable_for
-    from: SYM-d231-internal-modelrouter-connectapi-ask-guards-test-checkadmission
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-27T09:06:30.547Z
+    from: SYM-m1-execution-rules-test-sell
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:28:37.630Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-6ec309ade276
-  - type: validates
-    from: TEST-models-ask-door-tool-call-ids
-    to: REQ-decision-d231-3-tier-from-provenance-never-a-label
-    created_at: 2026-12-22T17:00:59.464Z
+    id: rel-862ce30f98ed
+  - type: implements
+    from: SYM-m1-fiefs-valuation-quoup
+    to: REQ-fiefs-drawdown-per-unit
+    created_at: 2026-12-23T11:40:44.006Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-8a8ac4b49c13
-  - type: validates
-    from: TEST-models-ask-door-tool-call-ids
-    to: SCEN-models-ask-tool-call-ids-unique
-    created_at: 2026-12-22T17:00:59.562Z
+    id: rel-ed4517a02e58
+  - type: implements
+    from: SYM-m1-fiefs-valuation-quoup
+    to: REQ-fiefs-sale-price
+    created_at: 2026-12-23T11:40:44.052Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-7350f550a3e4
+    id: rel-46e228afee65
+  - type: covered_by
+    from: SYM-m1-fiefs-valuation-quoup
+    to: TEST-fiefs-valuation
+    created_at: 2026-12-23T11:40:44.079Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5bd73d376cbc
+  - type: covered_by
+    from: SYM-m1-fiefs-valuation-quoup
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-23T11:57:24.139Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f2e05a3766f

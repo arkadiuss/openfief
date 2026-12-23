@@ -1154,13 +1154,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2cee56331a3d
-  - type: executable_for
-    from: SYM-m5-internal-views-ui-askmodel-test-go-scriptedport-admit
-    to: TEST-ui-ask-guards
-    created_at: 2026-11-14T20:58:42.033Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ac4b9463ed02
   - type: implements
     from: SYM-askbench-main-exit-code
     to: REQ-askbench-decides-4xx-by-evidence
@@ -1211,23 +1204,44 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-fa1713f1554a
   - type: executable_for
-    from: SYM-d231-internal-modelrouter-postgres-asktickets-test-testaskticketscounteverycallandsurviveanewstore
-    to: TEST-models-ask-tickets-persisted
-    created_at: 2026-11-27T07:54:18.425Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a9c0ecfa9a52
-  - type: executable_for
-    from: SYM-d231-internal-modelrouter-connectapi-ask-guards-test-usagelater-spent
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-27T09:06:12.881Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8ff30c9decfa
-  - type: executable_for
     from: SYM-identity-grants-test-enforced-follows
     to: TEST-identity-grants-app
     created_at: 2026-11-27T08:27:20.371Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4faea34be09b
+  - type: implements
+    from: SYM-m1-fiefs-drawdown-drawdowncheck
+    to: REQ-fiefs-drawdown-limit
+    created_at: 2026-12-23T08:51:31.477Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f1a2bdb56f3b
+  - type: covered_by
+    from: SYM-m1-fiefs-drawdown-drawdowncheck
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T08:51:31.567Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c70b35f335c1
+  - type: covered_by
+    from: SYM-m1-fiefs-pricing-sellallrequest-limitfor
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-23T09:56:38.988Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c3cd5c95c882
+  - type: implements
+    from: SYM-m1-fiefs-pricing-sellallrequest-limitfor
+    to: REQ-fiefs-sale-price
+    created_at: 2026-12-23T09:56:39.030Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86ec27216dfe
+  - type: implements
+    from: SYM-m1-fiefs-pricing-sellallrequest-limitfor
+    to: REQ-decision-d266-1-sale-priced-below-the-latest-quote
+    created_at: 2026-12-23T12:19:09.309Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4bc90d7f703b

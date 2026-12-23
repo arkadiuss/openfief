@@ -260,7 +260,10 @@ func resultsTable(results []evalResult, history evalHistory, comments evalCommen
 	b.WriteString("|---|---|---|---|---|---|---|---|---|---|\n")
 	for _, r := range standingRuns(results) {
 		host := r.Host
-		if host == "" {
+		switch {
+		case r.BaseURL != "":
+			host = strings.TrimSpace(host + " at " + r.BaseURL)
+		case host == "":
 			host = defaultRouting
 		}
 		streak := notAvailable

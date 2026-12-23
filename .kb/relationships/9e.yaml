@@ -1287,31 +1287,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a209ee584b65
-  - type: executable_for
-    from: SYM-d231-internal-modelrouter-app-askticket-test-testaskgeneratecapsrounds
-    to: TEST-models-ask-door-tiers-and-tickets
-    created_at: 2026-11-27T07:58:15.473Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4841048eeb0e
   - type: implements
-    from: SYM-d231-internal-modelrouter-asktiers-tooltier
-    to: REQ-decision-d231-3-tier-from-provenance-never-a-label
-    created_at: 2026-11-27T09:51:31.847Z
+    from: SYM-m1-fiefs-lease-reservation
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-22T23:36:58.832Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-51fedb98fe09
-  - type: implements
-    from: SYM-d231-internal-modelrouter-asktiers-tooltier
-    to: REQ-models-market-price-tier-v2
-    created_at: 2026-11-27T09:51:31.911Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6387a6ca25f8
+    id: rel-d9874bcbf1b7
   - type: covered_by
-    from: SYM-d231-internal-modelrouter-asktiers-tooltier
-    to: TEST-models-ask-tiers-placed
-    created_at: 2026-11-27T09:51:31.997Z
+    from: SYM-m1-fiefs-lease-reservation
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:36:58.934Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-01ba6c773b62
+    id: rel-d6afc33501a8
+  - type: implements
+    from: SYM-m1-fiefs-lease-reservation
+    to: REQ-fiefs-sale-reserves-units
+    created_at: 2026-12-23T01:52:05.410Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-446cadab0724
+  - type: implements
+    from: SYM-m1-fiefs-lease-reservation
+    to: REQ-fiefs-unfilled-keeps-whole-fee
+    created_at: 2026-12-23T05:13:13.478Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d09005c6429
+  - type: implements
+    from: SYM-m1-fiefs-owner-owneractor-check
+    to: REQ-fiefs-ended-by-the-owner
+    created_at: 2026-12-23T14:16:53.011Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b24a73e44ace
+  - type: covered_by
+    from: SYM-m1-fiefs-owner-owneractor-check
+    to: TEST-fiefs-owner
+    created_at: 2026-12-23T14:16:53.046Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c7b59c1d042

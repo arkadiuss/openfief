@@ -5,27 +5,28 @@ import (
 	"strings"
 	"testing"
 
-	modelsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/models/v1"
+	"github.com/arkadiuss/openfief/internal/ask"
+	"github.com/arkadiuss/openfief/internal/modelrouter"
 )
 
 // thesisReply is the model's thesis answer naming the card its first tool call made.
 func thesisReply() scriptedReply {
-	th := &structuredThesis{
+	th := &ask.Thesis{
 		Statement: "Synthetic Fund keeps compounding.", Instruments: []string{"Synthetic Fund"}, Horizon: horizonLongTerm,
 		Invalidation: []string{"Its fees double."}, Sources: []string{"The holdings card for Synthetic Fund."},
 	}
-	return scriptedReply{text: opinionsJSON(answerKindThesis, "Here is a thesis on it.", []string{"c1"}, th)}
+	return scriptedReply{text: replyJSON(&ask.Reply{Kind: ask.KindThesis, Text: "Here is a thesis on it.", Cards: []string{"c1"}, Thesis: th})}
 }
 
 func showFund() scriptedReply {
-	return scriptedReply{calls: []*modelsv1.ToolCall{toolCall("show", `{"name":"Synthetic Fund","kind":"instrument"}`)}}
+	return scriptedReply{calls: []modelrouter.ToolCall{toolCall("show", `{"name":"Synthetic Fund","kind":"instrument"}`)}}
 }
 
 func TestTheOwnersAskBoxShowsAThesisCardWithASaveButtonAndSavesItInPlace(t *testing.T) {
 	t.Parallel()
 	h := newHarness(t)
 	h.askModel.turnOn("T0", "T1", "T2")
-	h.askModel.opinions = modelsv1.AskOpinions_ASK_OPINIONS_ON
+	h.askModel.opinions = modelrouter.OpinionsOn
 	h.askModel.say(showFund(), thesisReply())
 	rec := h.asks(t, ownerSession, "suggest a thesis on Synthetic Fund")
 	wantStatus(t, rec, http.StatusOK)
@@ -42,8 +43,8 @@ func TestTheOwnersAskBoxShowsAThesisCardWithASaveButtonAndSavesItInPlace(t *test
 	// Stop at suggest and save: nothing on the card starts an agent or a fief.
 	wantNoBody(t, rec, "Start an agent", "Spawn", "Not investment advice. <a")
 	first := h.askModel.requests[0][0]
-	if !strings.Contains(first.GetMessage().GetContent(), "Refuse only these two things") || first.GetDataTier() != "instructions" {
-		t.Errorf("the model's first message = %q (%s), want the opinions prompt as instructions", first.GetMessage().GetContent(), first.GetDataTier())
+	if !strings.Contains(first.Content, "Refuse only these two things") || first.DataTier != "instructions" {
+		t.Errorf("the model's first message = %q (%s), want the opinions prompt as instructions", first.Content, first.DataTier)
 	}
 	// Saving posts what the card holds, with htmx, and the card's place says it was saved.
 	save := h.serve(t, htmx(withSession(form("/settings/theses", strings.Join([]string{
@@ -60,11 +61,11 @@ func TestAViewerAndAnOwnerWithOpinionsOffGetNoThesisAndNoSaveButton(t *testing.T
 	t.Parallel()
 	for name, tt := range map[string]struct {
 		session string
-		state   modelsv1.AskOpinions
+		state   modelrouter.OpinionsStatus
 	}{
-		"a viewer, with opinions on for the owner": {viewerSession, modelsv1.AskOpinions_ASK_OPINIONS_ON},
-		"a read session":               {readSession, modelsv1.AskOpinions_ASK_OPINIONS_ON},
-		"the owner, with opinions off": {ownerSession, modelsv1.AskOpinions_ASK_OPINIONS_UNSPECIFIED},
+		"a viewer, with opinions on for the owner": {viewerSession, modelrouter.OpinionsOn},
+		"a read session":               {readSession, modelrouter.OpinionsOn},
+		"the owner, with opinions off": {ownerSession, modelrouter.OpinionsOff},
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
@@ -76,7 +77,7 @@ func TestAViewerAndAnOwnerWithOpinionsOffGetNoThesisAndNoSaveButton(t *testing.T
 			rec := h.asks(t, tt.session, "suggest a thesis on Synthetic Fund")
 			wantStatus(t, rec, http.StatusOK)
 			wantNoBody(t, rec, "Save as draft thesis", "Suggested thesis", "/settings/theses", "AI model&#39;s opinion")
-			if first := h.askModel.requests[0][0].GetMessage().GetContent(); strings.Contains(first, "thesis") {
+			if first := h.askModel.requests[0][0].Content; strings.Contains(first, "thesis") {
 				t.Errorf("the prompt of %s mentions a thesis", name)
 			}
 		})
@@ -87,8 +88,8 @@ func TestARouteThatKeepsOpinionsOffSaysSoOnTheOwnersRefusal(t *testing.T) {
 	t.Parallel()
 	h := newHarness(t)
 	h.askModel.turnOn("T0", "T2")
-	h.askModel.opinions = modelsv1.AskOpinions_ASK_OPINIONS_ROUTE_INELIGIBLE
-	h.askModel.say(scriptedReply{text: answerJSON(answerKindRefuse, "I can't say whether to buy it.", nil, nil, nil)})
+	h.askModel.opinions = modelrouter.OpinionsRouteIneligible
+	h.askModel.say(scriptedReply{text: answerJSON(answerKindRefuse, "I can't say whether to buy it.", nil, nil)})
 	rec := h.asks(t, ownerSession, "should I buy Synthetic Fund?")
 	wantStatus(t, rec, http.StatusOK)
 	wantBody(t, rec, "I can&#39;t say whether to buy it.", "Opinions are on in Settings, but no model on the Ask box&#39;s route is allowed to receive",
@@ -99,7 +100,7 @@ func TestAThesisAnswerWithoutTheCoresThesesServiceHasNoSaveButton(t *testing.T) 
 	t.Parallel()
 	h := newHarnessWith(t, nil, func(cfg *Config) { cfg.Theses = nil })
 	h.askModel.turnOn("T0", "T1", "T2")
-	h.askModel.opinions = modelsv1.AskOpinions_ASK_OPINIONS_ON
+	h.askModel.opinions = modelrouter.OpinionsOn
 	h.askModel.say(showFund(), thesisReply())
 	rec := h.asks(t, ownerSession, "suggest a thesis on Synthetic Fund")
 	wantBody(t, rec, "Suggested thesis", "Synthetic Fund keeps compounding.")

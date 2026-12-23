@@ -1176,13 +1176,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-d23b88fcb089
   - type: executable_for
-    from: SYM-m5-internal-modelrouter-connectapi-ask-guards-test-go-slowprovider
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T20:50:15.528Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d7357f92177e
-  - type: executable_for
     from: SYM-m5-plugins-ui-turnstile-test-go-testturnstilefromconfig
     to: TEST-plugins-ui-turnstile
     created_at: 2026-11-14T22:53:31.173Z
@@ -1315,3 +1308,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-10b907113ebb
+  - type: covered_by
+    from: SYM-d225-internal-views-ui-askprompt-askopinionssentences
+    to: TEST-ui-ask-prompt
+    created_at: 2026-12-23T10:28:26.095Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-432ec07cfa88
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-activefief
+    to: TEST-execution-brokertest
+    created_at: 2026-12-23T01:42:28.209Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33514106a578
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-checksellall
+    to: TEST-execution-mode
+    created_at: 2026-12-23T10:03:05.308Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4a590cd4eb6
+  - type: executable_for
+    from: SYM-m1-execution-rules-test-testnewpolicydecides
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:29:34.794Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb5e90b11502
+  - type: executable_for
+    from: SYM-m1-fiefs-valuation-test-testreactivationcarriesmodeandsettings
+    to: TEST-fiefs-valuation
+    created_at: 2026-12-23T11:42:25.754Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-285cb275af8e

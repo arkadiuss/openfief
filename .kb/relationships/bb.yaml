@@ -1001,34 +1001,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-e2aa63b79f33
   - type: implements
-    from: SYM-ask-model-ask-pb-go-ask-message-reset
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:36:34.905Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5e36457068cb
-  - type: covered_by
-    from: SYM-ask-model-ask-pb-go-ask-message-reset
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:36:34.952Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1b381eed6112
-  - type: implements
-    from: SYM-ask-model-ask-pb-go-generate-ask-request-get-messages
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:38:06.562Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ef6e4452ed74
-  - type: covered_by
-    from: SYM-ask-model-ask-pb-go-generate-ask-request-get-messages
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:38:06.620Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0390bef6540d
-  - type: implements
     from: SYM-ask-model-ask-connect-go-unimplemented-ask-model-service-handler
     to: REQ-models-ask-box-model-through-router
     created_at: 2026-11-13T18:40:20.760Z
@@ -1210,20 +1182,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6f4735d11f32
-  - type: implements
-    from: SYM-m5-plugins-ui-config-go-rawconfig
-    to: REQ-ui-ask-model-loop-limits
-    created_at: 2026-11-14T20:59:02.364Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1c9f29573acd
-  - type: covered_by
-    from: SYM-m5-plugins-ui-config-go-rawconfig
-    to: TEST-plugins-ui-config
-    created_at: 2026-11-14T20:59:02.427Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e2fea9b2967b
   - type: executable_for
     from: SYM-openaichat-ratelimit-test-testatwice429isanunavailableproviderwiththestatus
     to: TEST-plugins-model-openai-ratelimit
@@ -1308,38 +1266,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-46e2d947b6df
-  - type: validates
-    from: TEST-models-ask-service-tiers-and-tickets
-    to: REQ-decision-d231-3-tier-from-provenance-never-a-label
-    created_at: 2026-11-27T07:43:30.492Z
+  - type: covered_by
+    from: SYM-ask-model-askmodel-go-model-answerer-failure
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:14:00.911Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-8e5befce620c
-  - type: validates
-    from: TEST-models-ask-service-tiers-and-tickets
+    id: rel-cac51481131f
+  - type: implements
+    from: SYM-ask-limits-default-ask-limits
     to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-11-27T07:43:30.590Z
+    created_at: 2026-12-23T10:24:54.602Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-1b892d5b3b98
-  - type: validates
-    from: TEST-models-ask-service-tiers-and-tickets
-    to: SCEN-models-ask-tiers-from-provenance
-    created_at: 2026-11-27T07:43:30.655Z
+    id: rel-2a0eb54d8c50
+  - type: covered_by
+    from: SYM-ask-limits-default-ask-limits
+    to: TEST-ask-core-limits
+    created_at: 2026-12-23T10:24:54.616Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-607345264446
-  - type: validates
-    from: TEST-models-ask-service-tiers-and-tickets
-    to: SCEN-models-ask-question-ticket-and-caps
-    created_at: 2026-11-27T07:43:30.697Z
+    id: rel-52ef32d34adf
+  - type: executable_for
+    from: SYM-m1-fiefs-helpers-test-usdfees-fee
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:36:18.398Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-910d52479785
-  - type: validates
-    from: TEST-models-ask-service-tiers-and-tickets
-    to: REQ-models-ask-box-tool-results-tiered
-    created_at: 2026-11-27T07:43:30.741Z
+    id: rel-3cf59ab14df5
+  - type: covered_by
+    from: SYM-m1-fiefs-settings-pendingeffect
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T09:55:16.590Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-3c5ae12ed3e5
+    id: rel-30b86225b77c
+  - type: implements
+    from: SYM-m1-fiefs-settings-pendingeffect
+    to: REQ-execution-mode-at-routing
+    created_at: 2026-12-23T09:55:16.634Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7cd91f8d27a
+  - type: executable_for
+    from: SYM-m1-fiefs-sellall-test-testsellallleavestheunpriced
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-23T11:43:58.181Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79a3e58c4671

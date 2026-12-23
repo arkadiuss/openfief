@@ -735,34 +735,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-14b1f15199ff
   - type: implements
-    from: SYM-ask-model-ask-pb-go-check-ask-tiers-response-reset
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:35:49.918Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4c1624d83d29
-  - type: covered_by
-    from: SYM-ask-model-ask-pb-go-check-ask-tiers-response-reset
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:35:49.963Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e19a1512d443
-  - type: implements
-    from: SYM-ask-model-ask-pb-go-check-ask-tiers-response-proto-reflect
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:36:11.681Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d1bf5b706923
-  - type: covered_by
-    from: SYM-ask-model-ask-pb-go-check-ask-tiers-response-proto-reflect
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:36:11.759Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-47569e588542
-  - type: implements
     from: SYM-viewers-sdk-go-gen-openfief-identity-v1-auth-pb-inviteviewerrequest-getsessiontoken
     to: REQ-identity-viewer-invite-link
     created_at: 2026-11-13T20:20:01.111Z
@@ -1042,3 +1014,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-374afedb3e10
+  - type: executable_for
+    from: SYM-hostlabel-plugin-test-sayserved
+    to: TEST-models-reply-says-where-served
+    created_at: 2026-12-23T15:39:35.893Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-669ee90e0217
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-errof
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:16:14.890Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-704eb3ed5d29
+  - type: implements
+    from: SYM-m1-execution-brokertest-brokertest-broker-fillrest
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-22T23:17:46.066Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-883a8dbbd0b1
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-brokertest-broker-fillrest
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:17:46.115Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f4fe56e6d47
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-test-testnewleaserefusesnonpositive
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:35:56.686Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b93ac3018863
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-available
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-22T23:38:45.887Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1d3f63b0491
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-available
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:38:46.011Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-500a3ab26179
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-available
+    to: REQ-decision-d236-4-market-value-never-counts
+    created_at: 2026-12-23T11:09:55.309Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca2dc5d8b302
+  - type: specified_by
+    from: REQ-decision-d269-2-leaving-manual-waits-for-hand-placed-orders
+    to: SCEN-execution-mode-at-routing
+    created_at: 2026-12-23T13:42:15.821Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70800a1bab8e

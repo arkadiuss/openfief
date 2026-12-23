@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d247-1-fill-booked-whole-net-of-its-fee",
+  "sourceFile": "internal/fiefs/fill.go",
+  "symbol": "Budget.Commit",
+  "verdict": "keeps",
+  "note": "Every fill is still booked whole, with its fee in the shortfall; only the exit-fee reserve of units past the reservation is new.",
+  "statementHash": "sha256:2cd5ec7769a837a10990ceca24a0e6fc361732e04d49b53fee087ecba6921fc6",
+  "codeHash": "sha256:2148c98cbf6321699fa6a8df2776c46f9f2fe52ff5c7cb4152a4100610d599ce",
+  "startLine": 238,
+  "endLine": 272,
+  "recordedAt": "2026-12-23T15:14:28.300Z"
+}

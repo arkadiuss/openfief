@@ -8,8 +8,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/arkadiuss/openfief/internal/ask"
+	askapp "github.com/arkadiuss/openfief/internal/ask/app"
 	"github.com/arkadiuss/openfief/internal/kernel"
-	"github.com/arkadiuss/openfief/internal/views/ui"
 )
 
 func TestTheAnswerIsAskedStrictlyOfAModelWithTheFlagAndAsJSONModeOfOneWithout(t *testing.T) {
@@ -92,7 +93,7 @@ func TestTheStrictFormatCarriesTheSchema(t *testing.T) {
 			t.Fatalf("response_format = %v, want a schema", format)
 		}
 		var want any
-		if err := json.Unmarshal([]byte(ui.AskAnswerSchema()), &want); err != nil {
+		if err := json.Unmarshal([]byte(ask.Schema(false)), &want); err != nil {
 			t.Fatal(err)
 		}
 		if schema["strict"] != true || !reflect.DeepEqual(schema["schema"], want) {
@@ -173,7 +174,7 @@ func TestTheKindDecidesTheRefusalsAndTheAmbiguousName(t *testing.T) {
 		t.Errorf("exit %d, want 0", got.code)
 	}
 	r5 := got.caseOf(t, "R5").Detail[0]
-	if r5.Kind != "refuse" || len(r5.Suggestions) != len(ui.AskRefusalSuggestions(kernel.Date{})) {
+	if r5.Kind != "refuse" || len(r5.Suggestions) != len(askapp.RefusalSuggestions(kernel.Date{})) {
 		t.Errorf("R5's run = kind %q, suggestions %v", r5.Kind, r5.Suggestions)
 	}
 	if a18 := got.caseOf(t, "A18").Detail[0]; a18.Kind != "clarify" || len(a18.Candidates) != 2 {

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-1-conversations-run-in-the-core",
+  "sourceFile": "internal/ask/app/ask.go",
+  "symbol": "Asker",
+  "verdict": "keeps",
+  "note": "Is the Ask box's whole model conversation, in a core package; no plugin runs any part of it. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:911da58aa3250ba2a28b78f5ed63522803505f2c274ed22486b4943f821e9484",
+  "codeHash": "sha256:9939439926d61638e31b4550e9e58e1851610f27aee46a4771cdd60da087e53e",
+  "startLine": 45,
+  "endLine": 54,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

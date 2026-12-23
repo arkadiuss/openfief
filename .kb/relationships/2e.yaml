@@ -1077,20 +1077,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-07768af23f24
-  - type: implements
-    from: SYM-ask-model-ask-pb-go-generate-ask-request-get-session-token
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:38:01.384Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3b06784797a6
-  - type: covered_by
-    from: SYM-ask-model-ask-pb-go-generate-ask-request-get-session-token
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:38:01.438Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-77994114766f
   - type: verified_by
     from: SCEN-ui-model-page-maintainer-note
     to: TEST-ui-maintainer
@@ -1224,13 +1210,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-61cb27482fba
-  - type: executable_for
-    from: SYM-m5-internal-modelrouter-connectapi-ask-guards-test-go-usageof-record
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T20:49:56.215Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-62f1c672fe07
   - type: covered_by
     from: SYM-views-pb-value-change-descriptor
     to: TEST-views-connectapi-connect
@@ -1273,13 +1252,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-abc4dab28936
-  - type: executable_for
-    from: SYM-d224-askhistory-test-go-testcaphistorylinebreaksandcontrolcharacterscannotstartamessage
-    to: TEST-ui-ask-history
-    created_at: 2026-11-21T10:38:43.470Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-818c96b9b659
   - type: executable_for
     from: SYM-d224-askhistory-test-go-testturnofkeepsananswerascompactsummariesneverhtml
     to: TEST-ui-ask-history
@@ -1350,3 +1322,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3585c3f6220c
+  - type: executable_for
+    from: SYM-a1-internal-ask-app-ask-test-test-new-needs-arouter-and-areader
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:15:09.055Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eeb8e4daf87e
+  - type: implements
+    from: SYM-m1-execution-lifecycle-orderlifecycle
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T01:45:23.150Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e73095e2931c
+  - type: covered_by
+    from: SYM-m1-execution-lifecycle-orderlifecycle
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-23T01:45:23.193Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3462ac303ab7
+  - type: implements
+    from: SYM-m1-execution-lifecycle-orderlifecycle
+    to: REQ-execution-late-fills
+    created_at: 2026-12-23T02:45:20.795Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90817fd7bf17
+  - type: implements
+    from: SYM-m1-execution-lifecycle-orderlifecycle
+    to: REQ-decision-d249-2-order-lifecycle
+    created_at: 2026-12-23T11:02:35.786Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e001ceed1690
+  - type: implements
+    from: SYM-m1-fiefs-valuation-valuation-at
+    to: REQ-fiefs-drawdown-per-unit
+    created_at: 2026-12-23T11:40:06.887Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9b86fb79798
+  - type: covered_by
+    from: SYM-m1-fiefs-valuation-valuation-at
+    to: TEST-fiefs-valuation
+    created_at: 2026-12-23T11:40:06.978Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aadb899de11c
+  - type: implements
+    from: SYM-m1-fiefs-valuation-valuation-at
+    to: REQ-decision-d267-1-highest-value-never-reset
+    created_at: 2026-12-23T12:19:42.234Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5992a4ced64e
+  - type: specified_by
+    from: REQ-decision-d273-2-liquidity-threshold-zero-is-off
+    to: SCEN-execution-rule-types
+    created_at: 2026-12-23T13:49:00.539Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ae2f57248992

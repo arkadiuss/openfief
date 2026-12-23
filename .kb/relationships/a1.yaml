@@ -937,20 +937,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-87bb14378c50
-  - type: implements
-    from: SYM-ask-model-ask-pb-go-check-ask-tiers-request-reset
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:34:50.836Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-eb3099943be5
-  - type: covered_by
-    from: SYM-ask-model-ask-pb-go-check-ask-tiers-request-reset
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:34:50.872Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-cf3a30f617db
   - type: executable_for
     from: SYM-viewers-internal-identity-app-people-test-testviewerenrolls
     to: TEST-identity-people-app
@@ -1154,3 +1140,101 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ea0e4eb4a578
+  - type: verified_by
+    from: SCEN-ask-tools-read-under-the-askers-grants
+    to: TEST-core-ask-viewer-grants
+    created_at: 2026-12-23T10:11:27.797Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f51e117a098
+  - type: verified_by
+    from: SCEN-ask-tools-read-under-the-askers-grants
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:11:27.823Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0fa61fb04a38
+  - type: executable_for
+    from: SYM-a1-internal-ask-connectapi-ask-test-test-the-request-has-no-place-for-anything-the-model-is-told
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:27:10.253Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6190bccd2f66
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-thesis-get-instruments
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:43:06.720Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0cce672d4545
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-thesis-get-instruments
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:43:06.737Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5836fceaa06d
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-modelsv1connect-ask-connect-unimplemented-ask-model-service-handler-ask-question
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:45:08.437Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8dea3e4780ea
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-modelsv1connect-ask-connect-unimplemented-ask-model-service-handler-ask-question
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:45:08.452Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcde9e45bc4b
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-pln
+    to: TEST-execution-intent
+    created_at: 2026-12-22T23:19:55.863Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2906f1c0309f
+  - type: executable_for
+    from: SYM-m1-execution-policy-test-testnewpolicydecision
+    to: TEST-execution-policy
+    created_at: 2026-12-22T23:28:24.940Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7324bc1a9be8
+  - type: covered_by
+    from: SYM-m1-execution-intent-intent-movein
+    to: TEST-execution-mode
+    created_at: 2026-12-23T10:01:49.603Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38437312ee57
+  - type: implements
+    from: SYM-m1-execution-intent-intent-movein
+    to: REQ-execution-mode-at-routing
+    created_at: 2026-12-23T10:01:49.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb49701c061d
+  - type: specified_by
+    from: REQ-decision-d246-3-drawdown-sells-nothing-by-itself
+    to: SCEN-fiefs-drawdown-limit
+    created_at: 2026-12-23T10:59:54.448Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b8c67e618f4a
+  - type: specified_by
+    from: REQ-decision-d249-2-order-lifecycle
+    to: SCEN-execution-lifecycle
+    created_at: 2026-12-23T11:00:06.696Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7614c50e7e53
+  - type: implements
+    from: SYM-m1-execution-intent-intent-movein
+    to: REQ-decision-d268-1-mode-read-when-routing
+    created_at: 2026-12-23T13:40:27.057Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4ea9474c011

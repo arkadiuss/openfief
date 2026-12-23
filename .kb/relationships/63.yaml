@@ -678,13 +678,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aac1eb4a28a2
-  - type: executable_for
-    from: SYM-ask-model-ask-test-go-provider-models
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:23:00.261Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-fd2bb86b25aa
   - type: implements
     from: SYM-ask-model-asktools-go-parse-allocation-word
     to: REQ-decision-d203-1-ask-box-model
@@ -979,3 +972,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6f447b97b27d
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-testsalefills
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:15:08.533Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-182886cd7c2b
+  - type: implements
+    from: SYM-m1-execution-intent-intent-reject
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-22T23:23:55.575Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2cb22ce88dd
+  - type: covered_by
+    from: SYM-m1-execution-intent-intent-reject
+    to: TEST-execution-intent
+    created_at: 2026-12-22T23:23:55.620Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fce7e61f0b8
+  - type: executable_for
+    from: SYM-m1-execution-lifecycle-test-checkedge
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-23T01:45:45.512Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d443258e042
+  - type: implements
+    from: SYM-m1-fiefs-lease-smallerquantity
+    to: REQ-execution-late-fills
+    created_at: 2026-12-23T02:45:35.548Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a24d6460ef4
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-smallerquantity
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T02:45:35.582Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-457dc4779bf1
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-smallerquantity
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T02:45:35.606Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36a2a3a84718
+  - type: executable_for
+    from: SYM-m1-fiefs-helpers-test-mustrelease
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T02:50:18.053Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac360d2d567d
+  - type: implements
+    from: SYM-m1-execution-intent-intent-reject
+    to: REQ-decision-d249-3-intent-rejected-when-denied-or-unreserved
+    created_at: 2026-12-23T11:02:09.221Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7177885c54a8

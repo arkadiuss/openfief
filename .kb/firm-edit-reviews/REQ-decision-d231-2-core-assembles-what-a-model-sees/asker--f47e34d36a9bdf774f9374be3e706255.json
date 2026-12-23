@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-2-core-assembles-what-a-model-sees",
+  "sourceFile": "internal/ask/app/ask.go",
+  "symbol": "asker",
+  "verdict": "keeps",
+  "note": "Holds the asking person's own caller, which the tools read as, and whether market quotes exist. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:4842979db684934bf135dbd1c094a113064e34f3073a5125d5dc47bc26318918",
+  "codeHash": "sha256:4aaf00fdf1ba9870af17d6ae78fb9a2e9f291ac3fd2d781e8bca23f56d95ca8e",
+  "startLine": 139,
+  "endLine": 142,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

@@ -1064,20 +1064,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-1b3dd6cc0d9e
   - type: implements
-    from: SYM-d225-internal-views-ui-askrun-askpromptnonpublicfor
-    to: REQ-askbench-opinions-set
-    created_at: 2026-11-21T17:27:50.336Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-eee45df0b889
-  - type: covered_by
-    from: SYM-d225-internal-views-ui-askrun-askpromptnonpublicfor
-    to: TEST-askbench-opinions
-    created_at: 2026-11-21T17:27:50.390Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d9dfafbf8431
-  - type: implements
     from: SYM-d225-sdk-go-gen-openfief-thesis-v1-thesis-pb-savethesisrequest
     to: REQ-thesis-owner-only
     created_at: 2026-11-21T17:46:42.758Z
@@ -1091,20 +1077,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f8a91364ebd7
-  - type: implements
-    from: SYM-d231-internal-modelrouter-app-ask-ask-withcaps
-    to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-11-27T07:48:41.269Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-67c6bba88831
-  - type: covered_by
-    from: SYM-d231-internal-modelrouter-app-ask-ask-withcaps
-    to: TEST-models-ask-door-tiers-and-tickets
-    created_at: 2026-11-27T07:48:41.320Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e55ad8b6a382
   - type: executable_for
     from: SYM-plugins-smokescreen-test-sync-buffer-write
     to: TEST-plugins-smokescreen-exemption
@@ -1112,3 +1084,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2b18591d7933
+  - type: implements
+    from: SYM-a1-internal-views-app-answer-links-page-refs-inbox
+    to: REQ-ui-ask-model-answer-drawn-from-fields
+    created_at: 2026-12-23T10:34:08.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cecd4b89c909
+  - type: covered_by
+    from: SYM-a1-internal-views-app-answer-links-page-refs-inbox
+    to: TEST-ui-ask-history
+    created_at: 2026-12-23T10:34:08.662Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6eff55a85405
+  - type: implements
+    from: SYM-m1-execution-brokertest-brokertest-broker-filllate
+    to: REQ-execution-late-fills
+    created_at: 2026-12-23T02:44:01.312Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14d4e87bd73b
+  - type: implements
+    from: SYM-m1-execution-brokertest-brokertest-broker-filllate
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T02:44:01.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef1465ca9ca8
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-brokertest-broker-filllate
+    to: TEST-execution-brokertest
+    created_at: 2026-12-23T02:44:01.377Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-673f6bd9d637
+  - type: implements
+    from: SYM-m1-fiefs-fief-brokerorder
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-23T02:47:34.903Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-856663ec59dd
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-brokerorder
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T02:47:34.943Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70d3863f9041

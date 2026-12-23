@@ -1189,20 +1189,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7fcac7c3fcc5
-  - type: implements
-    from: SYM-ask-model-ask-connect-go-unimplemented-ask-model-service-handler-check-ask-tiers
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:40:34.694Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-00c822629490
-  - type: covered_by
-    from: SYM-ask-model-ask-connect-go-unimplemented-ask-model-service-handler-check-ask-tiers
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:40:34.764Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-62e16db1c17e
   - type: executable_for
     from: SYM-ask-limits-test-testquestionrefusedwithoutt0
     to: TEST-ui-ask-model-loop
@@ -1442,16 +1428,156 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-de67d1653a69
   - type: executable_for
-    from: SYM-d231-internal-modelrouter-askticket-test-testaskticketletsthelastroundanswerwithouttools
-    to: TEST-models-ask-ticket-caps
-    created_at: 2026-11-27T07:52:14.362Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-fec1651c216e
-  - type: executable_for
     from: SYM-plugins-callids-test-test-a-question-round-trips-on-a-server-that-reuses-tool-call-ids
     to: TEST-plugins-model-openai-tool-call-ids-round-trip
     created_at: 2026-12-22T20:49:54.958Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-786dc2250f92
+  - type: executable_for
+    from: SYM-a1-internal-ask-app-harness-test-form-error-of
+    to: TEST-ui-ask-model-loop
+    created_at: 2026-12-23T10:17:24.703Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d634ade2d1d6
+  - type: executable_for
+    from: SYM-a1-internal-ask-reply-test-test-the-thesis-schema-has-no-field-for-alease-size-and-is-small
+    to: TEST-ui-ask-structured
+    created_at: 2026-12-23T10:30:27.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e377991c715
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-card-row-proto-message
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:38:48.943Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-396a6f8a96b9
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-card-row-proto-message
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:38:48.961Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d611962d5d1d
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-card-row-proto-reflect
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:38:53.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ced270a8c182
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-card-row-proto-reflect
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:38:53.310Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2798cc7c6cb
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-response
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T13:12:39.232Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21f02c023df7
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-response
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T13:12:39.249Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bba44af72ea1
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-decision
+    to: TEST-execution-intent
+    created_at: 2026-12-22T23:20:25.931Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13a22350709f
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-reapprove
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-22T23:31:33.759Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb2874c9de6b
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-reapprove
+    to: TEST-fiefs-fief
+    created_at: 2026-12-22T23:31:33.815Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-757a57b18b6d
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-release
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-22T23:32:09.574Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94fd7168405b
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-release
+    to: TEST-fiefs-fief
+    created_at: 2026-12-22T23:32:09.628Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-959ad65d1e84
+  - type: implements
+    from: SYM-m1-execution-lifecycle-ordertransitionerror-error
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T01:45:00.698Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-543cd3ba9f14
+  - type: covered_by
+    from: SYM-m1-execution-lifecycle-ordertransitionerror-error
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-23T01:45:00.748Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5c216178920
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-release
+    to: REQ-fiefs-sale-fee-nets-own-fill
+    created_at: 2026-12-23T02:47:05.610Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74594509ee0b
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-release
+    to: REQ-fiefs-release-never-breaches
+    created_at: 2026-12-23T03:31:05.864Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bfe8cf236177
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-reapprove
+    to: REQ-fiefs-reactivation-needs-exit-reserve
+    created_at: 2026-12-23T05:12:44.939Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38214f5af280
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-testsubmitneedsanactivefief
+    to: TEST-execution-mode
+    created_at: 2026-12-23T10:02:45.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-593b35654cbd
+  - type: specified_by
+    from: REQ-decision-d237-2-sweep-above-the-lease
+    to: SCEN-fiefs-gains-swept
+    created_at: 2026-12-23T10:59:04.959Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1664a90ec7c
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-reapprove
+    to: REQ-decision-d239-7-reactivation-needs-the-owner-and-orders-done
+    created_at: 2026-12-23T11:07:07.537Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f53b44d94ca

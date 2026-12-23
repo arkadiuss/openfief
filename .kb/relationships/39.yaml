@@ -909,27 +909,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dac29b47268d
-  - type: verified_by
-    from: SCEN-models-ask-question-limits
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T20:38:03.616Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b2d2b3524a7f
-  - type: executable_for
-    from: SYM-m5-internal-modelrouter-connectapi-ask-guards-test-go-testadmitaskquestionbydecision
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T20:51:01.319Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-43967f28c0f2
-  - type: executable_for
-    from: SYM-m5-internal-views-ui-askmodel-fakes-test-go-fakeaskmodel-admitaskquestion
-    to: TEST-ui-ask-guards
-    created_at: 2026-11-14T20:58:35.221Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7434d2efd586
   - type: implements
     from: SYM-m5-internal-views-ui-turnstile-go-turnstileconfig
     to: REQ-ui-turnstile-verification
@@ -993,13 +972,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fa70f045a131
-  - type: executable_for
-    from: SYM-d226-internal-views-ui-askmarket-test-go-loopfixture-askwith
-    to: TEST-ask-market-price-offer
-    created_at: 2026-11-21T14:00:00.000Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6894dc093f1e
   - type: specified_by
     from: REQ-models-market-price-tier
     to: SCEN-models-market-price-tier
@@ -1042,10 +1014,94 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d580ca31018d
-  - type: executable_for
-    from: SYM-d231-internal-modelrouter-askticket-test-testasktickettakerefusesanothersessionoranexpiredticket
-    to: TEST-models-ask-ticket-caps
-    created_at: 2026-11-27T07:51:37.992Z
+  - type: verified_by
+    from: SCEN-models-ask-question-limits
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:11:28.717Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-5e85a911963b
+    id: rel-5b515bca0b7a
+  - type: executable_for
+    from: SYM-a1-cmd-core-askmodel-test-reading-model-opinions
+    to: TEST-core-ask-viewer-grants
+    created_at: 2026-12-23T10:13:25.672Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c5fa24b2688
+  - type: executable_for
+    from: SYM-m1-fiefs-helpers-test-units
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T01:50:11.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa3e8eef5a93
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-bookhandedin
+    to: TEST-execution-mode
+    created_at: 2026-12-23T08:54:33.125Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48b4dbcb2509
+  - type: executable_for
+    from: SYM-m1-fiefs-settings-test-percent
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T08:55:29.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff73aee4ce59
+  - type: specified_by
+    from: REQ-decision-d249-3-intent-rejected-when-denied-or-unreserved
+    to: SCEN-execution-lifecycle
+    created_at: 2026-12-23T11:00:08.734Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ccd95a496f3c
+  - type: specified_by
+    from: REQ-fiefs-drawdown-per-unit
+    to: SCEN-fiefs-drawdown-per-unit
+    created_at: 2026-12-23T11:39:26.447Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-926711d6bee6
+  - type: depends_on
+    from: REQ-fiefs-drawdown-per-unit
+    to: REQ-decision-d246-2-reaching-the-limit-suspends
+    created_at: 2026-12-23T11:39:26.536Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a6e5df1f543
+  - type: depends_on
+    from: REQ-fiefs-drawdown-per-unit
+    to: REQ-decision-d267-1-highest-value-never-reset
+    created_at: 2026-12-23T12:19:52.817Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b449d4b17f0b
+  - type: depends_on
+    from: REQ-fiefs-drawdown-per-unit
+    to: REQ-decision-d272-1-fall-measured-per-unit
+    created_at: 2026-12-23T13:47:47.493Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a35541c86cb9
+  - type: depends_on
+    from: REQ-fiefs-drawdown-per-unit
+    to: REQ-decision-d272-2-money-scales-the-highest-value
+    created_at: 2026-12-23T13:48:07.006Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0540fb27ed5
+  - type: depends_on
+    from: REQ-fiefs-drawdown-per-unit
+    to: REQ-decision-d272-3-sweep-no-fall-top-up-no-high
+    created_at: 2026-12-23T13:48:22.809Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-864455cf3584
+  - type: depends_on
+    from: REQ-fiefs-drawdown-per-unit
+    to: REQ-decision-d272-4-worthless-fief-takes-no-money
+    created_at: 2026-12-23T13:48:33.585Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4bfab121de6b

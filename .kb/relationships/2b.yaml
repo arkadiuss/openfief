@@ -1042,20 +1042,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1d13be426aa3
-  - type: implements
-    from: SYM-ask-model-ask-pb-go-check-ask-tiers-request-proto-message
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:35:02.846Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6a51cb5717c6
-  - type: covered_by
-    from: SYM-ask-model-ask-pb-go-check-ask-tiers-request-proto-message
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:35:02.917Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e83da86e5960
   - type: verified_by
     from: SCEN-maintainer-weights-computed-not-modelled
     to: TEST-portfolio-domain-drift
@@ -1308,3 +1294,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c63cd8f8747a
+  - type: implements
+    from: SYM-m1-execution-brokertest-brokertest-broker-openorders
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-22T23:18:35.279Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d4cc9b2e1fb
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-brokertest-broker-openorders
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:18:35.342Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52da0f2d4b41
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-testorderlatefillspasttheorder
+    to: TEST-execution-intent
+    created_at: 2026-12-23T02:49:11.924Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bff5d97f844f
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-test-testexitfeereserveisheldperholding
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:37:13.395Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4fdd21f34dd7
+  - type: executable_for
+    from: SYM-m1-fiefs-sellall-test-holdingtwo
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-23T09:59:29.349Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af858b9e4850
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-sellallintents
+    to: TEST-execution-mode
+    created_at: 2026-12-23T10:03:20.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fde4307e6709
+  - type: executable_for
+    from: SYM-m1-fiefs-tuning-test-equalsettings
+    to: TEST-fiefs-tuning
+    created_at: 2026-12-23T11:43:51.718Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21f8a9c0a144

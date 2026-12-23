@@ -1147,13 +1147,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5ce2f2b6df95
-  - type: verified_by
-    from: SCEN-models-daily-budget
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T20:38:01.352Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-270c90a40bae
   - type: covered_by
     from: SYM-views-pb-value-change-reset
     to: TEST-views-connectapi-connect
@@ -1301,3 +1294,94 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a4049df3ba15
+  - type: verified_by
+    from: SCEN-models-daily-budget
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:11:28.875Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed1f35eea3fc
+  - type: covered_by
+    from: SYM-d225-internal-views-ui-askstructured-parseanswer
+    to: TEST-ui-ask-structured
+    created_at: 2026-12-23T10:29:20.858Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f47381c52b8a
+  - type: specified_by
+    from: REQ-fiefs-sale-reserves-units
+    to: SCEN-fiefs-sale-reserves-units
+    created_at: 2026-12-23T01:37:40.957Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d96f4ca75f33
+  - type: implements
+    from: SYM-m1-execution-intent-intent-placebyhand
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T08:52:43.112Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e420ee303ec2
+  - type: covered_by
+    from: SYM-m1-execution-intent-intent-placebyhand
+    to: TEST-execution-intent
+    created_at: 2026-12-23T08:52:43.157Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd0da0adaac8
+  - type: covered_by
+    from: SYM-m1-execution-intent-intent-placebyhand
+    to: TEST-execution-mode
+    created_at: 2026-12-23T08:52:43.191Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-885d61efd928
+  - type: executable_for
+    from: SYM-m1-execution-policy-test-testrulereadsitsparameters
+    to: TEST-execution-policy
+    created_at: 2026-12-23T08:55:20.124Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-041fc17b4a01
+  - type: implements
+    from: SYM-m1-execution-intent-intent-placebyhand
+    to: REQ-execution-mode-at-routing
+    created_at: 2026-12-23T10:01:40.019Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2aa28cf92b67
+  - type: covered_by
+    from: SYM-m1-execution-rules-ruleparams-positive
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:27:43.753Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-690748642606
+  - type: implements
+    from: SYM-m1-execution-rules-ruleparams-positive
+    to: REQ-execution-rule-types
+    created_at: 2026-12-23T10:27:43.802Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-baa1fb42b840
+  - type: depends_on
+    from: REQ-fiefs-sale-reserves-units
+    to: REQ-decision-d241-4-sell-reserves-its-units
+    created_at: 2026-12-23T11:01:04.726Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac8a83547d37
+  - type: depends_on
+    from: REQ-fiefs-sale-reserves-units
+    to: REQ-decision-d241-5-sell-reserves-only-the-fee-past-the-held-one
+    created_at: 2026-12-23T11:01:04.784Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32d3f7ff42c6
+  - type: implements
+    from: SYM-m1-execution-intent-intent-placebyhand
+    to: REQ-decision-d235-3-manual-placed-by-hand
+    created_at: 2026-12-23T11:02:04.045Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8aea2d585ec

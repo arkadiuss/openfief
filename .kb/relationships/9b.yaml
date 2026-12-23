@@ -1028,20 +1028,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6fb935a1fd00
-  - type: implements
-    from: SYM-ask-model-ask-pb-go-check-ask-tiers-request
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:34:44.306Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-39510b824728
-  - type: covered_by
-    from: SYM-ask-model-ask-pb-go-check-ask-tiers-request
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:34:44.419Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f751948a49c9
   - type: specified_by
     from: REQ-identity-people-migration-owner
     to: SCEN-identity-people-migration
@@ -1266,3 +1252,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-49e7e9fc60b6
+  - type: implements
+    from: SYM-a1-tools-askbench-asker-asker-config
+    to: REQ-askbench-drives-the-boxs-loop
+    created_at: 2026-12-23T10:45:55.812Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-88772479a778
+  - type: covered_by
+    from: SYM-a1-tools-askbench-asker-asker-config
+    to: TEST-askbench-read-service
+    created_at: 2026-12-23T10:45:55.829Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85e7f48dce9c
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-add
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-23T01:50:38.123Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-08fc73c6a665
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-add
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T01:50:38.189Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9610f53ebdd5
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-takeunits
+    to: REQ-fiefs-round-trip-reserve
+    created_at: 2026-12-23T04:34:34.973Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14848ce7a673
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-takeunits
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:34:35.007Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cfbea36ac031
+  - type: specified_by
+    from: REQ-decision-d241-5-sell-reserves-only-the-fee-past-the-held-one
+    to: SCEN-fiefs-sale-reserves-units
+    created_at: 2026-12-23T10:59:40.704Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7194c95900e

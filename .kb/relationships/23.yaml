@@ -1119,10 +1119,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d1d799778af9
-  - type: executable_for
-    from: SYM-d231-cmd-core-modelrouter-test-testasktooltiersaretheanswerersown
-    to: TEST-core-ask-tool-catalog
-    created_at: 2026-11-27T09:55:14.548Z
+  - type: specified_by
+    from: REQ-execution-fills-within-order
+    to: SCEN-execution-fills-within-order
+    created_at: 2026-12-22T23:12:36.980Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-199a5a09d2f0
+    id: rel-9fa9cc8030ef
+  - type: implements
+    from: SYM-m1-execution-lifecycle-transitionerror-unwrap
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-22T23:27:57.020Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24661e380d16
+  - type: covered_by
+    from: SYM-m1-execution-lifecycle-transitionerror-unwrap
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-22T23:27:57.069Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4992ffebf81
+  - type: executable_for
+    from: SYM-m1-fiefs-fief-test-fiefmethods
+    to: TEST-fiefs-fief
+    created_at: 2026-12-22T23:29:35.890Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3fa08a254a04
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-property-test-levels-raised
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T04:36:43.311Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af7de74d0147
+  - type: specified_by
+    from: REQ-decision-d249-6-late-fill-booked-against-the-confirmed
+    to: SCEN-execution-late-fills
+    created_at: 2026-12-23T11:00:14.014Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5127742a9e14

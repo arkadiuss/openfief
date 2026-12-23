@@ -931,13 +931,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-50cd3adc778e
   - type: executable_for
-    from: SYM-ask-model-askmodel-test-go-test-model-ended-session-ends-the-question
-    to: TEST-ui-ask-model-loop
-    created_at: 2026-11-13T18:59:03.646Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a9471cbb054e
-  - type: executable_for
     from: SYM-maintainer-portfolio-connectapi-maintainer-test-stub-store-start-run
     to: TEST-portfolio-connectapi-maintainer
     created_at: 2026-11-13T21:36:12.396Z
@@ -986,20 +979,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-991d989cd25c
-  - type: implements
-    from: SYM-internal-askrun-ask-command
-    to: REQ-askbench-drives-the-boxs-loop
-    created_at: 2026-11-14T08:30:45.619Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2e826be4ba91
-  - type: covered_by
-    from: SYM-internal-askrun-ask-command
-    to: TEST-askbench-read-service
-    created_at: 2026-11-14T08:30:45.661Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e0b31e882067
   - type: executable_for
     from: SYM-askbench-fakeserver-test-text-reply
     to: TEST-askbench-runner
@@ -1084,20 +1063,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f4e5d69b8bb0
-  - type: implements
-    from: SYM-m5-internal-modelrouter-connectapi-ask-go-askservice-admitaskquestion
-    to: REQ-models-ask-question-limits
-    created_at: 2026-11-14T20:49:37.030Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-bf241201326f
-  - type: covered_by
-    from: SYM-m5-internal-modelrouter-connectapi-ask-go-askservice-admitaskquestion
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T20:49:37.074Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6a34c7811a72
   - type: specified_by
     from: REQ-askbench-scorer-version
     to: SCEN-askbench-scorer-version
@@ -1168,17 +1133,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6e5e6309a26a
+  - type: executable_for
+    from: SYM-a1-internal-ask-app-ask-test-test-the-deadline-ends-the-question
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:15:17.480Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8fd6c3fdf496
   - type: implements
-    from: SYM-m5-internal-modelrouter-connectapi-ask-go-askservice-admitaskquestion
-    to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-11-27T07:50:14.898Z
+    from: SYM-a1-internal-views-app-answer-links-page-refs-account
+    to: REQ-ui-ask-model-answer-drawn-from-fields
+    created_at: 2026-12-23T10:33:59.911Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-8934c2866673
+    id: rel-5643ac27c112
   - type: covered_by
-    from: SYM-m5-internal-modelrouter-connectapi-ask-go-askservice-admitaskquestion
-    to: TEST-models-ask-service-tiers-and-tickets
-    created_at: 2026-11-27T07:50:14.953Z
+    from: SYM-a1-internal-views-app-answer-links-page-refs-account
+    to: TEST-ui-ask-history
+    created_at: 2026-12-23T10:33:59.928Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-bda259edf01a
+    id: rel-52ce8057f6e6
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-response-get-suggestions
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:42:18.611Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51330c391374
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-response-get-suggestions
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:42:18.627Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5637c7c3138
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-testorderrefusesunbookablefills
+    to: TEST-execution-intent
+    created_at: 2026-12-23T01:43:37.475Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72287b9e8362
+  - type: implements
+    from: SYM-m1-execution-intent-intent-handin
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T08:52:48.073Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-859ae8ae5f46
+  - type: covered_by
+    from: SYM-m1-execution-intent-intent-handin
+    to: TEST-execution-intent
+    created_at: 2026-12-23T08:52:48.111Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b8c1c22dad44
+  - type: covered_by
+    from: SYM-m1-execution-intent-intent-handin
+    to: TEST-execution-mode
+    created_at: 2026-12-23T08:52:48.141Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-667aa06d85a8
+  - type: implements
+    from: SYM-m1-execution-intent-intent-handin
+    to: REQ-decision-d235-3-manual-placed-by-hand
+    created_at: 2026-12-23T11:01:44.812Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0232920c989b
+  - type: specified_by
+    from: REQ-decision-d265-5-compound-to-sweep-keeps-the-lease
+    to: SCEN-fiefs-settings-change
+    created_at: 2026-12-23T13:50:27.456Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca79de247c5b

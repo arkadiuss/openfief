@@ -1098,20 +1098,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9f8edeb39995
-  - type: covered_by
-    from: SYM-ab3-internal-views-ui-askprompt-go-askpromptnonpublic
-    to: TEST-ui-ask-prompt
-    created_at: 2026-11-14T13:59:05.771Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-15fb936c4d07
-  - type: implements
-    from: SYM-ab3-internal-views-ui-askprompt-go-askpromptnonpublic
-    to: REQ-askbench-scorers-exact
-    created_at: 2026-11-14T13:59:05.816Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-abb39d9831a8
   - type: executable_for
     from: SYM-ab3-internal-views-ui-askstructured-test-go-loopfixture-askconv
     to: TEST-ui-ask-structured
@@ -1238,3 +1224,171 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-24203826eb4e
+  - type: executable_for
+    from: SYM-a1-internal-views-ui-askmodel-fakes-test-fake-ask-model-tools-seen
+    to: TEST-ui-ask-model-page
+    created_at: 2026-12-23T10:35:54.811Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c89180a7b68e
+  - type: implements
+    from: SYM-m1-execution-brokertest-brokertest-broker-cash
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-22T23:18:07.494Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-17a0c37c050e
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-brokertest-broker-cash
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:18:07.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da19ccc24b8e
+  - type: executable_for
+    from: SYM-m1-fiefs-helpers-test-must
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:33:24.092Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-266ad4dc55ac
+  - type: implements
+    from: SYM-m1-fiefs-fill-booking-breached
+    to: REQ-execution-fills-within-order
+    created_at: 2026-12-23T01:48:53.487Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7fa235bfa5e8
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-booking-breached
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T01:48:53.528Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54ee76ff034f
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-setexit
+    to: REQ-fiefs-round-trip-reserve
+    created_at: 2026-12-23T04:33:42.944Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61867d3bb4c0
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-setexit
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:33:42.982Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f44eeab52cc
+  - type: implements
+    from: SYM-m1-fiefs-fill-checkbreaches
+    to: REQ-fiefs-suspension-causes
+    created_at: 2026-12-23T04:34:11.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18df49c2d47e
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-checkbreaches
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:34:11.438Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c2fda4f54ff
+  - type: specified_by
+    from: REQ-execution-rule-types
+    to: SCEN-execution-rule-types
+    created_at: 2026-12-23T10:25:52.804Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7d3049c6801
+  - type: specified_by
+    from: REQ-execution-rule-types
+    to: SCEN-execution-rule-fails-closed
+    created_at: 2026-12-23T10:25:52.867Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad897f6ee25e
+  - type: covered_by
+    from: SYM-m1-execution-rules-ratelimit
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:27:17.006Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-977b4e419843
+  - type: implements
+    from: SYM-m1-execution-rules-ratelimit
+    to: REQ-execution-rule-types
+    created_at: 2026-12-23T10:27:17.065Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b312857c8e20
+  - type: depends_on
+    from: REQ-execution-rule-types
+    to: REQ-decision-d242-1-six-rule-types-as-pure-functions
+    created_at: 2026-12-23T11:00:40.605Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5bdbfd3eff9a
+  - type: depends_on
+    from: REQ-execution-rule-types
+    to: REQ-decision-d243-1-price-band-measures-from-the-latest-quote
+    created_at: 2026-12-23T11:00:40.664Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5e2cd6eef67
+  - type: implements
+    from: SYM-m1-execution-rules-ratelimit
+    to: REQ-decision-d242-1-six-rule-types-as-pure-functions
+    created_at: 2026-12-23T11:05:43.011Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5bf6ea7987cf
+  - type: implements
+    from: SYM-m1-fiefs-fill-booking-breached
+    to: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+    created_at: 2026-12-23T11:08:39.283Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91c7e60d5011
+  - type: depends_on
+    from: REQ-execution-rule-types
+    to: REQ-decision-d273-1-liquidity-over-twenty-days
+    created_at: 2026-12-23T13:48:57.324Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7a7896e270b
+  - type: depends_on
+    from: REQ-execution-rule-types
+    to: REQ-decision-d273-2-liquidity-threshold-zero-is-off
+    created_at: 2026-12-23T13:49:12.670Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b7ec5b559c0
+  - type: depends_on
+    from: REQ-execution-rule-types
+    to: REQ-decision-d273-3-liquidity-too-few-days-denies
+    created_at: 2026-12-23T13:49:23.326Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8131b592d083
+  - type: depends_on
+    from: REQ-execution-rule-types
+    to: REQ-decision-d274-1-no-leverage-no-borrowing-no-short
+    created_at: 2026-12-23T13:49:33.720Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d66f4ae4992b
+  - type: depends_on
+    from: REQ-execution-rule-types
+    to: REQ-decision-d274-2-leveraged-products-kept-out-by-the-list
+    created_at: 2026-12-23T13:49:49.413Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2167c823c271
+  - type: executable_for
+    from: SYM-m1-fiefs-fief-test-testfillafteritsreservationisreleased
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T14:04:05.237Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f35b05176b8c

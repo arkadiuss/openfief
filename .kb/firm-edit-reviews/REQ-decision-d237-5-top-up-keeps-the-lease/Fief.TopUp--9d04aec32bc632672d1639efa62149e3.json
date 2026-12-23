@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d237-5-top-up-keeps-the-lease",
+  "sourceFile": "internal/fiefs/fief.go",
+  "symbol": "Fief.TopUp",
+  "verdict": "keeps",
+  "note": "The budget's top-up is unchanged and leaves the lease; the method now also scales the valuation.",
+  "statementHash": "sha256:35156825a84138bfe85b8c2cf9298d2a63e9de045006accd806e6b34552f79b0",
+  "codeHash": "sha256:acef797bba7bb1f9779010f3305754b9e400ac72b940e2bb7ad25287e4c87ce6",
+  "startLine": 454,
+  "endLine": 465,
+  "recordedAt": "2026-12-23T11:56:50.313Z"
+}

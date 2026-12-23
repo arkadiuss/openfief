@@ -1063,13 +1063,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-410a4e8cc370
-  - type: executable_for
-    from: SYM-d225-internal-modelrouter-connectapi-opinions-test-opinionsfixture-opinions
-    to: TEST-models-opinions-api
-    created_at: 2026-11-21T17:12:04.549Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-59b8c07f5389
   - type: implements
     from: SYM-d225-sdk-go-gen-openfief-thesis-v1-thesis-pb-thesissummary-protomessage
     to: REQ-thesis-owner-only
@@ -1098,3 +1091,129 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ac0c0c6e6495
+  - type: implements
+    from: SYM-a1-internal-ask-app-ask-bounded
+    to: REQ-decision-d231-2-core-assembles-what-a-model-sees
+    created_at: 2026-12-23T10:14:24.305Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4bde43110f3
+  - type: covered_by
+    from: SYM-a1-internal-ask-app-ask-bounded
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:14:24.319Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e4bf503052a
+  - type: implements
+    from: SYM-a1-internal-views-app-answer-links-page-refs
+    to: REQ-ui-ask-model-answer-drawn-from-fields
+    created_at: 2026-12-23T13:12:26.196Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c70c6f449969
+  - type: covered_by
+    from: SYM-a1-internal-views-app-answer-links-page-refs
+    to: TEST-ui-ask-history
+    created_at: 2026-12-23T13:12:26.209Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19155af53d05
+  - type: covered_by
+    from: SYM-d230-tools-askbench-cases-checkseed
+    to: TEST-askbench-opinions-clean-seed
+    created_at: 2026-12-23T15:26:36.220Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb112299e72f
+  - type: implements
+    from: SYM-d230-tools-askbench-cases-checkseed
+    to: REQ-askbench-opinions-set
+    created_at: 2026-12-23T15:26:36.238Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-effefd9b65db
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-property-test-releaseof
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T02:50:49.945Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51213f1a1a4d
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-test-testsalepastholdingsattributesprorata
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T03:33:39.980Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc7ae8ca6ac9
+  - type: specified_by
+    from: REQ-fiefs-settings-change
+    to: SCEN-fiefs-settings-change
+    created_at: 2026-12-23T09:53:23.529Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f04ff034bb7
+  - type: specified_by
+    from: REQ-decision-d235-6-mode-picked-at-approval
+    to: SCEN-fiefs-mode
+    created_at: 2026-12-23T10:58:52.301Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ed6cab994bd
+  - type: depends_on
+    from: REQ-fiefs-settings-change
+    to: REQ-decision-d246-1-fief-has-a-drawdown-limit
+    created_at: 2026-12-23T11:01:08.772Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4eb66528a06c
+  - type: depends_on
+    from: REQ-fiefs-settings-change
+    to: REQ-decision-d265-1-settings-change-after-approval
+    created_at: 2026-12-23T12:18:16.396Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-376a0499f3a2
+  - type: depends_on
+    from: REQ-fiefs-settings-change
+    to: REQ-decision-d265-2-loosening-needs-an-approval
+    created_at: 2026-12-23T12:18:37.009Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81e1587903b2
+  - type: depends_on
+    from: REQ-fiefs-settings-change
+    to: REQ-decision-d265-3-narrowed-limit-suspends-at-once
+    created_at: 2026-12-23T12:18:51.478Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39020f3edc32
+  - type: depends_on
+    from: REQ-fiefs-settings-change
+    to: REQ-decision-d270-1-suspended-fief-lowered-or-tightened
+    created_at: 2026-12-23T13:42:48.007Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f68faecf08b
+  - type: depends_on
+    from: REQ-fiefs-settings-change
+    to: REQ-decision-d270-2-reactivation-is-one-approval
+    created_at: 2026-12-23T13:43:10.146Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df43f7335926
+  - type: depends_on
+    from: REQ-fiefs-settings-change
+    to: REQ-decision-d265-4-ceiling-not-below-the-lease
+    created_at: 2026-12-23T13:50:24.858Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b006ff5cdd0
+  - type: depends_on
+    from: REQ-fiefs-settings-change
+    to: REQ-decision-d265-5-compound-to-sweep-keeps-the-lease
+    created_at: 2026-12-23T13:50:35.371Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4cadff0ede55

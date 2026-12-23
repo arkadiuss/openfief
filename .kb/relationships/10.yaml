@@ -1295,16 +1295,72 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-029e6d7803f6
   - type: implements
-    from: SYM-d231-internal-modelrouter-app-router-router-recordrefusal
-    to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-11-27T07:49:36.434Z
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-turn-proto-message
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:44:09.520Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-50283155a54c
+    id: rel-f28d9517a4b4
   - type: covered_by
-    from: SYM-d231-internal-modelrouter-app-router-router-recordrefusal
-    to: TEST-models-ask-door-tiers-and-tickets
-    created_at: 2026-11-27T07:49:36.491Z
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-turn-proto-message
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:44:09.537Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-dbe697d9978a
+    id: rel-7904538c6bfb
+  - type: implements
+    from: SYM-a1-tools-askbench-asker-bench-door-permits
+    to: REQ-askbench-drives-the-boxs-loop
+    created_at: 2026-12-23T10:46:24.091Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3adb5c3b4426
+  - type: covered_by
+    from: SYM-a1-tools-askbench-asker-bench-door-permits
+    to: TEST-askbench-read-service
+    created_at: 2026-12-23T10:46:24.111Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e00f1ca8148f
+  - type: executable_for
+    from: SYM-m1-fiefs-helpers-test-badfees
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:35:49.046Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e67e45f28b6c
+  - type: specified_by
+    from: REQ-decision-d239-5-what-suspends-a-fief
+    to: SCEN-fiefs-lifecycle
+    created_at: 2026-12-23T10:59:21.669Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b049229ee45
+  - type: specified_by
+    from: REQ-decision-d239-5-what-suspends-a-fief
+    to: SCEN-fiefs-suspension-causes
+    created_at: 2026-12-23T10:59:21.815Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a8ffebd029d
+  - type: implements
+    from: SYM-m1-fiefs-valuation-fief-flowin
+    to: REQ-fiefs-drawdown-per-unit
+    created_at: 2026-12-23T11:40:38.242Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a7af311c489
+  - type: covered_by
+    from: SYM-m1-fiefs-valuation-fief-flowin
+    to: TEST-fiefs-valuation
+    created_at: 2026-12-23T11:40:38.286Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cda82281cb66
+  - type: implements
+    from: SYM-m1-fiefs-valuation-fief-flowin
+    to: REQ-decision-d272-2-money-scales-the-highest-value
+    created_at: 2026-12-23T13:48:00.876Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ea209bb562e

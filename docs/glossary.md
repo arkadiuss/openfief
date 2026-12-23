@@ -118,7 +118,7 @@ The ubiquitous language: one term, one meaning, one code name. Use these names i
 | Inbox | views | `ui.Inbox` | The built-in UI's one place for open attention items, grouped by what the owner does about them, settled in place where one field or button does it (D-196). | alerts page, checks page |
 | Inbox group | attention | `attention.Group` | What the owner does about an attention item, as the Inbox groups items: data coming in, numbers to check or decisions (`attention.GroupOf`, D-196). | category, severity |
 | Recent activity | views | `views.Activity` | What happened lately, newest first: completed imports and syncs, failed sync attempts, coupons booked and corrections (D-193). | feed, log, history (alone) |
-| Ask box | views | `ui.Ask` | The overview's question field. It answers a fixed set of commands from the read API, read-only, at once (D-194); with a model configured, anything else goes to the model through the model router, which may only call the same read-only answerers as tools and whose answer shows the cards it read (D-203). | chat, assistant |
+| Ask box | views | `ui.Ask` | The overview's question field. It answers a fixed set of commands from the read API, read-only, at once (D-194); with a model configured, anything else goes to the core, which runs the conversation with the model through the model router (D-231, `internal/ask`): the model may only call the same read-only answerers as tools, and its answer shows the cards it read (D-203). | chat, assistant |
 | Draft thesis | thesis | `thesis.Thesis` | A thesis the owner saved from the Ask box's suggestion (D-229): a statement, its instruments, a horizon (long-term or short-term), its invalidation conditions and its sources, and no lease size. Editing it adds a version and keeps the earlier ones; every save and edit is in the audit log. It has no agent, fief or lease, only the owner reads it, and it is T1 data (D-206). | spawned thesis, strategy |
 | Opinions | modelrouter | `modelrouter.Opinions` | The owner's setting, off by default, that lets the Ask box's model say whether it would buy, sell or hold and why, from the cards it shows and the prices it fetched, and suggest a thesis, never acting and always with a note that this is not investment advice (D-225). It works only for the owner's own session on a core that is no demo, under the agentic switch (D-212), and over a route with a model allowed for T0, T1 and T2 together; the public demo never gives one (R-7). | advice, recommendation |
 | Ask box bench | tools | `tools/askbench` | The Go harness that runs the Ask box's eval (D-217, D-218, D-219): it asks a model the cases five times each through the box's own loop and tools over the demo's synthetic portfolio and grades the answers with code, `task ask:bench`. | eval harness |
@@ -179,24 +179,39 @@ The ubiquitous language: one term, one meaning, one code name. Use these names i
 | Demo dataset | demo (not a context: tooling) | `demo.Dataset` | A synthetic portfolio with about a year of history and its valuation inputs, generated from a seed and a date, for showing OpenFief on a demo database. Its instruments have synthetic ISINs; only public data is real: bond series terms, GUS CPI and NBP rates. Loaded by `cmd/demo-seed`, which refuses any database without its demo marker that already holds data. | sample data, test portfolio |
 | Demo marker | demo (not a context: tooling) | `demo.DatabaseState` | The row `demo = true` in the `demo` schema that marks a database as a demo database. Only the demo loader writes it, and only a marked database may be reset. | |
 
+### M1
+
+These follow the author's decisions on the control plane cited in each row; their code is not used yet.
+
+| Term | Context | Go name (P) | Meaning | Don't say |
+|---|---|---|---|---|
+| Fief | fiefs | `fiefs.Fief` | A revocable capital lease from an offensive sleeve to one agent for one thesis, with hard limits. Its states (proposed, approved, active, suspended, revoked, closed) follow D-239. In feudal Europe, a fief was land a lord granted to a vassal in return for service, revocable on breach. | lease (for the whole fief) |
+| Lease | fiefs | `fiefs.Lease` | A fief's amount and currency: the limit GR-6 holds. The fief's usage, what its reservations hold plus the cost of its holdings' lots plus their exit-fee reserve plus its shortfall (fees and losses not yet won back), never exceeds it on anything the fief asks for; market value never counts (D-236, D-241). | allocation, limit (alone) |
+| Reservation | fiefs | `fiefs.Reservation` | What a lease holds for one intent until it's filled, released or killed, made when the policy allows the intent, before any approval (D-241): for a buy, its notional, its fee allowance and the exit-fee reserve of its units; for a sell, the units it sells, the exit-fee reserve it claimed for them, and the part of its estimated fee that reserve doesn't cover. A fill moves a buy's cost and fee into the fief's holdings and shortfall and its exit-fee reserve to the holding, and pays a sell's fee from the exit-fee reserve first; releasing it returns the rest. | hold, block |
+| Exit-fee reserve | fiefs | `fiefs.Reservation.Exit`, `fiefs.Budget.ExitReserve` | The estimated fee of selling what a buy buys, from the fee schedule, reserved with the buy so the round trip is covered (D-241), or with a fill for the units it buys past its reservation. It moves to the holding as the buy fills, stays in the fief's usage while it holds the units, pays a sale's fee first, and is released pro rata as the units are sold. | exit reserve (alone), sell-fee buffer |
+| Fee schedule | fiefs | `fiefs.FeeSchedule` | The broker's fee table as the gateway knows it: the fee of one execution of some units at a price. Estimates every reserved fee; a broker's fee above it breaches `past_fee_schedule`, and one it couldn't check `fee_not_checked` (D-241, D-247). | fee table (that is the bonds' early-redemption fees) |
+| Budget | fiefs | `fiefs.Budget` | A fief's lease with its reservations, the cost of its holdings' lots and their exit-fee reserve, and its shortfall of fees and losses: D-241's budget ledger for one fief. A sale's proceeds fill the shortfall first, and whatever passes the lease is swept to the offensive sleeve or, when gains compound, raises the lease up to its ceiling (D-237). | book (that is a ledger account) |
+| Fief mode | fiefs | `fiefs.Mode` | How much a fief's agent may do by itself, set by the owner: draft-only, manual, approve-each or autotrade (D-235). | |
+| Gains setting | fiefs | `fiefs.Gains` | What happens to a fief's realized gains: sweep, back to the offensive sleeve above the lease, or compound, raising the lease up to a ceiling (D-237). | |
+| Drawdown limit | fiefs | `fiefs.Fief.DrawdownLimit` | The fall from a fief's highest value so far, as a percentage, that suspends it (D-246). The highest value is never reset (D-267). | |
+| Sell-all | fiefs | `fiefs.Fief.SellAll`, `execution.SellAll` | The sale of everything a suspended or revoked fief holds, which the owner confirms on its own from a kill or a drawdown item (D-245, D-266): limit orders, each a percentage below its instrument's latest quote. The owner's action, not an intent of the agent, so the fief mode doesn't apply. | liquidation, kill |
+| Quote | fiefs | `fiefs.Quote` | An instrument's latest price from the owner's own market-data connector, delayed where that is what it serves, which prices a sell-all and which a price band compares a limit with (D-243, D-266). Not the end-of-day price that values a holding (Price). | price (alone), last close |
+| Intent | execution | `execution.Intent` | An agent's structured request to trade (instrument, side, quantity, limit price, thesis, invalidation conditions and source references), sent to the gateway instead of a broker order, with where it is in D-249's lifecycle. Always a limit order. | order (before the broker has it), trade |
+| Order | execution | `execution.Order` | The broker order the gateway creates from an approved intent: the broker's ID, the account, the quantity and the limit price (P-26). | |
+| Fill | execution | `execution.Fill` | One execution against an order: its quantity, price, fee and time. A partial fill leaves units of the order open; the final fill closes it (D-249). | trade, an execution |
+| Turnover | execution | `execution.Turnover` | The value of an instrument traded on its market in one trading day, its volume times its close. The minimum-liquidity rule compares its average over the last 20 completed trading days with the owner's minimum (D-242, D-273). | volume (units), liquidity |
+| Policy decision | execution | `execution.PolicyDecision` | The result of checking an intent against the pre-trade rules (`execution.Policy`): allow or deny, with the rules matched (D-242), the policy version, and the reservation once one is made. Every rejection names the rule that made it. | verdict |
+
 ### Later milestones
 
 Don't create code for these before their milestone.
 
 | Term | Meaning |
 |---|---|
-| Fief (lease) | A revocable capital lease from the offensive sleeve to one agent for one thesis, with hard limits. In feudal Europe, a fief was land a lord granted to a vassal in return for service, revocable on breach. |
 | Thesis | An investment idea with a horizon and invalidation conditions that one or more agents work on. Until the control plane exists, a thesis is a draft the owner saves from an Ask box suggestion (D-229). |
 | Agent | One running instance of an agent plugin, spawned for one thesis. |
-| Intent | An agent's structured request to trade (instrument, side, size, limit price, thesis, invalidation conditions), sent to the gateway instead of a broker order. |
-| Order | The broker order the gateway creates from an approved intent. |
-| Fill | One execution against an order. |
-| Policy decision | The result of checking an intent against the pre-trade rules: allow or deny, with the rules matched (D-242). |
 | Audit event | One append-only record of a state change. |
 | Invalidation condition | A condition stated up front that would prove a thesis wrong, such as a price level or a fundamental change. |
-| Fief mode | How much a fief's agent may do by itself, set by the owner: draft-only, manual, approve-each or autotrade (D-235). |
-| Gains setting | What happens to a fief's realized gains: sweep, back to the offensive sleeve above the lease, or compound, raising the lease up to a ceiling (D-237). |
-| Drawdown limit | The fall from a fief's highest value so far, as a percentage, that suspends it (D-246). |
 | Reader | The core's role that turns untrusted public text, such as news and filings, into notes (D-258). |
 | Note | A short typed claim the reader made from public text, with its instrument, source and date. |
 | Watchlist | The instruments and topics the reader's news is fetched for: holdings, theses, the owner's additions and agents' requests (D-259). |

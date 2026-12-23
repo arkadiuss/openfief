@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d239-6-suspension-keeps-holdings",
+  "sourceFile": "internal/fiefs/fief.go",
+  "symbol": "Fief.Suspend",
+  "verdict": "keeps",
+  "note": "Suspending still leaves the budget and holdings as they are.",
+  "statementHash": "sha256:0f2aa0ff6cee0884f26284f4bd570785b7c0fd8ce428e8726cba1f3a20757388",
+  "codeHash": "sha256:3e5ac9cf372708a0fba2e2afc9b7e446e0627651185131144140e7b230606814",
+  "startLine": 211,
+  "endLine": 221,
+  "recordedAt": "2026-12-23T13:00:04.497Z"
+}

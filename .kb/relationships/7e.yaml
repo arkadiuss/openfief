@@ -1196,13 +1196,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-92bb4d3b9972
-  - type: specified_by
-    from: REQ-decision-d231-3-core-enforces-the-roles-limits
-    to: SCEN-models-ask-question-ticket-and-caps
-    created_at: 2026-11-27T07:43:14.805Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-97482dbfd67a
   - type: executable_for
     from: SYM-plugins-callids-test-same-id-server
     to: TEST-plugins-model-openai-tool-call-ids-round-trip
@@ -1210,3 +1203,108 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3c1581d71188
+  - type: specified_by
+    from: REQ-decision-d231-3-core-enforces-the-roles-limits
+    to: SCEN-ask-core-holds-the-limits
+    created_at: 2026-12-23T10:11:35.564Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b12906c1128d
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-thesis-get-statement
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:43:22.158Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ecbbeea015db
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-thesis-get-statement
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:43:22.176Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b4c91b8388c
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-testmanualtrade
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:15:30.623Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d19481b20c3b
+  - type: implements
+    from: SYM-m1-execution-order-order
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T01:46:29.653Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30018611413a
+  - type: covered_by
+    from: SYM-m1-execution-order-order
+    to: TEST-execution-intent
+    created_at: 2026-12-23T01:46:29.691Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f6ad7354857
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-payfee
+    to: REQ-fiefs-sale-fee-nets-own-fill
+    created_at: 2026-12-23T04:34:30.281Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a0258e238fe
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-payfee
+    to: REQ-fiefs-round-trip-reserve
+    created_at: 2026-12-23T04:34:30.316Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0feb8db7a422
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-payfee
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:34:30.342Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-107dfebf7435
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-payfee
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T04:34:30.358Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-efd89f735345
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-test-buywith
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:36:58.071Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-beb6758147dc
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-payfee
+    to: REQ-fiefs-fee-breach-one-rule
+    created_at: 2026-12-23T05:12:56.509Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42b71a7bb74a
+  - type: specified_by
+    from: REQ-decision-d241-2-reservation-released-on-denial-expiry-cancel-kill
+    to: SCEN-execution-lifecycle
+    created_at: 2026-12-23T10:59:35.577Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-259f039af9c5
+  - type: specified_by
+    from: REQ-decision-d241-2-reservation-released-on-denial-expiry-cancel-kill
+    to: SCEN-fiefs-lease-within-limit
+    created_at: 2026-12-23T10:59:35.660Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92edaf8f1009
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-payfee
+    to: REQ-decision-d247-1-fill-booked-whole-net-of-its-fee
+    created_at: 2026-12-23T11:09:11.165Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d3c1b88baba

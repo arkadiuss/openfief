@@ -735,27 +735,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-4f9ae73159af
   - type: executable_for
-    from: SYM-ask-model-ask-test-go-user-message
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:23:52.523Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-435df3f8995d
-  - type: implements
-    from: SYM-ask-model-ask-pb-go-check-ask-tiers-response
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:35:42.433Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-206e41119b65
-  - type: covered_by
-    from: SYM-ask-model-ask-pb-go-check-ask-tiers-response
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:35:42.483Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8f830e0bd3e6
-  - type: executable_for
     from: SYM-maintainer-cmd-core-maintainer-test-call-log-record-sent
     to: TEST-core-maintainer
     created_at: 2026-11-13T21:19:20.623Z
@@ -923,10 +902,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-80ede40234a6
-  - type: executable_for
-    from: SYM-d231-internal-modelrouter-app-askticket-test-testaskgeneratecapstoolcalls
-    to: TEST-models-ask-door-tiers-and-tickets
-    created_at: 2026-11-27T07:58:25.038Z
+  - type: covered_by
+    from: SYM-m5-internal-views-ui-askguards-go-askadmission
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:26:08.113Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-504c994f7416
+    id: rel-8ef95ee36da2
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-newbroker
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:14:15.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07ab4ee4c6ad
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-bookfill
+    to: TEST-execution-brokertest
+    created_at: 2026-12-23T01:42:33.926Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c0c38bc2d18
+  - type: implements
+    from: SYM-m1-execution-policy-rulefunc
+    to: REQ-execution-policy-decision
+    created_at: 2026-12-23T08:53:07.771Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a677cf29c20b
+  - type: covered_by
+    from: SYM-m1-execution-policy-rulefunc
+    to: TEST-execution-policy
+    created_at: 2026-12-23T08:53:07.802Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6b59292bac8

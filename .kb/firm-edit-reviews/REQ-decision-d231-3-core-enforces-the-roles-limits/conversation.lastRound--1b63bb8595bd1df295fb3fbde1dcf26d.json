@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-3-core-enforces-the-roles-limits",
+  "sourceFile": "internal/ask/app/conversation.go",
+  "symbol": "conversation.lastRound",
+  "verdict": "keeps",
+  "note": "Offers no tools once the tool rounds or the tool calls are used up. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:3ee4a33fd4864ee3a3c85fb245b033d781128d87aa48c9b8984fdc3e01e1be18",
+  "codeHash": "sha256:085c997af9bbccbc35fd2b688c4d003d1fb7e265b7d1803e262c3325c4057906",
+  "startLine": 69,
+  "endLine": 71,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

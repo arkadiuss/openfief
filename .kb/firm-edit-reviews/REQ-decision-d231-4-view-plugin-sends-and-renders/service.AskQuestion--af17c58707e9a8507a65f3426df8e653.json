@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-4-view-plugin-sends-and-renders",
+  "sourceFile": "internal/ask/connectapi/ask.go",
+  "symbol": "service.AskQuestion",
+  "verdict": "keeps",
+  "note": "Reads the question and the tab's earlier turns, with who asks and their address, and returns the answer. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:5ebc928d835b41b24fc2d17bf1c27037c0b8e6289693fed36d5ac179399a611d",
+  "codeHash": "sha256:3d4849b9aaac3da083ae8a329f5f5eccf9fd0fc933f236a03b7a129273659567",
+  "startLine": 67,
+  "endLine": 79,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

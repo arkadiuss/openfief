@@ -833,20 +833,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-c640b6f1d712
   - type: implements
-    from: SYM-ask-model-ask-pb-go-generate-ask-response-descriptor
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:38:43.501Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-149ef09d885b
-  - type: covered_by
-    from: SYM-ask-model-ask-pb-go-generate-ask-response-descriptor
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:38:43.536Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1184618fc8c3
-  - type: implements
     from: SYM-ask-model-asktools-go-allocation-tool
     to: REQ-decision-d203-1-ask-box-model
     created_at: 2026-11-13T18:59:40.356Z
@@ -1133,17 +1119,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-463d52bac145
+  - type: executable_for
+    from: SYM-a1-internal-ask-connectapi-ask-test-fake-asker-ask
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:27:31.622Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55c41f61eed3
   - type: implements
-    from: SYM-d231-internal-modelrouter-askticket-askticket-refusal
-    to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-11-27T07:56:41.700Z
+    from: SYM-m1-fiefs-fief-fief-handover
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-23T01:47:36.077Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-fffb9358df3b
+    id: rel-4f86104d32f7
   - type: covered_by
-    from: SYM-d231-internal-modelrouter-askticket-askticket-refusal
-    to: TEST-models-ask-ticket-caps
-    created_at: 2026-11-27T07:56:41.749Z
+    from: SYM-m1-fiefs-fief-fief-handover
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T01:47:36.122Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-d37a308acac2
+    id: rel-014ede690370
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-holdings
+    to: REQ-fiefs-sale-reserves-units
+    created_at: 2026-12-23T01:50:18.390Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5605bc812af8
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-holdings
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T01:50:18.442Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71b254740d71
+  - type: executable_for
+    from: SYM-m1-fiefs-fief-test-testreactivationneedstheexitfeereserve
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T05:13:36.477Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6d4f00c8cc3
+  - type: validates
+    from: TEST-fiefs-lifecycle
+    to: REQ-decision-d239-1-fief-lifecycle-states
+    created_at: 2026-12-23T11:00:30.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e1968cc9fa7
+  - type: validates
+    from: TEST-fiefs-lifecycle
+    to: REQ-decision-d239-5-what-suspends-a-fief
+    created_at: 2026-12-23T11:00:30.606Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0303e61a0176
+  - type: validates
+    from: TEST-fiefs-lifecycle
+    to: REQ-decision-d239-8-revocation-is-for-good
+    created_at: 2026-12-23T11:00:30.653Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d8b5ece8d8f
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-handover
+    to: REQ-decision-d239-10-revoked-holdings-pass-to-the-owner
+    created_at: 2026-12-23T11:06:52.625Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d7c3ec7c41c
+  - type: validates
+    from: TEST-fiefs-lifecycle
+    to: REQ-decision-d239-12-suspended-change-stays-suspended
+    created_at: 2026-12-23T13:43:15.771Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55866108080d

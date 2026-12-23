@@ -854,20 +854,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-48762a912f6f
   - type: implements
-    from: SYM-ask-model-ask-connect-go-ask-model-service-client-generate-ask
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:40:02.587Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3182b897acb1
-  - type: covered_by
-    from: SYM-ask-model-ask-connect-go-ask-model-service-client-generate-ask
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:40:02.711Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-112ae1ff6776
-  - type: implements
     from: SYM-viewers-internal-identity-postgres-people-store-counts
     to: REQ-identity-people-listed-with-access
     created_at: 2026-11-13T20:15:29.628Z
@@ -1091,13 +1077,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d543be951853
-  - type: executable_for
-    from: SYM-d225-internal-views-ui-askopinions-test-testaskcheckthesisistheloopscheck
-    to: TEST-ui-opinions-ask
-    created_at: 2026-11-21T17:24:53.355Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1c859a92d329
   - type: implements
     from: SYM-d225-sdk-go-gen-openfief-models-v1-settings-pb-setopinionsenabledresponse-protomessage
     to: REQ-models-opinions-setting
@@ -1147,13 +1126,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-097e78463bbf
-  - type: executable_for
-    from: SYM-d231-internal-modelrouter-askticket-test-testaskticketoutputlimitisneverunbounded
-    to: TEST-models-ask-ticket-caps
-    created_at: 2026-11-27T07:51:46.243Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8c53c139eb10
   - type: verified_by
     from: SCEN-plugins-cli-install-picks-version
     to: TEST-plugins-install-version

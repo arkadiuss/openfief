@@ -1210,3 +1210,129 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-60cb67619dd9
+  - type: implements
+    from: SYM-a1-tools-askbench-asker-ask-run
+    to: REQ-askbench-drives-the-boxs-loop
+    created_at: 2026-12-23T10:45:41.960Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ae00acc9e864
+  - type: covered_by
+    from: SYM-a1-tools-askbench-asker-ask-run
+    to: TEST-askbench-read-service
+    created_at: 2026-12-23T10:45:41.976Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1173b6913e4d
+  - type: executable_for
+    from: SYM-m1-fiefs-lifecycle-test-testtransitionfollowsp24
+    to: TEST-fiefs-lifecycle
+    created_at: 2026-12-22T23:41:55.967Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7765868e837f
+  - type: validates
+    from: TEST-fiefs-settings
+    to: REQ-decision-d235-1-every-fief-has-a-mode
+    created_at: 2026-12-23T11:00:32.196Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-037ea9320a08
+  - type: validates
+    from: TEST-fiefs-settings
+    to: REQ-decision-d235-2-draft-only-places-nothing
+    created_at: 2026-12-23T11:00:32.254Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ad17bf11374
+  - type: validates
+    from: TEST-fiefs-settings
+    to: REQ-decision-d235-6-mode-picked-at-approval
+    created_at: 2026-12-23T11:00:32.294Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73f567900192
+  - type: validates
+    from: TEST-fiefs-settings
+    to: REQ-decision-d235-7-more-autonomy-needs-approval
+    created_at: 2026-12-23T11:00:32.328Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-318c4642d18d
+  - type: validates
+    from: TEST-fiefs-settings
+    to: REQ-decision-d237-1-sweep-is-the-default
+    created_at: 2026-12-23T11:00:32.352Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69f856b50458
+  - type: validates
+    from: TEST-fiefs-settings
+    to: REQ-decision-d237-3-compound-raises-the-lease-to-its-ceiling
+    created_at: 2026-12-23T11:00:32.377Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd4d0d591b98
+  - type: validates
+    from: TEST-fiefs-settings
+    to: REQ-decision-d237-4-shortfall-filled-before-sweeping
+    created_at: 2026-12-23T11:00:32.400Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d10661750b9f
+  - type: validates
+    from: TEST-fiefs-settings
+    to: REQ-decision-d239-2-new-fief-needs-approval
+    created_at: 2026-12-23T11:00:32.417Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eba7b7f3e4ed
+  - type: validates
+    from: TEST-fiefs-settings
+    to: REQ-decision-d246-1-fief-has-a-drawdown-limit
+    created_at: 2026-12-23T11:00:32.432Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28380932798b
+  - type: validates
+    from: TEST-fiefs-settings
+    to: REQ-decision-d246-2-reaching-the-limit-suspends
+    created_at: 2026-12-23T11:00:32.448Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca928755868a
+  - type: validates
+    from: TEST-fiefs-settings
+    to: REQ-decision-d246-3-drawdown-sells-nothing-by-itself
+    created_at: 2026-12-23T11:00:32.464Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-786476d9e69a
+  - type: validates
+    from: TEST-fiefs-settings
+    to: REQ-decision-d269-1-account-decides-the-modes
+    created_at: 2026-12-23T13:41:46.268Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3687097fc52f
+  - type: validates
+    from: TEST-fiefs-settings
+    to: REQ-decision-d270-1-suspended-fief-lowered-or-tightened
+    created_at: 2026-12-23T13:42:34.858Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b53896524999
+  - type: validates
+    from: TEST-fiefs-settings
+    to: REQ-decision-d246-4-limit-above-zero-at-most-100
+    created_at: 2026-12-23T13:50:40.776Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b5bf18a9e1d
+  - type: validates
+    from: TEST-fiefs-settings
+    to: REQ-decision-d246-5-at-100-only-a-total-loss-suspends
+    created_at: 2026-12-23T13:50:55.882Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc565673f3bd

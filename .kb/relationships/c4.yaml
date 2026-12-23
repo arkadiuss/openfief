@@ -1301,6 +1301,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0380bdb2f659
+  - type: verified_by
+    from: SCEN-fiefs-lease-within-limit
+    to: TEST-fiefs-fief
+    created_at: 2026-12-22T23:12:49.501Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2da18c1e8050
+  - type: verified_by
+    from: SCEN-fiefs-lease-within-limit
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:12:52.201Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ecfca669c53
+  - type: verified_by
+    from: SCEN-fiefs-lease-within-limit
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-22T23:12:55.374Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-660612edaddc
+  - type: implements
+    from: SYM-m1-fiefs-lease-sum
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-22T23:41:17.746Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f90110a1619
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-sum
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:41:17.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4dc19b3f152
+  - type: implements
+    from: SYM-m1-fiefs-fill-breaches
+    to: REQ-execution-fills-within-order
+    created_at: 2026-12-23T01:49:04.247Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6bc3f49de79c
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-breaches
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T01:49:04.290Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b941a225e332
+  - type: implements
+    from: SYM-m1-execution-policy-rulestate
+    to: REQ-execution-policy-decision
+    created_at: 2026-12-23T08:52:58.003Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7874a8f757e1
+  - type: covered_by
+    from: SYM-m1-execution-policy-rulestate
+    to: TEST-execution-policy
+    created_at: 2026-12-23T08:52:58.041Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13e9ac4dd202
   - type: implements
     from: SYM-plugins-install-resolve-install-version
     to: REQ-plugins-cli-install-version
@@ -1315,3 +1378,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dfb99977e24c
+  - type: implements
+    from: SYM-a1-internal-ask-app-ask-asker
+    to: REQ-decision-d231-2-core-assembles-what-a-model-sees
+    created_at: 2026-12-23T10:14:20.446Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9808d5fb8df1
+  - type: covered_by
+    from: SYM-a1-internal-ask-app-ask-asker
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:14:20.462Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac70a08bcd3c
+  - type: executable_for
+    from: SYM-a1-internal-views-ui-askmodel-fakes-test-reply-json
+    to: TEST-ui-ask-model-page
+    created_at: 2026-12-23T10:35:59.355Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c2f2faed8d01
+  - type: executable_for
+    from: SYM-d225-internal-views-ui-askevalnote-test-testresultsoftheopinionssetnevercountfortheevalsowncases
+    to: TEST-ui-ask-note-keyed-by-host
+    created_at: 2026-12-23T15:40:37.772Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-782a0b67d2a0
+  - type: covered_by
+    from: SYM-m1-fiefs-tuning-settings-loosens
+    to: TEST-fiefs-tuning
+    created_at: 2026-12-23T09:55:44.803Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9de4901afe0a
+  - type: implements
+    from: SYM-m1-fiefs-tuning-settings-loosens
+    to: REQ-fiefs-settings-change
+    created_at: 2026-12-23T09:55:44.845Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c282291369c1
+  - type: executable_for
+    from: SYM-m1-fiefs-settings-test-checkreapproval
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T09:57:49.793Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13a7d3c50ab4
+  - type: implements
+    from: SYM-m1-fiefs-fill-breaches
+    to: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+    created_at: 2026-12-23T11:08:47.817Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea934157250c
+  - type: implements
+    from: SYM-m1-fiefs-tuning-settings-loosens
+    to: REQ-decision-d265-2-loosening-needs-an-approval
+    created_at: 2026-12-23T12:18:34.697Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ddcc93028606

@@ -881,20 +881,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d406cf7e50ff
-  - type: implements
-    from: SYM-ask-model-ask-pb-go-ask-message-get-data-tier
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:37:07.611Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-680301071ca7
-  - type: covered_by
-    from: SYM-ask-model-ask-pb-go-ask-message-get-data-tier
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:37:07.665Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d091f08367ea
   - type: executable_for
     from: SYM-maintainer-portfolio-app-maintainer-test-test-work-with-the-maintainer-turned-off-meanwhile-calls-no-model
     to: TEST-portfolio-app-maintainer
@@ -1056,24 +1042,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5f0877de7807
-  - type: implements
-    from: SYM-ask-followups-internal-modelrouter-app-router-unsent
-    to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-12-22T23:13:52.013Z
+  - type: executable_for
+    from: SYM-m1-fiefs-fief-test-checkfiefmethod
+    to: TEST-fiefs-fief
+    created_at: 2026-12-22T23:29:49.881Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-22af464e92f5
+    id: rel-df35c4714223
   - type: implements
-    from: SYM-ask-followups-internal-modelrouter-app-router-unsent
-    to: REQ-models-ask-question-limits
-    created_at: 2026-12-22T23:13:52.067Z
+    from: SYM-m1-fiefs-fief-fief-expire
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-22T23:31:11.554Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-ffc7e7226482
+    id: rel-e8ecbd62a7d4
   - type: covered_by
-    from: SYM-ask-followups-internal-modelrouter-app-router-unsent
-    to: TEST-models-ask-door-unsent-given-back
-    created_at: 2026-12-22T23:13:52.103Z
+    from: SYM-m1-fiefs-fief-fief-expire
+    to: TEST-fiefs-fief
+    created_at: 2026-12-22T23:31:11.602Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-e9f0235d6776
+    id: rel-a144ae8ed541
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-cancelledahead
+    to: TEST-execution-intent
+    created_at: 2026-12-23T02:49:06.812Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2ca307b7124
+  - type: specified_by
+    from: REQ-decision-d238-1-lease-not-below-usage
+    to: SCEN-fiefs-lease-within-limit
+    created_at: 2026-12-23T10:59:13.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a2eba87bf89
+  - type: specified_by
+    from: REQ-decision-d242-3-decision-names-rules-and-version
+    to: SCEN-execution-policy-decision
+    created_at: 2026-12-23T10:59:45.210Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-032c12eb4f1a
+  - type: specified_by
+    from: REQ-decision-d242-3-decision-names-rules-and-version
+    to: SCEN-execution-rules
+    created_at: 2026-12-23T10:59:45.266Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32f097fa9473
+  - type: implements
+    from: SYM-m1-fiefs-sellall-unpriced
+    to: REQ-fiefs-sell-all
+    created_at: 2026-12-23T11:41:21.061Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e99a9c6420da
+  - type: covered_by
+    from: SYM-m1-fiefs-sellall-unpriced
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-23T11:41:21.143Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-212c8996aabb
+  - type: implements
+    from: SYM-m1-fiefs-sellall-unpriced
+    to: REQ-decision-d271-4-unpriced-holding-holds-back-none
+    created_at: 2026-12-23T13:44:25.088Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-659448bfb656

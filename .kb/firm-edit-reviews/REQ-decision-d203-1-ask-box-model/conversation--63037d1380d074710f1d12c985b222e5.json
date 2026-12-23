@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d203-1-ask-box-model",
+  "sourceFile": "internal/ask/app/conversation.go",
+  "symbol": "conversation",
+  "verdict": "keeps",
+  "note": "Only the record of turned-down replies changed: a list of the fixed reasons replaces a count and the last reason. Commands, tools, cards and what is logged are untouched, and a reason quotes nothing of the reply.",
+  "statementHash": "sha256:bb8706bd250ed2bbd545fa2ef12231fb41c175ab7eb71482125238d1ee7704f9",
+  "codeHash": "sha256:b44fb9dddd1864c1e61f945c1adb90795ee05e755dd75f362f4ec95a986f885d",
+  "startLine": 17,
+  "endLine": 38,
+  "recordedAt": "2026-12-23T16:21:53.532Z"
+}

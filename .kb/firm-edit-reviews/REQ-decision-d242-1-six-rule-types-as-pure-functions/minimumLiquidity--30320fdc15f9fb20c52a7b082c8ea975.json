@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d242-1-six-rule-types-as-pure-functions",
+  "sourceFile": "internal/execution/rules.go",
+  "symbol": "minimumLiquidity",
+  "verdict": "keeps",
+  "note": "Still a pure function of the same rule type; it reads 20 days of turnover instead of one.",
+  "statementHash": "sha256:1bbef71ddcc9fb967b68e508dccc043729c49831fd045151f2a156b111ec520f",
+  "codeHash": "sha256:618dcacf68ddf2c5dd7557c64e9c853afbcd04cf4054be59f836c4e00d355637",
+  "startLine": 331,
+  "endLine": 352,
+  "recordedAt": "2026-12-23T11:56:50.313Z"
+}

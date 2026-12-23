@@ -1378,20 +1378,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-23eed78a4cc1
-  - type: implements
-    from: SYM-ask-model-ask-pb-go-generate-ask-response-proto-reflect
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:38:37.835Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1477769b3c57
-  - type: covered_by
-    from: SYM-ask-model-ask-pb-go-generate-ask-response-proto-reflect
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:38:37.892Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-059a3f389b0a
   - type: covered_by
     from: SYM-maintainer-gen-portfolio-v1-maintainer-pb-proposal-status-descriptor
     to: TEST-portfolio-connectapi-maintainer
@@ -1616,24 +1602,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0e7f7e7305a6
+  - type: covered_by
+    from: SYM-d225-internal-views-ui-askprompt-askpromptnonpublicfor
+    to: TEST-ui-ask-prompt
+    created_at: 2026-12-23T10:27:52.048Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffe8cf78440c
+  - type: executable_for
+    from: SYM-a1-internal-ask-reply-test-as-json
+    to: TEST-ui-ask-structured
+    created_at: 2026-12-23T10:30:40.405Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2eb0c3c0e793
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-testdrivesanintent
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:15:38.020Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a90c056c050
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-ordermethods
+    to: TEST-execution-intent
+    created_at: 2026-12-23T01:44:14.115Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06579e2338e5
   - type: implements
-    from: SYM-d231-internal-modelrouter-askticket-askticket-take
-    to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-11-27T07:47:49.805Z
+    from: SYM-m1-fiefs-fill-budget-repeated
+    to: REQ-execution-fills-idempotent
+    created_at: 2026-12-23T02:46:15.539Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-10dc800d1273
+    id: rel-b4f59e0bffba
   - type: covered_by
-    from: SYM-d231-internal-modelrouter-askticket-askticket-take
-    to: TEST-models-ask-ticket-caps
-    created_at: 2026-11-27T07:47:49.878Z
+    from: SYM-m1-fiefs-fill-budget-repeated
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T02:46:15.592Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-eeb39c0b29ee
+    id: rel-587e9f5a215c
   - type: covered_by
-    from: SYM-d231-internal-modelrouter-askticket-askticket-take
-    to: TEST-models-ask-door-tiers-and-tickets
-    created_at: 2026-11-27T07:47:49.926Z
+    from: SYM-m1-fiefs-fill-budget-repeated
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T02:46:15.625Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-9cb7f676f191
+    id: rel-68eda9be91ae
+  - type: executable_for
+    from: SYM-m1-fiefs-fief-test-order
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T02:50:07.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ecb871980a10
+  - type: executable_for
+    from: SYM-m1-fiefs-helpers-test-usdfees
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:36:13.504Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-131bccb746ff
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-repeated
+    to: REQ-decision-d247-2-fill-keyed-by-execution-id
+    created_at: 2026-12-23T11:09:19.290Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7f6fc196388
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-testcancelwithnothingfilled
+    to: TEST-execution-mode
+    created_at: 2026-12-23T14:03:49.992Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f05f18c1da53

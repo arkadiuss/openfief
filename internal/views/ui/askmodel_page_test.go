@@ -9,10 +9,10 @@ import (
 	"strings"
 	"testing"
 
-	"connectrpc.com/connect"
 	"github.com/google/go-cmp/cmp"
 
-	modelsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/models/v1"
+	"github.com/arkadiuss/openfief/internal/modelrouter"
+	modelsapp "github.com/arkadiuss/openfief/internal/modelrouter/app"
 )
 
 // asks sends question to the Ask box as the box does: an htmx POST of session.
@@ -26,12 +26,12 @@ func askPost(question, session string) *http.Request {
 	return htmx(withSession(form("/ask", url.Values{"q": {question}}.Encode()), session))
 }
 
-func toolNames(t *testing.T, msgs []*modelsv1.AskMessage) []string {
+func toolNames(t *testing.T, msgs []modelrouter.Message) []string {
 	t.Helper()
 	var out []string
 	for _, m := range msgs {
-		if m.GetMessage().GetRole() == modelsv1.MessageRole_MESSAGE_ROLE_TOOL {
-			out = append(out, m.GetDataTier()+" "+m.GetMessage().GetContent())
+		if m.Role == modelrouter.MessageTool {
+			out = append(out, string(m.DataTier)+" "+m.Content)
 		}
 	}
 	return out
@@ -49,7 +49,7 @@ func TestAskBoxAnswersBeyondItsCommandsWithAModel(t *testing.T) {
 			h := newHarness(t)
 			h.askModel.turnOn("T0", "T2")
 			h.askModel.say(
-				scriptedReply{calls: []*modelsv1.ToolCall{toolCall("allocation", `{"by":"currency"}`)}},
+				scriptedReply{calls: []modelrouter.ToolCall{toolCall("allocation", `{"by":"currency"}`)}},
 				scriptedReply{text: answerText("Two thirds of it is listed.", "c1")},
 			)
 			rec := h.asks(t, session, "how diversified am I?")
@@ -63,7 +63,7 @@ func TestAskBoxAnswersBeyondItsCommandsWithAModel(t *testing.T) {
 			if got := h.askModel.generated(); got != 2 {
 				t.Fatalf("the model was asked %d times, want 2", got)
 			}
-			if diff := cmp.Diff([]string{"allocation", "calc", "performance", "show", "sync_status", "value", "what_needs_me"}, sortedCopy(h.askModel.toolsSeen[0])); diff != "" {
+			if diff := cmp.Diff([]string{"allocation", "calc", "performance", "show", "sync_status", "value", "what_needs_me"}, sortedCopy(h.askModel.toolsSeen(0))); diff != "" {
 				t.Errorf("tools offered (-want +got):\n%s", diff)
 			}
 			second := h.askModel.requests[1]
@@ -134,7 +134,7 @@ func TestAskBoxWithholdsACardAboveWhatTheRouteAllows(t *testing.T) {
 	h.askModel.turnOn("T0", "T2")
 	h.askModel.denyChecks = map[string]bool{"T0": true}
 	h.askModel.say(
-		scriptedReply{calls: []*modelsv1.ToolCall{toolCall("allocation", `{}`)}},
+		scriptedReply{calls: []modelrouter.ToolCall{toolCall("allocation", `{}`)}},
 		scriptedReply{text: answerText("I am not allowed to see your allocation.")},
 	)
 	rec := h.asks(t, ownerSession, "how diversified am I?")
@@ -165,11 +165,11 @@ func TestAskBoxBehavesAsBeforeWithoutAModel(t *testing.T) {
 		{"nothing configured", func(*fakeAskModel) {}},
 		{"the core can't say", func(f *fakeAskModel) {
 			f.turnOn("T0", "T2")
-			f.availableErr = codeErr(connect.CodeUnavailable, nil)
+			f.availableErr = modelsapp.ErrNoAnswer
 		}},
 		{"the switch went off after the box looked", func(f *fakeAskModel) {
 			f.turnOn("T0", "T2")
-			f.failWith = codeErr(connect.CodeFailedPrecondition, nil)
+			f.failWith = modelrouter.ErrSwitchOff
 		}},
 	}
 	for _, tt := range tests {
@@ -196,9 +196,9 @@ func TestAskBoxCardsForAModelThatCannotAnswer(t *testing.T) {
 		err  error
 		want string
 	}{
-		{"no model may see the question", codeErr(connect.CodePermissionDenied, nil), "No model may see this question"},
-		{"every model is down", codeErr(connect.CodeUnavailable, nil), "The model didn&#39;t answer"},
-		{"the core failed", codeErr(connect.CodeInternal, nil), "The model couldn&#39;t answer"},
+		{"no model may see the question", modelrouter.ErrDataTierDenied, "No model may see this question"},
+		{"every model is down", modelsapp.ErrNoAnswer, "The model didn&#39;t answer"},
+		{"the core failed", errRouterFailed, "The model couldn&#39;t answer"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -216,7 +216,7 @@ func TestAskBoxCardsForAModelThatCannotAnswer(t *testing.T) {
 		t.Parallel()
 		h := newHarness(t)
 		h.askModel.turnOn("T0", "T2")
-		h.askModel.failWith = codeErr(connect.CodeUnauthenticated, nil)
+		h.askModel.failWith = modelsapp.ErrNoSession
 		rec := h.asks(t, ownerSession, "how diversified am I?")
 		wantStatus(t, rec, http.StatusUnauthorized)
 		if got := rec.Header().Get(hxRedirect); got != "/login" {
@@ -281,7 +281,7 @@ func TestAskBoxNeverLogsTheQuestionOrAnswerWithAModel(t *testing.T) {
 	h := newHarnessLogging(t, slog.New(slog.NewTextHandler(&logged, nil)))
 	h.askModel.turnOn("T0", "T2")
 	h.askModel.say(
-		scriptedReply{calls: []*modelsv1.ToolCall{toolCall("show", `{"name":"secret-question"}`)}},
+		scriptedReply{calls: []modelrouter.ToolCall{toolCall("show", `{"name":"secret-question"}`)}},
 		scriptedReply{text: answerText("answer holding secret-answer", "c1")},
 	)
 	rec := h.asks(t, ownerSession, "what is secret-question?")
@@ -291,11 +291,11 @@ func TestAskBoxNeverLogsTheQuestionOrAnswerWithAModel(t *testing.T) {
 		t.Errorf("log = %q, want no question and no answer", logged.String())
 	}
 	h.askModel.mu.Lock()
-	h.askModel.failWith = codeErr(connect.CodeInternal, nil)
+	h.askModel.failWith = errRouterFailed
 	h.askModel.mu.Unlock()
 	rec = h.asks(t, ownerSession, "what is secret-question?")
 	wantStatus(t, rec, http.StatusOK)
-	if strings.Contains(logged.String(), "secret") || !strings.Contains(logged.String(), "ask model call failed") {
+	if strings.Contains(logged.String(), "secret") || !strings.Contains(logged.String(), "the Ask box's question failed") {
 		t.Errorf("log = %q, want the failure by its code without the question", logged.String())
 	}
 }

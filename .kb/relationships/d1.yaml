@@ -917,34 +917,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-719bc7de0150
   - type: implements
-    from: SYM-m5-sdk-go-gen-openfief-models-v1-ask-pb-go-askadmission-number
-    to: REQ-models-ask-question-limits
-    created_at: 2026-11-14T21:00:02.220Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8ce155e88824
-  - type: covered_by
-    from: SYM-m5-sdk-go-gen-openfief-models-v1-ask-pb-go-askadmission-number
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T21:00:02.271Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-bd9740104f30
-  - type: implements
-    from: SYM-m5-sdk-go-gen-openfief-models-v1-ask-pb-go-admitaskquestionrequest-protoreflect
-    to: REQ-models-ask-question-limits
-    created_at: 2026-11-14T21:00:40.298Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d28310667b1b
-  - type: covered_by
-    from: SYM-m5-sdk-go-gen-openfief-models-v1-ask-pb-go-admitaskquestionrequest-protoreflect
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T21:00:40.349Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-15339463481c
-  - type: implements
     from: SYM-ab9-tools-docgen-askevalresults-go-evalfailing
     to: REQ-askeval-results-page-from-committed-results
     created_at: 2026-11-15T09:15:12.117Z
@@ -1098,6 +1070,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-867f8d1ed6b3
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-checkrepeated
+    to: TEST-execution-brokertest
+    created_at: 2026-12-23T02:48:41.808Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ae9d0c4dada
   - type: verified_by
     from: SCEN-askbench-opinions-etf-quoted
     to: TEST-askbench-opinions-etf-quote
@@ -1105,3 +1084,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6839f024eb80
+  - type: executable_for
+    from: SYM-a1-internal-ask-app-ask-test-test-aquestion-is-admitted-once-with-the-browsers-address
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:14:44.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7671fd1dc24
+  - type: executable_for
+    from: SYM-a1-internal-ask-app-harness-test-scripted-port-generate
+    to: TEST-ui-ask-model-loop
+    created_at: 2026-12-23T10:18:49.728Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51dd6ff5bb73
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-turn-get-answer
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:43:56.532Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f0153e20483
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-turn-get-answer
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:43:56.547Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90e86eb9c0da
+  - type: implements
+    from: SYM-m1-fiefs-valuation-valuation-flow
+    to: REQ-fiefs-drawdown-per-unit
+    created_at: 2026-12-23T11:40:13.249Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-984a8e8cd547
+  - type: covered_by
+    from: SYM-m1-fiefs-valuation-valuation-flow
+    to: TEST-fiefs-valuation
+    created_at: 2026-12-23T11:40:13.337Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a91dff9bcd0b
+  - type: implements
+    from: SYM-m1-fiefs-valuation-valuation-flow
+    to: REQ-decision-d272-1-fall-measured-per-unit
+    created_at: 2026-12-23T13:47:36.720Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61b6fb7bc97a
+  - type: implements
+    from: SYM-m1-fiefs-valuation-valuation-flow
+    to: REQ-decision-d272-2-money-scales-the-highest-value
+    created_at: 2026-12-23T13:47:56.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e8814f7a1c8
+  - type: implements
+    from: SYM-m1-fiefs-valuation-valuation-flow
+    to: REQ-decision-d272-3-sweep-no-fall-top-up-no-high
+    created_at: 2026-12-23T13:48:16.617Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3457c59197c4
+  - type: implements
+    from: SYM-m1-fiefs-valuation-valuation-flow
+    to: REQ-decision-d272-4-worthless-fief-takes-no-money
+    created_at: 2026-12-23T13:48:31.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33d4387d50b9
+  - type: specified_by
+    from: REQ-decision-d265-4-ceiling-not-below-the-lease
+    to: SCEN-fiefs-settings-change
+    created_at: 2026-12-23T13:50:11.976Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-492e6c879082

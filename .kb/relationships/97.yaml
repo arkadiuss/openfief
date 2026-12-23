@@ -1225,30 +1225,23 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-c12379e4f4e4
   - type: implements
-    from: SYM-d231-internal-modelrouter-app-asktickets-memorytickets-updateaskticket
-    to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-11-27T07:49:28.103Z
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-link-proto-reflect
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:39:32.592Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-7870b88b5621
+    id: rel-f98248d3123f
   - type: covered_by
-    from: SYM-d231-internal-modelrouter-app-asktickets-memorytickets-updateaskticket
-    to: TEST-models-ask-door-tiers-and-tickets
-    created_at: 2026-11-27T07:49:28.156Z
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-link-proto-reflect
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:39:32.610Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-fd24f3c9297d
-  - type: implements
-    from: SYM-d231-internal-modelrouter-postgres-asktickets-store-issueaskticket
-    to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-11-27T07:49:46.638Z
+    id: rel-542fd6b4cc7d
+  - type: executable_for
+    from: SYM-m1-fiefs-fief-test-order-confirmed
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T02:50:12.876Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-6fd24ce17e1a
-  - type: covered_by
-    from: SYM-d231-internal-modelrouter-postgres-asktickets-store-issueaskticket
-    to: TEST-models-ask-tickets-persisted
-    created_at: 2026-11-27T07:49:46.694Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-beed3dab69ed
+    id: rel-142f718b61bb

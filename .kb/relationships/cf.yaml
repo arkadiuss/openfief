@@ -1238,20 +1238,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-627b63f684fb
-  - type: implements
-    from: SYM-m5-sdk-go-gen-openfief-models-v1-ask-pb-go-admitaskquestionrequest
-    to: REQ-models-ask-question-limits
-    created_at: 2026-11-14T21:00:14.841Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7997d1f979a3
-  - type: covered_by
-    from: SYM-m5-sdk-go-gen-openfief-models-v1-ask-pb-go-admitaskquestionrequest
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T21:00:14.919Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-dc154d1fc237
   - type: covered_by
     from: SYM-views-pb-get-period-change-response-proto-message
     to: TEST-views-connectapi-connect
@@ -1343,34 +1329,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-51d8a3600854
+  - type: specified_by
+    from: REQ-execution-lifecycle
+    to: SCEN-execution-lifecycle
+    created_at: 2026-12-22T23:12:33.845Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68dd566195bb
+  - type: executable_for
+    from: SYM-m1-execution-lifecycle-test-p25intent
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-23T01:45:56.733Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a484fd9bca80
   - type: implements
-    from: SYM-d231-internal-modelrouter-app-asktickets-memorytickets-issueaskticket
-    to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-11-27T07:49:19.763Z
+    from: SYM-m1-fiefs-fill-budget-feebreaches
+    to: REQ-fiefs-fee-breach-one-rule
+    created_at: 2026-12-23T05:11:44.114Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-d4a0d6a225e0
+    id: rel-797d7a8f1187
   - type: covered_by
-    from: SYM-d231-internal-modelrouter-app-asktickets-memorytickets-issueaskticket
-    to: TEST-models-ask-door-tiers-and-tickets
-    created_at: 2026-11-27T07:49:19.836Z
+    from: SYM-m1-fiefs-fill-budget-feebreaches
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T05:11:44.156Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-c8d7eee7f8d9
-  - type: implements
-    from: SYM-d231-internal-modelrouter-askticket-askticket
-    to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-11-27T09:04:33.295Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2ad5109478ca
+    id: rel-181ba82a172c
   - type: covered_by
-    from: SYM-d231-internal-modelrouter-askticket-askticket
-    to: TEST-models-ask-ticket-caps
-    created_at: 2026-11-27T09:04:33.369Z
+    from: SYM-m1-fiefs-fill-budget-feebreaches
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T05:11:44.188Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-3c5402f7f91e
+    id: rel-1923f6378a9a
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-feebreaches
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T05:11:44.209Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7b351b2ab48
   - type: covered_by
     from: SYM-d225-tools-askbench-seed-buildopinionsseed
     to: TEST-askbench-opinions-etf-quote
@@ -1378,3 +1378,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-22ccf5cf2372
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-withheld-get-tier
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:44:45.829Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d3e3101e4b6
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-withheld-get-tier
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:44:45.846Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1eba6f50ead4
+  - type: covered_by
+    from: SYM-d225-tools-askbench-seed-buildopinionsseed
+    to: TEST-askbench-opinions-clean-seed
+    created_at: 2026-12-23T15:27:50.199Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06785ee220d4
+  - type: specified_by
+    from: REQ-execution-lifecycle
+    to: SCEN-execution-manual-mode
+    created_at: 2026-12-23T08:48:49.474Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-95ac910dc479
+  - type: covered_by
+    from: SYM-m1-execution-rules-activity-since
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:26:08.105Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89321652c41b
+  - type: implements
+    from: SYM-m1-execution-rules-activity-since
+    to: REQ-execution-rule-types
+    created_at: 2026-12-23T10:26:08.148Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b0001b64565
+  - type: covered_by
+    from: SYM-m1-execution-rules-priceband
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:27:11.616Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c38381914e3c
+  - type: implements
+    from: SYM-m1-execution-rules-priceband
+    to: REQ-execution-rule-types
+    created_at: 2026-12-23T10:27:11.664Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d105120d20ba
+  - type: depends_on
+    from: REQ-execution-lifecycle
+    to: REQ-decision-d249-1-intent-lifecycle
+    created_at: 2026-12-23T11:00:35.437Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce895c286b34
+  - type: depends_on
+    from: REQ-execution-lifecycle
+    to: REQ-decision-d249-2-order-lifecycle
+    created_at: 2026-12-23T11:00:35.507Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-843fad8ac593
+  - type: implements
+    from: SYM-m1-execution-rules-priceband
+    to: REQ-decision-d242-1-six-rule-types-as-pure-functions
+    created_at: 2026-12-23T11:05:37.408Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86a7c50b5f51
+  - type: implements
+    from: SYM-m1-execution-rules-priceband
+    to: REQ-decision-d243-1-price-band-measures-from-the-latest-quote
+    created_at: 2026-12-23T11:05:37.462Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0da50ab29d29
