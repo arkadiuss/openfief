@@ -1182,3 +1182,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e1ee7b26d0d1
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-unreadable-test-damage
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T16:57:01.140Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8274d22ee582
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-unreadable-test-ledgerfixture-booked
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T16:57:55.745Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e81c2ed3e3cb

@@ -8,6 +8,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"strings"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -23,13 +24,8 @@ import (
 
 var _ app.Store = (*Store)(nil)
 
-// Errors of the store.
-var (
-	// ErrCorrupt reports stored rows that make no intent.
-	ErrCorrupt = errors.New("corrupt intent rows")
-	// errTooLong reports a number longer than the kernel reads back.
-	errTooLong = errors.New("a number too long to store")
-)
+// errTooLong reports a number longer than the kernel reads back.
+var errTooLong = errors.New("a number too long to store")
 
 // Store keeps the intents in the execution schema. It implements app.Store.
 type Store struct {
@@ -58,6 +54,22 @@ const uniqueViolation = "23505"
 func violates(err error, constraint string) bool {
 	pgErr, ok := errors.AsType[*pgconn.PgError](err)
 	return ok && pgErr.Code == uniqueViolation && pgErr.ConstraintName == constraint
+}
+
+// constraintClass is the class of the SQLSTATEs of a constraint or a trigger
+// that refuses a row.
+const constraintClass = "23"
+
+// asCorrupt returns err as app.ErrCorrupt when it is the rows' fault, and not the
+// database's: they don't fit the values they are read into, or a constraint
+// refuses what the domain made of them.
+func asCorrupt(err error) error {
+	pgErr, refused := errors.AsType[*pgconn.PgError](err)
+	_, unfit := errors.AsType[pgx.ScanArgError](err)
+	if unfit || (refused && strings.HasPrefix(pgErr.Code, constraintClass)) {
+		return fmt.Errorf("%w: %w", app.ErrCorrupt, err)
+	}
+	return err
 }
 
 // nums returns ds as the store writes them. One the kernel would refuse to
@@ -141,30 +153,125 @@ func (s *Store) Save(ctx context.Context, p *app.Placed, at time.Time) error {
 		}
 	}
 	err := s.send(ctx, b)
-	if violates(err, "fill_pkey") {
+	switch {
+	case violates(err, "fill_pkey"):
 		return fiefsapp.ErrFillElsewhere
+	case violates(err, "broker_order_broker_id"):
+		return fmt.Errorf("%w: the broker's order is another intent's", execution.ErrInvalidOrder)
 	}
-	return err
+	return asCorrupt(err)
 }
 
-// KeepUnbooked adds u, unless its intent has a row of that fill.
+// KeepUnbooked adds u, unless its intent has a row of that fill. An unreadable
+// one isn't added either when the fill is booked or kept already: the report is
+// then a repeat, or another order's.
 func (s *Store) KeepUnbooked(ctx context.Context, u *app.UnbookedFill, at time.Time) (bool, error) {
 	i, f := &u.Intent, &u.Fill
-	n, err := nums(f.Quantity.Decimal(), f.Price.Amount(), f.Fee.Amount())
+	n, err := nums(f.Quantity.Decimal(), f.Price.Amount(), f.Fee.Amount(), u.Order.Quantity.Decimal(), u.Order.Limit.Amount())
 	if err != nil {
 		return false, err
 	}
+	// The instrument is unknown while its intent can't be read.
+	var isin, symbol *string
+	if i.Side != "" {
+		code := i.Instrument.ISIN.String()
+		isin, symbol = &code, &i.Instrument.Symbol
+	}
 	tag, err := s.db.Exec(ctx, `
 		INSERT INTO execution.unbooked_fill (
-			account_id, execution_id, intent_id, why, fief_id, broker_order_id, side, isin, symbol, units, price, fee, currency, filled_at, kept_at)
-		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)
-		ON CONFLICT (account_id, execution_id, intent_id) DO NOTHING`,
-		string(u.Account), string(f.ID), string(i.ID), string(u.Why), string(i.Fief), string(u.Order), string(i.Side),
-		i.Instrument.ISIN.String(), i.Instrument.Symbol, n[0], n[1], n[2], f.Price.Currency().String(), f.At, at)
+			account_id, execution_id, intent_id, why, fief_id, broker_order_id, side, isin, symbol,
+			units, price, fee, order_units, order_limit, currency, filled_at, kept_at)
+		SELECT $1, $2, $3, $4, $5, $6, NULLIF($7, ''), $8, $9,
+			$10::numeric, $11::numeric, $12::numeric, $13::numeric, $14::numeric, $15, $16::timestamptz, $17::timestamptz
+		WHERE $4 <> 'unreadable' OR NOT EXISTS (
+			SELECT FROM execution.fill WHERE account_id = $1 AND execution_id = $2
+			UNION ALL SELECT FROM execution.unbooked_fill WHERE account_id = $1 AND execution_id = $2 AND intent_id = $3)
+		ON CONFLICT DO NOTHING`,
+		string(u.Order.Account), string(f.ID), string(i.ID), string(u.Why), string(i.Fief), string(u.Order.BrokerID), string(i.Side),
+		isin, symbol, n[0], n[1], n[2], n[3], n[4], f.Price.Currency().String(), f.At, at)
 	if err != nil {
 		return false, fmt.Errorf("writing the fill: %w", err)
 	}
-	return tag.RowsAffected() == 1, nil
+	if tag.RowsAffected() == 1 {
+		return true, nil
+	}
+	var same bool
+	err = s.db.QueryRow(ctx, `
+		SELECT EXISTS (
+			SELECT FROM execution.fill WHERE account_id = $1 AND execution_id = $2 AND intent_id = $3
+			UNION ALL SELECT FROM execution.unbooked_fill WHERE account_id = $1 AND execution_id = $2 AND intent_id = $3)`,
+		string(u.Order.Account), string(f.ID), string(i.ID)).Scan(&same)
+	if err != nil {
+		return false, fmt.Errorf("finding the fill: %w", err)
+	}
+	if !same {
+		return false, fiefsapp.ErrFillElsewhere
+	}
+	return false, nil
+}
+
+// Unreadable returns the fief's fills still to book once its rows are read.
+func (s *Store) Unreadable(ctx context.Context, fief fiefs.ID) ([]app.UnbookedFill, error) {
+	rows, err := s.db.Query(ctx, `
+		SELECT u.intent_id, u.account_id, u.broker_order_id, u.order_units::text, u.order_limit::text, u.currency,
+			u.execution_id, u.units::text, u.price::text, u.fee::text, u.filled_at
+		FROM execution.unbooked_fill u
+		WHERE u.fief_id = $1 AND u.why = 'unreadable'
+			AND NOT EXISTS (SELECT FROM execution.fill f
+				WHERE f.account_id = u.account_id AND f.execution_id = u.execution_id AND f.intent_id = u.intent_id)
+			AND NOT EXISTS (SELECT FROM execution.unbooked_fill x
+				WHERE x.account_id = u.account_id AND x.execution_id = u.execution_id AND x.intent_id = u.intent_id AND x.why <> 'unreadable')
+		ORDER BY u.filled_at, u.kept_at, u.execution_id`, string(fief))
+	if err != nil {
+		return nil, fmt.Errorf("listing the kept fills: %w", err)
+	}
+	out, err := pgx.CollectRows(rows, scanUnbooked)
+	if err != nil {
+		return nil, fmt.Errorf("listing the kept fills: %w", asCorrupt(err))
+	}
+	for i := range out {
+		out[i].Intent.Fief = fief
+	}
+	return out, nil
+}
+
+// scanUnbooked reads one kept fill, all but its fief.
+func scanUnbooked(row pgx.CollectableRow) (app.UnbookedFill, error) {
+	var (
+		intent, currency string
+		o                orderRow
+		f                fillRow
+	)
+	if err := row.Scan(&intent, &o.Account, &o.Broker, &o.Units, &o.Limit, &currency, &f.ID, &f.Units, &f.Price, &f.Fee, &f.At); err != nil {
+		return app.UnbookedFill{}, fmt.Errorf("scanning a kept fill: %w", err)
+	}
+	d := &decoder{}
+	d.currency = decode(d, currency, kernel.ParseCurrency)
+	u := app.UnbookedFill{
+		Why: app.WhyUnreadable, Intent: execution.Intent{Request: execution.Request{ID: execution.IntentID(intent)}},
+		Order: execution.Order{
+			BrokerID: execution.BrokerOrderID(o.Broker), Account: ledger.AccountID(o.Account),
+			Quantity: decode(d, o.Units, kernel.ParseQuantity), Limit: d.money(o.Limit),
+		},
+		Fill: f.fill(d),
+	}
+	if d.err != nil {
+		return app.UnbookedFill{}, fmt.Errorf("%w: %w", app.ErrCorrupt, d.err)
+	}
+	return u, nil
+}
+
+// Account returns the account of the fief's first order that has one: an order
+// cancelled before the broker accepted it has none.
+func (s *Store) Account(ctx context.Context, fief fiefs.ID) (ledger.AccountID, error) {
+	var account string
+	err := s.db.QueryRow(ctx, `
+		SELECT COALESCE((SELECT o.account_id FROM execution.broker_order o JOIN execution.intent i USING (intent_id)
+			WHERE i.fief_id = $1 AND o.account_id <> '' ORDER BY o.created_at, o.intent_id LIMIT 1), '')`, string(fief)).Scan(&account)
+	if err != nil {
+		return "", fmt.Errorf("reading the fief's account: %w", err)
+	}
+	return ledger.AccountID(account), nil
 }
 
 // readIntents reads intents with their decision, order and fills. Numbers are
@@ -251,13 +358,13 @@ func (s *Store) read(ctx context.Context, sql string, args ...any) ([]app.Placed
 	}
 	found, err := pgx.CollectRows(rows, scanIntent)
 	if err != nil {
-		return nil, fmt.Errorf("reading intents: %w", err)
+		return nil, fmt.Errorf("reading intents: %w", asCorrupt(err))
 	}
 	out := make([]app.Placed, 0, len(found))
 	for i := range found {
 		p, err := found[i].placed()
 		if err != nil {
-			return nil, fmt.Errorf("%w: %w", ErrCorrupt, err)
+			return nil, fmt.Errorf("%w: %w", app.ErrCorrupt, err)
 		}
 		out = append(out, p)
 	}
@@ -325,13 +432,18 @@ func (r *intentRow) placed() (app.Placed, error) {
 			Quantity: decode(d, o.Units, kernel.ParseQuantity), Limit: d.money(o.Limit), State: execution.OrderState(o.State),
 			ConfirmedFilled: decode(d, o.Confirmed, kernel.ParseQuantity), ForReconciler: o.ForReconciler,
 		}
-		for _, f := range r.fills {
-			p.Order.Fills = append(p.Order.Fills, execution.Fill{
-				ID: fiefs.FillID(f.ID), Quantity: decode(d, f.Units, kernel.ParseQuantity), Price: d.money(f.Price), Fee: d.money(f.Fee), At: f.At.UTC(),
-			})
+		for i := range r.fills {
+			p.Order.Fills = append(p.Order.Fills, r.fills[i].fill(d))
 		}
 	}
 	return p, d.err
+}
+
+// fill decodes the row.
+func (r *fillRow) fill(d *decoder) execution.Fill {
+	return execution.Fill{
+		ID: fiefs.FillID(r.ID), Quantity: decode(d, r.Units, kernel.ParseQuantity), Price: d.money(r.Price), Fee: d.money(r.Fee), At: r.At.UTC(),
+	}
 }
 
 // decoder decodes an intent's values and keeps the first error.

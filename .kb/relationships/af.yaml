@@ -1546,3 +1546,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-422deea48371
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-race-test-testretriedfillracingthebookingcallisbookedonce
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T16:56:43.586Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ff581bed527

@@ -34,6 +34,10 @@ var (
 	// ErrStale reports a change computed from a fief that has changed since.
 	// Nothing of it is stored.
 	ErrStale = errors.New("the fief has changed since it was read")
+	// ErrCorrupt reports stored rows that make no fief, a value out of range or
+	// parts that don't add up to the fief's totals, or that take no more of what
+	// they should. Such a fief reserves nothing.
+	ErrCorrupt = errors.New("corrupt fief rows")
 	// ErrFillElsewhere reports a fill whose execution ID is already booked to
 	// another order of its account, or of its fief. It is no repeat, so it fails instead of being ignored.
 	ErrFillElsewhere = errors.New("the execution ID is booked to another order")
@@ -175,7 +179,7 @@ type SleeveCash interface {
 type Event struct {
 	// Kind is what changed and how: "fief." with the lifecycle's event,
 	// "intent." or "order." with the state it is in now, "fill.booked",
-	// "fill.outside_fief" or "fill.unexplained", "breach." with the breach, "flow.valued". "global_kill.stands" and "global_kill.cleared"
+	// "fill.outside_fief", "fill.unexplained" or "fill.unreadable", "breach." with the breach, "flow.valued". "global_kill.stands" and "global_kill.cleared"
 	// are of no one fief.
 	Kind string
 	Fief fiefs.ID

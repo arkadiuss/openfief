@@ -78,26 +78,34 @@ CREATE TABLE execution.fill (
 -- The fills no fief took, each with all that booking it to the account's ledger takes: those of a fief handed over or
 -- closed, which are the account's own and are in fill too, with their order, and those of an intent never routed, which
 -- the reconciler has to explain (D-247). One of the latter kept under a wrong intent never stands in the way of the
--- right one's, so the intent is part of the key.
+-- right one's, so the intent is part of the key. An unreadable one waits for rows of its fief, intent or order to be
+-- repaired, and is done once it is in fill or has a row with another reason. Its side and instrument are its intent's,
+-- and missing here if that was what couldn't be read.
 CREATE TABLE execution.unbooked_fill (
     account_id      text NOT NULL CHECK (account_id <> ''),
     execution_id    text NOT NULL CHECK (execution_id <> ''),
     intent_id       text NOT NULL REFERENCES execution.intent (intent_id),
-    why             text NOT NULL CHECK (why IN ('outside_fief', 'unexplained')),
+    why             text NOT NULL CHECK (why IN ('outside_fief', 'unexplained', 'unreadable')),
     fief_id         text NOT NULL CHECK (fief_id <> ''),
     broker_order_id text NOT NULL CHECK (broker_order_id <> ''),
-    side            text NOT NULL CHECK (side IN ('buy', 'sell')),
-    isin            text NOT NULL,
-    symbol          text NOT NULL,
+    side            text CHECK (side IN ('buy', 'sell')),
+    isin            text,
+    symbol          text,
     units           execution.units  NOT NULL CHECK (units > 0),
     price           execution.amount NOT NULL CHECK (price > 0),
     fee             execution.amount NOT NULL,
+    -- The order's quantity and limit price as the report named them: a fill may start the intent's order.
+    order_units     execution.units  NOT NULL,
+    order_limit     execution.amount NOT NULL,
     currency        text NOT NULL CHECK (currency ~ '^[A-Z]{3}$'),
     filled_at       timestamptz NOT NULL,
     kept_at         timestamptz NOT NULL,
-    PRIMARY KEY (account_id, execution_id, intent_id)
+    PRIMARY KEY (account_id, execution_id, intent_id, why),
+    CONSTRAINT unbooked_fill_names_instrument CHECK (why = 'unreadable' OR (side IS NOT NULL AND isin IS NOT NULL AND symbol IS NOT NULL))
 );
 CREATE UNIQUE INDEX unbooked_fill_outside_once ON execution.unbooked_fill (account_id, execution_id) WHERE why = 'outside_fief';
+CREATE UNIQUE INDEX unbooked_fill_unreadable_once ON execution.unbooked_fill (account_id, execution_id) WHERE why = 'unreadable';
+CREATE INDEX unbooked_fill_unreadable ON execution.unbooked_fill (fief_id) WHERE why = 'unreadable';
 
 -- What happened is never changed or removed, as in the ledger schema: a trigger binds every role, the owner included.
 CREATE FUNCTION execution.refuse_change() RETURNS trigger LANGUAGE plpgsql AS $$

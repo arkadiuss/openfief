@@ -1553,3 +1553,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fab19bf15822
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-unreadable-test-ledgerfixture-wantbookedinorder
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T16:58:16.188Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07233f88e090

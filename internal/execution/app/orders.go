@@ -2,6 +2,7 @@ package app
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"slices"
 	"time"
@@ -15,7 +16,7 @@ import (
 // Approve routes an intent that awaits the owner, on their approval by
 // (execution.Intent.Approve). Sending its order is the gateway's.
 func (l *BudgetLedger) Approve(ctx context.Context, id execution.IntentID, by fiefs.Approval) (Outcome, error) {
-	return l.onIntent(ctx, id, func(s *step, p *Placed) error {
+	return l.onIntent(ctx, id, func(_ context.Context, s *step, p *Placed) error {
 		if by == "" {
 			return fmt.Errorf("%w: an intent", fiefs.ErrApprovalNeeded)
 		}
@@ -27,26 +28,26 @@ func (l *BudgetLedger) Approve(ctx context.Context, id execution.IntentID, by fi
 // Route routes a reserved intent of a fief in autotrade mode
 // (execution.Intent.AutoApprove).
 func (l *BudgetLedger) Route(ctx context.Context, id execution.IntentID) (Outcome, error) {
-	return l.onIntent(ctx, id, func(s *step, p *Placed) error {
+	return l.onIntent(ctx, id, func(_ context.Context, s *step, p *Placed) error {
 		return s.move(p, func(i *execution.Intent) (execution.Intent, error) { return i.AutoApprove(&s.was.Fief) })
 	})
 }
 
 // Deny ends an intent the owner denied and releases its reservation.
 func (l *BudgetLedger) Deny(ctx context.Context, id execution.IntentID) (Outcome, error) {
-	return l.onIntent(ctx, id, func(s *step, p *Placed) error { return s.release(p, (*execution.Intent).Deny) })
+	return l.onIntent(ctx, id, func(_ context.Context, s *step, p *Placed) error { return s.release(p, (*execution.Intent).Deny) })
 }
 
 // Expire ends an intent that expired before it was routed and releases its
 // reservation. A routed one's expiry cancels its order (Cancel).
 func (l *BudgetLedger) Expire(ctx context.Context, id execution.IntentID) (Outcome, error) {
-	return l.onIntent(ctx, id, func(s *step, p *Placed) error { return s.release(p, (*execution.Intent).Expire) })
+	return l.onIntent(ctx, id, func(_ context.Context, s *step, p *Placed) error { return s.release(p, (*execution.Intent).Expire) })
 }
 
 // BrokerReject ends a routed intent whose order the broker refused and releases
 // its reservation. It is refused once the broker has accepted the order.
 func (l *BudgetLedger) BrokerReject(ctx context.Context, id execution.IntentID) (Outcome, error) {
-	return l.onIntent(ctx, id, func(s *step, p *Placed) error {
+	return l.onIntent(ctx, id, func(_ context.Context, s *step, p *Placed) error {
 		if p.Order != nil {
 			return &execution.OrderTransitionError{From: p.Order.State, Event: execution.EventBrokerReject}
 		}
@@ -58,7 +59,7 @@ func (l *BudgetLedger) BrokerReject(ctx context.Context, id execution.IntentID) 
 // acceptance of an order that a fill started already (Fill), or a repeated one,
 // changes nothing: the intent keeps the order it has.
 func (l *BudgetLedger) Accept(ctx context.Context, id execution.IntentID, o *execution.Order) (Outcome, error) {
-	return l.onIntent(ctx, id, func(s *step, p *Placed) error {
+	return l.onIntent(ctx, id, func(ctx context.Context, s *step, p *Placed) error {
 		if o.Account == "" {
 			return fmt.Errorf("%w: it names no account", execution.ErrInvalidOrder)
 		}
@@ -72,6 +73,9 @@ func (l *BudgetLedger) Accept(ctx context.Context, id execution.IntentID, o *exe
 		order, err := p.Intent.Accept(o)
 		if err != nil {
 			return fmt.Errorf("accepting the order: %w", err)
+		}
+		if err := l.checkAccount(ctx, s.was.Fief.ID, o); err != nil {
+			return err
 		}
 		s.changed = append(s.changed, Placed{Intent: p.Intent, Order: &order})
 		return nil
@@ -98,31 +102,53 @@ type Booked struct {
 // fief handed over or closed (Outcome.OutsideFief), and one of an intent that
 // was never routed (Outcome.Unexplained).
 //
+// A third is kept until it can be booked (Outcome.Unreadable, BookKept): one for
+// a fief, an intent or an order whose rows can't be read or take no fill, as the
+// broker may never report it again.
+//
 // One whose execution ID is booked to this order already changes nothing; one
 // booked to another order of the account fails with fiefsapp.ErrFillElsewhere.
 // Only what is no fill of this order fails otherwise, with
-// execution.ErrInvalidFill or execution.ErrInvalidOrder. What the fill swept moves the fief's peak
+// execution.ErrInvalidFill, execution.ErrInvalidOrder or ErrOtherAccount, and one
+// the database fails to store. What the fill swept moves the fief's peak
 // (D-272), but a fill never waits for a valuation: the sweep is given its value
 // once the fill is stored, and Outcome.Unvalued says when it couldn't be.
 func (l *BudgetLedger) Fill(ctx context.Context, id execution.IntentID, o *execution.Order, f *execution.Fill) (Booked, error) {
-	var (
-		booked   Booked
-		unbooked *UnbookedFill
-	)
 	fief, err := l.store.Fief(ctx, id)
 	if err != nil {
 		return Booked{}, fmt.Errorf("booking a fill: %w", err)
 	}
+	booked, err := l.bookFill(ctx, fief, id, o, f)
+	if err == nil || !unreadable(err) {
+		return booked, err
+	}
+	booked, failed := l.keepUnreadable(ctx, fief, id, o, f)
+	if failed != nil {
+		return Booked{}, errors.Join(failed, err)
+	}
+	return booked, nil
+}
+
+// bookFill books a fill as Fill does, but fails when the rows it needs can't be
+// read (unreadable).
+func (l *BudgetLedger) bookFill(ctx context.Context, fief fiefs.ID, id execution.IntentID, o *execution.Order, f *execution.Fill) (Booked, error) {
+	var (
+		booked   Booked
+		unbooked *UnbookedFill
+		err      error
+	)
 	fees := l.feesOrNone(ctx, fief)
 	booked.Outcome, err = l.change(ctx, fief, func(ctx context.Context, s *step) error {
-		p, bad := l.store.Intent(ctx, id)
-		if bad != nil {
-			return fmt.Errorf("reading the intent: %w", bad)
-		}
-		if failed := s.bookOrder(&p, o, f, fees, &booked); failed != nil {
+		if failed := l.bookIntent(ctx, s, id, o, f, fees, &booked); failed != nil {
 			return failed
 		}
 		unbooked = s.unbooked
+		// Only a new fill of an order of the fief's has to be on its account.
+		if len(s.changed) > 0 {
+			if failed := l.checkAccount(ctx, fief, o); failed != nil {
+				return failed
+			}
+		}
 		return l.keepUnbooked(ctx, s, &booked)
 	})
 	if err != nil {
@@ -135,6 +161,20 @@ func (l *BudgetLedger) Fill(ctx context.Context, id execution.IntentID, o *execu
 		booked.Unvalued = l.money.ValueFlows(ctx, fief) != nil
 	}
 	return booked, nil
+}
+
+// bookIntent reads the intent id and books the fill to it (bookOrder).
+func (l *BudgetLedger) bookIntent(
+	ctx context.Context, s *step, id execution.IntentID, o *execution.Order, f *execution.Fill, fees fiefs.FeeSchedule, booked *Booked,
+) error {
+	p, err := l.store.Intent(ctx, id)
+	if err != nil {
+		return fmt.Errorf("reading the intent: %w", err)
+	}
+	if err := s.bookOrder(&p, o, f, fees, booked); err != nil {
+		return asDamage(err)
+	}
+	return nil
 }
 
 // keepUnbooked stores the fill the step left unbooked, if it did.
@@ -150,15 +190,32 @@ func (l *BudgetLedger) keepUnbooked(ctx context.Context, s *step, booked *Booked
 	return nil
 }
 
+// checkAccount checks that the broker's order o is on the fief's account, the
+// one its orders before are on: a fief trades on one, and within it a fill is
+// known by its execution ID alone.
+func (l *BudgetLedger) checkAccount(ctx context.Context, fief fiefs.ID, o *execution.Order) error {
+	account, err := l.store.Account(ctx, fief)
+	if err != nil {
+		return fmt.Errorf("reading the fief's account: %w", err)
+	}
+	if account != "" && account != o.Account {
+		return ErrOtherAccount
+	}
+	return nil
+}
+
 // checkReport checks what a report of a fill has to say besides what the domain
 // checks: the account and the broker's order, which key it, and its time, which
-// dates its lot.
+// dates its lot. What it says of the order's quantity and limit is kept, so it
+// has to be an amount in the fill's currency.
 func checkReport(o *execution.Order, f *execution.Fill) error {
 	switch {
 	case o.Account == "" || o.BrokerID == "":
 		return fmt.Errorf("%w: a fill names its account and the broker's order", execution.ErrInvalidOrder)
 	case f.At.IsZero():
 		return fmt.Errorf("%w: a fill needs its time", execution.ErrInvalidFill)
+	case o.Quantity.Sign() < 0 || o.Limit.Sign() < 0 || (!o.Limit.IsZero() && !o.Limit.Currency().Equal(f.Price.Currency())):
+		return fmt.Errorf("%w: its quantity or limit price is none", execution.ErrInvalidOrder)
 	}
 	return nil
 }
@@ -176,7 +233,7 @@ func (s *step) bookOrder(p *Placed, o *execution.Order, f *execution.Fill, fees 
 		s.same, booked.Repeated = true, true
 		return nil
 	case found.Unexplained:
-		s.unbooked = &UnbookedFill{Why: WhyUnexplained, Intent: p.Intent, Account: o.Account, Order: o.BrokerID, Fill: *f}
+		s.unbooked = &UnbookedFill{Why: WhyUnexplained, Intent: p.Intent, Order: *o, Fill: *f}
 		return nil
 	}
 	if booked.Booking, err = s.book(&p.Intent, f, found.Breaches, fees); err != nil {
@@ -186,7 +243,7 @@ func (s *step) bookOrder(p *Placed, o *execution.Order, f *execution.Fill, fees 
 		s.fill.Account = o.Account
 	}
 	if booked.Booking.OutsideFief {
-		s.unbooked = &UnbookedFill{Why: WhyOutsideFief, Intent: p.Intent, Account: o.Account, Order: o.BrokerID, Fill: *f}
+		s.unbooked = &UnbookedFill{Why: WhyOutsideFief, Intent: p.Intent, Order: *o, Fill: *f}
 	}
 	s.changed = append(s.changed, Placed{Intent: p.Intent, Order: &order})
 	return nil
@@ -295,7 +352,7 @@ type Cancellation struct {
 // confirmation again changes nothing, as does one of an order that was filled
 // in full first.
 func (l *BudgetLedger) ConfirmCancel(ctx context.Context, id execution.IntentID, c Cancellation) (Outcome, error) {
-	return l.onIntent(ctx, id, func(s *step, p *Placed) error {
+	return l.onIntent(ctx, id, func(_ context.Context, s *step, p *Placed) error {
 		if p.Order != nil && confirmed(p.Order, c.Filled) {
 			s.same = true
 			return nil
@@ -360,7 +417,7 @@ func (c *Cancellation) apply(p *Placed) (execution.Order, []fiefs.Breach, error)
 // one the order had no room and the fief no reservation for, so it suspends the
 // fief (D-247): when to settle is the caller's to decide.
 func (l *BudgetLedger) Settle(ctx context.Context, id execution.IntentID) (Outcome, error) {
-	return l.onIntent(ctx, id, func(s *step, p *Placed) error {
+	return l.onIntent(ctx, id, func(_ context.Context, s *step, p *Placed) error {
 		if p.Order == nil {
 			return ErrNoOrder
 		}
@@ -393,7 +450,7 @@ func (p *Placed) settle() (Placed, error) {
 }
 
 // onIntent runs a use case on one intent, under its fief's lock.
-func (l *BudgetLedger) onIntent(ctx context.Context, id execution.IntentID, do func(*step, *Placed) error) (Outcome, error) {
+func (l *BudgetLedger) onIntent(ctx context.Context, id execution.IntentID, do func(context.Context, *step, *Placed) error) (Outcome, error) {
 	fief, err := l.store.Fief(ctx, id)
 	if err != nil {
 		return Outcome{}, fmt.Errorf("finding the intent: %w", err)
@@ -403,7 +460,7 @@ func (l *BudgetLedger) onIntent(ctx context.Context, id execution.IntentID, do f
 		if err != nil {
 			return fmt.Errorf("reading the intent: %w", err)
 		}
-		return do(s, &p)
+		return do(ctx, s, &p)
 	})
 }
 

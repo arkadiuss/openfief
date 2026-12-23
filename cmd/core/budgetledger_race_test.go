@@ -373,3 +373,58 @@ func TestConcurrentApprovalsNeverLeaseMoreThanTheSleevesCash(t *testing.T) {
 		}
 	}
 }
+
+// TestRetriedFillRacingTheBookingCallIsBookedOnce reports a kept fill again while
+// its rows are repaired and the kept fills are booked, all at once: it is booked
+// once, whichever comes first, and nothing is left to book.
+func TestRetriedFillRacingTheBookingCallIsBookedOnce(t *testing.T) {
+	t.Parallel()
+	const runs = 15
+	for run := range runs {
+		t.Run(fmt.Sprintf("run %d", run), func(t *testing.T) {
+			t.Parallel()
+			f := newLedgerFixture(t)
+			order := f.openWithOrder(t)
+			f.exec(t, damages()["the fief's totals"].do...)
+			fill := f.fillOf(t, "exec-2", 1)
+			if run%2 == 0 {
+				_, err := f.ledger.Fill(t.Context(), "buy-1", order, fill)
+				noErr(t, "filling", err)
+			}
+			noErr(t, "filling, booking or repairing", f.retryWhileRepaired(t, order, fill))
+			_, err := f.ledger.BookKept(t.Context(), "fief-1")
+			noErr(t, "booking what is left", err)
+			if n := f.fillEvents(t, "fill.booked", fill.ID); n != 1 {
+				t.Errorf("the fill was booked %d times, want once", n)
+			}
+			if got := f.usage(t, "fief-1"); got != "299.6 300 1.4 3" {
+				t.Errorf("usage is %s, want three units held and three reserved", got)
+			}
+			if left, err := f.ledger.BookKept(t.Context(), "fief-1"); len(left) != 0 || err != nil {
+				t.Errorf("%d fills are left to book: %v", len(left), err)
+			}
+		})
+	}
+}
+
+// retryWhileRepaired repairs the fief's totals while the fill is reported and the
+// kept fills are booked several times, all at once. That the fief is still
+// damaged when they are is no error.
+func (f *ledgerFixture) retryWhileRepaired(t *testing.T, order *execution.Order, fill *execution.Fill) error {
+	t.Helper()
+	const retries, calls = 8, 4
+	errs := make([]error, retries+calls+1)
+	atOnce(len(errs), func(i int) {
+		switch {
+		case i < retries:
+			_, errs[i] = f.ledger.Fill(t.Context(), "buy-1", order, fill)
+		case i < retries+calls:
+			if _, err := f.ledger.BookKept(t.Context(), "fief-1"); !errors.Is(err, fiefsapp.ErrCorrupt) {
+				errs[i] = err
+			}
+		default:
+			_, errs[i] = f.pool.Exec(t.Context(), damages()["the fief's totals"].undo[0])
+		}
+	})
+	return errors.Join(errs...)
+}

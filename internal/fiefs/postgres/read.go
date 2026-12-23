@@ -14,10 +14,6 @@ import (
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
-// ErrCorrupt reports stored rows that make no fief: a value out of range, or
-// parts that don't add up to the fief's totals. Such a fief reserves nothing.
-var ErrCorrupt = errors.New("corrupt fief rows")
-
 // readFief reads a fief with all its parts in one statement, so they are all
 // of one moment. Numbers are read as text: they are exact, and JSON's aren't.
 const readFief = `
@@ -101,7 +97,7 @@ type breachRow struct {
 }
 
 // Read returns the fief id as one statement sees it, app.ErrUnknownFief when
-// there is none, or ErrCorrupt when its rows don't add up.
+// there is none, or app.ErrCorrupt when its rows don't add up.
 func (s *Store) Read(ctx context.Context, id fiefs.ID) (app.Record, error) {
 	var r fiefRow
 	err := s.db.QueryRow(ctx, readFief, string(id)).Scan(
@@ -113,7 +109,7 @@ func (s *Store) Read(ctx context.Context, id fiefs.ID) (app.Record, error) {
 		return app.Record{}, app.ErrUnknownFief
 	}
 	if err != nil {
-		return app.Record{}, fmt.Errorf("reading the fief: %w", err)
+		return app.Record{}, fmt.Errorf("reading the fief: %w", asCorrupt(err))
 	}
 	d := &decoder{}
 	out := r.record(d, id)
@@ -121,7 +117,7 @@ func (s *Store) Read(ctx context.Context, id fiefs.ID) (app.Record, error) {
 		d.err = r.adds(d, &out)
 	}
 	if d.err != nil {
-		return app.Record{}, fmt.Errorf("%w: %w", ErrCorrupt, d.err)
+		return app.Record{}, fmt.Errorf("%w: %w", app.ErrCorrupt, d.err)
 	}
 	return out, nil
 }

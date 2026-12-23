@@ -217,7 +217,7 @@ func (s *step) events(at time.Time) []fiefsapp.Event {
 		add(fiefsapp.Event{Kind: "fill.booked", Intent: string(s.fill.Reservation), Fill: fill})
 	}
 	if s.unbooked != nil {
-		add(fiefsapp.Event{Kind: "fill." + string(s.unbooked.Why), Intent: string(s.unbooked.Intent.ID), Fill: s.unbooked.Fill.ID})
+		add(s.unbooked.event())
 	}
 	for i := range s.changed {
 		add(s.changed[i].event(s.approval))
@@ -233,6 +233,11 @@ func (s *step) events(at time.Time) []fiefsapp.Event {
 		add(fiefsapp.Event{Kind: "fief." + suspend, Fill: fill})
 	}
 	return out
+}
+
+// event says that no fief took u, and why.
+func (u *UnbookedFill) event() fiefsapp.Event {
+	return fiefsapp.Event{Kind: "fill." + string(u.Why), Intent: string(u.Intent.ID), Fill: u.Fill.ID}
 }
 
 // event returns what p is now: the state of its order once it has one, but for

@@ -1217,3 +1217,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fdc5ce1811ce
+  - type: implements
+    from: SYM-m1-execution-app-unreadable-checkalone
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T16:59:56.392Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-053a76414838
+  - type: covered_by
+    from: SYM-m1-execution-app-unreadable-checkalone
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T16:59:56.416Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c14909a499b5
+  - type: covered_by
+    from: SYM-m1-execution-app-unreadable-checkalone
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T16:59:56.447Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36645440428e

@@ -32,6 +32,12 @@ var (
 	// that confirms units filled of one: what the broker did is recorded first
 	// (BudgetLedger.Accept, BudgetLedger.Fill).
 	ErrNoOrder = errors.New("the intent has no order")
+	// ErrCorrupt reports stored rows that make no intent or order, or take no
+	// more of what they should. A fill they refuse is kept (BudgetLedger.Fill).
+	ErrCorrupt = errors.New("corrupt intent rows")
+	// ErrOtherAccount reports an order or a fill on another account than the
+	// fief's other orders are on.
+	ErrOtherAccount = errors.New("the fief trades on another account")
 	// ErrUnavailable reports an intent refused because what it is checked
 	// against, the rules, the market data or the fees, can't be read now
 	// (D-248). Nothing is stored, and it may be sent again.
@@ -61,17 +67,23 @@ const (
 	// WhyUnexplained: its intent was never routed, so no order of it can be at
 	// the broker. The reconciler has to explain it.
 	WhyUnexplained Why = "unexplained"
+	// WhyUnreadable: rows of its fief, its intent or its order can't be read or
+	// take no fill. It is kept until they are repaired (BudgetLedger.BookKept).
+	WhyUnreadable Why = "unreadable"
 )
 
 // UnbookedFill is a fill no fief took, kept with all that booking it to the
-// account's ledger takes: the account, the broker's order it names, and the
-// intent with its fief, side and instrument. Nothing books it there yet.
+// account's ledger, or later to its fief, takes: the broker's order it names,
+// with its account, and the intent with its fief, side and instrument. Of an
+// intent that can't be read, only its ID and its fief are known; the rest is in
+// its rows once they are repaired. Nothing books one to the account yet.
 type UnbookedFill struct {
-	Why     Why
-	Intent  execution.Intent
-	Account ledger.AccountID
-	Order   execution.BrokerOrderID
-	Fill    execution.Fill
+	Why    Why
+	Intent execution.Intent
+	// Order is the order as the report named it: its broker ID, account,
+	// quantity and limit price.
+	Order execution.Order
+	Fill  execution.Fill
 }
 
 // Store keeps the intents, their policy decisions, orders and fills. Its
@@ -97,8 +109,16 @@ type Store interface {
 	// ID is booked to another order.
 	Save(ctx context.Context, p *Placed, at time.Time) error
 	// KeepUnbooked stores a fill no fief took, and says whether it did: false
-	// for one it has for the same intent already.
+	// for one it has for the same intent already, booked or kept. It fails with
+	// fiefsapp.ErrFillElsewhere for one another intent has.
 	KeepUnbooked(ctx context.Context, u *UnbookedFill, at time.Time) (bool, error)
+	// Unreadable returns the fief's fills kept as WhyUnreadable that aren't
+	// booked or kept as another kind since, oldest first. Their intents have
+	// their ID and fief alone.
+	Unreadable(ctx context.Context, fief fiefs.ID) ([]UnbookedFill, error)
+	// Account returns the account the fief's orders are on, empty before the
+	// first.
+	Account(ctx context.Context, fief fiefs.ID) (ledger.AccountID, error)
 }
 
 // Fiefs is what the use cases need of the fiefs' store
@@ -177,4 +197,8 @@ type Outcome struct {
 	// Unexplained says that a fill came for an intent never routed. It is kept
 	// for the reconciler (UnbookedFill) and booked nowhere.
 	Unexplained bool
+	// Unreadable says that a fill came for a fief, an intent or an order whose
+	// rows can't be read. It is kept (UnbookedFill), Fief is empty, and the caller
+	// has the rows repaired and then calls BudgetLedger.BookKept.
+	Unreadable bool
 }

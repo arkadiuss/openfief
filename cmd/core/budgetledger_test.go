@@ -706,7 +706,7 @@ func TestDamagedFiefReservesNothing(t *testing.T) {
 	if _, err := f.pool.Exec(t.Context(), "UPDATE fiefs.fief SET reserved = 0"); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := f.ledger.Submit(t.Context(), f.submission(t, "fief-1", "buy-2", execution.SideBuy, 1)); !errors.Is(err, fiefspg.ErrCorrupt) {
+	if _, err := f.ledger.Submit(t.Context(), f.submission(t, "fief-1", "buy-2", execution.SideBuy, 1)); !errors.Is(err, fiefsapp.ErrCorrupt) {
 		t.Errorf("submitting: %v, want ErrCorrupt", err)
 	}
 	if n := one[int](t, f, "SELECT count(*) FROM execution.intent"); n != 1 {
@@ -742,7 +742,8 @@ func TestConstraintsRefuseWhatTheDomainNeverWrites(t *testing.T) {
 		"DELETE FROM fiefs.booking",
 		"UPDATE execution.fill SET units = 5",
 		"INSERT INTO execution.fill SELECT account_id, execution_id, intent_id, 2, units, price, fee, filled_at, booked_at FROM execution.fill",
-		"INSERT INTO execution.unbooked_fill SELECT 'account-1', execution_id, intent_id, 'lost', 'fief-1', 'order-1', 'buy', '', '', 1, 1, 0, 'PLN', now(), now() FROM execution.fill",
+		"INSERT INTO execution.unbooked_fill SELECT 'account-1', execution_id, intent_id, 'lost', 'fief-1', 'order-1', 'buy', '', '', 1, 1, 0, 1, 1, 'PLN', now(), now() FROM execution.fill",
+		"INSERT INTO execution.unbooked_fill SELECT 'account-1', execution_id, intent_id, 'unexplained', 'fief-1', 'order-1', 'buy', NULL, '', 1, 1, 0, 1, 1, 'PLN', now(), now() FROM execution.fill",
 		"INSERT INTO execution.fill SELECT 'account-2', execution_id, intent_id, 2, units, price, fee, filled_at, booked_at FROM execution.fill",
 		"UPDATE execution.policy_decision SET outcome = 'deny'",
 		"UPDATE execution.intent SET units = 0",

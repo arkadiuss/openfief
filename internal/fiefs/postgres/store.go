@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"strings"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -43,6 +44,22 @@ const uniqueViolation = "23505"
 func violates(err error, constraint string) bool {
 	pgErr, ok := errors.AsType[*pgconn.PgError](err)
 	return ok && pgErr.Code == uniqueViolation && pgErr.ConstraintName == constraint
+}
+
+// constraintClass is the class of the SQLSTATEs of a constraint or a trigger
+// that refuses a row.
+const constraintClass = "23"
+
+// asCorrupt returns err as app.ErrCorrupt when it is the rows' fault, and not the
+// database's: they don't fit the values they are read into, or a constraint
+// refuses what the domain made of them.
+func asCorrupt(err error) error {
+	pgErr, refused := errors.AsType[*pgconn.PgError](err)
+	_, unfit := errors.AsType[pgx.ScanArgError](err)
+	if unfit || (refused && strings.HasPrefix(pgErr.Code, constraintClass)) {
+		return fmt.Errorf("%w: %w", app.ErrCorrupt, err)
+	}
+	return err
 }
 
 // InTx runs fn in one transaction, which every store on the same DB joins
@@ -108,7 +125,7 @@ func (s *Store) Leased(ctx context.Context, sleeve app.SleeveID, c kernel.Curren
 	}
 	m, err := kernel.ParseMoney(total, c)
 	if err != nil {
-		return kernel.Money{}, fmt.Errorf("%w: %w", ErrCorrupt, err)
+		return kernel.Money{}, fmt.Errorf("%w: %w", app.ErrCorrupt, err)
 	}
 	return m, nil
 }

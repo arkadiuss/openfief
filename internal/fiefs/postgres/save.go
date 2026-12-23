@@ -122,7 +122,7 @@ func (s *Store) saveFief(ctx context.Context, c *app.Change) error {
 	case errors.Is(err, errRefused):
 		return app.ErrStale
 	case err != nil:
-		return fmt.Errorf("updating the fief: %w", err)
+		return fmt.Errorf("updating the fief: %w", asCorrupt(err))
 	}
 	return nil
 }
@@ -321,7 +321,7 @@ func (s *Store) send(ctx context.Context, b *pgx.Batch) error {
 	case violates(err, reservationKey):
 		return fiefs.ErrReservationExists
 	case err != nil:
-		return fmt.Errorf("writing the budget: %w", err)
+		return fmt.Errorf("writing the budget: %w", asCorrupt(err))
 	}
 	return nil
 }

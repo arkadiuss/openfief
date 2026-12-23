@@ -1574,3 +1574,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6f024d247520
+  - type: implements
+    from: SYM-m1-execution-postgres-store-store-unreadable
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T17:00:23.932Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42abd1d4fa57
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-store-unreadable
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T17:00:23.958Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c84c02c83d3
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-store-unreadable
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T17:00:23.985Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e15901c25f0

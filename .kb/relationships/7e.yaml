@@ -1301,3 +1301,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7d3c1b88baba
+  - type: implements
+    from: SYM-m1-execution-app-ledger-unbookedfill-event
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T16:59:00.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6d98c4ba3a4
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-unbookedfill-event
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T16:59:00.368Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-669fb6a68428
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-unbookedfill-event
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T16:59:00.418Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8fd6b2f625e

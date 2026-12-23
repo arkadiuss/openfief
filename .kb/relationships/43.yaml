@@ -1147,3 +1147,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e9ed4d5f564f
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-race-test-ledgerfixture-retrywhilerepaired
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T16:56:52.368Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e1d0c438d0d

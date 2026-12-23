@@ -1322,3 +1322,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3dcf560e5ce8
+  - type: implements
+    from: SYM-m1-execution-app-unreadable-budgetledger-bookkept
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T17:00:10.595Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a8721d4cd44
+  - type: covered_by
+    from: SYM-m1-execution-app-unreadable-budgetledger-bookkept
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T17:00:10.622Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a8796b3340c5
+  - type: covered_by
+    from: SYM-m1-execution-app-unreadable-budgetledger-bookkept
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T17:00:10.656Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa568f496a26

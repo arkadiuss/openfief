@@ -42,7 +42,7 @@ func scanFlow(row pgx.CollectableRow) (app.StoredFlow, error) {
 	d.currency = decode(d, currency, kernel.ParseCurrency)
 	f.Amount, f.At = d.money(amount), f.At.UTC()
 	if d.err != nil {
-		return app.StoredFlow{}, fmt.Errorf("%w: %w", ErrCorrupt, d.err)
+		return app.StoredFlow{}, fmt.Errorf("%w: %w", app.ErrCorrupt, d.err)
 	}
 	return f, nil
 }
