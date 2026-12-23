@@ -1,0 +1,102 @@
+# Builds the images a pull request can affect, exactly as images.yml builds them (multi-arch, SBOM, provenance),
+# and pushes and signs nothing. ci.yml calls it for pull requests and for manual runs off main; images.yml, which
+# pushes and signs, runs only on main and in releases.
+#
+# Why a second workflow and not images.yml with push false: a called workflow's jobs can only lower the permissions
+# the calling job grants, and GitHub checks every job of the called workflow against that grant when the run starts,
+# whatever its `if` says. images.yml's build job asks for packages: write and id-token: write, so a pull request's
+# call, which grants contents: read only, couldn't start. Signing stays in images.yml because the operator trusts its
+# identity, .github/workflows/images.yml@refs/heads/main (D-17, D-181); nothing here can sign, so nothing here needs
+# the repository guard. No job here may ask for a write permission: scripts/tests/reusable-signing-guard.test.sh fails
+# if a job a pull request can run does.
+#
+# The image list and the build steps mirror images.yml's discover and build jobs without push, login, cosign or
+# digest artifacts; a change to one belongs in the other. Both files are shared inputs of every image (tools/affected).
+name: Images (build only)
+
+on:
+  workflow_call:
+    inputs:
+      select:
+        description: Build only the images the change affects; false builds all
+        type: boolean
+        required: false
+        default: true
+      base:
+        description: With select, the revision to compare with (a pull request's base); empty builds all
+        type: string
+        required: false
+        default: ''
+
+permissions: {}
+
+jobs:
+  discover:
+    name: discover images
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      images: ${{ steps.select.outputs.images }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # select diffs against the base.
+          fetch-depth: ${{ inputs.select && '0' || '1' }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          tools: 'false'
+      - name: task ci:images:select
+        id: select
+        run: task ci:images:select PREFIX="$PREFIX" MODE="$MODE" ARG="$ARG" >>"$GITHUB_OUTPUT"
+        env:
+          PREFIX: ghcr.io/${{ github.repository }}
+          MODE: ${{ (inputs.select && inputs.base != '') && 'base' || 'all' }}
+          ARG: ${{ (inputs.select && inputs.base != '') && inputs.base || '-' }}
+
+  build:
+    name: image (${{ matrix.name }})
+    needs: discover
+    if: needs.discover.outputs.images != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    strategy:
+      # Each image finishes, so one failure doesn't hide another.
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.discover.outputs.images) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          tools: 'false'
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ${{ matrix.image }}
+          tags: |
+            type=sha,format=short
+            type=ref,event=branch
+            type=ref,event=pr
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: ${{ matrix.dockerfile }}
+          platforms: linux/amd64,linux/arm64
+          push: false
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          annotations: ${{ steps.meta.outputs.annotations }}
+          sbom: true
+          provenance: mode=max
+          # The GitHub Actions cache is scoped by branch: a pull request's entries are never read by main's builds.
+          cache-from: type=gha,scope=${{ matrix.name }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.name }}

@@ -1,14 +1,17 @@
 # Builds every image CI knows about: multi-arch (amd64, arm64), with an SBOM and provenance, and when
 # pushing, a keyless cosign signature on the digest (D-17) and the digest as an artifact (digest-<name>), which
-# the release's catalog job reads (D-88). Called by ci.yml and release.yml; `kind` limits it to plugins/* or
-# cmd/*, and `ref` builds another commit, such as the release commit that carries the catalog.
+# the release's catalog job reads (D-88). Called by ci.yml on main and by release.yml; `kind` limits it to plugins/*
+# or cmd/*, and `ref` builds another commit, such as the release commit that carries the catalog. Pull requests
+# build through images-build.yml instead, which asks for no write permission: GitHub won't start this workflow
+# from a caller that grants less than its build job asks for (docs/dev/pipeline.md#permissions). Signing stays
+# here, because verifiers trust this file's identity on main.
 #
 # With `select` (CI, not releases), only the images a change can affect are built (scripts/ci-images-select.sh,
 # tools/affected): an image is affected by its Dockerfile, the Go packages its binary imports and the files they
 # embed, and the inputs every image shares (go.mod, go.work, this workflow). When pushing, an unchanged image
 # keeps the digest images.yml signed for an earlier commit on main: the carry job tags that digest
 # sha-<commit> and main for this commit, after checking its signature, so the demo deploy finds a signed digest
-# for every image. Without `push`, an unchanged image is simply not built.
+# for every image. Without `push` (a release's dry run), an unchanged image is simply not built.
 #
 # Adding an image: put a Dockerfile at cmd/<name>/Dockerfile or plugins/<name>/Dockerfile (build context
 # is the repository root). `task ci:images` discovers it and it is published as ghcr.io/<owner>/<repo>/<name>.
@@ -43,7 +46,7 @@ on:
         required: false
         default: false
       base:
-        description: With select and without push, the revision to compare with (a pull request's base)
+        description: With select and without push, the revision to compare with
         type: string
         required: false
         default: ''

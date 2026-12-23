@@ -68,6 +68,11 @@ func TestChooseImages(t *testing.T) {
 			[]string{"build core", "build nbp-fx", "build ui"},
 		},
 		{
+			"the build-only images workflow rebuilds everything", found,
+			[]change{{path: ".github/workflows/images-build.yml"}},
+			[]string{"build core", "build nbp-fx", "build ui"},
+		},
+		{
 			"a Go file in no package rebuilds everything", found,
 			[]change{{path: "internal/gone/gone.go", deleted: true}},
 			[]string{"build core", "build nbp-fx", "build ui"},
