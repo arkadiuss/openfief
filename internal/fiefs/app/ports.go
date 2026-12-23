@@ -35,7 +35,7 @@ var (
 	// Nothing of it is stored.
 	ErrStale = errors.New("the fief has changed since it was read")
 	// ErrFillElsewhere reports a fill whose execution ID is already booked to
-	// another order. It is no repeat, so it fails instead of being ignored.
+	// another order of its account, or of its fief. It is no repeat, so it fails instead of being ignored.
 	ErrFillElsewhere = errors.New("the execution ID is booked to another order")
 )
 
@@ -108,8 +108,10 @@ type Decision struct {
 	Connection fiefs.Connection
 }
 
-// Fill is what booking one fill did, kept under its execution ID.
+// Fill is what booking one fill did, kept under its account and execution ID:
+// two brokers may use the same one.
 type Fill struct {
+	Account     ledger.AccountID
 	ID          fiefs.FillID
 	Reservation fiefs.ReservationID
 	Booking     fiefs.Booking

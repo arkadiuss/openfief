@@ -9,12 +9,12 @@ tags:
 origin:
   kind: agent
   ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-  recorded_at: '2026-12-23T15:44:04.563Z'
-semantic_text: A fill is booked to its order, its fief's budget and its lots in one transaction, once, whatever arrives at the same time and whenever it comes; one that no fief can take is kept apart once, with what booking it to its account needs, and its caller is told; one booked to another order is refused.
+  recorded_at: '2026-12-23T15:55:38.612Z'
+semantic_text: A fill is booked to its order, its fief's budget and its lots in one transaction, once, whatever arrives at the same time and whenever it comes; one that no fief can take is kept apart once, with what booking it to its account needs, and its caller is told; one booked to another order of its account is refused.
 rationale: A fill is always booked, keyed by the broker's execution ID, and one for a fief that is over belongs to its account (D-247), and a cancel's confirmation can cross it (D-249).
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 381db1a9cfd9a5d28d41db73d8ba230f6465a9a59ee37040d469fc1badaab1ad
+semantic_source_hash: 6d7fa9befae696a3c75cc1e78b15bdb174539633e0f48a7b5ddee7e72ae53c1e
 semantic_inventory:
   - claim_key: CLAIM-520B46D134FD894A
     claim_text: A fill is booked to its order, its fief's budget and its lots in one transaction, once, whatever arrives at the same time and whenever it comes
@@ -34,23 +34,23 @@ semantic_inventory:
       end: 256
     subjects:
       - execution.fill_booking_transaction
-  - claim_key: CLAIM-88DA2C85A742E7E2
-    claim_text: one booked to another order is refused
+  - claim_key: CLAIM-0B0D59FA7E5B4997
+    claim_text: one booked to another order of its account is refused
     role: descriptive
     status: missing
     span:
       start: 258
-      end: 296
+      end: 311
     subjects:
       - execution.fill_booking_transaction
 logic_claims:
   - CLAIM-520B46D134FD894A
   - CLAIM-F876429F5E27070D
-  - CLAIM-88DA2C85A742E7E2
+  - CLAIM-0B0D59FA7E5B4997
 id: REQ-execution-fill-booked-in-one-transaction
 type: req
 ---
-A fill is booked to its order, its fief's budget and its lots in one transaction, once, whatever arrives at the same time and whenever it comes; one that no fief can take is kept apart once, with what booking it to its account needs, and its caller is told; one booked to another order is refused.
+A fill is booked to its order, its fief's budget and its lots in one transaction, once, whatever arrives at the same time and whenever it comes; one that no fief can take is kept apart once, with what booking it to its account needs, and its caller is told; one booked to another order of its account is refused.
 
 ## Context
 

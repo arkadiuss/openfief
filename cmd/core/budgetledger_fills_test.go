@@ -9,6 +9,8 @@ import (
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
 	"github.com/arkadiuss/openfief/internal/fiefs"
+	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
 // lateFill is a fill of one unit that comes when it isn't expected.
@@ -240,6 +242,42 @@ func TestFillIsBookedWithItsFeeUnchecked(t *testing.T) {
 		t.Errorf("the breach is stored as %q", got)
 	}
 	f.get(t, "fief-1")
+}
+
+// TestAccountsKeepTheirOwnExecutionIDs checks that fills with one execution ID on
+// two accounts are both booked, a repeat of each is found, and the ID is still
+// refused for another order of either account.
+func TestAccountsKeepTheirOwnExecutionIDs(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	accounts := map[fiefs.ID]ledger.AccountID{"fief-1": "account-1", "fief-2": "account-2"}
+	for fief, account := range accounts {
+		f.open(t, fief, "5000", fiefs.ModeAutotrade)
+		i := f.route(t, fief, string(fief)+"-buy", execution.SideBuy, 2)
+		order := orderOf(&i)
+		order.Account = account
+		for n := range 2 {
+			booked, err := f.ledger.Fill(t.Context(), i.ID, order, f.fillOf(t, "exec-1", 1))
+			noErr(t, "filling", err)
+			if booked.Repeated != (n == 1) {
+				t.Errorf("%s: report %d of the fill was repeated: %t", fief, n, booked.Repeated)
+			}
+		}
+		other := f.route(t, fief, string(fief)+"-other", execution.SideBuy, 1)
+		order = orderOf(&other)
+		order.Account = account
+		if _, err := f.ledger.Fill(t.Context(), other.ID, order, f.fillOf(t, "exec-1", 1)); !errors.Is(err, fiefsapp.ErrFillElsewhere) {
+			t.Errorf("%s: the ID for another order: %v, want ErrFillElsewhere", fief, err)
+		}
+		if got := f.usage(t, fief); got != "202.5 100 0.5 1" {
+			t.Errorf("%s: usage is %s, want one unit booked, one still reserved and the other buy", fief, got)
+		}
+	}
+	for _, table := range []string{"execution.fill", "fiefs.booking", "fiefs.lot"} {
+		if n := one[int](t, f, "SELECT count(*) FROM "+table+" WHERE execution_id = 'exec-1'"); n != len(accounts) {
+			t.Errorf("%s has %d rows of the ID, want one per account", table, n)
+		}
+	}
 }
 
 // TestUnexplainedFillDoesNotBlockItsRealIntent checks that a fill kept for an

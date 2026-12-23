@@ -53,21 +53,26 @@ CREATE TABLE execution.broker_order (
     confirmed_filled execution.units NOT NULL,
     for_reconciler   boolean NOT NULL,
     created_at       timestamptz NOT NULL,
-    changed_at       timestamptz NOT NULL
+    changed_at       timestamptz NOT NULL,
+    UNIQUE (intent_id, account_id)
 );
 CREATE UNIQUE INDEX broker_order_broker_id ON execution.broker_order (account_id, broker_order_id) WHERE broker_order_id <> '';
 
--- One row per fill the broker reported, under its execution ID, so a fill reported again is not a second one (D-247).
+-- One row per fill the broker reported, under its account and execution ID, so a fill reported again is not a second
+-- one (D-247), and one of another broker's with the same ID is not taken for it.
 CREATE TABLE execution.fill (
-    execution_id text PRIMARY KEY CHECK (execution_id <> ''),
-    intent_id    text NOT NULL REFERENCES execution.broker_order (intent_id),
+    account_id   text NOT NULL CHECK (account_id <> ''),
+    execution_id text NOT NULL CHECK (execution_id <> ''),
+    intent_id    text NOT NULL,
     seq          integer NOT NULL CHECK (seq >= 1),
     units        execution.units  NOT NULL CHECK (units > 0),
     price        execution.amount NOT NULL CHECK (price > 0),
     fee          execution.amount NOT NULL,
     filled_at    timestamptz NOT NULL,
     booked_at    timestamptz NOT NULL,
-    UNIQUE (intent_id, seq)
+    PRIMARY KEY (account_id, execution_id),
+    UNIQUE (intent_id, seq),
+    FOREIGN KEY (intent_id, account_id) REFERENCES execution.broker_order (intent_id, account_id)
 );
 
 -- The fills no fief took, each with all that booking it to the account's ledger takes: those of a fief handed over or

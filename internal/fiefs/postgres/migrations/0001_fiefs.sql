@@ -84,28 +84,31 @@ CREATE TABLE fiefs.holding (
 
 -- The lots of a fief's holdings, each opened by the fill of a buy. Their cost adds up to the fief's.
 CREATE TABLE fiefs.lot (
-    execution_id text PRIMARY KEY CHECK (execution_id <> ''),
+    execution_id text NOT NULL CHECK (execution_id <> ''),
     fief_id      text NOT NULL,
     isin         text NOT NULL,
     symbol       text NOT NULL,
     opened       date NOT NULL,
     units        fiefs.units  NOT NULL CHECK (units > 0),
     cost         fiefs.amount NOT NULL,
+    PRIMARY KEY (fief_id, execution_id),
     FOREIGN KEY (fief_id, isin, symbol) REFERENCES fiefs.holding (fief_id, isin, symbol) DEFERRABLE INITIALLY DEFERRED
 );
-CREATE INDEX lot_fief ON fiefs.lot (fief_id);
 
--- One row per fill booked, under the broker's execution ID, so a fill is booked once (D-247), with what it sold that
--- the fief didn't hold. What it swept or compounded is in cash_flow.
+-- One row per fill booked, under its account and the broker's execution ID, so a fill is booked once (D-247) and two
+-- brokers may use the same ID, with what it sold that the fief didn't hold. What it swept or compounded is in
+-- cash_flow. A fief trades on one account, so the ID alone names a fill within it.
 CREATE TABLE fiefs.booking (
-    execution_id          text PRIMARY KEY CHECK (execution_id <> ''),
+    account_id            text NOT NULL CHECK (account_id <> ''),
+    execution_id          text NOT NULL CHECK (execution_id <> ''),
     fief_id               text NOT NULL REFERENCES fiefs.fief (fief_id),
     reservation_id        text NOT NULL REFERENCES fiefs.reservation (reservation_id),
     unattributed_units    fiefs.units  NOT NULL,
     unattributed_proceeds fiefs.amount NOT NULL,
-    booked_at             timestamptz  NOT NULL
+    booked_at             timestamptz  NOT NULL,
+    PRIMARY KEY (account_id, execution_id),
+    CONSTRAINT booking_fief_fill UNIQUE (fief_id, execution_id)
 );
-CREATE INDEX booking_fief ON fiefs.booking (fief_id);
 
 -- Every breach on a fief's history, numbered from 1. execution_id is empty for one raised outside a fill.
 CREATE TABLE fiefs.breach (
@@ -128,8 +131,9 @@ CREATE TABLE fiefs.cash_flow (
     -- Whether it moved money into or out of an open fief, which moves the drawdown limit's peak too (D-272).
     moves_value  boolean NOT NULL GENERATED ALWAYS AS (kind IN ('raised', 'lowered', 'swept', 'topped_up')) STORED,
     -- The fill whose gain it is.
-    execution_id text REFERENCES fiefs.booking (execution_id),
+    execution_id text,
     at           timestamptz NOT NULL,
+    FOREIGN KEY (fief_id, execution_id) REFERENCES fiefs.booking (fief_id, execution_id),
     CONSTRAINT cash_flow_gain_has_fill CHECK ((kind IN ('compounded', 'swept')) = (execution_id IS NOT NULL))
 );
 CREATE INDEX cash_flow_fief ON fiefs.cash_flow (fief_id, flow_id);

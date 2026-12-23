@@ -298,9 +298,9 @@ func queueFill(b *pgx.Batch, c *app.Change) error {
 		return err
 	}
 	b.Queue(`
-		INSERT INTO fiefs.booking (execution_id, fief_id, reservation_id, unattributed_units, unattributed_proceeds, booked_at)
-		VALUES ($1, $2, $3, $4, $5, $6)`,
-		string(c.Fill.ID), string(c.Next.ID), string(c.Fill.Reservation), n[0], n[1], c.At)
+		INSERT INTO fiefs.booking (account_id, execution_id, fief_id, reservation_id, unattributed_units, unattributed_proceeds, booked_at)
+		VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+		string(c.Fill.Account), string(c.Fill.ID), string(c.Next.ID), string(c.Fill.Reservation), n[0], n[1], c.At)
 	return nil
 }
 

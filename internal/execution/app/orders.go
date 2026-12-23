@@ -182,6 +182,9 @@ func (s *step) bookOrder(p *Placed, o *execution.Order, f *execution.Fill, fees 
 	if booked.Booking, err = s.book(&p.Intent, f, found.Breaches, fees); err != nil {
 		return err
 	}
+	if s.fill != nil {
+		s.fill.Account = o.Account
+	}
 	if booked.Booking.OutsideFief {
 		s.unbooked = &UnbookedFill{Why: WhyOutsideFief, Intent: p.Intent, Account: o.Account, Order: o.BrokerID, Fill: *f}
 	}

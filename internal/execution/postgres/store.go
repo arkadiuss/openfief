@@ -236,8 +236,9 @@ func (s *Store) queueOrder(ctx context.Context, b *pgx.Batch, o *execution.Order
 			return err
 		}
 		b.Queue(`
-			INSERT INTO execution.fill (execution_id, intent_id, seq, units, price, fee, filled_at, booked_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
-			string(f.ID), string(o.Intent), j+1, n[0], n[1], n[2], f.At, at)
+			INSERT INTO execution.fill (account_id, execution_id, intent_id, seq, units, price, fee, filled_at, booked_at)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+			string(o.Account), string(f.ID), string(o.Intent), j+1, n[0], n[1], n[2], f.At, at)
 	}
 	return nil
 }
