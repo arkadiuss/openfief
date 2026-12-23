@@ -1308,3 +1308,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4387336e9848
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-storesigned
+    to: TEST-identity-approval-taker-limit-app
+    created_at: 2026-12-23T23:44:04.120Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a9234980c56
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-storesigned
+    to: TEST-identity-approval-taker-limit-postgres
+    created_at: 2026-12-23T23:44:04.169Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-849ab5a59563
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-storesigned
+    to: REQ-identity-approval-taker-limit
+    created_at: 2026-12-23T23:44:04.212Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0168192edf72

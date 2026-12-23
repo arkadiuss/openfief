@@ -1518,3 +1518,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4cd961656a3a
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalkinds-approvalkinds-takertimeout
+    to: TEST-identity-approval-taker-limit-app
+    created_at: 2026-12-23T23:41:52.655Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5a2ca92e45b
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalkinds-approvalkinds-takertimeout
+    to: TEST-identity-approval-taker-limit-postgres
+    created_at: 2026-12-23T23:41:52.702Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fe95da2481b
+  - type: implements
+    from: SYM-approval-identity-app-approvalkinds-approvalkinds-takertimeout
+    to: REQ-identity-approval-taker-limit
+    created_at: 2026-12-23T23:41:52.759Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4477f0271a8a

@@ -1385,3 +1385,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-49c21b5cdfb7
+  - type: executable_for
+    from: SYM-approval-identity-app-approvaltakerlimit-test-approvalfixture-wantnottaken
+    to: TEST-identity-approval-taker-limit-app
+    created_at: 2026-12-23T23:42:17.333Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9c2aef7c711
+  - type: covered_by
+    from: SYM-approval-identity-app-approvaltries-try
+    to: TEST-identity-approval-taker-limit-app
+    created_at: 2026-12-23T23:43:01.280Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2058f50db8d8
+  - type: covered_by
+    from: SYM-approval-identity-app-approvaltries-try
+    to: TEST-identity-approval-containment-app
+    created_at: 2026-12-23T23:43:01.326Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd5e1365480f
+  - type: implements
+    from: SYM-approval-identity-app-approvaltries-try
+    to: REQ-identity-approval-taker-limit
+    created_at: 2026-12-23T23:43:01.375Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad8b4e9fcf46
+  - type: implements
+    from: SYM-approval-identity-app-approvaltries-try
+    to: REQ-identity-approval-end-stands
+    created_at: 2026-12-23T23:43:01.400Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf69358009d8

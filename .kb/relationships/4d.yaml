@@ -1469,24 +1469,3 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-71291913e807
-  - type: covered_by
-    from: SYM-approval-identity-app-approvalends-endertry
-    to: TEST-identity-approval-containment-app
-    created_at: 2026-12-23T23:17:05.511Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-97c651a2bea1
-  - type: covered_by
-    from: SYM-approval-identity-app-approvalends-endertry
-    to: TEST-identity-approval-containment-postgres
-    created_at: 2026-12-23T23:17:05.557Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-81abff1ce1f3
-  - type: implements
-    from: SYM-approval-identity-app-approvalends-endertry
-    to: REQ-identity-approval-end-stands
-    created_at: 2026-12-23T23:17:05.588Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f027f3ed2e9f

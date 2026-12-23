@@ -1308,3 +1308,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c1a137a91ec8
+  - type: specified_by
+    from: REQ-identity-approval-taker-limit
+    to: SCEN-identity-approval-taker-limit
+    created_at: 2026-12-23T23:41:47.181Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed7d0ac296a7

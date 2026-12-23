@@ -250,41 +250,55 @@ func (a *Auth) signedApproval(ctx context.Context, o identity.Origin, stored *id
 	return &signedApproval{signature: sig, was: keys[i], used: used}, nil
 }
 
-// storeApproval approves stored with signed in the session s, in one
-// transaction, and has the kind's taker act on it, if it has one. It takes the
-// passkey, then the session, the order removing a passkey takes them in, then
-// the taker's records and last the approval, the order a kill takes those in,
-// so none waits for another in a circle. The passkey's use is kept even when
-// the approval is not taken: its counter moved.
+// storeApproval approves stored with signed in the session s, and has the kind's
+// taker act on it, if it has one. signed then says what came of it.
 func (a *Auth) storeApproval(ctx context.Context, s *identity.Session, stored *identity.Approval, signed *signedApproval) error {
 	next, err := stored.Approve(a.now().UTC(), s.ID, &signed.signature)
 	if err != nil {
 		return fmt.Errorf("%w: %w", ErrApprovalNotOpen, err)
 	}
 	signed.approval = next
-	err = within(ctx, a.store, func(ctx context.Context) error {
-		if useErr := a.store.UsePasskey(ctx, &signed.was, &signed.used); useErr != nil {
-			return fmt.Errorf("recording the passkey's use: %w", useErr)
+	if a.kinds[stored.Request.Item.Kind].Taker == nil {
+		err = a.storeSigned(ctx, s, signed, func(ctx context.Context) (identity.Approval, error) {
+			decideErr := a.decide(ctx, ownerActor(s), stored.State, &next, identity.Ref{Kind: identity.RefPasskey, ID: signed.used.ID()})
+			return next, decideErr
+		})
+	} else {
+		var taken *signedApproval
+		if taken, err = a.takeApart(ctx, s, stored, signed); err == nil {
+			*signed = *taken
 		}
-		if holdErr := a.holdSession(ctx, s); holdErr != nil {
-			return holdErr
-		}
-		taker := a.kinds[stored.Request.Item.Kind].Taker
-		if taker == nil {
-			return a.decide(ctx, ownerActor(s), stored.State, &next, identity.Ref{Kind: identity.RefPasskey, ID: signed.used.ID()})
-		}
-		var takeErr error
-		next, takeErr = a.takeApproval(ctx, taker, s, stored, signed)
-		return takeErr
-	})
+	}
 	if errors.Is(err, ErrUnknownPasskey) {
 		return fmt.Errorf("%w: %w", ErrAuthenticationFailed, err)
 	}
 	if err != nil {
 		return approvalNotStored(err)
 	}
-	signed.approval = next
 	return nil
+}
+
+// storeSigned stores the passkey's use and what store does with the approval of
+// signed, which becomes what store returns, in one transaction. It takes the
+// passkey, then the session, the order removing a passkey takes them in, then
+// the taker's records and last the approval, the order a kill takes those in,
+// so none waits for another in a circle. The passkey's use is kept even when
+// the approval is not taken: its counter moved.
+func (a *Auth) storeSigned(ctx context.Context, s *identity.Session, signed *signedApproval, store func(ctx context.Context) (identity.Approval, error)) error {
+	return within(ctx, a.store, func(ctx context.Context) error {
+		if err := a.store.UsePasskey(ctx, &signed.was, &signed.used); err != nil {
+			return fmt.Errorf("recording the passkey's use: %w", err)
+		}
+		if err := a.holdSession(ctx, s); err != nil {
+			return err
+		}
+		next, err := store(ctx)
+		if err != nil {
+			return err
+		}
+		signed.approval = next
+		return nil
+	})
 }
 
 // decide stores next, the decision of by on an approval in the state was, with

@@ -951,3 +951,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-821145f5aae4
+  - type: covered_by
+    from: SYM-approval-identity-app-approvaltries-hungtries-giveup
+    to: TEST-identity-approval-taker-limit-app
+    created_at: 2026-12-23T23:43:39.222Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39ea4b22e9d7
+  - type: covered_by
+    from: SYM-approval-identity-app-approvaltries-hungtries-giveup
+    to: TEST-identity-approval-containment-app
+    created_at: 2026-12-23T23:43:39.267Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5540aade731
+  - type: implements
+    from: SYM-approval-identity-app-approvaltries-hungtries-giveup
+    to: REQ-identity-approval-taker-limit
+    created_at: 2026-12-23T23:43:39.290Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5798cb471b1a
+  - type: implements
+    from: SYM-approval-identity-app-approvaltries-hungtries-giveup
+    to: REQ-identity-approval-end-stands
+    created_at: 2026-12-23T23:43:39.316Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-484bb52aea75

@@ -1434,3 +1434,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-051eb748c389
+  - type: covered_by
+    from: SYM-approval-identity-app-approvaltaking-approvalkinds-take
+    to: TEST-identity-approval-taker-limit-app
+    created_at: 2026-12-23T23:42:42.310Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-309b6664dfc8
+  - type: covered_by
+    from: SYM-approval-identity-app-approvaltaking-approvalkinds-take
+    to: TEST-identity-approval-taker-limit-postgres
+    created_at: 2026-12-23T23:42:42.376Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ebd3fa40657e
+  - type: implements
+    from: SYM-approval-identity-app-approvaltaking-approvalkinds-take
+    to: REQ-identity-approval-taker-limit
+    created_at: 2026-12-23T23:42:42.423Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1705f155890c

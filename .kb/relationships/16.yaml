@@ -1343,3 +1343,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-65b4a5936c76
+  - type: covered_by
+    from: SYM-approval-identity-app-approvaltries-hungtries-has
+    to: TEST-identity-approval-taker-limit-app
+    created_at: 2026-12-23T23:43:26.024Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66ffce3df52d
+  - type: covered_by
+    from: SYM-approval-identity-app-approvaltries-hungtries-has
+    to: TEST-identity-approval-containment-app
+    created_at: 2026-12-23T23:43:26.076Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0b87c71c6fb
+  - type: implements
+    from: SYM-approval-identity-app-approvaltries-hungtries-has
+    to: REQ-identity-approval-taker-limit
+    created_at: 2026-12-23T23:43:26.122Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24d280e4bf70
+  - type: implements
+    from: SYM-approval-identity-app-approvaltries-hungtries-has
+    to: REQ-identity-approval-end-stands
+    created_at: 2026-12-23T23:43:26.142Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d0ae533892f

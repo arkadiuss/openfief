@@ -37,8 +37,10 @@ type memAuthStore struct {
 	audit      []identity.AuditEntry
 	// auditFail, when set, is what AppendAudit returns instead of writing.
 	auditFail error
-	grants    []identity.Grant
-	cutover   bool
+	// beforeCommit, when set, runs before each transaction commits.
+	beforeCommit func()
+	grants       []identity.Grant
+	cutover      bool
 	// viewers are the people besides the owner.
 	viewers []identity.Person
 	// approvals are the approvals by ID (approvalstore_test.go).
@@ -308,6 +310,9 @@ func (m *memAuthStore) Atomically(ctx context.Context, fn func(ctx context.Conte
 	}
 	m.mu.Unlock()
 	err := fn(ctx)
+	if err == nil && m.beforeCommit != nil {
+		m.beforeCommit()
+	}
 	if err != nil {
 		m.mu.Lock()
 		m.owner, m.passkeys, m.ceremonies, m.codes, m.sessions, m.audit =

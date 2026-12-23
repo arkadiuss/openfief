@@ -67,12 +67,16 @@ func (t approvalTable) ClaimEnd(ctx context.Context, owed *identity.OwedEnd, nex
 	return tag.RowsAffected() == 1, nil
 }
 
-// LimitIdle has PostgreSQL end the session, and with it the transaction ctx
-// carries, once it sat idle in it for limit. It holds until the transaction
-// ends, in place of the connection's own setting.
-func (t approvalTable) LimitIdle(ctx context.Context, limit time.Duration) error {
-	if _, err := t.on(ctx).Exec(ctx, `SELECT set_config('idle_in_transaction_session_timeout', $1, true)`, strconv.FormatInt(limit.Milliseconds(), 10)); err != nil {
-		return fmt.Errorf("limiting how long a transaction may sit idle: %w", err)
+// LimitTransaction has PostgreSQL end the session, and with it the transaction
+// ctx carries, once it sat idle in it for limit, and end a statement that runs
+// that long. From version 17 on it also ends the session once limit is over,
+// whatever it does. It holds until the transaction ends, in place of the
+// connection's own settings.
+func (t approvalTable) LimitTransaction(ctx context.Context, limit time.Duration) error {
+	if _, err := t.on(ctx).Exec(ctx, `SELECT set_config(name, $1, true) FROM pg_settings
+		WHERE name IN ('idle_in_transaction_session_timeout', 'statement_timeout', 'transaction_timeout')`,
+		strconv.FormatInt(limit.Milliseconds(), 10)); err != nil {
+		return fmt.Errorf("limiting a transaction: %w", err)
 	}
 	return nil
 }

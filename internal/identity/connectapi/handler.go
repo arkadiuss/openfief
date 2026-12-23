@@ -159,6 +159,7 @@ func toConnectError(ctx context.Context, log *slog.Logger, err error) *connect.E
 		{app.ErrApprovalNotOpen, connect.CodeFailedPrecondition},
 		{app.ErrLastPasskey, connect.CodeFailedPrecondition},
 		{app.ErrNotFound, connect.CodeNotFound},
+		{app.ErrTakerTimeout, connect.CodeUnavailable},
 		{app.ErrGrantNotProjected, connect.CodeUnavailable},
 		{app.ErrDirectoryUnknown, connect.CodeUnavailable},
 	}

@@ -4,14 +4,30 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"time"
 
 	"github.com/arkadiuss/openfief/internal/identity"
 )
 
-// ErrApprovalTaker reports an ApprovalTaker that broke its contract, such as
-// saying an approval was taken without having called approve. Nothing it did is
-// kept.
-var ErrApprovalTaker = errors.New("the approval's taker broke its contract")
+const (
+	// DefaultTakerTimeout is how long an ApprovalTaker may take, unless its
+	// kind's rules say otherwise, and maxTakerTimeout the most they may say: the
+	// removal of the passkey that signs waits for it.
+	DefaultTakerTimeout = 10 * time.Second
+	maxTakerTimeout     = 30 * time.Second
+)
+
+// Errors of an ApprovalTaker, whose approval is then not taken: nothing it did
+// is kept, and the request stays open.
+var (
+	// ErrApprovalTaker reports one that broke its contract, such as saying an
+	// approval was taken without having called approve.
+	ErrApprovalTaker = errors.New("the approval's taker broke its contract")
+	// ErrTakerPanicked reports one that panicked.
+	ErrTakerPanicked = errors.New("the approval's taker panicked")
+	// ErrTakerTimeout reports one that did not return in its time.
+	ErrTakerTimeout = errors.New("the approval was not taken in time")
+)
 
 // errVerdictNotTaken rolls back what a taker did before it said "not taken".
 var errVerdictNotTaken = errors.New("the approval was not taken")
@@ -37,7 +53,10 @@ type Approve func(ctx context.Context, item *identity.ApprovalItem) error
 //   - identity.ApprovalNotTaken, with the rule that can't be checked and why.
 //     What it wrote is rolled back, and the request stays open.
 //
-// An error rolls back everything, and the request stays open too. In no case
+// An error rolls back everything, and the request stays open too. So do a panic
+// and not returning in its time (ApprovalRules.TakerTimeout), whatever it does
+// or says afterwards: the owner must be able to remove the passkey that signs,
+// which waits for this transaction. It heeds ctx. In no case
 // but the first is the signature kept or ever accepted again, and the audit log
 // says that it was spent.
 //
@@ -53,12 +72,75 @@ type takingKey struct{}
 // taking is one call of a taker: over when it returned.
 type taking struct{ over bool }
 
-// takeApproval has taker act on signed, a verified approval of stored in the
+// takeApart stores what storeSigned does with the kind's taker, in a transaction
+// that a goroutine owns from its start to its end, and returns what it came to.
+// It waits for the taker no longer than it may take. After that the approval is
+// not taken: the database ends the transaction, which gives back the passkey and
+// the session, and what the taker still says is rolled back.
+func (a *Auth) takeApart(ctx context.Context, s *identity.Session, stored *identity.Approval, from *signedApproval) (*signedApproval, error) {
+	kind, signed := stored.Request.Item.Kind, *from // the goroutine's own
+	t, asked := newTry(stored.Request.ID, kind), make(chan struct{})
+	go func() {
+		err := ErrTakerPanicked
+		defer func() {
+			if recover() != nil { // what it says may quote a record (GR-12)
+				err = ErrTakerPanicked
+			}
+			a.hungTakers.returned(t)
+			t.done <- err
+		}()
+		err = a.storeSigned(ctx, s, &signed, func(ctx context.Context) (identity.Approval, error) {
+			if a.hungTakers.has(t.id, kind) {
+				return identity.Approval{}, fmt.Errorf("%w: it hasn't returned since an earlier approval", ErrTakerTimeout)
+			}
+			if err := a.store.LimitTransaction(ctx, a.kinds.takerTimeout(kind)+tryGrace); err != nil {
+				return identity.Approval{}, fmt.Errorf("limiting the transaction: %w", err)
+			}
+			close(asked)
+			return a.takeApproval(ctx, t, s, stored, &signed)
+		})
+	}()
+	select { // until then it waits for the passkey, as any use of it does
+	case err := <-t.done:
+		return &signed, err
+	case <-asked:
+	}
+	if ok, err := a.hungTakers.await(ctx, t, a.kinds.takerTimeout(kind)); ok {
+		return &signed, err
+	}
+	return nil, ErrTakerTimeout // signed is still the goroutine's
+}
+
+// take has the taker of request's kind act in its time, and fails when it panics
+// or returns later than that, whatever it says then.
+func (k ApprovalKinds) take(ctx context.Context, request *identity.ApprovalRequest, approve Approve) (identity.ApprovalVerdict, error) {
+	kind := request.Item.Kind
+	ctx, cancel := context.WithTimeout(ctx, k.takerTimeout(kind))
+	defer cancel()
+	verdict, err := identity.ApprovalVerdict{}, ErrTakerPanicked
+	func() {
+		defer func() {
+			if recover() != nil { // what it says may quote a record (GR-12)
+				err = ErrTakerPanicked
+			}
+		}()
+		verdict, err = k[kind].Taker.TakeApproval(ctx, request, approve)
+	}()
+	switch {
+	case ctx.Err() != nil:
+		return identity.ApprovalVerdict{}, errors.Join(ErrTakerTimeout, err)
+	case err != nil:
+		return identity.ApprovalVerdict{}, fmt.Errorf("the taker: %w", err)
+	}
+	return verdict, nil
+}
+
+// takeApproval has the taker of stored's kind act, as t, on signed, a verified approval of stored in the
 // session s, inside the transaction ctx carries, and returns the approval as it
 // is then.
-func (a *Auth) takeApproval(ctx context.Context, taker ApprovalTaker, s *identity.Session, stored *identity.Approval, signed *signedApproval) (identity.Approval, error) {
+func (a *Auth) takeApproval(ctx context.Context, t *try, s *identity.Session, stored *identity.Approval, signed *signedApproval) (identity.Approval, error) {
 	id := stored.Request.ID
-	verdict, err := a.askTaker(ctx, taker, s, stored, signed)
+	verdict, err := a.askTaker(ctx, t, s, stored, signed)
 	switch {
 	case errors.Is(err, errVerdictNotTaken):
 		signed.notTaken = &verdict
@@ -75,15 +157,15 @@ func (a *Auth) takeApproval(ctx context.Context, taker ApprovalTaker, s *identit
 	return a.takenApproval(ctx, id)
 }
 
-// askTaker returns taker's verdict, with what it wrote kept or, on an error,
+// askTaker returns the verdict of the taker of stored's kind, called as t, with what it wrote kept or, on an error,
 // which errVerdictNotTaken is, rolled back.
-func (a *Auth) askTaker(ctx context.Context, taker ApprovalTaker, s *identity.Session, stored *identity.Approval, signed *signedApproval) (identity.ApprovalVerdict, error) {
+func (a *Auth) askTaker(ctx context.Context, t *try, s *identity.Session, stored *identity.Approval, signed *signedApproval) (identity.ApprovalVerdict, error) {
 	id := stored.Request.ID
 	var verdict identity.ApprovalVerdict
 	err := within(ctx, a.store, func(ctx context.Context) error {
 		called, this := false, &taking{}
 		var err error
-		verdict, err = taker.TakeApproval(context.WithValue(ctx, takingKey{}, this), &stored.Request, func(ctx context.Context, item *identity.ApprovalItem) error {
+		verdict, err = a.kinds.take(context.WithValue(ctx, takingKey{}, this), &stored.Request, func(ctx context.Context, item *identity.ApprovalItem) error {
 			if in, ok := ctx.Value(takingKey{}).(*taking); !ok || in != this || this.over {
 				return fmt.Errorf("%w: approve was called outside the approval's transaction", ErrApprovalTaker)
 			}
@@ -93,6 +175,9 @@ func (a *Auth) askTaker(ctx context.Context, taker ApprovalTaker, s *identity.Se
 		this.over = true
 		if err != nil {
 			return fmt.Errorf("taking approval %s: %w", id, err)
+		}
+		if !a.hungTakers.settle(t) {
+			return fmt.Errorf("taking approval %s: %w", id, ErrTakerTimeout)
 		}
 		return checkVerdict(id, verdict, called)
 	})

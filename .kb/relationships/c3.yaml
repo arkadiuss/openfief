@@ -1322,3 +1322,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-82bc6bc113dd
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvalends-approvaltable-limittransaction
+    to: TEST-identity-approval-taker-limit-postgres
+    created_at: 2026-12-23T23:44:10.256Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a205286ad3d6
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvalends-approvaltable-limittransaction
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T23:44:10.299Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36754f0f6b6c
+  - type: implements
+    from: SYM-approval-identity-postgres-approvalends-approvaltable-limittransaction
+    to: REQ-identity-approval-taker-limit
+    created_at: 2026-12-23T23:44:10.341Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af72381aa441
+  - type: implements
+    from: SYM-approval-identity-postgres-approvalends-approvaltable-limittransaction
+    to: REQ-identity-approval-end-stands
+    created_at: 2026-12-23T23:44:10.362Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32742a352b51

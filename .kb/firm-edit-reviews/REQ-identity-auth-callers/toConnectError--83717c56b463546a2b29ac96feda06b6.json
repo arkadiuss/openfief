@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/connectapi/handler.go",
   "symbol": "toConnectError",
   "verdict": "keeps",
-  "note": "One more error in the table: a request that is no longer open is FAILED_PRECONDITION. Who may call is decided by CallerInterceptor before, unchanged, and a refused caller still gets PERMISSION_DENIED. Agent's review, not shown to the author.",
+  "note": "It only gives one more error, a taker out of time, the unavailable code; who may call the services is checked elsewhere and is unchanged. Agent's review, not shown to the author.",
   "statementHash": "sha256:75671b5881e24a5c11f41d32b87d734f7eba81c9d338fe623bba825e9ddaf38d",
-  "codeHash": "sha256:0a045f1c771b49c522f9405d0716b5cd1ec169db62de0f96c613b3e5319afb52",
+  "codeHash": "sha256:e78f6a3ec4b7b598d5b2c81e626a324b4475afb2b64c06d4fee3605d8f404c86",
   "startLine": 147,
-  "endLine": 177,
-  "recordedAt": "2026-12-23T18:41:50.563Z"
+  "endLine": 178,
+  "recordedAt": "2026-12-23T23:47:48.412Z"
 }

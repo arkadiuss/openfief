@@ -70,7 +70,8 @@ type Auth struct {
 	grants     *Grants
 	outbox     ChangeOutbox
 	kinds      ApprovalKinds
-	hung       *hungEnders
+	hung       *hungTries // of enders
+	hungTakers *hungTries
 }
 
 // AuthOption configures the auth use cases.
@@ -103,7 +104,7 @@ func NewAuth(store AuthStore, ceremonies Ceremonies, tokens *Tokens, demo DemoMa
 	if random == nil {
 		random = rand.Reader
 	}
-	a := &Auth{store: store, ceremonies: ceremonies, tokens: tokens, demo: demo, cfg: cfg, now: now, random: random, hung: newHungEnders()}
+	a := &Auth{store: store, ceremonies: ceremonies, tokens: tokens, demo: demo, cfg: cfg, now: now, random: random, hung: newHungTries(), hungTakers: newHungTries()}
 	for _, o := range opts {
 		o(a)
 	}

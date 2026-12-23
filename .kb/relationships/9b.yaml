@@ -1308,3 +1308,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-231f014e4848
+  - type: executable_for
+    from: SYM-approval-identity-app-approvaltakerlimit-test-testslowcommitiswaitedfor
+    to: TEST-identity-approval-taker-limit-app
+    created_at: 2026-12-23T23:42:29.951Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2835ede3255

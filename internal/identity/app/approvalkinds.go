@@ -39,6 +39,9 @@ type ApprovalRules struct {
 	// an approval waits, approved, for the context to use it (Approvals.Use). A
 	// kind that authorizes orders must have one (ApprovalTaker).
 	Taker ApprovalTaker
+	// TakerTimeout is how long Taker may take; zero is DefaultTakerTimeout, and
+	// more than half a minute counts as that.
+	TakerTimeout time.Duration
 	// Ender lets go of what the context holds for a request that ends without
 	// its change. Nil is for a kind that holds nothing.
 	Ender ApprovalEnder
@@ -115,6 +118,11 @@ func (k ApprovalKinds) check(kind identity.ApprovalKind) error {
 func (k ApprovalKinds) owes(kind identity.ApprovalKind) bool {
 	rules, served := k[kind]
 	return !served || rules.Ender != nil
+}
+
+// takerTimeout returns how long the ApprovalTaker of kind may take.
+func (k ApprovalKinds) takerTimeout(kind identity.ApprovalKind) time.Duration {
+	return min(cmp.Or(k[kind].TakerTimeout, DefaultTakerTimeout), maxTakerTimeout)
 }
 
 // enderTimeout returns how long the ApprovalEnder of kind may take.

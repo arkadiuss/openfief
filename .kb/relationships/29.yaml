@@ -1371,3 +1371,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-42eb997e843d
+  - type: verified_by
+    from: SCEN-identity-approval-taker-limit
+    to: TEST-identity-approval-taker-limit-app
+    created_at: 2026-12-23T23:41:44.989Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9e92a12db43
+  - type: verified_by
+    from: SCEN-identity-approval-taker-limit
+    to: TEST-identity-approval-taker-limit-postgres
+    created_at: 2026-12-23T23:41:45.078Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-936c19ca30f0
