@@ -1287,3 +1287,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3e98498602f4
+  - type: verified_by
+    from: SCEN-fiefs-release-never-breaches
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:32:08.158Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0e5d55e30f9
+  - type: verified_by
+    from: SCEN-fiefs-release-never-breaches
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T04:32:08.213Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03969eeab912
+  - type: verified_by
+    from: SCEN-fiefs-release-never-breaches
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T04:32:08.251Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-508e2a871510

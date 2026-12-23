@@ -1014,3 +1014,101 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d4f535b9084b
+  - type: validates
+    from: TEST-execution-intent
+    to: REQ-decision-d235-4-approve-each-waits-for-the-owner
+    created_at: 2026-12-23T11:00:17.749Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f7c73572346
+  - type: validates
+    from: TEST-execution-intent
+    to: REQ-decision-d235-5-autotrade-routes-directly
+    created_at: 2026-12-23T11:00:17.829Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca5fa5078dcf
+  - type: validates
+    from: TEST-execution-intent
+    to: REQ-decision-d241-1-reserved-before-approval
+    created_at: 2026-12-23T11:00:17.876Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-144450ee1332
+  - type: validates
+    from: TEST-execution-intent
+    to: REQ-decision-d241-2-reservation-released-on-denial-expiry-cancel-kill
+    created_at: 2026-12-23T11:00:17.915Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7dc41ab57d6
+  - type: validates
+    from: TEST-execution-intent
+    to: REQ-decision-d247-2-fill-keyed-by-execution-id
+    created_at: 2026-12-23T11:00:17.944Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-772d8fe53931
+  - type: validates
+    from: TEST-execution-intent
+    to: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+    created_at: 2026-12-23T11:00:17.964Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f47a4e3f418a
+  - type: validates
+    from: TEST-execution-intent
+    to: REQ-decision-d249-1-intent-lifecycle
+    created_at: 2026-12-23T11:00:17.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f28cb6a7fe6
+  - type: validates
+    from: TEST-execution-intent
+    to: REQ-decision-d249-2-order-lifecycle
+    created_at: 2026-12-23T11:00:18.028Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b8768a75b5f0
+  - type: validates
+    from: TEST-execution-intent
+    to: REQ-decision-d249-3-intent-rejected-when-denied-or-unreserved
+    created_at: 2026-12-23T11:00:18.047Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13d2e99bf7eb
+  - type: validates
+    from: TEST-execution-intent
+    to: REQ-decision-d249-5-cancel-releases-only-the-confirmed-unfilled
+    created_at: 2026-12-23T11:00:18.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d9650bdf8ee
+  - type: validates
+    from: TEST-execution-intent
+    to: REQ-decision-d249-6-late-fill-booked-against-the-confirmed
+    created_at: 2026-12-23T11:00:18.087Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97a0675ac7a7
+  - type: validates
+    from: TEST-execution-intent
+    to: REQ-execution-fill-before-order
+    created_at: 2026-12-23T14:02:25.606Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96e9005219ce
+  - type: validates
+    from: TEST-execution-intent
+    to: SCEN-execution-fill-before-order
+    created_at: 2026-12-23T14:02:25.652Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a116d0d9c9a
+  - type: validates
+    from: TEST-execution-intent
+    to: REQ-decision-d249-8-cancelled-released-or-committed
+    created_at: 2026-12-23T14:02:32.819Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e0aef514b93

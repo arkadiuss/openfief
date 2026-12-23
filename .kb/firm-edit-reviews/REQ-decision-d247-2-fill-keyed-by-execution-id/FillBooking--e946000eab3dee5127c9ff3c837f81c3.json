@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d247-2-fill-keyed-by-execution-id",
+  "sourceFile": "internal/execution/order.go",
+  "symbol": "FillBooking",
+  "verdict": "keeps",
+  "note": "The execution ID is checked first in every path, after the hand-over too, so a repeat still changes nothing.",
+  "statementHash": "sha256:123f3661e2349a4ba7cb3ae40b367a57083c88424fa7b201d6ce6e829e88bb7f",
+  "codeHash": "sha256:9d83052b34aa647f9433adcfca381621f2622535590e267aa29d943bde9dbda2",
+  "startLine": 61,
+  "endLine": 68,
+  "recordedAt": "2026-12-23T14:10:11.412Z"
+}

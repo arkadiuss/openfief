@@ -1168,3 +1168,108 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eaaf231f227b
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-markbooked
+    to: REQ-execution-fills-idempotent
+    created_at: 2026-12-23T02:46:21.236Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55ad7b6919a6
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-markbooked
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T02:46:21.277Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e8b503acbd7
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-markbooked
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T02:46:21.303Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0744e0d7649e
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-raise
+    to: REQ-fiefs-suspension-causes
+    created_at: 2026-12-23T03:32:00.113Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7857bf210fac
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-raise
+    to: REQ-execution-late-fills
+    created_at: 2026-12-23T03:32:00.149Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c22d4389d15
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-raise
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T03:32:00.171Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d977d41dfe2e
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-raise
+    to: TEST-execution-intent
+    created_at: 2026-12-23T03:32:00.191Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b0aa217fb37
+  - type: implements
+    from: SYM-m1-fiefs-exit-exitshortfall
+    to: REQ-fiefs-reactivation-needs-exit-reserve
+    created_at: 2026-12-23T05:11:50.161Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dec080caf3de
+  - type: covered_by
+    from: SYM-m1-fiefs-exit-exitshortfall
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T05:11:50.201Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4d37dc2dd1a
+  - type: covered_by
+    from: SYM-m1-fiefs-exit-exitshortfall
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T05:11:50.234Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32630c4b8ddd
+  - type: validates
+    from: TEST-fiefs-sellall
+    to: REQ-decision-d245-2-selling-everything-is-confirmed-separately
+    created_at: 2026-12-23T11:00:31.364Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5143364bf530
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-markbooked
+    to: REQ-decision-d247-2-fill-keyed-by-execution-id
+    created_at: 2026-12-23T11:09:02.977Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1bd386c3a318
+  - type: validates
+    from: TEST-fiefs-sellall
+    to: REQ-decision-d266-1-sale-priced-below-the-latest-quote
+    created_at: 2026-12-23T12:18:59.564Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97c7854ea309
+  - type: validates
+    from: TEST-fiefs-sellall
+    to: REQ-decision-d271-2-own-sale-confirmed-with-a-passkey
+    created_at: 2026-12-23T13:43:47.777Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00331f220045
+  - type: validates
+    from: TEST-fiefs-sellall
+    to: REQ-decision-d271-4-unpriced-holding-holds-back-none
+    created_at: 2026-12-23T13:44:20.682Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-142009417bc7

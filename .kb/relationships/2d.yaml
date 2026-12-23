@@ -1336,3 +1336,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8f6983c9207e
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-reservations
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-22T23:38:08.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef308478b0e7
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-reservations
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:38:08.627Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4fbc1dbedc3a
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-test-testcompleteexitaboveitslimitneverbreaches
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T05:13:25.113Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0dca3a9108b2
+  - type: executable_for
+    from: SYM-m1-execution-rules-test-testratelimitrule
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:28:58.905Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19966b6848d8
+  - type: executable_for
+    from: SYM-m1-fiefs-valuation-test-revalued
+    to: TEST-fiefs-valuation
+    created_at: 2026-12-23T11:43:05.741Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d7dbbb50bf5
+  - type: specified_by
+    from: REQ-fiefs-fill-out-of-turn
+    to: SCEN-fiefs-fill-out-of-turn
+    created_at: 2026-12-23T14:02:18.991Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3d4bfd5243b

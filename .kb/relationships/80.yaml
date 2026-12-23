@@ -972,6 +972,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-63f859da5051
+  - type: verified_by
+    from: SCEN-fiefs-settings-change
+    to: TEST-fiefs-tuning
+    created_at: 2026-12-23T09:53:12.812Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-892c4d1ea294
+  - type: executable_for
+    from: SYM-m1-execution-rules-test-testnoleveragerule
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:29:04.255Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54412f4121f2
   - type: implements
     from: SYM-ask-followups-internal-modelrouter-app-router-router-admit
     to: REQ-decision-d231-3-core-enforces-the-roles-limits

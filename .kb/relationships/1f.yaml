@@ -1308,3 +1308,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d78d00c55eb1
+  - type: implements
+    from: SYM-m1-fiefs-lease-lease
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-22T23:14:04.169Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c4897c185ab
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-lease
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:14:04.229Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77c147280146
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-checkfills
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:15:01.044Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-368c848fd864
+  - type: specified_by
+    from: REQ-decision-d242-1-six-rule-types-as-pure-functions
+    to: SCEN-execution-rule-fails-closed
+    created_at: 2026-12-23T10:59:42.190Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c7a860feca4
+  - type: specified_by
+    from: REQ-decision-d242-1-six-rule-types-as-pure-functions
+    to: SCEN-execution-rules
+    created_at: 2026-12-23T10:59:42.267Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9ef02e38f3d
+  - type: implements
+    from: SYM-m1-fiefs-lease-lease
+    to: REQ-decision-d236-1-lease-one-amount-one-currency
+    created_at: 2026-12-23T11:11:27.400Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1f3df2f393b
+  - type: specified_by
+    from: REQ-decision-d271-2-own-sale-confirmed-with-a-passkey
+    to: SCEN-fiefs-passkey-approval
+    created_at: 2026-12-23T13:43:44.786Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b31410e94d8
+  - type: specified_by
+    from: REQ-decision-d271-2-own-sale-confirmed-with-a-passkey
+    to: SCEN-fiefs-sell-all
+    created_at: 2026-12-23T13:43:44.849Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5335fb210ca
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-leaveoutside
+    to: REQ-fiefs-fill-out-of-turn
+    created_at: 2026-12-23T14:03:14.813Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c71c01d89237
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-leaveoutside
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T14:03:14.855Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-813cf7c988a5

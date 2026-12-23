@@ -1357,3 +1357,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-09894ffbb91a
+  - type: implements
+    from: SYM-m1-fiefs-fill-sale
+    to: REQ-fiefs-gains-swept
+    created_at: 2026-12-23T01:49:48.281Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f228b2d1f192
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-sale
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T01:49:48.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7c1aebbe4f6
+  - type: implements
+    from: SYM-m1-execution-order-order-unfilled
+    to: REQ-execution-late-fills
+    created_at: 2026-12-23T02:44:24.383Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3cfe8beef49
+  - type: covered_by
+    from: SYM-m1-execution-order-order-unfilled
+    to: TEST-execution-intent
+    created_at: 2026-12-23T02:44:24.431Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23f0f447a821
+  - type: implements
+    from: SYM-m1-execution-order-order-unfilled
+    to: REQ-decision-d249-5-cancel-releases-only-the-confirmed-unfilled
+    created_at: 2026-12-23T11:04:21.330Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d864dcb11a4
+  - type: implements
+    from: SYM-m1-execution-order-order-unfilled
+    to: REQ-decision-d249-8-cancelled-released-or-committed
+    created_at: 2026-12-23T14:02:37.880Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-444d5909cbe6

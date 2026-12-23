@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d245-1-a-kill-sells-nothing",
+  "sourceFile": "internal/fiefs/fief.go",
+  "symbol": "Fief.Suspend",
+  "verdict": "keeps",
+  "note": "Suspending for a kill still sells nothing.",
+  "statementHash": "sha256:f3fd5b071ccd95d62bca131493993db7f5b1a5979e68d08f0ec257ebbf1d87fd",
+  "codeHash": "sha256:3e5ac9cf372708a0fba2e2afc9b7e446e0627651185131144140e7b230606814",
+  "startLine": 211,
+  "endLine": 221,
+  "recordedAt": "2026-12-23T13:00:04.497Z"
+}

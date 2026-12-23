@@ -1056,3 +1056,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ef2e7f8715e1
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-settled
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-22T23:39:53.050Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30e216253657
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-settled
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:39:53.114Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ab47808a1d2
+  - type: executable_for
+    from: SYM-m1-fiefs-helpers-test-feetable-fee
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:35:29.513Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-874e98c1a157
+  - type: executable_for
+    from: SYM-m1-fiefs-settings-test-testreapprovalrefusesunknownmodes
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T09:57:55.565Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d644a70731ea
+  - type: covered_by
+    from: SYM-m1-execution-rules-builtinrule-check
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:26:48.724Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd5d9f5e9b9a
+  - type: implements
+    from: SYM-m1-execution-rules-builtinrule-check
+    to: REQ-execution-rule-types
+    created_at: 2026-12-23T10:26:48.761Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f49dde104d98
+  - type: implements
+    from: SYM-m1-fiefs-settings-connection-check
+    to: REQ-fiefs-mode
+    created_at: 2026-12-23T11:40:49.886Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-880d3fc2d636
+  - type: covered_by
+    from: SYM-m1-fiefs-settings-connection-check
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T11:40:49.921Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89a23d65bea0
+  - type: implements
+    from: SYM-m1-fiefs-settings-connection-check
+    to: REQ-decision-d269-1-account-decides-the-modes
+    created_at: 2026-12-23T13:41:55.302Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-434a131eb656
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-testintentfillwithnoorder
+    to: TEST-execution-intent
+    created_at: 2026-12-23T14:03:34.794Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42b0d8de4a7b

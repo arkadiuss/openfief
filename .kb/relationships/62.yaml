@@ -1581,3 +1581,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-807440b4fbf7
+  - type: executable_for
+    from: SYM-m1-fiefs-fief-test-handoverat
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T02:50:02.918Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c9a73fa09d9
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-gains
+    to: REQ-fiefs-gains-swept
+    created_at: 2026-12-23T08:51:53.261Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ac7aa14aeb8
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-gains
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T08:51:53.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-020c20eb2d1f
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-gain
+    to: REQ-fiefs-gains-swept
+    created_at: 2026-12-23T08:52:05.462Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-305dfc0cea1f
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-gain
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T08:52:05.529Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b062f7b30bff
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-gain
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T08:52:05.557Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bcbd3092a289
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-gain
+    to: REQ-decision-d237-2-sweep-above-the-lease
+    created_at: 2026-12-23T11:10:33.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f2096e61416
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-gain
+    to: REQ-decision-d237-3-compound-raises-the-lease-to-its-ceiling
+    created_at: 2026-12-23T11:10:33.748Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9b5b2d01e3d
+  - type: specified_by
+    from: REQ-decision-d269-1-account-decides-the-modes
+    to: SCEN-fiefs-mode
+    created_at: 2026-12-23T13:41:43.382Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e006ee318e18
+  - type: specified_by
+    from: REQ-decision-d271-1-own-sale-is-the-owners-action
+    to: SCEN-fiefs-sell-all
+    created_at: 2026-12-23T13:43:28.689Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-22f4cd42819a
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-test-sellunscheduled
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T14:04:31.171Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e7eb494682b

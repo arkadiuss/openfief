@@ -1049,3 +1049,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d91635c56e82
+  - type: implements
+    from: SYM-m1-fiefs-lifecycle-transitionerror-unwrap
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-22T23:43:50.999Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c5a26067392
+  - type: covered_by
+    from: SYM-m1-fiefs-lifecycle-transitionerror-unwrap
+    to: TEST-fiefs-lifecycle
+    created_at: 2026-12-22T23:43:51.085Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-858acc42f1ae
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-addunits
+    to: REQ-fiefs-sale-reserves-units
+    created_at: 2026-12-23T01:49:20.933Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7274f7e95f8
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-addunits
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T01:49:20.971Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24b48b7a07b8
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-reservesale
+    to: REQ-fiefs-sale-reserves-units
+    created_at: 2026-12-23T01:50:24.874Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c45c7b79b3c5
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-reservesale
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T01:50:24.920Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79c3e0b0fa30
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-addunits
+    to: REQ-fiefs-round-trip-reserve
+    created_at: 2026-12-23T04:37:32.686Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7da1897a9f38
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-reservesale
+    to: REQ-decision-d236-2-trades-only-the-lease-currency
+    created_at: 2026-12-23T11:11:00.384Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b7c7bf65a97
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-reservesale
+    to: REQ-decision-d241-3-buy-reserves-its-exit-fee
+    created_at: 2026-12-23T11:11:00.459Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18bedeccc838
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-reservesale
+    to: REQ-decision-d241-4-sell-reserves-its-units
+    created_at: 2026-12-23T11:11:00.499Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31009b310db3
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-reservesale
+    to: REQ-decision-d241-5-sell-reserves-only-the-fee-past-the-held-one
+    created_at: 2026-12-23T11:11:00.543Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec8f00fea850
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-reservesale
+    to: REQ-decision-d247-4-own-requests-refused-past-the-lease
+    created_at: 2026-12-23T11:11:00.566Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a11211b132b

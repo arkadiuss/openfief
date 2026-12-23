@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d246-2-reaching-the-limit-suspends",
+  "sourceFile": "internal/fiefs/drawdown.go",
+  "symbol": "Fief.CheckDrawdown",
+  "verdict": "keeps",
+  "note": "It holds more fully: a fall that reaches a 100% limit suspends the fief too, which it did not before.",
+  "statementHash": "sha256:5e69a7e71c3638b062034279825182ac927b025d88d2e12474bfce7885afe1d0",
+  "codeHash": "sha256:7f7c8066e8ea29e2024d909b8e6c75ac043b5675d980ecf628f2c68af45f6001",
+  "startLine": 33,
+  "endLine": 50,
+  "recordedAt": "2026-12-23T13:37:50.748Z"
+}

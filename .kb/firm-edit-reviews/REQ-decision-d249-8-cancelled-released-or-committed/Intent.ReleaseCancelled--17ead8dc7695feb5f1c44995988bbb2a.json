@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d249-8-cancelled-released-or-committed",
+  "sourceFile": "internal/execution/intent.go",
+  "symbol": "Intent.ReleaseCancelled",
+  "verdict": "keeps",
+  "note": "The code now does what this says in full: a cancelled order with nothing filled is refused a commit and releases its intent, and any other is committed once its confirmed fills are booked.",
+  "statementHash": "sha256:076de95582cab65dd67cc3ecf18ce21453dcc28d70a68a77885eddac8322ff9a",
+  "codeHash": "sha256:d40cc9f5a822696abfe11ce5bff0510ab4030329bac151d118959aa050a160b3",
+  "startLine": 281,
+  "endLine": 292,
+  "recordedAt": "2026-12-23T15:40:11.595Z"
+}

@@ -1378,3 +1378,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-40a669e40fad
+  - type: implements
+    from: SYM-m1-fiefs-lifecycle-transition
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-22T23:45:01.006Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd61f793ebb0
+  - type: covered_by
+    from: SYM-m1-fiefs-lifecycle-transition
+    to: TEST-fiefs-lifecycle
+    created_at: 2026-12-22T23:45:01.140Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e01dcc268d0b
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-istransitionerror
+    to: TEST-execution-intent
+    created_at: 2026-12-23T01:44:02.224Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc6fef876f7b
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-property-test-releasesequence-releaseraises
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T03:33:06.777Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29790c314a27
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-checksellallintent
+    to: TEST-execution-mode
+    created_at: 2026-12-23T08:54:59.856Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06b95123cab2
+  - type: implements
+    from: SYM-m1-fiefs-lifecycle-transition
+    to: REQ-decision-d239-1-fief-lifecycle-states
+    created_at: 2026-12-23T11:12:22.492Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa4762f7e366
+  - type: implements
+    from: SYM-m1-fiefs-lifecycle-transition
+    to: REQ-decision-d239-12-suspended-change-stays-suspended
+    created_at: 2026-12-23T13:43:24.118Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e1b4a8d0614

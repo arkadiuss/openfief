@@ -972,3 +972,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7d49c8fc6050
+  - type: implements
+    from: SYM-m1-fiefs-lease-newlease
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-22T23:36:22.860Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-995fe3d2bd0e
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-newlease
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:36:22.922Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fbeabf6edb00
+  - type: implements
+    from: SYM-m1-fiefs-lease-newlease
+    to: REQ-decision-d236-1-lease-one-amount-one-currency
+    created_at: 2026-12-23T11:11:33.843Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b77c3d55dbb1
+  - type: specified_by
+    from: REQ-decision-d268-4-raising-leaves-waiting-intents
+    to: SCEN-execution-mode-at-routing
+    created_at: 2026-12-23T13:41:27.842Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e364219d181

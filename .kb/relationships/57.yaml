@@ -1091,6 +1091,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3236dbd543df
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-close
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-22T23:31:48.168Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a666ff1ccfd3
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-close
+    to: TEST-fiefs-fief
+    created_at: 2026-12-22T23:31:48.216Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89323e1bd481
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-purchaseof
+    to: TEST-execution-brokertest
+    created_at: 2026-12-23T02:48:46.907Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34d02db2b9aa
   - type: exempts
     from: REQ-decision-d231-5-agents-own-model-calls-excepted
     to: REQ-decision-d231-1-conversations-run-in-the-core
@@ -1112,3 +1133,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-225815a1a9c0
+  - type: specified_by
+    from: REQ-decision-d241-3-buy-reserves-its-exit-fee
+    to: SCEN-fiefs-round-trip-reserve
+    created_at: 2026-12-23T10:59:37.129Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8aa9f48c3f19
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-close
+    to: REQ-decision-d239-11-closing-needs-every-holding-sold
+    created_at: 2026-12-23T11:06:39.296Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0388391ff0ab
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-close
+    to: REQ-fiefs-ended-by-the-owner
+    created_at: 2026-12-23T14:17:03.152Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52dc16a6e341
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-close
+    to: TEST-fiefs-owner
+    created_at: 2026-12-23T14:17:03.185Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ff171f201be

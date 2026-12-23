@@ -1098,3 +1098,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6eff55a85405
+  - type: implements
+    from: SYM-m1-execution-brokertest-brokertest-broker-filllate
+    to: REQ-execution-late-fills
+    created_at: 2026-12-23T02:44:01.312Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14d4e87bd73b
+  - type: implements
+    from: SYM-m1-execution-brokertest-brokertest-broker-filllate
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T02:44:01.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef1465ca9ca8
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-brokertest-broker-filllate
+    to: TEST-execution-brokertest
+    created_at: 2026-12-23T02:44:01.377Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-673f6bd9d637
+  - type: implements
+    from: SYM-m1-fiefs-fief-brokerorder
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-23T02:47:34.903Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-856663ec59dd
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-brokerorder
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T02:47:34.943Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70d3863f9041

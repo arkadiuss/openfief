@@ -909,3 +909,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8ef95ee36da2
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-newbroker
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:14:15.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07ab4ee4c6ad
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-bookfill
+    to: TEST-execution-brokertest
+    created_at: 2026-12-23T01:42:33.926Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c0c38bc2d18
+  - type: implements
+    from: SYM-m1-execution-policy-rulefunc
+    to: REQ-execution-policy-decision
+    created_at: 2026-12-23T08:53:07.771Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a677cf29c20b
+  - type: covered_by
+    from: SYM-m1-execution-policy-rulefunc
+    to: TEST-execution-policy
+    created_at: 2026-12-23T08:53:07.802Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6b59292bac8

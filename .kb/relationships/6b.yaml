@@ -1420,3 +1420,94 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bac93613a268
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-mustsetprice
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:16:00.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15cb646440a9
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-changelease
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-22T23:39:43.690Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32d62efc4709
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-changelease
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:39:43.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4a07b3e1b6a
+  - type: implements
+    from: SYM-m1-execution-sellall-sellall
+    to: REQ-fiefs-sell-all
+    created_at: 2026-12-23T08:52:32.655Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5c721171196
+  - type: covered_by
+    from: SYM-m1-execution-sellall-sellall
+    to: TEST-execution-mode
+    created_at: 2026-12-23T08:52:32.720Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81c9345e915c
+  - type: executable_for
+    from: SYM-m1-execution-rules-test-allrules
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:29:29.439Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93bdafc6b3a1
+  - type: specified_by
+    from: REQ-decision-d239-1-fief-lifecycle-states
+    to: SCEN-fiefs-lifecycle
+    created_at: 2026-12-23T10:59:15.386Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5138b935a017
+  - type: implements
+    from: SYM-m1-execution-sellall-sellall
+    to: REQ-decision-d245-2-selling-everything-is-confirmed-separately
+    created_at: 2026-12-23T11:05:48.349Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d1d866e5893
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-changelease
+    to: REQ-decision-d238-1-lease-not-below-usage
+    created_at: 2026-12-23T11:10:07.128Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aaea958da318
+  - type: executable_for
+    from: SYM-m1-fiefs-tuning-test-testtighteningasuspendedfief
+    to: TEST-fiefs-tuning
+    created_at: 2026-12-23T11:43:45.019Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f263b3405e34
+  - type: implements
+    from: SYM-m1-execution-sellall-sellall
+    to: REQ-decision-d271-1-own-sale-is-the-owners-action
+    created_at: 2026-12-23T13:43:35.410Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2f9cac683d5
+  - type: implements
+    from: SYM-m1-execution-sellall-sellall
+    to: REQ-decision-d271-3-own-sale-routed-or-placed-by-hand
+    created_at: 2026-12-23T13:44:08.724Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-940724c21113
+  - type: implements
+    from: SYM-m1-execution-sellall-sellall
+    to: REQ-decision-d271-4-unpriced-holding-holds-back-none
+    created_at: 2026-12-23T13:44:34.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fab19bf15822

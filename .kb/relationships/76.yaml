@@ -1350,3 +1350,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9d77360c68e9
+  - type: implements
+    from: SYM-m1-execution-brokertest-brokertest-flatfee-fee
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T04:34:49.020Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa759b5c06bd
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-brokertest-flatfee-fee
+    to: TEST-execution-brokertest
+    created_at: 2026-12-23T04:34:49.058Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92c2d0f6eb6f
+  - type: executable_for
+    from: SYM-m1-execution-rules-test-testrulesrefusebadparameters
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:29:21.348Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1c75214ea5c

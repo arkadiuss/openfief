@@ -1189,3 +1189,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7a626173b4a3
+  - type: implements
+    from: SYM-m1-execution-lifecycle-ordertransition
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T01:44:48.442Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b85199925672
+  - type: covered_by
+    from: SYM-m1-execution-lifecycle-ordertransition
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-23T01:44:48.486Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41b5ac14bb7e
+  - type: implements
+    from: SYM-m1-execution-policy-rulefunc-id
+    to: REQ-execution-policy-decision
+    created_at: 2026-12-23T08:53:12.916Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b5240af77f0
+  - type: covered_by
+    from: SYM-m1-execution-policy-rulefunc-id
+    to: TEST-execution-policy
+    created_at: 2026-12-23T08:53:12.952Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a606981980dc
+  - type: executable_for
+    from: SYM-m1-execution-rules-test-withsalereserved
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:29:09.882Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d80ad3be143
+  - type: implements
+    from: SYM-m1-execution-lifecycle-ordertransition
+    to: REQ-decision-d249-2-order-lifecycle
+    created_at: 2026-12-23T11:02:49.570Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f003a6fa7c5d

@@ -1189,3 +1189,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c98a308e9bfe
+  - type: implements
+    from: SYM-m1-execution-intent-request
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-22T23:22:41.085Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-211f1aaf904c
+  - type: covered_by
+    from: SYM-m1-execution-intent-request
+    to: TEST-execution-intent
+    created_at: 2026-12-22T23:22:41.138Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c804bafe04d
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-22T23:30:26.566Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-948d344f45c4
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief
+    to: TEST-fiefs-fief
+    created_at: 2026-12-22T23:30:26.622Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16d6e123129a
+  - type: executable_for
+    from: SYM-m1-execution-lifecycle-test-testordertransitionfollowsp25
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-23T01:45:39.944Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5c5df781ceb
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-test-testbudgetbooksbreaches
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T01:51:31.899Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0db00ae7e9c1
+  - type: verified_by
+    from: SCEN-fiefs-suspension-causes
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T04:32:08.994Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55edba85479f
+  - type: verified_by
+    from: SCEN-fiefs-suspension-causes
+    to: TEST-execution-intent
+    created_at: 2026-12-23T04:32:09.049Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5725211d94ac
+  - type: implements
+    from: SYM-m1-fiefs-settings-mode-raises
+    to: REQ-fiefs-mode
+    created_at: 2026-12-23T08:50:57.376Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a357da8d3aa0
+  - type: implements
+    from: SYM-m1-fiefs-settings-mode-raises
+    to: REQ-fiefs-passkey-approval
+    created_at: 2026-12-23T08:50:57.470Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac0baf62553c
+  - type: covered_by
+    from: SYM-m1-fiefs-settings-mode-raises
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T08:50:57.528Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e84bbdd04a3
+  - type: implements
+    from: SYM-m1-fiefs-settings-mode-raises
+    to: REQ-decision-d235-7-more-autonomy-needs-approval
+    created_at: 2026-12-23T11:13:05.119Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1540966b951f

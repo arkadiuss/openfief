@@ -1329,6 +1329,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-51d8a3600854
+  - type: specified_by
+    from: REQ-execution-lifecycle
+    to: SCEN-execution-lifecycle
+    created_at: 2026-12-22T23:12:33.845Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68dd566195bb
+  - type: executable_for
+    from: SYM-m1-execution-lifecycle-test-p25intent
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-23T01:45:56.733Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a484fd9bca80
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-feebreaches
+    to: REQ-fiefs-fee-breach-one-rule
+    created_at: 2026-12-23T05:11:44.114Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-797d7a8f1187
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-feebreaches
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T05:11:44.156Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-181ba82a172c
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-feebreaches
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T05:11:44.188Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1923f6378a9a
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-feebreaches
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T05:11:44.209Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7b351b2ab48
   - type: covered_by
     from: SYM-d225-tools-askbench-seed-buildopinionsseed
     to: TEST-askbench-opinions-etf-quote
@@ -1357,3 +1399,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-06785ee220d4
+  - type: specified_by
+    from: REQ-execution-lifecycle
+    to: SCEN-execution-manual-mode
+    created_at: 2026-12-23T08:48:49.474Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-95ac910dc479
+  - type: covered_by
+    from: SYM-m1-execution-rules-activity-since
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:26:08.105Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89321652c41b
+  - type: implements
+    from: SYM-m1-execution-rules-activity-since
+    to: REQ-execution-rule-types
+    created_at: 2026-12-23T10:26:08.148Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b0001b64565
+  - type: covered_by
+    from: SYM-m1-execution-rules-priceband
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:27:11.616Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c38381914e3c
+  - type: implements
+    from: SYM-m1-execution-rules-priceband
+    to: REQ-execution-rule-types
+    created_at: 2026-12-23T10:27:11.664Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d105120d20ba
+  - type: depends_on
+    from: REQ-execution-lifecycle
+    to: REQ-decision-d249-1-intent-lifecycle
+    created_at: 2026-12-23T11:00:35.437Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce895c286b34
+  - type: depends_on
+    from: REQ-execution-lifecycle
+    to: REQ-decision-d249-2-order-lifecycle
+    created_at: 2026-12-23T11:00:35.507Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-843fad8ac593
+  - type: implements
+    from: SYM-m1-execution-rules-priceband
+    to: REQ-decision-d242-1-six-rule-types-as-pure-functions
+    created_at: 2026-12-23T11:05:37.408Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86a7c50b5f51
+  - type: implements
+    from: SYM-m1-execution-rules-priceband
+    to: REQ-decision-d243-1-price-band-measures-from-the-latest-quote
+    created_at: 2026-12-23T11:05:37.462Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0da50ab29d29

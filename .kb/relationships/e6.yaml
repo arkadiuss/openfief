@@ -1399,3 +1399,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-76a3d8b9cd3a
+  - type: specified_by
+    from: REQ-decision-d271-3-own-sale-routed-or-placed-by-hand
+    to: SCEN-fiefs-sell-all
+    created_at: 2026-12-23T13:44:02.294Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f761fbb5a64

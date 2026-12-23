@@ -1287,6 +1287,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-85abc678aab8
+  - type: executable_for
+    from: SYM-m1-fiefs-fief-test-checkraised
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T03:46:17.186Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d784b9e0fa24
+  - type: executable_for
+    from: SYM-m1-fiefs-helpers-test-failingfees
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:36:03.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57386e9ca248
+  - type: executable_for
+    from: SYM-m1-fiefs-helpers-test-failingfees-fee
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:36:08.630Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30ac76cd0c30
+  - type: covered_by
+    from: SYM-m1-fiefs-settings-mode-effectof
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T09:55:22.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79f5220611c8
+  - type: covered_by
+    from: SYM-m1-fiefs-settings-mode-effectof
+    to: TEST-execution-mode
+    created_at: 2026-12-23T09:55:22.356Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-37f90430d3aa
+  - type: implements
+    from: SYM-m1-fiefs-settings-mode-effectof
+    to: REQ-execution-mode-at-routing
+    created_at: 2026-12-23T09:55:22.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dfd7db4fa966
+  - type: executable_for
+    from: SYM-m1-fiefs-sellall-test-decimalof
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-23T09:59:00.130Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f60f30ba942
   - type: implements
     from: SYM-attention-steps-after
     to: REQ-attention-reconcile
@@ -1301,3 +1350,129 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b60413a4c8e5
+  - type: validates
+    from: TEST-fiefs-valuation
+    to: REQ-fiefs-drawdown-per-unit
+    created_at: 2026-12-23T11:39:42.756Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40fc2390323b
+  - type: validates
+    from: TEST-fiefs-valuation
+    to: REQ-fiefs-reactivation-limit
+    created_at: 2026-12-23T11:39:42.867Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d757c624420
+  - type: validates
+    from: TEST-fiefs-valuation
+    to: REQ-fiefs-settings-change
+    created_at: 2026-12-23T11:39:42.986Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f1c8dd95f60
+  - type: validates
+    from: TEST-fiefs-valuation
+    to: REQ-fiefs-mode
+    created_at: 2026-12-23T11:39:43.042Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11faffbd10d7
+  - type: validates
+    from: TEST-fiefs-valuation
+    to: SCEN-fiefs-drawdown-per-unit
+    created_at: 2026-12-23T11:56:49.666Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0414d101e262
+  - type: validates
+    from: TEST-fiefs-valuation
+    to: SCEN-fiefs-reactivation-limit
+    created_at: 2026-12-23T11:56:49.745Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c9f91eb09e8
+  - type: validates
+    from: TEST-fiefs-valuation
+    to: SCEN-fiefs-settings-change
+    created_at: 2026-12-23T11:56:49.801Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14a5c0f6d33a
+  - type: validates
+    from: TEST-fiefs-valuation
+    to: SCEN-fiefs-mode
+    created_at: 2026-12-23T11:56:49.839Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed1d04499245
+  - type: validates
+    from: TEST-fiefs-valuation
+    to: REQ-decision-d267-1-highest-value-never-reset
+    created_at: 2026-12-23T12:19:36.526Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb413c0d8448
+  - type: validates
+    from: TEST-fiefs-valuation
+    to: REQ-decision-d267-2-reactivated-only-with-a-wider-limit
+    created_at: 2026-12-23T12:19:59.036Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d67c797d1064
+  - type: validates
+    from: TEST-fiefs-valuation
+    to: REQ-decision-d267-2-limit-wider-than-the-fall-then
+    created_at: 2026-12-23T13:21:30.974Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3c34c677586
+  - type: implements
+    from: SYM-m1-fiefs-settings-mode-effectof
+    to: REQ-decision-d268-2-lowering-applies-to-every-unrouted-intent
+    created_at: 2026-12-23T13:41:07.085Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b18a95314a9
+  - type: implements
+    from: SYM-m1-fiefs-settings-mode-effectof
+    to: REQ-decision-d268-4-raising-leaves-waiting-intents
+    created_at: 2026-12-23T13:41:38.591Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-822165564d11
+  - type: validates
+    from: TEST-fiefs-valuation
+    to: REQ-decision-d270-2-reactivation-is-one-approval
+    created_at: 2026-12-23T13:42:53.626Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a4bb0487491
+  - type: validates
+    from: TEST-fiefs-valuation
+    to: REQ-decision-d272-1-fall-measured-per-unit
+    created_at: 2026-12-23T13:47:33.356Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05afbcb137a2
+  - type: validates
+    from: TEST-fiefs-valuation
+    to: REQ-decision-d272-2-money-scales-the-highest-value
+    created_at: 2026-12-23T13:47:53.234Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-312b615d88b0
+  - type: validates
+    from: TEST-fiefs-valuation
+    to: REQ-decision-d272-3-sweep-no-fall-top-up-no-high
+    created_at: 2026-12-23T13:48:13.239Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51dd722063f8
+  - type: validates
+    from: TEST-fiefs-valuation
+    to: REQ-decision-d272-4-worthless-fief-takes-no-money
+    created_at: 2026-12-23T13:48:28.584Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2fb9c15152ba

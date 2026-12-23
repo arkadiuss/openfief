@@ -1273,3 +1273,101 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e300055d0d23
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-reserveddecision
+    to: TEST-execution-intent
+    created_at: 2026-12-22T23:20:34.270Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-664867540f3d
+  - type: implements
+    from: SYM-m1-fiefs-lifecycle-events
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-22T23:43:09.962Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6f6633b715e
+  - type: covered_by
+    from: SYM-m1-fiefs-lifecycle-events
+    to: TEST-fiefs-lifecycle
+    created_at: 2026-12-22T23:43:10.030Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e23c05b701f3
+  - type: implements
+    from: SYM-m1-fiefs-fill-unattributed
+    to: REQ-fiefs-sale-past-holdings
+    created_at: 2026-12-23T03:31:31.104Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1fde0391119
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-unattributed
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T03:31:31.140Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a99a12d8591
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-unattributed
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T03:31:31.169Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ccd86f68a55
+  - type: covered_by
+    from: SYM-m1-fiefs-tuning-fief-changesettings
+    to: TEST-fiefs-tuning
+    created_at: 2026-12-23T09:56:06.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2db1d081f68d
+  - type: implements
+    from: SYM-m1-fiefs-tuning-fief-changesettings
+    to: REQ-fiefs-settings-change
+    created_at: 2026-12-23T09:56:06.138Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-524e97a8a158
+  - type: implements
+    from: SYM-m1-fiefs-tuning-fief-changesettings
+    to: REQ-decision-d265-1-settings-change-after-approval
+    created_at: 2026-12-23T12:18:08.532Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8adb9e78bfa6
+  - type: implements
+    from: SYM-m1-fiefs-tuning-fief-changesettings
+    to: REQ-decision-d265-2-loosening-needs-an-approval
+    created_at: 2026-12-23T12:18:28.249Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0df717d8286
+  - type: implements
+    from: SYM-m1-fiefs-tuning-fief-changesettings
+    to: REQ-decision-d265-3-narrowed-limit-suspends-at-once
+    created_at: 2026-12-23T12:18:49.346Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b28cea0241a
+  - type: implements
+    from: SYM-m1-fiefs-tuning-fief-changesettings
+    to: REQ-decision-d270-1-suspended-fief-lowered-or-tightened
+    created_at: 2026-12-23T13:42:43.904Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2803b6da94a
+  - type: implements
+    from: SYM-m1-fiefs-tuning-fief-changesettings
+    to: REQ-decision-d265-4-ceiling-not-below-the-lease
+    created_at: 2026-12-23T13:50:18.842Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b43f3916818
+  - type: implements
+    from: SYM-m1-fiefs-tuning-fief-changesettings
+    to: REQ-decision-d265-5-compound-to-sweep-keeps-the-lease
+    created_at: 2026-12-23T13:50:33.595Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b8c29ad0798

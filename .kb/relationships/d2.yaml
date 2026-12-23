@@ -1147,3 +1147,150 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-09c1afe68249
+  - type: implements
+    from: SYM-m1-execution-brokertest-brokertest-broker-manualtrades
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-22T23:18:42.463Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11c1b8e434f9
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-brokertest-broker-manualtrades
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:18:42.516Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0cbb8453ac11
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-reserve
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-22T23:38:56.012Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3960118c5c1
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-reserve
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:38:56.091Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a21c46e750d8
+  - type: implements
+    from: SYM-m1-fiefs-fill-purchase
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-23T01:49:42.853Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80f01f18b621
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-purchase
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T01:49:42.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e138142edc4f
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-test-testbudgetleaseincrease
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T01:51:37.338Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db85a384b984
+  - type: implements
+    from: SYM-m1-execution-order-order-fillevent
+    to: REQ-execution-late-fills
+    created_at: 2026-12-23T02:44:35.025Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0fc1456c4f06
+  - type: covered_by
+    from: SYM-m1-execution-order-order-fillevent
+    to: TEST-execution-intent
+    created_at: 2026-12-23T02:44:35.064Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3ec341b6000
+  - type: executable_for
+    from: SYM-m1-fiefs-helpers-test-feetable
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:35:24.146Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8bcf5798420
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-reserve
+    to: REQ-fiefs-round-trip-reserve
+    created_at: 2026-12-23T04:37:23.439Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c01780755d9d
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-test-testexitshortfalls
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T05:13:30.985Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e979b85b8062
+  - type: implements
+    from: SYM-m1-fiefs-settings-approval
+    to: REQ-fiefs-passkey-approval
+    created_at: 2026-12-23T08:50:32.360Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-900c33ea7b8e
+  - type: covered_by
+    from: SYM-m1-fiefs-settings-approval
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T08:50:32.431Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6089ceb35959
+  - type: covered_by
+    from: SYM-m1-fiefs-settings-approval
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T08:50:32.477Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42fed9b9a31f
+  - type: executable_for
+    from: SYM-m1-fiefs-settings-test-testchangemoderefusesunknownmodes
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T09:57:36.929Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb58eeb0339d
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-reserve
+    to: REQ-decision-d236-2-trades-only-the-lease-currency
+    created_at: 2026-12-23T11:10:53.963Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20e58425c7cc
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-reserve
+    to: REQ-decision-d241-1-reserved-before-approval
+    created_at: 2026-12-23T11:10:54.048Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e21ca3cf760e
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-reserve
+    to: REQ-decision-d241-3-buy-reserves-its-exit-fee
+    created_at: 2026-12-23T11:10:54.109Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-95aaaa0c2db8
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-reserve
+    to: REQ-decision-d247-4-own-requests-refused-past-the-lease
+    created_at: 2026-12-23T11:10:54.146Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ac46d8799b7
+  - type: executable_for
+    from: SYM-m1-fiefs-valuation-test-fallof
+    to: TEST-fiefs-valuation
+    created_at: 2026-12-23T11:42:52.496Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f18e2e8a2276

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d241-3-buy-reserves-its-exit-fee",
+  "sourceFile": "internal/fiefs/fill.go",
+  "symbol": "Budget.Commit",
+  "verdict": "keeps",
+  "note": "The reserve a buy holds moves to the holding as before, and units a fill buys past the reservation, or after it is gone, now get theirs when the fill is booked, so every unit held has one.",
+  "statementHash": "sha256:0ef2b8667a783d604c2887d34c045a9b29d411dd164c430119ab9feb4f689ad7",
+  "codeHash": "sha256:2148c98cbf6321699fa6a8df2776c46f9f2fe52ff5c7cb4152a4100610d599ce",
+  "startLine": 238,
+  "endLine": 272,
+  "recordedAt": "2026-12-23T15:14:28.300Z"
+}

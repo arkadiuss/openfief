@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d235-6-mode-picked-at-approval",
+  "sourceFile": "internal/fiefs/settings.go",
+  "symbol": "Terms",
+  "verdict": "keeps",
+  "note": "The owner picks the mode at approval, now without exception: a missing one is refused instead of being taken as approve_each. SuggestedMode, approve_each, is there for the approval form, which is not built yet.",
+  "statementHash": "sha256:56c4a0b97c894ba07ff39104c371b2273a3e449df222d092e15457706871ca2a",
+  "codeHash": "sha256:08acb693ab638f85b85e41d5f6c6b94966a4c8015a916cd26f0c4939a8b07ba3",
+  "startLine": 184,
+  "endLine": 203,
+  "recordedAt": "2026-12-23T14:28:33.575Z"
+}

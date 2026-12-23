@@ -1252,3 +1252,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-85d596ae482d
+  - type: implements
+    from: SYM-m1-execution-intent-intent-reserve
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-22T23:24:02.929Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4748e194f3c0
+  - type: covered_by
+    from: SYM-m1-execution-intent-intent-reserve
+    to: TEST-execution-intent
+    created_at: 2026-12-22T23:24:02.982Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8e35ef9b6d4
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-property-test-levelsof
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T04:36:38.435Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad39bb64128f
+  - type: covered_by
+    from: SYM-m1-execution-intent-intent-reserve
+    to: TEST-execution-mode
+    created_at: 2026-12-23T10:01:13.270Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef8760cc8313
+  - type: implements
+    from: SYM-m1-execution-intent-intent-reserve
+    to: REQ-execution-mode-at-routing
+    created_at: 2026-12-23T10:01:13.331Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed3cddcf5a69
+  - type: implements
+    from: SYM-m1-execution-intent-intent-reserve
+    to: REQ-decision-d235-5-autotrade-routes-directly
+    created_at: 2026-12-23T11:02:14.181Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cafd6ab13352
+  - type: implements
+    from: SYM-m1-execution-intent-intent-reserve
+    to: REQ-decision-d241-1-reserved-before-approval
+    created_at: 2026-12-23T11:02:14.217Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-319b420b371f
+  - type: implements
+    from: SYM-m1-execution-intent-intent-reserve
+    to: REQ-decision-d249-3-intent-rejected-when-denied-or-unreserved
+    created_at: 2026-12-23T11:02:14.246Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-995d073f94df

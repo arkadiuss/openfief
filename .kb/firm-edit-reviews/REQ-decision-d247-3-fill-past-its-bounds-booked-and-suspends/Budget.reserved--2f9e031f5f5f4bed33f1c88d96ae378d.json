@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends",
+  "sourceFile": "internal/fiefs/fill.go",
+  "symbol": "Budget.reserved",
+  "verdict": "keeps",
+  "note": "Such a fill is still booked and suspends an active fief; it now holds after the commit or the release of the reservation too, where the fill was refused before.",
+  "statementHash": "sha256:7e2bec78880c002942f2c805dd9e426d2ddf63b454494f1c0e7620d46226ca91",
+  "codeHash": "sha256:0266271e81dc024e50b9ebabc1c35b6ef300255089b58370632fe91dc25bdff0",
+  "startLine": 536,
+  "endLine": 549,
+  "recordedAt": "2026-12-23T14:10:11.412Z"
+}

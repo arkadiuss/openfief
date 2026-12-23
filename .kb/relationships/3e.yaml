@@ -1049,3 +1049,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-097ac23b5da2
+  - type: implements
+    from: SYM-m1-execution-brokertest-brokertest-broker-rejectnext
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-22T23:17:24.380Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0127b6d7bc6b
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-brokertest-broker-rejectnext
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:17:24.425Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1722f33c487
+  - type: executable_for
+    from: SYM-m1-fiefs-fief-test-fiefin
+    to: TEST-fiefs-fief
+    created_at: 2026-12-22T23:29:28.230Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-954349ddc0e8
+  - type: executable_for
+    from: SYM-m1-fiefs-helpers-test-errof2
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:33:16.186Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6f5f755c7bb
+  - type: executable_for
+    from: SYM-m1-fiefs-sellall-test-testsellall
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-23T09:59:43.090Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-870cbf550ef0
+  - type: executable_for
+    from: SYM-m1-fiefs-overbuy-test-sellwhole
+    to: TEST-fiefs-overbuy
+    created_at: 2026-12-23T15:08:53.429Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-732f0708c360

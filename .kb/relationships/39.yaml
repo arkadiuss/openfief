@@ -1028,3 +1028,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2c5fa24b2688
+  - type: executable_for
+    from: SYM-m1-fiefs-helpers-test-units
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T01:50:11.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa3e8eef5a93
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-bookhandedin
+    to: TEST-execution-mode
+    created_at: 2026-12-23T08:54:33.125Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48b4dbcb2509
+  - type: executable_for
+    from: SYM-m1-fiefs-settings-test-percent
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T08:55:29.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff73aee4ce59
+  - type: specified_by
+    from: REQ-decision-d249-3-intent-rejected-when-denied-or-unreserved
+    to: SCEN-execution-lifecycle
+    created_at: 2026-12-23T11:00:08.734Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ccd95a496f3c
+  - type: specified_by
+    from: REQ-fiefs-drawdown-per-unit
+    to: SCEN-fiefs-drawdown-per-unit
+    created_at: 2026-12-23T11:39:26.447Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-926711d6bee6
+  - type: depends_on
+    from: REQ-fiefs-drawdown-per-unit
+    to: REQ-decision-d246-2-reaching-the-limit-suspends
+    created_at: 2026-12-23T11:39:26.536Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a6e5df1f543
+  - type: depends_on
+    from: REQ-fiefs-drawdown-per-unit
+    to: REQ-decision-d267-1-highest-value-never-reset
+    created_at: 2026-12-23T12:19:52.817Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b449d4b17f0b
+  - type: depends_on
+    from: REQ-fiefs-drawdown-per-unit
+    to: REQ-decision-d272-1-fall-measured-per-unit
+    created_at: 2026-12-23T13:47:47.493Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a35541c86cb9
+  - type: depends_on
+    from: REQ-fiefs-drawdown-per-unit
+    to: REQ-decision-d272-2-money-scales-the-highest-value
+    created_at: 2026-12-23T13:48:07.006Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0540fb27ed5
+  - type: depends_on
+    from: REQ-fiefs-drawdown-per-unit
+    to: REQ-decision-d272-3-sweep-no-fall-top-up-no-high
+    created_at: 2026-12-23T13:48:22.809Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-864455cf3584
+  - type: depends_on
+    from: REQ-fiefs-drawdown-per-unit
+    to: REQ-decision-d272-4-worthless-fief-takes-no-money
+    created_at: 2026-12-23T13:48:33.585Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4bfab121de6b

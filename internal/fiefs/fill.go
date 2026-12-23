@@ -1,0 +1,610 @@
+package fiefs
+
+import (
+	"errors"
+	"fmt"
+	"slices"
+
+	"github.com/arkadiuss/openfief/internal/kernel"
+	"github.com/arkadiuss/openfief/internal/ledger"
+)
+
+// Breach is the kind of a breach: why a booked fill breached the fief's lease
+// or disagreed with what the fief, its order or its fee schedule recorded. A
+// fill is the broker's fact: it is booked whatever it is, and a breach
+// suspends an active fief for the cause Breach.Cause names (D-239,
+// D-247). Breaches are judged on fills, and on a cancel's confirmation of
+// more units than its order had; a release never raises one.
+//
+// The kinds are a closed set: Cause switches over every one of them with no
+// default, so the exhaustive linter fails the build of a kind added without a
+// cause, and the fief refuses a kind outside the set (Breach.Valid).
+type Breach string
+
+// The breaches, a closed set.
+const (
+	// BreachPastLimit: the fill is priced past its intent's limit, a buy above
+	// it or a sale below it. The execution context finds it.
+	BreachPastLimit Breach = "past_limit"
+	// BreachPastOrder: the fill is for more units than its order had left.
+	// The execution context finds it.
+	BreachPastOrder Breach = "past_order"
+	// BreachPastReservation: a fill is for more units than its reservation
+	// still held, whatever they cost, or took more than its reservation held
+	// for it, judged on its net effect, by a part of its fee within the fee
+	// schedule's fee for the fill (feeBreaches), or, for a buy, by its cost.
+	// By its fee, the reservation's estimate fell short of what the schedule charges,
+	// which nothing should let happen: a buy reserves at least the
+	// schedule's fee for its units at its limit (Budget.Reserve), whatever
+	// the agent estimated, so for a buy it is only ever a bug signal. Treat
+	// it as one and look at how the reservation was estimated, or at an
+	// order split into fills whose minimum fees add up.
+	BreachPastReservation Breach = "past_reservation"
+	// BreachPastLease: after the fill, the fief's usage passes its lease.
+	BreachPastLease Breach = "past_lease"
+	// BreachPastHoldings: a sale's fill is for more units than the fief
+	// holds. The fief gives up only what it held; it never holds fewer than
+	// none (no shorts, D-242).
+	BreachPastHoldings Breach = "past_holdings"
+	// BreachPastFeeSchedule: a fill, a buy's or a sale's, took more than its
+	// reservation held for it by a part of its fee beyond the fee schedule's
+	// fee for the fill, its units at its price (feeBreaches): the broker
+	// charged past the table the reserves were estimated from, so the table
+	// is stale and the agent did not overspend.
+	BreachPastFeeSchedule Breach = "past_fee_schedule"
+	// BreachFeeNotChecked: a fill took more than its reservation held for it,
+	// and the fee schedule, which would say whose that is, could not be read.
+	// The fill is booked with the broker's fee, unchecked (D-247). What even
+	// its whole fee doesn't explain is BreachPastReservation besides. A buy's
+	// fill raises it too when the exit-fee reserve of units its reservation
+	// didn't hold could not be estimated for the same reason
+	// (Budget.unreservedExit).
+	BreachFeeNotChecked Breach = "fee_not_checked"
+)
+
+// Breaches returns every breach.
+func Breaches() []Breach {
+	return []Breach{BreachPastLimit, BreachPastOrder, BreachPastReservation, BreachPastLease, BreachPastHoldings, BreachPastFeeSchedule, BreachFeeNotChecked}
+}
+
+// Valid says whether b is one of the breaches.
+func (b Breach) Valid() bool { return slices.Contains(Breaches(), b) }
+
+// Cause returns the cause of the suspension the breach calls for: a lease
+// breach for past_lease and past_reservation, which the fief's own budget
+// finds and the agent's spending causes, and a reconciliation mismatch for
+// past_limit, past_order, past_holdings and past_fee_schedule, where the
+// broker's report disagrees with the intent, the order, the fief's holdings or
+// the fee schedule, and fee_not_checked, where it may. A string outside the set has no cause, "": the fief
+// refuses one, and stored data goes through StoredCause.
+func (b Breach) Cause() Suspension {
+	switch b {
+	case BreachPastLease, BreachPastReservation:
+		return SuspensionLeaseBreach
+	case BreachPastLimit, BreachPastOrder, BreachPastHoldings, BreachPastFeeSchedule, BreachFeeNotChecked:
+		return SuspensionReconciliation
+	}
+	return ""
+}
+
+// StoredCause returns the cause of a breach of kind, as read back from
+// storage: the cause Breach.Cause names, or a reconciliation mismatch for a
+// kind this build does not know, as a breach nobody can classify must not
+// read as one a top-up clears. It is the one place that falls back.
+func StoredCause(kind string) Suspension {
+	if c := Breach(kind).Cause(); c != "" {
+		return c
+	}
+	return SuspensionReconciliation
+}
+
+// SuspensionFor returns the cause of the suspension that breaches, raised
+// together by one booking, call for, and false when there is none. When they
+// call for both causes, the reconciliation mismatch takes precedence over the
+// lease breach: it says the fief's own records disagree with the broker's, so
+// its usage cannot be trusted until the reconciler has looked, and it must not
+// read as a breach the owner can clear with a top-up. Every breach stays in
+// the booking's Breaches and on the fief's history (Fief.Breaches). The fief
+// refuses a breach outside the set before it asks.
+func SuspensionFor(breaches []Breach) (Suspension, bool) {
+	lease := false
+	for _, b := range breaches {
+		why := b.Cause()
+		if why == SuspensionReconciliation {
+			return why, true
+		}
+		lease = lease || why == SuspensionLeaseBreach
+	}
+	if lease {
+		return SuspensionLeaseBreach, true
+	}
+	return "", false
+}
+
+// checkBreaches fails with ErrInvalidFill for a fill that carries a breach
+// outside the set.
+func checkBreaches(breaches []Breach) error {
+	for _, b := range breaches {
+		if !b.Valid() {
+			return fmt.Errorf("%w: an unknown breach", ErrInvalidFill)
+		}
+	}
+	return nil
+}
+
+// ErrInvalidFill reports a fill without the broker's execution ID, which is
+// what makes booking it twice impossible, or one that carries a breach outside
+// the set.
+var ErrInvalidFill = errors.New("invalid fill")
+
+// FillID is the broker's execution ID of one fill. A fill is booked once: a
+// fill whose ID is already booked changes nothing.
+type FillID string
+
+// Purchase is one fill of a buy: the units of the instrument it bought, the
+// price of each, their cost, which becomes the cost of their lot, and the fee.
+type Purchase struct {
+	// ID is the broker's execution ID.
+	ID         FillID
+	Instrument ledger.Instrument
+	Units      kernel.Quantity
+	Price      kernel.Money
+	Cost       kernel.Money
+	Fee        kernel.Money
+	// Breaches are what the caller already found wrong with the fill, such
+	// as BreachPastLimit or BreachPastOrder. They are booked with it.
+	Breaches []Breach
+}
+
+// Sale is one fill of a sale: the units of the instrument it sold, the price
+// of each, the cost of the lots it consumed (FIFO, ledger.ConsumeFIFO, which
+// consumes no more than the fief's lots hold), the gross proceeds and the fee.
+// A fill is one record, booked at once: its fee and its proceeds are never two
+// steps.
+type Sale struct {
+	// ID is the broker's execution ID.
+	ID         FillID
+	Instrument ledger.Instrument
+	Units      kernel.Quantity
+	Price      kernel.Money
+	LotsCost   kernel.Money
+	Proceeds   kernel.Money
+	Fee        kernel.Money
+	// Breaches are what the caller already found wrong with the fill, as for
+	// a Purchase.
+	Breaches []Breach
+}
+
+// Booking is what booking one fill did besides changing the budget: what a
+// sale swept to the offensive sleeve, what it raised the lease by when the
+// fief's gains compound (Compounded), what of a sale past the fief's holdings
+// is not the fief's (Unattributed), and every breach it raised, the caller's
+// first. Repeated says the fill's ID was already booked, so nothing changed
+// and nothing was raised.
+type Booking struct {
+	Swept        kernel.Money
+	Compounded   kernel.Money
+	Unattributed Unattributed
+	Breaches     []Breach
+	Repeated     bool
+	// OutsideFief says the fief is over, handed over to the owner or closed, so
+	// it can't take the fill and nothing of it is booked here: the whole fill,
+	// its fee included, belongs on the account, outside any fief. The caller
+	// books it there, once by its ID, and raises an attention item (D-247).
+	// Breaches are then those the caller passed in, which no fief records.
+	OutsideFief bool
+}
+
+// Unattributed is what of a sale's fill is not the fief's when it sold more
+// units than the fief held (BreachPastHoldings): the units past its holdings
+// and the proceeds the fief's share leaves, exactly the broker's proceeds less
+// the fief's share, so the share and Proceeds add up to the broker's fill to
+// the last digit. The fill's whole fee stays with the fief. Both are zero for
+// any other fill.
+type Unattributed struct {
+	Units    kernel.Quantity
+	Proceeds kernel.Money
+}
+
+// Breached says whether the fill breached the lease.
+func (b *Booking) Breached() bool { return len(b.Breaches) > 0 }
+
+// Commit books one fill of the buy id reserved for (D-249): its cost and fee
+// move from the reservation to the cost of the fief's holdings and to its
+// shortfall, its units join the holdings, and its units' share of the buy's
+// exit-fee reserve moves to the holding's, pro rata to the units the buy
+// still buys: the reservation keeps its other units' share, rounded down
+// (shareRounding), and the holding gets the rest, exactly, all of it on the
+// fill of the last unit. Units it bought past those the reservation still held
+// had no share, so unreservedExit reserves their exit fee now: every unit the
+// fief holds has its own, even when that takes the usage past the lease (D-241).
+// What the reservation still holds stays reserved until Release.
+//
+// A fill is judged on its net effect, its cost and fee together, so one priced
+// under its limit may charge a larger fee. A fill whose cost and fee are more
+// than the reservation still holds is booked all the same, its reservation
+// emptied, with the breaches feeBreaches names for what it took past it, the
+// rule a sale's fee follows too, one of more units than it still held with
+// BreachPastReservation whatever they cost, and with BreachPastLease if the usage then
+// passes the lease. A fill whose ID is already booked changes nothing and comes
+// back Repeated. A fill whose reservation is released already, as after its
+// order's commit, is booked as one its reservation held nothing for, so always
+// with BreachPastReservation (D-247). It fails only for a fill it cannot book:
+// one without its ID or with an unknown breach, no reservation's ID, a sale's or
+// other instrument's reservation,
+// no units, a cost or price that is not positive, a negative fee or another
+// currency. A fee schedule that fails is a breach, not an error
+// (BreachFeeNotChecked).
+func (b *Budget) Commit(id ReservationID, p *Purchase, fees FeeSchedule) (Budget, Booking, error) {
+	if b.repeated(p.ID) {
+		return b.clone(), Booking{Swept: b.zero(), Compounded: b.zero(), Repeated: true}, nil
+	}
+	out := b.clone()
+	r, err := out.reserved(id, false, p.Instrument)
+	if err != nil {
+		return Budget{}, Booking{}, err
+	}
+	if bad := b.checkPurchase(p); bad != nil {
+		return Budget{}, Booking{}, bad
+	}
+	booking := Booking{Swept: b.zero(), Compounded: b.zero(), Breaches: slices.Clone(p.Breaches)}
+	used := sum(p.Cost, p.Fee)
+	past := b.feeBreaches(difference(used, r.Notional), p.Fee, fees, p.Units, p.Price)
+	booking.Breaches = append(booking.Breaches, pastReservation(r, p.Units, past)...)
+	left := fewer(r.Units, p.Units)
+	stays, err := share(r.Exit, left, r.Units)
+	if err != nil {
+		return Budget{}, Booking{}, err
+	}
+	exit, checked := b.unreservedExit(r, p, fees)
+	if !checked && !slices.Contains(booking.Breaches, BreachFeeNotChecked) {
+		booking.Breaches = append(booking.Breaches, BreachFeeNotChecked)
+	}
+	out.setExit(p.Instrument, sum(out.ExitReserve(p.Instrument), difference(r.Exit, stays), exit))
+	r.Notional = difference(r.Notional, used)
+	r.Exit, r.Units = stays, left
+	out.cost = sum(out.cost, p.Cost)
+	out.shortfall = sum(out.shortfall, p.Fee)
+	out.addUnits(p.Instrument, p.Units)
+	out.markBooked(p.ID)
+	out.checkLease(&booking)
+	return out, booking, nil
+}
+
+// unreservedExit returns the exit-fee reserve of the units p bought past those
+// its reservation r still held, all of them when r is gone (Commit): the fee
+// schedule's fee for selling them at the larger of r's limit and the fill's
+// price, as Budget.Reserve estimates it at the limit. When the schedule fails,
+// it is the broker's own fee for the whole fill, the one fee known for units at
+// that price, and it returns false, for Commit to raise BreachFeeNotChecked: so
+// the owner sees that the reserve is no estimate of the schedule's, and may be
+// too small, or nothing when the broker charged none.
+func (b *Budget) unreservedExit(r *Reservation, p *Purchase, fees FeeSchedule) (kernel.Money, bool) {
+	extra := fewer(p.Units, r.Units)
+	if extra.Sign() <= 0 {
+		return b.zero(), true
+	}
+	exit, err := b.scheduled(fees, extra, larger(p.Price, r.Limit))
+	if err != nil {
+		return p.Fee, false
+	}
+	return exit, true
+}
+
+// feeBreaches is the one rule every fee breach follows, a buy's and a sale's
+// (D-241). overrun is what a fill took past what its reservation
+// held for it, judged on the fill's net effect; fee is its fee, and the fee
+// schedule charges the fill, its units at its price, the schedule's fee. The
+// part of the overrun its fee has beyond the schedule's fee is
+// BreachPastFeeSchedule, a reconciliation mismatch: the broker charged past a
+// stale table. The rest, within the schedule but beyond the reservation, is
+// BreachPastReservation, a lease breach and a bug signal (BreachPastReservation
+// says why). Each is raised once at most, and none without an overrun; the
+// schedule is asked only then. When it fails, the part the fee could account
+// for is BreachFeeNotChecked instead, whoever's it is, since a fill is always
+// booked (D-247).
+func (b *Budget) feeBreaches(overrun, fee kernel.Money, fees FeeSchedule, units kernel.Quantity, price kernel.Money) []Breach {
+	if overrun.Sign() <= 0 {
+		return nil
+	}
+	kind := BreachPastFeeSchedule
+	table, err := b.scheduled(fees, units, price)
+	if err != nil {
+		kind, table = BreachFeeNotChecked, b.zero()
+	}
+	var out []Breach
+	beyond := smaller(overrun, difference(fee, table))
+	if beyond.Sign() > 0 || err != nil {
+		out = append(out, kind)
+	}
+	if difference(overrun, beyond).Sign() > 0 {
+		out = append(out, BreachPastReservation)
+	}
+	return out
+}
+
+// checkPurchase checks what Commit cannot book.
+func (b *Budget) checkPurchase(p *Purchase) error {
+	if err := checkID(p.ID); err != nil {
+		return err
+	}
+	if err := checkBreaches(p.Breaches); err != nil {
+		return err
+	}
+	if err := b.positive(p.Cost); err != nil {
+		return err
+	}
+	if err := b.positive(p.Price); err != nil {
+		return err
+	}
+	if err := b.nonNegative(p.Fee); err != nil {
+		return err
+	}
+	if p.Units.Sign() <= 0 {
+		return fmt.Errorf("%w: a fill of no units", ErrInvalidAmount)
+	}
+	return nil
+}
+
+// Sell books one fill of the sale id reserved for, following D-236, D-237 and D-241:
+// the cost of the lots it consumed leaves the holdings' cost, its units leave
+// the holdings and the reservation, its fee joins the shortfall, and its gain,
+// what it brought less the lots' cost, fills the shortfall first, with
+// whatever passes the lease swept to the offensive sleeve and returned, or,
+// when the fief's gains compound, raising the lease up to its ceiling first
+// (Booking.Compounded) and only the rest swept; a loss adds to the
+// shortfall. So a gain never adds buying power above the lease, nor the
+// lease above its ceiling.
+//
+// The fill is one record, booked at once, and a breach is judged on its net
+// effect, its proceeds less its fee, once all of it is booked. Its fee is paid
+// from the exit-fee reserve the sale claimed for its units first, then from
+// the fee the sale reserved for itself; paying it moves reserved usage to the
+// shortfall and leaves the usage as it was. A fill priced above its limit
+// brings more than the reservation counted on, its units at the limit, and
+// that more pays what its fee is beyond both: a sale filled above its limit
+// can only lower the usage, as against its limit, and never breaches for the
+// larger fee its price charges. What the fee is beyond all three is booked
+// whole all the same, and feeBreaches, the rule a buy's fee follows too,
+// splits it by whose it is: the part beyond the fee schedule's fee for the
+// fill, its units at its price, is BreachPastFeeSchedule, the broker charging
+// past a stale table, a reconciliation mismatch; the part within it is
+// BreachPastReservation, a lease breach and a bug signal.
+//
+// A fill of more units than the reservation still held is booked with
+// BreachPastReservation, and the exit-fee reserve of the holding's units no
+// sale claimed is released for the extra units it took from them; one that
+// leaves the usage past the lease with BreachPastLease. A fill of more units
+// than the fief holds is booked with BreachPastHoldings: the fief gives up the
+// units and lots it held and their pro rata share of the proceeds
+// (attributed), and keeps the whole fee; the rest of the units and proceeds is
+// returned, exactly, as the booking's Unattributed, as the fief never holds
+// fewer than none (no shorts, D-242); the account's ledger books the whole
+// fill, outside this package. A holding sold to none releases its exit-fee
+// reserve. A fill whose ID is already booked changes nothing and comes back
+// Repeated. One whose reservation is released already is booked as Commit books
+// it, with BreachPastReservation, its fee judged against its own price. It fails
+// only for a sale it cannot book: one without its ID or with an unknown breach,
+// no reservation's ID, a buy's or other instrument's reservation,
+// no units, no price, more lots' cost than the holdings carry, a negative
+// amount or another currency.
+func (b *Budget) Sell(id ReservationID, s *Sale, fees FeeSchedule) (Budget, Booking, error) {
+	if b.repeated(s.ID) {
+		return b.clone(), Booking{Swept: b.zero(), Compounded: b.zero(), Repeated: true}, nil
+	}
+	out := b.clone()
+	r, err := out.reserved(id, true, s.Instrument)
+	if err != nil {
+		return Budget{}, Booking{}, err
+	}
+	sold, proceeds, err := b.attributed(s)
+	if err != nil {
+		return Budget{}, Booking{}, err
+	}
+	booking := b.saleBooking(s, sold, proceeds)
+	past := out.payFee(r, s, fees)
+	booking.Breaches = append(booking.Breaches, pastReservation(r, s.Units, past)...)
+	if err := out.cutLack(s.Instrument, sold); err != nil {
+		return Budget{}, Booking{}, err
+	}
+	if err := out.takeUnits(r, sold); err != nil {
+		return Budget{}, Booking{}, err
+	}
+	out.cost = difference(out.cost, s.LotsCost)
+	out.shortfall = sum(out.shortfall, s.Fee)
+	gain := kernel.NewMoney(proceeds.Amount().Sub(s.LotsCost.Amount()), b.lease.Currency())
+	if gain.Sign() < 0 {
+		out.shortfall = sum(out.shortfall, gain.Neg())
+	}
+	out.gain(gain, &booking)
+	out.markBooked(s.ID)
+	out.checkLease(&booking)
+	return out, booking, nil
+}
+
+// saleBooking returns the booking of the sale s, of which the fief's are the
+// units sold, which brought proceeds, before its fee is paid: the caller's breaches,
+// BreachPastHoldings for a sale past the holdings, and what of it is not the
+// fief's.
+func (b *Budget) saleBooking(s *Sale, sold kernel.Quantity, proceeds kernel.Money) Booking {
+	booking := Booking{
+		Breaches:     slices.Clone(s.Breaches),
+		Unattributed: Unattributed{Units: s.Units.Sub(sold), Proceeds: kernel.NewMoney(s.Proceeds.Amount().Sub(proceeds.Amount()), b.lease.Currency())},
+	}
+	if sold.Cmp(s.Units) < 0 {
+		booking.Breaches = append(booking.Breaches, BreachPastHoldings)
+	}
+	return booking
+}
+
+// pastReservation returns the breaches of a fill of units, a buy's or a
+// sale's, against its reservation r, before r gives up its units:
+// BreachPastReservation for more units than r held (D-247), and past, its
+// fee's breaches, each kind once.
+func pastReservation(r *Reservation, units kernel.Quantity, past []Breach) []Breach {
+	var out []Breach
+	if units.Cmp(r.Units) > 0 && !slices.Contains(past, BreachPastReservation) {
+		out = append(out, BreachPastReservation)
+	}
+	return append(out, past...)
+}
+
+// payFee pays the sale's fee from r's exit-fee reserve, then from its own
+// fee, and returns the breaches of what the fee is beyond both and beyond
+// what the fill brought above r's limit (Sell, feeBreaches), or above none of
+// its own price for a reservation released already, which has no limit left.
+func (b *Budget) payFee(r *Reservation, s *Sale, fees FeeSchedule) []Breach {
+	fromExit := smaller(s.Fee, r.Exit)
+	fromOwn := smaller(difference(s.Fee, fromExit), r.Notional)
+	r.Exit = difference(r.Exit, fromExit)
+	r.Notional = difference(r.Notional, fromOwn)
+	unpaid := difference(s.Fee, sum(fromExit, fromOwn))
+	limit := r.Limit
+	if limit.IsZero() {
+		limit = s.Price
+	}
+	above := difference(s.Proceeds, limit.Mul(s.Units.Decimal()))
+	return b.feeBreaches(difference(unpaid, above), s.Fee, fees, s.Units, s.Price)
+}
+
+// takeUnits takes the sold units, which the fief held, from r and from the
+// holdings. Units past what r still held come from the holding's units no sale
+// claimed, and their share of its exit-fee reserve is released with them.
+func (b *Budget) takeUnits(r *Reservation, sold kernel.Quantity) error {
+	if extra := fewer(sold, r.Units); extra.Sign() > 0 {
+		free := b.FreeUnits(r.Instrument)
+		taken, err := share(b.ExitReserve(r.Instrument), smallerQuantity(extra, free), free)
+		if err != nil {
+			return err
+		}
+		b.setExit(r.Instrument, difference(b.ExitReserve(r.Instrument), taken))
+	}
+	r.Units = fewer(r.Units, sold)
+	b.addUnits(r.Instrument, sold.Neg())
+	return nil
+}
+
+// checkSale checks what Sell cannot book, but for the lots' cost (attributed).
+func (b *Budget) checkSale(s *Sale) error {
+	if err := checkID(s.ID); err != nil {
+		return err
+	}
+	if err := checkBreaches(s.Breaches); err != nil {
+		return err
+	}
+	if err := b.positive(s.Price); err != nil {
+		return err
+	}
+	if err := b.nonNegative(s.LotsCost, s.Proceeds, s.Fee); err != nil {
+		return err
+	}
+	if s.Units.Sign() <= 0 {
+		return fmt.Errorf("%w: a sale of no units", ErrInvalidAmount)
+	}
+	return nil
+}
+
+// The rounding of the fief's share of a sale past its holdings, the one place
+// the share is rounded (REQ-kernel-decimal-quotient): to attributedPlaces
+// decimal places, with attributedRounding, down toward zero, so the fief is
+// never credited more than its units brought. The remainder is not rounded:
+// it is the broker's proceeds less the share, exactly.
+const (
+	attributedPlaces   = 8
+	attributedRounding = kernel.RoundDown
+)
+
+// attributed checks the sale (checkSale), and that its lots' cost isn't more
+// than the holdings carry, and returns its units that are the
+// fief's, at most what it holds, and the part of the proceeds they brought:
+// all of them, unless the sale sold more than the fief holds, when it is the
+// pro rata share, proceeds times held over sold, computed exactly and rounded
+// once at the end.
+func (b *Budget) attributed(s *Sale) (kernel.Quantity, kernel.Money, error) {
+	if err := b.checkSale(s); err != nil {
+		return kernel.Quantity{}, kernel.Money{}, err
+	}
+	if s.LotsCost.Amount().Cmp(b.cost.Amount()) > 0 {
+		return kernel.Quantity{}, kernel.Money{}, fmt.Errorf("%w: a sale of more cost than the holdings carry", ErrInvalidAmount)
+	}
+	held := b.units[s.Instrument]
+	if s.Units.Cmp(held) <= 0 {
+		return s.Units, s.Proceeds, nil
+	}
+	part, err := s.Proceeds.Amount().Mul(held.Decimal()).Quo(s.Units.Decimal(), attributedPlaces, attributedRounding)
+	if err != nil {
+		return kernel.Quantity{}, kernel.Money{}, fmt.Errorf("attributing a sale: %w", err)
+	}
+	return held, kernel.NewMoney(part, s.Proceeds.Currency()), nil
+}
+
+// checkID fails with ErrInvalidFill for a fill without its execution ID.
+func checkID(id FillID) error {
+	if id == "" {
+		return fmt.Errorf("%w: a fill needs the broker's execution ID", ErrInvalidFill)
+	}
+	return nil
+}
+
+// repeated says whether the fill id is already booked.
+func (b *Budget) repeated(id FillID) bool { return id != "" && b.booked[id] }
+
+// markBooked records that the fill id is booked.
+func (b *Budget) markBooked(id FillID) {
+	if b.booked == nil {
+		b.booked = map[FillID]bool{}
+	}
+	b.booked[id] = true
+}
+
+// reserved returns the budget's reservation id for a fill to take from, which
+// must be a sale of in when sale is true and a buy of in otherwise. One that is
+// released already holds nothing: it comes back empty, and not the budget's, so
+// all the fill takes is past it (D-247). The budget can't tell it from one that
+// never was.
+func (b *Budget) reserved(id ReservationID, sale bool, in ledger.Instrument) (*Reservation, error) {
+	if id == "" {
+		return nil, fmt.Errorf("%w: a fill names its reservation", ErrNoReservation)
+	}
+	i := b.find(id)
+	if i < 0 {
+		return &Reservation{ID: id, Sale: sale, Instrument: in, Notional: b.zero(), Exit: b.zero()}, nil
+	}
+	r := &b.reservations[i]
+	if r.Sale != sale || r.Instrument != in {
+		return nil, fmt.Errorf("%w: %s", ErrWrongReservation, id)
+	}
+	return r, nil
+}
+
+// addUnits adds n units of in to the holdings, n being negative for a sale,
+// and forgets an instrument none of which is left, releasing what is left of
+// its exit-fee reserve: no exit is left to pay for.
+func (b *Budget) addUnits(in ledger.Instrument, n kernel.Quantity) {
+	if b.units == nil {
+		b.units = map[ledger.Instrument]kernel.Quantity{}
+	}
+	left := b.units[in].Add(n)
+	if left.Sign() <= 0 {
+		delete(b.units, in)
+		delete(b.exit, in)
+		delete(b.lack, in)
+		return
+	}
+	b.units[in] = left
+}
+
+// checkLease adds BreachPastLease to booking when the usage passes the lease.
+func (b *Budget) checkLease(booking *Booking) {
+	if b.over() {
+		booking.Breaches = append(booking.Breaches, BreachPastLease)
+	}
+}
+
+// fewer returns a less b, or zero if b is more.
+func fewer(a, b kernel.Quantity) kernel.Quantity {
+	if b.Cmp(a) >= 0 {
+		return kernel.Quantity{}
+	}
+	return a.Sub(b)
+}

@@ -1294,3 +1294,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-efc73eb7c4f8
+  - type: executable_for
+    from: SYM-m1-fiefs-fief-test-testfiefsalebeyonditsholdings
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T02:49:52.999Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-88f0fa8c2d67
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-property-test-leaseop
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T02:50:55.297Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c039013b4a62

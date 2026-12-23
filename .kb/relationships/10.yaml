@@ -1322,3 +1322,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e00f1ca8148f
+  - type: executable_for
+    from: SYM-m1-fiefs-helpers-test-badfees
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:35:49.046Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e67e45f28b6c
+  - type: specified_by
+    from: REQ-decision-d239-5-what-suspends-a-fief
+    to: SCEN-fiefs-lifecycle
+    created_at: 2026-12-23T10:59:21.669Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b049229ee45
+  - type: specified_by
+    from: REQ-decision-d239-5-what-suspends-a-fief
+    to: SCEN-fiefs-suspension-causes
+    created_at: 2026-12-23T10:59:21.815Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a8ffebd029d
+  - type: implements
+    from: SYM-m1-fiefs-valuation-fief-flowin
+    to: REQ-fiefs-drawdown-per-unit
+    created_at: 2026-12-23T11:40:38.242Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a7af311c489
+  - type: covered_by
+    from: SYM-m1-fiefs-valuation-fief-flowin
+    to: TEST-fiefs-valuation
+    created_at: 2026-12-23T11:40:38.286Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cda82281cb66
+  - type: implements
+    from: SYM-m1-fiefs-valuation-fief-flowin
+    to: REQ-decision-d272-2-money-scales-the-highest-value
+    created_at: 2026-12-23T13:48:00.876Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ea209bb562e

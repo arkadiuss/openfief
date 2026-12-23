@@ -1224,3 +1224,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eb1799bca737
+  - type: implements
+    from: SYM-m1-execution-lifecycle-transitionerror-error
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-22T23:27:49.717Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1452d985a03
+  - type: covered_by
+    from: SYM-m1-execution-lifecycle-transitionerror-error
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-22T23:27:49.766Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bcc1728ebd08
+  - type: executable_for
+    from: SYM-m1-execution-rules-test-testminimumliquidityrule
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:29:15.318Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-252dabb9d241
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-testsellallreturnstheunpriced
+    to: TEST-execution-mode
+    created_at: 2026-12-23T11:44:36.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3d0bb32f5dd
