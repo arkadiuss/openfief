@@ -139,10 +139,10 @@ Only the broker wall survives a compromise of the OpenFief host; every other lay
   - **proposed:** no token, no reservation. A new thesis always needs approval.
   - **active:** the only state in which the agent's token is valid.
   - **suspended:** token invalid, working orders cancelled, positions kept. Every transition out needs the owner.
-  - **revoked:** authority withdrawn for good: working orders are cancelled, a fill that arrives first is still booked, and the remaining positions then pass to the owner, outside any fief.
+  - **revoked:** authority withdrawn for good: working orders are cancelled, a fill that arrives first is still booked, and once the broker has confirmed every order done, the remaining positions pass to the owner, outside any fief.
   - **closed:** orderly end once every position is sold, since closing never sells; capital is back in the offensive sleeve.
 
-- **[P-25] Intent, order and fill lifecycle.** Each fill, partial or final, moves its notional from reserved to committed in the ledger. On cancellation only the unfilled remainder is released. A reconciliation mismatch at any point raises a lease-breach event. A fill is the broker's fact: one priced past the limit, or larger than what is left of its order or its reservation, is still booked, and raises a lease-breach event that suspends the fief (P-15). A kill or expiry releases a reservation not yet routed, and cancels a routed or working order, releasing only what the broker confirms unfilled.
+- **[P-25] Intent, order and fill lifecycle.** Each fill, partial or final, moves its notional from reserved to committed in the ledger. On cancellation only the unfilled remainder is released. A reconciliation mismatch at any point raises a lease-breach event. A fill is the broker's fact: one priced past the limit, or larger than what is left of its order or its reservation, is still booked, and raises a lease-breach event that suspends the fief (P-15). A kill or expiry releases a reservation not yet routed, and cancels a routed or working order, releasing only what the broker confirms unfilled. Each fill is booked whole, its fee netted against its own proceeds, and matched by the broker's execution ID, so a repeat changes nothing. A fill that arrives after its order's cancel or final fill is booked against what the broker confirmed filled; one beyond that, or a sale of more than the fief holds, is booked on the account and raises a lease-breach event.
 
   ```mermaid
   stateDiagram-v2
