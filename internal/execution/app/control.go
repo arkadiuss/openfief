@@ -86,8 +86,10 @@ func (l *BudgetLedger) Suspend(ctx context.Context, fief fiefs.ID, why fiefs.Sus
 
 // Kill suspends every active fief in scope and says, for each fief in it, which
 // orders to cancel (D-245). It sells nothing. Each fief is a transaction of its
-// own, so one that fails keeps none of the others going: the error names those
-// that failed, and the outcomes are those of the rest. Killing again is safe.
+// own, so one that fails, as one whose rows can't be read does, keeps none of the
+// others going: the error names those that failed. Their orders are in the
+// outcomes all the same, read apart from the fief, so the caller has every
+// outcome's orders cancelled whatever the error. Killing again is safe.
 //
 // The kill is stored first, in a transaction of its own, and stands until
 // ClearKill, whatever its scope (P-86): no fief in it is approved, activated or
@@ -111,12 +113,23 @@ func (l *BudgetLedger) Kill(ctx context.Context, scope fiefsapp.Scope) (map[fief
 	for _, id := range ids {
 		killed, err := l.Suspend(ctx, id, fiefs.SuspensionKill)
 		if err != nil {
-			failed = append(failed, fmt.Errorf("killing fief %s: %w", id, err))
-			continue
+			var unlisted error
+			killed.OpenOrders, unlisted = l.openOrders(ctx, id)
+			failed = append(failed, fmt.Errorf("killing fief %s: %w", id, errors.Join(err, unlisted)))
 		}
 		out[id] = killed
 	}
 	return out, errors.Join(failed...)
+}
+
+// openOrders returns the orders of a fief that couldn't be suspended. The kill
+// stands by then, so its agent gets no other.
+func (l *BudgetLedger) openOrders(ctx context.Context, fief fiefs.ID) (OpenOrders, error) {
+	open, err := l.store.OpenOrders(ctx, fief)
+	if err != nil {
+		return OpenOrders{NotListed: []OpenOrder{{}}}, fmt.Errorf("reading its open orders: %w", err)
+	}
+	return open, nil
 }
 
 // ClearKill ends the kill of the scope on the owner's approval by, and no other:

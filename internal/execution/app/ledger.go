@@ -67,33 +67,48 @@ type stepFunc func(ctx context.Context, s *step) error
 func (l *BudgetLedger) change(ctx context.Context, id fiefs.ID, do stepFunc) (Outcome, error) {
 	var out Outcome
 	err := l.fiefs.InTx(ctx, func(ctx context.Context) error {
-		kills, err := l.fiefs.KillsOver(ctx, id)
+		s, err := l.take(ctx, id, do)
 		if err != nil {
-			return fmt.Errorf("reading the kills: %w", err)
-		}
-		r, err := l.fiefs.Lock(ctx, id)
-		if err != nil {
-			return fmt.Errorf("locking the fief: %w", err)
-		}
-		s := &step{was: &r, next: r.Fief, lots: r.Lots}
-		if err := do(ctx, s); err != nil {
 			return err
 		}
-		if err := s.checkKills(kills); err != nil {
+		if !s.same {
+			err = l.commit(ctx, s, &out)
+		}
+		out.Fief = s.next.State
+		if err != nil || !s.halted() {
 			return err
 		}
-		if err := l.halt(ctx, s, &out); err != nil {
-			return err
+		// By the rows as the step left them.
+		if out.OpenOrders, err = l.store.OpenOrders(ctx, id); err != nil {
+			return fmt.Errorf("reading the fief's open orders: %w", err)
 		}
-		if s.same {
-			return nil
-		}
-		return l.commit(ctx, s, &out)
+		return nil
 	})
 	if err != nil {
 		return Outcome{}, fmt.Errorf("changing the budget ledger: %w", err)
 	}
 	return out, nil
+}
+
+// take locks the fief id and returns the step do makes of it, checked against
+// the kills over it and with what halting it releases.
+func (l *BudgetLedger) take(ctx context.Context, id fiefs.ID, do stepFunc) (*step, error) {
+	kills, err := l.fiefs.KillsOver(ctx, id)
+	if err != nil {
+		return nil, fmt.Errorf("reading the kills: %w", err)
+	}
+	r, err := l.fiefs.Lock(ctx, id)
+	if err != nil {
+		return nil, fmt.Errorf("locking the fief: %w", err)
+	}
+	s := &step{was: &r, next: r.Fief, lots: r.Lots}
+	if err := do(ctx, s); err != nil {
+		return nil, err
+	}
+	if err := s.checkKills(kills); err != nil {
+		return nil, err
+	}
+	return s, l.halt(ctx, s)
 }
 
 // checkKills refuses a step that activates the fief or routes its agent's intent
@@ -119,13 +134,17 @@ func (s *step) checkKills(kills fiefsapp.Standing) error {
 // step that finds it routed already gives it an order or changes that.
 func (p *Placed) routes() bool { return p.Intent.State == execution.StateRouted && p.Order == nil }
 
-// halt completes a step that leaves the fief suspended or revoked. If the step
-// is what stopped it, its agent's intents not yet routed are released with
-// their reservations; a sell-all's, the owner's own, stay. It tells the caller
-// which orders are still to cancel, whenever the fief is stopped.
-func (l *BudgetLedger) halt(ctx context.Context, s *step, out *Outcome) error {
-	out.Fief = s.next.State
-	if s.next.State != fiefs.StateSuspended && s.next.State != fiefs.StateRevoked {
+// halted says whether the step leaves the fief suspended or revoked, whose open
+// orders the caller has to cancel.
+func (s *step) halted() bool {
+	return s.next.State == fiefs.StateSuspended || s.next.State == fiefs.StateRevoked
+}
+
+// halt completes a step that suspends or revokes the fief: its agent's intents
+// not yet routed are released with their reservations; a sell-all's, the owner's
+// own, stay.
+func (l *BudgetLedger) halt(ctx context.Context, s *step) error {
+	if !s.halted() || s.was.Fief.State == s.next.State {
 		return nil
 	}
 	open, err := l.store.Open(ctx, s.next.ID)
@@ -137,14 +156,11 @@ func (l *BudgetLedger) halt(ctx context.Context, s *step, out *Outcome) error {
 		if at := s.find(p.Intent.ID); at != nil {
 			p = at
 		}
-		switch {
-		case !p.done():
-			out.Cancel = append(out.Cancel, p.Intent.ID)
-		case p.Intent.State == execution.StateRouted, p.Intent.State.Final(), p.Intent.Origin == execution.OriginSellAll, s.was.Fief.State == s.next.State:
-		default:
-			if err := s.release(p, (*execution.Intent).Kill); err != nil {
-				return err
-			}
+		if p.Intent.State == execution.StateRouted || p.Intent.State.Final() || p.Intent.Origin == execution.OriginSellAll {
+			continue
+		}
+		if err := s.release(p, (*execution.Intent).Kill); err != nil {
+			return err
 		}
 	}
 	return nil

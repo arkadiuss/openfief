@@ -592,7 +592,9 @@ func TestExitsWorkWhileTheSourcesAreDown(t *testing.T) {
 			noErr(t, "filling", err)
 			out, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Sleeve: "sleeve-1"})
 			noErr(t, "killing", err)
-			want := map[fiefs.ID]executionapp.Outcome{"fief-1": {Fief: fiefs.StateSuspended, Released: []execution.IntentID{waiting.ID}, Cancel: []execution.IntentID{i}}}
+			want := map[fiefs.ID]executionapp.Outcome{"fief-1": {Fief: fiefs.StateSuspended, Released: []execution.IntentID{waiting.ID}, OpenOrders: executionapp.OpenOrders{
+				Cancel: []executionapp.OpenOrder{{Intent: i, Broker: "order-buy-1", Account: "account-1"}},
+			}}}
 			if diff := cmp.Diff(want, out); diff != "" {
 				t.Errorf("the kill (-want +got):\n%s", diff)
 			}

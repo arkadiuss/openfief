@@ -1588,3 +1588,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fefaf462d11f
+  - type: implements
+    from: SYM-m1-execution-app-ports-openorder
+    to: REQ-execution-stop-releases-intents
+    created_at: 2026-12-23T18:12:06.398Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d364f781183b
+  - type: covered_by
+    from: SYM-m1-execution-app-ports-openorder
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:12:06.430Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-074ddd854385

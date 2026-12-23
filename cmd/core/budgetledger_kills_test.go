@@ -9,6 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp"
 
 	"github.com/arkadiuss/openfief/internal/execution"
+	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 )
@@ -359,6 +360,57 @@ func TestFailedKillLeavesNoAuthority(t *testing.T) {
 			kill("kill.stands")
 			if got := f.get(t, "fief-1").Fief.State; got != fiefs.StateSuspended {
 				t.Errorf("a kill that couldn't be stored left the fief %s, want it suspended", got)
+			}
+		})
+	}
+}
+
+// TestKillListsEveryOpenOrder damages in turn each kind of row a kill reads: its
+// outcome has the orders the broker may still fill, whether or not it could
+// suspend the fief, and says when it can't tell them all (D-245).
+func TestKillListsEveryOpenOrder(t *testing.T) {
+	t.Parallel()
+	working := executionapp.OpenOrder{Intent: "buy-1", Broker: "order-buy-1", Account: "account-1"}
+	onItsWay := executionapp.OpenOrder{Intent: "buy-2"}
+	both := executionapp.OpenOrders{Cancel: []executionapp.OpenOrder{working, onItsWay}}
+	nameless := working
+	nameless.Broker = ""
+	type row struct {
+		do     []string
+		want   executionapp.OpenOrders
+		missed bool
+	}
+	tests := map[string]row{
+		"nothing": {want: both},
+		"the order's name": {
+			do:   []string{"UPDATE execution.broker_order SET broker_order_id = '' WHERE intent_id = 'buy-1'"},
+			want: executionapp.OpenOrders{Cancel: []executionapp.OpenOrder{onItsWay}, NotListed: []executionapp.OpenOrder{nameless}},
+		},
+		"every order": {
+			do:   []string{"ALTER TABLE execution.broker_order RENAME TO gone"},
+			want: executionapp.OpenOrders{NotListed: []executionapp.OpenOrder{{}}}, missed: true,
+		},
+	}
+	for name, d := range damages() {
+		// The history's damage, and a fill numbered wrong, let a fief be suspended.
+		tests[name] = row{do: d.do, want: both, missed: name != "the history, so that it takes no breach" && name != "the order's fills, so that it takes no more"}
+	}
+	for name, tt := range tests {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := newLedgerFixture(t)
+			f.openWithOrder(t)
+			f.route(t, "fief-1", "buy-2", execution.SideBuy, 1)
+			f.exec(t, tt.do...)
+			out, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"})
+			if (err != nil) != tt.missed {
+				t.Errorf("killing: %v, want it to miss the fief: %t", err, tt.missed)
+			}
+			if diff := cmp.Diff(tt.want, out["fief-1"].OpenOrders); diff != "" {
+				t.Errorf("the open orders (-want +got):\n%s", diff)
+			}
+			if got := out["fief-1"].Fief; (got == fiefs.StateSuspended) == tt.missed {
+				t.Errorf("the fief is said to be %q, missed: %t", got, tt.missed)
 			}
 		})
 	}

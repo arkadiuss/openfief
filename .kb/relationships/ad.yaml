@@ -1645,20 +1645,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-4e08229b5bdf
   - type: implements
-    from: SYM-m1-execution-app-ports-placed-done
-    to: REQ-execution-stop-releases-intents
-    created_at: 2026-12-23T11:18:09.258Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-090124f90020
-  - type: covered_by
-    from: SYM-m1-execution-app-ports-placed-done
-    to: TEST-core-budget-ledger
-    created_at: 2026-12-23T11:18:09.297Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9409394b9b0a
-  - type: implements
     from: SYM-m1-execution-postgres-store-store-save
     to: REQ-execution-fill-booked-in-one-transaction
     created_at: 2026-12-23T11:22:49.654Z

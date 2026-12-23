@@ -50,12 +50,6 @@ type Placed struct {
 	Order  *execution.Order
 }
 
-// done says whether nothing of the intent can still reach the broker or be
-// filled there: it is over, or its order is confirmed done.
-func (p *Placed) done() bool {
-	return p.Intent.State != execution.StateRouted || (p.Order != nil && p.Order.Confirmed())
-}
-
 // Why says why no fief took a fill.
 type Why string
 
@@ -101,6 +95,10 @@ type Store interface {
 	// Open returns every intent of the fief that holds a reservation: reserved,
 	// awaiting the owner, or routed with an order not yet settled.
 	Open(ctx context.Context, fief fiefs.ID) ([]Placed, error)
+	// OpenOrders returns the fief's orders that may still be filled, by the rows of
+	// the orders and the intents alone: what else of them, or of the fief, can't be
+	// read doesn't matter.
+	OpenOrders(ctx context.Context, fief fiefs.ID) (OpenOrders, error)
 	// SubmittedSince returns when each intent of the fief's agent since from was
 	// submitted, whatever became of it.
 	SubmittedSince(ctx context.Context, fief fiefs.ID, from time.Time) ([]time.Time, error)
@@ -177,14 +175,35 @@ type Sources interface {
 	Fees(ctx context.Context, fief fiefs.ID) (fiefs.FeeSchedule, error)
 }
 
+// OpenOrder is an order that may still be filled at the broker, with what a
+// cancel of it needs, so that the gateway reads no row again. Of one the broker
+// hasn't accepted yet only the intent is known.
+type OpenOrder struct {
+	Intent  execution.IntentID
+	Broker  execution.BrokerOrderID
+	Account ledger.AccountID
+}
+
+// OpenOrders are a fief's orders that may still be filled.
+type OpenOrders struct {
+	// Cancel are those the gateway cancels by their name.
+	Cancel []OpenOrder
+	// NotListed are those whose rows don't say which order it is, each with what
+	// they do say. One with no intent stands for all the orders of a fief that
+	// couldn't be read at all. While there is any, the gateway asks the broker for
+	// its open orders and cancels the fief's among them.
+	NotListed []OpenOrder
+}
+
 // Outcome is what a change left for the gateway: the state of the fief, the
 // intents released before they became an order, and, once the fief isn't active,
-// the intents whose order may still be filled, which the gateway cancels at the
-// broker (D-245).
+// its orders to cancel at the broker (D-245). Fief is empty for one a kill
+// couldn't suspend.
 type Outcome struct {
+	OpenOrders
+
 	Fief     fiefs.State
 	Released []execution.IntentID
-	Cancel   []execution.IntentID
 	// Unvalued says that a gain a fill swept has no value yet, since the fief
 	// couldn't be valued, so the drawdown limit's peak isn't moved for it (D-272).
 	// The caller raises it: until fiefsapp.Fiefs.ValueFlow or ValueFlows gives it

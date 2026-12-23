@@ -275,7 +275,8 @@ func (s *Store) Account(ctx context.Context, fief fiefs.ID) (ledger.AccountID, e
 }
 
 // readIntents reads intents with their decision, order and fills. Numbers are
-// read as text: they are exact, and JSON's aren't.
+// read as text: they are exact, and JSON's aren't. An intent whose decision is
+// gone isn't left out: it is read as damaged.
 const readIntents = `
 	SELECT i.intent_id, i.fief_id, i.origin, i.side, i.isin, i.symbol, i.units::text, i.limit_price::text, i.currency, i.thesis_version, i.state, i.route,
 		d.outcome, d.rules, d.policy_version, COALESCE(d.reservation_id, ''),
@@ -285,7 +286,7 @@ const readIntents = `
 		(SELECT COALESCE(json_agg(json_build_object('id', f.execution_id, 'units', f.units::text, 'price', f.price::text, 'fee', f.fee::text,
 				'at', f.filled_at) ORDER BY f.seq), '[]')
 			FROM execution.fill f WHERE f.intent_id = i.intent_id)
-	FROM execution.intent i JOIN execution.policy_decision d USING (intent_id)`
+	FROM execution.intent i LEFT JOIN execution.policy_decision d USING (intent_id)`
 
 // Intent returns the intent id.
 func (s *Store) Intent(ctx context.Context, id execution.IntentID) (app.Placed, error) {
@@ -305,6 +306,38 @@ func (s *Store) Open(ctx context.Context, fief fiefs.ID) ([]app.Placed, error) {
 		WHERE i.fief_id = $1 AND i.state IN ('reserved', 'awaiting_approval', 'routed')
 			AND NOT EXISTS (SELECT FROM execution.broker_order o WHERE o.intent_id = i.intent_id AND o.state IN ('committed', 'reconciled'))
 		ORDER BY i.submitted_at, i.intent_id`, string(fief))
+}
+
+// OpenOrders reads names and states only, all of them text, so no other value of
+// a row can keep an order out. An order counts by its own state, whatever its
+// intent says, and an intent routed with no order yet as one on its way.
+func (s *Store) OpenOrders(ctx context.Context, fief fiefs.ID) (app.OpenOrders, error) {
+	rows, err := s.db.Query(ctx, `
+		SELECT i.intent_id, COALESCE(o.broker_order_id, ''), COALESCE(o.account_id, ''),
+			o.intent_id IS NULL OR (o.broker_order_id <> '' AND o.account_id <> '')
+		FROM execution.intent i LEFT JOIN execution.broker_order o USING (intent_id)
+		WHERE i.fief_id = $1 AND CASE WHEN o.intent_id IS NULL THEN i.state = 'routed' ELSE o.state IN ('working', 'partially_filled') END
+		ORDER BY i.submitted_at, i.intent_id`, string(fief))
+	if err != nil {
+		return app.OpenOrders{}, fmt.Errorf("listing the open orders: %w", err)
+	}
+	var (
+		out   app.OpenOrders
+		o     app.OpenOrder
+		named bool
+	)
+	_, err = pgx.ForEachRow(rows, []any{&o.Intent, &o.Broker, &o.Account, &named}, func() error {
+		if named {
+			out.Cancel = append(out.Cancel, o)
+		} else {
+			out.NotListed = append(out.NotListed, o)
+		}
+		return nil
+	})
+	if err != nil {
+		return app.OpenOrders{}, fmt.Errorf("listing the open orders: %w", err)
+	}
+	return out, nil
 }
 
 // send runs the statements of b in the transaction ctx carries.
