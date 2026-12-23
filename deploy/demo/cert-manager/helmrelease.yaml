@@ -9,7 +9,7 @@ spec:
     spec:
       chart: cert-manager
       # Exact pin: bump it in a pull request.
-      version: v1.21.2
+      version: v1.22.0
       sourceRef:
         kind: HelmRepository
         name: jetstack

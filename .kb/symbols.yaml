@@ -257372,3 +257372,76 @@ symbols:
         target: TEST-askbench-read-service
       - type: implements
         target: REQ-askbench-drives-the-boxs-loop
+  - id: SYM-attention-steps-after
+    title: StepsAfter
+    status: active
+    sourceFile: internal/attention/rules.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: the flaky cash checkpoint fix, 2026-12-23
+      recorded_at: 2026-12-23T09:25:47.139Z
+    relationships:
+      - type: covered_by
+        target: TEST-attention-rules
+      - type: implements
+        target: REQ-attention-reconcile
+  - id: SYM-attention-test-steps-after
+    title: TestStepsAfter
+    status: active
+    sourceFile: internal/attention/rules_test.go
+    origin:
+      kind: agent
+      ref: the flaky cash checkpoint fix, 2026-12-23
+      recorded_at: 2026-12-23T09:25:56.070Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-rules
+  - id: SYM-attention-app-test-sweep-keeps-what-is-pushed
+    title: TestSweepKeepsWhatIsPushedWhileItsCheckRuns
+    status: active
+    sourceFile: internal/attention/app/items_test.go
+    origin:
+      kind: agent
+      ref: the flaky cash checkpoint fix, 2026-12-23
+      recorded_at: 2026-12-23T09:26:05.316Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-items
+  - id: SYM-e2e-test-helper-wait-cnpg
+    title: waitCNPG
+    status: active
+    sourceFile: test/e2e/main_test.go
+    origin:
+      kind: agent
+      ref: the alpha.3 dependency updates, 2026-12-23
+      recorded_at: 2026-12-23T11:40:48.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-bundle-install
+      - type: executable_for
+        target: TEST-e2e-demo-stack
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-e2e-upgrade-test-install-published-cnpg
+    title: installPublishedCNPG
+    status: active
+    sourceFile: test/e2e/upgrade_test.go
+    origin:
+      kind: agent
+      ref: the alpha.3 dependency updates, 2026-12-23
+      recorded_at: 2026-12-23T11:40:48.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-e2e-upgrade-test-wait-database-restarted
+    title: waitDatabaseRestarted
+    status: active
+    sourceFile: test/e2e/upgrade_test.go
+    origin:
+      kind: agent
+      ref: the alpha.3 dependency updates, 2026-12-23
+      recorded_at: 2026-12-23T12:19:09.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data

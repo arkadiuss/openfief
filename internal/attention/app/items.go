@@ -21,17 +21,17 @@ type Items struct {
 	audit  ChangeAuditor
 }
 
+// New returns the use cases over store, with the owner's sessions checked
+// by owners, changes timed by now, and checks swept by Sweep.
+func New(store Store, owners Owners, now func() time.Time, checks ...Check) *Items {
+	return &Items{store: store, owners: owners, now: now, checks: checks}
+}
+
 // WithAudit has every acknowledgement and resolution of the owner entered in
 // the audit log through a (D-211), and returns s.
 func (s *Items) WithAudit(a ChangeAuditor) *Items {
 	s.audit = a
 	return s
-}
-
-// New returns the use cases over store, with the owner's sessions checked
-// by owners, changes timed by now, and checks swept by Sweep.
-func New(store Store, owners Owners, now func() time.Time, checks ...Check) *Items {
-	return &Items{store: store, owners: owners, now: now, checks: checks}
 }
 
 // List returns every item, in ID order, with its history.
@@ -45,16 +45,25 @@ func (s *Items) List(ctx context.Context) ([]attention.Item, error) {
 
 // Sweep runs every check and reconciles its kind's items with what it
 // found (attention.Reconcile), each kind in its own database transaction.
-// A failing check doesn't stop the others; the errors are joined.
+// A failing check doesn't stop the others; the errors are joined. An item
+// that changed after its check started, such as one the owner's cash
+// checkpoint raised meanwhile, is left for the next sweep: what the check
+// found may be older than the change.
 func (s *Items) Sweep(ctx context.Context) error {
 	var errs []error
 	for _, c := range s.checks {
+		// Read before the check, so any later change to an item shows.
+		seen, err := s.store.Items(ctx, c.Kind)
+		if err != nil {
+			errs = append(errs, fmt.Errorf("attention items of %s: loading: %w", c.Kind, err))
+			continue
+		}
 		conds, err := c.Find(ctx)
 		if err != nil {
 			errs = append(errs, fmt.Errorf("checking %s: %w", c.Kind, err))
 			continue
 		}
-		if err := s.reconcile(ctx, c.Kind, conds); err != nil {
+		if err := s.reconcile(ctx, c.Kind, seen, conds); err != nil {
 			errs = append(errs, err)
 		}
 	}
@@ -154,8 +163,10 @@ func (s *Items) decide(ctx context.Context, id int64, action func(*attention.Ite
 	return out, nil
 }
 
-// reconcile brings kind's items in line with conds in one transaction.
-func (s *Items) reconcile(ctx context.Context, kind attention.Kind, conds []attention.Condition) error {
+// reconcile brings kind's items in line with conds in one transaction,
+// except the items that changed since seen, kind's items as they stood
+// before the check that found conds started (attention.StepsAfter).
+func (s *Items) reconcile(ctx context.Context, kind attention.Kind, seen []attention.Item, conds []attention.Condition) error {
 	err := s.store.InTx(ctx, func(tx Store) error {
 		if err := tx.Lock(ctx); err != nil {
 			return fmt.Errorf("locking: %w", err)
@@ -168,7 +179,7 @@ func (s *Items) reconcile(ctx context.Context, kind attention.Kind, conds []atte
 		if err != nil {
 			return fmt.Errorf("reconciling: %w", err)
 		}
-		return appendAll(ctx, tx, steps)
+		return appendAll(ctx, tx, attention.StepsAfter(seen, steps))
 	})
 	if err != nil {
 		return fmt.Errorf("attention items of %s: %w", kind, err)

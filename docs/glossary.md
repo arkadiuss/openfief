@@ -191,7 +191,7 @@ Don't create code for these before their milestone.
 | Intent | An agent's structured request to trade (instrument, side, size, limit price, thesis, invalidation conditions), sent to the gateway instead of a broker order. |
 | Order | The broker order the gateway creates from an approved intent. |
 | Fill | One execution against an order. |
-| Policy decision | The result of evaluating an intent: allow, deny or needs approval, with the rules matched. |
+| Policy decision | The result of checking an intent against the pre-trade rules: allow or deny, with the rules matched (D-242). |
 | Audit event | One append-only record of a state change. |
 | Invalidation condition | A condition stated up front that would prove a thesis wrong, such as a price level or a fundamental change. |
 | Fief mode | How much a fief's agent may do by itself, set by the owner: draft-only, manual, approve-each or autotrade (D-235). |

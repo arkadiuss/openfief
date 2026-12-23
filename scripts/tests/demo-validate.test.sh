@@ -221,7 +221,7 @@ sed -i 's/drop: \[ALL\]/drop: []/' "$tel/daemonset.yaml"
 expect "a collector that keeps its capabilities" fail "may escalate, write its root filesystem or hold a capability"
 
 fresh
-sed -i 's#:0.164.0@sha256:[0-9a-f]*#:0.164.0@sha256:0000#' "$tel/daemonset.yaml"
+sed -i 's#:0.167.0@sha256:[0-9a-f]*#:0.167.0@sha256:0000#' "$tel/daemonset.yaml"
 expect "a collector image without a full digest" fail "the collector image is not pinned by tag and digest"
 
 fresh
