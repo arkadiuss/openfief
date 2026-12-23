@@ -135,9 +135,14 @@ type benchVerdict struct {
 }
 
 type benchModel struct {
-	Model       string           `json:"model"`
-	ModelID     string           `json:"modelId"`
-	Route       []string         `json:"route"`
+	Model   string   `json:"model"`
+	ModelID string   `json:"modelId"`
+	Route   []string `json:"route"`
+	// Config is the part of the model's configuration the result keeps: the
+	// server the bench called.
+	Config struct {
+		BaseURL string `json:"baseUrl"`
+	} `json:"config"`
 	Reasoning   string           `json:"reasoning"`
 	ConfigHash  string           `json:"configHash"`
 	Cost        string           `json:"cost"`
@@ -177,6 +182,7 @@ func trimModel(m *benchModel, subset bool) evalResult {
 		Cases: len(m.Cases), Unscored: m.Errored, Void: m.VoidRuns, VoidCredentials: m.VoidCreds, ConfigHash: m.ConfigHash, Reliability: m.Reliability,
 		CostPer1k: m.CostPer1k, CostSource: m.CostSource, Answered: m.answered(),
 	}
+	r.BaseURL = m.baseURL()
 	if r.Model == "" {
 		r.Model, _, _ = strings.Cut(m.Model, "@")
 		r.Model = strings.TrimSuffix(r.Model, " (default routing)")
@@ -204,6 +210,15 @@ func trimModel(m *benchModel, subset bool) evalResult {
 		r.CostPer1k, r.CostSource = est.per1k, est.source
 	}
 	return r
+}
+
+// baseURL is the server the bench called, when it was not OpenRouter's:
+// empty for OpenRouter's and for a report that does not say.
+func (m *benchModel) baseURL() string {
+	if base := strings.TrimSuffix(m.Config.BaseURL, "/"); base != openRouterBaseURL {
+		return base
+	}
+	return ""
 }
 
 // answered reports whether any call of the model got an answer.

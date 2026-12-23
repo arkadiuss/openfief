@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d249-4-each-fill-commits-its-notional",
+  "sourceFile": "internal/fiefs/fill.go",
+  "symbol": "Budget.Commit",
+  "verdict": "keeps",
+  "note": "Each fill still moves its cost to the holdings; only the exit-fee reserve of units past the reservation is new.",
+  "statementHash": "sha256:862dd9c662e3bd197c092d576d6d0ce72fd56f1109ef37f0f5d7d17bce1927be",
+  "codeHash": "sha256:2148c98cbf6321699fa6a8df2776c46f9f2fe52ff5c7cb4152a4100610d599ce",
+  "startLine": 238,
+  "endLine": 272,
+  "recordedAt": "2026-12-23T15:14:28.300Z"
+}

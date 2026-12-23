@@ -1070,3 +1070,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cf1a100c82d7
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-test-testbudgetisavalue
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:35:48.222Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9483f219e62b
+  - type: specified_by
+    from: REQ-decision-d239-10-revoked-holdings-pass-to-the-owner
+    to: SCEN-fiefs-lifecycle
+    created_at: 2026-12-23T10:59:31.005Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-049d676f6ccf
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-handplaced
+    to: TEST-execution-intent
+    created_at: 2026-12-23T14:03:39.764Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06659b1f2946
+  - type: implements
+    from: SYM-m1-fiefs-owner-owneractor-session
+    to: REQ-fiefs-ended-by-the-owner
+    created_at: 2026-12-23T14:16:48.230Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e3e2a0e336e
+  - type: covered_by
+    from: SYM-m1-fiefs-owner-owneractor-session
+    to: TEST-fiefs-owner
+    created_at: 2026-12-23T14:16:48.264Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0501157b938d

@@ -1196,3 +1196,213 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-326fe3bd7c66
+  - type: implements
+    from: SYM-m1-execution-policy-newpolicydecision
+    to: REQ-execution-policy-decision
+    created_at: 2026-12-22T23:29:06.543Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b46e2b1f4a4f
+  - type: covered_by
+    from: SYM-m1-execution-policy-newpolicydecision
+    to: TEST-execution-policy
+    created_at: 2026-12-22T23:29:06.595Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8dced3dfd46d
+  - type: implements
+    from: SYM-m1-execution-order-larger
+    to: REQ-execution-late-fills
+    created_at: 2026-12-23T02:44:50.941Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcd4e5c0ad74
+  - type: covered_by
+    from: SYM-m1-execution-order-larger
+    to: TEST-execution-intent
+    created_at: 2026-12-23T02:44:50.978Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79878b4656a9
+  - type: verified_by
+    from: SCEN-fiefs-reactivation-needs-exit-reserve
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T05:05:56.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f27215fd6c1c
+  - type: verified_by
+    from: SCEN-fiefs-reactivation-needs-exit-reserve
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T05:05:56.118Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4427cbc1a5e
+  - type: specified_by
+    from: REQ-fiefs-passkey-approval
+    to: SCEN-fiefs-passkey-approval
+    created_at: 2026-12-23T08:48:31.289Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3305869396d6
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-holding
+    to: TEST-execution-mode
+    created_at: 2026-12-23T08:54:49.941Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fae7b17c284f
+  - type: validates
+    from: TEST-fiefs-fief
+    to: REQ-decision-d237-5-top-up-keeps-the-lease
+    created_at: 2026-12-23T11:00:29.498Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f18b014cfd54
+  - type: validates
+    from: TEST-fiefs-fief
+    to: REQ-decision-d238-1-lease-not-below-usage
+    created_at: 2026-12-23T11:00:29.555Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f314ada8ee3
+  - type: validates
+    from: TEST-fiefs-fief
+    to: REQ-decision-d239-1-fief-lifecycle-states
+    created_at: 2026-12-23T11:00:29.602Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b8a27c3ce54
+  - type: validates
+    from: TEST-fiefs-fief
+    to: REQ-decision-d239-2-new-fief-needs-approval
+    created_at: 2026-12-23T11:00:29.636Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b808a29ad6f
+  - type: validates
+    from: TEST-fiefs-fief
+    to: REQ-decision-d239-3-proposed-holds-no-reservation
+    created_at: 2026-12-23T11:00:29.665Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-08c78f917a8c
+  - type: validates
+    from: TEST-fiefs-fief
+    to: REQ-decision-d239-4-only-active-accepts-intents
+    created_at: 2026-12-23T11:00:29.695Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc9c67063180
+  - type: validates
+    from: TEST-fiefs-fief
+    to: REQ-decision-d239-5-what-suspends-a-fief
+    created_at: 2026-12-23T11:00:29.718Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0fe9c055f3f
+  - type: validates
+    from: TEST-fiefs-fief
+    to: REQ-decision-d239-6-suspension-keeps-holdings
+    created_at: 2026-12-23T11:00:29.736Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c132de47615
+  - type: validates
+    from: TEST-fiefs-fief
+    to: REQ-decision-d239-7-reactivation-needs-the-owner-and-orders-done
+    created_at: 2026-12-23T11:00:29.753Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f262c379342c
+  - type: validates
+    from: TEST-fiefs-fief
+    to: REQ-decision-d239-8-revocation-is-for-good
+    created_at: 2026-12-23T11:00:29.768Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3f9abc288a4
+  - type: validates
+    from: TEST-fiefs-fief
+    to: REQ-decision-d239-9-revoked-fief-books-a-fill-that-arrives-first
+    created_at: 2026-12-23T11:00:29.784Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e7cf1517ab8
+  - type: validates
+    from: TEST-fiefs-fief
+    to: REQ-decision-d239-10-revoked-holdings-pass-to-the-owner
+    created_at: 2026-12-23T11:00:29.798Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3bf67e9ad26
+  - type: validates
+    from: TEST-fiefs-fief
+    to: REQ-decision-d239-11-closing-needs-every-holding-sold
+    created_at: 2026-12-23T11:00:29.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e223359a7769
+  - type: validates
+    from: TEST-fiefs-fief
+    to: REQ-decision-d245-1-a-kill-sells-nothing
+    created_at: 2026-12-23T11:00:29.829Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf271b227439
+  - type: validates
+    from: TEST-fiefs-fief
+    to: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+    created_at: 2026-12-23T11:00:29.846Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba0486ff27df
+  - type: validates
+    from: TEST-fiefs-fief
+    to: REQ-decision-d249-6-late-fill-booked-against-the-confirmed
+    created_at: 2026-12-23T11:00:29.860Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d94a4c274766
+  - type: depends_on
+    from: REQ-fiefs-passkey-approval
+    to: REQ-decision-d239-2-new-fief-needs-approval
+    created_at: 2026-12-23T11:00:52.815Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86e6f0ffb345
+  - type: implements
+    from: SYM-m1-execution-policy-newpolicydecision
+    to: REQ-decision-d242-3-decision-names-rules-and-version
+    created_at: 2026-12-23T11:04:28.435Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4ca335bd945
+  - type: depends_on
+    from: REQ-fiefs-passkey-approval
+    to: REQ-decision-d271-2-own-sale-confirmed-with-a-passkey
+    created_at: 2026-12-23T13:43:59.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73323fbe5d8c
+  - type: validates
+    from: TEST-fiefs-fief
+    to: REQ-decision-d236-5-only-a-fill-passes-the-lease
+    created_at: 2026-12-23T13:49:56.017Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-228e4b526ccc
+  - type: validates
+    from: TEST-fiefs-fief
+    to: REQ-fiefs-fill-out-of-turn
+    created_at: 2026-12-23T14:02:26.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a84c81f51210
+  - type: validates
+    from: TEST-fiefs-fief
+    to: SCEN-fiefs-fill-out-of-turn
+    created_at: 2026-12-23T14:02:26.409Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-959d56d50d1b

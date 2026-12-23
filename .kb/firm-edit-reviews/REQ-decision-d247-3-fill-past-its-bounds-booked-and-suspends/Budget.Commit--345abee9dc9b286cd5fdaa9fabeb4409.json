@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends",
+  "sourceFile": "internal/fiefs/fill.go",
+  "symbol": "Budget.Commit",
+  "verdict": "keeps",
+  "note": "A fill past its reservation is still booked and suspends an active fief; it now reserves its units' exit fee too, and may raise fee_not_checked or past_lease for it.",
+  "statementHash": "sha256:7e2bec78880c002942f2c805dd9e426d2ddf63b454494f1c0e7620d46226ca91",
+  "codeHash": "sha256:2148c98cbf6321699fa6a8df2776c46f9f2fe52ff5c7cb4152a4100610d599ce",
+  "startLine": 238,
+  "endLine": 272,
+  "recordedAt": "2026-12-23T15:14:28.300Z"
+}

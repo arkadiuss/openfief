@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d237-1-sweep-is-the-default",
+  "sourceFile": "internal/fiefs/settings.go",
+  "symbol": "Terms.withDefaults",
+  "verdict": "keeps",
+  "note": "An empty gains setting is still taken as sweep; only the mode's default was removed.",
+  "statementHash": "sha256:54a375f3561e0767db49d318827c8bb59cecf754b86aede4ada3511c8b4ce7e9",
+  "codeHash": "sha256:fc02adae430517650c486e1f5ee069a80a81a1e35cc615e73cbb81e251f72c33",
+  "startLine": 207,
+  "endLine": 220,
+  "recordedAt": "2026-12-23T14:32:20.136Z"
+}

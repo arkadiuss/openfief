@@ -1259,3 +1259,143 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-42e7b8c41a75
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-keep
+    to: TEST-execution-brokertest
+    created_at: 2026-12-23T01:42:39.564Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5afe4a6ecf13
+  - type: implements
+    from: SYM-m1-execution-brokertest-brokertest-report
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T02:43:49.486Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-88ffdc4abd32
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-brokertest-report
+    to: TEST-execution-brokertest
+    created_at: 2026-12-23T02:43:49.526Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d11c8b51fac
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-reapprovewith
+    to: REQ-fiefs-reactivation-needs-exit-reserve
+    created_at: 2026-12-23T05:12:38.712Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2401b65229b
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-reapprovewith
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T05:12:38.757Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4958d68c04a
+  - type: covered_by
+    from: SYM-m1-fiefs-tuning-fief-settings
+    to: TEST-fiefs-tuning
+    created_at: 2026-12-23T09:56:00.861Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5b2fb78c016
+  - type: implements
+    from: SYM-m1-fiefs-tuning-fief-settings
+    to: REQ-fiefs-settings-change
+    created_at: 2026-12-23T09:56:00.912Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d0577854006
+  - type: covered_by
+    from: SYM-m1-fiefs-pricing-saleprice
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-23T09:56:33.421Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d6a8920234c
+  - type: implements
+    from: SYM-m1-fiefs-pricing-saleprice
+    to: REQ-fiefs-sale-price
+    created_at: 2026-12-23T09:56:33.467Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a07a4f95068f
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-reapprovewith
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T09:57:19.037Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab7ecc050909
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-reapprovewith
+    to: REQ-fiefs-mode
+    created_at: 2026-12-23T09:57:19.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d72428bc62bd
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-reapprovewith
+    to: REQ-fiefs-passkey-approval
+    created_at: 2026-12-23T09:57:19.114Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8bfa7654dc81
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-testroutingreadsthemodenow
+    to: TEST-execution-mode
+    created_at: 2026-12-23T10:02:40.847Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3bd2e69e8a93
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-reapprovewith
+    to: REQ-decision-d239-7-reactivation-needs-the-owner-and-orders-done
+    created_at: 2026-12-23T11:07:15.314Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3fdae6122550
+  - type: implements
+    from: SYM-m1-fiefs-pricing-saleprice
+    to: REQ-decision-d266-1-sale-priced-below-the-latest-quote
+    created_at: 2026-12-23T12:19:04.224Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5877c22d520c
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-reapprovewith
+    to: REQ-decision-d267-1-highest-value-never-reset
+    created_at: 2026-12-23T12:19:48.400Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e743157c3088
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-reapprovewith
+    to: REQ-decision-d267-2-reactivated-only-with-a-wider-limit
+    created_at: 2026-12-23T12:20:16.204Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-954e7095b6e3
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-reapprovewith
+    to: REQ-decision-d267-2-limit-wider-than-the-fall-then
+    created_at: 2026-12-23T13:26:56.314Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7aa2f5fb1360
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-reapprovewith
+    to: REQ-decision-d270-2-reactivation-is-one-approval
+    created_at: 2026-12-23T13:43:01.953Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a8dc2ec4fec
+  - type: executable_for
+    from: SYM-m1-fiefs-overbuy-test-overitslease
+    to: TEST-fiefs-overbuy
+    created_at: 2026-12-23T15:08:46.468Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ade73ab8bd0b

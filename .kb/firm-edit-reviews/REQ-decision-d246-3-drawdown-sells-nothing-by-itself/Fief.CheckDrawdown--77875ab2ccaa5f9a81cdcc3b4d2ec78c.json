@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d246-3-drawdown-sells-nothing-by-itself",
+  "sourceFile": "internal/fiefs/drawdown.go",
+  "symbol": "Fief.CheckDrawdown",
+  "verdict": "keeps",
+  "note": "The check still sells nothing; it only suspends and asks for an attention item.",
+  "statementHash": "sha256:bd978bd1706d9726dbf3d2b18b0eb94323a3a93769c9fe71b6f11dc99b45c808",
+  "codeHash": "sha256:7f7c8066e8ea29e2024d909b8e6c75ac043b5675d980ecf628f2c68af45f6001",
+  "startLine": 33,
+  "endLine": 50,
+  "recordedAt": "2026-12-23T13:37:50.748Z"
+}

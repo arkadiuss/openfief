@@ -1245,3 +1245,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0c8dc6f32328
+  - type: specified_by
+    from: REQ-fiefs-release-never-breaches
+    to: SCEN-fiefs-release-never-breaches
+    created_at: 2026-12-23T03:27:48.412Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ddc417bd73cd
+  - type: executable_for
+    from: SYM-m1-fiefs-helpers-test-buyreservation
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:35:58.760Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09a8353f8962
+  - type: implements
+    from: SYM-m1-fiefs-exit-budget-exitshortfalls
+    to: REQ-fiefs-reactivation-needs-exit-reserve
+    created_at: 2026-12-23T05:12:02.497Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb18546b3983
+  - type: covered_by
+    from: SYM-m1-fiefs-exit-budget-exitshortfalls
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T05:12:02.541Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c284eaacc5df
+  - type: covered_by
+    from: SYM-m1-fiefs-exit-budget-exitshortfalls
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T05:12:02.575Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c81573e50c34
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-flatfee-fee
+    to: TEST-execution-mode
+    created_at: 2026-12-23T08:54:16.361Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c669f0f79cee
+  - type: depends_on
+    from: REQ-fiefs-release-never-breaches
+    to: REQ-decision-d247-5-a-cancellation-never-passes-the-lease
+    created_at: 2026-12-23T11:00:56.267Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97ec5df2cb99
+  - type: specified_by
+    from: REQ-decision-d267-1-highest-value-never-reset
+    to: SCEN-fiefs-reactivation-limit
+    created_at: 2026-12-23T12:19:31.410Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c39fbc10e379

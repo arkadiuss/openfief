@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-models-openai-compatible-plugin",
+  "sourceFile": "plugins/model-openai/provider.go",
+  "symbol": "provider.Generate",
+  "verdict": "keeps",
+  "note": "The call, its protocol and the three layers of configuration are unchanged; the reply also says which base URL and pinned hosts served it.",
+  "statementHash": "sha256:fe21b10435ca928d10f89b33f0ca76d13867898e73044ce97ebf083b336b7a96",
+  "codeHash": "sha256:4d9e900f70dfef89f8579bd1f2f60d5246277ff90dc17a8ab844ecd32cbaa3b8",
+  "startLine": 70,
+  "endLine": 88,
+  "recordedAt": "2026-12-23T16:34:32.605Z"
+}

@@ -1133,3 +1133,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-24fe563c8e6f
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-testintentpathsreacheverystate
+    to: TEST-execution-intent
+    created_at: 2026-12-23T08:53:49.425Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ea13e634552
+  - type: specified_by
+    from: REQ-fiefs-sale-price
+    to: SCEN-fiefs-sale-price
+    created_at: 2026-12-23T09:53:25.913Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f2519d8f414
+  - type: covered_by
+    from: SYM-m1-execution-rules-builtinrules
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:26:24.217Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3d54dfba478
+  - type: implements
+    from: SYM-m1-execution-rules-builtinrules
+    to: REQ-execution-rule-types
+    created_at: 2026-12-23T10:26:24.264Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-481d8b0044a4
+  - type: depends_on
+    from: REQ-fiefs-sale-price
+    to: REQ-decision-d245-2-selling-everything-is-confirmed-separately
+    created_at: 2026-12-23T11:01:03.038Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c99fda63593
+  - type: implements
+    from: SYM-m1-execution-rules-builtinrules
+    to: REQ-decision-d242-1-six-rule-types-as-pure-functions
+    created_at: 2026-12-23T11:05:02.748Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2dd0138cfb12
+  - type: depends_on
+    from: REQ-fiefs-sale-price
+    to: REQ-decision-d266-1-sale-priced-below-the-latest-quote
+    created_at: 2026-12-23T12:19:24.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb7f4845e3ef
+  - type: depends_on
+    from: REQ-fiefs-sale-price
+    to: REQ-decision-d271-4-unpriced-holding-holds-back-none
+    created_at: 2026-12-23T13:44:37.599Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ff805822c30

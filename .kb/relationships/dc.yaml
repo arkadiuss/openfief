@@ -1063,3 +1063,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c84eec26c95d
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-working
+    to: TEST-execution-intent
+    created_at: 2026-12-22T23:21:44.045Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c38cf28418ac
+  - type: executable_for
+    from: SYM-m1-execution-lifecycle-test-testtransitioncountsp25edges
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-22T23:26:47.386Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7b2c4c9c29d
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-releaseunfilled
+    to: REQ-execution-late-fills
+    created_at: 2026-12-23T02:45:30.302Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d33268ca5a8
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-releaseunfilled
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T02:45:30.337Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4b1bcdc6fb4
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-releaseunfilled
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T02:45:30.360Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc80c75688c6
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-releaseunfilled
+    to: REQ-fiefs-release-never-breaches
+    created_at: 2026-12-23T03:31:00.768Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb534e94bb37
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-releaseunfilled
+    to: REQ-fiefs-unfilled-keeps-whole-fee
+    created_at: 2026-12-23T05:13:02.374Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a736b8ef8e9
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-releaseunfilled
+    to: REQ-decision-d241-2-reservation-released-on-denial-expiry-cancel-kill
+    created_at: 2026-12-23T11:10:47.502Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7527aca1a6ee
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-releaseunfilled
+    to: REQ-decision-d247-5-a-cancellation-never-passes-the-lease
+    created_at: 2026-12-23T11:10:47.585Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4e25078962c
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-releaseunfilled
+    to: REQ-decision-d249-5-cancel-releases-only-the-confirmed-unfilled
+    created_at: 2026-12-23T11:10:47.631Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d9b7a0355bb
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-releaseunfilled
+    to: REQ-decision-d249-8-cancelled-released-or-committed
+    created_at: 2026-12-23T14:02:42.930Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-749f11443bb1

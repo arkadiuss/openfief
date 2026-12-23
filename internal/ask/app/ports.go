@@ -78,11 +78,9 @@ type Run struct {
 	// many times the model was called.
 	Calls  []Call
 	Rounds int
-	// Invalid counts the replies that were not a structured answer, a retried
-	// one included, and FormError says why the last was not, when the question
-	// ended for it.
-	Invalid   int
-	FormError error
+	// Rejected says why each reply that was not a structured answer was turned
+	// down, in order, a retried one included: fixed words, never the reply.
+	Rejected []error
 }
 
 // Call is a tool call of the model: the tool, its arguments as the model wrote

@@ -1365,9 +1365,58 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-9fcf169a895e
   - type: executable_for
+    from: SYM-m1-execution-intent-test-units
+    to: TEST-execution-intent
+    created_at: 2026-12-22T23:20:03.619Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d8607e30f81
+  - type: executable_for
+    from: SYM-m1-execution-lifecycle-test-testtransitionfollowsp25
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-22T23:26:28.243Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ae27883f50a
+  - type: executable_for
+    from: SYM-m1-fiefs-fief-test-testfiefsuspendsonabreach
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T01:48:13.799Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4b5020526c7
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-property-test-wrongreport
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T02:51:00.724Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e973b514ace4
+  - type: executable_for
+    from: SYM-m1-fiefs-helpers-test-notional
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:35:53.888Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-093d84adf132
+  - type: executable_for
     from: SYM-attention-app-test-sweep-keeps-what-is-pushed
     to: TEST-attention-app-items
     created_at: 2026-12-23T09:26:09.227Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a1402d844f2f
+  - type: specified_by
+    from: REQ-decision-d246-2-reaching-the-limit-suspends
+    to: SCEN-fiefs-drawdown-limit
+    created_at: 2026-12-23T10:59:52.522Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a506b6cdca2d
+  - type: specified_by
+    from: REQ-decision-d246-4-limit-above-zero-at-most-100
+    to: SCEN-fiefs-drawdown-limit
+    created_at: 2026-12-23T13:50:38.034Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0a8c2d12cea

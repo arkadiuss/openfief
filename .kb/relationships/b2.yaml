@@ -1168,3 +1168,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-54a44265856e
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-checkmethod
+    to: TEST-execution-intent
+    created_at: 2026-12-23T01:43:55.933Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d145f0a6090
+  - type: specified_by
+    from: REQ-decision-d247-1-fill-booked-whole-net-of-its-fee
+    to: SCEN-fiefs-sale-fee-nets-own-fill
+    created_at: 2026-12-23T10:59:55.870Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10385803ae3f
+  - type: specified_by
+    from: REQ-decision-d247-1-fill-booked-whole-net-of-its-fee
+    to: SCEN-execution-fills-within-order
+    created_at: 2026-12-23T10:59:55.957Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef3d033c2665
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-testreleasecancelledrefuses
+    to: TEST-execution-mode
+    created_at: 2026-12-23T15:34:09.526Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9068111d501

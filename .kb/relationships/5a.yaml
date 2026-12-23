@@ -1343,3 +1343,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c233700b239e
+  - type: covered_by
+    from: SYM-ab3-internal-views-ui-askmodel-go-askconversation-finish
+    to: TEST-askbench-rejection-reasons
+    created_at: 2026-12-23T15:27:37.554Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b08f730d6257
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-cancelledbeforeareport
+    to: TEST-execution-brokertest
+    created_at: 2026-12-23T02:48:36.705Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c257d1905da
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-property-test-history-pick
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T02:50:39.333Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ccc71e113aa4
+  - type: implements
+    from: SYM-m1-fiefs-sellall-fief-cansellall
+    to: REQ-fiefs-sell-all
+    created_at: 2026-12-23T08:52:27.159Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82d78868b736
+  - type: implements
+    from: SYM-m1-fiefs-sellall-fief-cansellall
+    to: REQ-fiefs-passkey-approval
+    created_at: 2026-12-23T08:52:27.219Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffe99cab9776
+  - type: covered_by
+    from: SYM-m1-fiefs-sellall-fief-cansellall
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T08:52:27.263Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-295ea864fa78
+  - type: covered_by
+    from: SYM-m1-fiefs-sellall-fief-cansellall
+    to: TEST-execution-mode
+    created_at: 2026-12-23T08:52:27.287Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c63d898e3975
+  - type: covered_by
+    from: SYM-m1-fiefs-sellall-fief-cansellall
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-23T09:57:02.529Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9cec43e33411
+  - type: executable_for
+    from: SYM-m1-fiefs-settings-test-effects
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T09:57:30.972Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71a36aa0847c
+  - type: executable_for
+    from: SYM-m1-execution-lifecycle-test-routes
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-23T10:03:34.704Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e45121343243
+  - type: implements
+    from: SYM-m1-fiefs-sellall-fief-cansellall
+    to: REQ-decision-d245-2-selling-everything-is-confirmed-separately
+    created_at: 2026-12-23T11:12:28.976Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ec1f5f1ec5c
+  - type: implements
+    from: SYM-m1-fiefs-sellall-fief-cansellall
+    to: REQ-decision-d271-2-own-sale-confirmed-with-a-passkey
+    created_at: 2026-12-23T13:43:51.239Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1199a2499a32

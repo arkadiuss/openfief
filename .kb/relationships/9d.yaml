@@ -1105,6 +1105,104 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-253afbb8488e
+  - type: implements
+    from: SYM-m1-execution-intent-intent-toreserve
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-22T23:23:33.865Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff6506217ae5
+  - type: covered_by
+    from: SYM-m1-execution-intent-intent-toreserve
+    to: TEST-execution-intent
+    created_at: 2026-12-22T23:23:33.912Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ded87e736ced
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-budgetopen
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-22T23:32:31.145Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-88ca5d5a47c1
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-budgetopen
+    to: TEST-fiefs-fief
+    created_at: 2026-12-22T23:32:31.218Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b22057dfd87
+  - type: executable_for
+    from: SYM-m1-fiefs-fief-test-testfieftopupkeepsthelease
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T01:48:19.634Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-befdbca96c24
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-test-purchase
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T01:51:42.875Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9becf0e8713d
+  - type: implements
+    from: SYM-m1-execution-intent-intent-toreserve
+    to: REQ-fiefs-round-trip-reserve
+    created_at: 2026-12-23T04:37:41.729Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7687880c51b5
+  - type: covered_by
+    from: SYM-m1-execution-rules-limitonly
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:27:06.350Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc1aee98260d
+  - type: implements
+    from: SYM-m1-execution-rules-limitonly
+    to: REQ-execution-rule-types
+    created_at: 2026-12-23T10:27:06.398Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f26f16b1ba8a
+  - type: implements
+    from: SYM-m1-execution-intent-intent-toreserve
+    to: REQ-decision-d241-1-reserved-before-approval
+    created_at: 2026-12-23T11:02:19.418Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fea44d691bfe
+  - type: implements
+    from: SYM-m1-execution-rules-limitonly
+    to: REQ-decision-d242-1-six-rule-types-as-pure-functions
+    created_at: 2026-12-23T11:05:10.042Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f690f5f4714f
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-budgetopen
+    to: REQ-decision-d239-9-revoked-fief-books-a-fill-that-arrives-first
+    created_at: 2026-12-23T11:06:19.283Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d41a4278a23e
+  - type: specified_by
+    from: REQ-decision-d270-1-suspended-fief-lowered-or-tightened
+    to: SCEN-fiefs-mode
+    created_at: 2026-12-23T13:42:31.863Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c152ce7fdbbc
+  - type: specified_by
+    from: REQ-decision-d270-1-suspended-fief-lowered-or-tightened
+    to: SCEN-fiefs-settings-change
+    created_at: 2026-12-23T13:42:31.916Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a9920eea158
   - type: executable_for
     from: SYM-e2e-test-helper-wait-cnpg
     to: TEST-e2e-bundle-install

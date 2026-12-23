@@ -1133,3 +1133,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8a7fcc7c33b5
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-attributed
+    to: REQ-fiefs-sale-past-holdings
+    created_at: 2026-12-23T02:47:20.516Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac14761366c8
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-attributed
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T02:47:20.552Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fce7f3ec37cc
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-attributed
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T03:31:26.599Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5e1ad83378b
+  - type: specified_by
+    from: REQ-decision-d237-3-compound-raises-the-lease-to-its-ceiling
+    to: SCEN-fiefs-gains-compound
+    created_at: 2026-12-23T10:59:06.463Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-366c99ace26c

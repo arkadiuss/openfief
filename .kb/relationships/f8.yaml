@@ -1259,3 +1259,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-32e4c1aa4ec1
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-testordercancelconfirmation
+    to: TEST-execution-intent
+    created_at: 2026-12-23T02:49:17.115Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-590107e3e023
+  - type: verified_by
+    from: SCEN-execution-rules
+    to: TEST-execution-policy
+    created_at: 2026-12-23T08:48:25.933Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d175d2e6fc8b

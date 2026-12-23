@@ -79,8 +79,8 @@ func TestTheRetryAfterAnInvalidReplyKeepsTheWholeConversation(t *testing.T) {
 		{Content: invalid, Model: testModel()},
 		sayKind("refuse", "No.", nil, nil),
 	}
-	if _, conv, err := f.askConv(q); err != nil || conv.Rounds != 3 || conv.Invalid != 1 {
-		t.Fatalf("%v after %d calls and %d invalid, want three and one", err, conv.Rounds, conv.Invalid)
+	if _, conv, err := f.askConv(q); err != nil || conv.Rounds != 3 || len(conv.Rejected) != 1 {
+		t.Fatalf("%v after %d calls and %d invalid, want three and one", err, conv.Rounds, len(conv.Rejected))
 	}
 	before, retry := f.port.requests[1], f.port.requests[2]
 	if len(retry) != len(before)+2 {

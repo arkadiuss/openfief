@@ -1343,3 +1343,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-660c1f4c19ec
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-testintentmethodsfollowp25
+    to: TEST-execution-intent
+    created_at: 2026-12-22T23:21:07.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b8439edbc3bc
+  - type: executable_for
+    from: SYM-m1-fiefs-fief-test-reservedin
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T01:48:37.141Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b54533a168c
+  - type: verified_by
+    from: SCEN-fiefs-round-trip-reserve
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:32:05.887Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb33fed11e8e
+  - type: verified_by
+    from: SCEN-fiefs-round-trip-reserve
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T04:32:05.947Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eda1136a85bd
+  - type: covered_by
+    from: SYM-m1-execution-rules-newpolicy
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:26:18.849Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67fd62f6cc3e
+  - type: implements
+    from: SYM-m1-execution-rules-newpolicy
+    to: REQ-execution-rule-types
+    created_at: 2026-12-23T10:26:18.888Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-875841c2ef15
+  - type: implements
+    from: SYM-m1-execution-rules-newpolicy
+    to: REQ-execution-policy-decision
+    created_at: 2026-12-23T10:26:18.925Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d7e00836189
+  - type: implements
+    from: SYM-m1-execution-rules-newpolicy
+    to: REQ-decision-d242-2-owner-sets-parameters-writes-no-rule
+    created_at: 2026-12-23T11:05:23.577Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3baf0683e3b

@@ -1294,3 +1294,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-108c2bb70c1b
+  - type: implements
+    from: SYM-m1-execution-brokertest-brokertest-broker-place
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-22T23:17:31.576Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af6035c94bf6
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-brokertest-broker-place
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:17:31.634Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6a284fee6fe
+  - type: implements
+    from: SYM-m1-execution-brokertest-brokertest-broker-holdings
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-22T23:18:21.232Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f03b06a81a93
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-brokertest-broker-holdings
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:18:21.284Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c082bc8b1500
+  - type: implements
+    from: SYM-m1-execution-lifecycle-intentlifecycle
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T01:45:12.267Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d94cf7624db4
+  - type: covered_by
+    from: SYM-m1-execution-lifecycle-intentlifecycle
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-23T01:45:12.314Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1829212593d2
+  - type: implements
+    from: SYM-m1-fiefs-settings-modes
+    to: REQ-fiefs-mode
+    created_at: 2026-12-23T08:50:44.402Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2c4be0e9538
+  - type: covered_by
+    from: SYM-m1-fiefs-settings-modes
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T08:50:44.457Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13c97be9be72
+  - type: implements
+    from: SYM-m1-execution-lifecycle-intentlifecycle
+    to: REQ-decision-d249-1-intent-lifecycle
+    created_at: 2026-12-23T11:02:30.339Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff2839657624
+  - type: implements
+    from: SYM-m1-fiefs-settings-modes
+    to: REQ-decision-d235-1-every-fief-has-a-mode
+    created_at: 2026-12-23T11:13:26.464Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98cfe972d13a

@@ -1441,3 +1441,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c0a2c896a2b3
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-testfillrefusesoverfill
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:15:23.275Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4470b6f803ad
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-release
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-22T23:39:16.030Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4f0761bd912
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-release
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:39:16.137Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96d13aa3f68a
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-release
+    to: REQ-fiefs-sale-fee-nets-own-fill
+    created_at: 2026-12-23T02:46:56.139Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0f53d1ccd50
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-release
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T02:46:56.185Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c066490ce760
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-release
+    to: REQ-fiefs-release-never-breaches
+    created_at: 2026-12-23T03:30:54.698Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd64a42db212
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-checkstart
+    to: TEST-execution-intent
+    created_at: 2026-12-23T08:53:59.842Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b39760dc109
+  - type: verified_by
+    from: SCEN-execution-rule-fails-closed
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:25:50.997Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9fce2146d82
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-release
+    to: REQ-decision-d241-2-reservation-released-on-denial-expiry-cancel-kill
+    created_at: 2026-12-23T11:10:40.937Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee3a7cfff3f2
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-release
+    to: REQ-decision-d247-5-a-cancellation-never-passes-the-lease
+    created_at: 2026-12-23T11:10:41.025Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee3c78d09bac
+  - type: executable_for
+    from: SYM-m1-fiefs-fief-test-checkpastreservation
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T14:04:15.366Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e956b94090a6
+  - type: executable_for
+    from: SYM-m1-fiefs-owner-test-testnewowneractor
+    to: TEST-fiefs-owner
+    created_at: 2026-12-23T14:17:12.697Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d4e67394b4a

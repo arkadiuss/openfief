@@ -1035,3 +1035,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-45edde70a6d0
+  - type: specified_by
+    from: REQ-fiefs-sale-fee-nets-own-fill
+    to: SCEN-fiefs-sale-fee-nets-own-fill
+    created_at: 2026-12-23T02:37:52.600Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f49e76be156
+  - type: depends_on
+    from: REQ-fiefs-sale-fee-nets-own-fill
+    to: REQ-decision-d247-1-fill-booked-whole-net-of-its-fee
+    created_at: 2026-12-23T11:00:59.665Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0beaf969a35f

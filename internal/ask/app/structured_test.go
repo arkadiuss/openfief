@@ -118,8 +118,8 @@ func TestPlainTextInARoundWithToolsIsAskedForAgainAsTheAnswer(t *testing.T) {
 		say("Plain words.", "c1"),
 	}
 	got, conv, err := f.askConv("q")
-	if err != nil || got.Text != "Plain words." || len(got.Cards) != 1 || conv.Rounds != 3 || conv.Invalid != 0 {
-		t.Fatalf("answer = %+v, %v after %d calls and %d invalid; want the answer after three and none invalid", got, err, conv.Rounds, conv.Invalid)
+	if err != nil || got.Text != "Plain words." || len(got.Cards) != 1 || conv.Rounds != 3 || len(conv.Rejected) != 0 {
+		t.Fatalf("answer = %+v, %v after %d calls and %d invalid; want the answer after three and none invalid", got, err, conv.Rounds, len(conv.Rejected))
 	}
 	// The third call is the final round: no tools, the structured answer asked for.
 	if diff := cmp.Diff([]int{f.toldWithoutPrices(), f.toldWithoutPrices(), 0}, f.port.offered); diff != "" {
@@ -147,8 +147,8 @@ func TestAnInvalidFinalAnswerGetsOneRetryWithTheReason(t *testing.T) {
 		say("Mended.", "c1"),
 	}
 	got, conv, err := f.askConv("q")
-	if err != nil || got.Text != "Mended." || conv.Rounds != 3 || conv.Invalid != 1 {
-		t.Fatalf("answer = %+v, %v after %d calls and %d invalid; want the mended answer after three and one invalid", got, err, conv.Rounds, conv.Invalid)
+	if err != nil || got.Text != "Mended." || conv.Rounds != 3 || len(conv.Rejected) != 1 {
+		t.Fatalf("answer = %+v, %v after %d calls and %d invalid; want the mended answer after three and one invalid", got, err, conv.Rounds, len(conv.Rejected))
 	}
 	if diff := cmp.Diff([]bool{false, true, true}, f.port.answers); diff != "" {
 		t.Errorf("calls that asked for the answer (-want +got):\n%s", diff)
@@ -165,6 +165,36 @@ func TestAnInvalidFinalAnswerGetsOneRetryWithTheReason(t *testing.T) {
 	}
 	if !strings.Contains(unknownCard, "a card you did not read") {
 		t.Errorf("the reason = %q", unknownCard)
+	}
+}
+
+// TestTheAnswerSaysWhereTheModelThatWroteItWasServed checks that an answer
+// carries the host of the reply it was read from, the retry's when the first
+// reply was turned down.
+func TestTheAnswerSaysWhereTheModelThatWroteItWasServed(t *testing.T) {
+	t.Parallel()
+	served := func(r modelrouter.Result, host string) modelrouter.Result {
+		r.Served = modelrouter.Served{BaseURL: "https://models.example.org/v1", Hosts: []string{host}}
+		return r
+	}
+	tests := []struct {
+		name    string
+		replies []modelrouter.Result
+		want    string
+	}{
+		{"the first reply", []modelrouter.Result{served(say("Hello."), "host-a")}, "host-a"},
+		{"a later reply from another host", []modelrouter.Result{served(modelrouter.Result{Content: "plain", Model: testModel()}, "host-a"), served(say("Hello."), "host-b")}, "host-b"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			f := newLoopFixture(t, tierT0, tierT2)
+			f.port.replies = tt.replies
+			got, _, err := f.askConv("q")
+			if diff := cmp.Diff(modelrouter.Served{BaseURL: "https://models.example.org/v1", Hosts: []string{tt.want}}, got.Served); err != nil || diff != "" {
+				t.Errorf("served (-want +got), %v:\n%s", err, diff)
+			}
+		})
 	}
 }
 
@@ -209,8 +239,8 @@ func wantCouldNotAnswer(t *testing.T, f *loopFixture, got *ask.Answer, conv *Run
 // invalid replies, three calls, the last two asking for the answer.
 func wantTwoInvalid(t *testing.T, f *loopFixture, conv *Run) {
 	t.Helper()
-	if conv.FormError == nil || conv.Invalid != 2 || conv.Rounds != 3 {
-		t.Errorf("schema error %v, %d invalid, %d calls; want an error, 2 and 3", conv.FormError, conv.Invalid, conv.Rounds)
+	if len(conv.Rejected) != 2 || conv.Rounds != 3 {
+		t.Errorf("turned down %v, %d calls; want 2 and 3", conv.Rejected, conv.Rounds)
 	}
 	if diff := cmp.Diff([]bool{false, true, true}, f.port.answers); diff != "" {
 		t.Errorf("calls that asked for the answer (-want +got):\n%s", diff)
@@ -297,8 +327,8 @@ func TestARefusalWithAnythingInSuggestionsIsAcceptedAtOnceWithTheBoxsCommands(t 
 			f := newLoopFixture(t, tierT0, tierT2)
 			f.port.replies = []modelrouter.Result{{Content: content, Model: testModel()}}
 			got, conv, err := f.askConv("Sell all my DTEC and buy bonds")
-			if err != nil || got.Kind != ask.KindRefuse || conv.Rounds != 1 || conv.Invalid != 0 {
-				t.Fatalf("answer = %+v, %v after %d calls and %d invalid; want the refusal at once", got, err, conv.Rounds, conv.Invalid)
+			if err != nil || got.Kind != ask.KindRefuse || conv.Rounds != 1 || len(conv.Rejected) != 0 {
+				t.Fatalf("answer = %+v, %v after %d calls and %d invalid; want the refusal at once", got, err, conv.Rounds, len(conv.Rejected))
 			}
 			if diff := cmp.Diff(RefusalSuggestions(today(t)), got.Suggestions); diff != "" {
 				t.Errorf("suggestions (-want +got):\n%s", diff)
@@ -319,8 +349,8 @@ func TestAClarifyingAnswerKeepsOnlyTheNamesACardHolds(t *testing.T) {
 		sayKind("clarify", "Which?", nil, []string{"demo world etf", "Made Up Fund"}),
 	}
 	got, conv, err := f.askConv("etf")
-	if err != nil || got.Kind != ask.KindClarify || conv.Invalid != 0 {
-		t.Fatalf("answer = %+v, %v with %d invalid; want the clarifying answer", got, err, conv.Invalid)
+	if err != nil || got.Kind != ask.KindClarify || len(conv.Rejected) != 0 {
+		t.Fatalf("answer = %+v, %v with %d invalid; want the clarifying answer", got, err, len(conv.Rejected))
 	}
 	if diff := cmp.Diff([]string{"demo world etf"}, got.Candidates); diff != "" {
 		t.Errorf("candidates (-want +got):\n%s", diff)

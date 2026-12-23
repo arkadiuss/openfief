@@ -4,10 +4,10 @@
   "sourceFile": "internal/views/ui/askcards.go",
   "symbol": "answerCard",
   "verdict": "keeps",
-  "note": "Only the comment of the Used field changed; the fixed commands still answer from the read API with the same cards. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "note": "Adds where a model was served, which a command's card leaves empty; the commands, their cards and links are unchanged and nothing new is sent or logged.",
   "statementHash": "sha256:e18a941dbb20b5afe20fe339a2dffcbe28c940ae7dcf1bdaf1199780aeb428dc",
-  "codeHash": "sha256:d276336cf74a22a7d5181ef1e95f07e54a6413201834ccc9d167e1c66f7d66c6",
+  "codeHash": "sha256:e9c45b36eccff6d8db2c65bb6628c4dd5ae50d50e8f3e7e65f606f4ea6eeffab",
   "startLine": 31,
-  "endLine": 88,
-  "recordedAt": "2026-12-23T13:54:13.833Z"
+  "endLine": 91,
+  "recordedAt": "2026-12-23T16:34:32.605Z"
 }

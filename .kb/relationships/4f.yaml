@@ -1203,3 +1203,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c6fc9a2daf59
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-testplacerejects
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:14:31.475Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-167a58dd7c26
+  - type: implements
+    from: SYM-m1-execution-intent-intent-brokerreject
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-22T23:25:10.689Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a0ddeef731b
+  - type: covered_by
+    from: SYM-m1-execution-intent-intent-brokerreject
+    to: TEST-execution-intent
+    created_at: 2026-12-22T23:25:10.743Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-697ad89386e6
+  - type: executable_for
+    from: SYM-m1-fiefs-helpers-test-currency
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:32:38.434Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d15521cc4da4
+  - type: implements
+    from: SYM-m1-fiefs-exit-budget-cutlack
+    to: REQ-fiefs-reactivation-needs-exit-reserve
+    created_at: 2026-12-23T05:18:28.758Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f318626e0ca
+  - type: covered_by
+    from: SYM-m1-fiefs-exit-budget-cutlack
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T05:18:28.796Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-518ef3623b21
+  - type: covered_by
+    from: SYM-m1-fiefs-exit-budget-cutlack
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T05:18:28.825Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d007001ddaf
+  - type: covered_by
+    from: SYM-m1-execution-rules-builtin
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:26:42.480Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ef0ba4d36a4
+  - type: implements
+    from: SYM-m1-execution-rules-builtin
+    to: REQ-execution-rule-types
+    created_at: 2026-12-23T10:26:42.553Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c372df51c2f5

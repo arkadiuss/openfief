@@ -1497,3 +1497,115 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-47bc45a976a0
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-reservesale
+    to: REQ-fiefs-sale-reserves-units
+    created_at: 2026-12-23T01:47:42.330Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f107b0f98086
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-reservesale
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-23T01:47:42.378Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7ff802e637c
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-reservesale
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T01:47:42.415Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-675b736bd53b
+  - type: implements
+    from: SYM-m1-fiefs-fill-breach-valid
+    to: REQ-fiefs-suspension-causes
+    created_at: 2026-12-23T04:34:02.197Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06e4a3cc39d9
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-breach-valid
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T04:34:02.235Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b38bf91a04f
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-salebooking
+    to: REQ-fiefs-sale-fee-nets-own-fill
+    created_at: 2026-12-23T04:34:20.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70e172adc508
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-salebooking
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:34:20.902Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2d6d937303d
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-fiefwith
+    to: TEST-execution-mode
+    created_at: 2026-12-23T08:54:22.058Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d43ac7d9fef3
+  - type: covered_by
+    from: SYM-m1-fiefs-tuning-valuation
+    to: TEST-fiefs-tuning
+    created_at: 2026-12-23T09:55:55.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f4ba71bb3bf
+  - type: implements
+    from: SYM-m1-fiefs-tuning-valuation
+    to: REQ-fiefs-settings-change
+    created_at: 2026-12-23T09:55:55.610Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03a9930ab618
+  - type: implements
+    from: SYM-m1-execution-policy-policy-checkrules
+    to: REQ-execution-policy-decision
+    created_at: 2026-12-23T10:48:42.177Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7fb0c096b33
+  - type: covered_by
+    from: SYM-m1-execution-policy-policy-checkrules
+    to: TEST-execution-policy
+    created_at: 2026-12-23T10:48:42.225Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef2ffe1c3527
+  - type: implements
+    from: SYM-m1-fiefs-tuning-valuation
+    to: REQ-fiefs-drawdown-per-unit
+    created_at: 2026-12-23T11:40:00.707Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30213ec8c16b
+  - type: covered_by
+    from: SYM-m1-fiefs-tuning-valuation
+    to: TEST-fiefs-valuation
+    created_at: 2026-12-23T11:40:00.799Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-884253d0c13c
+  - type: implements
+    from: SYM-m1-fiefs-tuning-valuation
+    to: REQ-decision-d272-1-fall-measured-per-unit
+    created_at: 2026-12-23T13:47:41.366Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-625db89e51f8
+  - type: executable_for
+    from: SYM-m1-fiefs-overbuy-test-feeof
+    to: TEST-fiefs-overbuy
+    created_at: 2026-12-23T15:09:01.406Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c605ebe4ca22

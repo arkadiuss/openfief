@@ -1168,3 +1168,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e5637c7c3138
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-testorderrefusesunbookablefills
+    to: TEST-execution-intent
+    created_at: 2026-12-23T01:43:37.475Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72287b9e8362
+  - type: implements
+    from: SYM-m1-execution-intent-intent-handin
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T08:52:48.073Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-859ae8ae5f46
+  - type: covered_by
+    from: SYM-m1-execution-intent-intent-handin
+    to: TEST-execution-intent
+    created_at: 2026-12-23T08:52:48.111Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b8c1c22dad44
+  - type: covered_by
+    from: SYM-m1-execution-intent-intent-handin
+    to: TEST-execution-mode
+    created_at: 2026-12-23T08:52:48.141Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-667aa06d85a8
+  - type: implements
+    from: SYM-m1-execution-intent-intent-handin
+    to: REQ-decision-d235-3-manual-placed-by-hand
+    created_at: 2026-12-23T11:01:44.812Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0232920c989b
+  - type: specified_by
+    from: REQ-decision-d265-5-compound-to-sweep-keeps-the-lease
+    to: SCEN-fiefs-settings-change
+    created_at: 2026-12-23T13:50:27.456Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca79de247c5b

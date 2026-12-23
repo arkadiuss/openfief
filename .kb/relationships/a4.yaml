@@ -1350,3 +1350,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-34afbd93ec1e
+  - type: implements
+    from: SYM-m1-execution-brokertest-brokertest-broker-status
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-22T23:18:28.110Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06b9b856283d
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-brokertest-broker-status
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:18:28.168Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc725d1712dc
+  - type: implements
+    from: SYM-m1-execution-intent-intent-toreservesale
+    to: REQ-fiefs-sale-reserves-units
+    created_at: 2026-12-23T01:43:02.969Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ab6722cd442
+  - type: covered_by
+    from: SYM-m1-execution-intent-intent-toreservesale
+    to: TEST-execution-intent
+    created_at: 2026-12-23T01:43:03.013Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-716b9e667b84
+  - type: specified_by
+    from: REQ-decision-d235-1-every-fief-has-a-mode
+    to: SCEN-fiefs-mode
+    created_at: 2026-12-23T10:58:43.613Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-167a26eb9828
+  - type: specified_by
+    from: REQ-decision-d246-1-fief-has-a-drawdown-limit
+    to: SCEN-fiefs-drawdown-limit
+    created_at: 2026-12-23T10:59:51.092Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-443c6382fbbc

@@ -1126,6 +1126,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3e905a6f9714
+  - type: executable_for
+    from: SYM-m1-fiefs-lifecycle-test-testtransitionrefusesunknownstates
+    to: TEST-fiefs-lifecycle
+    created_at: 2026-12-22T23:42:24.754Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3bc3beba4a62
+  - type: verified_by
+    from: SCEN-fiefs-sale-fee-nets-own-fill
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T02:37:48.203Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d728805f8392
+  - type: verified_by
+    from: SCEN-fiefs-sale-fee-nets-own-fill
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T02:37:48.261Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-362c1dc31e56
+  - type: verified_by
+    from: SCEN-fiefs-sale-fee-nets-own-fill
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T02:37:48.303Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fece51ed3b02
   - type: implements
     from: SYM-ask-followups-internal-modelrouter-app-ask-ask-bybudget
     to: REQ-models-ask-question-limits
@@ -1154,3 +1182,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-40469ed4e7db
+  - type: executable_for
+    from: SYM-m1-fiefs-settings-test-testapproverefuses
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T08:55:44.418Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9725de3f3f59
+  - type: executable_for
+    from: SYM-m1-fiefs-settings-test-testchangemode
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T08:55:49.524Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aeb01aff455b
+  - type: specified_by
+    from: REQ-decision-d239-8-revocation-is-for-good
+    to: SCEN-fiefs-lifecycle
+    created_at: 2026-12-23T10:59:27.331Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d016d0151d4
+  - type: specified_by
+    from: REQ-fiefs-reactivation-limit
+    to: SCEN-fiefs-reactivation-limit
+    created_at: 2026-12-23T11:39:31.926Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25baf9222e8c
+  - type: depends_on
+    from: REQ-fiefs-reactivation-limit
+    to: REQ-decision-d267-1-highest-value-never-reset
+    created_at: 2026-12-23T12:19:50.654Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eda081fecd08
+  - type: depends_on
+    from: REQ-fiefs-reactivation-limit
+    to: REQ-decision-d267-2-reactivated-only-with-a-wider-limit
+    created_at: 2026-12-23T12:20:25.214Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5330346dc0f6
+  - type: depends_on
+    from: REQ-fiefs-reactivation-limit
+    to: REQ-decision-d267-2-limit-wider-than-the-fall-then
+    created_at: 2026-12-23T13:27:16.095Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f641f6684e7

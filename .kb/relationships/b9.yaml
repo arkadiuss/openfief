@@ -1497,6 +1497,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-742e4bb75e2a
+  - type: implements
+    from: SYM-m1-execution-lifecycle-state-final
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-22T23:27:15.976Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-342e1bb68972
+  - type: covered_by
+    from: SYM-m1-execution-lifecycle-state-final
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-22T23:27:16.164Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edcf15933a72
   - type: executable_for
     from: SYM-e2e-upgrade-test-wait-database-restarted
     to: TEST-e2e-upgrade-keeps-stored-data
@@ -1511,3 +1525,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6d23806de47a
+  - type: covered_by
+    from: SYM-d230-tools-askbench-seedworld-bench-worldof
+    to: TEST-askbench-opinions-clean-seed
+    created_at: 2026-12-23T15:26:20.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-60304964098b
+  - type: implements
+    from: SYM-d230-tools-askbench-seedworld-bench-worldof
+    to: REQ-askbench-opinions-set
+    created_at: 2026-12-23T15:26:20.667Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0ceeac175eb

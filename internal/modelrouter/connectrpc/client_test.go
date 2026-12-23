@@ -71,6 +71,7 @@ func (p *plugin) Generate(_ context.Context, req *connect.Request[modelsv1.Gener
 		Content: "ok", FinishReason: modelsv1.FinishReason_FINISH_REASON_TOOL_CALLS,
 		ToolCalls: []*modelsv1.ToolCall{{Id: "c1", Name: "show_account", ArgumentsJson: `{"id":"a"}`}},
 		Usage:     &modelsv1.Usage{InputTokens: 11, OutputTokens: 7},
+		BaseUrl:   "https://models.example.org/v1", Hosts: []string{"host-a", "host-b"},
 	}), nil
 }
 
@@ -155,6 +156,7 @@ func TestGenerateTranslatesBothWays(t *testing.T) {
 		Content: "ok", Finish: modelrouter.FinishToolCalls,
 		ToolCalls: []modelrouter.ToolCall{{ID: "c1", Name: "show_account", ArgumentsJSON: `{"id":"a"}`}},
 		Usage:     modelrouter.Usage{InputTokens: 11, OutputTokens: 7},
+		Served:    modelrouter.Served{BaseURL: "https://models.example.org/v1", Hosts: []string{"host-a", "host-b"}},
 	}
 	if diff := cmp.Diff(want, got); diff != "" {
 		t.Errorf("result (-want +got):\n%s", diff)

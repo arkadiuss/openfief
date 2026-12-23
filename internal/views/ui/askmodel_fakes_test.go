@@ -48,8 +48,10 @@ type fakeAskModel struct {
 	// conversation so far.
 	reply func(msgs []modelrouter.Message) scriptedReply
 	// model, when set, is the "provider/model" reference that answers; "p/m"
-	// otherwise.
-	model string
+	// otherwise. served is where its provider instance says it was served; the
+	// zero value says nothing of it.
+	model  string
+	served modelrouter.Served
 	// failWith, when set, is the error Generate returns.
 	failWith error
 	// askErr, when set, is the error of the call to the core that asks a question,
@@ -174,7 +176,7 @@ func (f *fakeAskModel) Generate(_ context.Context, _, token string, tiers modelr
 	if f.model != "" {
 		ref.Instance, ref.Model, _ = strings.Cut(f.model, "/")
 	}
-	return modelrouter.Result{Model: ref, Content: next.text, ToolCalls: next.calls}, nil
+	return modelrouter.Result{Model: ref, Served: f.served, Content: next.text, ToolCalls: next.calls}, nil
 }
 
 // mount returns the AskModelService over the core's own loop with f as the

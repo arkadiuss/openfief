@@ -1042,6 +1042,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1ed5eb1a0050
+  - type: executable_for
+    from: SYM-m1-fiefs-helpers-test-feetable-string
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:35:34.347Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3e9292a5ef8
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-test-sellall
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:37:18.388Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8154d507234e
   - type: specified_by
     from: REQ-askbench-opinions-set
     to: SCEN-askbench-opinions-decline-names-size
@@ -1098,3 +1112,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a9777b14be09
+  - type: specified_by
+    from: REQ-askbench-opinions-set
+    to: SCEN-askbench-opinions-t4-clean-seed
+    created_at: 2026-12-23T15:26:03.420Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eefef1cc4e1f

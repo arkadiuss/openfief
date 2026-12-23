@@ -1329,3 +1329,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eeb8e4daf87e
+  - type: implements
+    from: SYM-m1-execution-lifecycle-orderlifecycle
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T01:45:23.150Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e73095e2931c
+  - type: covered_by
+    from: SYM-m1-execution-lifecycle-orderlifecycle
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-23T01:45:23.193Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3462ac303ab7
+  - type: implements
+    from: SYM-m1-execution-lifecycle-orderlifecycle
+    to: REQ-execution-late-fills
+    created_at: 2026-12-23T02:45:20.795Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90817fd7bf17
+  - type: implements
+    from: SYM-m1-execution-lifecycle-orderlifecycle
+    to: REQ-decision-d249-2-order-lifecycle
+    created_at: 2026-12-23T11:02:35.786Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e001ceed1690
+  - type: implements
+    from: SYM-m1-fiefs-valuation-valuation-at
+    to: REQ-fiefs-drawdown-per-unit
+    created_at: 2026-12-23T11:40:06.887Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9b86fb79798
+  - type: covered_by
+    from: SYM-m1-fiefs-valuation-valuation-at
+    to: TEST-fiefs-valuation
+    created_at: 2026-12-23T11:40:06.978Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aadb899de11c
+  - type: implements
+    from: SYM-m1-fiefs-valuation-valuation-at
+    to: REQ-decision-d267-1-highest-value-never-reset
+    created_at: 2026-12-23T12:19:42.234Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5992a4ced64e
+  - type: specified_by
+    from: REQ-decision-d273-2-liquidity-threshold-zero-is-off
+    to: SCEN-execution-rule-types
+    created_at: 2026-12-23T13:49:00.539Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ae2f57248992

@@ -1175,3 +1175,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f1760ddc1013
+  - type: covered_by
+    from: SYM-d230-tools-askbench-report-writerejections
+    to: TEST-askbench-rejection-reasons
+    created_at: 2026-12-23T15:26:41.222Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30a3f44c4218
+  - type: implements
+    from: SYM-d230-tools-askbench-report-writerejections
+    to: REQ-askbench-report
+    created_at: 2026-12-23T15:26:41.249Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d804f55c892
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-reserveandplace
+    to: TEST-execution-brokertest
+    created_at: 2026-12-23T01:42:45.780Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1394133193e
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-testorderfillsaccumulate
+    to: TEST-execution-intent
+    created_at: 2026-12-23T01:43:25.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99447392da3b
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-withbudget
+    to: REQ-fiefs-sale-fee-nets-own-fill
+    created_at: 2026-12-23T02:47:10.650Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-654122b0c92a
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-withbudget
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T02:47:10.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6dca969f16f2
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-withbudget
+    to: REQ-fiefs-suspension-causes
+    created_at: 2026-12-23T03:31:51.272Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b08f07d3d8b0
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-checkchangemode
+    to: TEST-execution-mode
+    created_at: 2026-12-23T10:02:29.948Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29aaf345d9c6
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-withbudget
+    to: REQ-decision-d236-5-only-a-fill-passes-the-lease
+    created_at: 2026-12-23T13:50:04.406Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74df93cd96ed

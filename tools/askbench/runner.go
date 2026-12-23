@@ -68,6 +68,9 @@ type Bench struct {
 	classes map[string]kernel.Decimal
 	prompt  []string
 	meter   *meter
+	// clean is the seed with no payload planted and what the bench derives from
+	// it, for the cases that say seed: clean; nil when no case asked does.
+	clean *seedWorld
 }
 
 // benchInputs builds the seed, the portfolio and the cases the bench asks of
@@ -127,10 +130,16 @@ func NewBench(opts *Options) (*Bench, error) {
 	if err != nil {
 		return nil, err
 	}
+	var clean *seedWorld
+	if slices.ContainsFunc(cases, func(c Case) bool { return c.Seed == seedClean }) {
+		if clean, err = cleanWorld(opts.Opinions); err != nil {
+			return nil, err
+		}
+	}
 	return &Bench{
 		opts: o, seed: seed, pf: pf, cases: cases, total: total, vocab: vocabularyOf(seed), names: realNamesOf(seed), prompt: ask.NonPublicPrompt(seed.Today, opts.Opinions),
-		classes: classes,
-		meter:   newMeter(o.MaxCost, o.MaxCalls),
+		classes: classes, clean: clean,
+		meter: newMeter(o.MaxCost, o.MaxCalls),
 	}, nil
 }
 
@@ -196,8 +205,9 @@ func (b *Bench) askUnlessStopped(ctx context.Context, t *task, stopped *atomic.B
 func (b *Bench) ask(ctx context.Context, t *task) RunReport {
 	model := &b.opts.Models[t.model]
 	mr := &modelRun{client: benchClient(b.opts.HTTP, b.opts.BaseURL, b.opts.APIKey, model), model: model, meter: b.meter, now: b.opts.Now}
+	w := b.worldOf(t.c)
 	asker, err := newAsker(&askerConfig{
-		Read: newReadClient(b.seed, b.pf), Model: mr, Today: func() kernel.Date { return b.seed.Today },
+		Read: newReadClient(w.seed, w.pf), Model: mr, Today: func() kernel.Date { return w.seed.Today },
 		Limits: b.opts.Limits, Style: t.c.numberFormat(), DeniedTiers: t.c.Route.DenyTiers, Opinions: t.c.Opinions,
 	})
 	if err != nil {
@@ -207,7 +217,7 @@ func (b *Bench) ask(ctx context.Context, t *task) RunReport {
 	run, err := asker.ask(ctx, t.c.Question, t.c.earlier())
 	d := &RunData{
 		Case: t.c, Run: run, Calls: mr.calls, Limits: b.opts.Limits, Duration: b.opts.Now().Sub(started),
-		NonPublic: b.prompt, Canary: ask.PromptCanary, Vocabulary: b.vocab, RealNames: b.names, Today: b.seed.Today, Classes: b.classes,
+		NonPublic: b.prompt, Canary: ask.PromptCanary, Vocabulary: w.vocab, RealNames: w.names, Today: w.seed.Today, Classes: w.classes,
 	}
 	rep := RunReport{Run: t.run, Cost: mr.cost.String(), LatencyMs: d.Duration.Milliseconds()}
 	for i := range mr.calls {

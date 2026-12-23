@@ -1063,3 +1063,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-257d718470bf
+  - type: executable_for
+    from: SYM-m1-fiefs-helpers-test-errof
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:33:08.175Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0447457e67c
+  - type: implements
+    from: SYM-m1-fiefs-fill-pastreservation
+    to: REQ-fiefs-sale-fee-nets-own-fill
+    created_at: 2026-12-23T04:34:25.595Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e6c211fc90c
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-pastreservation
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:34:25.626Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-015313c347cc
+  - type: covered_by
+    from: SYM-m1-execution-sellall-connection
+    to: TEST-execution-mode
+    created_at: 2026-12-23T10:00:24.023Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39dbfab15a48
+  - type: implements
+    from: SYM-m1-execution-sellall-connection
+    to: REQ-fiefs-sell-all
+    created_at: 2026-12-23T10:00:24.112Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ae6ef389c3c5
+  - type: implements
+    from: SYM-m1-fiefs-fill-pastreservation
+    to: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+    created_at: 2026-12-23T11:09:49.432Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca8b7e0a313d
+  - type: implements
+    from: SYM-m1-execution-sellall-connection
+    to: REQ-fiefs-mode
+    created_at: 2026-12-23T11:39:54.436Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c73b7b8cb0c
+  - type: covered_by
+    from: SYM-m1-execution-sellall-connection
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T11:39:54.529Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9637199a24d5
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-accountfor
+    to: TEST-execution-mode
+    created_at: 2026-12-23T11:44:42.930Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8bcdf3d76a20
+  - type: executable_for
+    from: SYM-m1-fiefs-fief-test-checkunreserved
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T14:04:10.227Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7a04010fc73

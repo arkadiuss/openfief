@@ -1301,3 +1301,94 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-584402b0b18e
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-accept
+    to: TEST-execution-intent
+    created_at: 2026-12-23T01:43:49.705Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eda51bd5217e
+  - type: implements
+    from: SYM-m1-execution-order-order-reconcile
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T01:47:11.770Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f3984d28c51
+  - type: covered_by
+    from: SYM-m1-execution-order-order-reconcile
+    to: TEST-execution-intent
+    created_at: 2026-12-23T01:47:11.816Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b2d93b3661b
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-changemode
+    to: REQ-fiefs-mode
+    created_at: 2026-12-23T08:51:46.046Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-564385a8cbb6
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-changemode
+    to: REQ-fiefs-passkey-approval
+    created_at: 2026-12-23T08:51:46.146Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f1dc8d961de4
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-changemode
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T08:51:46.227Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5550a9f9849
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-changemode
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T08:51:46.262Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c7509db6a5c
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-changemode
+    to: REQ-execution-mode-at-routing
+    created_at: 2026-12-23T09:57:07.746Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b1a63949b74
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-changemode
+    to: REQ-decision-d235-1-every-fief-has-a-mode
+    created_at: 2026-12-23T11:06:32.914Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2b7bb093b05
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-changemode
+    to: REQ-decision-d235-7-more-autonomy-needs-approval
+    created_at: 2026-12-23T11:06:32.979Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02ea381a2dd5
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-changemode
+    to: REQ-decision-d269-1-account-decides-the-modes
+    created_at: 2026-12-23T13:42:05.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-199d42e36235
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-changemode
+    to: REQ-decision-d270-1-suspended-fief-lowered-or-tightened
+    created_at: 2026-12-23T13:42:39.184Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b1d7cf864ab
+  - type: specified_by
+    from: REQ-decision-d274-2-leveraged-products-kept-out-by-the-list
+    to: SCEN-execution-rule-types
+    created_at: 2026-12-23T13:49:36.329Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9dfc43759942

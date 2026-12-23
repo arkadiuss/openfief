@@ -1266,3 +1266,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fa11100c9e96
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-returnexit
+    to: REQ-fiefs-release-never-breaches
+    created_at: 2026-12-23T04:33:47.636Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-104fa843c99d
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-returnexit
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:33:47.670Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f4f7e2d0d86
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-returnexit
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T04:33:47.695Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92cbd53d437a
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-checkfilledafterall
+    to: TEST-execution-mode
+    created_at: 2026-12-23T15:34:04.106Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0847bf14da62

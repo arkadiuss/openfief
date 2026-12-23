@@ -1483,3 +1483,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-78a3715f3fbb
+  - type: executable_for
+    from: SYM-d230-tools-askbench-turneddown-test-sizingmodel-type
+    to: TEST-askbench-rejection-reasons
+    created_at: 2026-12-23T15:27:19.322Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-677e27f76ffd
+  - type: implements
+    from: SYM-m1-fiefs-sellall-budget-instruments
+    to: REQ-fiefs-sell-all
+    created_at: 2026-12-23T11:41:27.528Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3392b62d46c9
+  - type: covered_by
+    from: SYM-m1-fiefs-sellall-budget-instruments
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-23T11:41:27.628Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38560841cacb

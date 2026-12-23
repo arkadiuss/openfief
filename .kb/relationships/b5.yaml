@@ -1245,3 +1245,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2529e7a581e3
+  - type: implements
+    from: SYM-m1-execution-brokertest-brokertest-plus
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-22T23:19:40.769Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-342d98c75545
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-brokertest-plus
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:19:40.829Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9fd2576a17e
+  - type: implements
+    from: SYM-m1-execution-policy-policydecision-withreservation
+    to: REQ-execution-policy-decision
+    created_at: 2026-12-22T23:29:13.752Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b0401b84d64
+  - type: covered_by
+    from: SYM-m1-execution-policy-policydecision-withreservation
+    to: TEST-execution-policy
+    created_at: 2026-12-22T23:29:13.806Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f3339777d1d
+  - type: executable_for
+    from: SYM-m1-fiefs-tuning-test-testnarroweddrawdownlimitsuspendsatonce
+    to: TEST-fiefs-tuning
+    created_at: 2026-12-23T09:58:35.269Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7ea07b80006

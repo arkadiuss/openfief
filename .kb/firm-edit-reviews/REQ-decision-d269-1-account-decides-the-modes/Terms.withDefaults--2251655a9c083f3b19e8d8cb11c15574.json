@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d269-1-account-decides-the-modes",
+  "sourceFile": "internal/fiefs/settings.go",
+  "symbol": "Terms.withDefaults",
+  "verdict": "keeps",
+  "note": "The mode is still checked against the account by Mode.AllowedOn; a missing mode is now refused there as unknown instead of being checked as approve_each.",
+  "statementHash": "sha256:2da3fc400383bed127290ec433deab99f744d4ce2f35775190e9a8a21ac85428",
+  "codeHash": "sha256:fc02adae430517650c486e1f5ee069a80a81a1e35cc615e73cbb81e251f72c33",
+  "startLine": 207,
+  "endLine": 220,
+  "recordedAt": "2026-12-23T14:32:20.136Z"
+}

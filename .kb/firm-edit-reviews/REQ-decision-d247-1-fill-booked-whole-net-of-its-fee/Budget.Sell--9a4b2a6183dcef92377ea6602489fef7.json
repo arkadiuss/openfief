@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d247-1-fill-booked-whole-net-of-its-fee",
+  "sourceFile": "internal/fiefs/fill.go",
+  "symbol": "Budget.Sell",
+  "verdict": "keeps",
+  "note": "Every fill is booked whole with its fee as before; one with no reservation left or no readable fee schedule now is too, instead of being refused.",
+  "statementHash": "sha256:2cd5ec7769a837a10990ceca24a0e6fc361732e04d49b53fee087ecba6921fc6",
+  "codeHash": "sha256:2eec9778121456bd7279a7bb7253341e2c5cf607d178e9fdd361494dc23323fe",
+  "startLine": 362,
+  "endLine": 394,
+  "recordedAt": "2026-12-23T14:10:11.412Z"
+}

@@ -1210,3 +1210,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-78f1e147a392
+  - type: covered_by
+    from: SYM-hostlabel-genresp-gethosts
+    to: TEST-models-reply-says-where-served
+    created_at: 2026-12-23T15:39:50.571Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c1d54b9f093
+  - type: implements
+    from: SYM-hostlabel-genresp-gethosts
+    to: REQ-ui-ask-note-evaluated-on-its-host
+    created_at: 2026-12-23T15:39:50.591Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd261ade598f
+  - type: implements
+    from: SYM-m1-fiefs-lease-difference
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-22T23:41:26.877Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5589c93d381f
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-difference
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:41:26.955Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf3e7d53bd8f
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-test-testreleaseunfilled
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T02:51:17.626Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-102df434f4f2

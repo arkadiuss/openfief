@@ -1357,3 +1357,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-44d78ff1549a
+  - type: specified_by
+    from: REQ-askbench-report
+    to: SCEN-askbench-rejection-reasons
+    created_at: 2026-12-23T15:26:04.951Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee285e8a3535
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-exitreserve
+    to: REQ-fiefs-round-trip-reserve
+    created_at: 2026-12-23T04:33:28.989Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a68205dd386a
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-exitreserve
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:33:29.026Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e67f48da174d
+  - type: specified_by
+    from: REQ-fiefs-unfilled-keeps-whole-fee
+    to: SCEN-fiefs-unfilled-keeps-whole-fee
+    created_at: 2026-12-23T05:06:00.650Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67b72a3d05f8
+  - type: executable_for
+    from: SYM-m1-fiefs-sellall-test-fullyused
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-23T09:59:36.509Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b50ad26e4bc1
+  - type: depends_on
+    from: REQ-fiefs-unfilled-keeps-whole-fee
+    to: REQ-decision-d249-5-cancel-releases-only-the-confirmed-unfilled
+    created_at: 2026-12-23T11:01:12.198Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b3740fc9fc5
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-exitreserve
+    to: REQ-decision-d241-3-buy-reserves-its-exit-fee
+    created_at: 2026-12-23T11:10:13.677Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-afa8c63fb931

@@ -1112,3 +1112,143 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-459d9d99d6d2
+  - type: executable_for
+    from: SYM-hostlabel-ask-test-answersayswhere
+    to: TEST-models-reply-says-where-served
+    created_at: 2026-12-23T15:41:02.605Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-642b03eb462c
+  - type: specified_by
+    from: REQ-execution-simulated-broker
+    to: SCEN-execution-simulated-broker
+    created_at: 2026-12-22T23:12:43.231Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1628f507864
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-testtoreserve
+    to: TEST-execution-intent
+    created_at: 2026-12-22T23:22:05.711Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9222babb8f3
+  - type: implements
+    from: SYM-m1-fiefs-fief-propose
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-22T23:30:34.084Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0537f5a74646
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-propose
+    to: TEST-fiefs-fief
+    created_at: 2026-12-22T23:30:34.131Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b3b66617c30
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-topup
+    to: REQ-fiefs-gains-swept
+    created_at: 2026-12-23T01:47:48.569Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96980a6696d4
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-topup
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T01:47:48.612Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3418c9e90032
+  - type: implements
+    from: SYM-m1-fiefs-exit-reservation-lacks
+    to: REQ-fiefs-reactivation-needs-exit-reserve
+    created_at: 2026-12-23T05:18:12.720Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2638b33d1be0
+  - type: covered_by
+    from: SYM-m1-fiefs-exit-reservation-lacks
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T05:18:12.756Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8896532e87ba
+  - type: covered_by
+    from: SYM-m1-fiefs-exit-reservation-lacks
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T05:18:12.782Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5cbb5ddab2c
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-intentinmode
+    to: TEST-execution-intent
+    created_at: 2026-12-23T08:53:44.201Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c00a9b1dac5b
+  - type: executable_for
+    from: SYM-m1-fiefs-settings-test-checkapprove
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T08:55:39.353Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fe564f3bfb0
+  - type: covered_by
+    from: SYM-m1-fiefs-tuning-settings-check
+    to: TEST-fiefs-tuning
+    created_at: 2026-12-23T09:55:50.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4eb09903cf08
+  - type: implements
+    from: SYM-m1-fiefs-tuning-settings-check
+    to: REQ-fiefs-settings-change
+    created_at: 2026-12-23T09:55:50.329Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d53ca3ef0c45
+  - type: covered_by
+    from: SYM-m1-fiefs-pricing-defaultsalepercent
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-23T09:56:22.282Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3361185276e0
+  - type: implements
+    from: SYM-m1-fiefs-pricing-defaultsalepercent
+    to: REQ-fiefs-sale-price
+    created_at: 2026-12-23T09:56:22.327Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f79b5826b76a
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-topup
+    to: REQ-decision-d237-5-top-up-keeps-the-lease
+    created_at: 2026-12-23T11:08:06.998Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-073d077709fa
+  - type: implements
+    from: SYM-m1-fiefs-fief-propose
+    to: REQ-decision-d239-3-proposed-holds-no-reservation
+    created_at: 2026-12-23T11:08:22.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-128884ad6ef2
+  - type: implements
+    from: SYM-m1-fiefs-tuning-settings-check
+    to: REQ-decision-d265-4-ceiling-not-below-the-lease
+    created_at: 2026-12-23T13:50:23.130Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff3abf751189
+  - type: implements
+    from: SYM-m1-fiefs-tuning-settings-check
+    to: REQ-decision-d246-4-limit-above-zero-at-most-100
+    created_at: 2026-12-23T13:50:48.468Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2df1d197779f

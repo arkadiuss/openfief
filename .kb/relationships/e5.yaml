@@ -1140,3 +1140,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1ef0ff1e7194
+  - type: covered_by
+    from: SYM-ask-model-askmodel-go-ask-reply
+    to: TEST-models-reply-says-where-served
+    created_at: 2026-12-23T15:41:20.715Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8f172212329
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-property-test-repeat
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T02:50:44.611Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a0959498f6e
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-intentpaths
+    to: TEST-execution-intent
+    created_at: 2026-12-23T08:53:38.833Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11500d2c1c89

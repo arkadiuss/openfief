@@ -979,3 +979,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3aa42377d31b
+  - type: specified_by
+    from: REQ-decision-d236-2-trades-only-the-lease-currency
+    to: SCEN-fiefs-lease-within-limit
+    created_at: 2026-12-23T10:58:58.097Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51205979ebd3

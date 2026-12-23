@@ -1168,3 +1168,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9f950b5ed5df
+  - type: verified_by
+    from: SCEN-askbench-opinions-t4-clean-seed
+    to: TEST-askbench-opinions-clean-seed
+    created_at: 2026-12-23T15:26:04.812Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ecded47d33f

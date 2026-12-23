@@ -1259,3 +1259,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c6169516a295
+  - type: covered_by
+    from: SYM-tools-askbench-rescore-go-bench-replaycards
+    to: TEST-askbench-opinions-clean-seed
+    created_at: 2026-12-23T15:27:45.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a7891844c27
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-checkoverconfirmed
+    to: TEST-execution-intent
+    created_at: 2026-12-23T03:46:11.278Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7e9a5e7d67f
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-property-test-holding
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T03:46:28.352Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34a6851206b6
+  - type: executable_for
+    from: SYM-m1-fiefs-sellall-test-quote
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-23T09:58:51.591Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b03912b9acd

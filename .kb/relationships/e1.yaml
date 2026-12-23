@@ -1042,3 +1042,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-976e85c745f1
+  - type: implements
+    from: SYM-m1-fiefs-lease-lease-amount
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-22T23:36:31.817Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-219fbb041805
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-lease-amount
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:36:31.899Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab8585b6877b
+  - type: executable_for
+    from: SYM-m1-execution-lifecycle-test-testorderstartfollowsp25
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-23T01:45:34.415Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8309b5e60b2e
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-wrap
+    to: TEST-execution-mode
+    created_at: 2026-12-23T08:55:04.876Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13b290d0f2f1
+  - type: covered_by
+    from: SYM-m1-execution-mode-intent-lowered
+    to: TEST-execution-mode
+    created_at: 2026-12-23T10:00:08.739Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3fa1955517e
+  - type: implements
+    from: SYM-m1-execution-mode-intent-lowered
+    to: REQ-execution-mode-at-routing
+    created_at: 2026-12-23T10:00:08.795Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b19dc8a870a
+  - type: executable_for
+    from: SYM-m1-fiefs-valuation-test-testtopupdoesntliftasuspension
+    to: TEST-fiefs-valuation
+    created_at: 2026-12-23T11:42:45.910Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12f4732b65df
+  - type: implements
+    from: SYM-m1-execution-mode-intent-lowered
+    to: REQ-decision-d268-2-lowering-applies-to-every-unrouted-intent
+    created_at: 2026-12-23T13:41:00.770Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0fcc0167a47
+  - type: implements
+    from: SYM-m1-execution-mode-intent-lowered
+    to: REQ-decision-d268-3-lowering-leaves-routed-orders
+    created_at: 2026-12-23T13:41:23.492Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ea4ef3c2c93

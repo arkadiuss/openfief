@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d246-4-limit-above-zero-at-most-100",
+  "sourceFile": "internal/fiefs/settings.go",
+  "symbol": "Terms.withDefaults",
+  "verdict": "keeps",
+  "note": "The limit is still checked by Settings.check with the same bounds; only the mode's default was removed.",
+  "statementHash": "sha256:8d318da771f8c7f17f96a3032f71e9dab47703d9bca1d4bd80bd803bd7f526fb",
+  "codeHash": "sha256:fc02adae430517650c486e1f5ee069a80a81a1e35cc615e73cbb81e251f72c33",
+  "startLine": 207,
+  "endLine": 220,
+  "recordedAt": "2026-12-23T14:32:20.136Z"
+}

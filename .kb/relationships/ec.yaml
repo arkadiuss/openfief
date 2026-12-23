@@ -1344,6 +1344,48 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-3c15975040ef
   - type: executable_for
+    from: SYM-m1-execution-intent-test-testintentguards
+    to: TEST-execution-intent
+    created_at: 2026-12-22T23:21:51.266Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c9390ef3086
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-revoke
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-22T23:31:41.013Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72b6a019f4c1
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-revoke
+    to: TEST-fiefs-fief
+    created_at: 2026-12-22T23:31:41.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a823c9396a1d
+  - type: implements
+    from: SYM-m1-execution-intent-intent-start
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T01:43:08.699Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a5ed0a0b1fa
+  - type: covered_by
+    from: SYM-m1-execution-intent-intent-start
+    to: TEST-execution-intent
+    created_at: 2026-12-23T01:43:08.745Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5bf6b34680a
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-property-test-rng-fees
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T04:36:23.469Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9541967695c0
+  - type: executable_for
     from: SYM-ask-followups-internal-modelrouter-app-guards-test-testaskadmitrefusesaquestionthebudgetcouldnotcount
     to: TEST-models-ask-admit-priced
     created_at: 2026-12-22T22:56:37.159Z
@@ -1385,3 +1427,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3fb965d5d54c
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-testsellallrefuses
+    to: TEST-execution-mode
+    created_at: 2026-12-23T10:03:10.297Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe28491f4b04
+  - type: validates
+    from: TEST-execution-rules
+    to: REQ-decision-d242-1-six-rule-types-as-pure-functions
+    created_at: 2026-12-23T11:00:26.566Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a5af829c1ec
+  - type: validates
+    from: TEST-execution-rules
+    to: REQ-decision-d242-2-owner-sets-parameters-writes-no-rule
+    created_at: 2026-12-23T11:00:26.636Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ff9ac83d6bc
+  - type: validates
+    from: TEST-execution-rules
+    to: REQ-decision-d243-1-price-band-measures-from-the-latest-quote
+    created_at: 2026-12-23T11:00:26.675Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e51d7afbf871
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-revoke
+    to: REQ-decision-d239-8-revocation-is-for-good
+    created_at: 2026-12-23T11:07:38.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78dd25dacdc7
+  - type: validates
+    from: TEST-execution-rules
+    to: REQ-decision-d273-1-liquidity-over-twenty-days
+    created_at: 2026-12-23T13:48:39.000Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa7fc943bcfe
+  - type: validates
+    from: TEST-execution-rules
+    to: REQ-decision-d273-2-liquidity-threshold-zero-is-off
+    created_at: 2026-12-23T13:49:03.269Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f5fedb9fb8f
+  - type: validates
+    from: TEST-execution-rules
+    to: REQ-decision-d273-3-liquidity-too-few-days-denies
+    created_at: 2026-12-23T13:49:18.248Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23e6bf16b788
+  - type: validates
+    from: TEST-execution-rules
+    to: REQ-decision-d274-1-no-leverage-no-borrowing-no-short
+    created_at: 2026-12-23T13:49:28.685Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aafcb4e78384
+  - type: validates
+    from: TEST-execution-rules
+    to: REQ-decision-d274-2-leveraged-products-kept-out-by-the-list
+    created_at: 2026-12-23T13:49:39.872Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-744708fa13b4
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-revoke
+    to: REQ-fiefs-ended-by-the-owner
+    created_at: 2026-12-23T14:16:57.921Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d4ebd0ed39d
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-revoke
+    to: TEST-fiefs-owner
+    created_at: 2026-12-23T14:16:57.964Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c7a68444802

@@ -4,10 +4,10 @@
   "sourceFile": "internal/ask/connectapi/ask.go",
   "symbol": "answerTo",
   "verdict": "keeps",
-  "note": "Turns the finished answer into the response the view draws; no message, tool call or tier to act on is in it. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "note": "Two more fields of the finished answer, where the model was served, go to the page; what the page sends is unchanged.",
   "statementHash": "sha256:5ebc928d835b41b24fc2d17bf1c27037c0b8e6289693fed36d5ac179399a611d",
-  "codeHash": "sha256:592f12430a1d2f8445be47984c027686bc178bb0ba6eae37f3953b1ba118f590",
+  "codeHash": "sha256:02e8b492ee3deb987864ed192ffa37b51beae1fc4f818bfdad780ded316b7bb7",
   "startLine": 100,
-  "endLine": 115,
-  "recordedAt": "2026-12-23T13:54:13.833Z"
+  "endLine": 116,
+  "recordedAt": "2026-12-23T16:34:32.605Z"
 }

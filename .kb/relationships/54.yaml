@@ -1441,3 +1441,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-11121bfa4c8f
+  - type: verified_by
+    from: SCEN-execution-lifecycle
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-22T23:12:57.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0b0ab2c9af8
+  - type: verified_by
+    from: SCEN-execution-lifecycle
+    to: TEST-execution-intent
+    created_at: 2026-12-22T23:12:59.701Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80135038e3a6
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-reservation
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-22T23:38:16.727Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54c4a6e92ac0
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-reservation
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:38:16.807Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9656bf6a5ebc
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-release-unexported
+    to: REQ-fiefs-sale-fee-nets-own-fill
+    created_at: 2026-12-23T02:48:21.991Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3beab7f15f2
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-release-unexported
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T02:48:22.032Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1bd49eb92ef2
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-release-unexported
+    to: REQ-fiefs-release-never-breaches
+    created_at: 2026-12-23T03:31:16.141Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9f1815dccb7
+  - type: executable_for
+    from: SYM-m1-execution-rules-test-buying
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:28:21.431Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-744f8dfd0785

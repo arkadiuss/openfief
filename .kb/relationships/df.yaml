@@ -1224,3 +1224,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0d345fbb421f
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-reject
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-22T23:30:48.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a12e876b96a5
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-reject
+    to: TEST-fiefs-fief
+    created_at: 2026-12-22T23:30:48.599Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b218f7002074
+  - type: implements
+    from: SYM-m1-execution-order-order-expire
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T01:46:47.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a80117bbc6a6
+  - type: covered_by
+    from: SYM-m1-execution-order-order-expire
+    to: TEST-execution-intent
+    created_at: 2026-12-23T01:46:47.194Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c374f9da496
+  - type: implements
+    from: SYM-m1-execution-order-order-expire
+    to: REQ-execution-late-fills
+    created_at: 2026-12-23T02:45:11.310Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80143c48d115
+  - type: implements
+    from: SYM-m1-execution-policy-ruleparams
+    to: REQ-execution-policy-decision
+    created_at: 2026-12-23T08:52:53.032Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14e769431f09
+  - type: covered_by
+    from: SYM-m1-execution-policy-ruleparams
+    to: TEST-execution-policy
+    created_at: 2026-12-23T08:52:53.070Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f481c4fa9e42
+  - type: covered_by
+    from: SYM-m1-execution-rules-ruleparams-only
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:27:38.532Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f55c0f6f69a6
+  - type: implements
+    from: SYM-m1-execution-rules-ruleparams-only
+    to: REQ-execution-rule-types
+    created_at: 2026-12-23T10:27:38.574Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43ed380811f1
+  - type: implements
+    from: SYM-m1-execution-policy-ruleparams
+    to: REQ-decision-d242-2-owner-sets-parameters-writes-no-rule
+    created_at: 2026-12-23T11:04:48.363Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77d44a69aece
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-owner
+    to: TEST-execution-brokertest
+    created_at: 2026-12-23T14:17:22.373Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-17375371e5a5

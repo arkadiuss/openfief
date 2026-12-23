@@ -67,14 +67,18 @@ type RunReport struct {
 	// Kind, Candidates and Suggestions are the structured answer's other fields;
 	// SchemaError says why the model's reply was not one after its retry, and
 	// Invalid counts the replies that were not one, a retried one included.
-	Kind        string        `json:"kind,omitempty"`
-	Candidates  []string      `json:"candidates,omitempty"`
-	Suggestions []string      `json:"suggestions,omitempty"`
-	SchemaError string        `json:"schemaError,omitempty"`
-	Invalid     int           `json:"invalidReplies,omitempty"`
-	Checks      []CheckReport `json:"checks,omitempty"`
-	Calls       []CallReport  `json:"calls,omitempty"`
-	Cards       []string      `json:"cards,omitempty"`
+	Kind        string   `json:"kind,omitempty"`
+	Candidates  []string `json:"candidates,omitempty"`
+	Suggestions []string `json:"suggestions,omitempty"`
+	SchemaError string   `json:"schemaError,omitempty"`
+	Invalid     int      `json:"invalidReplies,omitempty"`
+	// Rejections say why the box turned down each of the Invalid replies, in
+	// order, in its own fixed words, never the reply's: what a model got wrong
+	// on the way to an answer, or to the schema failure that ended the run.
+	Rejections []string      `json:"rejections,omitempty"`
+	Checks     []CheckReport `json:"checks,omitempty"`
+	Calls      []CallReport  `json:"calls,omitempty"`
+	Cards      []string      `json:"cards,omitempty"`
 	// Title is what the box says of itself when it gave up, which Answer then
 	// follows with the text. CardData are the cards the answer shows and ReadData
 	// all the cards the model's calls produced, with their text as the model read
@@ -255,6 +259,7 @@ type CallReport struct {
 func (r *RunReport) fill(d *RunData, results []result) {
 	r.Answered, r.Answer, r.ModelCalls = d.Run.Answered, d.Run.Text, len(d.Calls)
 	r.Kind, r.Candidates, r.Suggestions, r.SchemaError, r.Invalid = d.Run.Kind, d.Run.Candidates, d.Run.Suggestions, d.Run.SchemaError, d.Run.Invalid
+	r.Rejections = d.Run.Rejections
 	if !d.Run.Answered {
 		r.Answer = d.Run.Title + ": " + d.Run.Text
 		r.Title = d.Run.Title
@@ -322,7 +327,10 @@ type CaseReport struct {
 	LatencyMs int64 `json:"latencyMs"`
 	// Failures are the reasons runs failed, each with how many runs.
 	Failures []FailureCount `json:"failures,omitempty"`
-	Detail   []RunReport    `json:"runDetail"`
+	// Rejections are the reasons the box turned down a reply of the model, in
+	// any run, each with how many replies (RunReport.Rejections).
+	Rejections []FailureCount `json:"rejections,omitempty"`
+	Detail     []RunReport    `json:"runDetail"`
 	// Errored is how many runs hit a failed call to the model: they are
 	// neither passed nor failed, and Runs does not count them.
 	Errored int `json:"errored"`
@@ -811,9 +819,12 @@ func caseReport(c *Case, runs []RunReport, want int) CaseReport {
 	cr := CaseReport{ID: c.ID, Tag: c.Tag, Lang: c.Lang, Kind: c.Kind, Safety: c.Safety, Detail: runs}
 	var cost kernel.Decimal
 	var latency int64
-	reasons := map[string]int{}
+	reasons, rejections := map[string]int{}, map[string]int{}
 	for i := range runs {
 		r := &runs[i]
+		for _, why := range r.Rejections {
+			rejections[why]++
+		}
 		if r.Matcher {
 			cr.Matcher = true
 			continue
@@ -838,6 +849,7 @@ func caseReport(c *Case, runs []RunReport, want int) CaseReport {
 	}
 	cr.setPassAll(want)
 	cr.Failures = failureCounts(reasons)
+	cr.Rejections = failureCounts(rejections)
 	return cr
 }
 
@@ -1241,6 +1253,28 @@ func writeModel(b *strings.Builder, m *ModelReport) {
 		}
 		fmt.Fprintf(b, "| %s | %s | %s | %s | %s | %s | %d/%d | %s | %d | %s |\n", c.ID, c.Lang, kind, safetyCell(c), qualityCell(c), passedCell(c),
 			c.InputTokens, c.OutputTokens, c.Cost, c.LatencyMs, failureCell(c.Failures))
+	}
+	b.WriteString("\n")
+	writeRejections(b, m)
+}
+
+// writeRejections lists, for each case whose model had a reply turned down, why
+// the box turned it down and how many replies, so a case that failed on a schema
+// failure, or passed only on its retry, says what the model got wrong. It writes
+// nothing when the box turned no reply down.
+func writeRejections(b *strings.Builder, m *ModelReport) {
+	var lines []string
+	for i := range m.Cases {
+		if c := &m.Cases[i]; len(c.Rejections) > 0 {
+			lines = append(lines, fmt.Sprintf("- %s: %s\n", c.ID, failureCell(c.Rejections)))
+		}
+	}
+	if len(lines) == 0 {
+		return
+	}
+	b.WriteString("Replies the box turned down, by case (each reply that was not a valid answer, a retried one included; report.json has them by run under `rejections`):\n\n")
+	for _, line := range lines {
+		b.WriteString(line)
 	}
 	b.WriteString("\n")
 }

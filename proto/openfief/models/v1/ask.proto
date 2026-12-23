@@ -182,6 +182,12 @@ message AskQuestionResponse {
   AskOpinions opinions = 10;
   // The cards the model asked for and did not get, for their data tier.
   repeated AskWithheld withheld = 11;
+  // Where the model was served, as its provider plugin said
+  // (GenerateResponse's base_url and hosts): an answer given with
+  // opinions on names the model evaluated only on the host it passed the
+  // opinions eval on (D-225). Empty when the plugin did not say.
+  string base_url = 12;
+  repeated string hosts = 13;
 }
 
 // AskCard is a card of the person's own record, as a tool made it. Its texts

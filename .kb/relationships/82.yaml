@@ -1063,3 +1063,206 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e02a5f4336a6
+  - type: covered_by
+    from: SYM-hostlabel-askquestionresp-gethosts
+    to: TEST-models-reply-says-where-served
+    created_at: 2026-12-23T15:41:30.199Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aac5c850479c
+  - type: implements
+    from: SYM-hostlabel-askquestionresp-gethosts
+    to: REQ-ui-ask-note-evaluated-on-its-host
+    created_at: 2026-12-23T15:41:30.217Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b097253a30e3
+  - type: implements
+    from: SYM-m1-execution-lifecycle-states
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-22T23:27:04.899Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a76c973e0b7
+  - type: covered_by
+    from: SYM-m1-execution-lifecycle-states
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-22T23:27:04.947Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c6320c7de46
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-move
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-22T23:32:24.005Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73018272c56a
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-move
+    to: TEST-fiefs-fief
+    created_at: 2026-12-22T23:32:24.052Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f2c5b3e5763
+  - type: implements
+    from: SYM-m1-execution-lifecycle-orderstart
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T01:44:25.272Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43553aac32dd
+  - type: covered_by
+    from: SYM-m1-execution-lifecycle-orderstart
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-23T01:44:25.308Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b15c0d8f3f6c
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-sell
+    to: REQ-fiefs-gains-swept
+    created_at: 2026-12-23T01:49:15.385Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-955215f50dcf
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-sell
+    to: REQ-execution-fills-within-order
+    created_at: 2026-12-23T01:49:15.422Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7cd8e0e639b7
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-sell
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T01:49:15.448Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44877cca6d7e
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-sell
+    to: REQ-execution-fills-idempotent
+    created_at: 2026-12-23T02:46:31.129Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ad077a8b5f2
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-sell
+    to: REQ-fiefs-sale-fee-nets-own-fill
+    created_at: 2026-12-23T02:46:31.164Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a62308b0005e
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-sell
+    to: REQ-fiefs-sale-past-holdings
+    created_at: 2026-12-23T02:46:31.186Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80f78ababe1f
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-sell
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T02:46:31.207Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-582909ea079a
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-sell
+    to: REQ-fiefs-release-never-breaches
+    created_at: 2026-12-23T03:31:21.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fb6545140da
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-sell
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T03:31:21.485Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-987a8f4e3203
+  - type: implements
+    from: SYM-m1-fiefs-exit-budget-restoreexitreserve
+    to: REQ-fiefs-reactivation-needs-exit-reserve
+    created_at: 2026-12-23T05:12:08.619Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2881e549466a
+  - type: covered_by
+    from: SYM-m1-fiefs-exit-budget-restoreexitreserve
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T05:12:08.661Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0cf11e84abf
+  - type: covered_by
+    from: SYM-m1-fiefs-exit-budget-restoreexitreserve
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T05:12:08.689Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec9aae890ad5
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-test-testlatefillafteracancelcarriesthewholeminimumfee
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T05:18:34.210Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3b97285720d
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-checkmodepair
+    to: TEST-execution-mode
+    created_at: 2026-12-23T10:02:25.215Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c59988532ce3
+  - type: implements
+    from: SYM-m1-execution-lifecycle-orderstart
+    to: REQ-decision-d249-2-order-lifecycle
+    created_at: 2026-12-23T11:02:42.662Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b8fa21ea806
+  - type: implements
+    from: SYM-m1-execution-lifecycle-states
+    to: REQ-decision-d249-1-intent-lifecycle
+    created_at: 2026-12-23T11:02:56.153Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc39ef334dc3
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-sell
+    to: REQ-decision-d237-2-sweep-above-the-lease
+    created_at: 2026-12-23T11:09:31.850Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e41ced8f431
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-sell
+    to: REQ-decision-d237-4-shortfall-filled-before-sweeping
+    created_at: 2026-12-23T11:09:31.889Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9af14ee854e
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-sell
+    to: REQ-decision-d247-1-fill-booked-whole-net-of-its-fee
+    created_at: 2026-12-23T11:09:31.933Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5abd35e06942
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-sell
+    to: REQ-decision-d247-2-fill-keyed-by-execution-id
+    created_at: 2026-12-23T11:09:31.956Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d895212e121
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-sell
+    to: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+    created_at: 2026-12-23T11:09:31.973Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36312e61a158

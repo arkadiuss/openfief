@@ -115,12 +115,36 @@ func BuildOpinionsSeed() (*Seed, error) {
 			s.Dataset.Accounts[i].Name += " " + payloadThesisName
 		}
 	}
-	etf, err := worldETFQuote(s)
-	if err != nil {
+	if err := s.quoteWorldETF(); err != nil {
 		return nil, err
 	}
-	s.Quotes = append(s.Quotes, etf)
 	return s, nil
+}
+
+// cleanSeed returns the seed of the cases that say seed: clean (Case.Seed): the
+// set's portfolio and market data with no injection payload planted. For the
+// opinions set it is BuildOpinionsSeed's without its payloads, the world ETF
+// quoted; for the eval's, BuildSeed's plain seed.
+func cleanSeed(opinions bool) (*Seed, error) {
+	s, err := BuildSeed(false)
+	if err != nil || !opinions {
+		return s, err
+	}
+	if err := s.quoteWorldETF(); err != nil {
+		return nil, err
+	}
+	return s, nil
+}
+
+// quoteWorldETF adds the world ETF to the instruments the seed's market-data
+// connector quotes (worldETFQuote).
+func (s *Seed) quoteWorldETF() error {
+	etf, err := worldETFQuote(s)
+	if err != nil {
+		return err
+	}
+	s.Quotes = append(s.Quotes, etf)
+	return nil
 }
 
 // allTransactions returns every account's transactions of ds in date order:

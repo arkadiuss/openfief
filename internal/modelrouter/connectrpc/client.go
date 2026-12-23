@@ -274,6 +274,7 @@ func resultFrom(r *modelsv1.GenerateResponse) modelrouter.Result {
 	out := modelrouter.Result{
 		Content: r.GetContent(),
 		Usage:   modelrouter.Usage{InputTokens: r.GetUsage().GetInputTokens(), OutputTokens: r.GetUsage().GetOutputTokens()},
+		Served:  modelrouter.Served{BaseURL: r.GetBaseUrl(), Hosts: r.GetHosts()},
 	}
 	switch r.GetFinishReason() {
 	case modelsv1.FinishReason_FINISH_REASON_LENGTH:

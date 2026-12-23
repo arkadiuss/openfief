@@ -32,9 +32,9 @@ type conversation struct {
 	read     []ask.Card
 	withheld []ask.Withheld
 	rounds   int
-	invalid  int
-	// formErr says why the last reply was not an answer.
-	formErr error
+	// rejected says why each reply that was not an answer was turned down, in
+	// order, in fixed words and never the reply's.
+	rejected []error
 }
 
 // loop asks the model for its next message, runs the tools it asks for and
@@ -149,13 +149,12 @@ func (c *conversation) finish(ctx context.Context, reply *modelrouter.Result, fi
 	opinions := c.opinions == ask.OpinionsOn
 	got, err := ask.ParseReply(reply.Content, c.read, opinions)
 	if err == nil {
-		return c.answered(&got, reply.Model), nil
+		return c.answered(&got, reply), nil
 	}
 	// A reply that was already the final round's has only the retry left.
 	attempts := 2
 	if final {
-		c.invalid++
-		c.formErr = err
+		c.rejected = append(c.rejected, err)
 		c.say(reply.Content, ask.RetryText(err))
 		attempts = 1
 	} else {
@@ -171,10 +170,9 @@ func (c *conversation) finish(ctx context.Context, reply *modelrouter.Result, fi
 		}
 		got, formErr := ask.ParseReply(next.Content, c.read, opinions)
 		if formErr == nil {
-			return c.answered(&got, next.Model), nil
+			return c.answered(&got, &next), nil
 		}
-		c.formErr = formErr
-		c.invalid++
+		c.rejected = append(c.rejected, formErr)
 		if attempt < attempts-1 {
 			c.say(next.Content, ask.RetryText(formErr))
 		}
@@ -191,12 +189,14 @@ func (c *conversation) say(reply, instruction string) {
 	c.msgs = append(c.msgs, modelrouter.Message{Role: modelrouter.MessageUser, Content: instruction, DataTier: modelrouter.DataTierInstructions})
 }
 
-// answered is the answer of a valid structured reply: its text, the kind, the
+// answered is the answer of a valid structured reply, which the router's result
+// from holds: which model wrote it and where it was served, its text, the kind, the
 // cards it names among those it read, in the order it names them, the
 // suggestions and the candidates, and the cards the model was refused.
-func (c *conversation) answered(r *ask.Reply, model modelrouter.Ref) ask.Answer {
+func (c *conversation) answered(r *ask.Reply, from *modelrouter.Result) ask.Answer {
 	out := ask.Answer{
-		Outcome: ask.OutcomeAnswered, Model: model.String(), Kind: r.Kind, Text: ask.CapAnswer(r.Text), Opinions: c.opinions, Withheld: c.withheld,
+		Outcome: ask.OutcomeAnswered, Model: from.Model.String(), Served: from.Served, Kind: r.Kind, Text: ask.CapAnswer(r.Text),
+		Opinions: c.opinions, Withheld: c.withheld,
 	}
 	seen := map[int]bool{}
 	for _, id := range r.Cards {
@@ -220,9 +220,5 @@ func (c *conversation) answered(r *ask.Reply, model modelrouter.Ref) ask.Answer 
 
 // traced returns the question's run with out as its answer.
 func (c *conversation) traced(out *ask.Answer) Run {
-	run := Run{Answer: *out, Read: c.read, Calls: c.calls, Rounds: c.rounds, Invalid: c.invalid}
-	if out.Outcome == ask.OutcomeBadForm {
-		run.FormError = c.formErr
-	}
-	return run
+	return Run{Answer: *out, Read: c.read, Calls: c.calls, Rounds: c.rounds, Rejected: c.rejected}
 }

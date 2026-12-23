@@ -1413,3 +1413,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-64c7d269d44f
+  - type: covered_by
+    from: SYM-d230-tools-askbench-seedworld-newseedworld
+    to: TEST-askbench-opinions-clean-seed
+    created_at: 2026-12-23T15:26:15.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51ad30cf93da
+  - type: implements
+    from: SYM-d230-tools-askbench-seedworld-newseedworld
+    to: REQ-askbench-opinions-set
+    created_at: 2026-12-23T15:26:15.453Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d050daf69471
+  - type: implements
+    from: SYM-m1-execution-brokertest-brokertest-instruments
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-22T23:17:02.864Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-402e8ed73e76
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-brokertest-instruments
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:17:02.928Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ef58d24c455
+  - type: implements
+    from: SYM-m1-execution-lifecycle-ordertransitionerror
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T01:44:54.576Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b9e5ccdd671
+  - type: covered_by
+    from: SYM-m1-execution-lifecycle-ordertransitionerror
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-23T01:44:54.630Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a86cea77050
+  - type: executable_for
+    from: SYM-m1-fiefs-fief-test-testfiefkeepseverybreach
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T04:35:14.122Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3bbcca636bc
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-reachable
+    to: TEST-execution-intent
+    created_at: 2026-12-23T08:53:54.567Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-559eb3b5a724
+  - type: executable_for
+    from: SYM-m1-fiefs-tuning-test-testchangesettingsrefuses
+    to: TEST-fiefs-tuning
+    created_at: 2026-12-23T09:58:41.907Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db1ce86f162a
+  - type: specified_by
+    from: REQ-decision-d273-3-liquidity-too-few-days-denies
+    to: SCEN-execution-rule-types
+    created_at: 2026-12-23T13:49:15.447Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10db2a22d752

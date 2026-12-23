@@ -80,14 +80,6 @@ Every decided layer (D-240) runs on the OpenFief host. Only a limit at the broke
 - **[P-70] Matching a hand-placed order.** In manual mode (D-235) the intent keeps its reservation while it waits. The owner marks it placed, and the imported transaction that matches its instrument, side and quantity within a few days becomes its fill, at the price and fee the import reports. A transaction that matches no waiting intent is a reconciliation difference (D-247). The owner can cancel a waiting intent, which releases its reservation.
 - **[P-71] A price band without a fresh quote.** When the owner's market-data connector has no quote from the current trading day for an instrument, which R-37 leaves possible for Warsaw, the price band (D-243) is measured from the last close (D-21) and the policy decision says so.
 
-## Fiefs in use
-
-Rulings given to the implementation while it built the fief code. They follow from the decisions named and stand until the author decides otherwise.
-
-- **[P-75] A mode change and intents already open.** The gateway reads the fief's mode when it would route an intent, so an intent doesn't carry the mode it was sent under (D-235). Lowering applies at once to every intent not yet routed: to approve-each, a reserved intent waits for the owner; to draft-only, reserved and waiting intents are released. It doesn't touch orders already routed, which a kill stops. Raising never upgrades an intent already waiting. Lowering is allowed while a fief is suspended, and the owner's re-approval of a suspended fief (D-239) may set its mode.
-- **[P-76] The owner's own sale.** The sale of D-245 and D-266 is the owner's action, not an agent's intent, so the fief's mode doesn't limit it. On an account with a trading connection the orders are routed once the owner confirms with a passkey check; on an account without one they follow the manual path, shown for the owner to place by hand and matched on import (P-70).
-- **[P-77] The drawdown limit on the approval form.** Every fief has a drawdown limit above 0 and up to 100%, where 100% switches it off (D-246). The form suggests 20%.
-
 ## Capital and venues
 
 - **[P-21] Capital by track record.** Allocate capital the way multi-manager funds run "pods": paper trading first, then a small live lease, then scale up or cut.
