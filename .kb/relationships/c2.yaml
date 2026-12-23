@@ -1196,3 +1196,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f689d2ad3f9c
+  - type: specified_by
+    from: REQ-decision-d242-2-owner-sets-parameters-writes-no-rule
+    to: SCEN-execution-rules
+    created_at: 2026-12-23T10:59:43.731Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e01819b4039e
+  - type: specified_by
+    from: REQ-decision-d242-2-owner-sets-parameters-writes-no-rule
+    to: SCEN-execution-rule-fails-closed
+    created_at: 2026-12-23T10:59:43.791Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1122fbb3d39b

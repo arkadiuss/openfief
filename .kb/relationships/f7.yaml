@@ -1091,3 +1091,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-47ac544eb59a
+  - type: implements
+    from: SYM-m1-execution-order-fillbooking
+    to: REQ-decision-d247-2-fill-keyed-by-execution-id
+    created_at: 2026-12-23T11:03:21.890Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0954e267b2d3

@@ -1385,3 +1385,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a1402d844f2f
+  - type: specified_by
+    from: REQ-decision-d246-2-reaching-the-limit-suspends
+    to: SCEN-fiefs-drawdown-limit
+    created_at: 2026-12-23T10:59:52.522Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a506b6cdca2d

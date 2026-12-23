@@ -1371,3 +1371,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fbcc962e4d0a
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-freeunits
+    to: REQ-decision-d241-4-sell-reserves-its-units
+    created_at: 2026-12-23T11:10:26.666Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3aa7ca145ee

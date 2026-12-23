@@ -1175,3 +1175,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-241b47a97a09
+  - type: implements
+    from: SYM-m1-fiefs-lifecycle-lifecycle
+    to: REQ-decision-d239-1-fief-lifecycle-states
+    created_at: 2026-12-23T11:11:59.422Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3822d760d49b

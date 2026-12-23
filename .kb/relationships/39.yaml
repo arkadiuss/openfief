@@ -1070,3 +1070,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ff73aee4ce59
+  - type: specified_by
+    from: REQ-decision-d249-3-intent-rejected-when-denied-or-unreserved
+    to: SCEN-execution-lifecycle
+    created_at: 2026-12-23T11:00:08.734Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ccd95a496f3c

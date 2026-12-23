@@ -1077,3 +1077,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9483f219e62b
+  - type: specified_by
+    from: REQ-decision-d239-10-revoked-holdings-pass-to-the-owner
+    to: SCEN-fiefs-lifecycle
+    created_at: 2026-12-23T10:59:31.005Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-049d676f6ccf

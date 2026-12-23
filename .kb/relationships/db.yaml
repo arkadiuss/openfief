@@ -1196,3 +1196,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aeb01aff455b
+  - type: specified_by
+    from: REQ-decision-d239-8-revocation-is-for-good
+    to: SCEN-fiefs-lifecycle
+    created_at: 2026-12-23T10:59:27.331Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d016d0151d4

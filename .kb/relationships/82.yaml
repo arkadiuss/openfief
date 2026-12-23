@@ -1210,3 +1210,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c59988532ce3
+  - type: implements
+    from: SYM-m1-execution-lifecycle-orderstart
+    to: REQ-decision-d249-2-order-lifecycle
+    created_at: 2026-12-23T11:02:42.662Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b8fa21ea806
+  - type: implements
+    from: SYM-m1-execution-lifecycle-states
+    to: REQ-decision-d249-1-intent-lifecycle
+    created_at: 2026-12-23T11:02:56.153Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc39ef334dc3
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-sell
+    to: REQ-decision-d237-2-sweep-above-the-lease
+    created_at: 2026-12-23T11:09:31.850Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e41ced8f431
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-sell
+    to: REQ-decision-d237-4-shortfall-filled-before-sweeping
+    created_at: 2026-12-23T11:09:31.889Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9af14ee854e
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-sell
+    to: REQ-decision-d247-1-fill-booked-whole-net-of-its-fee
+    created_at: 2026-12-23T11:09:31.933Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5abd35e06942
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-sell
+    to: REQ-decision-d247-2-fill-keyed-by-execution-id
+    created_at: 2026-12-23T11:09:31.956Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d895212e121
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-sell
+    to: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+    created_at: 2026-12-23T11:09:31.973Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36312e61a158

@@ -10,4 +10,4 @@ origin:
 id: FACT-SUBJECT-EXECUTION-INTENT-LIFECYCLE
 type: fact
 ---
-The states an agent's intent and the broker order made of it move through, from submitted to rejected, released or reconciled, and the events that move them, as proposal P-25 draws them. Not the checks on a single fill.
+The states an agent's intent and the broker order made of it move through, from submitted to rejected, released or reconciled, and the events that move them, as D-249 draws them. Not the checks on a single fill.

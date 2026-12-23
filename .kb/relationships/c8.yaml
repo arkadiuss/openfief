@@ -1259,3 +1259,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e0fb3c40b9cb
+  - type: specified_by
+    from: REQ-decision-d239-7-reactivation-needs-the-owner-and-orders-done
+    to: SCEN-fiefs-lifecycle
+    created_at: 2026-12-23T10:59:25.480Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-caf1edbffe70
+  - type: specified_by
+    from: REQ-decision-d239-7-reactivation-needs-the-owner-and-orders-done
+    to: SCEN-fiefs-reactivation-needs-exit-reserve
+    created_at: 2026-12-23T10:59:25.540Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78aefc6099e8

@@ -10,4 +10,4 @@ origin:
 id: FACT-SUBJECT-EXECUTION-FILL-IDENTITY
 type: fact
 ---
-How a fill is told apart from every other under proposal P-25: by the broker's execution ID, so that the same fill reported again is recognized and books nothing more.
+How a fill is told apart from every other under D-247: by the broker's execution ID, so that the same fill reported again is recognized and books nothing more.

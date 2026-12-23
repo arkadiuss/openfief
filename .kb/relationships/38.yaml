@@ -1322,3 +1322,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-192eb169ae43
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-ceiling
+    to: REQ-decision-d237-3-compound-raises-the-lease-to-its-ceiling
+    created_at: 2026-12-23T11:10:01.283Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-088a0b45fb22

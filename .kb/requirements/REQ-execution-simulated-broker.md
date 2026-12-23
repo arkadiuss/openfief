@@ -32,7 +32,7 @@ The simulated broker accepts only limit orders for instruments it trades that it
 
 ## Context
 
-The behaviour follows proposal P-27 of docs/proposals/control-plane.md, which is not a decision; the design session answered the implementer's questions on it and is updating it. This requirement is exploratory, records no approval, and stands only until the author decides it, when it is confirmed, changed or closed. Reason not stated beyond the proposal's own text.
+The author has since decided D-233 in docs/DESIGN.md. This requirement keeps the finer points of the design session's ruling, which the decision doesn't spell out; it is exploratory and records no approval. Reason not stated beyond the proposal's own text.
 
 ## Source
 

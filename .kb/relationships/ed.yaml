@@ -1294,3 +1294,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e58a63cc3f69
+  - type: specified_by
+    from: REQ-decision-d245-1-a-kill-sells-nothing
+    to: SCEN-fiefs-sell-all
+    created_at: 2026-12-23T10:59:48.135Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa1229748b86
+  - type: specified_by
+    from: REQ-decision-d245-1-a-kill-sells-nothing
+    to: SCEN-fiefs-lifecycle
+    created_at: 2026-12-23T10:59:48.198Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b707339459ab

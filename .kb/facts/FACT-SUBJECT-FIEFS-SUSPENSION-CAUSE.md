@@ -10,4 +10,4 @@ origin:
 id: FACT-SUBJECT-FIEFS-SUSPENSION-CAUSE
 type: fact
 ---
-Which of P-24's causes suspends a fief for the breaches it raises: a lease breach for past_lease and past_reservation, a reconciliation mismatch for past_limit, past_order, past_holdings and past_fee_schedule, the mismatch as the headline whenever one is raised; the fief's history of every breach; and the closed set of breach kinds.
+Which of D-239's causes suspends a fief for the breaches it raises: a lease breach for past_lease and past_reservation, a reconciliation mismatch for past_limit, past_order, past_holdings and past_fee_schedule, the mismatch as the headline whenever one is raised; the fief's history of every breach; and the closed set of breach kinds.

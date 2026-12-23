@@ -1329,3 +1329,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f0032f19232b
+  - type: implements
+    from: SYM-m1-execution-order-order-remaining
+    to: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+    created_at: 2026-12-23T11:04:07.110Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df0299439f3b
+  - type: implements
+    from: SYM-m1-fiefs-drawdown-fief-checkdrawdown
+    to: REQ-decision-d246-2-reaching-the-limit-suspends
+    created_at: 2026-12-23T11:05:54.993Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28032446e18e
+  - type: implements
+    from: SYM-m1-fiefs-drawdown-fief-checkdrawdown
+    to: REQ-decision-d246-3-drawdown-sells-nothing-by-itself
+    created_at: 2026-12-23T11:05:55.058Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f04b39fa8d3e

@@ -1441,3 +1441,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b50ad26e4bc1
+  - type: depends_on
+    from: REQ-fiefs-unfilled-keeps-whole-fee
+    to: REQ-decision-d249-5-cancel-releases-only-the-confirmed-unfilled
+    created_at: 2026-12-23T11:01:12.198Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b3740fc9fc5
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-exitreserve
+    to: REQ-decision-d241-3-buy-reserves-its-exit-fee
+    created_at: 2026-12-23T11:10:13.677Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-afa8c63fb931

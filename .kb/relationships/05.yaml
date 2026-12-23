@@ -1140,3 +1140,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f65fee38748d
+  - type: specified_by
+    from: REQ-decision-d243-1-price-band-measures-from-the-latest-quote
+    to: SCEN-execution-rule-fails-closed
+    created_at: 2026-12-23T10:59:46.673Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db569c6ba7b8

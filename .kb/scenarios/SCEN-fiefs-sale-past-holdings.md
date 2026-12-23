@@ -10,4 +10,4 @@ type: scenario
 ---
 Given an active fief with a 5,000 PLN lease holding 10 units bought for 1,000 PLN, with a sale of them reserved, when the broker reports a fill of 12 or 15 units, then the fill is booked with past_holdings (and past_reservation), the fief gives up its 10 units, their lots' cost and the part of the proceeds they brought, the excess units and proceeds are returned as the booking's unattributed remainder, its holdings are none and never negative, and the active fief is suspended for a reconciliation mismatch. Given a fief holding 3 units, when a fill of 7 units brings 1,000.01 PLN, then the fief's share is 1,000.01 x 3 / 7 rounded once, down, to 428.57571428 PLN, it keeps the whole 1 PLN fee, and the unattributed remainder is 571.43428572 PLN and 4 units, which with the share adds up to the fill exactly.
 
-Amounts and instruments are synthetic. It assumes the proposals in docs/proposals/control-plane.md as the design session ruled on them, which the author has not decided.
+Amounts and instruments are synthetic.

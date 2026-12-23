@@ -10,4 +10,4 @@ origin:
 id: FACT-SUBJECT-FIEFS-LIFECYCLE
 type: fact
 ---
-The states a fief moves through, proposed, approved, active, suspended, revoked and closed, and the events that move it between them, as proposal P-24 draws them. Not the lease arithmetic, which fiefs.lease_usage covers.
+The states a fief moves through, proposed, approved, active, suspended, revoked and closed, and the events that move it between them, as D-239 draws them. Not the lease arithmetic, which fiefs.lease_usage covers.

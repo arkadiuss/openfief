@@ -1357,3 +1357,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-baa1fb42b840
+  - type: depends_on
+    from: REQ-fiefs-sale-reserves-units
+    to: REQ-decision-d241-4-sell-reserves-its-units
+    created_at: 2026-12-23T11:01:04.726Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac8a83547d37
+  - type: depends_on
+    from: REQ-fiefs-sale-reserves-units
+    to: REQ-decision-d241-5-sell-reserves-only-the-fee-past-the-held-one
+    created_at: 2026-12-23T11:01:04.784Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32d3f7ff42c6
+  - type: implements
+    from: SYM-m1-execution-intent-intent-placebyhand
+    to: REQ-decision-d235-3-manual-placed-by-hand
+    created_at: 2026-12-23T11:02:04.045Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8aea2d585ec

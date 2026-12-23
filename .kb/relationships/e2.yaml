@@ -1532,3 +1532,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-593b35654cbd
+  - type: specified_by
+    from: REQ-decision-d237-2-sweep-above-the-lease
+    to: SCEN-fiefs-gains-swept
+    created_at: 2026-12-23T10:59:04.959Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1664a90ec7c
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-reapprove
+    to: REQ-decision-d239-7-reactivation-needs-the-owner-and-orders-done
+    created_at: 2026-12-23T11:07:07.537Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f53b44d94ca

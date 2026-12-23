@@ -1280,3 +1280,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6dbc2ad9b20d
+  - type: implements
+    from: SYM-m1-execution-order-order-filled
+    to: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+    created_at: 2026-12-23T11:03:43.522Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0306351eea5

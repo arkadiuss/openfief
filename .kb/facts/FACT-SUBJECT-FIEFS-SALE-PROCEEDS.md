@@ -10,4 +10,4 @@ origin:
 id: FACT-SUBJECT-FIEFS-SALE-PROCEEDS
 type: fact
 ---
-Where the proceeds of a sale of a fief's holdings go under proposal P-12: into the fief's shortfall, its fees and realized losses not yet won back as one number, first, with whatever passes the lease swept to the offensive sleeve, and how a top-up fills the shortfall without raising the lease.
+Where the proceeds of a sale of a fief's holdings go under D-237: into the fief's shortfall, its fees and realized losses not yet won back as one number, first, with whatever passes the lease swept to the offensive sleeve, and how a top-up fills the shortfall without raising the lease.

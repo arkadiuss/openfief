@@ -1238,3 +1238,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7b64e80d3ba8
+  - type: specified_by
+    from: REQ-decision-d249-7-draft-only-submits-no-intent
+    to: SCEN-execution-manual-mode
+    created_at: 2026-12-23T11:00:15.764Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c3c6688e4f0
+  - type: specified_by
+    from: REQ-decision-d249-7-draft-only-submits-no-intent
+    to: SCEN-execution-lifecycle
+    created_at: 2026-12-23T11:00:15.855Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f56007de1ebf

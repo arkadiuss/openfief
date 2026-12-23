@@ -1147,3 +1147,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b9a066199c7f
+  - type: depends_on
+    from: REQ-fiefs-lease-within-limit
+    to: REQ-decision-d236-3-what-usage-is
+    created_at: 2026-12-23T11:00:47.607Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51a16b36dc75
+  - type: depends_on
+    from: REQ-fiefs-lease-within-limit
+    to: REQ-decision-d238-1-lease-not-below-usage
+    created_at: 2026-12-23T11:00:47.666Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e270736b9e69

@@ -1105,3 +1105,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e9f0235d6776
+  - type: specified_by
+    from: REQ-decision-d238-1-lease-not-below-usage
+    to: SCEN-fiefs-lease-within-limit
+    created_at: 2026-12-23T10:59:13.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a2eba87bf89
+  - type: specified_by
+    from: REQ-decision-d242-3-decision-names-rules-and-version
+    to: SCEN-execution-policy-decision
+    created_at: 2026-12-23T10:59:45.210Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-032c12eb4f1a
+  - type: specified_by
+    from: REQ-decision-d242-3-decision-names-rules-and-version
+    to: SCEN-execution-rules
+    created_at: 2026-12-23T10:59:45.266Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32f097fa9473

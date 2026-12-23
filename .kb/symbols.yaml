@@ -257696,6 +257696,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-budget
       - type: implements
+        target: REQ-decision-d236-1-lease-one-amount-one-currency
+      - type: implements
         target: REQ-fiefs-lease-within-limit
   - id: SYM-m1-execution-brokertest-brokertest-test-newbroker
     title: newBroker
@@ -258549,6 +258551,12 @@ symbols:
       - type: covered_by
         target: TEST-execution-mode
       - type: implements
+        target: REQ-decision-d235-2-draft-only-places-nothing
+      - type: implements
+        target: REQ-decision-d239-4-only-active-accepts-intents
+      - type: implements
+        target: REQ-decision-d249-7-draft-only-submits-no-intent
+      - type: implements
         target: REQ-execution-lifecycle
       - type: implements
         target: REQ-execution-mode-at-routing
@@ -258579,6 +258587,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-intent
       - type: implements
+        target: REQ-decision-d241-1-reserved-before-approval
+      - type: implements
         target: REQ-execution-lifecycle
       - type: implements
         target: REQ-fiefs-round-trip-reserve
@@ -258595,6 +258605,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-intent
       - type: implements
+        target: REQ-decision-d249-3-intent-rejected-when-denied-or-unreserved
+      - type: implements
         target: REQ-execution-lifecycle
   - id: SYM-m1-execution-intent-intent-reserve
     title: Intent.Reserve
@@ -258610,6 +258622,12 @@ symbols:
         target: TEST-execution-intent
       - type: covered_by
         target: TEST-execution-mode
+      - type: implements
+        target: REQ-decision-d235-5-autotrade-routes-directly
+      - type: implements
+        target: REQ-decision-d241-1-reserved-before-approval
+      - type: implements
+        target: REQ-decision-d249-3-intent-rejected-when-denied-or-unreserved
       - type: implements
         target: REQ-execution-lifecycle
       - type: implements
@@ -258629,6 +258647,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-mode
       - type: implements
+        target: REQ-decision-d235-4-approve-each-waits-for-the-owner
+      - type: implements
         target: REQ-execution-lifecycle
       - type: implements
         target: REQ-execution-mode-at-routing
@@ -258646,6 +258666,10 @@ symbols:
         target: TEST-execution-intent
       - type: covered_by
         target: TEST-execution-mode
+      - type: implements
+        target: REQ-decision-d235-4-approve-each-waits-for-the-owner
+      - type: implements
+        target: REQ-decision-d235-5-autotrade-routes-directly
       - type: implements
         target: REQ-execution-lifecycle
       - type: implements
@@ -258665,6 +258689,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-mode
       - type: implements
+        target: REQ-decision-d235-4-approve-each-waits-for-the-owner
+      - type: implements
         target: REQ-execution-lifecycle
       - type: implements
         target: REQ-execution-mode-at-routing
@@ -258681,6 +258707,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-intent
       - type: implements
+        target: REQ-decision-d241-2-reservation-released-on-denial-expiry-cancel-kill
+      - type: implements
         target: REQ-execution-lifecycle
   - id: SYM-m1-execution-intent-intent-expire
     title: Intent.Expire
@@ -258695,6 +258723,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-intent
       - type: implements
+        target: REQ-decision-d241-2-reservation-released-on-denial-expiry-cancel-kill
+      - type: implements
         target: REQ-execution-lifecycle
   - id: SYM-m1-execution-intent-intent-kill
     title: Intent.Kill
@@ -258708,6 +258738,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-intent
+      - type: implements
+        target: REQ-decision-d241-2-reservation-released-on-denial-expiry-cancel-kill
+      - type: implements
+        target: REQ-decision-d245-1-a-kill-sells-nothing
       - type: implements
         target: REQ-execution-lifecycle
   - id: SYM-m1-execution-intent-intent-brokerreject
@@ -258795,6 +258829,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-lifecycle
+      - type: implements
+        target: REQ-decision-d249-1-intent-lifecycle
       - type: implements
         target: REQ-execution-lifecycle
   - id: SYM-m1-execution-lifecycle-state-final
@@ -258905,6 +258941,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-lifecycle
       - type: implements
+        target: REQ-decision-d249-1-intent-lifecycle
+      - type: implements
         target: REQ-execution-lifecycle
   - id: SYM-m1-execution-policy-test-testnewpolicydecision
     title: TestNewPolicyDecision
@@ -258974,6 +259012,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-policy
       - type: implements
+        target: REQ-decision-d242-3-decision-names-rules-and-version
+      - type: implements
         target: REQ-execution-policy-decision
   - id: SYM-m1-execution-policy-newpolicydecision
     title: NewPolicyDecision
@@ -258987,6 +259027,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-policy
+      - type: implements
+        target: REQ-decision-d242-3-decision-names-rules-and-version
       - type: implements
         target: REQ-execution-policy-decision
   - id: SYM-m1-execution-policy-policydecision-withreservation
@@ -259131,6 +259173,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-fief
       - type: implements
+        target: REQ-decision-d239-3-proposed-holds-no-reservation
+      - type: implements
         target: REQ-fiefs-lifecycle
   - id: SYM-m1-fiefs-fief-fief-approve
     title: Fief.Approve
@@ -259144,6 +259188,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-decision-d235-6-mode-picked-at-approval
+      - type: implements
+        target: REQ-decision-d239-2-new-fief-needs-approval
       - type: implements
         target: REQ-fiefs-lifecycle
   - id: SYM-m1-fiefs-fief-fief-reject
@@ -259215,6 +259263,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-fief
       - type: implements
+        target: REQ-decision-d238-1-lease-not-below-usage
+      - type: implements
         target: REQ-fiefs-lifecycle
   - id: SYM-m1-fiefs-fief-fief-suspend
     title: Fief.Suspend
@@ -259229,6 +259279,12 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-fief
       - type: implements
+        target: REQ-decision-d239-5-what-suspends-a-fief
+      - type: implements
+        target: REQ-decision-d239-6-suspension-keeps-holdings
+      - type: implements
+        target: REQ-decision-d245-1-a-kill-sells-nothing
+      - type: implements
         target: REQ-fiefs-lifecycle
   - id: SYM-m1-fiefs-fief-fief-reapprove
     title: Fief.Reapprove
@@ -259242,6 +259298,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-decision-d239-7-reactivation-needs-the-owner-and-orders-done
       - type: implements
         target: REQ-fiefs-lifecycle
       - type: implements
@@ -259259,6 +259317,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-fief
       - type: implements
+        target: REQ-decision-d239-8-revocation-is-for-good
+      - type: implements
         target: REQ-fiefs-lifecycle
   - id: SYM-m1-fiefs-fief-fief-close
     title: Fief.Close
@@ -259273,6 +259333,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-fief
       - type: implements
+        target: REQ-decision-d239-11-closing-needs-every-holding-sold
+      - type: implements
         target: REQ-fiefs-lifecycle
   - id: SYM-m1-fiefs-fief-fief-reserve
     title: Fief.Reserve
@@ -259286,6 +259348,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-decision-d235-2-draft-only-places-nothing
+      - type: implements
+        target: REQ-decision-d239-3-proposed-holds-no-reservation
+      - type: implements
+        target: REQ-decision-d239-4-only-active-accepts-intents
       - type: implements
         target: REQ-fiefs-lease-within-limit
       - type: implements
@@ -259302,6 +259370,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-decision-d239-9-revoked-fief-books-a-fill-that-arrives-first
+      - type: implements
+        target: REQ-decision-d249-4-each-fill-commits-its-notional
       - type: implements
         target: REQ-fiefs-lease-within-limit
   - id: SYM-m1-fiefs-fief-fief-release
@@ -259335,6 +259407,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-fief
       - type: implements
+        target: REQ-decision-d239-9-revoked-fief-books-a-fill-that-arrives-first
+      - type: implements
         target: REQ-fiefs-gains-swept
       - type: implements
         target: REQ-fiefs-sale-past-holdings
@@ -259364,6 +259438,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-decision-d239-9-revoked-fief-books-a-fill-that-arrives-first
       - type: implements
         target: REQ-fiefs-lease-within-limit
   - id: SYM-m1-fiefs-helpers-test-currency
@@ -259669,6 +259745,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-budget
       - type: implements
+        target: REQ-decision-d236-1-lease-one-amount-one-currency
+      - type: implements
         target: REQ-fiefs-lease-within-limit
   - id: SYM-m1-fiefs-lease-lease-amount
     title: Lease.Amount
@@ -259740,6 +259818,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-budget
       - type: implements
+        target: REQ-decision-d236-3-what-usage-is
+      - type: implements
         target: REQ-fiefs-lease-within-limit
       - type: implements
         target: REQ-fiefs-round-trip-reserve
@@ -259755,6 +259835,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-decision-d236-3-what-usage-is
       - type: implements
         target: REQ-fiefs-lease-within-limit
   - id: SYM-m1-fiefs-lease-budget
@@ -259841,6 +259923,10 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-budget
       - type: implements
+        target: REQ-decision-d236-3-what-usage-is
+      - type: implements
+        target: REQ-decision-d236-4-market-value-never-counts
+      - type: implements
         target: REQ-fiefs-lease-within-limit
   - id: SYM-m1-fiefs-lease-budget-used
     title: Budget.Used
@@ -259854,6 +259940,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-decision-d236-3-what-usage-is
       - type: implements
         target: REQ-fiefs-lease-within-limit
   - id: SYM-m1-fiefs-lease-budget-available
@@ -259869,6 +259957,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-budget
       - type: implements
+        target: REQ-decision-d236-4-market-value-never-counts
+      - type: implements
         target: REQ-fiefs-lease-within-limit
   - id: SYM-m1-fiefs-lease-budget-reserve
     title: Budget.Reserve
@@ -259882,6 +259972,14 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-decision-d236-2-trades-only-the-lease-currency
+      - type: implements
+        target: REQ-decision-d241-1-reserved-before-approval
+      - type: implements
+        target: REQ-decision-d241-3-buy-reserves-its-exit-fee
+      - type: implements
+        target: REQ-decision-d247-4-own-requests-refused-past-the-lease
       - type: implements
         target: REQ-fiefs-lease-within-limit
       - type: implements
@@ -259901,6 +259999,10 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-budget-property
       - type: implements
+        target: REQ-decision-d241-2-reservation-released-on-denial-expiry-cancel-kill
+      - type: implements
+        target: REQ-decision-d247-5-a-cancellation-never-passes-the-lease
+      - type: implements
         target: REQ-fiefs-lease-within-limit
       - type: implements
         target: REQ-fiefs-release-never-breaches
@@ -259919,6 +260021,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-budget
       - type: implements
+        target: REQ-decision-d237-5-top-up-keeps-the-lease
+      - type: implements
         target: REQ-fiefs-gains-swept
   - id: SYM-m1-fiefs-lease-budget-changelease
     title: Budget.ChangeLease
@@ -259932,6 +260036,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-decision-d238-1-lease-not-below-usage
       - type: implements
         target: REQ-fiefs-lease-within-limit
   - id: SYM-m1-fiefs-lease-budget-settled
@@ -260165,6 +260271,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-lifecycle
       - type: implements
+        target: REQ-decision-d239-1-fief-lifecycle-states
+      - type: implements
         target: REQ-fiefs-lifecycle
   - id: SYM-m1-fiefs-lifecycle-state-final
     title: State.Final
@@ -260178,6 +260286,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-lifecycle
+      - type: implements
+        target: REQ-decision-d239-8-revocation-is-for-good
       - type: implements
         target: REQ-fiefs-lifecycle
   - id: SYM-m1-fiefs-lifecycle-event
@@ -260224,6 +260334,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-lifecycle
+      - type: implements
+        target: REQ-decision-d239-5-what-suspends-a-fief
       - type: implements
         target: REQ-fiefs-lifecycle
   - id: SYM-m1-fiefs-lifecycle-transitionerror
@@ -260297,6 +260409,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-lifecycle
       - type: implements
+        target: REQ-decision-d239-1-fief-lifecycle-states
+      - type: implements
         target: REQ-fiefs-lifecycle
   - id: SYM-m1-fiefs-lifecycle-transition
     title: Transition
@@ -260310,6 +260424,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-lifecycle
+      - type: implements
+        target: REQ-decision-d239-1-fief-lifecycle-states
       - type: implements
         target: REQ-fiefs-lifecycle
   - id: SYM-m1-execution-brokertest-brokertest-test-activefief
@@ -260557,6 +260673,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-lifecycle
       - type: implements
+        target: REQ-decision-d249-2-order-lifecycle
+      - type: implements
         target: REQ-execution-lifecycle
   - id: SYM-m1-execution-lifecycle-orderstate
     title: OrderState
@@ -260607,6 +260725,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-lifecycle
+      - type: implements
+        target: REQ-decision-d249-2-order-lifecycle
       - type: implements
         target: REQ-execution-lifecycle
   - id: SYM-m1-execution-lifecycle-ordertransitionerror
@@ -260665,6 +260785,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-lifecycle
       - type: implements
+        target: REQ-decision-d249-1-intent-lifecycle
+      - type: implements
         target: REQ-execution-lifecycle
   - id: SYM-m1-execution-lifecycle-orderedge
     title: orderEdge
@@ -260693,6 +260815,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-lifecycle
+      - type: implements
+        target: REQ-decision-d249-2-order-lifecycle
       - type: implements
         target: REQ-execution-late-fills
       - type: implements
@@ -260811,6 +260935,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-intent
       - type: implements
+        target: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+      - type: implements
         target: REQ-execution-fills-within-order
   - id: SYM-m1-execution-order-fill-cost
     title: Fill.Cost
@@ -260824,6 +260950,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-intent
+      - type: implements
+        target: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
       - type: implements
         target: REQ-execution-fills-within-order
   - id: SYM-m1-execution-order-order
@@ -260902,6 +261030,12 @@ symbols:
       - type: covered_by
         target: TEST-execution-intent
       - type: implements
+        target: REQ-decision-d247-2-fill-keyed-by-execution-id
+      - type: implements
+        target: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+      - type: implements
+        target: REQ-decision-d249-6-late-fill-booked-against-the-confirmed
+      - type: implements
         target: REQ-execution-fills-idempotent
       - type: implements
         target: REQ-execution-fills-within-order
@@ -260920,6 +261054,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-intent
       - type: implements
+        target: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+      - type: implements
         target: REQ-execution-fills-within-order
   - id: SYM-m1-execution-order-order-kill
     title: Order.Kill
@@ -260933,6 +261069,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-intent
+      - type: implements
+        target: REQ-decision-d245-1-a-kill-sells-nothing
       - type: implements
         target: REQ-execution-late-fills
       - type: implements
@@ -260964,6 +261102,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-intent
       - type: implements
+        target: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+      - type: implements
         target: REQ-execution-fills-within-order
   - id: SYM-m1-execution-order-order-checkfill
     title: Order.checkFill
@@ -260977,6 +261117,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-intent
+      - type: implements
+        target: REQ-decision-d247-2-fill-keyed-by-execution-id
+      - type: implements
+        target: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
       - type: implements
         target: REQ-execution-fills-idempotent
       - type: implements
@@ -261008,6 +261152,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-fief
       - type: implements
+        target: REQ-decision-d239-10-revoked-holdings-pass-to-the-owner
+      - type: implements
         target: REQ-fiefs-lifecycle
   - id: SYM-m1-fiefs-fief-fief-reservesale
     title: Fief.ReserveSale
@@ -261038,6 +261184,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-fief
       - type: implements
+        target: REQ-decision-d237-5-top-up-keeps-the-lease
+      - type: implements
         target: REQ-fiefs-gains-swept
   - id: SYM-m1-fiefs-fief-fief-book
     title: Fief.book
@@ -261051,6 +261199,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-decision-d247-2-fill-keyed-by-execution-id
+      - type: implements
+        target: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
       - type: implements
         target: REQ-execution-fills-idempotent
       - type: implements
@@ -261072,6 +261224,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-decision-d239-10-revoked-holdings-pass-to-the-owner
       - type: implements
         target: REQ-fiefs-lifecycle
   - id: SYM-m1-fiefs-fief-test-testfiefsuspendsonabreach
@@ -261156,6 +261310,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-budget-property
       - type: implements
+        target: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+      - type: implements
         target: REQ-execution-fills-within-order
       - type: implements
         target: REQ-fiefs-sale-past-holdings
@@ -261171,6 +261327,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
       - type: implements
         target: REQ-execution-fills-within-order
   - id: SYM-m1-fiefs-fill-breach
@@ -261195,6 +261353,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-budget
       - type: implements
+        target: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+      - type: implements
         target: REQ-execution-fills-within-order
   - id: SYM-m1-fiefs-fill-budget-commit
     title: Budget.Commit
@@ -261210,6 +261370,16 @@ symbols:
         target: TEST-fiefs-budget
       - type: covered_by
         target: TEST-fiefs-budget-property
+      - type: implements
+        target: REQ-decision-d241-3-buy-reserves-its-exit-fee
+      - type: implements
+        target: REQ-decision-d247-1-fill-booked-whole-net-of-its-fee
+      - type: implements
+        target: REQ-decision-d247-2-fill-keyed-by-execution-id
+      - type: implements
+        target: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+      - type: implements
+        target: REQ-decision-d249-4-each-fill-commits-its-notional
       - type: implements
         target: REQ-execution-fills-idempotent
       - type: implements
@@ -261236,6 +261406,16 @@ symbols:
         target: TEST-fiefs-budget-property
       - type: covered_by
         target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-decision-d237-2-sweep-above-the-lease
+      - type: implements
+        target: REQ-decision-d237-4-shortfall-filled-before-sweeping
+      - type: implements
+        target: REQ-decision-d247-1-fill-booked-whole-net-of-its-fee
+      - type: implements
+        target: REQ-decision-d247-2-fill-keyed-by-execution-id
+      - type: implements
+        target: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
       - type: implements
         target: REQ-execution-fills-idempotent
       - type: implements
@@ -261306,6 +261486,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
       - type: implements
         target: REQ-execution-fills-within-order
   - id: SYM-m1-fiefs-fill-purchase
@@ -261412,6 +261594,16 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-budget
       - type: implements
+        target: REQ-decision-d236-2-trades-only-the-lease-currency
+      - type: implements
+        target: REQ-decision-d241-3-buy-reserves-its-exit-fee
+      - type: implements
+        target: REQ-decision-d241-4-sell-reserves-its-units
+      - type: implements
+        target: REQ-decision-d241-5-sell-reserves-only-the-fee-past-the-held-one
+      - type: implements
+        target: REQ-decision-d247-4-own-requests-refused-past-the-lease
+      - type: implements
         target: REQ-fiefs-sale-reserves-units
   - id: SYM-m1-fiefs-lease-budget-units
     title: Budget.Units
@@ -261454,6 +261646,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-budget
       - type: implements
+        target: REQ-decision-d237-4-shortfall-filled-before-sweeping
+      - type: implements
         target: REQ-fiefs-gains-swept
   - id: SYM-m1-fiefs-lease-budget-freeunits
     title: Budget.FreeUnits
@@ -261469,6 +261663,8 @@ symbols:
         target: TEST-execution-rules
       - type: covered_by
         target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-decision-d241-4-sell-reserves-its-units
       - type: implements
         target: REQ-fiefs-sale-reserves-units
   - id: SYM-m1-fiefs-lease-budget-over
@@ -261499,6 +261695,8 @@ symbols:
         target: TEST-fiefs-budget
       - type: covered_by
         target: TEST-fiefs-budget-property
+      - type: implements
+        target: REQ-decision-d241-5-sell-reserves-only-the-fee-past-the-held-one
       - type: implements
         target: REQ-fiefs-release-never-breaches
       - type: implements
@@ -261724,6 +261922,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-intent
       - type: implements
+        target: REQ-decision-d249-5-cancel-releases-only-the-confirmed-unfilled
+      - type: implements
         target: REQ-execution-late-fills
   - id: SYM-m1-execution-order-order-pending
     title: Order.Pending
@@ -261737,6 +261937,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-intent
+      - type: implements
+        target: REQ-decision-d249-6-late-fill-booked-against-the-confirmed
       - type: implements
         target: REQ-execution-late-fills
   - id: SYM-m1-execution-order-order-fillevent
@@ -261765,6 +261967,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-intent
+      - type: implements
+        target: REQ-decision-d249-6-late-fill-booked-against-the-confirmed
       - type: implements
         target: REQ-execution-late-fills
   - id: SYM-m1-execution-order-larger
@@ -261813,6 +262017,12 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-budget-property
       - type: implements
+        target: REQ-decision-d241-2-reservation-released-on-denial-expiry-cancel-kill
+      - type: implements
+        target: REQ-decision-d247-5-a-cancellation-never-passes-the-lease
+      - type: implements
+        target: REQ-decision-d249-5-cancel-releases-only-the-confirmed-unfilled
+      - type: implements
         target: REQ-execution-late-fills
       - type: implements
         target: REQ-fiefs-release-never-breaches
@@ -261847,6 +262057,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-fief
       - type: implements
+        target: REQ-decision-d249-5-cancel-releases-only-the-confirmed-unfilled
+      - type: implements
         target: REQ-execution-late-fills
       - type: implements
         target: REQ-fiefs-release-never-breaches
@@ -261866,6 +262078,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-intent
       - type: implements
+        target: REQ-decision-d247-2-fill-keyed-by-execution-id
+      - type: implements
         target: REQ-execution-fills-idempotent
   - id: SYM-m1-execution-order-order-has
     title: Order.has
@@ -261879,6 +262093,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-intent
+      - type: implements
+        target: REQ-decision-d247-2-fill-keyed-by-execution-id
       - type: implements
         target: REQ-execution-fills-idempotent
   - id: SYM-m1-fiefs-fill-fillid
@@ -261897,6 +262113,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-budget-property
       - type: implements
+        target: REQ-decision-d247-2-fill-keyed-by-execution-id
+      - type: implements
         target: REQ-execution-fills-idempotent
   - id: SYM-m1-fiefs-fill-checkid
     title: checkID
@@ -261912,6 +262130,8 @@ symbols:
         target: TEST-fiefs-budget
       - type: covered_by
         target: TEST-fiefs-budget-property
+      - type: implements
+        target: REQ-decision-d247-2-fill-keyed-by-execution-id
       - type: implements
         target: REQ-execution-fills-idempotent
   - id: SYM-m1-fiefs-fill-budget-repeated
@@ -261929,6 +262149,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-budget-property
       - type: implements
+        target: REQ-decision-d247-2-fill-keyed-by-execution-id
+      - type: implements
         target: REQ-execution-fills-idempotent
   - id: SYM-m1-fiefs-fill-budget-markbooked
     title: Budget.markBooked
@@ -261944,6 +262166,8 @@ symbols:
         target: TEST-fiefs-budget
       - type: covered_by
         target: TEST-fiefs-budget-property
+      - type: implements
+        target: REQ-decision-d247-2-fill-keyed-by-execution-id
       - type: implements
         target: REQ-execution-fills-idempotent
   - id: SYM-m1-fiefs-lease-released
@@ -262729,6 +262953,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-budget
       - type: implements
+        target: REQ-decision-d241-3-buy-reserves-its-exit-fee
+      - type: implements
         target: REQ-fiefs-round-trip-reserve
   - id: SYM-m1-fiefs-lease-budget-scheduled
     title: Budget.scheduled
@@ -262885,6 +263111,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-budget
       - type: implements
+        target: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+      - type: implements
         target: REQ-fiefs-sale-fee-nets-own-fill
   - id: SYM-m1-fiefs-fill-budget-payfee
     title: Budget.payFee
@@ -262900,6 +263128,8 @@ symbols:
         target: TEST-fiefs-budget
       - type: covered_by
         target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-decision-d247-1-fill-booked-whole-net-of-its-fee
       - type: implements
         target: REQ-fiefs-fee-breach-one-rule
       - type: implements
@@ -263403,6 +263633,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-settings
       - type: implements
+        target: REQ-decision-d239-7-reactivation-needs-the-owner-and-orders-done
+      - type: implements
         target: REQ-fiefs-mode
       - type: implements
         target: REQ-fiefs-passkey-approval
@@ -263572,6 +263804,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-decision-d239-10-revoked-holdings-pass-to-the-owner
+      - type: implements
+        target: REQ-decision-d239-7-reactivation-needs-the-owner-and-orders-done
       - type: implements
         target: REQ-fiefs-lifecycle
       - type: implements
@@ -263955,6 +264191,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-settings
       - type: implements
+        target: REQ-decision-d235-1-every-fief-has-a-mode
+      - type: implements
         target: REQ-fiefs-mode
   - id: SYM-m1-fiefs-settings-modes
     title: Modes
@@ -263968,6 +264206,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-decision-d235-1-every-fief-has-a-mode
       - type: implements
         target: REQ-fiefs-mode
   - id: SYM-m1-fiefs-settings-mode-valid
@@ -263983,6 +264223,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-settings
       - type: implements
+        target: REQ-decision-d235-1-every-fief-has-a-mode
+      - type: implements
         target: REQ-fiefs-mode
   - id: SYM-m1-fiefs-settings-mode-raises
     title: Mode.Raises
@@ -263996,6 +264238,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-decision-d235-7-more-autonomy-needs-approval
       - type: implements
         target: REQ-fiefs-mode
       - type: implements
@@ -264014,6 +264258,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-settings
       - type: implements
+        target: REQ-decision-d237-1-sweep-is-the-default
+      - type: implements
         target: REQ-fiefs-gains-swept
   - id: SYM-m1-fiefs-settings-terms
     title: Terms
@@ -264028,6 +264274,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-decision-d235-6-mode-picked-at-approval
+      - type: implements
+        target: REQ-decision-d237-3-compound-raises-the-lease-to-its-ceiling
+      - type: implements
+        target: REQ-decision-d246-1-fief-has-a-drawdown-limit
       - type: implements
         target: REQ-fiefs-drawdown-limit
       - type: implements
@@ -264046,6 +264298,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-decision-d235-6-mode-picked-at-approval
+      - type: implements
+        target: REQ-decision-d237-1-sweep-is-the-default
+      - type: implements
+        target: REQ-decision-d246-1-fief-has-a-drawdown-limit
       - type: implements
         target: REQ-fiefs-drawdown-limit
       - type: implements
@@ -264080,6 +264338,10 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-settings
       - type: implements
+        target: REQ-decision-d246-2-reaching-the-limit-suspends
+      - type: implements
+        target: REQ-decision-d246-3-drawdown-sells-nothing-by-itself
+      - type: implements
         target: REQ-fiefs-drawdown-limit
   - id: SYM-m1-fiefs-fief-fief-changemode
     title: Fief.ChangeMode
@@ -264095,6 +264357,10 @@ symbols:
         target: TEST-fiefs-fief
       - type: covered_by
         target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-decision-d235-1-every-fief-has-a-mode
+      - type: implements
+        target: REQ-decision-d235-7-more-autonomy-needs-approval
       - type: implements
         target: REQ-execution-mode-at-routing
       - type: implements
@@ -264128,6 +264394,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-settings
       - type: implements
+        target: REQ-decision-d237-3-compound-raises-the-lease-to-its-ceiling
+      - type: implements
         target: REQ-fiefs-gains-swept
   - id: SYM-m1-fiefs-lease-budget-gain
     title: Budget.gain
@@ -264143,6 +264411,10 @@ symbols:
         target: TEST-fiefs-budget
       - type: covered_by
         target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-decision-d237-2-sweep-above-the-lease
+      - type: implements
+        target: REQ-decision-d237-3-compound-raises-the-lease-to-its-ceiling
       - type: implements
         target: REQ-fiefs-gains-swept
   - id: SYM-m1-fiefs-sellall-sellallrequest
@@ -264198,6 +264470,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-settings
       - type: implements
+        target: REQ-decision-d245-2-selling-everything-is-confirmed-separately
+      - type: implements
         target: REQ-fiefs-sell-all
   - id: SYM-m1-fiefs-sellall-fief-cansellall
     title: Fief.canSellAll
@@ -264216,6 +264490,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-settings
       - type: implements
+        target: REQ-decision-d245-2-selling-everything-is-confirmed-separately
+      - type: implements
         target: REQ-fiefs-passkey-approval
       - type: implements
         target: REQ-fiefs-sell-all
@@ -264232,6 +264508,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-mode
       - type: implements
+        target: REQ-decision-d245-2-selling-everything-is-confirmed-separately
+      - type: implements
         target: REQ-fiefs-sell-all
   - id: SYM-m1-execution-intent-intent-placebyhand
     title: Intent.PlaceByHand
@@ -264247,6 +264525,8 @@ symbols:
         target: TEST-execution-intent
       - type: covered_by
         target: TEST-execution-mode
+      - type: implements
+        target: REQ-decision-d235-3-manual-placed-by-hand
       - type: implements
         target: REQ-execution-lifecycle
       - type: implements
@@ -264266,6 +264546,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-mode
       - type: implements
+        target: REQ-decision-d235-3-manual-placed-by-hand
+      - type: implements
         target: REQ-execution-lifecycle
   - id: SYM-m1-execution-policy-ruleparams
     title: RuleParams
@@ -264280,6 +264562,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-policy
+      - type: implements
+        target: REQ-decision-d242-2-owner-sets-parameters-writes-no-rule
       - type: implements
         target: REQ-execution-policy-decision
   - id: SYM-m1-execution-policy-rulestate
@@ -264396,6 +264680,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-policy
+      - type: implements
+        target: REQ-decision-d242-3-decision-names-rules-and-version
       - type: implements
         target: REQ-execution-policy-decision
   - id: SYM-m1-execution-intent-test-intentpaths
@@ -265038,6 +265324,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-settings
       - type: implements
+        target: REQ-decision-d235-7-more-autonomy-needs-approval
+      - type: implements
         target: REQ-fiefs-mode
       - type: implements
         target: REQ-fiefs-passkey-approval
@@ -265428,6 +265716,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-mode
       - type: implements
+        target: REQ-decision-d239-4-only-active-accepts-intents
+      - type: implements
         target: REQ-execution-mode-at-routing
   - id: SYM-m1-execution-intent-intent-movein
     title: Intent.moveIn
@@ -265741,6 +266031,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-rules
       - type: implements
+        target: REQ-decision-d242-2-owner-sets-parameters-writes-no-rule
+      - type: implements
         target: REQ-execution-policy-decision
       - type: implements
         target: REQ-execution-rule-types
@@ -265756,6 +266048,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-rules
+      - type: implements
+        target: REQ-decision-d242-1-six-rule-types-as-pure-functions
       - type: implements
         target: REQ-execution-rule-types
   - id: SYM-m1-execution-rules-builtinrule
@@ -265843,6 +266137,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-rules
       - type: implements
+        target: REQ-decision-d242-1-six-rule-types-as-pure-functions
+      - type: implements
         target: REQ-execution-rule-types
   - id: SYM-m1-execution-rules-limitonly
     title: limitOnly
@@ -265856,6 +266152,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-rules
+      - type: implements
+        target: REQ-decision-d242-1-six-rule-types-as-pure-functions
       - type: implements
         target: REQ-execution-rule-types
   - id: SYM-m1-execution-rules-priceband
@@ -265871,6 +266169,10 @@ symbols:
       - type: covered_by
         target: TEST-execution-rules
       - type: implements
+        target: REQ-decision-d242-1-six-rule-types-as-pure-functions
+      - type: implements
+        target: REQ-decision-d243-1-price-band-measures-from-the-latest-quote
+      - type: implements
         target: REQ-execution-rule-types
   - id: SYM-m1-execution-rules-ratelimit
     title: rateLimit
@@ -265884,6 +266186,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-rules
+      - type: implements
+        target: REQ-decision-d242-1-six-rule-types-as-pure-functions
       - type: implements
         target: REQ-execution-rule-types
   - id: SYM-m1-execution-rules-noleverage
@@ -265899,6 +266203,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-rules
       - type: implements
+        target: REQ-decision-d242-1-six-rule-types-as-pure-functions
+      - type: implements
         target: REQ-execution-rule-types
   - id: SYM-m1-execution-rules-minimumliquidity
     title: minimumLiquidity
@@ -265912,6 +266218,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-rules
+      - type: implements
+        target: REQ-decision-d242-1-six-rule-types-as-pure-functions
       - type: implements
         target: REQ-execution-rule-types
   - id: SYM-m1-execution-rules-haslimit

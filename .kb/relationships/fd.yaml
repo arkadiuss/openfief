@@ -1329,3 +1329,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b312857c8e20
+  - type: depends_on
+    from: REQ-execution-rule-types
+    to: REQ-decision-d242-1-six-rule-types-as-pure-functions
+    created_at: 2026-12-23T11:00:40.605Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5bdbfd3eff9a
+  - type: depends_on
+    from: REQ-execution-rule-types
+    to: REQ-decision-d243-1-price-band-measures-from-the-latest-quote
+    created_at: 2026-12-23T11:00:40.664Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5e2cd6eef67
+  - type: implements
+    from: SYM-m1-execution-rules-ratelimit
+    to: REQ-decision-d242-1-six-rule-types-as-pure-functions
+    created_at: 2026-12-23T11:05:43.011Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5bf6ea7987cf
+  - type: implements
+    from: SYM-m1-fiefs-fill-booking-breached
+    to: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+    created_at: 2026-12-23T11:08:39.283Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91c7e60d5011

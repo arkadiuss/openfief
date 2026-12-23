@@ -1119,3 +1119,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d40c737dbcfd
+  - type: implements
+    from: SYM-m1-fiefs-fief-holdings
+    to: REQ-decision-d239-10-revoked-holdings-pass-to-the-owner
+    created_at: 2026-12-23T11:08:15.370Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df1c231797c3

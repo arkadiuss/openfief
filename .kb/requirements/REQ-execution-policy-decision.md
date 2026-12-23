@@ -2,7 +2,7 @@
 title: A fief's rules, with the owner's parameters, make one policy decision that names its rules and version, and fail closed
 status: open
 firmness: exploratory
-semantic_text: A fief's policy is a set of rules, each with an ID and a version, evaluated with the parameters the owner set for it on the fief, the intent and the fief; a rule allows or denies and none asks for the owner's approval; the decision is a deny naming every rule that denied when any denies, else an allow naming every rule it passed; a rule that fails, decides anything but allow or deny, has no ID or version, or shares an ID fails the evaluation closed; a policy decision carries its outcome, its policy version and the rule IDs it matched, a deny names at least one rule, no rule is named twice, and only an allow names the lease's reservation.
+semantic_text: A fief's policy is a set of rules, each with an ID and a version, evaluated with the parameters the owner set for it on the fief, the intent and the fief; a rule allows or denies and none asks for the owner's approval; the decision is a deny naming every rule that denied when any denies, else an allow naming every rule it passed; a rule that fails, decides anything but allow or deny, has no ID or version, or shares an ID, and a policy with no rules, fail the evaluation closed; a policy decision carries its outcome, its policy version and the rule IDs it matched, a deny names at least one rule, no rule is named twice, and only an allow names the lease's reservation.
 tags:
   - control-plane
   - decision:D-242
@@ -39,13 +39,13 @@ semantic_inventory:
       end: 330
     subjects:
       - execution.policy_decision
-  - claim_key: CLAIM-C89AEDC99FC1C73E
-    claim_text: a rule that fails, decides anything but allow or deny, has no ID or version, or shares an ID fails the evaluation closed
+  - claim_key: CLAIM-70D6C2183FA8413A
+    claim_text: a rule that fails, decides anything but allow or deny, has no ID or version, or shares an ID, and a policy with no rules, fail the evaluation closed
     role: descriptive
     status: missing
     span:
       start: 332
-      end: 452
+      end: 480
     subjects:
       - execution.policy_decision
   - claim_key: CLAIM-05F43C53D4CDD104
@@ -53,24 +53,24 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 454
-      end: 644
+      start: 482
+      end: 672
     subjects:
       - execution.policy_decision
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 6949631fa045b3aacd4901912f0786bcb761227e09454e50360702a5969827d0
+semantic_source_hash: 43208397d5f682e355055311d8649bf03fcf94c288c89f839cbcfe3422e495b5
 logic_claims:
   - CLAIM-2F6939D11D865137
   - CLAIM-D1254AAEAA10B3E2
   - CLAIM-308466D88D4E7CD6
-  - CLAIM-C89AEDC99FC1C73E
+  - CLAIM-70D6C2183FA8413A
   - CLAIM-05F43C53D4CDD104
 id: REQ-execution-policy-decision
 type: req
 rationale: Reason not stated beyond the decisions' own text
 ---
-A fief's policy is a set of rules, each with an ID and a version, evaluated with the parameters the owner set for it on the fief, the intent and the fief; a rule allows or denies and none asks for the owner's approval; the decision is a deny naming every rule that denied when any denies, else an allow naming every rule it passed; a rule that fails, decides anything but allow or deny, has no ID or version, or shares an ID fails the evaluation closed; a policy decision carries its outcome, its policy version and the rule IDs it matched, a deny names at least one rule, no rule is named twice, and only an allow names the lease's reservation.
+A fief's policy is a set of rules, each with an ID and a version, evaluated with the parameters the owner set for it on the fief, the intent and the fief; a rule allows or denies and none asks for the owner's approval; the decision is a deny naming every rule that denied when any denies, else an allow naming every rule it passed; a rule that fails, decides anything but allow or deny, has no ID or version, or shares an ID, and a policy with no rules, fail the evaluation closed; a policy decision carries its outcome, its policy version and the rule IDs it matched, a deny names at least one rule, no rule is named twice, and only an allow names the lease's reservation.
 
 ## Context
 

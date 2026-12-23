@@ -1273,3 +1273,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-42b71a7bb74a
+  - type: specified_by
+    from: REQ-decision-d241-2-reservation-released-on-denial-expiry-cancel-kill
+    to: SCEN-execution-lifecycle
+    created_at: 2026-12-23T10:59:35.577Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-259f039af9c5
+  - type: specified_by
+    from: REQ-decision-d241-2-reservation-released-on-denial-expiry-cancel-kill
+    to: SCEN-fiefs-lease-within-limit
+    created_at: 2026-12-23T10:59:35.660Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92edaf8f1009
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-payfee
+    to: REQ-decision-d247-1-fill-booked-whole-net-of-its-fee
+    created_at: 2026-12-23T11:09:11.165Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d3c1b88baba

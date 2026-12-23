@@ -10,4 +10,4 @@ origin:
 id: FACT-SUBJECT-FIEFS-LEASE-USAGE
 type: fact
 ---
-What a fief's budget counts against its lease under proposals P-12 and P-13: what its reservations hold, the cost of its holdings' lots, their exit-fee reserve, and its fees and realized losses not yet won back, and how reservations, fills and releases move amounts between those parts.
+What a fief's budget counts against its lease under D-236 and D-241: what its reservations hold, the cost of its holdings' lots, their exit-fee reserve, and its fees and realized losses not yet won back, and how reservations, fills and releases move amounts between those parts.

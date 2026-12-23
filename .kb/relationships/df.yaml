@@ -1252,3 +1252,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-43ed380811f1
+  - type: implements
+    from: SYM-m1-execution-policy-ruleparams
+    to: REQ-decision-d242-2-owner-sets-parameters-writes-no-rule
+    created_at: 2026-12-23T11:04:48.363Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77d44a69aece

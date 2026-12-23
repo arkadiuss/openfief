@@ -1084,3 +1084,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9bd057f4c6b6
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-used
+    to: REQ-decision-d236-3-what-usage-is
+    created_at: 2026-12-23T11:11:20.889Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ddbae3d0eca2

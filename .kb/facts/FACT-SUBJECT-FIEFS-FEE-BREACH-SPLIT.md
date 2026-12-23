@@ -10,4 +10,4 @@ origin:
 id: FACT-SUBJECT-FIEFS-FEE-BREACH-SPLIT
 type: fact
 ---
-The one rule under proposals P-13 and P-24 by which a fill's fee, a buy's or a sale's, breaches when the fill takes more than its reservation held for it, judged on the fill's net effect: the part beyond the fee schedule's fee for the fill is past_fee_schedule, a reconciliation mismatch, and the part within it past_reservation, a lease breach and a bug signal.
+The one rule under D-241 and D-239 by which a fill's fee, a buy's or a sale's, breaches when the fill takes more than its reservation held for it, judged on the fill's net effect: the part beyond the fee schedule's fee for the fill is past_fee_schedule, a reconciliation mismatch, and the part within it past_reservation, a lease breach and a bug signal.

@@ -10,4 +10,4 @@ origin:
 id: FACT-SUBJECT-FIEFS-REACTIVATION-EXIT-RESERVE
 type: fact
 ---
-Whether a suspended fief may be made active again under proposals P-12, P-13 and P-24: the settled books it needs first, every order confirmed done and no reservation open, as a revoked fief's hand-over needs; whether it may while one of its holdings lacks its exit-fee reserve; what restores the reserve in the reactivation step; and the per-holding shortfalls the reactivation screen shows.
+Whether a suspended fief may be made active again under D-236, D-241 and D-239: the settled books it needs first, every order confirmed done and no reservation open, as a revoked fief's hand-over needs; whether it may while one of its holdings lacks its exit-fee reserve; what restores the reserve in the reactivation step; and the per-holding shortfalls the reactivation screen shows.

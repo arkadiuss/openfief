@@ -10,4 +10,4 @@ origin:
 id: FACT-SUBJECT-FIEFS-ROUND-TRIP-RESERVE
 type: fact
 ---
-The fees a buy reserves for its round trip under proposal P-13: its own fee, at least the fee schedule's for buying its units at its limit whatever the agent estimated, and the exit-fee reserve of a fief's holdings, the fee it reserves, from a fee schedule, for selling the units it buys, how it moves to the holding as the buy fills, stays in the fief's usage while it holds the units, pays a sale's fee first and is released pro rata as the units are sold, and how its shares are rounded so it never leaks or goes negative.
+The fees a buy reserves for its round trip under D-241: its own fee, at least the fee schedule's for buying its units at its limit whatever the agent estimated, and the exit-fee reserve of a fief's holdings, the fee it reserves, from a fee schedule, for selling the units it buys, how it moves to the holding as the buy fills, stays in the fief's usage while it holds the units, pays a sale's fee first and is released pro rata as the units are sold, and how its shares are rounded so it never leaks or goes negative.
