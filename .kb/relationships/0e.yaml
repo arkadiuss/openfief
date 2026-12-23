@@ -1252,3 +1252,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-98fccbe6b2b0
+  - type: verified_by
+    from: SCEN-execution-order-placed-once
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:34:51.167Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a89b7ad3d40
+  - type: verified_by
+    from: SCEN-execution-order-placed-once
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:34:51.217Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f331dc15dfa4

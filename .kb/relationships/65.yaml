@@ -1322,13 +1322,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1595179dd091
-  - type: executable_for
-    from: SYM-gateway-cmd-core-gateway-test-oneaccount-trading
-    to: TEST-core-order-gateway
-    created_at: 2026-12-23T21:14:13.380Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f2c229354c7f
   - type: covered_by
     from: SYM-gateway-execution-app-placing-gateway-intx
     to: TEST-core-order-gateway

@@ -59,6 +59,13 @@ func TestCompareOrders(t *testing.T) {
 		"settled by the owner":           {booked: 4, change: func(s *execution.Sent) { s.Open, s.Settled = false, true }, state: cancelled, has: 6},
 		"cancelled and not told":         {booked: 4, state: cancelled, has: 4, want: execution.DiffUnreportedEnd},
 		"unknown to the broker":          {want: execution.DiffUnknownOrder},
+		"unknown while it is sent":       {change: func(s *execution.Sent) { s.Sending = true }},
+		"unknown so soon":                {change: func(s *execution.Sent) { s.Recent = true }},
+		"sent, and filled already":       {change: func(s *execution.Sent) { s.Sending = true }, state: open, has: 3, want: execution.DiffUnreportedFill},
+		"unknown, and lacks fills":       {booked: 4, change: func(s *execution.Sent) { s.Open, s.Pending = false, units(2) }, want: execution.DiffMissingFill},
+		"unknown, settled by the owner":  {booked: 4, change: func(s *execution.Sent) { s.Open, s.Settled = false, true }},
+		"done here just now":             {change: func(s *execution.Sent) { s.Open, s.Recent = false, true }, state: open},
+		"agree, just now":                {booked: 10, change: func(s *execution.Sent) { s.Open, s.Recent = false, true }, state: filled, has: 10},
 		"done here and open there":       {change: done, state: open, want: execution.DiffStillOpen},
 		"another quantity":               {state: open, report: func(o *execution.ReportedOrder) { o.Quantity = units(11) }, want: execution.DiffOtherTerms},
 		"another limit":                  {state: open, report: func(o *execution.ReportedOrder) { o.Limit = pln(t, "101") }, want: execution.DiffOtherTerms},
@@ -93,7 +100,7 @@ func checkOrder(t *testing.T, s *execution.Sent, o *execution.ReportedOrder, wan
 	if want == "" && len(got) != 0 || want != "" && !slices.Equal(got, []execution.DifferenceKind{want}) {
 		t.Errorf("found %v, want %q", got, want)
 	}
-	if match := s.Matches(f.Orders); match != (want == "" && !s.Open && s.Late.IsZero()) {
+	if match := s.Matches(f.Orders); match != (want == "" && !s.Open && !s.Recent && s.Late.IsZero()) {
 		t.Errorf("the order matches: %t", match)
 	}
 }
@@ -203,11 +210,11 @@ func TestJudgeConfirmsWhatStays(t *testing.T) {
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
-			first := execution.Judge([]execution.Difference{tt.first}, nil, at, patience)
+			first := execution.Judge([]execution.Difference{tt.first}, nil, 0, at, patience)
 			if len(first) != 1 || first[0].Confirmed || !first[0].Since.Equal(at) {
 				t.Fatalf("seen once: %+v", first)
 			}
-			then := execution.Judge([]execution.Difference{tt.then}, first, at.Add(tt.after), patience)
+			then := execution.Judge([]execution.Difference{tt.then}, first, 0, at.Add(tt.after), patience)
 			if then[0].Confirmed != tt.confirmed {
 				t.Errorf("confirmed: %t, want %t", then[0].Confirmed, tt.confirmed)
 			}
@@ -215,6 +222,31 @@ func TestJudgeConfirmsWhatStays(t *testing.T) {
 				t.Error("it isn't confirmed where it was")
 			}
 		})
+	}
+}
+
+// TestTimeNobodyComparedDoesntConfirm checks that a difference seen at both ends of
+// an outage is confirmed only by the time it was seen in, and that one confirmed
+// before stays so.
+func TestTimeNobodyComparedDoesntConfirm(t *testing.T) {
+	t.Parallel()
+	at := time.Date(2026, 3, 2, 10, 0, 0, 0, time.UTC)
+	patience := execution.Patience{Confirm: 20 * time.Second, InFlight: 2 * time.Minute}
+	found := []execution.Difference{{Kind: execution.DiffMissingUnits, Fief: "fief-1"}}
+	outage := time.Hour
+	before := execution.Judge(found, nil, 0, at, patience)
+	at = at.Add(outage + 19*time.Second)
+	after := execution.Judge(found, before, outage, at, patience)
+	if after[0].Confirmed {
+		t.Error("an outage confirmed it")
+	}
+	at = at.Add(time.Second)
+	confirmed := execution.Judge(found, after, 0, at, patience)
+	if !confirmed[0].Confirmed {
+		t.Error("it isn't confirmed though it was seen for as long as patience asks")
+	}
+	if again := execution.Judge(found, confirmed, outage, at.Add(outage), patience); !again[0].Confirmed {
+		t.Error("an outage made a confirmed one unconfirmed")
 	}
 }
 

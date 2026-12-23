@@ -84,6 +84,10 @@ func (l *BudgetLedger) Suspend(ctx context.Context, fief fiefs.ID, why fiefs.Sus
 	})
 }
 
+// ErrKillNotStored reports a kill that couldn't be stored, so it doesn't stand,
+// whatever fiefs it suspended.
+var ErrKillNotStored = errors.New("the kill isn't stored")
+
 // Kill suspends every active fief in scope and says, for each fief in it, which
 // orders to cancel (D-245). It sells nothing. Each fief is a transaction of its
 // own, so one that fails, as one whose rows can't be read does, keeps none of the
@@ -95,7 +99,8 @@ func (l *BudgetLedger) Suspend(ctx context.Context, fief fiefs.ID, why fiefs.Sus
 // ClearKill, whatever its scope (P-86): no fief in it is approved, activated or
 // reapproved, no intent of one is reserved and none of an agent's is routed
 // meanwhile, so a fief that this doesn't find active can't become so. A scope of
-// an agent and a sleeve at once fails with fiefsapp.ErrInvalidScope.
+// an agent and a sleeve at once fails with fiefsapp.ErrInvalidScope. One that
+// isn't stored fails with ErrKillNotStored, and has to be repeated.
 func (l *BudgetLedger) Kill(ctx context.Context, scope fiefsapp.Scope) (map[fiefs.ID]Outcome, error) {
 	if err := scope.Check(); err != nil {
 		return nil, fmt.Errorf("killing: %w", err)
@@ -103,7 +108,7 @@ func (l *BudgetLedger) Kill(ctx context.Context, scope fiefsapp.Scope) (map[fief
 	var failed []error
 	// One that can't be stored still suspends the fiefs it finds.
 	if err := l.setKill(ctx, &fiefsapp.KillChange{Scope: scope, Stands: true, At: l.now().UTC()}); err != nil {
-		failed = append(failed, fmt.Errorf("storing the kill: %w", err))
+		failed = append(failed, fmt.Errorf("%w: %w", ErrKillNotStored, err))
 	}
 	ids, err := l.fiefs.InScope(ctx, scope)
 	if err != nil {

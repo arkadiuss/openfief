@@ -1280,3 +1280,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-687e5a093162
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-testownersettlesanordernobodyknows
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:45:49.374Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59ef7bb8137e

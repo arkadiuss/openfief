@@ -64,6 +64,11 @@ type Sent struct {
 	Limit      kernel.Money
 	// Open says the order may still be filled.
 	Open bool
+	// Sending says the broker's answer hasn't come, so there may be no order yet.
+	Sending bool
+	// Recent says something happened to the order so lately that the broker's list
+	// may not show it yet.
+	Recent bool
 	// Filled is how many units are booked, and Pending how many more the cancel's
 	// confirmation says are filled (Order.Pending).
 	Filled, Pending kernel.Quantity
@@ -200,22 +205,22 @@ func Compare(b *Books, f *Figures) []Difference {
 
 // Matches says whether the ledger and the broker are both done with the order
 // and agree on it, found being what the broker has under its reference. One the
-// broker has none of any more is taken at the ledger's word.
+// broker has none of any more is taken at the ledger's word, unless it awaits
+// fills the cancel confirmed.
 func (s *Sent) Matches(found []ReportedOrder) bool {
 	ptrs := make([]*ReportedOrder, 0, len(found))
 	for i := range found {
 		ptrs = append(ptrs, &found[i])
 	}
 	_, differs := s.compare(ptrs)
-	return !differs && !s.Open && s.Late.IsZero()
+	return !differs && !s.Open && !s.Recent && s.Late.IsZero()
 }
 
 // compare returns the difference in one order, if there is one.
 func (s *Sent) compare(found []*ReportedOrder) (Difference, bool) {
 	d := Difference{Fief: s.Fief, Intent: s.Intent, Ref: s.Ref, Instrument: s.Instrument, Ledger: s.Filled.Decimal()}
 	if len(found) == 0 {
-		d.Kind = DiffUnknownOrder
-		return d, s.Open
+		return s.compareNone(&d)
 	}
 	o := found[0]
 	d.Broker = o.Filled.Decimal()
@@ -224,6 +229,7 @@ func (s *Sent) compare(found []*ReportedOrder) (Difference, bool) {
 		d.Kind = DiffDuplicateOrder
 	case !s.Open && o.State == ReportedOpen:
 		d.Kind = DiffStillOpen
+		return d, !s.Recent
 	case !s.sameTerms(o):
 		d.Kind = DiffOtherTerms
 	default:
@@ -233,6 +239,17 @@ func (s *Sent) compare(found []*ReportedOrder) (Difference, bool) {
 		}
 	}
 	return d, d.Kind != ""
+}
+
+// compareNone completes the difference d in an order the broker doesn't know, if it
+// is one.
+func (s *Sent) compareNone(d *Difference) (Difference, bool) {
+	if s.Pending.Sign() > 0 && !s.Settled {
+		d.Kind, d.Broker = DiffMissingFill, s.Filled.Add(s.Pending).Decimal()
+		return *d, true
+	}
+	d.Kind = DiffUnknownOrder
+	return *d, s.Open && !s.Sending && !s.Recent
 }
 
 // sameTerms says whether the broker's order is what was sent.
@@ -354,11 +371,15 @@ type Finding struct {
 // comparison before. The ledger and the broker can't be read at one moment, so
 // a difference seen once may be a fill between the two readings. It is confirmed
 // once two comparisons in a row at least have found it the same, over the time
-// that patience gives its kind.
-func Judge(found []Difference, before []Finding, now time.Time, patience Patience) []Finding {
+// that patience gives its kind. unseen is how much of the time since the comparison
+// before nobody could compare, as while the broker was away: what differs at both
+// ends of that may be two things, so it doesn't count.
+func Judge(found []Difference, before []Finding, unseen time.Duration, now time.Time, patience Patience) []Finding {
 	since := make(map[string]time.Time, len(before))
 	for i := range before {
-		since[before[i].key()] = before[i].Since
+		if since[before[i].key()] = before[i].Since; !before[i].Confirmed {
+			since[before[i].key()] = before[i].Since.Add(unseen)
+		}
 	}
 	out := make([]Finding, 0, len(found))
 	for i := range found {

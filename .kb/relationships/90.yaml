@@ -1252,3 +1252,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e275e1623c15
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-test-history-wantsame
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-23T23:41:07.298Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3eb2ce45330b
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-outage-test-testkillsparesasaleconfirmedwhileitgoesout
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:43:27.684Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b9b417571fa
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-outage-test-testoutageleavesfewrows
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:43:58.963Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2dbdf9acd0f

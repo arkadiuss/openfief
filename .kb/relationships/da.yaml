@@ -1525,3 +1525,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9b0ac11f8a24
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-withdrawlocked
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:36:35.112Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fdf68e60d1c2
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-withdrawlocked
+    to: REQ-execution-halt-stops-orders
+    created_at: 2026-12-23T23:36:35.172Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c3a180f4f197
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-testeventofareconciledorderhasitcomparedagain
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:45:13.066Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ac3b8ec4475

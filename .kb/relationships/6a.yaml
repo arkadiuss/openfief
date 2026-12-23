@@ -1063,3 +1063,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6baf8c1a66e8
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-outage-test-testexpiryofanintentthatwaitsreleasesit
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:43:52.861Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67cb1ac58fea

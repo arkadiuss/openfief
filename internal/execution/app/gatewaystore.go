@@ -12,8 +12,12 @@ import (
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
-// ErrNoPlacement reports an intent, or a reference, no order was placed for.
-var ErrNoPlacement = errors.New("no order was placed for the intent")
+var (
+	// ErrNoPlacement reports an intent, or a reference, no order was placed for.
+	ErrNoPlacement = errors.New("no order was placed for the intent")
+	// ErrReferenceTaken reports an intent whose client reference another one has.
+	ErrReferenceTaken = errors.New("another intent has the client reference")
+)
 
 // PlacementState is where the gateway's placing of an intent's order is.
 type PlacementState string
@@ -28,11 +32,16 @@ const (
 	PlacementRejected PlacementState = "rejected"
 	// PlacementWithdrawn: it was stopped before the broker had it, for good.
 	PlacementWithdrawn PlacementState = "withdrawn"
+	// PlacementUnknown: the broker's answer never came, and it may have forgotten
+	// the order since. It is never placed again: an event of the order settles it,
+	// or the owner (SettleOrder).
+	PlacementUnknown PlacementState = "unknown"
 )
 
 // Placement is the gateway's record of placing the order of one intent. There is
-// at most one for an intent. Attempt counts the calls, and Deadline is when the
-// latest one is over at the latest.
+// at most one for an intent. Attempt counts the calls, Began is when the latest
+// one did, and Deadline when it is over at the latest. Changed is when anything
+// was last heard or done of the order.
 type Placement struct {
 	Intent   execution.IntentID
 	Fief     fiefs.ID
@@ -40,7 +49,15 @@ type Placement struct {
 	Ref      execution.ClientRef
 	State    PlacementState
 	Attempt  int
+	Began    time.Time
 	Deadline time.Time
+	Changed  time.Time
+}
+
+// Routed is an intent routed to the broker, with its fief.
+type Routed struct {
+	Intent execution.IntentID
+	Fief   fiefs.ID
 }
 
 // order names the placement's order at the broker.
@@ -55,7 +72,8 @@ type OrderKey struct {
 // Placements keeps the orders' placements.
 type Placements interface {
 	// Begin stores the first placement of an intent, and says whether it did:
-	// false when there is one, made by another replica or by a stop.
+	// false when there is one, made by another replica or by a stop. It fails with
+	// ErrReferenceTaken when another intent's has the reference.
 	Begin(ctx context.Context, p *Placement, at time.Time) (bool, error)
 	// Placement returns the intent's placement, or fails with ErrNoPlacement.
 	Placement(ctx context.Context, id execution.IntentID) (Placement, error)
@@ -63,23 +81,22 @@ type Placements interface {
 	// ErrNoPlacement.
 	PlacementOf(ctx context.Context, ref execution.ClientRef) (Placement, error)
 	// Retry takes over a sending placement whose attempt is p's, as the next
-	// attempt, until deadline, and says whether it did.
+	// attempt, from at until deadline, and says whether it did.
 	Retry(ctx context.Context, p *Placement, deadline, at time.Time) (bool, error)
-	// End gives a sending placement whose attempt is p's its final state, and says
-	// whether it did.
+	// End gives a placement whose attempt is p's another state, unless the broker's
+	// answer ended it, and says whether it did.
 	End(ctx context.Context, p *Placement, state PlacementState, at time.Time) (bool, error)
 	// Unplaced returns the intents routed to the broker that have no placement or
 	// one still sending, oldest first.
-	Unplaced(ctx context.Context) ([]execution.IntentID, error)
+	Unplaced(ctx context.Context) ([]Routed, error)
 	// Unmatched returns the account's placements not matched yet.
 	Unmatched(ctx context.Context, account ledger.AccountID) ([]Placement, error)
 	// Match records that the ledger and the broker agree on the intent's order by a
 	// comparison that began at since, unless an event of it came since.
 	Match(ctx context.Context, id execution.IntentID, since, at time.Time) error
-	// Working returns the fief's intents whose orders are at the broker or on their
-	// way there, by the rows of the orders and intents alone: those of its agent, or
-	// with all, the owner's sale too.
-	Working(ctx context.Context, fief fiefs.ID, all bool) ([]execution.IntentID, error)
+	// Working returns the fief's intents of the origin whose orders are at the
+	// broker or on their way there, by the rows of the orders and intents alone.
+	Working(ctx context.Context, fief fiefs.ID, origin execution.Origin) ([]execution.IntentID, error)
 }
 
 // Received is an event as the gateway stored it: its account, the intent it is
@@ -104,22 +121,53 @@ const (
 	OutcomeKept EventOutcome = "kept"
 	// OutcomeRepeated: the ledger had it.
 	OutcomeRepeated EventOutcome = "repeated"
-	// OutcomeStale: it is a confirmation older than one the ledger has.
+	// OutcomeStale: it is a confirmation older than one the ledger has, or a
+	// rejection of an attempt that others may have followed.
 	OutcomeStale EventOutcome = "stale"
 	// OutcomeRefused: the ledger can't take it, as it says what can't be of the
 	// order as it is. The reconciler finds what comes of that.
 	OutcomeRefused EventOutcome = "refused"
 )
 
+// Unreadable is an event of an order of ours that says nothing that can be
+// booked, or even stored as it is, such as a fill of no units: its kind and a text
+// of what it says, both cut to what the database takes, and the hash of all of it.
+type Unreadable struct {
+	Hash string
+	Ref  string
+	Kind string
+	Says string
+}
+
+// Reached is how far an account's events were read: the cursor, and when the
+// latest reading that went well began, zero before the first.
+type Reached struct {
+	Cursor string
+	Read   time.Time
+}
+
+// Reading is what one reading of an account's events brought: where it began, and
+// from which cursor to which. The gateway's own events come in one with neither.
+type Reading struct {
+	Events      []BrokerEvent
+	After, Next string
+	Began       time.Time
+}
+
 // Inbox keeps the broker's events from their coming until they are booked.
 type Inbox interface {
-	// Cursor returns how far the account's events were read.
-	Cursor(ctx context.Context, account ledger.AccountID) (string, error)
+	// Reached returns how far the account's events were read.
+	Reached(ctx context.Context, account ledger.AccountID) (Reached, error)
 	// Receive stores the events of the account it hasn't, each with the next
-	// number of its order's. An event of an order ends its placement if that is
-	// still sending, as placed or rejected, and has it compared again. With next it
-	// moves the cursor there, unless it isn't at after any more.
-	Receive(ctx context.Context, account ledger.AccountID, events []BrokerEvent, after, next string, at time.Time) error
+	// number of its order's. A new event of an order ends its placement if the
+	// broker's answer is missing, and has it compared again; a rejection only ends
+	// the first attempt, since it doesn't say which it is of. It moves the cursor to
+	// the reading's next, unless it isn't where the reading began any more, and
+	// notes when the reading began.
+	Receive(ctx context.Context, account ledger.AccountID, r *Reading, at time.Time) error
+	// KeepUnreadable stores an event that can't be booked, and says whether it is
+	// new.
+	KeepUnreadable(ctx context.Context, account ledger.AccountID, u *Unreadable, at time.Time) (bool, error)
 	// Waiting returns the events not booked yet, oldest first.
 	Waiting(ctx context.Context) ([]Received, error)
 	// Booked records what became of an event, and says whether nothing had been.

@@ -79,10 +79,13 @@ func (s *Store) Latest(ctx context.Context, account ledger.AccountID) (app.Lates
 // comparison returns the account's latest comparison, or its latest that didn't
 // fail, zero when there is none.
 func (s *Store) comparison(ctx context.Context, account ledger.AccountID, complete bool) (app.Comparison, error) {
-	c := app.Comparison{Account: account}
+	c, only := app.Comparison{Account: account}, "TRUE"
+	if complete {
+		only = "failed = ''"
+	}
 	err := s.db.QueryRow(ctx, `
 		SELECT reconciliation_id, started_at, failed FROM execution.reconciliation
-		WHERE account_id = $1 AND (NOT $2 OR failed = '') ORDER BY reconciliation_id DESC LIMIT 1`, string(account), complete).
+		WHERE account_id = $1 AND `+only+` ORDER BY reconciliation_id DESC LIMIT 1`, string(account)).
 		Scan(&c.ID, &c.Started, &c.Failed)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return c, nil

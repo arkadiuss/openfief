@@ -1469,3 +1469,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-26586a0a7703
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-outage-test-gatewayfixture-tryfor
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:41:24.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15c69338ee2f

@@ -18,17 +18,16 @@ import (
 // GatewayParams.Every, or not since a fill was booked, or whose last comparison
 // failed, or left a difference to confirm or a fief to suspend.
 func (g *Gateway) reconcileDue(ctx context.Context) error {
-	var failed []error
-	for _, account := range g.accounts.Trading() {
+	return all(g.accounts.Trading(), func(account ledger.AccountID) error {
 		due, err := g.due(ctx, account)
 		if err == nil && due {
 			_, err = g.ReconcileAccount(ctx, account)
 		}
 		if err != nil {
-			failed = append(failed, fmt.Errorf("reconciling an account: %w", err))
+			return fmt.Errorf("reconciling an account: %w", err)
 		}
-	}
-	return errors.Join(failed...)
+		return nil
+	})
 }
 
 // due says whether the account is to be compared now.
@@ -64,7 +63,7 @@ func (g *Gateway) unfinished(ctx context.Context, f *execution.Finding) (bool, e
 	}
 	r, err := g.fiefs.Read(ctx, f.Fief)
 	if err != nil {
-		return false, fmt.Errorf("reading fief %s: %w", f.Fief, err)
+		return false, fmt.Errorf("reading fief %q: %w", f.Fief, err)
 	}
 	return r.Fief.State == fiefs.StateActive, nil
 }
@@ -73,34 +72,108 @@ func (g *Gateway) unfinished(ctx context.Context, f *execution.Finding) (bool, e
 // (D-247, execution.Compare), and keeps what it found. A difference confirmed
 // (execution.Judge) is announced once, by the ID of its record, and suspends its
 // fief for a reconciliation mismatch, whose orders are then cancelled. An order
-// both sides are done with and agree on is reconciled.
+// both sides are done with and agree on is reconciled, and one that is open here
+// though the broker has long been done with it is ended by what the broker's list
+// says of it (endOrders).
 //
-// A comparison that can't read one of the two sides fails and is kept as failed,
-// and new intents are refused until one succeeds (D-248). One that another
-// replica's overtook isn't kept, and has no ID.
+// A comparison that can't read one of the two sides fails, and new intents are
+// refused until one succeeds (D-248). It is kept as failed, unless the one before
+// failed the same way. One that another replica's overtook isn't kept either, and
+// neither has an ID.
 func (g *Gateway) ReconcileAccount(ctx context.Context, account ledger.AccountID) (Comparison, error) {
 	c := Comparison{Account: account, Started: g.now().UTC()}
 	latest, err := g.store.Latest(ctx, account)
 	if err != nil {
 		return Comparison{}, fmt.Errorf("reading the latest comparison: %w", err)
 	}
-	books, cause := g.books(ctx, account, c.Started)
-	if cause != nil {
-		c.Failed = FailedLedger
-	}
-	var figures *execution.Figures
+	books, figures, cause := g.bothSides(ctx, &c)
 	if cause == nil {
-		if figures, cause = g.figures(ctx, account, books); cause != nil {
-			c.Failed = FailedBroker
-		}
+		c.Findings = execution.Judge(execution.Compare(books, figures), latest.Complete.Findings, g.unseen(&latest, c.Started), c.Started, g.params.Patience)
 	}
-	if cause == nil {
-		c.Findings = execution.Judge(execution.Compare(books, figures), latest.Complete.Findings, c.Started, g.params.Patience)
+	if c.Failed != "" && c.Failed == latest.Last.Failed {
+		return c, cause
 	}
 	if err := g.keep(ctx, &c, latest.Last.ID, latest.Complete.Findings); err != nil || cause != nil || c.ID == 0 {
 		return c, errors.Join(cause, err)
 	}
-	return c, errors.Join(g.suspend(ctx, c.Findings), g.match(ctx, books, figures, c.Started))
+	return c, errors.Join(g.suspend(ctx, c.Findings), g.endOrders(ctx, account, books, figures, c.Findings), g.match(ctx, books, figures, c.Started))
+}
+
+// bothSides returns what the ledger and the broker have of the comparison's
+// account, or says in c which of the two couldn't be read.
+func (g *Gateway) bothSides(ctx context.Context, c *Comparison) (*execution.Books, *execution.Figures, error) {
+	books, err := g.books(ctx, c.Account, c.Started)
+	if err != nil {
+		c.Failed = FailedLedger
+		return nil, nil, err
+	}
+	figures, err := g.figures(ctx, c.Account, books, c.Started)
+	if err != nil {
+		c.Failed = FailedBroker
+		return nil, nil, err
+	}
+	return books, figures, nil
+}
+
+// unseen returns how much of the time from the latest complete comparison until
+// now nobody could compare the account: nearly all of it when one failed since, or
+// when none was made though one was due.
+func (g *Gateway) unseen(latest *Latest, now time.Time) time.Duration {
+	since := now.Sub(latest.Complete.Started)
+	if latest.Last.Failed == "" && since <= g.params.Every+g.params.CallTimeout {
+		return 0
+	}
+	return max(0, since-g.params.CallTimeout)
+}
+
+// endOrders ends the orders that are open here though the broker's list has shown
+// for as long as patience allows that it is done with them: the event that says so
+// is lost. The list is taken as the broker's confirmation of a cancel, so what it
+// says is filled and wasn't reported stays reserved, for its fills or for the owner
+// to settle (BudgetLedger.SettleAtBooked).
+func (g *Gateway) endOrders(
+	ctx context.Context, account ledger.AccountID, books *execution.Books, figures *execution.Figures, findings []execution.Finding,
+) error {
+	confirmed := map[execution.ClientRef]bool{}
+	for i := range findings {
+		confirmed[findings[i].Ref] = findings[i].Confirmed && findings[i].Kind.Explained()
+	}
+	var over []BrokerEvent
+	for i := range books.Sent {
+		s := &books.Sent[i]
+		if o := doneIn(figures, s.Ref); o != nil && s.Open && s.Intent != "" && confirmed[s.Ref] {
+			over = append(over, *doneWith(s, o))
+		}
+	}
+	if len(over) == 0 {
+		return nil
+	}
+	if err := g.store.Receive(ctx, account, &Reading{Events: over}, g.now().UTC()); err != nil {
+		return fmt.Errorf("storing the end of an order: %w", err)
+	}
+	return g.book(ctx)
+}
+
+// doneIn returns the order of the reference that the broker's list shows done, nil
+// for none.
+func doneIn(f *execution.Figures, ref execution.ClientRef) *execution.ReportedOrder {
+	for i := range f.Orders {
+		if o := &f.Orders[i]; o.Ref == ref && o.State != execution.ReportedOpen {
+			return o
+		}
+	}
+	return nil
+}
+
+// doneWith is the event that the broker's list shows it done with the order.
+func doneWith(s *execution.Sent, o *execution.ReportedOrder) *BrokerEvent {
+	filled := o.Filled
+	if s.Filled.Cmp(filled) > 0 {
+		filled = s.Filled
+	}
+	return &BrokerEvent{
+		Kind: eventDone, Ref: s.Ref, BrokerID: o.BrokerID, Quantity: s.Quantity, Limit: s.Limit, Filled: filled, Reference: "openfief:orders",
+	}
 }
 
 // keep stores the comparison with an event for each difference that wasn't
@@ -136,7 +209,10 @@ func (g *Gateway) keep(ctx context.Context, c *Comparison, last int64, before []
 // suspend suspends every fief of a confirmed difference, and has its orders
 // cancelled. One that is suspended or revoked already stays so.
 func (g *Gateway) suspend(ctx context.Context, findings []execution.Finding) error {
-	var failed []error
+	var (
+		failed []error
+		halted []fiefs.ID
+	)
 	done := map[fiefs.ID]bool{}
 	for i := range findings {
 		f := &findings[i]
@@ -145,12 +221,12 @@ func (g *Gateway) suspend(ctx context.Context, findings []execution.Finding) err
 		}
 		done[f.Fief] = true
 		if _, err := g.ledger.Suspend(ctx, f.Fief, fiefs.SuspensionReconciliation); err != nil {
-			failed = append(failed, fmt.Errorf("suspending fief %s: %w", f.Fief, err))
+			failed = append(failed, fmt.Errorf("suspending fief %q: %w", f.Fief, err))
 			continue
 		}
-		failed = append(failed, g.stopFief(ctx, f.Fief, false))
+		halted = append(halted, f.Fief)
 	}
-	return errors.Join(failed...)
+	return errors.Join(append(failed, g.stopFiefs(ctx, halted))...)
 }
 
 // match records the orders both sides are done with and agree on. They are
@@ -168,7 +244,7 @@ func (g *Gateway) match(ctx context.Context, books *execution.Books, figures *ex
 			continue
 		}
 		if err := g.matchOne(ctx, s.Intent, since); err != nil {
-			failed = append(failed, fmt.Errorf("reconciling the order of intent %s: %w", s.Intent, err))
+			failed = append(failed, fmt.Errorf("reconciling the order of intent %q: %w", s.Intent, err))
 		}
 	}
 	return errors.Join(failed...)
@@ -196,8 +272,8 @@ func (g *Gateway) matchOne(ctx context.Context, id execution.IntentID, since tim
 }
 
 // books returns what the ledger has of the account: the share of every fief that
-// trades on it, and the orders sent there and not matched yet. An order being
-// sent right now is in neither.
+// trades on it, and the orders sent there and not matched yet, those without an
+// answer too.
 func (g *Gateway) books(ctx context.Context, account ledger.AccountID, at time.Time) (*execution.Books, error) {
 	ids, err := g.fiefs.InScope(ctx, fiefsapp.Scope{})
 	if err != nil {
@@ -206,7 +282,7 @@ func (g *Gateway) books(ctx context.Context, account ledger.AccountID, at time.T
 	b := &execution.Books{}
 	for _, id := range ids {
 		if bad := g.addShare(ctx, b, account, id); bad != nil {
-			return nil, fmt.Errorf("reading fief %s: %w", id, bad)
+			return nil, fmt.Errorf("reading fief %q: %w", id, bad)
 		}
 	}
 	late, err := g.store.LateFills(ctx, account, at.Add(-g.params.Lag))
@@ -218,10 +294,7 @@ func (g *Gateway) books(ctx context.Context, account ledger.AccountID, at time.T
 		return nil, fmt.Errorf("listing the orders: %w", err)
 	}
 	for i := range placed {
-		if placed[i].State == PlacementSending {
-			continue
-		}
-		s, bad := g.sent(ctx, &placed[i])
+		s, bad := g.sent(ctx, &placed[i], at)
 		if bad != nil {
 			return nil, bad
 		}
@@ -253,15 +326,16 @@ func (g *Gateway) addShare(ctx context.Context, b *execution.Books, account ledg
 	return nil
 }
 
-// sent returns the order of the placement as the ledger has it.
-func (g *Gateway) sent(ctx context.Context, pl *Placement) (execution.Sent, error) {
+// sent returns the order of the placement as the ledger has it at at.
+func (g *Gateway) sent(ctx context.Context, pl *Placement, at time.Time) (execution.Sent, error) {
 	p, err := g.intents.Intent(ctx, pl.Intent)
 	if err != nil {
-		return execution.Sent{}, fmt.Errorf("reading intent %s: %w", pl.Intent, err)
+		return execution.Sent{}, fmt.Errorf("reading intent %q: %w", pl.Intent, err)
 	}
 	s := execution.Sent{
 		Ref: pl.Ref, Intent: pl.Intent, Fief: pl.Fief, Instrument: p.Intent.Instrument, Side: p.Intent.Side,
 		Quantity: p.Intent.Quantity, Limit: p.Intent.Limit, Open: p.Order == nil && p.Intent.State == execution.StateRouted,
+		Sending: pl.State == PlacementSending, Recent: at.Before(pl.Changed.Add(g.params.Lag)),
 	}
 	if o := p.Order; o != nil {
 		s.Open, s.Filled, s.Pending, s.Settled = !o.Confirmed(), o.Filled(), o.Pending(), o.Settled
@@ -272,7 +346,7 @@ func (g *Gateway) sent(ctx context.Context, pl *Placement) (execution.Sent, erro
 // figures returns what the broker has of the account and of the orders sent. An
 // open order with our reference that books lacks, matched before or never
 // recorded, is added to books as one that isn't open.
-func (g *Gateway) figures(ctx context.Context, account ledger.AccountID, books *execution.Books) (*execution.Figures, error) {
+func (g *Gateway) figures(ctx context.Context, account ledger.AccountID, books *execution.Books, at time.Time) (*execution.Figures, error) {
 	call, cancel := context.WithTimeout(ctx, g.params.CallTimeout)
 	defer cancel()
 	out := &execution.Figures{}
@@ -291,7 +365,7 @@ func (g *Gateway) figures(ctx context.Context, account ledger.AccountID, books *
 		if !o.Ref.Ours() || known[o.Ref] {
 			continue
 		}
-		if bad := g.addStray(ctx, books, out, o); bad != nil {
+		if bad := g.addStray(ctx, books, out, o, at); bad != nil {
 			return nil, bad
 		}
 	}
@@ -309,9 +383,8 @@ func (g *Gateway) figures(ctx context.Context, account ledger.AccountID, books *
 	return out, nil
 }
 
-// addStray adds an open order of ours that isn't among those to compare, unless
-// it is being sent right now.
-func (g *Gateway) addStray(ctx context.Context, books *execution.Books, f *execution.Figures, o *execution.ReportedOrder) error {
+// addStray adds an open order of ours that isn't among those to compare.
+func (g *Gateway) addStray(ctx context.Context, books *execution.Books, f *execution.Figures, o *execution.ReportedOrder, at time.Time) error {
 	s := execution.Sent{Ref: o.Ref, Instrument: o.Instrument, Side: o.Side, Quantity: o.Quantity, Limit: o.Limit, Filled: o.Filled}
 	pl, err := g.store.PlacementOf(ctx, o.Ref)
 	switch {
@@ -323,10 +396,8 @@ func (g *Gateway) addStray(ctx context.Context, books *execution.Books, f *execu
 		}
 	case err != nil:
 		return fmt.Errorf("reading the placement: %w", err)
-	case pl.State == PlacementSending:
-		return nil
 	default:
-		if s, err = g.sent(ctx, &pl); err != nil {
+		if s, err = g.sent(ctx, &pl, at); err != nil {
 			return err
 		}
 	}

@@ -13,7 +13,7 @@ import (
 )
 
 // ErrInvalidParams reports GatewayParams that can't be worked with.
-var ErrInvalidParams = errors.New("the gateway's durations are positive, and confirming takes no longer than waiting")
+var ErrInvalidParams = errors.New("the gateway's durations are positive, a difference is confirmed after any delay, and the broker remembers for longer than a call and its settling")
 
 // GatewayParams are the gateway's durations. None is decided yet.
 type GatewayParams struct {
@@ -22,24 +22,32 @@ type GatewayParams struct {
 	// Settle is how long after a call is over an order it made may still be unknown
 	// to the broker, and how far the replicas' clocks may differ, together.
 	Settle time.Duration
+	// Memory is how long the broker still knows an order that is done. What
+	// became of an attempt older than that can't be asked any more, so it is never
+	// repeated, and is the owner's to settle.
+	Memory time.Duration
 	// Every is how often an account is compared with the broker, besides after each
 	// fill.
 	Every time.Duration
-	// Lag is how long the broker's holdings and cash may take to show a fill it
-	// reported.
+	// Lag is how long the broker's orders, holdings and cash may take to show what
+	// it reported.
 	Lag time.Duration
 	// Patience is how long a difference stays before it suspends a fief.
 	Patience execution.Patience
 }
 
-// check fails with ErrInvalidParams for a duration that isn't positive.
+// check fails with ErrInvalidParams unless each duration is long enough for what
+// the others may take.
 func (p *GatewayParams) check() error {
-	for _, d := range []time.Duration{p.CallTimeout, p.Settle, p.Every, p.Lag, p.Patience.Confirm, p.Patience.InFlight} {
+	for _, d := range []time.Duration{p.CallTimeout, p.Settle, p.Every, p.Lag} {
 		if d <= 0 {
 			return ErrInvalidParams
 		}
 	}
-	if p.Patience.Confirm > p.Patience.InFlight {
+	// What a call, the broker's lists and an order on its way can make look like a
+	// difference has to be over before one is confirmed.
+	late := p.CallTimeout + p.Settle + p.Lag
+	if p.Patience.Confirm < late || p.Patience.InFlight < p.Patience.Confirm || p.Memory <= p.CallTimeout+2*p.Settle {
 		return ErrInvalidParams
 	}
 	return nil
@@ -63,8 +71,8 @@ type Gateway struct {
 	params   GatewayParams
 	now      func() time.Time
 
-	// stops are the kills that couldn't be stored, whose orders this process has
-	// cancelled from the broker's own list until none is left (stopUnstored).
+	// stops are the kills that aren't stored, or not yet, whose orders this process
+	// has cancelled from the broker's own list until none is left (stopUnstored).
 	mu    sync.Mutex
 	stops map[fiefsapp.Scope]time.Time
 }
@@ -96,10 +104,34 @@ func NewGateway(d *GatewayDeps, params GatewayParams) (*Gateway, error) {
 // Run does all there is to do once: it cancels, books what the broker reported,
 // places what is routed and compares the accounts that are due. A step that fails
 // keeps none of the others from being tried, and is done again by the next run:
-// what is asked of the gateway is done once some run has gone well. Call it every
-// second or so, and from as many replicas as there are.
+// what is asked of the gateway is done once some run has gone well. Serve calls it.
 func (g *Gateway) Run(ctx context.Context) error {
 	return errors.Join(g.CancelOrders(ctx), g.ReceiveEvents(ctx), g.PlaceOrders(ctx), g.reconcileDue(ctx))
+}
+
+// Serve does what there is to do every so often until ctx is done, from as many
+// replicas as there are, and gives what fails to failed, from several goroutines.
+// Cancelling has a loop of its own, so that no placing or comparing that takes
+// long holds up a cancel, and what a kill left to cancel has another, which needs
+// no database.
+func (g *Gateway) Serve(ctx context.Context, every time.Duration, failed func(error)) {
+	var loops sync.WaitGroup
+	for _, do := range []func(context.Context) error{g.stopUnstored, g.CancelOrders, g.Run} {
+		loops.Go(func() {
+			tick := time.NewTicker(every)
+			defer tick.Stop()
+			for ctx.Err() == nil {
+				if err := do(ctx); err != nil && ctx.Err() == nil {
+					failed(err)
+				}
+				select {
+				case <-tick.C:
+				case <-ctx.Done():
+				}
+			}
+		})
+	}
+	loops.Wait()
 }
 
 // Freshness says whether a fief's account was reconciled lately, which

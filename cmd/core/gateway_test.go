@@ -47,13 +47,25 @@ func (c *testClock) pass(d time.Duration) {
 	c.at = c.at.Add(d)
 }
 
-// oneAccount has every fief trade on account-1.
-type oneAccount struct{}
+// fiefAccounts are the accounts fiefs trade on: account-1, but for the fiefs it
+// names.
+type fiefAccounts map[fiefs.ID]ledger.AccountID
 
-func (oneAccount) Account(context.Context, fiefs.ID) (ledger.AccountID, error) {
+func (a fiefAccounts) Account(_ context.Context, fief fiefs.ID) (ledger.AccountID, error) {
+	if of, ok := a[fief]; ok {
+		return of, nil
+	}
 	return gatewayAccount, nil
 }
-func (oneAccount) Trading() []ledger.AccountID { return []ledger.AccountID{gatewayAccount} }
+
+func (a fiefAccounts) Trading() []ledger.AccountID {
+	out := append(make([]ledger.AccountID, 0, 1+len(a)), gatewayAccount)
+	for _, of := range a {
+		out = append(out, of)
+	}
+	slices.Sort(out)
+	return slices.Compact(out)
+}
 
 // reconciledSources are ledgerSources whose reconciliation is the gateway's.
 type reconciledSources struct {
@@ -73,36 +85,40 @@ type flakyStore struct {
 
 	mu   sync.Mutex
 	down map[string]bool
+	// hangs are the methods that wait until their context is done.
+	hangs map[string]bool
+	// before is called once, before the method.
+	before map[string]func()
 	// meanwhile is called once in the middle of a comparison, if set.
 	meanwhile func()
 }
 
 func (s *flakyStore) End(ctx context.Context, p *executionapp.Placement, state executionapp.PlacementState, at time.Time) (bool, error) {
-	if err := s.check("End"); err != nil {
+	if err := s.enter(ctx, "End"); err != nil {
 		return false, err
 	}
 	return s.Store.End(ctx, p, state, at) //nolint:wrapcheck // as the store itself
 }
 
 func (s *flakyStore) Booked(ctx context.Context, r *executionapp.Received, o executionapp.EventOutcome, at time.Time) (bool, error) {
-	if err := s.check("Booked"); err != nil {
+	if err := s.enter(ctx, "Booked"); err != nil {
 		return false, err
 	}
 	return s.Store.Booked(ctx, r, o, at) //nolint:wrapcheck // as the store itself
 }
 
 func (s *flakyStore) Request(ctx context.Context, o executionapp.OrderKey, e execution.Event, at time.Time) error {
-	if err := s.check("Request"); err != nil {
+	if err := s.enter(ctx, "Request"); err != nil {
 		return err
 	}
 	return s.Store.Request(ctx, o, e, at) //nolint:wrapcheck // as the store itself
 }
 
-func (s *flakyStore) Working(ctx context.Context, fief fiefs.ID, all bool) ([]execution.IntentID, error) {
-	if err := s.check("Working"); err != nil {
+func (s *flakyStore) Working(ctx context.Context, fief fiefs.ID, origin execution.Origin) ([]execution.IntentID, error) {
+	if err := s.enter(ctx, "Working"); err != nil {
 		return nil, err
 	}
-	return s.Store.Working(ctx, fief, all) //nolint:wrapcheck // as the store itself
+	return s.Store.Working(ctx, fief, origin) //nolint:wrapcheck // as the store itself
 }
 
 func (s *flakyStore) Unmatched(ctx context.Context, account ledger.AccountID) ([]executionapp.Placement, error) {
@@ -111,6 +127,34 @@ func (s *flakyStore) Unmatched(ctx context.Context, account ledger.AccountID) ([
 		do()
 	}
 	return s.Store.Unmatched(ctx, account) //nolint:wrapcheck // as the store itself
+}
+
+func (s *flakyStore) Begin(ctx context.Context, p *executionapp.Placement, at time.Time) (bool, error) {
+	if err := s.enter(ctx, "Begin"); err != nil {
+		return false, err
+	}
+	return s.Store.Begin(ctx, p, at) //nolint:wrapcheck // as the store itself
+}
+
+func (s *flakyStore) Requested(ctx context.Context, o executionapp.OrderKey) (execution.Event, error) {
+	if err := s.enter(ctx, "Requested"); err != nil {
+		return "", err
+	}
+	return s.Store.Requested(ctx, o) //nolint:wrapcheck // as the store itself
+}
+
+func (s *flakyStore) PlacementOf(ctx context.Context, r execution.ClientRef) (executionapp.Placement, error) {
+	if err := s.enter(ctx, "PlacementOf"); err != nil {
+		return executionapp.Placement{}, err
+	}
+	return s.Store.PlacementOf(ctx, r) //nolint:wrapcheck // as the store itself
+}
+
+func (s *flakyStore) Match(ctx context.Context, id execution.IntentID, since, at time.Time) error {
+	if err := s.enter(ctx, "Match"); err != nil {
+		return err
+	}
+	return s.Store.Match(ctx, id, since, at) //nolint:wrapcheck // as the store itself
 }
 
 func (s *flakyStore) fail(methods ...string) {
@@ -122,10 +166,40 @@ func (s *flakyStore) fail(methods ...string) {
 	}
 }
 
-func (s *flakyStore) check(method string) error {
+// hang makes the methods wait until their context is done.
+func (s *flakyStore) hang(methods ...string) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	if s.down[method] {
+	s.hangs = map[string]bool{}
+	for _, m := range methods {
+		s.hangs[m] = true
+	}
+}
+
+// once has do called before the next call of method.
+func (s *flakyStore) once(method string, do func()) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.before == nil {
+		s.before = map[string]func(){}
+	}
+	s.before[method] = do
+}
+
+// enter does what the test has scripted for the method.
+func (s *flakyStore) enter(ctx context.Context, method string) error {
+	s.mu.Lock()
+	do, hangs, down := s.before[method], s.hangs[method], s.down[method]
+	delete(s.before, method)
+	s.mu.Unlock()
+	if do != nil {
+		do()
+	}
+	if hangs {
+		<-ctx.Done()
+		return ctx.Err() //nolint:wrapcheck // as a database that hangs
+	}
+	if down {
 		return errGatewayStoreDown
 	}
 	return nil
@@ -134,8 +208,8 @@ func (s *flakyStore) check(method string) error {
 // gatewayParams are the durations of the tests.
 func gatewayParams() executionapp.GatewayParams {
 	return executionapp.GatewayParams{
-		CallTimeout: 5 * time.Second, Settle: 10 * time.Second, Every: time.Minute, Lag: 30 * time.Second,
-		Patience: execution.Patience{Confirm: 20 * time.Second, InFlight: 2 * time.Minute},
+		CallTimeout: 5 * time.Second, Settle: 10 * time.Second, Memory: 10 * time.Minute, Every: time.Minute, Lag: 10 * time.Second,
+		Patience: execution.Patience{Confirm: 30 * time.Second, InFlight: 2 * time.Minute},
 	}
 }
 
@@ -161,6 +235,11 @@ type gatewayFixture struct {
 	clock  *testClock
 	broker *brokertest.Broker
 	conn   *brokertest.Connection
+	// brokers has conn for account-1, and another for each account a test adds
+	// (secondAccount), whose fiefs accounts names.
+	brokers  brokertest.Connections
+	accounts fiefAccounts
+	params   executionapp.GatewayParams
 }
 
 func newGatewayFixture(t *testing.T) *gatewayFixture {
@@ -171,7 +250,11 @@ func newGatewayFixture(t *testing.T) *gatewayFixture {
 	})
 	noErr(t, "the broker", err)
 	noErr(t, "the price", b.SetPrice(lf.in, zloty(t, "100")))
-	f := &gatewayFixture{ledgerFixture: lf, clock: &testClock{at: lf.at}, broker: b, conn: brokertest.Connect(b)}
+	conn := brokertest.Connect(b)
+	f := &gatewayFixture{
+		ledgerFixture: lf, clock: &testClock{at: lf.at}, broker: b, conn: conn,
+		brokers: brokertest.Connections{gatewayAccount: conn}, accounts: fiefAccounts{}, params: gatewayParams(),
+	}
 	f.replica = f.newReplica(t)
 	lf.ledger = f.replica.ledger
 	return f
@@ -180,14 +263,20 @@ func newGatewayFixture(t *testing.T) *gatewayFixture {
 // newReplica returns another core on the same database and broker.
 func (f *gatewayFixture) newReplica(t *testing.T) replica {
 	t.Helper()
+	return f.newReplicaAt(t, f.clock.now)
+}
+
+// newReplicaAt returns another core whose clock is now.
+func (f *gatewayFixture) newReplicaAt(t *testing.T, now func() time.Time) replica {
+	t.Helper()
 	db := joined(f.pool)
 	fiefStore, store := fiefspg.New(db), &flakyStore{Store: executionpg.New(db)}
-	fresh := executionapp.NewFreshness(oneAccount{}, store, freshFor, f.clock.now)
+	fresh := executionapp.NewFreshness(f.accounts, store, freshFor, now)
 	sources := reconciledSources{ledgerSources: f.sources, fresh: fresh}
-	l := executionapp.New(fiefStore, store.Store, sources, fiefsapp.New(fiefStore, f.sources, f.sources, f.outbox, f.clock.now), f.outbox, f.clock.now)
+	l := executionapp.New(fiefStore, store.Store, sources, fiefsapp.New(fiefStore, f.sources, f.sources, f.outbox, now), f.outbox, now)
 	g, err := executionapp.NewGateway(&executionapp.GatewayDeps{
-		Ledger: l, Fiefs: fiefStore, Intents: store.Store, Store: store, Broker: f.conn, Accounts: oneAccount{}, Outbox: f.outbox, Now: f.clock.now,
-	}, gatewayParams())
+		Ledger: l, Fiefs: fiefStore, Intents: store.Store, Store: store, Broker: f.brokers, Accounts: f.accounts, Outbox: f.outbox, Now: now,
+	}, f.params)
 	noErr(t, "the gateway", err)
 	return replica{gateway: g, ledger: l, store: store}
 }

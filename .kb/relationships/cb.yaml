@@ -1259,3 +1259,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4238812003c7
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-testcashofalatesaleisexplained
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:45:24.940Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-155bb994d06f

@@ -1504,3 +1504,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ebfd184ba928
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-flakystore-begin
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T23:39:53.637Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc891619b862
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-outage-test-gatewayfixture-sql
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:43:34.018Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd750d48869b

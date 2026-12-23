@@ -1343,3 +1343,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3b3142400491
+  - type: covered_by
+    from: SYM-gateway-execution-app-gateway-gateway-serve
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:37:14.858Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5025828c36e6
+  - type: implements
+    from: SYM-gateway-execution-app-gateway-gateway-serve
+    to: REQ-execution-cancel-without-ledger
+    created_at: 2026-12-23T23:37:14.903Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-861a993a20e6
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-gatewayfixture-lockedfief
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:45:55.283Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f16c240af4c5

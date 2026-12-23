@@ -345,7 +345,7 @@ func TestReplicasDoNotConfirmForEachOther(t *testing.T) {
 	f.run(t)
 	other := f.newReplica(t)
 	f.store.meanwhile = func() {
-		f.clock.pass(20 * time.Second)
+		f.clock.pass(30 * time.Second)
 		_, err := other.gateway.ReconcileAccount(t.Context(), gatewayAccount)
 		noErr(t, "comparing meanwhile", err)
 	}

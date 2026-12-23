@@ -1378,3 +1378,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6b62e4c10267
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-ownerssales
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:35:57.235Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-555da70fe87a
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-ownerssales
+    to: REQ-execution-cancel-without-ledger
+    created_at: 2026-12-23T23:35:57.275Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a48243d352d4

@@ -2,8 +2,12 @@ package app
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"errors"
 	"fmt"
+	"slices"
+	"strconv"
 	"strings"
 	"unicode/utf8"
 
@@ -17,60 +21,108 @@ import (
 // eventNotSent is the gateway's own kind of event: it never placed the order.
 const eventNotSent BrokerEventKind = "not_sent"
 
-// ErrMalformedEvent reports events of the broker's that say nothing that can be
-// stored, such as a fill of no units. They are skipped.
-var ErrMalformedEvent = errors.New("the broker reported a malformed event")
+// eventDone is another of its own: the broker's list shows that it is done with
+// the order, though no event has said so, or the owner says it is.
+const eventDone BrokerEventKind = "done"
+
+// maxText is how long a name in an event may be to be stored. An index takes no
+// longer ones than a few kilobytes.
+const maxText = 256
+
+// maxSaid is how long the text of an event that can't be read may be.
+const maxSaid = 4096
 
 // ReceiveEvents stores what the broker reported since, and books it. An event is
 // stored, with the cursor that says it was read, before it is booked, and the
 // ledger knows one it has, so a crash anywhere neither loses one nor books it
-// twice.
+// twice. Each account's are read by themselves.
 func (g *Gateway) ReceiveEvents(ctx context.Context) error {
-	var failed []error
-	for _, account := range g.accounts.Trading() {
+	received := all(g.accounts.Trading(), func(account ledger.AccountID) error {
 		if err := g.receive(ctx, account); err != nil {
-			failed = append(failed, fmt.Errorf("receiving the events of an account: %w", err))
+			return fmt.Errorf("receiving the events of an account: %w", err)
 		}
-	}
-	return errors.Join(append(failed, g.book(ctx))...)
+		return nil
+	})
+	return errors.Join(received, g.book(ctx))
 }
 
 // receive stores the account's events since the last. An event of an order that
-// isn't ours is the owner's own business, and isn't kept.
+// isn't ours is the owner's own business, and isn't kept. One of ours that says
+// nothing that can be booked is kept as unreadable, and announced: the broker may
+// never report it again.
 func (g *Gateway) receive(ctx context.Context, account ledger.AccountID) error {
-	after, err := g.store.Cursor(ctx, account)
+	began := g.now().UTC()
+	at, err := g.store.Reached(ctx, account)
 	if err != nil {
 		return fmt.Errorf("reading the cursor: %w", err)
 	}
 	call, cancel := context.WithTimeout(ctx, g.params.CallTimeout)
 	defer cancel()
-	events, next, err := g.broker.Events(call, account, after)
+	events, next, err := g.broker.Events(call, account, at.Cursor)
 	if err != nil {
 		return fmt.Errorf("asking the broker: %w", err)
 	}
 	var (
-		ours      []BrokerEvent
-		malformed error
+		r   = &Reading{After: at.Cursor, Next: next, Began: began}
+		odd []BrokerEvent
 	)
 	for i := range events {
 		switch e := &events[i]; {
 		case !e.Ref.Ours():
 		case !e.wellFormed():
-			malformed = ErrMalformedEvent
+			odd = append(odd, *e)
 		default:
-			ours = append(ours, *e)
+			e.Attempt = 0
+			r.Events = append(r.Events, *e)
 		}
 	}
-	if len(ours) == 0 && next == after {
-		return malformed
-	}
 	err = g.inTx(ctx, func(ctx context.Context) error {
-		return g.store.Receive(ctx, account, ours, after, next, g.now().UTC())
+		for i := range odd {
+			if bad := g.keepUnreadable(ctx, account, &odd[i]); bad != nil {
+				return bad
+			}
+		}
+		return g.store.Receive(ctx, account, r, g.now().UTC())
 	})
 	if err != nil {
-		return errors.Join(fmt.Errorf("storing the events: %w", err), malformed)
+		return fmt.Errorf("storing the events: %w", err)
 	}
-	return malformed
+	return nil
+}
+
+// keepUnreadable stores an event that can't be booked, and announces it once.
+func (g *Gateway) keepUnreadable(ctx context.Context, account ledger.AccountID, e *BrokerEvent) error {
+	u, at := e.unreadable(), g.now().UTC()
+	first, err := g.store.KeepUnreadable(ctx, account, u, at)
+	if err != nil {
+		return fmt.Errorf("keeping an event that can't be read: %w", err)
+	}
+	if !first {
+		return nil
+	}
+	out := &fiefsapp.Event{Kind: "broker_event.unreadable", At: at}
+	p, err := g.store.PlacementOf(ctx, execution.ClientRef(u.Ref))
+	if err != nil && !errors.Is(err, ErrNoPlacement) {
+		return fmt.Errorf("reading the placement: %w", err)
+	}
+	out.Fief, out.Intent = p.Fief, string(p.Intent)
+	return g.publish(ctx, out)
+}
+
+// unreadable returns e as it is kept when it can't be booked.
+func (e *BrokerEvent) unreadable() *Unreadable {
+	says := fmt.Sprintf("order %q for %s at %s, fill %q of %s at %s fee %s on %s, filled %s, reference %q at %s",
+		e.BrokerID, e.Quantity, e.Limit, e.Fill.ID, e.Fill.Quantity, e.Fill.Price, e.Fill.Fee, e.Fill.At, e.Filled, e.Reference, e.At)
+	hash := sha256.Sum256([]byte(string(e.Ref) + "\x00" + string(e.Kind) + "\x00" + says))
+	return &Unreadable{
+		Hash: hex.EncodeToString(hash[:]), Ref: storedText(string(e.Ref), maxText), Kind: storedText(string(e.Kind), maxText), Says: storedText(says, maxSaid),
+	}
+}
+
+// storedText returns s as the database takes it, and at most limit bytes of it.
+func storedText(s string, limit int) string {
+	s = strings.ReplaceAll(s[:min(len(s), limit)], "\x00", "")
+	return strings.ToValidUTF8(s, "")
 }
 
 // storable says whether the database takes the event's names and numbers.
@@ -83,29 +135,32 @@ func (e *BrokerEvent) storable() bool {
 		}
 	}
 	for _, s := range []string{string(e.Ref), string(e.BrokerID), string(e.Fill.ID), e.Reference} {
-		if !utf8.ValidString(s) || strings.ContainsRune(s, 0) {
+		if len(s) > maxText || !utf8.ValidString(s) || strings.ContainsRune(s, 0) {
 			return false
 		}
 	}
 	return true
 }
 
-// wellFormed says whether e can be stored and is of an order in some currency.
+// wellFormed says whether e can be stored and booked. The order it names, or that
+// it has none, is the ledger's to judge.
 func (e *BrokerEvent) wellFormed() bool {
-	named := e.Quantity.Sign() >= 0 && e.Limit.Sign() >= 0 && !e.Limit.Currency().IsZero()
-	return named && e.storable() && e.whole()
+	return e.Quantity.Sign() >= 0 && e.Limit.Sign() >= 0 && e.storable() && e.whole()
 }
 
-// whole says whether a fill or a cancel says what makes it one.
+// whole says whether e says what makes it an event of its kind: only a fill can do
+// without the order's limit price, since the ledger has it.
 func (e *BrokerEvent) whole() bool {
 	switch e.Kind {
-	case EventAccepted, EventRejected:
+	case EventAccepted:
+		return e.BrokerID != "" && !e.Limit.Currency().IsZero()
+	case EventRejected:
 		return true
 	case EventFill:
-		return checkAlone(&e.Fill) == nil && e.Fill.Price.Currency().Equal(e.Limit.Currency())
+		return checkAlone(&e.Fill) == nil
 	case EventCancelled:
-		return e.Reference != "" && e.Filled.Sign() >= 0
-	case eventNotSent:
+		return e.BrokerID != "" && !e.Limit.Currency().IsZero() && e.Reference != "" && e.Filled.Sign() >= 0
+	case eventNotSent, eventDone:
 	}
 	return false
 }
@@ -116,13 +171,19 @@ func (e *BrokerEvent) Key() string {
 	switch e.Kind {
 	case EventFill:
 		return "fill " + string(e.Fill.ID)
-	case EventCancelled:
+	case EventCancelled, eventDone:
 		at := ""
 		if !e.At.IsZero() {
 			at = e.At.UTC().Format("2006-01-02T15:04:05.000000")
 		}
-		return strings.Join([]string{"cancelled", e.Filled.String(), at, e.Reference}, " ")
-	case EventAccepted, EventRejected, eventNotSent:
+		return strings.Join([]string{string(e.Kind), e.Filled.String(), at, e.Reference, string(e.BrokerID)}, " ")
+	case EventAccepted:
+		return "accepted " + string(e.BrokerID)
+	case EventRejected:
+		if e.Attempt > 0 {
+			return "rejected " + strconv.Itoa(e.Attempt)
+		}
+	case eventNotSent:
 	}
 	return string(e.Kind)
 }
@@ -134,19 +195,26 @@ func (g *Gateway) book(ctx context.Context) error {
 	if err != nil {
 		return fmt.Errorf("listing the events to book: %w", err)
 	}
-	var failed []error
+	var (
+		failed  []error
+		touched []fiefs.ID
+	)
 	for i := range waiting {
-		if err := g.bookOne(ctx, &waiting[i]); err != nil {
-			failed = append(failed, fmt.Errorf("booking an event of intent %s: %w", waiting[i].Intent, err))
+		fief, err := g.bookOne(ctx, &waiting[i])
+		if err != nil {
+			failed = append(failed, fmt.Errorf("booking an event of intent %q: %w", waiting[i].Intent, err))
+		}
+		if fief != "" && !slices.Contains(touched, fief) {
+			touched = append(touched, fief)
 		}
 	}
-	return errors.Join(failed...)
+	return errors.Join(append(failed, g.haltedBy(ctx, touched))...)
 }
 
 // bookOne books one event, records what became of it, and does what follows: the
-// order is settled once it can be, and a fief the event halted has its orders
-// cancelled. Each step finds what is done already, so all of it can be repeated.
-func (g *Gateway) bookOne(ctx context.Context, r *Received) error {
+// order is settled once it can be. Each step finds what is done already, so all of
+// it can be repeated. It returns the fief the event may have halted.
+func (g *Gateway) bookOne(ctx context.Context, r *Received) (fiefs.ID, error) {
 	outcome, err := g.toLedger(ctx, r)
 	switch {
 	case errors.Is(err, execution.ErrStaleConfirmation):
@@ -154,23 +222,35 @@ func (g *Gateway) bookOne(ctx context.Context, r *Received) error {
 	case refused(err):
 		outcome = OutcomeRefused
 	case err != nil:
-		return err
+		return "", err
 	}
-	var followed error
+	if bad := g.follow(ctx, r, outcome); bad != nil {
+		return "", bad
+	}
+	if bad := g.finish(ctx, r, outcome); bad != nil {
+		return "", bad
+	}
+	if r.Intent == "" || r.Kind == eventNotSent {
+		return "", nil
+	}
+	fief, err := g.intents.Fief(ctx, r.Intent)
+	if err != nil {
+		return "", fmt.Errorf("finding the intent: %w", err)
+	}
+	return fief, nil
+}
+
+// follow settles the event's order once it can be, and has one cancelled that the
+// broker has just begun and the ledger is done with.
+func (g *Gateway) follow(ctx context.Context, r *Received, outcome EventOutcome) error {
+	var failed error
 	if r.Intent != "" {
-		followed = g.settle(ctx, r.Intent)
+		failed = g.settle(ctx, r.Intent)
 	}
 	if outcome == OutcomeRefused && r.Kind == EventAccepted {
-		// The ledger is done with an order the broker has just begun.
-		followed = errors.Join(followed, g.stop(ctx, OrderKey{Account: r.Account, Ref: r.Ref}, execution.EventKill))
+		failed = errors.Join(failed, g.stopAll(ctx, []OrderKey{{Account: r.Account, Ref: r.Ref}}, execution.EventKill))
 	}
-	if followed != nil {
-		return followed
-	}
-	if err := g.finish(ctx, r, outcome); err != nil {
-		return err
-	}
-	return g.haltedBy(ctx, r)
+	return failed
 }
 
 // finish records the event's outcome, and announces a refused one.
@@ -198,21 +278,23 @@ func (g *Gateway) finish(ctx context.Context, r *Received, outcome EventOutcome)
 	return nil
 }
 
-// haltedBy has the orders of the event's fief cancelled if the fief is halted,
-// as a fill that breaches leaves it.
-func (g *Gateway) haltedBy(ctx context.Context, r *Received) error {
-	if r.Intent == "" || r.Kind == eventNotSent {
-		return nil
+// haltedBy has the orders cancelled of those of the fiefs that are halted, as a
+// fill that breaches leaves its fief.
+func (g *Gateway) haltedBy(ctx context.Context, touched []fiefs.ID) error {
+	var (
+		failed []error
+		halted []fiefs.ID
+	)
+	for _, fief := range touched {
+		found, err := g.fiefs.Halted(ctx, fief)
+		if err != nil {
+			failed = append(failed, fmt.Errorf("looking for a halt: %w", err))
+		}
+		if len(found) > 0 {
+			halted = append(halted, fief)
+		}
 	}
-	fief, err := g.intents.Fief(ctx, r.Intent)
-	if err != nil {
-		return fmt.Errorf("finding the intent: %w", err)
-	}
-	found, err := g.fiefs.Halted(ctx, fief)
-	if err != nil || len(found) == 0 {
-		return err //nolint:wrapcheck // the caller says what failed
-	}
-	return g.stopFief(ctx, fief, false)
+	return errors.Join(append(failed, g.stopFiefs(ctx, halted))...)
 }
 
 // refused says whether err means that the event can't be true of the order as the
@@ -246,7 +328,7 @@ func (g *Gateway) toLedger(ctx context.Context, r *Received) (EventOutcome, erro
 		return g.rejected(ctx, r)
 	case EventFill:
 		return g.filled(ctx, r)
-	case EventCancelled:
+	case EventCancelled, eventDone:
 		return g.cancelled(ctx, r)
 	case eventNotSent:
 		return g.notPlaced(ctx, r)
@@ -286,9 +368,18 @@ func (g *Gateway) bookKept(ctx context.Context, r *Received) error {
 	return nil
 }
 
-// rejected ends the intent whose order the broker refused.
+// rejected ends the intent whose order the broker refused, once the placement is
+// ended so. A rejection of an attempt that others followed, or that an order of
+// theirs is known of, ends nothing.
 func (g *Gateway) rejected(ctx context.Context, r *Received) (EventOutcome, error) {
-	_, err := g.ledger.BrokerReject(ctx, r.Intent)
+	p, err := g.store.Placement(ctx, r.Intent)
+	if err != nil {
+		return "", fmt.Errorf("reading the placement: %w", err)
+	}
+	if p.State != PlacementRejected {
+		return OutcomeStale, nil
+	}
+	_, err = g.ledger.BrokerReject(ctx, r.Intent)
 	if !errors.Is(err, execution.ErrTransition) {
 		return OutcomeBooked, err
 	}
@@ -345,7 +436,7 @@ func (g *Gateway) cancelled(ctx context.Context, r *Received) (EventOutcome, err
 	case event == "":
 		event = execution.EventCancel
 	}
-	if r.Kind == EventCancelled {
+	if r.Kind != eventNotSent {
 		if bad := g.acceptFirst(ctx, r); bad != nil {
 			return "", bad
 		}
@@ -363,13 +454,17 @@ func (g *Gateway) cancelled(ctx context.Context, r *Received) (EventOutcome, err
 	return OutcomeBooked, nil
 }
 
-// acceptFirst records the order of a cancel whose acceptance hasn't come.
+// acceptFirst records the order of a cancel whose acceptance hasn't come. It
+// refuses the cancel of another order than the intent's.
 func (g *Gateway) acceptFirst(ctx context.Context, r *Received) error {
 	p, err := g.intents.Intent(ctx, r.Intent)
 	if err != nil {
 		return fmt.Errorf("reading the intent: %w", err)
 	}
-	if p.Order != nil {
+	if o := p.Order; o != nil {
+		if o.BrokerID != "" && (o.BrokerID != r.BrokerID || o.Account != r.Account) {
+			return fmt.Errorf("%w: the cancel is of another order than the intent's", execution.ErrInvalidOrder)
+		}
 		return nil
 	}
 	_, err = g.ledger.Accept(ctx, r.Intent, r.order())

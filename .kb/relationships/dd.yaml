@@ -1203,3 +1203,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2d0c7907030f
+  - type: verified_by
+    from: SCEN-execution-owner-settles-unknown-order
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:35:08.031Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-266693350911
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-outage-test-testorderwithoutananswersuspendsnobody
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:42:25.590Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7a2c08723b5

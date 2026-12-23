@@ -1532,3 +1532,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-27ef38e1f0ee
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-gateway-lose
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:35:32.606Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1b44061cac4
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-lose
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-23T23:35:32.695Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edace1ee737f
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-gateway-keepunreadable
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:37:43.315Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a64593d24aff
+  - type: implements
+    from: SYM-gateway-execution-app-receiving-gateway-keepunreadable
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T23:37:43.358Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9608d637a889
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-test-history-outage
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-23T23:40:54.758Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21807dcf9f86
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-outage-test-testfillwithoutalimitisbooked
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:42:50.374Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55640336dd7f

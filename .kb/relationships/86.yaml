@@ -986,3 +986,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a267b97fb856
+  - type: covered_by
+    from: SYM-gateway-execution-app-settlingorder-gateway-endunreported
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:38:51.396Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b721b9d97c2
+  - type: implements
+    from: SYM-gateway-execution-app-settlingorder-gateway-endunreported
+    to: REQ-execution-owner-settles-unknown-order
+    created_at: 2026-12-23T23:38:51.437Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aeb65aabee17

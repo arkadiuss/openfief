@@ -1301,3 +1301,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-315460ac88ed
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-gateway-movecursor
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:39:13.712Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8bb27c5ddb57
+  - type: implements
+    from: SYM-gateway-execution-postgres-gateway-movecursor
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T23:39:13.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-540f4c35c6fa

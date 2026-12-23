@@ -1364,3 +1364,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d19c0d37be59
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-fiefaccounts-account
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T23:39:42.476Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d0b1eb7684d

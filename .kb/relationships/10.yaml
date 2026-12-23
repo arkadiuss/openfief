@@ -1441,3 +1441,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d060cd5dd269
+  - type: verified_by
+    from: SCEN-execution-cancel-without-ledger
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:34:56.019Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d50ff8e4b2c
+  - type: verified_by
+    from: SCEN-execution-cancel-without-ledger
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:34:56.070Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9f6973683ca
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-withdrawfirst
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:36:41.430Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e4783f8d904
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-withdrawfirst
+    to: REQ-execution-halt-stops-orders
+    created_at: 2026-12-23T23:36:41.494Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e987e09f1e9
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-gatewayfixture-newreplicaat
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T23:40:33.254Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-253d3afc182a
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-outage-test-testslowaccountholdsupnootherscancels
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:42:12.348Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4fec54337c2

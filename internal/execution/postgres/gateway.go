@@ -4,10 +4,10 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"slices"
 	"time"
 
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgconn"
 
 	"github.com/arkadiuss/openfief/internal/execution"
 	"github.com/arkadiuss/openfief/internal/execution/app"
@@ -18,12 +18,12 @@ import (
 
 var _ app.GatewayStore = (*Store)(nil)
 
-const readPlacements = "SELECT intent_id, fief_id, account_id, client_ref, state, attempt, deadline FROM execution.placement"
+const readPlacements = "SELECT intent_id, fief_id, account_id, client_ref, state, attempt, started_at, deadline, changed_at FROM execution.placement"
 
 // scanPlacement reads one row of readPlacements.
 func scanPlacement(row pgx.CollectableRow) (app.Placement, error) {
 	var p app.Placement
-	if err := row.Scan(&p.Intent, &p.Fief, &p.Account, &p.Ref, &p.State, &p.Attempt, &p.Deadline); err != nil {
+	if err := row.Scan(&p.Intent, &p.Fief, &p.Account, &p.Ref, &p.State, &p.Attempt, &p.Began, &p.Deadline, &p.Changed); err != nil {
 		return app.Placement{}, fmt.Errorf("scanning a placement: %w", err)
 	}
 	return p, nil
@@ -65,10 +65,15 @@ func (s *Store) changed(ctx context.Context, doing, sql string, args ...any) (bo
 
 // Begin stores the first placement of an intent, unless there is one.
 func (s *Store) Begin(ctx context.Context, p *app.Placement, at time.Time) (bool, error) {
-	return s.changed(ctx, "adding the placement", `
-		INSERT INTO execution.placement (intent_id, fief_id, account_id, client_ref, state, attempt, deadline, created_at, changed_at)
-		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $8) ON CONFLICT (intent_id) DO NOTHING`,
-		string(p.Intent), string(p.Fief), string(p.Account), string(p.Ref), string(p.State), p.Attempt, p.Deadline, at)
+	added, err := s.changed(ctx, "adding the placement", `
+		INSERT INTO execution.placement (intent_id, fief_id, account_id, client_ref, state, attempt, started_at, deadline, created_at, changed_at)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $9) ON CONFLICT (intent_id) DO NOTHING`,
+		string(p.Intent), string(p.Fief), string(p.Account), string(p.Ref), string(p.State), p.Attempt, p.Began, p.Deadline, at)
+	var refused *pgconn.PgError
+	if errors.As(err, &refused) && refused.ConstraintName == "placement_client_ref_key" {
+		return false, app.ErrReferenceTaken
+	}
+	return added, err
 }
 
 // Placement returns the intent's placement.
@@ -84,14 +89,15 @@ func (s *Store) PlacementOf(ctx context.Context, ref execution.ClientRef) (app.P
 // Retry makes a sending placement at p's attempt its next one.
 func (s *Store) Retry(ctx context.Context, p *app.Placement, deadline, at time.Time) (bool, error) {
 	return s.changed(ctx, "taking the placement over", `
-		UPDATE execution.placement SET attempt = attempt + 1, deadline = $3, changed_at = $4
+		UPDATE execution.placement SET attempt = attempt + 1, deadline = $3, started_at = $4, changed_at = $4
 		WHERE intent_id = $1 AND attempt = $2 AND state = 'sending'`, string(p.Intent), p.Attempt, deadline, at)
 }
 
-// End gives a sending placement at p's attempt its final state.
+// End gives a placement at p's attempt another state while it has no answer.
 func (s *Store) End(ctx context.Context, p *app.Placement, state app.PlacementState, at time.Time) (bool, error) {
 	return s.changed(ctx, "ending the placement", `
-		UPDATE execution.placement SET state = $3, changed_at = $4 WHERE intent_id = $1 AND attempt = $2 AND state = 'sending'`,
+		UPDATE execution.placement SET state = $3, changed_at = $4
+		WHERE intent_id = $1 AND attempt = $2 AND state IN ('sending', 'unknown') AND state <> $3`,
 		string(p.Intent), p.Attempt, string(state), at)
 }
 
@@ -109,15 +115,23 @@ func (s *Store) intentIDs(ctx context.Context, sql string, args ...any) ([]execu
 }
 
 // Unplaced returns the intents whose orders are to be placed or looked up.
-func (s *Store) Unplaced(ctx context.Context) ([]execution.IntentID, error) {
-	return s.intentIDs(ctx, `
-		SELECT intent_id FROM (
-			SELECT i.intent_id, i.submitted_at AS since FROM execution.intent i
+func (s *Store) Unplaced(ctx context.Context) ([]app.Routed, error) {
+	rows, err := s.db.Query(ctx, `
+		SELECT intent_id, fief_id FROM (
+			SELECT i.intent_id, i.fief_id, i.submitted_at AS since FROM execution.intent i
 			WHERE i.state = 'routed' AND i.route = 'broker'
 				AND NOT EXISTS (SELECT FROM execution.placement p WHERE p.intent_id = i.intent_id)
 				AND NOT EXISTS (SELECT FROM execution.broker_order o WHERE o.intent_id = i.intent_id)
-			UNION ALL SELECT p.intent_id, p.created_at FROM execution.placement p WHERE p.state = 'sending') u
+			UNION ALL SELECT p.intent_id, p.fief_id, p.created_at FROM execution.placement p WHERE p.state = 'sending') u
 		ORDER BY since, intent_id`)
+	if err != nil {
+		return nil, fmt.Errorf("listing the orders to place: %w", err)
+	}
+	out, err := pgx.CollectRows(rows, pgx.RowToStructByPos[app.Routed])
+	if err != nil {
+		return nil, fmt.Errorf("listing the orders to place: %w", err)
+	}
+	return out, nil
 }
 
 // Unmatched returns the account's placements still to compare.
@@ -137,51 +151,48 @@ func (s *Store) Match(ctx context.Context, id execution.IntentID, since, at time
 
 // Working returns the fief's intents whose orders are open or on their way. It
 // reads names and states only, as OpenOrders does.
-func (s *Store) Working(ctx context.Context, fief fiefs.ID, all bool) ([]execution.IntentID, error) {
+func (s *Store) Working(ctx context.Context, fief fiefs.ID, origin execution.Origin) ([]execution.IntentID, error) {
 	return s.intentIDs(ctx, `
 		SELECT i.intent_id FROM execution.intent i LEFT JOIN execution.broker_order o USING (intent_id)
-		WHERE i.fief_id = $1 AND i.route = 'broker' AND ($2 OR i.origin = 'agent')
+		WHERE i.fief_id = $1 AND i.route = 'broker' AND i.origin = $2
 			AND CASE WHEN o.intent_id IS NULL THEN i.state = 'routed' ELSE o.state IN ('working', 'partially_filled') END
-		ORDER BY i.submitted_at, i.intent_id`, string(fief), all)
+		ORDER BY i.submitted_at, i.intent_id`, string(fief), string(origin))
 }
 
-// Cursor returns how far the account's events were read.
-func (s *Store) Cursor(ctx context.Context, account ledger.AccountID) (string, error) {
-	var cursor string
-	err := s.db.QueryRow(ctx, "SELECT cursor FROM execution.broker_cursor WHERE account_id = $1", string(account)).Scan(&cursor)
+// Reached returns how far the account's events were read.
+func (s *Store) Reached(ctx context.Context, account ledger.AccountID) (app.Reached, error) {
+	var (
+		out  app.Reached
+		read *time.Time
+	)
+	err := s.db.QueryRow(ctx, "SELECT cursor, read_at FROM execution.broker_cursor WHERE account_id = $1", string(account)).Scan(&out.Cursor, &read)
 	if err != nil && !errors.Is(err, pgx.ErrNoRows) {
-		return "", fmt.Errorf("reading the cursor: %w", err)
+		return app.Reached{}, fmt.Errorf("reading the cursor: %w", err)
 	}
-	return cursor, nil
+	if read != nil {
+		out.Read = read.UTC()
+	}
+	return out, nil
 }
 
 // Receive stores the events the account hasn't. The orders' placements are
 // locked first and the account's cursor then, always in this order, and the
 // cursor's lock is what numbers an order's events one at a time.
-func (s *Store) Receive(ctx context.Context, account ledger.AccountID, events []app.BrokerEvent, after, next string, at time.Time) error {
+func (s *Store) Receive(ctx context.Context, account ledger.AccountID, r *app.Reading, at time.Time) error {
 	err := pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
-		if err := touchPlacements(ctx, tx, events, at); err != nil {
+		if err := touchPlacements(ctx, tx, account, r.Events, at); err != nil {
 			return err
 		}
-		var cursor string
-		err := tx.QueryRow(ctx, `
-			INSERT INTO execution.broker_cursor (account_id, cursor) VALUES ($1, '')
-			ON CONFLICT (account_id) DO UPDATE SET cursor = broker_cursor.cursor RETURNING cursor`, string(account)).Scan(&cursor)
+		cursor, err := lockCursor(ctx, tx, account)
 		if err != nil {
-			return fmt.Errorf("locking the cursor: %w", err)
+			return err
 		}
-		for i := range events {
-			if err := insertEvent(ctx, tx, account, &events[i], at); err != nil {
-				return err
+		for i := range r.Events {
+			if bad := insertEvent(ctx, tx, account, &r.Events[i], at); bad != nil {
+				return bad
 			}
 		}
-		if next == "" || cursor != after {
-			return nil
-		}
-		if _, err := tx.Exec(ctx, "UPDATE execution.broker_cursor SET cursor = $2 WHERE account_id = $1", string(account), next); err != nil {
-			return fmt.Errorf("moving the cursor: %w", err)
-		}
-		return nil
+		return moveCursor(ctx, tx, account, r, cursor)
 	})
 	if err != nil {
 		return fmt.Errorf("receiving events: %w", err)
@@ -189,28 +200,75 @@ func (s *Store) Receive(ctx context.Context, account ledger.AccountID, events []
 	return nil
 }
 
-// touchPlacements ends the sending placements of the events' orders, since the
-// broker has told of them, and has the orders compared again.
-func touchPlacements(ctx context.Context, tx pgx.Tx, events []app.BrokerEvent, at time.Time) error {
-	var had, rejected []string
+// lockCursor returns the account's cursor, locked.
+func lockCursor(ctx context.Context, tx pgx.Tx, account ledger.AccountID) (string, error) {
+	var cursor string
+	err := tx.QueryRow(ctx, `
+		INSERT INTO execution.broker_cursor (account_id, cursor) VALUES ($1, '')
+		ON CONFLICT (account_id) DO UPDATE SET cursor = broker_cursor.cursor RETURNING cursor`, string(account)).Scan(&cursor)
+	if err != nil {
+		return "", fmt.Errorf("locking the cursor: %w", err)
+	}
+	return cursor, nil
+}
+
+// moveCursor moves the account's cursor, which is at at, to where the reading got,
+// unless another moved it since the reading began, and notes when that was.
+func moveCursor(ctx context.Context, tx pgx.Tx, account ledger.AccountID, r *app.Reading, at string) error {
+	if r.Began.IsZero() {
+		return nil
+	}
+	next := at
+	if r.Next != "" && r.After == at {
+		next = r.Next
+	}
+	_, err := tx.Exec(ctx, "UPDATE execution.broker_cursor SET cursor = $2, read_at = GREATEST(read_at, $3) WHERE account_id = $1",
+		string(account), next, r.Began)
+	if err != nil {
+		return fmt.Errorf("moving the cursor: %w", err)
+	}
+	return nil
+}
+
+// touchPlacements ends the placements without an answer of the orders of the
+// events the account doesn't have yet, since the broker has told of them, and has
+// the orders compared again. A rejection of the broker's ends only a first
+// attempt.
+func touchPlacements(ctx context.Context, tx pgx.Tx, account ledger.AccountID, events []app.BrokerEvent, at time.Time) error {
+	refs, keys, states := make([]string, 0, len(events)), make([]string, 0, len(events)), make([]string, 0, len(events))
 	for i := range events {
-		switch e := &events[i]; e.Kind {
-		case app.EventAccepted, app.EventFill, app.EventCancelled:
-			had = append(had, string(e.Ref))
-		case app.EventRejected:
-			rejected = append(rejected, string(e.Ref))
-		default: // Our own: whoever withdrew the placement ended it.
+		state := app.PlacementPlaced
+		switch e := &events[i]; {
+		case e.Kind == app.EventRejected && e.Attempt == 0:
+			state = app.PlacementRejected
+		case e.Kind == app.EventAccepted, e.Kind == app.EventFill, e.Kind == app.EventCancelled:
+		default: // Our own: whoever stored it gave the placement its state.
+			state = ""
 		}
+		refs, keys, states = append(refs, string(events[i].Ref)), append(keys, events[i].Key()), append(states, string(state))
 	}
 	_, err := tx.Exec(ctx, `
-		WITH held AS (SELECT intent_id FROM execution.placement WHERE client_ref = ANY ($1) ORDER BY intent_id FOR UPDATE)
-		UPDATE execution.placement p SET matched_at = NULL, changed_at = $3,
-			state = CASE WHEN p.state <> 'sending' THEN p.state WHEN p.client_ref = ANY ($2) THEN 'placed' ELSE 'rejected' END
-		FROM held WHERE p.intent_id = held.intent_id`, slices.Concat(had, rejected), had, at)
+		WITH said AS (
+			SELECT client_ref, bool_or(state = 'placed') AS placed, bool_or(state = 'rejected') AS rejected
+			FROM unnest($1::text[], $2::text[], $3::text[]) AS e (client_ref, event_key, state)
+			WHERE NOT EXISTS (SELECT FROM execution.broker_event b WHERE b.account_id = $4 AND b.client_ref = e.client_ref AND b.event_key = e.event_key)
+			GROUP BY client_ref),
+		held AS (SELECT intent_id FROM execution.placement WHERE client_ref IN (SELECT client_ref FROM said) ORDER BY intent_id FOR UPDATE)
+		UPDATE execution.placement p SET matched_at = NULL, changed_at = $5,
+			state = CASE WHEN p.state NOT IN ('sending', 'unknown') THEN p.state WHEN said.placed THEN 'placed'
+				WHEN said.rejected AND p.attempt = 1 THEN 'rejected' ELSE p.state END
+		FROM held, said WHERE p.intent_id = held.intent_id AND p.client_ref = said.client_ref`, refs, keys, states, string(account), at)
 	if err != nil {
 		return fmt.Errorf("ending the placements: %w", err)
 	}
 	return nil
+}
+
+// KeepUnreadable stores an event that can't be booked, once.
+func (s *Store) KeepUnreadable(ctx context.Context, account ledger.AccountID, u *app.Unreadable, at time.Time) (bool, error) {
+	return s.changed(ctx, "keeping an unreadable event", `
+		INSERT INTO execution.unreadable_event (account_id, event_hash, client_ref, kind, says, received_at)
+		VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT DO NOTHING`, string(account), u.Hash, u.Ref, u.Kind, u.Says, at)
 }
 
 // insertEvent stores e as the next of its order's, unless it is there.
@@ -220,12 +278,12 @@ func insertEvent(ctx context.Context, tx pgx.Tx, account ledger.AccountID, e *ap
 		return err
 	}
 	var (
-		execID, units, price, fee, filled, reference *string
-		brokerAt                                     *time.Time
+		execID, units, price, fee, paidIn, filled, reference *string
+		brokerAt                                             *time.Time
 	)
 	if e.Kind == app.EventFill {
-		id := string(e.Fill.ID)
-		execID, units, price, fee, brokerAt = &id, &n[2], &n[3], &n[4], &e.Fill.At
+		id, currency := string(e.Fill.ID), e.Fill.Price.Currency().String()
+		execID, units, price, fee, paidIn, brokerAt = &id, &n[2], &n[3], &n[4], &currency, &e.Fill.At
 	} else if e.Reference != "" {
 		filled, reference = &n[5], &e.Reference
 		if !e.At.IsZero() {
@@ -235,13 +293,13 @@ func insertEvent(ctx context.Context, tx pgx.Tx, account ledger.AccountID, e *ap
 	_, err = tx.Exec(ctx, `
 		INSERT INTO execution.broker_event (
 			account_id, client_ref, received, event_key, kind, intent_id, broker_order_id, order_units, order_limit, currency,
-			execution_id, units, price, fee, filled, reference, broker_at, received_at)
+			execution_id, units, price, fee, fill_currency, filled, reference, broker_at, received_at)
 		SELECT $1, $2, COALESCE((SELECT max(received) FROM execution.broker_event WHERE account_id = $1 AND client_ref = $2), 0) + 1, $3, $4,
 			(SELECT intent_id FROM execution.placement WHERE account_id = $1 AND client_ref = $2), $5, $6::numeric, $7::numeric, $8,
-			$9, $10::numeric, $11::numeric, $12::numeric, $13::numeric, $14, $15::timestamptz, $16::timestamptz
+			$9, $10::numeric, $11::numeric, $12::numeric, $13, $14::numeric, $15, $16::timestamptz, $17::timestamptz
 		ON CONFLICT (account_id, client_ref, event_key) DO NOTHING`,
 		string(account), string(e.Ref), e.Key(), string(e.Kind), string(e.BrokerID), n[0], n[1], e.Limit.Currency().String(),
-		execID, units, price, fee, filled, reference, brokerAt, at)
+		execID, units, price, fee, paidIn, filled, reference, brokerAt, at)
 	if err != nil {
 		return fmt.Errorf("adding an event: %w", err)
 	}
@@ -252,7 +310,7 @@ func insertEvent(ctx context.Context, tx pgx.Tx, account ledger.AccountID, e *ap
 func (s *Store) Waiting(ctx context.Context) ([]app.Received, error) {
 	rows, err := s.db.Query(ctx, `
 		SELECT account_id, client_ref, received, kind, COALESCE(intent_id, ''), broker_order_id, order_units::text, order_limit::text, currency,
-			COALESCE(execution_id, ''), COALESCE(units::text, '0'), COALESCE(price::text, '0'), COALESCE(fee::text, '0'),
+			COALESCE(execution_id, ''), COALESCE(units::text, '0'), COALESCE(price::text, '0'), COALESCE(fee::text, '0'), COALESCE(fill_currency, ''),
 			COALESCE(filled::text, '0'), COALESCE(reference, ''), broker_at
 		FROM execution.broker_event WHERE outcome = '' ORDER BY received_at, client_ref, received`)
 	if err != nil {
@@ -268,24 +326,28 @@ func (s *Store) Waiting(ctx context.Context) ([]app.Received, error) {
 // scanReceived reads one row of Waiting.
 func scanReceived(row pgx.CollectableRow) (app.Received, error) {
 	var (
-		r                              app.Received
-		units, limit, currency, filled string
-		f                              fillRow
-		brokerAt                       *time.Time
+		r                                      app.Received
+		units, limit, currency, paidIn, filled string
+		f                                      fillRow
+		brokerAt                               *time.Time
 	)
 	err := row.Scan(&r.Account, &r.Ref, &r.Received, &r.Kind, &r.Intent, &r.BrokerID, &units, &limit, &currency,
-		&f.ID, &f.Units, &f.Price, &f.Fee, &filled, &r.Reference, &brokerAt)
+		&f.ID, &f.Units, &f.Price, &f.Fee, &paidIn, &filled, &r.Reference, &brokerAt)
 	if err != nil {
 		return app.Received{}, fmt.Errorf("scanning an event: %w", err)
 	}
 	d := &decoder{}
-	d.currency = decode(d, currency, kernel.ParseCurrency)
-	r.Quantity, r.Limit, r.Filled = decode(d, units, kernel.ParseQuantity), d.money(limit), decode(d, filled, kernel.ParseQuantity)
+	if currency != "" {
+		d.currency = decode(d, currency, kernel.ParseCurrency)
+		r.Limit = d.money(limit)
+	}
+	r.Quantity, r.Filled = decode(d, units, kernel.ParseQuantity), decode(d, filled, kernel.ParseQuantity)
 	if brokerAt != nil {
 		r.At = brokerAt.UTC()
 	}
 	if r.Kind == app.EventFill {
 		f.At = r.At
+		d.currency = decode(d, paidIn, kernel.ParseCurrency)
 		r.Fill, r.At = f.fill(d), time.Time{}
 	}
 	if d.err != nil {

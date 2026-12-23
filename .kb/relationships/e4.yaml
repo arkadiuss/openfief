@@ -1049,3 +1049,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6b381203560b
+  - type: covered_by
+    from: SYM-gateway-execution-app-gatewaystore-reading
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:37:37.940Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6ad835eaef7
+  - type: implements
+    from: SYM-gateway-execution-app-gatewaystore-reading
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T23:37:37.973Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-628b6baf6ecc

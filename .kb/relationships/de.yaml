@@ -1315,3 +1315,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a9de21ea53cd
+  - type: verified_by
+    from: SCEN-execution-broker-events-once
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:34:59.527Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20f0ebb1b66b
+  - type: verified_by
+    from: SCEN-execution-broker-events-once
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:34:59.603Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f79121e68c6b
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-outage-test-testerrorsquotewhattheagentwrote
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:44:17.842Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26b805211595

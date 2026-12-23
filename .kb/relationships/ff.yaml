@@ -1525,3 +1525,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3b934faa9ecb
+  - type: covered_by
+    from: SYM-gateway-execution-reconcile-sent-comparenone
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-23T23:39:25.160Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36fb111d6954
+  - type: implements
+    from: SYM-gateway-execution-reconcile-sent-comparenone
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T23:39:25.211Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b136484ff87
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-flakystore-requested
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T23:39:59.451Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59c5b0f61cc0

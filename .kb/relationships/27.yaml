@@ -1162,9 +1162,9 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-fb548a9f83c1
   - type: executable_for
-    from: SYM-gateway-cmd-core-gateway-test-oneaccount
-    to: TEST-core-order-gateway
-    created_at: 2026-12-23T21:14:01.517Z
+    from: SYM-gateway-cmd-core-gateway-outage-test-testorderwhoseeventsarelostisfinished
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:42:38.221Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-ca0ce3ed39e9
+    id: rel-14076d051f73

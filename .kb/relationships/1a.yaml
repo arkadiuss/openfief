@@ -1252,3 +1252,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-75d34d6348b1
+  - type: covered_by
+    from: SYM-gateway-execution-app-reconciling-donein
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:38:21.632Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e06d027305d7
+  - type: implements
+    from: SYM-gateway-execution-app-reconciling-donein
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T23:38:21.671Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71d0083d0fad

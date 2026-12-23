@@ -1056,3 +1056,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3ae2d1455968
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-stophalted
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:36:18.056Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2fb8d0552915
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-stophalted
+    to: REQ-execution-halt-stops-orders
+    created_at: 2026-12-23T23:36:18.088Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e20d9e69017

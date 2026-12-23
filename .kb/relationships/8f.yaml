@@ -1168,3 +1168,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bd44f4d95360
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-flakystore-once
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T23:40:22.301Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1eff47abfbc2

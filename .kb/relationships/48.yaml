@@ -1476,3 +1476,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f20b234edcb5
+  - type: verified_by
+    from: SCEN-execution-halt-stops-orders
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:34:54.719Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-539f777bd4f9
+  - type: verified_by
+    from: SCEN-execution-halt-stops-orders
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:34:54.770Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e0f52dd5406f
+  - type: verified_by
+    from: SCEN-execution-needs-fresh-reconciliation
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:35:05.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5943f1bb9e58
+  - type: verified_by
+    from: SCEN-execution-needs-fresh-reconciliation
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:35:05.427Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e58f7551f56

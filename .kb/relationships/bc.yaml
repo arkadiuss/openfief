@@ -1574,3 +1574,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a41d50c2af23
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-test-history-thaworders
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-23T23:40:43.839Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c605231cb5c

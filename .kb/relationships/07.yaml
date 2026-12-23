@@ -1112,3 +1112,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-73b3681aeafe
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-testordersentduringacomparisonisnodifference
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:45:31.180Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-241beca65f7d

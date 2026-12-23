@@ -1273,3 +1273,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e3e9aa4f088a
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-testslowreadingdoesntmovethecursorback
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:45:00.456Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed7a991a3430

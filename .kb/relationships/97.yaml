@@ -1357,3 +1357,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7c0fa1fa485f
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-flakystore-placementof
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T23:40:05.190Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f3880a43952
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-flakystore-hang
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T23:40:16.973Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-236039ca6233
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-outage-test-testdifferenceisntconfirmedacrossanoutage
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:44:05.156Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d111e5073c11

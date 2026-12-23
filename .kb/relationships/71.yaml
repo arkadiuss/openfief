@@ -1315,3 +1315,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-343e10d38688
+  - type: covered_by
+    from: SYM-gateway-execution-app-settlingorder-gateway-settleorder
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:38:34.903Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87f89c829766
+  - type: implements
+    from: SYM-gateway-execution-app-settlingorder-gateway-settleorder
+    to: REQ-execution-owner-settles-unknown-order
+    created_at: 2026-12-23T23:38:34.957Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-340ae96e7a57
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-outage-test-unpackable
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:42:56.664Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8c088d70de3

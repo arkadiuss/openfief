@@ -1049,3 +1049,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5ed877c5b646
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-gateway-store-reached
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:39:02.506Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e7b10a208ad
+  - type: implements
+    from: SYM-gateway-execution-postgres-gateway-store-reached
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T23:39:02.544Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b7003df74f4
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-testorderonitswayisntplacedagain
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:44:23.909Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d2fdfb4ed45

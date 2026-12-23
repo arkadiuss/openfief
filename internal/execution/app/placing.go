@@ -4,25 +4,49 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"maps"
+	"slices"
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/execution"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
 // PlaceOrders places the order of every routed intent that has none, each once.
+// Every account's are placed on their own, oldest first, and none is begun later
+// than one call may take: the next run goes on with what is left. So a broker
+// that hangs holds up neither the other accounts nor the rest of a run for long.
 func (g *Gateway) PlaceOrders(ctx context.Context) error {
-	ids, err := g.store.Unplaced(ctx)
+	routed, err := g.store.Unplaced(ctx)
 	if err != nil {
 		return fmt.Errorf("listing the routed intents: %w", err)
 	}
 	var failed []error
-	for _, id := range ids {
-		if err := g.Place(ctx, id); err != nil {
-			failed = append(failed, fmt.Errorf("placing the order of intent %s: %w", id, err))
+	on := map[ledger.AccountID][]execution.IntentID{}
+	for _, r := range routed {
+		account, bad := g.accounts.Account(ctx, r.Fief)
+		if bad != nil {
+			failed = append(failed, fmt.Errorf("finding the account of intent %q: %w", r.Intent, bad))
+			continue
 		}
+		on[account] = append(on[account], r.Intent)
 	}
+	starts, cancel := context.WithTimeout(ctx, g.params.CallTimeout)
+	defer cancel()
+	failed = append(failed, all(slices.Collect(maps.Values(on)), func(ids []execution.IntentID) error {
+		var bad []error
+		for _, id := range ids {
+			if starts.Err() != nil {
+				break
+			}
+			if err := g.Place(ctx, id); err != nil {
+				bad = append(bad, fmt.Errorf("placing the order of intent %q: %w", id, err))
+			}
+		}
+		return errors.Join(bad...)
+	}))
 	return errors.Join(failed...)
 }
 
@@ -32,8 +56,6 @@ type attempt struct {
 	Placement
 
 	intent execution.Intent
-	// again says an earlier attempt may have made the order.
-	again bool
 	// stopped says the order is to be placed no more, and held that it has to wait.
 	stopped, held bool
 }
@@ -43,26 +65,40 @@ type attempt struct {
 // The attempt is stored before the broker is called, under locks that a kill, a
 // suspension and a revoke take too. So one that commits first is seen here, and
 // no order is placed; and one that commits after finds the attempt, and has the
-// order cancelled under its reference, now or when it turns up (stop). What
-// commits between the attempt and the call is looked for once more just before
-// the call, and again when the broker's acceptance is booked (haltedBy).
+// order cancelled under its reference, now or when it turns up (stopper.stop).
+// What commits between the attempt and the call is looked for once more just
+// before the call, and again when the broker's acceptance is booked (stopHalted).
 //
-// An attempt without an answer isn't repeated: once its call is over and the
-// broker has had the time to know the order (GatewayParams.Settle), the order is
-// looked up by its reference, and placed again only when there is none.
+// An attempt without an answer isn't repeated until the broker has shown that it
+// made no order (settled).
 func (g *Gateway) Place(ctx context.Context, id execution.IntentID) error {
+	was, err := g.store.Placement(ctx, id)
+	if errors.Is(err, ErrNoPlacement) {
+		return g.placeAfter(ctx, id, 0)
+	}
+	if err != nil {
+		return fmt.Errorf("reading the placement: %w", err)
+	}
+	if was.State != PlacementSending {
+		return nil
+	}
+	if settled, err := g.settled(ctx, &was); settled || err != nil {
+		return errors.Join(err, g.book(ctx))
+	}
+	return g.placeAfter(ctx, id, was.Attempt)
+}
+
+// placeAfter makes the attempt that follows the one numbered after, zero for none.
+func (g *Gateway) placeAfter(ctx context.Context, id execution.IntentID, after int) error {
 	ends := g.now().Add(g.params.CallTimeout)
 	call, cancel := context.WithTimeout(ctx, g.params.CallTimeout)
 	defer cancel()
-	a, err := g.claim(ctx, id, ends)
+	a, err := g.claim(ctx, id, after, ends)
+	if errors.Is(err, ErrReferenceTaken) {
+		return g.giveUp(ctx, id)
+	}
 	if err != nil || a == nil {
 		return err
-	}
-	if a.again {
-		found, bad := g.lookUp(call, a)
-		if bad != nil || found {
-			return errors.Join(bad, g.book(ctx))
-		}
 	}
 	goes, err := g.goes(ctx, a)
 	if err != nil || !goes {
@@ -72,6 +108,80 @@ func (g *Gateway) Place(ctx context.Context, id execution.IntentID) error {
 		return err
 	}
 	return g.book(ctx)
+}
+
+// settled says whether an attempt without an answer needs none after it, now or
+// ever. It does only once the broker has shown that it made no order: the call is
+// over and the broker has had the time to know the order (GatewayParams.Settle),
+// what it reported until then has been read, it doesn't know the order, and it
+// would still know one that is done (GatewayParams.Memory). An order that is found
+// is stored as the attempt's.
+func (g *Gateway) settled(ctx context.Context, p *Placement) (bool, error) {
+	over := p.Deadline.Add(g.params.Settle)
+	if g.now().Before(over) {
+		return true, nil
+	}
+	if err := g.readUntil(ctx, p.Account, over); err != nil {
+		return false, err
+	}
+	now, err := g.store.Placement(ctx, p.Intent)
+	if err != nil {
+		return false, fmt.Errorf("reading the placement: %w", err)
+	}
+	if now.State != PlacementSending || now.Attempt != p.Attempt {
+		return true, nil
+	}
+	found, err := g.lookUp(ctx, p)
+	if err != nil || found {
+		return found, err
+	}
+	// The clocks may differ by Settle.
+	if g.now().Before(p.Began.Add(g.params.Memory - g.params.Settle)) {
+		return false, nil
+	}
+	return true, g.lose(ctx, p)
+}
+
+// readUntil reads the account's events unless a reading that began by then or later
+// went well.
+func (g *Gateway) readUntil(ctx context.Context, account ledger.AccountID, then time.Time) error {
+	last, err := g.store.Reached(ctx, account)
+	if err != nil {
+		return fmt.Errorf("finding how far the events were read: %w", err)
+	}
+	if !last.Read.Before(then) {
+		return nil
+	}
+	if err := g.receive(ctx, account); err != nil {
+		return fmt.Errorf("reading the events: %w", err)
+	}
+	return nil
+}
+
+// lose gives up an attempt nobody can say anything of any more, and tells the
+// owner, whose it is to settle (SettleOrder).
+func (g *Gateway) lose(ctx context.Context, p *Placement) error {
+	at := g.now().UTC()
+	err := g.inTx(ctx, func(ctx context.Context) error {
+		ended, err := g.store.End(ctx, p, PlacementUnknown, at)
+		if err != nil || !ended {
+			return err //nolint:wrapcheck // wrapped below
+		}
+		return g.publish(ctx, &fiefsapp.Event{Kind: "placement.unknown", Fief: p.Fief, Intent: string(p.Intent), At: at})
+	})
+	if err != nil {
+		return fmt.Errorf("giving the attempt up: %w", err)
+	}
+	return nil
+}
+
+// giveUp releases a routed intent whose order can't be placed, since another's has
+// its reference: it ends as one the broker rejected.
+func (g *Gateway) giveUp(ctx context.Context, id execution.IntentID) error {
+	if _, err := g.ledger.BrokerReject(ctx, id); err != nil {
+		return fmt.Errorf("%w: %w", ErrReferenceTaken, err)
+	}
+	return nil
 }
 
 // goes says whether to call the broker, as things are just before. An order that
@@ -100,20 +210,24 @@ func (g *Gateway) call(ctx context.Context, a *attempt) error {
 	})
 	switch {
 	case errors.Is(err, ErrBrokerRejected):
-		return g.answered(context.WithoutCancel(ctx), a, PlacementRejected, &BrokerEvent{Kind: EventRejected})
+		return g.answered(context.WithoutCancel(ctx), &a.Placement, PlacementRejected, a.event(EventRejected, ""))
 	case err != nil:
 		return fmt.Errorf("the broker didn't say: %w", err)
 	}
-	return g.answered(context.WithoutCancel(ctx), a, PlacementPlaced, &BrokerEvent{Kind: EventAccepted, BrokerID: broker})
+	return g.answered(context.WithoutCancel(ctx), &a.Placement, PlacementPlaced, a.event(EventAccepted, broker))
+}
+
+// event is what the broker's answer to the attempt says.
+func (a *attempt) event(kind BrokerEventKind, id execution.BrokerOrderID) *BrokerEvent {
+	return &BrokerEvent{Kind: kind, Ref: a.Ref, BrokerID: id, Quantity: a.intent.Quantity, Limit: a.intent.Limit, Attempt: a.Attempt}
 }
 
 // answered stores the end of the attempt with e, what it means for the ledger,
 // in one transaction.
-func (g *Gateway) answered(ctx context.Context, a *attempt, state PlacementState, e *BrokerEvent) error {
-	e.Ref, e.Quantity, e.Limit = a.Ref, a.intent.Quantity, a.intent.Limit
+func (g *Gateway) answered(ctx context.Context, p *Placement, state PlacementState, e *BrokerEvent) error {
 	at := g.now().UTC()
 	return g.inTx(ctx, func(ctx context.Context) error {
-		ended, err := g.store.End(ctx, &a.Placement, state, at)
+		ended, err := g.store.End(ctx, p, state, at)
 		if err != nil {
 			return fmt.Errorf("ending the attempt: %w", err)
 		}
@@ -122,16 +236,17 @@ func (g *Gateway) answered(ctx context.Context, a *attempt, state PlacementState
 			// was no order then says nothing of now.
 			return nil
 		}
-		if err := g.store.Receive(ctx, a.Account, []BrokerEvent{*e}, "", "", at); err != nil {
+		if err := g.store.Receive(ctx, p.Account, &Reading{Events: []BrokerEvent{*e}}, at); err != nil {
 			return fmt.Errorf("storing the answer: %w", err)
 		}
 		return nil
 	})
 }
 
-// claim stores an attempt at placing the intent's order that ends at ends, or
-// returns nil when there is nothing to place now.
-func (g *Gateway) claim(ctx context.Context, id execution.IntentID, ends time.Time) (*attempt, error) {
+// claim stores the next attempt at placing the intent's order, after the one
+// numbered after, zero for none, which ends at ends. It returns nil when there is
+// nothing to place now.
+func (g *Gateway) claim(ctx context.Context, id execution.IntentID, after int, ends time.Time) (*attempt, error) {
 	p, err := g.intents.Intent(ctx, id)
 	if err != nil {
 		return nil, fmt.Errorf("reading the intent: %w", err)
@@ -148,7 +263,7 @@ func (g *Gateway) claim(ctx context.Context, id execution.IntentID, ends time.Ti
 	var out *attempt
 	err = g.inTx(ctx, func(ctx context.Context) error {
 		a := &attempt{held: held, Placement: Placement{
-			Intent: id, Fief: fief, Account: account, State: PlacementSending, Attempt: 1, Deadline: ends,
+			Intent: id, Fief: fief, Account: account, State: PlacementSending, Attempt: after + 1, Began: g.now().UTC(), Deadline: ends,
 		}}
 		mine, bad := g.begin(ctx, a)
 		if bad == nil && mine {
@@ -160,7 +275,8 @@ func (g *Gateway) claim(ctx context.Context, id execution.IntentID, ends time.Ti
 }
 
 // begin takes the fief's locks, and makes a the intent's placement if it has
-// none, or its next attempt if the one before is over.
+// none, or its next attempt if it is still at the one before a, which the broker
+// has shown to have made no order.
 func (g *Gateway) begin(ctx context.Context, a *attempt) (bool, error) {
 	kills, err := g.fiefs.KillsOver(ctx, a.Fief)
 	if err != nil {
@@ -175,35 +291,41 @@ func (g *Gateway) begin(ctx context.Context, a *attempt) (bool, error) {
 		return false, fmt.Errorf("reading the intent: %w", err)
 	}
 	a.intent = p.Intent
-	a.Ref = execution.NewClientRef(string(rec.Agent), string(rec.Sleeve), a.Fief, a.Intent)
+	a.Ref = refOf(&rec, &p.Intent)
 	a.stopped = p.Intent.Origin != execution.OriginSellAll && (rec.Fief.State != fiefs.StateActive || kills.Check() != nil)
-	was, err := g.store.Placement(ctx, a.Intent)
-	switch {
-	case errors.Is(err, ErrNoPlacement) && p.Order != nil:
-		return false, nil
-	case errors.Is(err, ErrNoPlacement):
-		return g.beginFirst(ctx, a)
-	case err != nil:
-		return false, fmt.Errorf("reading the placement: %w", err)
+	if a.Attempt > 1 {
+		return g.beginNext(ctx, a)
 	}
-	return g.beginNext(ctx, a, &was)
+	if p.Order != nil {
+		return false, nil
+	}
+	return g.beginFirst(ctx, a)
 }
 
-// beginNext takes over the attempt before, once it is over and its order would
-// be known to the broker. An intent the broker rejected by an event meanwhile
-// isn't to be placed again.
-func (g *Gateway) beginNext(ctx context.Context, a *attempt, was *Placement) (bool, error) {
-	at := g.now().UTC()
-	if was.State != PlacementSending || at.Before(was.Deadline.Add(g.params.Settle)) {
+// beginNext stores an attempt after the first, if the placement is still at the
+// one before it.
+func (g *Gateway) beginNext(ctx context.Context, a *attempt) (bool, error) {
+	was, err := g.store.Placement(ctx, a.Intent)
+	if err != nil {
+		return false, fmt.Errorf("reading the placement: %w", err)
+	}
+	if was.Attempt != a.Attempt-1 {
 		return false, nil
 	}
-	mine, err := g.store.Retry(ctx, was, a.Deadline, at)
+	mine, err := g.store.Retry(ctx, &was, a.Deadline, a.Began)
 	if err != nil {
 		return false, fmt.Errorf("taking the attempt over: %w", err)
 	}
-	a.stopped = a.stopped || a.intent.State != execution.StateRouted
-	a.again, a.Account, a.Attempt = true, was.Account, was.Attempt+1
+	a.stopped, a.Account = a.stopped || a.intent.State != execution.StateRouted, was.Account
 	return mine, nil
+}
+
+// refOf is the client reference of the order of the intent i, of the fief of rec.
+func refOf(rec *fiefsapp.Record, i *execution.Intent) execution.ClientRef {
+	if i.Origin == execution.OriginSellAll {
+		return execution.NewSaleRef(string(rec.Agent), string(rec.Sleeve), i.Fief, i.ID)
+	}
+	return execution.NewClientRef(string(rec.Agent), string(rec.Sleeve), i.Fief, i.ID)
 }
 
 // beginFirst stores the first attempt, unless the order has to wait or has
@@ -241,18 +363,30 @@ func (g *Gateway) held(ctx context.Context, i *execution.Intent) (bool, error) {
 
 // lookUp asks the broker for the order of an earlier attempt, and stores that it
 // is there if it is.
-func (g *Gateway) lookUp(ctx context.Context, a *attempt) (bool, error) {
-	orders, err := g.broker.Orders(ctx, a.Account, []execution.ClientRef{a.Ref})
+func (g *Gateway) lookUp(ctx context.Context, p *Placement) (bool, error) {
+	call, cancel := context.WithTimeout(ctx, g.params.CallTimeout)
+	defer cancel()
+	orders, err := g.broker.Orders(call, p.Account, []execution.ClientRef{p.Ref})
 	if err != nil {
 		return false, fmt.Errorf("looking the order up: %w", err)
 	}
 	if len(orders) == 0 {
 		return false, nil
 	}
-	if orders[0].State == execution.ReportedRejected {
-		return true, g.answered(ctx, a, PlacementRejected, &BrokerEvent{Kind: EventRejected})
+	// One the broker rejected is what became of the attempt only if it has no other.
+	o, state, kind := &orders[0], PlacementRejected, EventRejected
+	for i := range orders {
+		if orders[i].State != execution.ReportedRejected {
+			o, state, kind = &orders[i], PlacementPlaced, EventAccepted
+			break
+		}
 	}
-	return true, g.answered(ctx, a, PlacementPlaced, &BrokerEvent{Kind: EventAccepted, BrokerID: orders[0].BrokerID})
+	i, err := g.intents.Intent(ctx, p.Intent)
+	if err != nil {
+		return false, fmt.Errorf("reading the intent: %w", err)
+	}
+	a := &attempt{Placement: *p, intent: i.Intent}
+	return true, g.answered(ctx, p, state, a.event(kind, o.BrokerID))
 }
 
 // stoppedNow says whether the order is to be placed no more, as things are just
@@ -296,14 +430,16 @@ func (g *Gateway) halted(ctx context.Context, i *execution.Intent) (bool, error)
 
 // withdraw ends the attempt without an order: none was placed, and none will be.
 func (g *Gateway) withdraw(ctx context.Context, a *attempt) error {
-	if err := g.answered(ctx, a, PlacementWithdrawn, notSent()); err != nil {
+	if err := g.answered(ctx, &a.Placement, PlacementWithdrawn, notSent(a.Ref, &a.intent)); err != nil {
 		return err
 	}
 	return g.book(ctx)
 }
 
-// notSent is the event that an order was never placed.
-func notSent() *BrokerEvent { return &BrokerEvent{Kind: eventNotSent, Reference: "openfief:not-sent"} }
+// notSent is the event that the intent's order was never placed.
+func notSent(ref execution.ClientRef, i *execution.Intent) *BrokerEvent {
+	return &BrokerEvent{Kind: eventNotSent, Ref: ref, Quantity: i.Quantity, Limit: i.Limit, Reference: "openfief:not-sent"}
+}
 
 // inTx runs fn in one transaction.
 func (g *Gateway) inTx(ctx context.Context, fn func(context.Context) error) error {

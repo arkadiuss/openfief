@@ -1350,3 +1350,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0486aeac5e25
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-refof
+    to: TEST-execution-client-reference
+    created_at: 2026-12-23T23:35:52.200Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-04cd870c981d
+  - type: implements
+    from: SYM-gateway-execution-app-placing-refof
+    to: REQ-execution-order-named-by-client-reference
+    created_at: 2026-12-23T23:35:52.240Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-231013fa49b7
+  - type: covered_by
+    from: SYM-gateway-execution-app-settlingorder-gateway-doneorder
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:38:45.886Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f3ed9f063b9
+  - type: implements
+    from: SYM-gateway-execution-app-settlingorder-gateway-doneorder
+    to: REQ-execution-owner-settles-unknown-order
+    created_at: 2026-12-23T23:38:45.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7344d7cea3e6

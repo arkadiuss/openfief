@@ -1469,3 +1469,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-654516992767
+  - type: verified_by
+    from: SCEN-execution-reconciled-with-broker
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:35:04.370Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fdd745235d87
+  - type: verified_by
+    from: SCEN-execution-reconciled-with-broker
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:35:04.427Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8405f3ac92bf

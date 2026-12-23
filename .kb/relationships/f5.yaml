@@ -1427,3 +1427,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4f6e4f27125b
+  - type: covered_by
+    from: SYM-gateway-execution-app-settlingorder-gateway-settleorder-unexported
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:38:40.501Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-943856e15c2a
+  - type: implements
+    from: SYM-gateway-execution-app-settlingorder-gateway-settleorder-unexported
+    to: REQ-execution-owner-settles-unknown-order
+    created_at: 2026-12-23T23:38:40.547Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-60bd1dba6daf

@@ -1399,3 +1399,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c3c610bc15e3
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-flakystore-enter
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T23:40:27.815Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bea5b3090ae1
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-testhaltbetweentheattemptandthecallplacesnothing
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:44:29.973Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f340228e25fe

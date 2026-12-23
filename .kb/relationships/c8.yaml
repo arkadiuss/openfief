@@ -1357,17 +1357,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1ea6628f93d1
-  - type: covered_by
-    from: SYM-gateway-execution-postgres-gateway-store-cursor
-    to: TEST-core-order-gateway
-    created_at: 2026-12-23T21:36:37.872Z
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-outage-test-testsalewithoutananswerexplainsitsunits
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:42:19.173Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-40c595224e44
-  - type: implements
-    from: SYM-gateway-execution-postgres-gateway-store-cursor
-    to: REQ-execution-broker-events-once
-    created_at: 2026-12-23T21:36:37.938Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e23fda1e26f2
+    id: rel-d73ede96b6af

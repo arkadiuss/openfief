@@ -29,11 +29,16 @@ var (
 //   - A call may fail without saying whether the broker did what was asked. Only
 //     ErrBrokerRejected says that Place made no order.
 //   - A call ends when its context does, and an order it may still have made by
-//     then is one the broker knows within GatewayParams.Settle. After that, an
-//     order Orders doesn't find doesn't exist.
-//   - Events come at least once, in any order, and maybe long after the calls.
+//     then is one Orders shows within GatewayParams.Settle.
+//   - The broker knows an order it took for as long as it is open and for
+//     GatewayParams.Memory after. So between the two, and at no other time, an
+//     order Orders doesn't find doesn't exist. Orders needn't show one the broker
+//     rejected.
+//   - Events come at least once, in any order, and maybe long after the calls. One
+//     may never come.
 //   - Orders, OpenOrders, Holdings and Cash are read one after another, not at one
-//     moment, and may lag behind the events.
+//     moment, and what they say of an order or the account may lag behind the
+//     events by GatewayParams.Lag.
 //
 // The connection repeats our reference with everything it says of an order, and
 // leaves it empty for an order that isn't ours. Nothing relies on the broker
@@ -48,8 +53,7 @@ type Broker interface {
 	// or is done with is no error.
 	Cancel(ctx context.Context, account ledger.AccountID, ref execution.ClientRef) error
 	// Orders returns every order the broker knows under the references, open or
-	// not, two if it has two under one. A broker forgets an order some time after
-	// it is done.
+	// not, two if it has two under one.
 	Orders(ctx context.Context, account ledger.AccountID, refs []execution.ClientRef) ([]execution.ReportedOrder, error)
 	// OpenOrders returns every open order of the account, the owner's own too.
 	OpenOrders(ctx context.Context, account ledger.AccountID) ([]execution.ReportedOrder, error)
@@ -83,7 +87,8 @@ const (
 	// EventAccepted: the broker took the order.
 	EventAccepted BrokerEventKind = "accepted"
 	// EventRejected: the broker refused the order, so there never was one. One it
-	// gives up after taking it is cancelled.
+	// gives up after taking it is cancelled. It doesn't say which attempt at
+	// placing the order it is of.
 	EventRejected BrokerEventKind = "rejected"
 	// EventFill: one execution of the order.
 	EventFill BrokerEventKind = "fill"
@@ -107,6 +112,10 @@ type BrokerEvent struct {
 	Filled    kernel.Quantity
 	Reference string
 	At        time.Time
+
+	// Attempt is the gateway's own: the attempt at placing the order that its
+	// answer is of. The broker names none in its events.
+	Attempt int
 }
 
 // Accounts tells which accounts the gateway trades on.

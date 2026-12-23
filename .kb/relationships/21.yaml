@@ -1294,3 +1294,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1f8f635fcbfd
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-testkeptfillisbookedbeforethenextevent
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:45:19.071Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e2a70f8d505

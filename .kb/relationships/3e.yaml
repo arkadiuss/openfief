@@ -1112,3 +1112,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0d7d99637b37
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-outage-test-testkillcancelseverythingwhilethedatabasehangs
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:42:00.054Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f586b6a248c
