@@ -81,13 +81,19 @@ CREATE TABLE execution.fill (
 -- right one's, so the intent is part of the key. An unreadable one waits for rows of its fief, intent or order to be
 -- repaired, and is done once it is in fill or has a row with another reason. Its side and instrument are its intent's,
 -- and missing here if that was what couldn't be read.
+--
+-- The last three kinds are of a report that doesn't fit: another account than the fief's, an intent there is none of,
+-- or an order that can't be the intent's. What the report lacks is empty or missing here. A row of any kind but
+-- outside_fief whose fill is in fill was booked on another report, and is done.
 CREATE TABLE execution.unbooked_fill (
-    account_id      text NOT NULL CHECK (account_id <> ''),
+    account_id      text NOT NULL,
     execution_id    text NOT NULL CHECK (execution_id <> ''),
-    intent_id       text NOT NULL REFERENCES execution.intent (intent_id),
-    why             text NOT NULL CHECK (why IN ('outside_fief', 'unexplained', 'unreadable')),
-    fief_id         text NOT NULL CHECK (fief_id <> ''),
-    broker_order_id text NOT NULL CHECK (broker_order_id <> ''),
+    intent_id       text NOT NULL,
+    why             text NOT NULL CHECK (why IN ('outside_fief', 'unexplained', 'unreadable', 'other_account', 'unknown_intent', 'invalid_order')),
+    -- Every kind but one names an intent there is.
+    known_intent    text GENERATED ALWAYS AS (CASE WHEN why <> 'unknown_intent' THEN intent_id END) STORED REFERENCES execution.intent (intent_id),
+    fief_id         text CHECK (fief_id <> ''),
+    broker_order_id text NOT NULL,
     side            text CHECK (side IN ('buy', 'sell')),
     isin            text,
     symbol          text,
@@ -95,13 +101,16 @@ CREATE TABLE execution.unbooked_fill (
     price           execution.amount NOT NULL CHECK (price > 0),
     fee             execution.amount NOT NULL,
     -- The order's quantity and limit price as the report named them: a fill may start the intent's order.
-    order_units     execution.units  NOT NULL,
-    order_limit     execution.amount NOT NULL,
+    order_units     execution.units,
+    order_limit     execution.amount,
     currency        text NOT NULL CHECK (currency ~ '^[A-Z]{3}$'),
     filled_at       timestamptz NOT NULL,
     kept_at         timestamptz NOT NULL,
     PRIMARY KEY (account_id, execution_id, intent_id, why),
-    CONSTRAINT unbooked_fill_names_instrument CHECK (why = 'unreadable' OR (side IS NOT NULL AND isin IS NOT NULL AND symbol IS NOT NULL))
+    CONSTRAINT unbooked_fill_names_fief CHECK (why = 'unknown_intent' OR fief_id IS NOT NULL),
+    CONSTRAINT unbooked_fill_names_order CHECK (why IN ('unknown_intent', 'invalid_order')
+        OR (account_id <> '' AND broker_order_id <> '' AND order_units IS NOT NULL AND order_limit IS NOT NULL)),
+    CONSTRAINT unbooked_fill_names_instrument CHECK (why NOT IN ('outside_fief', 'unexplained') OR (side IS NOT NULL AND isin IS NOT NULL AND symbol IS NOT NULL))
 );
 CREATE UNIQUE INDEX unbooked_fill_outside_once ON execution.unbooked_fill (account_id, execution_id) WHERE why = 'outside_fief';
 CREATE UNIQUE INDEX unbooked_fill_unreadable_once ON execution.unbooked_fill (account_id, execution_id) WHERE why = 'unreadable';

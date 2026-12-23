@@ -98,39 +98,51 @@ type Booked struct {
 // (Outcome). o is the broker's order the fill names, with its account, as Accept
 // takes it: an intent with no order yet gets that one (execution.Intent.Fill).
 //
-// Two kinds of fill no fief can take are kept apart (UnbookedFill): one of a
-// fief handed over or closed (Outcome.OutsideFief), and one of an intent that
-// was never routed (Outcome.Unexplained).
-//
-// A third is kept until it can be booked (Outcome.Unreadable, BookKept): one for
-// a fief, an intent or an order whose rows can't be read or take no fill, as the
-// broker may never report it again.
+// One that no fief can take, whatever the reason (Why), is kept apart, as the
+// broker may never report it again (UnbookedFill, Outcome.Unbooked). One kept
+// because rows can't be read or take no fill is booked once they are repaired
+// (BookKept).
 //
 // One whose execution ID is booked to this order already changes nothing; one
-// booked to another order of the account fails with fiefsapp.ErrFillElsewhere.
-// Only what is no fill of this order fails otherwise, with
-// execution.ErrInvalidFill, execution.ErrInvalidOrder or ErrOtherAccount, and one
-// the database fails to store. What the fill swept moves the fief's peak
-// (D-272), but a fill never waits for a valuation: the sweep is given its value
-// once the fill is stored, and Outcome.Unvalued says when it couldn't be.
+// another order of the account has fails with fiefsapp.ErrFillElsewhere, as it is
+// stored there. Otherwise only a report that is no fill fails, with
+// execution.ErrInvalidFill, and one the database can't store. What the fill swept
+// moves the fief's peak (D-272), but a fill never waits for a valuation: the sweep
+// is given its value once the fill is stored, and Outcome.Unvalued says when it
+// couldn't be.
 func (l *BudgetLedger) Fill(ctx context.Context, id execution.IntentID, o *execution.Order, f *execution.Fill) (Booked, error) {
+	if err := checkAlone(f); err != nil {
+		return Booked{}, fmt.Errorf("booking a fill: %w", err)
+	}
 	fief, err := l.store.Fief(ctx, id)
+	if errors.Is(err, ErrUnknownIntent) {
+		return l.keep(ctx, WhyUnknownIntent, "", id, o, f)
+	}
 	if err != nil {
 		return Booked{}, fmt.Errorf("booking a fill: %w", err)
 	}
-	booked, err := l.bookFill(ctx, fief, id, o, f)
+	booked, err := l.bookOrRefuse(ctx, fief, id, o, f)
 	if err == nil || !unreadable(err) {
 		return booked, err
 	}
-	booked, failed := l.keepUnreadable(ctx, fief, id, o, f)
-	if failed != nil {
-		return Booked{}, errors.Join(failed, err)
-	}
-	return booked, nil
+	return l.keepAfter(ctx, err, WhyUnreadable, fief, id, o, f)
 }
 
-// bookFill books a fill as Fill does, but fails when the rows it needs can't be
-// read (unreadable).
+// bookOrRefuse books a fill as Fill does, or keeps it when it is no fill of the
+// intent's order, but fails when the rows it needs can't be read (unreadable).
+func (l *BudgetLedger) bookOrRefuse(ctx context.Context, fief fiefs.ID, id execution.IntentID, o *execution.Order, f *execution.Fill) (Booked, error) {
+	if !named(o, f) {
+		return l.keep(ctx, WhyInvalidOrder, fief, id, o, f)
+	}
+	booked, err := l.bookFill(ctx, fief, id, o, f)
+	if why := refusal(err); why != "" {
+		return l.keepAfter(ctx, err, why, fief, id, o, f)
+	}
+	return booked, err
+}
+
+// bookFill books a fill as Fill does, but fails when it is no fill of the
+// intent's order (refusal) or the rows it needs can't be read (unreadable).
 func (l *BudgetLedger) bookFill(ctx context.Context, fief fiefs.ID, id execution.IntentID, o *execution.Order, f *execution.Fill) (Booked, error) {
 	var (
 		booked   Booked
@@ -155,7 +167,7 @@ func (l *BudgetLedger) bookFill(ctx context.Context, fief fiefs.ID, id execution
 		return Booked{}, fmt.Errorf("booking a fill: %w", err)
 	}
 	if unbooked != nil && !booked.Repeated {
-		booked.OutsideFief, booked.Unexplained = unbooked.Why == WhyOutsideFief, unbooked.Why == WhyUnexplained
+		booked.Unbooked = unbooked.Why
 	}
 	if booked.Booking.Swept.Sign() > 0 {
 		booked.Unvalued = l.money.ValueFlows(ctx, fief) != nil
@@ -204,20 +216,12 @@ func (l *BudgetLedger) checkAccount(ctx context.Context, fief fiefs.ID, o *execu
 	return nil
 }
 
-// checkReport checks what a report of a fill has to say besides what the domain
-// checks: the account and the broker's order, which key it, and its time, which
-// dates its lot. What it says of the order's quantity and limit is kept, so it
-// has to be an amount in the fill's currency.
-func checkReport(o *execution.Order, f *execution.Fill) error {
-	switch {
-	case o.Account == "" || o.BrokerID == "":
-		return fmt.Errorf("%w: a fill names its account and the broker's order", execution.ErrInvalidOrder)
-	case f.At.IsZero():
-		return fmt.Errorf("%w: a fill needs its time", execution.ErrInvalidFill)
-	case o.Quantity.Sign() < 0 || o.Limit.Sign() < 0 || (!o.Limit.IsZero() && !o.Limit.Currency().Equal(f.Price.Currency())):
-		return fmt.Errorf("%w: its quantity or limit price is none", execution.ErrInvalidOrder)
-	}
-	return nil
+// named says whether the report names an order: its account and broker ID, which
+// key the fill, and a quantity and limit price that are none or amounts in the
+// fill's currency.
+func named(o *execution.Order, f *execution.Fill) bool {
+	return o.Account != "" && o.BrokerID != "" && o.Quantity.Sign() >= 0 && o.Limit.Sign() >= 0 &&
+		(o.Limit.IsZero() || o.Limit.Currency().Equal(f.Price.Currency()))
 }
 
 // bookOrder books the fill f of the broker's order o to p's order and to the
@@ -253,9 +257,6 @@ func (s *step) bookOrder(p *Placed, o *execution.Order, f *execution.Fill, fees 
 // order with it (execution.Intent.Fill). An order cancelled before the broker
 // accepted it learns here which one it was.
 func (p *Placed) fill(o *execution.Order, f *execution.Fill) (execution.Order, execution.FillBooking, error) {
-	if err := checkReport(o, f); err != nil {
-		return execution.Order{}, execution.FillBooking{}, err
-	}
 	if p.Order == nil {
 		return p.Intent.Fill(o, f) //nolint:wrapcheck // the caller says what failed
 	}

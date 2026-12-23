@@ -144,7 +144,7 @@ func (f *ledgerFixture) wantKept(t *testing.T, order *execution.Order, fill *exe
 	for n := range 2 {
 		got, err := f.ledger.Fill(t.Context(), "buy-1", order, fill)
 		noErr(t, "filling", err)
-		if got.Unreadable != (n == 0) || got.Repeated != (n == 1) || got.OutsideFief || got.Unexplained {
+		if (got.Unbooked == executionapp.WhyUnreadable) != (n == 0) || got.Repeated != (n == 1) {
 			t.Errorf("report %d of %s left %+v (repeated: %t), want it kept once as unreadable", n, fill.ID, got.Outcome, got.Repeated)
 		}
 	}
@@ -177,7 +177,7 @@ func (f *ledgerFixture) wantBookedInOrder(t *testing.T, order *execution.Order, 
 		t.Fatalf("%d fills were booked, want %d", len(got), len(fills))
 	}
 	for i, fill := range fills {
-		if got[i].Fill != fill.ID || got[i].Intent != "buy-1" || got[i].Repeated || got[i].Unreadable {
+		if got[i].Fill != fill.ID || got[i].Intent != "buy-1" || got[i].Repeated || got[i].Unbooked != "" {
 			t.Errorf("booking %s left %+v", fill.ID, got[i])
 		}
 	}
@@ -230,7 +230,7 @@ func TestBookedFillIsNotKeptAgain(t *testing.T) {
 	f.exec(t, damages()["the fief's totals"].do...)
 	again, err := f.ledger.Fill(t.Context(), "buy-1", order, f.fillOf(t, "exec-first", 1))
 	noErr(t, "filling again", err)
-	if !again.Repeated || again.Unreadable {
+	if !again.Repeated || again.Unbooked != "" {
 		t.Errorf("a booked fill reported again left %+v (repeated: %t), want it repeated", again.Outcome, again.Repeated)
 	}
 	if _, err = f.ledger.Fill(t.Context(), "buy-1", order, f.fillOf(t, "exec-held", 1)); !errors.Is(err, fiefsapp.ErrFillElsewhere) {
@@ -274,7 +274,7 @@ func TestKeptFillEndsWhereItBelongs(t *testing.T) {
 			f.exec(t, "UPDATE fiefs.fief SET shortfall = 0")
 			got, err := f.ledger.BookKept(t.Context(), "fief-1")
 			noErr(t, "booking the kept fill", err)
-			if !kept.Unreadable || len(got) != 1 || got[0].OutsideFief != (tt.why == executionapp.WhyOutsideFief) || got[0].Unexplained != (tt.why == executionapp.WhyUnexplained) {
+			if kept.Unbooked != executionapp.WhyUnreadable || len(got) != 1 || got[0].Unbooked != tt.why {
 				t.Errorf("the kept fill ended as %+v, want it %s", got, tt.why)
 			}
 			if again, err := f.ledger.BookKept(t.Context(), "fief-1"); len(again) != 0 || err != nil {
@@ -284,10 +284,10 @@ func TestKeptFillEndsWhereItBelongs(t *testing.T) {
 	}
 }
 
-// TestKeptFillOnAnotherAccountHoldsUpNoOther checks that a kept fill that names
-// another account than the fief's stays kept and is told each time, while the
-// others are booked.
-func TestKeptFillOnAnotherAccountHoldsUpNoOther(t *testing.T) {
+// TestKeptFillOnAnotherAccountIsKeptForThat checks that a kept fill that turns out
+// to be on another account than the fief's is kept for that reason instead, while
+// the others are booked.
+func TestKeptFillOnAnotherAccountIsKeptForThat(t *testing.T) {
 	t.Parallel()
 	f := newLedgerFixture(t)
 	order := f.openWithOrder(t)
@@ -302,16 +302,44 @@ func TestKeptFillOnAnotherAccountHoldsUpNoOther(t *testing.T) {
 	_, err = f.ledger.Fill(t.Context(), "buy-1", order, f.fillOf(t, "exec-2", 1))
 	noErr(t, "filling", err)
 	f.exec(t, damages()["the fief's totals"].undo...)
+	got, err := f.ledger.BookKept(t.Context(), "fief-1")
+	noErr(t, "booking the kept fills", err)
+	if len(got) != 2 || got[0].Unbooked != executionapp.WhyOtherAccount || got[1].Unbooked != "" || got[1].Repeated {
+		t.Errorf("the kept fills ended as %+v, want the first kept for its account and the second booked", got)
+	}
+	if again, err := f.ledger.BookKept(t.Context(), "fief-1"); len(again) != 0 || err != nil {
+		t.Errorf("booking again booked %d fills: %v, want none", len(again), err)
+	}
+}
+
+// TestKeptFillAnotherOrderHasHoldsUpNoOther checks that a kept fill that was
+// booked to another order since is told each time, while the others are booked.
+func TestKeptFillAnotherOrderHasHoldsUpNoOther(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	order := f.openWithOrder(t)
+	f.open(t, "fief-2", "5000", fiefs.ModeAutotrade)
+	other := f.place(t, "fief-2", "buy-2", execution.SideBuy, 1)
+	f.exec(t, "UPDATE fiefs.fief SET reserved = reserved + 1 WHERE fief_id = 'fief-1'")
+	early := f.fillOf(t, "exec-early", 1)
+	early.At = f.at.Add(-1)
+	for _, fill := range []*execution.Fill{early, f.fillOf(t, "exec-2", 1)} {
+		_, err := f.ledger.Fill(t.Context(), "buy-1", order, fill)
+		noErr(t, "filling", err)
+	}
+	_, err := f.fill(t, other, early)
+	noErr(t, "filling the other order", err)
+	f.exec(t, "UPDATE fiefs.fief SET reserved = reserved - 1 WHERE fief_id = 'fief-1'")
 	for n := range 2 {
 		got, err := f.ledger.BookKept(t.Context(), "fief-1")
-		if !errors.Is(err, executionapp.ErrOtherAccount) || len(got) != 1-n {
-			t.Errorf("call %d booked %d fills: %v, want the other one booked once and ErrOtherAccount each time", n, len(got), err)
+		if !errors.Is(err, fiefsapp.ErrFillElsewhere) || len(got) != 1-n {
+			t.Errorf("call %d booked %d fills: %v, want the other one booked once and ErrFillElsewhere each time", n, len(got), err)
 		}
 	}
 }
 
-// TestFiefTradesOnOneAccount checks that an order or a fill on another account
-// than the fief's is refused, and leaves nothing.
+// TestFiefTradesOnOneAccount checks that an order on another account than the
+// fief's is refused, and leaves nothing.
 func TestFiefTradesOnOneAccount(t *testing.T) {
 	t.Parallel()
 	f := newLedgerFixture(t)
@@ -323,15 +351,7 @@ func TestFiefTradesOnOneAccount(t *testing.T) {
 	if _, err := f.ledger.Accept(t.Context(), other.ID, wrong); !errors.Is(err, executionapp.ErrOtherAccount) {
 		t.Errorf("accepting on another account: %v, want ErrOtherAccount", err)
 	}
-	if _, err := f.ledger.Fill(t.Context(), other.ID, wrong, f.fillOf(t, "exec-2", 1)); !errors.Is(err, executionapp.ErrOtherAccount) {
-		t.Errorf("filling on another account: %v, want ErrOtherAccount", err)
-	}
 	if after := f.booked(t); after != before {
 		t.Errorf("the books went from %s to %s", before, after)
-	}
-	taken := orderOf(&other)
-	taken.BrokerID = "order-buy-1"
-	if _, err := f.ledger.Fill(t.Context(), other.ID, taken, f.fillOf(t, "exec-2", 1)); !errors.Is(err, execution.ErrInvalidOrder) {
-		t.Errorf("filling another intent's order: %v, want ErrInvalidOrder", err)
 	}
 }

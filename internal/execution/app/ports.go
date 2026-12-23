@@ -35,8 +35,8 @@ var (
 	// ErrCorrupt reports stored rows that make no intent or order, or take no
 	// more of what they should. A fill they refuse is kept (BudgetLedger.Fill).
 	ErrCorrupt = errors.New("corrupt intent rows")
-	// ErrOtherAccount reports an order or a fill on another account than the
-	// fief's other orders are on.
+	// ErrOtherAccount reports an order on another account than the fief's other
+	// orders are on. A fill on one is kept (WhyOtherAccount).
 	ErrOtherAccount = errors.New("the fief trades on another account")
 	// ErrUnavailable reports an intent refused because what it is checked
 	// against, the rules, the market data or the fees, can't be read now
@@ -50,7 +50,8 @@ type Placed struct {
 	Order  *execution.Order
 }
 
-// Why says why no fief took a fill.
+// Why says why no fief took a fill. A fill kept for any of these reasons that is
+// booked to an order afterwards, on another report of it, is no longer open.
 type Why string
 
 // The reasons, a closed set.
@@ -64,13 +65,22 @@ const (
 	// WhyUnreadable: rows of its fief, its intent or its order can't be read or
 	// take no fill. It is kept until they are repaired (BudgetLedger.BookKept).
 	WhyUnreadable Why = "unreadable"
+	// WhyOtherAccount: it is on another account than the fief's other orders are
+	// on.
+	WhyOtherAccount Why = "other_account"
+	// WhyUnknownIntent: there is no intent of the ID it names, or it names none.
+	WhyUnknownIntent Why = "unknown_intent"
+	// WhyInvalidOrder: the order it names, by its broker ID, account, quantity or
+	// currency, can't be its intent's.
+	WhyInvalidOrder Why = "invalid_order"
 )
 
 // UnbookedFill is a fill no fief took, kept with all that booking it to the
 // account's ledger, or later to its fief, takes: the broker's order it names,
 // with its account, and the intent with its fief, side and instrument. Of an
 // intent that can't be read, only its ID and its fief are known; the rest is in
-// its rows once they are repaired. Nothing books one to the account yet.
+// its rows once they are repaired. Of an unknown one there is the ID alone, and
+// the order may lack what made it invalid. Nothing books one to the account yet.
 type UnbookedFill struct {
 	Why    Why
 	Intent execution.Intent
@@ -107,7 +117,8 @@ type Store interface {
 	// ID is booked to another order.
 	Save(ctx context.Context, p *Placed, at time.Time) error
 	// KeepUnbooked stores a fill no fief took, and says whether it did: false
-	// for one it has for the same intent already, booked or kept. It fails with
+	// for one it has for the same intent already, booked or kept, though one kept
+	// as WhyUnreadable is kept again for the reason found since. It fails with
 	// fiefsapp.ErrFillElsewhere for one another intent has.
 	KeepUnbooked(ctx context.Context, u *UnbookedFill, at time.Time) (bool, error)
 	// Unreadable returns the fief's fills kept as WhyUnreadable that aren't
@@ -209,15 +220,10 @@ type Outcome struct {
 	// The caller raises it: until fiefsapp.Fiefs.ValueFlow or ValueFlows gives it
 	// one, nothing that needs the fief's peak goes through.
 	Unvalued bool
-	// OutsideFief says that a fill came for a fief handed over or closed. It is
-	// kept as the account's, outside any fief (UnbookedFill), and the caller
-	// raises an attention item (D-247).
-	OutsideFief bool
-	// Unexplained says that a fill came for an intent never routed. It is kept
-	// for the reconciler (UnbookedFill) and booked nowhere.
-	Unexplained bool
-	// Unreadable says that a fill came for a fief, an intent or an order whose
-	// rows can't be read. It is kept (UnbookedFill), Fief is empty, and the caller
-	// has the rows repaired and then calls BudgetLedger.BookKept.
-	Unreadable bool
+	// Unbooked says why no fief took the fill that came, which is kept
+	// (UnbookedFill), and is empty for one that was booked. The caller raises an
+	// attention item (D-247), and for WhyUnreadable has the rows repaired and then
+	// calls BudgetLedger.BookKept. Fief is empty but for WhyOutsideFief and
+	// WhyUnexplained.
+	Unbooked Why
 }

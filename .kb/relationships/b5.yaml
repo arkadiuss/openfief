@@ -1301,3 +1301,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6a9a52815bf8
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-refused-test-testrefusedfilliskeptoncewhenreportedatonce
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:23:32.794Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-95f0b5eb1320
+  - type: implements
+    from: SYM-m1-execution-app-unreadable-refusal
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T18:24:05.217Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2e5bf608126
+  - type: covered_by
+    from: SYM-m1-execution-app-unreadable-refusal
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:24:05.234Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca14ab9e1ac5

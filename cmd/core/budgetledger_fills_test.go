@@ -138,7 +138,7 @@ func TestEveryFillIsKeptWheneverItComes(t *testing.T) {
 			f.checkKept(t, &tt)
 			again, err := f.fill(t, i, f.fillOf(t, "exec-late", 1))
 			noErr(t, "filling again", err)
-			if !again.Repeated || again.OutsideFief || again.Unexplained {
+			if !again.Repeated || again.Unbooked != "" {
 				t.Errorf("reported again, the fill left %+v, want it repeated alone", again.Outcome)
 			}
 			f.checkKept(t, &tt)
@@ -149,7 +149,7 @@ func TestEveryFillIsKeptWheneverItComes(t *testing.T) {
 // check checks what booking the fill said.
 func (l *lateFill) check(t *testing.T, got *executionapp.Booked) {
 	t.Helper()
-	if got.Repeated || got.OutsideFief != (l.why == executionapp.WhyOutsideFief) || got.Unexplained != (l.why == executionapp.WhyUnexplained) {
+	if got.Repeated || got.Unbooked != l.why {
 		t.Errorf("the fill left %+v (repeated: %t), want it told as %q", got.Outcome, got.Repeated, l.why)
 	}
 	if len(got.Released) != 0 {
@@ -398,9 +398,6 @@ func TestAcceptanceKeepsTheOrderAFillStarted(t *testing.T) {
 	if _, err = f.ledger.Accept(t.Context(), i.ID, other); !errors.Is(err, execution.ErrTransition) {
 		t.Errorf("accepting a second order: %v, want ErrTransition", err)
 	}
-	if _, err = f.ledger.Fill(t.Context(), i.ID, other, f.fillOf(t, "exec-2", 1)); !errors.Is(err, execution.ErrInvalidOrder) {
-		t.Errorf("filling another order: %v, want ErrInvalidOrder", err)
-	}
 	rest := f.fillOf(t, "exec-2", 1)
 	rest.Fee = zloty(t, "0") // the order's one fee came with its first fill
 	_, err = f.fill(t, i.ID, rest)
@@ -479,7 +476,7 @@ func TestUnexplainedFillDoesNotBlockItsRealIntent(t *testing.T) {
 	wrong := f.submit(t, "fief-1", "buy-1", execution.SideBuy, 1)
 	right := f.place(t, "fief-1", "buy-2", execution.SideBuy, 1)
 	got, err := f.fill(t, wrong.ID, f.fillOf(t, "exec-1", 1))
-	if err != nil || !got.Unexplained {
+	if err != nil || got.Unbooked != executionapp.WhyUnexplained {
 		t.Fatalf("a fill of an unrouted intent: %+v, %v, want it unexplained", got.Outcome, err)
 	}
 	got, err = f.fill(t, right, f.fillOf(t, "exec-1", 1))
@@ -488,9 +485,6 @@ func TestUnexplainedFillDoesNotBlockItsRealIntent(t *testing.T) {
 	}
 	if _, err = f.fill(t, right, &execution.Fill{ID: "exec-2", Quantity: quantity(1), Price: zloty(t, "100"), Fee: zloty(t, "1")}); !errors.Is(err, execution.ErrInvalidFill) {
 		t.Errorf("a fill with no time: %v, want ErrInvalidFill", err)
-	}
-	if _, err = f.ledger.Fill(t.Context(), right, &execution.Order{BrokerID: "order-buy-2"}, f.fillOf(t, "exec-2", 1)); !errors.Is(err, execution.ErrInvalidOrder) {
-		t.Errorf("a fill with no account: %v, want ErrInvalidOrder", err)
 	}
 	f.get(t, "fief-1")
 }

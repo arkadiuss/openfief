@@ -162,12 +162,17 @@ func (s *Store) Save(ctx context.Context, p *app.Placed, at time.Time) error {
 	return asCorrupt(err)
 }
 
-// KeepUnbooked adds u, unless its intent has a row of that fill. An unreadable
-// one isn't added either when the fill is booked or kept already: the report is
-// then a repeat, or another order's.
+// KeepUnbooked adds u, unless its intent has a row of that fill. One that isn't
+// of a fief that is over or of an intent never routed isn't added either when the
+// fill is booked already, to whatever order, or kept for its intent with another
+// reason, but for one kept as unreadable that has a better reason now.
 func (s *Store) KeepUnbooked(ctx context.Context, u *app.UnbookedFill, at time.Time) (bool, error) {
 	i, f := &u.Intent, &u.Fill
-	n, err := nums(f.Quantity.Decimal(), f.Price.Amount(), f.Fee.Amount(), u.Order.Quantity.Decimal(), u.Order.Limit.Amount())
+	n, err := nums(f.Quantity.Decimal(), f.Price.Amount(), f.Fee.Amount())
+	if err != nil {
+		return false, err
+	}
+	order, err := orderNums(u)
 	if err != nil {
 		return false, err
 	}
@@ -181,14 +186,15 @@ func (s *Store) KeepUnbooked(ctx context.Context, u *app.UnbookedFill, at time.T
 		INSERT INTO execution.unbooked_fill (
 			account_id, execution_id, intent_id, why, fief_id, broker_order_id, side, isin, symbol,
 			units, price, fee, order_units, order_limit, currency, filled_at, kept_at)
-		SELECT $1, $2, $3, $4, $5, $6, NULLIF($7, ''), $8, $9,
+		SELECT $1, $2, $3, $4, NULLIF($5, ''), $6, NULLIF($7, ''), $8, $9,
 			$10::numeric, $11::numeric, $12::numeric, $13::numeric, $14::numeric, $15, $16::timestamptz, $17::timestamptz
-		WHERE $4 <> 'unreadable' OR NOT EXISTS (
+		WHERE $4 IN ('outside_fief', 'unexplained') OR NOT EXISTS (
 			SELECT FROM execution.fill WHERE account_id = $1 AND execution_id = $2
-			UNION ALL SELECT FROM execution.unbooked_fill WHERE account_id = $1 AND execution_id = $2 AND intent_id = $3)
+			UNION ALL SELECT FROM execution.unbooked_fill
+				WHERE account_id = $1 AND execution_id = $2 AND intent_id = $3 AND ($4 = 'unreadable' OR why <> 'unreadable'))
 		ON CONFLICT DO NOTHING`,
 		string(u.Order.Account), string(f.ID), string(i.ID), string(u.Why), string(i.Fief), string(u.Order.BrokerID), string(i.Side),
-		isin, symbol, n[0], n[1], n[2], n[3], n[4], f.Price.Currency().String(), f.At, at)
+		isin, symbol, n[0], n[1], n[2], order[0], order[1], f.Price.Currency().String(), f.At, at)
 	if err != nil {
 		return false, fmt.Errorf("writing the fill: %w", err)
 	}
@@ -208,6 +214,23 @@ func (s *Store) KeepUnbooked(ctx context.Context, u *app.UnbookedFill, at time.T
 		return false, fiefsapp.ErrFillElsewhere
 	}
 	return false, nil
+}
+
+// orderNums returns the quantity and the limit price that the report of u names,
+// each nil when it is no amount in the fill's currency.
+func orderNums(u *app.UnbookedFill) ([2]*string, error) {
+	n, err := nums(u.Order.Quantity.Decimal(), u.Order.Limit.Amount())
+	if err != nil {
+		return [2]*string{}, err
+	}
+	out := [2]*string{&n[0], &n[1]}
+	if u.Order.Quantity.Sign() < 0 {
+		out[0] = nil
+	}
+	if l := u.Order.Limit; l.Sign() < 0 || (!l.IsZero() && !l.Currency().Equal(u.Fill.Price.Currency())) {
+		out[1] = nil
+	}
+	return out, nil
 }
 
 // Unreadable returns the fief's fills still to book once its rows are read.
