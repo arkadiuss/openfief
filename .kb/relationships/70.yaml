@@ -874,3 +874,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-33e59b90f241
+  - type: implements
+    from: SYM-m1-execution-intent-intent-expire
+    to: REQ-decision-d249-9-awaiting-intent-released
+    created_at: 2026-12-23T20:49:02.802Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2157eae47b79

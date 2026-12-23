@@ -254904,7 +254904,19 @@ symbols:
       - type: implements
         target: REQ-decision-d235-4-approve-each-waits-for-the-owner
       - type: implements
+        target: REQ-decision-d242-5-unchecked-rule-leaves-the-approval-untaken
+      - type: implements
+        target: REQ-decision-d249-9-awaiting-intent-released
+      - type: implements
         target: REQ-decision-d268-1-mode-read-when-routing
+      - type: implements
+        target: REQ-decision-d277-1-rules-checked-again-at-approval
+      - type: implements
+        target: REQ-decision-d277-2-denied-at-approval-releases
+      - type: implements
+        target: REQ-decision-d277-3-missing-data-leaves-the-approval-untaken
+      - type: implements
+        target: REQ-decision-d277-4-routing-follows-at-once
       - type: implements
         target: REQ-execution-approval-not-taken
       - type: implements
@@ -254928,6 +254940,8 @@ symbols:
       - type: implements
         target: REQ-decision-d241-2-reservation-released-on-denial-expiry-cancel-kill
       - type: implements
+        target: REQ-decision-d249-9-awaiting-intent-released
+      - type: implements
         target: REQ-execution-lifecycle
   - id: SYM-m1-execution-intent-intent-expire
     title: Intent.Expire
@@ -254943,6 +254957,8 @@ symbols:
         target: TEST-execution-intent
       - type: implements
         target: REQ-decision-d241-2-reservation-released-on-denial-expiry-cancel-kill
+      - type: implements
+        target: REQ-decision-d249-9-awaiting-intent-released
       - type: implements
         target: REQ-execution-lifecycle
   - id: SYM-m1-execution-intent-intent-kill
@@ -254961,6 +254977,8 @@ symbols:
         target: REQ-decision-d241-2-reservation-released-on-denial-expiry-cancel-kill
       - type: implements
         target: REQ-decision-d245-1-a-kill-sells-nothing
+      - type: implements
+        target: REQ-decision-d249-9-awaiting-intent-released
       - type: implements
         target: REQ-decision-d275-1-kill-voids-approvals
       - type: implements
@@ -255234,6 +255252,8 @@ symbols:
         target: TEST-execution-policy
       - type: implements
         target: REQ-decision-d242-3-decision-names-rules-and-version
+      - type: implements
+        target: REQ-decision-d278-4-decision-says-its-price-and-age
       - type: implements
         target: REQ-execution-band-quote-recorded
       - type: implements
@@ -257280,6 +257300,8 @@ symbols:
         target: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
       - type: implements
         target: REQ-decision-d249-6-late-fill-booked-against-the-confirmed
+      - type: implements
+        target: REQ-decision-d279-7-missing-fill-found-is-booked
       - type: implements
         target: REQ-execution-fills-idempotent
       - type: implements
@@ -261441,6 +261463,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-sellall
       - type: implements
+        target: REQ-decision-d278-1-latest-quote-is-the-latest-price
+      - type: implements
         target: REQ-fiefs-latest-quote
       - type: implements
         target: REQ-fiefs-sale-price
@@ -261503,6 +261527,8 @@ symbols:
       - type: implements
         target: REQ-decision-d266-1-sale-priced-below-the-latest-quote
       - type: implements
+        target: REQ-decision-d278-6-owners-sale-prices-from-the-same-quote
+      - type: implements
         target: REQ-fiefs-sale-price
   - id: SYM-m1-fiefs-pricing-sellallrequest-limitfor
     title: SellAllRequest.limitFor
@@ -261518,6 +261544,8 @@ symbols:
         target: TEST-fiefs-sellall
       - type: implements
         target: REQ-decision-d266-1-sale-priced-below-the-latest-quote
+      - type: implements
+        target: REQ-decision-d278-6-owners-sale-prices-from-the-same-quote
       - type: implements
         target: REQ-fiefs-sale-price
   - id: SYM-m1-fiefs-fief-fief-reactivatedmode
@@ -262415,6 +262443,12 @@ symbols:
         target: REQ-decision-d242-1-six-rule-types-as-pure-functions
       - type: implements
         target: REQ-decision-d243-1-price-band-measures-from-the-latest-quote
+      - type: implements
+        target: REQ-decision-d278-2-last-close-outside-a-session
+      - type: implements
+        target: REQ-decision-d278-3-last-close-in-a-session-without-a-quote
+      - type: implements
+        target: REQ-decision-d278-5-five-trading-days-old-is-no-quote
       - type: implements
         target: REQ-execution-rule-types
       - type: implements
@@ -267167,6 +267201,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-correction
       - type: implements
+        target: REQ-decision-d279-3-older-confirmation-undoes-nothing
+      - type: implements
         target: REQ-execution-newest-confirmation
   - id: SYM-m1-execution-correction-confirmation-newest
     title: Confirmation.newest
@@ -267180,6 +267216,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-correction
+      - type: implements
+        target: REQ-decision-d279-3-older-confirmation-undoes-nothing
       - type: implements
         target: REQ-execution-newest-confirmation
   - id: SYM-m1-execution-correction-test-untimed
@@ -267260,6 +267298,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-routing
+      - type: implements
+        target: REQ-decision-d242-5-unchecked-rule-leaves-the-approval-untaken
+      - type: implements
+        target: REQ-decision-d277-3-missing-data-leaves-the-approval-untaken
+      - type: implements
+        target: REQ-decision-d277-5-rate-limit-judged-when-sent
       - type: implements
         target: REQ-execution-approval-not-taken
       - type: implements
@@ -267648,6 +267692,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-sellall
       - type: implements
+        target: REQ-decision-d278-2-last-close-outside-a-session
+      - type: implements
         target: REQ-fiefs-latest-quote
   - id: SYM-m1-fiefs-pricing-quote-tooold
     title: Quote.TooOld
@@ -267662,6 +267708,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-sellall
       - type: implements
+        target: REQ-decision-d278-5-five-trading-days-old-is-no-quote
+      - type: implements
         target: REQ-fiefs-latest-quote
   - id: SYM-m1-execution-policy-bandquote
     title: bandQuote
@@ -267675,6 +267723,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-rules
+      - type: implements
+        target: REQ-decision-d278-4-decision-says-its-price-and-age
       - type: implements
         target: REQ-execution-band-quote-recorded
   - id: SYM-m1-execution-rules-test-policyof
@@ -269347,6 +269397,12 @@ symbols:
       - type: covered_by
         target: TEST-execution-correction
       - type: implements
+        target: REQ-decision-d279-1-later-confirmation-corrects
+      - type: implements
+        target: REQ-decision-d279-2-each-correction-its-own-record
+      - type: implements
+        target: REQ-decision-d279-3-older-confirmation-undoes-nothing
+      - type: implements
         target: REQ-execution-corrections
   - id: SYM-m1-execution-correction-order-settleatbooked
     title: Order.SettleAtBooked
@@ -269360,6 +269416,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-correction
+      - type: implements
+        target: REQ-decision-d279-4-nothing-released-on-a-timer
+      - type: implements
+        target: REQ-decision-d279-5-owner-settles-at-what-is-booked
+      - type: implements
+        target: REQ-decision-d279-6-settling-is-the-one-exception
       - type: implements
         target: REQ-execution-owner-settles
   - id: SYM-m1-execution-correction-order-cancelconfirmed
@@ -269416,6 +269478,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-correction
+      - type: implements
+        target: REQ-decision-d279-1-later-confirmation-corrects
       - type: implements
         target: REQ-execution-corrections
   - id: SYM-m1-execution-order-order-unreported

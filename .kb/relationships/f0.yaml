@@ -1259,3 +1259,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a6e143543337
+  - type: depends_on
+    from: REQ-execution-rules-at-routing
+    to: REQ-decision-d249-9-awaiting-intent-released
+    created_at: 2026-12-23T20:49:14.417Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e13d74fccbd8
+  - type: depends_on
+    from: REQ-execution-rules-at-routing
+    to: REQ-decision-d277-1-rules-checked-again-at-approval
+    created_at: 2026-12-23T20:49:28.720Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-476283d797d0
+  - type: depends_on
+    from: REQ-execution-rules-at-routing
+    to: REQ-decision-d277-2-denied-at-approval-releases
+    created_at: 2026-12-23T20:49:42.406Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d3f21a5c20a
+  - type: depends_on
+    from: REQ-execution-rules-at-routing
+    to: REQ-decision-d277-4-routing-follows-at-once
+    created_at: 2026-12-23T20:50:12.921Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1a047a84360
+  - type: depends_on
+    from: REQ-execution-rules-at-routing
+    to: REQ-decision-d277-5-rate-limit-judged-when-sent
+    created_at: 2026-12-23T20:50:25.821Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92fd0eb9a951
+  - type: implements
+    from: SYM-m1-execution-correction-order-settleatbooked
+    to: REQ-decision-d279-4-nothing-released-on-a-timer
+    created_at: 2026-12-23T20:53:09.776Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c064e7385cd
+  - type: implements
+    from: SYM-m1-execution-correction-order-settleatbooked
+    to: REQ-decision-d279-5-owner-settles-at-what-is-booked
+    created_at: 2026-12-23T20:53:23.657Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b6aecb9f7063
+  - type: implements
+    from: SYM-m1-execution-correction-order-settleatbooked
+    to: REQ-decision-d279-6-settling-is-the-one-exception
+    created_at: 2026-12-23T20:53:35.919Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41a1422bb278

@@ -1427,3 +1427,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5b75058ef7f6
+  - type: specified_by
+    from: REQ-decision-d278-1-latest-quote-is-the-latest-price
+    to: SCEN-fiefs-latest-quote
+    created_at: 2026-12-23T20:50:28.882Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46aaae0a44d5

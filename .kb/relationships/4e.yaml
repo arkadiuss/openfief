@@ -1105,3 +1105,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c47933548d5d
+  - type: specified_by
+    from: REQ-decision-d277-3-missing-data-leaves-the-approval-untaken
+    to: SCEN-execution-approval-not-taken
+    created_at: 2026-12-23T20:49:46.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd83adc9d807
+  - type: depends_on
+    from: REQ-execution-newest-confirmation
+    to: REQ-decision-d279-3-older-confirmation-undoes-nothing
+    created_at: 2026-12-23T20:52:58.646Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b39649381a1

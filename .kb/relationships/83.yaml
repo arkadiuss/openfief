@@ -1196,3 +1196,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ff10b522d848
+  - type: depends_on
+    from: REQ-fiefs-sale-price
+    to: REQ-decision-d278-6-owners-sale-prices-from-the-same-quote
+    created_at: 2026-12-23T20:52:06.078Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edb73da71bdf

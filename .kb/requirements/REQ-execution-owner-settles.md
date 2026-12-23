@@ -4,7 +4,7 @@ status: open
 semantic_text: Only the owner settles a cancelled order at what is booked, and only while fills its cancel confirmed are missing; settling returns the units booked, confirmed and missing, keeps the broker's figure, and lets the order commit, or its intent be released when nothing is booked, so that the rest of its reservation is released; nothing settles an order on a timer.
 tags:
   - control-plane
-  - proposal:P-82
+  - decision:D-279
 firmness: exploratory
 origin:
   kind: agent
@@ -56,6 +56,6 @@ Reason not stated beyond the texts quoted below.
 
 ## Source
 
-> An order the broker over-reports. A broker may confirm a cancelled order as filled for more than the fills it ever delivers, which leaves the order unable to commit and its reservation open (D-249). A later confirmation from the broker for the same order corrects an earlier one: down to no less than what has been booked, up to no more than the order. Each correction is kept as its own record and audited. An older confirmation delivered again doesn't undo a newer one: the broker's own time decides where it gives one, and otherwise the order in which the connector received them. If none comes, nothing is released on a timer. Reconciliation shows the difference from the broker's holdings (D-247), and the owner settles the order at what has been booked, which releases the rest and is the owner's audited action. Settling is the one exception to a cancellation releasing only what the broker confirms unfilled (D-249). A missing fill that turns up afterwards, from the broker or in the account's imported transactions under its execution ID, is still booked, as any fill is.
+> A broker may confirm a cancelled order as filled for more than the fills it ever delivers, which leaves the order unable to commit. A later confirmation from the broker for the same order corrects an earlier one, down to no less than what has been booked and up to no more than the order. Each correction is kept as its own record and audited, and an older confirmation delivered again doesn't undo a newer one: the broker's own time decides where it gives one, and otherwise the order in which the connector received them. If no correction comes, nothing is released on a timer: reconciliation shows the difference from the broker's holdings (D-247), and the owner settles the order at what has been booked, which releases the rest. Settling is the owner's audited action, and the one exception to a cancellation releasing only what the broker confirms unfilled (D-249). A missing fill that turns up afterwards, from the broker or in the account's imported transactions under its execution ID, is still booked.
 
-P-82, docs/DESIGN.md and docs/proposals/control-plane.md.
+D-279, docs/DESIGN.md.

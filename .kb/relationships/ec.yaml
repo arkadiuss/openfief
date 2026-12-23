@@ -1532,3 +1532,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-428cc99b2e5d
+  - type: validates
+    from: TEST-execution-rules
+    to: REQ-decision-d278-1-latest-quote-is-the-latest-price
+    created_at: 2026-12-23T20:50:32.037Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50eb4ac64784
+  - type: validates
+    from: TEST-execution-rules
+    to: REQ-decision-d278-2-last-close-outside-a-session
+    created_at: 2026-12-23T20:50:44.539Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b4b41d821c9
+  - type: validates
+    from: TEST-execution-rules
+    to: REQ-decision-d278-3-last-close-in-a-session-without-a-quote
+    created_at: 2026-12-23T20:51:02.427Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f541f62f149
+  - type: validates
+    from: TEST-execution-rules
+    to: REQ-decision-d278-4-decision-says-its-price-and-age
+    created_at: 2026-12-23T20:51:15.758Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2b23f7cb673
+  - type: validates
+    from: TEST-execution-rules
+    to: REQ-decision-d278-5-five-trading-days-old-is-no-quote
+    created_at: 2026-12-23T20:51:34.762Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0f8472366a7

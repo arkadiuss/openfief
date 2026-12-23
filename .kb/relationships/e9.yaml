@@ -937,3 +937,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d77cb8610aea
+  - type: implements
+    from: SYM-m1-execution-intent-intent-kill
+    to: REQ-decision-d249-9-awaiting-intent-released
+    created_at: 2026-12-23T20:49:09.490Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44fc54cc574d

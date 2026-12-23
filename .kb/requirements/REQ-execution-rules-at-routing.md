@@ -4,7 +4,7 @@ status: open
 semantic_text: The owner's approval of an agent's intent routes it at once only when the fief's rules, evaluated again on the state at that moment, allow it; a deny releases it, naming the rules that denied, whatever data another rule lacks, and the intent keeps both decisions; the rules see the fief without the intent's own reservation, and the rate limit, judged when the intent was sent, is not evaluated again; an evaluation that fails leaves the intent waiting; an intent routed at once in autotrade, one placed by hand and the owner's sell-all are not checked a second time.
 tags:
   - control-plane
-  - proposal:P-85
+  - decision:D-277
 firmness: exploratory
 origin:
   kind: agent
@@ -77,6 +77,6 @@ Reason not stated beyond the texts quoted below.
 
 ## Source
 
-> Rules are checked again when the owner approves. An intent that waited for the owner is checked against the pre-trade rules once more at the moment of approval, since the quote may have moved while it waited (D-242, D-243). If a rule now denies, the reservation is released and the agent and the owner are told which rule. If a rule can't be checked just then, because its data is missing, the approval isn't taken: the request keeps waiting, with the reason on the screen, and the owner approves again later. Routing follows an approval at once, and before the session opens the order rests at the broker, so an intent never waits in an approved state. The rate limit is judged when an intent is sent and not again.
+> An intent that waited for the owner is checked against the pre-trade rules again at the moment of approval. If a rule now denies, its reservation is released and the agent and the owner are told which rule. If a rule can't be checked then, because its data is missing, the approval isn't taken: the request keeps waiting and the owner approves again later. Routing follows an approval at once, and before the session opens the order rests at the broker. The rate limit is judged when an intent is sent and not again.
 
-P-85, docs/DESIGN.md and docs/proposals/control-plane.md.
+D-277, docs/DESIGN.md.

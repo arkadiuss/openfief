@@ -1126,3 +1126,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2d0c7907030f
+  - type: specified_by
+    from: REQ-decision-d279-7-missing-fill-found-is-booked
+    to: SCEN-execution-owner-settles
+    created_at: 2026-12-23T20:54:03.193Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99bf5bfe1452

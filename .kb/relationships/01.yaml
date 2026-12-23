@@ -1511,3 +1511,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7648d1035d5f
+  - type: implements
+    from: SYM-m1-fiefs-pricing-quote-wellformed
+    to: REQ-decision-d278-2-last-close-outside-a-session
+    created_at: 2026-12-23T20:50:54.108Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05afe1cd3b7c

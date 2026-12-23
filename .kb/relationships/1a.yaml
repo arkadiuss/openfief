@@ -1224,3 +1224,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2288a73411ff
+  - type: implements
+    from: SYM-m1-fiefs-pricing-quote
+    to: REQ-decision-d278-1-latest-quote-is-the-latest-price
+    created_at: 2026-12-23T20:50:36.493Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16e284919d00

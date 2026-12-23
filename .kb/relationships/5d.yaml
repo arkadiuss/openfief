@@ -1000,3 +1000,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c183d09153b3
+  - type: specified_by
+    from: REQ-decision-d278-2-last-close-outside-a-session
+    to: SCEN-fiefs-latest-quote
+    created_at: 2026-12-23T20:50:41.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b0d5704125b

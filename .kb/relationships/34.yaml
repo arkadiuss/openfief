@@ -1210,3 +1210,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-65594471283f
+  - type: depends_on
+    from: REQ-execution-owner-settles
+    to: REQ-decision-d279-4-nothing-released-on-a-timer
+    created_at: 2026-12-23T20:53:12.069Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f2766e16dce
+  - type: depends_on
+    from: REQ-execution-owner-settles
+    to: REQ-decision-d279-5-owner-settles-at-what-is-booked
+    created_at: 2026-12-23T20:53:25.713Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b8fdc9cbaf49
+  - type: depends_on
+    from: REQ-execution-owner-settles
+    to: REQ-decision-d279-6-settling-is-the-one-exception
+    created_at: 2026-12-23T20:53:37.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d7cd7999ec7

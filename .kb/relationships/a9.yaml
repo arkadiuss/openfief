@@ -1259,3 +1259,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-53125ecc9e00
+  - type: specified_by
+    from: REQ-decision-d279-1-later-confirmation-corrects
+    to: SCEN-execution-corrections
+    created_at: 2026-12-23T20:52:09.145Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a450b0017ea

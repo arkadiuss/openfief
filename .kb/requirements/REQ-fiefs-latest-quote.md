@@ -4,7 +4,7 @@ status: open
 semantic_text: An instrument's latest quote is the latest price the owner's connector has, and its caller says whether that is from the session now open, the last close outside a session or before its first trade, or the last close during a session with no quote, and how many of the instrument's sessions opened after it; all three price an order, a price more than five trading days old is no quote, and a quote whose age contradicts what it is prices nothing.
 tags:
   - control-plane
-  - proposal:P-71
+  - decision:D-278
   - decision:D-243
 firmness: exploratory
 origin:
@@ -48,8 +48,8 @@ Reason not stated beyond the texts quoted below.
 
 ## Source
 
-> A price band when there is no fresh quote. The latest quote of D-243 is the latest price the connector has. Outside a session, and before a session's first trade, that is the last close (D-21): the ordinary case every morning, and no exception. During a session, where the connector serves no quote from that session for an instrument, which R-37 leaves possible for Warsaw, the band is measured from the last close too, and the policy decision says so. A price more than five trading days old is no quote, and the band denies. The owner's sale (D-266) prices from the same quote.
+> The latest quote of D-243 is the latest price the connector has. Outside a session, and before a session's first trade, that is the last close (D-21). During a session, where the connector has no quote from that session for an instrument, the band is measured from the last close too. Each policy decision says which price it used and how old it was. A price more than five trading days old is no quote: an intent an agent sends is rejected (D-248), and an approval isn't taken until there is one (D-277). The owner's sale (D-266) prices from the same quote.
 >
 > A price band compares an intent's limit price with the latest quote from the owner's own market-data connector (D-22), delayed where that is what the connector serves.
 
-P-71, D-243, docs/DESIGN.md and docs/proposals/control-plane.md.
+D-278, D-243, docs/DESIGN.md.

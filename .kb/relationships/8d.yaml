@@ -1406,3 +1406,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a5eefcf22592
+  - type: implements
+    from: SYM-m1-execution-correction-order-correct
+    to: REQ-decision-d279-1-later-confirmation-corrects
+    created_at: 2026-12-23T20:52:16.338Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fb5f691bbec
+  - type: implements
+    from: SYM-m1-execution-correction-order-correct
+    to: REQ-decision-d279-2-each-correction-its-own-record
+    created_at: 2026-12-23T20:52:33.724Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abb2fd133c56
+  - type: implements
+    from: SYM-m1-execution-correction-order-correct
+    to: REQ-decision-d279-3-older-confirmation-undoes-nothing
+    created_at: 2026-12-23T20:52:56.604Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a10a94656295
