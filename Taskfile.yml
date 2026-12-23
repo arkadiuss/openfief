@@ -31,7 +31,7 @@ vars:
   # the cluster runs (the image deploy/spicedb pins by digest; scripts/tests/release-bundle.test.sh checks the
   # version) and at a release authzed-go in go.mod speaks to.
   # renovate: datasource=go depName=github.com/authzed/spicedb
-  SPICEDB_VERSION: v1.57.1
+  SPICEDB_VERSION: v1.58.0
   # renovate: datasource=go depName=github.com/bufbuild/buf
   BUF_VERSION: v1.76.0
   # The code generators must match the runtime versions in sdk/go/go.mod (google.golang.org/protobuf, connectrpc.com/connect).
