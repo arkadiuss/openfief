@@ -28,7 +28,7 @@ type DrawdownCheck struct {
 // cause drawdown_limit, and the check says an attention item (D-130)
 // offering a sell-all should be raised (D-246). A fief in any other state is
 // left as it is, a suspended one keeping its cause. A limit of 100% switches
-// the check off: no value reaches it, not even zero (P-77).
+// the check off: no value reaches it, not even zero.
 func (f *Fief) CheckDrawdown(peak, value kernel.Money) (Fief, DrawdownCheck, error) {
 	now := Valuation{Peak: peak, Value: value}
 	if err := now.check(f.Budget.Lease().Currency()); err != nil {

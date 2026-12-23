@@ -199,7 +199,7 @@ These follow the author's decisions on the control plane cited in each row; thei
 | Intent | execution | `execution.Intent` | An agent's structured request to trade (instrument, side, quantity, limit price, thesis, invalidation conditions and source references), sent to the gateway instead of a broker order, with where it is in D-249's lifecycle. Always a limit order. | order (before the broker has it), trade |
 | Order | execution | `execution.Order` | The broker order the gateway creates from an approved intent: the broker's ID, the account, the quantity and the limit price (P-26). | |
 | Fill | execution | `execution.Fill` | One execution against an order: its quantity, price, fee and time. A partial fill leaves units of the order open; the final fill closes it (D-249). | trade, an execution |
-| Turnover | execution | `execution.Turnover` | The value of an instrument traded on its market in one trading day, its volume times its close. The minimum-liquidity rule compares its average over the last 20 completed trading days with the owner's minimum (D-242, P-79). | volume (units), liquidity |
+| Turnover | execution | `execution.Turnover` | The value of an instrument traded on its market in one trading day, its volume times its close. The minimum-liquidity rule compares its average over the last 20 completed trading days with the owner's minimum (D-242, D-273). | volume (units), liquidity |
 | Policy decision | execution | `execution.PolicyDecision` | The result of checking an intent against the pre-trade rules (`execution.Policy`): allow or deny, with the rules matched (D-242), the policy version, and the reservation once one is made. Every rejection names the rule that made it. | verdict |
 
 ### Later milestones

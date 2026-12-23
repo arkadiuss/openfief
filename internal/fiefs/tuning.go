@@ -71,7 +71,7 @@ func (f *Fief) Settings() Settings {
 // and fails with ErrApprovalNeeded without one; one that only tightens doesn't.
 // A suspended fief's settings are only tightened here, and it stays suspended
 // for the same cause: loosening one fails with ErrNotActive, approved or not,
-// since only its reactivation may (Reactivation.Settings; P-75).
+// since only its reactivation may (Reactivation.Settings; D-270).
 //
 // The settings are checked as a new fief's are: a ceiling lowered below the
 // lease as it is now, compounded gains included, fails with ErrInvalidFief,

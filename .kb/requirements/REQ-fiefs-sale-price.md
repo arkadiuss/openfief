@@ -6,7 +6,7 @@ tags:
   - control-plane
   - decision:D-266
   - decision:D-243
-  - proposal:P-76
+  - decision:D-271
 semantic_text: The percentage an order of the owner's sell-all is priced below its instrument's latest quote is above 0 and under 100, with 3 percent suggested, and the quote is from the current trading day; the price is exact, or with a tick given rounded once, up to a whole number of ticks; with no quote from the current trading day the order takes only a price the owner explicitly confirmed, as it is, and without one it is not placed.
 rationale: Reason not stated beyond the decisions' own text
 origin:
@@ -63,6 +63,6 @@ Reason not stated beyond the texts quoted below.
 >
 > A price band compares an intent's limit price with the latest quote from the owner's own market-data connector (D-22), delayed where that is what the connector serves.
 >
-> The owner's own sale. The sale of D-245 and D-266 is the owner's action, not an agent's intent, so the fief's mode doesn't limit it. On an account with a trading connection the orders are routed once the owner confirms with a passkey check; on an account without one they follow the manual path, shown for the owner to place by hand and matched on import (P-70). A holding with no price doesn't hold back the rest: the others are sold, and that one is shown for the owner to price.
+> That sale is the owner's own action, not an agent's intent, so the fief's mode doesn't limit it. The owner confirms it with a passkey check. On an account with a trading connection its orders are then routed; on an account without one they are shown for the owner to place by hand and matched when the import arrives. A holding with no price doesn't hold back the rest: the others are sold, and that one is shown for the owner to price.
 
-D-266, D-243, P-76, docs/DESIGN.md and docs/proposals/control-plane.md.
+D-266, D-243, D-271, docs/DESIGN.md and docs/proposals/control-plane.md.

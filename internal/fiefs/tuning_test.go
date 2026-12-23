@@ -113,7 +113,7 @@ func TestNarrowedDrawdownLimitSuspendsAtOnce(t *testing.T) {
 
 // TestTighteningASuspendedFief checks that a suspended fief's settings are
 // tightened without an approval, keeping the state and the cause, even past its
-// fall (P-75).
+// fall (D-270).
 func TestTighteningASuspendedFief(t *testing.T) {
 	t.Parallel()
 	active := activeWith(t, &fiefs.Terms{Gains: fiefs.GainsCompound, Ceiling: pln(t, "6000"), DrawdownLimit: percent(20)})
@@ -130,7 +130,7 @@ func TestTighteningASuspendedFief(t *testing.T) {
 
 // TestLooseningASuspendedFief checks that a suspended fief's settings are never
 // loosened outside its reactivation, approved or not, whatever else the change
-// tightens (P-75).
+// tightens (D-270).
 func TestLooseningASuspendedFief(t *testing.T) {
 	t.Parallel()
 	active := activeWith(t, &fiefs.Terms{Gains: fiefs.GainsCompound, Ceiling: pln(t, "6000"), DrawdownLimit: percent(20)})
@@ -146,7 +146,7 @@ func TestLooseningASuspendedFief(t *testing.T) {
 
 // TestChangeSettingsRefuses checks what a change of settings refuses, approved
 // or not: settings a new fief couldn't have, a ceiling below the lease as it is
-// now, gains it compounded included, loosening a suspended fief's (P-75), and a
+// now, gains it compounded included, loosening a suspended fief's (D-270), and a
 // revoked fief.
 func TestChangeSettingsRefuses(t *testing.T) {
 	t.Parallel()

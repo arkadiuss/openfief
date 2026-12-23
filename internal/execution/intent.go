@@ -233,7 +233,7 @@ func (i *Intent) AutoApprove(f *fiefs.Fief) (Intent, error) {
 
 // Approve routes an awaiting intent the owner approved with a passkey, whose
 // fief f is in approve_each mode now, or in autotrade since the mode was raised
-// while the intent awaited the owner: a raise never routes it for them (P-75).
+// while the intent awaited the owner: a raise never routes it for them (D-268).
 func (i *Intent) Approve(f *fiefs.Fief) (Intent, error) {
 	return i.moveIn(f, EventApprove, RouteBroker)
 }

@@ -45,7 +45,7 @@ func fallOf(t *testing.T, v *fiefs.Valuation) kernel.Decimal {
 }
 
 // TestFlowScalesThePeak checks that money in or out scales the peak by the
-// value's own factor, so the fall in percent stays (P-78), with the peak rounded
+// value's own factor, so the fall in percent stays (D-272), with the peak rounded
 // up at 12 places where the division isn't exact.
 func TestFlowScalesThePeak(t *testing.T) {
 	t.Parallel()
@@ -75,7 +75,7 @@ func TestFlowScalesThePeak(t *testing.T) {
 }
 
 // TestFlowsKeepWhatTheLimitAllows checks where a 20% drawdown limit suspends
-// a fief whose money moved (P-78): a fief that gained and swept 10,000 over time is
+// a fief whose money moved (D-272): a fief that gained and swept 10,000 over time is
 // suspended after losing 1,000 of its 5,000, not 3,000, and one topped up from
 // 5,000 to 50,000 after losing 10,000, not 1,000.
 func TestFlowsKeepWhatTheLimitAllows(t *testing.T) {
@@ -182,7 +182,7 @@ func TestFallPercent(t *testing.T) {
 
 // TestLeaseChangeMovesThePeak checks that a lease change scales the peak by
 // what it adds or takes out, and is refused without a valuation, and when it
-// adds money to a fief worth nothing (P-78).
+// adds money to a fief worth nothing (D-272).
 func TestLeaseChangeMovesThePeak(t *testing.T) {
 	t.Parallel()
 	f := activeWith(t, &fiefs.Terms{DrawdownLimit: percent(50)})
@@ -215,7 +215,7 @@ func withShortfall(t *testing.T) *fiefs.Fief {
 
 // TestTopUpDoesntLiftASuspension checks that a fief suspended at its drawdown
 // limit stays suspended after a top-up with the same fall, so its old limit is
-// still refused (P-78, D-267), and that a fief worth nothing takes no top-up.
+// still refused (D-272, D-267), and that a fief worth nothing takes no top-up.
 func TestTopUpDoesntLiftASuspension(t *testing.T) {
 	t.Parallel()
 	now := valued(t, "5000", "4000")
@@ -299,7 +299,7 @@ func TestReactivationNeedsAWiderLimit(t *testing.T) {
 }
 
 // TestReactivationCarriesModeAndSettings checks that one approval sets a
-// suspended fief's mode and settings, looser ones too (P-75), and that it is
+// suspended fief's mode and settings, looser ones too (D-270), and that it is
 // refused without the approval, a valuation, settings a new fief could have or
 // a mode the account allows, a kept one too.
 func TestReactivationCarriesModeAndSettings(t *testing.T) {

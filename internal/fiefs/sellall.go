@@ -63,7 +63,7 @@ type Unpriced struct {
 //
 // A holding with neither a quote that prices it nor a price the owner confirmed
 // doesn't hold back the rest: it is returned as unpriced, also by ISIN, with
-// nothing reserved, for the owner to price in a sell-all of its own (P-76).
+// nothing reserved, for the owner to price in a sell-all of its own (D-271).
 //
 // It fails with ErrApprovalNeeded without the owner's approval, with
 // ErrInvalidFief without an ID, with ErrNotActive in any other state or once

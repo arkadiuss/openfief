@@ -6,7 +6,6 @@ tags:
   - control-plane
   - decision:D-246
   - decision:D-239
-  - proposal:P-77
 semantic_text: Each fief has a drawdown limit, a percentage above 0 and up to 100 the owner sets when approving it, with 20 suggested on the form and never applied for them; given its highest value so far and its value now, in the lease's currency, a fall from the peak that reaches the limit suspends an active fief for the drawdown limit and asks for an attention item offering the owner's sell-all, and sells nothing; a limit of 100 switches the check off; a fief that is not active is left as it is.
 semantic_inventory:
   - claim_key: CLAIM-C2792472E554018F
@@ -65,12 +64,12 @@ Each fief has a drawdown limit, a percentage above 0 and up to 100 the owner set
 
 ## Context
 
-Reason not stated beyond the decisions' own text
+Reason not stated beyond the texts quoted below.
 
 ## Source
 
-> Each fief has a drawdown limit, a percentage the owner sets. When the fief's value falls that far below its highest value so far, the fief is suspended and an attention item (D-130) offers the same separately confirmed sale. Nothing sells by itself.
+> Each fief has a drawdown limit, a percentage the owner sets. When the fief's value falls that far below its highest value so far, the fief is suspended and an attention item (D-130) offers the same separately confirmed sale. Nothing sells by itself. The limit is above 0 and at most 100%, and the approval form suggests 20%. At 100% only a fief that has lost everything is suspended. The fall is measured per unit (D-272).
 >
-> The drawdown limit on the approval form. Every fief has a drawdown limit above 0 and up to 100%, where 100% switches it off (D-246). The form suggests 20%.
+> A fief's lifecycle:
 
-D-246, D-239, P-77, docs/DESIGN.md and docs/proposals/control-plane.md.
+D-246, D-239, docs/DESIGN.md and docs/proposals/control-plane.md.

@@ -7,8 +7,8 @@ tags:
   - decision:D-242
   - decision:D-243
   - decision:D-248
-  - proposal:P-79
-  - proposal:P-80
+  - decision:D-273
+  - decision:D-274
 semantic_text: 'A fief''s policy has every one of six rule types, each a pure function with the owner''s parameters: the instrument allow-list allows a listed ISIN; limit orders only allows an intent with a limit price above zero; the price band allows a limit at most a percentage of the latest quote above or below it, edges included; the rate limit allows an intent when fewer than the maximum of the fief''s earlier intents were submitted in the window that ends now, one exactly a window old included; no leverage allows a buy whose notional at its limit is at most what the lease has available and a sale of at most the units held that no other sale reserved, and cannot tell an instrument leveraged in itself, which only the allow-list keeps out; minimum liquidity allows an instrument whose average daily turnover, each day''s volume times its close, over its last 20 completed trading days is at least the minimum, denies with fewer than 20 days, and with a minimum of zero is off and needs no turnover; a rule whose state is missing, unusable or in another currency denies and names itself, so a price band without a quote from the current trading day denies and never measures from the last close; a rule whose parameters are missing, unreadable, out of range or not its own fails the evaluation closed.'
 rationale: Reason not stated beyond the decisions' own text
 origin:
@@ -117,8 +117,8 @@ Reason not stated beyond the texts quoted below.
 >
 > If the budget ledger, the rules, the audit log or the reconciliation state is unavailable or stale, the gateway rejects every new intent. Cancellations still go through.
 >
-> Minimum liquidity. The rule compares the owner's threshold with the instrument's average daily turnover over the last 20 completed trading days, a day's turnover being its volume times its close. A threshold of zero switches the rule off. With a threshold set and fewer than 20 days of volume, the rule denies. The market-data connector contract carries only a close today, so it gains a day's volume.
+> Minimum liquidity (D-242) compares the owner's threshold with the instrument's average daily turnover over the last 20 completed trading days, a day's turnover being its volume times its close. A threshold of zero switches the rule off. With a threshold set and fewer than 20 days of volume, the rule denies. For this, a market-data connector delivers each day's volume with its close.
 >
-> What no leverage covers. The rule keeps a fief from borrowing and from selling what it doesn't hold. It can't tell that a product is leveraged in itself, such as a 3x fund or a certificate: only the fief's instrument list keeps those out, and the approval screen flags one on that list where the instrument's data says so.
+> No leverage (D-242) keeps a fief from borrowing and from selling what it doesn't hold. It can't tell that a product is leveraged in itself, such as a 3x fund or a certificate: only the fief's list of instruments keeps those out, and the approval screen flags one on that list where the instrument's data says so.
 
-D-242, D-243, D-248, P-79, P-80, docs/DESIGN.md and docs/proposals/control-plane.md.
+D-242, D-243, D-248, D-273, D-274, docs/DESIGN.md and docs/proposals/control-plane.md.

@@ -119,7 +119,7 @@ func TestApproveRefuses(t *testing.T) {
 }
 
 // TestModesOfAnAccount checks which modes a fief can have on an account with a
-// trading connection and without one (P-75), at approval and in a change of
+// trading connection and without one (D-269), at approval and in a change of
 // mode: manual only without, approve_each, the default, and autotrade only
 // with, and draft_only on both.
 func TestModesOfAnAccount(t *testing.T) {
@@ -382,7 +382,7 @@ func TestCompoundingFillsTheShortfallFirst(t *testing.T) {
 // peak of 1,000 PLN, a value of 800 PLN or less suspends an active fief with
 // cause drawdown_limit and asks for an attention item offering a sell-all,
 // while 800.01
-// PLN does nothing. A limit of 100% switches the check off (P-77). Nothing is sold: the budget is as it was. A fief already
+// PLN does nothing. A limit of 100% switches the check off. Nothing is sold: the budget is as it was. A fief already
 // suspended is left as it is, and one not yet approved has no limit to check.
 func TestCheckDrawdown(t *testing.T) {
 	t.Parallel()

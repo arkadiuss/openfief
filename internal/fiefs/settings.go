@@ -103,7 +103,7 @@ func (m Mode) Raises(next Mode) bool {
 }
 
 // AllowedOn fails unless a fief of an account with the connection account can
-// have the mode (P-75): manual only without a trading connection, approve_each
+// have the mode (D-269): manual only without a trading connection, approve_each
 // and autotrade only with one, and draft_only with either. It fails with
 // ErrInvalidFief for a mode outside the set, ErrUnknownConnection for a
 // connection outside its own and ErrModeConnection for a pair the account
@@ -158,7 +158,7 @@ const suggestedDrawdownPercent = 20
 // SuggestedDrawdownLimit is the drawdown limit, 20%, the approval form of a
 // new fief starts with. It is a default of the form and not a decision:
 // nothing in this package applies it, and Fief.Approve refuses Terms without
-// a limit the owner confirmed (D-246, P-77).
+// a limit the owner confirmed (D-246).
 func SuggestedDrawdownLimit() kernel.Decimal {
 	return kernel.NewDecimal(suggestedDrawdownPercent, 0)
 }
@@ -195,7 +195,7 @@ type Terms struct {
 	Ceiling kernel.Money
 	// DrawdownLimit is the fief's drawdown limit: the percentage below its
 	// peak value at which it is suspended (Fief.CheckDrawdown), above zero
-	// and at most 100, which switches it off (P-77). Every fief has one
+	// and at most 100, which switches it off. Every fief has one
 	// (D-246), so zero is refused and never defaulted; a form may suggest SuggestedDrawdownLimit.
 	DrawdownLimit kernel.Decimal
 }

@@ -4,10 +4,10 @@
   "sourceFile": "internal/fiefs/settings.go",
   "symbol": "Terms",
   "verdict": "keeps",
-  "note": "The owner still sets the mode at approval with approve-each the default; the terms only gained the account's connection.",
+  "note": "Only a comment changed: it cites D-246 instead of the proposal it came from.",
   "statementHash": "sha256:56c4a0b97c894ba07ff39104c371b2273a3e449df222d092e15457706871ca2a",
-  "codeHash": "sha256:2a2d2593fbf8933d197816f4b26edf01215eca63dc1c049b85cde3b1ffaf4a61",
+  "codeHash": "sha256:6f2a64f4472d14f6972951bf2ccb3fe780061d8e34c80a3a19ead11d6f3c07a5",
   "startLine": 182,
   "endLine": 201,
-  "recordedAt": "2026-12-23T11:56:50.313Z"
+  "recordedAt": "2026-12-23T13:17:48.400Z"
 }

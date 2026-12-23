@@ -139,10 +139,9 @@ type edge struct {
 	event Event
 }
 
-// lifecycle is D-239's diagram: every edge, and the state it leads to, and one
-// edge P-75 rules on that the diagram doesn't draw, lowering a
-// suspended fief's mode, which leaves it suspended. An edge that is not here
-// is refused.
+// lifecycle is D-239's diagram: every edge, and the state it leads to. Lowering
+// a suspended fief's mode and tightening its settings leave it suspended
+// (D-270). An edge that is not here is refused.
 func lifecycle() map[edge]State {
 	return map[edge]State{
 		{StateProposed, EventApprove}:         StateApproved,

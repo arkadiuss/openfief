@@ -19,7 +19,7 @@ const (
 // SellAll reserves the owner's sell-all of a suspended or revoked fief
 // (fiefs.Fief.SellAll, which says when it is refused) and returns a sale
 // intent for each exit, by ISIN, and the holdings it left unsold for want of a
-// price, for the owner to price (P-76): a complete exit of one holding, named by its
+// price, for the owner to price (D-271): a complete exit of one holding, named by its
 // reservation, at the price fiefs.SalePrice gives it, allowed by SellAllRule.
 //
 // It is the owner's action, not an intent of the fief's agent, so the fief's
@@ -27,7 +27,7 @@ const (
 // one, the owner's confirmation, a passkey approval, routes each order; with
 // none, each intent awaits the owner, who places it by hand
 // (Intent.PlaceByHand). A connection outside the set fails with
-// fiefs.ErrUnknownConnection (D-245, D-246, D-266, P-76). Nothing calls it but the owner's
+// fiefs.ErrUnknownConnection (D-245, D-246, D-266, D-271). Nothing calls it but the owner's
 // confirmation; a refused sell-all reserves nothing and returns no intent.
 func SellAll(f *fiefs.Fief, r *fiefs.SellAllRequest, account fiefs.Connection, fees fiefs.FeeSchedule) (fiefs.Fief, []Intent, []fiefs.Unpriced, error) {
 	if err := account.Check(); err != nil {

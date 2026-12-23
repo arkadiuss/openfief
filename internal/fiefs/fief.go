@@ -150,7 +150,7 @@ func (f *Fief) Expire() (Fief, error) { return f.move(EventExpire) }
 // Budget.ChangeLease says the rest.
 //
 // The difference between the leases moves into the fief, or out of it, so it
-// needs the fief's valuation now and returns it scaled (Valuation.Flow, P-78),
+// needs the fief's valuation now and returns it scaled (Valuation.Flow, D-272),
 // which refuses a larger lease for a fief whose value is zero (ErrNoValue).
 func (f *Fief) ChangeLease(l Lease, by Approval, now *Valuation) (Fief, Valuation, error) {
 	next, err := f.move(EventChangeLease)
@@ -187,7 +187,7 @@ func (f *Fief) ChangeLease(l Lease, by Approval, now *Valuation) (Fief, Valuatio
 //
 // account says whether the fief's account has a trading connection now, which
 // decides the modes it can have: one it doesn't allow fails with
-// ErrModeConnection (Mode.AllowedOn, P-75).
+// ErrModeConnection (Mode.AllowedOn, D-269).
 func (f *Fief) ChangeMode(to Mode, account Connection, by Approval) (Fief, PendingEffect, error) {
 	next, err := f.move(EventChangeMode)
 	if err != nil {
@@ -232,7 +232,7 @@ func (f *Fief) Reapprove(by Approval, account Connection, now *Valuation, orders
 }
 
 // Reactivation is what the owner approves with a suspended fief's
-// reactivation, its mode and its settings as one approval (P-75), and the
+// reactivation, its mode and its settings as one approval (D-270), and the
 // approval itself (D-236, D-237, D-239, D-241, D-267), with what the step needs
 // to know of the fief.
 type Reactivation struct {
@@ -294,7 +294,7 @@ type ToppedUp struct {
 // ErrLimitNotWider (D-267): the peak is never reset, so the fief would
 // otherwise be suspended again at once. That holds whatever suspended the fief,
 // and a top-up changes nothing about it, since it moves the peak with the value
-// (P-78). A refused step changes nothing.
+// (D-272). A refused step changes nothing.
 func (f *Fief) ReapproveWith(r *Reactivation, orders []BrokerOrder) (Fief, ToppedUp, error) {
 	next, err := f.reactivated(r)
 	if err != nil {
@@ -448,7 +448,7 @@ func (f *Fief) Raise(breaches []Breach) (Fief, error) {
 // TopUp books a top-up the owner approved for an active or suspended fief:
 // it fills the shortfall and never raises the lease; Budget.TopUp says the
 // rest. What fills the shortfall moves into the fief, so it needs the fief's
-// valuation now and returns it scaled (Valuation.Flow, P-78), which refuses it
+// valuation now and returns it scaled (Valuation.Flow, D-272), which refuses it
 // for a fief whose value is zero (ErrNoValue). It never makes a suspended fief
 // active.
 func (f *Fief) TopUp(amount kernel.Money, now *Valuation) (Fief, ToppedUp, error) {

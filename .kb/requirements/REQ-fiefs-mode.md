@@ -7,7 +7,8 @@ tags:
   - decision:D-235
   - decision:D-239
   - decision:D-244
-  - proposal:P-75
+  - decision:D-269
+  - decision:D-270
 semantic_text: Every fief has one of four modes, draft_only, manual, approve_each and autotrade in order of the agent's autonomy, set when the owner approves it with approve_each the default; its account decides which it can have, manual only without a trading connection, approve_each and autotrade only with one and draft_only with either, at its approval, at a change of mode and at its reactivation, a kept mode included; a move to a more autonomous mode needs the owner's passkey approval and a move to a less autonomous one does not; a suspended fief's mode is lowered without an approval and raised only by its reactivation, which may set any mode; a draft_only fief reserves nothing.
 semantic_inventory:
   - claim_key: CLAIM-F75C74B67B980080
@@ -86,6 +87,8 @@ Reason not stated beyond the texts quoted below.
 >
 > Approvals happen in the built-in UI, in an owner session, with a passkey signature (D-26) bound to the hash of the exact intent or change. A push, e-mail or chat notification carries only a link, never an approve action. Approvals expire. A new fief, a lease change and a move to a more autonomous mode (D-235) always need one, in every mode.
 >
-> A mode change and intents already open. The gateway reads the fief's mode when it would route an intent, so an intent doesn't carry the mode it was sent under (D-235). Lowering applies at once to every intent not yet routed: to approve-each, a reserved intent waits for the owner; to draft-only, reserved and waiting intents are released. It doesn't touch orders already routed, which a kill stops. Raising never upgrades an intent already waiting. The account decides which modes a fief can have: manual only without a trading connection, approve-each and autotrade only with one. When an account gains a connection, the move out of manual is refused while any intent still waits, since only the owner knows which of them were placed by hand. Lowering a mode and tightening a setting (D-265) are allowed while a fief is suspended, and the owner's re-approval of a suspended fief (D-239) carries its mode and settings as one approval.
+> The account decides which modes a fief can have: manual only on an account with no trading connection, approve-each and autotrade only on an account with one, and draft-only on either. When an account gains a connection, the move out of manual is refused while any intent or any order of the owner's own sale still waits, since only the owner knows which were placed by hand.
+>
+> While a fief is suspended, the owner can still lower its mode and tighten a setting (D-265). The owner's re-approval of a suspended fief (D-239) is one approval (D-244) that carries the fief's mode and settings.
 
-D-235, D-239, D-244, P-75, docs/DESIGN.md and docs/proposals/control-plane.md.
+D-235, D-239, D-244, D-269, D-270, docs/DESIGN.md and docs/proposals/control-plane.md.

@@ -185,7 +185,7 @@ func afterLowering() map[fiefs.Mode]map[execution.State]execution.State {
 // takes effect at once on an intent not yet routed, releasing its reservation
 // in draft_only, a raise moves nothing, and a routed intent and its
 // reservation are never touched. A move out of manual is refused while the
-// intent awaits the owner, who may have placed it by hand (P-75). What the change leaves is then routed only as
+// intent awaits the owner, who may have placed it by hand (D-269). What the change leaves is then routed only as
 // the fief's new mode allows.
 func TestChangeModeMovesUnroutedIntents(t *testing.T) {
 	t.Parallel()
@@ -405,7 +405,7 @@ func TestChangeModeLeavesTheSellAll(t *testing.T) {
 }
 
 // TestLeavingManual checks that a fief leaves manual, up or down, only once no
-// intent awaits the owner, who alone knows which were placed by hand (P-75):
+// intent awaits the owner, who alone knows which were placed by hand (D-269):
 // not while one waits, the agent's or a sell-all's, nor when the caller leaves
 // out an open reservation's intent; placed by hand it no longer waits.
 func TestLeavingManual(t *testing.T) {
@@ -442,7 +442,7 @@ func TestLeavingManual(t *testing.T) {
 }
 
 // TestSellAllReturnsTheUnpriced checks that a holding with no price comes back
-// for the owner to price, with no intent and nothing reserved (P-76).
+// for the owner to price, with no intent and nothing reserved (D-271).
 func TestSellAllReturnsTheUnpriced(t *testing.T) {
 	t.Parallel()
 	next, intents, unpriced, err := execution.SellAll(holding(t, fiefs.ModeAutotrade), &fiefs.SellAllRequest{ID: "sa-1", Approval: "passkey-2", BelowPercent: kernel.NewDecimal(3, 0)}, fiefs.ConnectionTrading, flatFee{})
