@@ -267879,3 +267879,40 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-execution-brokertest
+  - id: SYM-e2e-test-helper-wait-cnpg
+    title: waitCNPG
+    status: active
+    sourceFile: test/e2e/main_test.go
+    origin:
+      kind: agent
+      ref: the alpha.3 dependency updates, 2026-12-23
+      recorded_at: 2026-12-23T11:40:48.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-bundle-install
+      - type: executable_for
+        target: TEST-e2e-demo-stack
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-e2e-upgrade-test-install-published-cnpg
+    title: installPublishedCNPG
+    status: active
+    sourceFile: test/e2e/upgrade_test.go
+    origin:
+      kind: agent
+      ref: the alpha.3 dependency updates, 2026-12-23
+      recorded_at: 2026-12-23T11:40:48.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-e2e-upgrade-test-wait-database-restarted
+    title: waitDatabaseRestarted
+    status: active
+    sourceFile: test/e2e/upgrade_test.go
+    origin:
+      kind: agent
+      ref: the alpha.3 dependency updates, 2026-12-23
+      recorded_at: 2026-12-23T12:19:09.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data

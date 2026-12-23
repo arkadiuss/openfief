@@ -1189,3 +1189,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4a9920eea158
+  - type: executable_for
+    from: SYM-e2e-test-helper-wait-cnpg
+    to: TEST-e2e-bundle-install
+    created_at: 2026-12-23T11:40:52.908Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9c56cb07f9a
+  - type: executable_for
+    from: SYM-e2e-test-helper-wait-cnpg
+    to: TEST-e2e-demo-stack
+    created_at: 2026-12-23T11:40:52.986Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c0078e2c1ef
+  - type: executable_for
+    from: SYM-e2e-test-helper-wait-cnpg
+    to: TEST-e2e-upgrade-keeps-stored-data
+    created_at: 2026-12-23T11:40:53.046Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74a335924192

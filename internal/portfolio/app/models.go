@@ -35,13 +35,6 @@ type Models struct {
 	audit     ChangeAuditor
 }
 
-// WithAudit has every save of the model portfolio entered in the audit log
-// through a (D-211), and returns m.
-func (m *Models) WithAudit(a ChangeAuditor) *Models {
-	m.audit = a
-	return m
-}
-
 // New returns the use cases over the ports, with the backtest in the
 // reporting currency reporting (D-62): stored, the currency the stored FX
 // rates convert into, the jurisdiction pack's (D-180), or an
@@ -51,6 +44,13 @@ func New(store ModelStore, market MarketData, owners Owners, stored, reporting k
 		return nil, &UnsupportedReportingCurrencyError{Currency: reporting, Supported: stored}
 	}
 	return &Models{store: store, market: market, owners: owners, reporting: reporting}, nil
+}
+
+// WithAudit has every save of the model portfolio entered in the audit log
+// through a (D-211), and returns m.
+func (m *Models) WithAudit(a ChangeAuditor) *Models {
+	m.audit = a
+	return m
 }
 
 // Settings returns the stored model portfolio, on or off, to the owner: a
