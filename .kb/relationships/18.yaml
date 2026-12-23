@@ -1343,3 +1343,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7f0dda5f1f44
+  - type: implements
+    from: SYM-m1-fiefs-fill-sale
+    to: REQ-fiefs-gains-swept
+    created_at: 2026-12-23T01:49:48.281Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f228b2d1f192
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-sale
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T01:49:48.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7c1aebbe4f6

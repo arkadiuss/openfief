@@ -1189,3 +1189,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a21c46e750d8
+  - type: implements
+    from: SYM-m1-fiefs-fill-purchase
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-23T01:49:42.853Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80f01f18b621
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-purchase
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T01:49:42.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e138142edc4f
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-test-testbudgetleaseincrease
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T01:51:37.338Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db85a384b984

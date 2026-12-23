@@ -1203,3 +1203,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b218f7002074
+  - type: implements
+    from: SYM-m1-execution-order-order-expire
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T01:46:47.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a80117bbc6a6
+  - type: covered_by
+    from: SYM-m1-execution-order-order-expire
+    to: TEST-execution-intent
+    created_at: 2026-12-23T01:46:47.194Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c374f9da496

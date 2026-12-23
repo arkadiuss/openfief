@@ -1266,3 +1266,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-751d64174147
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-reserved
+    to: REQ-execution-fills-within-order
+    created_at: 2026-12-23T01:49:37.625Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7eb080330718
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-reserved
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T01:49:37.664Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a4a71f8b92f

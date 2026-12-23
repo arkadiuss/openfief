@@ -1196,3 +1196,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e170b0c5cb86
+  - type: implements
+    from: SYM-m1-execution-order-order-cancel
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T01:46:35.919Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28e1359ddc32
+  - type: covered_by
+    from: SYM-m1-execution-order-order-cancel
+    to: TEST-execution-intent
+    created_at: 2026-12-23T01:46:35.956Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4bf450065155
+  - type: executable_for
+    from: SYM-m1-fiefs-helpers-test-testa
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T01:50:05.396Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98884719cbb2

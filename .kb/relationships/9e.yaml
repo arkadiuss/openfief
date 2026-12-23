@@ -1329,3 +1329,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d6afc33501a8
+  - type: implements
+    from: SYM-m1-fiefs-lease-reservation
+    to: REQ-fiefs-sale-reserves-units
+    created_at: 2026-12-23T01:52:05.410Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-446cadab0724

@@ -100,7 +100,7 @@ func TestFiefGuards(t *testing.T) {
 		{"closing a suspended fief with holdings", func(t *testing.T) error {
 			t.Helper()
 			f := fiefIn(t, fiefs.StateActive)
-			f.Budget = buy(t, &f.Budget, "100", "0")
+			f.Budget = buy(t, &f.Budget, 1, "100", "0")
 			s, err := f.Suspend(fiefs.SuspensionDrawdownBreaker)
 			if err != nil {
 				t.Fatal(err)
@@ -117,21 +117,45 @@ func TestFiefGuards(t *testing.T) {
 		}, fiefs.ErrNotActive},
 		{"committing a fill to a proposed fief", func(t *testing.T) error {
 			t.Helper()
-			return errOf(fiefIn(t, fiefs.StateProposed).Commit("i-1", fiefs.Purchase{Cost: pln(t, "1"), Fee: pln(t, "0")}))
+			return errOf2(fiefIn(t, fiefs.StateProposed).Commit("i-1", purchase(t, 1, "1", "0")))
+		}, fiefs.ErrBudgetClosed},
+		{"reserving a sale in a revoked fief", func(t *testing.T) error {
+			t.Helper()
+			return errOf(fiefIn(t, fiefs.StateRevoked).ReserveSale("s-1", saleReservation(t, 1, "100", "1")))
+		}, fiefs.ErrNotActive},
+		{"reserving a sale in a suspended fief", func(t *testing.T) error {
+			t.Helper()
+			return errOf(fiefIn(t, fiefs.StateSuspended).ReserveSale("s-1", saleReservation(t, 1, "100", "1")))
+		}, fiefs.ErrNotActive},
+		{"handing over an active fief's holdings", func(t *testing.T) error {
+			t.Helper()
+			return errOf2(fiefIn(t, fiefs.StateActive).HandOver())
+		}, fiefs.ErrBudgetClosed},
+		{"handing over while a reservation is open", func(t *testing.T) error {
+			t.Helper()
+			f, err := reserved(t, fiefIn(t, fiefs.StateActive), "10").Revoke()
+			if err != nil {
+				t.Fatal(err)
+			}
+			return errOf2(f.HandOver())
+		}, fiefs.ErrNotSettled},
+		{"topping up a revoked fief", func(t *testing.T) error {
+			t.Helper()
+			return errOf2(fiefIn(t, fiefs.StateRevoked).TopUp(pln(t, "10")))
 		}, fiefs.ErrBudgetClosed},
 		{"releasing in a closed fief", func(t *testing.T) error {
 			t.Helper()
 			return errOf2(fiefIn(t, fiefs.StateClosed).Release("i-1"))
 		}, fiefs.ErrBudgetClosed},
-		{"selling from a revoked fief", func(t *testing.T) error {
+		{"selling from a revoked fief with no sale reserved", func(t *testing.T) error {
 			t.Helper()
-			return errOf2(fiefIn(t, fiefs.StateRevoked).Sell(&fiefs.Sale{LotsCost: pln(t, "0"), Proceeds: pln(t, "0"), Fee: pln(t, "0")}))
-		}, fiefs.ErrBudgetClosed},
+			return errOf2(fiefIn(t, fiefs.StateRevoked).Sell("s-1", sale(t, 1, "100", "100", "0")))
+		}, fiefs.ErrNoReservation},
 		{"suspending for no known cause", func(t *testing.T) error {
 			t.Helper()
 			return errOf(fiefIn(t, fiefs.StateActive).Suspend("bored"))
 		}, fiefs.ErrInvalidFief},
-		{"lowering an active fief's lease below its usage", func(t *testing.T) error {
+		{"lowering an active fief's lease below its usage (Q22)", func(t *testing.T) error {
 			t.Helper()
 			f := reserved(t, fiefIn(t, fiefs.StateActive), "3000")
 			return errOf(f.ChangeLease(lease(t, "2000")))
@@ -166,29 +190,173 @@ func reserved(t *testing.T, f *fiefs.Fief, notional string) *fiefs.Fief {
 
 // TestSuspendedFiefStillBooksTheBroker checks that a suspended fief books the
 // fills and cancellations of orders still at the broker, as P-24's suspended
-// state cancels working orders and keeps holdings, and that the owner can
-// exit its holdings and close it.
+// state cancels working orders and keeps holdings, and that a sale reserved
+// before the suspension exits its holdings so that it can close.
 func TestSuspendedFiefStillBooksTheBroker(t *testing.T) {
 	t.Parallel()
 	f := reserved(t, fiefIn(t, fiefs.StateActive), "1000")
-	s, err := f.Suspend(fiefs.SuspensionKill)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if s, err = s.Commit("i-1", fiefs.Purchase{Cost: pln(t, "300"), Fee: pln(t, "1")}); err != nil {
-		t.Fatal(err)
-	}
-	s, released, err := s.Release("i-1")
+	f = booked(t)(f.Commit("i-1", purchase(t, 3, "300", "1")))
+	f = then(t)(f.ReserveSale("s-1", saleReservation(t, 3, "100", "1")))
+	f = then(t)(f.Suspend(fiefs.SuspensionKill))
+	s, released, err := f.Release("i-1")
 	if err != nil {
 		t.Fatal(err)
 	}
 	equalMoney(t, "released", released, pln(t, "699"))
-	s, swept, err := s.Sell(&fiefs.Sale{LotsCost: pln(t, "300"), Proceeds: pln(t, "350"), Fee: pln(t, "1")})
+	s, booking, err := s.Sell("s-1", sale(t, 3, "300", "350", "1"))
 	if err != nil {
 		t.Fatal(err)
 	}
-	equalMoney(t, "swept", swept, pln(t, "48"))
+	equalMoney(t, "swept", booking.Swept, pln(t, "48"))
+	s = *then(t)(s.Release("s-1"))
 	if s, err = s.Close(); err != nil || s.State != fiefs.StateClosed {
 		t.Fatalf("Close = %q, %v; want closed", s.State, err)
+	}
+}
+
+// TestFiefSuspendsOnABreach checks that a fill that breaches the lease is
+// booked and suspends an active fief for a lease breach, while a suspended or
+// revoked fief stays as it is.
+func TestFiefSuspendsOnABreach(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name      string
+		from      fiefs.State
+		fill      func(t *testing.T) *fiefs.Purchase
+		wantState fiefs.State
+		wantWhy   fiefs.Suspension
+	}{
+		{"a fill within its reservation", fiefs.StateActive, func(t *testing.T) *fiefs.Purchase {
+			t.Helper()
+			return purchase(t, 1, "99", "1")
+		}, fiefs.StateActive, ""},
+		{"a fill past its reservation", fiefs.StateActive, func(t *testing.T) *fiefs.Purchase {
+			t.Helper()
+			return purchase(t, 1, "100", "1")
+		}, fiefs.StateSuspended, fiefs.SuspensionLeaseBreach},
+		{"a fill the caller found past its limit", fiefs.StateActive, func(t *testing.T) *fiefs.Purchase {
+			t.Helper()
+			p := purchase(t, 1, "10", "0")
+			p.Breaches = []fiefs.Breach{fiefs.BreachPastLimit}
+			return p
+		}, fiefs.StateSuspended, fiefs.SuspensionLeaseBreach},
+		{"a breach in a fief already suspended", fiefs.StateSuspended, func(t *testing.T) *fiefs.Purchase {
+			t.Helper()
+			return purchase(t, 1, "100", "1")
+		}, fiefs.StateSuspended, fiefs.SuspensionKill},
+		{"a breach in a revoked fief", fiefs.StateRevoked, func(t *testing.T) *fiefs.Purchase {
+			t.Helper()
+			return purchase(t, 1, "100", "1")
+		}, fiefs.StateRevoked, ""},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			got, booking, err := reservedIn(t, tt.from).Commit("i-1", tt.fill(t))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got.State != tt.wantState || got.Suspension != tt.wantWhy {
+				t.Errorf("state %s (%q); want %s (%q)", got.State, got.Suspension, tt.wantState, tt.wantWhy)
+			}
+			if booking.Breached() != (tt.name != "a fill within its reservation") {
+				t.Errorf("breaches = %v", booking.Breaches)
+			}
+			if got.Budget.Usage().Cost.IsZero() {
+				t.Error("the fill was not booked")
+			}
+		})
+	}
+}
+
+// reservedIn returns a fief with 100 PLN reserved for i-1 while it was
+// active, then brought to state: active, suspended by a kill, or revoked.
+func reservedIn(t *testing.T, state fiefs.State) *fiefs.Fief {
+	t.Helper()
+	f := reserved(t, fiefIn(t, fiefs.StateActive), "100")
+	if state == fiefs.StateSuspended {
+		return then(t)(f.Suspend(fiefs.SuspensionKill))
+	}
+	if state == fiefs.StateRevoked {
+		return then(t)(f.Revoke())
+	}
+	return f
+}
+
+// TestRevokedFiefHandsOver checks P-24's revoked fief: fills of orders still
+// at the broker, a sale's included, are booked until their cancels are
+// confirmed, and then its holdings pass to the owner and nothing more is
+// booked to it.
+func TestRevokedFiefHandsOver(t *testing.T) {
+	t.Parallel()
+	f := fiefIn(t, fiefs.StateActive)
+	f.Budget = buy(t, &f.Budget, 10, "1000", "0")
+	f = then(t)(f.Reserve("i-1", pln(t, "500")))
+	f = then(t)(f.ReserveSale("s-1", saleReservation(t, 4, "100", "1")))
+	f = then(t)(f.Revoke())
+	f = booked(t)(f.Commit("i-1", purchase(t, 2, "200", "1")))
+	f = booked(t)(f.Sell("s-1", sale(t, 4, "400", "420", "1")))
+	f = then(t)(f.Release("i-1"))
+	f = then(t)(f.Release("s-1"))
+	handed, held, err := f.HandOver()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !held.Units[testa(t)].Equal(units(8)) || len(held.Units) != 1 {
+		t.Errorf("handed over %v; want 8 units of TESTA", held.Units)
+	}
+	equalMoney(t, "cost handed over", held.Cost, pln(t, "800"))
+	if handed.State != fiefs.StateRevoked || !handed.HandedOver || !handed.Budget.Usage().Cost.IsZero() || len(handed.Budget.Holdings()) != 0 {
+		t.Errorf("after the hand-over: %s, handed over %t, holdings %v", handed.State, handed.HandedOver, handed.Budget.Holdings())
+	}
+	for name, err := range map[string]error{
+		"commit":    errOf2(handed.Commit("i-1", purchase(t, 1, "1", "0"))),
+		"release":   errOf2(handed.Release("i-1")),
+		"hand over": errOf2(handed.HandOver()),
+	} {
+		if !errors.Is(err, fiefs.ErrBudgetClosed) {
+			t.Errorf("%s after the hand-over: err = %v; want ErrBudgetClosed", name, err)
+		}
+	}
+}
+
+// TestFiefTopUpKeepsTheLease checks that a top-up fills the shortfall and
+// never raises the lease, which only ChangeLease does (P-24's active to
+// active).
+func TestFiefTopUpKeepsTheLease(t *testing.T) {
+	t.Parallel()
+	f := fiefIn(t, fiefs.StateActive)
+	f.Budget = buy(t, &f.Budget, 10, "1000", "50")
+	topped, rest, err := f.TopUp(pln(t, "80"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	equalMoney(t, "rest", rest, pln(t, "30"))
+	equalMoney(t, "lease", topped.Budget.Lease().Amount(), pln(t, "5000"))
+	equalMoney(t, "shortfall", topped.Budget.Usage().Shortfall, pln(t, "0"))
+}
+
+// then returns a function that fails the test on a fief operation's error
+// and returns its fief.
+func then(t *testing.T) func(fiefs.Fief, ...any) *fiefs.Fief {
+	t.Helper()
+	return func(f fiefs.Fief, rest ...any) *fiefs.Fief {
+		t.Helper()
+		if err, ok := rest[len(rest)-1].(error); ok && err != nil {
+			t.Fatal(err)
+		}
+		return &f
+	}
+}
+
+// booked is then for a fill, whose booking it ignores.
+func booked(t *testing.T) func(fiefs.Fief, fiefs.Booking, error) *fiefs.Fief {
+	t.Helper()
+	return func(f fiefs.Fief, _ fiefs.Booking, err error) *fiefs.Fief {
+		t.Helper()
+		if err != nil {
+			t.Fatal(err)
+		}
+		return &f
 	}
 }

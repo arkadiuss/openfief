@@ -979,3 +979,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-688e8585fa29
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-orderin
+    to: TEST-execution-intent
+    created_at: 2026-12-23T01:44:08.479Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-583032ec1ce9

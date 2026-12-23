@@ -1329,3 +1329,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1b8076473dfb
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-accept
+    to: TEST-execution-intent
+    created_at: 2026-12-23T01:43:49.705Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eda51bd5217e
+  - type: implements
+    from: SYM-m1-execution-order-order-reconcile
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T01:47:11.770Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f3984d28c51
+  - type: covered_by
+    from: SYM-m1-execution-order-order-reconcile
+    to: TEST-execution-intent
+    created_at: 2026-12-23T01:47:11.816Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b2d93b3661b

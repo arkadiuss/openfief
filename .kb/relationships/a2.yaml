@@ -1182,3 +1182,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fe3aacd5d623
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-property-test-fillof
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T01:51:15.312Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5872d1c6d47

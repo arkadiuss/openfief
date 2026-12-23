@@ -1217,3 +1217,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7a626173b4a3
+  - type: implements
+    from: SYM-m1-execution-lifecycle-ordertransition
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T01:44:48.442Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b85199925672
+  - type: covered_by
+    from: SYM-m1-execution-lifecycle-ordertransition
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-23T01:44:48.486Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41b5ac14bb7e

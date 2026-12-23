@@ -1,22 +1,32 @@
 ---
-title: Following proposal P-25, pending the author's decision, an intent moves only along P-25's edges and every other transition is refused with a typed error
+title: An intent and its order move only along P-25's edges and every other transition is refused with a typed error
 status: open
-firmness: default
-semantic_text: Following proposal P-25, pending the author's decision, an intent and its order move only along the edges of P-25's lifecycle diagram, and every other transition is refused with a typed transition error; a rejection carries a deny, a reservation an allow or needs-approval naming it, and an intent whose policy needs the owner is never auto-approved.
+firmness: exploratory
+semantic_text: An intent and its order move only along the edges of P-25's two machines, the intent's until it is routed or its reservation released and the order's from the broker's answer until its fills are reconciled, and every other transition is refused with a typed transition error; a kill or expiry releases an unrouted reservation outright and cancels a routed or working order, releasing only what the broker confirms unfilled; a rejection carries a deny, a reservation an allow or needs-approval naming it, and an intent whose policy needs the owner is never auto-approved.
 tags:
   - control-plane
+  - proposal:P-25
 origin:
   kind: agent
-  ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
-  recorded_at: '2026-12-22T23:12:05.971Z'
+  ref: Proposal P-25 of docs/proposals/control-plane.md, pending the author's decision; design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25, 2026-12-23
+  recorded_at: '2026-12-23T01:36:37.454Z'
 semantic_inventory:
-  - claim_key: CLAIM-461EFE6A44041855
-    claim_text: Following proposal P-25, pending the author's decision, an intent and its order move only along the edges of P-25's lifecycle diagram, and every other transition is refused with a typed transition error
+  - claim_key: CLAIM-082C00DA69A06C38
+    claim_text: An intent and its order move only along the edges of P-25's two machines, the intent's until it is routed or its reservation released and the order's from the broker's answer until its fills are reconciled, and every other transition is refused with a typed transition error
     role: descriptive
     status: missing
     span:
       start: 0
-      end: 202
+      end: 274
+    subjects:
+      - execution.intent_lifecycle
+  - claim_key: CLAIM-EC5F95E848188E5F
+    claim_text: a kill or expiry releases an unrouted reservation outright and cancels a routed or working order, releasing only what the broker confirms unfilled
+    role: descriptive
+    status: missing
+    span:
+      start: 276
+      end: 422
     subjects:
       - execution.intent_lifecycle
   - claim_key: CLAIM-87F5AB9C59C4F577
@@ -24,27 +34,30 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 204
-      end: 349
+      start: 424
+      end: 569
     subjects:
       - execution.intent_lifecycle
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 7e0d6e6ab2b8a6168daf8c5878449520405cc4160c86c2939963e63a56411aa1
+semantic_source_hash: d1fdc5c32481993ca5dc6f7befbae3617ba7f5a009db03f5ad46fc0c03276f6e
 logic_claims:
-  - CLAIM-461EFE6A44041855
+  - CLAIM-082C00DA69A06C38
+  - CLAIM-EC5F95E848188E5F
   - CLAIM-87F5AB9C59C4F577
 id: REQ-execution-lifecycle
 type: req
 ---
-Following proposal P-25, pending the author's decision, an intent and its order move only along the edges of P-25's lifecycle diagram, and every other transition is refused with a typed transition error; a rejection carries a deny, a reservation an allow or needs-approval naming it, and an intent whose policy needs the owner is never auto-approved.
+An intent and its order move only along the edges of P-25's two machines, the intent's until it is routed or its reservation released and the order's from the broker's answer until its fills are reconciled, and every other transition is refused with a typed transition error; a kill or expiry releases an unrouted reservation outright and cancels a routed or working order, releasing only what the broker confirms unfilled; a rejection carries a deny, a reservation an allow or needs-approval naming it, and an intent whose policy needs the owner is never auto-approved.
 
 ## Context
 
-The coordinator session asked for pure domain code for M1's offensive agents, on a branch that does not merge until the author answers the design questions. The behaviour follows a proposal in docs/proposals/control-plane.md, which is not a decision: this requirement is default strength, records no approval, and stands only until the author decides that proposal, when it is confirmed, changed or closed. Reason not stated beyond the proposal's own text.
+The behaviour follows proposal P-25 of docs/proposals/control-plane.md, which is not a decision; the design session answered the implementer's questions on it and is updating it. This requirement is exploratory, records no approval, and stands only until the author decides it, when it is confirmed, changed or closed. Reason not stated beyond the proposal's own text.
 
 ## Source
 
-> The intent → order → fill lifecycle (P-25), with partial and final fills, cancel, reject and expire. Every edge in the diagram is tested, and every other edge is refused.
+> P-25 gains two edges: reserved → released (killed or expired before routing), and routed → cancelled (kill or expiry, with the cancel confirmed before the broker accepted).
+>
+> Split P-25 into two machines, linked by the order: the intent's (submitted, rejected, reserved, awaiting, released, routed) and the order's (working, partial, filled, cancelled, then committed and reconciled).
 
-Coordinator brief, 2026-12-22.
+Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25, 2026-12-23.

@@ -1259,3 +1259,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-266ad4dc55ac
+  - type: implements
+    from: SYM-m1-fiefs-fill-booking-breached
+    to: REQ-execution-fills-within-order
+    created_at: 2026-12-23T01:48:53.487Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7fa235bfa5e8
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-booking-breached
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T01:48:53.528Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54ee76ff034f

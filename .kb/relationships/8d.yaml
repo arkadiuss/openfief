@@ -1294,3 +1294,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-23451e65ef8e
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-book
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-23T01:47:54.808Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a80cd96668bf
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-book
+    to: REQ-execution-fills-within-order
+    created_at: 2026-12-23T01:47:54.853Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a79d008b349
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-book
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T01:47:54.893Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc00462032aa
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-withreservation
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-23T02:00:53.092Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2291ac3750d2
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-withreservation
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T02:00:53.139Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b57ced4fc7c5

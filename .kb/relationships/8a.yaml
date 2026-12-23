@@ -1140,3 +1140,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1cde134e3f7f
+  - type: implements
+    from: SYM-m1-fiefs-fill-booking
+    to: REQ-execution-fills-within-order
+    created_at: 2026-12-23T01:48:48.059Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac0d8f398d3b
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-booking
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T01:48:48.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-167ad3d9a98d

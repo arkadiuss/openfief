@@ -1,50 +1,51 @@
 ---
-title: Following proposal P-25, pending the author's decision, an intent accepts only fills within its limit and its order's remaining units
+title: An intent books every fill the broker reports, and one past its limit, its order or its reservation raises a lease breach
 status: open
-firmness: default
-semantic_text: Following proposal P-25, pending the author's decision, an intent accepts a fill only when it is positive, in the limit price's currency, at or within the limit price and for no more units than the order has left; a fill that leaves units open is a partial fill and the one that fills the rest is the final fill.
+firmness: exploratory
+semantic_text: An intent books every fill the broker reports; a fill past the limit price, or larger than its order's remaining units or its reservation, is still booked and raises a lease breach.
 tags:
   - control-plane
+  - proposal:P-25
 origin:
   kind: agent
-  ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
-  recorded_at: '2026-12-22T23:12:09.835Z'
+  ref: Proposal P-25 of docs/proposals/control-plane.md, pending the author's decision; design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25, 2026-12-23
+  recorded_at: '2026-12-23T01:36:39.999Z'
 semantic_inventory:
-  - claim_key: CLAIM-B73A1F905130311E
-    claim_text: Following proposal P-25, pending the author's decision, an intent accepts a fill only when it is positive, in the limit price's currency, at or within the limit price and for no more units than the order has left
-    role: normative
-    status: missing
-    span:
-      start: 0
-      end: 212
-    subjects:
-      - execution.fills
-  - claim_key: CLAIM-643E3460DCBD4A68
-    claim_text: a fill that leaves units open is a partial fill and the one that fills the rest is the final fill
+  - claim_key: CLAIM-9BD9AE7C3EB462BD
+    claim_text: An intent books every fill the broker reports
     role: descriptive
     status: missing
     span:
-      start: 214
-      end: 311
+      start: 0
+      end: 45
+    subjects:
+      - execution.fills
+  - claim_key: CLAIM-286669DF87B136B1
+    claim_text: a fill past the limit price, or larger than its order's remaining units or its reservation, is still booked and raises a lease breach
+    role: descriptive
+    status: missing
+    span:
+      start: 47
+      end: 180
     subjects:
       - execution.fills
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 40dee7e60e841b20ed553f96c6b638c68ac6c89d6db195724dcd5e9f97b44a8b
+semantic_source_hash: fa042a4609d136bdc586443ac896fe33dc667c38670f38c0650d7c3422b89208
 logic_claims:
-  - CLAIM-B73A1F905130311E
-  - CLAIM-643E3460DCBD4A68
+  - CLAIM-9BD9AE7C3EB462BD
+  - CLAIM-286669DF87B136B1
 id: REQ-execution-fills-within-order
 type: req
 ---
-Following proposal P-25, pending the author's decision, an intent accepts a fill only when it is positive, in the limit price's currency, at or within the limit price and for no more units than the order has left; a fill that leaves units open is a partial fill and the one that fills the rest is the final fill.
+An intent books every fill the broker reports; a fill past the limit price, or larger than its order's remaining units or its reservation, is still booked and raises a lease breach.
 
 ## Context
 
-The coordinator session asked for pure domain code for M1's offensive agents, on a branch that does not merge until the author answers the design questions. The behaviour follows a proposal in docs/proposals/control-plane.md, which is not a decision: this requirement is default strength, records no approval, and stands only until the author decides that proposal, when it is confirmed, changed or closed. Reason not stated beyond the proposal's own text.
+The behaviour follows proposal P-25 of docs/proposals/control-plane.md, which is not a decision; the design session answered the implementer's questions on it and is updating it. This requirement is exploratory, records no approval, and stands only until the author decides it, when it is confirmed, changed or closed. Reason not stated beyond the proposal's own text.
 
 ## Source
 
-> The intent → order → fill lifecycle (P-25), with partial and final fills, cancel, reject and expire.
+> A fill is the broker's fact. A fill whose cost plus fee exceeds what's left of its reservation, a fill priced past its limit, or a fill larger than its order's remaining units is booked, not refused. Commit returns a breach outcome rather than an error, and the fief moves to suspended.
 
-Coordinator brief, 2026-12-22.
+Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25, 2026-12-23.

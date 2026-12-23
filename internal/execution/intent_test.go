@@ -2,11 +2,13 @@ package execution_test
 
 import (
 	"errors"
+	"fmt"
 	"slices"
 	"testing"
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/execution"
+	"github.com/arkadiuss/openfief/internal/fiefs"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
@@ -74,8 +76,9 @@ func fill(t *testing.T, n int64, price string) *execution.Fill {
 	return &execution.Fill{Quantity: units(n), Price: pln(t, price), Fee: pln(t, "1"), At: time.Date(2026, 12, 1, 10, 0, 0, 0, time.UTC)}
 }
 
-// intentMethods maps each event of P-25 to the Intent method that applies it,
-// with arguments that fit an intent in a state the diagram leaves on it.
+// intentMethods maps each event of the intent's machine to the Intent method
+// that applies it, with arguments that fit an intent in a state the machine
+// leaves on it.
 func intentMethods(t *testing.T) map[execution.Event]func(*execution.Intent) (execution.Intent, error) {
 	t.Helper()
 	deny := decision(t, execution.OutcomeDeny, "price-band")
@@ -89,22 +92,39 @@ func intentMethods(t *testing.T) map[execution.Event]func(*execution.Intent) (ex
 		execution.EventDeny:          (*execution.Intent).Deny,
 		execution.EventExpire:        (*execution.Intent).Expire,
 		execution.EventKill:          (*execution.Intent).Kill,
-		execution.EventBrokerAccept: func(i *execution.Intent) (execution.Intent, error) {
-			return i.BrokerAccept(&execution.Order{BrokerID: "b-1", Account: "acc-1", Quantity: i.Quantity, Limit: i.Limit})
-		},
-		execution.EventBrokerReject: (*execution.Intent).BrokerReject,
-		execution.EventPartialFill:  func(i *execution.Intent) (execution.Intent, error) { return i.Fill(fill(t, 1, "99")) },
-		execution.EventFinalFill: func(i *execution.Intent) (execution.Intent, error) {
-			return i.Fill(&execution.Fill{Quantity: i.Remaining(), Price: pln(t, "99"), Fee: pln(t, "1")})
-		},
-		execution.EventCancel:    (*execution.Intent).Cancel,
-		execution.EventRelease:   (*execution.Intent).Release,
-		execution.EventCommit:    (*execution.Intent).Commit,
-		execution.EventReconcile: (*execution.Intent).Reconcile,
+		execution.EventBrokerReject:  (*execution.Intent).BrokerReject,
 	}
 }
 
-// intentIn returns the request's intent brought to state along P-25's edges.
+// orderMethods maps each event of the order's machine to the Order method
+// that applies it, with arguments that fit an order in a state the machine
+// leaves on it.
+func orderMethods(t *testing.T) map[execution.Event]func(*execution.Order) (execution.Order, error) {
+	t.Helper()
+	fillWith := func(f func(o *execution.Order) *execution.Fill) func(*execution.Order) (execution.Order, error) {
+		return func(o *execution.Order) (execution.Order, error) {
+			next, _, err := o.Fill(f(o))
+			if err != nil {
+				return execution.Order{}, fmt.Errorf("filling: %w", err)
+			}
+			return next, nil
+		}
+	}
+	return map[execution.Event]func(*execution.Order) (execution.Order, error){
+		execution.EventPartialFill: fillWith(func(*execution.Order) *execution.Fill { return fill(t, 1, "99") }),
+		execution.EventFinalFill: fillWith(func(o *execution.Order) *execution.Fill {
+			return &execution.Fill{Quantity: o.Remaining(), Price: pln(t, "99"), Fee: pln(t, "1")}
+		}),
+		execution.EventCancel:    (*execution.Order).Cancel,
+		execution.EventKill:      (*execution.Order).Kill,
+		execution.EventExpire:    (*execution.Order).Expire,
+		execution.EventCommit:    (*execution.Order).Commit,
+		execution.EventReconcile: (*execution.Order).Reconcile,
+	}
+}
+
+// intentIn returns the request's intent brought to state along the intent's
+// machine.
 func intentIn(t *testing.T, state execution.State) *execution.Intent {
 	t.Helper()
 	i, err := execution.Submit(request(t))
@@ -117,17 +137,8 @@ func intentIn(t *testing.T, state execution.State) *execution.Intent {
 		execution.StateReserved:         {execution.EventReserve},
 		execution.StateAwaitingApproval: {execution.EventReserve, execution.EventAwaitApproval},
 		execution.StateReleased:         {execution.EventReserve, execution.EventAwaitApproval, execution.EventDeny},
+		execution.StateRouted:           {execution.EventReserve, execution.EventAutoApprove},
 	}
-	routed := []execution.Event{execution.EventReserve, execution.EventAutoApprove}
-	working := slices.Concat(routed, []execution.Event{execution.EventBrokerAccept})
-	committed := slices.Concat(working, []execution.Event{execution.EventFinalFill, execution.EventCommit})
-	paths[execution.StateRouted] = routed
-	paths[execution.StateWorking] = working
-	paths[execution.StatePartiallyFilled] = slices.Concat(working, []execution.Event{execution.EventPartialFill})
-	paths[execution.StateFilled] = slices.Concat(working, []execution.Event{execution.EventFinalFill})
-	paths[execution.StateCancelled] = slices.Concat(working, []execution.Event{execution.EventCancel})
-	paths[execution.StateCommitted] = committed
-	paths[execution.StateReconciled] = slices.Concat(committed, []execution.Event{execution.EventReconcile})
 	methods := intentMethods(t)
 	for _, event := range paths[state] {
 		if i, err = methods[event](&i); err != nil {
@@ -140,92 +151,229 @@ func intentIn(t *testing.T, state execution.State) *execution.Intent {
 	return &i
 }
 
-// TestIntentMethodsFollowP25 exercises every edge of P-25's diagram through
-// the Intent method that takes it, and checks that the same method is refused
-// with a *TransitionError in every state the diagram draws no such edge from.
+// accept returns the working order the broker accepted for routed intent i.
+func accept(t *testing.T, i *execution.Intent) *execution.Order {
+	t.Helper()
+	o, err := i.Accept(&execution.Order{BrokerID: "b-1", Account: "acc-1", Quantity: i.Quantity, Limit: i.Limit})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return &o
+}
+
+// orderIn returns the request's order brought to state along the order's
+// machine, from the broker's acceptance.
+func orderIn(t *testing.T, state execution.OrderState) *execution.Order {
+	t.Helper()
+	o := accept(t, intentIn(t, execution.StateRouted))
+	filled := []execution.Event{execution.EventFinalFill}
+	committed := slices.Concat(filled, []execution.Event{execution.EventCommit})
+	paths := map[execution.OrderState][]execution.Event{
+		execution.OrderWorking:         nil,
+		execution.OrderPartiallyFilled: {execution.EventPartialFill},
+		execution.OrderFilled:          filled,
+		execution.OrderCancelled:       {execution.EventCancel},
+		execution.OrderCommitted:       committed,
+		execution.OrderReconciled:      slices.Concat(committed, []execution.Event{execution.EventReconcile}),
+	}
+	methods := orderMethods(t)
+	for _, event := range paths[state] {
+		next, err := methods[event](o)
+		if err != nil {
+			t.Fatalf("bringing an order to %s: %s: %v", state, event, err)
+		}
+		o = &next
+	}
+	if o.State != state {
+		t.Fatalf("path to %s ended in %s", state, o.State)
+	}
+	return o
+}
+
+// TestIntentMethodsFollowP25 exercises every edge of the intent's machine
+// through the Intent method that takes it, and checks that the same method is
+// refused with a *TransitionError in every state the machine draws no such
+// edge from.
 func TestIntentMethodsFollowP25(t *testing.T) {
 	t.Parallel()
 	for _, from := range execution.States() {
-		for _, event := range execution.Events() {
+		for event, method := range intentMethods(t) {
 			t.Run(string(from)+"/"+string(event), func(t *testing.T) {
 				t.Parallel()
-				checkIntentMethod(t, from, event)
+				before := intentIn(t, from)
+				got, err := method(before)
+				want, allowed := p25Intent()[from][event]
+				checkMethod(t, got.State, err, want, allowed, isTransitionError[*execution.TransitionError])
+				if before.State != from {
+					t.Errorf("the method changed the intent it was called on: %s", before.State)
+				}
 			})
 		}
 	}
 }
 
-// checkIntentMethod applies event's method to an intent in state from and
-// checks the outcome against P-25.
-func checkIntentMethod(t *testing.T, from execution.State, event execution.Event) {
-	t.Helper()
-	before := intentIn(t, from)
-	got, err := intentMethods(t)[event](before)
-	want, allowed := p25()[from][event]
-	if !allowed {
-		if _, ok := errors.AsType[*execution.TransitionError](err); !ok {
-			t.Fatalf("err = %v; want a *TransitionError", err)
+// TestOrderMethodsFollowP25 does the same for the order's machine and the
+// methods of Order.
+func TestOrderMethodsFollowP25(t *testing.T) {
+	t.Parallel()
+	for _, from := range execution.OrderStates() {
+		for event, method := range orderMethods(t) {
+			t.Run(string(from)+"/"+string(event), func(t *testing.T) {
+				t.Parallel()
+				before := orderIn(t, from)
+				got, err := method(before)
+				want, allowed := p25Order()[from][event]
+				checkMethod(t, got.State, err, want, allowed, isTransitionError[*execution.OrderTransitionError])
+				if before.State != from {
+					t.Errorf("the method changed the order it was called on: %s", before.State)
+				}
+			})
 		}
-		return
-	}
-	if err != nil || got.State != want {
-		t.Fatalf("state = %q, err = %v; want %q", got.State, err, want)
-	}
-	if before.State != from {
-		t.Errorf("the method changed the intent it was called on: %s", before.State)
 	}
 }
 
-// TestIntentFillsAccumulate walks a buy through two partial fills and a final
-// one, then commits and reconciles it.
-func TestIntentFillsAccumulate(t *testing.T) {
+// TestIntentStartsItsOrder checks the edges that link the two machines in
+// every intent state: only a routed intent starts an order, working once the
+// broker accepts it, or cancelled when a kill or an expiry is confirmed
+// before that; an agent's cancel starts none.
+func TestIntentStartsItsOrder(t *testing.T) {
 	t.Parallel()
-	i := intentIn(t, execution.StateWorking)
+	starts := map[execution.Event]func(*execution.Intent) (execution.Order, error){
+		execution.EventBrokerAccept: func(i *execution.Intent) (execution.Order, error) {
+			return i.Accept(&execution.Order{BrokerID: "b-1", Quantity: i.Quantity, Limit: i.Limit})
+		},
+		execution.EventKill:   func(i *execution.Intent) (execution.Order, error) { return i.CancelBeforeAccept(execution.EventKill) },
+		execution.EventExpire: func(i *execution.Intent) (execution.Order, error) { return i.CancelBeforeAccept(execution.EventExpire) },
+		execution.EventCancel: func(i *execution.Intent) (execution.Order, error) { return i.CancelBeforeAccept(execution.EventCancel) },
+	}
+	for _, from := range execution.States() {
+		for event, start := range starts {
+			t.Run(string(from)+"/"+string(event), func(t *testing.T) {
+				t.Parallel()
+				o, err := start(intentIn(t, from))
+				want, allowed := p25Start()[event]
+				checkMethod(t, o.State, err, want, allowed && from == execution.StateRouted, isTransitionError[*execution.TransitionError])
+				if err == nil && (o.Intent != "intent-1" || o.Side != execution.SideBuy || !o.Remaining().Equal(units(10))) {
+					t.Errorf("order %+v; want intent-1's buy of 10 units", o)
+				}
+			})
+		}
+	}
+}
+
+// checkMethod checks a method's outcome: the state it leads to when the
+// machine draws its edge, and otherwise an error refused recognizes.
+func checkMethod[S ~string](t *testing.T, got S, err error, want S, allowed bool, refused func(error) bool) {
+	t.Helper()
+	if !allowed {
+		if !refused(err) {
+			t.Fatalf("err = %v; want a transition error", err)
+		}
+		return
+	}
+	if err != nil || got != want {
+		t.Fatalf("state = %q, err = %v; want %q", got, err, want)
+	}
+}
+
+// isTransitionError says whether err is an E.
+func isTransitionError[E error](err error) bool {
+	_, ok := errors.AsType[E](err)
+	return ok
+}
+
+// TestOrderFillsAccumulate walks a buy through two partial fills and a final
+// one, then commits and reconciles it.
+func TestOrderFillsAccumulate(t *testing.T) {
+	t.Parallel()
+	o := orderIn(t, execution.OrderWorking)
 	steps := []struct {
 		fill           *execution.Fill
-		state          execution.State
+		state          execution.OrderState
 		filled, rest   int64
 		cumulativeCost string
 	}{
-		{fill(t, 3, "100"), execution.StatePartiallyFilled, 3, 7, "300"},
-		{fill(t, 3, "98.50"), execution.StatePartiallyFilled, 6, 4, "595.50"},
-		{fill(t, 4, "99"), execution.StateFilled, 10, 0, "991.50"},
+		{fill(t, 3, "100"), execution.OrderPartiallyFilled, 3, 7, "300"},
+		{fill(t, 3, "98.50"), execution.OrderPartiallyFilled, 6, 4, "595.50"},
+		{fill(t, 4, "99"), execution.OrderFilled, 10, 0, "991.50"},
 	}
 	for n, s := range steps {
-		next, err := i.Fill(s.fill)
-		if err != nil {
-			t.Fatalf("fill %d: %v", n, err)
+		next, breaches, err := o.Fill(s.fill)
+		if err != nil || len(breaches) != 0 {
+			t.Fatalf("fill %d: %v, %v", n, breaches, err)
 		}
-		i = &next
-		cost := fillsCost(t, i)
-		if i.State != s.state || !i.Filled().Equal(units(s.filled)) || !i.Remaining().Equal(units(s.rest)) || !cost.Equal(pln(t, s.cumulativeCost)) {
-			t.Fatalf("after fill %d: state %s, filled %s, rest %s, cost %s", n, i.State, i.Filled(), i.Remaining(), cost)
+		o = &next
+		if cost := fillsCost(t, o); o.State != s.state || !o.Filled().Equal(units(s.filled)) || !o.Remaining().Equal(units(s.rest)) || !cost.Equal(pln(t, s.cumulativeCost)) {
+			t.Fatalf("after fill %d: state %s, filled %s, rest %s, cost %s", n, o.State, o.Filled(), o.Remaining(), cost)
 		}
 	}
-	committed, err := i.Commit()
+	reconcile(t, o)
+}
+
+// reconcile commits and reconciles a filled order, or fails the test.
+func reconcile(t *testing.T, o *execution.Order) {
+	t.Helper()
+	committed, err := o.Commit()
 	if err != nil {
 		t.Fatal(err)
 	}
-	if reconciled, err := committed.Reconcile(); err != nil || reconciled.State != execution.StateReconciled {
+	if reconciled, err := committed.Reconcile(); err != nil || reconciled.State != execution.OrderReconciled {
 		t.Fatalf("Reconcile = %s, %v; want reconciled", reconciled.State, err)
 	}
 }
 
-// fillsCost returns the cost of i's fills before fees.
-func fillsCost(t *testing.T, i *execution.Intent) kernel.Money {
+// fillsCost returns the cost of o's fills before fees.
+func fillsCost(t *testing.T, o *execution.Order) kernel.Money {
 	t.Helper()
 	cost := pln(t, "0")
-	for k := range i.Fills {
+	for k := range o.Fills {
 		var err error
-		if cost, err = cost.Add(i.Fills[k].Cost()); err != nil {
+		if cost, err = cost.Add(o.Fills[k].Cost()); err != nil {
 			t.Fatal(err)
 		}
 	}
 	return cost
 }
 
-// TestIntentRefusesBadFills checks the fills a working buy and sell refuse.
-func TestIntentRefusesBadFills(t *testing.T) {
+// TestOrderBooksEveryFill checks that a fill is the broker's fact: one past
+// the limit or the order's remaining units is booked, as the final fill when
+// it fills the rest, with the breaches it raises.
+func TestOrderBooksEveryFill(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name     string
+		side     execution.Side
+		fill     *execution.Fill
+		state    execution.OrderState
+		breaches []fiefs.Breach
+	}{
+		{"a buy at its limit", execution.SideBuy, fill(t, 1, "100"), execution.OrderPartiallyFilled, nil},
+		{"a sale at its limit", execution.SideSell, fill(t, 1, "100"), execution.OrderPartiallyFilled, nil},
+		{"a buy above its limit", execution.SideBuy, fill(t, 1, "100.01"), execution.OrderPartiallyFilled, []fiefs.Breach{fiefs.BreachPastLimit}},
+		{"a sale below its limit", execution.SideSell, fill(t, 1, "99.99"), execution.OrderPartiallyFilled, []fiefs.Breach{fiefs.BreachPastLimit}},
+		{"more than the order has left", execution.SideBuy, fill(t, 11, "99"), execution.OrderFilled, []fiefs.Breach{fiefs.BreachPastOrder}},
+		{"both", execution.SideBuy, fill(t, 12, "101"), execution.OrderFilled, []fiefs.Breach{fiefs.BreachPastLimit, fiefs.BreachPastOrder}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			r := request(t)
+			r.Side = tt.side
+			o := working(t, r)
+			got, breaches, err := o.Fill(tt.fill)
+			if err != nil || got.State != tt.state || !slices.Equal(breaches, tt.breaches) || !got.Filled().Equal(tt.fill.Quantity) {
+				t.Fatalf("state %s, breaches %v, filled %s, err %v; want %s, %v", got.State, breaches, got.Filled(), err, tt.state, tt.breaches)
+			}
+			if !got.Remaining().IsZero() && tt.state == execution.OrderFilled {
+				t.Errorf("an overfilled order has %s left", got.Remaining())
+			}
+		})
+	}
+}
+
+// TestOrderRefusesUnbookableFills checks the fills a working order cannot
+// book at all.
+func TestOrderRefusesUnbookableFills(t *testing.T) {
 	t.Parallel()
 	usd, err := kernel.ParseCurrency("USD")
 	if err != nil {
@@ -233,44 +381,38 @@ func TestIntentRefusesBadFills(t *testing.T) {
 	}
 	tests := []struct {
 		name string
-		side execution.Side
 		fill *execution.Fill
 	}{
-		{"a buy above its limit", execution.SideBuy, fill(t, 1, "100.01")},
-		{"a sale below its limit", execution.SideSell, fill(t, 1, "99.99")},
-		{"more than the order has left", execution.SideBuy, fill(t, 11, "99")},
-		{"no units", execution.SideBuy, fill(t, 0, "99")},
-		{"no price", execution.SideBuy, &execution.Fill{Quantity: units(1), Price: pln(t, "0"), Fee: pln(t, "0")}},
-		{"a negative fee", execution.SideBuy, &execution.Fill{Quantity: units(1), Price: pln(t, "99"), Fee: pln(t, "-1")}},
-		{"a price in another currency", execution.SideBuy, &execution.Fill{Quantity: units(1), Price: kernel.NewMoney(kernel.NewDecimal(99, 0), usd), Fee: pln(t, "0")}},
+		{"no units", fill(t, 0, "99")},
+		{"no price", &execution.Fill{Quantity: units(1), Price: pln(t, "0"), Fee: pln(t, "0")}},
+		{"a negative fee", &execution.Fill{Quantity: units(1), Price: pln(t, "99"), Fee: pln(t, "-1")}},
+		{"a price in another currency", &execution.Fill{Quantity: units(1), Price: kernel.NewMoney(kernel.NewDecimal(99, 0), usd), Fee: pln(t, "0")}},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
-			r := request(t)
-			r.Side = tt.side
-			i := working(t, r)
-			if _, err := i.Fill(tt.fill); !errors.Is(err, execution.ErrInvalidFill) {
+			o := working(t, request(t))
+			if _, _, err := o.Fill(tt.fill); !errors.Is(err, execution.ErrInvalidFill) {
 				t.Fatalf("err = %v; want ErrInvalidFill", err)
 			}
 		})
 	}
 }
 
-// working returns r's intent with its order working at the broker.
-func working(t *testing.T, r *execution.Request) *execution.Intent {
+// working returns the order of r's intent, working at the broker.
+func working(t *testing.T, r *execution.Request) *execution.Order {
 	t.Helper()
 	i, err := execution.Submit(r)
 	if err != nil {
 		t.Fatal(err)
 	}
 	methods := intentMethods(t)
-	for _, event := range []execution.Event{execution.EventReserve, execution.EventAutoApprove, execution.EventBrokerAccept} {
+	for _, event := range []execution.Event{execution.EventReserve, execution.EventAutoApprove} {
 		if i, err = methods[event](&i); err != nil {
 			t.Fatal(err)
 		}
 	}
-	return &i
+	return accept(t, &i)
 }
 
 // TestIntentGuards checks what an edge needs of the intent beyond its state:
@@ -318,12 +460,12 @@ func TestIntentGuards(t *testing.T) {
 		{"accepting an order for another quantity", func(t *testing.T) error {
 			t.Helper()
 			i := intentIn(t, execution.StateRouted)
-			return errOf(i.BrokerAccept(&execution.Order{BrokerID: "b-1", Quantity: units(11), Limit: i.Limit}))
+			return errOf(i.Accept(&execution.Order{BrokerID: "b-1", Quantity: units(11), Limit: i.Limit}))
 		}, execution.ErrInvalidOrder},
 		{"accepting an order with no broker ID", func(t *testing.T) error {
 			t.Helper()
 			i := intentIn(t, execution.StateRouted)
-			return errOf(i.BrokerAccept(&execution.Order{Quantity: i.Quantity, Limit: i.Limit}))
+			return errOf(i.Accept(&execution.Order{Quantity: i.Quantity, Limit: i.Limit}))
 		}, execution.ErrInvalidOrder},
 	}
 	for _, tt := range tests {
@@ -365,41 +507,57 @@ func TestSubmitRefusesInvalidRequests(t *testing.T) {
 	}
 }
 
-// TestToReserve checks what the lease reserves for an intent (P-13): a buy's
-// notional plus its fee allowance, a sale's fee allowance only.
+// TestToReserve checks what the lease reserves for a buy (P-13): its
+// notional plus its fee allowance.
 func TestToReserve(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
 		name string
-		side execution.Side
 		fee  string
 		want string
 	}{
-		{"a buy", execution.SideBuy, "5", "1005"},
-		{"a buy with no fee", execution.SideBuy, "0", "1000"},
-		{"a sale", execution.SideSell, "5", "5"},
+		{"a buy", "5", "1005"},
+		{"a buy with no fee", "0", "1000"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
-			r := request(t)
-			r.Side = tt.side
-			i, err := execution.Submit(r)
-			if err != nil {
-				t.Fatal(err)
-			}
+			i := intentIn(t, execution.StateSubmitted)
 			got, err := i.ToReserve(pln(t, tt.fee))
 			if err != nil || !got.Equal(pln(t, tt.want)) {
 				t.Fatalf("ToReserve = %s, %v; want %s", got, err, tt.want)
 			}
 		})
 	}
-	i, err := execution.Submit(request(t))
+	buy := intentIn(t, execution.StateSubmitted)
+	if _, err := buy.ToReserve(pln(t, "-1")); !errors.Is(err, execution.ErrInvalidIntent) {
+		t.Errorf("a negative fee allowance: err = %v; want ErrInvalidIntent", err)
+	}
+	if _, err := buy.ToReserveSale(pln(t, "1")); !errors.Is(err, execution.ErrInvalidIntent) {
+		t.Errorf("a buy's sale reservation: err = %v; want ErrInvalidIntent", err)
+	}
+}
+
+// TestToReserveSale checks what the lease reserves for a sale (P-13): its fee
+// allowance and the units it sells at its limit.
+func TestToReserveSale(t *testing.T) {
+	t.Parallel()
+	r := request(t)
+	r.Side = execution.SideSell
+	sale, err := execution.Submit(r)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := i.ToReserve(pln(t, "-1")); !errors.Is(err, execution.ErrInvalidIntent) {
-		t.Errorf("a negative fee allowance: err = %v; want ErrInvalidIntent", err)
+	got, err := sale.ToReserveSale(pln(t, "5"))
+	want := fiefs.SaleReservation{Instrument: instrument(t), Units: units(10), Limit: pln(t, "100"), Fee: pln(t, "5")}
+	if err != nil || got.Instrument != want.Instrument || !got.Units.Equal(want.Units) || !got.Limit.Equal(want.Limit) || !got.Fee.Equal(want.Fee) {
+		t.Errorf("ToReserveSale = %+v, %v; want %+v", got, err, want)
+	}
+	if _, err := sale.ToReserve(pln(t, "5")); !errors.Is(err, execution.ErrInvalidIntent) {
+		t.Errorf("a sale's buy reservation: err = %v; want ErrInvalidIntent", err)
+	}
+	if _, err := sale.ToReserveSale(pln(t, "-1")); !errors.Is(err, execution.ErrInvalidIntent) {
+		t.Errorf("a sale's negative fee allowance: err = %v; want ErrInvalidIntent", err)
 	}
 }
 

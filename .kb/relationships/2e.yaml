@@ -1350,3 +1350,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3585c3f6220c
+  - type: implements
+    from: SYM-m1-execution-lifecycle-orderlifecycle
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T01:45:23.150Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e73095e2931c
+  - type: covered_by
+    from: SYM-m1-execution-lifecycle-orderlifecycle
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-23T01:45:23.193Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3462ac303ab7

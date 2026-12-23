@@ -1280,3 +1280,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7970960c627f
+  - type: implements
+    from: SYM-m1-execution-order-fill
+    to: REQ-execution-fills-within-order
+    created_at: 2026-12-23T01:46:18.575Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd219621948d
+  - type: covered_by
+    from: SYM-m1-execution-order-fill
+    to: TEST-execution-intent
+    created_at: 2026-12-23T01:46:18.614Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-065b17b5c562

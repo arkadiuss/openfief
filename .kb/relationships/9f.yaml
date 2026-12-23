@@ -993,3 +993,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a424eec722a2
+  - type: executable_for
+    from: SYM-m1-fiefs-helpers-test-mustbook
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T01:49:59.418Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-703c69f719b2

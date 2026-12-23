@@ -1070,3 +1070,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ab8585b6877b
+  - type: executable_for
+    from: SYM-m1-execution-lifecycle-test-testorderstartfollowsp25
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-23T01:45:34.415Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8309b5e60b2e
