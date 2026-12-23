@@ -1287,3 +1287,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c0306351eea5
+  - type: specified_by
+    from: REQ-execution-settled-late-fill
+    to: SCEN-execution-owner-settles
+    created_at: 2026-12-23T16:04:55.905Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82c45100fe65

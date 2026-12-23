@@ -1315,3 +1315,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-295eb9d79c9e
+  - type: executable_for
+    from: SYM-m1-execution-correction-test-checkunblocked
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:10:31.587Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-823b29dd8bf7

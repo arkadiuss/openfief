@@ -1084,3 +1084,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3f2e05a3766f
+  - type: executable_for
+    from: SYM-m1-execution-correction-test-checkrecorded
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:09:14.381Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be913e1b8be3

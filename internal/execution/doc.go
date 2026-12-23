@@ -18,6 +18,10 @@
 //     cancel confirmation, final fill or commit, and one past the limit, the order's
 //     remaining units or what the cancel confirmed filled raises a breach for
 //     the fief (fiefs.Breach).
+//   - P-82, an order the broker over-reports, still a proposal: a later
+//     confirmation corrects an earlier one (Order.Correct), and the owner
+//     settles an order whose confirmed fills never come at what is booked
+//     (Order.SettleAtBooked).
 //   - D-268 and D-269: a changed mode's effect on the intents not yet routed,
 //     and none waiting when a fief leaves manual (ChangeMode).
 //   - P-26, the control-plane entities, still a proposal: the fields of

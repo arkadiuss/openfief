@@ -268071,3 +268071,445 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-execution-mode
+  - id: SYM-m1-execution-correction-confirmation
+    title: Confirmation
+    status: active
+    sourceFile: internal/execution/correction.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:05:00.711Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-corrections
+  - id: SYM-m1-execution-correction-correction
+    title: Correction
+    status: active
+    sourceFile: internal/execution/correction.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:05:06.618Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-corrections
+  - id: SYM-m1-execution-correction-corrected
+    title: Corrected
+    status: active
+    sourceFile: internal/execution/correction.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:05:12.395Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-corrections
+  - id: SYM-m1-execution-correction-settlement
+    title: Settlement
+    status: active
+    sourceFile: internal/execution/correction.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:05:18.491Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-owner-settles
+  - id: SYM-m1-execution-correction-order-correct
+    title: Order.Correct
+    status: active
+    sourceFile: internal/execution/correction.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:05:25.408Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-corrections
+  - id: SYM-m1-execution-correction-order-settleatbooked
+    title: Order.SettleAtBooked
+    status: active
+    sourceFile: internal/execution/correction.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:05:31.535Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-owner-settles
+  - id: SYM-m1-execution-correction-order-cancelconfirmed
+    title: Order.cancelConfirmed
+    status: active
+    sourceFile: internal/execution/correction.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:05:37.316Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-corrections
+  - id: SYM-m1-execution-correction-order-repeats
+    title: Order.repeats
+    status: active
+    sourceFile: internal/execution/correction.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:05:42.911Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-corrections
+  - id: SYM-m1-execution-correction-order-kept
+    title: Order.kept
+    status: active
+    sourceFile: internal/execution/correction.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:05:48.468Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-corrections
+  - id: SYM-m1-execution-correction-order-unfilled
+    title: Order.unfilled
+    status: active
+    sourceFile: internal/execution/correction.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:05:55.395Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-corrections
+  - id: SYM-m1-execution-correction-order-checkconfirmation
+    title: Order.checkConfirmation
+    status: active
+    sourceFile: internal/execution/correction.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:06:02.745Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-corrections
+  - id: SYM-m1-execution-correction-order-checkcorrection
+    title: Order.checkCorrection
+    status: active
+    sourceFile: internal/execution/correction.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:06:09.954Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-corrections
+  - id: SYM-m1-execution-order-order-unreported
+    title: Order.unreported
+    status: active
+    sourceFile: internal/execution/order.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:06:17.057Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-settled-late-fill
+  - id: SYM-m1-execution-order-smaller
+    title: smaller
+    status: active
+    sourceFile: internal/execution/order.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:06:23.865Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-corrections
+  - id: SYM-m1-execution-correction-test-confirmedat
+    title: confirmedAt
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:06:30.359Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-confirms
+    title: confirms
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:06:37.490Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-overreported
+    title: overReported
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:09:00.506Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-testcorrect
+    title: TestCorrect
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:09:06.160Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-checkrecorded
+    title: checkRecorded
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:09:11.609Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-samecorrection
+    title: sameCorrection
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:09:16.797Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-testcorrectrepeats
+    title: TestCorrectRepeats
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:09:22.291Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-corrected
+    title: corrected
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:09:27.752Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-testcorrectrefuses
+    title: TestCorrectRefuses
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:09:33.188Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-owneractor
+    title: ownerActor
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:09:38.594Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-testsettleatbooked
+    title: TestSettleAtBooked
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:09:44.281Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-testsettleatbookedrefuses
+    title: TestSettleAtBookedRefuses
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:09:49.883Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-testcorrectaftersettling
+    title: TestCorrectAfterSettling
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:09:55.475Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-stuck
+    title: stuck
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:10:00.985Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-bookon
+    title: bookOn
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:10:06.678Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-bookedon
+    title: bookedOn
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:10:12.473Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-end
+    title: end
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:10:17.564Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-teststuckorderends
+    title: TestStuckOrderEnds
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:10:23.175Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-checkunblocked
+    title: checkUnblocked
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:10:28.749Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-settledandactive
+    title: settledAndActive
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:10:34.126Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-testmissingfillturnsup
+    title: TestMissingFillTurnsUp
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:10:40.655Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-testcorrectionsreleaseonce
+    title: TestCorrectionsReleaseOnce
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:10:46.659Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction

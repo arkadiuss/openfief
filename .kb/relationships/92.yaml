@@ -1301,3 +1301,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0f5b93813047
+  - type: implements
+    from: SYM-m1-execution-correction-corrected
+    to: REQ-execution-corrections
+    created_at: 2026-12-23T16:05:15.793Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db8d310bd5f0
+  - type: covered_by
+    from: SYM-m1-execution-correction-corrected
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:05:15.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2eb3b2533c06

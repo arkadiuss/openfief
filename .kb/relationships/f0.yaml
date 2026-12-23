@@ -1217,3 +1217,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-58462ca68b40
+  - type: implements
+    from: SYM-m1-execution-correction-order-settleatbooked
+    to: REQ-execution-owner-settles
+    created_at: 2026-12-23T16:05:34.837Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd71a6369473
+  - type: covered_by
+    from: SYM-m1-execution-correction-order-settleatbooked
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:05:34.874Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5cb750c389b
+  - type: implements
+    from: SYM-m1-execution-correction-order-checkconfirmation
+    to: REQ-execution-corrections
+    created_at: 2026-12-23T16:06:06.584Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32602699f288
+  - type: covered_by
+    from: SYM-m1-execution-correction-order-checkconfirmation
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:06:06.677Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9ee4e9653d4
