@@ -1,7 +1,7 @@
 - **Upgrading from 2026.11.0-alpha.2.** Follow [Upgrade](https://openfief.dev/docs/guides/install/#upgrade):
   - **Back up the database first.** The core migrates stored data when it starts, and a migration only moves forward. This release has one: `modelrouter/0006` adds two columns to the Ask box's short-lived question tickets.
   - **Your database file needs no change:** `openfief-db.yaml` is the same as alpha.2's.
-  - **SpiceDB moves from 1.57.1 to 1.58.0** with the install, and its own stored schema stays as it is. The bundled CloudNativePG manifest moves from 1.30.1 to 1.30.2: if OpenFief's is the one you run, check and apply it first (step 3). Your database keeps the PostgreSQL image it runs.
+  - **SpiceDB moves from 1.57.1 to 1.58.0** with the install, and its own stored schema stays as it is. The bundled CloudNativePG manifest moves from 1.30.1 to 1.30.2: if OpenFief's is the one you run, check and apply it first, and **wait for the database to restart before you go on** (step 3). The restart can take 3 minutes, and OpenFief is unavailable meanwhile. Your database keeps the PostgreSQL image it runs.
   - **No breaking API change**, and no flag or command was removed.
 - **Upgrading from 2026.11.0-alpha.1.** Read [alpha.2's notes](https://github.com/arkadiuss/openfief/releases/tag/2026.11.0-alpha.2) too: SpiceDB needs its role and database in your `openfief-db.yaml` before you apply the install.
 - **Name the version when you install a plugin:** `openfief plugin install ui --version 2026.11.0-alpha.3`. The catalog keeps every release's plugins, so a name alone is refused once several releases share it. alpha.2's CLI has no `--version` and takes the image instead.
