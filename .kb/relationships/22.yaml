@@ -1203,3 +1203,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d64873c4c480
+  - type: implements
+    from: SYM-ask-followups-internal-modelrouter-app-router-unsenterror
+    to: REQ-models-ask-question-limits
+    created_at: 2026-12-23T09:05:51.632Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-180b45071159
+  - type: covered_by
+    from: SYM-ask-followups-internal-modelrouter-app-router-unsenterror
+    to: TEST-models-ask-door-unsent-given-back
+    created_at: 2026-12-23T09:05:51.668Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac232124cda7

@@ -1,7 +1,11 @@
 package modelrouter
 
 import (
+	"crypto/sha256"
+	"encoding/binary"
+	"encoding/hex"
 	"errors"
+	"fmt"
 	"slices"
 	"time"
 )
@@ -23,6 +27,11 @@ var (
 	// the core could no longer say which tool made it (AskRequestTiers), and
 	// the answer is withheld.
 	ErrAskToolCallID = errors.New("a tool call of the model's answer has no ID or one the question already holds")
+	// ErrAskOtherConversation reports a call that presents a question's ticket
+	// but does not continue that question's conversation: its messages don't
+	// start with those of the question's previous call (AskTicket.Continue).
+	// The ticket is not valid for it, so it is ErrNoAskTicket.
+	ErrAskOtherConversation = fmt.Errorf("%w: the call does not continue its question's conversation", ErrNoAskTicket)
 )
 
 // AskCap names one of the caps of a question.
@@ -112,6 +121,11 @@ type AskTicket struct {
 	// that produced it did not offer. A tool result is believed to answer only
 	// one of them (AskRequestTiers).
 	HandedCalls map[string]string
+	// Conversation is the digest of the messages of the question's latest
+	// call, and Messages how many it held; "" and 0 before its first call.
+	// Every later call must start with those messages (Continue).
+	Conversation string
+	Messages     int
 }
 
 // NewAskTicket returns the ticket of a question session asks at now, under
@@ -121,9 +135,11 @@ func NewAskTicket(session string, opinions bool, now time.Time, caps AskCaps) As
 }
 
 // AskCall is one call a ticket let through: the most output tokens it may
-// use, which it reserved.
+// use, which it reserved, and whether it offers tools, which counted it as a
+// round that does.
 type AskCall struct {
 	MaxOutputTokens int64
+	OffersTools     bool
 }
 
 // Take decides one call of the question at now, by session, that offers tools
@@ -140,7 +156,7 @@ func (t *AskTicket) Take(now time.Time, session string, offersTools bool, reques
 	if err := t.refusal(now, session, offersTools); err != nil {
 		return AskCall{}, err
 	}
-	call := AskCall{MaxOutputTokens: t.Caps.OutputTokens - t.OutputTokens}
+	call := AskCall{MaxOutputTokens: t.Caps.OutputTokens - t.OutputTokens, OffersTools: offersTools}
 	if requested > 0 && requested < call.MaxOutputTokens {
 		call.MaxOutputTokens = requested
 	}
@@ -184,6 +200,69 @@ func (t *AskTicket) Settle(call AskCall, offered []Tool, toolCalls []ToolCall, o
 		t.HandedCalls[tc.ID] = name
 	}
 	return nil
+}
+
+// Release gives back what Take counted for call, which reached no model: the
+// router refused it before it sent anything, for the day's budget, a price it
+// couldn't count, too many calls at once or the settings. Such a call spent
+// nothing, so it takes none of the question's model calls, rounds or output
+// tokens. A call a model was sent is settled (Settle), never released.
+func (t *AskTicket) Release(call AskCall) {
+	t.ModelCalls = max(t.ModelCalls-1, 0)
+	if call.OffersTools {
+		t.ToolRounds = max(t.ToolRounds-1, 0)
+	}
+	t.OutputTokens = max(t.OutputTokens-call.MaxOutputTokens, 0)
+}
+
+// Continue binds t to the conversation of msgs, the messages of a call of its
+// question, so the ticket serves the one question it was admitted for. The
+// first call fixes them; every later call must start with the messages of the
+// call before it, unchanged and in order, and may add more, as a tool loop
+// does (ErrAskOtherConversation when it doesn't). t then holds msgs as the
+// latest. A message is compared by its role, its text, the call it answers
+// and the tool calls it holds, never by the data tier it is labelled with,
+// which the core doesn't read (AskRequestTiers). The ticket keeps a digest of
+// them, never their text.
+func (t *AskTicket) Continue(msgs []Message) error {
+	digests := conversationDigests(msgs)
+	if t.Conversation != "" && (t.Messages > len(msgs) || digests[t.Messages] != t.Conversation) {
+		return ErrAskOtherConversation
+	}
+	t.Conversation, t.Messages = digests[len(msgs)], len(msgs)
+	return nil
+}
+
+// conversationDigests returns, for each n from 0 to len(msgs), the digest of
+// msgs[:n]: a SHA-256 chained over each message, in lower-case hex.
+func conversationDigests(msgs []Message) []string {
+	out := make([]string, 0, len(msgs)+1)
+	sum := sha256.Sum256(nil)
+	out = append(out, hex.EncodeToString(sum[:]))
+	for i := range msgs {
+		h := sha256.New()
+		h.Write(sum[:])
+		h.Write(messageBytes(&msgs[i]))
+		copy(sum[:], h.Sum(nil))
+		out = append(out, hex.EncodeToString(sum[:]))
+	}
+	return out
+}
+
+// messageBytes encodes what Continue compares of m, each field prefixed by
+// its length, so two messages encode alike only when they are alike.
+func messageBytes(m *Message) []byte {
+	field := func(b []byte, s string) []byte {
+		return append(binary.AppendUvarint(b, uint64(len(s))), s...)
+	}
+	b := field(nil, string(m.Role))
+	b = field(b, m.Content)
+	b = field(b, m.ToolCallID)
+	b = binary.AppendUvarint(b, uint64(len(m.ToolCalls)))
+	for _, tc := range m.ToolCalls {
+		b = field(field(field(b, tc.ID), tc.Name), tc.ArgumentsJSON)
+	}
+	return b
 }
 
 // refusal returns why a call may not go now, or nil.

@@ -1063,3 +1063,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a16d7e085e35
+  - type: executable_for
+    from: SYM-ask-followups-app-askticket-test-testaskgenerategivesbackacalltheroutereversent
+    to: TEST-models-ask-door-unsent-given-back
+    created_at: 2026-12-22T23:14:44.485Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c30e87a393c5

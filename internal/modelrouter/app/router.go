@@ -155,40 +155,71 @@ func (r *Router) Permits(ctx context.Context, role modelrouter.Role, tiers model
 }
 
 // generate is Generate with the request's tiers decided by the caller, or,
-// when tiers is nil, read from its messages.
+// when tiers is nil, read from its messages. Every error it returns before it
+// tries the candidates is Unsent: no provider was called.
 func (r *Router) generate(ctx context.Context, role modelrouter.Role, actor Actor, tiers modelrouter.DataTierSet, req *modelrouter.Request) (modelrouter.Result, error) {
+	plan, release, err := r.admit(ctx, role, actor, tiers, req)
+	if err != nil {
+		return modelrouter.Result{}, &unsentError{err: err}
+	}
+	defer release()
+	return r.try(ctx, role, actor, plan.Candidates, req)
+}
+
+// admit decides whether a call of role may go before any provider is called:
+// the switch, the request, its tiers, the plan, the budget and a free one of
+// the calls at once. It returns the plan and what frees the call's place, or
+// the refusal, recorded, or the failure.
+func (r *Router) admit(ctx context.Context, role modelrouter.Role, actor Actor, tiers modelrouter.DataTierSet, req *modelrouter.Request) (modelrouter.Plan, func(), error) {
 	stored, err := r.settings.Settings(ctx)
 	if err != nil {
 		// Without the owner's settings the router can't know the switch is
 		// on: it fails closed.
-		return modelrouter.Result{}, fmt.Errorf("loading the models settings: %w", err)
+		return modelrouter.Plan{}, nil, fmt.Errorf("loading the models settings: %w", err)
 	}
 	if offErr := r.checkSwitch(stored.Switch, role); offErr != nil {
-		return modelrouter.Result{}, r.refuse(ctx, role, actor, offErr)
+		return modelrouter.Plan{}, nil, r.refuse(ctx, role, actor, offErr)
 	}
 	if invalid := req.Validate(); invalid != nil {
-		return modelrouter.Result{}, fmt.Errorf("validating the request: %w", invalid)
+		return modelrouter.Plan{}, nil, fmt.Errorf("validating the request: %w", invalid)
 	}
 	tiers, err = requestTiers(tiers, req)
 	if err != nil {
-		return modelrouter.Result{}, r.refuse(ctx, role, actor, err)
+		return modelrouter.Plan{}, nil, r.refuse(ctx, role, actor, err)
 	}
 	plan, err := r.plan(ctx, &stored, role, tiers, req.Needs())
 	if err != nil {
-		return modelrouter.Result{}, r.refuse(ctx, role, actor, err)
+		return modelrouter.Plan{}, nil, r.refuse(ctx, role, actor, err)
 	}
 	if guardErr := r.checkBudget(ctx, plan.Candidates); guardErr != nil {
-		return modelrouter.Result{}, r.refuse(ctx, role, actor, guardErr)
+		return modelrouter.Plan{}, nil, r.refuse(ctx, role, actor, guardErr)
 	}
 	release, err := r.acquire(ctx, role)
 	if err != nil {
 		if errors.Is(err, ErrBusy) {
-			return modelrouter.Result{}, r.refuse(ctx, role, actor, err)
+			return modelrouter.Plan{}, nil, r.refuse(ctx, role, actor, err)
 		}
-		return modelrouter.Result{}, err // the caller gave up while waiting
+		return modelrouter.Plan{}, nil, err // the caller gave up while waiting
 	}
-	defer release()
-	return r.try(ctx, role, actor, plan.Candidates, req)
+	return plan, release, nil
+}
+
+// unsentError is an error of a call the router ended before it called any
+// provider (Unsent).
+type unsentError struct{ err error }
+
+func (e *unsentError) Error() string { return e.err.Error() }
+
+func (e *unsentError) Unwrap() error { return e.err }
+
+// Unsent reports whether err ended a call of Generate before the router sent
+// anything to any provider: a refusal of the switch, the data tiers, the
+// budget or the calls at once, an invalid request, settings it couldn't read,
+// or a caller that gave up in the queue. Such a call cost nothing, which the
+// Ask box's door gives back to the question's ticket.
+func Unsent(err error) bool {
+	var u *unsentError
+	return errors.As(err, &u)
 }
 
 // requestTiers returns tiers, or when they are nil the tiers of req's

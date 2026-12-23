@@ -257996,3 +257996,239 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-plugins-install-version
+  - id: SYM-ask-followups-internal-modelrouter-askticket-askticket-continue
+    title: AskTicket.Continue
+    status: active
+    sourceFile: internal/modelrouter/askticket.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 1: a ticket not bound to its question), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:13:11.819Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-conversation
+      - type: covered_by
+        target: TEST-models-ask-ticket-conversation
+      - type: covered_by
+        target: TEST-models-ask-tickets-pg-conversation
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+      - type: implements
+        target: REQ-models-ask-question-limits
+  - id: SYM-ask-followups-internal-modelrouter-askticket-conversationdigests
+    title: conversationDigests
+    status: active
+    sourceFile: internal/modelrouter/askticket.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 1: a ticket not bound to its question), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:13:19.015Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-ticket-conversation
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-ask-followups-internal-modelrouter-askticket-messagebytes
+    title: messageBytes
+    status: active
+    sourceFile: internal/modelrouter/askticket.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 1: a ticket not bound to its question), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:13:26.149Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-ticket-conversation
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-ask-followups-internal-modelrouter-askticket-askticket-release
+    title: AskTicket.Release
+    status: active
+    sourceFile: internal/modelrouter/askticket.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 2: a refused call still spends a slot), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:13:33.394Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-unsent-given-back
+      - type: covered_by
+        target: TEST-models-ask-ticket-release
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+      - type: implements
+        target: REQ-models-ask-question-limits
+  - id: SYM-ask-followups-internal-modelrouter-app-router-router-admit
+    title: Router.admit
+    status: active
+    sourceFile: internal/modelrouter/app/router.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 2: a refused call still spends a slot), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:13:40.719Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-unsent-given-back
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+      - type: implements
+        target: REQ-models-ask-question-limits
+  - id: SYM-ask-followups-internal-modelrouter-app-router-unsent
+    title: Unsent
+    status: active
+    sourceFile: internal/modelrouter/app/router.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 2: a refused call still spends a slot), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:13:47.973Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-unsent-given-back
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+      - type: implements
+        target: REQ-models-ask-question-limits
+  - id: SYM-ask-followups-internal-modelrouter-app-router-unsenterror-error
+    title: unsentError.Error
+    status: active
+    sourceFile: internal/modelrouter/app/router.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 2: a refused call still spends a slot), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:13:55.615Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-unsent-given-back
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-ask-followups-internal-modelrouter-app-router-unsenterror-unwrap
+    title: unsentError.Unwrap
+    status: active
+    sourceFile: internal/modelrouter/app/router.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 2: a refused call still spends a slot), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:14:03.175Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-unsent-given-back
+      - type: implements
+        target: REQ-decision-d231-3-core-enforces-the-roles-limits
+  - id: SYM-ask-followups-askticket-test-testaskticketcontinueservesonegrowingconversation
+    title: TestAskTicketContinueServesOneGrowingConversation
+    status: active
+    sourceFile: internal/modelrouter/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 1: a ticket not bound to its question), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:14:10.440Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-ticket-conversation
+  - id: SYM-ask-followups-askticket-test-checkcontinue
+    title: checkContinue
+    status: active
+    sourceFile: internal/modelrouter/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 1: a ticket not bound to its question), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:14:17.846Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-ticket-conversation
+  - id: SYM-ask-followups-askticket-test-testaskticketreleasegivesbackwhattakecounted
+    title: TestAskTicketReleaseGivesBackWhatTakeCounted
+    status: active
+    sourceFile: internal/modelrouter/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 2: a refused call still spends a slot), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:14:25.346Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-ticket-release
+  - id: SYM-ask-followups-app-askticket-test-testaskgeneraterefusesacallofanotherconversation
+    title: TestAskGenerateRefusesACallOfAnotherConversation
+    status: active
+    sourceFile: internal/modelrouter/app/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 1: a ticket not bound to its question), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:14:32.975Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-door-conversation
+  - id: SYM-ask-followups-app-askticket-test-testaskgenerategivesbackacalltheroutereversent
+    title: TestAskGenerateGivesBackACallTheRouterNeverSent
+    status: active
+    sourceFile: internal/modelrouter/app/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 2: a refused call still spends a slot), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:14:40.555Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-door-unsent-given-back
+  - id: SYM-ask-followups-app-askticket-test-checkrefused
+    title: checkRefused
+    status: active
+    sourceFile: internal/modelrouter/app/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 2: a refused call still spends a slot), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:14:47.802Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-door-unsent-given-back
+  - id: SYM-ask-followups-app-askticket-test-checkallcallsleft
+    title: checkAllCallsLeft
+    status: active
+    sourceFile: internal/modelrouter/app/askticket_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 2: a refused call still spends a slot), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:14:55.135Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-door-unsent-given-back
+  - id: SYM-ask-followups-postgres-asktickets-test-testaskticketskeeptheconversationtheyserve
+    title: TestAskTicketsKeepTheConversationTheyServe
+    status: active
+    sourceFile: internal/modelrouter/postgres/asktickets_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 1: a ticket not bound to its question), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T23:15:02.745Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-tickets-pg-conversation
+  - id: SYM-ask-followups-internal-modelrouter-app-router-unsenterror
+    title: unsentError
+    status: active
+    sourceFile: internal/modelrouter/app/router.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      recorded_at: 2026-12-23T09:05:48.881Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-door-unsent-given-back
+      - type: implements
+        target: REQ-models-ask-question-limits

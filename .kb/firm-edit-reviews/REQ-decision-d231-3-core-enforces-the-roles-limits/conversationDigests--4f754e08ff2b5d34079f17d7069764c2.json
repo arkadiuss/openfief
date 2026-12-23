@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-3-core-enforces-the-roles-limits",
+  "sourceFile": "internal/modelrouter/askticket.go",
+  "symbol": "conversationDigests",
+  "verdict": "keeps",
+  "note": "Chained SHA-256 over the messages for Continue; it changes no cap or counter.",
+  "statementHash": "sha256:3ee4a33fd4864ee3a3c85fb245b033d781128d87aa48c9b8984fdc3e01e1be18",
+  "codeHash": "sha256:39266882311c9a03f3ec36ca923543fb6739ec4b7cd5952e26d6fa5b2816da8e",
+  "startLine": 238,
+  "endLine": 250,
+  "recordedAt": "2026-12-23T08:33:05.589Z"
+}

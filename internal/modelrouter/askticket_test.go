@@ -215,3 +215,104 @@ func TestAskTicketLetsTheLastRoundAnswerWithoutTools(t *testing.T) {
 		t.Errorf("a call without tools after the tool rounds and tool calls were used = %v, want allowed", err)
 	}
 }
+
+// TestAskTicketContinueServesOneGrowingConversation checks that a ticket
+// serves the one conversation its first call starts: a later call must start
+// with the messages of the call before it, unchanged and in order, and may add
+// more; any other call is ErrAskOtherConversation, an ErrNoAskTicket, and
+// leaves the ticket bound as it was. A message's data tier label is not part
+// of it.
+func TestAskTicketContinueServesOneGrowingConversation(t *testing.T) {
+	t.Parallel()
+	system := modelrouter.Message{Role: modelrouter.MessageSystem, Content: "the box's instructions"}
+	question := modelrouter.Message{Role: modelrouter.MessageUser, Content: "SECRET-QUESTION-TEXT"}
+	called := modelrouter.Message{Role: modelrouter.MessageAssistant, ToolCalls: []modelrouter.ToolCall{{ID: "c1", Name: "show", ArgumentsJSON: "{}"}}}
+	result := modelrouter.Message{Role: modelrouter.MessageTool, Content: "SECRET-HOLDINGS", ToolCallID: "c1"}
+	first := []modelrouter.Message{system, question}
+	relabelled := question
+	relabelled.DataTier = modelrouter.DataTierT2
+	tests := []struct {
+		name string
+		next []modelrouter.Message
+		ok   bool
+	}{
+		{name: "the same messages again, as a retry sends", next: first, ok: true},
+		{name: "the tool loop's next round", next: []modelrouter.Message{system, question, called, result}, ok: true},
+		{name: "a message relabelled with another tier", next: []modelrouter.Message{system, relabelled}, ok: true},
+		{name: "another question in place of the first", next: []modelrouter.Message{system, {Role: modelrouter.MessageUser, Content: "SECRET-OTHER-QUESTION"}}, ok: false},
+		{name: "a fresh conversation", next: []modelrouter.Message{{Role: modelrouter.MessageUser, Content: "SECRET-OTHER-QUESTION"}}, ok: false},
+		{name: "the question dropped", next: []modelrouter.Message{system}, ok: false},
+		{name: "the messages reordered", next: []modelrouter.Message{question, system}, ok: false},
+		{name: "another role for the same text", next: []modelrouter.Message{system, {Role: modelrouter.MessageAssistant, Content: question.Content}}, ok: false},
+		{name: "text moved between messages", next: []modelrouter.Message{{Role: modelrouter.MessageSystem, Content: "the box's instructionsSECRET"}, {Role: modelrouter.MessageUser, Content: "-QUESTION-TEXT"}}, ok: false},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			ticket := modelrouter.AskTicket{}
+			if err := ticket.Continue(first); err != nil {
+				t.Fatalf("the first call: %v", err)
+			}
+			checkContinue(t, &ticket, tt.next, tt.ok)
+		})
+	}
+}
+
+// TestAskTicketReleaseGivesBackWhatTakeCounted checks that a call no model
+// was sent gives the question back its model call, its round when it offered
+// tools, and the output tokens it reserved, and that a release never takes a
+// count below zero.
+func TestAskTicketReleaseGivesBackWhatTakeCounted(t *testing.T) {
+	t.Parallel()
+	now := time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)
+	tests := []struct {
+		name        string
+		offersTools bool
+		requested   int64
+	}{
+		{name: "a round that offers tools", offersTools: true, requested: 300},
+		{name: "a call without tools", requested: 0},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			ticket := modelrouter.NewAskTicket("s", false, now, modelrouter.DefaultAskCaps())
+			ticket.ModelCalls, ticket.ToolRounds, ticket.OutputTokens = 2, 1, 120
+			before := ticket
+			call, err := ticket.Take(now, "s", tt.offersTools, tt.requested)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if call.OffersTools != tt.offersTools {
+				t.Errorf("the call offers tools = %v, want %v", call.OffersTools, tt.offersTools)
+			}
+			ticket.Release(call)
+			if diff := cmp.Diff(before, ticket); diff != "" {
+				t.Errorf("after the release the ticket (-want +got):\n%s", diff)
+			}
+		})
+	}
+	empty := modelrouter.AskTicket{}
+	empty.Release(modelrouter.AskCall{MaxOutputTokens: 800, OffersTools: true})
+	if empty.ModelCalls != 0 || empty.ToolRounds != 0 || empty.OutputTokens != 0 {
+		t.Errorf("a release of an empty ticket left %+v, want nothing below zero", empty)
+	}
+}
+
+// checkContinue checks that Continue(next) on ticket continues its
+// conversation, binding next, when ok, and otherwise refuses with
+// ErrAskOtherConversation and leaves the ticket as it was.
+func checkContinue(t *testing.T, ticket *modelrouter.AskTicket, next []modelrouter.Message, ok bool) {
+	t.Helper()
+	bound := *ticket
+	err := ticket.Continue(next)
+	if ok {
+		if err != nil || ticket.Messages != len(next) {
+			t.Errorf("Continue = %v, binding %d messages; want it to continue, binding %d", err, ticket.Messages, len(next))
+		}
+		return
+	}
+	if !errors.Is(err, modelrouter.ErrAskOtherConversation) || !errors.Is(err, modelrouter.ErrNoAskTicket) || !cmp.Equal(*ticket, bound) {
+		t.Errorf("Continue = %v with the ticket %+v; want ErrAskOtherConversation, an ErrNoAskTicket, and the ticket as it was", err, *ticket)
+	}
+}
