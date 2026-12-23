@@ -1350,3 +1350,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-73cd0d9bf82b
+  - type: specified_by
+    from: REQ-execution-policy-decision
+    to: SCEN-execution-rules
+    created_at: 2026-12-23T08:48:52.926Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fdb380d56446
+  - type: executable_for
+    from: SYM-m1-execution-policy-test-testpolicyevaluate
+    to: TEST-execution-policy
+    created_at: 2026-12-23T08:55:15.124Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bdf9024a8db5

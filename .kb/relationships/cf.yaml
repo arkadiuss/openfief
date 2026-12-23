@@ -1420,3 +1420,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-22ccf5cf2372
+  - type: specified_by
+    from: REQ-execution-lifecycle
+    to: SCEN-execution-manual-mode
+    created_at: 2026-12-23T08:48:49.474Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-95ac910dc479

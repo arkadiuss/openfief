@@ -273,7 +273,7 @@ func TestFillRefusesOverfill(t *testing.T) {
 }
 
 // TestManualTrade checks that a trade booked directly at the broker changes
-// its cash and units with no order, as reconciliation tests need (P-27 6).
+// its cash and units with no order, as reconciliation tests need (D-233 6).
 func TestManualTrade(t *testing.T) {
 	t.Parallel()
 	b, ins := newBroker(t)
@@ -299,7 +299,7 @@ func TestManualTrade(t *testing.T) {
 
 // TestDrivesAnIntent runs a buy through the simulated broker and a fief's
 // budget, from its reservation to its reconciled order, as the gateway would
-// (P-13, P-25, P-27): every fill is booked to the fief, and the order's
+// (D-241, D-249, D-233): every fill is booked to the fief, and the order's
 // commit releases what the reservation still held.
 func TestDrivesAnIntent(t *testing.T) {
 	t.Parallel()
@@ -327,7 +327,7 @@ func TestDrivesAnIntent(t *testing.T) {
 }
 
 // TestCancelAckOvertakesAReport runs a revoked fief's buy through a cancel
-// whose confirmation overtakes an execution report (P-24, P-25): the
+// whose confirmation overtakes an execution report (D-239, D-249): the
 // confirmation carries the cumulative filled quantity, only what it confirms
 // unfilled is released, the hand-over waits, the late report is booked
 // against what stays reserved with no breach, the same report delivered again
@@ -452,7 +452,8 @@ func bookFill(t *testing.T, f *fiefs.Fief, o *execution.Order, in ledger.Instrum
 	return next
 }
 
-// activeFief returns an active fief with a 1,000 PLN lease.
+// activeFief returns an active fief with a 1,000 PLN lease, in autotrade
+// mode.
 func activeFief(t *testing.T) *fiefs.Fief {
 	t.Helper()
 	l, err := fiefs.NewLease(pln(t, "1000"))
@@ -463,7 +464,10 @@ func activeFief(t *testing.T) *fiefs.Fief {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, move := range []func(*fiefs.Fief) (fiefs.Fief, error){(*fiefs.Fief).Approve, (*fiefs.Fief).Activate} {
+	approve := func(f *fiefs.Fief) (fiefs.Fief, error) {
+		return f.Approve(&fiefs.Terms{Approval: "passkey-0", Mode: fiefs.ModeAutotrade, DrawdownLimit: kernel.NewDecimal(50, 0)})
+	}
+	for _, move := range []func(*fiefs.Fief) (fiefs.Fief, error){approve, (*fiefs.Fief).Activate} {
 		if f, err = move(&f); err != nil {
 			t.Fatal(err)
 		}
@@ -487,7 +491,7 @@ func keep(t *testing.T) func(fiefs.Fief, error) fiefs.Fief {
 // routedIntent returns a buy of 5 units of in at 20 PLN, routed.
 func routedIntent(t *testing.T, in ledger.Instrument) execution.Intent {
 	t.Helper()
-	i, err := execution.Submit(&execution.Request{ID: "intent-1", Fief: "fief-1", Instrument: in, Side: execution.SideBuy, Quantity: units(5), Limit: pln(t, "20")})
+	i, err := execution.Submit(&execution.Request{ID: "intent-1", Fief: "fief-1", Instrument: in, Side: execution.SideBuy, Quantity: units(5), Limit: pln(t, "20"), Mode: fiefs.ModeAutotrade})
 	if err != nil {
 		t.Fatal(err)
 	}

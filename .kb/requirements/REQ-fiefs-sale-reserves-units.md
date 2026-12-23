@@ -4,7 +4,7 @@ status: open
 firmness: exploratory
 tags:
   - control-plane
-  - proposal:P-13
+  - decision:D-241
 semantic_text: A sale reserves the units it sells, so two sales never sell the same units, claims its units' pro rata share of the holding's exit-fee reserve, and reserves of the lease only what its estimated fee, the larger of the fee the agent expects and the fee schedule's fee for its units at its limit, is more than that share, with nothing offset by its expected proceeds; a sale that is not the holding's complete exit is refused when it reserves if that does not fit what is available, and the complete exit is never refused for its fee.
 origin:
   kind: agent

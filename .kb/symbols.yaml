@@ -263880,3 +263880,928 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-askbench-opinions-etf-quote
+  - id: SYM-m1-fiefs-settings-approval
+    title: Approval
+    status: active
+    sourceFile: internal/fiefs/settings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:50:28.764Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: covered_by
+        target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-fiefs-passkey-approval
+  - id: SYM-m1-fiefs-settings-mode
+    title: Mode
+    status: active
+    sourceFile: internal/fiefs/settings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:50:35.234Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: covered_by
+        target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-fiefs-mode
+  - id: SYM-m1-fiefs-settings-modes
+    title: Modes
+    status: active
+    sourceFile: internal/fiefs/settings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:50:41.334Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-fiefs-mode
+  - id: SYM-m1-fiefs-settings-mode-valid
+    title: Mode.Valid
+    status: active
+    sourceFile: internal/fiefs/settings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:50:47.138Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-fiefs-mode
+  - id: SYM-m1-fiefs-settings-mode-raises
+    title: Mode.Raises
+    status: active
+    sourceFile: internal/fiefs/settings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:50:53.875Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-fiefs-mode
+      - type: implements
+        target: REQ-fiefs-passkey-approval
+  - id: SYM-m1-fiefs-settings-gains
+    title: Gains
+    status: active
+    sourceFile: internal/fiefs/settings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:51:00.227Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-fiefs-gains-swept
+  - id: SYM-m1-fiefs-settings-terms
+    title: Terms
+    status: active
+    sourceFile: internal/fiefs/settings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:51:06.550Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-fiefs-drawdown-limit
+      - type: implements
+        target: REQ-fiefs-gains-swept
+      - type: implements
+        target: REQ-fiefs-mode
+  - id: SYM-m1-fiefs-settings-terms-withdefaults
+    title: Terms.withDefaults
+    status: active
+    sourceFile: internal/fiefs/settings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:51:13.384Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-fiefs-drawdown-limit
+      - type: implements
+        target: REQ-fiefs-gains-swept
+      - type: implements
+        target: REQ-fiefs-mode
+  - id: SYM-m1-fiefs-settings-terms-checkgains
+    title: Terms.checkGains
+    status: active
+    sourceFile: internal/fiefs/settings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:51:20.572Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-fiefs-gains-swept
+  - id: SYM-m1-fiefs-drawdown-drawdowncheck
+    title: DrawdownCheck
+    status: active
+    sourceFile: internal/fiefs/drawdown.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:51:27.914Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-fiefs-drawdown-limit
+  - id: SYM-m1-fiefs-drawdown-fief-checkdrawdown
+    title: Fief.CheckDrawdown
+    status: active
+    sourceFile: internal/fiefs/drawdown.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:51:35.191Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-fiefs-drawdown-limit
+  - id: SYM-m1-fiefs-fief-fief-changemode
+    title: Fief.ChangeMode
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:51:42.087Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: covered_by
+        target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-fiefs-mode
+      - type: implements
+        target: REQ-fiefs-passkey-approval
+  - id: SYM-m1-fiefs-lease-budget-gains
+    title: Budget.Gains
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:51:49.485Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-fiefs-gains-swept
+  - id: SYM-m1-fiefs-lease-budget-ceiling
+    title: Budget.Ceiling
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:51:56.715Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-fiefs-gains-swept
+  - id: SYM-m1-fiefs-lease-budget-gain
+    title: Budget.gain
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:52:02.536Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-fiefs-gains-swept
+  - id: SYM-m1-fiefs-sellall-sellallrequest
+    title: SellAllRequest
+    status: active
+    sourceFile: internal/fiefs/sellall.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:52:07.907Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-fiefs-sell-all
+  - id: SYM-m1-fiefs-sellall-exit
+    title: Exit
+    status: active
+    sourceFile: internal/fiefs/sellall.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:52:13.189Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-fiefs-sell-all
+  - id: SYM-m1-fiefs-sellall-fief-sellall
+    title: Fief.SellAll
+    status: active
+    sourceFile: internal/fiefs/sellall.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:52:18.668Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-mode
+      - type: covered_by
+        target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-fiefs-sell-all
+  - id: SYM-m1-fiefs-sellall-fief-cansellall
+    title: Fief.canSellAll
+    status: active
+    sourceFile: internal/fiefs/sellall.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:52:24.160Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-mode
+      - type: covered_by
+        target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-fiefs-passkey-approval
+      - type: implements
+        target: REQ-fiefs-sell-all
+  - id: SYM-m1-execution-sellall-sellall
+    title: SellAll
+    status: active
+    sourceFile: internal/execution/sellall.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:52:29.734Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-mode
+      - type: implements
+        target: REQ-fiefs-sell-all
+  - id: SYM-m1-execution-intent-checkmode
+    title: checkMode
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:52:35.192Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: covered_by
+        target: TEST-execution-mode
+      - type: implements
+        target: REQ-execution-lifecycle
+      - type: implements
+        target: REQ-fiefs-mode
+  - id: SYM-m1-execution-intent-intent-placebyhand
+    title: Intent.PlaceByHand
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:52:40.469Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: covered_by
+        target: TEST-execution-mode
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-intent-intent-handin
+    title: Intent.HandIn
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:52:45.454Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: covered_by
+        target: TEST-execution-mode
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-policy-ruleparams
+    title: RuleParams
+    status: active
+    sourceFile: internal/execution/policy.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:52:50.258Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-policy
+      - type: implements
+        target: REQ-execution-policy-decision
+  - id: SYM-m1-execution-policy-rulestate
+    title: RuleState
+    status: active
+    sourceFile: internal/execution/policy.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:52:55.251Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-policy
+      - type: implements
+        target: REQ-execution-policy-decision
+  - id: SYM-m1-execution-policy-rule
+    title: Rule
+    status: active
+    sourceFile: internal/execution/policy.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:53:00.133Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-policy
+      - type: implements
+        target: REQ-execution-policy-decision
+  - id: SYM-m1-execution-policy-rulefunc
+    title: RuleFunc
+    status: active
+    sourceFile: internal/execution/policy.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:53:04.986Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-policy
+      - type: implements
+        target: REQ-execution-policy-decision
+  - id: SYM-m1-execution-policy-rulefunc-id
+    title: RuleFunc.ID
+    status: active
+    sourceFile: internal/execution/policy.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:53:10.165Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-policy
+      - type: implements
+        target: REQ-execution-policy-decision
+  - id: SYM-m1-execution-policy-rulefunc-version
+    title: RuleFunc.Version
+    status: active
+    sourceFile: internal/execution/policy.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:53:15.264Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-policy
+      - type: implements
+        target: REQ-execution-policy-decision
+  - id: SYM-m1-execution-policy-rulefunc-evaluate
+    title: RuleFunc.Evaluate
+    status: active
+    sourceFile: internal/execution/policy.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:53:20.393Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-policy
+      - type: implements
+        target: REQ-execution-policy-decision
+  - id: SYM-m1-execution-policy-policy
+    title: Policy
+    status: active
+    sourceFile: internal/execution/policy.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:53:25.788Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-policy
+      - type: implements
+        target: REQ-execution-policy-decision
+  - id: SYM-m1-execution-policy-policy-evaluate
+    title: Policy.Evaluate
+    status: active
+    sourceFile: internal/execution/policy.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:53:30.788Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-policy
+      - type: implements
+        target: REQ-execution-policy-decision
+  - id: SYM-m1-execution-intent-test-intentpaths
+    title: intentPaths
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:53:35.996Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-intentinmode
+    title: intentInMode
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:53:41.308Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-testintentpathsreacheverystate
+    title: TestIntentPathsReachEveryState
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:53:46.671Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-reachable
+    title: reachable
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:53:51.787Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-checkstart
+    title: checkStart
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:53:57.033Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-lifecycle-test-modes
+    title: modes
+    status: active
+    sourceFile: internal/execution/lifecycle_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:54:02.444Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-lifecycle
+  - id: SYM-m1-execution-mode-test-flatfee
+    title: flatFee
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T09:01:55.303Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-mode-test-flatfee-fee
+    title: flatFee.Fee
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:54:13.415Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-mode-test-fiefwith
+    title: fiefWith
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:54:18.983Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-mode-test-testmanualintentisbookedfromafillhandedin
+    title: TestManualIntentIsBookedFromAFillHandedIn
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:54:24.614Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-mode-test-bookhandedin
+    title: bookHandedIn
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:54:30.187Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-mode-test-placedbyhand
+    title: placedByHand
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:54:35.744Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-mode-test-testdraftonlysubmitsnothing
+    title: TestDraftOnlySubmitsNothing
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:54:41.296Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-mode-test-holding
+    title: holding
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:54:47.254Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-mode-test-testsellall
+    title: TestSellAll
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:54:52.280Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-mode-test-checksellallintent
+    title: checkSellAllIntent
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:54:57.224Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-mode-test-wrap
+    title: wrap
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:55:02.199Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-policy-test-rule
+    title: rule
+    status: active
+    sourceFile: internal/execution/policy_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:55:07.243Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-policy
+  - id: SYM-m1-execution-policy-test-testpolicyevaluate
+    title: TestPolicyEvaluate
+    status: active
+    sourceFile: internal/execution/policy_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:55:12.394Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-policy
+  - id: SYM-m1-execution-policy-test-testrulereadsitsparameters
+    title: TestRuleReadsItsParameters
+    status: active
+    sourceFile: internal/execution/policy_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:55:17.436Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-policy
+  - id: SYM-m1-fiefs-settings-test-activewith
+    title: activeWith
+    status: active
+    sourceFile: internal/fiefs/settings_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:55:22.337Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-settings
+  - id: SYM-m1-fiefs-settings-test-percent
+    title: percent
+    status: active
+    sourceFile: internal/fiefs/settings_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:55:27.155Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-settings
+  - id: SYM-m1-fiefs-settings-test-testapprovesetstheterms
+    title: TestApproveSetsTheTerms
+    status: active
+    sourceFile: internal/fiefs/settings_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:55:32.015Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-settings
+  - id: SYM-m1-fiefs-settings-test-checkapprove
+    title: checkApprove
+    status: active
+    sourceFile: internal/fiefs/settings_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:55:36.790Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-settings
+  - id: SYM-m1-fiefs-settings-test-testapproverefuses
+    title: TestApproveRefuses
+    status: active
+    sourceFile: internal/fiefs/settings_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:55:41.715Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-settings
+  - id: SYM-m1-fiefs-settings-test-testchangemode
+    title: TestChangeMode
+    status: active
+    sourceFile: internal/fiefs/settings_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:55:46.755Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-settings
+  - id: SYM-m1-fiefs-settings-test-checkmodechange
+    title: checkModeChange
+    status: active
+    sourceFile: internal/fiefs/settings_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:55:51.939Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-settings
+  - id: SYM-m1-fiefs-settings-test-testchangemoderefuses
+    title: TestChangeModeRefuses
+    status: active
+    sourceFile: internal/fiefs/settings_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:55:57.097Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-settings
+  - id: SYM-m1-fiefs-settings-test-testdraftonlyreservesnothing
+    title: TestDraftOnlyReservesNothing
+    status: active
+    sourceFile: internal/fiefs/settings_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:56:02.303Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-settings
+  - id: SYM-m1-fiefs-settings-test-compoundsale
+    title: compoundSale
+    status: active
+    sourceFile: internal/fiefs/settings_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:56:07.575Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-settings
+  - id: SYM-m1-fiefs-settings-test-testcompoundinggains
+    title: TestCompoundingGains
+    status: active
+    sourceFile: internal/fiefs/settings_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:56:12.677Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-settings
+  - id: SYM-m1-fiefs-settings-test-testcompoundingfillstheshortfallfirst
+    title: TestCompoundingFillsTheShortfallFirst
+    status: active
+    sourceFile: internal/fiefs/settings_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:56:17.787Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-settings
+  - id: SYM-m1-fiefs-settings-test-testcheckdrawdown
+    title: TestCheckDrawdown
+    status: active
+    sourceFile: internal/fiefs/settings_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:56:22.905Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-settings
+  - id: SYM-m1-fiefs-settings-test-testcheckdrawdownrefuses
+    title: TestCheckDrawdownRefuses
+    status: active
+    sourceFile: internal/fiefs/settings_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:56:28.482Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-settings
+  - id: SYM-m1-fiefs-settings-test-testb
+    title: testb
+    status: active
+    sourceFile: internal/fiefs/settings_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:56:33.456Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-settings
+  - id: SYM-m1-fiefs-settings-test-holdingtwo
+    title: holdingTwo
+    status: active
+    sourceFile: internal/fiefs/settings_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:56:38.567Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-settings
+  - id: SYM-m1-fiefs-settings-test-fullyused
+    title: fullyUsed
+    status: active
+    sourceFile: internal/fiefs/settings_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:56:43.648Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-settings
+  - id: SYM-m1-fiefs-settings-test-testsellall
+    title: TestSellAll
+    status: active
+    sourceFile: internal/fiefs/settings_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:56:48.679Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-settings
+  - id: SYM-m1-fiefs-settings-test-testsellallrefuses
+    title: TestSellAllRefuses
+    status: active
+    sourceFile: internal/fiefs/settings_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T08:56:53.574Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-settings

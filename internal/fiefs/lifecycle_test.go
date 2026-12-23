@@ -7,7 +7,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/fiefs"
 )
 
-// p24 is every edge of P-24's diagram, written out here so the test does not
+// p24 is every edge of D-239's diagram, written out here so the test does not
 // read the table it checks.
 func p24() map[fiefs.State]map[fiefs.Event]fiefs.State {
 	return map[fiefs.State]map[fiefs.Event]fiefs.State{
@@ -22,6 +22,7 @@ func p24() map[fiefs.State]map[fiefs.Event]fiefs.State {
 		},
 		fiefs.StateActive: {
 			fiefs.EventChangeLease: fiefs.StateActive,
+			fiefs.EventChangeMode:  fiefs.StateActive,
 			fiefs.EventSuspend:     fiefs.StateSuspended,
 			fiefs.EventRevoke:      fiefs.StateRevoked,
 			fiefs.EventClose:       fiefs.StateClosed,
@@ -35,7 +36,7 @@ func p24() map[fiefs.State]map[fiefs.Event]fiefs.State {
 }
 
 // TestTransitionFollowsP24 checks every pair of a state and an event: each
-// edge of P-24's diagram leads where the diagram says, and every other pair
+// edge of D-239's diagram leads where the diagram says, and every other pair
 // is refused with a *TransitionError naming it.
 func TestTransitionFollowsP24(t *testing.T) {
 	t.Parallel()
@@ -50,7 +51,7 @@ func TestTransitionFollowsP24(t *testing.T) {
 	}
 }
 
-// checkTransition checks Transition(from, event) against P-24's edges.
+// checkTransition checks Transition(from, event) against D-239's edges.
 func checkTransition(t *testing.T, edges map[fiefs.State]map[fiefs.Event]fiefs.State, from fiefs.State, event fiefs.Event) {
 	t.Helper()
 	got, err := fiefs.Transition(from, event)
@@ -67,8 +68,9 @@ func checkTransition(t *testing.T, edges map[fiefs.State]map[fiefs.Event]fiefs.S
 	}
 }
 
-// TestTransitionCountsP24Edges guards the cross product above: P-24 draws 12
-// edges between states, and the final states have none out.
+// TestTransitionCountsP24Edges guards the cross product above: D-239 draws 12
+// edges between states, and D-239 the change of an active fief's mode, one
+// more from active to active; the final states have none out.
 func TestTransitionCountsP24Edges(t *testing.T) {
 	t.Parallel()
 	allowed := 0
@@ -82,9 +84,9 @@ func TestTransitionCountsP24Edges(t *testing.T) {
 			}
 		}
 	}
-	const p24Edges = 12
+	const p24Edges = 13
 	if allowed != p24Edges {
-		t.Fatalf("%d edges allowed; P-24 draws %d", allowed, p24Edges)
+		t.Fatalf("%d edges allowed; D-239 draws %d", allowed, p24Edges)
 	}
 }
 

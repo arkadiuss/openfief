@@ -1252,3 +1252,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-96b589e390fc
+  - type: verified_by
+    from: SCEN-execution-manual-mode
+    to: TEST-execution-mode
+    created_at: 2026-12-23T08:48:24.638Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44eee657e1ad
+  - type: verified_by
+    from: SCEN-execution-manual-mode
+    to: TEST-execution-intent
+    created_at: 2026-12-23T08:48:24.737Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ae5101fb360
+  - type: verified_by
+    from: SCEN-execution-manual-mode
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-23T08:48:24.837Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f6412381196

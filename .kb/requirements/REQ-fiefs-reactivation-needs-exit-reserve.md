@@ -4,9 +4,8 @@ status: open
 firmness: exploratory
 tags:
   - control-plane
-  - proposal:P-12
-  - proposal:P-13
-  - proposal:P-24
+  - decision:D-239
+  - decision:D-241
 semantic_text: Reactivating a suspended fief is refused, as the hand-over of a revoked fief's holdings is, until every one of the fief's orders is confirmed done, cancelled, filled or reconciled, and while any reservation is open; once its books are settled, it is refused while any holding lacks its exit-fee reserve, as it does once a sale spent more of the reserve it claimed on fees than its sold units' share while some of its units stay unsold, unless the same step restores the reserve from what is available or brings a top-up the owner approved, from which it is restored; each holding's exit-fee reserve shortfall is exposed for the reactivation screen; nothing tops up or restores the reserve without the owner's approval in that step.
 semantic_inventory:
   - claim_key: CLAIM-D3D765DB515C5817

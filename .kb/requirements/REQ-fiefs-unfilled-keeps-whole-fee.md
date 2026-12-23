@@ -4,8 +4,7 @@ status: open
 firmness: exploratory
 tags:
   - control-plane
-  - proposal:P-13
-  - proposal:P-25
+  - decision:D-241
 semantic_text: Releasing what a confirmed cancel left unfilled of an order keeps the order's whole reserved fee, the agent's estimate included where it is higher than the fee schedule's, until every fill the cancel confirmed is booked; it never recomputes the fee down mid-flight, not even to the fee schedule's fee for the units still to be reported; releasing the reservation once those fills are booked gives back the rest, a sale's unspent exit-fee reserve going back to the holding whole.
 semantic_inventory:
   - claim_key: CLAIM-255A08442C17727F

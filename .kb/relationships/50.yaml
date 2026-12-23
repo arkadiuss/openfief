@@ -1056,3 +1056,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3932d5f4c2b3
+  - type: implements
+    from: SYM-m1-execution-policy-policy
+    to: REQ-execution-policy-decision
+    created_at: 2026-12-23T08:53:28.466Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9e3d3369328
+  - type: covered_by
+    from: SYM-m1-execution-policy-policy
+    to: TEST-execution-policy
+    created_at: 2026-12-23T08:53:28.499Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28db0d50a9e0

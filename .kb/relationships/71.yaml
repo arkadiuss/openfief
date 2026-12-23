@@ -1287,3 +1287,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c81573e50c34
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-flatfee-fee
+    to: TEST-execution-mode
+    created_at: 2026-12-23T08:54:16.361Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c669f0f79cee

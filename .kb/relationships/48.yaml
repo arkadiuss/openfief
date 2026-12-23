@@ -1420,3 +1420,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-faaa8016095f
+  - type: implements
+    from: SYM-m1-fiefs-settings-mode
+    to: REQ-fiefs-mode
+    created_at: 2026-12-23T08:50:38.505Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-704776ddecb1
+  - type: covered_by
+    from: SYM-m1-fiefs-settings-mode
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T08:50:38.612Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5f0ba76ed13
+  - type: covered_by
+    from: SYM-m1-fiefs-settings-mode
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T08:50:38.668Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-763c1f163ad3

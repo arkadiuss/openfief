@@ -1,11 +1,11 @@
 ---
-title: 'A sale''s fill is booked whole and judged on its net effect: its fee is paid from the exit-fee reserve, the sale''s own reservation and what it brought above its limit'
+title: 'A sale''''s fill is booked whole and judged on its net effect: its fee is paid from the exit-fee reserve, the sale''''s own reservation and what it brought above its limit'
 status: open
 firmness: exploratory
 tags:
   - control-plane
-  - proposal:P-13
-  - proposal:P-25
+  - decision:D-241
+  - decision:D-247
 origin:
   kind: agent
   ref: Design session rulings on seven edge cases of proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision

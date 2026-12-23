@@ -13,17 +13,17 @@ import (
 // Errors about a fief as a whole.
 var (
 	// ErrInvalidFief reports a fief proposed without an ID, or a suspension
-	// without one of P-24's causes.
+	// without one of D-239's causes.
 	ErrInvalidFief = errors.New("invalid fief")
 	// ErrNotActive reports a reservation asked of a fief that is not active:
-	// only an active fief's token is valid (P-24).
+	// only an active fief's agent is accepted (D-239).
 	ErrNotActive = errors.New("the fief is not active")
 	// ErrBudgetClosed reports a fill, a release or a top-up booked to a fief
 	// whose lease is not open, or to a revoked fief that handed its holdings
 	// over.
 	ErrBudgetClosed = errors.New("the fief's budget is not open")
 	// ErrNotSettled reports closing a fief that still holds a reservation or
-	// holdings, as P-24 closes a fief only once its holdings are exited and its
+	// holdings, as D-239 closes a fief only once its holdings are exited and its
 	// capital returned, or handing over a revoked fief's holdings or
 	// reactivating a suspended fief while one of its orders is not confirmed
 	// done, cancelled, filled or reconciled, or a reservation is still open.
@@ -42,12 +42,18 @@ type ID string
 
 // Fief is a revocable capital lease from the offensive sleeve to one agent
 // for one thesis (glossary: Fief). It carries its state in the lifecycle of
-// P-24 and the budget of its lease (P-12); the other attributes P-26 lists, such
-// as its token scope and approval tier, come with the code that uses them.
-// Not decided.
+// D-239 and the budget of its lease (D-236, D-237); the other attributes P-26 lists, such
+// as its scope, come with the code that uses them.
 type Fief struct {
 	ID    ID
 	State State
+	// Mode is how far the fief's agent acts on its own, set when the owner
+	// approves the fief (Approve) and changed by ChangeMode. Empty until it
+	// is approved.
+	Mode Mode
+	// DrawdownLimit is the percentage below its peak value at which the fief
+	// is suspended (CheckDrawdown; D-246), set when it is approved.
+	DrawdownLimit kernel.Decimal
 	// Suspension is why the fief is suspended, while it is: the headline the
 	// owner sees, a reconciliation mismatch whenever one of its breaches calls
 	// for one (SuspensionFor).
@@ -55,7 +61,7 @@ type Fief struct {
 	// Breaches is the fief's history of breaches, every one of them, in the
 	// order they were raised: those of one booking together, and those raised
 	// after it was suspended, which change its headline only from a lease
-	// breach to a reconciliation mismatch. The audit log (P-18), outside this
+	// breach to a reconciliation mismatch. The audit log (D-250), outside this
 	// package, records them too.
 	Breaches []BreachRecord
 	Budget   Budget
@@ -85,7 +91,7 @@ type BreachRecord struct {
 }
 
 // Propose returns a new fief in state proposed, with the lease asked for and
-// nothing reserved (P-24).
+// nothing reserved (D-239).
 func Propose(id ID, lease Lease) (Fief, error) {
 	if id == "" {
 		return Fief{}, fmt.Errorf("%w: a fief needs an ID", ErrInvalidFief)
@@ -96,8 +102,31 @@ func Propose(id ID, lease Lease) (Fief, error) {
 	return Fief{ID: id, State: StateProposed, Budget: NewBudget(lease)}, nil
 }
 
-// Approve moves a proposed fief to approved.
-func (f *Fief) Approve() (Fief, error) { return f.move(EventApprove) }
+// Approve moves a proposed fief to approved, with the owner's passkey
+// approval (D-244), which it fails with ErrApprovalNeeded without, and the
+// terms the owner set:
+// its mode (DefaultMode, approve_each, when empty), its gains setting (sweep
+// when empty) with the ceiling of a lease whose gains compound, and its
+// drawdown limit. Terms that are not well formed fail with ErrInvalidFief,
+// or a *kernel.CurrencyMismatchError for a ceiling in another currency than
+// the lease's.
+func (f *Fief) Approve(t *Terms) (Fief, error) {
+	next, err := f.move(EventApprove)
+	if err != nil {
+		return Fief{}, err
+	}
+	if t.Approval == "" {
+		return Fief{}, fmt.Errorf("%w: a new fief", ErrApprovalNeeded)
+	}
+	terms, err := t.withDefaults(f.Budget.Lease())
+	if err != nil {
+		return Fief{}, err
+	}
+	next.Mode, next.DrawdownLimit = terms.Mode, terms.DrawdownLimit
+	next.Budget = f.Budget.clone()
+	next.Budget.gains, next.Budget.ceiling = terms.Gains, terms.Ceiling
+	return next, nil
+}
 
 // Reject closes a proposed fief the owner rejected.
 func (f *Fief) Reject() (Fief, error) { return f.move(EventReject) }
@@ -105,20 +134,26 @@ func (f *Fief) Reject() (Fief, error) { return f.move(EventReject) }
 // Withdraw closes a proposed fief its proposer withdrew.
 func (f *Fief) Withdraw() (Fief, error) { return f.move(EventWithdraw) }
 
-// Activate moves an approved fief to active: its token is issued and its lease
+// Activate moves an approved fief to active: its scope is set and its lease
 // opened.
 func (f *Fief) Activate() (Fief, error) { return f.move(EventActivate) }
 
 // Expire closes an approved fief that was not activated in time.
 func (f *Fief) Expire() (Fief, error) { return f.move(EventExpire) }
 
-// ChangeLease replaces an active fief's lease after the owner approved the
-// change: P-24's own edge, apart from a top-up, which never changes the lease.
-// A lease below what the fief uses fails with ErrNotAvailable (Q22, open).
-func (f *Fief) ChangeLease(l Lease) (Fief, error) {
+// ChangeLease replaces an active fief's lease with the owner's passkey
+// approval by, and fails with ErrApprovalNeeded without one: D-239's own
+// edge, apart from a top-up, which never changes the lease. A lease below
+// what the fief uses fails with ErrNotAvailable (D-238), and one
+// above the ceiling of a fief whose gains compound with ErrAboveCeiling;
+// Budget.ChangeLease says the rest.
+func (f *Fief) ChangeLease(l Lease, by Approval) (Fief, error) {
 	next, err := f.move(EventChangeLease)
 	if err != nil {
 		return Fief{}, err
+	}
+	if by == "" {
+		return Fief{}, fmt.Errorf("%w: a lease change", ErrApprovalNeeded)
 	}
 	budget, err := f.Budget.ChangeLease(l)
 	if err != nil {
@@ -128,7 +163,28 @@ func (f *Fief) ChangeLease(l Lease) (Fief, error) {
 	return next, nil
 }
 
-// Suspend suspends an active fief for one of P-24's causes.
+// ChangeMode changes an active or suspended fief's mode to to. Raising it,
+// giving the agent more autonomy (Mode.Raises), needs the owner's passkey
+// approval by, like a lease change, and fails with ErrApprovalNeeded
+// without one; lowering it is free and takes effect at once, with no
+// waiting period. A mode outside the set fails with ErrInvalidFief. A
+// suspended fief stays suspended, for the same cause.
+func (f *Fief) ChangeMode(to Mode, by Approval) (Fief, error) {
+	next, err := f.move(EventChangeMode)
+	if err != nil {
+		return Fief{}, err
+	}
+	if !to.Valid() {
+		return Fief{}, fmt.Errorf("%w: unknown mode", ErrInvalidFief)
+	}
+	if f.Mode.Raises(to) && by == "" {
+		return Fief{}, fmt.Errorf("%w: raising the mode", ErrApprovalNeeded)
+	}
+	next.Mode = to
+	return next, nil
+}
+
+// Suspend suspends an active fief for one of D-239's causes.
 func (f *Fief) Suspend(why Suspension) (Fief, error) {
 	if !slices.Contains(Suspensions(), why) {
 		return Fief{}, fmt.Errorf("%w: unknown cause of a suspension", ErrInvalidFief)
@@ -152,7 +208,7 @@ func (f *Fief) Reapprove(orders []BrokerOrder) (Fief, error) {
 }
 
 // Reactivation is what the owner approves with a suspended fief's
-// reactivation besides the reactivation itself (P-12, P-13; not decided).
+// reactivation besides the reactivation itself (D-236, D-237, D-241).
 type Reactivation struct {
 	// TopUp is a top-up the owner approved in the same step, booked first:
 	// it fills the shortfall (Budget.TopUp), and the exit-fee reserve is
@@ -207,8 +263,9 @@ func (f *Fief) ReapproveWith(r *Reactivation, orders []BrokerOrder) (Fief, kerne
 // gateway then cancels the working orders of its reservations; a fill is
 // still booked, buy or sale, ReleaseUnfilled returns what each cancel
 // confirms unfilled, and a fill the cancel confirmed but the broker reports
-// later is booked against what stays reserved. A revoked fief reserves
-// nothing, so it never starts a sale. Once every order is confirmed done and
+// later is booked against what stays reserved. A revoked fief's agent
+// reserves nothing, so it starts no sale; only the owner's sell-all
+// (SellAll) sells from it. Once every order is confirmed done and
 // no reservation is left, HandOver passes its holdings to the owner, outside
 // any fief.
 func (f *Fief) Revoke() (Fief, error) { return f.move(EventRevoke) }
@@ -229,7 +286,7 @@ func (f *Fief) Close() (Fief, error) {
 }
 
 // HandOver ends a revoked fief's hold on its holdings: they pass to the owner,
-// outside any fief (P-24's revoked), at the time at, which the caller passes
+// outside any fief (D-239's revoked), at the time at, which the caller passes
 // in, and it returns them. It stays an operation in revoked, the last thing
 // that happens to a fief: it fails with ErrNotSettled unless every one of
 // orders, the fief's orders, is confirmed done, cancelled, filled or
@@ -264,15 +321,17 @@ func (f *Fief) HandOver(at time.Time, orders []BrokerOrder) (Fief, Holdings, err
 }
 
 // Reserve holds a buy's notional and the exit-fee reserve of its units, as
-// fees estimates it. Only an active fief reserves (P-24); Budget.Reserve says
-// the rest.
+// fees estimates it. Only an active fief reserves (D-239), and not one in
+// draft_only mode, which fails with ErrDraftOnly; Budget.Reserve says the
+// rest.
 func (f *Fief) Reserve(id ReservationID, r *BuyReservation, fees FeeSchedule) (Fief, error) {
 	return f.withReservation(func(b *Budget) (Budget, error) { return b.Reserve(id, r, fees) })
 }
 
 // ReserveSale holds a sale's units and its estimated fee. Only an active fief
-// reserves, so a suspended or revoked fief never starts a sale;
-// Budget.ReserveSale says the rest.
+// reserves, and not one in draft_only mode, so a suspended or revoked fief
+// starts no sale of its agent's: only the owner's sell-all (SellAll) sells
+// from one; Budget.ReserveSale says the rest.
 func (f *Fief) ReserveSale(id ReservationID, s *SaleReservation, fees FeeSchedule) (Fief, error) {
 	return f.withReservation(func(b *Budget) (Budget, error) { return b.ReserveSale(id, s, fees) })
 }
@@ -281,7 +340,7 @@ func (f *Fief) ReserveSale(id ReservationID, s *SaleReservation, fees FeeSchedul
 // be at the broker in, active, suspended and revoked until the hand-over,
 // since a fill the broker made has to be booked. A fill that raises a breach
 // suspends an active fief, for a lease breach or a reconciliation mismatch as
-// SuspensionFor says (P-24), and every breach it raises joins the fief's
+// SuspensionFor says (D-239), and every breach it raises joins the fief's
 // history (Fief.Breaches), in any state. A fill already booked changes
 // nothing, after the hand-over too, and comes back Repeated; Budget.Commit
 // says the rest.
@@ -341,10 +400,14 @@ func (f *Fief) TopUp(amount kernel.Money) (Fief, kernel.Money, error) {
 	return next, rest, nil
 }
 
-// withReservation applies a reservation to an active fief's budget.
+// withReservation applies a reservation to an active fief's budget, unless
+// the fief records drafts only.
 func (f *Fief) withReservation(op func(*Budget) (Budget, error)) (Fief, error) {
 	if f.State != StateActive {
 		return Fief{}, fmt.Errorf("%w: %s", ErrNotActive, f.State)
+	}
+	if f.Mode == ModeDraftOnly {
+		return Fief{}, ErrDraftOnly
 	}
 	budget, err := op(&f.Budget)
 	if err != nil {
@@ -359,7 +422,7 @@ func (f *Fief) withReservation(op func(*Budget) (Budget, error)) (Fief, error) {
 // fill breached the lease. A fill already booked changes nothing.
 func (f *Fief) book(id FillID, op func(*Budget) (Budget, Booking, error)) (Fief, Booking, error) {
 	if f.Budget.repeated(id) {
-		return *f, Booking{Swept: f.Budget.zero(), Repeated: true}, nil
+		return *f, Booking{Swept: f.Budget.zero(), Compounded: f.Budget.zero(), Repeated: true}, nil
 	}
 	if err := f.budgetOpen(StateActive, StateSuspended, StateRevoked); err != nil {
 		return Fief{}, Booking{}, err

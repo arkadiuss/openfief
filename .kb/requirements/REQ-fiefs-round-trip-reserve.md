@@ -4,7 +4,7 @@ status: open
 firmness: exploratory
 tags:
   - control-plane
-  - proposal:P-13
+  - decision:D-241
 semantic_text: A buy reserves, besides its notional, its own fee, the larger of the agent's estimate and the fee schedule's fee for buying its units at its limit, since the agent's estimate is a label and never lowers a control; it reserves the fee schedule's fee for selling the units it buys at its limit; as the buy fills, that exit-fee reserve moves to the holding and stays in the fief's usage while the fief holds the units; a sale claims its units' pro rata share, which pays the sale's fee first and is released as the units are sold; every share is rounded down once to 8 decimal places with the remainder left exactly in the holding, so the exit-fee reserve never leaks or goes negative, and a fief whose usage reaches its lease still has its exit covered.
 origin:
   kind: agent

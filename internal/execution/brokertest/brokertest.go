@@ -1,6 +1,6 @@
 // Package brokertest is a deterministic, in-process simulated broker for
-// tests of the execution context, the one P-27 asks for next to the paper
-// account (not decided). It holds one cash balance in one currency, the
+// tests of the execution context, the one D-233 asks for next to the paper
+// account. It holds one cash balance in one currency, the
 // units of made-up instruments, and limit orders that the test fills, in part
 // or in full, at prices it scripts; it accepts or rejects each order as a
 // cash account without margin would. Every fill carries an execution ID. A
@@ -8,7 +8,7 @@
 // confirmation, which carries the cumulative filled quantity, overtakes it,
 // and deliver it afterwards (Deliver). ManualTrade books a trade no order made,
 // as an owner placing one directly at the broker would, for reconciliation
-// tests (P-27 6). It opens no connection and reads no clock: every fill is
+// tests (D-233 6). It opens no connection and reads no clock: every fill is
 // dated from the start time it is given. FlatFee is a fee schedule of its flat
 // fee, for the fiefs' exit-fee reserves (fiefs.FeeSchedule).
 //
@@ -301,7 +301,7 @@ func (b *Broker) Cancel(id execution.BrokerOrderID) (CancelAck, error) {
 // ManualTrade books a trade no order made, as the owner trading directly at
 // the broker would: the cash and the units change at once and nothing is
 // checked but the instrument, so a test can make the broker disagree with
-// the ledger (P-27 6).
+// the ledger (D-233 6).
 func (b *Broker) ManualTrade(in ledger.Instrument, side execution.Side, qty kernel.Quantity, price kernel.Money) (Trade, error) {
 	b.mu.Lock()
 	defer b.mu.Unlock()

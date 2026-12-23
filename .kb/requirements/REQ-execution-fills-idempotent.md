@@ -4,7 +4,8 @@ status: open
 firmness: exploratory
 tags:
   - control-plane
-  - proposal:P-25
+  - decision:D-247
+  - decision:D-249
 origin:
   kind: agent
   ref: Proposal P-25 of docs/proposals/control-plane.md, pending the author's decision; design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over, 2026-12-23

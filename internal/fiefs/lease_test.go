@@ -30,7 +30,7 @@ func (w *want) check(t *testing.T, b *fiefs.Budget, swept kernel.Money) {
 	}
 }
 
-// TestBudgetFollowsP12 walks the cases P-12, P-13 and P-25 spell out for a
+// TestBudgetFollowsP12 walks the cases D-236, D-237, D-241 and D-249 spell out for a
 // 5,000 PLN lease, each from a fresh budget.
 func TestBudgetFollowsP12(t *testing.T) {
 	t.Parallel()
@@ -45,7 +45,7 @@ func TestBudgetFollowsP12(t *testing.T) {
 			want: want{"0", "0", "0", "5000", ""},
 		},
 		{
-			name: "a reservation is usage before any approval (P-13)",
+			name: "a reservation is usage before any approval (D-241)",
 			run: func(t *testing.T, b fiefs.Budget) (fiefs.Budget, kernel.Money) {
 				t.Helper()
 				return must(t)(b.Reserve("i-1", notional(t, "1200"), noFees())), kernel.Money{}
@@ -457,7 +457,7 @@ func TestBudgetBooksBreaches(t *testing.T) {
 	}
 }
 
-// TestReleaseUnfilled checks what a confirmed cancel releases (P-25): only
+// TestReleaseUnfilled checks what a confirmed cancel releases (D-249): only
 // what the broker confirms unfilled, the rest staying reserved for the fills
 // it confirmed and reports later, and never more of the usage.
 func TestReleaseUnfilled(t *testing.T) {
@@ -581,7 +581,7 @@ func TestLateFillAfterACancelCarriesTheWholeMinimumFee(t *testing.T) {
 	}
 }
 
-// TestExitFeeReserveCoversTheRoundTrip follows the round trip P-13 reserves.
+// TestExitFeeReserveCoversTheRoundTrip follows the round trip D-241 reserves.
 // A buy of 996 units at a 5 PLN limit under a fee schedule of 0.1% with a
 // 10 PLN minimum reserves its notional, 4,980 PLN, the schedule's 10 PLN fee
 // of buying them, though the agent expects none, and the 10 PLN fee of
@@ -951,7 +951,7 @@ func TestBudgetRefuses(t *testing.T) {
 			b = must(t)(b.Reserve("i-1", notional(t, "100"), noFees()))
 			return errOf2(b.ReleaseUnfilled("i-1", &fiefs.Unfilled{Units: units(-1), Notional: pln(t, "1")}))
 		}, fiefs.ErrInvalidAmount},
-		{"a lease decrease below the usage (Q22)", func(t *testing.T, b fiefs.Budget) error {
+		{"a lease decrease below the usage (D-238)", func(t *testing.T, b fiefs.Budget) error {
 			t.Helper()
 			b = must(t)(b.Reserve("i-1", notional(t, "1000"), noFees()))
 			return errOf(b.ChangeLease(lease(t, "999.99")))
@@ -972,7 +972,7 @@ func TestBudgetRefuses(t *testing.T) {
 }
 
 // TestBudgetRefusesOtherCurrencies checks that every amount must be in the
-// lease's currency: no conversion happens in a fief's budget (Q21).
+// lease's currency: no conversion happens in a fief's budget (D-236).
 func TestBudgetRefusesOtherCurrencies(t *testing.T) {
 	t.Parallel()
 	usd, err := kernel.ParseMoney("10", currency(t, "USD"))
@@ -1049,7 +1049,7 @@ func TestNewLeaseRefusesNonPositive(t *testing.T) {
 }
 
 // TestLotsCost checks the cost of a fief's lots, which with the reserved
-// notional and the fees makes up its usage (P-12), against the ledger's lots.
+// notional and the fees makes up its usage (D-236, D-237), against the ledger's lots.
 func TestLotsCost(t *testing.T) {
 	t.Parallel()
 	isin, err := ledger.ParseISIN("PLTEST000010")
@@ -1094,7 +1094,7 @@ func TestLotsCost(t *testing.T) {
 }
 
 // TestCheckLots checks that a budget matches the fief's lots in the ledger only
-// when its cost is theirs, and reports a mismatch otherwise (P-15).
+// when its cost is theirs, and reports a mismatch otherwise (D-247).
 func TestCheckLots(t *testing.T) {
 	t.Parallel()
 	isin, err := ledger.ParseISIN("PLTEST000010")
