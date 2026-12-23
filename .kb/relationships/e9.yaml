@@ -853,3 +853,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-381c3b5860af
+  - type: executable_for
+    from: SYM-d230-tools-askbench-turneddown-test-testacaseaddsup
+    to: TEST-askbench-rejection-reasons
+    created_at: 2026-12-23T15:26:55.561Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4bb22f2e5321

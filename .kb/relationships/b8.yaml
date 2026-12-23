@@ -1357,3 +1357,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-44d78ff1549a
+  - type: specified_by
+    from: REQ-askbench-report
+    to: SCEN-askbench-rejection-reasons
+    created_at: 2026-12-23T15:26:04.951Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee285e8a3535

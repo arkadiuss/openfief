@@ -32,9 +32,9 @@ type conversation struct {
 	read     []ask.Card
 	withheld []ask.Withheld
 	rounds   int
-	invalid  int
-	// formErr says why the last reply was not an answer.
-	formErr error
+	// rejected says why each reply that was not an answer was turned down, in
+	// order, in fixed words and never the reply's.
+	rejected []error
 }
 
 // loop asks the model for its next message, runs the tools it asks for and
@@ -154,8 +154,7 @@ func (c *conversation) finish(ctx context.Context, reply *modelrouter.Result, fi
 	// A reply that was already the final round's has only the retry left.
 	attempts := 2
 	if final {
-		c.invalid++
-		c.formErr = err
+		c.rejected = append(c.rejected, err)
 		c.say(reply.Content, ask.RetryText(err))
 		attempts = 1
 	} else {
@@ -173,8 +172,7 @@ func (c *conversation) finish(ctx context.Context, reply *modelrouter.Result, fi
 		if formErr == nil {
 			return c.answered(&got, next.Model), nil
 		}
-		c.formErr = formErr
-		c.invalid++
+		c.rejected = append(c.rejected, formErr)
 		if attempt < attempts-1 {
 			c.say(next.Content, ask.RetryText(formErr))
 		}
@@ -220,9 +218,5 @@ func (c *conversation) answered(r *ask.Reply, model modelrouter.Ref) ask.Answer 
 
 // traced returns the question's run with out as its answer.
 func (c *conversation) traced(out *ask.Answer) Run {
-	run := Run{Answer: *out, Read: c.read, Calls: c.calls, Rounds: c.rounds, Invalid: c.invalid}
-	if out.Outcome == ask.OutcomeBadForm {
-		run.FormError = c.formErr
-	}
-	return run
+	return Run{Answer: *out, Read: c.read, Calls: c.calls, Rounds: c.rounds, Rejected: c.rejected}
 }

@@ -1112,3 +1112,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-50c9c10d1add
+  - type: executable_for
+    from: SYM-d230-tools-askbench-opinions-run-test-testat4run
+    to: TEST-askbench-opinions-clean-seed
+    created_at: 2026-12-23T15:27:09.688Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-471731071aa4

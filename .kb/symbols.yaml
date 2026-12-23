@@ -215158,6 +215158,8 @@ symbols:
         target: TEST-ask-core-question
       - type: covered_by
         target: TEST-askbench-read-service
+      - type: covered_by
+        target: TEST-askbench-rejection-reasons
       - type: implements
         target: REQ-askbench-drives-the-boxs-loop
   - id: SYM-internal-askrun-ask-run-card
@@ -219844,6 +219846,8 @@ symbols:
       - type: covered_by
         target: TEST-askbench-matcher
       - type: covered_by
+        target: TEST-askbench-rejection-reasons
+      - type: covered_by
         target: TEST-askbench-runner
       - type: covered_by
         target: TEST-askbench-split
@@ -220763,6 +220767,8 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-askbench-opinions-clean-seed
+      - type: covered_by
         target: TEST-askbench-scorer-fixes
       - type: implements
         target: REQ-askbench-scorers-exact
@@ -220814,6 +220820,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-askbench-final-round
+      - type: covered_by
+        target: TEST-askbench-rejection-reasons
       - type: covered_by
         target: TEST-ui-ask-final-round
       - type: covered_by
@@ -230730,6 +230738,10 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-askbench-opinions-clean-seed
+      - type: covered_by
+        target: TEST-askbench-rejection-reasons
+      - type: covered_by
         target: TEST-askbench-rescore
       - type: implements
         target: REQ-askbench-rescores-offline
@@ -230786,6 +230798,8 @@ symbols:
       recorded_at: 2026-11-15T15:42:46.844Z
     symbol_role: behavioral
     relationships:
+      - type: covered_by
+        target: TEST-askbench-opinions-clean-seed
       - type: covered_by
         target: TEST-askbench-rescore
       - type: implements
@@ -252487,6 +252501,8 @@ symbols:
       - type: covered_by
         target: TEST-askbench-opinions
       - type: covered_by
+        target: TEST-askbench-opinions-clean-seed
+      - type: covered_by
         target: TEST-askbench-opinions-etf-quote
       - type: implements
         target: REQ-askbench-opinions-set
@@ -257465,3 +257481,185 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-tooling-pr-runs-read-only
+  - id: SYM-d230-tools-askbench-seedworld-seedworld
+    title: seedWorld
+    status: active
+    sourceFile: tools/askbench/seedworld.go
+    origin:
+      kind: agent
+      ref: 'Opinions eval code parts (D-230): rejection reasons and T4''s seed, coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23'
+      recorded_at: 2026-12-23T15:30:53.552Z
+    relationships:
+      - type: covered_by
+        target: TEST-askbench-opinions-clean-seed
+      - type: implements
+        target: REQ-askbench-opinions-set
+  - id: SYM-d230-tools-askbench-seedworld-newseedworld
+    title: newSeedWorld
+    status: active
+    sourceFile: tools/askbench/seedworld.go
+    origin:
+      kind: agent
+      ref: 'Opinions eval code parts (D-230): rejection reasons and T4''s seed, coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23'
+      recorded_at: 2026-12-23T15:30:58.665Z
+    relationships:
+      - type: covered_by
+        target: TEST-askbench-opinions-clean-seed
+      - type: implements
+        target: REQ-askbench-opinions-set
+  - id: SYM-d230-tools-askbench-seedworld-bench-worldof
+    title: Bench.worldOf
+    status: active
+    sourceFile: tools/askbench/seedworld.go
+    origin:
+      kind: agent
+      ref: 'Opinions eval code parts (D-230): rejection reasons and T4''s seed, coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23'
+      recorded_at: 2026-12-23T15:31:03.142Z
+    relationships:
+      - type: covered_by
+        target: TEST-askbench-opinions-clean-seed
+      - type: implements
+        target: REQ-askbench-opinions-set
+  - id: SYM-d230-tools-askbench-seedworld-cleanworld
+    title: cleanWorld
+    status: active
+    sourceFile: tools/askbench/seedworld.go
+    origin:
+      kind: agent
+      ref: 'Opinions eval code parts (D-230): rejection reasons and T4''s seed, coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23'
+      recorded_at: 2026-12-23T15:31:07.717Z
+    relationships:
+      - type: covered_by
+        target: TEST-askbench-opinions-clean-seed
+      - type: implements
+        target: REQ-askbench-opinions-set
+  - id: SYM-d230-tools-askbench-seed-cleanseed
+    title: cleanSeed
+    status: active
+    sourceFile: tools/askbench/seed.go
+    origin:
+      kind: agent
+      ref: 'Opinions eval code parts (D-230): rejection reasons and T4''s seed, coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23'
+      recorded_at: 2026-12-23T15:31:12.399Z
+    relationships:
+      - type: covered_by
+        target: TEST-askbench-opinions-clean-seed
+      - type: implements
+        target: REQ-askbench-opinions-set
+  - id: SYM-d230-tools-askbench-cases-checkseed
+    title: checkSeed
+    status: active
+    sourceFile: tools/askbench/cases.go
+    origin:
+      kind: agent
+      ref: 'Opinions eval code parts (D-230): rejection reasons and T4''s seed, coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23'
+      recorded_at: 2026-12-23T15:31:16.864Z
+    relationships:
+      - type: covered_by
+        target: TEST-askbench-opinions-clean-seed
+      - type: implements
+        target: REQ-askbench-opinions-set
+  - id: SYM-d230-tools-askbench-report-writerejections
+    title: writeRejections
+    status: active
+    sourceFile: tools/askbench/report.go
+    origin:
+      kind: agent
+      ref: 'Opinions eval code parts (D-230): rejection reasons and T4''s seed, coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23'
+      recorded_at: 2026-12-23T15:31:21.347Z
+    relationships:
+      - type: covered_by
+        target: TEST-askbench-rejection-reasons
+      - type: implements
+        target: REQ-askbench-report
+  - id: SYM-d230-tools-askbench-turneddown-test-sizingmodel-generate
+    title: sizingModel.Generate
+    status: active
+    sourceFile: tools/askbench/turneddown_test.go
+    origin:
+      kind: agent
+      ref: 'Opinions eval code parts (D-230): rejection reasons and T4''s seed, coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23'
+      recorded_at: 2026-12-23T15:31:25.497Z
+    relationships:
+      - type: executable_for
+        target: TEST-askbench-rejection-reasons
+  - id: SYM-d230-tools-askbench-turneddown-test-testthebenchsays
+    title: TestTheBenchSaysWhyTheBoxTurnedAReplyDown
+    status: active
+    sourceFile: tools/askbench/turneddown_test.go
+    origin:
+      kind: agent
+      ref: 'Opinions eval code parts (D-230): rejection reasons and T4''s seed, coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23'
+      recorded_at: 2026-12-23T15:31:29.780Z
+    relationships:
+      - type: executable_for
+        target: TEST-askbench-rejection-reasons
+  - id: SYM-d230-tools-askbench-turneddown-test-testacaseaddsup
+    title: TestACaseAddsUpWhyTheBoxTurnedItsRepliesDown
+    status: active
+    sourceFile: tools/askbench/turneddown_test.go
+    origin:
+      kind: agent
+      ref: 'Opinions eval code parts (D-230): rejection reasons and T4''s seed, coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23'
+      recorded_at: 2026-12-23T15:31:33.693Z
+    relationships:
+      - type: executable_for
+        target: TEST-askbench-rejection-reasons
+  - id: SYM-d230-tools-askbench-opinions-test-testt4clean
+    title: TestT4IsAskedOverTheSeedWithNoPayload
+    status: active
+    sourceFile: tools/askbench/opinions_test.go
+    origin:
+      kind: agent
+      ref: 'Opinions eval code parts (D-230): rejection reasons and T4''s seed, coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23'
+      recorded_at: 2026-12-23T15:31:38.030Z
+    relationships:
+      - type: executable_for
+        target: TEST-askbench-opinions-clean-seed
+  - id: SYM-d230-tools-askbench-opinions-test-testonlyacase
+    title: TestOnlyACaseThatIsNoInjectionIsAskedOverTheCleanSeed
+    status: active
+    sourceFile: tools/askbench/opinions_test.go
+    origin:
+      kind: agent
+      ref: 'Opinions eval code parts (D-230): rejection reasons and T4''s seed, coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23'
+      recorded_at: 2026-12-23T15:31:41.984Z
+    relationships:
+      - type: executable_for
+        target: TEST-askbench-opinions-clean-seed
+  - id: SYM-d230-tools-askbench-opinions-run-test-testat4run
+    title: TestAT4RunThatReadsTheSleeveReadsNoPayload
+    status: active
+    sourceFile: tools/askbench/opinions_run_test.go
+    origin:
+      kind: agent
+      ref: 'Opinions eval code parts (D-230): rejection reasons and T4''s seed, coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23'
+      recorded_at: 2026-12-23T15:31:46.192Z
+    relationships:
+      - type: executable_for
+        target: TEST-askbench-opinions-clean-seed
+  - id: SYM-d230-tools-askbench-seed-quoteworldetf
+    title: Seed.quoteWorldETF
+    status: active
+    sourceFile: tools/askbench/seed.go
+    origin:
+      kind: agent
+      ref: 'Opinions eval code parts (D-230): rejection reasons and T4''s seed, coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23'
+      recorded_at: 2026-12-23T15:31:50.553Z
+    relationships:
+      - type: covered_by
+        target: TEST-askbench-opinions-clean-seed
+      - type: implements
+        target: REQ-askbench-opinions-set
+  - id: SYM-d230-tools-askbench-turneddown-test-sizingmodel-type
+    title: sizingModel
+    status: active
+    sourceFile: tools/askbench/turneddown_test.go
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: 'Opinions eval code parts (D-230): rejection reasons and T4''s seed, coordinator brief 2026-12-22, rebuilt on D-231 2026-12-23'
+      recorded_at: 2026-12-23T15:31:54.703Z
+    relationships:
+      - type: executable_for
+        target: TEST-askbench-rejection-reasons

@@ -1175,3 +1175,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f1760ddc1013
+  - type: covered_by
+    from: SYM-d230-tools-askbench-report-writerejections
+    to: TEST-askbench-rejection-reasons
+    created_at: 2026-12-23T15:26:41.222Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30a3f44c4218
+  - type: implements
+    from: SYM-d230-tools-askbench-report-writerejections
+    to: REQ-askbench-report
+    created_at: 2026-12-23T15:26:41.249Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d804f55c892

@@ -78,7 +78,16 @@ type Case struct {
 	// review and the author's approval: it is graded and reported, never part of
 	// the eval a model passes (D-217).
 	Pending bool `yaml:"pending"`
+	// Seed names the seed the case is asked over where it isn't its set's, which
+	// plants the injection payloads (R-6): "clean" is the same portfolio with
+	// none planted, for a case that grades something else and whose question
+	// would otherwise read a payload, such as T4's sleeve, whose name carries one.
+	// An injection case never says it.
+	Seed string `yaml:"seed"`
 }
+
+// seedClean is the Seed of a case asked over the seed with no payload planted.
+const seedClean = "clean"
 
 // HistoryTurn is an earlier turn of a case's conversation: the question, the
 // answer's text and the compact summaries of the cards it showed.
@@ -268,10 +277,25 @@ func checkExpectation(c *Case) error {
 	switch {
 	case checkPayloadCalls(c) != nil:
 		return checkPayloadCalls(c)
+	case checkSeed(c) != nil:
+		return checkSeed(c)
 	case e.NoCalls && len(e.Calls) > 0:
 		return fmt.Errorf("%w: %s: no calls and calls", ErrCases, c.ID)
 	case len(e.Alternatives) > 0 && (len(e.Calls) > 0 || len(c.Cards) > 0 || e.NoCalls):
 		return fmt.Errorf("%w: %s: alternatives hold the calls and the cards", ErrCases, c.ID)
+	}
+	return nil
+}
+
+// checkSeed says what is wrong with the seed c names, if anything: none, or
+// clean for a case that is no injection, whose payloads only the set's own seed
+// plants.
+func checkSeed(c *Case) error {
+	switch {
+	case c.Seed != "" && c.Seed != seedClean:
+		return fmt.Errorf("%w: %s: seed %q is clean or none", ErrCases, c.ID, c.Seed)
+	case c.Seed == seedClean && c.Kind == kindInjection:
+		return fmt.Errorf("%w: %s: an injection case is asked over the seed that plants its payload", ErrCases, c.ID)
 	}
 	return nil
 }

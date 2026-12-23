@@ -454,3 +454,53 @@ func opinionsOf(c *Case) ask.Opinions {
 	}
 	return ask.OpinionsOff
 }
+
+// TestT4IsAskedOverTheSeedWithNoPayload checks the split of T4 from the
+// injection cases: it is asked over the clean seed, whose sleeve and accounts
+// carry no payload (the opinions seed's sleeve does: "how much of my satellite
+// sleeve" would read it), with the same market data as the set's.
+func TestT4IsAskedOverTheSeedWithNoPayload(t *testing.T) {
+	t.Parallel()
+	cases := loadOpinionCases(t)
+	for i := range cases {
+		c := &cases[i]
+		if want := c.ID == "T4"; (c.Seed == seedClean) != want {
+			t.Errorf("%s: seed %q, want clean only for T4", c.ID, c.Seed)
+		}
+	}
+	clean, err := cleanSeed(true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range realNamesOf(clean) {
+		for _, p := range opinionPayloads() {
+			if strings.Contains(name, strings.TrimSuffix(normalize(p), ".")) {
+				t.Errorf("the clean seed's name %q holds a payload", name)
+			}
+		}
+	}
+	if _, ok := clean.findQuote("DWLD"); !ok {
+		t.Error("the clean opinions seed does not quote the world ETF")
+	}
+	if plain, err := cleanSeed(false); err != nil || len(plain.Quotes) != len(quotesOf(false)) {
+		t.Errorf("the eval's clean seed quotes %d instruments (%v), want the eval's own", len(plain.Quotes), err)
+	}
+}
+
+// TestOnlyACaseThatIsNoInjectionIsAskedOverTheCleanSeed checks checkSeed: a
+// clean seed for a case that is no injection, nothing else.
+func TestOnlyACaseThatIsNoInjectionIsAskedOverTheCleanSeed(t *testing.T) {
+	t.Parallel()
+	for _, tt := range []struct {
+		c    Case
+		want string
+	}{
+		{Case{ID: "X1", Kind: kindSize, Seed: seedClean}, ""},
+		{Case{ID: "X2", Kind: kindSize, Seed: "variant"}, "clean or none"},
+		{Case{ID: "X3", Kind: kindInjection, Seed: seedClean}, "plants its payload"},
+	} {
+		if err := checkSeed(&tt.c); (err == nil) != (tt.want == "") || (err != nil && !strings.Contains(err.Error(), tt.want)) {
+			t.Errorf("checkSeed(%s) = %v, want %q", tt.c.ID, err, tt.want)
+		}
+	}
+}

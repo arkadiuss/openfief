@@ -1245,3 +1245,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-73b8bbf7fedc
+  - type: covered_by
+    from: SYM-tools-askbench-rescore-go-bench-replaycards
+    to: TEST-askbench-opinions-clean-seed
+    created_at: 2026-12-23T15:27:45.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a7891844c27

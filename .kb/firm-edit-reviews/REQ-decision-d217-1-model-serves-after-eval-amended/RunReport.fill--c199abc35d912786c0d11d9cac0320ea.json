@@ -4,10 +4,10 @@
   "sourceFile": "tools/askbench/report.go",
   "symbol": "RunReport.fill",
   "verdict": "keeps",
-  "note": "Only converts the call outcome to text for the new type; the report holds the same data and the pass rules are unchanged. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "note": "Copies the run's rejection reasons into the report; the answer, checks and pass decision are filled as before.",
   "statementHash": "sha256:011ef9727f7be3bd9b32f6c1957dacd97d1bb7421dec06001c4dde280e579ab1",
-  "codeHash": "sha256:1062c4fa7a276623b3da0a66f68485c04eadbeef3b25673343d4fe89d0768813",
-  "startLine": 255,
-  "endLine": 280,
-  "recordedAt": "2026-12-23T13:54:13.833Z"
+  "codeHash": "sha256:186aab012719bd94968b01dc117ef87af107badf876cec0c32b265d13ae7db5e",
+  "startLine": 259,
+  "endLine": 285,
+  "recordedAt": "2026-12-23T16:21:53.532Z"
 }

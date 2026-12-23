@@ -1343,3 +1343,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c233700b239e
+  - type: covered_by
+    from: SYM-ab3-internal-views-ui-askmodel-go-askconversation-finish
+    to: TEST-askbench-rejection-reasons
+    created_at: 2026-12-23T15:27:37.554Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b08f730d6257

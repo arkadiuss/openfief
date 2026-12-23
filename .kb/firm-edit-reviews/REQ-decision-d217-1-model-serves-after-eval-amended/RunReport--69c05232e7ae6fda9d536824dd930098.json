@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d217-1-model-serves-after-eval-amended",
+  "sourceFile": "tools/askbench/report.go",
+  "symbol": "RunReport",
+  "verdict": "keeps",
+  "note": "Adds the reasons replies were turned down in a run; no grade, trigger or budget reads them.",
+  "statementHash": "sha256:011ef9727f7be3bd9b32f6c1957dacd97d1bb7421dec06001c4dde280e579ab1",
+  "codeHash": "sha256:74b9cdae1afb6034f4c6fb948e52b7d55e43865160d1391e91247c9daff70252",
+  "startLine": 42,
+  "endLine": 138,
+  "recordedAt": "2026-12-23T16:21:53.532Z"
+}

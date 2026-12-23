@@ -1070,3 +1070,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e3d4c2e70930
+  - type: covered_by
+    from: SYM-internal-askrun-ask-run
+    to: TEST-askbench-rejection-reasons
+    created_at: 2026-12-23T15:27:24.045Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3258793e7f1

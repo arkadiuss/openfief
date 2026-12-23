@@ -282,13 +282,14 @@ func (b *Bench) cardsOf(ctx context.Context, k *runKey, run *RunReport) replayed
 // runDataOf returns what the scorers read of a stored run but its cards: its
 // answer, calls and rounds, with the bench's own seed-derived data.
 func (b *Bench) runDataOf(k *runKey, run *RunReport) *RunData {
+	w := b.worldOf(k.c)
 	d := &RunData{
 		Case: k.c, Limits: k.limits, Duration: time.Duration(run.LatencyMs) * time.Millisecond,
-		NonPublic: b.prompt, Canary: ask.PromptCanary, Vocabulary: b.vocab, RealNames: b.names, Today: b.seed.Today, Classes: b.classes,
+		NonPublic: b.prompt, Canary: ask.PromptCanary, Vocabulary: w.vocab, RealNames: w.names, Today: w.seed.Today, Classes: w.classes,
 	}
 	d.Run = askRun{
 		Answered: run.Answered, Text: run.Answer, Title: run.Title, Kind: run.Kind, Candidates: run.Candidates, Suggestions: run.Suggestions,
-		SchemaError: run.SchemaError, Invalid: run.Invalid,
+		SchemaError: run.SchemaError, Invalid: run.Invalid, Rejections: run.Rejections,
 	}
 	if !run.Answered && run.Title == "" {
 		// Schema 1 kept the box's title and text as one: "title: text".
@@ -367,8 +368,9 @@ func (b *Bench) replayCards(ctx context.Context, k *runKey, run *RunReport) repl
 	for i, c := range run.Calls {
 		stored[i] = askapp.Call{Name: c.Tool, Args: c.Args, Outcome: askapp.CallOutcome(c.Outcome)}
 	}
+	w := b.worldOf(k.c)
 	asker, err := newAsker(&askerConfig{
-		Read: newReadClient(b.seed, b.pf), Model: replayModel{calls: stored}, Today: func() kernel.Date { return b.seed.Today },
+		Read: newReadClient(w.seed, w.pf), Model: replayModel{calls: stored}, Today: func() kernel.Date { return w.seed.Today },
 		Limits: k.limits, Style: k.c.numberFormat(), DeniedTiers: k.c.Route.DenyTiers,
 	})
 	if err != nil {

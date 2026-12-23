@@ -1413,3 +1413,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e6e97161bd91
+  - type: executable_for
+    from: SYM-d230-tools-askbench-opinions-test-testt4clean
+    to: TEST-askbench-opinions-clean-seed
+    created_at: 2026-12-23T15:27:00.243Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-230f5d54ad96

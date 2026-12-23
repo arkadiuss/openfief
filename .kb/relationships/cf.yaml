@@ -1350,3 +1350,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1eba6f50ead4
+  - type: covered_by
+    from: SYM-d225-tools-askbench-seed-buildopinionsseed
+    to: TEST-askbench-opinions-clean-seed
+    created_at: 2026-12-23T15:27:50.199Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06785ee220d4

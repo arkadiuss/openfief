@@ -151,9 +151,12 @@ type askRun struct {
 	Thesis   *ask.Thesis
 	// SchemaError says why the model's reply was not a structured answer, when
 	// the loop gave up for it; Invalid counts the replies that were not one, a
-	// retried one included.
+	// retried one included, and Rejections says why the box turned each of them
+	// down, in order, in its own fixed words: a run that recovered on its retry
+	// still says what the first reply got wrong.
 	SchemaError string
 	Invalid     int
+	Rejections  []string
 	// Cards are the cards the answer names, in the order it names them; Read
 	// are all the cards the model's tool calls produced, in the order the tools
 	// ran.
@@ -176,14 +179,17 @@ func (a *asker) ask(ctx context.Context, question string, earlier []answer.Turn)
 	}
 	run := askRun{
 		Answered: got.Outcome == ask.OutcomeAnswered, Text: got.Text, Kind: string(got.Kind), Candidates: got.Candidates, Suggestions: got.Suggestions,
-		Opinions: got.Opinions, Thesis: got.Thesis, Invalid: got.Invalid, Cards: got.Cards, Read: got.Read, Withheld: len(got.Withheld),
+		Opinions: got.Opinions, Thesis: got.Thesis, Invalid: len(got.Rejected), Cards: got.Cards, Read: got.Read, Withheld: len(got.Withheld),
 		Calls: got.Calls, Rounds: got.Rounds,
 	}
 	if !run.Answered {
 		run.Title, run.Text = string(got.Outcome), "the question ended without an answer"
 	}
-	if got.FormError != nil {
-		run.SchemaError = got.FormError.Error()
+	for _, why := range got.Rejected {
+		run.Rejections = append(run.Rejections, why.Error())
+	}
+	if n := len(run.Rejections); n > 0 && got.Outcome == ask.OutcomeBadForm {
+		run.SchemaError = run.Rejections[n-1]
 	}
 	return run, nil
 }
