@@ -258305,3 +258305,23 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-tooling-test-reusable-signing-guard-pr-writes
+    title: pr_writes
+    status: active
+    sourceFile: scripts/tests/reusable-signing-guard.test.sh
+    origin:
+      kind: agent
+      recorded_at: 2026-12-23T00:53:37.895Z
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-pr-runs-read-only
+  - id: SYM-tooling-test-reusable-signing-guard-check-pr
+    title: check_pr
+    status: active
+    sourceFile: scripts/tests/reusable-signing-guard.test.sh
+    origin:
+      kind: agent
+      recorded_at: 2026-12-23T00:53:44.697Z
+    relationships:
+      - type: executable_for
+        target: TEST-tooling-pr-runs-read-only
