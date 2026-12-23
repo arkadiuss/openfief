@@ -1238,3 +1238,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f481c4fa9e42
+  - type: covered_by
+    from: SYM-m1-execution-rules-ruleparams-only
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:27:38.532Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f55c0f6f69a6
+  - type: implements
+    from: SYM-m1-execution-rules-ruleparams-only
+    to: REQ-execution-rule-types
+    created_at: 2026-12-23T10:27:38.574Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43ed380811f1

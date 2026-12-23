@@ -4,8 +4,10 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"time"
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
+	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
 // ErrInvalidDecision reports a policy decision that is not well formed.
@@ -33,7 +35,7 @@ type RuleID string
 // PolicyDecision is the result of evaluating an intent (glossary: Policy
 // decision; P-26): allow or deny, the rules it matched and the version of the policy that decided. Once the lease reserved
 // the intent's notional it also names the reservation. Policy.Evaluate makes
-// one from the fief's rules (Rule); no rule is built in yet.
+// one from the fief's rules (NewPolicy).
 type PolicyDecision struct {
 	Outcome       Outcome
 	Rules         []RuleID
@@ -86,9 +88,20 @@ func (d *PolicyDecision) validate() error {
 type RuleParams map[string]string
 
 // RuleState is what a rule reads besides the intent and its parameters:
-// the intent's fief, with its mode, its settings and its budget.
+// the intent's fief, with its mode, its settings and its budget, and what the
+// caller looked up for the evaluation. A field left out is state a rule doesn't
+// have, and a built-in rule that needs it denies.
 type RuleState struct {
 	Fief *fiefs.Fief
+	// Now is the time of the evaluation. The package reads no clock.
+	Now time.Time
+	// Quotes has each instrument's latest quote (D-243).
+	Quotes map[ledger.Instrument]fiefs.Quote
+	// Turnovers has what each instrument traded on its last trading day.
+	Turnovers map[ledger.Instrument]Turnover
+	// Activity is what the fief's agent submitted before the intent. Nil means
+	// it wasn't read, unlike an empty one, which means nothing.
+	Activity *Activity
 }
 
 // Rule is one rule of a fief's policy (D-242): a Go function with an ID, a
@@ -131,9 +144,13 @@ type Policy struct {
 // Evaluate runs every rule of p on the intent and returns the policy
 // decision, which keeps the IDs of the rules that made it: a deny naming
 // every rule that denied, else an allow naming every rule it passed. A rule's
-// error, an outcome outside the set, a rule without an ID or version, or a
-// rule ID named twice fails with ErrInvalidDecision, never an allow.
+// error, an outcome outside the set, a rule without an ID or version, a rule ID
+// named twice, or no intent or state fails with ErrInvalidDecision, never an
+// allow.
 func (p *Policy) Evaluate(intent *Intent, state *RuleState) (PolicyDecision, error) {
+	if intent == nil || state == nil {
+		return PolicyDecision{}, fmt.Errorf("%w: no intent or no state to evaluate", ErrInvalidDecision)
+	}
 	by := map[Outcome][]RuleID{}
 	for i, r := range p.Rules {
 		if r.ID() == "" || r.Version() == "" {

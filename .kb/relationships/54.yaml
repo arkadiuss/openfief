@@ -1483,3 +1483,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b9f1815dccb7
+  - type: executable_for
+    from: SYM-m1-execution-rules-test-buying
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:28:21.431Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-744f8dfd0785

@@ -25,8 +25,9 @@
 //     so a market order cannot be expressed.
 //
 // D-242's rules are Rule values a Policy evaluates into a PolicyDecision,
-// which names the rules that made it and the rule set's version; no rule
-// type is built in yet. SellAll makes the sale intents of the owner's
+// which names the rules that made it and the rule set's version. NewPolicy
+// makes a fief's policy of the six rule types that ship with OpenFief
+// (BuiltInRules) and the owner's parameters. SellAll makes the sale intents of the owner's
 // sell-all (D-245, D-266), which the fief's mode doesn't apply to (P-76), and
 // UnsoldOf says what their orders left unsold.
 //

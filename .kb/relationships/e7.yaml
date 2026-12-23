@@ -1546,3 +1546,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-197be0bdfed8
+  - type: executable_for
+    from: SYM-m1-execution-rules-test-rulecase
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:28:26.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4162a1e8338f

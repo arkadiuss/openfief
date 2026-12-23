@@ -70,7 +70,7 @@ func (f *Fief) SellAll(r *SellAllRequest, fees FeeSchedule) (Fief, []Exit, error
 	next.Budget = f.Budget.clone()
 	exits := make([]Exit, 0, len(held))
 	for _, in := range held {
-		free := next.Budget.freeUnits(in)
+		free := next.Budget.FreeUnits(in)
 		if free.Sign() <= 0 {
 			continue
 		}

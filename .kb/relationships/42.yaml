@@ -1294,3 +1294,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cfd31c5a238f
+  - type: covered_by
+    from: SYM-m1-execution-rules-allowlist
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:27:01.083Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c26d4117fbe
+  - type: implements
+    from: SYM-m1-execution-rules-allowlist
+    to: REQ-execution-rule-types
+    created_at: 2026-12-23T10:27:01.132Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d65979dbdcd3

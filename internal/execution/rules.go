@@ -1,0 +1,348 @@
+package execution
+
+import (
+	"errors"
+	"fmt"
+	"maps"
+	"slices"
+	"strconv"
+	"strings"
+	"time"
+
+	"github.com/arkadiuss/openfief/internal/kernel"
+	"github.com/arkadiuss/openfief/internal/ledger"
+)
+
+// ErrInvalidParams reports a rule's parameters that are missing, unreadable,
+// out of range or not the rule's. The rule then decides nothing, and
+// Policy.Evaluate fails closed.
+var ErrInvalidParams = errors.New("invalid rule parameters")
+
+// The rule types that ship with OpenFief, a closed set (D-242). A fief's
+// policy has all of them (NewPolicy).
+const (
+	// RuleAllowList allows only the instruments of ParamISINs.
+	RuleAllowList RuleID = "instrument.allow-list"
+	// RuleLimitOnly allows only an intent with a limit price.
+	RuleLimitOnly RuleID = "order.limit-only"
+	// RulePriceBand allows only a limit price within ParamWidthPercent of the
+	// latest quote (D-243).
+	RulePriceBand RuleID = "price-band"
+	// RuleRateLimit allows at most ParamMaxIntents intents in ParamWindow.
+	RuleRateLimit RuleID = "rate-limit"
+	// RuleNoLeverage allows a buy only within the lease and a sale only of
+	// units the fief holds.
+	RuleNoLeverage RuleID = "no-leverage"
+	// RuleMinimumLiquidity allows only an instrument whose turnover is at
+	// least ParamMinTurnover.
+	RuleMinimumLiquidity RuleID = "minimum-liquidity"
+)
+
+// The parameters of the built-in rules. A rule needs every one of its own and
+// takes no other.
+const (
+	// ParamISINs is the allow-list: ISINs separated by commas, at least one.
+	ParamISINs = "isins"
+	// ParamWidthPercent is the price band's width on each side of the quote,
+	// in percent of the quote: a decimal above 0 and under 100.
+	ParamWidthPercent = "width_percent"
+	// ParamMaxIntents is how many intents the window takes, a whole number of
+	// at least 1.
+	ParamMaxIntents = "max_intents"
+	// ParamWindow is the rate limit's window, a positive Go duration such as
+	// "1h" or "24h".
+	ParamWindow = "window"
+	// ParamMinTurnover is the lowest turnover of a trading day, a decimal
+	// amount above 0 in ParamCurrency.
+	ParamMinTurnover = "min_turnover"
+	// ParamCurrency is ParamMinTurnover's currency, an ISO 4217 code.
+	ParamCurrency = "currency"
+)
+
+// builtInVersion is the version of every built-in rule. A rule whose decisions
+// change gets a new one.
+const builtInVersion = "1"
+
+// percentBase is the whole a percentage is a part of.
+const percentBase = 100
+
+// Activity is what the fief's agent submitted before the intent under
+// evaluation.
+type Activity struct {
+	// SubmittedAt has the time of every earlier intent, whatever became of it.
+	// Those older than the rate limit's window may be left out.
+	SubmittedAt []time.Time
+}
+
+// since returns how many intents were submitted at from or later.
+func (a *Activity) since(from time.Time) int {
+	count := 0
+	for _, at := range a.SubmittedAt {
+		if !at.Before(from) {
+			count++
+		}
+	}
+	return count
+}
+
+// Turnover is the value of an instrument traded on its market in one trading
+// day.
+type Turnover struct {
+	Value kernel.Money
+	// LastTradingDay says it is the turnover of the instrument's last completed
+	// trading day. The caller knows the calendar; this package reads no clock.
+	LastTradingDay bool
+}
+
+// NewPolicy returns the policy of a fief: every built-in rule, with the
+// parameters the owner set for each. version names this set of rules and
+// parameters, so the caller gives a new one when either changes. It fails with
+// ErrInvalidParams when a rule's parameters are missing or unreadable or belong
+// to no built-in rule, and with ErrInvalidDecision without a version.
+func NewPolicy(version string, params map[RuleID]RuleParams) (Policy, error) {
+	if version == "" {
+		return Policy{}, fmt.Errorf("%w: no policy version", ErrInvalidDecision)
+	}
+	p := Policy{Version: version, Params: map[RuleID]RuleParams{}}
+	for _, b := range builtIn() {
+		if err := b.check(params[b.id]); err != nil {
+			return Policy{}, fmt.Errorf("rule %s: %w", b.id, err)
+		}
+		p.Rules = append(p.Rules, b.rule())
+		p.Params[b.id] = params[b.id].clone()
+	}
+	for id := range params {
+		if _, known := p.Params[id]; !known {
+			return Policy{}, fmt.Errorf("%w: %q is no built-in rule", ErrInvalidParams, id)
+		}
+	}
+	return p, nil
+}
+
+// BuiltInRules returns the six rule types of D-242, in the order a decision
+// names them.
+//
+// Each allows or denies an intent, a buy or a sale alike. One that lacks what
+// it must read from the state, or finds it unusable, denies the intent and so
+// names itself; one that lacks its parameters, or can't read them, fails with
+// ErrInvalidParams, and the evaluation with it (D-248). Comparisons are exact in
+// decimal: no rule rounds or divides.
+func BuiltInRules() []Rule {
+	built := builtIn()
+	rules := make([]Rule, 0, len(built))
+	for _, b := range built {
+		rules = append(rules, b.rule())
+	}
+	return rules
+}
+
+// builtInRule is a built-in rule: its ID, and a function that reads its
+// parameters and returns what it decides with them.
+type builtInRule struct {
+	id   RuleID
+	read func(RuleParams) (verdict, error)
+}
+
+// verdict says whether a rule whose parameters are read allows the intent.
+type verdict func(i *Intent, s *RuleState) bool
+
+// builtIn returns the built-in rules.
+func builtIn() []builtInRule {
+	return []builtInRule{
+		{RuleAllowList, allowList},
+		{RuleLimitOnly, limitOnly},
+		{RulePriceBand, priceBand},
+		{RuleRateLimit, rateLimit},
+		{RuleNoLeverage, noLeverage},
+		{RuleMinimumLiquidity, minimumLiquidity},
+	}
+}
+
+// check fails unless the rule can read params.
+func (b builtInRule) check(params RuleParams) error {
+	_, err := b.read(params)
+	return err
+}
+
+// rule returns b as a RuleFunc.
+func (b builtInRule) rule() RuleFunc {
+	return RuleFunc{RuleID: b.id, RuleVersion: builtInVersion, Fn: func(params RuleParams, i *Intent, s *RuleState) (Outcome, error) {
+		allows, err := b.read(params)
+		if err != nil {
+			return "", err
+		}
+		if !allows(i, s) {
+			return OutcomeDeny, nil
+		}
+		return OutcomeAllow, nil
+	}}
+}
+
+// allowList allows an intent for an instrument whose ISIN is on the list,
+// whatever its symbol.
+func allowList(params RuleParams) (verdict, error) {
+	if err := params.only(ParamISINs); err != nil {
+		return nil, err
+	}
+	var listed []ledger.ISIN
+	for code := range strings.SplitSeq(params[ParamISINs], ",") {
+		isin, err := ledger.ParseISIN(strings.TrimSpace(code))
+		if err != nil {
+			return nil, fmt.Errorf("%w: %s: %w", ErrInvalidParams, ParamISINs, err)
+		}
+		listed = append(listed, isin)
+	}
+	return func(i *Intent, _ *RuleState) bool {
+		return slices.ContainsFunc(listed, i.Instrument.ISIN.Equal)
+	}, nil
+}
+
+// limitOnly allows an intent with a limit price above zero. An intent has no
+// other order type and Submit refuses one without a limit, so this holds for
+// an intent that came to the rules another way.
+func limitOnly(params RuleParams) (verdict, error) {
+	return func(i *Intent, _ *RuleState) bool { return hasLimit(i) }, params.only()
+}
+
+// priceBand allows a limit price no further from the latest quote than the
+// width, above or below and for a buy or a sale; a limit exactly at an edge is
+// within it. The width is a percentage of the quote, compared without dividing:
+// |limit - quote| * 100 <= width * quote. It denies with no quote from the
+// current trading day, or one in another currency than the limit.
+func priceBand(params RuleParams) (verdict, error) {
+	if err := params.only(ParamWidthPercent); err != nil {
+		return nil, err
+	}
+	width, err := params.positive(ParamWidthPercent)
+	if err != nil {
+		return nil, err
+	}
+	hundred := kernel.NewDecimal(percentBase, 0)
+	if width.Cmp(hundred) >= 0 {
+		return nil, fmt.Errorf("%w: %s is under 100", ErrInvalidParams, ParamWidthPercent)
+	}
+	return func(i *Intent, s *RuleState) bool {
+		q, ok := s.Quotes[i.Instrument]
+		if !ok || !q.Usable() || !hasLimit(i) {
+			return false
+		}
+		gap, err := i.Limit.Sub(q.Price)
+		if err != nil {
+			return false
+		}
+		if gap.Sign() < 0 {
+			gap = gap.Neg()
+		}
+		return gap.Amount().Mul(hundred).Cmp(width.Mul(q.Price.Amount())) <= 0
+	}, nil
+}
+
+// rateLimit allows an intent when fewer than the maximum were submitted in the
+// window that ends now. One submitted exactly a window ago is still in it, and
+// one dated after now counts too, as a wrong clock must not make room. It
+// denies when it isn't told the time or the fief's activity, or a submission
+// has no time.
+func rateLimit(params RuleParams) (verdict, error) {
+	if err := params.only(ParamMaxIntents, ParamWindow); err != nil {
+		return nil, err
+	}
+	most, err := strconv.Atoi(params[ParamMaxIntents])
+	if err != nil || most < 1 {
+		return nil, fmt.Errorf("%w: %s is a whole number of at least 1", ErrInvalidParams, ParamMaxIntents)
+	}
+	window, err := time.ParseDuration(params[ParamWindow])
+	if err != nil || window <= 0 {
+		return nil, fmt.Errorf("%w: %s is a duration above 0", ErrInvalidParams, ParamWindow)
+	}
+	return func(_ *Intent, s *RuleState) bool {
+		if s.Now.IsZero() || s.Activity == nil || slices.ContainsFunc(s.Activity.SubmittedAt, time.Time.IsZero) {
+			return false
+		}
+		return s.Activity.since(s.Now.Add(-window)) < most
+	}, nil
+}
+
+// noLeverage allows a buy whose notional at its limit is at most what the lease
+// has available, in the lease's currency, and a sale of at most the units the
+// fief holds that no other sale reserved. So the agent spends no money the fief
+// doesn't have and sells nothing short. The order's fee is not counted here: the
+// lease's reservation adds it and refuses what it can't cover (D-241). An
+// instrument that is leveraged itself is for the allow-list to keep out.
+func noLeverage(params RuleParams) (verdict, error) {
+	return func(i *Intent, s *RuleState) bool {
+		if s.Fief == nil || s.Fief.ID != i.Fief || i.Quantity.Sign() <= 0 {
+			return false
+		}
+		if i.Side == SideSell {
+			return i.Quantity.Cmp(s.Fief.Budget.FreeUnits(i.Instrument)) <= 0
+		}
+		if i.Side != SideBuy || !hasLimit(i) {
+			return false
+		}
+		over, err := i.Limit.Mul(i.Quantity.Decimal()).Cmp(s.Fief.Budget.Available())
+		return err == nil && over <= 0
+	}, params.only()
+}
+
+// minimumLiquidity allows an instrument whose turnover on its last completed
+// trading day is at least the minimum, in the same currency. It denies with no
+// such turnover.
+func minimumLiquidity(params RuleParams) (verdict, error) {
+	if err := params.only(ParamMinTurnover, ParamCurrency); err != nil {
+		return nil, err
+	}
+	amount, err := params.positive(ParamMinTurnover)
+	if err != nil {
+		return nil, err
+	}
+	currency, err := kernel.ParseCurrency(params[ParamCurrency])
+	if err != nil {
+		return nil, fmt.Errorf("%w: %s: %w", ErrInvalidParams, ParamCurrency, err)
+	}
+	least := kernel.NewMoney(amount, currency)
+	return func(i *Intent, s *RuleState) bool {
+		t, ok := s.Turnovers[i.Instrument]
+		if !ok || !t.LastTradingDay {
+			return false
+		}
+		cmp, err := t.Value.Cmp(least)
+		return err == nil && cmp >= 0
+	}, nil
+}
+
+// hasLimit says whether i has a limit price above zero in a currency.
+func hasLimit(i *Intent) bool { return i.Limit.Sign() > 0 && !i.Limit.Currency().IsZero() }
+
+// only fails unless p has exactly the parameters names.
+func (p RuleParams) only(names ...string) error {
+	for _, n := range names {
+		if p[n] == "" {
+			return fmt.Errorf("%w: %s is missing", ErrInvalidParams, n)
+		}
+	}
+	for n := range p {
+		if !slices.Contains(names, n) {
+			return fmt.Errorf("%w: %q is no parameter of the rule", ErrInvalidParams, n)
+		}
+	}
+	return nil
+}
+
+// positive returns the parameter name as a decimal above 0.
+func (p RuleParams) positive(name string) (kernel.Decimal, error) {
+	d, err := kernel.ParseDecimal(p[name])
+	if err != nil {
+		return kernel.Decimal{}, fmt.Errorf("%w: %s: %w", ErrInvalidParams, name, err)
+	}
+	if d.Sign() <= 0 {
+		return kernel.Decimal{}, fmt.Errorf("%w: %s is above 0", ErrInvalidParams, name)
+	}
+	return d, nil
+}
+
+// clone returns a copy of p, which is never nil.
+func (p RuleParams) clone() RuleParams {
+	out := RuleParams{}
+	maps.Copy(out, p)
+	return out
+}

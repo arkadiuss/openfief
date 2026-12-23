@@ -261456,7 +261456,7 @@ symbols:
       - type: implements
         target: REQ-fiefs-gains-swept
   - id: SYM-m1-fiefs-lease-budget-freeunits
-    title: Budget.freeUnits
+    title: Budget.FreeUnits
     status: active
     sourceFile: internal/fiefs/lease.go
     origin:
@@ -261465,6 +261465,8 @@ symbols:
       recorded_at: 2026-12-23T01:50:47.667Z
     symbol_role: behavioral
     relationships:
+      - type: covered_by
+        target: TEST-execution-rules
       - type: covered_by
         target: TEST-fiefs-budget
       - type: implements
@@ -265682,3 +265684,509 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-execution-lifecycle
+  - id: SYM-m1-execution-rules-activity
+    title: Activity
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:25:59.415Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-activity-since
+    title: Activity.since
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:26:05.056Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-turnover
+    title: Turnover
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:26:10.342Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-newpolicy
+    title: NewPolicy
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:26:15.845Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-policy-decision
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-builtinrules
+    title: BuiltInRules
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:26:21.315Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-builtinrule
+    title: builtInRule
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:26:26.620Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-verdict
+    title: verdict
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:26:32.071Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-builtin
+    title: builtIn
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:26:39.161Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-builtinrule-check
+    title: builtInRule.check
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:26:45.321Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-builtinrule-rule
+    title: builtInRule.rule
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:26:51.696Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-allowlist
+    title: allowList
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:26:58.149Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-limitonly
+    title: limitOnly
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:27:03.500Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-priceband
+    title: priceBand
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:27:08.831Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-ratelimit
+    title: rateLimit
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:27:14.098Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-noleverage
+    title: noLeverage
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:27:19.567Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-minimumliquidity
+    title: minimumLiquidity
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:27:24.979Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-haslimit
+    title: hasLimit
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:27:30.373Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-ruleparams-only
+    title: RuleParams.only
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:27:35.681Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-ruleparams-positive
+    title: RuleParams.positive
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:27:40.944Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-ruleparams-clone
+    title: RuleParams.clone
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:27:46.709Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-test-rulenow
+    title: ruleNow
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:27:51.927Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-ago
+    title: ago
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:27:57.281Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-inusd
+    title: inUSD
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:28:02.579Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-ruleparams
+    title: ruleParams
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:28:08.106Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-rulestate
+    title: ruleState
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:28:13.407Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-buying
+    title: buying
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:28:18.675Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-rulecase
+    title: ruleCase
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:28:23.732Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-checkrule
+    title: checkRule
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:28:28.789Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-sell
+    title: sell
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:28:34.759Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-testallowlistrule
+    title: TestAllowListRule
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:28:40.202Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-testlimitonlyrule
+    title: TestLimitOnlyRule
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:28:45.367Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-testpricebandrule
+    title: TestPriceBandRule
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:28:50.792Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-testratelimitrule
+    title: TestRateLimitRule
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:28:56.069Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-testnoleveragerule
+    title: TestNoLeverageRule
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:29:01.458Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-withsalereserved
+    title: withSaleReserved
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:29:06.818Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-testminimumliquidityrule
+    title: TestMinimumLiquidityRule
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:29:12.373Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-testrulesrefusebadparameters
+    title: TestRulesRefuseBadParameters
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:29:18.365Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-allrules
+    title: allRules
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:29:26.563Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-testnewpolicydecides
+    title: TestNewPolicyDecides
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:29:31.909Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-testnewpolicyrefuses
+    title: TestNewPolicyRefuses
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:29:37.315Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules

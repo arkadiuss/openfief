@@ -1049,3 +1049,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3150ead39070
+  - type: executable_for
+    from: SYM-m1-execution-rules-test-sell
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:28:37.630Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-862ce30f98ed
