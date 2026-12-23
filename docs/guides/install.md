@@ -188,7 +188,15 @@ An upgrade puts a newer release over the one you run, with the same files, the s
 
 1. **Read the release notes** for the version you are moving to. Until the first beta the read API and the plugin contracts may break between releases, and a breaking change is listed there.
 2. **Back up the database.** CloudNativePG's backups, or a dump you keep outside the cluster, for example `kubectl -n openfief exec openfief-db-1 -c postgres -- pg_dump -Fc openfief >openfief.dump`.
-3. **Download and verify the new release**, steps 1 to 3 above with its version: the CLI and its checksums with `cosign verify-blob`, then every image the install file runs with `cosign verify`. Put its `openfief` CLI on your `PATH`, over the old one. If the release ships another CloudNativePG manifest than the one you run (its file name says the version), check its checksum as in step 4 and apply it first.
+3. **Download and verify the new release**, steps 1 to 3 above with its version: the CLI and its checksums with `cosign verify-blob`, then every image the install file runs with `cosign verify`. Put its `openfief` CLI on your `PATH`, over the old one. If the release ships another CloudNativePG manifest than the one you run (its file name says the version), check its checksum as in step 4 and apply it first, then wait until it has restarted the database:
+
+   ```bash
+   CNPG=1.30.2   # the version in the manifest's file name
+   until [ "$(kubectl -n openfief get pod openfief-db-1 -o jsonpath='{.spec.initContainers[0].image}' 2>/dev/null)" = "ghcr.io/cloudnative-pg/cloudnative-pg:$CNPG" ]; do sleep 5; done
+   kubectl -n openfief wait pod/openfief-db-1 --for=condition=Ready --timeout=5m
+   ```
+
+   A new CloudNativePG restarts the database soon after it starts, and the restart can take 3 minutes, since PostgreSQL first waits for the core to close its connections. OpenFief is unavailable meanwhile. Don't go on before it ends: SpiceDB can't start without the database and tries again ever more slowly, so step 6 could time out.
 4. **Apply the CRDs**, with the new release's file:
 
    ```bash
