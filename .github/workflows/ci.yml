@@ -96,7 +96,7 @@ jobs:
       - name: task docs:build
         run: task docs:build
       - name: Upload the docs site
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: site/public
 
@@ -276,7 +276,7 @@ jobs:
           k3d-version: v5.9.0
       - name: Create a kind cluster
         if: matrix.cluster == 'kind'
-        uses: helm/kind-action@1544676c07bb3570fcb70166beaa07c4528fd4aa # v1.15.1
+        uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
         with:
           cluster_name: openfief-e2e
           # renovate: datasource=github-releases depName=kubernetes-sigs/kind
@@ -351,7 +351,7 @@ jobs:
           k3d-version: v5.9.0
       - name: Create a kind cluster
         if: matrix.cluster == 'kind'
-        uses: helm/kind-action@1544676c07bb3570fcb70166beaa07c4528fd4aa # v1.15.1
+        uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
         with:
           cluster_name: openfief-e2e
           # renovate: datasource=github-releases depName=kubernetes-sigs/kind
