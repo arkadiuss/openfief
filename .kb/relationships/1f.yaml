@@ -1371,3 +1371,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a1f3df2f393b
+  - type: specified_by
+    from: REQ-decision-d271-2-own-sale-confirmed-with-a-passkey
+    to: SCEN-fiefs-passkey-approval
+    created_at: 2026-12-23T13:43:44.786Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b31410e94d8
+  - type: specified_by
+    from: REQ-decision-d271-2-own-sale-confirmed-with-a-passkey
+    to: SCEN-fiefs-sell-all
+    created_at: 2026-12-23T13:43:44.849Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5335fb210ca
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-leaveoutside
+    to: REQ-fiefs-fill-out-of-turn
+    created_at: 2026-12-23T14:03:14.813Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c71c01d89237
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-leaveoutside
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T14:03:14.855Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-813cf7c988a5

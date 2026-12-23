@@ -10,8 +10,9 @@
 #      digest, and checks that cosign REFUSES the first one under the CLI's identity;
 #   4. checks CloudNativePG's manifest against the pinned sha256 and installs it;
 #   5. applies the CRDs, the database and the install, and waits for the database and every rollout;
-#   6. runs `openfief plugin install ui --yes` and, when the CLI refuses the name because the catalog holds several
-#      versions of it (D-90), installs the image it lists for $VERSION, as the guide says; waits for the UI to be Ready;
+#   6. runs `openfief plugin install ui --version $VERSION --yes` and waits for the UI to be Ready; the CLIs of
+#      2026.11.0-alpha.1 and alpha.2 have no --version, so for those it installs the name, or the image the CLI lists
+#      for the version when several share the name (D-90);
 #   7. runs `openfief enroll`, reads the one-time link it prints, has Chromium create the first passkey through it
 #      and sign in again (PASSKEY, test/e2e/passkey.mjs, as the end-to-end suite does), then stops it as Ctrl-C does
 #      and checks it exits cleanly;
@@ -203,16 +204,24 @@ for d in openfief-operator egress-proxy openfief-core openfief-spicedb; do
 done
 
 # 6. Install the built-in UI.
-say "6. openfief plugin install ui"
-# The catalog keeps every release's entries, so from the second release on the CLI refuses the name and lists each
-# version with its image (D-90); the guide then installs the image it lists for $VERSION.
-if ! openfief plugin install ui --yes >install-ui.out 2>&1; then
-  cat install-ui.out >&2
-  ui_image="$(grep -oE "ui $VERSION \([^)]+\)" install-ui.out | sed -E 's/^ui [^ ]+ \((.*)\)$/\1/' | head -n 1 || true)"
-  [ -n "$ui_image" ] || fail "openfief plugin install ui failed and listed no image for $VERSION"
-  say "6. openfief plugin install $ui_image"
-  openfief plugin install "$ui_image" --yes
-fi
+# The catalog keeps every release's entries, so the guide names the version (D-90). Only the two releases whose CLI
+# predates --version go by the name and the image it lists; any later release must take the flag.
+case "$VERSION" in
+  2026.11.0-alpha.1 | 2026.11.0-alpha.2)
+    say "6. openfief plugin install ui"
+    if ! openfief plugin install ui --yes >install-ui.out 2>&1; then
+      cat install-ui.out >&2
+      ui_image="$(grep -oE "ui $VERSION \([^)]+\)" install-ui.out | sed -E 's/^ui [^ ]+ \((.*)\)$/\1/' | head -n 1 || true)"
+      [ -n "$ui_image" ] || fail "openfief plugin install ui failed and listed no image for $VERSION"
+      say "6. openfief plugin install $ui_image"
+      openfief plugin install "$ui_image" --yes
+    fi
+    ;;
+  *)
+    say "6. openfief plugin install ui --version $VERSION"
+    openfief plugin install ui --version "$VERSION" --yes
+    ;;
+esac
 kubectl -n openfief wait plugin.openfief.io/ui --for=condition=Ready --timeout=5m
 
 # 7. Create the first passkey.

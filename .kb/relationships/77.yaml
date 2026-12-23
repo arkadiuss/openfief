@@ -1245,3 +1245,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-141c986ac480
+  - type: implements
+    from: SYM-m1-execution-rules-turnover
+    to: REQ-decision-d273-1-liquidity-over-twenty-days
+    created_at: 2026-12-23T13:48:46.779Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84a7f2aaeba2

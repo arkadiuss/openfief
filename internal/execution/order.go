@@ -57,10 +57,14 @@ type Order struct {
 // FillBooking is what booking one fill against an order did: the breaches it
 // raises, for the fief to book with it (fiefs.Purchase.Breaches), or, for a
 // fill already booked under its ID, Repeated, in which case nothing changed
-// and nothing is to book.
+// and nothing is to book, or Unexplained.
 type FillBooking struct {
 	Breaches []fiefs.Breach
 	Repeated bool
+	// Unexplained says the fill names an intent that was never routed, so no
+	// order of it can be at the broker: nothing is booked, and the caller hands
+	// the fill to the reconciler, which has to explain it (Intent.Fill).
+	Unexplained bool
 }
 
 // Filled returns how many units the fills have filled.
@@ -85,7 +89,9 @@ func (o *Order) Remaining() kernel.Quantity {
 // Fill books one fill of the order: a partial fill while units are left, the
 // final fill when it fills the rest, and a late fill once the order is
 // cancelled or filled, as a fill the broker made before a cancel took hold
-// can be reported after the cancel's confirmation. A fill is the broker's
+// can be reported after the cancel's confirmation, or committed or reconciled
+// since, when every fill it expected is booked and any other is past the order
+// (D-247). A fill is the broker's
 // fact, so it is booked whatever its price or size; it returns the breaches
 // it raises: one priced past the limit (a buy above it, a sale below it)
 // raises fiefs.BreachPastLimit, and one for more units than are left, or,
@@ -94,7 +100,7 @@ func (o *Order) Remaining() kernel.Quantity {
 // within the confirmed quantity is normal and raises nothing. A fill whose ID
 // is already booked changes nothing and comes back Repeated. It fails only for
 // a fill it cannot book: no ID, no units, no price, a negative fee or another
-// currency, or one in a state that takes no fill.
+// currency.
 func (o *Order) Fill(f *Fill) (Order, FillBooking, error) {
 	if f.ID != "" && o.has(f.ID) {
 		next := *o
@@ -215,11 +221,11 @@ func (o *Order) Commit() (Order, error) {
 // Reconcile records that a committed order's fills match the broker's.
 func (o *Order) Reconcile() (Order, error) { return o.move(EventReconcile) }
 
-// fillEvent is the event a fill is in the order's state: a late fill once it
-// is cancelled or filled, else a partial or the final fill.
+// fillEvent is the event a fill is in the order's state: a partial or the final
+// fill of a working order, and a late fill once it is cancelled or filled.
 func (o *Order) fillEvent(f *Fill) Event {
 	switch {
-	case o.State == OrderCancelled || o.State == OrderFilled:
+	case o.State != OrderWorking && o.State != OrderPartiallyFilled:
 		return EventLateFill
 	case f.Quantity.Cmp(o.Remaining()) >= 0:
 		return EventFinalFill
@@ -229,10 +235,15 @@ func (o *Order) fillEvent(f *Fill) Event {
 
 // room returns how many units the order can still be filled without a
 // breach: what is left of it, or, once it is cancelled, what is left of what
-// its cancel confirmed filled.
+// its cancel confirmed filled, or nothing once it is committed, which it is only
+// with every fill booked.
 func (o *Order) room() kernel.Quantity {
-	if o.State == OrderCancelled {
+	switch o.State {
+	case OrderCancelled:
 		return o.Pending()
+	case OrderCommitted, OrderReconciled:
+		return kernel.Quantity{}
+	case OrderWorking, OrderPartiallyFilled, OrderFilled:
 	}
 	return o.Remaining()
 }

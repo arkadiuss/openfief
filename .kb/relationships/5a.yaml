@@ -1427,3 +1427,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8ec1f5f1ec5c
+  - type: implements
+    from: SYM-m1-fiefs-sellall-fief-cansellall
+    to: REQ-decision-d271-2-own-sale-confirmed-with-a-passkey
+    created_at: 2026-12-23T13:43:51.239Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1199a2499a32

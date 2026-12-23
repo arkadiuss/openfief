@@ -109,7 +109,7 @@ func TestSellAllAtAConfirmedPrice(t *testing.T) {
 }
 
 // TestSellAllLeavesTheUnpriced checks that a holding with no price doesn't hold
-// back the rest (P-76): the other is sold, and it comes back with its units, and
+// back the rest (D-271): the other is sold, and it comes back with its units, and
 // nothing reserved, for the owner to price in a sell-all of its own. A quote
 // that is missing, from an earlier day, zero, in another currency or with a
 // negative tick prices nothing.
@@ -158,7 +158,7 @@ func soldOnly(t *testing.T, exits []fiefs.Exit, in ledger.Instrument) {
 }
 
 // TestSellAllWithNoPrices checks that a sell-all with no price for any holding
-// returns every one, and sells nothing (P-76).
+// returns every one, and sells nothing (D-271).
 func TestSellAllWithNoPrices(t *testing.T) {
 	t.Parallel()
 	f := then(t)(holdingTwo(t).Suspend(fiefs.SuspensionKill))
@@ -208,7 +208,7 @@ func fullyUsed(t *testing.T, state fiefs.State) *fiefs.Fief {
 	if state == fiefs.StateSuspended {
 		return then(t)(f.Suspend(fiefs.SuspensionKill))
 	}
-	return then(t)(f.Revoke())
+	return then(t)(f.Revoke(owner(t)))
 }
 
 // TestSellAll checks the owner's sell-all of a suspended or revoked fief:

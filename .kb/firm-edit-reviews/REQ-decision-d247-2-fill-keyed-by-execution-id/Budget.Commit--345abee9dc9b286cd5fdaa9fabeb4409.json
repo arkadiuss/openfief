@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d247-2-fill-keyed-by-execution-id",
+  "sourceFile": "internal/fiefs/fill.go",
+  "symbol": "Budget.Commit",
+  "verdict": "keeps",
+  "note": "The execution ID is checked first in every path, after the hand-over too, so a repeat still changes nothing.",
+  "statementHash": "sha256:123f3661e2349a4ba7cb3ae40b367a57083c88424fa7b201d6ce6e829e88bb7f",
+  "codeHash": "sha256:36f0d16e9639fddf4519e4fd77e49e750ac158f56aa036de92e8c32477db6a08",
+  "startLine": 233,
+  "endLine": 263,
+  "recordedAt": "2026-12-23T14:10:11.412Z"
+}

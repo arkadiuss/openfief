@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d249-2-order-lifecycle",
+  "sourceFile": "internal/execution/lifecycle.go",
+  "symbol": "orderLifecycle",
+  "verdict": "keeps",
+  "note": "The order still moves only as before; a late fill after the commit or the reconciliation keeps the order's state.",
+  "statementHash": "sha256:f8c1cad88f8dd6b044d01f56dcdc4f5ff6b9ff1e70f98be13bb16051b94272f6",
+  "codeHash": "sha256:e3f10d606d275fbedffdce36c6454c01a4cefa2d9e39a77f3b95836305026415",
+  "startLine": 266,
+  "endLine": 286,
+  "recordedAt": "2026-12-23T14:10:11.412Z"
+}

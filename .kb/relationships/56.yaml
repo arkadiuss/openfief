@@ -1217,3 +1217,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e35cb517c708
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-checklease
+    to: REQ-decision-d236-5-only-a-fill-passes-the-lease
+    created_at: 2026-12-23T13:50:00.070Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d857e47c346

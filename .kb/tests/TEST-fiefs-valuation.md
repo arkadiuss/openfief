@@ -10,4 +10,4 @@ origin:
 id: TEST-fiefs-valuation
 type: test
 ---
-Checks that money moving in or out of a fief leaves its fall in percent as it was (P-78), with the brief's worked amounts, the rounding and the drift over many flows, and that a suspended fief's reactivation needs a wide enough drawdown limit (D-267) and carries its mode and settings (P-75). Asked for in the coordinator session's brief of 2026-12-23. Unit tests over synthetic amounts; no broker or database.
+Checks that money moving in or out of a fief leaves its fall in percent as it was (D-272), with the brief's worked amounts, the rounding and the drift over many flows, and that a suspended fief's reactivation needs a wide enough drawdown limit (D-267) and carries its mode and settings (D-270). Asked for in the coordinator session's brief of 2026-12-23. Unit tests over synthetic amounts; no broker or database.

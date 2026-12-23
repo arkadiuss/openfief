@@ -3,6 +3,7 @@ package fiefs_test
 import (
 	"errors"
 	"fmt"
+	"reflect"
 	"slices"
 	"testing"
 	"time"
@@ -40,7 +41,7 @@ func fiefMethods(t *testing.T) map[fiefs.Event]func(*fiefs.Fief) (fiefs.Fief, er
 	t.Helper()
 	return map[fiefs.Event]func(*fiefs.Fief) (fiefs.Fief, error){
 		fiefs.EventApprove: func(f *fiefs.Fief) (fiefs.Fief, error) {
-			return f.Approve(&fiefs.Terms{Approval: "passkey-0", Account: fiefs.ConnectionTrading, DrawdownLimit: kernel.NewDecimal(50, 0)})
+			return f.Approve(&fiefs.Terms{Approval: "passkey-0", Account: fiefs.ConnectionTrading, Mode: fiefs.ModeApproveEach, DrawdownLimit: kernel.NewDecimal(50, 0)})
 		},
 		fiefs.EventReject:   (*fiefs.Fief).Reject,
 		fiefs.EventWithdraw: (*fiefs.Fief).Withdraw,
@@ -72,8 +73,8 @@ func fiefMethods(t *testing.T) map[fiefs.Event]func(*fiefs.Fief) (fiefs.Fief, er
 		fiefs.EventReapprove: func(f *fiefs.Fief) (fiefs.Fief, error) {
 			return f.Reapprove("passkey-2", fiefs.ConnectionTrading, worth(t, "5000"), nil)
 		},
-		fiefs.EventRevoke: (*fiefs.Fief).Revoke,
-		fiefs.EventClose:  (*fiefs.Fief).Close,
+		fiefs.EventRevoke: func(f *fiefs.Fief) (fiefs.Fief, error) { return f.Revoke(owner(t)) },
+		fiefs.EventClose:  func(f *fiefs.Fief) (fiefs.Fief, error) { return f.Close(owner(t)) },
 	}
 }
 
@@ -124,7 +125,7 @@ func TestFiefGuards(t *testing.T) {
 		{"closing an active fief with a reservation", func(t *testing.T) error {
 			t.Helper()
 			f := reserved(t, fiefIn(t, fiefs.StateActive), "10")
-			return errOf(f.Close())
+			return errOf(f.Close(owner(t)))
 		}, fiefs.ErrNotSettled},
 		{"closing a suspended fief with holdings", func(t *testing.T) error {
 			t.Helper()
@@ -134,7 +135,7 @@ func TestFiefGuards(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			return errOf(s.Close())
+			return errOf(s.Close(owner(t)))
 		}, fiefs.ErrNotSettled},
 		{"reserving in a suspended fief", func(t *testing.T) error {
 			t.Helper()
@@ -162,7 +163,7 @@ func TestFiefGuards(t *testing.T) {
 		}, fiefs.ErrBudgetClosed},
 		{"handing over while a reservation is open", func(t *testing.T) error {
 			t.Helper()
-			f, err := reserved(t, fiefIn(t, fiefs.StateActive), "10").Revoke()
+			f, err := reserved(t, fiefIn(t, fiefs.StateActive), "10").Revoke(owner(t))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -184,10 +185,6 @@ func TestFiefGuards(t *testing.T) {
 			t.Helper()
 			return errOf2(fiefIn(t, fiefs.StateClosed).Release("i-1"))
 		}, fiefs.ErrBudgetClosed},
-		{"selling from a revoked fief with no sale reserved", func(t *testing.T) error {
-			t.Helper()
-			return errOf2(fiefIn(t, fiefs.StateRevoked).Sell("s-1", sale(t, 1, "100", "100", "0"), noFees()))
-		}, fiefs.ErrNoReservation},
 		{"suspending for no known cause", func(t *testing.T) error {
 			t.Helper()
 			return errOf(fiefIn(t, fiefs.StateActive).Suspend("bored"))
@@ -250,7 +247,7 @@ func TestSuspendedFiefStillBooksTheBroker(t *testing.T) {
 	}
 	equalMoney(t, "swept", booking.Swept, pln(t, "48"))
 	s = *then(t)(s.Release("s-1"))
-	if s, err = s.Close(); err != nil || s.State != fiefs.StateClosed {
+	if s, err = s.Close(owner(t)); err != nil || s.State != fiefs.StateClosed {
 		t.Fatalf("Close = %q, %v; want closed", s.State, err)
 	}
 }
@@ -327,7 +324,7 @@ func reservedIn(t *testing.T, state fiefs.State) *fiefs.Fief {
 		return then(t)(f.Suspend(fiefs.SuspensionKill))
 	}
 	if state == fiefs.StateRevoked {
-		return then(t)(f.Revoke())
+		return then(t)(f.Revoke(owner(t)))
 	}
 	return f
 }
@@ -367,7 +364,7 @@ func revokedAwaitingALateFill(t *testing.T) (*fiefs.Fief, *fiefs.Purchase) {
 	f.Budget = buy(t, &f.Budget, 10, "1000", "0")
 	f = then(t)(f.Reserve("i-1", buyReservation(t, 5, "100", "1"), noFees()))
 	f = then(t)(f.ReserveSale("s-1", saleReservation(t, 4, "100", "1"), noFees()))
-	f = then(t)(f.Revoke())
+	f = then(t)(f.Revoke(owner(t)))
 	f = booked(t)(f.Commit("i-1", purchase(t, 2, "200", "1"), minFee()))
 	f = booked(t)(f.Sell("s-1", sale(t, 4, "400", "420", "1"), noFees()))
 	f = then(t)(f.ReleaseUnfilled("i-1", &fiefs.Unfilled{Units: units(2), Notional: pln(t, "200")}))
@@ -387,25 +384,122 @@ func checkHandedOver(t *testing.T, handed *fiefs.Fief, held *fiefs.Holdings) {
 	}
 }
 
-// checkNothingAfterHandOver checks that a handed-over fief books no new fill
-// or release, that late, already booked, changes nothing, and that handing
+// checkNothingAfterHandOver checks that a handed-over fief takes no new fill,
+// which comes back as outside it, and no release, that late, already booked, changes nothing, and that handing
 // over again returns the first hand-over.
 func checkNothingAfterHandOver(t *testing.T, handed *fiefs.Fief, late *fiefs.Purchase) {
 	t.Helper()
-	for name, err := range map[string]error{
-		"commit":  errOf2(handed.Commit("i-1", purchase(t, 1, "1", "0"), minFee())),
-		"release": errOf2(handed.Release("i-1")),
-	} {
-		if !errors.Is(err, fiefs.ErrBudgetClosed) {
-			t.Errorf("%s after the hand-over: err = %v; want ErrBudgetClosed", name, err)
-		}
+	if err := errOf2(handed.Release("i-1")); !errors.Is(err, fiefs.ErrBudgetClosed) {
+		t.Errorf("a release after the hand-over: err = %v; want ErrBudgetClosed", err)
 	}
+	checkOutside(t, handed)
 	if _, booking, err := handed.Commit("i-1", late, minFee()); err != nil || !booking.Repeated {
 		t.Errorf("a repeated fill after the hand-over: %v, repeated %t; want nothing changed", err, booking.Repeated)
 	}
 	again, held, err := handed.HandOver(handOverAt().Add(time.Hour), nil)
 	if err != nil || !again.HandedOverAt.Equal(handOverAt()) || !held.Cost.Equal(handed.HandedOver.Cost) || !held.Units[testa(t)].Equal(units(9)) {
 		t.Errorf("handing over again: %v, at %s, %v; want the first hand-over unchanged", err, again.HandedOverAt, held)
+	}
+}
+
+// checkOutside checks that a fief that is over takes no fill, a buy's or a
+// sale's: each comes back as outside it, with the breaches the caller found and
+// no error, the same when reported again, and leaves the fief as it was. One
+// that is no fill at all is still refused.
+func checkOutside(t *testing.T, over *fiefs.Fief) {
+	t.Helper()
+	p, s := purchase(t, 1, "1", "0"), sale(t, 1, "0", "5", "1")
+	p.Breaches = []fiefs.Breach{fiefs.BreachPastOrder}
+	for name, book := range map[string]func() (fiefs.Fief, fiefs.Booking, error){
+		"a buy's":       func() (fiefs.Fief, fiefs.Booking, error) { return over.Commit("i-1", p, minFee()) },
+		"a buy's again": func() (fiefs.Fief, fiefs.Booking, error) { return over.Commit("i-1", p, minFee()) },
+		"a sale's":      func() (fiefs.Fief, fiefs.Booking, error) { return over.Sell("s-1", s, minFee()) },
+	} {
+		next, booking, err := book()
+		if err != nil || !booking.OutsideFief || booking.Repeated || booking.Breached() != (name != "a sale's") {
+			t.Errorf("%s fill: %+v, %v; want it outside the fief", name, booking, err)
+		}
+		if !reflect.DeepEqual(&next, over) {
+			t.Errorf("%s fill changed the fief", name)
+		}
+	}
+	p.ID = ""
+	if err := errOf2(over.Commit("i-1", p, minFee())); !errors.Is(err, fiefs.ErrInvalidFill) {
+		t.Errorf("a fill with no ID: err = %v; want ErrInvalidFill", err)
+	}
+}
+
+// TestClosedFiefTakesNoFill checks that a closed fief's late fill comes back as
+// outside it (D-247).
+func TestClosedFiefTakesNoFill(t *testing.T) {
+	t.Parallel()
+	checkOutside(t, fiefIn(t, fiefs.StateClosed))
+}
+
+// TestFillAfterItsReservationIsReleased checks that a fill the broker reports
+// once its reservation is released, as after its order's commit, is booked to
+// the fief with past_reservation (D-247), and suspends it if it is active, a
+// buy's and a sale's alike; one the caller found past its order suspends it for
+// a reconciliation mismatch. Reported again, it changes nothing.
+func TestFillAfterItsReservationIsReleased(t *testing.T) {
+	t.Parallel()
+	bring := map[fiefs.State]func(f *fiefs.Fief) *fiefs.Fief{
+		fiefs.StateActive:    func(f *fiefs.Fief) *fiefs.Fief { return f },
+		fiefs.StateSuspended: func(f *fiefs.Fief) *fiefs.Fief { return then(t)(f.Suspend(fiefs.SuspensionKill)) },
+		fiefs.StateRevoked:   func(f *fiefs.Fief) *fiefs.Fief { return then(t)(f.Revoke(owner(t))) },
+	}
+	for from, to := range bring {
+		t.Run(string(from), func(t *testing.T) {
+			t.Parallel()
+			f := fiefIn(t, fiefs.StateActive)
+			f.Budget = buy(t, &f.Budget, 10, "1000", "0")
+			f = then(t)(reserved(t, f, "100").Release("i-1"))
+			f = to(f)
+			want := map[fiefs.State]fiefs.State{fiefs.StateActive: fiefs.StateSuspended}[from]
+			if want == "" {
+				want = from
+			}
+			checkUnreserved(t, f, want)
+		})
+	}
+}
+
+// checkUnreserved books a buy's fill of 2 units and a sale's of 4 to f, which
+// holds 10 units that cost 1,000 PLN and no reservation, and checks that each is
+// booked, and leaves the fief in state want.
+func checkUnreserved(t *testing.T, f *fiefs.Fief, want fiefs.State) {
+	t.Helper()
+	bought := purchase(t, 2, "200", "1")
+	b, asBought, err := f.Commit("i-1", bought, minFee())
+	checkPastReservation(t, &b, &asBought, err, want)
+	equalMoney(t, "cost after the buy", b.Budget.Usage().Cost, pln(t, "1200"))
+	equalMoney(t, "shortfall after the buy", b.Budget.Usage().Shortfall, pln(t, "1"))
+	again, booking, err := b.Commit("i-1", bought, minFee())
+	if err != nil || !booking.Repeated || len(again.Breaches) != len(b.Breaches) {
+		t.Errorf("the fill again: %+v, %v; want nothing changed", booking, err)
+	}
+	sold := sale(t, 4, "400", "420", "1")
+	sold.Breaches = []fiefs.Breach{fiefs.BreachPastOrder}
+	s, asSold, err := f.Sell("s-1", sold, minFee())
+	checkPastReservation(t, &s, &asSold, err, want)
+	equalMoney(t, "cost after the sale", s.Budget.Usage().Cost, pln(t, "600"))
+	if !s.Budget.Units(testa(t)).Equal(units(6)) {
+		t.Errorf("%s units left; want 6", s.Budget.Units(testa(t)))
+	}
+	if f.State == fiefs.StateActive && s.Suspension != fiefs.SuspensionReconciliation {
+		t.Errorf("past its order: suspended for %s; want a reconciliation mismatch", s.Suspension)
+	}
+}
+
+// checkPastReservation checks that a fill was booked to f, in state want, with
+// past_reservation, on the fief's history too.
+func checkPastReservation(t *testing.T, f *fiefs.Fief, booking *fiefs.Booking, err error, want fiefs.State) {
+	t.Helper()
+	if err != nil || booking.OutsideFief || !slices.Contains(booking.Breaches, fiefs.BreachPastReservation) {
+		t.Fatalf("booking = %+v, %v; want past_reservation", booking, err)
+	}
+	if f.State != want || len(f.Breaches) != len(booking.Breaches) {
+		t.Errorf("state %s with breaches %v; want %s", f.State, f.Breaches, want)
 	}
 }
 
@@ -646,6 +740,7 @@ func TestEveryBreachHasACause(t *testing.T) {
 		fiefs.BreachPastLease:       fiefs.SuspensionLeaseBreach,
 		fiefs.BreachPastHoldings:    fiefs.SuspensionReconciliation,
 		fiefs.BreachPastFeeSchedule: fiefs.SuspensionReconciliation,
+		fiefs.BreachFeeNotChecked:   fiefs.SuspensionReconciliation,
 	}
 	if len(fiefs.Breaches()) != len(want) {
 		t.Errorf("Breaches() = %v; want the %d of this test", fiefs.Breaches(), len(want))

@@ -1168,3 +1168,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-39020f3edc32
+  - type: depends_on
+    from: REQ-fiefs-settings-change
+    to: REQ-decision-d270-1-suspended-fief-lowered-or-tightened
+    created_at: 2026-12-23T13:42:48.007Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f68faecf08b
+  - type: depends_on
+    from: REQ-fiefs-settings-change
+    to: REQ-decision-d270-2-reactivation-is-one-approval
+    created_at: 2026-12-23T13:43:10.146Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df43f7335926
+  - type: depends_on
+    from: REQ-fiefs-settings-change
+    to: REQ-decision-d265-4-ceiling-not-below-the-lease
+    created_at: 2026-12-23T13:50:24.858Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b006ff5cdd0
+  - type: depends_on
+    from: REQ-fiefs-settings-change
+    to: REQ-decision-d265-5-compound-to-sweep-keeps-the-lease
+    created_at: 2026-12-23T13:50:35.371Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4cadff0ede55

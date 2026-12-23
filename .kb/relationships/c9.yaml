@@ -1392,3 +1392,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-894e20a388ea
+  - type: implements
+    from: SYM-m1-fiefs-valuation-valuation-fell
+    to: REQ-decision-d272-1-fall-measured-per-unit
+    created_at: 2026-12-23T13:47:45.747Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20f9aa33d543
+  - type: implements
+    from: SYM-m1-fiefs-valuation-valuation-fell
+    to: REQ-decision-d246-5-at-100-only-a-total-loss-suspends
+    created_at: 2026-12-23T13:51:04.162Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a8056dfa18c3

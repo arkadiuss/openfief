@@ -1385,3 +1385,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cda82281cb66
+  - type: implements
+    from: SYM-m1-fiefs-valuation-fief-flowin
+    to: REQ-decision-d272-2-money-scales-the-highest-value
+    created_at: 2026-12-23T13:48:00.876Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ea209bb562e

@@ -10,4 +10,4 @@ origin:
 id: FACT-SUBJECT-EXECUTION-MODE-AT-ROUTING
 type: fact
 ---
-The reading of a fief's mode at the moment an intent takes a step towards an order, and what a changed mode does to the intents not yet routed (P-75). Not the mode itself, how it is set or which path each mode draws.
+The reading of a fief's mode at the moment an intent takes a step towards an order, and what a changed mode does to the intents not yet routed (D-268). Not the mode itself, how it is set or which path each mode draws.

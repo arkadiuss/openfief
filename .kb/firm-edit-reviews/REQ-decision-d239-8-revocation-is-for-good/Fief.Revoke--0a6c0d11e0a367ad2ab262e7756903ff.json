@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d239-8-revocation-is-for-good",
+  "sourceFile": "internal/fiefs/fief.go",
+  "symbol": "Fief.Revoke",
+  "verdict": "keeps",
+  "note": "A revoke still withdraws the fief's authority for good; it now also needs the owner as its actor.",
+  "statementHash": "sha256:d42f66919e177326a385059f5013443a2787b5e1f58d3f139bd1c868badfaaf9",
+  "codeHash": "sha256:94b6ac57cb41deb8abf3bedf49df44cd4b387222d5610590f262bdf8cb9c8edb",
+  "startLine": 334,
+  "endLine": 339,
+  "recordedAt": "2026-12-23T14:22:01.578Z"
+}

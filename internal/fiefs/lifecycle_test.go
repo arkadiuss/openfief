@@ -8,7 +8,7 @@ import (
 )
 
 // d239 is every edge of D-239's diagram, and lowering a suspended fief's mode and
-// tightening its settings (P-75),
+// tightening its settings (D-270),
 // written out here so the test does not read the table it checks.
 func d239() map[fiefs.State]map[fiefs.Event]fiefs.State {
 	return map[fiefs.State]map[fiefs.Event]fiefs.State{
@@ -75,7 +75,7 @@ func checkTransition(t *testing.T, edges map[fiefs.State]map[fiefs.Event]fiefs.S
 // TestTransitionCountsD239Edges guards the cross product above: D-239 draws 12
 // edges between states and two more from active to active, a change of mode
 // and of a setting, and a suspended fief's lowered mode and tightened setting add
-// two from suspended to suspended (P-75);
+// two from suspended to suspended (D-270);
 // the final states have none out.
 func TestTransitionCountsD239Edges(t *testing.T) {
 	t.Parallel()

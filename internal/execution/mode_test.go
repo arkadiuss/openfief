@@ -185,7 +185,7 @@ func afterLowering() map[fiefs.Mode]map[execution.State]execution.State {
 // takes effect at once on an intent not yet routed, releasing its reservation
 // in draft_only, a raise moves nothing, and a routed intent and its
 // reservation are never touched. A move out of manual is refused while the
-// intent awaits the owner, who may have placed it by hand (P-75). What the change leaves is then routed only as
+// intent awaits the owner, who may have placed it by hand (D-269). What the change leaves is then routed only as
 // the fief's new mode allows.
 func TestChangeModeMovesUnroutedIntents(t *testing.T) {
 	t.Parallel()
@@ -405,7 +405,7 @@ func TestChangeModeLeavesTheSellAll(t *testing.T) {
 }
 
 // TestLeavingManual checks that a fief leaves manual, up or down, only once no
-// intent awaits the owner, who alone knows which were placed by hand (P-75):
+// intent awaits the owner, who alone knows which were placed by hand (D-269):
 // not while one waits, the agent's or a sell-all's, nor when the caller leaves
 // out an open reservation's intent; placed by hand it no longer waits.
 func TestLeavingManual(t *testing.T) {
@@ -442,7 +442,7 @@ func TestLeavingManual(t *testing.T) {
 }
 
 // TestSellAllReturnsTheUnpriced checks that a holding with no price comes back
-// for the owner to price, with no intent and nothing reserved (P-76).
+// for the owner to price, with no intent and nothing reserved (D-271).
 func TestSellAllReturnsTheUnpriced(t *testing.T) {
 	t.Parallel()
 	next, intents, unpriced, err := execution.SellAll(holding(t, fiefs.ModeAutotrade), &fiefs.SellAllRequest{ID: "sa-1", Approval: "passkey-2", BelowPercent: kernel.NewDecimal(3, 0)}, fiefs.ConnectionTrading, flatFee{})
@@ -659,4 +659,30 @@ func wrap(what string, err error) error {
 		return nil
 	}
 	return fmt.Errorf("%s: %w", what, err)
+}
+
+// TestCancelWithNothingFilled checks that an order cancelled with nothing filled
+// has its whole reservation released, with no commit needed (D-249).
+func TestCancelWithNothingFilled(t *testing.T) {
+	t.Parallel()
+	f, i := placedByHand(t)
+	o, err := i.HandIn(brokerOrder(i))
+	if err != nil {
+		t.Fatal(err)
+	}
+	o, breaches, err := o.Kill(units(0))
+	if err != nil || len(breaches) != 0 {
+		t.Fatalf("Kill = %v, %v", breaches, err)
+	}
+	unfilled := o.Unfilled()
+	if !unfilled.Units.Equal(i.Quantity) || !o.Pending().IsZero() || !o.Confirmed() {
+		t.Errorf("unfilled %s, pending %s, confirmed %t; want all of it unfilled", unfilled.Units, o.Pending(), o.Confirmed())
+	}
+	freed, _, err := f.ReleaseUnfilled("res-1", &unfilled)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if freed, _, err = freed.Release("res-1"); err != nil || !freed.Budget.Used().IsZero() {
+		t.Errorf("used = %s, %v; want nothing", freed.Budget.Used(), err)
+	}
 }

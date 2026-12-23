@@ -14,9 +14,10 @@
 //     done and no reservation is open, the reactivation refused while a
 //     holding lacks its exit-fee reserve (Budget.ExitShortfalls) unless the
 //     step restores it (Fief.ReapproveWith).
-//   - D-235, the fief's mode (Mode, Fief.ChangeMode, with P-75's effect on
-//     open intents and the modes an account allows, Mode.AllowedOn), D-265, its settings after approval (Settings,
-//     Fief.ChangeSettings), and D-244, the owner's passkey approval (Approval)
+//   - D-235, the fief's mode (Mode, Fief.ChangeMode, with D-268's effect on
+//     open intents), D-269, the modes an account allows (Mode.AllowedOn),
+//     D-265, its settings after approval (Settings, Fief.ChangeSettings),
+//     D-270, both while the fief is suspended, and D-244, the owner's passkey approval (Approval)
 //     a new fief, a lease change, a raise of the mode, a loosened setting, a
 //     reactivation and a sell-all need.
 //   - D-236 and D-237, the lease accounting basis: Budget, D-241's budget
@@ -30,7 +31,7 @@
 //     drawdown limit (Fief.CheckDrawdown), which suspends a fief and asks for
 //     an attention item offering one.
 //   - D-267, the peak that is never reset (Valuation) and the wider drawdown
-//     limit a reactivation needs, with P-78, still a proposal: the fall is
+//     limit a reactivation needs, and D-272: the fall is
 //     measured per unit, so money in or out doesn't move it (Valuation.Flow).
 //   - D-241, reserve before approval: Budget.Reserve, Budget.ReserveSale,
 //     Budget.Commit, Budget.Sell, Budget.ReleaseUnfilled and Budget.Release,

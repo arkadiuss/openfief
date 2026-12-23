@@ -233,7 +233,7 @@ func (i *Intent) AutoApprove(f *fiefs.Fief) (Intent, error) {
 
 // Approve routes an awaiting intent the owner approved with a passkey, whose
 // fief f is in approve_each mode now, or in autotrade since the mode was raised
-// while the intent awaited the owner: a raise never routes it for them (P-75).
+// while the intent awaited the owner: a raise never routes it for them (D-268).
 func (i *Intent) Approve(f *fiefs.Fief) (Intent, error) {
 	return i.moveIn(f, EventApprove, RouteBroker)
 }
@@ -297,6 +297,59 @@ func (i *Intent) CancelBeforeAccept(event Event) (Order, error) {
 		return Order{}, &TransitionError{Route: i.Route, From: i.State, Event: event}
 	}
 	return i.start(event, &Order{Quantity: i.Quantity, Limit: i.Limit})
+}
+
+// Fill books a fill the broker reports for an intent that has no order yet, and
+// returns the order that takes it. A fill is always booked (D-247), so it isn't
+// refused for arriving out of turn. o is the broker's order the fill names, as
+// Accept and HandIn take it; once the intent has an order, Order.Fill books its
+// fills.
+//
+// A routed intent's fill arrived before the broker's acceptance, or before the
+// owner handed in the order they placed by hand. It proves the order is at the
+// broker, so the order starts as Accept or HandIn starts it and takes the fill,
+// which raises no breach by that alone. The acceptance that follows starts no
+// second order: the caller keeps this one.
+//
+// An intent the broker rejected has released its reservation, and the broker
+// filled its order all the same. The order starts cancelled with nothing
+// confirmed filled, so the fill raises fiefs.BreachPastOrder and marks it for
+// the reconciler, and the fief books it with fiefs.BreachPastReservation.
+//
+// An intent never routed has no order the broker could fill: the fill comes
+// back Unexplained, with no order and nothing booked. A fill that is none, or
+// an order that isn't the intent's, stays an error.
+func (i *Intent) Fill(o *Order, f *Fill) (Order, FillBooking, error) {
+	if i.Route == "" {
+		if err := (&Order{Limit: i.Limit}).checkFill(f); err != nil {
+			return Order{}, FillBooking{}, err
+		}
+		return Order{}, FillBooking{Unexplained: true}, nil
+	}
+	started, err := i.startFilled(o)
+	if err != nil {
+		return Order{}, FillBooking{}, err
+	}
+	return started.Fill(f)
+}
+
+// startFilled returns the order that takes the fill of a routed intent, or of
+// one the broker rejected since (Fill).
+func (i *Intent) startFilled(o *Order) (Order, error) {
+	routed := *i
+	routed.State = StateRouted
+	accept := routed.Accept
+	if i.Route == RouteByHand {
+		accept = routed.HandIn
+	}
+	started, err := accept(o)
+	if err != nil {
+		return Order{}, err
+	}
+	if i.State != StateRouted {
+		started.State = OrderCancelled
+	}
+	return started, nil
 }
 
 // start returns the order the intent starts on event.

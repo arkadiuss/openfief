@@ -263,7 +263,7 @@ func traded(t *testing.T, average string) execution.Turnover {
 }
 
 // TestMinimumLiquidityRule checks the average daily turnover of 20 completed
-// trading days, volume times close, at, under and over the minimum (P-79): one
+// trading days, volume times close, at, under and over the minimum (D-273): one
 // busy day counts by its share, a day with no trade as zero, and fewer than 20
 // days, or a day that can't be used, denies. A minimum of zero allows with no
 // turnover at all.

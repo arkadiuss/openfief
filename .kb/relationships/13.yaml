@@ -1385,3 +1385,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b4ca335bd945
+  - type: depends_on
+    from: REQ-fiefs-passkey-approval
+    to: REQ-decision-d271-2-own-sale-confirmed-with-a-passkey
+    created_at: 2026-12-23T13:43:59.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73323fbe5d8c
+  - type: validates
+    from: TEST-fiefs-fief
+    to: REQ-decision-d236-5-only-a-fill-passes-the-lease
+    created_at: 2026-12-23T13:49:56.017Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-228e4b526ccc
+  - type: validates
+    from: TEST-fiefs-fief
+    to: REQ-fiefs-fill-out-of-turn
+    created_at: 2026-12-23T14:02:26.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a84c81f51210
+  - type: validates
+    from: TEST-fiefs-fief
+    to: SCEN-fiefs-fill-out-of-turn
+    created_at: 2026-12-23T14:02:26.409Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-959d56d50d1b

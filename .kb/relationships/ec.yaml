@@ -1441,3 +1441,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-78dd25dacdc7
+  - type: validates
+    from: TEST-execution-rules
+    to: REQ-decision-d273-1-liquidity-over-twenty-days
+    created_at: 2026-12-23T13:48:39.000Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa7fc943bcfe
+  - type: validates
+    from: TEST-execution-rules
+    to: REQ-decision-d273-2-liquidity-threshold-zero-is-off
+    created_at: 2026-12-23T13:49:03.269Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f5fedb9fb8f
+  - type: validates
+    from: TEST-execution-rules
+    to: REQ-decision-d273-3-liquidity-too-few-days-denies
+    created_at: 2026-12-23T13:49:18.248Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23e6bf16b788
+  - type: validates
+    from: TEST-execution-rules
+    to: REQ-decision-d274-1-no-leverage-no-borrowing-no-short
+    created_at: 2026-12-23T13:49:28.685Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aafcb4e78384
+  - type: validates
+    from: TEST-execution-rules
+    to: REQ-decision-d274-2-leveraged-products-kept-out-by-the-list
+    created_at: 2026-12-23T13:49:39.872Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-744708fa13b4
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-revoke
+    to: REQ-fiefs-ended-by-the-owner
+    created_at: 2026-12-23T14:16:57.921Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d4ebd0ed39d
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-revoke
+    to: TEST-fiefs-owner
+    created_at: 2026-12-23T14:16:57.964Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c7a68444802

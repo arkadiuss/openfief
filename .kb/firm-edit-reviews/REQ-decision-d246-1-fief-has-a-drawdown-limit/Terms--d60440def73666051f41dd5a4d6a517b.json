@@ -4,10 +4,10 @@
   "sourceFile": "internal/fiefs/settings.go",
   "symbol": "Terms",
   "verdict": "keeps",
-  "note": "A limit is still required and checked the same way; the terms only gained the account's connection.",
+  "note": "Terms still requires a drawdown limit; only its mode's comment and default changed.",
   "statementHash": "sha256:07895ea9886d61188740802fe4ddaae7f4fef95f22f795cad352f4b84c626924",
-  "codeHash": "sha256:2a2d2593fbf8933d197816f4b26edf01215eca63dc1c049b85cde3b1ffaf4a61",
-  "startLine": 182,
-  "endLine": 201,
-  "recordedAt": "2026-12-23T11:56:50.313Z"
+  "codeHash": "sha256:08acb693ab638f85b85e41d5f6c6b94966a4c8015a916cd26f0c4939a8b07ba3",
+  "startLine": 184,
+  "endLine": 203,
+  "recordedAt": "2026-12-23T14:28:33.575Z"
 }

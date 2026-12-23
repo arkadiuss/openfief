@@ -101,9 +101,11 @@ const (
 	// to release, and a fill it confirmed but reports later is still booked.
 	OrderCancelled OrderState = "cancelled"
 	// OrderCommitted: the fills are booked to the ledger and the unfilled
-	// rest of the reservation released.
+	// rest of the reservation released. A fill reported after that, or after
+	// the order is reconciled, is still booked, past the order.
 	OrderCommitted OrderState = "committed"
-	// OrderReconciled: the fills match the broker's. Final.
+	// OrderReconciled: the fills match the broker's. Final: a fill reported later
+	// still is booked and marks the order for the reconciler.
 	OrderReconciled OrderState = "reconciled"
 )
 
@@ -112,7 +114,7 @@ func OrderStates() []OrderState {
 	return []OrderState{OrderWorking, OrderPartiallyFilled, OrderFilled, OrderCancelled, OrderCommitted, OrderReconciled}
 }
 
-// Final says whether no event leaves s: reconciled.
+// Final says whether no event leads s to another state: reconciled.
 func (s OrderState) Final() bool { return s == OrderReconciled }
 
 // Event is what moves an intent or its order from one state to another: one
@@ -144,7 +146,8 @@ const (
 	EventHandIn      Event = "hand_in"
 	EventPartialFill Event = "partial_fill"
 	EventFinalFill   Event = "final_fill"
-	// EventLateFill: a fill reported after the order is cancelled or filled.
+	// EventLateFill: a fill reported after the order is cancelled or filled, or
+	// committed or reconciled since.
 	EventLateFill  Event = "late_fill"
 	EventCancel    Event = "cancel"
 	EventCommit    Event = "commit"
@@ -258,7 +261,8 @@ type orderEdge struct {
 }
 
 // orderLifecycle is the order's machine: every edge, and the state it leads
-// to. An edge that is not here is refused.
+// to. A late fill keeps the state it finds, since a fill is always booked
+// (D-247). An edge that is not here is refused.
 func orderLifecycle() map[orderEdge]OrderState {
 	return map[orderEdge]OrderState{
 		{OrderWorking, EventPartialFill}:         OrderPartiallyFilled,
@@ -275,7 +279,9 @@ func orderLifecycle() map[orderEdge]OrderState {
 		{OrderFilled, EventLateFill}:             OrderFilled,
 		{OrderFilled, EventCommit}:               OrderCommitted,
 		{OrderCancelled, EventCommit}:            OrderCommitted,
+		{OrderCommitted, EventLateFill}:          OrderCommitted,
 		{OrderCommitted, EventReconcile}:         OrderReconciled,
+		{OrderReconciled, EventLateFill}:         OrderReconciled,
 	}
 }
 

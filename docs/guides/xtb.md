@@ -30,7 +30,7 @@ flowchart LR
 ## Before you start
 
 - An owner session in the built-in UI (passkey sign-in).
-- The `xtb` plugin installed, for example `openfief plugin install xtb`, and an account bound to it: create it on the **Accounts** page with the instance as its connector ([Ingest](../concepts/ingest.md#the-owners-accounts)).
+- The `xtb` plugin installed, for example `openfief plugin install xtb --version "$VERSION"` with the version of your install, and an account bound to it: create it on the **Accounts** page with the instance as its connector ([Ingest](../concepts/ingest.md#the-owners-accounts)).
 - For ISIN proposals, the `eodhd` plugin with your API key ([Valuation](../concepts/valuation.md)). Without it, you type each ISIN yourself.
 
 ## 1. Export from xStation

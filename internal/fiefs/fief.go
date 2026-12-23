@@ -18,9 +18,10 @@ var (
 	// ErrNotActive reports a reservation asked of a fief that is not active:
 	// only an active fief's agent is accepted (D-239).
 	ErrNotActive = errors.New("the fief is not active")
-	// ErrBudgetClosed reports a fill, a release or a top-up booked to a fief
-	// whose lease is not open, or to a revoked fief that handed its holdings
-	// over.
+	// ErrBudgetClosed reports a release or a top-up booked to a fief whose lease
+	// is not open, or to a revoked fief that handed its holdings over, or a fill
+	// booked to a fief never activated, which had no order to fill. A fill for a
+	// fief that is over is no error (Booking.OutsideFief).
 	ErrBudgetClosed = errors.New("the fief's budget is not open")
 	// ErrNotSettled reports closing a fief that still holds a reservation or
 	// holdings, as D-239 closes a fief only once its holdings are exited and its
@@ -104,13 +105,13 @@ func Propose(id ID, lease Lease) (Fief, error) {
 
 // Approve moves a proposed fief to approved, with the owner's passkey
 // approval (D-244), which it fails with ErrApprovalNeeded without, and the
-// terms the owner set:
-// its mode (DefaultMode, approve_each, when empty), its gains setting (sweep
-// when empty) with the ceiling of a lease whose gains compound, and its
+// terms the owner set: its mode, which has no default, its gains setting
+// (sweep when empty) with the ceiling of a lease whose gains compound, and its
 // drawdown limit. A mode the account's trading connection doesn't allow fails
-// with ErrModeConnection (Mode.AllowedOn). Terms that are not well formed fail with ErrInvalidFief,
-// or a *kernel.CurrencyMismatchError for a ceiling in another currency than
-// the lease's.
+// with ErrModeConnection (Mode.AllowedOn). Terms that are not well formed, one
+// without a mode included, fail with ErrInvalidFief, or a
+// *kernel.CurrencyMismatchError for a ceiling in another currency than the
+// lease's.
 func (f *Fief) Approve(t *Terms) (Fief, error) {
 	next, err := f.move(EventApprove)
 	if err != nil {
@@ -150,7 +151,7 @@ func (f *Fief) Expire() (Fief, error) { return f.move(EventExpire) }
 // Budget.ChangeLease says the rest.
 //
 // The difference between the leases moves into the fief, or out of it, so it
-// needs the fief's valuation now and returns it scaled (Valuation.Flow, P-78),
+// needs the fief's valuation now and returns it scaled (Valuation.Flow, D-272),
 // which refuses a larger lease for a fief whose value is zero (ErrNoValue).
 func (f *Fief) ChangeLease(l Lease, by Approval, now *Valuation) (Fief, Valuation, error) {
 	next, err := f.move(EventChangeLease)
@@ -187,7 +188,7 @@ func (f *Fief) ChangeLease(l Lease, by Approval, now *Valuation) (Fief, Valuatio
 //
 // account says whether the fief's account has a trading connection now, which
 // decides the modes it can have: one it doesn't allow fails with
-// ErrModeConnection (Mode.AllowedOn, P-75).
+// ErrModeConnection (Mode.AllowedOn, D-269).
 func (f *Fief) ChangeMode(to Mode, account Connection, by Approval) (Fief, PendingEffect, error) {
 	next, err := f.move(EventChangeMode)
 	if err != nil {
@@ -223,16 +224,16 @@ func (f *Fief) Suspend(why Suspension) (Fief, error) {
 // Reapprove makes a suspended fief active again, on the owner's passkey
 // approval by, with nothing else in the step: ReapproveWith with the fief's
 // mode and settings kept, no top-up and no restoring, so it fails with
-// ErrLimitNotWider for a fief suspended at its drawdown limit, it fails with ErrNotSettled while one of orders is not
-// confirmed done or a reservation is open, and with ErrExitUncovered while a
-// holding lacks its exit-fee reserve.
+// ErrLimitNotWider while the fief's fall reaches the limit it has, with
+// ErrNotSettled while one of orders is not confirmed done or a reservation is
+// open, and with ErrExitUncovered while a holding lacks its exit-fee reserve.
 func (f *Fief) Reapprove(by Approval, account Connection, now *Valuation, orders []BrokerOrder) (Fief, error) {
 	next, _, err := f.ReapproveWith(&Reactivation{Approval: by, Account: account, Now: now}, orders)
 	return next, err
 }
 
 // Reactivation is what the owner approves with a suspended fief's
-// reactivation, its mode and its settings as one approval (P-75), and the
+// reactivation, its mode and its settings as one approval (D-270), and the
 // approval itself (D-236, D-237, D-239, D-241, D-267), with what the step needs
 // to know of the fief.
 type Reactivation struct {
@@ -289,12 +290,12 @@ type ToppedUp struct {
 // in the step.
 //
 // The drawdown limit the fief is active again with, r's or the one it had, must
-// be wider than its fall from its peak now, and for a fief suspended at its
-// drawdown limit wider than that limit too, or the step fails with
-// ErrLimitNotWider (D-267): the peak is never reset, so the fief would
-// otherwise be suspended again at once. That holds whatever suspended the fief,
-// and a top-up changes nothing about it, since it moves the peak with the value
-// (P-78). A refused step changes nothing.
+// be wider than its fall from its peak now, which Valuation.FallPercent shows the
+// owner, or the step fails with ErrLimitNotWider (D-267): the peak is never
+// reset, so the fief would otherwise be suspended again at once. Nothing else
+// limits it: once the fief has recovered, the limit that suspended it will do,
+// or a narrower one. That holds whatever suspended the fief, and a top-up changes nothing about it, since it moves the peak with the value
+// (D-272). A refused step changes nothing.
 func (f *Fief) ReapproveWith(r *Reactivation, orders []BrokerOrder) (Fief, ToppedUp, error) {
 	next, err := f.reactivated(r)
 	if err != nil {
@@ -328,14 +329,23 @@ func (f *Fief) ReapproveWith(r *Reactivation, orders []BrokerOrder) (Fief, Toppe
 // reserves nothing, so it starts no sale; only the owner's sell-all
 // (SellAll) sells from it. Once every order is confirmed done and
 // no reservation is left, HandOver passes its holdings to the owner, outside
-// any fief.
-func (f *Fief) Revoke() (Fief, error) { return f.move(EventRevoke) }
+// any fief. Only the owner revokes, as by, whom the audit entry names (D-250):
+// it fails with ErrOwnerNeeded without them, and needs no passkey approval.
+func (f *Fief) Revoke(by OwnerActor) (Fief, error) {
+	if err := by.check(); err != nil {
+		return Fief{}, err
+	}
+	return f.move(EventRevoke)
+}
 
 // Close ends an active or suspended fief whose holdings are exited and
 // capital returned, and fails with ErrNotSettled while its budget holds a
 // reservation or holdings. It never sells: exiting the holdings is the
-// owner's or the agent's own sale.
-func (f *Fief) Close() (Fief, error) {
+// owner's or the agent's own sale. Only the owner closes, as by, as for Revoke.
+func (f *Fief) Close(by OwnerActor) (Fief, error) {
+	if err := by.check(); err != nil {
+		return Fief{}, err
+	}
 	next, err := f.move(EventClose)
 	if err != nil {
 		return Fief{}, err
@@ -399,13 +409,20 @@ func (f *Fief) ReserveSale(id ReservationID, s *SaleReservation, fees FeeSchedul
 
 // Commit books a fill of a buy. It works in every state an order can still
 // be at the broker in, active, suspended and revoked until the hand-over,
-// since a fill the broker made has to be booked. A fill that raises a breach
+// since a fill the broker made has to be booked, also once its order is
+// committed or its reservation released (D-247). A fief that is over, handed
+// over or closed, can't take it: the fill comes back with Booking.OutsideFief,
+// for the caller to book to the account outside any fief, and the fief as it
+// was. A fill that raises a breach
 // suspends an active fief, for a lease breach or a reconciliation mismatch as
 // SuspensionFor says (D-239), and every breach it raises joins the fief's
 // history (Fief.Breaches), in any state. A fill already booked changes
 // nothing, after the hand-over too, and comes back Repeated; Budget.Commit
 // says the rest.
 func (f *Fief) Commit(id ReservationID, p *Purchase, fees FeeSchedule) (Fief, Booking, error) {
+	if f.outside(p.ID) {
+		return f.leaveOutside(f.Budget.checkPurchase(p), p.Breaches)
+	}
 	return f.book(p.ID, func(b *Budget) (Budget, Booking, error) { return b.Commit(id, p, fees) })
 }
 
@@ -415,6 +432,9 @@ func (f *Fief) Commit(id ReservationID, p *Purchase, fees FeeSchedule) (Fief, Bo
 // (BreachPastFeeSchedule), suspends it for a reconciliation mismatch;
 // Budget.Sell says the rest.
 func (f *Fief) Sell(id ReservationID, s *Sale, fees FeeSchedule) (Fief, Booking, error) {
+	if f.outside(s.ID) {
+		return f.leaveOutside(f.Budget.checkSale(s), s.Breaches)
+	}
 	return f.book(s.ID, func(b *Budget) (Budget, Booking, error) { return b.Sell(id, s, fees) })
 }
 
@@ -448,7 +468,7 @@ func (f *Fief) Raise(breaches []Breach) (Fief, error) {
 // TopUp books a top-up the owner approved for an active or suspended fief:
 // it fills the shortfall and never raises the lease; Budget.TopUp says the
 // rest. What fills the shortfall moves into the fief, so it needs the fief's
-// valuation now and returns it scaled (Valuation.Flow, P-78), which refuses it
+// valuation now and returns it scaled (Valuation.Flow, D-272), which refuses it
 // for a fief whose value is zero (ErrNoValue). It never makes a suspended fief
 // active.
 func (f *Fief) TopUp(amount kernel.Money, now *Valuation) (Fief, ToppedUp, error) {
@@ -506,8 +526,23 @@ func (f *Fief) reactivated(r *Reactivation) (Fief, error) {
 	return next, f.limitWidened(next.DrawdownLimit, r.Now)
 }
 
+// outside says whether the fief is over, closed or its holdings handed over,
+// so that the fill id, not booked to it yet, is outside it.
+func (f *Fief) outside(id FillID) bool {
+	return (f.State == StateClosed || !f.HandedOverAt.IsZero()) && !f.Budget.repeated(id)
+}
+
+// leaveOutside returns the fief as it is and the booking of a fill outside it,
+// for which the caller found breaches, or bad, what makes it no fill.
+func (f *Fief) leaveOutside(bad error, breaches []Breach) (Fief, Booking, error) {
+	if bad != nil {
+		return Fief{}, Booking{}, bad
+	}
+	return *f, Booking{Swept: f.Budget.zero(), Compounded: f.Budget.zero(), Breaches: slices.Clone(breaches), OutsideFief: true}, nil
+}
+
 // limitWidened fails with ErrLimitNotWider unless limit is wider than the fief's
-// fall now, and than the limit it has if that is what suspended it (D-267).
+// fall now (D-267).
 func (f *Fief) limitWidened(limit kernel.Decimal, now *Valuation) error {
 	if now == nil {
 		return fmt.Errorf("%w: a reactivation needs the fief's peak and value", ErrInvalidAmount)
@@ -515,8 +550,7 @@ func (f *Fief) limitWidened(limit kernel.Decimal, now *Valuation) error {
 	if err := now.check(f.Budget.Lease().Currency()); err != nil {
 		return err
 	}
-	kept := f.Suspension == SuspensionDrawdownLimit && limit.Cmp(f.DrawdownLimit) <= 0
-	if kept || now.fell(limit) {
+	if now.fell(limit) {
 		return ErrLimitNotWider
 	}
 	return nil
