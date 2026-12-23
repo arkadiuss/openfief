@@ -80,8 +80,8 @@ flowchart TB
   - (d) A pre-trade policy engine (OPA/Rego): allow-lists, limit orders only, price bands, rate limits, no leverage, liquidity filters such as a minimum ADV.
   - (e) Tiered human approval; a new thesis or a lease increase always needs approval.
   - (f) Kill switches per agent, per sleeve and global, plus a drawdown circuit breaker.
-- **[P-12] Lease accounting basis.** A fief's usage is the reserved notional of its open intents and orders, plus the cost basis of its open positions, plus fees. Market gains do not create buying power. Sale proceeds return to the fief's available balance up to the lease amount; anything above the lease is swept back to the offensive sleeve. Losses shrink what the agent can redeploy until a lease top-up is approved. This gives GR-6 one number the ledger can enforce atomically. Whether market value should count instead is OQ-11.
-- **[P-13] Reserve before approval.** The ledger reserves an intent's notional as soon as the policy engine allows it, before any human approval, and releases it on denial, expiry, cancellation or kill. The human only ever approves a trade that is already funded within the lease, and two approvals cannot race past it.
+- **[P-12] Lease accounting basis.** A fief's usage is the reserved notional of its open intents and orders, plus the cost basis of its open positions, plus fees. Market gains do not create buying power. Sale proceeds return to the fief's available balance up to the lease amount; anything above the lease is swept back to the offensive sleeve. Losses shrink what the agent can redeploy until a lease top-up is approved. Losses and fees form one shortfall below the lease: a sale's proceeds fill it before anything is swept, and an approved top-up fills it without raising the lease, which only a lease change does (P-24). This gives GR-6 one number the ledger can enforce atomically. Whether market value should count instead is OQ-11.
+- **[P-13] Reserve before approval.** The ledger reserves an intent's notional and fee as soon as the policy engine allows it, before any human approval, and releases it on denial, expiry, cancellation or kill. The human only ever approves a trade that is already funded within the lease, and two approvals cannot race past it. A sell reserves its fee and the units it sells, so two sells cannot sell the same units.
 - **[P-14] Fail closed.** If the ledger, the policy engine, the audit log or the reconciliation state is unavailable or stale, the gateway rejects every new intent. Cancellations still go through.
 - **[P-15] Reconciliation.** The gateway compares the ledger with the broker's cash, positions and open orders after every fill and on a schedule. Any unexplained difference (a manual trade, a corporate action, a fee, a missed fill) suspends the affected fief and emits a lease-breach event.
 - **[P-16] Authentic approvals.** Approvals happen in OpenFief's web UI, installable on a phone as a PWA, and need a passkey signature (D-26) bound to the hash of the specific intent. Push, e-mail or chat notifications carry only a link, never an approve action. Approvals expire.
@@ -139,10 +139,10 @@ Only the broker wall survives a compromise of the OpenFief host; every other lay
   - **proposed:** no token, no reservation. A new thesis always needs approval.
   - **active:** the only state in which the agent's token is valid.
   - **suspended:** token invalid, working orders cancelled, positions kept. Every transition out needs the owner.
-  - **revoked:** authority withdrawn for good; remaining positions pass to the owner, outside any fief.
-  - **closed:** orderly end; capital is back in the offensive sleeve.
+  - **revoked:** authority withdrawn for good: working orders are cancelled, a fill that arrives first is still booked, and the remaining positions then pass to the owner, outside any fief.
+  - **closed:** orderly end once every position is sold, since closing never sells; capital is back in the offensive sleeve.
 
-- **[P-25] Intent, order and fill lifecycle.** Each fill, partial or final, moves its notional from reserved to committed in the ledger. On cancellation only the unfilled remainder is released. A reconciliation mismatch at any point raises a lease-breach event.
+- **[P-25] Intent, order and fill lifecycle.** Each fill, partial or final, moves its notional from reserved to committed in the ledger. On cancellation only the unfilled remainder is released. A reconciliation mismatch at any point raises a lease-breach event. A fill is the broker's fact: one priced past the limit, or larger than what is left of its order or its reservation, is still booked, and raises a lease-breach event that suspends the fief (P-15). A kill or expiry releases a reservation not yet routed, and cancels a routed or working order, releasing only what the broker confirms unfilled.
 
   ```mermaid
   stateDiagram-v2
@@ -164,10 +164,12 @@ Only the broker wall survives a compromise of the OpenFief host; every other lay
     submitted --> reserved: policy allows and ledger CAS succeeds
     reserved --> awaiting: approval tier needs the owner
     reserved --> routed: approval tier allows auto-approval
+    reserved --> released: killed or expired before routing
     awaiting --> routed: approved with passkey
     awaiting --> released: denied, expired or killed
     routed --> working: broker accepts
     routed --> released: broker rejects
+    routed --> cancelled: kill or expiry, cancel confirmed before acceptance
     working --> partial: partial fill
     partial --> partial: further partial fill
     working --> filled: complete fill
