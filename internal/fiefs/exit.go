@@ -34,6 +34,9 @@ type ExitShortfall struct {
 // lacking, less the pro rata share of the units sold since, and what each sale
 // still reserved has spent past its sold units' share so far. Nothing is
 // estimated again: the reserve is the one each buy estimated at its limit.
+//
+// It is information only, for a fief's page while the fief is active: it never
+// feeds a decision, and no gate or policy reads it.
 func (b *Budget) ExitShortfalls() []ExitShortfall {
 	var out []ExitShortfall
 	for in, units := range b.units {
