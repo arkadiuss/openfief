@@ -1280,3 +1280,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fb4354cbac8a
+  - type: verified_by
+    from: SCEN-identity-approval-used-once
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T17:09:02.752Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54174dea1174

@@ -1392,3 +1392,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ffdf01803da6
+  - type: verified_by
+    from: SCEN-identity-approval-binds-content
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T17:09:01.032Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac0df249637a

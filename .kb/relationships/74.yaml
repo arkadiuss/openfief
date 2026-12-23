@@ -1497,3 +1497,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-47bc45a976a0
+  - type: executable_for
+    from: SYM-approval-identity-approval-test-testapprovalstepsrefusebadarguments
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T17:16:31.120Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd9de6f0a0ed

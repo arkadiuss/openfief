@@ -1273,3 +1273,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e300055d0d23
+  - type: covered_by
+    from: SYM-approval-identity-approval-approval-drop
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T17:14:16.982Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1dbdcf31b189
+  - type: implements
+    from: SYM-approval-identity-approval-approval-drop
+    to: REQ-identity-approval-expires
+    created_at: 2026-12-23T17:14:17.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8d3ce810766

@@ -258657,3 +258657,626 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-audit-head
+  - id: SYM-approval-identity-approval-approvalid
+    title: ApprovalID
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:09:21.444Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-binds-content
+  - id: SYM-approval-identity-approval-approvalkind
+    title: ApprovalKind
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:09:31.536Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-binds-content
+  - id: SYM-approval-identity-approval-approvalcontent
+    title: ApprovalContent
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:09:41.380Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-binds-content
+  - id: SYM-approval-identity-approval-approvalcontent-hash
+    title: ApprovalContent.Hash
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:09:53.040Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-binds-content
+  - id: SYM-approval-identity-approval-approvalcontent-equal
+    title: ApprovalContent.Equal
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:10:04.133Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-binds-content
+  - id: SYM-approval-identity-approval-approvalcontent-validate
+    title: ApprovalContent.Validate
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:10:14.987Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-binds-content
+  - id: SYM-approval-identity-approval-approvalitem
+    title: ApprovalItem
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:10:23.889Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-binds-content
+  - id: SYM-approval-identity-approval-approvalitem-validate
+    title: ApprovalItem.Validate
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:10:32.805Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-binds-content
+  - id: SYM-approval-identity-approval-isapprovalname
+    title: isApprovalName
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:10:42.210Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-binds-content
+  - id: SYM-approval-identity-approval-approvallifetimes
+    title: ApprovalLifetimes
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:10:50.871Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-expires
+  - id: SYM-approval-identity-approval-approvallifetimes-expiry
+    title: ApprovalLifetimes.Expiry
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:10:59.697Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-expires
+  - id: SYM-approval-identity-approval-approvalrequest
+    title: ApprovalRequest
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:11:09.663Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-binds-content
+  - id: SYM-approval-identity-approval-newapprovalrequest
+    title: NewApprovalRequest
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:11:20.278Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-binds-content
+  - id: SYM-approval-identity-approval-approvalrequest-validate
+    title: ApprovalRequest.Validate
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:11:31.956Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-binds-content
+  - id: SYM-approval-identity-approval-approvalrequest-expiredat
+    title: ApprovalRequest.ExpiredAt
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:11:45.207Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-expires
+  - id: SYM-approval-identity-approval-approvalrequest-challenge
+    title: ApprovalRequest.Challenge
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:11:55.999Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-binds-content
+  - id: SYM-approval-identity-approval-micros
+    title: micros
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:12:06.698Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-binds-content
+  - id: SYM-approval-identity-approval-approvalsignature
+    title: ApprovalSignature
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:12:16.839Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-binds-content
+  - id: SYM-approval-identity-approval-approvalsignature-validate
+    title: ApprovalSignature.Validate
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:12:27.050Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-binds-content
+  - id: SYM-approval-identity-approval-approvalstate
+    title: ApprovalState
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:12:37.205Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-used-once
+  - id: SYM-approval-identity-approval-parseapprovalstate
+    title: ParseApprovalState
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:12:50.264Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-used-once
+  - id: SYM-approval-identity-approval-approvalstate-pending
+    title: ApprovalState.Pending
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:13:04.148Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-used-once
+  - id: SYM-approval-identity-approval-approval
+    title: Approval
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:13:14.041Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-used-once
+  - id: SYM-approval-identity-approval-openapproval
+    title: OpenApproval
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:13:22.073Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-used-once
+  - id: SYM-approval-identity-approval-approval-checkopen
+    title: Approval.CheckOpen
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:13:31.208Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-expires
+  - id: SYM-approval-identity-approval-approval-approve
+    title: Approval.Approve
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:13:41.105Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-used-once
+  - id: SYM-approval-identity-approval-approval-deny
+    title: Approval.Deny
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:13:52.025Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-used-once
+  - id: SYM-approval-identity-approval-approval-use
+    title: Approval.Use
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:14:01.004Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-used-once
+  - id: SYM-approval-identity-approval-approval-drop
+    title: Approval.Drop
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:14:11.340Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-expires
+  - id: SYM-approval-identity-approval-approval-expire
+    title: Approval.Expire
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:14:21.245Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-expires
+  - id: SYM-approval-identity-approval-approval-decide
+    title: Approval.decide
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:14:31.068Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-used-once
+  - id: SYM-approval-identity-approval-approval-end
+    title: Approval.end
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:14:41.262Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-used-once
+  - id: SYM-approval-identity-approval-test-approvalstart
+    title: approvalStart
+    status: active
+    sourceFile: internal/identity/approval_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:14:50.618Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-domain
+  - id: SYM-approval-identity-approval-test-approvalitem
+    title: approvalItem
+    status: active
+    sourceFile: internal/identity/approval_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:14:59.452Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-domain
+  - id: SYM-approval-identity-approval-test-approvalnonce
+    title: approvalNonce
+    status: active
+    sourceFile: internal/identity/approval_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:15:11.787Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-domain
+  - id: SYM-approval-identity-approval-test-approvalrequest
+    title: approvalRequest
+    status: active
+    sourceFile: internal/identity/approval_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:15:24.475Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-domain
+  - id: SYM-approval-identity-approval-test-approvalsignature
+    title: approvalSignature
+    status: active
+    sourceFile: internal/identity/approval_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:15:33.615Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-domain
+  - id: SYM-approval-identity-approval-test-testnewapprovalrequest
+    title: TestNewApprovalRequest
+    status: active
+    sourceFile: internal/identity/approval_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:15:43.071Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-domain
+  - id: SYM-approval-identity-approval-test-testapprovalchallengebindseverything
+    title: TestApprovalChallengeBindsEverything
+    status: active
+    sourceFile: internal/identity/approval_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:15:50.390Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-domain
+  - id: SYM-approval-identity-approval-test-testapprovalexpiry
+    title: TestApprovalExpiry
+    status: active
+    sourceFile: internal/identity/approval_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:15:57.998Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-domain
+  - id: SYM-approval-identity-approval-test-approvalin
+    title: approvalIn
+    status: active
+    sourceFile: internal/identity/approval_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:16:05.323Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-domain
+  - id: SYM-approval-identity-approval-test-testapprovalsteps
+    title: TestApprovalSteps
+    status: active
+    sourceFile: internal/identity/approval_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:16:12.488Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-domain
+  - id: SYM-approval-identity-approval-test-testapprovalrecordsthedecision
+    title: TestApprovalRecordsTheDecision
+    status: active
+    sourceFile: internal/identity/approval_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:16:19.754Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-domain
+  - id: SYM-approval-identity-approval-test-testapprovalstepsrefusebadarguments
+    title: TestApprovalStepsRefuseBadArguments
+    status: active
+    sourceFile: internal/identity/approval_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:16:26.796Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-domain
+  - id: SYM-approval-identity-approval-test-testapprovalusedonlyforwhatwassigned
+    title: TestApprovalUsedOnlyForWhatWasSigned
+    status: active
+    sourceFile: internal/identity/approval_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:16:34.498Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-domain
+  - id: SYM-approval-identity-approval-test-testapprovalsignatureneedseverypart
+    title: TestApprovalSignatureNeedsEveryPart
+    status: active
+    sourceFile: internal/identity/approval_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:16:41.897Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-domain
+  - id: SYM-approval-identity-approval-test-stepresult
+    title: stepResult
+    status: active
+    sourceFile: internal/identity/approval_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
+      recorded_at: 2026-12-23T17:23:57.563Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-domain

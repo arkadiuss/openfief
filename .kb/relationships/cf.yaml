@@ -1364,3 +1364,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-12a5daffaea5
+  - type: covered_by
+    from: SYM-approval-identity-approval-approval-use
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T17:14:07.164Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-944faebdd9ea
+  - type: implements
+    from: SYM-approval-identity-approval-approval-use
+    to: REQ-identity-approval-used-once
+    created_at: 2026-12-23T17:14:07.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e237fc70325
