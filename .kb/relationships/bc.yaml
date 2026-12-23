@@ -1539,3 +1539,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c0f40d075837
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-reactivatedmode
+    to: REQ-decision-d267-2-limit-wider-than-the-fall-then
+    created_at: 2026-12-23T13:27:02.289Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d17b5067e87c

@@ -223,9 +223,9 @@ func (f *Fief) Suspend(why Suspension) (Fief, error) {
 // Reapprove makes a suspended fief active again, on the owner's passkey
 // approval by, with nothing else in the step: ReapproveWith with the fief's
 // mode and settings kept, no top-up and no restoring, so it fails with
-// ErrLimitNotWider for a fief suspended at its drawdown limit, it fails with ErrNotSettled while one of orders is not
-// confirmed done or a reservation is open, and with ErrExitUncovered while a
-// holding lacks its exit-fee reserve.
+// ErrLimitNotWider while the fief's fall reaches the limit it has, with
+// ErrNotSettled while one of orders is not confirmed done or a reservation is
+// open, and with ErrExitUncovered while a holding lacks its exit-fee reserve.
 func (f *Fief) Reapprove(by Approval, account Connection, now *Valuation, orders []BrokerOrder) (Fief, error) {
 	next, _, err := f.ReapproveWith(&Reactivation{Approval: by, Account: account, Now: now}, orders)
 	return next, err
@@ -289,11 +289,11 @@ type ToppedUp struct {
 // in the step.
 //
 // The drawdown limit the fief is active again with, r's or the one it had, must
-// be wider than its fall from its peak now, and for a fief suspended at its
-// drawdown limit wider than that limit too, or the step fails with
-// ErrLimitNotWider (D-267): the peak is never reset, so the fief would
-// otherwise be suspended again at once. That holds whatever suspended the fief,
-// and a top-up changes nothing about it, since it moves the peak with the value
+// be wider than its fall from its peak now, which Valuation.FallPercent shows the
+// owner, or the step fails with ErrLimitNotWider (D-267): the peak is never
+// reset, so the fief would otherwise be suspended again at once. Nothing else
+// limits it: once the fief has recovered, the limit that suspended it will do,
+// or a narrower one. That holds whatever suspended the fief, and a top-up changes nothing about it, since it moves the peak with the value
 // (D-272). A refused step changes nothing.
 func (f *Fief) ReapproveWith(r *Reactivation, orders []BrokerOrder) (Fief, ToppedUp, error) {
 	next, err := f.reactivated(r)
@@ -507,7 +507,7 @@ func (f *Fief) reactivated(r *Reactivation) (Fief, error) {
 }
 
 // limitWidened fails with ErrLimitNotWider unless limit is wider than the fief's
-// fall now, and than the limit it has if that is what suspended it (D-267).
+// fall now (D-267).
 func (f *Fief) limitWidened(limit kernel.Decimal, now *Valuation) error {
 	if now == nil {
 		return fmt.Errorf("%w: a reactivation needs the fief's peak and value", ErrInvalidAmount)
@@ -515,8 +515,7 @@ func (f *Fief) limitWidened(limit kernel.Decimal, now *Valuation) error {
 	if err := now.check(f.Budget.Lease().Currency()); err != nil {
 		return err
 	}
-	kept := f.Suspension == SuspensionDrawdownLimit && limit.Cmp(f.DrawdownLimit) <= 0
-	if kept || now.fell(limit) {
+	if now.fell(limit) {
 		return ErrLimitNotWider
 	}
 	return nil

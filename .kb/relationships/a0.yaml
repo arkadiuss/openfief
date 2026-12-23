@@ -1392,3 +1392,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-954e7095b6e3
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-reapprovewith
+    to: REQ-decision-d267-2-limit-wider-than-the-fall-then
+    created_at: 2026-12-23T13:26:56.314Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7aa2f5fb1360

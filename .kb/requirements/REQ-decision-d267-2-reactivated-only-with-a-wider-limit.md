@@ -1,6 +1,6 @@
 ---
 title: A fief suspended at its drawdown limit returns to active only with a wider limit, set in the owner's re-approval.
-status: open
+status: closed
 firmness: firm
 required_evidence: asserted
 text_ref: design-decisions:D-267#2

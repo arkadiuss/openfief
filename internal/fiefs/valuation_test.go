@@ -214,7 +214,7 @@ func withShortfall(t *testing.T) *fiefs.Fief {
 }
 
 // TestTopUpDoesntLiftASuspension checks that a fief suspended at its drawdown
-// limit stays suspended after a top-up with the same fall, so its old limit is
+// limit stays suspended after a top-up with the same fall, so that limit is
 // still refused (D-272, D-267), and that a fief worth nothing takes no top-up.
 func TestTopUpDoesntLiftASuspension(t *testing.T) {
 	t.Parallel()
@@ -247,8 +247,9 @@ func TestTopUpDoesntLiftASuspension(t *testing.T) {
 
 // TestReactivationNeedsAWiderLimit checks the drawdown limit a suspended fief
 // is active again with (D-267): wider than its fall now, whatever suspended it,
-// and after a drawdown suspension wider than the limit it had, even once the
-// value recovered. The peak stays, so a further fall suspends it again.
+// and nothing else, so once its value recovered from a fall of 20% to one of 12%
+// the limit that suspended it, or a narrower one above 12%, will do. The peak
+// stays, so a further fall suspends it again.
 func TestReactivationNeedsAWiderLimit(t *testing.T) {
 	t.Parallel()
 	const kill, drawdown = fiefs.SuspensionKill, fiefs.SuspensionDrawdownLimit
@@ -265,10 +266,12 @@ func TestReactivationNeedsAWiderLimit(t *testing.T) {
 		{"a wider limit", drawdown, "800", 21, "", false},
 		{"a wider limit the fall reached", drawdown, "700", 30, "", true},
 		{"a wider limit past the fall", drawdown, "700", 31, "", false},
-		{"the old limit once recovered", drawdown, "1000", 20, "", true},
-		{"a wider limit once recovered", drawdown, "1000", 21, "", false},
-		{"switched off", drawdown, "700", 100, "", false},
-		{"switched off, worth nothing", drawdown, "0", 100, "", true},
+		{"the old limit once partly recovered", drawdown, "880", 20, "", false},
+		{"a narrower limit past the fall once partly recovered", drawdown, "880", 15, "", false},
+		{"the fall itself once partly recovered", drawdown, "880", 12, "", true},
+		{"the old limit once recovered", drawdown, "1000", 20, "", false},
+		{"100%", drawdown, "700", 100, "", false},
+		{"100%, worth nothing", drawdown, "0", 100, "", true},
 		{"the old limit with a top-up", drawdown, "800", 20, "1000", true},
 		{"a kill, the old limit", kill, "900", 20, "", false},
 		{"a kill, past the old limit", kill, "800", 20, "", true},
@@ -295,6 +298,30 @@ func TestReactivationNeedsAWiderLimit(t *testing.T) {
 			}
 			equalMoney(t, "peak", did.Now.Peak, now.Peak)
 		})
+	}
+}
+
+// TestReactivationAfterTightening checks that what a suspended fief's limit was
+// tightened to since doesn't matter to its reactivation, only its fall now: at
+// 12% down, suspended at 20% and tightened to 10%, it comes back with 15% and not
+// with the 10% it has.
+func TestReactivationAfterTightening(t *testing.T) {
+	t.Parallel()
+	fallen, now := valued(t, "1000", "800"), valued(t, "1000", "880")
+	f, _, err := activeWith(t, &fiefs.Terms{DrawdownLimit: percent(20)}).CheckDrawdown(fallen.Peak, fallen.Value)
+	if err != nil {
+		t.Fatal(err)
+	}
+	tighter, between := sweeping(10), sweeping(15)
+	if f, _, err = f.ChangeSettings(&tighter, "", &fallen); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := f.Reapprove("passkey-2", fiefs.ConnectionTrading, &now, nil); !errors.Is(err, fiefs.ErrLimitNotWider) {
+		t.Errorf("reapproved at 10%%: err = %v; want ErrLimitNotWider", err)
+	}
+	r := fiefs.Reactivation{Approval: "passkey-2", Account: fiefs.ConnectionTrading, Settings: &between, Now: &now}
+	if got, _, err := f.ReapproveWith(&r, nil); err != nil || got.State != fiefs.StateActive {
+		t.Errorf("reapproved at 15%%: %s, %v; want active", got.State, err)
 	}
 }
 
