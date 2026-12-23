@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-plugins-cli-install",
+  "sourceFile": "internal/plugins/app/install.go",
+  "symbol": "Installer.Prepare",
+  "verdict": "keeps",
+  "note": "Only how the catalog entry is found changes, by name and version when a version is given; the signature check and the permissions shown before applying are unchanged.",
+  "statementHash": "sha256:d2c36cf28f47c37429afa3a326256f32a130066baf29bc594937597cf0ccbaef",
+  "codeHash": "sha256:421a1685c6f47c77941f9f2a9226609abdfba6abf873bcba4ba857eb411dae17",
+  "startLine": 258,
+  "endLine": 288,
+  "recordedAt": "2026-12-23T08:32:34.510Z"
+}
