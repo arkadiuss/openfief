@@ -1196,3 +1196,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a33ce1561fa4
+  - type: covered_by
+    from: SYM-auditchain-identity-auditchain-appendbool
+    to: TEST-identity-audit-chain-domain
+    created_at: 2026-12-23T16:07:45.483Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9751a8978601
+  - type: implements
+    from: SYM-auditchain-identity-auditchain-appendbool
+    to: REQ-identity-audit-chain-link
+    created_at: 2026-12-23T16:07:45.552Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-136fd5e15139

@@ -1056,3 +1056,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5aa1402b4008
+  - type: executable_for
+    from: SYM-auditchain-identity-auditchain-test-testauditchaincheckfindsthefirstdamage
+    to: TEST-identity-audit-chain-domain
+    created_at: 2026-12-23T16:09:40.644Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e02a5f4336a6

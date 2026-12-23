@@ -1161,3 +1161,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-974b843e1824
+  - type: verified_by
+    from: SCEN-identity-audit-chain-upgrade
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:06:27.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54a44265856e

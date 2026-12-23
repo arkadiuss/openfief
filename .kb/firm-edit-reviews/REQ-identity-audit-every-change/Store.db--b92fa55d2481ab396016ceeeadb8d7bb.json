@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-audit-every-change",
+  "sourceFile": "internal/identity/postgres/store.go",
+  "symbol": "Store.db",
+  "verdict": "keeps",
+  "note": "Only the type the context carries changed: statements still run in the caller's transaction, or on the pool without one.",
+  "statementHash": "sha256:76bda3d68b663230d6c32dc1fc9044d5b5901518976a1dc3b8395be0cced9c11",
+  "codeHash": "sha256:d5b49d153c8d8774e911f668f8db85c62e2e7d1b90585b0dd598e300e621890f",
+  "startLine": 152,
+  "endLine": 157,
+  "recordedAt": "2026-12-23T16:20:25.548Z"
+}

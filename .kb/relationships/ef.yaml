@@ -1070,3 +1070,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e3d4c2e70930
+  - type: executable_for
+    from: SYM-auditchain-identity-auditchain-test-testauditchaincheckofakepthead
+    to: TEST-identity-audit-chain-domain
+    created_at: 2026-12-23T16:09:46.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d576eb6e50b

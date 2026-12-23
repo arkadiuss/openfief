@@ -1056,3 +1056,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8cf555342aa3
+  - type: specified_by
+    from: REQ-identity-audit-chain-verify
+    to: SCEN-identity-audit-chain-verify
+    created_at: 2026-12-23T16:06:42.040Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f826f7f8ad20
+  - type: covered_by
+    from: SYM-auditchain-identity-auditchain-audithead-chain
+    to: TEST-identity-audit-chain-domain
+    created_at: 2026-12-23T16:07:56.498Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45938aab8012
+  - type: implements
+    from: SYM-auditchain-identity-auditchain-audithead-chain
+    to: REQ-identity-audit-chain-link
+    created_at: 2026-12-23T16:07:56.537Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b6e0a27361a
+  - type: covered_by
+    from: SYM-auditchain-identity-postgres-auditchain-pendingaudit
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:10:13.513Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f33dc08169dd
+  - type: implements
+    from: SYM-auditchain-identity-postgres-auditchain-pendingaudit
+    to: REQ-identity-audit-chain-one-writer
+    created_at: 2026-12-23T16:10:13.550Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9797b1f40be6
+  - type: implements
+    from: SYM-auditchain-identity-postgres-auditchain-pendingaudit
+    to: REQ-identity-audit-chain-link
+    created_at: 2026-12-23T16:10:13.576Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-576109e507d6

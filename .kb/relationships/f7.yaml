@@ -1035,3 +1035,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5def78843b77
+  - type: executable_for
+    from: SYM-auditchain-identity-postgres-auditchain-test-testthetablerefusesafork
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:11:43.883Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0fc27a9cf8ce

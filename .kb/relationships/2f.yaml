@@ -1105,3 +1105,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-85efd576188e
+  - type: covered_by
+    from: SYM-auditchain-identity-auditchain-appendlength
+    to: TEST-identity-audit-chain-domain
+    created_at: 2026-12-23T16:07:29.634Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ae7f29109c1
+  - type: implements
+    from: SYM-auditchain-identity-auditchain-appendlength
+    to: REQ-identity-audit-chain-link
+    created_at: 2026-12-23T16:07:29.694Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5cad83e3d3b8

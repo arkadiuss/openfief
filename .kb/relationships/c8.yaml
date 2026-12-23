@@ -1217,3 +1217,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6fa84b666417
+  - type: covered_by
+    from: SYM-auditchain-identity-auditchain-audithead-string
+    to: TEST-identity-audit-chain-domain
+    created_at: 2026-12-23T16:08:01.534Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8775f52b72f
+  - type: implements
+    from: SYM-auditchain-identity-auditchain-audithead-string
+    to: REQ-identity-audit-chain-verify
+    created_at: 2026-12-23T16:08:01.571Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31ff71562f84

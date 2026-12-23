@@ -1646,5 +1646,23 @@ relationships:
         created_by: kibi/upsert,
         source: mcp://kibi/upsert,
         id: rel-f860c3b337ec
+      },
+    {
+        type: executable_for,
+        from: SYM-auditchain-cmd-core-auditverify-test-auditverify,
+        to: TEST-core-audit-verify,
+        created_at: 2026-12-23T16:12:55.691Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-56bcf69bc760
+      },
+    {
+        type: executable_for,
+        from: SYM-auditchain-cmd-core-auditverify-test-oldestauditentry,
+        to: TEST-core-audit-verify,
+        created_at: 2026-12-23T16:13:17.529Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-7ffd2a5e1ed2
       }
   ]

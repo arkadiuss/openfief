@@ -1504,3 +1504,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6b953dafbcfc
+  - type: executable_for
+    from: SYM-auditchain-identity-postgres-auditchain-test-wantdamage
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:12:15.088Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d23806de47a

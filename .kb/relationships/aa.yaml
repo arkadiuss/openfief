@@ -1175,3 +1175,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1be0751d560f
+  - type: covered_by
+    from: SYM-auditchain-identity-postgres-auditchain-refsof
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:11:12.286Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6da8878fd70
+  - type: implements
+    from: SYM-auditchain-identity-postgres-auditchain-refsof
+    to: REQ-identity-audit-chain-verify
+    created_at: 2026-12-23T16:11:12.352Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf68e0256c72

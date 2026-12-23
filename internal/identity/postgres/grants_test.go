@@ -237,7 +237,8 @@ func TestAuditLogTakesGrantActions(t *testing.T) {
 	if len(page.Entries) != 1 || !slices.Equal(page.Entries[0].Refs, want) {
 		t.Errorf("grant_revoked entries = %+v, want one naming %v", page.Entries, want)
 	}
-	_, err = pool.Exec(ctx, `INSERT INTO identity.audit_log (at, actor_kind, actor_id, action, outcome) VALUES (now(), 'system', 'core', 'grant_changed', 'ok')`)
+	_, err = pool.Exec(ctx, `INSERT INTO identity.audit_log (at, actor_kind, actor_id, action, outcome, chain_version, prev_hash, entry_hash)
+		VALUES (now(), 'system', 'core', 'grant_changed', 'ok', `+rawChain+`)`)
 	if sqlState(err) != "23514" {
 		t.Errorf("an action outside the list: err = %v, want a check violation", err)
 	}

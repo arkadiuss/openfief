@@ -1014,3 +1014,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-48ee87a9f441
+  - type: executable_for
+    from: SYM-auditchain-identity-postgres-auditchain-test-testconcurrentwriterskeeponechain
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:11:28.600Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3827aba315dc

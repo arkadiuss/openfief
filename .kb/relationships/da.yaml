@@ -1301,3 +1301,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b60413a4c8e5
+  - type: specified_by
+    from: REQ-identity-audit-chain-upgrade
+    to: SCEN-identity-audit-chain-upgrade
+    created_at: 2026-12-23T16:06:38.053Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35bc70174cc6

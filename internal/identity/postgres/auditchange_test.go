@@ -20,7 +20,8 @@ import (
 func TestAuditLogTakesEveryDomainAction(t *testing.T) {
 	t.Parallel()
 	pool := newPool(t)
-	const insert = `INSERT INTO identity.audit_log (at, actor_kind, actor_id, action, outcome, refs) VALUES (now(), $1, $2, $3, $4, '[]')`
+	const insert = `INSERT INTO identity.audit_log (at, actor_kind, actor_id, action, outcome, refs, chain_version, prev_hash, entry_hash)
+		VALUES (now(), $1, $2, $3, $4, '[]', ` + rawChain + `)`
 	for _, a := range identity.AuditActions() {
 		if _, err := pool.Exec(t.Context(), insert, "system", "core", string(a), "ok"); err != nil {
 			t.Errorf("an entry of %s: %v", a, err)
@@ -99,9 +100,9 @@ func TestAppendAuditOnceRefusesWhatTheDomainRefusesAndTheTableKeepsTheKeyUnique(
 		t.Fatalf("AppendAuditOnce: %v", err)
 	}
 	if _, err := pool.Exec(t.Context(), `
-		INSERT INTO identity.audit_log (at, actor_kind, actor_id, action, outcome, refs, outbox_job_id)
-		VALUES (now(), 'system', 'core', 'sign_out_everywhere', 'ok', '[]', 41)`); err == nil {
-		t.Error("a second row under the key of job 41: no error, want the unique constraint to refuse it")
+		INSERT INTO identity.audit_log (at, actor_kind, actor_id, action, outcome, refs, outbox_job_id, chain_version, prev_hash, entry_hash)
+		VALUES (now(), 'system', 'core', 'sign_out_everywhere', 'ok', '[]', 41, `+rawChain+`)`); sqlState(err) != "23505" {
+		t.Errorf("a second row under the key of job 41: %v, want the unique constraint to refuse it", err)
 	}
 }
 

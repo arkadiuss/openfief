@@ -1406,3 +1406,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fa2a7739601a
+  - type: executable_for
+    from: SYM-auditchain-identity-postgres-auditchain-test-auditcolumns
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:12:30.247Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-64c7d269d44f

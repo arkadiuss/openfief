@@ -1014,3 +1014,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-374afedb3e10
+  - type: covered_by
+    from: SYM-auditchain-identity-auditchain-auditchaincheck-add
+    to: TEST-identity-audit-chain-domain
+    created_at: 2026-12-23T16:08:47.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7a8f32e2cd9
+  - type: implements
+    from: SYM-auditchain-identity-auditchain-auditchaincheck-add
+    to: REQ-identity-audit-chain-verify
+    created_at: 2026-12-23T16:08:47.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3263b54063c5
+  - type: covered_by
+    from: SYM-auditchain-identity-postgres-auditchain-visitchain
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:10:46.393Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3790b3559c98
+  - type: implements
+    from: SYM-auditchain-identity-postgres-auditchain-visitchain
+    to: REQ-identity-audit-chain-verify
+    created_at: 2026-12-23T16:10:46.452Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-60acb9c03436
