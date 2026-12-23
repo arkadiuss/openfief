@@ -175,7 +175,7 @@ func TestKillRacingReservationsLeavesNoneOpen(t *testing.T) {
 
 // TestNoFiefEscapesAKill races a kill of each scope against fiefs being activated,
 // suspended ones being reapproved, and an intent for each of them: none is active
-// afterwards, and nothing is left reserved.
+// or approved afterwards, and nothing is left reserved.
 func TestNoFiefEscapesAKill(t *testing.T) {
 	t.Parallel()
 	const runs, each = 21, 10
@@ -205,8 +205,8 @@ func TestNoFiefEscapesAKill(t *testing.T) {
 			errs[i] = f.activateAndSubmit(t, ids[i], i < each)
 		})
 		noErr(t, "killing, activating or submitting", errors.Join(errs...))
-		if n := one[int](t, f, "SELECT count(*) FROM fiefs.fief WHERE state = 'active'"); n != 0 {
-			t.Fatalf("run %d: %d fiefs are active under a kill", run, n)
+		if n := one[int](t, f, "SELECT count(*) FROM fiefs.fief WHERE state IN ('approved', 'active')"); n != 0 {
+			t.Fatalf("run %d: %d fiefs are active or approved under a kill", run, n)
 		}
 		if n := one[int](t, f, "SELECT count(*) FROM fiefs.reservation WHERE released_at IS NULL"); n != 0 {
 			t.Errorf("run %d: %d reservations are open under a kill", run, n)
@@ -228,7 +228,7 @@ func (f *ledgerFixture) activateAndSubmit(t *testing.T, id fiefs.ID, approved bo
 	if err == nil {
 		_, err = f.ledger.Submit(t.Context(), f.submission(t, id, string(id)+"-buy", execution.SideBuy, 1))
 	}
-	if errors.Is(err, fiefsapp.ErrKilled) || errors.Is(err, fiefs.ErrNotActive) {
+	if errors.Is(err, fiefsapp.ErrKilled) || errors.Is(err, fiefs.ErrNotActive) || errors.Is(err, fiefs.ErrTransition) {
 		return nil
 	}
 	return err //nolint:wrapcheck // the test reads the ledger's own error

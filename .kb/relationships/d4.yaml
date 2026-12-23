@@ -1238,3 +1238,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ca79de247c5b
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-voided-test-lessee
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T22:07:01.878Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f7c61fdee52

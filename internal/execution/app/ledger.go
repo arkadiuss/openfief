@@ -47,6 +47,8 @@ type step struct {
 	approval fiefs.Approval
 	// session is the owner's session behind a revoke or a settling.
 	session fiefsapp.OwnerSessionID
+	// voiding is why it voided the fief's approval, if it did.
+	voiding fiefs.Voiding
 	// note is an event of the order it changed besides those of the states, if
 	// any, and unmoved says that no state changed.
 	note    string
@@ -69,9 +71,18 @@ type stepFunc func(ctx context.Context, s *step) error
 // also releases its agent's intents that aren't orders yet, here and nowhere
 // else, so no use case can suspend a fief and forget them.
 func (l *BudgetLedger) change(ctx context.Context, id fiefs.ID, do stepFunc) (Outcome, error) {
+	return l.changeUnder(ctx, id, l.fiefs.KillsOver, do)
+}
+
+// killsFunc returns the kills that stand over a fief, held until the transaction
+// ends.
+type killsFunc func(ctx context.Context, fief fiefs.ID) (fiefsapp.Standing, error)
+
+// changeUnder is change with the kills over the fief told by over.
+func (l *BudgetLedger) changeUnder(ctx context.Context, id fiefs.ID, over killsFunc, do stepFunc) (Outcome, error) {
 	var out Outcome
 	err := l.fiefs.InTx(ctx, func(ctx context.Context) error {
-		s, err := l.take(ctx, id, do)
+		s, err := l.take(ctx, id, over, do)
 		if err != nil {
 			return err
 		}
@@ -96,8 +107,8 @@ func (l *BudgetLedger) change(ctx context.Context, id fiefs.ID, do stepFunc) (Ou
 
 // take locks the fief id and returns the step do makes of it, checked against
 // the kills over it and with what halting it releases.
-func (l *BudgetLedger) take(ctx context.Context, id fiefs.ID, do stepFunc) (*step, error) {
-	kills, err := l.fiefs.KillsOver(ctx, id)
+func (l *BudgetLedger) take(ctx context.Context, id fiefs.ID, over killsFunc, do stepFunc) (*step, error) {
+	kills, err := over(ctx, id)
 	if err != nil {
 		return nil, fmt.Errorf("reading the kills: %w", err)
 	}
@@ -252,7 +263,7 @@ func (s *step) events(at time.Time) []fiefsapp.Event {
 		add(fiefsapp.Event{Kind: "breach." + string(b.Kind), Fill: fill})
 	}
 	if s.event != "" {
-		add(fiefsapp.Event{Kind: "fief." + s.event, Approval: s.approval, Session: s.session})
+		add(fiefsapp.Event{Kind: "fief." + s.event, Approval: s.approval, Session: s.session, Voiding: s.voiding})
 	}
 	suspend := string(fiefs.EventSuspend)
 	if s.next.State == fiefs.StateSuspended && s.was.Fief.State != fiefs.StateSuspended && s.event != suspend {

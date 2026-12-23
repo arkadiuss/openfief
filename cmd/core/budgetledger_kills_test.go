@@ -116,8 +116,8 @@ func TestKillAndAuthorityWaitForEachOther(t *testing.T) {
 					return err //nolint:wrapcheck // the test reads the use case's own error
 				}, func(ctx context.Context) { late = tt.do(ctx, t, f) })
 				noErr(t, "killing", err)
-				// The kill may have suspended the fief too by the time it goes on.
-				if !errors.Is(late, fiefsapp.ErrKilled) && !errors.Is(late, fiefs.ErrNotActive) {
+				// The kill has suspended the fief or voided its approval too by then.
+				if !errors.Is(late, fiefsapp.ErrKilled) && !errors.Is(late, fiefs.ErrNotActive) && !errors.Is(late, fiefs.ErrTransition) {
 					t.Errorf("%s while the kill began: %v, want it refused", name, late)
 				}
 				f.wantKilled(t)
@@ -188,12 +188,12 @@ func (f *ledgerFixture) waits(ctx context.Context, t *testing.T, done <-chan str
 	}
 }
 
-// wantKilled checks that fief-1 isn't active, and that no intent of it waits to
+// wantKilled checks that fief-1 isn't active or approved, and that no intent of it waits to
 // be routed.
 func (f *ledgerFixture) wantKilled(t *testing.T) {
 	t.Helper()
-	if got := f.get(t, "fief-1").Fief.State; got == fiefs.StateActive {
-		t.Error("the fief is active under a kill")
+	if got := f.get(t, "fief-1").Fief.State; got == fiefs.StateActive || got == fiefs.StateApproved {
+		t.Errorf("the fief is %s under a kill", got)
 	}
 	if n := one[int](t, f, "SELECT count(*) FROM execution.intent WHERE state IN ('reserved', 'awaiting_approval')"); n != 0 {
 		t.Errorf("%d intents wait under a kill", n)

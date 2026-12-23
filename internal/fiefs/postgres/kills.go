@@ -108,7 +108,7 @@ func (s *Store) SetKill(ctx context.Context, k *app.KillChange) (bool, error) {
 		return false, nil
 	}
 	if !k.Stands {
-		if bad := s.noneActive(ctx, k.Scope); bad != nil {
+		if bad := s.noneMissed(ctx, k.Scope); bad != nil {
 			return false, bad
 		}
 	}
@@ -122,16 +122,17 @@ func (s *Store) SetKill(ctx context.Context, k *app.KillChange) (bool, error) {
 	return true, nil
 }
 
-// noneActive fails with app.ErrFiefActive while a fief in scope is active.
-func (s *Store) noneActive(ctx context.Context, scope app.Scope) error {
-	var active bool
+// noneMissed fails with app.ErrFiefActive while a fief in scope is active, or
+// approved and could be activated.
+func (s *Store) noneMissed(ctx context.Context, scope app.Scope) error {
+	var missed bool
 	err := s.db.QueryRow(ctx, `
-		SELECT EXISTS (SELECT FROM fiefs.fief WHERE state = 'active' AND ($1 = '' OR agent_id = $1) AND ($2 = '' OR sleeve_id = $2))`,
-		string(scope.Agent), string(scope.Sleeve)).Scan(&active)
+		SELECT EXISTS (SELECT FROM fiefs.fief WHERE state IN ('approved', 'active') AND ($1 = '' OR agent_id = $1) AND ($2 = '' OR sleeve_id = $2))`,
+		string(scope.Agent), string(scope.Sleeve)).Scan(&missed)
 	if err != nil {
-		return fmt.Errorf("looking for an active fief: %w", err)
+		return fmt.Errorf("looking for a fief the kill missed: %w", err)
 	}
-	if active {
+	if missed {
 		return app.ErrFiefActive
 	}
 	return nil

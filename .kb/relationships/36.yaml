@@ -1266,3 +1266,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2df1d197779f
+  - type: implements
+    from: SYM-m1-execution-app-ledger-killsfunc
+    to: REQ-execution-kill-one-transaction
+    created_at: 2026-12-23T22:09:26.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7373dc736e7b
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-killsfunc
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T22:09:26.660Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3eb3c5059ccf
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-killsfunc
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T22:09:26.677Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a4928a5d26f
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-killsfunc
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T22:09:26.698Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-702444b053e6

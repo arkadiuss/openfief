@@ -1413,3 +1413,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9cc4d670106e
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-voided-test-ledgerfixture-lease
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T22:07:27.558Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6618b72d0503

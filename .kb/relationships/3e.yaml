@@ -1119,3 +1119,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a507e802d962
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-voidapprovals
+    to: REQ-fiefs-voided-approval-stored
+    created_at: 2026-12-23T22:09:36.908Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21f957b3fbca
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-voidapprovals
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T22:09:36.924Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e23612e1857

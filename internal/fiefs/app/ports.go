@@ -179,6 +179,9 @@ type Event struct {
 	// intent.
 	Kind string
 	Fief fiefs.ID
+	// Voiding is why the fief's approval was voided, for "fief.void_approval". The
+	// fief itself forgets it once it is approved again.
+	Voiding fiefs.Voiding
 	// Intent is the intent the change is of, if any.
 	Intent string
 	// Scope is the scope of a kill that began to stand or was cleared.

@@ -81,10 +81,10 @@ func (s *Store) Insert(ctx context.Context, r *app.Record, at time.Time) error {
 	_, err = s.db.Exec(ctx, `
 		INSERT INTO fiefs.fief (
 			fief_id, agent_id, sleeve_id, thesis_id, version, state, mode, suspension, drawdown_limit, currency, lease, gains, ceiling,
-			reserved, cost, exit_reserve, shortfall, created_at, changed_at)
-		VALUES ($1, $2, $3, $4, 1, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $17)`,
+			reserved, cost, exit_reserve, shortfall, voided, created_at, changed_at)
+		VALUES ($1, $2, $3, $4, 1, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $18)`,
 		string(r.Fief.ID), string(r.Agent), string(r.Sleeve), r.Thesis, string(r.Fief.State), string(r.Fief.Mode), string(r.Fief.Suspension),
-		c.drawdown, c.currency, c.lease, string(r.Fief.Budget.Record().Gains), c.ceiling, c.reserved, c.cost, c.exit, c.shortfall, at)
+		c.drawdown, c.currency, c.lease, string(r.Fief.Budget.Record().Gains), c.ceiling, c.reserved, c.cost, c.exit, c.shortfall, string(r.Fief.Voided), at)
 	switch {
 	case violates(err, "fief_pkey"):
 		return app.ErrFiefExists
@@ -130,12 +130,13 @@ func (s *Store) Leased(ctx context.Context, sleeve app.SleeveID, c kernel.Curren
 	return m, nil
 }
 
-// InScope returns the fiefs a kill of scope reaches, by ID: those active, and
-// those suspended or revoked that may still have an order working.
+// InScope returns the fiefs a kill of scope reaches, by ID: those approved, whose
+// approval it voids, those active, and those suspended or revoked that may still
+// have an order working.
 func (s *Store) InScope(ctx context.Context, scope app.Scope) ([]fiefs.ID, error) {
 	rows, err := s.db.Query(ctx, `
 		SELECT fief_id FROM fiefs.fief
-		WHERE state IN ('active', 'suspended', 'revoked') AND handed_over_at IS NULL
+		WHERE state IN ('approved', 'active', 'suspended', 'revoked') AND handed_over_at IS NULL
 			AND ($1 = '' OR agent_id = $1) AND ($2 = '' OR sleeve_id = $2)
 		ORDER BY fief_id`, string(scope.Agent), string(scope.Sleeve))
 	if err != nil {

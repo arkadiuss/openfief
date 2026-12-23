@@ -1301,3 +1301,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-73b35b4cc1ab
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-voided-test-testvoidedfiefneedsanewapproval
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T22:07:54.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3140e013b906

@@ -1420,3 +1420,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-317183fbf52b
+  - type: verified_by
+    from: SCEN-execution-kill-one-transaction
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T22:05:17.956Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-735e8d786e3a

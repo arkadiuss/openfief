@@ -749,6 +749,7 @@ func TestConstraintsRefuseWhatTheDomainNeverWrites(t *testing.T) {
 		"UPDATE fiefs.fief SET reserved = 'Infinity'",
 		"UPDATE fiefs.fief SET state = 'closed'",
 		"UPDATE fiefs.fief SET state = 'suspended'",
+		"UPDATE fiefs.fief SET voided = 'kill'",
 		"DELETE FROM fiefs.fief",
 		"UPDATE fiefs.holding SET units = -1",
 		"UPDATE fiefs.reservation SET released_at = NULL WHERE reservation_id = 'buy-1'",

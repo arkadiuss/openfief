@@ -2,7 +2,9 @@ package app
 
 import (
 	"context"
+	"errors"
 	"fmt"
+	"slices"
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
@@ -124,6 +126,46 @@ func (s *Fiefs) Expire(ctx context.Context, id fiefs.ID) error {
 	return s.move(ctx, id, fiefs.EventExpire, (*fiefs.Fief).Expire)
 }
 
+// VoidApprovals takes the approvals of the fiefs back when the passkey that signed
+// them is removed (D-276): each one approved and not yet active is proposed again
+// (fiefs.Fief.VoidApproval). It returns those it voided. An approval already acted
+// on stands, so a fief that isn't approved is left as it is, and doing it again
+// changes nothing.
+//
+// The caller says which fiefs, since nothing here knows whose passkey signed what,
+// and accepts no approval of that passkey any more by then: this can't see one
+// still under way. Called in a transaction, that of the removal, it joins it. Each
+// fief is a savepoint, so one that can't be read or stored keeps neither the others
+// nor the removal: the error names it, it is still approved, and the caller has to
+// call again for it once it is repaired. When the transaction fails nothing is
+// returned as voided.
+func (s *Fiefs) VoidApprovals(ctx context.Context, ids []fiefs.ID) ([]fiefs.ID, error) {
+	// One order for the locks, a kill's.
+	ids = slices.Compact(slices.Sorted(slices.Values(ids)))
+	var (
+		voided []fiefs.ID
+		failed []error
+	)
+	err := s.store.InTx(ctx, func(ctx context.Context) error {
+		for _, id := range ids {
+			switch err := s.voidApproval(ctx, id); {
+			case err == nil:
+				voided = append(voided, id)
+			case !errors.Is(err, fiefs.ErrTransition):
+				failed = append(failed, fmt.Errorf("fief %s: %w", id, err))
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		return nil, fmt.Errorf("voiding approvals: %w", errors.Join(append(failed, err)...))
+	}
+	if len(failed) > 0 {
+		return voided, fmt.Errorf("voiding approvals: %w", errors.Join(failed...))
+	}
+	return voided, nil
+}
+
 // Close closes an active or suspended fief that holds nothing and reserves
 // nothing (fiefs.Fief.Close), so it has no intent left open either. Only the
 // owner closes one: ownerSession is the ID of their session, which the caller
@@ -143,6 +185,18 @@ func (s *Fiefs) Close(ctx context.Context, id fiefs.ID, ownerSession OwnerSessio
 // leases nor what the cash counts, so it needs no lock on the sleeve.
 func (s *Fiefs) CheckTopUp(ctx context.Context, r *Record) error {
 	return s.fits(ctx, r, r.Fief.Budget.Lease().Amount())
+}
+
+// voidApproval voids the approval of one fief for a removed passkey.
+func (s *Fiefs) voidApproval(ctx context.Context, id fiefs.ID) error {
+	const why = fiefs.VoidingPasskeyRemoved
+	return s.inTx(ctx, fiefs.EventVoidApproval, func(ctx context.Context) error {
+		e := &Event{Kind: "fief." + string(fiefs.EventVoidApproval), Voiding: why}
+		return s.apply(ctx, id, e, nil, func(_ context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
+			next, err := r.Fief.VoidApproval(why)
+			return next, nil, err //nolint:wrapcheck // the caller says which change failed
+		})
+	})
 }
 
 // move applies change, which needs no approval and no cash.

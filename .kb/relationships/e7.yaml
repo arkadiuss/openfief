@@ -1553,3 +1553,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-31f8c20c545d
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-voided-test-ledgerfixture-wantvoided
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T22:06:57.190Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2cae1578f513

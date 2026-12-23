@@ -16,8 +16,9 @@ var (
 	// stands over it (D-245, D-275).
 	ErrKilled = errors.New("a kill stands")
 	// ErrFiefActive reports a kill that can't be cleared yet, since a fief in its
-	// scope is still active: the kill couldn't suspend it, and is to be repeated.
-	ErrFiefActive = errors.New("a fief is still active under the kill")
+	// scope is still active, or approved and could be activated: the kill couldn't
+	// suspend it or void its approval, and is to be repeated.
+	ErrFiefActive = errors.New("a fief is still active or approved under the kill")
 	// ErrInvalidScope reports a kill of an agent and a sleeve at once: a kill is of
 	// one agent, of one sleeve or of everything.
 	ErrInvalidScope = errors.New("a kill is of one agent, one sleeve or everything")
@@ -106,7 +107,7 @@ type Kills interface {
 	// SetKill stores a change of a kill once nobody holds an answer about its
 	// scope any more, and says whether it changed: false when it is as k says
 	// already. Clearing fails with ErrFiefActive while a fief in the scope is
-	// active. It takes the lock of that scope and no other.
+	// active or approved. It takes the lock of that scope and no other.
 	SetKill(ctx context.Context, k *KillChange) (bool, error)
 	// KillsOnAgent returns the kills that stand over the agent now: everything's,
 	// its own, and those of the sleeves its fiefs not yet over are leased from. It

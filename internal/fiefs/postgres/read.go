@@ -17,7 +17,7 @@ import (
 // readFief reads a fief with all its parts in one statement, so they are all
 // of one moment. Numbers are read as text: they are exact, and JSON's aren't.
 const readFief = `
-	SELECT f.agent_id, f.sleeve_id, f.thesis_id, f.version, f.state, f.mode, f.suspension, f.drawdown_limit::text, f.currency, f.lease::text,
+	SELECT f.agent_id, f.sleeve_id, f.thesis_id, f.version, f.state, f.mode, f.suspension, f.voided, f.drawdown_limit::text, f.currency, f.lease::text,
 		f.gains, COALESCE(f.ceiling, 0)::text, f.reserved::text, f.cost::text, f.exit_reserve::text, f.shortfall::text,
 		f.handed_over_at, COALESCE(f.handed_over_cost, 0)::text, COALESCE(f.handed_over_exit, 0)::text,
 		(SELECT COALESCE(json_agg(json_build_object('id', r.reservation_id, 'sale', r.side = 'sell', 'isin', r.isin, 'symbol', r.symbol,
@@ -46,6 +46,7 @@ type fiefRow struct {
 	agent, sleeve, thesis             string
 	version                           int64
 	state, mode, suspension, drawdown string
+	voided                            string
 	currency, lease, gains, ceiling   string
 	reserved, cost, exit, shortfall   string
 	handedOverAt                      *time.Time
@@ -101,7 +102,7 @@ type breachRow struct {
 func (s *Store) Read(ctx context.Context, id fiefs.ID) (app.Record, error) {
 	var r fiefRow
 	err := s.db.QueryRow(ctx, readFief, string(id)).Scan(
-		&r.agent, &r.sleeve, &r.thesis, &r.version, &r.state, &r.mode, &r.suspension, &r.drawdown, &r.currency, &r.lease,
+		&r.agent, &r.sleeve, &r.thesis, &r.version, &r.state, &r.mode, &r.suspension, &r.voided, &r.drawdown, &r.currency, &r.lease,
 		&r.gains, &r.ceiling, &r.reserved, &r.cost, &r.exit, &r.shortfall, &r.handedOverAt, &r.handedCost, &r.handedExit,
 		&r.reservations, &r.holdings, &r.lots, &r.breaches, &r.handedOver, &r.booked, &r.peak, &r.unvalued,
 	)
@@ -140,7 +141,7 @@ func (r *fiefRow) record(d *decoder, id fiefs.ID) app.Record {
 		b.Booked = append(b.Booked, fiefs.FillID(id))
 	}
 	f := fiefs.Fief{
-		ID: id, State: fiefs.State(r.state), Mode: fiefs.Mode(r.mode), Suspension: fiefs.Suspension(r.suspension),
+		ID: id, State: fiefs.State(r.state), Mode: fiefs.Mode(r.mode), Suspension: fiefs.Suspension(r.suspension), Voided: fiefs.Voiding(r.voided),
 		DrawdownLimit: decode(d, r.drawdown, kernel.ParseDecimal), Budget: decode(d, b, fiefs.RestoreBudget),
 	}
 	for _, x := range r.breaches {

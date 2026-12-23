@@ -70,62 +70,113 @@ func (l *BudgetLedger) ChangeSettings(ctx context.Context, fief fiefs.ID, to *fi
 // reconciliation will ask. A fief that isn't active keeps its state and its
 // cause.
 func (l *BudgetLedger) Suspend(ctx context.Context, fief fiefs.ID, why fiefs.Suspension) (Outcome, error) {
-	return l.change(ctx, fief, func(_ context.Context, s *step) error {
-		if s.was.Fief.State != fiefs.StateActive {
-			s.same = true
-			return nil
-		}
-		next, err := s.was.Fief.Suspend(why)
-		if err != nil {
-			return fmt.Errorf("the fief: %w", err)
-		}
-		s.next, s.event = next, string(fiefs.EventSuspend)
-		return nil
-	})
+	return l.change(ctx, fief, func(_ context.Context, s *step) error { return s.suspend(why) })
 }
 
-// Kill suspends every active fief in scope and says, for each fief in it, which
-// orders to cancel (D-245). It sells nothing. Each fief is a transaction of its
-// own, so one that fails, as one whose rows can't be read does, keeps none of the
-// others going: the error names those that failed. Their orders are in the
-// outcomes all the same, read apart from the fief, so the caller has every
-// outcome's orders cancelled whatever the error. Killing again is safe.
+// suspend suspends the fief if it is active, and changes nothing otherwise.
+func (s *step) suspend(why fiefs.Suspension) error {
+	if s.was.Fief.State != fiefs.StateActive {
+		s.same = true
+		return nil
+	}
+	next, err := s.was.Fief.Suspend(why)
+	if err != nil {
+		return fmt.Errorf("the fief: %w", err)
+	}
+	s.next, s.event = next, string(fiefs.EventSuspend)
+	return nil
+}
+
+// kill does to the fief what a kill does (D-245, D-275): it suspends an active
+// one, whose agent's intents not yet routed halt then releases, and voids the
+// approval of one not yet active. Any other has no authority left to take.
+func (s *step) kill() error {
+	if s.was.Fief.State != fiefs.StateApproved {
+		return s.suspend(fiefs.SuspensionKill)
+	}
+	next, err := s.was.Fief.VoidApproval(fiefs.VoidingKill)
+	if err != nil {
+		return fmt.Errorf("the fief: %w", err)
+	}
+	s.next, s.event, s.voiding = next, string(fiefs.EventVoidApproval), fiefs.VoidingKill
+	return nil
+}
+
+// Kill takes the authority of every fief in scope and says, for each, which orders
+// to cancel (D-245, D-275): an active fief is suspended, its agent's intents not
+// yet routed are released, those waiting for the owner included, and a fief
+// approved and not yet active goes back to proposed. It sells nothing.
 //
-// The kill is stored first, in a transaction of its own, and stands until
-// ClearKill, whatever its scope (D-275): no fief in it is approved, activated or
-// reapproved, no intent of one is reserved and none of an agent's is routed
-// meanwhile, so a fief that this doesn't find active can't become so. A scope of
-// an agent and a sleeve at once fails with fiefsapp.ErrInvalidScope.
+// All of it, and the kill itself, which stands until ClearKill whatever its scope,
+// is one transaction, so nobody sees half a kill. No fief in it is approved,
+// activated or reapproved, no intent of one is reserved and none of an agent's is
+// routed meanwhile, so a fief that this doesn't find with authority can't get it. A
+// scope of an agent and a sleeve at once fails with fiefsapp.ErrInvalidScope.
+//
+// Each fief is a savepoint in it, so one that fails, as one whose rows can't be
+// read does, holds up none of the others: they are killed, and the error names
+// those that failed, which have an outcome with no Fief. Their orders are in it all
+// the same, read apart from the fief. When the whole transaction fails nothing is
+// killed and no outcome has a Fief. So the caller has every outcome's orders
+// cancelled whatever the error, and kills again after one, which is safe.
 func (l *BudgetLedger) Kill(ctx context.Context, scope fiefsapp.Scope) (map[fiefs.ID]Outcome, error) {
 	if err := scope.Check(); err != nil {
 		return nil, fmt.Errorf("killing: %w", err)
 	}
-	var failed []error
-	// One that can't be stored still suspends the fiefs it finds.
-	if err := l.setKill(ctx, &fiefsapp.KillChange{Scope: scope, Stands: true, At: l.now().UTC()}); err != nil {
-		failed = append(failed, fmt.Errorf("storing the kill: %w", err))
-	}
-	ids, err := l.fiefs.InScope(ctx, scope)
-	if err != nil {
-		return nil, fmt.Errorf("killing: %w", errors.Join(append(failed, err)...))
-	}
-	out := make(map[fiefs.ID]Outcome, len(ids))
-	for _, id := range ids {
-		killed, err := l.Suspend(ctx, id, fiefs.SuspensionKill)
-		if err != nil {
-			var unlisted error
-			killed.OpenOrders, unlisted = l.openOrders(ctx, id)
-			failed = append(failed, fmt.Errorf("killing fief %s: %w", id, errors.Join(err, unlisted)))
+	var (
+		out    = map[fiefs.ID]Outcome{}
+		failed []error
+	)
+	err := l.fiefs.InTx(ctx, func(ctx context.Context) error {
+		// One that can't be stored still stops the fiefs it finds.
+		if err := l.setKill(ctx, &fiefsapp.KillChange{Scope: scope, Stands: true, At: l.now().UTC()}); err != nil {
+			failed = append(failed, fmt.Errorf("storing the kill: %w", err))
 		}
-		out[id] = killed
+		ids, err := l.fiefs.InScope(ctx, scope)
+		if err != nil {
+			return err //nolint:wrapcheck // wrapped below
+		}
+		for _, id := range ids {
+			if out[id], err = l.killOne(ctx, id); err != nil {
+				failed = append(failed, fmt.Errorf("killing fief %s: %w", id, err))
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		for id, o := range out {
+			out[id] = Outcome{OpenOrders: o.OpenOrders}
+		}
+		return out, fmt.Errorf("killing: %w", errors.Join(append(failed, err)...))
 	}
 	return out, errors.Join(failed...)
 }
 
-// openOrders returns the orders of a fief that couldn't be suspended. The kill
-// stands by then, so its agent gets no other.
+// killOne kills one fief in the kill's transaction, which has the lock of its
+// scope. It asks for no other scope's: a kill of one that overlaps would wait for
+// this one's while this one waits for its. It needs none, since it gives nothing
+// authority.
+func (l *BudgetLedger) killOne(ctx context.Context, fief fiefs.ID) (Outcome, error) {
+	unasked := func(context.Context, fiefs.ID) (fiefsapp.Standing, error) { return nil, nil }
+	killed, err := l.changeUnder(ctx, fief, unasked, func(_ context.Context, s *step) error { return s.kill() })
+	if err != nil {
+		var unlisted error
+		killed.OpenOrders, unlisted = l.openOrders(ctx, fief)
+		return killed, errors.Join(err, unlisted)
+	}
+	return killed, nil
+}
+
+// openOrders returns the orders of a fief that couldn't be killed. The kill
+// stands by then, so its agent gets no other. It is a savepoint too, so that a
+// table it can't read doesn't undo the kill.
 func (l *BudgetLedger) openOrders(ctx context.Context, fief fiefs.ID) (OpenOrders, error) {
-	open, err := l.store.OpenOrders(ctx, fief)
+	var open OpenOrders
+	err := l.fiefs.InTx(ctx, func(ctx context.Context) error {
+		var err error
+		open, err = l.store.OpenOrders(ctx, fief)
+		return err //nolint:wrapcheck // wrapped below
+	})
 	if err != nil {
 		return OpenOrders{NotListed: []OpenOrder{{}}}, fmt.Errorf("reading its open orders: %w", err)
 	}
@@ -136,7 +187,7 @@ func (l *BudgetLedger) openOrders(ctx context.Context, fief fiefs.ID) (OpenOrder
 // a fief under two stays killed until both are cleared. It activates no fief: each
 // stays suspended until the owner approves it again (Reapprove), which is another
 // approval. It fails with fiefsapp.ErrFiefActive while a fief in the scope is still
-// active, which a kill that failed for it leaves behind. With no such kill it
+// active or approved, which a kill that failed for it leaves behind. With no such kill it
 // changes nothing.
 func (l *BudgetLedger) ClearKill(ctx context.Context, scope fiefsapp.Scope, by fiefs.Approval) error {
 	if by == "" {

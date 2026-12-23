@@ -143,7 +143,8 @@ type Fiefs interface {
 	// the fief (D-241), and says whether it did: false when the fief changed
 	// since it was read or has no room for it any more.
 	Reserve(ctx context.Context, c *fiefsapp.Change, id fiefs.ReservationID) (bool, error)
-	// InScope returns the fiefs a kill of scope reaches.
+	// InScope returns the fiefs a kill of scope reaches, always in one order, so that
+	// two kills that overlap lock them without waiting for each other in a circle.
 	InScope(ctx context.Context, scope fiefsapp.Scope) ([]fiefs.ID, error)
 }
 
@@ -212,7 +213,7 @@ type OpenOrders struct {
 // Outcome is what a change left for the gateway: the state of the fief, the
 // intents released before they became an order, and, once the fief isn't active,
 // its orders to cancel at the broker (D-245). Fief is empty for one a kill
-// couldn't suspend.
+// couldn't stop, and proposed for one whose approval it voided.
 type Outcome struct {
 	OpenOrders
 

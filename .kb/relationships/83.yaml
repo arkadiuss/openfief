@@ -1238,3 +1238,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-edb73da71bdf
+  - type: implements
+    from: SYM-m1-execution-app-control-step-kill
+    to: REQ-execution-kill-one-transaction
+    created_at: 2026-12-23T22:09:13.208Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3873e5ff5cd8
+  - type: covered_by
+    from: SYM-m1-execution-app-control-step-kill
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T22:09:13.224Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa7b1bfac873
+  - type: covered_by
+    from: SYM-m1-execution-app-control-step-kill
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T22:09:13.243Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35a3e4b533bc
+  - type: covered_by
+    from: SYM-m1-execution-app-control-step-kill
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T22:09:13.262Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be65f8c1f250
