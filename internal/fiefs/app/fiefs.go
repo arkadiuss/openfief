@@ -119,14 +119,24 @@ func (s *Fiefs) Expire(ctx context.Context, id fiefs.ID) error {
 
 // Close closes an active or suspended fief that holds nothing and reserves
 // nothing (fiefs.Fief.Close), so it has no intent left open either. Only the
-// owner closes one, as by.
-func (s *Fiefs) Close(ctx context.Context, id fiefs.ID, by fiefs.OwnerActor) error {
-	return s.move(ctx, id, fiefs.EventClose, func(f *fiefs.Fief) (fiefs.Fief, error) { return f.Close(by) })
+// owner closes one: ownerSession is the ID of their session, which the caller
+// authenticated (OwnerSessionID), and it fails with fiefs.ErrOwnerNeeded without.
+func (s *Fiefs) Close(ctx context.Context, id fiefs.ID, ownerSession OwnerSessionID) error {
+	by, err := ownerSession.Actor()
+	if err != nil {
+		return fmt.Errorf("closing a fief: %w", err)
+	}
+	return s.moveAs(ctx, id, fiefs.EventClose, ownerSession, func(f *fiefs.Fief) (fiefs.Fief, error) { return f.Close(by) })
 }
 
 // move applies change, which needs no approval and no cash.
 func (s *Fiefs) move(ctx context.Context, id fiefs.ID, event fiefs.Event, change func(*fiefs.Fief) (fiefs.Fief, error)) error {
-	e := &Event{Kind: "fief." + string(event)}
+	return s.moveAs(ctx, id, event, "", change)
+}
+
+// moveAs is move by the owner in the session ownerSession, if only they may.
+func (s *Fiefs) moveAs(ctx context.Context, id fiefs.ID, event fiefs.Event, ownerSession OwnerSessionID, change func(*fiefs.Fief) (fiefs.Fief, error)) error {
+	e := &Event{Kind: "fief." + string(event), Session: ownerSession}
 	return s.inTx(ctx, event, func(ctx context.Context) error {
 		return s.apply(ctx, id, e, nil, func(_ context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
 			next, err := change(&r.Fief)

@@ -134,14 +134,20 @@ func (l *BudgetLedger) ClearGlobalKill(ctx context.Context, by fiefs.Approval) e
 
 // Revoke withdraws a fief's authority for good (fiefs.Fief.Revoke). Its
 // holdings pass to the owner once its orders are done and settled (HandOver).
-// Only the owner revokes one, as by.
-func (l *BudgetLedger) Revoke(ctx context.Context, fief fiefs.ID, by fiefs.OwnerActor) (Outcome, error) {
+// Only the owner revokes one: ownerSession is the ID of their session, which the
+// caller authenticated (fiefsapp.OwnerSessionID), and it fails with
+// fiefs.ErrOwnerNeeded without.
+func (l *BudgetLedger) Revoke(ctx context.Context, fief fiefs.ID, ownerSession fiefsapp.OwnerSessionID) (Outcome, error) {
+	by, err := ownerSession.Actor()
+	if err != nil {
+		return Outcome{}, fmt.Errorf("revoking a fief: %w", err)
+	}
 	return l.change(ctx, fief, func(_ context.Context, s *step) error {
 		next, err := s.was.Fief.Revoke(by)
 		if err != nil {
 			return fmt.Errorf("the fief: %w", err)
 		}
-		s.next, s.event = next, string(fiefs.EventRevoke)
+		s.next, s.event, s.session = next, string(fiefs.EventRevoke), ownerSession
 		return nil
 	})
 }

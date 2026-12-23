@@ -147,7 +147,7 @@ Amounts and units are exact numerics that can't be negative, NaN or infinite. A 
 
 **Failing closed (D-248).** The rules, the market data and the fee schedule are read before the transaction; if one can't be, the intent is refused with `ErrUnavailable` and nothing is stored. A kill and a confirmed cancel ask for none of them, and a fill asks for the fee schedule only when it took more than its reservation held. A fief whose rows don't add up, its totals to its reservations and holdings and its lots to its cost, refuses every change (`ErrCorrupt`).
 
-**Events.** Each change hands its events to an outbox port last, in its own transaction, so they exist only if the change does. An event names the fief, intent, fill and approval by ID, never an amount.
+**Events.** Each change hands its events to an outbox port last, in its own transaction, so they exist only if the change does. An event names the fief, intent, fill and approval by ID, never an amount. Revoking and closing a fief need no approval but the owner: both take the ID of the owner's session (`fiefs/app.OwnerSessionID`), which the caller has to have authenticated as theirs, since a script token's ID looks the same, and their event names it.
 
 ## Decisions
 

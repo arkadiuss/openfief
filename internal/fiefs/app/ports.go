@@ -42,6 +42,20 @@ var (
 // AgentID identifies the agent a fief is leased to.
 type AgentID string
 
+// OwnerSessionID is the ID of the session the owner acts in, which a step only
+// the owner may take is given instead of an approval: revoking and closing a
+// fief. Nothing here or in the domain can tell whose session an ID is, and a
+// script token's ID looks the same, so the caller converts to this type only
+// the ID of a session it authenticated as the owner's, never a script token's
+// and never anything an agent sent.
+type OwnerSessionID string
+
+// Actor returns the owner acting in the session, or fails with
+// fiefs.ErrOwnerNeeded for what isn't a session's ID.
+func (id OwnerSessionID) Actor() (fiefs.OwnerActor, error) {
+	return fiefs.NewOwnerActor(string(id)) //nolint:wrapcheck // it says what is missing
+}
+
 // SleeveID identifies the offensive sleeve a fief is leased from. The
 // portfolio context owns sleeves.
 type SleeveID string
@@ -168,7 +182,10 @@ type Event struct {
 	Fill fiefs.FillID
 	// Approval is the owner's approval of the change, if it had one.
 	Approval fiefs.Approval
-	At       time.Time
+	// Session is the owner's session behind a revoke or a close, which need no
+	// approval, for the audit entry (D-250).
+	Session OwnerSessionID
+	At      time.Time
 }
 
 // Outbox takes a change's events into the core's outbox (D-241), in the

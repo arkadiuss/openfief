@@ -39,6 +39,9 @@ var (
 // ownerApproval stands for a passkey approval the core verified.
 const ownerApproval fiefs.Approval = "approval-1"
 
+// ownerSessionID stands for the ID of the owner's session the core authenticated.
+const ownerSessionID fiefsapp.OwnerSessionID = "0123456789abcdef"
+
 // fiefEventArgs is a fief event as a River job.
 type fiefEventArgs struct {
 	Event fiefsapp.Event `json:"event"`
@@ -373,9 +376,7 @@ func buyPart(t *testing.T, f *ledgerFixture) {
 func revokeAndHandOver(t *testing.T, f *ledgerFixture) {
 	t.Helper()
 	ctx := t.Context()
-	owner, err := fiefs.NewOwnerActor("0123456789abcdef")
-	noErr(t, "the owner's session", err)
-	out, err := f.ledger.Revoke(ctx, "fief-1", owner)
+	out, err := f.ledger.Revoke(ctx, "fief-1", ownerSessionID)
 	noErr(t, "revoking", err)
 	if out.Fief != fiefs.StateRevoked || len(out.Cancel)+len(out.Released) != 0 {
 		t.Errorf("revoking left %+v, want no order to cancel", out)
@@ -389,6 +390,36 @@ func revokeAndHandOver(t *testing.T, f *ledgerFixture) {
 	}
 	if got := f.usage(t, "fief-1"); got != "0 0 0 1" {
 		t.Errorf("handed over, usage is %s, want the shortfall of its one fee alone", got)
+	}
+}
+
+// TestOnlyTheOwnersSessionEndsAFief checks that a fief is revoked and closed only
+// with the ID of a session, which the step's event names.
+func TestOnlyTheOwnersSessionEndsAFief(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	ends := map[fiefs.ID]func(fiefsapp.OwnerSessionID) error{
+		"revoke": func(by fiefsapp.OwnerSessionID) error {
+			_, err := f.ledger.Revoke(t.Context(), "revoke", by)
+			return err //nolint:wrapcheck // the test reads the ledger's own error
+		},
+		"close": func(by fiefsapp.OwnerSessionID) error { return f.fiefs.Close(t.Context(), "close", by) },
+	}
+	for id, end := range ends {
+		f.open(t, id, "5000", fiefs.ModeAutotrade)
+		for _, by := range []fiefsapp.OwnerSessionID{"", "agent-1"} {
+			if err := end(by); !errors.Is(err, fiefs.ErrOwnerNeeded) {
+				t.Errorf("%s by %q: %v, want ErrOwnerNeeded", id, by, err)
+			}
+		}
+		if got := f.get(t, id).Fief.State; got != fiefs.StateActive {
+			t.Errorf("refused, %s left the fief %s", id, got)
+		}
+		noErr(t, "ending the fief", end(ownerSessionID))
+		got := one[string](t, f, "SELECT args->'event'->>'Session' FROM river.river_job WHERE args->'event'->>'Kind' = $1", "fief."+string(id))
+		if got != string(ownerSessionID) {
+			t.Errorf("the event of %s names the session %q, want the owner's", id, got)
+		}
 	}
 }
 

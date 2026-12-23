@@ -1105,3 +1105,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ddbae3d0eca2
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-moveas
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-23T15:34:01.401Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb827e78be4d
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-moveas
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T15:34:01.415Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-caaab914408d

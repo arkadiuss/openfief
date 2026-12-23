@@ -43,6 +43,8 @@ type step struct {
 	// owner's approval of it.
 	event    string
 	approval fiefs.Approval
+	// session is the owner's session behind a revoke.
+	session fiefsapp.OwnerSessionID
 	// decision is the decision on the fief's mode or settings it is, if it is
 	// one (decide).
 	decision *fiefsapp.Decision
@@ -219,7 +221,7 @@ func (s *step) events(at time.Time) []fiefsapp.Event {
 		add(fiefsapp.Event{Kind: "breach." + string(b.Kind), Fill: fill})
 	}
 	if s.event != "" {
-		add(fiefsapp.Event{Kind: "fief." + s.event, Approval: s.approval})
+		add(fiefsapp.Event{Kind: "fief." + s.event, Approval: s.approval, Session: s.session})
 	}
 	suspend := string(fiefs.EventSuspend)
 	if s.next.State == fiefs.StateSuspended && s.was.Fief.State != fiefs.StateSuspended && s.event != suspend {
