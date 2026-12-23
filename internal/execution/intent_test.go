@@ -99,7 +99,7 @@ func intentMethods(t *testing.T, mode fiefs.Mode) map[execution.Event]func(*exec
 		execution.EventAwaitApproval: in((*execution.Intent).AwaitApproval),
 		execution.EventPlaceByHand:   in((*execution.Intent).PlaceByHand),
 		execution.EventAutoApprove:   in((*execution.Intent).AutoApprove),
-		execution.EventApprove:       in((*execution.Intent).Approve),
+		execution.EventApprove:       in(approveNow(t)),
 		execution.EventDeny:          (*execution.Intent).Deny,
 		execution.EventExpire:        (*execution.Intent).Expire,
 		execution.EventKill:          (*execution.Intent).Kill,
@@ -857,7 +857,7 @@ func TestIntentGuards(t *testing.T) {
 		{"approving a manual intent with a passkey instead of placing it", func(t *testing.T) error {
 			t.Helper()
 			i, _ := intentInMode(t, fiefs.ModeManual, execution.StateAwaitingApproval)
-			return errOf(i.Approve(fiefWith(t, fiefs.ModeManual)))
+			return errOf(approveNow(t)(i, fiefWith(t, fiefs.ModeManual)))
 		}, execution.ErrTransition},
 		{"accepting a manual intent's order at a broker", func(t *testing.T) error {
 			t.Helper()

@@ -258690,6 +258690,8 @@ symbols:
         target: TEST-execution-intent
       - type: covered_by
         target: TEST-execution-mode
+      - type: covered_by
+        target: TEST-execution-routing
       - type: implements
         target: REQ-decision-d235-4-approve-each-waits-for-the-owner
       - type: implements
@@ -258698,6 +258700,8 @@ symbols:
         target: REQ-execution-lifecycle
       - type: implements
         target: REQ-execution-mode-at-routing
+      - type: implements
+        target: REQ-execution-rules-at-routing
   - id: SYM-m1-execution-intent-intent-deny
     title: Intent.Deny
     status: active
@@ -266139,20 +266143,6 @@ symbols:
         target: TEST-execution-rules
       - type: implements
         target: REQ-execution-rule-types
-  - id: SYM-m1-execution-rules-activity-since
-    title: Activity.since
-    status: active
-    sourceFile: internal/execution/rules.go
-    origin:
-      kind: agent
-      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
-      recorded_at: 2026-12-23T10:26:05.056Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-execution-rules
-      - type: implements
-        target: REQ-execution-rule-types
   - id: SYM-m1-execution-rules-turnover
     title: Turnover
     status: active
@@ -268298,17 +268288,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-execution-correction
-  - id: SYM-m1-execution-correction-test-testcorrectrepeats
-    title: TestCorrectRepeats
-    status: active
-    sourceFile: internal/execution/correction_test.go
-    origin:
-      kind: agent
-      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
-      recorded_at: 2026-12-23T16:09:22.291Z
-    relationships:
-      - type: executable_for
-        target: TEST-execution-correction
   - id: SYM-m1-execution-correction-test-corrected
     title: corrected
     status: active
@@ -268616,3 +268595,159 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-execution-correction
+  - id: SYM-m1-execution-policy-policy-evaluateatrouting
+    title: Policy.EvaluateAtRouting
+    status: active
+    sourceFile: internal/execution/policy.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T17:24:44.723Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-routing
+      - type: implements
+        target: REQ-execution-rules-at-routing
+  - id: SYM-m1-execution-rules-submission
+    title: Submission
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T17:24:57.665Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-activity-others
+    title: Activity.others
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T17:25:04.907Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-activity-unread
+    title: Activity.unread
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T17:25:11.827Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-routing-test-rulesnow
+    title: rulesNow
+    status: active
+    sourceFile: internal/execution/routing_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T17:25:39.370Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-routing
+  - id: SYM-m1-execution-routing-test-approvenow
+    title: approveNow
+    status: active
+    sourceFile: internal/execution/routing_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T17:25:46.419Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-routing
+  - id: SYM-m1-execution-routing-test-waiting
+    title: waiting
+    status: active
+    sourceFile: internal/execution/routing_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T17:25:53.476Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-routing
+  - id: SYM-m1-execution-routing-test-reservefor
+    title: reserveFor
+    status: active
+    sourceFile: internal/execution/routing_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T17:26:00.234Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-routing
+  - id: SYM-m1-execution-routing-test-testapprovecheckstherulesagain
+    title: TestApproveChecksTheRulesAgain
+    status: active
+    sourceFile: internal/execution/routing_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T17:26:06.626Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-routing
+  - id: SYM-m1-execution-routing-test-checkseconddecision
+    title: checkSecondDecision
+    status: active
+    sourceFile: internal/execution/routing_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T17:26:13.680Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-routing
+  - id: SYM-m1-execution-routing-test-testapprovecountsotherreservations
+    title: TestApproveCountsOtherReservations
+    status: active
+    sourceFile: internal/execution/routing_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T17:26:21.001Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-routing
+  - id: SYM-m1-execution-routing-test-testapprovefailsclosed
+    title: TestApproveFailsClosed
+    status: active
+    sourceFile: internal/execution/routing_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T17:26:28.387Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-routing
+  - id: SYM-m1-execution-routing-test-testsecondcheckisforapprovedintentsalone
+    title: TestSecondCheckIsForApprovedIntentsAlone
+    status: active
+    sourceFile: internal/execution/routing_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T17:26:35.488Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-routing

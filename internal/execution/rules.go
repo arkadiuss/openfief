@@ -74,23 +74,36 @@ const turnoverDays = 20
 // percentBase is the whole a percentage is a part of.
 const percentBase = 100
 
-// Activity is what the fief's agent submitted before the intent under
-// evaluation.
+// Activity is what the fief's agent submitted.
 type Activity struct {
-	// SubmittedAt has the time of every earlier intent, whatever became of it.
-	// Those older than the rate limit's window may be left out.
-	SubmittedAt []time.Time
+	// Submitted has every intent of the agent's submitted by now, whatever became
+	// of it. The one under evaluation may be among them, as it is when it routes:
+	// the rate limit leaves it out by its ID. Those older than the rate limit's
+	// window may be left out, and the owner's sell-all isn't the agent's (D-271).
+	Submitted []Submission
 }
 
-// since returns how many intents were submitted at from or later.
-func (a *Activity) since(from time.Time) int {
+// Submission is one intent the agent submitted, and when.
+type Submission struct {
+	Intent IntentID
+	At     time.Time
+}
+
+// others returns how many intents other than the one with ID id were submitted
+// at from or later.
+func (a *Activity) others(id IntentID, from time.Time) int {
 	count := 0
-	for _, at := range a.SubmittedAt {
-		if !at.Before(from) {
+	for _, s := range a.Submitted {
+		if s.Intent != id && !s.At.Before(from) {
 			count++
 		}
 	}
 	return count
+}
+
+// unread says whether a submission lacks its intent's ID or its time.
+func (a *Activity) unread() bool {
+	return slices.ContainsFunc(a.Submitted, func(s Submission) bool { return s.Intent == "" || s.At.IsZero() })
 }
 
 // TradingDay is what an instrument traded on its market in one completed
@@ -275,11 +288,11 @@ func priceBand(params RuleParams) (verdict, error) {
 	}, nil
 }
 
-// rateLimit allows an intent when fewer than the maximum were submitted in the
-// window that ends now. One submitted exactly a window ago is still in it, and
+// rateLimit allows an intent when fewer than the maximum others were submitted in
+// the window that ends now, so one that waited counts those submitted after it too. One submitted exactly a window ago is still in it, and
 // one dated after now counts too, as a wrong clock must not make room. It
 // denies when it isn't told the time or the fief's activity, or a submission
-// has no time.
+// has no ID or time.
 func rateLimit(params RuleParams) (verdict, error) {
 	if err := params.only(ParamMaxIntents, ParamWindow); err != nil {
 		return nil, err
@@ -292,11 +305,11 @@ func rateLimit(params RuleParams) (verdict, error) {
 	if err != nil || window <= 0 {
 		return nil, fmt.Errorf("%w: %s is a duration above 0", ErrInvalidParams, ParamWindow)
 	}
-	return func(_ *Intent, s *RuleState) bool {
-		if s.Now.IsZero() || s.Activity == nil || slices.ContainsFunc(s.Activity.SubmittedAt, time.Time.IsZero) {
+	return func(i *Intent, s *RuleState) bool {
+		if s.Now.IsZero() || s.Activity == nil || s.Activity.unread() {
 			return false
 		}
-		return s.Activity.since(s.Now.Add(-window)) < most
+		return s.Activity.others(i.ID, s.Now.Add(-window)) < most
 	}, nil
 }
 

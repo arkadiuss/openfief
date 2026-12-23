@@ -272,7 +272,7 @@ func checkRoutes(t *testing.T, f *fiefs.Fief, i *execution.Intent) {
 		route execution.Route
 	}{
 		{"AutoApprove", (*execution.Intent).AutoApprove, execution.StateReserved, []fiefs.Mode{fiefs.ModeAutotrade}, execution.RouteBroker},
-		{"Approve", (*execution.Intent).Approve, execution.StateAwaitingApproval, []fiefs.Mode{fiefs.ModeApproveEach, fiefs.ModeAutotrade}, execution.RouteBroker},
+		{"Approve", approveNow(t), execution.StateAwaitingApproval, []fiefs.Mode{fiefs.ModeApproveEach, fiefs.ModeAutotrade}, execution.RouteBroker},
 		{"PlaceByHand", (*execution.Intent).PlaceByHand, execution.StateAwaitingApproval, []fiefs.Mode{fiefs.ModeManual}, execution.RouteByHand},
 	}
 	for _, s := range steps {
@@ -619,7 +619,7 @@ func checkSellAllStarts(t *testing.T, i *execution.Intent, f *fiefs.Fief) {
 	order := &execution.Order{BrokerID: "b-1", Quantity: i.Quantity, Limit: i.Limit}
 	start := (*execution.Intent).Accept
 	if i.State == execution.StateAwaitingApproval {
-		if _, err := i.Approve(f); !errors.Is(err, execution.ErrTransition) {
+		if _, err := approveNow(t)(i, f); !errors.Is(err, execution.ErrTransition) {
 			t.Errorf("Approve: err = %v; want ErrTransition", err)
 		}
 		placed, err := i.PlaceByHand(f)

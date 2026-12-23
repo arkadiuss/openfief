@@ -99,8 +99,8 @@ type RuleState struct {
 	Quotes map[ledger.Instrument]fiefs.Quote
 	// Turnovers has what each instrument traded on its last trading days.
 	Turnovers map[ledger.Instrument]Turnover
-	// Activity is what the fief's agent submitted before the intent. Nil means
-	// it wasn't read, unlike an empty one, which means nothing.
+	// Activity is what the fief's agent submitted by now. Nil means it wasn't
+	// read, unlike an empty one, which means nothing.
 	Activity *Activity
 }
 
@@ -169,6 +169,26 @@ func (p *Policy) Evaluate(intent *Intent, state *RuleState) (PolicyDecision, err
 		return NewPolicyDecision(OutcomeDeny, p.Version, by[OutcomeDeny]...)
 	}
 	return NewPolicyDecision(OutcomeAllow, p.Version, by[OutcomeAllow]...)
+}
+
+// EvaluateAtRouting evaluates p on an intent that has its reservation, as Evaluate
+// does, with s as it is now (P-85): the latest quotes, the agent's intents by now
+// and the fief with its reservations. The rules see the fief without the intent's
+// own reservation, which holds the very money or units the intent asks for, so that
+// it doesn't count twice; the rate limit leaves the intent itself out of the
+// count. The decision names no reservation: the intent's first one does. One with
+// no reservation open in the fief fails with ErrInvalidDecision.
+func (p *Policy) EvaluateAtRouting(intent *Intent, s *RuleState) (PolicyDecision, error) {
+	if p == nil || intent == nil || s == nil || s.Fief == nil {
+		return PolicyDecision{}, fmt.Errorf("%w: no policy, intent or fief to evaluate", ErrInvalidDecision)
+	}
+	without, _, err := s.Fief.Release(intent.Decision.Reservation)
+	if err != nil {
+		return PolicyDecision{}, fmt.Errorf("%w: the intent's own reservation: %w", ErrInvalidDecision, err)
+	}
+	now := *s
+	now.Fief = &without
+	return p.Evaluate(intent, &now)
 }
 
 // checkRules fails with ErrInvalidDecision unless the policy has rules, each

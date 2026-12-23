@@ -1413,3 +1413,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-72aacf00a5ab
+  - type: implements
+    from: SYM-m1-execution-rules-activity-unread
+    to: REQ-execution-rule-types
+    created_at: 2026-12-23T17:25:15.216Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de0a979e534e
+  - type: covered_by
+    from: SYM-m1-execution-rules-activity-unread
+    to: TEST-execution-rules
+    created_at: 2026-12-23T17:25:15.317Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b75058ef7f6

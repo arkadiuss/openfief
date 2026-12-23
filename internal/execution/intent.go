@@ -103,8 +103,14 @@ type Intent struct {
 	Origin Origin
 	State  State
 	// Route is how the intent was routed, empty until it is.
-	Route    Route
+	Route Route
+	// Decision is the policy's decision when the intent was submitted, which
+	// names its reservation.
 	Decision PolicyDecision
+	// RoutingDecision is the policy's second decision, made when the owner
+	// approved the intent (Approve): an allow for one that was routed, or the
+	// deny, naming its rules, that released it. It is empty for any other.
+	RoutingDecision PolicyDecision
 }
 
 // Submit returns a submitted intent of the agent of the fief f for r, which
@@ -227,18 +233,44 @@ func (i *Intent) AwaitApproval(f *fiefs.Fief) (Intent, error) {
 }
 
 // AutoApprove routes a reserved intent whose fief f is in autotrade mode now,
-// within the lease and the rules, without the owner. One of a fief in any
+// within the lease and the rules, without the owner. The rules aren't checked
+// again, as it hasn't waited: its decision was just made. One of a fief in any
 // other mode is refused with a *TransitionError, and one of a fief that isn't
 // active with fiefs.ErrNotActive.
 func (i *Intent) AutoApprove(f *fiefs.Fief) (Intent, error) {
 	return i.moveIn(f, EventAutoApprove, RouteBroker)
 }
 
-// Approve routes an awaiting intent the owner approved with a passkey, whose
-// fief f is in approve_each mode now, or in autotrade since the mode was raised
+// Approve takes the owner's passkey approval of an awaiting intent, whose fief
+// s.Fief is in approve_each mode now, or in autotrade since the mode was raised
 // while the intent awaited the owner: a raise never routes it for them (D-268).
-func (i *Intent) Approve(f *fiefs.Fief) (Intent, error) {
-	return i.moveIn(f, EventApprove, RouteBroker)
+//
+// The intent has waited, so p, the fief's policy, checks it once more on s, the
+// state as it is now (P-85, Policy.EvaluateAtRouting), and RoutingDecision
+// records what it decided next to the first Decision. An allow routes the intent.
+// A deny releases it, on the edge an awaiting intent denied by its owner takes:
+// the returned intent is StateReleased with no error, its RoutingDecision names
+// the rules for the agent and the owner, and its reservation is to release. An
+// evaluation that fails is an error, and the intent stays awaiting the owner.
+func (i *Intent) Approve(p *Policy, s *RuleState) (Intent, error) {
+	if s == nil {
+		return Intent{}, fmt.Errorf("%w: no state to evaluate", ErrInvalidDecision)
+	}
+	next, err := i.moveIn(s.Fief, EventApprove, RouteBroker)
+	if err != nil {
+		return Intent{}, err
+	}
+	d, err := p.EvaluateAtRouting(i, s)
+	if err != nil {
+		return Intent{}, err
+	}
+	if d.Outcome == OutcomeDeny {
+		if next, err = i.Deny(); err != nil {
+			return Intent{}, err
+		}
+	}
+	next.RoutingDecision = d
+	return next, nil
 }
 
 // PlaceByHand records that the owner placed an awaiting intent's order by hand
@@ -246,12 +278,17 @@ func (i *Intent) Approve(f *fiefs.Fief) (Intent, error) {
 // a sell-all's of an account with no trading connection, whatever f's mode:
 // it is routed, and its order starts once it is handed in (HandIn). Its
 // reservation stays until then.
+//
+// The rules don't check it again here: the order is at the institution already, so
+// a deny would only release the reservation its fills need. A screen that shows an
+// awaiting intent to place can ask Policy.EvaluateAtRouting first, as a warning.
 func (i *Intent) PlaceByHand(f *fiefs.Fief) (Intent, error) {
 	return i.moveIn(f, EventPlaceByHand, RouteByHand)
 }
 
 // Deny ends an intent the owner denied, or in manual mode dismissed without
-// placing it; its reservation is to release.
+// placing it; its reservation is to release. One the rules deny when the owner
+// approves it ends the same way (Approve), with a RoutingDecision that says so.
 func (i *Intent) Deny() (Intent, error) { return i.move("", EventDeny) }
 
 // Expire ends an intent whose approval expired, or that expired before it
@@ -452,6 +489,7 @@ func (i *Intent) move(mode fiefs.Mode, event Event) (Intent, error) {
 	}
 	next := *i
 	next.Decision.Rules = slices.Clone(i.Decision.Rules)
+	next.RoutingDecision.Rules = slices.Clone(i.RoutingDecision.Rules)
 	next.State = to
 	return next, nil
 }

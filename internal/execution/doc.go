@@ -22,6 +22,8 @@
 //     confirmation corrects an earlier one (Order.Correct), and the owner
 //     settles an order whose confirmed fills never come at what is booked
 //     (Order.SettleAtBooked).
+//   - P-85, the rules checked again when the owner approves an intent that
+//     waited, still a proposal (Intent.Approve, Policy.EvaluateAtRouting).
 //   - D-268 and D-269: a changed mode's effect on the intents not yet routed,
 //     and none waiting when a fief leaves manual (ChangeMode).
 //   - P-26, the control-plane entities, still a proposal: the fields of

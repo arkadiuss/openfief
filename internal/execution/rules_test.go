@@ -2,6 +2,7 @@ package execution_test
 
 import (
 	"errors"
+	"fmt"
 	"slices"
 	"testing"
 	"time"
@@ -15,11 +16,11 @@ import (
 // ruleNow is the time the rules are evaluated at.
 func ruleNow() time.Time { return time.Date(2026, 12, 23, 12, 0, 0, 0, time.UTC) }
 
-// ago returns the times each of ds before ruleNow.
+// ago returns an intent of the agent's submitted each of ds before ruleNow.
 func ago(ds ...time.Duration) *execution.Activity {
 	a := &execution.Activity{}
-	for _, d := range ds {
-		a.SubmittedAt = append(a.SubmittedAt, ruleNow().Add(-d))
+	for n, d := range ds {
+		a.Submitted = append(a.Submitted, execution.Submission{Intent: execution.IntentID(fmt.Sprintf("other-%d", n)), At: ruleNow().Add(-d)})
 	}
 	return a
 }
@@ -187,7 +188,9 @@ func TestRateLimitRule(t *testing.T) {
 		{"one of two just past the window", nil, after(ago(time.Minute, time.Hour+time.Nanosecond)), true},
 		{"one of two dated after now", nil, after(ago(time.Minute, -time.Minute)), false},
 		{"activity not read", nil, after(nil), false},
-		{"an intent with no time", nil, after(&execution.Activity{SubmittedAt: []time.Time{{}}}), false},
+		{"an intent with no time", nil, after(&execution.Activity{Submitted: []execution.Submission{{Intent: "other-1"}}}), false},
+		{"an intent with no ID", nil, after(&execution.Activity{Submitted: []execution.Submission{{At: ruleNow()}}}), false},
+		{"itself and one before it", nil, after(&execution.Activity{Submitted: []execution.Submission{{Intent: "intent-1", At: ruleNow()}, {Intent: "other-1", At: ruleNow()}}}), true},
 		{"no current time", nil, func(_ *execution.Intent, s *execution.RuleState) { s.Now = time.Time{} }, false},
 	})
 }

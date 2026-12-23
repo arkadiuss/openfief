@@ -1399,3 +1399,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ca2df9b76ce2
+  - type: executable_for
+    from: SYM-m1-execution-routing-test-reservefor
+    to: TEST-execution-routing
+    created_at: 2026-12-23T17:26:03.740Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-effac40596bf

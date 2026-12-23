@@ -1084,3 +1084,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9b0f7f78fe62
+  - type: executable_for
+    from: SYM-m1-execution-routing-test-rulesnow
+    to: TEST-execution-routing
+    created_at: 2026-12-23T17:25:43.117Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e763db235371
