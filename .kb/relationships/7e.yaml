@@ -1266,3 +1266,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-beb6758147dc
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-payfee
+    to: REQ-fiefs-fee-breach-one-rule
+    created_at: 2026-12-23T05:12:56.509Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42b71a7bb74a

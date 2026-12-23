@@ -1063,3 +1063,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bb534e94bb37
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-releaseunfilled
+    to: REQ-fiefs-unfilled-keeps-whole-fee
+    created_at: 2026-12-23T05:13:02.374Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a736b8ef8e9

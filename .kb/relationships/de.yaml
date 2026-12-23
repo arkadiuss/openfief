@@ -1280,3 +1280,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5c67527b7a72
+  - type: verified_by
+    from: SCEN-fiefs-unfilled-keeps-whole-fee
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T05:05:55.374Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dbbd0edbe679

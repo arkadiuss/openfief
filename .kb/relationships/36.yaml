@@ -1133,3 +1133,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3418c9e90032
+  - type: implements
+    from: SYM-m1-fiefs-exit-reservation-lacks
+    to: REQ-fiefs-reactivation-needs-exit-reserve
+    created_at: 2026-12-23T05:18:12.720Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2638b33d1be0
+  - type: covered_by
+    from: SYM-m1-fiefs-exit-reservation-lacks
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T05:18:12.756Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8896532e87ba
+  - type: covered_by
+    from: SYM-m1-fiefs-exit-reservation-lacks
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T05:18:12.782Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5cbb5ddab2c

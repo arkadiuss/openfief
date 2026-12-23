@@ -95,7 +95,8 @@ const (
 	// SuspensionReconciliation: the broker's report disagrees with what the
 	// fief and its orders recorded: a fill past its limit (BreachPastLimit),
 	// past its order or a cancel's confirmation of more than the order had
-	// (BreachPastOrder), or past the fief's holdings (BreachPastHoldings). It
+	// (BreachPastOrder), past the fief's holdings (BreachPastHoldings), or a
+	// fee past the fee schedule (BreachPastFeeSchedule). It
 	// takes precedence over a lease breach raised with it (SuspensionFor).
 	SuspensionReconciliation Suspension = "reconciliation_mismatch"
 )

@@ -1,0 +1,13 @@
+---
+title: Given a fill that takes more than its reservation held, when its fee is judged, then the part past the fee schedule is past_fee_schedule and the part within it past_reservation, for a buy and a sale alike
+status: active
+origin:
+  kind: agent
+  ref: Design session rulings on seven edge cases of proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+  recorded_at: '2026-12-23T05:19:10.702Z'
+id: SCEN-fiefs-fee-breach-one-rule
+type: scenario
+---
+Given a fief with a 5,000 PLN lease, when a buy of 1 unit reserved at a 100 PLN limit with no fee allowance is filled at 100 PLN with a 2 PLN fee under a fee schedule that charges nothing, then the fill is booked and raises past_fee_schedule; when a buy reserved at a 100 PLN limit with a 5 PLN fee allowance is filled at 100 PLN with a 12 PLN fee under a fee schedule of 0.1% with a 10 PLN minimum, it raises past_fee_schedule for the 2 PLN past the schedule's fee and past_reservation for the 5 PLN within it but past the reservation; when a buy reserved at a 100 PLN limit is filled at 90 PLN with a 10 PLN fee, its cost and fee together fit and it raises nothing; when a sale of 10 units reserved with the schedule's 10 PLN fee is filled at its limit in two fills of 5 units, each charging the 10 PLN minimum, the second raises past_reservation; a buy's fee of 1 PLN past a reservation the lease cannot hold raises past_reservation and past_lease.
+
+Amounts and instruments are synthetic, and the fee schedules are test fakes, no broker's fee table. It assumes the proposals in docs/proposals/control-plane.md as the design session ruled on them, which the author has not decided.

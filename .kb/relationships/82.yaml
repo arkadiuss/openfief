@@ -1175,3 +1175,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-987a8f4e3203
+  - type: implements
+    from: SYM-m1-fiefs-exit-budget-restoreexitreserve
+    to: REQ-fiefs-reactivation-needs-exit-reserve
+    created_at: 2026-12-23T05:12:08.619Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2881e549466a
+  - type: covered_by
+    from: SYM-m1-fiefs-exit-budget-restoreexitreserve
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T05:12:08.661Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0cf11e84abf
+  - type: covered_by
+    from: SYM-m1-fiefs-exit-budget-restoreexitreserve
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T05:12:08.689Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec9aae890ad5
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-test-testlatefillafteracancelcarriesthewholeminimumfee
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T05:18:34.210Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3b97285720d

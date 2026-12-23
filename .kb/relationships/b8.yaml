@@ -1427,3 +1427,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e67f48da174d
+  - type: specified_by
+    from: REQ-fiefs-unfilled-keeps-whole-fee
+    to: SCEN-fiefs-unfilled-keeps-whole-fee
+    created_at: 2026-12-23T05:06:00.650Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67b72a3d05f8

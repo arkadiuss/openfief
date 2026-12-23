@@ -1406,3 +1406,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ab9550a32a30
+  - type: specified_by
+    from: REQ-fiefs-fee-breach-one-rule
+    to: SCEN-fiefs-fee-breach-one-rule
+    created_at: 2026-12-23T05:05:58.636Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2e1d15becfd

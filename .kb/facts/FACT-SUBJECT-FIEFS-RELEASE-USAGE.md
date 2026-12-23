@@ -10,4 +10,4 @@ origin:
 id: FACT-SUBJECT-FIEFS-RELEASE-USAGE
 type: fact
 ---
-What releasing a fief's reservation, whole or the part a confirmed cancel left unfilled, does to its usage and its exit-fee reserve under proposals P-13 and P-25: a sale's unfilled units go back with the part of their fees the units still to be reported do not need, an unspent exit-fee reserve goes back to the holding or is released, and a release never raises the usage or the exit-fee reserve, or a breach.
+What releasing a fief's reservation, whole or the part a confirmed cancel left unfilled, does to its usage and its exit-fee reserve under proposals P-13 and P-25: a sale's unfilled units go back while its fees stay reserved until its confirmed fills are booked, an unspent exit-fee reserve goes back to the holding or is released, and a release never raises the usage or the exit-fee reserve, or a breach.

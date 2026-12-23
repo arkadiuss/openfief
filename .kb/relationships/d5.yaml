@@ -979,3 +979,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d3f87c3e1174
+  - type: executable_for
+    from: SYM-m1-fiefs-fief-test-testreactivationrestoresfromwhatisavailable
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T05:13:41.885Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8830bde2755

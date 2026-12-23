@@ -160,7 +160,7 @@ func releaseOf(t *testing.T, r *rng, b *fiefs.Budget, op int, id fiefs.Reservati
 	if op == opRelease {
 		next, released, err = b.Release(id)
 	} else {
-		next, released, err = b.ReleaseUnfilled(id, &fiefs.Unfilled{Units: units(int64(r.intn(20))), Notional: r.grosze(t, 300_000)}, r.fees())
+		next, released, err = b.ReleaseUnfilled(id, &fiefs.Unfilled{Units: units(int64(r.intn(20))), Notional: r.grosze(t, 300_000)})
 	}
 	if err != nil {
 		return outcome{next: *b}
@@ -212,8 +212,9 @@ func fillOf(t *testing.T, r *rng, b *fiefs.Budget, op int, id fiefs.ReservationI
 	n := units(int64(r.intn(20)))
 	var book func(*fiefs.Budget) (fiefs.Budget, fiefs.Booking, error)
 	if op == opCommit {
-		p := &fiefs.Purchase{ID: fill, Instrument: testa(t), Units: n, Cost: r.grosze(t, 150_000), Fee: r.grosze(t, 1_000)}
-		book = func(b *fiefs.Budget) (fiefs.Budget, fiefs.Booking, error) { return b.Commit(id, p) }
+		p := &fiefs.Purchase{ID: fill, Instrument: testa(t), Units: n, Price: r.grosze(t, 20_000), Cost: r.grosze(t, 150_000), Fee: r.grosze(t, 1_000)}
+		fees := r.fees()
+		book = func(b *fiefs.Budget) (fiefs.Budget, fiefs.Booking, error) { return b.Commit(id, p, fees) }
 	} else {
 		s := &fiefs.Sale{ID: fill, Instrument: testa(t), Units: n, Price: r.grosze(t, 20_000), LotsCost: r.grosze(t, 150_000), Proceeds: r.grosze(t, 250_000), Fee: r.grosze(t, 1_000)}
 		fees := r.fees()
@@ -355,7 +356,7 @@ func unfilledRaises(t *testing.T, b *fiefs.Budget, before *levels, id fiefs.Rese
 	for _, n := range []int64{0, 1, 3, 7, 19, 1000} {
 		for _, notional := range notionals {
 			for _, fees := range schedules {
-				next, _, err := b.ReleaseUnfilled(id, &fiefs.Unfilled{Units: units(n), Notional: pln(t, notional)}, fees)
+				next, _, err := b.ReleaseUnfilled(id, &fiefs.Unfilled{Units: units(n), Notional: pln(t, notional)})
 				if err != nil {
 					continue
 				}
@@ -451,7 +452,7 @@ func (s *releaseSequence) releaseRaises(t *testing.T) string {
 		return ""
 	}
 	before := levelsOf(&b)
-	next, _, err := b.ReleaseUnfilled("r-1", &fiefs.Unfilled{Units: units(s.unfilled), Notional: pln(t, s.unfilledNotional())}, s.fees)
+	next, _, err := b.ReleaseUnfilled("r-1", &fiefs.Unfilled{Units: units(s.unfilled), Notional: pln(t, s.unfilledNotional())})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -486,7 +487,7 @@ func (s *releaseSequence) prepare(t *testing.T) (fiefs.Budget, bool) {
 	if s.buy {
 		b = must(t)(b.Reserve("r-1", buyReservation(t, 10, "10", "0"), s.fees))
 		for i := range s.fills {
-			b, _ = mustBook(t)(b.Commit("r-1", &fiefs.Purchase{ID: fiefs.FillID(fmt.Sprint("buy-", i)), Instrument: testa(t), Units: units(1), Cost: pln(t, "10"), Fee: pln(t, s.fillFee)}))
+			b, _ = mustBook(t)(b.Commit("r-1", &fiefs.Purchase{ID: fiefs.FillID(fmt.Sprint("buy-", i)), Instrument: testa(t), Units: units(1), Price: pln(t, "10"), Cost: pln(t, "10"), Fee: pln(t, s.fillFee)}, s.fees))
 		}
 		return b, true
 	}

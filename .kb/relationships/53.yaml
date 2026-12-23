@@ -1175,3 +1175,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-71b254740d71
+  - type: executable_for
+    from: SYM-m1-fiefs-fief-test-testreactivationneedstheexitfeereserve
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T05:13:36.477Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6d4f00c8cc3

@@ -382,7 +382,7 @@ func cancelledBeforeAReport(t *testing.T, b *brokertest.Broker, f *fiefs.Fief, i
 		t.Fatalf("Kill = %v, %v", breaches, err)
 	}
 	unfilled := o.Unfilled()
-	next, released, err := f.ReleaseUnfilled("res-1", &unfilled, fees(t))
+	next, released, err := f.ReleaseUnfilled("res-1", &unfilled)
 	if err != nil || !released.Notional.Equal(pln(t, "40")) || !released.Exit.Equal(pln(t, "0.8")) {
 		t.Fatalf("ReleaseUnfilled = %s and %s of exit-fee reserve, %v; want 40 and 0.8", released.Notional, released.Exit, err)
 	}
@@ -398,7 +398,7 @@ func checkRepeated(t *testing.T, f *fiefs.Fief, o *execution.Order, in ledger.In
 	if err != nil || !booking.Repeated || len(again.Fills) != len(o.Fills) {
 		t.Errorf("the report again to the order: %+v, %v", booking, err)
 	}
-	if _, fb, err := f.Commit("res-1", purchaseOf(in, fill, nil)); err != nil || !fb.Repeated {
+	if _, fb, err := f.Commit("res-1", purchaseOf(in, fill, nil), fees(t)); err != nil || !fb.Repeated {
 		t.Errorf("the report again to the fief: %+v, %v", fb, err)
 	}
 }
@@ -406,7 +406,7 @@ func checkRepeated(t *testing.T, f *fiefs.Fief, o *execution.Order, in ledger.In
 // purchaseOf is the fief's purchase of fill, of instrument in, with the
 // breaches the order raised.
 func purchaseOf(in ledger.Instrument, fill *execution.Fill, breaches []fiefs.Breach) *fiefs.Purchase {
-	return &fiefs.Purchase{ID: fill.ID, Instrument: in, Units: fill.Quantity, Cost: fill.Cost(), Fee: fill.Fee, Breaches: breaches}
+	return &fiefs.Purchase{ID: fill.ID, Instrument: in, Units: fill.Quantity, Price: fill.Price, Cost: fill.Cost(), Fee: fill.Fee, Breaches: breaches}
 }
 
 // fees is the broker's fee schedule: its flat 2 PLN for any execution.
@@ -444,7 +444,7 @@ func bookFill(t *testing.T, f *fiefs.Fief, o *execution.Order, in ledger.Instrum
 	if err != nil || fb.Repeated {
 		t.Fatalf("booking a fill to its order: %+v, %v", fb, err)
 	}
-	booked, booking, err := f.Commit("res-1", purchaseOf(in, fill, fb.Breaches))
+	booked, booking, err := f.Commit("res-1", purchaseOf(in, fill, fb.Breaches), fees(t))
 	if err != nil || booking.Breached() {
 		t.Fatalf("booking a fill: %v, %v", booking.Breaches, err)
 	}

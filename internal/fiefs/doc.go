@@ -10,7 +10,10 @@
 //
 //   - P-24, the fief lifecycle: Transition and the methods of Fief, with a
 //     revoked fief's hand-over of its holdings to the owner, once every one
-//     of its orders is confirmed cancelled or filled.
+//     of its orders is confirmed cancelled or filled, and a suspended fief's
+//     reactivation, refused while a holding lacks its exit-fee reserve
+//     (Budget.ExitShortfalls) unless the step restores it
+//     (Fief.ReapproveWith).
 //   - P-12, the lease accounting basis: Budget, P-11 (c)'s budget ledger for
 //     one fief, with its usage and its available amount, gains that add no
 //     buying power, losses and fees as one shortfall, and sale proceeds that
