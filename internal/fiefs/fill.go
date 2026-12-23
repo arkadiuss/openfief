@@ -12,7 +12,7 @@ import (
 // Breach is the kind of a breach: why a booked fill breached the fief's lease
 // or disagreed with what the fief, its order or its fee schedule recorded. A
 // fill is the broker's fact: it is booked whatever it is, and a breach
-// suspends an active fief for the cause Breach.Cause names (P-24; not
+// suspends an active fief for the cause Breach.Cause names (D-239; not
 // decided). Breaches are judged on fills, and on a cancel's confirmation of
 // more units than its order had; a release never raises one.
 //
@@ -44,7 +44,7 @@ const (
 	BreachPastLease Breach = "past_lease"
 	// BreachPastHoldings: a sale's fill is for more units than the fief
 	// holds. The fief gives up only what it held; it never holds fewer than
-	// none (no shorts, P-11 (d)).
+	// none (no shorts, D-242).
 	BreachPastHoldings Breach = "past_holdings"
 	// BreachPastFeeSchedule: a fill, a buy's or a sale's, took more than its
 	// reservation held for it by a part of its fee beyond the fee schedule's
@@ -168,12 +168,14 @@ type Sale struct {
 }
 
 // Booking is what booking one fill did besides changing the budget: what a
-// sale swept to the offensive sleeve, what of a sale past the fief's holdings
+// sale swept to the offensive sleeve, what it raised the lease by when the
+// fief's gains compound (Compounded), what of a sale past the fief's holdings
 // is not the fief's (Unattributed), and every breach it raised, the caller's
 // first. Repeated says the fill's ID was already booked, so nothing changed
 // and nothing was raised.
 type Booking struct {
 	Swept        kernel.Money
+	Compounded   kernel.Money
 	Unattributed Unattributed
 	Breaches     []Breach
 	Repeated     bool
@@ -193,7 +195,7 @@ type Unattributed struct {
 // Breached says whether the fill breached the lease.
 func (b *Booking) Breached() bool { return len(b.Breaches) > 0 }
 
-// Commit books one fill of the buy id reserved for (P-25): its cost and fee
+// Commit books one fill of the buy id reserved for (D-249): its cost and fee
 // move from the reservation to the cost of the fief's holdings and to its
 // shortfall, its units join the holdings, and its units' share of the buy's
 // exit-fee reserve moves to the holding's, pro rata to the units the buy
@@ -214,7 +216,7 @@ func (b *Booking) Breached() bool { return len(b.Breaches) > 0 }
 // currency, or a fee schedule that fails.
 func (b *Budget) Commit(id ReservationID, p *Purchase, fees FeeSchedule) (Budget, Booking, error) {
 	if b.repeated(p.ID) {
-		return b.clone(), Booking{Swept: b.zero(), Repeated: true}, nil
+		return b.clone(), Booking{Swept: b.zero(), Compounded: b.zero(), Repeated: true}, nil
 	}
 	i, err := b.reserved(id, false, p.Instrument)
 	if err != nil {
@@ -223,7 +225,7 @@ func (b *Budget) Commit(id ReservationID, p *Purchase, fees FeeSchedule) (Budget
 	if bad := b.checkPurchase(p); bad != nil {
 		return Budget{}, Booking{}, bad
 	}
-	booking := Booking{Swept: b.zero(), Breaches: slices.Clone(p.Breaches)}
+	booking := Booking{Swept: b.zero(), Compounded: b.zero(), Breaches: slices.Clone(p.Breaches)}
 	out := b.clone()
 	r := &out.reservations[i]
 	used := sum(p.Cost, p.Fee)
@@ -249,7 +251,7 @@ func (b *Budget) Commit(id ReservationID, p *Purchase, fees FeeSchedule) (Budget
 }
 
 // feeBreaches is the one rule every fee breach follows, a buy's and a sale's
-// (P-13, not decided). overrun is what a fill took past what its reservation
+// (D-241). overrun is what a fill took past what its reservation
 // held for it, judged on the fill's net effect; fee is its fee, and the fee
 // schedule charges the fill, its units at its price, the schedule's fee. The
 // part of the overrun its fee has beyond the schedule's fee is
@@ -300,12 +302,15 @@ func (b *Budget) checkPurchase(p *Purchase) error {
 	return nil
 }
 
-// Sell books one fill of the sale id reserved for, following P-12 and P-13:
+// Sell books one fill of the sale id reserved for, following D-236, D-237 and D-241:
 // the cost of the lots it consumed leaves the holdings' cost, its units leave
 // the holdings and the reservation, its fee joins the shortfall, and its gain,
 // what it brought less the lots' cost, fills the shortfall first, with
-// whatever passes the lease swept to the offensive sleeve and returned; a loss
-// adds to the shortfall. So a gain never adds buying power above the lease.
+// whatever passes the lease swept to the offensive sleeve and returned, or,
+// when the fief's gains compound, raising the lease up to its ceiling first
+// (Booking.Compounded) and only the rest swept; a loss adds to the
+// shortfall. So a gain never adds buying power above the lease, nor the
+// lease above its ceiling.
 //
 // The fill is one record, booked at once, and a breach is judged on its net
 // effect, its proceeds less its fee, once all of it is booked. Its fee is paid
@@ -330,7 +335,7 @@ func (b *Budget) checkPurchase(p *Purchase) error {
 // units and lots it held and their pro rata share of the proceeds
 // (attributed), and keeps the whole fee; the rest of the units and proceeds is
 // returned, exactly, as the booking's Unattributed, as the fief never holds
-// fewer than none (no shorts, P-11 (d)); the account's ledger books the whole
+// fewer than none (no shorts, D-242); the account's ledger books the whole
 // fill, outside this package. A holding sold to none releases its exit-fee
 // reserve. A fill whose ID is already booked changes nothing and comes back
 // Repeated. It fails only for a sale it cannot book: one without its ID or
@@ -339,7 +344,7 @@ func (b *Budget) checkPurchase(p *Purchase) error {
 // amount, another currency, or a fee schedule that fails.
 func (b *Budget) Sell(id ReservationID, s *Sale, fees FeeSchedule) (Budget, Booking, error) {
 	if b.repeated(s.ID) {
-		return b.clone(), Booking{Swept: b.zero(), Repeated: true}, nil
+		return b.clone(), Booking{Swept: b.zero(), Compounded: b.zero(), Repeated: true}, nil
 	}
 	i, err := b.reserved(id, true, s.Instrument)
 	if err != nil {
@@ -369,7 +374,7 @@ func (b *Budget) Sell(id ReservationID, s *Sale, fees FeeSchedule) (Budget, Book
 	if gain.Sign() < 0 {
 		out.shortfall = sum(out.shortfall, gain.Neg())
 	}
-	booking.Swept = out.fill(gain)
+	out.gain(gain, &booking)
 	out.markBooked(s.ID)
 	out.checkLease(&booking)
 	return out, booking, nil

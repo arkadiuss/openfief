@@ -1455,3 +1455,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e4a07b3e1b6a
+  - type: implements
+    from: SYM-m1-execution-sellall-sellall
+    to: REQ-fiefs-sell-all
+    created_at: 2026-12-23T08:52:32.655Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5c721171196
+  - type: covered_by
+    from: SYM-m1-execution-sellall-sellall
+    to: TEST-execution-mode
+    created_at: 2026-12-23T08:52:32.720Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81c9345e915c

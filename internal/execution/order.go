@@ -32,7 +32,7 @@ func (f *Fill) Cost() kernel.Money { return f.Price.Mul(f.Quantity.Decimal()) }
 // Order is the broker order the gateway made of a routed intent (glossary:
 // Order; P-26): the intent it was made of and its side, the broker's ID, the
 // account, the quantity and the limit price, with where it is in the order's
-// machine of P-25 (not decided) and its fills. It is a value: every method
+// machine of D-249 and its fills. It is a value: every method
 // returns a new Order and leaves the old one as it was.
 type Order struct {
 	Intent   IntentID
@@ -136,7 +136,7 @@ func (o *Order) Cancel(filled kernel.Quantity) (Order, []fiefs.Breach, error) {
 	return o.cancel(EventCancel, filled)
 }
 
-// Kill records the broker's confirmation that a kill (P-17) cancelled the
+// Kill records the broker's confirmation that a kill (D-245) cancelled the
 // rest of the working order, as Cancel does.
 func (o *Order) Kill(filled kernel.Quantity) (Order, []fiefs.Breach, error) {
 	return o.cancel(EventKill, filled)

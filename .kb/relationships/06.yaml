@@ -1308,3 +1308,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1829212593d2
+  - type: implements
+    from: SYM-m1-fiefs-settings-modes
+    to: REQ-fiefs-mode
+    created_at: 2026-12-23T08:50:44.402Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2c4be0e9538
+  - type: covered_by
+    from: SYM-m1-fiefs-settings-modes
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T08:50:44.457Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13c97be9be72

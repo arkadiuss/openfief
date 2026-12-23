@@ -1224,3 +1224,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-80143c48d115
+  - type: implements
+    from: SYM-m1-execution-policy-ruleparams
+    to: REQ-execution-policy-decision
+    created_at: 2026-12-23T08:52:53.032Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14e769431f09
+  - type: covered_by
+    from: SYM-m1-execution-policy-ruleparams
+    to: TEST-execution-policy
+    created_at: 2026-12-23T08:52:53.070Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f481c4fa9e42

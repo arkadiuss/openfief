@@ -1,11 +1,11 @@
 ---
-title: 'A fill''s fee past its reservation breaches by one rule for buys and sales: past_fee_schedule beyond the fee schedule''s fee, past_reservation within it'
+title: 'A fill''''s fee past its reservation breaches by one rule for buys and sales: past_fee_schedule beyond the fee schedule''''s fee, past_reservation within it'
 status: open
 firmness: exploratory
 tags:
   - control-plane
-  - proposal:P-13
-  - proposal:P-24
+  - decision:D-241
+  - decision:D-247
 semantic_text: 'A fill''s fee breaches by one rule, a buy''s and a sale''s alike: the part of what the fill took past what its reservation held for it, judged on the fill''s net effect, that its fee has beyond the fee schedule''s fee for the fill raises past_fee_schedule, a reconciliation mismatch; the part within the schedule''s fee but beyond the reservation raises past_reservation, a lease breach and a bug signal; each is raised at most once, and neither without such a part.'
 semantic_inventory:
   - claim_key: CLAIM-CE74493E9E510A86

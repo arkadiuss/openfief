@@ -5,35 +5,37 @@ import (
 	"fmt"
 )
 
-// ErrTransition reports an event that the fief lifecycle (P-24) does not allow
+// ErrTransition reports an event that the fief lifecycle (D-239) does not allow
 // in the fief's state. The error is a *TransitionError.
 var ErrTransition = errors.New("transition not allowed by the fief lifecycle")
 
-// State is where a fief is in its lifecycle, following P-24 (not decided).
+// State is where a fief is in its lifecycle, following D-239.
 type State string
 
-// The states of P-24's diagram, a closed set.
+// The states of D-239's diagram, a closed set.
 const (
 	// StateProposed: the owner or an agent proposed a thesis and a lease. No
-	// token, no reservation.
+	// scope, no reservation.
 	StateProposed State = "proposed"
 	// StateApproved: the owner approved the fief; it is not active yet.
 	StateApproved State = "approved"
-	// StateActive: the token is issued and the lease opened. The only state in
-	// which the agent's token is valid and a reservation can be made.
+	// StateActive: the scope is set and the lease opened. The only state in
+	// which the agent's intents are accepted and a reservation can be made.
 	StateActive State = "active"
-	// StateSuspended: the token is invalid and working orders are cancelled;
-	// holdings are kept. Every way out needs the owner.
+	// StateSuspended: intents are refused and working orders cancelled;
+	// holdings are kept, and only the owner's sell-all sells them. Every way
+	// out needs the owner.
 	StateSuspended State = "suspended"
 	// StateRevoked: authority withdrawn for good; holdings left pass to the
-	// owner, outside any fief. Final.
+	// owner, outside any fief, unless the owner's sell-all sells them first.
+	// Final.
 	StateRevoked State = "revoked"
 	// StateClosed: an orderly end; the capital is back in the offensive
 	// sleeve. Final.
 	StateClosed State = "closed"
 )
 
-// States returns every state, in the order of P-24's diagram.
+// States returns every state, in the order of D-239's diagram.
 func States() []State {
 	return []State{StateProposed, StateApproved, StateActive, StateSuspended, StateRevoked, StateClosed}
 }
@@ -42,10 +44,10 @@ func States() []State {
 func (s State) Final() bool { return s == StateRevoked || s == StateClosed }
 
 // Event is what moves a fief from one state to another: one label of an edge
-// of P-24's diagram.
+// of D-239's diagram.
 type Event string
 
-// The events of P-24's diagram, a closed set.
+// The events of D-239's diagram, a closed set.
 const (
 	// EventApprove: the owner approves a proposed fief.
 	EventApprove Event = "approve"
@@ -53,14 +55,18 @@ const (
 	EventReject Event = "reject"
 	// EventWithdraw: whoever proposed the fief withdraws it.
 	EventWithdraw Event = "withdraw"
-	// EventActivate: the token is issued and the lease opened in the ledger.
+	// EventActivate: the scope is set and the lease opened in the budget
+	// ledger.
 	EventActivate Event = "activate"
 	// EventExpire: an approved fief was not activated before its approval
 	// expired.
 	EventExpire Event = "expire"
 	// EventChangeLease: the owner approved a change of an active fief's lease.
 	EventChangeLease Event = "change_lease"
-	// EventSuspend: a kill, a lease breach, the drawdown breaker or a
+	// EventChangeMode: the owner changes an active fief's mode, with a
+	// passkey approval when it raises it (Fief.ChangeMode; D-235, D-239).
+	EventChangeMode Event = "change_mode"
+	// EventSuspend: a kill, a lease breach, the fief's drawdown limit or a
 	// reconciliation mismatch suspends an active fief (Suspension says which).
 	EventSuspend Event = "suspend"
 	// EventReapprove: the owner approves a suspended fief again.
@@ -71,15 +77,15 @@ const (
 	EventClose Event = "close"
 )
 
-// Events returns every event, in the order of P-24's diagram.
+// Events returns every event, in the order of D-239's diagram.
 func Events() []Event {
 	return []Event{
 		EventApprove, EventReject, EventWithdraw, EventActivate, EventExpire,
-		EventChangeLease, EventSuspend, EventReapprove, EventRevoke, EventClose,
+		EventChangeLease, EventChangeMode, EventSuspend, EventReapprove, EventRevoke, EventClose,
 	}
 }
 
-// Suspension is why a fief was suspended: one of P-24's four causes.
+// Suspension is why a fief was suspended: one of D-239's four causes.
 type Suspension string
 
 // The causes of a suspension, a closed set.
@@ -90,8 +96,9 @@ const (
 	// (BreachPastLease) or past what its reservation held
 	// (BreachPastReservation).
 	SuspensionLeaseBreach Suspension = "lease_breach"
-	// SuspensionDrawdownBreaker: the drawdown breaker tripped.
-	SuspensionDrawdownBreaker Suspension = "drawdown_breaker"
+	// SuspensionDrawdownLimit: the fief's value fell its drawdown limit below
+	// its peak (Fief.CheckDrawdown; D-246).
+	SuspensionDrawdownLimit Suspension = "drawdown_limit"
 	// SuspensionReconciliation: the broker's report disagrees with what the
 	// fief and its orders recorded: a fill past its limit (BreachPastLimit),
 	// past its order or a cancel's confirmation of more than the order had
@@ -103,7 +110,7 @@ const (
 
 // Suspensions returns every cause of a suspension.
 func Suspensions() []Suspension {
-	return []Suspension{SuspensionKill, SuspensionLeaseBreach, SuspensionDrawdownBreaker, SuspensionReconciliation}
+	return []Suspension{SuspensionKill, SuspensionLeaseBreach, SuspensionDrawdownLimit, SuspensionReconciliation}
 }
 
 // TransitionError is an event the lifecycle does not allow in a state. It
@@ -121,13 +128,13 @@ func (e *TransitionError) Error() string {
 // Unwrap returns ErrTransition.
 func (e *TransitionError) Unwrap() error { return ErrTransition }
 
-// edge is one edge of P-24's diagram.
+// edge is one edge of D-239's diagram.
 type edge struct {
 	from  State
 	event Event
 }
 
-// lifecycle is P-24's diagram: every edge, and the state it leads to. An edge
+// lifecycle is D-239's diagram: every edge, and the state it leads to. An edge
 // that is not here is refused.
 func lifecycle() map[edge]State {
 	return map[edge]State{
@@ -137,6 +144,7 @@ func lifecycle() map[edge]State {
 		{StateApproved, EventActivate}:   StateActive,
 		{StateApproved, EventExpire}:     StateClosed,
 		{StateActive, EventChangeLease}:  StateActive,
+		{StateActive, EventChangeMode}:   StateActive,
 		{StateActive, EventSuspend}:      StateSuspended,
 		{StateSuspended, EventReapprove}: StateActive,
 		{StateActive, EventRevoke}:       StateRevoked,
@@ -146,8 +154,8 @@ func lifecycle() map[edge]State {
 	}
 }
 
-// Transition returns the state event leads to from from, following P-24's
-// diagram (not decided), or a *TransitionError for any edge the diagram does
+// Transition returns the state event leads to from from, following D-239's
+// diagram, or a *TransitionError for any edge the diagram does
 // not draw. It checks only the edge; Fief.Apply also checks what an edge needs
 // of the fief's lease.
 func Transition(from State, event Event) (State, error) {

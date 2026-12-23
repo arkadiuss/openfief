@@ -60,7 +60,7 @@ func (r *rng) grosze(t *testing.T, maxGrosze int) kernel.Money {
 // every step that nothing is negative, that nothing the fief asks for takes
 // its usage past the lease, that a fill that does is booked with
 // BreachPastLease, that a release never raises the usage, and that a repeated
-// fill changes nothing (P-12, P-13, P-25).
+// fill changes nothing (D-236, D-237, D-241, D-249).
 func TestBudgetInvariantsHoldOverRandomSequences(t *testing.T) {
 	t.Parallel()
 	r := &rng{state: propertySeed}
@@ -406,7 +406,7 @@ func (l *levels) raised(after *fiefs.Budget) string {
 // the reservation; and a buy reserved, partly filled and released the same
 // way. It checks that neither release raises the usage or the exit-fee
 // reserve, so a cancel never breaches the lease and never leaks a reserve
-// (P-13, P-25).
+// (D-241, D-249).
 func TestReleasesNeverRaiseUsage(t *testing.T) {
 	t.Parallel()
 	sequences := releaseSequences()

@@ -181,20 +181,23 @@ The ubiquitous language: one term, one meaning, one code name. Use these names i
 
 ### M1
 
-Not decided: these follow the control-plane proposals cited in each row, which await the author, and their code is not used yet.
+These follow the author's decisions on the control plane cited in each row; their code is not used yet.
 
 | Term | Context | Go name (P) | Meaning | Don't say |
 |---|---|---|---|---|
-| Fief | fiefs | `fiefs.Fief` | A revocable capital lease from an offensive sleeve to one agent for one thesis, with hard limits. Its states (proposed, approved, active, suspended, revoked, closed) follow P-24. In feudal Europe, a fief was land a lord granted to a vassal in return for service, revocable on breach. | lease (for the whole fief) |
-| Lease | fiefs | `fiefs.Lease` | A fief's amount and currency: the limit GR-6 holds. The fief's usage, what its reservations hold plus the cost of its holdings' lots plus their exit-fee reserve plus its shortfall (fees and losses not yet won back), never exceeds it on anything the fief asks for; market value never counts (P-12, P-13). | allocation, limit (alone) |
-| Reservation | fiefs | `fiefs.Reservation` | What a lease holds for one intent until it's filled, released or killed, made when the policy allows the intent, before any approval (P-13): for a buy, its notional, its fee allowance and the exit-fee reserve of its units; for a sell, the units it sells, the exit-fee reserve it claimed for them, and the part of its estimated fee that reserve doesn't cover. A fill moves a buy's cost and fee into the fief's holdings and shortfall and its exit-fee reserve to the holding, and pays a sell's fee from the exit-fee reserve first; releasing it returns the rest. | hold, block |
-| Exit-fee reserve | fiefs | `fiefs.Reservation.Exit`, `fiefs.Budget.ExitReserve` | The estimated fee of selling what a buy buys, from the fee schedule, reserved with the buy so the round trip is covered (P-13). It moves to the holding as the buy fills, stays in the fief's usage while it holds the units, pays a sale's fee first, and is released pro rata as the units are sold. | exit reserve (alone), sell-fee buffer |
-| Fee schedule | fiefs | `fiefs.FeeSchedule` | The broker's fee table as the gateway knows it: the fee of one execution of some units at a price. Estimates every reserved fee; a broker's fee above it breaches `past_fee_schedule` (P-13). | fee table (that is the bonds' early-redemption fees) |
-| Budget | fiefs | `fiefs.Budget` | A fief's lease with its reservations, the cost of its holdings' lots and their exit-fee reserve, and its shortfall of fees and losses: P-11 (c)'s budget ledger for one fief. A sale's proceeds fill the shortfall first, and whatever passes the lease is swept to the offensive sleeve (P-12). | book (that is a ledger account) |
-| Intent | execution | `execution.Intent` | An agent's structured request to trade (instrument, side, quantity, limit price, thesis, invalidation conditions and source references), sent to the gateway instead of a broker order, with where it is in P-25's lifecycle. Always a limit order. | order (before the broker has it), trade |
+| Fief | fiefs | `fiefs.Fief` | A revocable capital lease from an offensive sleeve to one agent for one thesis, with hard limits. Its states (proposed, approved, active, suspended, revoked, closed) follow D-239. In feudal Europe, a fief was land a lord granted to a vassal in return for service, revocable on breach. | lease (for the whole fief) |
+| Lease | fiefs | `fiefs.Lease` | A fief's amount and currency: the limit GR-6 holds. The fief's usage, what its reservations hold plus the cost of its holdings' lots plus their exit-fee reserve plus its shortfall (fees and losses not yet won back), never exceeds it on anything the fief asks for; market value never counts (D-236, D-241). | allocation, limit (alone) |
+| Reservation | fiefs | `fiefs.Reservation` | What a lease holds for one intent until it's filled, released or killed, made when the policy allows the intent, before any approval (D-241): for a buy, its notional, its fee allowance and the exit-fee reserve of its units; for a sell, the units it sells, the exit-fee reserve it claimed for them, and the part of its estimated fee that reserve doesn't cover. A fill moves a buy's cost and fee into the fief's holdings and shortfall and its exit-fee reserve to the holding, and pays a sell's fee from the exit-fee reserve first; releasing it returns the rest. | hold, block |
+| Exit-fee reserve | fiefs | `fiefs.Reservation.Exit`, `fiefs.Budget.ExitReserve` | The estimated fee of selling what a buy buys, from the fee schedule, reserved with the buy so the round trip is covered (D-241). It moves to the holding as the buy fills, stays in the fief's usage while it holds the units, pays a sale's fee first, and is released pro rata as the units are sold. | exit reserve (alone), sell-fee buffer |
+| Fee schedule | fiefs | `fiefs.FeeSchedule` | The broker's fee table as the gateway knows it: the fee of one execution of some units at a price. Estimates every reserved fee; a broker's fee above it breaches `past_fee_schedule` (D-241, D-247). | fee table (that is the bonds' early-redemption fees) |
+| Budget | fiefs | `fiefs.Budget` | A fief's lease with its reservations, the cost of its holdings' lots and their exit-fee reserve, and its shortfall of fees and losses: D-241's budget ledger for one fief. A sale's proceeds fill the shortfall first, and whatever passes the lease is swept to the offensive sleeve or, when gains compound, raises the lease up to its ceiling (D-237). | book (that is a ledger account) |
+| Fief mode | fiefs | `fiefs.Mode` | How much a fief's agent may do by itself, set by the owner: draft-only, manual, approve-each or autotrade (D-235). | |
+| Gains setting | fiefs | `fiefs.Gains` | What happens to a fief's realized gains: sweep, back to the offensive sleeve above the lease, or compound, raising the lease up to a ceiling (D-237). | |
+| Drawdown limit | fiefs | `fiefs.Fief.DrawdownLimit` | The fall from a fief's highest value so far, as a percentage, that suspends it (D-246). | |
+| Intent | execution | `execution.Intent` | An agent's structured request to trade (instrument, side, quantity, limit price, thesis, invalidation conditions and source references), sent to the gateway instead of a broker order, with where it is in D-249's lifecycle. Always a limit order. | order (before the broker has it), trade |
 | Order | execution | `execution.Order` | The broker order the gateway creates from an approved intent: the broker's ID, the account, the quantity and the limit price (P-26). | |
-| Fill | execution | `execution.Fill` | One execution against an order: its quantity, price, fee and time. A partial fill leaves units of the order open; the final fill closes it (P-25). | trade, an execution |
-| Policy decision | execution | `execution.PolicyDecision` | The result of evaluating an intent: allow, deny or needs approval, with the rule IDs matched, the policy version, and the reservation once one is made (P-26). Every rejection names the rule that made it. | verdict |
+| Fill | execution | `execution.Fill` | One execution against an order: its quantity, price, fee and time. A partial fill leaves units of the order open; the final fill closes it (D-249). | trade, an execution |
+| Policy decision | execution | `execution.PolicyDecision` | The result of evaluating an intent against its fief's rules (`execution.Policy`, D-242): allow, deny or needs approval, with the rule IDs matched, the policy version, and the reservation once one is made. Every rejection names the rule that made it. | verdict |
 
 ### Later milestones
 
@@ -206,6 +209,10 @@ Don't create code for these before their milestone.
 | Agent | One running instance of an agent plugin, spawned for one thesis. |
 | Audit event | One append-only record of a state change. |
 | Invalidation condition | A condition stated up front that would prove a thesis wrong, such as a price level or a fundamental change. |
+| Reader | The core's role that turns untrusted public text, such as news and filings, into notes (D-258). |
+| Note | A short typed claim the reader made from public text, with its instrument, source and date. |
+| Watchlist | The instruments and topics the reader's news is fetched for: holdings, theses, the owner's additions and agents' requests (D-259). |
+| External agent, core-routed agent | An agent that brings its own model, or one whose every model call goes through the core (D-254). |
 
 ### Rules
 
@@ -218,6 +225,7 @@ Don't create code for these before their milestone.
 | Term | Meaning |
 |---|---|
 | A2A | Agent2Agent protocol: an open protocol for agents to talk to each other and to orchestrators. Introduced by Google in 2025, now hosted by the Linux Foundation. MCP connects an agent to tools; A2A connects agents to agents. |
+| AI Partition | A part of an IBKR account set aside for a connected AI to trade by itself, in cash only, within limits IBKR enforces. |
 | ADV | Average daily volume: mean shares (or value) traded per day. A minimum ADV filter keeps agents out of instruments a small order could move. |
 | AGPL-3.0 | GNU Affero General Public License v3: copyleft that also triggers on network use, so running modified code as a service obliges you to publish the source. |
 | API | Application programming interface. |

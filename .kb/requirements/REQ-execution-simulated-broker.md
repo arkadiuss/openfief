@@ -5,7 +5,7 @@ firmness: exploratory
 semantic_text: The simulated broker accepts only limit orders for instruments it trades that its free cash or free units cover, rejects the rest and any order a test scripted to reject, fills an order only at a scripted price that reaches its limit and never past its quantity, releases what a cancelled order held, and books manual trades with no order, opening no connection and reading no clock.
 tags:
   - control-plane
-  - proposal:P-27
+  - decision:D-233
 origin:
   kind: agent
   ref: Proposal P-27 of docs/proposals/control-plane.md, pending the author's decision; design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25, 2026-12-23

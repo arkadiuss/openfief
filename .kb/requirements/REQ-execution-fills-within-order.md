@@ -5,7 +5,8 @@ firmness: exploratory
 semantic_text: An intent books every fill the broker reports; a fill past the limit price, or larger than its order's remaining units or its reservation, is still booked and raises a breach that suspends the fief.
 tags:
   - control-plane
-  - proposal:P-25
+  - decision:D-247
+  - decision:D-249
 origin:
   kind: agent
   ref: Proposal P-25 of docs/proposals/control-plane.md, pending the author's decision; design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25, 2026-12-23; design session rulings on cancels, the oversell remainder, the two causes of a suspension and cancel confirmations outside the order's quantity, 2026-12-23

@@ -1441,3 +1441,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aef42e85f2f2
+  - type: executable_for
+    from: SYM-ask-followups-cmd-core-asktickets-sweep-test-nextsweep
+    to: TEST-core-ask-ticket-sweep-schedule
+    created_at: 2026-12-22T22:40:20.960Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b8913a5a29ae

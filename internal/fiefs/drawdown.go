@@ -1,0 +1,53 @@
+package fiefs
+
+import (
+	"fmt"
+
+	"github.com/arkadiuss/openfief/internal/kernel"
+)
+
+// DrawdownCheck is what checking a fief's value against its drawdown limit
+// found (Fief.CheckDrawdown).
+type DrawdownCheck struct {
+	// Reached says the value is the fief's drawdown limit or more below its
+	// peak.
+	Reached bool
+	// RaiseSellAll says the check suspended the fief, so an attention item
+	// (D-130) that offers the owner a sell-all should be raised. Nothing sells by itself:
+	// only the owner's own confirmation does (Fief.SellAll).
+	RaiseSellAll bool
+}
+
+// CheckDrawdown checks the fief's value against its drawdown limit (glossary:
+// Drawdown limit): the percentage below its peak value at which it is
+// suspended. The peak and the value are inputs, in the lease's currency,
+// since valuing the fief is outside this package; the peak is positive and
+// the value not negative. An active fief whose value is its limit or more
+// below the peak, value <= peak * (100 - limit) / 100, is suspended with
+// cause drawdown_limit, and the check says an attention item (D-130)
+// offering a sell-all should be raised (D-246). A fief in any other state is
+// left as it is, a suspended one keeping its cause.
+func (f *Fief) CheckDrawdown(peak, value kernel.Money) (Fief, DrawdownCheck, error) {
+	for _, m := range []kernel.Money{peak, value} {
+		if !m.Currency().Equal(f.Budget.Lease().Currency()) {
+			return Fief{}, DrawdownCheck{}, &kernel.CurrencyMismatchError{Left: f.Budget.Lease().Currency(), Right: m.Currency()}
+		}
+	}
+	if peak.Sign() <= 0 || value.Sign() < 0 {
+		return Fief{}, DrawdownCheck{}, fmt.Errorf("%w: a peak is positive and a value not negative", ErrInvalidAmount)
+	}
+	if f.DrawdownLimit.Sign() <= 0 {
+		return Fief{}, DrawdownCheck{}, fmt.Errorf("%w: a fief not yet approved has no drawdown limit", ErrInvalidFief)
+	}
+	// (peak - value) * 100 >= limit * peak, with no division.
+	fall := peak.Amount().Sub(value.Amount()).Mul(kernel.NewDecimal(percentBase, 0))
+	reached := fall.Cmp(f.DrawdownLimit.Mul(peak.Amount())) >= 0
+	if !reached || f.State != StateActive {
+		return *f, DrawdownCheck{Reached: reached}, nil
+	}
+	next, err := f.Suspend(SuspensionDrawdownLimit)
+	if err != nil {
+		return Fief{}, DrawdownCheck{}, err
+	}
+	return next, DrawdownCheck{Reached: true, RaiseSellAll: true}, nil
+}

@@ -5,35 +5,53 @@ import (
 	"testing"
 
 	"github.com/arkadiuss/openfief/internal/execution"
+	"github.com/arkadiuss/openfief/internal/fiefs"
 )
 
-// p25Intent is every edge of the intent's machine of P-25, written out here
-// so the test does not read the table it checks.
-func p25Intent() map[execution.State]map[execution.Event]execution.State {
+// p25Intent is every edge of the intent's machine of D-249 under mode, the
+// path the fief's mode gives it (D-235), written out here so the test does
+// not read the table it checks. Draft-only mode submits no intent, so it
+// draws none, and neither does a mode outside the set.
+func p25Intent(mode fiefs.Mode) map[execution.State]map[execution.Event]execution.State {
+	awaiting := map[execution.Event]execution.State{
+		execution.EventDeny:   execution.StateReleased,
+		execution.EventExpire: execution.StateReleased,
+		execution.EventKill:   execution.StateReleased,
+	}
+	reserved := map[execution.Event]execution.State{
+		execution.EventAwaitApproval: execution.StateAwaitingApproval,
+		execution.EventKill:          execution.StateReleased,
+		execution.EventExpire:        execution.StateReleased,
+	}
+	switch mode {
+	case fiefs.ModeManual:
+		awaiting[execution.EventPlaceByHand] = execution.StateRouted
+	case fiefs.ModeApproveEach:
+		awaiting[execution.EventApprove] = execution.StateRouted
+	case fiefs.ModeAutotrade:
+		awaiting[execution.EventApprove] = execution.StateRouted
+		reserved[execution.EventAutoApprove] = execution.StateRouted
+	case fiefs.ModeDraftOnly:
+		return nil
+	default:
+		return nil
+	}
 	return map[execution.State]map[execution.Event]execution.State{
 		execution.StateSubmitted: {
 			execution.EventReject:  execution.StateRejected,
 			execution.EventReserve: execution.StateReserved,
 		},
-		execution.StateReserved: {
-			execution.EventAwaitApproval: execution.StateAwaitingApproval,
-			execution.EventAutoApprove:   execution.StateRouted,
-			execution.EventKill:          execution.StateReleased,
-			execution.EventExpire:        execution.StateReleased,
-		},
-		execution.StateAwaitingApproval: {
-			execution.EventApprove: execution.StateRouted,
-			execution.EventDeny:    execution.StateReleased,
-			execution.EventExpire:  execution.StateReleased,
-			execution.EventKill:    execution.StateReleased,
-		},
-		execution.StateRouted: {
-			execution.EventBrokerReject: execution.StateReleased,
-		},
+		execution.StateReserved:         reserved,
+		execution.StateAwaitingApproval: awaiting,
+		execution.StateRouted:           {execution.EventBrokerReject: execution.StateReleased},
 	}
 }
 
-// p25Order is every edge of the order's machine of P-25, written out here so
+// modes is every fief mode and one outside the set, under which the intent's
+// machine draws no edge.
+func modes() []fiefs.Mode { return append(fiefs.Modes(), "yolo") }
+
+// p25Order is every edge of the order's machine of D-249, written out here so
 // the test does not read the table it checks.
 func p25Order() map[execution.OrderState]map[execution.Event]execution.OrderState {
 	working := map[execution.Event]execution.OrderState{
@@ -58,32 +76,47 @@ func p25Order() map[execution.OrderState]map[execution.Event]execution.OrderStat
 	}
 }
 
-// p25Start is how a routed intent's order starts, the edges that link the two
-// machines.
-func p25Start() map[execution.Event]execution.OrderState {
-	return map[execution.Event]execution.OrderState{
-		execution.EventBrokerAccept: execution.OrderWorking,
-		execution.EventKill:         execution.OrderCancelled,
-		execution.EventExpire:       execution.OrderCancelled,
+// p25Start is how a routed intent's order starts under mode, the edges that
+// link the two machines: working once the broker accepts it, or in manual
+// mode once the order placed by hand is handed in, and cancelled on a kill
+// or an expiry confirmed before that.
+func p25Start(mode fiefs.Mode) map[execution.Event]execution.OrderState {
+	starts := map[execution.Event]execution.OrderState{
+		execution.EventKill:   execution.OrderCancelled,
+		execution.EventExpire: execution.OrderCancelled,
 	}
+	switch mode {
+	case fiefs.ModeManual:
+		starts[execution.EventHandIn] = execution.OrderWorking
+	case fiefs.ModeApproveEach, fiefs.ModeAutotrade:
+		starts[execution.EventBrokerAccept] = execution.OrderWorking
+	case fiefs.ModeDraftOnly:
+		return nil
+	default:
+		return nil
+	}
+	return starts
 }
 
-// TestTransitionFollowsP25 checks every pair of an intent's state and an
-// event: each edge of the intent's machine leads where P-25 says, and every
-// other pair is refused with a *TransitionError naming it.
+// TestTransitionFollowsP25 checks every triple of a fief's mode, an intent's
+// state and an event: each edge of the intent's machine leads where D-249 and
+// the mode's path say, and every other triple is refused with a
+// *TransitionError naming it.
 func TestTransitionFollowsP25(t *testing.T) {
 	t.Parallel()
-	for _, from := range execution.States() {
-		for _, event := range execution.Events() {
-			t.Run(string(from)+"/"+string(event), func(t *testing.T) {
-				t.Parallel()
-				got, err := execution.Transition(from, event)
-				want, allowed := p25Intent()[from][event]
-				checkEdge(t, got, err, want, allowed, func(err error) bool {
-					te, ok := errors.AsType[*execution.TransitionError](err)
-					return ok && te.From == from && te.Event == event
+	for _, mode := range modes() {
+		for _, from := range execution.States() {
+			for _, event := range execution.Events() {
+				t.Run(string(mode)+"/"+string(from)+"/"+string(event), func(t *testing.T) {
+					t.Parallel()
+					got, err := execution.Transition(mode, from, event)
+					want, allowed := p25Intent(mode)[from][event]
+					checkEdge(t, got, err, want, allowed, func(err error) bool {
+						te, ok := errors.AsType[*execution.TransitionError](err)
+						return ok && te.Mode == mode && te.From == from && te.Event == event
+					})
 				})
-			})
+			}
 		}
 	}
 }
@@ -108,22 +141,23 @@ func TestOrderTransitionFollowsP25(t *testing.T) {
 	}
 }
 
-// TestOrderStartFollowsP25 checks every event against the edges from a
-// routed intent to its order: a broker's acceptance starts it working, a kill
-// or an expiry confirmed before the acceptance starts it cancelled, and every
-// other event is refused with a *TransitionError from routed.
+// TestOrderStartFollowsP25 checks every pair of a fief's mode and an event
+// against the edges from a routed intent to its order, and that every other
+// pair is refused with a *TransitionError from routed naming it.
 func TestOrderStartFollowsP25(t *testing.T) {
 	t.Parallel()
-	for _, event := range execution.Events() {
-		t.Run(string(event), func(t *testing.T) {
-			t.Parallel()
-			got, err := execution.OrderStart(event)
-			want, allowed := p25Start()[event]
-			checkEdge(t, got, err, want, allowed, func(err error) bool {
-				te, ok := errors.AsType[*execution.TransitionError](err)
-				return ok && te.From == execution.StateRouted && te.Event == event
+	for _, mode := range modes() {
+		for _, event := range execution.Events() {
+			t.Run(string(mode)+"/"+string(event), func(t *testing.T) {
+				t.Parallel()
+				got, err := execution.OrderStart(mode, event)
+				want, allowed := p25Start(mode)[event]
+				checkEdge(t, got, err, want, allowed, func(err error) bool {
+					te, ok := errors.AsType[*execution.TransitionError](err)
+					return ok && te.Mode == mode && te.From == execution.StateRouted && te.Event == event
+				})
 			})
-		})
+		}
 	}
 }
 
@@ -143,21 +177,33 @@ func checkEdge[S ~string](t *testing.T, got S, err error, want S, allowed bool, 
 	}
 }
 
-// TestTransitionCountsP25Edges guards the cross products above: P-25's intent
-// machine draws 11 edges, its order machine 15, a late fill in cancelled and
-// in filled among them, and their link 3, and the final states have none out.
+// TestTransitionCountsP25Edges guards the cross products above: the intent's
+// machine draws D-249's 10 edges in manual and approve_each, 11 in
+// autotrade and none in draft_only or a mode outside the set; the order's
+// machine draws 15, a late fill in cancelled and in filled among them; and
+// their link 3 in each mode that submits intents; and the final states have
+// none out.
 func TestTransitionCountsP25Edges(t *testing.T) {
 	t.Parallel()
-	intentEdges := countEdges(t, execution.States(), execution.Transition)
-	orderEdges := countEdges(t, execution.OrderStates(), execution.OrderTransition)
-	startEdges := 0
-	for _, event := range execution.Events() {
-		if _, err := execution.OrderStart(event); err == nil {
-			startEdges++
+	want := map[fiefs.Mode][2]int{
+		fiefs.ModeDraftOnly: {0, 0}, fiefs.ModeManual: {10, 3}, fiefs.ModeApproveEach: {10, 3}, fiefs.ModeAutotrade: {11, 3}, "yolo": {0, 0},
+	}
+	for _, mode := range modes() {
+		transition := func(from execution.State, event execution.Event) (execution.State, error) {
+			return execution.Transition(mode, from, event)
+		}
+		starts := 0
+		for _, event := range execution.Events() {
+			if _, err := execution.OrderStart(mode, event); err == nil {
+				starts++
+			}
+		}
+		if got := [2]int{countEdges(t, execution.States(), transition), starts}; got != want[mode] {
+			t.Errorf("%s: %d intent and %d linking edges; want %d and %d", mode, got[0], got[1], want[mode][0], want[mode][1])
 		}
 	}
-	if intentEdges != 11 || orderEdges != 15 || startEdges != 3 {
-		t.Fatalf("%d intent, %d order and %d linking edges; P-25 draws 11, 15 and 3", intentEdges, orderEdges, startEdges)
+	if orderEdges := countEdges(t, execution.OrderStates(), execution.OrderTransition); orderEdges != 15 {
+		t.Fatalf("%d order edges; want 15", orderEdges)
 	}
 }
 
@@ -166,7 +212,7 @@ func TestTransitionCountsP25Edges(t *testing.T) {
 func countEdges[S interface {
 	~string
 	Final() bool
-}](t *testing.T, states []S, transition func(S, execution.Event) (S, error)) int {
+}, T any](t *testing.T, states []S, transition func(S, execution.Event) (T, error)) int {
 	t.Helper()
 	allowed := 0
 	for _, from := range states {

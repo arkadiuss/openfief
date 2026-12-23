@@ -42,18 +42,22 @@ func (askers) Asker(_ context.Context, _, token string) (app.Actor, error) {
 }
 
 // provider is the model provider the router calls: it answers with a script
-// and keeps the requests it was sent.
+// and keeps the requests it was sent. Its unpriced model runs where location
+// says, a third party's cloud when it is empty.
 type provider struct {
 	mu       sync.Mutex
 	err      error
 	reply    modelrouter.Result
 	requests []*modelrouter.Request
+	location modelrouter.Location
 }
 
 func (p *provider) Instance(context.Context, string) error { return nil }
 
 func (p *provider) Describe(context.Context, string) (modelrouter.ProviderInstance, error) {
-	return modelrouter.ProviderInstance{}, nil
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	return modelrouter.ProviderInstance{Location: p.location}, nil
 }
 
 func (p *provider) Models(context.Context, string) ([]modelrouter.ModelEntry, error) {
@@ -65,6 +69,13 @@ func (p *provider) Generate(_ context.Context, _, _ string, req *modelrouter.Req
 	defer p.mu.Unlock()
 	p.requests = append(p.requests, req)
 	return p.reply, p.err
+}
+
+// runsOn moves the provider's model to location.
+func (p *provider) runsOn(location modelrouter.Location) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	p.location = location
 }
 
 // audit keeps the two entries of each call.

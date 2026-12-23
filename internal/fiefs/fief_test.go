@@ -8,9 +8,10 @@ import (
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
-// fiefIn returns a fief with a 5,000 PLN lease brought to state along P-24's
+// fiefIn returns a fief with a 5,000 PLN lease brought to state along D-239's
 // edges.
 func fiefIn(t *testing.T, state fiefs.State) *fiefs.Fief {
 	t.Helper()
@@ -34,16 +35,19 @@ func fiefIn(t *testing.T, state fiefs.State) *fiefs.Fief {
 	return &f
 }
 
-// fiefMethods maps each event of P-24 to the Fief method that applies it.
+// fiefMethods maps each event of D-239 to the Fief method that applies it.
 func fiefMethods(t *testing.T) map[fiefs.Event]func(*fiefs.Fief) (fiefs.Fief, error) {
 	t.Helper()
 	return map[fiefs.Event]func(*fiefs.Fief) (fiefs.Fief, error){
-		fiefs.EventApprove:     (*fiefs.Fief).Approve,
+		fiefs.EventApprove: func(f *fiefs.Fief) (fiefs.Fief, error) {
+			return f.Approve(&fiefs.Terms{Approval: "passkey-0", DrawdownLimit: kernel.NewDecimal(50, 0)})
+		},
 		fiefs.EventReject:      (*fiefs.Fief).Reject,
 		fiefs.EventWithdraw:    (*fiefs.Fief).Withdraw,
 		fiefs.EventActivate:    (*fiefs.Fief).Activate,
 		fiefs.EventExpire:      (*fiefs.Fief).Expire,
-		fiefs.EventChangeLease: func(f *fiefs.Fief) (fiefs.Fief, error) { return f.ChangeLease(lease(t, "6000")) },
+		fiefs.EventChangeLease: func(f *fiefs.Fief) (fiefs.Fief, error) { return f.ChangeLease(lease(t, "6000"), "passkey-1") },
+		fiefs.EventChangeMode:  func(f *fiefs.Fief) (fiefs.Fief, error) { return f.ChangeMode(fiefs.ModeManual, "") },
 		fiefs.EventSuspend:     func(f *fiefs.Fief) (fiefs.Fief, error) { return f.Suspend(fiefs.SuspensionReconciliation) },
 		fiefs.EventReapprove:   func(f *fiefs.Fief) (fiefs.Fief, error) { return f.Reapprove(nil) },
 		fiefs.EventRevoke:      (*fiefs.Fief).Revoke,
@@ -51,7 +55,7 @@ func fiefMethods(t *testing.T) map[fiefs.Event]func(*fiefs.Fief) (fiefs.Fief, er
 	}
 }
 
-// TestFiefMethodsFollowP24 exercises every edge of P-24's diagram through the
+// TestFiefMethodsFollowP24 exercises every edge of D-239's diagram through the
 // Fief method that takes it, and checks that the same method is refused in
 // every state the diagram draws no such edge from.
 func TestFiefMethodsFollowP24(t *testing.T) {
@@ -67,7 +71,7 @@ func TestFiefMethodsFollowP24(t *testing.T) {
 }
 
 // checkFiefMethod applies event's method to a fief in state from and checks
-// the outcome against P-24.
+// the outcome against D-239.
 func checkFiefMethod(t *testing.T, from fiefs.State, event fiefs.Event) {
 	t.Helper()
 	got, err := fiefMethods(t)[event](fiefIn(t, from))
@@ -104,7 +108,7 @@ func TestFiefGuards(t *testing.T) {
 			t.Helper()
 			f := fiefIn(t, fiefs.StateActive)
 			f.Budget = buy(t, &f.Budget, 1, "100", "0")
-			s, err := f.Suspend(fiefs.SuspensionDrawdownBreaker)
+			s, err := f.Suspend(fiefs.SuspensionDrawdownLimit)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -166,10 +170,14 @@ func TestFiefGuards(t *testing.T) {
 			t.Helper()
 			return errOf(fiefIn(t, fiefs.StateActive).Suspend("bored"))
 		}, fiefs.ErrInvalidFief},
-		{"lowering an active fief's lease below its usage (Q22)", func(t *testing.T) error {
+		{"changing a lease with no passkey approval", func(t *testing.T) error {
+			t.Helper()
+			return errOf(fiefIn(t, fiefs.StateActive).ChangeLease(lease(t, "6000"), ""))
+		}, fiefs.ErrApprovalNeeded},
+		{"lowering an active fief's lease below its usage (D-238)", func(t *testing.T) error {
 			t.Helper()
 			f := reserved(t, fiefIn(t, fiefs.StateActive), "3000")
-			return errOf(f.ChangeLease(lease(t, "2000")))
+			return errOf(f.ChangeLease(lease(t, "2000"), "passkey-1"))
 		}, fiefs.ErrNotAvailable},
 		{"proposing a fief with no ID", func(t *testing.T) error {
 			t.Helper()
@@ -200,7 +208,7 @@ func reserved(t *testing.T, f *fiefs.Fief, amount string) *fiefs.Fief {
 }
 
 // TestSuspendedFiefStillBooksTheBroker checks that a suspended fief books the
-// fills and cancellations of orders still at the broker, as P-24's suspended
+// fills and cancellations of orders still at the broker, as D-239's suspended
 // state cancels working orders and keeps holdings, and that a sale reserved
 // before the suspension exits its holdings so that it can close.
 func TestSuspendedFiefStillBooksTheBroker(t *testing.T) {
@@ -302,7 +310,7 @@ func reservedIn(t *testing.T, state fiefs.State) *fiefs.Fief {
 	return f
 }
 
-// TestRevokedFiefHandsOver checks P-24's revoked fief: fills of orders still
+// TestRevokedFiefHandsOver checks D-239's revoked fief: fills of orders still
 // at the broker, a sale's included, are booked, and a fill the cancel
 // confirmed but the broker reports after it is booked against what stays
 // reserved, with no breach. Once every order is confirmed cancelled or filled
@@ -518,7 +526,7 @@ type order bool
 func (o order) Confirmed() bool { return bool(o) }
 
 // TestFiefTopUpKeepsTheLease checks that a top-up fills the shortfall and
-// never raises the lease, which only ChangeLease does (P-24's active to
+// never raises the lease, which only ChangeLease does (D-239's active to
 // active).
 func TestFiefTopUpKeepsTheLease(t *testing.T) {
 	t.Parallel()
@@ -689,7 +697,7 @@ func TestReactivationRestoresFromWhatIsAvailable(t *testing.T) {
 	f = booked(t)(f.Sell("s-1", sale(t, 10, "1000", "1000", "10"), minFee()))
 	f = then(t)(f.ReleaseUnfilled("s-1", &fiefs.Unfilled{Units: units(10)}))
 	f = then(t)(f.Release("s-1"))
-	f = then(t)(f.Suspend(fiefs.SuspensionDrawdownBreaker))
+	f = then(t)(f.Suspend(fiefs.SuspensionDrawdownLimit))
 	if _, err := f.Reapprove(nil); !errors.Is(err, fiefs.ErrExitUncovered) {
 		t.Fatalf("a bare reapproval: err = %v; want ErrExitUncovered", err)
 	}

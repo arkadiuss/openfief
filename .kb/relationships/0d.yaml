@@ -1147,3 +1147,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-82865e4117e8
+  - type: implements
+    from: SYM-m1-execution-intent-checkmode
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T08:52:37.970Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-102f3543d050
+  - type: implements
+    from: SYM-m1-execution-intent-checkmode
+    to: REQ-fiefs-mode
+    created_at: 2026-12-23T08:52:38.006Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0834b07d15c6
+  - type: covered_by
+    from: SYM-m1-execution-intent-checkmode
+    to: TEST-execution-intent
+    created_at: 2026-12-23T08:52:38.046Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-178bf0374229
+  - type: covered_by
+    from: SYM-m1-execution-intent-checkmode
+    to: TEST-execution-mode
+    created_at: 2026-12-23T08:52:38.072Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3fffeddcd57a

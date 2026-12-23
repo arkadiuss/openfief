@@ -1231,3 +1231,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-683268fd435c
+  - type: specified_by
+    from: REQ-fiefs-drawdown-limit
+    to: SCEN-fiefs-drawdown-limit
+    created_at: 2026-12-23T08:48:34.353Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e71e80b55fb2

@@ -1168,3 +1168,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fece51ed3b02
+  - type: implements
+    from: SYM-ask-followups-internal-modelrouter-app-ask-ask-bybudget
+    to: REQ-models-ask-question-limits
+    created_at: 2026-12-22T22:56:07.114Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1ef2813d401
+  - type: covered_by
+    from: SYM-ask-followups-internal-modelrouter-app-ask-ask-bybudget
+    to: TEST-models-ask-admit-priced
+    created_at: 2026-12-22T22:56:07.165Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12e19600d6c0
+  - type: executable_for
+    from: SYM-m1-fiefs-settings-test-testapproverefuses
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T08:55:44.418Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9725de3f3f59
+  - type: executable_for
+    from: SYM-m1-fiefs-settings-test-testchangemode
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T08:55:49.524Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aeb01aff455b

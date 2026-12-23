@@ -12,7 +12,7 @@ import (
 
 // ErrExitUncovered reports reactivating a fief while one of its holdings lacks
 // its exit-fee reserve, and the reactivation neither restores it from what is
-// available nor brings a top-up the owner approved (P-12, P-13; not decided).
+// available nor brings a top-up the owner approved (D-236, D-237, D-241).
 var ErrExitUncovered = errors.New("a holding lacks its exit-fee reserve")
 
 // ExitShortfall is what one holding's exit-fee reserve lacks, for the

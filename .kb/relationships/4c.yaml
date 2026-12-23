@@ -1315,3 +1315,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ede194da955c
+  - type: implements
+    from: SYM-m1-fiefs-drawdown-fief-checkdrawdown
+    to: REQ-fiefs-drawdown-limit
+    created_at: 2026-12-23T08:51:38.794Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6862aa927811
+  - type: covered_by
+    from: SYM-m1-fiefs-drawdown-fief-checkdrawdown
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T08:51:38.905Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0032f19232b

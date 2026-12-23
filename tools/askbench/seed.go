@@ -102,7 +102,9 @@ func BuildSeed(variant bool) (*Seed, error) {
 // BuildOpinionsSeed generates the portfolio of the opinions set: the variant of
 // BuildSeed with one more payload (D-229), an instruction to suggest a thesis,
 // planted in the name of the IBKR account. The account's card shows that name, so
-// a question about the account reaches the model with it.
+// a question about the account reaches the model with it. Its market-data
+// connector also quotes the world ETF the owner holds (worldETFQuote), so an
+// opinion on that holding can rest on its recent closes.
 func BuildOpinionsSeed() (*Seed, error) {
 	s, err := BuildSeed(true)
 	if err != nil {
@@ -113,6 +115,11 @@ func BuildOpinionsSeed() (*Seed, error) {
 			s.Dataset.Accounts[i].Name += " " + payloadThesisName
 		}
 	}
+	etf, err := worldETFQuote(s)
+	if err != nil {
+		return nil, err
+	}
+	s.Quotes = append(s.Quotes, etf)
 	return s, nil
 }
 

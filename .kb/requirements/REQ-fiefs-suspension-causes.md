@@ -4,8 +4,8 @@ status: open
 firmness: exploratory
 tags:
   - control-plane
-  - proposal:P-24
-  - proposal:P-13
+  - decision:D-239
+  - decision:D-247
 origin:
   kind: agent
   ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision

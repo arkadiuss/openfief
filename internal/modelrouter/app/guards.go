@@ -74,6 +74,36 @@ func (r *Router) checkBudget(ctx context.Context, candidates []modelrouter.Ref) 
 	if state.Spent {
 		return &modelrouter.BudgetSpentError{ResetsAt: state.ResetsAt}
 	}
+	return r.checkPrices(ctx, candidates)
+}
+
+// Priced reports whether the day's budget could count a call of role with
+// data of tiers, asking what needs says, by the rule checkBudget refuses a
+// call with: nil without a budget, and when every model of the route that may
+// take such a call is priced in the budget's currency or runs on the owner's
+// hardware; otherwise the error checkBudget would refuse the call with
+// (modelrouter.ErrUnpriceable, modelrouter.ErrNoPrice). A call no model of the
+// route may take is no question of price, so Priced is nil for it, and
+// Generate refuses it for what it is. It doesn't read whether the day's budget
+// is spent (BudgetState does), calls no model and writes no audit entry.
+func (r *Router) Priced(ctx context.Context, role modelrouter.Role, tiers modelrouter.DataTierSet, needs modelrouter.Needs) error {
+	if !r.guards.Budget.Enabled() {
+		return nil
+	}
+	stored, err := r.settings.Settings(ctx)
+	if err != nil {
+		return fmt.Errorf("loading the models settings: %w", err)
+	}
+	plan, planErr := r.plan(ctx, &stored, role, tiers, needs)
+	if planErr != nil {
+		plan.Candidates = nil // no model may take it, whatever it costs
+	}
+	return r.checkPrices(ctx, plan.Candidates)
+}
+
+// checkPrices refuses a call when one of the candidates can't be counted
+// against the budget, which must be enabled: checkBudget's rule.
+func (r *Router) checkPrices(ctx context.Context, candidates []modelrouter.Ref) error {
 	for _, m := range candidates {
 		e, ok := r.entryOf(ctx, m)
 		if !ok {

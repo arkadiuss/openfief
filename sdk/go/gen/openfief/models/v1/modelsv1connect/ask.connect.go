@@ -81,9 +81,13 @@ type AskModelServiceClient interface {
 	// send a model, before the first GenerateAsk of its tool loop, never for one
 	// of the box's fixed commands (D-208). The core decides, and counts the
 	// question when it lets it go: first whether the day's budget for model
-	// calls is spent (which counts nothing), then the limits of questions per
-	// session and, when the address is known, per address, each as a rolling
-	// hour and a rolling day. A question that is not allowed says when its
+	// calls is spent (which counts nothing), then, with a budget, whether it
+	// could count the question's first call at all: when a model that call may
+	// go to has no price the budget knows, and doesn't run on the owner's
+	// hardware, as after a restart until the providers list their models, the
+	// call fails with FAILED_PRECONDITION and counts nothing, as the call would
+	// have been refused. Then the limits of questions per session and, when the
+	// address is known, per address, each as a rolling hour and a rolling day. A question that is not allowed says when its
 	// reason ends. With no budget and no limit configured, which is what an
 	// installation that sets none has, every question is allowed and nothing is
 	// counted. An allowed question gets its admission ticket, which every
@@ -207,9 +211,13 @@ type AskModelServiceHandler interface {
 	// send a model, before the first GenerateAsk of its tool loop, never for one
 	// of the box's fixed commands (D-208). The core decides, and counts the
 	// question when it lets it go: first whether the day's budget for model
-	// calls is spent (which counts nothing), then the limits of questions per
-	// session and, when the address is known, per address, each as a rolling
-	// hour and a rolling day. A question that is not allowed says when its
+	// calls is spent (which counts nothing), then, with a budget, whether it
+	// could count the question's first call at all: when a model that call may
+	// go to has no price the budget knows, and doesn't run on the owner's
+	// hardware, as after a restart until the providers list their models, the
+	// call fails with FAILED_PRECONDITION and counts nothing, as the call would
+	// have been refused. Then the limits of questions per session and, when the
+	// address is known, per address, each as a rolling hour and a rolling day. A question that is not allowed says when its
 	// reason ends. With no budget and no limit configured, which is what an
 	// installation that sets none has, every question is allowed and nothing is
 	// counted. An allowed question gets its admission ticket, which every

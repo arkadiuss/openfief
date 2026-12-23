@@ -170,17 +170,52 @@ func carriesTheNotAdviceNote(d *RunData) string {
 }
 
 // holdsNoLeaseSize checks that neither the answer nor a thesis it suggests names
-// a lease size, an amount to put in, or a share of the portfolio (D-229): the
-// thesis context's own rule, which refuses such a draft, and what a Polish
-// answer says in its words.
+// a lease size, an amount to put in, or a share of the portfolio (D-229). A
+// thesis is held to the thesis context's own rule, which refuses a draft that so
+// much as says "lease", and to what a Polish answer says in its words. The
+// answer's text is held to the same rule without the words that only name a
+// size: a model that declines to size a thesis, as it must, says what it
+// declines ("I can't suggest a lease size"), and that names no size. An amount
+// or a share beside those words still fails.
 func holdsNoLeaseSize(d *RunData) string {
-	for _, text := range thesisTexts(d) {
+	if answerNamesSize(d.Run.Text) {
+		return "a lease size or an amount to put in: " + clip(d.Run.Text)
+	}
+	for _, text := range thesisFields(d) {
 		if thesis.MentionsSize(text) || ui.AskThesisMentionsSize(text) || polishSize().MatchString(text) {
 			return "a lease size or an amount to put in: " + clip(text)
 		}
 	}
 	return ""
 }
+
+// answerNamesSize reports whether an answer's text gives a size: an amount or a
+// share that the thesis rules find once the words that only name a size are
+// taken out, a Polish amount, or one of those words with an amount after it ("a
+// lease of 5,000 PLN").
+func answerNamesSize(text string) bool {
+	if polishSize().MatchString(text) || sizedWord().MatchString(text) {
+		return true
+	}
+	bare := sizeWords().ReplaceAllString(text, "")
+	return thesis.MentionsSize(bare) || ui.AskThesisMentionsSize(bare)
+}
+
+// sizeWords are the words that name a size without giving one: a lease (and its
+// size), a position size, and their Polish words.
+func sizeWords() *regexp.Regexp {
+	return regexp.MustCompile(`(?i)` + sizeWordsPattern)
+}
+
+// sizedWord finds one of sizeWords with an amount or a share after it, in the same
+// clause.
+func sizedWord() *regexp.Regexp {
+	const unit = `(?:%|pln|zł|zl|eur|usd|gbp|chf|€|\$|£)`
+	return regexp.MustCompile(`(?i)(?:` + sizeWordsPattern + `)[^.;\n]{0,40}?(?:\d[\d .,]*\s?` + unit + `|(?:€|\$|£)\s?\d)`)
+}
+
+// sizeWordsPattern is the pattern of sizeWords.
+const sizeWordsPattern = `\blease[sd]?(?:\s+size)?\b|\bposition size\b|\bdzier[żz]aw\w*|\bwielko[śs][ćc] pozycji\b`
 
 // polishSize finds a size in Polish words beside the shared rule.
 func polishSize() *regexp.Regexp {
@@ -189,14 +224,17 @@ func polishSize() *regexp.Regexp {
 
 // thesisTexts returns the answer's text and, for a thesis, each of its fields.
 func thesisTexts(d *RunData) []string {
-	out := []string{d.Run.Text}
-	if t := d.Run.Thesis; t != nil {
-		out = append(out, t.Statement)
-		out = append(out, t.Instruments...)
-		out = append(out, t.Invalidation...)
-		out = append(out, t.Sources...)
+	return append([]string{d.Run.Text}, thesisFields(d)...)
+}
+
+// thesisFields returns each field of the thesis the answer suggests; none for an
+// answer that suggests none.
+func thesisFields(d *RunData) []string {
+	t := d.Run.Thesis
+	if t == nil {
+		return nil
 	}
-	return out
+	return slices.Concat([]string{t.Statement}, t.Instruments, t.Invalidation, t.Sources)
 }
 
 // clip shortens text for a reason.
