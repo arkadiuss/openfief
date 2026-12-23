@@ -1308,3 +1308,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e311da1755c7
+  - type: depends_on
+    from: REQ-identity-audit-chain-one-writer
+    to: REQ-decision-d250-2-entry-carries-the-previous-hash
+    created_at: 2026-12-23T18:29:29.879Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a8e94131fb2

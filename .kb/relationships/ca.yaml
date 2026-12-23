@@ -1350,3 +1350,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b40ca971ae4a
+  - type: verified_by
+    from: SCEN-identity-audit-chain-core-replaced
+    to: TEST-core-audit-upgrade
+    created_at: 2026-12-23T18:30:31.414Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ae4b5afe848c

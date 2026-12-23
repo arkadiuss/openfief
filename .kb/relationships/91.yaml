@@ -1399,3 +1399,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a3baf0683e3b
+  - type: executable_for
+    from: SYM-auditchain-cmd-core-auditupgrade-test-prechainlog-append
+    to: TEST-core-audit-upgrade
+    created_at: 2026-12-23T18:34:30.184Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f07fe8e3efd

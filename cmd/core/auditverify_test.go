@@ -35,12 +35,13 @@ func auditVerify(t *testing.T, pool *pgxpool.Pool, args ...string) (string, erro
 // headLine is the line of audit verify that names the head.
 var headLine = regexp.MustCompile(`(?m)^head (\d+:[0-9a-f]{64})$`)
 
-// startAuditWorkers starts a River client over pool that works the audit
-// queue, as a replica of the core does, until the test ends.
-func startAuditWorkers(t *testing.T, pool *pgxpool.Pool) {
+// startAuditWorkers starts a River client over pool that works the audit queue
+// into log, as a replica of the core does, until the function it returns is called or
+// the test ends.
+func startAuditWorkers(t *testing.T, pool *pgxpool.Pool, log auditLog) func() {
 	t.Helper()
 	workers := river.NewWorkers()
-	job := auditJob(identitypg.New(pool))
+	job := auditJob(log)
 	if err := job.Register(workers); err != nil {
 		t.Fatalf("registering the audit worker: %v", err)
 	}
@@ -54,11 +55,13 @@ func startAuditWorkers(t *testing.T, pool *pgxpool.Pool) {
 	if err := c.Start(t.Context()); err != nil {
 		t.Fatalf("starting the audit workers: %v", err)
 	}
-	t.Cleanup(func() {
+	stop := sync.OnceFunc(func() {
 		if err := c.Stop(context.WithoutCancel(t.Context())); err != nil {
 			t.Errorf("stopping the audit workers: %v", err)
 		}
 	})
+	t.Cleanup(stop)
+	return stop
 }
 
 // TestAuditVerifyOverEveryWriter has the outbox's workers of two replicas and
@@ -101,8 +104,8 @@ func TestAuditVerifyOverEveryWriter(t *testing.T) {
 // when every entry is in the log.
 func (f *outboxFixture) changeAtOnce(t *testing.T, n int) {
 	t.Helper()
-	startAuditWorkers(t, f.pool)
-	startAuditWorkers(t, f.pool)
+	startAuditWorkers(t, f.pool, identitypg.New(f.pool))
+	startAuditWorkers(t, f.pool, identitypg.New(f.pool))
 	entries := make([]*identity.AuditEntry, n)
 	for i := range entries {
 		entries[i] = f.entry(t, "acc-"+strconv.Itoa(i))

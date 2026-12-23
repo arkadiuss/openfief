@@ -1119,3 +1119,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4bfab121de6b
+  - type: implements
+    from: SYM-auditchain-cmd-core-auditverify-verifyaudit
+    to: REQ-decision-d250-2-a-command-verifies-the-chain
+    created_at: 2026-12-23T18:30:19.756Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e369acdf7a63

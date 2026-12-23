@@ -1476,3 +1476,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f72e41edee44
+  - type: depends_on
+    from: REQ-identity-audit-chain-link
+    to: REQ-decision-d250-2-entry-carries-the-previous-hash
+    created_at: 2026-12-23T18:29:24.594Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc5c8645c8fb

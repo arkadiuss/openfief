@@ -1427,3 +1427,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5f761fbb5a64
+  - type: implements
+    from: SYM-auditchain-identity-postgres-auditchain-insertchained
+    to: REQ-decision-d250-2-entry-carries-the-previous-hash
+    created_at: 2026-12-23T18:30:03.390Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2fe6320418e4

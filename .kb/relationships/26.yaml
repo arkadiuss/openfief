@@ -1238,3 +1238,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0dfa415705f5
+  - type: executable_for
+    from: SYM-auditchain-cmd-core-auditupgrade-test-identitymigration
+    to: TEST-core-audit-upgrade
+    created_at: 2026-12-23T18:33:59.474Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a52acf8c95df

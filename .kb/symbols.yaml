@@ -267276,6 +267276,8 @@ symbols:
       - type: covered_by
         target: TEST-identity-audit-chain-domain
       - type: implements
+        target: REQ-decision-d250-2-entry-carries-the-previous-hash
+      - type: implements
         target: REQ-identity-audit-chain-link
   - id: SYM-auditchain-identity-auditchain-audithead-string
     title: AuditHead.String
@@ -267605,6 +267607,8 @@ symbols:
       - type: covered_by
         target: TEST-identity-audit-chain-postgres
       - type: implements
+        target: REQ-decision-d250-2-a-command-verifies-the-chain
+      - type: implements
         target: REQ-identity-audit-chain-verify
   - id: SYM-auditchain-identity-postgres-auditchain-pendingaudit
     title: pendingAudit
@@ -267652,6 +267656,8 @@ symbols:
       - type: covered_by
         target: TEST-identity-audit-chain-postgres
       - type: implements
+        target: REQ-decision-d250-2-entry-carries-the-previous-hash
+      - type: implements
         target: REQ-identity-audit-chain-link
       - type: implements
         target: REQ-identity-audit-chain-one-writer
@@ -267683,6 +267689,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-identity-audit-chain-postgres
+      - type: implements
+        target: REQ-decision-d250-2-entry-carries-the-previous-hash
       - type: implements
         target: REQ-identity-audit-chain-link
       - type: implements
@@ -267974,6 +267982,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-audit-verify
+      - type: implements
+        target: REQ-decision-d250-2-a-command-verifies-the-chain
       - type: implements
         target: REQ-identity-audit-chain-verify
   - id: SYM-auditchain-cmd-core-auditverify-auditreport
@@ -268677,3 +268687,183 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-execution-mode
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-migrationfile
+    title: migrationFile
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:33:47.736Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-identitymigration
+    title: identityMigration
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:33:55.752Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-beforethechain
+    title: beforeTheChain
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:34:02.884Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-prechainlog
+    title: preChainLog
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:34:09.875Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-execer
+    title: execer
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:34:15.788Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-prechainlog-appendauditonce
+    title: preChainLog.AppendAuditOnce
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:34:21.544Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-prechainlog-append
+    title: preChainLog.append
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:34:27.223Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-outboxfixture-enqueue
+    title: outboxFixture.enqueue
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:34:32.916Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-outboxfixture-loggedas
+    title: outboxFixture.loggedAs
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:34:39.288Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-testupgradetothechainwithentrieswaiting
+    title: TestUpgradeToTheChainWithEntriesWaiting
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:34:45.604Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-outboxfixture-waitforauditjobs
+    title: outboxFixture.waitForAuditJobs
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:34:52.369Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-outboxfixture-waituntil
+    title: outboxFixture.waitUntil
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:34:59.101Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-outboxfixture-wantintact
+    title: outboxFixture.wantIntact
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:35:06.060Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-testanoldcoreaftertheupgrade
+    title: TestAnOldCoreAfterTheUpgrade
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:35:13.187Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-testanoldcoreduringtheupgrade
+    title: TestAnOldCoreDuringTheUpgrade
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:35:20.739Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-codeof
+    title: codeOf
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:35:28.733Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade

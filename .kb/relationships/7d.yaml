@@ -1483,3 +1483,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-10db2a22d752
+  - type: specified_by
+    from: REQ-decision-d250-2-a-command-verifies-the-chain
+    to: SCEN-identity-audit-chain-verify
+    created_at: 2026-12-23T18:30:09.308Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9ec0335b47d
