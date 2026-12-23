@@ -115,6 +115,19 @@ type Worker struct {
 	log  *slog.Logger
 }
 
+// New returns the worker over late and the periodic job that asks for the
+// weekly turn on schedule; cmd/core hands both to the River client.
+func New(late *Late, weekly river.PeriodicSchedule, log *slog.Logger) (*Worker, *river.PeriodicJob, error) {
+	if late == nil || weekly == nil || log == nil {
+		return nil, nil, fmt.Errorf("%w: a runner, a schedule and a logger", ErrInvalidJob)
+	}
+	periodic := river.NewPeriodicJob(weekly, func() (river.JobArgs, *river.InsertOpts) {
+		args, opts := WeeklyJob()
+		return args, opts
+	}, &river.PeriodicJobOpts{ID: RunMaintainer{}.Kind()})
+	return &Worker{late: late, log: log}, periodic, nil
+}
+
 // Timeout bounds a run to RunTimeout.
 func (*Worker) Timeout(*river.Job[RunMaintainer]) time.Duration { return RunTimeout }
 
@@ -175,19 +188,6 @@ func (e *JobError) Error() string { return "maintainer job: " + e.Safe }
 
 // ErrInvalidJob reports a job built without what it needs.
 var ErrInvalidJob = errors.New("invalid maintainer job")
-
-// New returns the worker over late and the periodic job that asks for the
-// weekly turn on schedule; cmd/core hands both to the River client.
-func New(late *Late, weekly river.PeriodicSchedule, log *slog.Logger) (*Worker, *river.PeriodicJob, error) {
-	if late == nil || weekly == nil || log == nil {
-		return nil, nil, fmt.Errorf("%w: a runner, a schedule and a logger", ErrInvalidJob)
-	}
-	periodic := river.NewPeriodicJob(weekly, func() (river.JobArgs, *river.InsertOpts) {
-		args, opts := WeeklyJob()
-		return args, opts
-	}, &river.PeriodicJobOpts{ID: RunMaintainer{}.Kind()})
-	return &Worker{late: late, log: log}, periodic, nil
-}
 
 // WeeklyJob is what the schedule inserts: the weekly turn, with the week's
 // attempts (app.WeeklyAttempts), the later ones after NextRetry's delays. A

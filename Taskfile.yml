@@ -6,13 +6,13 @@ version: '3'
 vars:
   # Tool versions are pinned here; the `# renovate:` comments let Renovate update them (renovate.json).
   # renovate: datasource=go depName=github.com/golangci/golangci-lint/v2
-  GOLANGCI_LINT_VERSION: v2.15.0
+  GOLANGCI_LINT_VERSION: v2.16.0
   # renovate: datasource=go depName=golang.org/x/vuln
   GOVULNCHECK_VERSION: v1.9.0
   # renovate: datasource=go depName=github.com/evilmartians/lefthook/v2
-  LEFTHOOK_VERSION: v2.2.2
+  LEFTHOOK_VERSION: v2.3.3
   # renovate: datasource=go depName=github.com/go-task/task/v3
-  TASK_VERSION: v3.54.0
+  TASK_VERSION: v3.55.0
   # renovate: datasource=go depName=github.com/rhysd/actionlint
   ACTIONLINT_VERSION: v1.7.12
   # renovate: datasource=go depName=github.com/CycloneDX/cyclonedx-gomod
@@ -20,9 +20,9 @@ vars:
   # renovate: datasource=go depName=sigs.k8s.io/controller-tools
   CONTROLLER_GEN_VERSION: v0.23.0
   # The API server and etcd of the operator's envtest suite; scripts/envtest-assets.sh pins their checksums.
-  ENVTEST_K8S_VERSION: 1.36.2
+  ENVTEST_K8S_VERSION: 1.37.0
   # renovate: datasource=go depName=github.com/gohugoio/hugo
-  HUGO_VERSION: v0.168.0
+  HUGO_VERSION: v0.172.4
   # zed checks the authorization model's SpiceDB schema against its assertions (authz/, D-164).
   # renovate: datasource=go depName=github.com/authzed/zed
   ZED_VERSION: v1.2.1
@@ -33,7 +33,7 @@ vars:
   # renovate: datasource=go depName=github.com/authzed/spicedb
   SPICEDB_VERSION: v1.57.1
   # renovate: datasource=go depName=github.com/bufbuild/buf
-  BUF_VERSION: v1.75.0
+  BUF_VERSION: v1.76.0
   # The code generators must match the runtime versions in sdk/go/go.mod (google.golang.org/protobuf, connectrpc.com/connect).
   # renovate: datasource=go depName=google.golang.org/protobuf
   PROTOC_GEN_GO_VERSION: v1.36.12
@@ -42,11 +42,11 @@ vars:
   # Demo machine automation (docs/dev/demo.md): the Hetzner Cloud CLI, kustomize for the GitOps manifests,
   # and gojq for JSON and YAML in the scripts.
   # renovate: datasource=go depName=github.com/hetznercloud/cli
-  HCLOUD_VERSION: v1.70.1
+  HCLOUD_VERSION: v1.72.1
   # renovate: datasource=go depName=sigs.k8s.io/kustomize/kustomize/v5
   KUSTOMIZE_VERSION: v5.8.3
   # renovate: datasource=go depName=github.com/itchyny/gojq
-  GOJQ_VERSION: v0.12.19
+  GOJQ_VERSION: v0.12.21
   # crane tags an unchanged image's signed digest for a new commit in CI (task image:carry).
   # renovate: datasource=go depName=github.com/google/go-containerregistry
   CRANE_VERSION: v0.22.1
