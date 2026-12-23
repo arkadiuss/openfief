@@ -1371,3 +1371,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cfc34df59cdd
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvalends-approvaltable-limitidle
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T23:17:51.061Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f6aece3ed6a
+  - type: implements
+    from: SYM-approval-identity-postgres-approvalends-approvaltable-limitidle
+    to: REQ-identity-approval-end-stands
+    created_at: 2026-12-23T23:17:51.097Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b55acbff4c4f

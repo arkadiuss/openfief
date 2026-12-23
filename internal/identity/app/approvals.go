@@ -25,6 +25,7 @@ type Approvals struct {
 	verifier ApprovalVerifier
 	audit    EntryQueue
 	kinds    ApprovalKinds
+	hung     *hungEnders
 	now      func() time.Time
 	random   io.Reader
 }
@@ -37,7 +38,7 @@ func NewApprovals(store ApprovalStore, verifier ApprovalVerifier, audit EntryQue
 	if random == nil {
 		random = rand.Reader
 	}
-	return &Approvals{store: store, verifier: verifier, audit: audit, kinds: maps.Clone(kinds), now: now, random: random}
+	return &Approvals{store: store, verifier: verifier, audit: audit, kinds: maps.Clone(kinds), now: now, random: random, hung: newHungEnders()}
 }
 
 // Request asks the owner to approve item, until its kind's lifetime ends or

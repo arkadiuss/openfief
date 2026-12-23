@@ -87,6 +87,9 @@ type ApprovalEnds interface {
 	// ClaimEnd counts one more try of owed and sets the next to next, and reports
 	// whether it did: not when it was tried since owed was read, or is settled.
 	ClaimEnd(ctx context.Context, owed *identity.OwedEnd, next time.Time) (bool, error)
+	// LimitIdle has the database end the transaction ctx carries, and give back
+	// what it locked, once it sat idle for limit.
+	LimitIdle(ctx context.Context, limit time.Duration) error
 	// SettleEnd notes that the end of the approval id is no longer owed, or fails
 	// with an error wrapping ErrEndSettled when it wasn't. Inside a transaction it
 	// waits for another that settles it, so only one of two succeeds.

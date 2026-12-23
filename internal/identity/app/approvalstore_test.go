@@ -153,6 +153,9 @@ func (m *memAuthStore) ClaimEnd(_ context.Context, owed *identity.OwedEnd, next 
 	return true, nil
 }
 
+// LimitIdle does nothing: this store has no locks to give back.
+func (*memAuthStore) LimitIdle(context.Context, time.Duration) error { return nil }
+
 func (m *memAuthStore) SettleEnd(_ context.Context, id identity.ApprovalID) error {
 	m.mu.Lock()
 	defer m.mu.Unlock()

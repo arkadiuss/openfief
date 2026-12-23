@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"sync"
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/identity"
@@ -22,6 +23,8 @@ const (
 	ownerPatience = 5 * time.Second
 	// owedPage is how many owed ends SettleEnds reads at a time.
 	owedPage = 100
+	// maxHung is how many ends of one kind may hang at once (hungEnders).
+	maxHung = 2
 )
 
 // Errors of an ApprovalEnder that didn't return as it should.
@@ -45,12 +48,13 @@ type ends struct {
 	store ApprovalStore
 	kinds ApprovalKinds
 	now   func() time.Time
+	hung  *hungEnders
 }
 
 // claim counts one more try of owed and sets the next, and reports whether this
 // try is the caller's: not when another one was first.
 //
-// It commits before the context is asked (letGo). So of two replicas one asks,
+// It commits before the context is asked (letGoApart). So of two replicas one asks,
 // and a core that stops halfway doesn't try again at once.
 func (e *ends) claim(ctx context.Context, owed *identity.OwedEnd) (bool, error) {
 	won, err := e.store.ClaimEnd(ctx, owed, e.now().UTC().Add(owed.Pause()))
@@ -60,17 +64,70 @@ func (e *ends) claim(ctx context.Context, owed *identity.OwedEnd) (bool, error) 
 	return won, nil
 }
 
-// letGo has the context that asked for the ended approval id let go, and notes
-// that it did, in one transaction, or a savepoint of the one ctx carries. When
-// something else noted it first, what the context did here is rolled back: it
-// counts once.
-func (e *ends) letGo(ctx context.Context, id identity.ApprovalID) error {
+// letGoApart has the context that asked for the ended approval id let go, in a
+// transaction of its own, and waits for it no longer than it may take.
+//
+// A goroutine owns that transaction from its start to its end, so when the wait
+// is over nothing else touches it: an ApprovalEnder that ignores its limit is
+// left alone with it, and when it returns after all, what it did is rolled back.
+// Until then the database ends the transaction, and gives back what it locked,
+// and the ApprovalEnder counts as hung (hungEnders).
+func (e *ends) letGoApart(ctx context.Context, id identity.ApprovalID) error {
+	ended, err := e.store.Approval(ctx, id)
+	if err != nil {
+		return fmt.Errorf("reading approval %s: %w", id, err)
+	}
+	kind := ended.Request.Item.Kind
+	if e.hung.has(id, kind) {
+		return fmt.Errorf("%w: it hasn't returned since an earlier try", ErrEnderTimeout)
+	}
+	patience := e.kinds.enderTimeout(kind) + enderGrace
+	try := &enderTry{id: id, kind: kind, done: make(chan error, 1)}
+	go func() {
+		err := ErrEnderPanicked
+		defer func() {
+			if recover() != nil { // what it says may quote a record (GR-12)
+				err = ErrEnderPanicked
+			}
+			e.hung.returned(try)
+			try.done <- err
+		}()
+		err = within(ctx, e.store, func(ctx context.Context) error {
+			if limitErr := e.store.LimitIdle(ctx, patience); limitErr != nil {
+				return fmt.Errorf("limiting the transaction: %w", limitErr)
+			}
+			return e.letGo(ctx, &ended)
+		})
+	}()
+	return e.await(ctx, try, patience)
+}
+
+// await returns how try went, or ErrEnderTimeout once patience is over, or a
+// grace after ctx is.
+func (e *ends) await(ctx context.Context, try *enderTry, patience time.Duration) error {
+	ctx, cancel := context.WithTimeout(ctx, patience-enderGrace)
+	defer cancel()
+	select {
+	case err := <-try.done:
+		return err
+	case <-ctx.Done():
+	}
+	select { // one that heeds ctx is about to return
+	case err := <-try.done:
+		return err
+	case <-time.After(enderGrace):
+		e.hung.add(try)
+		return ErrEnderTimeout
+	}
+}
+
+// letGo has the context that asked for ended let go, and notes that it did, in
+// one transaction, or a savepoint of the one ctx carries. When something else
+// noted it first, what the context did here is rolled back: it counts once.
+func (e *ends) letGo(ctx context.Context, ended *identity.Approval) error {
+	id := ended.Request.ID
 	err := within(ctx, e.store, func(ctx context.Context) error {
-		ended, err := e.store.Approval(ctx, id)
-		if err != nil {
-			return fmt.Errorf("reading approval %s: %w", id, err)
-		}
-		if err := e.kinds.ended(ctx, &ended); err != nil {
+		if err := e.kinds.ended(ctx, ended); err != nil {
 			return err
 		}
 		if err := e.store.SettleEnd(ctx, id); err != nil {
@@ -82,6 +139,58 @@ func (e *ends) letGo(ctx context.Context, id identity.ApprovalID) error {
 		return nil
 	}
 	return err
+}
+
+// enderTry is one try of letGoApart.
+type enderTry struct {
+	id       identity.ApprovalID
+	kind     identity.ApprovalKind
+	done     chan error
+	returned bool // guarded by hungEnders.mu
+}
+
+// hungEnders are the tries whose ApprovalEnder outlived its limit and still
+// runs. Each keeps a goroutine and a database connection, so there are few: the
+// same end isn't tried again meanwhile, nor any of a kind that has maxHung.
+type hungEnders struct {
+	mu    sync.Mutex
+	tries map[identity.ApprovalID]*enderTry
+}
+
+func newHungEnders() *hungEnders {
+	return &hungEnders{tries: map[identity.ApprovalID]*enderTry{}}
+}
+
+// has reports whether the end of the approval id, of kind, can't be tried now.
+func (h *hungEnders) has(id identity.ApprovalID, kind identity.ApprovalKind) bool {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	n := 0
+	for _, t := range h.tries {
+		if t.kind == kind {
+			n++
+		}
+	}
+	return h.tries[id] != nil || n >= maxHung
+}
+
+// add counts t as hung, unless it returned just now.
+func (h *hungEnders) add(t *enderTry) {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	if !t.returned {
+		h.tries[t.id] = t
+	}
+}
+
+// returned notes that t is over, hung or not.
+func (h *hungEnders) returned(t *enderTry) {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	t.returned = true
+	if h.tries[t.id] == t {
+		delete(h.tries, t.id)
+	}
 }
 
 // oweEnd notes in the transaction ctx carries that the context that asked for
@@ -103,10 +212,10 @@ func oweEnd(ctx context.Context, store ApprovalEnds, kinds ApprovalKinds, next *
 func (a *Auth) letGoSoon(ctx context.Context, ids ...identity.ApprovalID) {
 	ctx, cancel := context.WithTimeout(ctx, ownerPatience)
 	defer cancel()
-	e := ends{store: a.store, kinds: a.kinds, now: a.now}
+	e := ends{store: a.store, kinds: a.kinds, now: a.now, hung: a.hung}
 	for _, id := range ids {
 		won, err := e.claim(ctx, &identity.OwedEnd{ID: id})
-		if err != nil || (won && e.letGo(ctx, id) != nil && ctx.Err() != nil) {
+		if err != nil || (won && e.letGoApart(ctx, id) != nil && ctx.Err() != nil) {
 			return // no time or no database left for the others
 		}
 	}
@@ -119,7 +228,7 @@ func (a *Auth) letGoSoon(ctx context.Context, ids ...identity.ApprovalID) {
 // keep the others waiting. Several replicas may run it at once.
 func (a *Approvals) SettleEnds(ctx context.Context) ([]FailedEnd, error) {
 	var (
-		e      = ends{store: a.store, kinds: a.kinds, now: a.now}
+		e      = ends{store: a.store, kinds: a.kinds, now: a.now, hung: a.hung}
 		now    = a.now().UTC()
 		failed []FailedEnd
 	)
@@ -152,7 +261,7 @@ func (e *ends) tryAll(ctx context.Context, owed []identity.OwedEnd) ([]FailedEnd
 		if !won {
 			continue
 		}
-		if why := e.letGo(ctx, owed[i].ID); why != nil {
+		if why := e.letGoApart(ctx, owed[i].ID); why != nil {
 			failed = append(failed, FailedEnd{OwedEnd: owed[i], Err: why})
 		}
 	}
@@ -168,43 +277,47 @@ func (a *Approvals) settleSubject(ctx context.Context, item *identity.ApprovalIt
 	if err != nil {
 		return fmt.Errorf("looking for owed ends: %w", err)
 	}
-	e := ends{store: a.store, kinds: a.kinds, now: a.now}
+	e := ends{store: a.store, kinds: a.kinds, now: a.now, hung: a.hung}
 	for _, id := range owed {
-		if err := e.letGo(ctx, id); err != nil {
+		ended, err := a.store.Approval(ctx, id)
+		if err != nil {
+			return fmt.Errorf("reading approval %s: %w", id, err)
+		}
+		if err := e.letGo(ctx, &ended); err != nil {
 			return err
 		}
 	}
 	return nil
 }
 
-// askEnder has ender let go for ended within limit. It runs apart, so one that
-// panics or never returns ends neither the core nor the caller's wait; what it
-// did is then the caller's to roll back.
-func askEnder(ctx context.Context, ender ApprovalEnder, next *identity.Approval, limit time.Duration) error {
+// askEnder has ender let go for ended within limit, and fails when it panics or
+// returns later than that, whatever it says then.
+func askEnder(ctx context.Context, ender ApprovalEnder, ended *identity.Approval, limit time.Duration) error {
 	ctx, cancel := context.WithTimeout(ctx, limit)
 	defer cancel()
-	ended, done := *next, make(chan error, 1) // its own copy, which it may keep
-	go func() {
-		err := ErrEnderPanicked
+	if err := callEnder(ctx, ender, ended); err != nil {
+		return err
+	}
+	if ctx.Err() != nil {
+		return ErrEnderTimeout
+	}
+	return nil
+}
+
+// callEnder calls ender with its own copy of approval, and reports a panic as
+// ErrEnderPanicked.
+func callEnder(ctx context.Context, ender ApprovalEnder, approval *identity.Approval) error {
+	ended, err := *approval, ErrEnderPanicked
+	func() {
 		defer func() {
 			if recover() != nil { // what it says may quote a record (GR-12)
 				err = ErrEnderPanicked
 			}
-			done <- err
 		}()
 		err = ender.ApprovalEnded(ctx, &ended)
 	}()
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
+	if err != nil {
+		return fmt.Errorf("letting go: %w", err)
 	}
-	// One that heeds its context is about to return, and may still be using the
-	// transaction.
-	select {
-	case err := <-done:
-		return err
-	case <-time.After(enderGrace):
-		return ErrEnderTimeout
-	}
+	return nil
 }

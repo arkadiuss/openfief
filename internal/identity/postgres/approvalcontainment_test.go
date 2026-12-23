@@ -41,15 +41,15 @@ func (w *approvalWorld) sql(ctx context.Context, sql string) error {
 // stays; and that it is asked again after a pause until it lets go, once.
 func TestBrokenConsumerNeverKeepsAPasskey(t *testing.T) {
 	t.Parallel()
-	never := make(chan struct{})
-	t.Cleanup(func() { close(never) })
-	for name := range (*approvalWorld)(nil).brokenParts(never) {
+	for name := range (*approvalWorld)(nil).brokenParts(nil) {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
 			w := newApprovalWorld(t)
 			w.addPasskey(t)
-			w.serve(t, app.ApprovalKinds{"test.change": {Lifetime: time.Hour, Ender: w, EnderTimeout: 200 * time.Millisecond}})
+			kinds := app.ApprovalKinds{"test.change": {Lifetime: time.Hour, Ender: w, EnderTimeout: 200 * time.Millisecond}}
+			w.serve(t, kinds)
 			var (
+				never  = make(chan struct{})
 				broken = w.brokenParts(never)[name]
 				works  atomic.Bool
 				asked  atomic.Int32
@@ -63,6 +63,7 @@ func TestBrokenConsumerNeverKeepsAPasskey(t *testing.T) {
 			}
 			id := w.approved(t, testItem("subject-1", "b"))
 			w.wantContained(t, id)
+			w.wantFiefFree(t)
 			if failed, err := w.approvals.SettleEnds(t.Context()); err != nil || len(failed) != 0 || asked.Load() != 1 {
 				t.Errorf("SettleEnds at once left %+v, %v, asking %d times; want a pause first", failed, err, asked.Load())
 			}
@@ -70,7 +71,9 @@ func TestBrokenConsumerNeverKeepsAPasskey(t *testing.T) {
 			w.wantLetGo(t, id, identity.ApprovalWithdrawn, 0)
 
 			works.Store(true)
-			w.settle(t, 0) // too early: two minutes come after the second try
+			close(never)      // what it wrote then must not stay
+			w.serve(t, kinds) // a core started anew, which asks it again
+			w.settle(t, 0)    // too early: two minutes come after the second try
 			w.wantLetGo(t, id, identity.ApprovalWithdrawn, 0)
 			w.settle(t, 0)
 			w.settle(t, 0)
@@ -79,6 +82,17 @@ func TestBrokenConsumerNeverKeepsAPasskey(t *testing.T) {
 				t.Errorf("the consumer was asked %d times, want 3", n)
 			}
 		})
+	}
+}
+
+// wantFiefFree checks that the consumer's record, which its part locked, is
+// soon free for a kill, though that part may still run.
+func (w *approvalWorld) wantFiefFree(t *testing.T) {
+	t.Helper()
+	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
+	defer cancel()
+	if _, err := w.kill(ctx, testItem("another", "b"), func() {}); err != nil {
+		t.Errorf("a kill of another subject: %v", err)
 	}
 }
 

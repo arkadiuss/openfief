@@ -2,6 +2,7 @@ package app_test
 
 import (
 	"context"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -27,6 +28,7 @@ func brokenEnders(hang <-chan struct{}) map[string]struct {
 		"fails":          {func(context.Context) error { return errStuck }, errStuck},
 		"panics":         {func(context.Context) error { panic("a reservation") }, app.ErrEnderPanicked},
 		"waits too long": {func(ctx context.Context) error { <-ctx.Done(); return wrap(ctx.Err()) }, context.DeadlineExceeded},
+		"returns late":   {func(ctx context.Context) error { <-ctx.Done(); return nil }, app.ErrEnderTimeout},
 		"never returns":  {func(context.Context) error { <-hang; return nil }, app.ErrEnderTimeout},
 	}
 }
@@ -76,13 +78,13 @@ func testBrokenEnder(t *testing.T, ender enderFunc, want error, tt *end) {
 	f.wantTold(t, string(id)+" "+string(tt.state))
 }
 
-// TestBrokenEnderFailsItsOwnContext checks that a context that panics or hangs
-// as it lets go in its own call has that call fail, and nothing else.
+// TestBrokenEnderFailsItsOwnContext checks that a context that panics or takes
+// too long as it lets go in its own call has that call fail, and nothing else.
 func TestBrokenEnderFailsItsOwnContext(t *testing.T) {
 	t.Parallel()
-	hang := make(chan struct{})
-	t.Cleanup(func() { close(hang) })
-	for name, broken := range brokenEnders(hang) {
+	all := brokenEnders(nil)
+	delete(all, "never returns") // nobody but the context can end its own transaction
+	for name, broken := range all {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
 			f := newApprovalFixture(t)
@@ -92,6 +94,49 @@ func TestBrokenEnderFailsItsOwnContext(t *testing.T) {
 			wantErr(t, "Void", err, broken.want)
 			f.wantState(t, id, identity.ApprovalOpen)
 		})
+	}
+}
+
+// TestHungEndersAreFew checks that an ender that never returns is not called
+// again for the same approval, that a kind with two such is not asked for a
+// third, and that another kind is; and that they are asked again once they
+// returned.
+func TestHungEndersAreFew(t *testing.T) {
+	t.Parallel()
+	var (
+		f     = newApprovalFixture(t)
+		hang  = make(chan struct{})
+		asked atomic.Int32
+		hangs = enderFunc(func(context.Context) error { asked.Add(1); <-hang; return nil })
+		other = *changeItem("subject-9", "b")
+	)
+	other.Kind = "test.other"
+	f.serve(app.ApprovalKinds{
+		kindChange: {Lifetime: lifetime, Ender: hangs, EnderTimeout: time.Millisecond},
+		other.Kind: {Lifetime: lifetime, Ender: f.ended},
+	})
+	for _, subject := range []string{"subject-1", "subject-2", "subject-3"} {
+		f.request(t, changeItem(subject, "b"))
+	}
+	id := f.request(t, &other)
+	f.clock.set(f.clock.now().Add(lifetime))
+	_, err := f.approvals.ExpireDue(t.Context())
+	must(t, "ExpireDue", err)
+	for range 2 {
+		if left := f.settle(t); len(left) != 3 || asked.Load() != 2 {
+			t.Errorf("SettleEnds left %d, asking %d times; want 3 left and 2 asked", len(left), asked.Load())
+		}
+	}
+	f.wantTold(t, string(id)+" expired")
+	close(hang)
+	deadline := time.Now().Add(10 * time.Second)
+	for asked.Load() < 5 && time.Now().Before(deadline) {
+		f.clock.set(f.clock.now().Add(time.Hour))
+		_, err := f.approvals.SettleEnds(t.Context())
+		must(t, "SettleEnds", err)
+	}
+	if n := asked.Load(); n < 5 {
+		t.Errorf("asked %d times once they returned, want each of the three again", n)
 	}
 }
 

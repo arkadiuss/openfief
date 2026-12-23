@@ -65,7 +65,8 @@ type ApprovalRules struct {
 //
 // What the context itself ends, by a new request, Approvals.Withdraw or
 // Approvals.Void, it lets go of in its own transaction, before the end is
-// stored: there it fails with it. A new request also waits for what is still
+// stored: there it fails with it, and hangs with it when it ignores its limit,
+// since only the context can end its own transaction. A new request also waits for what is still
 // owed for the same subject.
 //
 // ended is the approval as it ends: its State says how. It lets go of what is
@@ -116,6 +117,11 @@ func (k ApprovalKinds) owes(kind identity.ApprovalKind) bool {
 	return !served || rules.Ender != nil
 }
 
+// enderTimeout returns how long the ApprovalEnder of kind may take.
+func (k ApprovalKinds) enderTimeout(kind identity.ApprovalKind) time.Duration {
+	return min(cmp.Or(k[kind].EnderTimeout, DefaultEnderTimeout), maxEnderTimeout)
+}
+
 // ended has the context that asked let go of what it holds for next, a request
 // that ended or is about to, in the transaction ctx carries. It fails for a kind
 // the core doesn't serve.
@@ -128,7 +134,7 @@ func (k ApprovalKinds) ended(ctx context.Context, next *identity.Approval) error
 	if rules.Ender == nil {
 		return nil
 	}
-	if err := askEnder(ctx, rules.Ender, next, min(cmp.Or(rules.EnderTimeout, DefaultEnderTimeout), maxEnderTimeout)); err != nil {
+	if err := askEnder(ctx, rules.Ender, next, k.enderTimeout(kind)); err != nil {
 		return fmt.Errorf("the context that asked for approval %s, as it ends: %w", next.Request.ID, err)
 	}
 	return nil

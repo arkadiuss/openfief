@@ -276941,3 +276941,212 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-identity-approval-containment-app
+  - id: SYM-approval-identity-app-approvalcontainment-test-testhungendersarefew
+    title: TestHungEndersAreFew
+    status: active
+    sourceFile: internal/identity/app/approvalcontainment_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-23T23:16:36.049Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-containment-app
+  - id: SYM-approval-identity-app-approvalstore-test-memauthstore-limitidle
+    title: memAuthStore.LimitIdle
+    status: active
+    sourceFile: internal/identity/app/approvalstore_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-23T23:16:41.373Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-containment-app
+  - id: SYM-approval-identity-postgres-approvalcontainment-test-approvalworld-wantfieffree
+    title: approvalWorld.wantFiefFree
+    status: active
+    sourceFile: internal/identity/postgres/approvalcontainment_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-23T23:16:46.572Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-containment-postgres
+  - id: SYM-approval-identity-app-approvalends-ends-letgoapart
+    title: ends.letGoApart
+    status: active
+    sourceFile: internal/identity/app/approvalends.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-23T23:16:51.877Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-containment-app
+      - type: covered_by
+        target: TEST-identity-approval-containment-postgres
+      - type: implements
+        target: REQ-identity-approval-end-stands
+  - id: SYM-approval-identity-app-approvalends-ends-await
+    title: ends.await
+    status: active
+    sourceFile: internal/identity/app/approvalends.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-23T23:16:57.362Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-containment-app
+      - type: covered_by
+        target: TEST-identity-approval-containment-postgres
+      - type: implements
+        target: REQ-identity-approval-end-stands
+  - id: SYM-approval-identity-app-approvalends-endertry
+    title: enderTry
+    status: active
+    sourceFile: internal/identity/app/approvalends.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-23T23:17:02.638Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-containment-app
+      - type: covered_by
+        target: TEST-identity-approval-containment-postgres
+      - type: implements
+        target: REQ-identity-approval-end-stands
+  - id: SYM-approval-identity-app-approvalends-hungenders
+    title: hungEnders
+    status: active
+    sourceFile: internal/identity/app/approvalends.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-23T23:17:07.780Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-containment-app
+      - type: covered_by
+        target: TEST-identity-approval-containment-postgres
+      - type: implements
+        target: REQ-identity-approval-end-stands
+  - id: SYM-approval-identity-app-approvalends-newhungenders
+    title: newHungEnders
+    status: active
+    sourceFile: internal/identity/app/approvalends.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-23T23:17:13.041Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-containment-app
+      - type: covered_by
+        target: TEST-identity-approval-containment-postgres
+      - type: implements
+        target: REQ-identity-approval-end-stands
+  - id: SYM-approval-identity-app-approvalends-hungenders-has
+    title: hungEnders.has
+    status: active
+    sourceFile: internal/identity/app/approvalends.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-23T23:17:19.232Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-containment-app
+      - type: covered_by
+        target: TEST-identity-approval-containment-postgres
+      - type: implements
+        target: REQ-identity-approval-end-stands
+  - id: SYM-approval-identity-app-approvalends-hungenders-add
+    title: hungEnders.add
+    status: active
+    sourceFile: internal/identity/app/approvalends.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-23T23:17:25.923Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-containment-app
+      - type: covered_by
+        target: TEST-identity-approval-containment-postgres
+      - type: implements
+        target: REQ-identity-approval-end-stands
+  - id: SYM-approval-identity-app-approvalends-hungenders-returned
+    title: hungEnders.returned
+    status: active
+    sourceFile: internal/identity/app/approvalends.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-23T23:17:31.804Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-containment-app
+      - type: covered_by
+        target: TEST-identity-approval-containment-postgres
+      - type: implements
+        target: REQ-identity-approval-end-stands
+  - id: SYM-approval-identity-app-approvalends-callender
+    title: callEnder
+    status: active
+    sourceFile: internal/identity/app/approvalends.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-23T23:17:37.245Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-containment-app
+      - type: covered_by
+        target: TEST-identity-approval-containment-postgres
+      - type: implements
+        target: REQ-identity-approval-end-stands
+  - id: SYM-approval-identity-app-approvalkinds-approvalkinds-endertimeout
+    title: ApprovalKinds.enderTimeout
+    status: active
+    sourceFile: internal/identity/app/approvalkinds.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-23T23:17:42.424Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-containment-app
+      - type: covered_by
+        target: TEST-identity-approval-containment-postgres
+      - type: implements
+        target: REQ-identity-approval-end-stands
+  - id: SYM-approval-identity-postgres-approvalends-approvaltable-limitidle
+    title: approvalTable.LimitIdle
+    status: active
+    sourceFile: internal/identity/postgres/approvalends.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-23T23:17:48.223Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-containment-postgres
+      - type: implements
+        target: REQ-identity-approval-end-stands

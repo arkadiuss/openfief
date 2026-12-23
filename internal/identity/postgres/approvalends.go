@@ -3,6 +3,7 @@ package postgres
 import (
 	"context"
 	"fmt"
+	"strconv"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -64,6 +65,16 @@ func (t approvalTable) ClaimEnd(ctx context.Context, owed *identity.OwedEnd, nex
 		return false, fmt.Errorf("claiming the owed end of approval %s: %w", owed.ID, err)
 	}
 	return tag.RowsAffected() == 1, nil
+}
+
+// LimitIdle has PostgreSQL end the session, and with it the transaction ctx
+// carries, once it sat idle in it for limit. It holds until the transaction
+// ends, in place of the connection's own setting.
+func (t approvalTable) LimitIdle(ctx context.Context, limit time.Duration) error {
+	if _, err := t.on(ctx).Exec(ctx, `SELECT set_config('idle_in_transaction_session_timeout', $1, true)`, strconv.FormatInt(limit.Milliseconds(), 10)); err != nil {
+		return fmt.Errorf("limiting how long a transaction may sit idle: %w", err)
+	}
+	return nil
 }
 
 // SettleEnd notes that the end of the approval id is no longer owed, or fails
