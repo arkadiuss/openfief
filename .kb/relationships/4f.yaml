@@ -1245,3 +1245,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d15521cc4da4
+  - type: implements
+    from: SYM-m1-fiefs-exit-budget-cutlack
+    to: REQ-fiefs-reactivation-needs-exit-reserve
+    created_at: 2026-12-23T05:18:28.758Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f318626e0ca
+  - type: covered_by
+    from: SYM-m1-fiefs-exit-budget-cutlack
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T05:18:28.796Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-518ef3623b21
+  - type: covered_by
+    from: SYM-m1-fiefs-exit-budget-cutlack
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T05:18:28.825Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d007001ddaf

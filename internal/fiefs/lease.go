@@ -70,6 +70,10 @@ func (l Lease) Currency() kernel.Currency { return l.amount.Currency() }
 // be pure: the same units and price always cost the same fee. A fee the
 // broker charges above it is booked, with BreachPastFeeSchedule: the table is
 // stale (P-13, not decided).
+//
+// It takes no instrument: one table serves every instrument the fief trades.
+// Per-instrument fees wait for M1's choice of broker, whose table says
+// whether they are needed.
 type FeeSchedule interface {
 	Fee(units kernel.Quantity, price kernel.Money) (kernel.Money, error)
 }
@@ -104,6 +108,16 @@ type Reservation struct {
 	// to the holding pro rata; for a sale, the holding's exit-fee reserve it
 	// claimed for the units it sells, which pays its fills' fees first.
 	Exit kernel.Money
+	// Unsold are a sale's units that a confirmed cancel gave back to the
+	// holding (ReleaseUnfilled): Release returns what is left of the
+	// exit-fee reserve it claimed to the holding for them.
+	Unsold kernel.Quantity
+	// claimed is the exit-fee reserve a sale claimed for claimedUnits, its
+	// units, when it was reserved: what its unsold units lack once fees
+	// spent more of it than its sold units' share is measured against them
+	// (Reservation.lacks).
+	claimed      kernel.Money
+	claimedUnits kernel.Quantity
 }
 
 // Uses returns how much of the lease r uses: its notional and its exit-fee
@@ -185,7 +199,11 @@ type Budget struct {
 	shortfall    kernel.Money
 	units        map[ledger.Instrument]kernel.Quantity
 	exit         map[ledger.Instrument]kernel.Money
-	booked       map[FillID]bool
+	// lack is, per holding, what its exit-fee reserve lacks since released
+	// sales spent more of it on fees than their sold units' share
+	// (ExitShortfalls).
+	lack   map[ledger.Instrument]kernel.Money
+	booked map[FillID]bool
 }
 
 // NewBudget returns the budget of a fief that has just opened its lease:
@@ -315,7 +333,7 @@ func (b *Budget) ReserveSale(id ReservationID, s *SaleReservation, fees FeeSched
 	if s.Units.Equal(free) {
 		own = smaller(own, b.Available())
 	}
-	res := Reservation{ID: id, Sale: true, Instrument: s.Instrument, Units: s.Units, Limit: s.Limit, Notional: own, Exit: claim}
+	res := Reservation{ID: id, Sale: true, Instrument: s.Instrument, Units: s.Units, Limit: s.Limit, Notional: own, Exit: claim, claimed: claim, claimedUnits: s.Units}
 	out, err := b.add(&res, own)
 	if err != nil {
 		return Budget{}, err
@@ -330,10 +348,12 @@ func (b *Budget) ReserveSale(id ReservationID, s *SaleReservation, fees FeeSched
 // rejected by the broker. It releases what the reservation itself still held,
 // and a buy's exit-fee reserve of units it did not buy. A sale gives its units
 // back to what can be sold; the exit-fee reserve it claimed and did not spend
-// on fees goes back to the holding while any of its units are unsold, and is
-// released once all of them are sold, as the exit it was reserved for is
-// done. A release only ever lowers the usage, or leaves it, and raises no
-// breach.
+// on fees goes back to the holding, whole, while any of its units are unsold
+// or a confirmed cancel gave some back (Reservation.Unsold), and is released
+// once all of them are sold, as the exit it was reserved for is done; what it
+// spent past its sold units' share is what the holding then lacks
+// (ExitShortfalls). A release only ever lowers the usage, or leaves it, and
+// raises no breach.
 func (b *Budget) Release(id ReservationID) (Budget, Released, error) {
 	i := b.find(id)
 	if i < 0 {
@@ -342,7 +362,8 @@ func (b *Budget) Release(id ReservationID) (Budget, Released, error) {
 	out := b.clone()
 	r := out.reservations[i]
 	released := Released{Notional: r.Notional, Exit: r.Exit, Returned: b.zero(), Units: r.Units}
-	if r.Sale && r.Units.Sign() > 0 {
+	if r.Sale && (r.Units.Sign() > 0 || r.Unsold.Sign() > 0) {
+		out.addLack(r.Instrument, r.lacks())
 		out.returnExit(r.Instrument, r.Exit, &released)
 	}
 	out.reservations = slices.Delete(out.reservations, i, i+1)
@@ -355,12 +376,16 @@ func (b *Budget) Release(id ReservationID) (Budget, Released, error) {
 // booked. For a buy, it releases the unfilled notional, at most what the
 // reservation still holds, and the exit-fee reserve of the unfilled units, pro
 // rata (shareRounding). For a sale, it gives back the unfilled units, at most
-// what it still holds, and keeps, of its claimed exit-fee reserve first and
-// then of its own fee, the fee schedule's fee for the units still to be
-// reported at the limit, so a late fill's fee stays covered: the rest of the
-// exit-fee reserve goes back to the holding and the rest of its own fee is
-// released. It never raises the usage and raises no breach.
-func (b *Budget) ReleaseUnfilled(id ReservationID, u *Unfilled, fees FeeSchedule) (Budget, Released, error) {
+// what it still holds, to the holding (Reservation.Unsold).
+//
+// Either way it keeps the order's whole reserved fee: a buy's fee allowance,
+// in its notional, and a sale's claimed exit-fee reserve and own fee, the
+// agent's estimate where it was higher than the schedule's. Nothing is
+// recomputed down mid-flight, not even to the fee schedule's fee for the
+// units still to be reported, since a minimum fee is not linear: each late
+// fill may carry a whole one. Release gives back the rest once every
+// confirmed fill is booked. It never raises the usage and raises no breach.
+func (b *Budget) ReleaseUnfilled(id ReservationID, u *Unfilled) (Budget, Released, error) {
 	i := b.find(id)
 	if i < 0 {
 		return Budget{}, Released{}, fmt.Errorf("%w: %s", ErrNoReservation, id)
@@ -370,17 +395,15 @@ func (b *Budget) ReleaseUnfilled(id ReservationID, u *Unfilled, fees FeeSchedule
 	}
 	out := b.clone()
 	r := &out.reservations[i]
+	n := smallerQuantity(r.Units, u.Units)
 	if r.Sale {
-		released, err := out.unfilledSale(r, smallerQuantity(r.Units, u.Units), fees)
-		if err != nil {
-			return Budget{}, Released{}, err
-		}
-		return out, released, nil
+		r.Units = r.Units.Sub(n)
+		r.Unsold = r.Unsold.Add(n)
+		return out, Released{Notional: b.zero(), Exit: b.zero(), Returned: b.zero(), Units: n}, nil
 	}
 	if err := b.nonNegative(u.Notional); err != nil {
 		return Budget{}, Released{}, err
 	}
-	n := smallerQuantity(r.Units, u.Units)
 	exit, err := share(r.Exit, n, r.Units)
 	if err != nil {
 		return Budget{}, Released{}, err
@@ -456,25 +479,6 @@ func LotsCost(lots []ledger.Lot, c kernel.Currency) (kernel.Money, error) {
 		total = next
 	}
 	return total, nil
-}
-
-// unfilledSale gives back n unfilled units of the sale r, which out holds,
-// and what of its fees the units still to be reported do not need.
-func (b *Budget) unfilledSale(r *Reservation, n kernel.Quantity, fees FeeSchedule) (Released, error) {
-	r.Units = r.Units.Sub(n)
-	keep := b.zero()
-	if r.Units.Sign() > 0 {
-		var err error
-		if keep, err = b.scheduled(fees, r.Units, r.Limit); err != nil {
-			return Released{}, err
-		}
-	}
-	keepExit := smaller(r.Exit, keep)
-	keepOwn := smaller(r.Notional, difference(keep, keepExit))
-	released := Released{Notional: difference(r.Notional, keepOwn), Units: n}
-	b.returnExit(r.Instrument, difference(r.Exit, keepExit), &released)
-	r.Exit, r.Notional = keepExit, keepOwn
-	return released, nil
 }
 
 // add holds r, unless its ID is taken or what it adds to the usage, uses, is
@@ -567,6 +571,7 @@ func (b *Budget) clone() Budget {
 	out.reservations = slices.Clone(b.reservations)
 	out.units = maps.Clone(b.units)
 	out.exit = maps.Clone(b.exit)
+	out.lack = maps.Clone(b.lack)
 	out.booked = maps.Clone(b.booked)
 	return out
 }

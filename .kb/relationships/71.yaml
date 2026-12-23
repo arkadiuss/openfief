@@ -1266,3 +1266,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-09a8353f8962
+  - type: implements
+    from: SYM-m1-fiefs-exit-budget-exitshortfalls
+    to: REQ-fiefs-reactivation-needs-exit-reserve
+    created_at: 2026-12-23T05:12:02.497Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb18546b3983
+  - type: covered_by
+    from: SYM-m1-fiefs-exit-budget-exitshortfalls
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T05:12:02.541Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c284eaacc5df
+  - type: covered_by
+    from: SYM-m1-fiefs-exit-budget-exitshortfalls
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T05:12:02.575Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c81573e50c34

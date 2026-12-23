@@ -29,11 +29,14 @@ const (
 	// BreachPastOrder: the fill is for more units than its order had left.
 	// The execution context finds it.
 	BreachPastOrder Breach = "past_order"
-	// BreachPastReservation: a buy's cost and fee are more than its
-	// reservation still held, a sale's fill is for more units than its
-	// reservation still held, or a sale's fee is more than its reservation
-	// still held, the claimed exit-fee reserve and its own fee, while the fee
-	// schedule charges that fee for the fill: the agent reserved too little.
+	// BreachPastReservation: a sale's fill is for more units than its
+	// reservation still held, or a fill took more than its reservation held
+	// for it, judged on its net effect, by a part of its fee within the fee
+	// schedule's fee for the fill (feeBreaches), or, for a buy, by its cost.
+	// The reservation's estimate fell short of what the schedule charges,
+	// which nothing should let happen: treat that part as a bug signal and
+	// look at how the reservation was estimated, the agent's fee allowance or
+	// an order split into fills whose minimum fees add up.
 	BreachPastReservation Breach = "past_reservation"
 	// BreachPastLease: after the fill, the fief's usage passes its lease.
 	BreachPastLease Breach = "past_lease"
@@ -41,10 +44,11 @@ const (
 	// holds. The fief gives up only what it held; it never holds fewer than
 	// none (no shorts, P-11 (d)).
 	BreachPastHoldings Breach = "past_holdings"
-	// BreachPastFeeSchedule: a sale's fee is more than its reservation still
-	// held and more than the fee schedule charges for the fill, its units at
-	// its price: the broker charged past the table the reserves were
-	// estimated from, so the table is stale and the agent did not overspend.
+	// BreachPastFeeSchedule: a fill, a buy's or a sale's, took more than its
+	// reservation held for it by a part of its fee beyond the fee schedule's
+	// fee for the fill, its units at its price (feeBreaches): the broker
+	// charged past the table the reserves were estimated from, so the table
+	// is stale and the agent did not overspend.
 	BreachPastFeeSchedule Breach = "past_fee_schedule"
 )
 
@@ -127,13 +131,14 @@ var ErrInvalidFill = errors.New("invalid fill")
 // fill whose ID is already booked changes nothing.
 type FillID string
 
-// Purchase is one fill of a buy: the units of the instrument it bought, their
-// cost, which becomes the cost of their lot, and the fee.
+// Purchase is one fill of a buy: the units of the instrument it bought, the
+// price of each, their cost, which becomes the cost of their lot, and the fee.
 type Purchase struct {
 	// ID is the broker's execution ID.
 	ID         FillID
 	Instrument ledger.Instrument
 	Units      kernel.Quantity
+	Price      kernel.Money
 	Cost       kernel.Money
 	Fee        kernel.Money
 	// Breaches are what the caller already found wrong with the fill, such
@@ -193,14 +198,19 @@ func (b *Booking) Breached() bool { return len(b.Breaches) > 0 }
 // still buys: the reservation keeps its other units' share, rounded down
 // (shareRounding), and the holding gets the rest, exactly, all of it on the
 // fill of the last unit. What the reservation still holds stays reserved
-// until Release. A fill whose cost and fee are more than the reservation still
-// holds is booked all the same, its reservation emptied, with
-// BreachPastReservation, and with BreachPastLease if the usage then passes the
-// lease. A fill whose ID is already booked changes nothing and comes back
-// Repeated. It fails only for a fill it cannot book: one without its ID or
+// until Release.
+//
+// A fill is judged on its net effect, its cost and fee together, so one priced
+// under its limit may charge a larger fee. A fill whose cost and fee are more
+// than the reservation still holds is booked all the same, its reservation
+// emptied, with the breaches feeBreaches names for what it took past it, the
+// rule a sale's fee follows too, and with BreachPastLease if the usage then
+// passes the lease. A fill whose ID is already booked changes nothing and comes
+// back Repeated. It fails only for a fill it cannot book: one without its ID or
 // with an unknown breach, an unknown, sale or other instrument's reservation,
-// no units, a cost that is not positive, a negative fee or another currency.
-func (b *Budget) Commit(id ReservationID, p *Purchase) (Budget, Booking, error) {
+// no units, a cost or price that is not positive, a negative fee, another
+// currency, or a fee schedule that fails.
+func (b *Budget) Commit(id ReservationID, p *Purchase, fees FeeSchedule) (Budget, Booking, error) {
 	if b.repeated(p.ID) {
 		return b.clone(), Booking{Swept: b.zero(), Repeated: true}, nil
 	}
@@ -215,9 +225,11 @@ func (b *Budget) Commit(id ReservationID, p *Purchase) (Budget, Booking, error) 
 	out := b.clone()
 	r := &out.reservations[i]
 	used := sum(p.Cost, p.Fee)
-	if used.Amount().Cmp(r.Notional.Amount()) > 0 {
-		booking.Breaches = append(booking.Breaches, BreachPastReservation)
+	past, err := b.feeBreaches(difference(used, r.Notional), p.Fee, fees, p.Units, p.Price)
+	if err != nil {
+		return Budget{}, Booking{}, err
 	}
+	booking.Breaches = append(booking.Breaches, past...)
 	left := fewer(r.Units, p.Units)
 	stays, err := share(r.Exit, left, r.Units)
 	if err != nil {
@@ -234,6 +246,35 @@ func (b *Budget) Commit(id ReservationID, p *Purchase) (Budget, Booking, error) 
 	return out, booking, nil
 }
 
+// feeBreaches is the one rule every fee breach follows, a buy's and a sale's
+// (P-13, not decided). overrun is what a fill took past what its reservation
+// held for it, judged on the fill's net effect; fee is its fee, and the fee
+// schedule charges the fill, its units at its price, the schedule's fee. The
+// part of the overrun its fee has beyond the schedule's fee is
+// BreachPastFeeSchedule, a reconciliation mismatch: the broker charged past a
+// stale table. The rest, within the schedule but beyond the reservation, is
+// BreachPastReservation, a lease breach and a bug signal (BreachPastReservation
+// says why). Each is raised once at most, and none without an overrun; the
+// schedule is asked only then.
+func (b *Budget) feeBreaches(overrun, fee kernel.Money, fees FeeSchedule, units kernel.Quantity, price kernel.Money) ([]Breach, error) {
+	if overrun.Sign() <= 0 {
+		return nil, nil
+	}
+	table, err := b.scheduled(fees, units, price)
+	if err != nil {
+		return nil, err
+	}
+	var out []Breach
+	beyond := smaller(overrun, difference(fee, table))
+	if beyond.Sign() > 0 {
+		out = append(out, BreachPastFeeSchedule)
+	}
+	if difference(overrun, beyond).Sign() > 0 {
+		out = append(out, BreachPastReservation)
+	}
+	return out, nil
+}
+
 // checkPurchase checks what Commit cannot book.
 func (b *Budget) checkPurchase(p *Purchase) error {
 	if err := checkID(p.ID); err != nil {
@@ -243,6 +284,9 @@ func (b *Budget) checkPurchase(p *Purchase) error {
 		return err
 	}
 	if err := b.positive(p.Cost); err != nil {
+		return err
+	}
+	if err := b.positive(p.Price); err != nil {
 		return err
 	}
 	if err := b.nonNegative(p.Fee); err != nil {
@@ -261,20 +305,20 @@ func (b *Budget) checkPurchase(p *Purchase) error {
 // whatever passes the lease swept to the offensive sleeve and returned; a loss
 // adds to the shortfall. So a gain never adds buying power above the lease.
 //
-// The fill is one record, booked at once, and a breach is judged on what it
-// does once all of it is booked. Its fee is paid from the exit-fee reserve the
-// sale claimed for its units first, then from the fee the sale reserved for
-// itself; paying it moves reserved usage to the shortfall and leaves the usage
-// as it was. A fee more than both is booked whole all the same, and the split
-// says whose it is (fees, the fee schedule, judges it on the fill itself):
-//
-//   - BreachPastFeeSchedule when the fee is also more than the schedule's fee
-//     for the fill, its units at its price: the broker charged past the table
-//     the reserves were estimated from, which is stale, and the agent did not
-//     overspend. It suspends for a reconciliation mismatch.
-//   - BreachPastReservation otherwise: the table charges that fee, so the
-//     agent's reservation, its share of the exit-fee reserve and the fee it
-//     reserved for its order, held too little. It suspends for a lease breach.
+// The fill is one record, booked at once, and a breach is judged on its net
+// effect, its proceeds less its fee, once all of it is booked. Its fee is paid
+// from the exit-fee reserve the sale claimed for its units first, then from
+// the fee the sale reserved for itself; paying it moves reserved usage to the
+// shortfall and leaves the usage as it was. A fill priced above its limit
+// brings more than the reservation counted on, its units at the limit, and
+// that more pays what its fee is beyond both: a sale filled above its limit
+// can only lower the usage, as against its limit, and never breaches for the
+// larger fee its price charges. What the fee is beyond all three is booked
+// whole all the same, and feeBreaches, the rule a buy's fee follows too,
+// splits it by whose it is: the part beyond the fee schedule's fee for the
+// fill, its units at its price, is BreachPastFeeSchedule, the broker charging
+// past a stale table, a reconciliation mismatch; the part within it is
+// BreachPastReservation, a lease breach and a bug signal.
 //
 // A fill of more units than the reservation still held is booked with
 // BreachPastReservation, and the exit-fee reserve of the holding's units no
@@ -311,6 +355,9 @@ func (b *Budget) Sell(id ReservationID, s *Sale, fees FeeSchedule) (Budget, Book
 		return Budget{}, Booking{}, err
 	}
 	booking.Breaches = append(booking.Breaches, pastReservation(r, s, past)...)
+	if err := out.cutLack(s.Instrument, sold); err != nil {
+		return Budget{}, Booking{}, err
+	}
 	if err := out.takeUnits(r, sold); err != nil {
 		return Budget{}, Booking{}, err
 	}
@@ -342,38 +389,27 @@ func (b *Budget) saleBooking(s *Sale, sold kernel.Quantity, proceeds kernel.Mone
 }
 
 // pastReservation returns the breaches of the sale s against its
-// reservation r, before r gives up its units: BreachPastReservation once for
-// more units than r held or a fee within the schedule past it, and past, the
-// fee's breach.
-func pastReservation(r *Reservation, s *Sale, past Breach) []Breach {
+// reservation r, before r gives up its units: BreachPastReservation for more
+// units than r held, and past, its fee's breaches, each kind once.
+func pastReservation(r *Reservation, s *Sale, past []Breach) []Breach {
 	var out []Breach
-	if s.Units.Cmp(r.Units) > 0 && past != BreachPastReservation {
+	if s.Units.Cmp(r.Units) > 0 && !slices.Contains(past, BreachPastReservation) {
 		out = append(out, BreachPastReservation)
 	}
-	if past != "" {
-		out = append(out, past)
-	}
-	return out
+	return append(out, past...)
 }
 
 // payFee pays the sale's fee from r's exit-fee reserve, then from its own
-// fee, and returns the breach a fee more than both raises (Sell), or "".
-func (b *Budget) payFee(r *Reservation, s *Sale, fees FeeSchedule) (Breach, error) {
+// fee, and returns the breaches of what the fee is beyond both and beyond
+// what the fill brought above r's limit (Sell, feeBreaches).
+func (b *Budget) payFee(r *Reservation, s *Sale, fees FeeSchedule) ([]Breach, error) {
 	fromExit := smaller(s.Fee, r.Exit)
 	fromOwn := smaller(difference(s.Fee, fromExit), r.Notional)
 	r.Exit = difference(r.Exit, fromExit)
 	r.Notional = difference(r.Notional, fromOwn)
-	if sum(fromExit, fromOwn).Equal(s.Fee) {
-		return "", nil
-	}
-	table, err := b.scheduled(fees, s.Units, s.Price)
-	if err != nil {
-		return "", err
-	}
-	if s.Fee.Amount().Cmp(table.Amount()) > 0 {
-		return BreachPastFeeSchedule, nil
-	}
-	return BreachPastReservation, nil
+	unpaid := difference(s.Fee, sum(fromExit, fromOwn))
+	above := difference(s.Proceeds, r.Limit.Mul(s.Units.Decimal()))
+	return b.feeBreaches(difference(unpaid, above), s.Fee, fees, s.Units, s.Price)
 }
 
 // takeUnits takes the sold units, which the fief held, from r and from the
@@ -490,6 +526,7 @@ func (b *Budget) addUnits(in ledger.Instrument, n kernel.Quantity) {
 	if left.Sign() <= 0 {
 		delete(b.units, in)
 		delete(b.exit, in)
+		delete(b.lack, in)
 		return
 	}
 	b.units[in] = left

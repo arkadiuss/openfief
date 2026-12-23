@@ -141,8 +141,58 @@ func (f *Fief) Suspend(why Suspension) (Fief, error) {
 	return next, nil
 }
 
-// Reapprove makes a suspended fief active again, on the owner's approval.
-func (f *Fief) Reapprove() (Fief, error) { return f.move(EventReapprove) }
+// Reapprove makes a suspended fief active again, on the owner's approval,
+// with nothing else in the step: ReapproveWith with no top-up and no
+// restoring, so it fails with ErrExitUncovered while a holding lacks its
+// exit-fee reserve.
+func (f *Fief) Reapprove() (Fief, error) {
+	next, _, err := f.ReapproveWith(&Reactivation{})
+	return next, err
+}
+
+// Reactivation is what the owner approves with a suspended fief's
+// reactivation besides the reactivation itself (P-12, P-13; not decided).
+type Reactivation struct {
+	// TopUp is a top-up the owner approved in the same step, booked first:
+	// it fills the shortfall (Budget.TopUp), and the exit-fee reserve is
+	// then restored from what is available. Zero for none.
+	TopUp kernel.Money
+	// Restore restores every holding's exit-fee reserve from what is
+	// available (Budget.RestoreExitReserve), with or without a top-up.
+	Restore bool
+}
+
+// ReapproveWith makes a suspended fief active again, on the owner's approval
+// of r with it. It fails with ErrExitUncovered while any holding lacks its
+// exit-fee reserve (Budget.ExitShortfalls, which the reactivation screen
+// shows), unless the step restores it: r restores it from what is available,
+// or brings a top-up the owner approved, booked first, which restores it from
+// what is available after it. Restoring more than is available fails with
+// ErrNotAvailable. Nothing tops up or restores without the owner's approval
+// in the step. It returns what of the top-up was more than the shortfall,
+// which stays in the offensive sleeve. A refused step changes nothing.
+func (f *Fief) ReapproveWith(r *Reactivation) (Fief, kernel.Money, error) {
+	next, err := f.move(EventReapprove)
+	if err != nil {
+		return Fief{}, kernel.Money{}, err
+	}
+	rest, restore := f.Budget.zero(), r.Restore
+	if !r.TopUp.IsZero() {
+		if next.Budget, rest, err = f.Budget.TopUp(r.TopUp); err != nil {
+			return Fief{}, kernel.Money{}, err
+		}
+		restore = true
+	}
+	if restore {
+		if next.Budget, _, err = next.Budget.RestoreExitReserve(); err != nil {
+			return Fief{}, kernel.Money{}, err
+		}
+	}
+	if len(next.Budget.ExitShortfalls()) > 0 {
+		return Fief{}, kernel.Money{}, ErrExitUncovered
+	}
+	return next, rest, nil
+}
 
 // Revoke withdraws an active or suspended fief's authority for good. The
 // gateway then cancels the working orders of its reservations; a fill is
@@ -202,6 +252,7 @@ func (f *Fief) HandOver(at time.Time, orders []BrokerOrder) (Fief, Holdings, err
 	next.Budget = f.Budget.clone()
 	next.Budget.units = nil
 	next.Budget.exit = nil
+	next.Budget.lack = nil
 	next.Budget.cost = f.Budget.zero()
 	next.HandedOverAt = at
 	next.HandedOver = held
@@ -230,8 +281,8 @@ func (f *Fief) ReserveSale(id ReservationID, s *SaleReservation, fees FeeSchedul
 // history (Fief.Breaches), in any state. A fill already booked changes
 // nothing, after the hand-over too, and comes back Repeated; Budget.Commit
 // says the rest.
-func (f *Fief) Commit(id ReservationID, p *Purchase) (Fief, Booking, error) {
-	return f.book(p.ID, func(b *Budget) (Budget, Booking, error) { return b.Commit(id, p) })
+func (f *Fief) Commit(id ReservationID, p *Purchase, fees FeeSchedule) (Fief, Booking, error) {
+	return f.book(p.ID, func(b *Budget) (Budget, Booking, error) { return b.Commit(id, p, fees) })
 }
 
 // Sell books a fill of a sale, in the same states as Commit and with the same
@@ -253,8 +304,8 @@ func (f *Fief) Release(id ReservationID) (Fief, Released, error) {
 // ReleaseUnfilled releases what a confirmed cancel left unfilled of a
 // reservation's order, in the same states as Release, and like it never
 // suspends the fief; Budget.ReleaseUnfilled says the rest.
-func (f *Fief) ReleaseUnfilled(id ReservationID, u *Unfilled, fees FeeSchedule) (Fief, Released, error) {
-	return f.release(func(b *Budget) (Budget, Released, error) { return b.ReleaseUnfilled(id, u, fees) })
+func (f *Fief) ReleaseUnfilled(id ReservationID, u *Unfilled) (Fief, Released, error) {
+	return f.release(func(b *Budget) (Budget, Released, error) { return b.ReleaseUnfilled(id, u) })
 }
 
 // Raise suspends an active fief for breaches the execution context found

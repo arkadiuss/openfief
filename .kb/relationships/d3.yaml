@@ -1413,3 +1413,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0d7bfcd355fa
+  - type: verified_by
+    from: SCEN-fiefs-fee-breach-one-rule
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T05:05:54.668Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2223675200d4
+  - type: implements
+    from: SYM-m1-fiefs-fief-reactivation
+    to: REQ-fiefs-reactivation-needs-exit-reserve
+    created_at: 2026-12-23T05:12:32.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72b7fbcdb3fe
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-reactivation
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T05:12:32.860Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c50e4e02cb6e

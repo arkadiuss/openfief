@@ -1203,3 +1203,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-79878b4656a9
+  - type: verified_by
+    from: SCEN-fiefs-reactivation-needs-exit-reserve
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T05:05:56.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f27215fd6c1c
+  - type: verified_by
+    from: SCEN-fiefs-reactivation-needs-exit-reserve
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T05:05:56.118Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4427cbc1a5e

@@ -881,3 +881,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ee4a95aacdff
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-test-testexitshortfallshavenoroundingdust
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T05:18:39.671Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4af5beafff26

@@ -1140,3 +1140,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b5a1327a3817
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-test-testcancelkeepstheagentshigherfeeestimate
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T05:24:50.091Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d4ec7dc6e56

@@ -1217,3 +1217,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6b0aa217fb37
+  - type: implements
+    from: SYM-m1-fiefs-exit-exitshortfall
+    to: REQ-fiefs-reactivation-needs-exit-reserve
+    created_at: 2026-12-23T05:11:50.161Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dec080caf3de
+  - type: covered_by
+    from: SYM-m1-fiefs-exit-exitshortfall
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T05:11:50.201Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4d37dc2dd1a
+  - type: covered_by
+    from: SYM-m1-fiefs-exit-exitshortfall
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T05:11:50.234Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32630c4b8ddd

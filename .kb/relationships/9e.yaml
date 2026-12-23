@@ -1336,3 +1336,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-446cadab0724
+  - type: implements
+    from: SYM-m1-fiefs-lease-reservation
+    to: REQ-fiefs-unfilled-keeps-whole-fee
+    created_at: 2026-12-23T05:13:13.478Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d09005c6429

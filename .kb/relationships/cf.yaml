@@ -1385,3 +1385,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a484fd9bca80
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-feebreaches
+    to: REQ-fiefs-fee-breach-one-rule
+    created_at: 2026-12-23T05:11:44.114Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-797d7a8f1187
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-feebreaches
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T05:11:44.156Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-181ba82a172c
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-feebreaches
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T05:11:44.188Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1923f6378a9a
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-feebreaches
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T05:11:44.209Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7b351b2ab48

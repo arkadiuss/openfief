@@ -1371,3 +1371,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bf291a33af20
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-test-testrestoreexitreserveofasalestillreserved
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T05:18:45.124Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49dff691a395

@@ -259214,6 +259214,8 @@ symbols:
         target: TEST-fiefs-fief
       - type: implements
         target: REQ-fiefs-lifecycle
+      - type: implements
+        target: REQ-fiefs-reactivation-needs-exit-reserve
   - id: SYM-m1-fiefs-fief-fief-revoke
     title: Fief.Revoke
     status: active
@@ -259692,6 +259694,8 @@ symbols:
         target: REQ-fiefs-lease-within-limit
       - type: implements
         target: REQ-fiefs-sale-reserves-units
+      - type: implements
+        target: REQ-fiefs-unfilled-keeps-whole-fee
   - id: SYM-m1-fiefs-lease-usage
     title: Usage
     status: active
@@ -261178,6 +261182,8 @@ symbols:
       - type: implements
         target: REQ-execution-fills-within-order
       - type: implements
+        target: REQ-fiefs-fee-breach-one-rule
+      - type: implements
         target: REQ-fiefs-lease-within-limit
       - type: implements
         target: REQ-fiefs-round-trip-reserve
@@ -261772,6 +261778,8 @@ symbols:
         target: REQ-execution-late-fills
       - type: implements
         target: REQ-fiefs-release-never-breaches
+      - type: implements
+        target: REQ-fiefs-unfilled-keeps-whole-fee
   - id: SYM-m1-fiefs-lease-smallerquantity
     title: smallerQuantity
     status: active
@@ -261804,6 +261812,8 @@ symbols:
         target: REQ-execution-late-fills
       - type: implements
         target: REQ-fiefs-release-never-breaches
+      - type: implements
+        target: REQ-fiefs-unfilled-keeps-whole-fee
   - id: SYM-m1-execution-order-fillbooking
     title: FillBooking
     status: active
@@ -262682,22 +262692,6 @@ symbols:
         target: TEST-fiefs-budget
       - type: implements
         target: REQ-fiefs-round-trip-reserve
-  - id: SYM-m1-fiefs-lease-budget-unfilledsale
-    title: Budget.unfilledSale
-    status: active
-    sourceFile: internal/fiefs/lease.go
-    origin:
-      kind: agent
-      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
-      recorded_at: 2026-12-23T04:33:31.197Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-fiefs-budget
-      - type: covered_by
-        target: TEST-fiefs-budget-property
-      - type: implements
-        target: REQ-fiefs-release-never-breaches
   - id: SYM-m1-fiefs-lease-budget-scheduled
     title: Budget.scheduled
     status: active
@@ -262868,6 +262862,8 @@ symbols:
         target: TEST-fiefs-budget
       - type: covered_by
         target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-fee-breach-one-rule
       - type: implements
         target: REQ-fiefs-round-trip-reserve
       - type: implements
@@ -263265,6 +263261,265 @@ symbols:
       kind: agent
       ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
       recorded_at: 2026-12-23T04:37:15.766Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-fill-budget-feebreaches
+    title: Budget.feeBreaches
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: Design session rulings on seven edge cases of proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T05:11:41.044Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-budget-property
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-fee-breach-one-rule
+  - id: SYM-m1-fiefs-exit-exitshortfall
+    title: ExitShortfall
+    status: active
+    sourceFile: internal/fiefs/exit.go
+    origin:
+      kind: agent
+      ref: Design session rulings on seven edge cases of proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T05:11:46.986Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-reactivation-needs-exit-reserve
+  - id: SYM-m1-fiefs-exit-budget-exitshortfalls
+    title: Budget.ExitShortfalls
+    status: active
+    sourceFile: internal/fiefs/exit.go
+    origin:
+      kind: agent
+      ref: Design session rulings on seven edge cases of proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T05:11:59.276Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-reactivation-needs-exit-reserve
+  - id: SYM-m1-fiefs-exit-budget-restoreexitreserve
+    title: Budget.RestoreExitReserve
+    status: active
+    sourceFile: internal/fiefs/exit.go
+    origin:
+      kind: agent
+      ref: Design session rulings on seven edge cases of proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T05:12:05.309Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-reactivation-needs-exit-reserve
+  - id: SYM-m1-fiefs-fief-reactivation
+    title: Reactivation
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: Design session rulings on seven edge cases of proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T05:12:29.539Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-reactivation-needs-exit-reserve
+  - id: SYM-m1-fiefs-fief-fief-reapprovewith
+    title: Fief.ReapproveWith
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: Design session rulings on seven edge cases of proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T05:12:35.581Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-reactivation-needs-exit-reserve
+  - id: SYM-m1-fiefs-lease-test-percentfee
+    title: percentFee
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on seven edge cases of proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T05:13:15.799Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-test-testcompleteexitaboveitslimitneverbreaches
+    title: TestCompleteExitAboveItsLimitNeverBreaches
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on seven edge cases of proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T05:13:21.871Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-test-testexitshortfalls
+    title: TestExitShortfalls
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on seven edge cases of proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T05:13:27.797Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-fief-test-testreactivationneedstheexitfeereserve
+    title: TestReactivationNeedsTheExitFeeReserve
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on seven edge cases of proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T05:13:33.523Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-fief-test-testreactivationrestoresfromwhatisavailable
+    title: TestReactivationRestoresFromWhatIsAvailable
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on seven edge cases of proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T05:13:38.982Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-exit-reservation-lacks
+    title: Reservation.lacks
+    status: active
+    sourceFile: internal/fiefs/exit.go
+    origin:
+      kind: agent
+      ref: Design session rulings on seven edge cases of proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T05:18:09.938Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-reactivation-needs-exit-reserve
+  - id: SYM-m1-fiefs-exit-budget-lacking
+    title: Budget.lacking
+    status: active
+    sourceFile: internal/fiefs/exit.go
+    origin:
+      kind: agent
+      ref: Design session rulings on seven edge cases of proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T05:18:15.198Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-reactivation-needs-exit-reserve
+  - id: SYM-m1-fiefs-exit-budget-addlack
+    title: Budget.addLack
+    status: active
+    sourceFile: internal/fiefs/exit.go
+    origin:
+      kind: agent
+      ref: Design session rulings on seven edge cases of proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T05:18:20.559Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-reactivation-needs-exit-reserve
+  - id: SYM-m1-fiefs-exit-budget-cutlack
+    title: Budget.cutLack
+    status: active
+    sourceFile: internal/fiefs/exit.go
+    origin:
+      kind: agent
+      ref: Design session rulings on seven edge cases of proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T05:18:25.839Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-reactivation-needs-exit-reserve
+  - id: SYM-m1-fiefs-lease-test-testlatefillafteracancelcarriesthewholeminimumfee
+    title: TestLateFillAfterACancelCarriesTheWholeMinimumFee
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on seven edge cases of proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T05:18:31.295Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-test-testexitshortfallshavenoroundingdust
+    title: TestExitShortfallsHaveNoRoundingDust
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on seven edge cases of proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T05:18:36.786Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-test-testrestoreexitreserveofasalestillreserved
+    title: TestRestoreExitReserveOfASaleStillReserved
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on seven edge cases of proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T05:18:42.200Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-test-testcancelkeepstheagentshigherfeeestimate
+    title: TestCancelKeepsTheAgentsHigherFeeEstimate
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on seven edge cases of proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T05:24:47.310Z
     relationships:
       - type: executable_for
         target: TEST-fiefs-budget
