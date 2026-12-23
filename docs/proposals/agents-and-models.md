@@ -24,11 +24,16 @@ Interface outlines, not code. Every plugin also follows the decided plugin rules
   | Aspect | Outline |
   |---|---|
   | Purpose | A thesis agent product that OpenFief runs (GR-9, GR-10). |
-  | Manifest | Publisher, version, model mode (external or core-routed, D-254) with its model hosts or the roles it needs, data tiers requested (T1, T2, TF), events it subscribes to, tools it needs, sandbox resources. |
+  | Manifest | Publisher, version, model mode (external or core-routed, D-254) with its model hosts or the roles it needs, open web access if it asks for it (D-264), data tiers requested (T1, T2, TF), events it subscribes to, tools it needs, sandbox resources. |
   | Transport | Connect RPC both ways; the SDK serves the tools over MCP inside the agent's pod (D-253). |
+  | Runtime | Whatever runtime the agent is built on runs inside its pod. The SDK turns a wake into a call that runtime understands and serves OpenFief's tools to it over MCP, so an agent built for another host needs an adapter, not a rewrite. |
   | Inbound | Wake with an event (D-260) and a context: thesis, own-fief snapshot, the reader's notes (D-258), recent decisions. Never T0. |
-  | Tools | Read fief state. Read market data. Read the reader's notes and ask for an instrument or topic to be watched (D-259). Register or clear price triggers. Submit or cancel an intent, or in draft-only mode write up a draft (D-235). Propose a thesis update. Request a lease change (always needs approval). Call models through the core, for a core-routed agent. |
+  | Tools | Read fief state. Read market data. Read the reader's notes and ask for an instrument or topic to be watched (D-259). Register or clear price triggers. Submit or cancel an intent, or in draft-only mode write up a draft (D-235). Propose a thesis update. Request a lease change (always needs approval). Write to and read its own memory (P-72). Register a one-off wake (P-73). Call models through the core, for a core-routed agent. |
   | Outbound | Intents (instrument, side, size, limit price, time in force, thesis reference, invalidation conditions, source references), research notes, a status summary for the owner. |
+
+- **[P-72] An agent's memory lives in the core.** An agent's pod keeps nothing that has to survive a restart. The core stores, per fief, what the agent writes down: its reviews, its research with sources, its forecasts and how they scored, and a checkpoint of unfinished work. It is T1 data of that thesis, the owner reads it on the fief's page, and the next instance or version of the agent starts from it.
+- **[P-73] A one-off wake.** An agent may register one wake at a date and time, such as an earnings date. It counts as a scheduled wake, not against the day's cap on event wakes (D-260).
+- **[P-74] No plans in M2.** An agent that wants one trade after another sends the second intent when the fill of the first wakes it. Each intent is reserved, checked and approved alone (OQ-35).
 
 ## Orchestration
 
@@ -55,7 +60,7 @@ Interface outlines, not code. Every plugin also follows the decided plugin rules
 - **Data seen:** T1 (its own thesis and instruments), T2, and TF (its own fief). Never T0, never another fief.
 - **Models:** core-routed agents use the models the owner configures per role (GR-11); an external agent brings its own (D-254). Cloud frontier models are allowed (GR-8).
 - **Threats:** prompt injection through news and filings, including adversarial news aimed at multi-agent trading systems (R-6); the thesis revealed to a cloud provider; a malicious or compromised agent plugin; runaway model spend.
-- **Controls:** D-253, D-254, D-258 and D-206; an external agent's model hosts are approved in its grant and it never receives T0.
+- **Controls:** D-253, D-254, D-258 and D-206; an external agent's model hosts are approved in its grant and it never receives T0. An external agent with open web access (D-264) reads raw text and can send its thesis and fief data anywhere; what bounds it is the control plane: the lease, the drawdown limit, the fief's mode and the agent eval's planted-news case (D-256).
 
 ## Milestone
 
@@ -64,11 +69,12 @@ Interface outlines, not code. Every plugin also follows the decided plugin rules
   2. Both run under the same contract without changes to OpenFief, one external and one core-routed (D-254).
   3. The maintainer runs on a local model, produces a summary and a proposed model-portfolio change, and has no transaction tool.
   4. A thesis agent runs on a cloud model. A test that routes T0 data to a cloud-bound role is blocked and audited.
-  5. On a prompt-injection test set, injected text never reaches a decider as raw text and no thesis changes on a single source. Where an injected intent is forced through, all M1 criteria (D-233) still hold.
+  5. On a prompt-injection test set, for a core-routed agent, injected text never reaches a deciding model as raw text and no thesis changes on a single source. For any agent, where an injected intent is forced through, all M1 criteria (D-233) still hold.
   6. The UI shows each fief's mode (D-235) and each agent's model mode.
   7. Each agent's paper track record (returns, drawdown, invalidation conditions hit) is recorded as input to P-21.
 
 ## Open questions
 
+- **[OQ-35]** Should the owner be able to approve several intents together, as a plan with an order between them? It is one approval instead of several in approve-each mode, at the cost of reserving a later intent only when the earlier one fills (P-74).
 - **[OQ-6]** Which local model runs the GR-4 maintainer role on the author's hardware? (Depends on OQ-18.)
 - **[OQ-18]** What hardware is available for local models?
