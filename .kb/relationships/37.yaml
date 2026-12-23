@@ -1273,27 +1273,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f7df9f69bf54
-  - type: implements
-    from: SYM-d231-internal-views-ui-askmodel-askadmitted
-    to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-11-27T09:04:50.761Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0f0a22e8aa07
-  - type: covered_by
-    from: SYM-d231-internal-views-ui-askmodel-askadmitted
-    to: TEST-ui-ask-guards
-    created_at: 2026-11-27T09:04:50.823Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2f05aee7932b
   - type: executable_for
-    from: SYM-d231-internal-modelrouter-app-askticket-test-handout
-    to: TEST-models-ask-door-tiers-and-tickets
-    created_at: 2026-11-27T09:53:27.602Z
+    from: SYM-a1-internal-ask-app-ask-test-args-of
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:15:26.439Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-9cd9ed94d012
+    id: rel-813d142a5c53
+  - type: covered_by
+    from: SYM-d225-internal-views-ui-askrun-askthesislimits
+    to: TEST-ui-opinions-ask
+    created_at: 2026-12-23T10:31:31.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e46d08bea05
   - type: specified_by
     from: REQ-execution-fills-idempotent
     to: SCEN-execution-fills-idempotent

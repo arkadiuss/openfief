@@ -4,10 +4,10 @@
   "sourceFile": "internal/views/ui/askmodel.go",
   "symbol": "askConversation",
   "verdict": "keeps",
-  "note": "The model still gets only the same read-only answerers as tools and the box still shows the cards it used; opinions add a prompt, a schema and a thesis card whose saving is the owner's own click, so the box changes and logs nothing. Reviewed and approved by the author in chat with the orchestrator, 2026-11-21.",
+  "note": "Removed: the core's conversation holds the same state, with the same read-only tools and the cards they made. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
   "statementHash": "sha256:bb8706bd250ed2bbd545fa2ef12231fb41c175ab7eb71482125238d1ee7704f9",
-  "codeHash": "sha256:7a7a367645c6861f857515715d61f43a2a4f6a5cd56945ce0bfc7216845d9e97",
-  "startLine": 264,
-  "endLine": 291,
-  "recordedAt": "2026-11-21T21:37:18.811Z"
+  "codeHash": "removed",
+  "startLine": 0,
+  "endLine": 0,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
 }

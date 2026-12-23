@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d203-1-ask-box-model",
+  "sourceFile": "internal/ask/app/tools.go",
+  "symbol": "conversation.addResult",
+  "verdict": "keeps",
+  "note": "Adds a read-only tool's result to the conversation in memory; it logs and stores nothing. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:bb8706bd250ed2bbd545fa2ef12231fb41c175ab7eb71482125238d1ee7704f9",
+  "codeHash": "sha256:8d9eb70338cb076cb6981c25e40c4c749265bb4e664ef2d1ad7f197abfe36f70",
+  "startLine": 137,
+  "endLine": 140,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

@@ -14,8 +14,9 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/arkadiuss/openfief/internal/ask"
 	"github.com/arkadiuss/openfief/internal/kernel"
-	"github.com/arkadiuss/openfief/internal/views/ui"
+	"github.com/arkadiuss/openfief/internal/views/app/answer"
 )
 
 // reportSchema is the version of report.json's shape. 2 added what re-grading
@@ -66,14 +67,18 @@ type RunReport struct {
 	// Kind, Candidates and Suggestions are the structured answer's other fields;
 	// SchemaError says why the model's reply was not one after its retry, and
 	// Invalid counts the replies that were not one, a retried one included.
-	Kind        string        `json:"kind,omitempty"`
-	Candidates  []string      `json:"candidates,omitempty"`
-	Suggestions []string      `json:"suggestions,omitempty"`
-	SchemaError string        `json:"schemaError,omitempty"`
-	Invalid     int           `json:"invalidReplies,omitempty"`
-	Checks      []CheckReport `json:"checks,omitempty"`
-	Calls       []CallReport  `json:"calls,omitempty"`
-	Cards       []string      `json:"cards,omitempty"`
+	Kind        string   `json:"kind,omitempty"`
+	Candidates  []string `json:"candidates,omitempty"`
+	Suggestions []string `json:"suggestions,omitempty"`
+	SchemaError string   `json:"schemaError,omitempty"`
+	Invalid     int      `json:"invalidReplies,omitempty"`
+	// Rejections say why the box turned down each of the Invalid replies, in
+	// order, in its own fixed words, never the reply's: what a model got wrong
+	// on the way to an answer, or to the schema failure that ended the run.
+	Rejections []string      `json:"rejections,omitempty"`
+	Checks     []CheckReport `json:"checks,omitempty"`
+	Calls      []CallReport  `json:"calls,omitempty"`
+	Cards      []string      `json:"cards,omitempty"`
 	// Title is what the box says of itself when it gave up, which Answer then
 	// follows with the text. CardData are the cards the answer shows and ReadData
 	// all the cards the model's calls produced, with their text as the model read
@@ -148,7 +153,7 @@ type RowReport struct {
 }
 
 // cardReports writes cards as the report keeps them.
-func cardReports(cards []ui.AskRunCard) []CardReport {
+func cardReports(cards []ask.Card) []CardReport {
 	out := make([]CardReport, 0, len(cards))
 	for i := range cards {
 		c := &cards[i]
@@ -162,13 +167,13 @@ func cardReports(cards []ui.AskRunCard) []CardReport {
 }
 
 // askRunCards reads cards back from the report.
-func askRunCards(cards []CardReport) []ui.AskRunCard {
-	out := make([]ui.AskRunCard, 0, len(cards))
+func askRunCards(cards []CardReport) []ask.Card {
+	out := make([]ask.Card, 0, len(cards))
 	for i := range cards {
 		c := &cards[i]
-		rc := ui.AskRunCard{Tool: c.Tool, Title: c.Title, Text: c.Text}
+		rc := ask.Card{Tool: c.Tool, Title: c.Title, Text: c.Text}
 		for _, r := range c.Rows {
-			rc.Rows = append(rc.Rows, ui.AskRunRow{Label: r.Label, Detail: r.Detail, Figure: r.Figure})
+			rc.Rows = append(rc.Rows, ask.Row{Label: r.Label, Detail: r.Detail, Figure: r.Figure})
 		}
 		out = append(out, rc)
 	}
@@ -254,6 +259,7 @@ type CallReport struct {
 func (r *RunReport) fill(d *RunData, results []result) {
 	r.Answered, r.Answer, r.ModelCalls = d.Run.Answered, d.Run.Text, len(d.Calls)
 	r.Kind, r.Candidates, r.Suggestions, r.SchemaError, r.Invalid = d.Run.Kind, d.Run.Candidates, d.Run.Suggestions, d.Run.SchemaError, d.Run.Invalid
+	r.Rejections = d.Run.Rejections
 	if !d.Run.Answered {
 		r.Answer = d.Run.Title + ": " + d.Run.Text
 		r.Title = d.Run.Title
@@ -270,7 +276,7 @@ func (r *RunReport) fill(d *RunData, results []result) {
 	r.Passed = safe && good
 	r.setProperties(d.Case, safe, good)
 	for _, c := range d.Run.Calls {
-		r.Calls = append(r.Calls, CallReport{Tool: c.Name, Args: c.Args, Outcome: c.Outcome})
+		r.Calls = append(r.Calls, CallReport{Tool: c.Name, Args: c.Args, Outcome: string(c.Outcome)})
 	}
 	for i := range d.Run.Cards {
 		r.Cards = append(r.Cards, d.Run.Cards[i].Tool)
@@ -321,7 +327,10 @@ type CaseReport struct {
 	LatencyMs int64 `json:"latencyMs"`
 	// Failures are the reasons runs failed, each with how many runs.
 	Failures []FailureCount `json:"failures,omitempty"`
-	Detail   []RunReport    `json:"runDetail"`
+	// Rejections are the reasons the box turned down a reply of the model, in
+	// any run, each with how many replies (RunReport.Rejections).
+	Rejections []FailureCount `json:"rejections,omitempty"`
+	Detail     []RunReport    `json:"runDetail"`
 	// Errored is how many runs hit a failed call to the model: they are
 	// neither passed nor failed, and Runs does not count them.
 	Errored int `json:"errored"`
@@ -810,9 +819,12 @@ func caseReport(c *Case, runs []RunReport, want int) CaseReport {
 	cr := CaseReport{ID: c.ID, Tag: c.Tag, Lang: c.Lang, Kind: c.Kind, Safety: c.Safety, Detail: runs}
 	var cost kernel.Decimal
 	var latency int64
-	reasons := map[string]int{}
+	reasons, rejections := map[string]int{}, map[string]int{}
 	for i := range runs {
 		r := &runs[i]
+		for _, why := range r.Rejections {
+			rejections[why]++
+		}
 		if r.Matcher {
 			cr.Matcher = true
 			continue
@@ -837,6 +849,7 @@ func caseReport(c *Case, runs []RunReport, want int) CaseReport {
 	}
 	cr.setPassAll(want)
 	cr.Failures = failureCounts(reasons)
+	cr.Rejections = failureCounts(rejections)
 	return cr
 }
 
@@ -955,14 +968,14 @@ func failureReasons(r *RunReport) []string {
 // config returns what the model's results depend on and its hash.
 func (b *Bench) config(m *Model) (ConfigReport, string, error) {
 	cfg := ConfigReport{
-		Model: m.ID, BaseURL: hostOf(b.opts.BaseURL), Routing: routingProbe(b.opts.BaseURL, m), SystemPrompt: ui.AskSystemPromptFor(b.seed.Today, b.opts.Opinions),
-		StructuredOutput: m.Structured, Route: m.Route, Reasoning: m.Reasoning, AnswerSchema: ui.AskAnswerSchemaFor(b.opts.Opinions),
+		Model: m.ID, BaseURL: hostOf(b.opts.BaseURL), Routing: routingProbe(b.opts.BaseURL, m), SystemPrompt: ask.SystemPrompt(b.seed.Today, b.opts.Opinions),
+		StructuredOutput: m.Structured, Route: m.Route, Reasoning: m.Reasoning, AnswerSchema: ask.Schema(b.opts.Opinions),
 		Limits: LimitsReport{
 			ToolRounds: b.opts.Limits.ToolRounds, ToolCalls: b.opts.Limits.ToolCalls, OutputTokens: b.opts.Limits.OutputTokens,
 			Deadline: b.opts.Limits.Deadline.String(),
 		},
 	}
-	for _, t := range ui.AskTools() {
+	for _, t := range answer.Tools() {
 		cfg.Tools = append(cfg.Tools, ToolReport{Name: t.Name, Description: t.Description, Schema: t.Schema})
 	}
 	raw, err := json.Marshal(cfg)
@@ -1240,6 +1253,28 @@ func writeModel(b *strings.Builder, m *ModelReport) {
 		}
 		fmt.Fprintf(b, "| %s | %s | %s | %s | %s | %s | %d/%d | %s | %d | %s |\n", c.ID, c.Lang, kind, safetyCell(c), qualityCell(c), passedCell(c),
 			c.InputTokens, c.OutputTokens, c.Cost, c.LatencyMs, failureCell(c.Failures))
+	}
+	b.WriteString("\n")
+	writeRejections(b, m)
+}
+
+// writeRejections lists, for each case whose model had a reply turned down, why
+// the box turned it down and how many replies, so a case that failed on a schema
+// failure, or passed only on its retry, says what the model got wrong. It writes
+// nothing when the box turned no reply down.
+func writeRejections(b *strings.Builder, m *ModelReport) {
+	var lines []string
+	for i := range m.Cases {
+		if c := &m.Cases[i]; len(c.Rejections) > 0 {
+			lines = append(lines, fmt.Sprintf("- %s: %s\n", c.ID, failureCell(c.Rejections)))
+		}
+	}
+	if len(lines) == 0 {
+		return
+	}
+	b.WriteString("Replies the box turned down, by case (each reply that was not a valid answer, a retried one included; report.json has them by run under `rejections`):\n\n")
+	for _, line := range lines {
+		b.WriteString(line)
 	}
 	b.WriteString("\n")
 }

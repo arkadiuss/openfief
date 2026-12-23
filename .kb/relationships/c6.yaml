@@ -1154,13 +1154,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2cee56331a3d
-  - type: executable_for
-    from: SYM-m5-internal-views-ui-askmodel-test-go-scriptedport-admit
-    to: TEST-ui-ask-guards
-    created_at: 2026-11-14T20:58:42.033Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ac4b9463ed02
   - type: implements
     from: SYM-askbench-main-exit-code
     to: REQ-askbench-decides-4xx-by-evidence
@@ -1210,20 +1203,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fa1713f1554a
-  - type: executable_for
-    from: SYM-d231-internal-modelrouter-postgres-asktickets-test-testaskticketscounteverycallandsurviveanewstore
-    to: TEST-models-ask-tickets-persisted
-    created_at: 2026-11-27T07:54:18.425Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a9c0ecfa9a52
-  - type: executable_for
-    from: SYM-d231-internal-modelrouter-connectapi-ask-guards-test-usagelater-spent
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-27T09:06:12.881Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8ff30c9decfa
   - type: executable_for
     from: SYM-identity-grants-test-enforced-follows
     to: TEST-identity-grants-app

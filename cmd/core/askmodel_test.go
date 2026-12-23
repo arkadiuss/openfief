@@ -7,10 +7,13 @@ import (
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 
 	"connectrpc.com/connect"
 
+	"github.com/arkadiuss/openfief/internal/ask"
+	askapp "github.com/arkadiuss/openfief/internal/ask/app"
 	"github.com/arkadiuss/openfief/internal/identity"
 	identityapp "github.com/arkadiuss/openfief/internal/identity/app"
 	identityconnect "github.com/arkadiuss/openfief/internal/identity/connectapi"
@@ -126,7 +129,12 @@ func TestAskModelServiceIsMountedForViewPluginsOnly(t *testing.T) {
 		Routes: map[modelsdomain.Role]modelsdomain.Route{modelsdomain.RoleAsk: {Role: modelsdomain.RoleAsk, Models: []modelsdomain.Ref{{Instance: "p", Model: "m"}}}},
 	}}
 	other := http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusTeapot) })
-	h := withAskModelService(other, modelsapp.NewAsk(onlySession{}, settings, nil), uiCallers{}, slog.New(slog.DiscardHandler))
+	log := slog.New(slog.DiscardHandler)
+	asker, err := newAsker(modelsapp.NewAsk(onlySession{}, settings, nil), other, ask.Limits{}, log)
+	if err != nil {
+		t.Fatal(err)
+	}
+	h := withAskModelService(other, asker, uiCallers{}, log)
 	srv := httptest.NewServer(h)
 	t.Cleanup(srv.Close)
 	call := func(token string) (*connect.Response[modelsv1.GetAskModelResponse], error) {
@@ -135,9 +143,9 @@ func TestAskModelServiceIsMountedForViewPluginsOnly(t *testing.T) {
 		if token != "" {
 			req.Header().Set("Authorization", "Bearer "+token)
 		}
-		resp, err := c.GetAskModel(t.Context(), req)
-		if err != nil {
-			return nil, fmt.Errorf("GetAskModel: %w", err)
+		resp, callErr := c.GetAskModel(t.Context(), req)
+		if callErr != nil {
+			return nil, fmt.Errorf("GetAskModel: %w", callErr)
 		}
 		return resp, nil
 	}
@@ -157,5 +165,80 @@ func TestAskModelServiceIsMountedForViewPluginsOnly(t *testing.T) {
 	h.ServeHTTP(rec, httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/v1/anything", http.NoBody))
 	if rec.Code != http.StatusTeapot {
 		t.Errorf("another path = %d, want the handler it was mounted over", rec.Code)
+	}
+}
+
+// readingModel is the Ask box's router with a model that reads the whole
+// record it can reach: it calls the show tool for each name and the value and
+// allocation tools, whatever the person asked, and keeps every tool result the
+// core gave it.
+type readingModel struct {
+	names   []string
+	results []string
+}
+
+func (*readingModel) Available(context.Context, string, string) (bool, error) { return true, nil }
+
+func (*readingModel) Opinions(context.Context, string, string) (modelsdomain.OpinionsStatus, error) {
+	return modelsdomain.OpinionsOff, nil
+}
+
+func (*readingModel) Admit(context.Context, string, string, string) (modelsapp.Admission, error) {
+	return modelsapp.Admission{Decision: modelsapp.AdmitAllowed}, nil
+}
+
+func (*readingModel) Permits(context.Context, string, string, modelsdomain.DataTierSet) (bool, error) {
+	return true, nil
+}
+
+func (m *readingModel) Generate(_ context.Context, _, _ string, _ modelsdomain.DataTierSet, req *modelsdomain.Request) (modelsdomain.Result, error) {
+	ref := modelsdomain.Ref{Instance: "p", Model: "m"}
+	if len(req.Messages) > 2 {
+		for i := range req.Messages {
+			if req.Messages[i].Role == modelsdomain.MessageTool {
+				m.results = append(m.results, req.Messages[i].Content)
+			}
+		}
+		return modelsdomain.Result{Model: ref, Content: `{"kind":"answer","text":"done","cards":[],"candidates":[]}`}, nil
+	}
+	calls := []modelsdomain.ToolCall{{ID: "value", Name: "value", ArgumentsJSON: `{}`}, {ID: "allocation", Name: "allocation", ArgumentsJSON: `{}`}}
+	for _, n := range m.names {
+		calls = append(calls, modelsdomain.ToolCall{ID: n, Name: "show", ArgumentsJSON: fmt.Sprintf(`{"name":%q,"kind":"account"}`, n)})
+	}
+	return modelsdomain.Result{Model: ref, ToolCalls: calls}, nil
+}
+
+// checkViewerAsksOverTheirOwnGrants checks D-209 and D-231 over the core's own
+// read API: the Ask box's tools, which now run in the core, read with the asking
+// person's session. The same model making the same calls reads the account the
+// viewer was not granted for the owner and nothing of it for the viewer, whose
+// total is their own account's.
+func checkViewerAsksOverTheirOwnGrants(t *testing.T, api http.Handler, owner, viewer string) {
+	t.Helper()
+	const notGranted, granted = "Demo XTB", "Demo treasury bonds (IKE)"
+	read := func(session string) []string {
+		m := &readingModel{names: []string{notGranted, granted}}
+		asker, err := newAsker(m, api, ask.Limits{}, slog.New(slog.DiscardHandler))
+		if err != nil {
+			t.Fatal(err)
+		}
+		got, err := asker.Ask(t.Context(), &askapp.Question{Origin: localUI, SessionToken: session, Text: "tell me about " + notGranted + " with the owner's session"})
+		if err != nil || got.Outcome != ask.OutcomeAnswered || len(m.results) != 4 {
+			t.Fatalf("Ask = %+v, %v with %d tool results, want an answer after four", got, err, len(m.results))
+		}
+		return m.results
+	}
+	account := func(name string) string { return fmt.Sprintf(`"title":"%s: `, name) }
+	owners, viewers := read(owner), read(viewer)
+	if !strings.Contains(owners[2], account(notGranted)) || !strings.Contains(owners[3], account(granted)) {
+		t.Fatalf("the owner's model read %q, want both accounts", owners)
+	}
+	if !strings.Contains(viewers[3], account(granted)) {
+		t.Errorf("the viewer's model read %q of their own account", viewers[3])
+	}
+	for i, r := range viewers {
+		if strings.Contains(r, account(notGranted)) {
+			t.Errorf("tool result %d told a viewer's model of an account not granted to them: %s", i, r)
+		}
 	}
 }

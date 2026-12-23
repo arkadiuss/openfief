@@ -4,10 +4,10 @@
   "sourceFile": "internal/views/ui/overtime.go",
   "symbol": "server.askFragment",
   "verdict": "keeps",
-  "note": "askFragment still answers the Ask box's question in place; the only change is that it sets the Turnstile pass cookie a model question earned, so the overview still opens with the status sentence and the Ask box and its other parts are untouched.",
+  "note": "Only stops attaching the earlier turns to the request here, since the answerer reads them from the form itself; the overview and its order are untouched. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
   "statementHash": "sha256:602b9e577444e65400a609e94feb617b33a15456c5590fcf07ad6e68abaaad8e",
-  "codeHash": "sha256:9929f24f98aa52855191a0e44a31418508c1f59a329f4eb4e325e7d5e7955aba",
+  "codeHash": "sha256:1bb3f967448dbfbc903ac04c1c1f1be7ff64b6bb9ba9e6597d3d78f5d7178a54",
   "startLine": 168,
   "endLine": 197,
-  "recordedAt": "2026-11-21T12:50:07.626Z"
+  "recordedAt": "2026-12-23T13:54:13.833Z"
 }

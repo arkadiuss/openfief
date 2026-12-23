@@ -38,7 +38,7 @@ func overReported(t *testing.T, state execution.OrderState, confirmed, booked in
 }
 
 // TestCorrect checks a later confirmation of the broker's for a cancelled order
-// (P-82): it corrects the one before to anything from what is booked to the
+// (D-279): it corrects the one before to anything from what is booked to the
 // order's quantity, is recorded, and releases what it no longer confirms filled
 // of what was still to come. One that confirms more has no reservation left for
 // it, and marks the order for the reconciler.
@@ -107,7 +107,7 @@ type nextConfirmation struct {
 }
 
 // TestNewestConfirmationCounts checks which of an order's confirmations is the
-// newer (P-82): by the broker's time between two that have one, by the receive
+// newer (D-279): by the broker's time between two that have one, by the receive
 // sequence otherwise or at the same time. The first confirms 6 of 10 units with 2
 // booked; each case takes the others in turn.
 func TestNewestConfirmationCounts(t *testing.T) {
@@ -234,7 +234,7 @@ func TestCancelBeforeAcceptRefuses(t *testing.T) {
 }
 
 // TestSettleAtBooked checks the owner's settling of a cancelled order whose
-// confirmed fills never came (P-82): it says what was booked, confirmed and
+// confirmed fills never came (D-279): it says what was booked, confirmed and
 // missing, and nothing is awaited any more, though the broker's confirmation
 // stays as it was.
 func TestSettleAtBooked(t *testing.T) {
@@ -378,7 +378,7 @@ func end(t *testing.T, f *fiefs.Fief, i *execution.Intent, o *execution.Order) (
 
 // TestStuckOrderEnds checks both ways out of a stuck order, the broker's
 // correction and the owner's settling, with some of it booked and with nothing
-// (P-82): the fief's reservation ends, so it can be reactivated, or revoked and
+// (D-279): the fief's reservation ends, so it can be reactivated, or revoked and
 // handed over, or closed once it holds nothing,
 // which its open reservation refused.
 func TestStuckOrderEnds(t *testing.T) {
@@ -453,7 +453,7 @@ func settledAndActive(t *testing.T, booked int64) (*fiefs.Fief, *execution.Order
 }
 
 // TestMissingFillTurnsUp checks a fill that turns up after the owner settled its
-// order without it (P-82), reported by the broker or read from the account's
+// order without it (D-279), reported by the broker or read from the account's
 // imported transactions: it is within what the broker confirmed, so not past the
 // order, and booked to the fief past its reservation, which suspends it when it
 // is active again. The same execution ID from the other source changes nothing.
@@ -479,7 +479,7 @@ func TestMissingFillTurnsUp(t *testing.T) {
 }
 
 // TestCorrectionsReleaseOnce checks that corrections down, up and down again
-// release each unit once (P-82): the fief still holds what the last one confirms,
+// release each unit once (D-279): the fief still holds what the last one confirms,
 // and its fill is booked with no breach.
 func TestCorrectionsReleaseOnce(t *testing.T) {
 	t.Parallel()

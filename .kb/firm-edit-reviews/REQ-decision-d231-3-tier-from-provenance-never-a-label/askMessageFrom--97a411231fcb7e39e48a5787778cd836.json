@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-3-tier-from-provenance-never-a-label",
+  "sourceFile": "internal/modelrouter/connectapi/ask.go",
+  "symbol": "askMessageFrom",
+  "verdict": "keeps",
+  "note": "Removed: it dropped the label a plugin put on a message; the contract carries no message or label now. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:0ba87fd0fd406a1afc4169c524c98c95729c4c2275eb84f99ae9c86f852741bd",
+  "codeHash": "removed",
+  "startLine": 0,
+  "endLine": 0,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

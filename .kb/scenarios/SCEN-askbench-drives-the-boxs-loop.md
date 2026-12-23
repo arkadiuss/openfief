@@ -1,5 +1,5 @@
 ---
-title: The bench asks the page's loop over a read service computed from the demo dataset
+title: The bench asks the core's loop over a read service computed from the demo dataset
 status: active
 origin:
   kind: agent
@@ -8,4 +8,4 @@ origin:
 id: SCEN-askbench-drives-the-boxs-loop
 type: scenario
 ---
-Given the demo dataset on the bench's fixed day, when each tool of the box is called through ui.Asker, then it answers a card from the in-memory read service, the allocations add up to the value, the value is the same on every run, and the loop's limits and traces are the page's.
+Given the demo dataset on the bench's fixed day, when each tool of the box is called through the core's loop (askapp.Asker), then it answers a card from the in-memory read service, the allocations add up to the value, the value is the same on every run, and the loop's limits and traces are the core's.

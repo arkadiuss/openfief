@@ -1014,20 +1014,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cf862b17e616
-  - type: implements
-    from: SYM-ask-model-ask-pb-go-generate-ask-request-proto-reflect
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:37:42.763Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f7c5afae2dec
-  - type: covered_by
-    from: SYM-ask-model-ask-pb-go-generate-ask-request-proto-reflect
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:37:42.849Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b3e44247ea72
   - type: covered_by
     from: SYM-maintainer-cmd-core-maintainer-maintainer-audit
     to: TEST-core-maintainer
@@ -1196,13 +1182,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8c3f3edfe6ec
-  - type: executable_for
-    from: SYM-d226-internal-views-ui-askmarket-test-go-quotesession
-    to: TEST-ask-market-price-offer
-    created_at: 2026-11-21T14:00:00.000Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c3bd38de8532
   - type: specified_by
     from: REQ-settings-client-events-switch
     to: SCEN-settings-client-events-switch
@@ -1231,20 +1210,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9fd6fdca85b5
-  - type: implements
-    from: SYM-d225-internal-views-ui-askrun-askthesismentionssize
-    to: REQ-askbench-opinions-set
-    created_at: 2026-11-21T17:28:26.026Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-80886402e62d
-  - type: covered_by
-    from: SYM-d225-internal-views-ui-askrun-askthesismentionssize
-    to: TEST-askbench-opinions
-    created_at: 2026-11-21T17:28:26.078Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-83b0aefb9ddb
   - type: executable_for
     from: SYM-d225-internal-views-ui-thesis-fakes-test-faketheses-admit
     to: TEST-ui-theses

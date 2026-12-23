@@ -1147,13 +1147,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-07c311bc499e
-  - type: executable_for
-    from: SYM-m5-internal-modelrouter-connectapi-ask-guards-test-go-usageof-spent
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T20:49:49.740Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2d0c1af428bf
   - type: implements
     from: SYM-tools-askbench-rescore-go-loadreport
     to: REQ-askbench-rescores-offline
@@ -1259,6 +1252,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9b16a2b86205
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-outcome-number
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:40:07.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-355c5ef9a750
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-outcome-number
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:40:07.307Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b952f177a83d
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-turn-descriptor
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:43:52.261Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-477347ea5c7e
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-turn-descriptor
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:43:52.282Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-234694edab07
   - type: executable_for
     from: SYM-m1-execution-intent-test-instrument
     to: TEST-execution-intent

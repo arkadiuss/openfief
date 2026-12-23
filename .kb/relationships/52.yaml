@@ -1287,6 +1287,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f68618b18394
+  - type: executable_for
+    from: SYM-a1-cmd-core-askmodel-test-reading-model-available
+    to: TEST-core-ask-viewer-grants
+    created_at: 2026-12-23T10:13:17.301Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df272b1b7bea
+  - type: executable_for
+    from: SYM-a1-internal-ask-app-ask-test-test-nothing-the-caller-sends-is-more-than-its-own-words
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:15:13.270Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb4d56c9ed73
+  - type: executable_for
+    from: SYM-a1-internal-ask-app-harness-test-scripted-port-opinions
+    to: TEST-ui-ask-model-loop
+    created_at: 2026-12-23T10:18:54.311Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1aa0bbbb454d
+  - type: executable_for
+    from: SYM-a1-internal-modelrouter-app-ask-test-test-ask-generate-refuses-acall-with-no-tiers
+    to: TEST-models-app-ask
+    created_at: 2026-12-23T10:32:39.236Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d60bcca9798
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-page-descriptor
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:40:26.743Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c06db9fc76cf
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-page-descriptor
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:40:26.761Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe94f332c9dd
   - type: specified_by
     from: REQ-decision-d235-7-more-autonomy-needs-approval
     to: SCEN-fiefs-mode

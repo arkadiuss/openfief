@@ -1008,12 +1008,40 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-e38289eb512d
   - type: executable_for
-    from: SYM-d231-internal-modelrouter-postgres-asktickets-test-testaskticketsafailingchangestoresnothing
-    to: TEST-models-ask-tickets-persisted
-    created_at: 2026-11-27T07:58:33.638Z
+    from: SYM-a1-internal-views-app-answer-conversation-test-test-the-box-answers-itself-its-commands-and-what-no-model-is-asked
+    to: TEST-ui-ask-history
+    created_at: 2026-12-23T10:33:42.695Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-e3e64b130dec
+    id: rel-d4f535b9084b
+  - type: covered_by
+    from: SYM-auditchain-identity-auditchain-auditchaincheck-report
+    to: TEST-identity-audit-chain-domain
+    created_at: 2026-12-23T16:08:57.678Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b7bd656c51f
+  - type: implements
+    from: SYM-auditchain-identity-auditchain-auditchaincheck-report
+    to: REQ-identity-audit-chain-verify
+    created_at: 2026-12-23T16:08:57.711Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7abc1bcaa426
+  - type: covered_by
+    from: SYM-s9-internal-identity-postgres-audit-store-appendauditonce
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:17:29.608Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d2bc5dfde3f
+  - type: implements
+    from: SYM-s9-internal-identity-postgres-audit-store-appendauditonce
+    to: REQ-identity-audit-chain-one-writer
+    created_at: 2026-12-23T16:17:29.658Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5966f416d98
   - type: validates
     from: TEST-execution-intent
     to: REQ-decision-d235-4-approve-each-waits-for-the-owner

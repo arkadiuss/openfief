@@ -860,20 +860,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-46629e68146d
-  - type: implements
-    from: SYM-ask-model-ask-pb-go-check-ask-tiers-response-string
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:35:57.158Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5915844c4260
-  - type: covered_by
-    from: SYM-ask-model-ask-pb-go-check-ask-tiers-response-string
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:35:57.220Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3f5f777dda69
   - type: executable_for
     from: SYM-maintainer-portfolio-connectapi-maintainer-test-stub-store-latest-run
     to: TEST-portfolio-connectapi-maintainer
@@ -909,20 +895,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1bd491be2c64
-  - type: covered_by
-    from: SYM-ab3-internal-views-ui-askprompt-go-asksystemprompt
-    to: TEST-ui-ask-prompt
-    created_at: 2026-11-14T13:58:59.812Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e7ea1d919ea3
-  - type: implements
-    from: SYM-ab3-internal-views-ui-askprompt-go-asksystemprompt
-    to: REQ-askbench-scorers-exact
-    created_at: 2026-11-14T13:58:59.845Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c77ca4f5edc6
   - type: executable_for
     from: SYM-ab3-tools-askbench-structured-test-go-testthedefaultmodelskeeptheirflags
     to: TEST-askbench-structured
@@ -1056,6 +1028,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bae8fd82384e
+  - type: covered_by
+    from: SYM-m5-internal-views-ui-askguards-go-admissionanswer
+    to: TEST-ui-ask-model-page
+    created_at: 2026-12-23T10:36:31.653Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9b649a3e99d
+  - type: executable_for
+    from: SYM-auditchain-identity-postgres-auditchain-test-checkchainafterupgrade
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:11:59.410Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-976e85c745f1
   - type: implements
     from: SYM-m1-fiefs-lease-lease-amount
     to: REQ-fiefs-lease-within-limit

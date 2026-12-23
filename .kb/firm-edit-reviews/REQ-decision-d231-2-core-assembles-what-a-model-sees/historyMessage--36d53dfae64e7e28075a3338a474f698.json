@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-2-core-assembles-what-a-model-sees",
+  "sourceFile": "internal/ask/app/history.go",
+  "symbol": "historyMessage",
+  "verdict": "keeps",
+  "note": "Quotes the tab's earlier turns as JSON inside the person's message, never as instructions, the model's turns or tool results. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:4842979db684934bf135dbd1c094a113064e34f3073a5125d5dc47bc26318918",
+  "codeHash": "sha256:ebe3a411e5eef42b3f5b544d06470fa4ae867328ae289d0f4ac190b2859fb0c5",
+  "startLine": 31,
+  "endLine": 47,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

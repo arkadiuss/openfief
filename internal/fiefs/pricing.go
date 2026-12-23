@@ -23,8 +23,8 @@ const (
 	// which is the ordinary case every morning.
 	QuoteLastClose QuoteBasis = "last_close"
 	// QuoteLastCloseInSession: the last close, during a session the connector
-	// serves no price from. What prices an order then is undecided, and P-71
-	// proposes the last close, with the decision saying so.
+	// serves no price from. It prices an order then too, and the decision says so
+	// (D-278).
 	QuoteLastCloseInSession QuoteBasis = "last_close_in_session"
 )
 
@@ -34,12 +34,12 @@ func QuoteBases() []QuoteBasis {
 }
 
 // maxQuoteAge is the oldest a quote may be, in trading days: a price more than
-// five trading days old is no quote (P-71).
+// five trading days old is no quote (D-278).
 const maxQuoteAge = 5
 
 // Quote is an instrument's latest quote: the latest price the owner's own
 // market-data connector has, delayed where that is what the connector serves
-// (D-243, P-71). The caller knows the trading calendar and the hours, so it says
+// (D-243, D-278). The caller knows the trading calendar and the hours, so it says
 // what the price is and how old; this package reads no clock.
 type Quote struct {
 	// Price is the price of one unit, positive.
@@ -79,7 +79,7 @@ func (q *Quote) WellFormed() bool {
 }
 
 // TooOld says whether the price is more than five trading days old, and so no
-// quote (P-71).
+// quote (D-278).
 func (q *Quote) TooOld() bool { return q.AgeTradingDays > maxQuoteAge }
 
 // defaultSalePercent is DefaultSalePercent's percentage.

@@ -92,11 +92,11 @@ func callIDsOf(m map[string]json.RawMessage) map[string]bool {
 	return ids
 }
 
-// askWithTools asks p a question as the core's Ask door does, for at most
+// askWithTools asks p a question as the core's Ask loop does, for at most
 // three model calls: each answer's calls go back as the assistant's message
 // and their results as tool messages under the calls' IDs. It fails t when an
-// answer would not pass the core's check (modelrouter.AskTicket.Settle): a call
-// without an ID or with one the question already holds. It adds the IDs of
+// answer holds a call without an ID or with one the question already holds,
+// which would leave its result with no one call to answer. It adds the IDs of
 // the calls handed out to held and returns the last answer.
 func askWithTools(t *testing.T, p *provider, held map[string]bool) *modelsv1.GenerateResponse {
 	t.Helper()
@@ -119,7 +119,7 @@ func askWithTools(t *testing.T, p *provider, held map[string]bool) *modelsv1.Gen
 		msgs = append(msgs, &modelsv1.Message{Role: modelsv1.MessageRole_MESSAGE_ROLE_ASSISTANT, ToolCalls: answer.GetToolCalls()})
 		for _, tc := range answer.GetToolCalls() {
 			if tc.GetId() == "" || held[tc.GetId()] {
-				t.Fatalf("round %d: a call's ID %q is empty or held: the core would refuse the answer", round, tc.GetId())
+				t.Fatalf("round %d: a call's ID %q is empty or already held", round, tc.GetId())
 			}
 			held[tc.GetId()] = true
 			msgs = append(msgs, &modelsv1.Message{Role: modelsv1.MessageRole_MESSAGE_ROLE_TOOL, ToolCallId: tc.GetId(), Content: "result"})
@@ -129,9 +129,9 @@ func askWithTools(t *testing.T, p *provider, held map[string]bool) *modelsv1.Gen
 }
 
 // TestAQuestionRoundTripsOnAServerThatReusesToolCallIDs asks a two-round
-// tool-using question through Generate, as the core's Ask door does, of a
-// server that gives every tool call the same ID, or none: every answer passes
-// the core's check, the question ends in text, and every tool result the
+// tool-using question through Generate, as the core's Ask loop does, of a
+// server that gives every tool call the same ID, or none: every call
+// gets an ID of its own, the question ends in text, and every tool result the
 // server is sent follows its call.
 func TestAQuestionRoundTripsOnAServerThatReusesToolCallIDs(t *testing.T) {
 	t.Parallel()

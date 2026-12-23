@@ -12,7 +12,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/arkadiuss/openfief/internal/views/ui"
+	"github.com/arkadiuss/openfief/internal/modelrouter"
+	"github.com/arkadiuss/openfief/internal/views/app/answer"
 	"github.com/arkadiuss/openfief/plugins/model-openai/openaichat"
 )
 
@@ -315,32 +316,32 @@ func TestAQuestionTheRetryMendedIsNotFailedAndOneThatBeatsTheHostIsFailedOnce(t 
 
 func TestTheRequestCheckRefusesWhatEveryHostRefuses(t *testing.T) {
 	t.Parallel()
-	msgs := []ui.AskMessage{{Role: "user", Content: "q"}}
+	msgs := []modelrouter.Message{{Role: "user", Content: "q"}}
 	long := strings.Repeat("x", maxToolName+1)
 	tests := []struct {
 		name  string
-		tools []ui.AskTool
+		tools []modelrouter.Tool
 		valid bool
 	}{
-		{name: "a plain tool", tools: []ui.AskTool{{Name: "what_needs_me", Schema: `{"type":"object"}`}}, valid: true},
-		{name: "a tool with no parameters", tools: []ui.AskTool{{Name: "value-2"}}, valid: true},
-		{name: "a name with a space", tools: []ui.AskTool{{Name: "what needs me"}}},
-		{name: "an empty name", tools: []ui.AskTool{{Name: ""}}},
-		{name: "a name too long", tools: []ui.AskTool{{Name: long}}},
-		{name: "a name used twice", tools: []ui.AskTool{{Name: "a"}, {Name: "a"}}},
-		{name: "parameters that are no object", tools: []ui.AskTool{{Name: "a", Schema: `[1]`}}},
-		{name: "parameters that are no JSON", tools: []ui.AskTool{{Name: "a", Schema: `{`}}},
+		{name: "a plain tool", tools: []modelrouter.Tool{{Name: "what_needs_me", ParametersSchemaJSON: `{"type":"object"}`}}, valid: true},
+		{name: "a tool with no parameters", tools: []modelrouter.Tool{{Name: "value-2"}}, valid: true},
+		{name: "a name with a space", tools: []modelrouter.Tool{{Name: "what needs me"}}},
+		{name: "an empty name", tools: []modelrouter.Tool{{Name: ""}}},
+		{name: "a name too long", tools: []modelrouter.Tool{{Name: long}}},
+		{name: "a name used twice", tools: []modelrouter.Tool{{Name: "a"}, {Name: "a"}}},
+		{name: "parameters that are no object", tools: []modelrouter.Tool{{Name: "a", ParametersSchemaJSON: `[1]`}}},
+		{name: "parameters that are no JSON", tools: []modelrouter.Tool{{Name: "a", ParametersSchemaJSON: `{`}}},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
-			err := validateRequest(requestOf("m", msgs, tt.tools, 10))
+			err := validateRequest(requestOf("m", &modelrouter.Request{Messages: msgs, Tools: tt.tools, MaxOutputTokens: 10}))
 			if (err == nil) != tt.valid {
 				t.Errorf("validateRequest = %v, want valid = %v", err, tt.valid)
 			}
 		})
 	}
-	req := requestOf("m", msgs, nil, 10)
+	req := requestOf("m", &modelrouter.Request{Messages: msgs, MaxOutputTokens: 10})
 	req.SetAnswerFormat([]byte(`"text"`), true)
 	if validateRequest(req) == nil {
 		t.Error("a response schema that is no object was accepted")
@@ -349,7 +350,11 @@ func TestTheRequestCheckRefusesWhatEveryHostRefuses(t *testing.T) {
 
 func TestEveryToolTheBenchOffersPassesTheRequestCheck(t *testing.T) {
 	t.Parallel()
-	req := requestOf("m", []ui.AskMessage{{Role: "user", Content: "q"}}, ui.AskTools(), 10)
+	in := &modelrouter.Request{Messages: []modelrouter.Message{{Role: "user", Content: "q"}}, MaxOutputTokens: 10}
+	for _, tool := range answer.Tools() {
+		in.Tools = append(in.Tools, modelrouter.Tool{Name: tool.Name, Description: tool.Description, ParametersSchemaJSON: tool.Schema})
+	}
+	req := requestOf("m", in)
 	if err := validateRequest(req); err != nil {
 		t.Errorf("the box's own tools fail the request check: %v", err)
 	}

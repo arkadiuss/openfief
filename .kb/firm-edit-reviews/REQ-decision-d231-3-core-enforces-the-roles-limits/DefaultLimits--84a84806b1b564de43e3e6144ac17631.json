@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-3-core-enforces-the-roles-limits",
+  "sourceFile": "internal/ask/ask.go",
+  "symbol": "DefaultLimits",
+  "verdict": "keeps",
+  "note": "Holds D-208's numbers: 5 rounds, 10 tool calls, 800 output tokens and 2 minutes. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:3ee4a33fd4864ee3a3c85fb245b033d781128d87aa48c9b8984fdc3e01e1be18",
+  "codeHash": "sha256:ac67df6e263f0dfba909cedf09c7548a93121788d84e0a5464a1347225eb24cc",
+  "startLine": 61,
+  "endLine": 65,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

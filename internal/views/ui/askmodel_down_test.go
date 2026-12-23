@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"testing"
 
-	"connectrpc.com/connect"
+	modelsapp "github.com/arkadiuss/openfief/internal/modelrouter/app"
 )
 
 // TestAskBoxWithEveryModelDownStillAnswersItsCommands checks D-203 and D-207
@@ -20,7 +20,7 @@ func TestAskBoxWithEveryModelDownStillAnswersItsCommands(t *testing.T) {
 			t.Parallel()
 			h := newHarness(t)
 			h.askModel.turnOn("T0", "T2")
-			h.askModel.failWith = codeErr(connect.CodeUnavailable, nil)
+			h.askModel.failWith = modelsapp.ErrNoAnswer
 			for _, q := range []string{"What needs me?", "allocation by currency", "value on 2026-03-31", "show synthetic brokerage"} {
 				rec := h.asks(t, session, q)
 				wantStatus(t, rec, http.StatusOK)

@@ -4,10 +4,10 @@
   "sourceFile": "internal/modelrouter/app/router.go",
   "symbol": "unsentError.Error",
   "verdict": "keeps",
-  "note": "Returns the wrapped refusal's message unchanged; no limit is affected.",
+  "note": "Removed with the error type that marked unsent calls for the ticket; the router returns the error itself. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
   "statementHash": "sha256:3ee4a33fd4864ee3a3c85fb245b033d781128d87aa48c9b8984fdc3e01e1be18",
-  "codeHash": "sha256:3d5788d9f3860c7d278d444ba88569565ae68f278d7fb475e806b2a0e2579ec1",
-  "startLine": 211,
-  "endLine": 211,
-  "recordedAt": "2026-12-23T08:33:05.589Z"
+  "codeHash": "removed",
+  "startLine": 0,
+  "endLine": 0,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
 }

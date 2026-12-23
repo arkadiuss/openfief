@@ -18,13 +18,13 @@
 //     cancel confirmation, final fill or commit, and one past the limit, the order's
 //     remaining units or what the cancel confirmed filled raises a breach for
 //     the fief (fiefs.Breach).
-//   - P-82, an order the broker over-reports, still a proposal: a later
+//   - D-279, an order the broker over-reports: a later
 //     confirmation corrects an earlier one (Order.Correct), and the owner
 //     settles an order whose confirmed fills never come at what is booked
 //     (Order.SettleAtBooked).
-//   - P-85, the rules checked again when the owner approves an intent that
-//     waited, still a proposal (Intent.Approve, Policy.EvaluateAtRouting).
-//   - P-71, the last close as the price band's quote, still a proposal
+//   - D-277, the rules checked again when the owner approves an intent that
+//     waited (Intent.Approve, Policy.EvaluateAtRouting).
+//   - D-278, the last close as the price band's quote
 //     (BuiltInRules, PolicyDecision.BandQuote; fiefs.Quote says what a price is).
 //   - D-268 and D-269: a changed mode's effect on the intents not yet routed,
 //     and none waiting when a fief leaves manual (ChangeMode).

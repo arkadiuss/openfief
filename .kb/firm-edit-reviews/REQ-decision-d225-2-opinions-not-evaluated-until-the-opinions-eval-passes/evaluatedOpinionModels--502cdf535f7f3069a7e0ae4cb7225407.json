@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d225-2-opinions-not-evaluated-until-the-opinions-eval-passes",
+  "sourceFile": "internal/views/ui/askevalnote.go",
+  "symbol": "evaluatedOpinionModels",
+  "verdict": "keeps",
+  "note": "Now counts only a pass of the opinions set, keyed by the model, server and pinned hosts it ran on, as the statement says; before, any verdict on any host counted.",
+  "statementHash": "sha256:cb3e110324210b48e4379479ed48f0082734ba3be3ef49c1cf163883ca0b2620",
+  "codeHash": "sha256:3f3cd1f932242d45b4c5d07eedcf480f645266d6c94240c7e5dfac9da8589d2b",
+  "startLine": 159,
+  "endLine": 171,
+  "recordedAt": "2026-12-23T16:34:32.605Z"
+}

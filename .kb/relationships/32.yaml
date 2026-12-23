@@ -832,13 +832,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-85360864b726
-  - type: executable_for
-    from: SYM-ask-model-ask-test-go-no-attention
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:23:26.826Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8bf36f7b5115
   - type: specified_by
     from: REQ-identity-viewer-enrolls-own-passkey
     to: SCEN-identity-viewer-enrolls
@@ -1022,20 +1015,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-42935b9c5de6
   - type: implements
-    from: SYM-m5-sdk-go-gen-openfief-models-v1-ask-pb-go-admitaskquestionrequest-getorigin
-    to: REQ-models-ask-question-limits
-    created_at: 2026-11-14T21:00:52.932Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-72094aeef473
-  - type: covered_by
-    from: SYM-m5-sdk-go-gen-openfief-models-v1-ask-pb-go-admitaskquestionrequest-getorigin
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T21:00:52.971Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a64dd6826649
-  - type: implements
     from: SYM-m5-internal-views-ui-askmodel-go-routedanswerer-guard
     to: REQ-ui-ask-guard-messages
     created_at: 2026-11-14T21:45:09.817Z
@@ -1113,13 +1092,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-00603446a573
   - type: executable_for
-    from: SYM-d231-internal-modelrouter-postgres-asktickets-test-testaskticketsunknownorexpiredaregone
-    to: TEST-models-ask-tickets-persisted
-    created_at: 2026-11-27T07:54:29.232Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e4b5aea0b70d
-  - type: executable_for
     from: SYM-plugins-smokescreen-test-sync-buffer
     to: TEST-plugins-smokescreen-exemption
     created_at: 2026-11-27T07:38:48.287Z
@@ -1133,6 +1105,76 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1343ef8dd166
+  - type: implements
+    from: SYM-m5-internal-views-ui-askmodel-go-routedanswerer-guard
+    to: REQ-decision-d231-4-view-plugin-sends-and-renders
+    created_at: 2026-12-23T10:35:04.374Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee5404c562ba
+  - type: covered_by
+    from: SYM-m5-internal-views-ui-askmodel-go-routedanswerer-guard
+    to: TEST-ui-ask-model-page
+    created_at: 2026-12-23T10:35:04.390Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-173eb7efc08f
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-card-row
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T13:12:47.985Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6e27eb22afd
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-card-row
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T13:12:47.999Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6129804c232
+  - type: covered_by
+    from: SYM-auditchain-identity-postgres-auditchain-store-appendnow
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:10:18.569Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e0fd4371b1c
+  - type: implements
+    from: SYM-auditchain-identity-postgres-auditchain-store-appendnow
+    to: REQ-identity-audit-chain-one-writer
+    created_at: 2026-12-23T16:10:18.624Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e72e1865f2b
+  - type: implements
+    from: SYM-auditchain-identity-postgres-auditchain-store-appendnow
+    to: REQ-identity-audit-chain-link
+    created_at: 2026-12-23T16:10:18.654Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4f0e3d25bd1
+  - type: verified_by
+    from: SCEN-ui-ask-note-keyed-by-host
+    to: TEST-ui-ask-note-keyed-by-host
+    created_at: 2026-12-23T15:38:19.136Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d30f4e634bc
+  - type: verified_by
+    from: SCEN-ui-ask-note-keyed-by-host
+    to: TEST-models-reply-says-where-served
+    created_at: 2026-12-23T15:38:19.290Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5aa9ae55e024
+  - type: verified_by
+    from: SCEN-ui-ask-note-keyed-by-host
+    to: TEST-askeval-result-names-server
+    created_at: 2026-12-23T15:38:19.467Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c0433166c2b
   - type: implements
     from: SYM-m1-execution-intent-intent-accept
     to: REQ-execution-lifecycle

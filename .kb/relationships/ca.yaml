@@ -1133,20 +1133,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-98a345a68c8a
-  - type: executable_for
-    from: SYM-m5-internal-modelrouter-connectapi-ask-guards-test-go-usageof
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T20:49:43.273Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-41de30958d3d
-  - type: executable_for
-    from: SYM-m5-plugins-ui-config-test-go-testasklimitsdefaultsared208s
-    to: TEST-plugins-ui-config
-    created_at: 2026-11-14T20:59:21.457Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-47f82d8139fd
   - type: implements
     from: SYM-m5-internal-views-ui-turnstile-go-hostonly
     to: REQ-ui-turnstile-verification
@@ -1252,6 +1238,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-41de22135604
+  - type: specified_by
+    from: REQ-decision-d231-3-no-plugin-reaches-the-router
+    to: SCEN-ask-no-plugin-reaches-the-router
+    created_at: 2026-12-23T10:11:36.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3f45aea7d28
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-response-get-resets-at
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:42:14.436Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d82ef3aa3b2
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-response-get-resets-at
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:42:14.452Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4537614ee48
+  - type: covered_by
+    from: SYM-auditchain-identity-auditchain-appendint64
+    to: TEST-identity-audit-chain-domain
+    created_at: 2026-12-23T16:07:21.528Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d70edde45772
+  - type: implements
+    from: SYM-auditchain-identity-auditchain-appendint64
+    to: REQ-identity-audit-chain-link
+    created_at: 2026-12-23T16:07:21.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87a0d3678969
   - type: implements
     from: SYM-m1-fiefs-fief-fief-suspend
     to: REQ-fiefs-lifecycle
@@ -1329,3 +1350,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b40ca971ae4a
+  - type: verified_by
+    from: SCEN-identity-audit-chain-core-replaced
+    to: TEST-core-audit-upgrade
+    created_at: 2026-12-23T18:30:31.414Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ae4b5afe848c

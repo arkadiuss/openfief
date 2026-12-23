@@ -1155,20 +1155,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-b849dd0568b4
   - type: implements
-    from: SYM-m5-sdk-go-gen-openfief-models-v1-ask-pb-go-admitaskquestionrequest-reset
-    to: REQ-models-ask-question-limits
-    created_at: 2026-11-14T21:00:21.167Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-60422360269e
-  - type: covered_by
-    from: SYM-m5-sdk-go-gen-openfief-models-v1-ask-pb-go-admitaskquestionrequest-reset
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T21:00:21.226Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1287b3271936
-  - type: implements
     from: SYM-ab9-tools-docgen-askevalresults-go-loadresults
     to: REQ-askeval-results-page-from-committed-results
     created_at: 2026-11-15T09:16:09.282Z
@@ -1246,19 +1232,33 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-615204dcaed8
   - type: implements
-    from: SYM-d231-internal-modelrouter-app-asktickets-memorytickets
-    to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-11-27T09:03:59.145Z
+    from: SYM-a1-internal-ask-connectapi-ask-opinions-to
+    to: REQ-ui-ask-opinions-mode
+    created_at: 2026-12-23T10:26:03.533Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-85076f997066
+    id: rel-29bca021a869
   - type: covered_by
-    from: SYM-d231-internal-modelrouter-app-asktickets-memorytickets
-    to: TEST-models-ask-door-tiers-and-tickets
-    created_at: 2026-11-27T09:03:59.204Z
+    from: SYM-a1-internal-ask-connectapi-ask-opinions-to
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:26:03.566Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-14f152d9701d
+    id: rel-bb02b148654a
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-thesis-descriptor
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:42:57.671Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7aa900392b6
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-thesis-descriptor
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:42:57.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf3a1df9256c
   - type: implements
     from: SYM-m1-execution-brokertest-brokertest-broker-freecash
     to: REQ-execution-simulated-broker
@@ -1280,13 +1280,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2844c72e7e63
-  - type: executable_for
-    from: SYM-ask-followups-internal-modelrouter-connectapi-ask-guards-test-testadmitaskquestionrefusedwhenthebudgetcannotpricethemodel
-    to: TEST-models-ask-service-admit-priced
-    created_at: 2026-12-22T22:56:51.874Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2d32f7ab4c75
   - type: executable_for
     from: SYM-m1-execution-mode-test-testchangemodemovesunroutedintents
     to: TEST-execution-mode

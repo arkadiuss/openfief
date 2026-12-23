@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-3-tier-from-provenance-never-a-label",
+  "sourceFile": "internal/ask/app/tools.go",
+  "symbol": "conversation.show",
+  "verdict": "keeps",
+  "note": "Tags a card with the tier of the tool that made it, and withholds it when the route may not receive that tier. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:0ba87fd0fd406a1afc4169c524c98c95729c4c2275eb84f99ae9c86f852741bd",
+  "codeHash": "sha256:4060148514b54e7b4996e2863004110c16bcd6d4439fd898b7527737343719f6",
+  "startLine": 106,
+  "endLine": 127,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

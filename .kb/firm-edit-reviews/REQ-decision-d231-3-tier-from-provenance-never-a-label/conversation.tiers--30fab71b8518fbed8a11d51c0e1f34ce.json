@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-3-tier-from-provenance-never-a-label",
+  "sourceFile": "internal/ask/app/conversation.go",
+  "symbol": "conversation.tiers",
+  "verdict": "keeps",
+  "note": "Collects the tiers the core put on its own messages, and T1 while opinions are on; it reads no label from outside. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:0ba87fd0fd406a1afc4169c524c98c95729c4c2275eb84f99ae9c86f852741bd",
+  "codeHash": "sha256:72c0e014b70c9267f801e739804641a3c04e1d39e2f931cfe66161684f8f6b57",
+  "startLine": 79,
+  "endLine": 92,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

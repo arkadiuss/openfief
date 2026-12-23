@@ -13,7 +13,7 @@ import (
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/kernel"
-	"github.com/arkadiuss/openfief/internal/views/ui"
+	"github.com/arkadiuss/openfief/internal/modelrouter"
 	"github.com/arkadiuss/openfief/plugins/model-openai/openaichat"
 )
 
@@ -207,7 +207,7 @@ func measuredCost(text string) (kernel.Decimal, bool) {
 	return d, err == nil
 }
 
-// modelRun is the model of one question, ui.AskModel over the plugin's own
+// modelRun is the model of one question, questionModel over the plugin's own
 // chat client (openaichat), so a request carries what the plugin sends:
 // OpenRouter's require_parameters with tools, the output limit as max_tokens.
 // It records each call. One question, one modelRun: not for concurrent use.
@@ -223,17 +223,17 @@ type modelRun struct {
 	cost kernel.Decimal
 }
 
-var _ ui.AskModel = (*modelRun)(nil)
+var _ questionModel = (*modelRun)(nil)
 
 // Generate sends the conversation to the model and returns its next message. A
 // call with a schema asks for the structured answer, as the plugin does: strictly
 // when the model's entry has the flag, else as a JSON object.
-func (r *modelRun) Generate(ctx context.Context, msgs []ui.AskMessage, tools []ui.AskTool, maxTokens int64, schema string) (ui.AskReply, error) {
-	req := requestOf(r.model.ID, msgs, tools, maxTokens)
-	if schema != "" {
-		req.SetAnswerFormat(json.RawMessage(schema), r.model.Structured)
+func (r *modelRun) Generate(ctx context.Context, in *modelrouter.Request) (modelrouter.Result, error) {
+	req := requestOf(r.model.ID, in)
+	if in.ResponseSchemaJSON != "" {
+		req.SetAnswerFormat(json.RawMessage(in.ResponseSchemaJSON), r.model.Structured)
 	}
-	out, err := r.attempt(ctx, req, len(tools), false)
+	out, err := r.attempt(ctx, req, len(in.Tools), false)
 	if err == nil || !r.retryable(ctx) {
 		return out, err
 	}
@@ -243,7 +243,7 @@ func (r *modelRun) Generate(ctx context.Context, msgs []ui.AskMessage, tools []u
 	// Retry-After, so one that is still a 429 is a transport failure with no
 	// retry of the bench's own.
 	first := len(r.calls) - 1
-	retried, retryErr := r.attempt(ctx, req, len(tools), true)
+	retried, retryErr := r.attempt(ctx, req, len(in.Tools), true)
 	if errors.Is(retryErr, ErrBudget) {
 		return out, err
 	}
@@ -264,22 +264,22 @@ func (r *modelRun) retryable(ctx context.Context) bool {
 
 // attempt makes one call to the model and records it. It fails with ErrBudget,
 // recording nothing, when the budget is spent.
-func (r *modelRun) attempt(ctx context.Context, req *openaichat.Request, toolsOffered int, retry bool) (ui.AskReply, error) {
+func (r *modelRun) attempt(ctx context.Context, req *openaichat.Request, toolsOffered int, retry bool) (modelrouter.Result, error) {
 	call := ModelCall{ToolsOffered: toolsOffered, MaxTokens: req.MaxTokens, Retry: retry, Round: sentRound(req, len(r.calls)+1, retry)}
 	if err := r.meter.allow(); err != nil {
 		r.budgetHit = true
-		return ui.AskReply{}, err
+		return modelrouter.Result{}, err
 	}
 	if err := validateRequest(req); err != nil {
 		// Nothing is sent: a request that is ill-formed says nothing of the host.
-		return ui.AskReply{}, r.fail(&call, fmt.Errorf("%w: %w", errInvalidRequest, err))
+		return modelrouter.Result{}, r.fail(&call, fmt.Errorf("%w: %w", errInvalidRequest, err))
 	}
 	call.RequestHash = requestHash(r.client, req)
 	started := r.now()
 	reply, err := r.client.Complete(ctx, req)
 	call.Latency = r.now().Sub(started)
 	if err != nil {
-		return ui.AskReply{}, r.fail(&call, err)
+		return modelrouter.Result{}, r.fail(&call, err)
 	}
 	if degenerate(reply) {
 		call.InputTokens, call.OutputTokens, call.Provider = reply.InputTokens, reply.OutputTokens, reply.Provider
@@ -290,7 +290,7 @@ func (r *modelRun) attempt(ctx context.Context, req *openaichat.Request, toolsOf
 		}
 		r.meter.charge(reply.InputTokens, reply.OutputTokens, call.Cost)
 		r.cost = r.cost.Add(call.Cost)
-		return ui.AskReply{}, r.fail(&call, errDegenerate)
+		return modelrouter.Result{}, r.fail(&call, errDegenerate)
 	}
 	call.InputTokens, call.OutputTokens, call.Provider = reply.InputTokens, reply.OutputTokens, reply.Provider
 	call.Round.fillReply(reply)
@@ -301,9 +301,9 @@ func (r *modelRun) attempt(ctx context.Context, req *openaichat.Request, toolsOf
 	r.meter.charge(reply.InputTokens, reply.OutputTokens, call.Cost)
 	r.cost = r.cost.Add(call.Cost)
 	r.calls = append(r.calls, call)
-	out := ui.AskReply{Content: reply.Content, Model: r.model.ID, OutputTokens: reply.OutputTokens}
+	out := modelrouter.Result{Content: reply.Content, Model: benchRef(r.model.ID), Usage: modelrouter.Usage{InputTokens: reply.InputTokens, OutputTokens: reply.OutputTokens}}
 	for _, tc := range reply.ToolCalls {
-		out.Calls = append(out.Calls, ui.AskCall{ID: tc.ID, Name: tc.Name, Args: tc.Arguments})
+		out.ToolCalls = append(out.ToolCalls, modelrouter.ToolCall{ID: tc.ID, Name: tc.Name, ArgumentsJSON: tc.Arguments})
 	}
 	return out, nil
 }
@@ -558,22 +558,26 @@ func errorClass(err error) string {
 // requestOf translates the loop's conversation into the chat client's request,
 // as the plugin does with the core's: the same roles, the tools' schemas as
 // parameters, and the output limit as max_tokens.
-func requestOf(model string, msgs []ui.AskMessage, tools []ui.AskTool, maxTokens int64) *openaichat.Request {
-	req := &openaichat.Request{Model: model, MaxTokens: maxTokens}
-	for i := range msgs {
-		m := &msgs[i]
-		wm := openaichat.Message{Role: m.Role, Content: m.Content, ToolCallID: m.CallID}
-		for _, c := range m.Calls {
-			wm.ToolCalls = append(wm.ToolCalls, openaichat.ToolCall{ID: c.ID, Name: c.Name, Arguments: c.Args})
+func requestOf(model string, in *modelrouter.Request) *openaichat.Request {
+	req := &openaichat.Request{Model: model, MaxTokens: in.MaxOutputTokens}
+	for i := range in.Messages {
+		m := &in.Messages[i]
+		wm := openaichat.Message{Role: string(m.Role), Content: m.Content, ToolCallID: m.ToolCallID}
+		for _, c := range m.ToolCalls {
+			wm.ToolCalls = append(wm.ToolCalls, openaichat.ToolCall{ID: c.ID, Name: c.Name, Arguments: c.ArgumentsJSON})
 		}
 		req.Messages = append(req.Messages, wm)
 	}
-	for i := range tools {
-		t := &tools[i]
-		req.Tools = append(req.Tools, openaichat.Tool{Name: t.Name, Description: t.Description, Parameters: json.RawMessage(t.Schema)})
+	for i := range in.Tools {
+		t := &in.Tools[i]
+		req.Tools = append(req.Tools, openaichat.Tool{Name: t.Name, Description: t.Description, Parameters: json.RawMessage(t.ParametersSchemaJSON)})
 	}
 	return req
 }
+
+// benchRef names a model of the bench's as the settings name one: its id at
+// the bench's own provider.
+func benchRef(model string) modelrouter.Ref { return modelrouter.Ref{Instance: "bench", Model: model} }
 
 // newChatClient returns the plugin's chat client for baseURL with key. The key
 // is read per call and never appears in an error (the client's errors name a

@@ -1399,6 +1399,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-76a3d8b9cd3a
+  - type: covered_by
+    from: SYM-auditchain-identity-postgres-auditchain-insertchained
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:10:34.606Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b08c9ce5a10e
+  - type: implements
+    from: SYM-auditchain-identity-postgres-auditchain-insertchained
+    to: REQ-identity-audit-chain-one-writer
+    created_at: 2026-12-23T16:10:34.655Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39737a030b76
+  - type: implements
+    from: SYM-auditchain-identity-postgres-auditchain-insertchained
+    to: REQ-identity-audit-chain-link
+    created_at: 2026-12-23T16:10:34.692Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-755f7b235ee9
   - type: specified_by
     from: REQ-decision-d271-3-own-sale-routed-or-placed-by-hand
     to: SCEN-fiefs-sell-all
@@ -1413,3 +1434,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-24e001f675d7
+  - type: implements
+    from: SYM-auditchain-identity-postgres-auditchain-insertchained
+    to: REQ-decision-d250-2-entry-carries-the-previous-hash
+    created_at: 2026-12-23T18:30:03.390Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2fe6320418e4

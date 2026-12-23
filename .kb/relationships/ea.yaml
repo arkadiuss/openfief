@@ -854,13 +854,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-c406eeef43ac
   - type: executable_for
-    from: SYM-ask-model-ask-test-go-test-get-ask-model
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:58:37.378Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-15ebdf3219ce
-  - type: executable_for
     from: SYM-s8-cmd-core-ownerchanges-test-check-one-entry
     to: TEST-core-owner-changes-audited
     created_at: 2026-11-14T02:51:18.639Z
@@ -923,20 +916,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0190836cf85c
-  - type: implements
-    from: SYM-m5-internal-views-ui-askguards-go-budgetspentanswer
-    to: REQ-ui-ask-guard-messages
-    created_at: 2026-11-14T20:57:01.060Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5667b5620e8c
-  - type: covered_by
-    from: SYM-m5-internal-views-ui-askguards-go-budgetspentanswer
-    to: TEST-ui-ask-guards
-    created_at: 2026-11-14T20:57:01.106Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0dd7df9fc366
   - type: executable_for
     from: SYM-askbench-finalround-test-go-checknoreasoningtextinreport
     to: TEST-askbench-reasoning-length-trace
@@ -994,20 +973,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-bdadba41eeb0
   - type: implements
-    from: SYM-d225-internal-views-ui-askrun-asker-opinions
-    to: REQ-askbench-opinions-set
-    created_at: 2026-11-21T17:28:33.301Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2d7f85299294
-  - type: covered_by
-    from: SYM-d225-internal-views-ui-askrun-asker-opinions
-    to: TEST-askbench-opinions
-    created_at: 2026-11-21T17:28:33.359Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-93b66abace99
-  - type: implements
     from: SYM-d225-sdk-go-gen-openfief-thesis-v1-thesisv1connect-thesis-connect-thesisserviceclient-listtheses
     to: REQ-thesis-owner-only
     created_at: 2026-11-21T17:55:53.151Z
@@ -1029,19 +994,19 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-1dae392b71d5
   - type: implements
-    from: SYM-d231-internal-modelrouter-askticket-askcaps
-    to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-11-27T09:04:25.049Z
+    from: SYM-a1-internal-ask-connectapi-ask-thesis-to
+    to: REQ-ui-ask-thesis-card
+    created_at: 2026-12-23T10:26:29.730Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-62531a5e45cd
+    id: rel-67bce9ea9fd9
   - type: covered_by
-    from: SYM-d231-internal-modelrouter-askticket-askcaps
-    to: TEST-models-ask-ticket-caps
-    created_at: 2026-11-27T09:04:25.128Z
+    from: SYM-a1-internal-ask-connectapi-ask-thesis-to
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:26:29.746Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-aeea51148575
+    id: rel-4c39ddf91df2
   - type: implements
     from: SYM-m1-execution-policy-outcomes
     to: REQ-execution-policy-decision

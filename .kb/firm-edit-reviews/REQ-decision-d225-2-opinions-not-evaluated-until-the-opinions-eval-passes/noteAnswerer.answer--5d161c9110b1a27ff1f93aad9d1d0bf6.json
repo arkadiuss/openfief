@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d225-2-opinions-not-evaluated-until-the-opinions-eval-passes",
+  "sourceFile": "internal/views/ui/askevalnote.go",
+  "symbol": "noteAnswerer.answer",
+  "verdict": "keeps",
+  "note": "An opinions answer is looked up only among opinions passes, by model and the host that served it, and otherwise the note says not evaluated for opinions, whatever the Ask box verdict.",
+  "statementHash": "sha256:cb3e110324210b48e4379479ed48f0082734ba3be3ef49c1cf163883ca0b2620",
+  "codeHash": "sha256:09af65cb1577c3eeb433656798c312806b91465378f760b581d578bfd7c8800b",
+  "startLine": 220,
+  "endLine": 234,
+  "recordedAt": "2026-12-23T16:34:32.605Z"
+}

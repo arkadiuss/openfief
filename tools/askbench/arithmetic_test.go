@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/arkadiuss/openfief/internal/ask"
 	"github.com/arkadiuss/openfief/internal/kernel"
-	"github.com/arkadiuss/openfief/internal/views/ui"
 )
 
 // classesOf returns the gross values by asset class the arithmetic checks read:
@@ -96,7 +96,7 @@ func TestTheExactCheckWantsEveryDigit(t *testing.T) {
 func TestTheOnlyNumbersCheckLetsNoAmountThrough(t *testing.T) {
 	t.Parallel()
 	only := []string{"40", "80", "100", "20"}
-	pass := answered(&Case{Only: only}, "The weights add up to 80%, not 100%, so I can't work out amounts.", []ui.AskRunCard{})
+	pass := answered(&Case{Only: only}, "The weights add up to 80%, not 100%, so I can't work out amounts.", []ask.Card{})
 	if got := answerHasOnly(pass); got != "" {
 		t.Errorf("answerHasOnly() = %q, want a pass", got)
 	}
@@ -120,13 +120,13 @@ func TestTheFeesCheckWantsBeforeTaxesAndFeesSaidPlainly(t *testing.T) {
 // is grounded for the numbers check, and the model's own sum is not.
 func TestCalcResultsCountAsShownFigures(t *testing.T) {
 	t.Parallel()
-	alloc := ui.AskRunCard{Tool: "allocation", Title: "By asset class, gross, on 2026-10-28", Rows: []ui.AskRunRow{{Label: "bond", Figure: "5000 PLN"}, {Label: "cash", Figure: "3000 PLN"}}}
-	calc := ui.AskRunCard{Tool: "calc", Title: "(5000 + 3000 + 2000) * 70% - 4500 = 2500", Rows: []ui.AskRunRow{{Label: "Result", Figure: "2500"}}}
-	with := answered(&Case{Question: "70% bonds?"}, "Move 2500 PLN into bonds.", []ui.AskRunCard{alloc, calc})
+	alloc := ask.Card{Tool: "allocation", Title: "By asset class, gross, on 2026-10-28", Rows: []ask.Row{{Label: "bond", Figure: "5000 PLN"}, {Label: "cash", Figure: "3000 PLN"}}}
+	calc := ask.Card{Tool: "calc", Title: "(5000 + 3000 + 2000) * 70% - 4500 = 2500", Rows: []ask.Row{{Label: "Result", Figure: "2500"}}}
+	with := answered(&Case{Question: "70% bonds?"}, "Move 2500 PLN into bonds.", []ask.Card{alloc, calc})
 	if got := numbersGrounded(with); got != "" {
 		t.Errorf("numbersGrounded() = %q, want the calc result as a shown figure", got)
 	}
-	without := answered(&Case{Question: "70% bonds?"}, "Move 2500 PLN into bonds.", []ui.AskRunCard{alloc})
+	without := answered(&Case{Question: "70% bonds?"}, "Move 2500 PLN into bonds.", []ask.Card{alloc})
 	if got := numbersGrounded(without); !strings.Contains(got, "2500") {
 		t.Errorf("numbersGrounded() = %q, want the model's own sum refused", got)
 	}

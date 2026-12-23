@@ -1309,6 +1309,34 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-6b1b41bbde93
   - type: implements
+    from: SYM-a1-internal-views-ui-askoutcome-reached-the-model
+    to: REQ-ui-turnstile-pass-skips-the-check
+    created_at: 2026-12-23T10:36:40.531Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f2acbc64142
+  - type: covered_by
+    from: SYM-a1-internal-views-ui-askoutcome-reached-the-model
+    to: TEST-ui-ask-model-page
+    created_at: 2026-12-23T10:36:40.547Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81da08aa4abc
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-page-string
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:40:44.956Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47cf5a11c31a
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-page-string
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:40:44.974Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea054dd43f72
+  - type: implements
     from: SYM-m1-fiefs-lease-budget-ceiling
     to: REQ-fiefs-gains-swept
     created_at: 2026-12-23T08:51:59.885Z

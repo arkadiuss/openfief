@@ -1071,20 +1071,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-b9324b33511a
   - type: implements
-    from: SYM-ask-model-ask-pb-go-generate-ask-response-reset
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:38:21.754Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8636e1f88ccd
-  - type: covered_by
-    from: SYM-ask-model-ask-pb-go-generate-ask-response-reset
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:38:21.795Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f9c3931f8d56
-  - type: implements
     from: SYM-viewers-internal-identity-app-auth-signedin
     to: REQ-identity-viewer-session-reads-only
     created_at: 2026-11-13T20:34:37.390Z
@@ -1253,13 +1239,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-b208dad550d3
   - type: executable_for
-    from: SYM-ab3-internal-modelrouter-connectapi-ask-test-go-testaskservicerefusesaschemathatisnojsonortoolong
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-14T14:55:25.568Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1d2a2a6aedf4
-  - type: executable_for
     from: SYM-ab3-internal-views-ui-askstructured-test-go-testthemodelstoolresultscarrytheidsitnamescardsby
     to: TEST-ui-ask-structured
     created_at: 2026-11-14T14:58:03.588Z
@@ -1413,27 +1392,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0e71d22e02f9
-  - type: validates
-    from: TEST-models-ask-tiers-placed
-    to: REQ-decision-d231-3-tier-from-provenance-never-a-label
-    created_at: 2026-11-27T09:55:18.785Z
+  - type: implements
+    from: SYM-a1-internal-views-app-answer-links-page-refs-overview
+    to: REQ-ui-ask-model-answer-drawn-from-fields
+    created_at: 2026-12-23T10:34:21.801Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-0e764f28f5c1
-  - type: validates
-    from: TEST-models-ask-tiers-placed
-    to: REQ-models-market-price-tier-v2
-    created_at: 2026-11-27T09:55:18.888Z
+    id: rel-f389024b732d
+  - type: covered_by
+    from: SYM-a1-internal-views-app-answer-links-page-refs-overview
+    to: TEST-ui-ask-history
+    created_at: 2026-12-23T10:34:21.820Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-8920d1c3365f
-  - type: validates
-    from: TEST-models-ask-tiers-placed
-    to: SCEN-models-ask-tiers-from-provenance
-    created_at: 2026-11-27T09:55:18.960Z
+    id: rel-fa2a7739601a
+  - type: executable_for
+    from: SYM-auditchain-identity-postgres-auditchain-test-auditcolumns
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:12:30.247Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-c82e7a864ed4
+    id: rel-64c7d269d44f
+  - type: covered_by
+    from: SYM-d230-tools-askbench-seedworld-newseedworld
+    to: TEST-askbench-opinions-clean-seed
+    created_at: 2026-12-23T15:26:15.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51ad30cf93da
+  - type: implements
+    from: SYM-d230-tools-askbench-seedworld-newseedworld
+    to: REQ-askbench-opinions-set
+    created_at: 2026-12-23T15:26:15.453Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d050daf69471
   - type: implements
     from: SYM-m1-execution-brokertest-brokertest-instruments
     to: REQ-execution-simulated-broker
@@ -1490,3 +1483,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-10db2a22d752
+  - type: specified_by
+    from: REQ-decision-d250-2-a-command-verifies-the-chain
+    to: SCEN-identity-audit-chain-verify
+    created_at: 2026-12-23T18:30:09.308Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9ec0335b47d

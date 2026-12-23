@@ -1,7 +1,7 @@
 ---
 title: Offering the market price tool over a route and an install, and the router's refusal of a T2 result
 status: active
-sourceFile: internal/views/ui/askmarket_test.go
+sourceFile: internal/ask/app/market_test.go
 verification_scope: integration
 origin:
   kind: agent

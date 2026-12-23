@@ -9,4 +9,4 @@ origin:
 id: TEST-ui-ask-guards
 type: test
 ---
-Through the page over a fake core: each refusal card (budget, session, address, busy, undecided), its wording and wait, the commands list kept and nothing sent to the model, a command never asking for admission, one admission per question with the browser's address, a core that can't admit falling back, and refusals of the loop's calls by metadata.
+Through the page over a fake core: each refusal card (budget, session, address, busy, undecided), its wording and wait, the commands list kept and nothing sent to the model, a command never asking for admission, one admission per question with the browser's address, and a core that can't admit or can't run the conversation saying so.

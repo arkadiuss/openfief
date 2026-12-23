@@ -10,4 +10,4 @@ origin:
 id: TEST-ui-ask-opinions-evaluated
 type: test
 ---
-A table test of noteAnswerer.answer: the same model with a pass of the Ask box eval, asked with opinions on, is not evaluated (with no opinions results, or with results of another model); with an opinions verdict it is; asked with opinions off it is evaluated by the main set only. A second test reads the result files: a run with set opinions never makes a model evaluated for the eval, and only a full run with a verdict makes one evaluated for opinions. It would pass falsely if the note read the main set for an opinion, which the first table catches.
+A table test of noteAnswerer.answer: the same model with a pass of the Ask box eval, asked with opinions on, is not evaluated (with no opinions results, or with results of another model); with an opinions pass it is; asked with opinions off it is evaluated by the main set only. A second test reads the result files: a run with set opinions never makes a model evaluated for the eval, and only a full run that passed makes one evaluated for opinions. It would pass falsely if the note read the main set for an opinion, which the first table catches.

@@ -937,20 +937,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6673a84ecc64
-  - type: implements
-    from: SYM-ask-model-ask-go-ask-message-from
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:22:13.315Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-271efff0ae5f
-  - type: covered_by
-    from: SYM-ask-model-ask-go-ask-message-from
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:22:13.390Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-485a6403a8c4
   - type: executable_for
     from: SYM-ask-model-askmodel-fakes-test-go-fake-ask-model-may-receive
     to: TEST-ui-ask-model-page
@@ -958,20 +944,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7ee6fd5d27ce
-  - type: implements
-    from: SYM-ask-model-askmodelclient-go-ask-model-client
-    to: REQ-decision-d203-1-ask-box-model
-    created_at: 2026-11-13T18:30:33.836Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d7344c95df51
-  - type: covered_by
-    from: SYM-ask-model-askmodelclient-go-ask-model-client
-    to: TEST-ui-ask-model-page
-    created_at: 2026-11-13T18:30:33.875Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c95aea2b5e64
   - type: implements
     from: SYM-viewers-internal-identity-person-person-revoked
     to: REQ-identity-revoke-viewer
@@ -1168,20 +1140,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2ddecd7c90eb
+  - type: executable_for
+    from: SYM-a1-cmd-core-askmodel-test-reading-model-permits
+    to: TEST-core-ask-viewer-grants
+    created_at: 2026-12-23T10:13:29.593Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4d11a3b7b3c
   - type: implements
-    from: SYM-ask-model-ask-go-ask-message-from
-    to: REQ-decision-d231-3-tier-from-provenance-never-a-label
-    created_at: 2026-11-27T07:47:23.055Z
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-response-get-candidates
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:41:48.380Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-3ec71a3efddf
+    id: rel-207a02ebf3d1
   - type: covered_by
-    from: SYM-ask-model-ask-go-ask-message-from
-    to: TEST-models-ask-service-tiers-and-tickets
-    created_at: 2026-11-27T07:47:23.118Z
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-response-get-candidates
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:41:48.395Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-fe3aacd5d623
+    id: rel-b3f85bbeaa44
   - type: executable_for
     from: SYM-m1-fiefs-lease-property-test-fillof
     to: TEST-fiefs-budget-property

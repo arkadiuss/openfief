@@ -94,6 +94,7 @@ func TestViewerSeesOnlyWhatTheyAreGranted(t *testing.T) {
 		t.Errorf("the spent link = %v, want permission_denied", err)
 	}
 	checkViewerReads(t, srv, viewer)
+	checkViewerAsksOverTheirOwnGrants(t, srv.Config.Handler, ownerSession, viewer)
 	checkViewerRefusedEverywhere(t, srv, c, viewer)
 
 	// The viewer signs in again with their own passkey.

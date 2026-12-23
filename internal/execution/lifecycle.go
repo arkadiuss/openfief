@@ -25,7 +25,7 @@ var ErrTransition = errors.New("transition not allowed by the intent or order li
 // which the intent doesn't carry: it is read when a step is taken. In
 // draft_only no intent is submitted, and one left from a higher mode is
 // released; in approve_each and manual a reserved intent awaits the owner, who
-// approves it with a passkey, when the rules check it once more (P-85), or, in manual, places its order by hand at an
+// approves it with a passkey, when the rules check it once more (D-277), or, in manual, places its order by hand at an
 // institution OpenFief has no trading connection to, and the order, handed in
 // with its fills, starts working; in autotrade a reserved one is routed
 // straight away. How an intent was routed (Route) is a fact, which no later

@@ -959,20 +959,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-57f652dd4304
   - type: implements
-    from: SYM-ask-model-ask-pb-go-generate-ask-request-reset
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:37:19.194Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-704910c3331a
-  - type: covered_by
-    from: SYM-ask-model-ask-pb-go-generate-ask-request-reset
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:37:19.248Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-fd82556edf31
-  - type: implements
     from: SYM-viewers-internal-identity-app-passkeys-auth-newviewer
     to: REQ-identity-viewer-enrolls-own-passkey
     created_at: 2026-11-13T20:10:24.786Z
@@ -1140,13 +1126,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7a26548aca17
-  - type: executable_for
-    from: SYM-m5-internal-modelrouter-connectapi-ask-guards-test-go-testgenerateaskrefusedbythebudgetsayssoandwhen
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T20:51:07.838Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-cd45bb617164
   - type: implements
     from: SYM-askbench-report-write-failed-calls
     to: REQ-askbench-failed-call-has-a-class
@@ -1224,6 +1203,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-183df7bc117e
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-withheld-string
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:45:04.060Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-937fe8222d78
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-withheld-string
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:45:04.078Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fa84b666417
+  - type: covered_by
+    from: SYM-auditchain-identity-auditchain-audithead-string
+    to: TEST-identity-audit-chain-domain
+    created_at: 2026-12-23T16:08:01.534Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8775f52b72f
+  - type: implements
+    from: SYM-auditchain-identity-auditchain-audithead-string
+    to: REQ-identity-audit-chain-verify
+    created_at: 2026-12-23T16:08:01.571Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31ff71562f84
+  - type: covered_by
+    from: SYM-hostlabel-ui-modelnote-unevaluated
+    to: TEST-ui-ask-note-keyed-by-host
+    created_at: 2026-12-23T16:25:54.153Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55615d14da3d
+  - type: implements
+    from: SYM-hostlabel-ui-modelnote-unevaluated
+    to: REQ-ui-ask-note-evaluated-on-its-host
+    created_at: 2026-12-23T16:25:54.182Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be38f81f5b2a
   - type: executable_for
     from: SYM-m1-execution-brokertest-brokertest-test-testrejectnextrejectsonlyonce
     to: TEST-execution-brokertest

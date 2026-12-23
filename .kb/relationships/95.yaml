@@ -860,20 +860,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f94937536060
-  - type: implements
-    from: SYM-ask-model-askmodelclient-go-ask-model-client-generate
-    to: REQ-decision-d203-1-ask-box-model
-    created_at: 2026-11-13T18:30:50.295Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5ffa933cc14f
-  - type: covered_by
-    from: SYM-ask-model-askmodelclient-go-ask-model-client-generate
-    to: TEST-ui-ask-model-page
-    created_at: 2026-11-13T18:30:50.341Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1523f0d9302b
   - type: executable_for
     from: SYM-viewers-internal-views-ui-viewer-test-ownerfreeposts
     to: TEST-ui-viewer
@@ -1098,20 +1084,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-55b15ae35d78
+  - type: executable_for
+    from: SYM-a1-internal-ask-app-harness-test-scripted-port-admit
+    to: TEST-ui-ask-model-loop
+    created_at: 2026-12-23T10:18:41.102Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13279daf81a8
   - type: implements
-    from: SYM-ask-model-askmodelclient-go-ask-model-client-generate
-    to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-11-27T07:50:30.271Z
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-withheld-reset
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:44:59.267Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-62d10db876ec
+    id: rel-cc2fa808e942
   - type: covered_by
-    from: SYM-ask-model-askmodelclient-go-ask-model-client-generate
-    to: TEST-ui-ask-guards
-    created_at: 2026-11-27T07:50:30.322Z
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-withheld-reset
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:44:59.287Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-c42a49164b64
+    id: rel-7f315744d8f4
+  - type: executable_for
+    from: SYM-auditchain-identity-postgres-auditchain-test-testverifycoverseverycolumn
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:12:25.238Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-596a298e960d
   - type: specified_by
     from: REQ-decision-d236-4-market-value-never-counts
     to: SCEN-fiefs-lease-within-limit

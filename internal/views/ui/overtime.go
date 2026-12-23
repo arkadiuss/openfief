@@ -182,7 +182,7 @@ func (s *server) askFragment(w http.ResponseWriter, r *http.Request, sess sessio
 		w.WriteHeader(http.StatusNoContent)
 		return
 	}
-	card, err := s.askCard(withHistory(r, parseHistory(askValue(r, historyField))), sess, question)
+	card, err := s.askCard(r, sess, question)
 	if err != nil {
 		s.coreFailed(w, r, "ask", err)
 		return

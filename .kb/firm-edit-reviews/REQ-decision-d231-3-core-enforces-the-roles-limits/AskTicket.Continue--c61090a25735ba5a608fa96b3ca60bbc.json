@@ -4,10 +4,10 @@
   "sourceFile": "internal/modelrouter/askticket.go",
   "symbol": "AskTicket.Continue",
   "verdict": "keeps",
-  "note": "Binds the ticket to one growing conversation, so the caps limit one question rather than any calls presented with the ticket; it only refuses more.",
+  "note": "Removed: it bound a ticket to one conversation; the core writes the conversation, so no other can take its place. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
   "statementHash": "sha256:3ee4a33fd4864ee3a3c85fb245b033d781128d87aa48c9b8984fdc3e01e1be18",
-  "codeHash": "sha256:a3c4d2dc175428268eb79218ce65a4b35ddfabfcc85794d21540f2c0cf1ccb8f",
-  "startLine": 227,
-  "endLine": 234,
-  "recordedAt": "2026-12-23T08:33:05.589Z"
+  "codeHash": "removed",
+  "startLine": 0,
+  "endLine": 0,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
 }

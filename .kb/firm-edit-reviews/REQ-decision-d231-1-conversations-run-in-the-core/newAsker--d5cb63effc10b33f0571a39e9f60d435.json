@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-1-conversations-run-in-the-core",
+  "sourceFile": "cmd/core/modelrouter.go",
+  "symbol": "newAsker",
+  "verdict": "keeps",
+  "note": "Builds the Ask box's conversation loop inside the core process, over the core's own router and read API. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:911da58aa3250ba2a28b78f5ed63522803505f2c274ed22486b4943f821e9484",
+  "codeHash": "sha256:11009d5efe93984ad76c9960334e456f169384263bc0dc5e4dc90390e5e829aa",
+  "startLine": 409,
+  "endLine": 415,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

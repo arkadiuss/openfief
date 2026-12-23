@@ -1147,6 +1147,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ee3cf6ceb1bd
+  - type: verified_by
+    from: SCEN-tooling-pr-runs-read-only
+    to: TEST-tooling-pr-runs-read-only
+    created_at: 2026-12-23T00:52:46.178Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59ecae6c3a9b
   - type: specified_by
     from: REQ-fiefs-lifecycle
     to: SCEN-fiefs-lifecycle
@@ -1224,10 +1231,3 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9264ea2adc65
-  - type: verified_by
-    from: SCEN-tooling-pr-runs-read-only
-    to: TEST-tooling-pr-runs-read-only
-    created_at: 2026-12-23T00:52:46.178Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-59ecae6c3a9b

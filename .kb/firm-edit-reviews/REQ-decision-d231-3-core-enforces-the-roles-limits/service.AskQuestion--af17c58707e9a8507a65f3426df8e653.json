@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-3-core-enforces-the-roles-limits",
+  "sourceFile": "internal/ask/connectapi/ask.go",
+  "symbol": "service.AskQuestion",
+  "verdict": "keeps",
+  "note": "Reads no limit from the request; the contract has no field for one. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:3ee4a33fd4864ee3a3c85fb245b033d781128d87aa48c9b8984fdc3e01e1be18",
+  "codeHash": "sha256:3d4849b9aaac3da083ae8a329f5f5eccf9fd0fc933f236a03b7a129273659567",
+  "startLine": 67,
+  "endLine": 79,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

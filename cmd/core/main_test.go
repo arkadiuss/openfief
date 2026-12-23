@@ -13,6 +13,7 @@ import (
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
 
+	"github.com/arkadiuss/openfief/internal/ask"
 	"github.com/arkadiuss/openfief/internal/identity"
 	"github.com/arkadiuss/openfief/internal/ingest"
 	"github.com/arkadiuss/openfief/internal/kernel"
@@ -57,7 +58,7 @@ func defaultServe(t *testing.T) serveConfig {
 		Auth:  authConfig{Origins: mustOrigins(t, "http://localhost:8080"), Sessions: identity.DefaultSessionPolicy()},
 		Authz: authzConfig{Mode: authzPolicy, KeyFile: defaultSpiceDBKeyFile, Timeout: defaultSpiceDBTimeout},
 		// D-208's guards are all off by default, an installation that sets none is limited by none.
-		Guards: guardConfig{QueueWait: modelsapp.DefaultQueueWait, ViewerQuestionsPerHour: 10, ViewerQuestionsPerDay: 30},
+		Guards: guardConfig{Question: ask.DefaultLimits(), QueueWait: modelsapp.DefaultQueueWait, ViewerQuestionsPerHour: 10, ViewerQuestionsPerDay: 30},
 	}
 }
 
@@ -139,6 +140,15 @@ func TestParseArgs(t *testing.T) {
 			},
 			dsn: testDSN, want: command{Name: cmdServe, DSN: testDSN, Serve: utc},
 		},
+		{name: "audit verify", args: []string{"audit", "verify"}, dsn: testDSN, want: command{Name: cmdAuditVerify, DSN: testDSN}},
+		{
+			name: "audit verify with a kept head", args: []string{"audit", "verify", "--expect-head", "12:" + strings.Repeat("0a", 32)}, dsn: testDSN,
+			want: command{Name: cmdAuditVerify, DSN: testDSN, KeptHead: &identity.AuditHead{ID: 12, Hash: identity.AuditHash(bytes.Repeat([]byte{0x0a}, 32))}},
+		},
+		{name: "audit verify with a head that is none", args: []string{"audit", "verify", "--expect-head=12"}, dsn: testDSN, wantErr: identity.ErrInvalidAuditHead},
+		{name: "audit verify with an empty head", args: []string{"audit", "verify", "--expect-head="}, dsn: testDSN, wantErr: identity.ErrInvalidAuditHead},
+		{name: "audit verify with an argument", args: []string{"audit", "verify", "12"}, dsn: testDSN, wantErr: errUsage},
+		{name: "audit alone", args: []string{"audit"}, dsn: testDSN, wantErr: errUsage},
 		{name: "in a pod, connectors are on", dsn: testDSN, pod: true, want: command{Name: cmdServe, DSN: testDSN, Serve: pod}},
 		{
 			name: "connector flags", pod: true, dsn: testDSN,

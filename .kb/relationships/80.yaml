@@ -657,13 +657,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-50ea5b41bc24
-  - type: executable_for
-    from: SYM-ask-model-askmodel-fakes-test-go-fake-ask-model-generate-ask
-    to: TEST-ui-ask-model-page
-    created_at: 2026-11-13T18:27:16.804Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2ecb1798c201
   - type: implements
     from: SYM-ask-model-asktools-go-show-tool
     to: REQ-decision-d203-1-ask-box-model
@@ -1007,10 +1000,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ce09cf4387c0
-  - type: covered_by
-    from: SYM-ask-followups-internal-modelrouter-app-router-router-admit
-    to: TEST-models-ask-door-unsent-given-back
-    created_at: 2026-12-22T23:13:44.668Z
+  - type: executable_for
+    from: SYM-a1-internal-ask-app-harness-test-loop-fixture-run-tool
+    to: TEST-ui-ask-model-loop
+    created_at: 2026-12-23T10:17:54.169Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-ef6085d78285
+    id: rel-5108a8796c34
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-answer-kind-enum
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:37:15.965Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-530f715e528a
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-answer-kind-enum
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:37:15.979Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b41db7960cc
+  - type: covered_by
+    from: SYM-ask-followups-internal-modelrouter-app-router-router-admit
+    to: TEST-models-app-ask
+    created_at: 2026-12-23T12:54:43.536Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48ee87a9f441
+  - type: executable_for
+    from: SYM-auditchain-identity-postgres-auditchain-test-testconcurrentwriterskeeponechain
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:11:28.600Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3827aba315dc

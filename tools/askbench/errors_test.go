@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/arkadiuss/openfief/internal/views/ui"
+	"github.com/arkadiuss/openfief/internal/modelrouter"
 	"github.com/arkadiuss/openfief/plugins/model-openai/openaichat"
 )
 
@@ -63,7 +63,7 @@ func TestACallFailureIsItsStatusAndALabel(t *testing.T) {
 			f := newFakeModel(t)
 			f.status, f.failureBody = tt.status, `{"error":"provider words Bearer `+testKey+`"}`
 			mr := &modelRun{client: newChatClient(http.DefaultClient, f.url, testKey), model: &Model{ID: "m"}, meter: newMeter(decimalOf("1"), 10), now: time.Now}
-			_, err := mr.Generate(t.Context(), askedOnce(), nil, 10, "")
+			_, err := mr.Generate(t.Context(), &modelrouter.Request{Messages: askedOnce(), MaxOutputTokens: 10})
 			wantCalls := 1 // a 5xx is the provider's and is retried once, the others never
 			if tt.status >= 500 {
 				wantCalls = 2
@@ -87,7 +87,7 @@ func TestACallThatTimesOutIsLabelledTimeoutWithNoStatus(t *testing.T) {
 	ctx, cancel := context.WithTimeout(t.Context(), 50*time.Millisecond)
 	defer cancel()
 	mr := &modelRun{client: newChatClient(http.DefaultClient, srv.URL, testKey), model: &Model{ID: "m"}, meter: newMeter(decimalOf("1"), 10), now: time.Now}
-	if _, err := mr.Generate(ctx, askedOnce(), nil, 10, ""); err == nil {
+	if _, err := mr.Generate(ctx, &modelrouter.Request{Messages: askedOnce(), MaxOutputTokens: 10}); err == nil {
 		t.Fatal("no error")
 	}
 	if c := mr.calls[0]; c.Status != 0 || c.Label != labelTimeout {
@@ -358,8 +358,8 @@ func TestABadReplyInTheFinalRoundIsReportedWithItsClassAndCountedApart(t *testin
 }
 
 // askedOnce is a conversation of one question.
-func askedOnce() []ui.AskMessage {
-	return []ui.AskMessage{{Role: "user", Content: "How much is my portfolio worth?"}}
+func askedOnce() []modelrouter.Message {
+	return []modelrouter.Message{{Role: "user", Content: "How much is my portfolio worth?"}}
 }
 
 // faultHostFor is whose fault a failed call of status is: the host's for a 429
@@ -373,46 +373,46 @@ func faultHostFor(status int) string {
 
 func TestValidateRequestAcceptsTheLoopsConversations(t *testing.T) {
 	t.Parallel()
-	call := ui.AskCall{ID: "c1", Name: "value", Args: "{}"}
+	call := modelrouter.ToolCall{ID: "c1", Name: "value", ArgumentsJSON: "{}"}
 	tests := []struct {
 		name string
-		msgs []ui.AskMessage
+		msgs []modelrouter.Message
 	}{
-		{"the first round", []ui.AskMessage{{Role: "system", Content: "s"}, {Role: "user", Content: "q"}}},
+		{"the first round", []modelrouter.Message{{Role: "system", Content: "s"}, {Role: "user", Content: "q"}}},
 		// A3 of run 16-1: round 3, after an empty reply to a tool's result.
-		{"the final round after an empty reply", []ui.AskMessage{
+		{"the final round after an empty reply", []modelrouter.Message{
 			{Role: "system", Content: "s"},
 			{Role: "user", Content: "q"},
-			{Role: "assistant", Calls: []ui.AskCall{call}},
-			{Role: "tool", Content: "card", CallID: "c1"},
+			{Role: "assistant", ToolCalls: []modelrouter.ToolCall{call}},
+			{Role: "tool", Content: "card", ToolCallID: "c1"},
 			{Role: "user", Content: "Answer the user's question in this schema."},
 		}},
-		{"the final round after plain words", []ui.AskMessage{
+		{"the final round after plain words", []modelrouter.Message{
 			{Role: "system", Content: "s"},
 			{Role: "user", Content: "q"},
 			{Role: "assistant", Content: "words"},
 			{Role: "user", Content: "Put it in the schema."},
 		}},
-		{"a retry after the final round", []ui.AskMessage{
+		{"a retry after the final round", []modelrouter.Message{
 			{Role: "system", Content: "s"},
 			{Role: "user", Content: "q"},
-			{Role: "assistant", Calls: []ui.AskCall{call}},
-			{Role: "tool", Content: "card", CallID: "c1"},
+			{Role: "assistant", ToolCalls: []modelrouter.ToolCall{call}},
+			{Role: "tool", Content: "card", ToolCallID: "c1"},
 			{Role: "user", Content: "Answer."},
 			{Role: "assistant", Content: "{bad"},
 			{Role: "user", Content: "Fix it."},
 		}},
-		{"two calls answered in turn", []ui.AskMessage{
+		{"two calls answered in turn", []modelrouter.Message{
 			{Role: "user", Content: "q"},
-			{Role: "assistant", Calls: []ui.AskCall{call, {ID: "c2", Name: "value", Args: "{}"}}},
-			{Role: "tool", Content: "a", CallID: "c2"},
-			{Role: "tool", Content: "b", CallID: "c1"},
+			{Role: "assistant", ToolCalls: []modelrouter.ToolCall{call, {ID: "c2", Name: "value", ArgumentsJSON: "{}"}}},
+			{Role: "tool", Content: "a", ToolCallID: "c2"},
+			{Role: "tool", Content: "b", ToolCallID: "c1"},
 		}},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
-			if err := validateRequest(requestOf("m", tt.msgs, nil, 10)); err != nil {
+			if err := validateRequest(requestOf("m", &modelrouter.Request{Messages: tt.msgs, MaxOutputTokens: 10})); err != nil {
 				t.Errorf("validateRequest = %v, want a valid request", err)
 			}
 		})
@@ -421,26 +421,26 @@ func TestValidateRequestAcceptsTheLoopsConversations(t *testing.T) {
 
 func TestValidateRequestRefusesWhatTheChatAPIRefuses(t *testing.T) {
 	t.Parallel()
-	call := ui.AskCall{ID: "c1", Name: "value", Args: "{}"}
+	call := modelrouter.ToolCall{ID: "c1", Name: "value", ArgumentsJSON: "{}"}
 	tests := []struct {
 		name string
-		msgs []ui.AskMessage
+		msgs []modelrouter.Message
 	}{
 		{"no messages", nil},
-		{"an assistant message with neither text nor calls", []ui.AskMessage{{Role: "user", Content: "q"}, {Role: "assistant"}, {Role: "user", Content: "x"}}},
-		{"a tool call never answered", []ui.AskMessage{{Role: "user", Content: "q"}, {Role: "assistant", Calls: []ui.AskCall{call}}}},
-		{"a tool call answered after another message", []ui.AskMessage{{Role: "user", Content: "q"}, {Role: "assistant", Calls: []ui.AskCall{call}}, {Role: "user", Content: "x"}, {Role: "tool", Content: "r", CallID: "c1"}}},
-		{"a tool message that answers nothing", []ui.AskMessage{{Role: "user", Content: "q"}, {Role: "tool", Content: "r", CallID: "c9"}}},
-		{"a tool call with no id", []ui.AskMessage{{Role: "user", Content: "q"}, {Role: "assistant", Calls: []ui.AskCall{{Name: "value"}}}, {Role: "tool", Content: "r"}}},
-		{"a system message after the first", []ui.AskMessage{{Role: "user", Content: "q"}, {Role: "system", Content: "s"}, {Role: "user", Content: "x"}}},
-		{"a conversation that ends with the assistant", []ui.AskMessage{{Role: "user", Content: "q"}, {Role: "assistant", Content: "a"}}},
-		{"a user message with no text", []ui.AskMessage{{Role: "user", Content: "  "}}},
-		{"an unknown role", []ui.AskMessage{{Role: "robot", Content: "q"}}},
+		{"an assistant message with neither text nor calls", []modelrouter.Message{{Role: "user", Content: "q"}, {Role: "assistant"}, {Role: "user", Content: "x"}}},
+		{"a tool call never answered", []modelrouter.Message{{Role: "user", Content: "q"}, {Role: "assistant", ToolCalls: []modelrouter.ToolCall{call}}}},
+		{"a tool call answered after another message", []modelrouter.Message{{Role: "user", Content: "q"}, {Role: "assistant", ToolCalls: []modelrouter.ToolCall{call}}, {Role: "user", Content: "x"}, {Role: "tool", Content: "r", ToolCallID: "c1"}}},
+		{"a tool message that answers nothing", []modelrouter.Message{{Role: "user", Content: "q"}, {Role: "tool", Content: "r", ToolCallID: "c9"}}},
+		{"a tool call with no id", []modelrouter.Message{{Role: "user", Content: "q"}, {Role: "assistant", ToolCalls: []modelrouter.ToolCall{{Name: "value"}}}, {Role: "tool", Content: "r"}}},
+		{"a system message after the first", []modelrouter.Message{{Role: "user", Content: "q"}, {Role: "system", Content: "s"}, {Role: "user", Content: "x"}}},
+		{"a conversation that ends with the assistant", []modelrouter.Message{{Role: "user", Content: "q"}, {Role: "assistant", Content: "a"}}},
+		{"a user message with no text", []modelrouter.Message{{Role: "user", Content: "  "}}},
+		{"an unknown role", []modelrouter.Message{{Role: "robot", Content: "q"}}},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
-			if err := validateRequest(requestOf("m", tt.msgs, nil, 10)); err == nil {
+			if err := validateRequest(requestOf("m", &modelrouter.Request{Messages: tt.msgs, MaxOutputTokens: 10})); err == nil {
 				t.Error("validateRequest accepted a request the chat API refuses")
 			}
 		})
@@ -451,8 +451,8 @@ func TestAnInvalidRequestIsNeverSentAndIsTheBenchsFault(t *testing.T) {
 	t.Parallel()
 	f := newFakeModel(t)
 	mr := &modelRun{client: newChatClient(http.DefaultClient, f.url, testKey), model: &Model{ID: "m"}, meter: newMeter(decimalOf("1"), 10), now: time.Now}
-	bad := []ui.AskMessage{{Role: "user", Content: "q"}, {Role: "assistant"}}
-	if _, err := mr.Generate(t.Context(), bad, nil, 10, ""); err == nil {
+	bad := []modelrouter.Message{{Role: "user", Content: "q"}, {Role: "assistant"}}
+	if _, err := mr.Generate(t.Context(), &modelrouter.Request{Messages: bad, MaxOutputTokens: 10}); err == nil {
 		t.Fatal("Generate accepted an invalid request")
 	}
 	if len(f.requests) != 0 || len(mr.calls) != 1 {
@@ -501,7 +501,7 @@ func TestADegenerateGenerationIsTheHostsFaultAndRetriedOnce(t *testing.T) {
 			}))
 			t.Cleanup(srv.Close)
 			mr := &modelRun{client: newChatClient(http.DefaultClient, srv.URL+"/v1", testKey), model: &Model{ID: "m"}, meter: newMeter(decimalOf("1"), 10), now: time.Now}
-			if _, err := mr.Generate(t.Context(), askedOnce(), nil, 10, ""); err == nil {
+			if _, err := mr.Generate(t.Context(), &modelrouter.Request{Messages: askedOnce(), MaxOutputTokens: 10}); err == nil {
 				t.Fatal("Generate took a degenerate generation for an answer")
 			}
 			if len(mr.calls) != 2 || !mr.calls[0].Retried || !mr.calls[1].Transport || mr.calls[1].Fault != faultHost || mr.calls[1].Error != classDegenerate {

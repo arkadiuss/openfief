@@ -36,7 +36,7 @@ func TestAnObjectArgumentMatchesKeyByKey(t *testing.T) {
 }
 
 // TestADefaultAnotherArgumentReplacesIsLeftOut checks the canonical form of a
-// call (ui.AskArgReplacedBy): a value asked over a period has no date, a
+// call (argReplacedBy): a value asked over a period has no date, a
 // performance asked for a month no named period, and a call that gives none of
 // the replacing arguments has the default.
 func TestADefaultAnotherArgumentReplacesIsLeftOut(t *testing.T) {

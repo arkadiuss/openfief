@@ -1399,3 +1399,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b45716fe4a04
+  - type: implements
+    from: SYM-a1-internal-views-app-answer-links-page-refs-inbox-item
+    to: REQ-ui-ask-model-answer-drawn-from-fields
+    created_at: 2026-12-23T10:34:13.030Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54c9fc822000
+  - type: covered_by
+    from: SYM-a1-internal-views-app-answer-links-page-refs-inbox-item
+    to: TEST-ui-ask-history
+    created_at: 2026-12-23T10:34:13.048Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eaf6e14ac991
+  - type: covered_by
+    from: SYM-hostlabel-ui-evalresultrow-keyof
+    to: TEST-ui-ask-note-keyed-by-host
+    created_at: 2026-12-23T15:39:02.505Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0a85e990e28
+  - type: implements
+    from: SYM-hostlabel-ui-evalresultrow-keyof
+    to: REQ-ui-ask-note-evaluated-on-its-host
+    created_at: 2026-12-23T15:39:02.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3835fc334d91

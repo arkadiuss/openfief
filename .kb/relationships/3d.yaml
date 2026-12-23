@@ -832,20 +832,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ed762e3baded
-  - type: implements
-    from: SYM-ask-model-ask-pb-go-ask-message
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:36:29.373Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-67b47e8d9d41
-  - type: covered_by
-    from: SYM-ask-model-ask-pb-go-ask-message
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:36:29.415Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-024138e4d109
   - type: verified_by
     from: SCEN-identity-viewer-session-reads-only
     to: TEST-identity-people-app
@@ -1189,13 +1175,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-96fa096a7910
-  - type: covered_by
-    from: SYM-d231-internal-modelrouter-app-router-requesttiers
-    to: TEST-models-ask-door-tiers-and-tickets
-    created_at: 2026-11-27T07:57:42.391Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1289fd916369
   - type: executable_for
     from: SYM-identity-grants-test-enforcing-authorizer
     to: TEST-identity-grants-app
@@ -1203,6 +1182,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1bbe6f94930a
+  - type: covered_by
+    from: SYM-d231-internal-modelrouter-app-router-requesttiers
+    to: TEST-models-app-ask
+    created_at: 2026-12-23T12:54:51.020Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69fe71809949
   - type: implements
     from: SYM-m1-execution-brokertest-brokertest-orderstatus
     to: REQ-execution-simulated-broker
@@ -1231,3 +1217,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d525054ae58b
+  - type: covered_by
+    from: SYM-d230-tools-askbench-seed-quoteworldetf
+    to: TEST-askbench-opinions-clean-seed
+    created_at: 2026-12-23T15:27:14.206Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70bede285cf9
+  - type: implements
+    from: SYM-d230-tools-askbench-seed-quoteworldetf
+    to: REQ-askbench-opinions-set
+    created_at: 2026-12-23T15:27:14.223Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00020be17bb5
+  - type: executable_for
+    from: SYM-hostlabel-ui-test-openrouterserved
+    to: TEST-ui-ask-note-keyed-by-host
+    created_at: 2026-12-23T15:39:25.965Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e81a0c77096

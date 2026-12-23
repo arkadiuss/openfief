@@ -1329,6 +1329,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a0ec7c190745
+  - type: covered_by
+    from: SYM-sec-internal-views-ui-askmodel-go-askfromtheboxanswer
+    to: TEST-ui-ask-model-page
+    created_at: 2026-12-23T10:36:09.112Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a84bbf62d6e
   - type: implements
     from: SYM-m1-execution-order-order-pending
     to: REQ-decision-d249-6-late-fill-booked-against-the-confirmed

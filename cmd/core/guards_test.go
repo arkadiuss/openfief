@@ -5,6 +5,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/arkadiuss/openfief/internal/ask"
 	"github.com/arkadiuss/openfief/internal/modelrouter"
 	modelsapp "github.com/arkadiuss/openfief/internal/modelrouter/app"
 	"github.com/arkadiuss/openfief/internal/views/browserproxy"
@@ -25,18 +26,28 @@ func TestGuardFlags(t *testing.T) {
 		wantErr error
 		fail    bool
 	}{
-		{name: "none set: the owner is limited by nothing, a viewer by 10 an hour and 30 a day", want: guardConfig{QueueWait: modelsapp.DefaultQueueWait, ViewerQuestionsPerHour: 10, ViewerQuestionsPerDay: 30}},
+		{name: "none set: the owner is limited by nothing, a viewer by 10 an hour and 30 a day", want: guardConfig{Question: ask.DefaultLimits(), QueueWait: modelsapp.DefaultQueueWait, ViewerQuestionsPerHour: 10, ViewerQuestionsPerDay: 30}},
 		{
 			name: "the owner lifts a viewer's limits", args: []string{"--ask-viewer-questions-per-hour=0", "--ask-viewer-questions-per-day=0"},
-			want: guardConfig{QueueWait: modelsapp.DefaultQueueWait},
+			want: guardConfig{Question: ask.DefaultLimits(), QueueWait: modelsapp.DefaultQueueWait},
 		},
 		{
 			name: "the demo's values", args: demo,
 			want: guardConfig{
-				DailyBudgetUSD: "0.50", QuestionsPerHour: 10, QuestionsPerDay: 30, ViewerQuestionsPerHour: 10, ViewerQuestionsPerDay: 30, AskCalls: 3, QueueWait: 2 * time.Second,
+				Question: ask.DefaultLimits(), DailyBudgetUSD: "0.50", QuestionsPerHour: 10, QuestionsPerDay: 30, ViewerQuestionsPerHour: 10, ViewerQuestionsPerDay: 30, AskCalls: 3, QueueWait: 2 * time.Second,
 				ClientIPHeader: "X-Forwarded-For", TrustedProxies: "10.42.0.0/16", AllowTurnstile: true,
 			},
 		},
+		{
+			name: "one question's limits", args: []string{"--ask-tool-rounds=3", "--ask-tool-calls=6", "--ask-output-tokens=500", "--ask-deadline=90s"},
+			want: guardConfig{
+				Question:  ask.Limits{ToolRounds: 3, ToolCalls: 6, OutputTokens: 500, Deadline: 90 * time.Second},
+				QueueWait: modelsapp.DefaultQueueWait, ViewerQuestionsPerHour: 10, ViewerQuestionsPerDay: 30,
+			},
+		},
+		{name: "a question with no tool rounds", args: []string{"--ask-tool-rounds=0"}, wantErr: errGuards},
+		{name: "a question with too many tokens", args: []string{"--ask-output-tokens=4001"}, wantErr: errGuards},
+		{name: "a question that may take too long", args: []string{"--ask-deadline=6m"}, wantErr: errGuards},
 		{name: "a budget that is not a number", args: []string{"--model-daily-budget-usd=lots"}, wantErr: errGuards},
 		{name: "a negative budget", args: []string{"--model-daily-budget-usd=-1"}, wantErr: errGuards},
 		{name: "a negative limit", args: []string{"--ask-questions-per-hour=-1"}, wantErr: errGuards},

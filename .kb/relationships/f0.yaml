@@ -1196,6 +1196,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a33ce1561fa4
+  - type: covered_by
+    from: SYM-auditchain-identity-auditchain-appendbool
+    to: TEST-identity-audit-chain-domain
+    created_at: 2026-12-23T16:07:45.483Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9751a8978601
+  - type: implements
+    from: SYM-auditchain-identity-auditchain-appendbool
+    to: REQ-identity-audit-chain-link
+    created_at: 2026-12-23T16:07:45.552Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-136fd5e15139
+  - type: executable_for
+    from: SYM-hostlabel-ui-test-thenoteiskeyed
+    to: TEST-ui-ask-note-keyed-by-host
+    created_at: 2026-12-23T15:39:21.356Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-490b63ac5423
   - type: executable_for
     from: SYM-m1-fiefs-helpers-test-lease
     to: TEST-fiefs-budget

@@ -717,17 +717,17 @@ func TestAskAdmitRefusesAQuestionTheBudgetCouldNotCountAndCountsNothing(t *testi
 }
 
 // checkPricedAdmission checks an admission after which the store had seen
-// counted questions: refused with ErrNoPrice, no ticket and none counted, or allowed with a
-// ticket and counted once.
+// counted questions: refused with ErrNoPrice and none counted, or allowed and
+// counted once.
 func checkPricedAdmission(t *testing.T, got app.Admission, err error, counted int, refused bool) {
 	t.Helper()
 	if refused {
-		if !errors.Is(err, modelrouter.ErrNoPrice) || got.Ticket != "" || counted != 0 {
-			t.Errorf("Admit = %+v, %v with %d questions counted; want ErrNoPrice, no ticket and none counted", got, err, counted)
+		if !errors.Is(err, modelrouter.ErrNoPrice) || counted != 0 {
+			t.Errorf("Admit = %+v, %v with %d questions counted; want ErrNoPrice and none counted", got, err, counted)
 		}
 		return
 	}
-	if err != nil || got.Decision != app.AdmitAllowed || got.Ticket == "" || counted != 1 {
-		t.Errorf("Admit = %+v, %v with %d questions counted; want allowed with a ticket, counted once", got, err, counted)
+	if err != nil || got.Decision != app.AdmitAllowed || counted != 1 {
+		t.Errorf("Admit = %+v, %v with %d questions counted; want allowed and counted once", got, err, counted)
 	}
 }

@@ -27,7 +27,7 @@ One question the Ask box sends a model runs at most five rounds that may call to
 
 ## Context
 
-D-208 bounds a question; the EV1 cases assume these limits. The author asked for them as configuration with D-208's defaults.
+D-208 bounds a question; the EV1 cases assume these limits. The author asked for them as configuration with D-208's defaults. Since D-231 the core runs the loop and enforces them, so they are the core's flags (--ask-tool-rounds, --ask-tool-calls, --ask-output-tokens, --ask-deadline) and no longer the UI plugin's config.
 
 ## Source
 

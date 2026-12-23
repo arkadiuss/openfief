@@ -154,7 +154,7 @@ func lastClose(t *testing.T, basis fiefs.QuoteBasis, age int) fiefs.Quote {
 
 // TestDecisionRecordsTheBandQuote checks that every decision the price band had a
 // part in says which price it used, what it was and how old, allowed or denied, and
-// that one with no quote, or no price band, names none (P-71).
+// that one with no quote, or no price band, names none (D-278).
 func TestDecisionRecordsTheBandQuote(t *testing.T) {
 	t.Parallel()
 	for name, tt := range map[string]struct {
@@ -183,7 +183,7 @@ func TestDecisionRecordsTheBandQuote(t *testing.T) {
 
 // TestPriceBandRule checks the band at, just inside and just past both edges,
 // and that it measures from the last close up to five trading days old and denies
-// with an older price or none (D-243, P-71).
+// with an older price or none (D-243, D-278).
 func TestPriceBandRule(t *testing.T) {
 	t.Parallel()
 	limit := func(amount string) func(*execution.Intent, *execution.RuleState) {

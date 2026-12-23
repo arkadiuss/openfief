@@ -1386,27 +1386,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-5db04d8cadff
   - type: implements
-    from: SYM-d225-sdk-go-gen-openfief-models-v1-ask-pb-getaskmodelresponse-getopinions
-    to: REQ-models-opinions-setting
-    created_at: 2026-11-21T17:37:08.904Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6c24b27e6dfe
-  - type: implements
-    from: SYM-d225-sdk-go-gen-openfief-models-v1-ask-pb-getaskmodelresponse-getopinions
-    to: REQ-models-opinions-effect
-    created_at: 2026-11-21T17:37:08.976Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-522b8b92e7b8
-  - type: covered_by
-    from: SYM-d225-sdk-go-gen-openfief-models-v1-ask-pb-getaskmodelresponse-getopinions
-    to: TEST-models-opinions-api
-    created_at: 2026-11-21T17:37:09.027Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-dcffe369415b
-  - type: implements
     from: SYM-d225-sdk-go-gen-openfief-thesis-v1-thesis-pb-thesisdraft-protomessage
     to: REQ-thesis-owner-only
     created_at: 2026-11-21T17:50:44.038Z
@@ -1434,6 +1413,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0f0f8c840d73
+  - type: executable_for
+    from: SYM-a1-internal-ask-app-harness-test-question
+    to: TEST-ui-ask-model-loop
+    created_at: 2026-12-23T10:18:20.109Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d41736ec232e
+  - type: executable_for
+    from: SYM-a1-internal-ask-app-opinions-test-test-opinions-that-cannot-be-checked-are-off
+    to: TEST-ui-opinions-ask
+    created_at: 2026-12-23T10:22:18.541Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c96388e2a2c
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-request-proto-reflect
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:41:27.172Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-831006919e40
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-request-proto-reflect
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:41:27.189Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11121bfa4c8f
   - type: verified_by
     from: SCEN-execution-lifecycle
     to: TEST-execution-lifecycle

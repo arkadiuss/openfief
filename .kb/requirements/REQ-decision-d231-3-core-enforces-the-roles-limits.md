@@ -29,7 +29,7 @@ The core enforces the role's limits (D-208).
 
 ## Context
 
-Author decision D-231 (2026-11-27), imported from docs/DESIGN.md: every model conversation runs in the core, so that a tier is set by the component that fetched the data. Built for the Ask box for alpha.2: each question has an admission ticket the core issues (AdmitAskQuestion), bound to the session and short-lived, and every GenerateAsk of the question is counted against it, its model calls, rounds that offer tools, tool calls and output tokens, with its output limit set by the core and its time bounded by the ticket, whatever the plugin declares. The plugin's own limits stay; the core's are the authority.
+Author decision D-231 (2026-11-27), imported from docs/DESIGN.md: every model conversation runs in the core, so that a tier is set by the component that fetched the data. Built with A1 (2026-12-23) for the Ask box, in internal/ask: the loop that spends a question's rounds, tool calls, output tokens and time runs in the core, so it holds them itself; the admission ticket that held a plugin's loop to them for alpha.2 is gone. The numbers are D-208's, and only the core's own flags change them.
 
 ## Source
 

@@ -272,7 +272,7 @@ func (i *Intent) AutoApprove(f *fiefs.Fief) (Intent, error) {
 // while the intent awaited the owner: a raise never routes it for them (D-268).
 //
 // The intent has waited, so p, the fief's policy, checks it once more on s, the
-// state as it is now (P-85, Policy.EvaluateAtRouting). What came of it is the
+// state as it is now (D-277, Policy.EvaluateAtRouting). What came of it is the
 // result's outcome: ApprovalRouted when every rule allows it, and it routes at
 // once; ApprovalDenied when a rule denies it, on the edge an awaiting intent denied
 // by its owner takes; or ApprovalNotTaken when none denies and one can't be
