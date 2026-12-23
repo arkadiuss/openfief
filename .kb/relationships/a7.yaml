@@ -1210,3 +1210,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7892cafc8f51
+  - type: implements
+    from: SYM-m1-execution-order-order-checkfill
+    to: REQ-execution-fills-idempotent
+    created_at: 2026-12-23T02:45:58.760Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-323676681e2e

@@ -25,10 +25,14 @@ var (
 	// ErrInvalidOrder reports a broker order without its broker ID, or for
 	// another quantity or limit price than the intent's.
 	ErrInvalidOrder = errors.New("invalid order")
-	// ErrInvalidFill reports a fill that cannot be booked: one of no units or
-	// no price, a negative fee, or one in another currency. A fill past the
-	// limit or the order's remaining units is booked with a breach instead.
+	// ErrInvalidFill reports a fill that cannot be booked: one without the
+	// broker's execution ID, of no units or no price, with a negative fee, or
+	// in another currency. A fill past the limit or the order's remaining
+	// units is booked with a breach instead.
 	ErrInvalidFill = errors.New("invalid fill")
+	// ErrFillsPending reports committing a cancelled order whose cancel
+	// confirmed fills the broker has not reported yet.
+	ErrFillsPending = errors.New("the order's confirmed fills are not all booked")
 )
 
 // IntentID identifies an intent.

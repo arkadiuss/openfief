@@ -1,6 +1,7 @@
 package fiefs_test
 
 import (
+	"crypto/rand"
 	"errors"
 	"testing"
 
@@ -78,14 +79,18 @@ func must(t *testing.T) func(fiefs.Budget, error) fiefs.Budget {
 	}
 }
 
-// mustMoney is must for an operation that also returns an amount.
-func mustMoney(t *testing.T) func(fiefs.Budget, kernel.Money, error) fiefs.Budget {
+// mustRelease is must for a release, which also returns what it released.
+func mustRelease(t *testing.T) func(fiefs.Budget, fiefs.Released, error) fiefs.Budget {
 	t.Helper()
-	return func(b fiefs.Budget, _ kernel.Money, err error) fiefs.Budget {
+	return func(b fiefs.Budget, _ fiefs.Released, err error) fiefs.Budget {
 		t.Helper()
 		return must(t)(b, err)
 	}
 }
+
+// fillID returns a random execution ID, so no two fills of the tests share
+// one; what it is changes no outcome.
+func fillID() fiefs.FillID { return fiefs.FillID("exec-" + rand.Text()) }
 
 // mustBook is must for a fill, which also returns its booking.
 func mustBook(t *testing.T) func(fiefs.Budget, fiefs.Booking, error) (fiefs.Budget, fiefs.Booking) {

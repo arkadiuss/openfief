@@ -1049,3 +1049,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9e177782185f
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-fillid
+    to: TEST-execution-intent
+    created_at: 2026-12-23T02:48:51.894Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-950ebf177ebc

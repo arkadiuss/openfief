@@ -1,6 +1,7 @@
 package execution_test
 
 import (
+	"crypto/rand"
 	"errors"
 	"fmt"
 	"slices"
@@ -70,10 +71,14 @@ func reservedDecision(t *testing.T) execution.PolicyDecision {
 	return out
 }
 
+// fillID returns a random execution ID, so no two fills of the tests share
+// one; what it is changes no outcome.
+func fillID() fiefs.FillID { return fiefs.FillID("exec-" + rand.Text()) }
+
 // fill returns a fill of n units at price PLN with a 1 PLN fee.
 func fill(t *testing.T, n int64, price string) *execution.Fill {
 	t.Helper()
-	return &execution.Fill{Quantity: units(n), Price: pln(t, price), Fee: pln(t, "1"), At: time.Date(2026, 12, 1, 10, 0, 0, 0, time.UTC)}
+	return &execution.Fill{ID: fillID(), Quantity: units(n), Price: pln(t, price), Fee: pln(t, "1"), At: time.Date(2026, 12, 1, 10, 0, 0, 0, time.UTC)}
 }
 
 // intentMethods maps each event of the intent's machine to the Intent method
@@ -110,17 +115,42 @@ func orderMethods(t *testing.T) map[execution.Event]func(*execution.Order) (exec
 			return next, nil
 		}
 	}
+	// A cancel's confirmation carries what the order filled so far.
+	confirm := func(cancel func(*execution.Order, kernel.Quantity) (execution.Order, error)) func(*execution.Order) (execution.Order, error) {
+		return func(o *execution.Order) (execution.Order, error) { return cancel(o, o.Filled()) }
+	}
 	return map[execution.Event]func(*execution.Order) (execution.Order, error){
 		execution.EventPartialFill: fillWith(func(*execution.Order) *execution.Fill { return fill(t, 1, "99") }),
 		execution.EventFinalFill: fillWith(func(o *execution.Order) *execution.Fill {
-			return &execution.Fill{Quantity: o.Remaining(), Price: pln(t, "99"), Fee: pln(t, "1")}
+			n := o.Remaining()
+			if n.IsZero() {
+				n = units(1)
+			}
+			return &execution.Fill{ID: fillID(), Quantity: n, Price: pln(t, "99"), Fee: pln(t, "1")}
 		}),
-		execution.EventCancel:    (*execution.Order).Cancel,
-		execution.EventKill:      (*execution.Order).Kill,
-		execution.EventExpire:    (*execution.Order).Expire,
+		execution.EventLateFill:  fillWith(func(*execution.Order) *execution.Fill { return fill(t, 1, "99") }),
+		execution.EventCancel:    confirm((*execution.Order).Cancel),
+		execution.EventKill:      confirm((*execution.Order).Kill),
+		execution.EventExpire:    confirm((*execution.Order).Expire),
 		execution.EventCommit:    (*execution.Order).Commit,
 		execution.EventReconcile: (*execution.Order).Reconcile,
 	}
+}
+
+// fillEvent is the event Order.Fill takes event's fill as in state from: a
+// fill reported once the order is cancelled or filled is a late fill,
+// whatever its size, and a late fill before that is a partial or final one.
+func fillEvent(from execution.OrderState, event execution.Event) execution.Event {
+	isFill := event == execution.EventPartialFill || event == execution.EventFinalFill || event == execution.EventLateFill
+	switch {
+	case !isFill:
+		return event
+	case from == execution.OrderCancelled || from == execution.OrderFilled:
+		return execution.EventLateFill
+	case event == execution.EventLateFill:
+		return execution.EventPartialFill
+	}
+	return event
 }
 
 // intentIn returns the request's intent brought to state along the intent's
@@ -213,7 +243,8 @@ func TestIntentMethodsFollowP25(t *testing.T) {
 }
 
 // TestOrderMethodsFollowP25 does the same for the order's machine and the
-// methods of Order.
+// methods of Order, Order.Fill taking each fill as the event its state makes
+// of it (fillEvent).
 func TestOrderMethodsFollowP25(t *testing.T) {
 	t.Parallel()
 	for _, from := range execution.OrderStates() {
@@ -222,7 +253,7 @@ func TestOrderMethodsFollowP25(t *testing.T) {
 				t.Parallel()
 				before := orderIn(t, from)
 				got, err := method(before)
-				want, allowed := p25Order()[from][event]
+				want, allowed := p25Order()[from][fillEvent(from, event)]
 				checkMethod(t, got.State, err, want, allowed, isTransitionError[*execution.OrderTransitionError])
 				if before.State != from {
 					t.Errorf("the method changed the order it was called on: %s", before.State)
@@ -298,9 +329,9 @@ func TestOrderFillsAccumulate(t *testing.T) {
 		{fill(t, 4, "99"), execution.OrderFilled, 10, 0, "991.50"},
 	}
 	for n, s := range steps {
-		next, breaches, err := o.Fill(s.fill)
-		if err != nil || len(breaches) != 0 {
-			t.Fatalf("fill %d: %v, %v", n, breaches, err)
+		next, booking, err := o.Fill(s.fill)
+		if err != nil || len(booking.Breaches) != 0 || booking.Repeated {
+			t.Fatalf("fill %d: %v, %v", n, booking, err)
 		}
 		o = &next
 		if cost := fillsCost(t, o); o.State != s.state || !o.Filled().Equal(units(s.filled)) || !o.Remaining().Equal(units(s.rest)) || !cost.Equal(pln(t, s.cumulativeCost)) {
@@ -360,9 +391,12 @@ func TestOrderBooksEveryFill(t *testing.T) {
 			r := request(t)
 			r.Side = tt.side
 			o := working(t, r)
-			got, breaches, err := o.Fill(tt.fill)
-			if err != nil || got.State != tt.state || !slices.Equal(breaches, tt.breaches) || !got.Filled().Equal(tt.fill.Quantity) {
-				t.Fatalf("state %s, breaches %v, filled %s, err %v; want %s, %v", got.State, breaches, got.Filled(), err, tt.state, tt.breaches)
+			got, booking, err := o.Fill(tt.fill)
+			if err != nil || got.State != tt.state || !slices.Equal(booking.Breaches, tt.breaches) || !got.Filled().Equal(tt.fill.Quantity) {
+				t.Fatalf("state %s, breaches %v, filled %s, err %v; want %s, %v", got.State, booking.Breaches, got.Filled(), err, tt.state, tt.breaches)
+			}
+			if got.ForReconciler != slices.Contains(tt.breaches, fiefs.BreachPastOrder) {
+				t.Errorf("marked for the reconciler: %t", got.ForReconciler)
 			}
 			if !got.Remaining().IsZero() && tt.state == execution.OrderFilled {
 				t.Errorf("an overfilled order has %s left", got.Remaining())
@@ -383,10 +417,11 @@ func TestOrderRefusesUnbookableFills(t *testing.T) {
 		name string
 		fill *execution.Fill
 	}{
+		{"no execution ID", &execution.Fill{Quantity: units(1), Price: pln(t, "99"), Fee: pln(t, "0")}},
 		{"no units", fill(t, 0, "99")},
-		{"no price", &execution.Fill{Quantity: units(1), Price: pln(t, "0"), Fee: pln(t, "0")}},
-		{"a negative fee", &execution.Fill{Quantity: units(1), Price: pln(t, "99"), Fee: pln(t, "-1")}},
-		{"a price in another currency", &execution.Fill{Quantity: units(1), Price: kernel.NewMoney(kernel.NewDecimal(99, 0), usd), Fee: pln(t, "0")}},
+		{"no price", &execution.Fill{ID: fillID(), Quantity: units(1), Price: pln(t, "0"), Fee: pln(t, "0")}},
+		{"a negative fee", &execution.Fill{ID: fillID(), Quantity: units(1), Price: pln(t, "99"), Fee: pln(t, "-1")}},
+		{"a price in another currency", &execution.Fill{ID: fillID(), Quantity: units(1), Price: kernel.NewMoney(kernel.NewDecimal(99, 0), usd), Fee: pln(t, "0")}},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -396,6 +431,134 @@ func TestOrderRefusesUnbookableFills(t *testing.T) {
 				t.Fatalf("err = %v; want ErrInvalidFill", err)
 			}
 		})
+	}
+}
+
+// TestOrderLateFills follows a cancel's confirmation that overtakes an
+// execution report (P-25): only what the broker confirms unfilled is to
+// release, the commit waits for the confirmed fills, a fill reported twice
+// changes nothing, and a late fill within what the cancel confirmed is booked
+// with no breach.
+func TestOrderLateFills(t *testing.T) {
+	t.Parallel()
+	first := fill(t, 3, "100")
+	o := cancelledAhead(t, first)
+	again, booking, err := o.Fill(first)
+	if err != nil || !booking.Repeated || len(again.Fills) != 1 {
+		t.Fatalf("a repeated fill: %v, %+v, %d fills; want nothing changed", err, booking, len(again.Fills))
+	}
+	o = mustOrder(t)(o.Fill(fill(t, 2, "100")))
+	if o.State != execution.OrderCancelled || o.ForReconciler || !o.Pending().IsZero() || !o.Unfilled().Units.Equal(units(5)) {
+		t.Fatalf("after the late fill: %s, for the reconciler %t, pending %s", o.State, o.ForReconciler, o.Pending())
+	}
+	reconcile(t, o)
+}
+
+// cancelledAhead returns an order of 10 units with first, of 3, booked, whose
+// cancel's confirmation says 5 are filled: the broker filled 2 more units
+// and confirmed the cancel before it reported them. It checks that only the
+// 5 unfilled units are to release and that the commit waits for the 2.
+func cancelledAhead(t *testing.T, first *execution.Fill) *execution.Order {
+	t.Helper()
+	o := mustOrder(t)(working(t, request(t)).Fill(first))
+	o = then(t)(o.Cancel(units(5)))
+	if u := o.Unfilled(); !u.Units.Equal(units(5)) || !u.Notional.Equal(pln(t, "500")) || !o.Pending().Equal(units(2)) {
+		t.Fatalf("unfilled %s units (%s), pending %s; want 5 (500 PLN) and 2", u.Units, u.Notional, o.Pending())
+	}
+	if _, err := o.Commit(); !errors.Is(err, execution.ErrFillsPending) {
+		t.Fatalf("committing before the confirmed fills: err = %v; want ErrFillsPending", err)
+	}
+	return o
+}
+
+// TestOrderLateFillsPastTheOrder checks that a fill beyond what a cancel
+// confirmed, or beyond a filled order, is booked with BreachPastOrder, keeps
+// the order's state and marks it for the reconciler.
+func TestOrderLateFillsPastTheOrder(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name  string
+		order func(t *testing.T) *execution.Order
+		state execution.OrderState
+	}{
+		{"past what a cancel confirmed", func(t *testing.T) *execution.Order {
+			t.Helper()
+			o := mustOrder(t)(working(t, request(t)).Fill(fill(t, 3, "100")))
+			return then(t)(o.Cancel(units(4)))
+		}, execution.OrderCancelled},
+		{"past a filled order", func(t *testing.T) *execution.Order {
+			t.Helper()
+			return mustOrder(t)(working(t, request(t)).Fill(fill(t, 10, "100")))
+		}, execution.OrderFilled},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			got, booking, err := tt.order(t).Fill(fill(t, 2, "100"))
+			if err != nil || !slices.Equal(booking.Breaches, []fiefs.Breach{fiefs.BreachPastOrder}) || !got.ForReconciler || got.State != tt.state {
+				t.Errorf("%v, %v, for the reconciler %t, %s; want past_order, marked, %s", err, booking.Breaches, got.ForReconciler, got.State, tt.state)
+			}
+		})
+	}
+}
+
+// TestOrderCancelConfirmation checks what a cancel's confirmation may carry:
+// a cumulative filled quantity between none and the order's, one below the
+// units already reported marking the order for the reconciler.
+func TestOrderCancelConfirmation(t *testing.T) {
+	t.Parallel()
+	o := working(t, request(t))
+	o = mustOrder(t)(o.Fill(fill(t, 3, "100")))
+	for _, bad := range []kernel.Quantity{units(-1), units(11)} {
+		if _, err := o.Kill(bad); !errors.Is(err, execution.ErrInvalidOrder) {
+			t.Errorf("Kill(%s) = %v; want ErrInvalidOrder", bad, err)
+		}
+	}
+	short := then(t)(o.Expire(units(2)))
+	if !short.ForReconciler || !short.Unfilled().Units.Equal(units(7)) || !short.Pending().IsZero() {
+		t.Errorf("a confirmation below the reported fills: for the reconciler %t, unfilled %s, pending %s", short.ForReconciler, short.Unfilled().Units, short.Pending())
+	}
+	if !o.Unfilled().Units.IsZero() {
+		t.Errorf("a working order has %s units unfilled; want none until a cancel", o.Unfilled().Units)
+	}
+}
+
+// TestOrderConfirmed checks which orders count as confirmed cancelled or
+// filled for a revoked fief's hand-over: every state but working and
+// partially filled.
+func TestOrderConfirmed(t *testing.T) {
+	t.Parallel()
+	for _, state := range execution.OrderStates() {
+		want := state != execution.OrderWorking && state != execution.OrderPartiallyFilled
+		if got := orderIn(t, state).Confirmed(); got != want {
+			t.Errorf("%s: Confirmed = %t; want %t", state, got, want)
+		}
+	}
+}
+
+// mustOrder returns a function that fails the test on a fill's error and
+// returns the order it led to.
+func mustOrder(t *testing.T) func(execution.Order, execution.FillBooking, error) *execution.Order {
+	t.Helper()
+	return func(o execution.Order, _ execution.FillBooking, err error) *execution.Order {
+		t.Helper()
+		if err != nil {
+			t.Fatal(err)
+		}
+		return &o
+	}
+}
+
+// then returns a function that fails the test on an order operation's error
+// and returns the order it led to.
+func then(t *testing.T) func(execution.Order, error) *execution.Order {
+	t.Helper()
+	return func(o execution.Order, err error) *execution.Order {
+		t.Helper()
+		if err != nil {
+			t.Fatal(err)
+		}
+		return &o
 	}
 }
 

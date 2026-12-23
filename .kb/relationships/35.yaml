@@ -1294,3 +1294,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5eac2baac9ae
+  - type: implements
+    from: SYM-m1-execution-order-order-pending
+    to: REQ-execution-late-fills
+    created_at: 2026-12-23T02:44:29.722Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d11d408772c
+  - type: covered_by
+    from: SYM-m1-execution-order-order-pending
+    to: TEST-execution-intent
+    created_at: 2026-12-23T02:44:29.765Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8ad52193259
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-testorderconfirmed
+    to: TEST-execution-intent
+    created_at: 2026-12-23T02:49:22.250Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-522626ae5fbb

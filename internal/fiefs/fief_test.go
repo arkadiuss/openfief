@@ -2,7 +2,9 @@ package fiefs_test
 
 import (
 	"errors"
+	"slices"
 	"testing"
+	"time"
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
 )
@@ -129,7 +131,7 @@ func TestFiefGuards(t *testing.T) {
 		}, fiefs.ErrNotActive},
 		{"handing over an active fief's holdings", func(t *testing.T) error {
 			t.Helper()
-			return errOf2(fiefIn(t, fiefs.StateActive).HandOver())
+			return errOf2(fiefIn(t, fiefs.StateActive).HandOver(handOverAt(), nil))
 		}, fiefs.ErrBudgetClosed},
 		{"handing over while a reservation is open", func(t *testing.T) error {
 			t.Helper()
@@ -137,8 +139,16 @@ func TestFiefGuards(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			return errOf2(f.HandOver())
+			return errOf2(f.HandOver(handOverAt(), []fiefs.BrokerOrder{order(true)}))
 		}, fiefs.ErrNotSettled},
+		{"handing over while an order is not confirmed cancelled or filled", func(t *testing.T) error {
+			t.Helper()
+			return errOf2(fiefIn(t, fiefs.StateRevoked).HandOver(handOverAt(), []fiefs.BrokerOrder{order(true), order(false)}))
+		}, fiefs.ErrNotSettled},
+		{"handing over at no time", func(t *testing.T) error {
+			t.Helper()
+			return errOf2(fiefIn(t, fiefs.StateRevoked).HandOver(time.Time{}, nil))
+		}, fiefs.ErrInvalidFief},
 		{"topping up a revoked fief", func(t *testing.T) error {
 			t.Helper()
 			return errOf2(fiefIn(t, fiefs.StateRevoked).TopUp(pln(t, "10")))
@@ -202,7 +212,7 @@ func TestSuspendedFiefStillBooksTheBroker(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	equalMoney(t, "released", released, pln(t, "699"))
+	equalMoney(t, "released", released.Notional, pln(t, "699"))
 	s, booking, err := s.Sell("s-1", sale(t, 3, "300", "350", "1"))
 	if err != nil {
 		t.Fatal(err)
@@ -284,41 +294,136 @@ func reservedIn(t *testing.T, state fiefs.State) *fiefs.Fief {
 }
 
 // TestRevokedFiefHandsOver checks P-24's revoked fief: fills of orders still
-// at the broker, a sale's included, are booked until their cancels are
-// confirmed, and then its holdings pass to the owner and nothing more is
-// booked to it.
+// at the broker, a sale's included, are booked, and a fill the cancel
+// confirmed but the broker reports after it is booked against what stays
+// reserved, with no breach. Once every order is confirmed cancelled or filled
+// and no reservation is left, its holdings pass to the owner at the time
+// given, nothing more is booked to it, and handing over again changes nothing.
 func TestRevokedFiefHandsOver(t *testing.T) {
 	t.Parallel()
+	f, late := revokedAwaitingALateFill(t)
+	confirmed := []fiefs.BrokerOrder{order(true), order(true)}
+	if _, _, err := f.HandOver(handOverAt(), confirmed); !errors.Is(err, fiefs.ErrNotSettled) {
+		t.Fatalf("handing over before the confirmed fill is booked: err = %v; want ErrNotSettled", err)
+	}
+	next, booking, err := f.Commit("i-1", late)
+	if err != nil || booking.Breached() {
+		t.Fatalf("the late fill: %v, %v", booking.Breaches, err)
+	}
+	f = then(t)(next.Release("i-1"))
+	handed, held, err := f.HandOver(handOverAt(), confirmed)
+	if err != nil {
+		t.Fatal(err)
+	}
+	checkHandedOver(t, &handed, &held)
+	checkNothingAfterHandOver(t, &handed, late)
+}
+
+// revokedAwaitingALateFill returns a revoked fief whose buy's cancel
+// confirmed 3 of its 5 units filled when only 2 were reported, its unfilled
+// part released, and the fill of the third unit, still to be reported.
+func revokedAwaitingALateFill(t *testing.T) (*fiefs.Fief, *fiefs.Purchase) {
+	t.Helper()
 	f := fiefIn(t, fiefs.StateActive)
 	f.Budget = buy(t, &f.Budget, 10, "1000", "0")
-	f = then(t)(f.Reserve("i-1", pln(t, "500")))
+	f = then(t)(f.Reserve("i-1", pln(t, "501")))
 	f = then(t)(f.ReserveSale("s-1", saleReservation(t, 4, "100", "1")))
 	f = then(t)(f.Revoke())
 	f = booked(t)(f.Commit("i-1", purchase(t, 2, "200", "1")))
 	f = booked(t)(f.Sell("s-1", sale(t, 4, "400", "420", "1")))
-	f = then(t)(f.Release("i-1"))
+	f = then(t)(f.ReleaseUnfilled("i-1", &fiefs.Unfilled{Units: units(2), Notional: pln(t, "200")}))
 	f = then(t)(f.Release("s-1"))
-	handed, held, err := f.HandOver()
-	if err != nil {
-		t.Fatal(err)
+	return f, purchase(t, 1, "100", "0")
+}
+
+// checkHandedOver checks a hand-over of 9 units that cost 900 PLN.
+func checkHandedOver(t *testing.T, handed *fiefs.Fief, held *fiefs.Holdings) {
+	t.Helper()
+	if !held.Units[testa(t)].Equal(units(9)) || len(held.Units) != 1 {
+		t.Errorf("handed over %v; want 9 units of TESTA", held.Units)
 	}
-	if !held.Units[testa(t)].Equal(units(8)) || len(held.Units) != 1 {
-		t.Errorf("handed over %v; want 8 units of TESTA", held.Units)
+	equalMoney(t, "cost handed over", held.Cost, pln(t, "900"))
+	if handed.State != fiefs.StateRevoked || !handed.HandedOverAt.Equal(handOverAt()) || !handed.Budget.Usage().Cost.IsZero() || len(handed.Budget.Holdings()) != 0 {
+		t.Errorf("after the hand-over: %s, handed over at %s, holdings %v", handed.State, handed.HandedOverAt, handed.Budget.Holdings())
 	}
-	equalMoney(t, "cost handed over", held.Cost, pln(t, "800"))
-	if handed.State != fiefs.StateRevoked || !handed.HandedOver || !handed.Budget.Usage().Cost.IsZero() || len(handed.Budget.Holdings()) != 0 {
-		t.Errorf("after the hand-over: %s, handed over %t, holdings %v", handed.State, handed.HandedOver, handed.Budget.Holdings())
-	}
+}
+
+// checkNothingAfterHandOver checks that a handed-over fief books no new fill
+// or release, that late, already booked, changes nothing, and that handing
+// over again returns the first hand-over.
+func checkNothingAfterHandOver(t *testing.T, handed *fiefs.Fief, late *fiefs.Purchase) {
+	t.Helper()
 	for name, err := range map[string]error{
-		"commit":    errOf2(handed.Commit("i-1", purchase(t, 1, "1", "0"))),
-		"release":   errOf2(handed.Release("i-1")),
-		"hand over": errOf2(handed.HandOver()),
+		"commit":  errOf2(handed.Commit("i-1", purchase(t, 1, "1", "0"))),
+		"release": errOf2(handed.Release("i-1")),
 	} {
 		if !errors.Is(err, fiefs.ErrBudgetClosed) {
 			t.Errorf("%s after the hand-over: err = %v; want ErrBudgetClosed", name, err)
 		}
 	}
+	if _, booking, err := handed.Commit("i-1", late); err != nil || !booking.Repeated {
+		t.Errorf("a repeated fill after the hand-over: %v, repeated %t; want nothing changed", err, booking.Repeated)
+	}
+	again, held, err := handed.HandOver(handOverAt().Add(time.Hour), nil)
+	if err != nil || !again.HandedOverAt.Equal(handOverAt()) || !held.Cost.Equal(handed.HandedOver.Cost) || !held.Units[testa(t)].Equal(units(9)) {
+		t.Errorf("handing over again: %v, at %s, %v; want the first hand-over unchanged", err, again.HandedOverAt, held)
+	}
 }
+
+// TestFiefSaleBeyondItsHoldings checks that a sale of more units than the fief
+// holds is booked with BreachPastHoldings and suspends it, and that the fief
+// gives up only what it held: its holdings never go below none.
+func TestFiefSaleBeyondItsHoldings(t *testing.T) {
+	t.Parallel()
+	f := fiefIn(t, fiefs.StateActive)
+	f.Budget = buy(t, &f.Budget, 10, "1000", "0")
+	f = then(t)(f.ReserveSale("s-1", saleReservation(t, 10, "100", "1")))
+	got, booking, err := f.Sell("s-1", sale(t, 15, "1000", "1500", "1"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !slices.Contains(booking.Breaches, fiefs.BreachPastHoldings) {
+		t.Errorf("breaches = %v; want past_holdings", booking.Breaches)
+	}
+	if got.State != fiefs.StateSuspended || got.Suspension != fiefs.SuspensionLeaseBreach {
+		t.Errorf("state %s (%q); want suspended for a lease breach", got.State, got.Suspension)
+	}
+	if q := got.Budget.Units(testa(t)); !q.IsZero() || len(got.Budget.Holdings()) != 0 {
+		t.Errorf("units left = %s; want none", q)
+	}
+	equalMoney(t, "cost", got.Budget.Usage().Cost, pln(t, "0"))
+	equalMoney(t, "swept", booking.Swept, pln(t, "0"))
+}
+
+// TestFiefSuspendsOnABreachingRelease checks that releasing a cancelled sale
+// whose units no longer pay for the fee its fill paid suspends an active fief
+// for a lease breach.
+func TestFiefSuspendsOnABreachingRelease(t *testing.T) {
+	t.Parallel()
+	f := fiefIn(t, fiefs.StateActive)
+	f.Budget = buy(t, &f.Budget, 1000, "5000", "0")
+	f = then(t)(f.ReserveSale("s-1", saleReservation(t, 1000, "5", "10")))
+	f = booked(t)(f.Sell("s-1", sale(t, 1, "5", "5", "10")))
+	if f.State != fiefs.StateActive {
+		t.Fatalf("the partial fill suspended the fief: %s", f.State)
+	}
+	got, released, err := f.ReleaseUnfilled("s-1", &fiefs.Unfilled{Units: units(999)})
+	if err != nil || !released.Breached() {
+		t.Fatalf("ReleaseUnfilled = %v, %v; want past_lease", released.Breaches, err)
+	}
+	if got.State != fiefs.StateSuspended || got.Suspension != fiefs.SuspensionLeaseBreach {
+		t.Errorf("state %s (%q); want suspended for a lease breach", got.State, got.Suspension)
+	}
+}
+
+// handOverAt is the synthetic time of a hand-over.
+func handOverAt() time.Time { return time.Date(2026, 12, 1, 12, 0, 0, 0, time.UTC) }
+
+// order is a broker order of a fief, confirmed cancelled or filled or not.
+type order bool
+
+// Confirmed says whether the broker confirmed the order cancelled or filled.
+func (o order) Confirmed() bool { return bool(o) }
 
 // TestFiefTopUpKeepsTheLease checks that a top-up fills the shortfall and
 // never raises the lease, which only ChangeLease does (P-24's active to

@@ -1399,3 +1399,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ffac127ba701
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-testcancelackovertakesareport
+    to: TEST-execution-brokertest
+    created_at: 2026-12-23T02:48:31.697Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4614d8d4dfea

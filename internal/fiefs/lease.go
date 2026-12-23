@@ -19,8 +19,9 @@ var (
 	ErrInvalidLease = errors.New("invalid lease")
 	// ErrInvalidAmount reports an amount the lease arithmetic cannot take: a
 	// reservation that is not positive, a negative cost, fee or proceeds, a
-	// fill of no units, or a sale of more cost or units than the fief's
-	// holdings carry.
+	// fill of no units, or a sale of more lots' cost than the fief's holdings
+	// carry. A sale of more units than the fief holds is booked, with
+	// BreachPastHoldings.
 	ErrInvalidAmount = errors.New("invalid amount")
 	// ErrNotAvailable reports a reservation, a sale reservation or a lease
 	// change that would put the fief's usage above its lease (GR-6).
@@ -80,17 +81,47 @@ type Reservation struct {
 	Instrument ledger.Instrument
 	Units      kernel.Quantity
 	Limit      kernel.Money
+	// FeePaid is, for a sale, the part of its fills' fees its reserved fee
+	// covered that their gains have not won back yet. It stays with the
+	// reservation, where the units still to sell at the limit pay for it, and
+	// joins the shortfall when the reservation is released.
+	FeePaid kernel.Money
 }
 
 // Uses returns how much of the lease r uses: a buy's notional, and the part of
-// a sale's fee that its units at the limit price would not bring, since a
-// sale's proceeds pay its fee.
+// a sale's fee, what is left of its allowance and what its fills paid of it,
+// that its units at the limit price would not bring, since a sale's proceeds
+// pay its fee.
 func (r *Reservation) Uses() kernel.Money {
 	if !r.Sale {
 		return r.Notional
 	}
-	return difference(r.Notional, r.Limit.Mul(r.Units.Decimal()))
+	return difference(sum(r.Notional, r.FeePaid), r.Limit.Mul(r.Units.Decimal()))
 }
+
+// Unfilled is what a confirmed cancel left unfilled of an order: its units
+// and, for a buy, their notional at the limit price. Only that is released;
+// what the broker confirms filled stays reserved until its fills are booked.
+type Unfilled struct {
+	Units    kernel.Quantity
+	Notional kernel.Money
+}
+
+// Released is what ending a reservation, or releasing the unfilled part of
+// one, did: the notional it returned to the available amount, a sale's units
+// it returned to what can be sold, the fee a sale's fills paid that their
+// gains did not win back, which joins the shortfall, and BreachPastLease when
+// that takes the usage past the lease, since the units that were to pay for
+// it are no longer sold.
+type Released struct {
+	Notional kernel.Money
+	Units    kernel.Quantity
+	FeePaid  kernel.Money
+	Breaches []Breach
+}
+
+// Breached says whether the release breached the lease.
+func (r *Released) Breached() bool { return len(r.Breaches) > 0 }
 
 // SaleReservation is what a sale asks the lease for: the units of one
 // instrument it sells, the limit price each brings at least, and the most
@@ -127,6 +158,7 @@ type Budget struct {
 	cost         kernel.Money
 	shortfall    kernel.Money
 	units        map[ledger.Instrument]kernel.Quantity
+	booked       map[FillID]bool
 }
 
 // NewBudget returns the budget of a fief that has just opened its lease:
@@ -206,22 +238,62 @@ func (b *Budget) ReserveSale(id ReservationID, s *SaleReservation) (Budget, erro
 	if s.Units.Cmp(b.freeUnits(s.Instrument)) > 0 {
 		return Budget{}, fmt.Errorf("%w: reserving for %s", ErrUnitsNotAvailable, id)
 	}
-	return b.add(&Reservation{ID: id, Notional: s.Fee, Sale: true, Instrument: s.Instrument, Units: s.Units, Limit: s.Limit})
+	return b.add(&Reservation{ID: id, Notional: s.Fee, Sale: true, Instrument: s.Instrument, Units: s.Units, Limit: s.Limit, FeePaid: b.zero()})
 }
 
 // Release ends the reservation id and returns what it still held to the
-// available amount (P-13, P-25), and a sale's units to what can be sold: the
-// unfilled remainder of a cancelled order, what a filled order's price left
-// unused, or the whole of an intent that was denied, expired, killed or
-// rejected by the broker. It returns the notional released.
-func (b *Budget) Release(id ReservationID) (Budget, kernel.Money, error) {
+// available amount (P-13, P-25), and a sale's units to what can be sold: what
+// a cancelled order left once its confirmed fills are booked, what a filled
+// order's price left unused, or the whole of an intent that was denied,
+// expired, killed or rejected by the broker. The fee a sale's fills paid that
+// their gains did not win back joins the shortfall, with BreachPastLease if
+// that takes the usage past the lease.
+func (b *Budget) Release(id ReservationID) (Budget, Released, error) {
 	i := b.find(id)
 	if i < 0 {
-		return Budget{}, kernel.Money{}, fmt.Errorf("%w: %s", ErrNoReservation, id)
+		return Budget{}, Released{}, fmt.Errorf("%w: %s", ErrNoReservation, id)
 	}
 	out := b.clone()
-	released := out.reservations[i].Notional
+	r := out.reservations[i]
+	released := Released{Notional: r.Notional, Units: r.Units, FeePaid: b.zero()}
+	if r.Sale {
+		released.FeePaid = r.FeePaid
+		out.shortfall = sum(out.shortfall, r.FeePaid)
+	}
 	out.reservations = slices.Delete(out.reservations, i, i+1)
+	out.checkRelease(b, &released)
+	return out, released, nil
+}
+
+// ReleaseUnfilled returns to the available amount what a confirmed cancel
+// left unfilled of the order reservation id is held for (P-25): a buy's
+// unfilled notional, at most what it still holds, and a sale's unfilled
+// units, at most what it still holds. The rest stays reserved for the fills
+// the broker confirmed and has not reported yet, and Release ends it once
+// they are booked. A sale whose units no longer pay for the fee its fills
+// paid can take the usage past the lease: that is BreachPastLease.
+func (b *Budget) ReleaseUnfilled(id ReservationID, u *Unfilled) (Budget, Released, error) {
+	i := b.find(id)
+	if i < 0 {
+		return Budget{}, Released{}, fmt.Errorf("%w: %s", ErrNoReservation, id)
+	}
+	if u.Units.Sign() < 0 {
+		return Budget{}, Released{}, fmt.Errorf("%w: negative units", ErrInvalidAmount)
+	}
+	out := b.clone()
+	r := &out.reservations[i]
+	released := Released{Notional: b.zero(), FeePaid: b.zero()}
+	if r.Sale {
+		released.Units = smallerQuantity(r.Units, u.Units)
+		r.Units = r.Units.Sub(released.Units)
+	} else {
+		if err := b.nonNegative(u.Notional); err != nil {
+			return Budget{}, Released{}, err
+		}
+		released.Notional = smaller(r.Notional, u.Notional)
+		r.Notional = difference(r.Notional, released.Notional)
+	}
+	out.checkRelease(b, &released)
 	return out, released, nil
 }
 
@@ -316,9 +388,18 @@ func (b *Budget) freeUnits(in ledger.Instrument) kernel.Quantity {
 	return free
 }
 
-// over says whether the usage is above the lease, as only a booked fill can
+// over says whether the usage is above the lease, as only a booked fill, or
+// the release of a sale whose fills paid a fee its units were to pay for, can
 // make it.
 func (b *Budget) over() bool { return b.Used().Amount().Cmp(b.lease.amount.Amount()) > 0 }
+
+// checkRelease adds BreachPastLease to released when releasing raised the
+// usage from what it was before and left it past the lease.
+func (b *Budget) checkRelease(before *Budget, released *Released) {
+	if b.over() && b.Used().Amount().Cmp(before.Used().Amount()) > 0 {
+		released.Breaches = append(released.Breaches, BreachPastLease)
+	}
+}
 
 // fill applies amount to the shortfall and returns what is left of it: what
 // goes to the offensive sleeve. A non-positive amount changes nothing and
@@ -342,6 +423,7 @@ func (b *Budget) clone() Budget {
 	out := *b
 	out.reservations = slices.Clone(b.reservations)
 	out.units = maps.Clone(b.units)
+	out.booked = maps.Clone(b.booked)
 	return out
 }
 
@@ -389,6 +471,14 @@ func difference(a, b kernel.Money) kernel.Money {
 		return kernel.NewMoney(kernel.Decimal{}, a.Currency())
 	}
 	return kernel.NewMoney(d, a.Currency())
+}
+
+// smallerQuantity returns the smaller of a and b.
+func smallerQuantity(a, b kernel.Quantity) kernel.Quantity {
+	if a.Cmp(b) <= 0 {
+		return a
+	}
+	return b
 }
 
 // smaller returns the smaller of a and b, of one currency.

@@ -10,4 +10,4 @@ origin:
 id: TEST-fiefs-budget
 type: test
 ---
-Walks a 5,000 PLN budget through reservations, sale reservations, partial and final fills, releases, the shortfall of fees and losses, gains swept to the sleeve, top-ups and lease changes, comparing each part of the usage and the available amount; checks the breaches booked fills raise, every refusal, other currencies, that the budget is a value, and LotsCost and CheckLots against ledger lots.
+Walks a 5,000 PLN budget through reservations, sale reservations, partial and final fills, releases, the shortfall of fees and losses, gains swept to the sleeve, top-ups and lease changes, comparing each part of the usage and the available amount; checks the breaches booked fills raise, a sale past the holdings among them; reproduces the false past-lease breach a partial sale's fee above its own proceeds used to raise and shows it gone; checks what a confirmed cancel's unfilled part releases and a repeated fill; every refusal, other currencies, that the budget is a value, and LotsCost and CheckLots against ledger lots.

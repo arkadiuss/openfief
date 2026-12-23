@@ -58,7 +58,7 @@ func TestBudgetFollowsP12(t *testing.T) {
 				t.Helper()
 				b = must(t)(b.Reserve("i-1", pln(t, "1200")))
 				out, released, err := b.Release("i-1")
-				equalMoney(t, "released", released, pln(t, "1200"))
+				equalMoney(t, "released", released.Notional, pln(t, "1200"))
 				return must(t)(out, err), kernel.Money{}
 			},
 			want: want{"0", "0", "0", "5000", ""},
@@ -79,7 +79,7 @@ func TestBudgetFollowsP12(t *testing.T) {
 				t.Helper()
 				b = must(t)(b.Reserve("i-1", pln(t, "1010")))
 				b, _ = mustBook(t)(b.Commit("i-1", purchase(t, 4, "400", "4")))
-				return mustMoney(t)(b.Release("i-1")), kernel.Money{}
+				return mustRelease(t)(b.Release("i-1")), kernel.Money{}
 			},
 			want: want{"0", "400", "4", "4596", ""},
 		},
@@ -90,7 +90,7 @@ func TestBudgetFollowsP12(t *testing.T) {
 				b = must(t)(b.Reserve("i-1", pln(t, "1010")))
 				b, _ = mustBook(t)(b.Commit("i-1", purchase(t, 4, "400", "4")))
 				b, _ = mustBook(t)(b.Commit("i-1", purchase(t, 6, "590", "6")))
-				return mustMoney(t)(b.Release("i-1")), kernel.Money{}
+				return mustRelease(t)(b.Release("i-1")), kernel.Money{}
 			},
 			want: want{"0", "990", "10", "4000", ""},
 		},
@@ -222,7 +222,7 @@ func TestBudgetLeaseIncrease(t *testing.T) {
 // purchase returns a fill of n units of TESTA, with its cost and fee in PLN.
 func purchase(t *testing.T, n int64, cost, fee string) *fiefs.Purchase {
 	t.Helper()
-	return &fiefs.Purchase{Instrument: testa(t), Units: units(n), Cost: pln(t, cost), Fee: pln(t, fee)}
+	return &fiefs.Purchase{ID: fillID(), Instrument: testa(t), Units: units(n), Cost: pln(t, cost), Fee: pln(t, fee)}
 }
 
 // saleReservation returns a sale of n units of TESTA at a limit of limit PLN
@@ -235,7 +235,7 @@ func saleReservation(t *testing.T, n int64, limit, fee string) *fiefs.SaleReserv
 // sale returns a fill of a sale of n units of TESTA.
 func sale(t *testing.T, n int64, lotsCost, proceeds, fee string) *fiefs.Sale {
 	t.Helper()
-	return &fiefs.Sale{Instrument: testa(t), Units: units(n), LotsCost: pln(t, lotsCost), Proceeds: pln(t, proceeds), Fee: pln(t, fee)}
+	return &fiefs.Sale{ID: fillID(), Instrument: testa(t), Units: units(n), LotsCost: pln(t, lotsCost), Proceeds: pln(t, proceeds), Fee: pln(t, fee)}
 }
 
 // buy reserves cost plus fee for one intent buying n units of TESTA, fills it
@@ -252,7 +252,7 @@ func buy(t *testing.T, b *fiefs.Budget, n int64, cost, fee string) fiefs.Budget 
 	if booking.Breached() {
 		t.Fatalf("buying: %v", booking.Breaches)
 	}
-	return mustMoney(t)(out.Release(id))
+	return mustRelease(t)(out.Release(id))
 }
 
 // sell reserves a sale of n units of TESTA with its fee, at a limit its
@@ -266,7 +266,7 @@ func sell(t *testing.T, b *fiefs.Budget, n int64, lotsCost, proceeds, fee string
 	if booking.Breached() {
 		t.Fatalf("selling: %v", booking.Breaches)
 	}
-	return mustMoney(t)(out.Release(id)), booking.Swept
+	return mustRelease(t)(out.Release(id)), booking.Swept
 }
 
 // TestBudgetBooksBreaches checks that a fill is the broker's fact: one past
@@ -308,12 +308,24 @@ func TestBudgetBooksBreaches(t *testing.T) {
 			b = must(t)(b.ReserveSale("s-1", saleReservation(t, 5, "100", "1")))
 			return mustBook(t)(b.Sell("s-1", sale(t, 7, "700", "700", "1")))
 		}, []fiefs.Breach{fiefs.BreachPastReservation}, "301"},
-		{"a sale whose fee passes its reservation", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
+		{"a sale whose fee passes its reserved fee nets the excess against its own proceeds", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
 			t.Helper()
 			b = buy(t, &b, 10, "1000", "0")
 			b = must(t)(b.ReserveSale("s-1", saleReservation(t, 10, "100", "1")))
 			return mustBook(t)(b.Sell("s-1", sale(t, 10, "1000", "1000", "2")))
-		}, []fiefs.Breach{fiefs.BreachPastReservation}, "2"},
+		}, nil, "2"},
+		{"a sale whose fee passes its reserved fee and its own proceeds", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
+			t.Helper()
+			b = buy(t, &b, 10, "1000", "0")
+			b = must(t)(b.ReserveSale("s-1", saleReservation(t, 10, "100", "1")))
+			return mustBook(t)(b.Sell("s-1", sale(t, 1, "100", "100", "102")))
+		}, []fiefs.Breach{fiefs.BreachPastReservation}, "1001"},
+		{"a sale of more units than the fief holds", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
+			t.Helper()
+			b = buy(t, &b, 10, "1000", "0")
+			b = must(t)(b.ReserveSale("s-1", saleReservation(t, 10, "100", "1")))
+			return mustBook(t)(b.Sell("s-1", sale(t, 12, "1000", "1200", "1")))
+		}, []fiefs.Breach{fiefs.BreachPastHoldings, fiefs.BreachPastReservation}, "1"},
 		{"a sale whose fee passes its proceeds and what is available", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
 			t.Helper()
 			b = buy(t, &b, 50, "5000", "0")
@@ -330,6 +342,124 @@ func TestBudgetBooksBreaches(t *testing.T) {
 			}
 			equalMoney(t, "used", b.Used(), pln(t, tt.used))
 		})
+	}
+}
+
+// TestPartialSaleFeeNetsAgainstItsOwnFill reproduces the false past_lease a
+// partial sale's fill used to raise. A fief that used its whole 5,000 PLN
+// lease on 1,000 units at 5 PLN reserves their sale at a 5 PLN limit with a
+// 10 PLN fee, which their proceeds at the limit pay. The broker fills 1 unit
+// first and charges the whole fee on it: the fee is more than that fill's own
+// proceeds. Booking the fee and the proceeds as if they were two steps put the
+// usage at 5,005 PLN, past the lease, although the reservation covered the
+// fee. The fill is one record and its net effect is judged: the reserved fee
+// covers the fee, the units still to sell pay for it, and the usage stays
+// within the lease. The rest's gain wins the fee back, and the whole sale ends
+// where one fill of all of it would.
+func TestPartialSaleFeeNetsAgainstItsOwnFill(t *testing.T) {
+	t.Parallel()
+	b := newBudget(t)
+	b = buy(t, &b, 1000, "5000", "0")
+	b = must(t)(b.ReserveSale("s-1", saleReservation(t, 1000, "5", "10")))
+	equalMoney(t, "available before", b.Available(), pln(t, "0"))
+
+	b, booking := mustBook(t)(b.Sell("s-1", sale(t, 1, "5", "5", "10")))
+	if booking.Breached() {
+		t.Fatalf("the partial fill breached: %v", booking.Breaches)
+	}
+	equalMoney(t, "used after the partial fill", b.Used(), pln(t, "4995"))
+	r, _ := b.Reservation("s-1")
+	equalMoney(t, "fee paid", r.FeePaid, pln(t, "10"))
+
+	b, booking = mustBook(t)(b.Sell("s-1", sale(t, 999, "4995", "5014.98", "0")))
+	if booking.Breached() {
+		t.Fatalf("the final fill breached: %v", booking.Breaches)
+	}
+	equalMoney(t, "swept", booking.Swept, pln(t, "9.98"))
+	b, released, err := b.Release("s-1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	equalMoney(t, "fee paid at the release", released.FeePaid, pln(t, "0"))
+	(&want{"0", "0", "0", "5000", ""}).check(t, &b, kernel.Money{})
+}
+
+// TestReleaseUnfilled checks what a confirmed cancel releases (P-25): only
+// what the broker confirms unfilled, the rest staying reserved for the fills
+// it confirmed and reports later; and that a cancelled sale whose units no
+// longer pay for the fee its fill paid raises BreachPastLease when it is
+// released.
+func TestReleaseUnfilled(t *testing.T) {
+	t.Parallel()
+	t.Run("a buy keeps what its confirmed fills need", func(t *testing.T) {
+		t.Parallel()
+		b := newBudget(t)
+		b = must(t)(b.Reserve("i-1", pln(t, "1010")))
+		b, _ = mustBook(t)(b.Commit("i-1", purchase(t, 3, "300", "10")))
+		// The cancel confirms 5 of the 10 units filled: 2 are not reported
+		// yet, and 5 are unfilled at the 100 PLN limit.
+		b, released, err := b.ReleaseUnfilled("i-1", &fiefs.Unfilled{Units: units(5), Notional: pln(t, "500")})
+		if err != nil || released.Breached() {
+			t.Fatalf("ReleaseUnfilled = %v, %v", released.Breaches, err)
+		}
+		equalMoney(t, "released", released.Notional, pln(t, "500"))
+		(&want{"200", "300", "10", "4490", ""}).check(t, &b, kernel.Money{})
+		b, booking := mustBook(t)(b.Commit("i-1", purchase(t, 2, "200", "0")))
+		if booking.Breached() {
+			t.Fatalf("the late fill breached: %v", booking.Breaches)
+		}
+		b = mustRelease(t)(b.Release("i-1"))
+		(&want{"0", "500", "10", "4490", ""}).check(t, &b, kernel.Money{})
+	})
+	t.Run("a sale whose units no longer pay its paid fee", func(t *testing.T) {
+		t.Parallel()
+		b := newBudget(t)
+		b = buy(t, &b, 1000, "5000", "0")
+		b = must(t)(b.ReserveSale("s-1", saleReservation(t, 1000, "5", "10")))
+		b, _ = mustBook(t)(b.Sell("s-1", sale(t, 1, "5", "5", "10")))
+		b, released, err := b.ReleaseUnfilled("s-1", &fiefs.Unfilled{Units: units(999)})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !slices.Equal(released.Breaches, []fiefs.Breach{fiefs.BreachPastLease}) || !released.Units.Equal(units(999)) {
+			t.Errorf("released %s units with %v; want 999 with past_lease", released.Units, released.Breaches)
+		}
+		b, released, err = b.Release("s-1")
+		if err != nil || released.Breached() {
+			t.Fatalf("Release = %v, %v; want no new breach", released.Breaches, err)
+		}
+		equalMoney(t, "fee paid", released.FeePaid, pln(t, "10"))
+		equalMoney(t, "shortfall", b.Usage().Shortfall, pln(t, "10"))
+		equalMoney(t, "used", b.Used(), pln(t, "5005"))
+	})
+}
+
+// TestRepeatedFillChangesNothing checks that a fill is booked once: the same
+// execution ID again, a buy's or a sale's, comes back Repeated and changes
+// nothing, even after its reservation is released.
+func TestRepeatedFillChangesNothing(t *testing.T) {
+	t.Parallel()
+	b := newBudget(t)
+	b = must(t)(b.Reserve("i-1", pln(t, "1000")))
+	p := purchase(t, 5, "500", "1")
+	b, _ = mustBook(t)(b.Commit("i-1", p))
+	again, booking := mustBook(t)(b.Commit("i-1", p))
+	if !booking.Repeated || booking.Breached() || !again.Used().Equal(b.Used()) || !again.Units(testa(t)).Equal(units(5)) {
+		t.Errorf("a repeated buy: repeated %t, used %s, units %s", booking.Repeated, again.Used(), again.Units(testa(t)))
+	}
+	b = mustRelease(t)(b.Release("i-1"))
+	b = must(t)(b.ReserveSale("s-1", saleReservation(t, 5, "100", "1")))
+	s := sale(t, 2, "200", "250", "1")
+	b, _ = mustBook(t)(b.Sell("s-1", s))
+	b = mustRelease(t)(b.Release("s-1"))
+	for name, got := range map[string]func() (fiefs.Budget, fiefs.Booking, error){
+		"buy":  func() (fiefs.Budget, fiefs.Booking, error) { return b.Commit("i-1", p) },
+		"sale": func() (fiefs.Budget, fiefs.Booking, error) { return b.Sell("s-1", s) },
+	} {
+		after, booking, err := got()
+		if err != nil || !booking.Repeated || !after.Used().Equal(b.Used()) || !after.Units(testa(t)).Equal(units(3)) {
+			t.Errorf("a repeated %s after its release: %v, repeated %t, used %s", name, err, booking.Repeated, after.Used())
+		}
 	}
 }
 
@@ -428,7 +558,7 @@ func TestBudgetRefuses(t *testing.T) {
 		{"a release twice", func(t *testing.T, b fiefs.Budget) error {
 			t.Helper()
 			b = must(t)(b.Reserve("i-1", pln(t, "100")))
-			b = mustMoney(t)(b.Release("i-1"))
+			b = mustRelease(t)(b.Release("i-1"))
 			return errOf2(b.Release("i-1"))
 		}, fiefs.ErrNoReservation},
 		{"a sale of more cost than the holdings carry", func(t *testing.T, b fiefs.Budget) error {
@@ -437,11 +567,29 @@ func TestBudgetRefuses(t *testing.T) {
 			b = must(t)(b.ReserveSale("s-1", saleReservation(t, 10, "1", "0")))
 			return errOf2(b.Sell("s-1", sale(t, 10, "100.01", "200", "0")))
 		}, fiefs.ErrInvalidAmount},
-		{"a sale of more units than the holdings carry", func(t *testing.T, b fiefs.Budget) error {
+		{"a buy's fill without its execution ID", func(t *testing.T, b fiefs.Budget) error {
+			t.Helper()
+			b = must(t)(b.Reserve("i-1", pln(t, "100")))
+			p := purchase(t, 1, "10", "0")
+			p.ID = ""
+			return errOf2(b.Commit("i-1", p))
+		}, fiefs.ErrInvalidFill},
+		{"a sale's fill without its execution ID", func(t *testing.T, b fiefs.Budget) error {
 			t.Helper()
 			b = buy(t, &b, 10, "100", "0")
 			b = must(t)(b.ReserveSale("s-1", saleReservation(t, 10, "1", "0")))
-			return errOf2(b.Sell("s-1", sale(t, 11, "100", "200", "0")))
+			s := sale(t, 1, "10", "20", "0")
+			s.ID = ""
+			return errOf2(b.Sell("s-1", s))
+		}, fiefs.ErrInvalidFill},
+		{"releasing the unfilled part of an unknown reservation", func(t *testing.T, b fiefs.Budget) error {
+			t.Helper()
+			return errOf2(b.ReleaseUnfilled("i-1", &fiefs.Unfilled{Units: units(1), Notional: pln(t, "1")}))
+		}, fiefs.ErrNoReservation},
+		{"releasing negative unfilled units", func(t *testing.T, b fiefs.Budget) error {
+			t.Helper()
+			b = must(t)(b.Reserve("i-1", pln(t, "100")))
+			return errOf2(b.ReleaseUnfilled("i-1", &fiefs.Unfilled{Units: units(-1), Notional: pln(t, "1")}))
 		}, fiefs.ErrInvalidAmount},
 		{"a lease decrease below the usage (Q22)", func(t *testing.T, b fiefs.Budget) error {
 			t.Helper()
@@ -489,7 +637,8 @@ func TestBudgetRefusesOtherCurrencies(t *testing.T) {
 	_, attempts["reserve"] = b.Reserve("i-2", usd)
 	_, attempts["reserve a sale's limit"] = b.ReserveSale("s-2", usdLimit)
 	_, attempts["reserve a sale's fee"] = b.ReserveSale("s-2", usdFee)
-	_, _, attempts["commit"] = b.Commit("i-1", &fiefs.Purchase{Instrument: testa(t), Units: units(1), Cost: usd, Fee: pln(t, "0")})
+	_, _, attempts["commit"] = b.Commit("i-1", &fiefs.Purchase{ID: fillID(), Instrument: testa(t), Units: units(1), Cost: usd, Fee: pln(t, "0")})
+	_, _, attempts["release unfilled"] = b.ReleaseUnfilled("i-1", &fiefs.Unfilled{Notional: usd})
 	_, _, attempts["sell"] = b.Sell("s-1", usdSale)
 	_, _, attempts["top-up"] = b.TopUp(usd)
 	_, attempts["change lease"] = b.ChangeLease(usdLease)
@@ -507,7 +656,7 @@ func TestBudgetIsAValue(t *testing.T) {
 	fresh := newBudget(t)
 	before := must(t)(fresh.Reserve("i-1", pln(t, "100")))
 	after, _ := mustBook(t)(before.Commit("i-1", purchase(t, 1, "60", "0")))
-	_ = mustMoney(t)(after.Release("i-1"))
+	_ = mustRelease(t)(after.Release("i-1"))
 	r, ok := before.Reservation("i-1")
 	if !ok {
 		t.Fatal("the reservation left the budget it was made in")

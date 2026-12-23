@@ -1294,3 +1294,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9cd9ed94d012
+  - type: specified_by
+    from: REQ-execution-fills-idempotent
+    to: SCEN-execution-fills-idempotent
+    created_at: 2026-12-23T02:37:56.686Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8354f1f04e1d

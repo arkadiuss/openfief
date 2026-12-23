@@ -46,9 +46,15 @@ func p25Order() map[execution.OrderState]map[execution.Event]execution.OrderStat
 	return map[execution.OrderState]map[execution.Event]execution.OrderState{
 		execution.OrderWorking:         working,
 		execution.OrderPartiallyFilled: working,
-		execution.OrderFilled:          {execution.EventCommit: execution.OrderCommitted},
-		execution.OrderCancelled:       {execution.EventCommit: execution.OrderCommitted},
-		execution.OrderCommitted:       {execution.EventReconcile: execution.OrderReconciled},
+		execution.OrderFilled: {
+			execution.EventLateFill: execution.OrderFilled,
+			execution.EventCommit:   execution.OrderCommitted,
+		},
+		execution.OrderCancelled: {
+			execution.EventLateFill: execution.OrderCancelled,
+			execution.EventCommit:   execution.OrderCommitted,
+		},
+		execution.OrderCommitted: {execution.EventReconcile: execution.OrderReconciled},
 	}
 }
 
@@ -138,8 +144,8 @@ func checkEdge[S ~string](t *testing.T, got S, err error, want S, allowed bool, 
 }
 
 // TestTransitionCountsP25Edges guards the cross products above: P-25's intent
-// machine draws 11 edges, its order machine 13 and their link 3, and the final
-// states have none out.
+// machine draws 11 edges, its order machine 15, a late fill in cancelled and
+// in filled among them, and their link 3, and the final states have none out.
 func TestTransitionCountsP25Edges(t *testing.T) {
 	t.Parallel()
 	intentEdges := countEdges(t, execution.States(), execution.Transition)
@@ -150,8 +156,8 @@ func TestTransitionCountsP25Edges(t *testing.T) {
 			startEdges++
 		}
 	}
-	if intentEdges != 11 || orderEdges != 13 || startEdges != 3 {
-		t.Fatalf("%d intent, %d order and %d linking edges; P-25 draws 11, 13 and 3", intentEdges, orderEdges, startEdges)
+	if intentEdges != 11 || orderEdges != 15 || startEdges != 3 {
+		t.Fatalf("%d intent, %d order and %d linking edges; P-25 draws 11, 15 and 3", intentEdges, orderEdges, startEdges)
 	}
 }
 

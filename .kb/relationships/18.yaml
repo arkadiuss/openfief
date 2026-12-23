@@ -1357,3 +1357,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f7c1aebbe4f6
+  - type: implements
+    from: SYM-m1-execution-order-order-unfilled
+    to: REQ-execution-late-fills
+    created_at: 2026-12-23T02:44:24.383Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3cfe8beef49
+  - type: covered_by
+    from: SYM-m1-execution-order-order-unfilled
+    to: TEST-execution-intent
+    created_at: 2026-12-23T02:44:24.431Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23f0f447a821

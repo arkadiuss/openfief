@@ -1483,3 +1483,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-96d13aa3f68a
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-release
+    to: REQ-fiefs-sale-fee-nets-own-fill
+    created_at: 2026-12-23T02:46:56.139Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0f53d1ccd50
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-release
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T02:46:56.185Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c066490ce760

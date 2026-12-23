@@ -258075,6 +258075,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-brokertest
       - type: implements
+        target: REQ-execution-late-fills
+      - type: implements
         target: REQ-execution-simulated-broker
   - id: SYM-m1-execution-brokertest-brokertest-broker-manualtrade
     title: Broker.ManualTrade
@@ -259282,6 +259284,8 @@ symbols:
         target: TEST-fiefs-fief
       - type: implements
         target: REQ-fiefs-lease-within-limit
+      - type: implements
+        target: REQ-fiefs-sale-fee-nets-own-fill
   - id: SYM-m1-fiefs-fief-fief-sell
     title: Fief.Sell
     status: active
@@ -259296,6 +259300,8 @@ symbols:
         target: TEST-fiefs-fief
       - type: implements
         target: REQ-fiefs-gains-swept
+      - type: implements
+        target: REQ-fiefs-sale-past-holdings
   - id: SYM-m1-fiefs-fief-fief-move
     title: Fief.move
     status: active
@@ -259398,17 +259404,6 @@ symbols:
       kind: agent
       ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
       recorded_at: 2026-12-22T23:33:19.748Z
-    relationships:
-      - type: executable_for
-        target: TEST-fiefs-budget
-  - id: SYM-m1-fiefs-helpers-test-mustmoney
-    title: mustMoney
-    status: active
-    sourceFile: internal/fiefs/helpers_test.go
-    origin:
-      kind: agent
-      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
-      recorded_at: 2026-12-22T23:33:27.629Z
     relationships:
       - type: executable_for
         target: TEST-fiefs-budget
@@ -259861,8 +259856,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-budget-property
       - type: implements
         target: REQ-fiefs-lease-within-limit
+      - type: implements
+        target: REQ-fiefs-sale-fee-nets-own-fill
   - id: SYM-m1-fiefs-lease-budget-topup
     title: Budget.TopUp
     status: active
@@ -260649,6 +260648,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-lifecycle
       - type: implements
+        target: REQ-execution-late-fills
+      - type: implements
         target: REQ-execution-lifecycle
   - id: SYM-m1-execution-lifecycle-orderstarts
     title: orderStarts
@@ -260807,6 +260808,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-intent
       - type: implements
+        target: REQ-execution-late-fills
+      - type: implements
         target: REQ-execution-lifecycle
   - id: SYM-m1-execution-order-order-commit
     title: Order.Commit
@@ -260820,6 +260823,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-late-fills
       - type: implements
         target: REQ-execution-lifecycle
   - id: SYM-m1-execution-order-order-expire
@@ -260835,6 +260840,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-intent
       - type: implements
+        target: REQ-execution-late-fills
+      - type: implements
         target: REQ-execution-lifecycle
   - id: SYM-m1-execution-order-order-fill
     title: Order.Fill
@@ -260849,7 +260856,11 @@ symbols:
       - type: covered_by
         target: TEST-execution-intent
       - type: implements
+        target: REQ-execution-fills-idempotent
+      - type: implements
         target: REQ-execution-fills-within-order
+      - type: implements
+        target: REQ-execution-late-fills
   - id: SYM-m1-execution-order-order-filled
     title: Order.Filled
     status: active
@@ -260876,6 +260887,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-late-fills
       - type: implements
         target: REQ-execution-lifecycle
   - id: SYM-m1-execution-order-order-reconcile
@@ -260918,6 +260931,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-fills-idempotent
       - type: implements
         target: REQ-execution-fills-within-order
   - id: SYM-m1-execution-order-order-move
@@ -260990,6 +261005,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-execution-fills-idempotent
       - type: implements
         target: REQ-execution-fills-within-order
       - type: implements
@@ -261138,6 +261155,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-budget-property
+      - type: implements
+        target: REQ-execution-fills-idempotent
       - type: implements
         target: REQ-execution-fills-within-order
       - type: implements
@@ -261154,10 +261175,18 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-budget-property
+      - type: implements
+        target: REQ-execution-fills-idempotent
       - type: implements
         target: REQ-execution-fills-within-order
       - type: implements
         target: REQ-fiefs-gains-swept
+      - type: implements
+        target: REQ-fiefs-sale-fee-nets-own-fill
+      - type: implements
+        target: REQ-fiefs-sale-past-holdings
   - id: SYM-m1-fiefs-fill-budget-addunits
     title: Budget.addUnits
     status: active
@@ -261200,6 +261229,8 @@ symbols:
         target: TEST-fiefs-budget
       - type: implements
         target: REQ-fiefs-gains-swept
+      - type: implements
+        target: REQ-fiefs-sale-past-holdings
   - id: SYM-m1-fiefs-fill-budget-reserved
     title: Budget.reserved
     status: active
@@ -261399,6 +261430,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-budget-property
+      - type: implements
+        target: REQ-fiefs-sale-fee-nets-own-fill
       - type: implements
         target: REQ-fiefs-sale-reserves-units
   - id: SYM-m1-fiefs-lease-salereservation
@@ -261528,3 +261563,824 @@ symbols:
         target: TEST-fiefs-fief
       - type: implements
         target: REQ-fiefs-lifecycle
+  - id: SYM-m1-execution-brokertest-brokertest-report
+    title: Report
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:43:46.694Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-cancelack
+    title: CancelAck
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:43:52.253Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-late-fills
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-broker-filllate
+    title: Broker.FillLate
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:43:58.256Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-late-fills
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-broker-deliver
+    title: Broker.Deliver
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:44:04.108Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-late-fills
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-broker-execute
+    title: Broker.execute
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:44:10.047Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-order-order-unfilled
+    title: Order.Unfilled
+    status: active
+    sourceFile: internal/execution/order.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:44:21.304Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-late-fills
+  - id: SYM-m1-execution-order-order-pending
+    title: Order.Pending
+    status: active
+    sourceFile: internal/execution/order.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:44:26.930Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-late-fills
+  - id: SYM-m1-execution-order-order-fillevent
+    title: Order.fillEvent
+    status: active
+    sourceFile: internal/execution/order.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:44:32.187Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-late-fills
+  - id: SYM-m1-execution-order-order-room
+    title: Order.room
+    status: active
+    sourceFile: internal/execution/order.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:44:37.536Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-late-fills
+  - id: SYM-m1-execution-order-larger
+    title: larger
+    status: active
+    sourceFile: internal/execution/order.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:44:48.087Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-late-fills
+  - id: SYM-m1-fiefs-lease-unfilled
+    title: Unfilled
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:45:22.584Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-budget-property
+      - type: implements
+        target: REQ-execution-late-fills
+  - id: SYM-m1-fiefs-lease-budget-releaseunfilled
+    title: Budget.ReleaseUnfilled
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:45:27.597Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-budget-property
+      - type: implements
+        target: REQ-execution-late-fills
+  - id: SYM-m1-fiefs-lease-smallerquantity
+    title: smallerQuantity
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:45:32.779Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-budget-property
+      - type: implements
+        target: REQ-execution-late-fills
+  - id: SYM-m1-fiefs-fief-fief-releaseunfilled
+    title: Fief.ReleaseUnfilled
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:45:38.768Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-execution-late-fills
+  - id: SYM-m1-execution-order-fillbooking
+    title: FillBooking
+    status: active
+    sourceFile: internal/execution/order.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:45:43.991Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-fills-idempotent
+  - id: SYM-m1-execution-order-order-has
+    title: Order.has
+    status: active
+    sourceFile: internal/execution/order.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:45:49.838Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-fills-idempotent
+  - id: SYM-m1-fiefs-fill-fillid
+    title: FillID
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:46:00.799Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-budget-property
+      - type: implements
+        target: REQ-execution-fills-idempotent
+  - id: SYM-m1-fiefs-fill-checkid
+    title: checkID
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:46:06.765Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-budget-property
+      - type: implements
+        target: REQ-execution-fills-idempotent
+  - id: SYM-m1-fiefs-fill-budget-repeated
+    title: Budget.repeated
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:46:12.440Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-budget-property
+      - type: implements
+        target: REQ-execution-fills-idempotent
+  - id: SYM-m1-fiefs-fill-budget-markbooked
+    title: Budget.markBooked
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:46:18.236Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-budget-property
+      - type: implements
+        target: REQ-execution-fills-idempotent
+  - id: SYM-m1-fiefs-lease-released
+    title: Released
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:46:37.864Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-budget-property
+      - type: implements
+        target: REQ-fiefs-sale-fee-nets-own-fill
+  - id: SYM-m1-fiefs-lease-released-breached
+    title: Released.Breached
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:46:43.064Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-budget-property
+      - type: implements
+        target: REQ-fiefs-sale-fee-nets-own-fill
+  - id: SYM-m1-fiefs-lease-budget-checkrelease
+    title: Budget.checkRelease
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:46:48.203Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-budget-property
+      - type: implements
+        target: REQ-fiefs-sale-fee-nets-own-fill
+  - id: SYM-m1-fiefs-fief-fief-withbudget
+    title: Fief.withBudget
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:47:07.946Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-sale-fee-nets-own-fill
+  - id: SYM-m1-fiefs-fill-budget-attributed
+    title: Budget.attributed
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:47:17.923Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-sale-past-holdings
+  - id: SYM-m1-fiefs-fief-brokerorder
+    title: BrokerOrder
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:47:32.283Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-lifecycle
+  - id: SYM-m1-execution-order-order-confirmed
+    title: Order.Confirmed
+    status: active
+    sourceFile: internal/execution/order.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:47:41.951Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-fiefs-lifecycle
+  - id: SYM-m1-execution-order-order-cancel-unexported
+    title: Order.cancel
+    status: active
+    sourceFile: internal/execution/order.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:48:13.557Z
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-late-fills
+  - id: SYM-m1-fiefs-fief-fief-release-unexported
+    title: Fief.release
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:48:19.199Z
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-sale-fee-nets-own-fill
+  - id: SYM-m1-execution-brokertest-brokertest-test-testcancelackovertakesareport
+    title: TestCancelAckOvertakesAReport
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:48:29.001Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-brokertest
+  - id: SYM-m1-execution-brokertest-brokertest-test-cancelledbeforeareport
+    title: cancelledBeforeAReport
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:48:34.131Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-brokertest
+  - id: SYM-m1-execution-brokertest-brokertest-test-checkrepeated
+    title: checkRepeated
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:48:39.056Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-brokertest
+  - id: SYM-m1-execution-brokertest-brokertest-test-purchaseof
+    title: purchaseOf
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:48:44.210Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-brokertest
+  - id: SYM-m1-execution-intent-test-fillid
+    title: fillID
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:48:49.259Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-fillevent
+    title: fillEvent
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:48:54.217Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-testorderlatefills
+    title: TestOrderLateFills
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:48:59.188Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-cancelledahead
+    title: cancelledAhead
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:49:04.138Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-testorderlatefillspasttheorder
+    title: TestOrderLateFillsPastTheOrder
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:49:09.182Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-testordercancelconfirmation
+    title: TestOrderCancelConfirmation
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:49:14.380Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-testorderconfirmed
+    title: TestOrderConfirmed
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:49:19.563Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-mustorder
+    title: mustOrder
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:49:25.259Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-then
+    title: then
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:49:30.279Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-fiefs-fief-test-revokedawaitingalatefill
+    title: revokedAwaitingALateFill
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:49:35.206Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-fief-test-checkhandedover
+    title: checkHandedOver
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:49:40.224Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-fief-test-checknothingafterhandover
+    title: checkNothingAfterHandOver
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:49:45.292Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-fief-test-testfiefsalebeyonditsholdings
+    title: TestFiefSaleBeyondItsHoldings
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:49:50.334Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-fief-test-testfiefsuspendsonabreachingrelease
+    title: TestFiefSuspendsOnABreachingRelease
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:49:55.350Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-fief-test-handoverat
+    title: handOverAt
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:50:00.339Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-fief-test-order
+    title: order
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:50:05.244Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-fief-test-order-confirmed
+    title: order.Confirmed
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:50:10.158Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-helpers-test-mustrelease
+    title: mustRelease
+    status: active
+    sourceFile: internal/fiefs/helpers_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:50:15.224Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-helpers-test-fillid
+    title: fillID
+    status: active
+    sourceFile: internal/fiefs/helpers_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:50:20.570Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-property-test-history
+    title: history
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:50:25.972Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-property-test-outcome
+    title: outcome
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:50:31.256Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-property-test-history-pick
+    title: history.pick
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:50:36.517Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-property-test-repeat
+    title: repeat
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:50:41.739Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-property-test-releaseof
+    title: releaseOf
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:50:47.151Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-property-test-leaseop
+    title: leaseOp
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:50:52.390Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-property-test-wrongreport
+    title: wrongReport
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:50:57.785Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-property-test-changedbyrepeat
+    title: changedByRepeat
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:51:03.222Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-test-testpartialsalefeenetsagainstitsownfill
+    title: TestPartialSaleFeeNetsAgainstItsOwnFill
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:51:09.340Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-test-testreleaseunfilled
+    title: TestReleaseUnfilled
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:51:14.697Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-test-testrepeatedfillchangesnothing
+    title: TestRepeatedFillChangesNothing
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:51:20.168Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget

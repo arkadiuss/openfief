@@ -1266,3 +1266,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-10844550fc08
+  - type: implements
+    from: SYM-m1-execution-order-order-room
+    to: REQ-execution-late-fills
+    created_at: 2026-12-23T02:44:40.365Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-068533210480
+  - type: covered_by
+    from: SYM-m1-execution-order-order-room
+    to: TEST-execution-intent
+    created_at: 2026-12-23T02:44:40.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-358f0bb224fc

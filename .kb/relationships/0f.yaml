@@ -1364,3 +1364,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a7da2d7839f1
+  - type: executable_for
+    from: SYM-m1-fiefs-helpers-test-fillid
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T02:50:23.467Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a6b98dd3380
