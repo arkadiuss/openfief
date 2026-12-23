@@ -25,6 +25,8 @@ The identity context decides who may use OpenFief. An installation has exactly o
 
 **Passkey checks.** An owner session alone isn't enough to add a way in: enrolling or removing a passkey, issuing an enrollment link and creating a script token need a [passkey check](../glossary.md) made in the same session within the last five minutes (D-183), so a stolen session cookie can't mint a lasting credential. This is what other systems call step-up authentication or "sudo mode" (GitHub asks for it before changing security settings). Signing in with a passkey counts as the session's first check, and so does creating a passkey from an enrollment code, which signs the owner in; afterwards `BeginPasskeyCheck` and `FinishPasskeyCheck` run an assertion like a login's, against the passkeys of the session's host, in a ceremony of its own kind, and record its time on the session. Without a recent check the core refuses with `ErrPasskeyCheckRequired`, which the API sends as `FAILED_PRECONDITION` with a `PasskeyCheckRequired` error detail; the built-in UI then asks the owner to confirm with their passkey and posts the action again ([UI](ui.md#signing-in)). Listing passkeys and tokens, revoking a token and signing out need no check: they add no way in. A demo session has `read` scope, so it can take none of these actions, nor begin a check.
 
+**Approvals.** Some things the core does only when the owner says yes to exactly that thing (D-244). An [approval](../glossary.md) is that yes, in a form that can be checked again later: the owner's passkey signs a hash that covers the exact content, instead of the random challenge a login signs. Transaction confirmation in online banking works on the same idea, and the EU's rules for payments call it dynamic linking (PSD2's technical standards, 2018): the code that confirms a payment is good for that amount and that payee alone. How it works is [below](#approvals).
+
 **Ending sessions.** Each session records the passkey that signed it in. Removing a passkey revokes every session it signed in, in the same transaction, so a lost or stolen passkey's sessions end with it; if that includes the caller's own, `RemovePasskey` says so and the UI signs out. `SignOutEverywhere` revokes every session, on every host and of either scope, the caller's own included (D-183); it needs an owner session but no passkey check, since it only takes ways in away. Script tokens are not sessions: they stay until revoked or expired.
 
 **Enrollment codes.** OpenFief installs with no hostname (D-60), so the first passkey is created through a one-time link: the owner runs `openfief enroll` (D-80, [below](#the-first-passkey)), which has the core's own `core enroll-link` print it, such as `http://localhost:8080/enroll#code=ofenroll_...`. An [enrollment code](../glossary.md) works once, on the one [origin](../glossary.md) it was issued for, within its lifetime (15 minutes by default, 24 hours at most); only its key's hash is stored. The code sits in the URL fragment, which a browser never sends to a server or in a `Referer`. When the owner adds a route on their own hostname ([Expose OpenFief](../guides/expose.md)), a logged-in owner session issues a link for that host the same way (`CreateEnrollmentLink`). Creating a passkey with a code also logs the owner in and opens the overview, which sends an owner whose install has no account yet to the built-in UI's first-run wizard (D-73, [UI](ui.md#pages)); a demo has no wizard (D-191).
@@ -133,6 +135,7 @@ The pure rules are in package `identity`:
 | `SessionScope`, `Authenticator`, `Authenticator.Scope` | `read` and `owner`; an authenticator grants at most its scope. |
 | `Owner`, `Passkey`, `Passkey.Used`, `Passkey.CheckHost` | The owner's random 32-byte WebAuthn user handle, passkeys, and the counter rule ([passkey.go](../../internal/identity/passkey.go)). |
 | `EnrollmentCode`, `EnrollmentURL`, `Ceremony` | One-time codes, the link, and ceremonies between begin and finish, 5 minutes at most ([enrollment.go](../../internal/identity/enrollment.go)). |
+| `ApprovalRequest`, `ApprovalRequest.Challenge`, `Approval`, `ApprovalLifetimes` | A request for the owner's approval, what a passkey signs for it, and the steps from open to its end ([approval.go](../../internal/identity/approval.go)). |
 | `ScriptToken`, `FormatSecret`, `ParseSecret`, `HashKey`, `KeyMatches` | Script tokens, their secrets, the stored hash and the constant-time comparison ([token.go](../../internal/identity/token.go)). |
 
 The use cases are in [identity/app](../../internal/identity/app/auth.go): `Auth` with `Login` (any `Authenticator`), `BeginRegistration` and `FinishRegistration`, `BeginLogin`, `Session`, `Logout`, `WhoAmI`, `Passkeys`, `RemovePasskey` (never the last one; revokes the sessions it signed in), `BeginPasskeyCheck` and `FinishPasskeyCheck`, `SignOutEverywhere`, `CreateScriptToken`, `ScriptTokens`, `RevokeScriptToken`, `CreateEnrollmentLink`, `IssueEnrollmentLink` (the CLI's), `Authenticate` (the read API's), `LoginMethods`, which says whether a passkey exists for the origin's host, whether demo sessions work, and whether the demo data is still loading, and `DemoLoading`, which `cmd/core` asks before the wizard's writes. The two demo answers are the pure rules `identity.DemoSessionsAvailable` and `identity.DemoLoading` ([demo.go](../../internal/identity/demo.go)) over the flag and the marker. Every error wraps one class, which the API maps to a Connect code: `ErrInvalidSession` and `ErrAuthenticationFailed` are unauthenticated; `ErrForbidden` (an origin off the list, a scope, a code, demo sessions off) is permission denied; `ErrCeremony`, `ErrLastPasskey` and `ErrPasskeyCheckRequired` are failed precondition, the last with the `PasskeyCheckRequired` detail; `ErrRegistrationFailed` and `ErrInvalidRequest` are invalid argument; `ErrNotFound` is not found. The script token use cases `Tokens.Issue`, `Verify`, `Revoke` and `List` are in [tokens.go](../../internal/identity/app/tokens.go).
@@ -190,6 +193,67 @@ sequenceDiagram
   B->>C: GET /enroll through the forward
   C->>C: front door: proxies to the UI
 ```
+
+### Approvals
+
+The core side of D-244 is built: asking, signing, using, and the contract for the built-in UI. No context asks for an approval yet, and no page shows one.
+
+A part of the core that needs the owner's yes, the consumer, owns what the approval is about. Identity knows none of its kinds. A request holds:
+
+- its kind, such as an order or a lease change, and its subject, the ID of the record it is about;
+- its content: the exact bytes that will be applied, UTF-8 text of at most 64 KiB, in a format whose name carries a version;
+- when it was made and when it expires.
+
+```mermaid
+sequenceDiagram
+  participant K as Consumer (a context of the core)
+  participant A as identity
+  participant U as Built-in UI
+  participant B as Owner's browser
+  K->>A: Approvals.Request(kind, subject, content, until)
+  U->>A: GetApproval
+  A-->>U: the content, its SHA-256
+  U-->>B: shows the content
+  B->>U: approve
+  U->>A: BeginApproval(SHA-256 of what is shown)
+  A-->>B: options, challenge = hash of the request and a nonce
+  B->>B: passkey signs, owner verified
+  B->>A: FinishApproval(assertion)
+  A->>A: verify, keep the evidence, state approved
+  K->>A: Approvals.Use(id, content about to be applied, change)
+  A->>A: same content, signature verifies again, approved to used once
+  A->>K: change, in the same transaction
+```
+
+**What is signed.** `ApprovalRequest.Challenge` is the SHA-256 of a versioned encoding of the request's ID, kind, subject, content format, content hash and both times, with 32 random bytes the core draws for each ceremony ([approval.go](../../internal/identity/approval.go)). Each part is written with its length, so two different requests never encode alike. An assertion for one request therefore approves no other, nor the same content asked for twice, nor the same request in another ceremony.
+
+**Who may approve.** Only an `owner` session on an allowed origin, with a passkey of the owner that works on that origin's host, and with the owner verified by the device. The counter must go up, as at a login. The approval, the passkey's use and the audit entry commit together, and only if the request is still open, the session not revoked and the passkey not removed or disabled meanwhile ([ownerapprovals.go](../../internal/identity/app/ownerapprovals.go)). Denying needs the session alone, because a denial leaves things as they are. A script token, a viewer, a demo session and an agent have no way in, and `cmd/core` serves the [contract](../../proto/openfief/identity/v1/approval.proto) only to the plugin that serves browsers.
+
+**Used once.** The consumer calls `Approvals.Use` with the content it is about to apply, encoded anew, and the change as a function ([approvals.go](../../internal/identity/app/approvals.go)). `Use` compares the content with the one signed, verifies the stored signature again, moves the approval from `approved` to `used` in one conditional `UPDATE`, and runs the change, all in the consumer's transaction. Of two consumers at once, the second waits for the first to commit and is then refused. If the change fails, everything rolls back and the approval is still there.
+
+**Checked once more as the owner approves.** A consumer may act at once, in the transaction that approves: it registers an [`ApprovalTaker`](../../internal/identity/app/approvaltaking.go) for its kind (`WithApprovalTaker`), which `FinishApproval` calls after the signature was verified. The taker checks its rules again and answers one of three ways:
+
+| Answer | What the consumer wrote | The request | The signature |
+|---|---|---|---|
+| Taken, after it called `approve` with what it applies | Kept | Used | Kept as evidence |
+| A rule denies | Kept, such as a released reservation | `refused`, with the rule's ID: neither approved nor denied by the owner | Not kept |
+| A rule can't be checked, and why | Rolled back | Still open; the response names the rule and the reason | Not kept |
+
+An error rolls back everything, and the request stays open too. Whatever the answer, the ceremony was taken before, so its signature is spent: the owner approves an open request again with a new challenge. This follows a proposal, not a decision. A kind without a taker waits, `approved`, for `Use`.
+
+**What a kill ends.** `Approvals.Void` ends what is pending for the subjects a consumer names, open or approved and not used, inside the consumer's own transaction. An approval being finished at that moment waits for the kill and is refused, or was first and is then voided, unless its change is already made. A taker and a kill both lock the consumer's records first and the approval after, so neither waits for the other in a circle.
+
+**Changed content is a new request.** A pending request never changes: a trigger refuses it. A new request for the same kind and subject supersedes the pending one, whether it was open or approved, and a partial unique index allows only one pending at a time.
+
+**Lifetimes.** An approval is refused from the moment of its expiry on, to approve and to use. Each kind's lifetime is a parameter the core is started with, and the consumer may give an earlier end, or, for a kind without a lifetime, must give one. The values are a proposal to the author, not decided. `ExpireDue` marks what expired, for the log and the list; no refusal waits for it.
+
+**Evidence.** An approved request keeps the nonce, the origin, the credential ID, the public key as it was then, the authenticator data, the client data and the signature. `VerifyApproval` in [webauthn/approval.go](../../internal/identity/webauthn/approval.go) is a pure function over the request and that evidence: it needs no browser, session or passkey, and still verifies after the passkey is removed. It shows that the holder of that public key's passkey signed this content. That the key was the owner's rests on the check made when it was approved and on the audit entry, which names the passkey.
+
+**What the owner sees is what is signed, as far as the core can make it.** The contract returns the bytes that are signed, not a summary beside them, and says that the page derives what it shows from those bytes alone. `BeginApproval` wants the SHA-256 of the bytes shown and refuses another, so a stale or mixed-up page is stopped before the owner signs. Content that was not signed is never applied, because `Use` compares it.
+
+What remains: the built-in UI is a plugin, and it serves the page. A UI that is compromised, not merely wrong, can show one thing, send the right hash and have the owner sign another. The device's own prompt names only the host, so the owner can't tell. The core can't prevent this. It bounds it, since only something the core itself asked for can be signed, and it leaves evidence, since the content that was signed is kept and can be read back by other means. A second device that shows the content from the core directly would close it, and isn't proposed.
+
+**No approval from a link or a notification.** Nothing in the contract approves but `FinishApproval`, which needs the owner's session and a fresh assertion. Notifications aren't built. When they come, the rule binds where a message is composed: it may carry an approval's ID, as a link to its page, and never a session token, a ceremony, or an action that decides, and its page approves nothing on being opened. The type a notification is made from should have no field for an action.
 
 ### The audit log
 
@@ -335,6 +399,7 @@ The line holds the newest entry's ID and hash, and nothing of the entry. It is d
 - D-59: only the core may call a plugin, with a short-lived TokenRequest token whose audience is that instance.
 - D-60: no hostname at install; the one-time link for the first passkey, on the owner's hostname or on localhost; a session's link for another host; passkeys per host.
 - D-80: `openfief enroll` runs `core enroll-link` in the core's pod through exec with the owner's kubeconfig and prints the link; given an origin the core allows, the link is for that origin and nothing is forwarded; with no origin given, it forwards a local port to the core, which proxies the UI (D-81), and the link is for `localhost`. The first-run wizard (D-73) is what the output points to; it is not built yet.
+- D-244: approvals signed with a passkey over the exact content, in the built-in UI and an owner session. Its lifetimes are proposed, not decided.
 - D-6: the public API is read-only, so `read` is the only script token scope.
 - D-84: no fixed token and no bypass in any build. The core once accepted a token from `OPENFIEF_AUTH_CALLER_TOKEN` outside a cluster; that path is gone, and so is the UI's matching variable.
 - D-196, D-209: a view plugin installed after the cutover starts with no grant, so under SpiceDB it raises the attention item `view-plugin-ungranted` until the owner grants it accounts, which the Inbox does for the whole household in one button, or the Access page for narrower grants; the design session after the cutover asked for it.
@@ -348,6 +413,7 @@ The line holds the newest entry's ID and hash, and nothing of the entry. It is d
 - TEST-identity-audit-chain-domain: the encoding of version 1 pinned to hashes computed outside the code, a hash that changes with every field, and each kind of damage found at the right entry, with and without a kept head. TEST-identity-audit-chain-postgres, under `task test:pg`: many writers over two pools keep one chain, a change takes the chain's lock last, the table refuses a fork, the migration chains the entries of an older install and keeps every field, and tampering with each column and with whole rows is found. TEST-core-audit-verify: the command over two replicas' outbox workers and direct writers at once. TEST-core-audit-head: the daily line with the head, once for two replicas and once a UTC day.
 - TEST-identity-domain and TEST-identity-auth-domain: table tests of script tokens, origins, sessions and their checks, scopes, passkeys and the counter rule, enrollment codes and ceremonies.
 - TEST-identity-app: script tokens over an in-memory store.
+- TEST-identity-approval-domain, TEST-identity-approval-verdict-domain, TEST-identity-approval-webauthn, TEST-identity-approval-app, TEST-identity-approval-taking-app, TEST-identity-approval-postgres, TEST-identity-approval-taking-postgres, TEST-identity-approval-connectapi, TEST-identity-approval-connectapi-mapping and TEST-core-approvals: the challenge pinned to a hash computed outside the code and changing with every part of the request; each step at the edge of the expiry; replay, another request's assertion, another origin or host, a removed or disabled passkey, a counter that went back and content changed after signing, all refused; evidence that verifies after the passkey is gone; two consumers with one approval making one change, a consumer that rolls back leaving the request open and its signature spent, and a kill against an approval being finished, each first once, under `task test:pg`; the evidence verified again with the standard library's cryptography alone; and the whole path through a running core's own services.
 - TEST-identity-demo-loading: the demo rules as a table of the flag and the marker: demo sessions only with both, the demo data loading with the flag alone. TEST-identity-auth-app checks that `LoginMethods` and `DemoLoading` report it, and TEST-core-demo-loading that the core refuses the SleeveService's and AccountService's changes while the demo data loads and serves their reads (REQ-demo-no-wizard-until-loaded, REQ-demo-owner-changes-after-load, REQ-identity-demo-loading-no-wizard).
 - TEST-identity-auth-app: enrollment, login, per-host refusal, clone detection, ceremonies used once, session expiry and logout, read scope refused every owner action, script tokens from a session, and demo sessions only with both the flag and the marker, over the real go-webauthn adapter and a software authenticator.
 - TEST-identity-webauthn: registration options, a full ceremony, and refusal of another origin, another RP ID, a stranger's user handle and an unknown credential.
@@ -385,6 +451,7 @@ The line holds the newest entry's ID and hash, and nothing of the entry. It is d
 
 ## Not built yet
 
+- Of D-244's approvals: the contexts that ask for them, the pages that show them, the lifetimes of each kind, and the job that calls `ExpireDue`.
 - Viewers (D-65), SpiceDB answering the authorizer by default, and the history on the Access page (D-164, D-209, D-210): the second alpha. The Access page's script tokens and view plugins are built, with their grants, expiry and MCP flag. The SpiceDB-backed authorizer, its syncer, the `--authz` flag, SpiceDB's deployment, the grants and the cutover are built; SpiceDB answers by default, in the install bundle and in the demo, and the policy, the opt-out, enforces grants for tokens and plugins as it does for viewers. A grant is made through the `AuthService` calls, the Access page and `core token issue --grant-household`; a new script token has none unless the owner chose some, so it views nothing until the owner grants it something. The end-to-end suite runs under SpiceDB.
 - A passkey check for granting, which D-183 doesn't name; the author decided on 2026-11-13 that revoking a viewer and changing a grant need none.
 - Attention items carry no account, so the read API lists them to every holder of read access as before; per-account filtering of the items about an account, and the owner-only items D-165 names, come with viewers.

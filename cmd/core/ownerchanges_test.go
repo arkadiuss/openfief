@@ -425,6 +425,8 @@ func auditedByTheirOwn() map[string]string {
 		identityv1connect.AuthServiceCreateGrantProcedure:            "TestCreateGrant: grant_created",
 		identityv1connect.AuthServiceRevokeGrantProcedure:            "TestRevokeGrant: grant_revoked",
 		identityv1connect.AuthServiceUpdateGrantsProcedure:           "TestUpdateGrants: grant_created, grant_revoked",
+		identityv1connect.ApprovalServiceFinishApprovalProcedure:     "TestApproveAndUse: approval_approved",
+		identityv1connect.ApprovalServiceDenyApprovalProcedure:       "TestDeny: approval_denied",
 		modelsv1connect.AskModelServiceAskQuestionProcedure:          "TestRouterAuditsBeforeCalling: model_call, model_call_result",
 		portfoliov1connect.MaintainerServiceAskMaintainerProcedure:   "TestMaintainerRunsOnARealCore: maintainer_run",
 		portfoliov1connect.MaintainerServiceApplyProposalProcedure:   "TestApplyChangesTheTargetsAndTradesNothing: maintainer_proposal_applied",
@@ -441,6 +443,7 @@ func unauditedByDesign() map[string]string {
 		identityv1connect.AuthServiceBeginLoginProcedure:         "stores a ceremony that expires in minutes; FinishLogin is audited",
 		identityv1connect.AuthServiceBeginPasskeyCheckProcedure:  "stores a ceremony that expires in minutes; it changes nothing the owner keeps",
 		identityv1connect.AuthServiceFinishPasskeyCheckProcedure: "stamps the session as freshly checked, which changes no record the owner keeps; a refused check is no change",
+		identityv1connect.ApprovalServiceBeginApprovalProcedure:  "stores a ceremony that expires in minutes; FinishApproval is audited",
 	}
 }
 
@@ -454,6 +457,7 @@ func readOnlyProcedures() []string {
 		identityv1connect.AuthServiceListAuditEntriesProcedure, identityv1connect.AuthServiceListGrantsProcedure,
 		identityv1connect.AuthServiceListViewPluginsProcedure, identityv1connect.AuthServiceListInvitesProcedure,
 		identityv1connect.AuthServiceListPeopleProcedure,
+		identityv1connect.ApprovalServiceListApprovalsProcedure, identityv1connect.ApprovalServiceGetApprovalProcedure,
 		valuationv1connect.SettingsServiceGetOwnerSettingsProcedure, valuationv1connect.SettingsServiceGetClientEventsProcedure,
 		valuationv1connect.MarketDataServiceListSourceRankingsProcedure, valuationv1connect.MarketDataServiceListSeriesSourcesProcedure,
 		portfoliov1connect.ModelPortfolioServiceGetModelPortfolioProcedure,
@@ -473,7 +477,7 @@ func readOnlyProcedures() []string {
 // connector's (the core is its caller) nor a model provider's.
 func ownerServices() []protoreflect.ServiceDescriptors {
 	return []protoreflect.ServiceDescriptors{
-		identityv1.File_openfief_identity_v1_auth_proto.Services(),
+		identityv1.File_openfief_identity_v1_auth_proto.Services(), identityv1.File_openfief_identity_v1_approval_proto.Services(),
 		valuationv1.File_openfief_valuation_v1_settings_proto.Services(), valuationv1.File_openfief_valuation_v1_market_data_proto.Services(),
 		valuationv1.File_openfief_valuation_v1_price_checks_proto.Services(),
 		attentionv1.File_openfief_attention_v1_attention_proto.Services(),

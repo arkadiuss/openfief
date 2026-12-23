@@ -86,6 +86,18 @@ func withAuthService(api http.Handler, auth *identityapp.Auth, callers identityc
 	return mux
 }
 
+// withApprovalService returns h with the ApprovalService mounted next to it
+// (D-244), admitted for the plugin that serves browsers alone
+// (newBrowserCallers): the built-in UI. Nothing may store its responses, which
+// carry what the owner is asked to approve.
+func withApprovalService(h http.Handler, auth *identityapp.Auth, browser identityconnect.Callers, log *slog.Logger) http.Handler {
+	path, handler := identityconnect.NewApprovals(auth, browser, log)
+	mux := http.NewServeMux()
+	mux.Handle(path, noStore(handler))
+	mux.Handle("/", h)
+	return mux
+}
+
 // callers is who may call the AuthService: view plugins whose token the
 // reviewer accepts. Without a reviewer, outside a cluster, it refuses every
 // caller: no build has a fixed token or another way around authentication
@@ -124,7 +136,7 @@ func newCallers(cl *cluster, now func() time.Time, log *slog.Logger) (callers, e
 
 // pluginCallers are who may call the core's plugin port: views, newCallers'
 // callers, for the services served to view plugins, and browser,
-// newBrowserCallers', for the Ask box's door.
+// newBrowserCallers', for the Ask box's door and the owner's approvals (D-244).
 type pluginCallers struct {
 	views, browser callers
 }

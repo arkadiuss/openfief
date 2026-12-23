@@ -1329,3 +1329,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-72e047d6e5eb
+  - type: executable_for
+    from: SYM-approval-identity-connectapi-approvals-test-testapprovalservicecodes
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:38:43.504Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-666e724d2513
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsresponse-descriptor
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:46:03.275Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77adbf69e60c
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsresponse-descriptor
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:46:03.360Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce0691b0ccda
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-denyapprovalresponse-reset
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:54:01.133Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f325dbfe3275
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-denyapprovalresponse-reset
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:54:01.188Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd78c58aa993

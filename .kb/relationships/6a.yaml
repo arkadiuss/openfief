@@ -1035,3 +1035,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-71194f600e7c
+  - type: covered_by
+    from: SYM-approval-identity-connectapi-approvals-approvalservice-denyapproval
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:36:55.943Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-faaf70c5e0cc
+  - type: implements
+    from: SYM-approval-identity-connectapi-approvals-approvalservice-denyapproval
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:36:56.002Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a86e3bc336c

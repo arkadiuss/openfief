@@ -1140,3 +1140,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-350747b26d83
+  - type: verified_by
+    from: SCEN-identity-approval-built-in-ui-only
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:35:58.843Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5979b0700cd
+  - type: verified_by
+    from: SCEN-identity-approval-built-in-ui-only
+    to: TEST-core-approvals
+    created_at: 2026-12-23T18:35:59.020Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-667cf70a21ed
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsrequest-descriptor
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:45:14.003Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-529774c13d9b
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsrequest-descriptor
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:45:14.094Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5e0e2447a60
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalnottaken-protoreflect
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:52:35.803Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8bee9ac50f6
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalnottaken-protoreflect
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:52:35.853Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d00fb8f1cf58

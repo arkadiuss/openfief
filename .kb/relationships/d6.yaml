@@ -1630,3 +1630,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f58ddf1555e3
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-unimplementedapprovalservicehandler-beginapproval
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:56:12.972Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0d904cd4a59
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-unimplementedapprovalservicehandler-beginapproval
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:56:13.054Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e05843b99754
