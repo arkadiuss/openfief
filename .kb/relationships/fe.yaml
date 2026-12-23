@@ -888,3 +888,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4af5beafff26
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-race-test-ledgerfixture-submitall
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:08:22.883Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a3946ce59ee
+  - type: implements
+    from: SYM-m1-fiefs-postgres-migrate-migrations
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:28:07.906Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33b9b4120412
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-migrate-migrations
+    to: TEST-fiefs-migrations
+    created_at: 2026-12-23T11:28:07.919Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7a640c44253
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-migrate-migrations
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:28:07.933Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87376434765d

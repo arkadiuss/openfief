@@ -1308,3 +1308,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-368c848fd864
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-fill
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T11:16:25.588Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ce6a7cb4b31
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-budgetledger-fill
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:16:25.618Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b18ca193144
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-budgetledger-fill
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:16:25.641Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d094b90c82b
+  - type: implements
+    from: SYM-m1-fiefs-postgres-save-queuefill
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T11:30:48.718Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff79e739bcca
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-save-queuefill
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:30:48.736Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8bb43e2e022
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-save-queuefill
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:30:48.757Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b74f76fe0b69

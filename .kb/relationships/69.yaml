@@ -1049,3 +1049,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f49dde104d98
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-race-test-testkillracingreservationsleavesnoneopen
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:08:54.460Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c10604bb18f0

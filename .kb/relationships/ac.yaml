@@ -1077,3 +1077,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a10a8fafe492
+  - type: implements
+    from: SYM-m1-fiefs-postgres-reserve-store-expectone
+    to: REQ-fiefs-reservation-atomic
+    created_at: 2026-12-23T11:29:41.899Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d2523ca30bd
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-reserve-store-expectone
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:29:41.916Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ac5b9e09869
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-reserve-store-expectone
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:29:41.930Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a70bbaf4052a
+  - type: implements
+    from: SYM-m1-fiefs-app-flows-change-flows
+    to: REQ-fiefs-flows-and-decisions-kept
+    created_at: 2026-12-23T11:43:22.315Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b55ba5746050
+  - type: covered_by
+    from: SYM-m1-fiefs-app-flows-change-flows
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:43:22.333Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f9c367601bb

@@ -1455,3 +1455,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-494a26587c15
+  - type: implements
+    from: SYM-m1-execution-app-orders-cancellation-apply
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T11:17:25.474Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af9be5408250
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-cancellation-apply
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:17:25.497Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b439c726164c

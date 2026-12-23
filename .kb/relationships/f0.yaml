@@ -1217,3 +1217,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-58462ca68b40
+  - type: implements
+    from: SYM-m1-execution-app-submit-reject
+    to: REQ-execution-policy-decision
+    created_at: 2026-12-23T11:20:32.443Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ecc0db68ec3
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-reject
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:20:32.467Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35b7d0d8e4e7
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-reject
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:20:32.491Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c883d5285f1e

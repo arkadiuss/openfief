@@ -1,0 +1,240 @@
+package postgres
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"time"
+
+	"github.com/jackc/pgx/v5"
+
+	"github.com/arkadiuss/openfief/internal/fiefs"
+	"github.com/arkadiuss/openfief/internal/fiefs/app"
+	"github.com/arkadiuss/openfief/internal/kernel"
+	"github.com/arkadiuss/openfief/internal/ledger"
+)
+
+// ErrCorrupt reports stored rows that make no fief: a value out of range, or
+// parts that don't add up to the fief's totals. Such a fief reserves nothing.
+var ErrCorrupt = errors.New("corrupt fief rows")
+
+// readFief reads a fief with all its parts in one statement, so they are all
+// of one moment. Numbers are read as text: they are exact, and JSON's aren't.
+const readFief = `
+	SELECT f.agent_id, f.sleeve_id, f.thesis_id, f.version, f.state, f.mode, f.suspension, f.drawdown_limit::text, f.currency, f.lease::text,
+		f.gains, COALESCE(f.ceiling, 0)::text, f.reserved::text, f.cost::text, f.exit_reserve::text, f.shortfall::text,
+		f.handed_over_at, COALESCE(f.handed_over_cost, 0)::text, COALESCE(f.handed_over_exit, 0)::text,
+		(SELECT COALESCE(json_agg(json_build_object('id', r.reservation_id, 'sale', r.side = 'sell', 'isin', r.isin, 'symbol', r.symbol,
+				'units', r.units::text, 'limit', r.limit_price::text, 'notional', r.notional::text, 'exit', r.exit_reserve::text,
+				'unsold', r.unsold::text, 'claimed', r.claimed::text, 'claimedUnits', r.claimed_units::text) ORDER BY r.made), '[]')
+			FROM fiefs.reservation r WHERE r.fief_id = f.fief_id AND r.released_at IS NULL),
+		(SELECT COALESCE(json_agg(json_build_object('isin', h.isin, 'symbol', h.symbol, 'units', h.units::text, 'reserved', h.reserved_units::text,
+				'exit', h.exit_reserve::text, 'lacks', h.lacks::text) ORDER BY h.isin, h.symbol), '[]')
+			FROM fiefs.holding h WHERE h.fief_id = f.fief_id),
+		(SELECT COALESCE(json_agg(json_build_object('fill', l.execution_id, 'isin', l.isin, 'symbol', l.symbol, 'opened', l.opened::text,
+				'units', l.units::text, 'cost', l.cost::text) ORDER BY l.opened, l.execution_id), '[]')
+			FROM fiefs.lot l WHERE l.fief_id = f.fief_id),
+		(SELECT COALESCE(json_agg(json_build_object('kind', b.kind, 'fill', b.execution_id) ORDER BY b.seq), '[]')
+			FROM fiefs.breach b WHERE b.fief_id = f.fief_id),
+		(SELECT COALESCE(json_agg(json_build_object('isin', o.isin, 'symbol', o.symbol, 'units', o.units::text)), '[]')
+			FROM fiefs.handed_over o WHERE o.fief_id = f.fief_id),
+		(SELECT COALESCE(array_agg(k.execution_id), '{}') FROM fiefs.booking k WHERE k.fief_id = f.fief_id)
+	FROM fiefs.fief f WHERE f.fief_id = $1`
+
+// fiefRow is a fief as readFief returns it.
+type fiefRow struct {
+	agent, sleeve, thesis             string
+	version                           int64
+	state, mode, suspension, drawdown string
+	currency, lease, gains, ceiling   string
+	reserved, cost, exit, shortfall   string
+	handedOverAt                      *time.Time
+	handedCost, handedExit            string
+	reservations                      []reservationRow
+	holdings, handedOver              []holdingRow
+	lots                              []lotRow
+	breaches                          []breachRow
+	booked                            []string
+}
+
+type reservationRow struct {
+	ID           string `json:"id"`
+	Sale         bool   `json:"sale"`
+	ISIN         string `json:"isin"`
+	Symbol       string `json:"symbol"`
+	Units        string `json:"units"`
+	Limit        string `json:"limit"`
+	Notional     string `json:"notional"`
+	Exit         string `json:"exit"`
+	Unsold       string `json:"unsold"`
+	Claimed      string `json:"claimed"`
+	ClaimedUnits string `json:"claimedUnits"`
+}
+
+type holdingRow struct {
+	ISIN     string `json:"isin"`
+	Symbol   string `json:"symbol"`
+	Units    string `json:"units"`
+	Reserved string `json:"reserved"`
+	Exit     string `json:"exit"`
+	Lacks    string `json:"lacks"`
+}
+
+type lotRow struct {
+	Fill   string `json:"fill"`
+	ISIN   string `json:"isin"`
+	Symbol string `json:"symbol"`
+	Opened string `json:"opened"`
+	Units  string `json:"units"`
+	Cost   string `json:"cost"`
+}
+
+type breachRow struct {
+	Kind string `json:"kind"`
+	Fill string `json:"fill"`
+}
+
+// Read returns the fief id as one statement sees it, app.ErrUnknownFief when
+// there is none, or ErrCorrupt when its rows don't add up.
+func (s *Store) Read(ctx context.Context, id fiefs.ID) (app.Record, error) {
+	var r fiefRow
+	err := s.db.QueryRow(ctx, readFief, string(id)).Scan(
+		&r.agent, &r.sleeve, &r.thesis, &r.version, &r.state, &r.mode, &r.suspension, &r.drawdown, &r.currency, &r.lease,
+		&r.gains, &r.ceiling, &r.reserved, &r.cost, &r.exit, &r.shortfall, &r.handedOverAt, &r.handedCost, &r.handedExit,
+		&r.reservations, &r.holdings, &r.lots, &r.breaches, &r.handedOver, &r.booked,
+	)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return app.Record{}, app.ErrUnknownFief
+	}
+	if err != nil {
+		return app.Record{}, fmt.Errorf("reading the fief: %w", err)
+	}
+	d := &decoder{}
+	out := r.record(d, id)
+	if d.err == nil {
+		d.err = r.adds(d, &out)
+	}
+	if d.err != nil {
+		return app.Record{}, fmt.Errorf("%w: %w", ErrCorrupt, d.err)
+	}
+	return out, nil
+}
+
+// record decodes the row of the fief id.
+func (r *fiefRow) record(d *decoder, id fiefs.ID) app.Record {
+	d.currency = decode(d, r.currency, kernel.ParseCurrency)
+	b := &fiefs.BudgetRecord{Lease: d.money(r.lease), Gains: fiefs.Gains(r.gains), Cost: d.money(r.cost), Shortfall: d.money(r.shortfall)}
+	if b.Gains == fiefs.GainsCompound {
+		b.Ceiling = d.money(r.ceiling)
+	}
+	for i := range r.reservations {
+		b.Reservations = append(b.Reservations, r.reservations[i].record(d))
+	}
+	for i := range r.holdings {
+		h := &r.holdings[i]
+		b.Holdings = append(b.Holdings, fiefs.HoldingRecord{Instrument: d.instrument(h.ISIN, h.Symbol), Units: d.units(h.Units), Exit: d.money(h.Exit), Lacks: d.money(h.Lacks)})
+	}
+	for _, id := range r.booked {
+		b.Booked = append(b.Booked, fiefs.FillID(id))
+	}
+	f := fiefs.Fief{
+		ID: id, State: fiefs.State(r.state), Mode: fiefs.Mode(r.mode), Suspension: fiefs.Suspension(r.suspension),
+		DrawdownLimit: decode(d, r.drawdown, kernel.ParseDecimal), Budget: decode(d, b, fiefs.RestoreBudget),
+	}
+	for _, x := range r.breaches {
+		f.Breaches = append(f.Breaches, fiefs.BreachRecord{Kind: fiefs.Breach(x.Kind), Cause: fiefs.StoredCause(x.Kind), Fill: fiefs.FillID(x.Fill)})
+	}
+	r.handOver(d, &f)
+	out := app.Record{Fief: f, Agent: app.AgentID(r.agent), Sleeve: app.SleeveID(r.sleeve), Thesis: r.thesis, Version: r.version}
+	for i := range r.lots {
+		l := &r.lots[i]
+		out.Lots = append(out.Lots, ledger.Lot{
+			Instrument: d.instrument(l.ISIN, l.Symbol), Opened: decode(d, l.Opened, kernel.ParseDate),
+			Quantity: d.units(l.Units), Cost: d.money(l.Cost), Origin: app.LotOrigin(fiefs.FillID(l.Fill)),
+		})
+	}
+	return out
+}
+
+// handOver sets what the fief handed over, if it did.
+func (r *fiefRow) handOver(d *decoder, f *fiefs.Fief) {
+	if r.handedOverAt == nil {
+		return
+	}
+	f.HandedOverAt = r.handedOverAt.UTC()
+	f.HandedOver = fiefs.Holdings{Units: map[ledger.Instrument]kernel.Quantity{}, Cost: d.money(r.handedCost), ExitReserve: d.money(r.handedExit)}
+	for i := range r.handedOver {
+		h := &r.handedOver[i]
+		f.HandedOver.Units[d.instrument(h.ISIN, h.Symbol)] = d.units(h.Units)
+	}
+}
+
+// record decodes the row of an open reservation.
+func (r *reservationRow) record(d *decoder) fiefs.ReservationRecord {
+	return fiefs.ReservationRecord{
+		Reservation: fiefs.Reservation{
+			ID: fiefs.ReservationID(r.ID), Sale: r.Sale, Instrument: d.instrument(r.ISIN, r.Symbol), Units: d.units(r.Units),
+			Limit: d.money(r.Limit), Notional: d.money(r.Notional), Exit: d.money(r.Exit), Unsold: d.units(r.Unsold),
+		},
+		Claimed: d.money(r.Claimed), ClaimedUnits: d.units(r.ClaimedUnits),
+	}
+}
+
+// Errors of parts that don't add up. They quote no amount (GR-12).
+var (
+	errTotals = errors.New("the fief's totals differ from its reservations' and holdings'")
+	errUnits  = errors.New("a holding's units differ from its lots' or its sales'")
+)
+
+// adds checks that the parts of the fief add up: its row's totals to its
+// reservations and holdings, which the reservation's update relies on, and its
+// lots to its cost and its holdings' units.
+func (r *fiefRow) adds(d *decoder, rec *app.Record) error {
+	u := rec.Fief.Budget.Usage()
+	if !u.Reserved.Equal(d.money(r.reserved)) || !u.ExitReserve.Equal(d.money(r.exit)) {
+		return errTotals
+	}
+	if err := rec.Fief.Budget.CheckLots(rec.Lots); err != nil {
+		return fmt.Errorf("the fief's lots: %w", err)
+	}
+	held := map[ledger.Instrument]kernel.Quantity{}
+	for i := range rec.Lots {
+		held[rec.Lots[i].Instrument] = held[rec.Lots[i].Instrument].Add(rec.Lots[i].Quantity)
+	}
+	for i := range r.holdings {
+		h := &r.holdings[i]
+		in, units := d.instrument(h.ISIN, h.Symbol), d.units(h.Units)
+		if !held[in].Equal(units) || !rec.Fief.Budget.FreeUnits(in).Equal(units.Sub(d.units(h.Reserved))) {
+			return errUnits
+		}
+	}
+	return d.err
+}
+
+// decoder decodes a fief's values and keeps the first error.
+type decoder struct {
+	currency kernel.Currency
+	err      error
+}
+
+// decode returns parse of v, and keeps its error.
+func decode[V, T any](d *decoder, v V, parse func(V) (T, error)) T { //nolint:ireturn // T is a value of the kernel or the domain, never an interface
+	out, err := parse(v)
+	if err != nil && d.err == nil {
+		d.err = err
+	}
+	return out
+}
+
+// money returns s in the fief's currency.
+func (d *decoder) money(s string) kernel.Money {
+	return kernel.NewMoney(decode(d, s, kernel.ParseDecimal), d.currency)
+}
+
+// units returns the units s.
+func (d *decoder) units(s string) kernel.Quantity { return decode(d, s, kernel.ParseQuantity) }
+
+// instrument returns the instrument isin and symbol name.
+func (d *decoder) instrument(isin, symbol string) ledger.Instrument {
+	return ledger.Instrument{ISIN: decode(d, isin, ledger.ParseISIN), Symbol: symbol}
+}

@@ -1273,3 +1273,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f41579adbc41
+  - type: implements
+    from: SYM-m1-execution-app-ports-placed
+    to: REQ-execution-stop-releases-intents
+    created_at: 2026-12-23T11:18:02.720Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f55a30f2f86
+  - type: covered_by
+    from: SYM-m1-execution-app-ports-placed
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:18:02.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15463c9c907f
+  - type: implements
+    from: SYM-m1-execution-postgres-store-store-fief
+    to: REQ-fiefs-reservation-atomic
+    created_at: 2026-12-23T11:22:36.130Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06d8b7d90402
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-store-fief
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:22:36.150Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb3d56d4151b
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-store-fief
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:22:36.168Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b0be424669d

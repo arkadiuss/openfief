@@ -1546,3 +1546,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-edcf15933a72
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-ledgerfixture
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:10:17.091Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-891bdc898a60
+  - type: implements
+    from: SYM-m1-execution-app-ledger-budgetledger-halt
+    to: REQ-execution-stop-releases-intents
+    created_at: 2026-12-23T11:14:50.952Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77a88467b808
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-budgetledger-halt
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:14:50.975Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed0541cfa2ad
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-budgetledger-halt
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:14:50.999Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4cb77173c4e0

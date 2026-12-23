@@ -1645,6 +1645,69 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-4e08229b5bdf
   - type: implements
+    from: SYM-m1-execution-app-ports-placed-done
+    to: REQ-execution-stop-releases-intents
+    created_at: 2026-12-23T11:18:09.258Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-090124f90020
+  - type: covered_by
+    from: SYM-m1-execution-app-ports-placed-done
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:18:09.297Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9409394b9b0a
+  - type: implements
+    from: SYM-m1-execution-postgres-store-store-save
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T11:22:49.654Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c6410c01119
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-store-save
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:22:49.678Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3c8d339d5a9
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-store-save
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:22:49.707Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-065940d90318
+  - type: implements
+    from: SYM-m1-fiefs-postgres-read-lotrow
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:28:33.655Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-648cf945e944
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-read-lotrow
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:28:33.688Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-83d101450d72
+  - type: implements
+    from: SYM-m1-fiefs-postgres-read-decode
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:29:16.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3593fe778e27
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-read-decode
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:29:16.327Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75d5ad22d2b4
+  - type: implements
     from: SYM-m1-fiefs-record-budgetrecord
     to: REQ-fiefs-budget-stored-whole
     created_at: 2026-12-23T11:31:45.876Z

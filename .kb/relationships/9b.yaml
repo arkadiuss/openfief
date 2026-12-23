@@ -1294,3 +1294,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cfbea36ac031
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-route
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T11:15:44.152Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-439cf8a476fa
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-budgetledger-route
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:15:44.171Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30ea4588a23f
+  - type: implements
+    from: SYM-m1-fiefs-app-ports-change
+    to: REQ-fiefs-reservation-atomic
+    created_at: 2026-12-23T11:27:09.357Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6dd79456c344
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-change
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:27:09.379Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e940e3e00724

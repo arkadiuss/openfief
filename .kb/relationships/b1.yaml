@@ -1126,3 +1126,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a396544c27e3
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-race-test-testconcurrentintentsneverreservemorethanthelease
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:08:29.180Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68a7b9c1a1c3
+  - type: implements
+    from: SYM-m1-fiefs-postgres-read-fiefrow-handover
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:28:55.502Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ef6e611e3d4
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-read-fiefrow-handover
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:28:55.525Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b1d9180f8bd

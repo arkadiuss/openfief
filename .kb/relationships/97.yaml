@@ -1259,3 +1259,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-142f718b61bb
+  - type: implements
+    from: SYM-m1-execution-app-orders-step-move
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T11:17:43.439Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d035d748987c
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-step-move
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:17:43.455Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54ea506bd13d
+  - type: implements
+    from: SYM-m1-execution-app-submit-ruling
+    to: REQ-execution-policy-decision
+    created_at: 2026-12-23T11:19:28.479Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf716641ca45
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-ruling
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:19:28.513Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ccf9999bcee5
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-ruling
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:19:28.547Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6162e8ac2313
+  - type: implements
+    from: SYM-m1-fiefs-app-ports-outbox
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:27:42.036Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96e8cb1db896
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-outbox
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:27:42.052Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09bae0307aca

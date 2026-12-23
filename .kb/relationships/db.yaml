@@ -1196,3 +1196,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aeb01aff455b
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-changefunc
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:26:02.683Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-984978da0477
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-changefunc
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:26:02.702Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23deb9b6ed47
+  - type: implements
+    from: SYM-m1-fiefs-postgres-read-fiefrow-adds
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:29:06.059Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb4e957d5334
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-read-fiefrow-adds
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:29:06.075Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2407d8d2653b

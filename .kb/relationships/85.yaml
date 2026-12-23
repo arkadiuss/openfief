@@ -958,3 +958,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c6b59292bac8
+  - type: implements
+    from: SYM-m1-execution-app-orders-step-bookorder
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T11:16:31.962Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9134c851a55f
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-step-bookorder
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:16:31.986Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa99c786df62
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-step-bookorder
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:16:32.002Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be45616d0ab4

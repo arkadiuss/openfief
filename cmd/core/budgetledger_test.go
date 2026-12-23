@@ -1,0 +1,836 @@
+package main
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"slices"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/google/go-cmp/cmp"
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/riverqueue/river"
+	"github.com/riverqueue/river/riverdriver/riverpgxv5"
+
+	"github.com/arkadiuss/openfief/internal/execution"
+	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
+	"github.com/arkadiuss/openfief/internal/execution/brokertest"
+	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
+	"github.com/arkadiuss/openfief/internal/fiefs"
+	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
+	"github.com/arkadiuss/openfief/internal/kernel"
+	"github.com/arkadiuss/openfief/internal/ledger"
+	valuationpg "github.com/arkadiuss/openfief/internal/valuation/postgres"
+)
+
+// The budget ledger is tested here, over both contexts' stores, the core's
+// joined pool and River's own tables: no context may import another's adapters,
+// and nothing in the product wires them together yet.
+
+var (
+	errSourceDown = errors.New("the source is down")
+	errOutboxDown = errors.New("the outbox is down")
+)
+
+// ownerApproval stands for a passkey approval the core verified.
+const ownerApproval fiefs.Approval = "approval-1"
+
+// fiefEventArgs is a fief event as a River job.
+type fiefEventArgs struct {
+	Event fiefsapp.Event `json:"event"`
+}
+
+func (fiefEventArgs) Kind() string { return "fiefs.event" }
+
+// fiefOutbox enqueues events as River jobs in the transaction ctx carries.
+type fiefOutbox struct {
+	insert *river.Client[pgx.Tx]
+	// fails is the kind of event it refuses, if any.
+	fails string
+}
+
+func (o *fiefOutbox) Enqueue(ctx context.Context, events []fiefsapp.Event) error {
+	tx, ok := txOf(ctx)
+	if !ok {
+		return ErrNoChangeTx
+	}
+	for i := range events {
+		if events[i].Kind == o.fails {
+			return errOutboxDown
+		}
+		if _, err := o.insert.InsertTx(ctx, tx.Tx, fiefEventArgs{Event: events[i]}, nil); err != nil {
+			return fmt.Errorf("enqueuing: %w", err)
+		}
+	}
+	return nil
+}
+
+// ledgerSources are the rules, market data, fees and sleeve cash of the tests.
+type ledgerSources struct {
+	params map[execution.RuleID]execution.RuleParams
+	market executionapp.Market
+	fee    kernel.Money
+	cash   kernel.Money
+	// down is the source that fails, if any: policy, market, fees, cash
+	// or value.
+	down string
+}
+
+func (s *ledgerSources) Policy(context.Context, fiefs.ID) (executionapp.Policy, error) {
+	return executionapp.Policy{Version: "test-1", Params: s.params}, s.check("policy")
+}
+
+func (s *ledgerSources) Market(context.Context, ledger.Instrument) (executionapp.Market, error) {
+	return s.market, s.check("market")
+}
+
+func (s *ledgerSources) Fees(context.Context, fiefs.ID) (fiefs.FeeSchedule, error) { //nolint:ireturn // the port's own type
+	return brokertest.FlatFee{Amount: s.fee}, s.check("fees")
+}
+
+func (s *ledgerSources) SleeveCash(context.Context, fiefsapp.SleeveID, kernel.Currency) (kernel.Money, error) {
+	return s.cash, s.check("cash")
+}
+
+// ValueFlow returns made-up figures, told apart by the flow's kind: the rule is
+// the domain's (P-78), and what is tested is that they are stored.
+func (s *ledgerSources) ValueFlow(_ context.Context, _ *fiefsapp.Record, _ *fiefs.Fief, f *fiefsapp.Flow) (fiefsapp.FlowValue, error) {
+	before := kernel.NewMoney(kernel.NewDecimal(int64(len(f.Kind)), 3), f.Amount.Currency())
+	return fiefsapp.FlowValue{Before: before, After: before.Mul(kernel.NewDecimal(2, 0)), Peak: before.Mul(kernel.NewDecimal(3, 0))}, s.check("value")
+}
+
+func (s *ledgerSources) check(name string) error {
+	if s.down == name {
+		return errSourceDown
+	}
+	return nil
+}
+
+// ledgerFixture is a migrated database with the budget ledger over it, and a
+// clock that stands still. Its broker charges 1 PLN for any execution, and its
+// instrument is quoted at 100 PLN.
+type ledgerFixture struct {
+	pool    *pgxpool.Pool
+	fiefs   *fiefsapp.Fiefs
+	ledger  *executionapp.BudgetLedger
+	sources *ledgerSources
+	outbox  *fiefOutbox
+	in      ledger.Instrument
+	at      time.Time
+}
+
+// ledgerConns is how many connections the fixture's pool opens, so that many
+// changes really run at once.
+const ledgerConns = 25
+
+func newLedgerFixture(t *testing.T) *ledgerFixture {
+	t.Helper()
+	cfg, err := pgxpool.ParseConfig(emptyDatabase(t))
+	if err != nil {
+		t.Fatalf("parsing the DSN: %v", err)
+	}
+	cfg.MaxConns = ledgerConns
+	pool, err := pgxpool.NewWithConfig(t.Context(), cfg)
+	if err != nil {
+		t.Fatalf("connecting: %v", err)
+	}
+	t.Cleanup(pool.Close)
+	if err = errors.Join(migrate(t.Context(), pool), fiefspg.Migrate(t.Context(), pool), executionpg.Migrate(t.Context(), pool)); err != nil {
+		t.Fatalf("migrating: %v", err)
+	}
+	client, err := river.NewClient(riverpgxv5.New(pool), &river.Config{Schema: valuationpg.RiverSchema})
+	if err != nil {
+		t.Fatalf("river: %v", err)
+	}
+	ins, err := brokertest.Instruments(1)
+	if err != nil {
+		t.Fatalf("instruments: %v", err)
+	}
+	f := &ledgerFixture{pool: pool, outbox: &fiefOutbox{insert: client}, in: ins[0], at: time.Date(2026, time.March, 2, 10, 0, 0, 0, time.UTC)}
+	f.sources = &ledgerSources{
+		fee: zloty(t, "1"), cash: zloty(t, "1000000"),
+		market: executionapp.Market{
+			Quote:    &fiefs.Quote{Price: zloty(t, "100"), CurrentTradingDay: true},
+			Turnover: &execution.Turnover{Value: zloty(t, "1000000"), LastTradingDay: true},
+		},
+		params: map[execution.RuleID]execution.RuleParams{
+			execution.RuleAllowList:        {execution.ParamISINs: ins[0].ISIN.String()},
+			execution.RuleLimitOnly:        {},
+			execution.RulePriceBand:        {execution.ParamWidthPercent: "10"},
+			execution.RuleRateLimit:        {execution.ParamMaxIntents: "1000", execution.ParamWindow: "1h"},
+			execution.RuleNoLeverage:       {},
+			execution.RuleMinimumLiquidity: {execution.ParamMinTurnover: "1000", execution.ParamCurrency: "PLN"},
+		},
+	}
+	now := func() time.Time { return f.at }
+	store := fiefspg.New(joined(pool))
+	f.fiefs = fiefsapp.New(store, f.sources, f.sources, f.outbox, now)
+	f.ledger = executionapp.New(store, executionpg.New(joined(pool)), f.sources, f.sources, f.outbox, now)
+	return f
+}
+
+// zloty returns amount in PLN.
+func zloty(t *testing.T, amount string) kernel.Money {
+	t.Helper()
+	c, err := kernel.ParseCurrency("PLN")
+	if err != nil {
+		t.Fatal(err)
+	}
+	m, err := kernel.ParseMoney(amount, c)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return m
+}
+
+func quantity(n int64) kernel.Quantity { return kernel.NewQuantity(kernel.NewDecimal(n, 0)) }
+
+// noErr fails the test on err.
+func noErr(t *testing.T, doing string, err error) {
+	t.Helper()
+	if err != nil {
+		t.Fatalf("%s: %v", doing, err)
+	}
+}
+
+// propose proposes the fief id with a lease of amount PLN of the sleeve.
+func (f *ledgerFixture) propose(t *testing.T, id fiefs.ID, amount string) {
+	t.Helper()
+	l, err := fiefs.NewLease(zloty(t, amount))
+	noErr(t, "the lease", err)
+	noErr(t, "proposing", f.fiefs.Propose(t.Context(), &fiefsapp.Proposal{ID: id, Agent: "agent-1", Sleeve: "sleeve-1", Thesis: "thesis-1", Lease: l}))
+}
+
+// terms are the owner's terms of a fief in mode.
+func terms(mode fiefs.Mode) *fiefs.Terms {
+	return &fiefs.Terms{Approval: ownerApproval, Mode: mode, DrawdownLimit: kernel.NewDecimal(20, 0)}
+}
+
+// open opens the fief id with a lease of amount PLN in mode.
+func (f *ledgerFixture) open(t *testing.T, id fiefs.ID, amount string, mode fiefs.Mode) {
+	t.Helper()
+	f.propose(t, id, amount)
+	noErr(t, "approving", f.fiefs.Approve(t.Context(), id, terms(mode), fiefsapp.ConnectionTrading))
+	noErr(t, "activating", f.fiefs.Activate(t.Context(), id))
+}
+
+// submission is an intent of n units at 100 PLN.
+func (f *ledgerFixture) submission(t *testing.T, fief fiefs.ID, id string, side execution.Side, n int64) *executionapp.Submission {
+	t.Helper()
+	return &executionapp.Submission{
+		Request: execution.Request{
+			ID: execution.IntentID(id), Fief: fief, Instrument: f.in, Side: side, Quantity: quantity(n), Limit: zloty(t, "100"), ThesisVersion: 1,
+		},
+		MaxFee: zloty(t, "1"),
+	}
+}
+
+// submit submits an intent and fails the test unless it is reserved.
+func (f *ledgerFixture) submit(t *testing.T, fief fiefs.ID, id string, side execution.Side, n int64) execution.Intent {
+	t.Helper()
+	i, err := f.ledger.Submit(t.Context(), f.submission(t, fief, id, side, n))
+	noErr(t, "submitting", err)
+	if i.State == execution.StateRejected {
+		t.Fatalf("intent %s was rejected by %v", id, i.Decision.Rules)
+	}
+	return i
+}
+
+// place submits an intent of a fief in autotrade mode, routes it and has the
+// broker accept its order.
+func (f *ledgerFixture) place(t *testing.T, fief fiefs.ID, id string, side execution.Side, n int64) execution.IntentID {
+	t.Helper()
+	i := f.submit(t, fief, id, side, n)
+	_, err := f.ledger.Route(t.Context(), i.ID)
+	noErr(t, "routing", err)
+	_, err = f.ledger.Accept(t.Context(), i.ID, &execution.Order{BrokerID: execution.BrokerOrderID("order-" + id), Account: "account-1", Quantity: i.Quantity, Limit: i.Limit})
+	noErr(t, "accepting", err)
+	return i.ID
+}
+
+// fillOf is a fill of n units at 100 PLN, charged 1 PLN.
+func (f *ledgerFixture) fillOf(t *testing.T, id string, n int64) *execution.Fill {
+	t.Helper()
+	return &execution.Fill{ID: fiefs.FillID(id), Quantity: quantity(n), Price: zloty(t, "100"), Fee: zloty(t, "1"), At: f.at}
+}
+
+// buy places, fills in full and settles a buy of n units.
+func (f *ledgerFixture) buy(t *testing.T, fief fiefs.ID, id string, n int64) {
+	t.Helper()
+	i := f.place(t, fief, id, execution.SideBuy, n)
+	_, err := f.ledger.Fill(t.Context(), i, f.fillOf(t, "exec-"+id, n))
+	noErr(t, "filling", err)
+	_, err = f.ledger.Settle(t.Context(), i)
+	noErr(t, "settling", err)
+}
+
+// get returns the fief id, which the store checks adds up.
+func (f *ledgerFixture) get(t *testing.T, id fiefs.ID) fiefsapp.Record {
+	t.Helper()
+	r, err := f.fiefs.Get(t.Context(), id)
+	noErr(t, "reading the fief", err)
+	return r
+}
+
+// one returns the single value sql selects.
+func one[T any](t *testing.T, f *ledgerFixture, sql string, args ...any) T { //nolint:ireturn // T is a plain value the query selects
+	t.Helper()
+	var v T
+	if err := f.pool.QueryRow(t.Context(), sql, args...).Scan(&v); err != nil {
+		t.Fatalf("%s: %v", sql, err)
+	}
+	return v
+}
+
+// events returns the kinds of the fief's events in the outbox, in order.
+func (f *ledgerFixture) events(t *testing.T, id fiefs.ID) []string {
+	t.Helper()
+	return one[[]string](t, f, `
+		SELECT COALESCE(array_agg(args->'event'->>'Kind' ORDER BY id), '{}') FROM river.river_job
+		WHERE kind = 'fiefs.event' AND args->'event'->>'Fief' = $1`, string(id))
+}
+
+// usage returns the fief's reserved, cost, exit-fee reserve and shortfall.
+func (f *ledgerFixture) usage(t *testing.T, id fiefs.ID) string {
+	t.Helper()
+	r := f.get(t, id)
+	u := r.Fief.Budget.Usage()
+	return strings.Join([]string{u.Reserved.Amount().String(), u.Cost.Amount().String(), u.ExitReserve.Amount().String(), u.Shortfall.Amount().String()}, " ")
+}
+
+func TestBudgetLedgerTakesAFiefFromProposalToHandOver(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeApproveEach)
+	buyPart(t, f)
+	revokeAndHandOver(t, f)
+	want := []string{
+		"fief.propose", "fief.approve", "fief.activate", "intent.awaiting_approval", "intent.routed", "order.working",
+		"fill.booked", "order.partially_filled", "order.cancelled", "order.committed", "fief.revoke", "fief.hand_over",
+	}
+	if diff := cmp.Diff(want, f.events(t, "fief-1")); diff != "" {
+		t.Errorf("events (-want +got):\n%s", diff)
+	}
+}
+
+// buyPart has the owner approve a buy of 10 units, of which 6 are filled, the
+// fill reported twice, and the rest cancelled.
+func buyPart(t *testing.T, f *ledgerFixture) {
+	t.Helper()
+	ctx := t.Context()
+	i := f.submit(t, "fief-1", "buy-1", execution.SideBuy, 10)
+	if i.State != execution.StateAwaitingApproval || i.Decision.Reservation != "buy-1" {
+		t.Fatalf("the intent is %s with reservation %q, want it awaiting the owner with its own", i.State, i.Decision.Reservation)
+	}
+	if got := f.usage(t, "fief-1"); got != "1002 0 0 0" {
+		t.Errorf("reserved, usage is %s, want 1002 reserved: 1000 and a fee of 1 each way", got)
+	}
+	_, err := f.ledger.Approve(ctx, "buy-1", ownerApproval)
+	noErr(t, "approving the intent", err)
+	_, err = f.ledger.Accept(ctx, "buy-1", &execution.Order{BrokerID: "order-1", Account: "account-1", Quantity: i.Quantity, Limit: i.Limit})
+	noErr(t, "accepting", err)
+	for _, id := range []string{"exec-1", "exec-1"} {
+		_, err = f.ledger.Fill(ctx, "buy-1", f.fillOf(t, id, 6))
+		noErr(t, "filling", err)
+	}
+	_, err = f.ledger.ConfirmCancel(ctx, "buy-1", executionapp.Cancellation{Event: execution.EventCancel, Filled: quantity(6)})
+	noErr(t, "cancelling", err)
+	_, err = f.ledger.Settle(ctx, "buy-1")
+	noErr(t, "settling", err)
+	r := f.get(t, "fief-1")
+	if len(r.Lots) != 1 || !r.Lots[0].Quantity.Equal(quantity(6)) || len(r.Fief.Budget.Reservations()) != 0 {
+		t.Errorf("the fief has %d lots and %d reservations, want one lot of the 6 units filled and none", len(r.Lots), len(r.Fief.Budget.Reservations()))
+	}
+}
+
+// revokeAndHandOver revokes the fief and hands its 6 units over, twice.
+func revokeAndHandOver(t *testing.T, f *ledgerFixture) {
+	t.Helper()
+	ctx := t.Context()
+	out, err := f.ledger.Revoke(ctx, "fief-1")
+	noErr(t, "revoking", err)
+	if out.Fief != fiefs.StateRevoked || len(out.Cancel)+len(out.Released) != 0 {
+		t.Errorf("revoking left %+v, want no order to cancel", out)
+	}
+	for range 2 {
+		held, err := f.ledger.HandOver(ctx, "fief-1")
+		noErr(t, "handing over", err)
+		if !held.Units[f.in].Equal(quantity(6)) {
+			t.Errorf("handed over %v, want the 6 units", held.Units)
+		}
+	}
+	if got := f.usage(t, "fief-1"); got != "0 0 0 1" {
+		t.Errorf("handed over, usage is %s, want the shortfall of its one fee alone", got)
+	}
+}
+
+func TestSaleBooksItsLotsAndReleasesItsExitFeeReserve(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	f.buy(t, "fief-1", "buy-1", 10)
+	before := f.usage(t, "fief-1")
+	i := f.place(t, "fief-1", "sell-1", execution.SideSell, 10)
+	if r := f.get(t, "fief-1"); r.Fief.Budget.FreeUnits(f.in).Sign() != 0 {
+		t.Error("units are free to sell again while a sale holds all of them")
+	}
+	_, err := f.ledger.Fill(t.Context(), i, f.fillOf(t, "exec-s", 10))
+	noErr(t, "filling the sale", err)
+	_, err = f.ledger.Settle(t.Context(), i)
+	noErr(t, "settling the sale", err)
+	r := f.get(t, "fief-1")
+	if len(r.Lots) != 0 || r.Fief.Budget.Usage().Cost.Sign() != 0 {
+		t.Errorf("sold whole, the fief still has %d lots or a cost (usage was %s, is %s)", len(r.Lots), before, f.usage(t, "fief-1"))
+	}
+	_, err = f.ledger.Fill(t.Context(), i, f.fillOf(t, "exec-buy-1", 1))
+	if !errors.Is(err, fiefsapp.ErrFillElsewhere) && !errors.Is(err, execution.ErrTransition) {
+		t.Errorf("a fill ID of another order: %v, want it refused", err)
+	}
+}
+
+func TestFillBookedToAnotherOrderIsRefused(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	f.open(t, "fief-2", "5000", fiefs.ModeAutotrade)
+	f.buy(t, "fief-1", "buy-1", 1)
+	for fief, id := range map[fiefs.ID]string{"fief-1": "buy-2", "fief-2": "buy-3"} {
+		i := f.place(t, fief, id, execution.SideBuy, 1)
+		before := f.usage(t, fief)
+		if _, err := f.ledger.Fill(t.Context(), i, f.fillOf(t, "exec-buy-1", 1)); !errors.Is(err, fiefsapp.ErrFillElsewhere) {
+			t.Errorf("%s: %v, want ErrFillElsewhere", fief, err)
+		}
+		if after := f.usage(t, fief); after != before {
+			t.Errorf("%s: usage went from %s to %s", fief, before, after)
+		}
+	}
+}
+
+func TestRejectedIntentIsStoredWithTheRuleAndReservesNothing(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "fief-1", "500", fiefs.ModeAutotrade)
+	far := f.submission(t, "fief-1", "far", execution.SideBuy, 1)
+	far.Request.Limit = zloty(t, "150")
+	for _, tt := range []struct {
+		submission *executionapp.Submission
+		rule       execution.RuleID
+	}{
+		{far, execution.RulePriceBand},
+		{f.submission(t, "fief-1", "big", execution.SideBuy, 5), executionapp.RuleLease},
+		{f.submission(t, "fief-1", "unheld", execution.SideSell, 1), execution.RuleNoLeverage},
+	} {
+		id := string(tt.submission.Request.ID)
+		i, err := f.ledger.Submit(t.Context(), tt.submission)
+		noErr(t, id, err)
+		if i.State != execution.StateRejected || !slices.Contains(i.Decision.Rules, tt.rule) {
+			t.Errorf("%s is %s by %v, want rejected by %s", id, i.State, i.Decision.Rules, tt.rule)
+		}
+		if n := one[int](t, f, "SELECT count(*) FROM execution.policy_decision WHERE intent_id = $1 AND outcome = 'deny' AND $2 = ANY(rules)", id, string(tt.rule)); n != 1 {
+			t.Errorf("%s: %d stored denials name the rule, want 1", id, n)
+		}
+	}
+	if got := f.usage(t, "fief-1"); got != "0 0 0 0" {
+		t.Errorf("usage is %s, want none", got)
+	}
+	if _, err := f.ledger.Submit(t.Context(), f.submission(t, "fief-1", "big", execution.SideBuy, 1)); !errors.Is(err, executionapp.ErrIntentExists) {
+		t.Errorf("sending a rejected intent's ID again: %v, want ErrIntentExists", err)
+	}
+	f.submit(t, "fief-1", "small", execution.SideBuy, 1)
+	if _, err := f.ledger.Submit(t.Context(), f.submission(t, "fief-1", "small", execution.SideBuy, 1)); !errors.Is(err, executionapp.ErrIntentExists) {
+		t.Errorf("sending a reserved intent's ID again: %v, want ErrIntentExists", err)
+	}
+}
+
+func TestFailureAnywhereChangesNothing(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	placed := f.place(t, "fief-1", "placed", execution.SideBuy, 2)
+	f.submit(t, "fief-1", "waiting", execution.SideBuy, 1)
+	snapshot := func() string {
+		return one[string](t, f, `
+			SELECT (SELECT json_agg(f ORDER BY fief_id)::text FROM fiefs.fief f) || (SELECT json_agg(r ORDER BY made)::text FROM fiefs.reservation r)
+				|| (SELECT json_agg(i ORDER BY intent_id)::text FROM execution.intent i) || (SELECT json_agg(o)::text FROM execution.broker_order o)
+				|| (SELECT count(*) FROM execution.fill) || (SELECT count(*) FROM fiefs.booking) || (SELECT count(*) FROM river.river_job)`)
+	}
+	submit := func() error {
+		_, err := f.ledger.Submit(t.Context(), f.submission(t, "fief-1", "new", execution.SideBuy, 1))
+		return err //nolint:wrapcheck // the test reads the ledger's own error
+	}
+	for name, tt := range map[string]struct {
+		source, event string
+		do            func() error
+		want          error
+	}{
+		"the rules can't be read":       {source: "policy", do: submit, want: executionapp.ErrUnavailable},
+		"the market data can't be read": {source: "market", do: submit, want: executionapp.ErrUnavailable},
+		"the fees can't be read":        {source: "fees", do: submit, want: executionapp.ErrUnavailable},
+		"a reservation's event":         {event: "intent.reserved", do: submit, want: errOutboxDown},
+		"a fill's event": {event: "fill.booked", want: errOutboxDown, do: func() error {
+			_, err := f.ledger.Fill(t.Context(), placed, f.fillOf(t, "exec-1", 1))
+			return err //nolint:wrapcheck // the test reads the ledger's own error
+		}},
+		"a kill's last event": {event: "fief.suspend", want: errOutboxDown, do: func() error {
+			_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{})
+			return err //nolint:wrapcheck // the test reads the ledger's own error
+		}},
+		"a mode change's event": {event: "fief.change_mode", want: errOutboxDown, do: func() error {
+			_, err := f.ledger.ChangeMode(t.Context(), "fief-1", fiefs.ModeDraftOnly, "", fiefsapp.ConnectionTrading)
+			return err //nolint:wrapcheck // the test reads the ledger's own error
+		}},
+	} {
+		before := snapshot()
+		f.sources.down, f.outbox.fails = tt.source, tt.event
+		if err := tt.do(); !errors.Is(err, tt.want) {
+			t.Errorf("%s: %v, want %v", name, err, tt.want)
+		}
+		f.sources.down, f.outbox.fails = "", ""
+		if diff := cmp.Diff(before, snapshot()); diff != "" {
+			t.Errorf("%s changed something (-before +after):\n%s", name, diff)
+		}
+	}
+}
+
+// TestExitsWorkWhileTheSourcesAreDown checks that what only releases, a
+// confirmed cancel, a fill and a kill, asks nothing that may be down (D-248).
+func TestExitsWorkWhileTheSourcesAreDown(t *testing.T) {
+	t.Parallel()
+	for _, down := range []string{"policy", "market", "fees", "cash"} {
+		t.Run(down, func(t *testing.T) {
+			t.Parallel()
+			f := newLedgerFixture(t)
+			f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+			i := f.place(t, "fief-1", "buy-1", execution.SideBuy, 3)
+			waiting := f.submit(t, "fief-1", "buy-2", execution.SideBuy, 3)
+			f.sources.down = down
+			_, err := f.ledger.Fill(t.Context(), i, f.fillOf(t, "exec-1", 1))
+			noErr(t, "filling", err)
+			out, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Sleeve: "sleeve-1"})
+			noErr(t, "killing", err)
+			want := map[fiefs.ID]executionapp.Outcome{"fief-1": {Fief: fiefs.StateSuspended, Released: []execution.IntentID{waiting.ID}, Cancel: []execution.IntentID{i}}}
+			if diff := cmp.Diff(want, out); diff != "" {
+				t.Errorf("the kill (-want +got):\n%s", diff)
+			}
+			_, err = f.ledger.ConfirmCancel(t.Context(), i, executionapp.Cancellation{Event: execution.EventKill, Filled: quantity(1)})
+			noErr(t, "confirming the cancel", err)
+			_, err = f.ledger.Settle(t.Context(), i)
+			noErr(t, "settling", err)
+			if r := f.get(t, "fief-1"); !r.Fief.Budget.Usage().Reserved.IsZero() {
+				t.Error("something is still reserved")
+			}
+		})
+	}
+}
+
+func TestBreachingFillSuspendsTheFiefAndReleasesItsWaitingIntents(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	i := f.place(t, "fief-1", "buy-1", execution.SideBuy, 2)
+	f.submit(t, "fief-1", "buy-2", execution.SideBuy, 1)
+	fill := f.fillOf(t, "exec-1", 2)
+	fill.Price = zloty(t, "120")
+	out, err := f.ledger.Fill(t.Context(), i, fill)
+	noErr(t, "filling", err)
+	if out.Fief != fiefs.StateSuspended || !slices.Equal(out.Released, []execution.IntentID{"buy-2"}) || len(out.Cancel) != 0 {
+		t.Errorf("the breach left %+v, want the fief suspended, buy-2 released and nothing to cancel", out.Outcome)
+	}
+	r := f.get(t, "fief-1")
+	if len(r.Fief.Breaches) == 0 || r.Fief.Breaches[0].Fill != "exec-1" {
+		t.Errorf("the fief's breaches are %v, want the fill's", r.Fief.Breaches)
+	}
+	if got := f.events(t, "fief-1"); !slices.Contains(got, "breach.past_limit") || !slices.Contains(got, "fief.suspend") {
+		t.Errorf("events are %v, want the breach and the suspension among them", got)
+	}
+}
+
+func TestSuspendedFiefIsReapproved(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	_, err := f.ledger.Suspend(t.Context(), "fief-1", fiefs.SuspensionDrawdownLimit)
+	noErr(t, "suspending", err)
+	_, err = f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"})
+	noErr(t, "killing", err)
+	if got := f.get(t, "fief-1").Fief.Suspension; got != fiefs.SuspensionDrawdownLimit {
+		t.Errorf("a kill changed the suspension's cause to %s", got)
+	}
+	if _, err = f.ledger.Submit(t.Context(), f.submission(t, "fief-1", "buy-1", execution.SideBuy, 1)); !errors.Is(err, fiefs.ErrNotActive) {
+		t.Errorf("submitting to a suspended fief: %v, want ErrNotActive", err)
+	}
+	if _, err = f.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{}, fiefsapp.ConnectionTrading); !errors.Is(err, fiefs.ErrApprovalNeeded) {
+		t.Errorf("reapproving without the owner: %v, want ErrApprovalNeeded", err)
+	}
+	_, err = f.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Approval: ownerApproval}, fiefsapp.ConnectionTrading)
+	noErr(t, "reapproving", err)
+	f.submit(t, "fief-1", "buy-1", execution.SideBuy, 1)
+}
+
+func TestSettingsRoundTrip(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	to := fiefs.Settings{Gains: fiefs.GainsCompound, Ceiling: zloty(t, "6000"), DrawdownLimit: kernel.NewDecimal(20, 0)}
+	if _, _, err := f.ledger.ChangeSettings(t.Context(), "fief-1", &to, "", nil); !errors.Is(err, fiefs.ErrApprovalNeeded) {
+		t.Errorf("loosening without the owner: %v, want ErrApprovalNeeded", err)
+	}
+	_, _, err := f.ledger.ChangeSettings(t.Context(), "fief-1", &to, ownerApproval, nil)
+	noErr(t, "changing the settings", err)
+	r := f.get(t, "fief-1")
+	if got := r.Fief.Settings(); got.Gains != to.Gains || !got.Ceiling.Equal(to.Ceiling) || !got.DrawdownLimit.Equal(to.DrawdownLimit) {
+		t.Error("the settings read back differ from those stored")
+	}
+}
+
+// TestDamagedFiefReservesNothing checks that rows that don't add up refuse
+// every change (D-248).
+func TestDamagedFiefReservesNothing(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	f.submit(t, "fief-1", "buy-1", execution.SideBuy, 10)
+	if _, err := f.pool.Exec(t.Context(), "UPDATE fiefs.fief SET reserved = 0"); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := f.ledger.Submit(t.Context(), f.submission(t, "fief-1", "buy-2", execution.SideBuy, 1)); !errors.Is(err, fiefspg.ErrCorrupt) {
+		t.Errorf("submitting: %v, want ErrCorrupt", err)
+	}
+	if n := one[int](t, f, "SELECT count(*) FROM execution.intent"); n != 1 {
+		t.Errorf("%d intents are stored, want the first alone", n)
+	}
+}
+
+// TestConstraintsRefuseWhatTheDomainNeverWrites checks the schemas' own guard.
+func TestConstraintsRefuseWhatTheDomainNeverWrites(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	f.buy(t, "fief-1", "buy-1", 2)
+	f.submit(t, "fief-1", "buy-2", execution.SideBuy, 1)
+	for _, sql := range []string{
+		"UPDATE fiefs.fief SET cost = -1",
+		"UPDATE fiefs.fief SET lease = 'NaN'",
+		"UPDATE fiefs.fief SET reserved = 'Infinity'",
+		"UPDATE fiefs.fief SET state = 'closed'",
+		"UPDATE fiefs.fief SET state = 'suspended'",
+		"DELETE FROM fiefs.fief",
+		"UPDATE fiefs.holding SET units = -1",
+		"UPDATE fiefs.reservation SET released_at = NULL WHERE reservation_id = 'buy-1'",
+		"DELETE FROM fiefs.reservation",
+		"INSERT INTO fiefs.reservation (reservation_id, fief_id, side, isin, symbol, units, limit_price, notional, exit_reserve, unsold, claimed, claimed_units, made_at) " +
+			"SELECT reservation_id, fief_id, side, isin, symbol, units, limit_price, notional, exit_reserve, unsold, claimed, claimed_units, made_at FROM fiefs.reservation",
+		"UPDATE fiefs.booking SET unattributed_units = 1",
+		"UPDATE fiefs.cash_flow SET amount = 1",
+		"DELETE FROM fiefs.decision",
+		"DELETE FROM fiefs.booking",
+		"UPDATE execution.fill SET units = 5",
+		"INSERT INTO execution.fill SELECT execution_id, intent_id, 2, units, price, fee, filled_at, booked_at FROM execution.fill",
+		"UPDATE execution.policy_decision SET outcome = 'deny'",
+		"UPDATE execution.intent SET units = 0",
+		"DELETE FROM execution.intent",
+	} {
+		if _, err := f.pool.Exec(t.Context(), sql); err == nil {
+			t.Errorf("the database took: %s", sql)
+		}
+	}
+}
+
+func TestSleeveLeasesStayWithinItsCash(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.sources.cash = zloty(t, "8000")
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	f.propose(t, "fief-2", "3001")
+	approve := func() error {
+		return f.fiefs.Approve(t.Context(), "fief-2", terms(fiefs.ModeManual), fiefsapp.ConnectionTrading)
+	}
+	if err := approve(); !errors.Is(err, fiefsapp.ErrSleeveCash) {
+		t.Errorf("approving past the cash: %v, want ErrSleeveCash", err)
+	}
+	lease := func(amount string) fiefs.Lease {
+		l, err := fiefs.NewLease(zloty(t, amount))
+		noErr(t, "the lease", err)
+		return l
+	}
+	noErr(t, "lowering the lease", f.fiefs.ChangeLease(t.Context(), "fief-1", lease("4999"), ownerApproval))
+	f.sources.down = "cash"
+	if err := approve(); !errors.Is(err, errSourceDown) {
+		t.Errorf("approving with the cash unknown: %v, want it refused", err)
+	}
+	f.sources.down = ""
+	noErr(t, "approving what fits", approve())
+	if err := f.fiefs.ChangeLease(t.Context(), "fief-1", lease("5000"), ownerApproval); !errors.Is(err, fiefsapp.ErrSleeveCash) {
+		t.Errorf("raising past the cash: %v, want ErrSleeveCash", err)
+	}
+	noErr(t, "expiring", f.fiefs.Expire(t.Context(), "fief-2"))
+	noErr(t, "raising into what the closed fief gave back", f.fiefs.ChangeLease(t.Context(), "fief-1", lease("5000"), ownerApproval))
+}
+
+// TestReservationUpdateChecksEachGuard checks that the reservation's update
+// refuses, whatever the version says, what the fief as stored has no room or no
+// authority for.
+func TestReservationUpdateChecksEachGuard(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	store := fiefspg.New(joined(f.pool))
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	f.buy(t, "fief-1", "held", 10)
+	old := f.get(t, "fief-1")
+	fees := brokertest.FlatFee{Amount: zloty(t, "1")}
+	buy, err := old.Fief.Reserve("buy-2", &fiefs.BuyReservation{Instrument: f.in, Units: quantity(30), Limit: zloty(t, "100"), Fee: zloty(t, "1")}, fees)
+	noErr(t, "reserving a buy", err)
+	sale, err := old.Fief.ReserveSale("sell-2", &fiefs.SaleReservation{Instrument: f.in, Units: quantity(6), Limit: zloty(t, "100"), Fee: zloty(t, "1")}, fees)
+	noErr(t, "reserving a sale", err)
+	f.submit(t, "fief-1", "buy-1", execution.SideBuy, 20)
+	f.submit(t, "fief-1", "sell-1", execution.SideSell, 6)
+	reserve := func(next fiefs.Fief, id fiefs.ReservationID, version int64) bool {
+		t.Helper()
+		was := old
+		was.Version = version
+		done, bad := store.Reserve(t.Context(), &fiefsapp.Change{Was: &was, Next: next, Lots: old.Lots, At: f.at}, id)
+		noErr(t, "reserving", bad)
+		return done
+	}
+	now := f.get(t, "fief-1").Version
+	before := f.usage(t, "fief-1")
+	if reserve(buy, "buy-2", now) {
+		t.Error("a buy was reserved past the lease")
+	}
+	if reserve(sale, "sell-2", now) {
+		t.Error("units another sale has were reserved")
+	}
+	if got := f.usage(t, "fief-1"); got != before {
+		t.Errorf("a refused reservation took the usage from %s to %s", before, got)
+	}
+	small, err := old.Fief.Reserve("buy-3", &fiefs.BuyReservation{Instrument: f.in, Units: quantity(1), Limit: zloty(t, "100"), Fee: zloty(t, "1")}, fees)
+	noErr(t, "reserving a small buy", err)
+	if reserve(small, "buy-3", old.Version) {
+		t.Error("a reservation judged on an earlier version was stored")
+	}
+	_, err = f.ledger.Suspend(t.Context(), "fief-1", fiefs.SuspensionKill)
+	noErr(t, "suspending", err)
+	if reserve(small, "buy-3", f.get(t, "fief-1").Version) {
+		t.Error("a suspended fief reserved")
+	}
+}
+
+// TestCashFlowsAndDecisionsAreKept checks that each change of a fief's lease,
+// each gain and each top-up is a row of its own, and each decision on its mode,
+// settings and lease is kept with its approval.
+func TestCashFlowsAndDecisionsAreKept(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	ctx := t.Context()
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	f.sellAt(t, "fief-1", "swept", "105")
+	to := fiefs.Settings{Gains: fiefs.GainsCompound, Ceiling: zloty(t, "6000"), DrawdownLimit: kernel.NewDecimal(20, 0)}
+	_, _, err := f.ledger.ChangeSettings(ctx, "fief-1", &to, "approval-2", nil)
+	noErr(t, "changing the settings", err)
+	f.sellAt(t, "fief-1", "compounded", "105")
+	for _, amount := range []string{"5500", "5200"} {
+		l, bad := fiefs.NewLease(zloty(t, amount))
+		noErr(t, "the lease", bad)
+		noErr(t, "changing the lease", f.fiefs.ChangeLease(ctx, "fief-1", l, "approval-3"))
+	}
+	f.sellAt(t, "fief-1", "lost", "95")
+	_, err = f.ledger.Suspend(ctx, "fief-1", fiefs.SuspensionDrawdownLimit)
+	noErr(t, "suspending", err)
+	_, err = f.ledger.Reapprove(ctx, "fief-1", &fiefs.Reactivation{Approval: "approval-4", Mode: fiefs.ModeApproveEach, TopUp: zloty(t, "1000")}, fiefsapp.ConnectionTrading)
+	noErr(t, "reapproving", err)
+
+	flows := one[[]string](t, f, "SELECT array_agg(concat_ws(' ', kind, trim_scale(amount), value_before, value_after, peak_after, execution_id) ORDER BY flow_id) FROM fiefs.cash_flow")
+	if diff := cmp.Diff(wantFlows(), flows); diff != "" {
+		t.Errorf("cash flows (-want +got):\n%s", diff)
+	}
+	if !one[bool](t, f, `
+		SELECT lease = (SELECT sum(CASE WHEN kind IN ('opened', 'raised', 'compounded') THEN amount WHEN kind = 'lowered' THEN -amount ELSE 0 END) FROM fiefs.cash_flow)
+		FROM fiefs.fief`) {
+		t.Error("the lease isn't what its flows add up to")
+	}
+	want := []string{
+		"approve approval-1 true autotrade sweep 20", "change_settings approval-2 - autotrade compound 20", "change_lease approval-3 - autotrade compound 20",
+		"change_lease approval-3 - autotrade compound 20", "reapprove approval-4 true approve_each compound 20",
+	}
+	got := one[[]string](t, f, `
+		SELECT array_agg(concat_ws(' ', event, approval_ref, COALESCE(trading_connection::text, '-'), mode, gains, drawdown_limit) ORDER BY decision_id)
+		FROM fiefs.decision`)
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("decisions (-want +got):\n%s", diff)
+	}
+}
+
+// wantFlows are the flows of TestCashFlowsAndDecisionsAreKept.
+// Each sale's gain is 50 PLN less the fees of 1 PLN on both sides.
+func wantFlows() []string {
+	return []string{
+		"opened 5000", "swept 48 5000 10000 15000 exec-sell-swept", "compounded 48 exec-sell-compounded",
+		"raised 452 6000 12000 18000", "lowered 300 7000 14000 21000", "topped_up 52 9000 18000 27000",
+	}
+}
+
+// sellAt buys 10 units at 100 PLN and sells them at price.
+func (f *ledgerFixture) sellAt(t *testing.T, fief fiefs.ID, id, price string) {
+	t.Helper()
+	f.buy(t, fief, "buy-"+id, 10)
+	s := f.submission(t, fief, "sell-"+id, execution.SideSell, 10)
+	s.Request.Limit = zloty(t, price)
+	i, err := f.ledger.Submit(t.Context(), s)
+	noErr(t, "submitting the sale", err)
+	_, err = f.ledger.Route(t.Context(), i.ID)
+	noErr(t, "routing the sale", err)
+	_, err = f.ledger.Accept(t.Context(), i.ID, &execution.Order{BrokerID: execution.BrokerOrderID("order-sell-" + id), Account: "account-1", Quantity: i.Quantity, Limit: i.Limit})
+	noErr(t, "accepting the sale", err)
+	fill := f.fillOf(t, "exec-sell-"+id, 10)
+	fill.Price = zloty(t, price)
+	_, err = f.ledger.Fill(t.Context(), i.ID, fill)
+	noErr(t, "filling the sale", err)
+	_, err = f.ledger.Settle(t.Context(), i.ID)
+	noErr(t, "settling the sale", err)
+}
+
+func TestModeIsNotDecidedWithoutTheAccountsConnection(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.propose(t, "fief-1", "5000")
+	if err := f.fiefs.Approve(t.Context(), "fief-1", terms(fiefs.ModeManual), ""); !errors.Is(err, fiefsapp.ErrConnectionUnknown) {
+		t.Errorf("approving: %v, want ErrConnectionUnknown", err)
+	}
+	if _, err := f.ledger.ChangeMode(t.Context(), "fief-1", fiefs.ModeManual, ownerApproval, "maybe"); !errors.Is(err, fiefsapp.ErrConnectionUnknown) {
+		t.Errorf("changing the mode: %v, want ErrConnectionUnknown", err)
+	}
+	if _, err := f.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Approval: ownerApproval}, ""); !errors.Is(err, fiefsapp.ErrConnectionUnknown) {
+		t.Errorf("reapproving: %v, want ErrConnectionUnknown", err)
+	}
+}
+
+// TestUnvaluedFlowStopsAllButAFill checks that a lease change the fief can't be
+// valued around is refused, while a fill is booked and says its sweep has no
+// value.
+func TestUnvaluedFlowStopsAllButAFill(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	f.buy(t, "fief-1", "buy-1", 10)
+	i := f.place(t, "fief-1", "sell-1", execution.SideSell, 10)
+	f.sources.down = "value"
+	l, err := fiefs.NewLease(zloty(t, "6000"))
+	noErr(t, "the lease", err)
+	if err = f.fiefs.ChangeLease(t.Context(), "fief-1", l, ownerApproval); !errors.Is(err, fiefsapp.ErrFlowUnvalued) {
+		t.Errorf("raising the lease: %v, want ErrFlowUnvalued", err)
+	}
+	fill := f.fillOf(t, "exec-s", 10)
+	fill.Price = zloty(t, "120")
+	booked, err := f.ledger.Fill(t.Context(), i, fill)
+	noErr(t, "filling", err)
+	if !booked.Unvalued || booked.Booking.Swept.Sign() <= 0 {
+		t.Error("the fill's sweep isn't said to have no value")
+	}
+	if n := one[int](t, f, "SELECT count(*) FROM fiefs.cash_flow WHERE kind = 'swept' AND value_before IS NULL"); n != 1 {
+		t.Errorf("%d sweeps are stored without a value, want 1", n)
+	}
+}

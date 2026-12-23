@@ -1182,3 +1182,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f6d4f00c8cc3
+  - type: verified_by
+    from: SCEN-fiefs-sleeve-cash
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:07:08.872Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5054072bd5a2
+  - type: verified_by
+    from: SCEN-fiefs-sleeve-cash
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:07:08.920Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d76689212bcc

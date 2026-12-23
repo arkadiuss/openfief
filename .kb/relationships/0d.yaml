@@ -1147,3 +1147,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-82865e4117e8
+  - type: implements
+    from: SYM-m1-execution-app-ports-policy
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:18:30.556Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d37c3dbd2f2
+  - type: covered_by
+    from: SYM-m1-execution-app-ports-policy
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:18:30.587Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8939babcdaa9

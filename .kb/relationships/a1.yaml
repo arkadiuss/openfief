@@ -1182,3 +1182,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cb49701c061d
+  - type: verified_by
+    from: SCEN-execution-fill-booked-in-one-transaction
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:07:11.719Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c52a1863f5ea
+  - type: verified_by
+    from: SCEN-execution-fill-booked-in-one-transaction
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:07:11.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49e7429a3104
+  - type: implements
+    from: SYM-m1-execution-app-ports-outcome
+    to: REQ-execution-stop-releases-intents
+    created_at: 2026-12-23T11:18:50.065Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10e511c31c09
+  - type: covered_by
+    from: SYM-m1-execution-app-ports-outcome
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:18:50.095Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8180fac7ab3f

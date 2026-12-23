@@ -1455,3 +1455,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-02840c0d9bb8
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-ledgerfixture-usage
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:11:43.190Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e6681e4720b
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-testbudgetledgertakesafieffromproposaltohandover
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:11:48.218Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fedfd1eefe83

@@ -1273,3 +1273,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-92cbd53d437a
+  - type: verified_by
+    from: SCEN-execution-stop-releases-intents
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:07:10.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-720aa2f99d9d
+  - type: verified_by
+    from: SCEN-execution-stop-releases-intents
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:07:10.829Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d57a851a85f

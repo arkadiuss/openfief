@@ -1112,3 +1112,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c42a49164b64
+  - type: implements
+    from: SYM-m1-execution-postgres-store-decoder-money
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:24:18.982Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1de1b1d8c060
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-decoder-money
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:24:19.013Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce09ae46f53e

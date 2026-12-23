@@ -1056,3 +1056,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9ce69d359381
+  - type: implements
+    from: SYM-m1-execution-postgres-store-intentrow-placed
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:23:56.555Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7c8172b4658
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-intentrow-placed
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:23:56.572Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2d567a6c609

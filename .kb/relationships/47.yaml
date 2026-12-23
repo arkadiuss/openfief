@@ -1266,3 +1266,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9e84bbdd04a3
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-testsalebooksitslotsandreleasesitsexitfeereserve
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:12:03.603Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e89a621ee42
+  - type: implements
+    from: SYM-m1-execution-app-ledger-step-release
+    to: REQ-execution-stop-releases-intents
+    created_at: 2026-12-23T11:15:03.808Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c25ed8795d49
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-step-release
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:15:03.841Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a974114f1f7
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-step-release
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:15:03.871Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ceaf9ba083d7

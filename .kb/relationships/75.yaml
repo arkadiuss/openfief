@@ -1273,3 +1273,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0282a04d7e02
+  - type: specified_by
+    from: REQ-fiefs-flows-and-decisions-kept
+    to: SCEN-fiefs-flows-and-decisions-kept
+    created_at: 2026-12-23T11:32:50.381Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2bd39f577bfe

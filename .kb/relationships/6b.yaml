@@ -1476,3 +1476,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-93bdafc6b3a1
+  - type: specified_by
+    from: REQ-fiefs-sleeve-cash
+    to: SCEN-fiefs-sleeve-cash
+    created_at: 2026-12-23T11:07:09.072Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fea01dea69f2
