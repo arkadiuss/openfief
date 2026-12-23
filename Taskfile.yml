@@ -93,11 +93,11 @@ vars:
   # Envoy Gateway on kind, from its release manifest (which brings the Gateway API CRDs), and on k3d, should k3s's
   # Traefik CRD chart bring none, the Gateway API's standard CRDs. A version bump needs the manifest's new sha256.
   # renovate: datasource=github-releases depName=envoyproxy/gateway
-  ENVOY_GATEWAY_VERSION: v1.10.0
-  ENVOY_GATEWAY_INSTALL_SHA256: f87f4d59b983aa760da52a2a0002c612028106fe69beefdf3d30cfb03905944e
+  ENVOY_GATEWAY_VERSION: v1.10.1
+  ENVOY_GATEWAY_INSTALL_SHA256: fee298f4b50aecf1e61a356ca89df7efa12b07e897ed1e1a86f57e9fbe0ffb70
   # renovate: datasource=github-releases depName=kubernetes-sigs/gateway-api
-  GATEWAY_API_VERSION: v1.6.1
-  GATEWAY_API_INSTALL_SHA256: 24d931f22abd8e40c973264319ead7cfa09d0fb7716b7ab1ee2ff174cb063a73
+  GATEWAY_API_VERSION: v1.7.1
+  GATEWAY_API_INSTALL_SHA256: cf9ea2a1d53aec68bacc6cc47985cdd8143b6fb217ef6e6944693555acb67f54
   # Generates the read API's OpenAPI document from its protobuf definitions (D-50).
   # renovate: datasource=go depName=github.com/sudorandom/protoc-gen-connect-openapi
   PROTOC_GEN_CONNECT_OPENAPI_VERSION: v0.28.0
