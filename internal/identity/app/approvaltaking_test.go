@@ -51,7 +51,7 @@ func newTakenFixture(t *testing.T) (*approvalFixture, *taker) {
 	t.Helper()
 	k := &taker{}
 	f := newApprovalFixture(t)
-	app.WithApprovalTaker(kindChange, k)(f.auth)
+	f.serve(app.ApprovalKinds{kindChange: {Lifetime: lifetime, Taker: k, Ender: f.ended}})
 	return f, k
 }
 

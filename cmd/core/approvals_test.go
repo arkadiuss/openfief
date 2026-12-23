@@ -1,23 +1,25 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"crypto/sha256"
 	"errors"
+	"log/slog"
 	"net/http"
 	"net/http/httptest"
 	"slices"
+	"strings"
 	"testing"
 	"time"
 
 	"connectrpc.com/connect"
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 
 	"github.com/arkadiuss/openfief/internal/identity"
 	identityapp "github.com/arkadiuss/openfief/internal/identity/app"
 	identityconnect "github.com/arkadiuss/openfief/internal/identity/connectapi"
-	identitypg "github.com/arkadiuss/openfief/internal/identity/postgres"
-	"github.com/arkadiuss/openfief/internal/identity/webauthn"
 	"github.com/arkadiuss/openfief/internal/identity/webauthn/virtual"
 	identityv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/identity/v1"
 	"github.com/arkadiuss/openfief/sdk/go/gen/openfief/identity/v1/identityv1connect"
@@ -29,20 +31,19 @@ import (
 // once, with the audit entries in the core's outbox.
 func TestApprovalOnARealCore(t *testing.T) {
 	t.Parallel()
+	const kind = identity.ApprovalKind("test.change")
+	kinds := identityapp.ApprovalKinds{kind: {Lifetime: time.Hour}}
 	dsn := emptyDatabase(t)
 	code := enrollCode(t, enrollCmd(t, dsn))
-	_, srv, pool := startCoreForUI(t, dsn, func(*serveConfig) {})
+	_, srv, pool := startCoreForUI(t, dsn, func(cfg *serveConfig) { cfg.Auth.ApprovalKinds = kinds })
 	ac := authClient(srv.URL, srv.Client(), uiCaller)
 	dev := passkeyEnroll(t, ac, code)
 	session := passkeyLogin(t, ac, dev)
 
-	queue, err := newOutbox(pool, time.Now)
+	approvals, err := newApprovals(pool, kinds, time.Now)
 	if err != nil {
-		t.Fatalf("newOutbox: %v", err)
+		t.Fatalf("newApprovals: %v", err)
 	}
-	const kind = identity.ApprovalKind("test.change")
-	approvals := identityapp.NewApprovals(identitypg.NewApprovals(joined(pool)), webauthn.New("OpenFief"), queue,
-		identity.ApprovalLifetimes{kind: time.Hour}, time.Now, nil)
 	item := &identity.ApprovalItem{
 		Kind: kind, Subject: "subject-1",
 		Content: identity.ApprovalContent{Format: "test.change.v1", Bytes: []byte(`{"to":"b"}`)},
@@ -69,6 +70,129 @@ func TestApprovalOnARealCore(t *testing.T) {
 	queued, err := pgx.CollectRows(rows, pgx.RowTo[string])
 	if err != nil || !slices.Equal(queued, []string{"approval_requested", "approval_used"}) {
 		t.Errorf("the outbox holds %q, %v", queued, err)
+	}
+}
+
+// letGo is an ender that notes that it was told, in a transaction of the
+// core's.
+type letGo struct{ told chan identity.ApprovalState }
+
+func (l letGo) ApprovalEnded(ctx context.Context, ended *identity.Approval) error {
+	if _, ok := txOf(ctx); !ok {
+		return ErrNoChangeTx
+	}
+	l.told <- ended.State
+	return nil
+}
+
+// wantTold waits for the context to be told of an end, which must be want.
+func (l letGo) wantTold(t *testing.T, want identity.ApprovalState) {
+	t.Helper()
+	select {
+	case got := <-l.told:
+		if got != want {
+			t.Errorf("the context was told %q, want %q", got, want)
+		}
+	case <-time.After(time.Minute):
+		t.Fatalf("the context was not told of the %s request", want)
+	}
+}
+
+// TestEndsReachTheContextOnARealCore checks that the owner's denial and a
+// running core's own job have the context that asked let go in a transaction of
+// the core's.
+func TestEndsReachTheContextOnARealCore(t *testing.T) {
+	t.Parallel()
+	const kind = identity.ApprovalKind("test.change")
+	ender := letGo{told: make(chan identity.ApprovalState, 4)}
+	kinds := identityapp.ApprovalKinds{kind: {Lifetime: time.Hour, Ender: ender}}
+	dsn := emptyDatabase(t)
+	code := enrollCode(t, enrollCmd(t, dsn))
+	c, srv, pool := startCoreForUI(t, dsn, func(cfg *serveConfig) { cfg.Auth.ApprovalKinds = kinds })
+	request := func(now func() time.Time) identity.ApprovalID {
+		approvals, err := newApprovals(pool, kinds, now)
+		if err != nil {
+			t.Fatalf("newApprovals: %v", err)
+		}
+		asked, err := approvals.Request(t.Context(), &identity.ApprovalItem{
+			Kind: kind, Subject: "subject-1", Content: identity.ApprovalContent{Format: "test.change.v1", Bytes: []byte("b")},
+		}, time.Time{})
+		if err != nil {
+			t.Fatalf("Request: %v", err)
+		}
+		return asked.ID
+	}
+
+	ac := authClient(srv.URL, srv.Client(), uiCaller)
+	session := passkeyLogin(t, ac, passkeyEnroll(t, ac, code))
+	ui := identityv1connect.NewApprovalServiceClient(srv.Client(), srv.URL, connect.WithInterceptors(viewBearer(uiCaller)))
+	if _, err := ui.DenyApproval(t.Context(), connect.NewRequest(&identityv1.DenyApprovalRequest{
+		Origin: localUI, SessionToken: session, ApprovalId: string(request(coreNow)),
+	})); err != nil {
+		t.Fatalf("DenyApproval: %v", err)
+	}
+	ender.wantTold(t, identity.ApprovalDenied)
+
+	// The core's job ran by itself as the core started; its next run is a minute
+	// away, so the test asks for one.
+	awaitJobDone(t, pool, expireApprovals{}.Kind())
+	request(func() time.Time { return coreNow().Add(-2 * time.Hour) })
+	if _, err := c.river.Insert(t.Context(), expireApprovals{}, nil); err != nil {
+		t.Fatalf("asking for a run of the job: %v", err)
+	}
+	ender.wantTold(t, identity.ApprovalExpired)
+}
+
+// awaitJobDone waits until a job of kind has completed.
+func awaitJobDone(t *testing.T, pool *pgxpool.Pool, kind string) {
+	t.Helper()
+	ctx, cancel := context.WithTimeout(t.Context(), time.Minute)
+	defer cancel()
+	for done := false; !done; {
+		err := pool.QueryRow(ctx, `SELECT EXISTS (SELECT FROM river.river_job WHERE kind = $1 AND state = 'completed') FROM pg_sleep(0.02)`, kind).Scan(&done)
+		if err != nil {
+			t.Fatalf("no %s job completed: %v", kind, err)
+		}
+	}
+}
+
+// errReservation is a consumer's failure that quotes its record.
+var errReservation = errors.New("reservation of 63.10 USD")
+
+// failingExpirer is an expirer whose consumer failed with a text of its own.
+type failingExpirer struct{ err error }
+
+func (f failingExpirer) ExpireDue(context.Context) ([]identity.ApprovalID, error) { return nil, f.err }
+
+// TestExpiryFailureIsReportedWithoutItsText checks that the job fails when an
+// expired approval did not end, and says so without the consumer's text, which
+// may quote a record (GR-12).
+func TestExpiryFailureIsReportedWithoutItsText(t *testing.T) {
+	t.Parallel()
+	var lines bytes.Buffer
+	w := &approvalsWorker{approvals: failingExpirer{errReservation}, log: slog.New(slog.NewTextHandler(&lines, nil))}
+	err := w.Work(t.Context(), nil)
+	if !errors.Is(err, errApprovalsLeft) || strings.Contains(err.Error()+lines.String(), "63.10") || !strings.Contains(lines.String(), "did not end") {
+		t.Errorf("Work = %v, logging %q", err, lines.String())
+	}
+}
+
+// TestServeAsksForNoApprovals checks that serve configures no kind of approval:
+// the built-in UI could still approve without the owner
+// (docs/concepts/identity.md, "Approvals").
+func TestServeAsksForNoApprovals(t *testing.T) {
+	t.Parallel()
+	cmd, err := parseArgs([]string{"serve", "--authz=policy"}, func(name string) string {
+		if name == "OPENFIEF_DSN" {
+			return testDSN
+		}
+		return ""
+	})
+	if err != nil {
+		t.Fatalf("parseArgs: %v", err)
+	}
+	if kinds := cmd.Serve.Auth.ApprovalKinds; len(kinds) != 0 {
+		t.Errorf("serve configures %d kinds of approval, want none", len(kinds))
 	}
 }
 

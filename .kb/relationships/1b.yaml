@@ -1175,3 +1175,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7cbd1f71e3ac
+  - type: executable_for
+    from: SYM-approval-cmd-core-approvals-test-testendsreachthecontextonarealcore
+    to: TEST-core-approvals
+    created_at: 2026-12-23T20:04:24.200Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a71c8fd7c283

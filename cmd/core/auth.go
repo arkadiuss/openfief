@@ -41,6 +41,11 @@ type authConfig struct {
 	// DemoSessions turns the demo authenticator on; it also needs the demo
 	// marker in the database.
 	DemoSessions bool
+	// ApprovalKinds are the kinds of approval the core serves (D-244). No flag
+	// sets them, and serve leaves them empty: until a session that only just
+	// signed in can't add a passkey (D-183), the built-in UI could approve
+	// without the owner (docs/concepts/identity.md, "Approvals").
+	ApprovalKinds identityapp.ApprovalKinds
 }
 
 // newAuthWithOutbox returns the auth use cases over pool, as newAuth makes
@@ -64,7 +69,8 @@ func newAuth(pool *pgxpool.Pool, cfg *authConfig, now func() time.Time, grants *
 	store := identitypg.New(pool)
 	auth, err := identityapp.NewAuth(store, webauthn.New(rpName), identityapp.NewTokens(store, now, nil), demoMarker{pool: pool},
 		identityapp.AuthConfig{Origins: cfg.Origins, Sessions: cfg.Sessions, DemoSessions: cfg.DemoSessions}, now, nil,
-		identityapp.WithGrants(grants), identityapp.WithChangeOutbox(outbox))
+		identityapp.WithGrants(grants), identityapp.WithChangeOutbox(outbox),
+		identityapp.WithApprovalKinds(identitypg.JoinedKinds(joined(pool), cfg.ApprovalKinds)))
 	if err != nil {
 		return nil, fmt.Errorf("auth: %w", err)
 	}

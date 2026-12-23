@@ -26,7 +26,7 @@ type Approve func(ctx context.Context, item *identity.ApprovalItem) error
 
 // ApprovalTaker is the part of the context that asked for an approval in the
 // moment the owner gives it, for the kinds that act on it at once
-// (WithApprovalTaker). It runs in the transaction of the approval, which ctx
+// (ApprovalRules). It runs in the transaction of the approval, which ctx
 // carries, after the signature was verified.
 //
 // It locks its own records first, as a kill does (Approvals.Void), so the two
@@ -45,18 +45,6 @@ type Approve func(ctx context.Context, item *identity.ApprovalItem) error
 // waits to be used, and no rule is checked at the moment the owner gives it.
 type ApprovalTaker interface {
 	TakeApproval(ctx context.Context, request *identity.ApprovalRequest, approve Approve) (identity.ApprovalVerdict, error)
-}
-
-// WithApprovalTaker has taker act on the owner's approvals of kind in the
-// transaction that approves them. An approval of a kind without one waits,
-// approved, for the context that asked to use it (Approvals.Use).
-func WithApprovalTaker(kind identity.ApprovalKind, taker ApprovalTaker) AuthOption {
-	return func(a *Auth) {
-		if a.takers == nil {
-			a.takers = map[identity.ApprovalKind]ApprovalTaker{}
-		}
-		a.takers[kind] = taker
-	}
 }
 
 // takingKey is the context key of the approval being taken, a *taking.

@@ -1189,3 +1189,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1b40923e35a8
+  - type: executable_for
+    from: SYM-approval-identity-app-approvals-test-approvalfixture-serve
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T20:02:17.007Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ecce1e4dc7f
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalending-test-testendcommitswiththeconsumerspart
+    to: TEST-identity-approval-ending-postgres
+    created_at: 2026-12-23T20:03:00.001Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e201875d2849
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalending-test-testjoinedkindsneedthestorestransaction
+    to: TEST-identity-approval-ending-postgres
+    created_at: 2026-12-23T20:03:16.047Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e5826d629b0

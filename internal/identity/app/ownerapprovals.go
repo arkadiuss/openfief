@@ -51,7 +51,7 @@ func (a *Auth) approval(ctx context.Context, id identity.ApprovalID) (identity.A
 }
 
 // openApproval loads the approval id, which the owner must still be able to
-// decide on.
+// decide on, of a kind the core serves.
 func (a *Auth) openApproval(ctx context.Context, id identity.ApprovalID) (identity.Approval, error) {
 	stored, err := a.approval(ctx, id)
 	if err != nil {
@@ -59,6 +59,9 @@ func (a *Auth) openApproval(ctx context.Context, id identity.ApprovalID) (identi
 	}
 	if err := stored.CheckOpen(a.now().UTC()); err != nil {
 		return identity.Approval{}, fmt.Errorf("%w: %w", ErrApprovalNotOpen, err)
+	}
+	if err := a.kinds.check(stored.Request.Item.Kind); err != nil {
+		return identity.Approval{}, fmt.Errorf("approval %s: %w", id, err)
 	}
 	return stored, nil
 }
@@ -225,8 +228,8 @@ func (a *Auth) storeApproval(ctx context.Context, s *identity.Session, stored *i
 		if holdErr := a.holdSession(ctx, s); holdErr != nil {
 			return holdErr
 		}
-		taker, ok := a.takers[stored.Request.Item.Kind]
-		if !ok {
+		taker := a.kinds[stored.Request.Item.Kind].Taker
+		if taker == nil {
 			return a.decide(ctx, s, stored.State, &next, identity.Ref{Kind: identity.RefPasskey, ID: signed.used.ID()})
 		}
 		var takeErr error
@@ -300,8 +303,9 @@ func (a *Auth) approvalSpent(ctx context.Context, s *identity.Session, id identi
 }
 
 // DenyApproval denies the open request id in the owner session of token on the
-// allowed origin text. It needs no passkey: a denial only keeps things as they
-// are.
+// allowed origin text, and has the context that asked let go of what it held
+// for it in the same transaction (ApprovalEnder). It needs no passkey: a denial
+// only keeps things as they are.
 func (a *Auth) DenyApproval(ctx context.Context, origin, token string, id identity.ApprovalID) (identity.Approval, error) {
 	_, s, err := a.sessionOn(ctx, origin, token, identity.SessionScopeOwner)
 	if err != nil {
@@ -318,6 +322,9 @@ func (a *Auth) DenyApproval(ctx context.Context, origin, token string, id identi
 	if err := within(ctx, a.store, func(ctx context.Context) error {
 		if holdErr := a.holdSession(ctx, &s); holdErr != nil {
 			return holdErr
+		}
+		if endErr := a.kinds.ended(ctx, &next); endErr != nil {
+			return endErr
 		}
 		return a.decide(ctx, &s, stored.State, &next)
 	}); err != nil {

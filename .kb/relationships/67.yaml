@@ -1427,3 +1427,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aef63d9832cf
+  - type: covered_by
+    from: SYM-approval-cmd-core-approvals-expireapprovals-insertopts
+    to: TEST-core-approvals
+    created_at: 2026-12-23T20:03:37.956Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-635338d8e1da
+  - type: implements
+    from: SYM-approval-cmd-core-approvals-expireapprovals-insertopts
+    to: REQ-identity-approval-end-told
+    created_at: 2026-12-23T20:03:37.998Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72d5f271bcb8

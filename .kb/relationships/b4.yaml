@@ -1315,3 +1315,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c954c3b66506
+  - type: verified_by
+    from: SCEN-identity-approval-end-told
+    to: TEST-identity-approval-ending-app
+    created_at: 2026-12-23T20:00:13.002Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1fab34d9e8cc
+  - type: verified_by
+    from: SCEN-identity-approval-end-told
+    to: TEST-identity-approval-ending-postgres
+    created_at: 2026-12-23T20:00:13.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d7229fe090c
+  - type: verified_by
+    from: SCEN-identity-approval-end-told
+    to: TEST-core-approvals
+    created_at: 2026-12-23T20:00:13.153Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5db60617d7d5

@@ -2,6 +2,7 @@ package identity
 
 import (
 	"bytes"
+	"cmp"
 	"crypto/sha256"
 	"errors"
 	"fmt"
@@ -197,6 +198,23 @@ func (r *ApprovalRequest) Validate() error {
 // ExpiredAt reports whether r has expired at now: its expiry is the first
 // moment it is no longer good.
 func (r *ApprovalRequest) ExpiredAt(now time.Time) bool { return !now.Before(r.ExpiresAt) }
+
+// ApprovalCursor is a place in a list of requests, which are ordered by expiry,
+// then ID. The zero value is before the first.
+type ApprovalCursor struct {
+	ExpiresAt time.Time
+	ID        ApprovalID
+}
+
+// Cursor returns r's place in a list of requests.
+func (r *ApprovalRequest) Cursor() ApprovalCursor {
+	return ApprovalCursor{ExpiresAt: r.ExpiresAt, ID: r.ID}
+}
+
+// Compare orders places as the list does.
+func (c ApprovalCursor) Compare(other ApprovalCursor) int {
+	return cmp.Or(c.ExpiresAt.Compare(other.ExpiresAt), cmp.Compare(c.ID, other.ID))
+}
 
 // Challenge returns the WebAuthn challenge the owner's passkey signs to approve
 // r: the SHA-256 of the encoding's name, the request's ID, kind, subject,

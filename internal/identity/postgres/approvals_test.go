@@ -91,6 +91,8 @@ type approvalWorld struct {
 	session   string
 	// take is the consumer's part in the approvals of test.order.
 	take func(ctx context.Context, approve app.Approve) (identity.ApprovalVerdict, error)
+	// letGo is the consumer's part in the end of any request; nil notes it.
+	letGo func(ctx context.Context, ended *identity.Approval) error
 
 	mu  sync.Mutex
 	now time.Time
@@ -123,12 +125,13 @@ func newApprovalWorld(t *testing.T) *approvalWorld {
 		t.Fatalf("NewOrigins: %v", err)
 	}
 	ceremonies := webauthn.New("OpenFief")
+	kinds := app.ApprovalKinds{"test.change": {Lifetime: time.Hour, Ender: w}, "test.order": {Lifetime: time.Hour, Taker: w, Ender: w}}
 	cfg := app.AuthConfig{Origins: origins, Sessions: identity.DefaultSessionPolicy()}
 	if w.auth, err = app.NewAuth(w.store, ceremonies, app.NewTokens(w.store, w.clock, nil), nil, cfg, w.clock, nil,
-		app.WithApprovalTaker("test.order", postgres.NewJoinedTaker(w.db, w))); err != nil {
+		app.WithApprovalKinds(postgres.JoinedKinds(w.db, kinds))); err != nil {
 		t.Fatalf("NewAuth: %v", err)
 	}
-	w.approvals = app.NewApprovals(postgres.NewApprovals(w.db), ceremonies, w.db, identity.ApprovalLifetimes{"test.change": time.Hour, "test.order": time.Hour}, w.clock, nil)
+	w.approvals = app.NewApprovals(postgres.NewApprovals(w.db), ceremonies, w.db, kinds, w.clock, nil)
 	l, err := app.IssueEnrollmentLink(t.Context(), w.store, nil, w.clock(), origins, localOrigin(t), 0, identity.Actor{Kind: identity.ActorSystem, ID: identity.SystemActorID})
 	if err != nil {
 		t.Fatalf("IssueEnrollmentLink: %v", err)
@@ -514,14 +517,14 @@ func TestExpireDueInTheStore(t *testing.T) {
 	approved := w.approved(t, testItem("subject-2", "b"))
 	expiry := w.clock().Add(time.Hour)
 	w.set(expiry.Add(-time.Microsecond))
-	if expired, err := w.approvals.ExpireDue(t.Context(), 10); err != nil || len(expired) != 0 {
+	if expired, err := w.approvals.ExpireDue(t.Context()); err != nil || len(expired) != 0 {
 		t.Errorf("ExpireDue before the expiry = %d, %v; want 0", len(expired), err)
 	}
 	w.set(expiry)
 	if open, err := w.store.OpenApprovals(t.Context(), expiry); err != nil || len(open) != 0 {
 		t.Errorf("OpenApprovals at the expiry = %d, %v; want 0", len(open), err)
 	}
-	if expired, err := w.approvals.ExpireDue(t.Context(), 10); err != nil || len(expired) != 2 {
+	if expired, err := w.approvals.ExpireDue(t.Context()); err != nil || len(expired) != 2 {
 		t.Errorf("ExpireDue at the expiry = %d, %v; want 2", len(expired), err)
 	}
 	w.wantState(t, id, identity.ApprovalExpired)

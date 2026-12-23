@@ -54,7 +54,7 @@ func (a *Approvals) Atomically(ctx context.Context, fn func(ctx context.Context)
 	return nil
 }
 
-// JoinedTaker is a taker for app.WithApprovalTaker over this package's Store: the
+// JoinedTaker is a taker for app.WithApprovalKinds over this package's Store: the
 // context it hands on also carries the approval's transaction to db, so the
 // stores of the context that asks, which run on db, write in it.
 type JoinedTaker struct {
@@ -67,7 +67,43 @@ func NewJoinedTaker(db DB, taker app.ApprovalTaker) *JoinedTaker {
 	return &JoinedTaker{db: db, next: taker}
 }
 
-// errNoTransaction reports a taker called outside the store's transaction.
+// JoinedKinds returns kinds for the owner's side (app.WithApprovalKinds over this
+// package's Store): each taker and ender with the Store's transaction joined on
+// db. The consumers' side (NewApprovals over db) is given kinds as they are,
+// since its transactions are on db already.
+func JoinedKinds(db DB, kinds app.ApprovalKinds) app.ApprovalKinds {
+	out := make(app.ApprovalKinds, len(kinds))
+	for kind, rules := range kinds {
+		if rules.Taker != nil {
+			rules.Taker = NewJoinedTaker(db, rules.Taker)
+		}
+		if rules.Ender != nil {
+			rules.Ender = &joinedEnder{db: db, next: rules.Ender}
+		}
+		out[kind] = rules
+	}
+	return out
+}
+
+// joinedEnder is to an ender what JoinedTaker is to a taker.
+type joinedEnder struct {
+	db   DB
+	next app.ApprovalEnder
+}
+
+// ApprovalEnded has the ender act in the transaction ctx carries.
+func (j *joinedEnder) ApprovalEnded(ctx context.Context, ended *identity.Approval) error {
+	c, ok := ctx.Value(txKey{}).(*change)
+	if !ok {
+		return errNoTransaction
+	}
+	if err := j.next.ApprovalEnded(j.db.Join(ctx, c), ended); err != nil {
+		return fmt.Errorf("in the transaction that ends the approval: %w", err)
+	}
+	return nil
+}
+
+// errNoTransaction reports a taker or an ender called outside the store's transaction.
 var errNoTransaction = errors.New("no transaction to join")
 
 // TakeApproval has the taker act in the transaction ctx carries.
@@ -188,10 +224,11 @@ func (t approvalTable) OpenApprovals(ctx context.Context, at time.Time) ([]ident
 }
 
 // DueApprovals returns up to limit pending approvals whose expiry has come by
-// at, the one that expired first first.
-func (t approvalTable) DueApprovals(ctx context.Context, at time.Time, limit int) ([]identity.Approval, error) {
+// at, in the order of their cursors, from the one that follows after.
+func (t approvalTable) DueApprovals(ctx context.Context, at time.Time, after identity.ApprovalCursor, limit int) ([]identity.Approval, error) {
 	return t.many(ctx, `SELECT `+approvalColumns+` FROM identity.approvals
-		WHERE state IN ('open', 'approved') AND expires_at <= $1 ORDER BY expires_at, id LIMIT $2`, at, limit)
+		WHERE state IN ('open', 'approved') AND expires_at <= $1 AND (expires_at, id) > ($2, $3) ORDER BY expires_at, id LIMIT $4`,
+		at, after.ExpiresAt, string(after.ID), limit)
 }
 
 // one returns the approval sql finds, or an error wrapping

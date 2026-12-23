@@ -1413,3 +1413,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d5b0fd995f2c
+  - type: covered_by
+    from: SYM-approval-identity-approval-approvalcursor-compare
+    to: TEST-identity-approval-ending-app
+    created_at: 2026-12-23T20:00:34.855Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7261aca6b1e6
+  - type: implements
+    from: SYM-approval-identity-approval-approvalcursor-compare
+    to: REQ-identity-approval-end-told
+    created_at: 2026-12-23T20:00:34.898Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0569d83fe970
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-joinedender
+    to: TEST-identity-approval-ending-postgres
+    created_at: 2026-12-23T20:02:27.668Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd4ba651f55c
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-joinedender
+    to: REQ-identity-approval-end-told
+    created_at: 2026-12-23T20:02:27.709Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e91af541b14

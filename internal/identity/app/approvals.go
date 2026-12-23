@@ -1,6 +1,7 @@
 package app
 
 import (
+	"cmp"
 	"context"
 	"crypto/rand"
 	"encoding/hex"
@@ -20,33 +21,33 @@ import (
 // BeginApproval, FinishApproval, DenyApproval). No plugin, agent or token
 // reaches either.
 type Approvals struct {
-	store     ApprovalStore
-	verifier  ApprovalVerifier
-	audit     EntryQueue
-	lifetimes identity.ApprovalLifetimes
-	now       func() time.Time
-	random    io.Reader
+	store    ApprovalStore
+	verifier ApprovalVerifier
+	audit    EntryQueue
+	kinds    ApprovalKinds
+	now      func() time.Time
+	random   io.Reader
 }
 
-// NewApprovals returns the use cases over store, for the kinds lifetimes names,
+// NewApprovals returns the use cases over store, for the kinds the core serves,
 // reading the time from now and IDs from random; a nil random is
 // crypto/rand.Reader. Each step's audit entry is enqueued in audit in the
 // step's transaction.
-func NewApprovals(store ApprovalStore, verifier ApprovalVerifier, audit EntryQueue, lifetimes identity.ApprovalLifetimes, now func() time.Time, random io.Reader) *Approvals {
+func NewApprovals(store ApprovalStore, verifier ApprovalVerifier, audit EntryQueue, kinds ApprovalKinds, now func() time.Time, random io.Reader) *Approvals {
 	if random == nil {
 		random = rand.Reader
 	}
-	return &Approvals{store: store, verifier: verifier, audit: audit, lifetimes: maps.Clone(lifetimes), now: now, random: random}
+	return &Approvals{store: store, verifier: verifier, audit: audit, kinds: maps.Clone(kinds), now: now, random: random}
 }
 
 // Request asks the owner to approve item, until its kind's lifetime ends or
 // until, when that is given and earlier. A pending approval of the same kind for
 // the same subject, open or approved and not used, is superseded: only the
 // latest request can be approved and used. Inside the caller's transaction it
-// is part of it.
+// is part of it, and the caller locked its own records first.
 func (a *Approvals) Request(ctx context.Context, item *identity.ApprovalItem, until time.Time) (identity.ApprovalRequest, error) {
 	now := a.now().UTC()
-	expires, err := a.lifetimes.Expiry(item.Kind, now, until)
+	expires, err := a.kinds.lifetimes().Expiry(item.Kind, now, until)
 	if err != nil {
 		return identity.ApprovalRequest{}, fmt.Errorf("requesting an approval: %w", err)
 	}
@@ -195,33 +196,52 @@ func (a *Approvals) Approval(ctx context.Context, id identity.ApprovalID) (ident
 	return stored, nil
 }
 
-// ExpireDue marks up to limit pending approvals whose expiry has come as
-// expired, each in its own transaction with its audit entry, and returns those
-// it marked. Nothing depends on it having run: an approval past its expiry is
-// refused whatever its state says. One that something else moved meanwhile is
-// left out.
-func (a *Approvals) ExpireDue(ctx context.Context, limit int) ([]identity.Approval, error) {
-	now := a.now().UTC()
-	due, err := a.store.DueApprovals(ctx, now, limit)
-	if err != nil {
-		return nil, fmt.Errorf("listing the approvals that expired: %w", err)
-	}
-	var out []identity.Approval
-	for i := range due {
-		expired, err := due[i].Expire(now)
+// expirePage is how many expired approvals ExpireDue reads at a time.
+const expirePage = 100
+
+// ExpireDue ends every pending approval whose expiry has come as expired, one by
+// one, each in a transaction of its own with what the context that asked lets go
+// of (ApprovalEnder) and its audit entry, and returns those it ended. No refusal
+// waits for it: an approval past its expiry can't be approved or used whatever
+// its state says.
+//
+// One that fails stays as it was for the next run, and the others are ended
+// all the same: the error says how many failed, and the first one's. Several
+// replicas may run it at once: one that something else ended meanwhile, another
+// run or an approval that came just before the expiry, is left as that left it,
+// with nothing let go of twice.
+func (a *Approvals) ExpireDue(ctx context.Context) ([]identity.ApprovalID, error) {
+	var (
+		now    = a.now().UTC()
+		after  identity.ApprovalCursor
+		ended  []identity.ApprovalID
+		failed int
+		first  error
+	)
+	for {
+		due, err := a.store.DueApprovals(ctx, now, after, expirePage)
 		if err != nil {
-			return out, fmt.Errorf("expiring approval %s: %w", due[i].Request.ID, err)
+			return ended, fmt.Errorf("listing the approvals that expired: %w", err)
 		}
-		err = within(ctx, a.store, func(ctx context.Context) error { return a.move(ctx, due[i].State, &expired, now) })
-		if errors.Is(err, ErrApprovalMoved) {
-			continue
+		for i := range due {
+			done, err := a.expire(ctx, &due[i], now)
+			switch {
+			case done:
+				ended = append(ended, due[i].Request.ID)
+			case err != nil:
+				failed++
+				first = cmp.Or(first, err)
+			}
 		}
-		if err != nil {
-			return out, fmt.Errorf("expiring approval %s: %w", due[i].Request.ID, err)
+		if len(due) < expirePage {
+			break
 		}
-		out = append(out, expired)
+		after = due[len(due)-1].Request.Cursor()
 	}
-	return out, nil
+	if first != nil {
+		return ended, fmt.Errorf("%d expired approvals did not end, the first: %w", failed, first)
+	}
+	return ended, nil
 }
 
 // checkEntered returns nil when the audit log holds the owner's approval stored.
@@ -234,6 +254,26 @@ func (a *Approvals) checkEntered(ctx context.Context, stored *identity.Approval)
 		return fmt.Errorf("%w: the audit log has no entry of the owner approving %s", identity.ErrNotApproved, stored.Request.ID)
 	}
 	return nil
+}
+
+// expire ends stored, whose expiry has come by now, in a transaction of its own,
+// and reports whether it did: not when something else ended it first.
+func (a *Approvals) expire(ctx context.Context, stored *identity.Approval, now time.Time) (bool, error) {
+	id := stored.Request.ID
+	expired, err := stored.Expire(now)
+	if err != nil {
+		return false, fmt.Errorf("expiring approval %s: %w", id, err)
+	}
+	err = within(ctx, a.store, func(ctx context.Context) error { return a.end(ctx, stored.State, &expired, now) })
+	if err == nil {
+		return true, nil
+	}
+	// The context's part runs before the approval is held, so when something else
+	// ended the approval meanwhile it may be what failed, finding nothing to let go.
+	if current, readErr := a.store.Approval(ctx, id); readErr == nil && !current.State.Pending() {
+		return false, nil
+	}
+	return false, fmt.Errorf("expiring approval %s: %w", id, err)
 }
 
 // supersede ends the pending approval of item's kind for its subject, if there
@@ -255,7 +295,16 @@ func (a *Approvals) drop(ctx context.Context, stored *identity.Approval, to iden
 	if err != nil {
 		return fmt.Errorf("approval %s: %w", stored.Request.ID, err)
 	}
-	return a.move(ctx, stored.State, &next, now)
+	return a.end(ctx, stored.State, &next, now)
+}
+
+// end has the context that asked let go of next, which ends without its change,
+// and stores it with its audit entry.
+func (a *Approvals) end(ctx context.Context, was identity.ApprovalState, next *identity.Approval, now time.Time) error {
+	if err := a.kinds.ended(ctx, next); err != nil {
+		return err
+	}
+	return a.move(ctx, was, next, now)
 }
 
 // move stores next, the step at now from the state was, with its audit entry.

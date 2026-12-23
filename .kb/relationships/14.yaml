@@ -1399,3 +1399,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0599e82bec22
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-expiredue
+    to: TEST-identity-approval-ending-app
+    created_at: 2026-12-23T20:02:00.779Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d144defce3d
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-expiredue
+    to: TEST-identity-approval-ending-postgres
+    created_at: 2026-12-23T20:02:00.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30c1660c4bae
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-expiredue
+    to: REQ-identity-approval-end-told
+    created_at: 2026-12-23T20:02:00.842Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85b852fb1ec0

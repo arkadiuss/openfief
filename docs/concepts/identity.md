@@ -233,7 +233,7 @@ sequenceDiagram
 
 **After a restore.** A database restored from a backup brings approvals back as they were then: one that was used, withdrawn or voided since is approved and unused again. The core can't tell, so whoever restores withdraws every unused approval before the core acts on any.
 
-**Checked once more as the owner approves.** A consumer may act at once, in the transaction that approves: it registers an [`ApprovalTaker`](../../internal/identity/app/approvaltaking.go) for its kind (`WithApprovalTaker`), which `FinishApproval` calls after the signature was verified. The taker checks its rules again and answers one of three ways:
+**Checked once more as the owner approves.** A consumer may act at once, in the transaction that approves: it registers an [`ApprovalTaker`](../../internal/identity/app/approvaltaking.go) for its kind (`ApprovalRules`), which `FinishApproval` calls after the signature was verified. The taker checks its rules again and answers one of three ways:
 
 | Answer | What the consumer wrote | The request | The signature |
 |---|---|---|---|
@@ -243,11 +243,17 @@ sequenceDiagram
 
 An error rolls back everything, and the request stays open too. Whatever the answer, the ceremony was taken before, so its signature is spent, which the audit log says (`approval_not_taken`): the owner approves an open request again with a new challenge. The taker's `approve` refuses a context that isn't of the approval's transaction. This follows a proposal, not a decision. A kind without a taker waits, `approved`, for `Use`, and no rule is checked at the moment the owner approves, so a kind that authorizes orders must have one.
 
+**Every end reaches the consumer.** A consumer may hold something for a request, such as an order's reservation. So for each kind it gives an [`ApprovalEnder`](../../internal/identity/app/approvalkinds.go) next to the taker, which is told of every request that ends without its change: denied, expired, superseded or withdrawn, whoever ended it. It runs in the transaction that ends the request, so the end and what the consumer lets go of commit together or not at all. Like a taker, it locks its own records first. If it fails, the request stays as it was: the denial or the withdrawal fails, and an expiry is tried again.
+
+Expired requests are ended by a job of the core, `identity.expire_approvals`, at its start and every minute ([approvals.go](../../cmd/core/approvals.go)). It ends them one by one, each in its own transaction, and passes over one that fails, which stays for the next run and still can't be approved or used. Two replicas, or the job and an approval given just before the expiry, may meet: the second finds the request ended, and what its consumer had let go of rolls back.
+
+The core's owner side and its consumers are given the same `ApprovalKinds`, a kind's lifetime, taker and ender in one place, and refuse to begin or end a request of a kind that isn't there.
+
 **What a kill ends.** `Approvals.Void` ends what is pending for the subjects a consumer names, open or approved and not used, inside the consumer's own transaction. An approval being finished at that moment waits for the kill and is refused, or was first and is then voided, unless its change is already made. A taker and a kill both lock the consumer's records first and the approval after, so neither waits for the other in a circle.
 
 **Changed content is a new request.** A pending request never changes: a trigger refuses it. A new request for the same kind and subject supersedes the pending one, whether it was open or approved, and a partial unique index allows only one pending at a time.
 
-**Lifetimes.** An approval is refused from the moment of its expiry on, to approve and to use. Each kind's lifetime is a parameter the core is started with, and the consumer may give an earlier end, or, for a kind without a lifetime, must give one. The values are a proposal to the author, not decided. `ExpireDue` marks what expired, for the log and the list; no refusal waits for it.
+**Lifetimes.** An approval is refused from the moment of its expiry on, to approve and to use. Each kind's lifetime is a parameter the core is started with, and the consumer may give an earlier end, or, for a kind without a lifetime, must give one. The values are a proposal to the author, not decided. No refusal waits for anything to mark an approval as expired.
 
 **Evidence.** An approved request keeps the nonce, the origin, the credential ID, the public key as it was then, the authenticator data, the client data and the signature. `VerifyApproval` in [webauthn/approval.go](../../internal/identity/webauthn/approval.go) is a pure function over the request and that evidence: it needs no browser, session or passkey, and still verifies after the passkey is removed. It shows that the holder of that public key's passkey signed this content. That the key was the owner's rests on the check made when it was approved and on the audit entry, which names the passkey.
 

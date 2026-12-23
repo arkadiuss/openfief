@@ -36,6 +36,8 @@ type approvalFixture struct {
 	approvals *app.Approvals
 	dev       *virtual.Authenticator
 	token     string
+	// ended is the consumer's part in the end of requests of kindChange.
+	ended *enders
 }
 
 func newApprovalFixture(t *testing.T) *approvalFixture {
@@ -47,11 +49,15 @@ func newApprovalFixture(t *testing.T) *approvalFixture {
 func approvalsOn(t *testing.T, f *authFixture) *approvalFixture {
 	t.Helper()
 	dev, ns := f.enroll(t)
-	lifetimes := identity.ApprovalLifetimes{kindChange: lifetime, kindTold: 0}
-	return &approvalFixture{
-		authFixture: f, dev: dev, token: ns.Token,
-		approvals: app.NewApprovals(f.store, webauthn.New("OpenFief"), f.store, lifetimes, f.clock.now, nil),
-	}
+	out := &approvalFixture{authFixture: f, dev: dev, token: ns.Token, ended: &enders{}}
+	out.serve(app.ApprovalKinds{kindChange: {Lifetime: lifetime, Ender: out.ended}, kindTold: {}})
+	return out
+}
+
+// serve has both sides serve kinds.
+func (f *approvalFixture) serve(kinds app.ApprovalKinds) {
+	app.WithApprovalKinds(kinds)(f.auth)
+	f.approvals = app.NewApprovals(f.store, webauthn.New("OpenFief"), f.store, kinds, f.clock.now, nil)
 }
 
 // changeItem returns the item of a change of subject to to.
@@ -284,28 +290,6 @@ func TestApprovalExpires(t *testing.T) {
 	wantErr(t, "denying at the expiry", err, identity.ErrApprovalExpired)
 	f.wantUse(t, "it at the expiry", used, changeItem("subject-2", "b"), identity.ErrApprovalExpired)
 	f.wantOpen(t)
-}
-
-// TestExpireDue checks that the sweep marks what expired, open or approved, up
-// to its limit, with an audit entry each, and nothing before the expiry.
-func TestExpireDue(t *testing.T) {
-	t.Parallel()
-	f := newApprovalFixture(t)
-	ids := []identity.ApprovalID{f.request(t, changeItem("subject-1", "b")), f.request(t, changeItem("subject-2", "b")), f.request(t, changeItem("subject-3", "b"))}
-	f.approve(t, ids[2])
-	for _, sweep := range []struct {
-		at   time.Duration
-		want int
-	}{{lifetime - time.Microsecond, 0}, {lifetime, 2}, {lifetime, 1}, {lifetime, 0}} {
-		f.clock.set(authStart().Add(sweep.at))
-		if expired, err := f.approvals.ExpireDue(t.Context(), 2); err != nil || len(expired) != sweep.want {
-			t.Errorf("ExpireDue(2) after %s = %d, %v; want %d", sweep.at, len(expired), err, sweep.want)
-		}
-	}
-	for _, id := range ids {
-		f.wantState(t, id, identity.ApprovalExpired)
-	}
-	f.wantEntries(t, ids[0], "system approval_requested ok", "system approval_expired ok")
 }
 
 // TestRequestLifetimes checks that a consumer's own expiry counts and that an

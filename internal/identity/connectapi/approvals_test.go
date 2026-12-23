@@ -97,7 +97,8 @@ func newApprovalService(t *testing.T, token string) approvalClient {
 		t.Fatalf("NewOrigins: %v", err)
 	}
 	auth, err := app.NewAuth(store, webauthn.New("OpenFief"), nil, marked{},
-		app.AuthConfig{Origins: origins, Sessions: identity.DefaultSessionPolicy()}, func() time.Time { return at }, nil)
+		app.AuthConfig{Origins: origins, Sessions: identity.DefaultSessionPolicy()}, func() time.Time { return at }, nil,
+		app.WithApprovalKinds(app.ApprovalKinds{"test.change": {Lifetime: time.Hour}}))
 	if err != nil {
 		t.Fatalf("NewAuth: %v", err)
 	}

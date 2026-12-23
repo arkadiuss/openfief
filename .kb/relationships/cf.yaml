@@ -1497,3 +1497,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-00c42e0e7661
+  - type: covered_by
+    from: SYM-approval-cmd-core-approvals-approvalsworker-timeout
+    to: TEST-core-approvals
+    created_at: 2026-12-23T20:03:53.076Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e650f5009db9
+  - type: implements
+    from: SYM-approval-cmd-core-approvals-approvalsworker-timeout
+    to: REQ-identity-approval-end-told
+    created_at: 2026-12-23T20:03:53.118Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50f59a65318c

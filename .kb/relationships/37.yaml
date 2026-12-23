@@ -1378,3 +1378,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-977b57400baf
+  - type: covered_by
+    from: SYM-approval-cmd-core-approvals-expirer
+    to: TEST-core-approvals
+    created_at: 2026-12-23T20:03:42.885Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6656659cb4c0
+  - type: implements
+    from: SYM-approval-cmd-core-approvals-expirer
+    to: REQ-identity-approval-end-told
+    created_at: 2026-12-23T20:03:42.924Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5b0b0286997

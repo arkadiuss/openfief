@@ -1392,3 +1392,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-431e18e21269
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalending-test-testtworeplicasexpire
+    to: TEST-identity-approval-ending-postgres
+    created_at: 2026-12-23T20:03:05.408Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4390b0e3e9f8

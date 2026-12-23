@@ -269898,6 +269898,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-identity-approval-app
+      - type: covered_by
+        target: TEST-identity-approval-ending-app
+      - type: covered_by
+        target: TEST-identity-approval-ending-postgres
+      - type: implements
+        target: REQ-identity-approval-end-told
       - type: implements
         target: REQ-identity-approval-expires
   - id: SYM-approval-identity-app-approvals-approvals-supersede
@@ -270385,17 +270391,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-identity-approval-app
-  - id: SYM-approval-identity-app-approvals-test-testexpiredue
-    title: TestExpireDue
-    status: active
-    sourceFile: internal/identity/app/approvals_test.go
-    origin:
-      kind: agent
-      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
-      recorded_at: 2026-12-23T17:43:44.176Z
-    relationships:
-      - type: executable_for
-        target: TEST-identity-approval-app
   - id: SYM-approval-identity-app-approvals-test-testrequestlifetimes
     title: TestRequestLifetimes
     status: active
@@ -270781,7 +270776,13 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-identity-approval-ending-app
+      - type: covered_by
+        target: TEST-identity-approval-ending-postgres
+      - type: covered_by
         target: TEST-identity-approval-postgres
+      - type: implements
+        target: REQ-identity-approval-end-told
       - type: implements
         target: REQ-identity-approval-expires
   - id: SYM-approval-identity-postgres-approvals-approvaltable-one
@@ -271442,20 +271443,6 @@ symbols:
       recorded_at: 2026-12-23T18:19:55.645Z
     symbol_role: type-shape
     granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-identity-approval-taking-app
-      - type: implements
-        target: REQ-identity-approval-rules-checked-again
-  - id: SYM-approval-identity-app-approvaltaking-withapprovaltaker
-    title: WithApprovalTaker
-    status: active
-    sourceFile: internal/identity/app/approvaltaking.go
-    origin:
-      kind: agent
-      ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
-      recorded_at: 2026-12-23T18:20:04.955Z
-    symbol_role: behavioral
     relationships:
       - type: covered_by
         target: TEST-identity-approval-taking-app
@@ -274503,3 +274490,630 @@ symbols:
         target: TEST-identity-approval-taking-app
       - type: implements
         target: REQ-identity-approval-rules-checked-again
+  - id: SYM-approval-identity-approval-approvalcursor
+    title: ApprovalCursor
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:00:21.200Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-end-told
+  - id: SYM-approval-identity-approval-approvalrequest-cursor
+    title: ApprovalRequest.Cursor
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:00:26.433Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-ending-app
+      - type: implements
+        target: REQ-identity-approval-end-told
+  - id: SYM-approval-identity-approval-approvalcursor-compare
+    title: ApprovalCursor.Compare
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:00:31.853Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-ending-app
+      - type: implements
+        target: REQ-identity-approval-end-told
+  - id: SYM-approval-identity-app-approvalkinds-approvalkinds
+    title: ApprovalKinds
+    status: active
+    sourceFile: internal/identity/app/approvalkinds.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:00:37.190Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-ending-app
+      - type: implements
+        target: REQ-identity-approval-end-told
+  - id: SYM-approval-identity-app-approvalkinds-approvalrules
+    title: ApprovalRules
+    status: active
+    sourceFile: internal/identity/app/approvalkinds.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:00:42.229Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-ending-app
+      - type: implements
+        target: REQ-identity-approval-end-told
+  - id: SYM-approval-identity-app-approvalkinds-approvalender
+    title: ApprovalEnder
+    status: active
+    sourceFile: internal/identity/app/approvalkinds.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:00:47.252Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-ending-app
+      - type: implements
+        target: REQ-identity-approval-end-told
+  - id: SYM-approval-identity-app-approvalkinds-withapprovalkinds
+    title: WithApprovalKinds
+    status: active
+    sourceFile: internal/identity/app/approvalkinds.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:00:52.532Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-ending-app
+      - type: implements
+        target: REQ-identity-approval-end-told
+  - id: SYM-approval-identity-app-approvalkinds-approvalkinds-lifetimes
+    title: ApprovalKinds.lifetimes
+    status: active
+    sourceFile: internal/identity/app/approvalkinds.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:00:57.818Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-ending-app
+      - type: implements
+        target: REQ-identity-approval-end-told
+  - id: SYM-approval-identity-app-approvalkinds-approvalkinds-check
+    title: ApprovalKinds.check
+    status: active
+    sourceFile: internal/identity/app/approvalkinds.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:01:02.912Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-ending-app
+      - type: implements
+        target: REQ-identity-approval-end-told
+  - id: SYM-approval-identity-app-approvalkinds-approvalkinds-ended
+    title: ApprovalKinds.ended
+    status: active
+    sourceFile: internal/identity/app/approvalkinds.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:01:07.922Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-ending-app
+      - type: implements
+        target: REQ-identity-approval-end-told
+  - id: SYM-approval-identity-app-approvalending-test-enders
+    title: enders
+    status: active
+    sourceFile: internal/identity/app/approvalending_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:01:13.331Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-ending-app
+  - id: SYM-approval-identity-app-approvalending-test-enders-approvalended
+    title: enders.ApprovalEnded
+    status: active
+    sourceFile: internal/identity/app/approvalending_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:01:19.008Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-ending-app
+  - id: SYM-approval-identity-app-approvalending-test-end
+    title: end
+    status: active
+    sourceFile: internal/identity/app/approvalending_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:01:24.167Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-ending-app
+  - id: SYM-approval-identity-app-approvalending-test-ends
+    title: ends
+    status: active
+    sourceFile: internal/identity/app/approvalending_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:01:29.555Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-ending-app
+  - id: SYM-approval-identity-app-approvalending-test-testeveryendreachestheconsumer
+    title: TestEveryEndReachesTheConsumer
+    status: active
+    sourceFile: internal/identity/app/approvalending_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:01:35.148Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-ending-app
+  - id: SYM-approval-identity-app-approvalending-test-testchangemadeisnoend
+    title: TestChangeMadeIsNoEnd
+    status: active
+    sourceFile: internal/identity/app/approvalending_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:01:41.428Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-ending-app
+  - id: SYM-approval-identity-app-approvalending-test-testexpiredue
+    title: TestExpireDue
+    status: active
+    sourceFile: internal/identity/app/approvalending_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:01:47.015Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-ending-app
+  - id: SYM-approval-identity-app-approvalending-test-testkindthecoredoesnotserve
+    title: TestKindTheCoreDoesNotServe
+    status: active
+    sourceFile: internal/identity/app/approvalending_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:01:52.635Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-ending-app
+  - id: SYM-approval-identity-app-approvals-approvals-expire
+    title: Approvals.expire
+    status: active
+    sourceFile: internal/identity/app/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:02:03.245Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-ending-app
+      - type: covered_by
+        target: TEST-identity-approval-ending-postgres
+      - type: implements
+        target: REQ-identity-approval-end-told
+  - id: SYM-approval-identity-app-approvals-approvals-end
+    title: Approvals.end
+    status: active
+    sourceFile: internal/identity/app/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:02:08.639Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-ending-app
+      - type: covered_by
+        target: TEST-identity-approval-ending-postgres
+      - type: implements
+        target: REQ-identity-approval-end-told
+  - id: SYM-approval-identity-app-approvals-test-approvalfixture-serve
+    title: approvalFixture.serve
+    status: active
+    sourceFile: internal/identity/app/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:02:14.100Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-app
+  - id: SYM-approval-identity-postgres-approvals-joinedkinds
+    title: JoinedKinds
+    status: active
+    sourceFile: internal/identity/postgres/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:02:19.446Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-ending-postgres
+      - type: implements
+        target: REQ-identity-approval-end-told
+  - id: SYM-approval-identity-postgres-approvals-joinedender
+    title: joinedEnder
+    status: active
+    sourceFile: internal/identity/postgres/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:02:24.657Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-ending-postgres
+      - type: implements
+        target: REQ-identity-approval-end-told
+  - id: SYM-approval-identity-postgres-approvals-joinedender-approvalended
+    title: joinedEnder.ApprovalEnded
+    status: active
+    sourceFile: internal/identity/postgres/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:02:30.091Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-ending-postgres
+      - type: implements
+        target: REQ-identity-approval-end-told
+  - id: SYM-approval-identity-postgres-approvalending-test-approvalworld-approvalended
+    title: approvalWorld.ApprovalEnded
+    status: active
+    sourceFile: internal/identity/postgres/approvalending_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:02:40.793Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-ending-postgres
+  - id: SYM-approval-identity-postgres-approvalending-test-endedline
+    title: endedLine
+    status: active
+    sourceFile: internal/identity/postgres/approvalending_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:02:46.157Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-ending-postgres
+  - id: SYM-approval-identity-postgres-approvalending-test-approvalworld-wantletgo
+    title: approvalWorld.wantLetGo
+    status: active
+    sourceFile: internal/identity/postgres/approvalending_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:02:51.515Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-ending-postgres
+  - id: SYM-approval-identity-postgres-approvalending-test-testendcommitswiththeconsumerspart
+    title: TestEndCommitsWithTheConsumersPart
+    status: active
+    sourceFile: internal/identity/postgres/approvalending_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:02:57.106Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-ending-postgres
+  - id: SYM-approval-identity-postgres-approvalending-test-testtworeplicasexpire
+    title: TestTwoReplicasExpire
+    status: active
+    sourceFile: internal/identity/postgres/approvalending_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:03:02.431Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-ending-postgres
+  - id: SYM-approval-identity-postgres-approvalending-test-testexpiryagainstanapprovalbeingtaken
+    title: TestExpiryAgainstAnApprovalBeingTaken
+    status: active
+    sourceFile: internal/identity/postgres/approvalending_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:03:07.834Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-ending-postgres
+  - id: SYM-approval-identity-postgres-approvalending-test-testjoinedkindsneedthestorestransaction
+    title: TestJoinedKindsNeedTheStoresTransaction
+    status: active
+    sourceFile: internal/identity/postgres/approvalending_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:03:13.074Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-ending-postgres
+  - id: SYM-approval-cmd-core-approvals-newapprovals
+    title: newApprovals
+    status: active
+    sourceFile: cmd/core/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:03:19.036Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approvals
+      - type: implements
+        target: REQ-identity-approval-end-told
+  - id: SYM-approval-cmd-core-approvals-expireapprovals
+    title: expireApprovals
+    status: active
+    sourceFile: cmd/core/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:03:24.192Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-approvals
+      - type: implements
+        target: REQ-identity-approval-end-told
+  - id: SYM-approval-cmd-core-approvals-expireapprovals-kind
+    title: expireApprovals.Kind
+    status: active
+    sourceFile: cmd/core/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:03:29.498Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approvals
+      - type: implements
+        target: REQ-identity-approval-end-told
+  - id: SYM-approval-cmd-core-approvals-expireapprovals-insertopts
+    title: expireApprovals.InsertOpts
+    status: active
+    sourceFile: cmd/core/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:03:35.092Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approvals
+      - type: implements
+        target: REQ-identity-approval-end-told
+  - id: SYM-approval-cmd-core-approvals-expirer
+    title: expirer
+    status: active
+    sourceFile: cmd/core/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:03:40.138Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-approvals
+      - type: implements
+        target: REQ-identity-approval-end-told
+  - id: SYM-approval-cmd-core-approvals-approvalsworker
+    title: approvalsWorker
+    status: active
+    sourceFile: cmd/core/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:03:45.065Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-approvals
+      - type: implements
+        target: REQ-identity-approval-end-told
+  - id: SYM-approval-cmd-core-approvals-approvalsworker-timeout
+    title: approvalsWorker.Timeout
+    status: active
+    sourceFile: cmd/core/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:03:50.260Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approvals
+      - type: implements
+        target: REQ-identity-approval-end-told
+  - id: SYM-approval-cmd-core-approvals-approvalsworker-work
+    title: approvalsWorker.Work
+    status: active
+    sourceFile: cmd/core/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:03:55.527Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approvals
+      - type: implements
+        target: REQ-identity-approval-end-told
+  - id: SYM-approval-cmd-core-approvals-approvalsjob
+    title: approvalsJob
+    status: active
+    sourceFile: cmd/core/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:04:00.863Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approvals
+      - type: implements
+        target: REQ-identity-approval-end-told
+  - id: SYM-approval-cmd-core-approvals-test-letgo
+    title: letGo
+    status: active
+    sourceFile: cmd/core/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:04:05.999Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals
+  - id: SYM-approval-cmd-core-approvals-test-letgo-approvalended
+    title: letGo.ApprovalEnded
+    status: active
+    sourceFile: cmd/core/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:04:11.254Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals
+  - id: SYM-approval-cmd-core-approvals-test-letgo-wanttold
+    title: letGo.wantTold
+    status: active
+    sourceFile: cmd/core/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:04:16.428Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals
+  - id: SYM-approval-cmd-core-approvals-test-testendsreachthecontextonarealcore
+    title: TestEndsReachTheContextOnARealCore
+    status: active
+    sourceFile: cmd/core/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:04:21.612Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals
+  - id: SYM-approval-cmd-core-approvals-test-awaitjobdone
+    title: awaitJobDone
+    status: active
+    sourceFile: cmd/core/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:04:26.516Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals
+  - id: SYM-approval-cmd-core-approvals-test-failingexpirer
+    title: failingExpirer
+    status: active
+    sourceFile: cmd/core/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:04:31.418Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals
+  - id: SYM-approval-cmd-core-approvals-test-failingexpirer-expiredue
+    title: failingExpirer.ExpireDue
+    status: active
+    sourceFile: cmd/core/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:04:36.549Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals
+  - id: SYM-approval-cmd-core-approvals-test-testexpiryfailureisreportedwithoutitstext
+    title: TestExpiryFailureIsReportedWithoutItsText
+    status: active
+    sourceFile: cmd/core/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:04:41.723Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals
+  - id: SYM-approval-cmd-core-approvals-test-testserveasksfornoapprovals
+    title: TestServeAsksForNoApprovals
+    status: active
+    sourceFile: cmd/core/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decision D-244, docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T20:04:47.538Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals

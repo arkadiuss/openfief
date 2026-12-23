@@ -993,3 +993,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-61d2ea18e7fe
+  - type: covered_by
+    from: SYM-approval-cmd-core-approvals-newapprovals
+    to: TEST-core-approvals
+    created_at: 2026-12-23T20:03:21.941Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e650ff645dbf
+  - type: implements
+    from: SYM-approval-cmd-core-approvals-newapprovals
+    to: REQ-identity-approval-end-told
+    created_at: 2026-12-23T20:03:21.974Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10acf277d04f

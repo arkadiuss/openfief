@@ -52,8 +52,8 @@ type ApprovalStore interface {
 	// one that expires first first.
 	OpenApprovals(ctx context.Context, at time.Time) ([]identity.Approval, error)
 	// DueApprovals returns up to limit pending approvals whose expiry has come
-	// by at, the one that expired first first.
-	DueApprovals(ctx context.Context, at time.Time, limit int) ([]identity.Approval, error)
+	// by at, in the order of their cursors, from the one that follows after.
+	DueApprovals(ctx context.Context, at time.Time, after identity.ApprovalCursor, limit int) ([]identity.Approval, error)
 }
 
 // ApprovalVerifier checks the evidence of an approval again.

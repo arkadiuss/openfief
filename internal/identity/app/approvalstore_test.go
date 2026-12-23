@@ -1,7 +1,6 @@
 package app_test
 
 import (
-	"cmp"
 	"context"
 	"slices"
 	"time"
@@ -66,8 +65,10 @@ func (m *memAuthStore) OpenApprovals(_ context.Context, at time.Time) ([]identit
 	}), nil
 }
 
-func (m *memAuthStore) DueApprovals(_ context.Context, at time.Time, limit int) ([]identity.Approval, error) {
-	due := m.approvalsWhere(func(a *identity.Approval) bool { return a.State.Pending() && a.Request.ExpiredAt(at) })
+func (m *memAuthStore) DueApprovals(_ context.Context, at time.Time, after identity.ApprovalCursor, limit int) ([]identity.Approval, error) {
+	due := m.approvalsWhere(func(a *identity.Approval) bool {
+		return a.State.Pending() && a.Request.ExpiredAt(at) && a.Request.Cursor().Compare(after) > 0
+	})
 	return due[:min(limit, len(due))], nil
 }
 
@@ -82,7 +83,7 @@ func (m *memAuthStore) approvalsWhere(keep func(*identity.Approval) bool) []iden
 		}
 	}
 	slices.SortFunc(out, func(a, b identity.Approval) int {
-		return cmp.Or(a.Request.ExpiresAt.Compare(b.Request.ExpiresAt), cmp.Compare(a.Request.ID, b.Request.ID))
+		return a.Request.Cursor().Compare(b.Request.Cursor())
 	})
 	return out
 }

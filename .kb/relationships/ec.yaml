@@ -1581,3 +1581,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1b88be6c9c74
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable-dueapprovals
+    to: TEST-identity-approval-ending-app
+    created_at: 2026-12-23T20:02:38.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df890304dfa6
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable-dueapprovals
+    to: TEST-identity-approval-ending-postgres
+    created_at: 2026-12-23T20:02:38.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de0fdf55e474
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-approvaltable-dueapprovals
+    to: REQ-identity-approval-end-told
+    created_at: 2026-12-23T20:02:38.384Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9316f98e5fcf
