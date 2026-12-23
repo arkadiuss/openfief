@@ -3,6 +3,7 @@ package execution_test
 import (
 	"errors"
 	"fmt"
+	"reflect"
 	"slices"
 	"testing"
 	"time"
@@ -58,7 +59,7 @@ func ruleState(t *testing.T) *execution.RuleState {
 	return &execution.RuleState{
 		Fief:      activeFief(t),
 		Now:       ruleNow(),
-		Quotes:    map[ledger.Instrument]fiefs.Quote{instrument(t): {Price: pln(t, "100"), CurrentTradingDay: true}},
+		Quotes:    map[ledger.Instrument]fiefs.Quote{instrument(t): {Price: pln(t, "100"), Basis: fiefs.QuoteSession}},
 		Turnovers: map[ledger.Instrument]execution.Turnover{instrument(t): traded(t, "50000")},
 		Activity:  &execution.Activity{},
 	}
@@ -79,12 +80,16 @@ type ruleCase struct {
 	allow  bool
 }
 
-// checkRule evaluates the built-in rule id on each case, with the parameters
-// of ruleParams where a case has none of its own.
+// policyOf returns a policy of the built-in rule id alone, with params.
+func policyOf(id execution.RuleID, params execution.RuleParams) *execution.Policy {
+	rules := slices.DeleteFunc(execution.BuiltInRules(), func(r execution.Rule) bool { return r.ID() != id })
+	return &execution.Policy{Version: "policy-1", Rules: rules, Params: map[execution.RuleID]execution.RuleParams{id: params}}
+}
+
+// checkRule evaluates a policy of the built-in rule id alone on each case, with the
+// parameters of ruleParams where a case has none of its own.
 func checkRule(t *testing.T, id execution.RuleID, tests []ruleCase) {
 	t.Helper()
-	rules := execution.BuiltInRules()
-	r := rules[slices.IndexFunc(rules, func(r execution.Rule) bool { return r.ID() == id })]
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
@@ -99,8 +104,8 @@ func checkRule(t *testing.T, id execution.RuleID, tests []ruleCase) {
 			if tt.allow {
 				want = execution.OutcomeAllow
 			}
-			if got, err := r.Evaluate(params, i, s); err != nil || got != want {
-				t.Fatalf("Evaluate = %q, %v; want %q", got, err, want)
+			if got, err := policyOf(id, params).Evaluate(i, s); err != nil || got.Outcome != want || !slices.Equal(got.Rules, []execution.RuleID{id}) {
+				t.Fatalf("Evaluate = %+v, %v; want %s", got, err, want)
 			}
 		})
 	}
@@ -141,9 +146,44 @@ func TestLimitOnlyRule(t *testing.T) {
 	})
 }
 
+// lastClose returns a last close of 100 PLN.
+func lastClose(t *testing.T, basis fiefs.QuoteBasis, age int) fiefs.Quote {
+	t.Helper()
+	return fiefs.Quote{Price: pln(t, "100"), Basis: basis, AgeTradingDays: age}
+}
+
+// TestDecisionRecordsTheBandQuote checks that every decision the price band had a
+// part in says which price it used, what it was and how old, allowed or denied, and
+// that one with no quote, or no price band, names none (P-71).
+func TestDecisionRecordsTheBandQuote(t *testing.T) {
+	t.Parallel()
+	for name, tt := range map[string]struct {
+		quote   fiefs.Quote
+		limit   string
+		rule    execution.RuleID
+		outcome execution.Outcome
+		want    fiefs.Quote
+	}{
+		"allowed from the open session":       {lastClose(t, fiefs.QuoteSession, 0), "100", execution.RulePriceBand, execution.OutcomeAllow, lastClose(t, fiefs.QuoteSession, 0)},
+		"allowed from the last close":         {lastClose(t, fiefs.QuoteLastClose, 0), "100", execution.RulePriceBand, execution.OutcomeAllow, lastClose(t, fiefs.QuoteLastClose, 0)},
+		"allowed in a session without quotes": {lastClose(t, fiefs.QuoteLastCloseInSession, 2), "100", execution.RulePriceBand, execution.OutcomeAllow, lastClose(t, fiefs.QuoteLastCloseInSession, 2)},
+		"denied past the band":                {lastClose(t, fiefs.QuoteLastClose, 1), "200", execution.RulePriceBand, execution.OutcomeDeny, lastClose(t, fiefs.QuoteLastClose, 1)},
+		"denied for the price's age":          {lastClose(t, fiefs.QuoteLastCloseInSession, 6), "100", execution.RulePriceBand, execution.OutcomeDeny, lastClose(t, fiefs.QuoteLastCloseInSession, 6)},
+		"denied without a quote":              {fiefs.Quote{}, "100", execution.RulePriceBand, execution.OutcomeDeny, fiefs.Quote{}},
+		"no price band":                       {lastClose(t, fiefs.QuoteSession, 0), "100", execution.RuleLimitOnly, execution.OutcomeAllow, fiefs.Quote{}},
+	} {
+		i, s := buying(t), ruleState(t)
+		i.Limit, s.Quotes[i.Instrument] = pln(t, tt.limit), tt.quote
+		got, err := policyOf(tt.rule, ruleParams()[tt.rule]).Evaluate(i, s)
+		if err != nil || got.Outcome != tt.outcome || !reflect.DeepEqual(got.BandQuote, tt.want) {
+			t.Errorf("%s: %s from %+v, %v; want %s from %+v", name, got.Outcome, got.BandQuote, err, tt.outcome, tt.want)
+		}
+	}
+}
+
 // TestPriceBandRule checks the band at, just inside and just past both edges,
-// and that no quote from the current trading day denies (D-243): the last
-// close stands in for none (P-71 is only proposed).
+// and that it measures from the last close up to five trading days old and denies
+// with an older price or none (D-243, P-71).
 func TestPriceBandRule(t *testing.T) {
 	t.Parallel()
 	limit := func(amount string) func(*execution.Intent, *execution.RuleState) {
@@ -164,10 +204,18 @@ func TestPriceBandRule(t *testing.T) {
 		{"at the edge of a fractional width", third, limit("103.3"), true},
 		{"past the edge of a fractional width", third, limit("103.30000001"), false},
 		{"no quote", nil, func(_ *execution.Intent, s *execution.RuleState) { s.Quotes = nil }, false},
-		{"a quote from an earlier day", nil, quoted(fiefs.Quote{Price: pln(t, "100")}), false},
-		{"a zero quote", nil, quoted(fiefs.Quote{Price: pln(t, "0"), CurrentTradingDay: true}), false},
-		{"a negative quote", nil, quoted(fiefs.Quote{Price: pln(t, "-100"), CurrentTradingDay: true}), false},
-		{"a quote in another currency", nil, quoted(fiefs.Quote{Price: inUSD(t, "100"), CurrentTradingDay: true}), false},
+		{"the last close", nil, quoted(lastClose(t, fiefs.QuoteLastClose, 0)), true},
+		{"past the edge from the last close", nil, func(i *execution.Intent, s *execution.RuleState) {
+			quoted(lastClose(t, fiefs.QuoteLastClose, 0))(i, s)
+			limit("105.0001")(i, s)
+		}, false},
+		{"the last close in a session, five trading days old", nil, quoted(lastClose(t, fiefs.QuoteLastCloseInSession, 5)), true},
+		{"the last close in a session, six trading days old", nil, quoted(lastClose(t, fiefs.QuoteLastCloseInSession, 6)), false},
+		{"the last close outside a session, six trading days old", nil, quoted(lastClose(t, fiefs.QuoteLastClose, 6)), false},
+		{"a quote of no basis", nil, quoted(fiefs.Quote{Price: pln(t, "100")}), false},
+		{"a zero quote", nil, quoted(fiefs.Quote{Price: pln(t, "0"), Basis: fiefs.QuoteSession}), false},
+		{"a negative quote", nil, quoted(fiefs.Quote{Price: pln(t, "-100"), Basis: fiefs.QuoteSession}), false},
+		{"a quote in another currency", nil, quoted(fiefs.Quote{Price: inUSD(t, "100"), Basis: fiefs.QuoteSession}), false},
 		{"no limit", nil, func(i *execution.Intent, _ *execution.RuleState) { i.Limit = kernel.Money{} }, false},
 	})
 }

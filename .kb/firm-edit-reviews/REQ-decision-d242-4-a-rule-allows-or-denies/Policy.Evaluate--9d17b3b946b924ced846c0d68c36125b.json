@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d242-4-a-rule-allows-or-denies",
+  "sourceFile": "internal/execution/policy.go",
+  "symbol": "Policy.Evaluate",
+  "verdict": "keeps",
+  "note": "A rule's outcome is still allow or deny only and none asks for the owner's approval; missing data denies an intent when it is sent. That an approval isn't taken while a rule can't be checked rests on P-85, which is undecided.",
+  "statementHash": "sha256:4645eb0bab547610057349e445f5b13d39123596f660c61a2496526eeed3f338",
+  "codeHash": "sha256:35ffa67d203a8c7c641a042675d366592d92157ef6768561da8241b782db6655",
+  "startLine": 197,
+  "endLine": 208,
+  "recordedAt": "2026-12-23T19:16:04.825Z"
+}

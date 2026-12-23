@@ -36,9 +36,17 @@ CREATE TABLE execution.policy_decision (
     rules          text[] NOT NULL,
     policy_version text   NOT NULL CHECK (policy_version <> ''),
     reservation_id text   UNIQUE,
+    -- The quote the price band judged the intent against, all missing when it judged none (P-71): what one unit costs, what
+    -- that price is, how many trading days old, and the smallest step, zero when it isn't known.
+    band_price     execution.amount CHECK (band_price > 0),
+    band_currency  text CHECK (band_currency ~ '^[A-Z]{3}$'),
+    band_basis     text CHECK (band_basis IN ('session', 'last_close', 'last_close_in_session')),
+    band_age_days  integer CHECK (band_age_days >= 0),
+    band_tick      numeric,
     decided_at     timestamptz NOT NULL,
     CONSTRAINT decision_deny_names_rule CHECK (outcome <> 'deny' OR cardinality(rules) > 0),
-    CONSTRAINT decision_only_allow_reserves CHECK ((outcome = 'allow') = (reservation_id IS NOT NULL))
+    CONSTRAINT decision_only_allow_reserves CHECK ((outcome = 'allow') = (reservation_id IS NOT NULL)),
+    CONSTRAINT decision_quotes_whole CHECK (num_nulls(band_price, band_currency, band_basis, band_age_days, band_tick) IN (0, 5))
 );
 
 -- The rules' second decision, on an intent the owner approved, never changed (P-85): an allow that routed it or the deny
@@ -48,8 +56,16 @@ CREATE TABLE execution.routing_decision (
     outcome        text   NOT NULL CHECK (outcome IN ('allow', 'deny')),
     rules          text[] NOT NULL,
     policy_version text   NOT NULL CHECK (policy_version <> ''),
+    -- The quote the price band judged the intent against, all missing when it judged none (P-71): what one unit costs, what
+    -- that price is, how many trading days old, and the smallest step, zero when it isn't known.
+    band_price     execution.amount CHECK (band_price > 0),
+    band_currency  text CHECK (band_currency ~ '^[A-Z]{3}$'),
+    band_basis     text CHECK (band_basis IN ('session', 'last_close', 'last_close_in_session')),
+    band_age_days  integer CHECK (band_age_days >= 0),
+    band_tick      numeric,
     decided_at     timestamptz NOT NULL,
-    CONSTRAINT routing_deny_names_rule CHECK (outcome <> 'deny' OR cardinality(rules) > 0)
+    CONSTRAINT routing_deny_names_rule CHECK (outcome <> 'deny' OR cardinality(rules) > 0),
+    CONSTRAINT routing_quotes_whole CHECK (num_nulls(band_price, band_currency, band_basis, band_age_days, band_tick) IN (0, 5))
 );
 
 -- The one order of a routed intent. An order cancelled before the broker accepted it has no broker ID.

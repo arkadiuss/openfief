@@ -1294,3 +1294,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-def3921b919d
+  - type: validates
+    from: TEST-fiefs-sellall
+    to: REQ-fiefs-latest-quote
+    created_at: 2026-12-23T18:38:17.610Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4536078f06e2
+  - type: implements
+    from: SYM-m1-execution-postgres-store-queuerouting
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T19:32:38.509Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b319e285279
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-queuerouting
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T19:32:38.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b4d552f5cbb

@@ -13,21 +13,22 @@ import (
 	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
-// Approved is what the owner's approval of an intent did: the intent as it is
-// now, routed, or released when the rules denied it, which its RoutingDecision
-// names.
+// Approved is what the owner's approval of an intent did, and in Result what came
+// of the second check (execution.ApprovalResult).
 type Approved struct {
 	Outcome
 
-	Intent execution.Intent
+	Result execution.ApprovalResult
 }
 
 // Approve takes the owner's approval by of an intent that awaits them. The fief's
 // rules check it once more, on the market data and the agent's intents as they
-// are now (P-85, execution.Intent.Approve): an allow routes it, and sending its
-// order is the gateway's. A deny is no error: it releases the intent and its
-// reservation. When the rules or the market data can't be read it fails with
-// ErrUnavailable, and the intent stays awaiting the owner (D-248).
+// are now (P-85, execution.Intent.Approve), and what comes of that is the domain's
+// to say. ApprovalRouted routes it, and sending its order is the gateway's.
+// ApprovalDenied is no error: it releases the intent and its reservation.
+// ApprovalNotTaken writes nothing: the intent keeps waiting, and Result.Missing says
+// what the rules lacked. When the rules or the market data can't be read at all it
+// fails with ErrUnavailable, and writes nothing either (D-248).
 func (l *BudgetLedger) Approve(ctx context.Context, id execution.IntentID, by fiefs.Approval) (Approved, error) {
 	if by == "" {
 		return Approved{}, fmt.Errorf("%w: an intent", fiefs.ErrApprovalNeeded)
@@ -47,20 +48,31 @@ func (l *BudgetLedger) Approve(ctx context.Context, id execution.IntentID, by fi
 		if bad != nil {
 			return bad
 		}
-		s.approval = by
-		if out.Intent, bad = p.Intent.Approve(&book.policy, state); bad != nil {
+		if out.Result, bad = p.Intent.Approve(&book.policy, state); bad != nil {
 			return fmt.Errorf("approving the intent: %w", bad)
 		}
-		decided := func(*execution.Intent) (execution.Intent, error) { return out.Intent, nil }
-		if out.Intent.State == execution.StateReleased {
-			return s.release(p, decided)
-		}
-		return s.move(p, decided)
+		s.approval = by
+		return s.approved(p, &out.Result)
 	})
 	if err != nil {
 		return Approved{}, err
 	}
 	return out, nil
+}
+
+// approved does what came of the second check of p's intent.
+func (s *step) approved(p *Placed, r *execution.ApprovalResult) error {
+	decided := func(*execution.Intent) (execution.Intent, error) { return r.Intent, nil }
+	switch r.Outcome {
+	case execution.ApprovalRouted:
+		return s.move(p, decided)
+	case execution.ApprovalDenied:
+		return s.release(p, decided)
+	case execution.ApprovalNotTaken:
+		s.same = true
+		return nil
+	}
+	return fmt.Errorf("%w: an unknown outcome of the approval", execution.ErrInvalidDecision)
 }
 
 // Route routes a reserved intent of a fief in autotrade mode

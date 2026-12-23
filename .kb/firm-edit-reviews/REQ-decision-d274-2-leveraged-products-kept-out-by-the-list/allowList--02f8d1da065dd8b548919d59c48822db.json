@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d274-2-leveraged-products-kept-out-by-the-list",
+  "sourceFile": "internal/execution/rules.go",
+  "symbol": "allowList",
+  "verdict": "keeps",
+  "note": "allowList and noLeverage decide as before and are only wrapped; neither knows whether a product is leveraged.",
+  "statementHash": "sha256:7be5feacba473a0ad3f8063822b0007fb1396e7e77ef3aec1c6642e8c15e0037",
+  "codeHash": "sha256:8313e403bd748c32e2a3452fab78b3dfc84bb0d963a244aa1b528d62bd20ef5a",
+  "startLine": 245,
+  "endLine": 260,
+  "recordedAt": "2026-12-23T18:32:44.951Z"
+}

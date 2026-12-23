@@ -1014,3 +1014,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ef6085d78285
+  - type: implements
+    from: SYM-m1-execution-postgres-store-bandof
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T19:32:46.625Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68a61b303700
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-bandof
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T19:32:46.637Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38c1482e5486

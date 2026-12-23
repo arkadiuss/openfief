@@ -1343,3 +1343,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fa568f496a26
+  - type: implements
+    from: SYM-m1-fiefs-pricing-quote-tooold
+    to: REQ-fiefs-latest-quote
+    created_at: 2026-12-23T18:38:45.936Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d82aea8b6d1
+  - type: covered_by
+    from: SYM-m1-fiefs-pricing-quote-tooold
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-23T18:38:46.043Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-739596ff9b0e

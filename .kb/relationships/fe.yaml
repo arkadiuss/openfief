@@ -930,3 +930,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a2f8aa5851af
+  - type: specified_by
+    from: REQ-execution-approval-not-taken
+    to: SCEN-execution-approval-not-taken
+    created_at: 2026-12-23T18:14:56.929Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-252a8d90a458

@@ -1413,3 +1413,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f8beb84c89bb
+  - type: implements
+    from: SYM-m1-execution-policy-missingof
+    to: REQ-execution-approval-not-taken
+    created_at: 2026-12-23T18:15:54.705Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dab2ee36bcfd
+  - type: covered_by
+    from: SYM-m1-execution-policy-missingof
+    to: TEST-execution-routing
+    created_at: 2026-12-23T18:15:54.766Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80a799153422
+  - type: executable_for
+    from: SYM-m1-execution-rules-test-lastclose
+    to: TEST-execution-rules
+    created_at: 2026-12-23T18:39:29.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8467459ec90a

@@ -1119,3 +1119,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-30c9c0f72292
+  - type: executable_for
+    from: SYM-m1-execution-routing-test-rulesagain
+    to: TEST-execution-routing
+    created_at: 2026-12-23T18:17:42.124Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf49e063e808
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-corrections-test-ledgerfixture-everything
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T19:32:18.855Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b743fe668273

@@ -285,6 +285,7 @@ func (j *judge) fund(i *execution.Intent, f *fiefs.Fief, d *execution.PolicyDeci
 		if bad != nil {
 			return ruling{}, fmt.Errorf("denying the intent: %w", bad)
 		}
+		deny.BandQuote = d.BandQuote
 		return reject(i, f, &deny)
 	}
 	if err != nil {

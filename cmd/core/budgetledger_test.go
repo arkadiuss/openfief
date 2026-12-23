@@ -166,7 +166,7 @@ func newLedgerFixture(t *testing.T) *ledgerFixture {
 	f.sources = &ledgerSources{
 		fee: zloty(t, "1"), cash: zloty(t, "1000000"),
 		market: executionapp.Market{
-			Quote:    &fiefs.Quote{Price: zloty(t, "100"), CurrentTradingDay: true},
+			Quote:    &fiefs.Quote{Price: zloty(t, "100"), Basis: fiefs.QuoteSession},
 			Turnover: tradedDaily(t, f.at, 10000),
 		},
 		params: map[execution.RuleID]execution.RuleParams{
@@ -771,11 +771,12 @@ func TestConstraintsRefuseWhatTheDomainNeverWrites(t *testing.T) {
 		unbooked("'other_account', 'fief-1', 'buy-9', 'buy', ''"),
 		"UPDATE execution.confirmation SET filled = 1",
 		"INSERT INTO execution.confirmation SELECT intent_id, 2, filled, 'cancel-2', broker_at, received, recorded_at FROM execution.confirmation",
-		"INSERT INTO execution.routing_decision VALUES ('buy-1', 'deny', '{}', 'test-1', now())",
+		"INSERT INTO execution.routing_decision (intent_id, outcome, rules, policy_version, decided_at) VALUES ('buy-1', 'deny', '{}', 'test-1', now())",
 		"INSERT INTO execution.fill SELECT 'account-2', execution_id, intent_id, 2, units, price, fee, filled_at, booked_at FROM execution.fill",
 		"UPDATE execution.policy_decision SET outcome = 'deny'",
 		"UPDATE execution.intent SET units = 0",
 		"DELETE FROM execution.intent",
+		"INSERT INTO execution.routing_decision (intent_id, outcome, rules, policy_version, decided_at, band_price) VALUES ('buy-1', 'allow', '{}', 'test-1', now(), 1)",
 	} {
 		if _, err := f.pool.Exec(t.Context(), sql); err == nil {
 			t.Errorf("the database took: %s", sql)

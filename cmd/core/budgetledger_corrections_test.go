@@ -12,7 +12,9 @@ import (
 
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
+	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
 	"github.com/arkadiuss/openfief/internal/fiefs"
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // confirms is the n-th confirmation the connector received of an order's cancel,
@@ -332,7 +334,7 @@ func (f *ledgerFixture) waiting(t *testing.T) {
 // quoteAt makes the instrument's quote price PLN.
 func (f *ledgerFixture) quoteAt(t *testing.T, price string) {
 	t.Helper()
-	f.sources.market.Quote = &fiefs.Quote{Price: zloty(t, price), CurrentTradingDay: true}
+	f.sources.market.Quote = &fiefs.Quote{Price: zloty(t, price), Basis: fiefs.QuoteSession}
 }
 
 // TestRulesAreCheckedAgainAtApproval approves an intent that waited: the rules
@@ -356,8 +358,8 @@ func TestRulesAreCheckedAgainAtApproval(t *testing.T) {
 			f.wantWaitingWhileDown(t)
 			got, err := f.ledger.Approve(t.Context(), "buy-1", ownerApproval)
 			noErr(t, "approving", err)
-			if got.Intent.State != tt.state || (tt.rules != nil && !slices.Equal(got.Intent.RoutingDecision.Rules, tt.rules)) || len(got.Released) != len(tt.rules) {
-				t.Errorf("the approval left the intent %s by %v and released %v, want %s", got.Intent.State, got.Intent.RoutingDecision.Rules, got.Released, tt.state)
+			if got.Result.Intent.State != tt.state || (tt.rules != nil && !slices.Equal(got.Result.Intent.RoutingDecision.Rules, tt.rules)) || len(got.Released) != len(tt.rules) {
+				t.Errorf("the approval left the intent %s by %v and released %v, want %s", got.Result.Intent.State, got.Result.Intent.RoutingDecision.Rules, got.Released, tt.state)
 			}
 			// The first decision stays as it was.
 			row := one[string](t, f, `SELECT concat_ws(' then ', d.outcome, r.outcome || CASE WHEN r.outcome = 'deny' THEN ' ' || array_to_string(r.rules, ',') ELSE '' END)
@@ -425,5 +427,113 @@ func TestTwoApprovalsOfOneIntentCountOnce(t *testing.T) {
 				t.Errorf("usage is %s, want %s", usage, tt.usage)
 			}
 		})
+	}
+}
+
+// everything is every row of the ledger's tables and of the outbox, with the
+// transaction that wrote it, so that a row written again as it was shows too.
+func (f *ledgerFixture) everything(t *testing.T) string {
+	t.Helper()
+	return one[string](t, f, `
+		SELECT string_agg(concat_ws(' ', schemaname, tablename, query_to_xml(format('SELECT t.xmin, t.* FROM %I.%I t ORDER BY t::text', schemaname, tablename), nulls => true, tableforest => true, targetns => '')::text),
+			E'\n' ORDER BY schemaname, tablename)
+		FROM pg_tables WHERE schemaname IN ('fiefs', 'execution') OR tablename = 'river_job'`)
+}
+
+// TestApprovalNotTakenWritesNothing approves an intent while a rule's data is
+// missing: every table stays as it was, the caller learns what was missing, and a
+// second approval works once the data is there (P-85).
+func TestApprovalNotTakenWritesNothing(t *testing.T) {
+	t.Parallel()
+	for name, tt := range map[string]struct {
+		lose func(*executionapp.Market)
+		want []execution.Missing
+	}{
+		"no quote": {func(m *executionapp.Market) { m.Quote = nil }, []execution.Missing{{Rule: execution.RulePriceBand, Data: execution.DataQuote}}},
+		"a quote too old": {
+			func(m *executionapp.Market) {
+				m.Quote = &fiefs.Quote{Price: m.Quote.Price, Basis: fiefs.QuoteLastClose, AgeTradingDays: 6}
+			},
+			[]execution.Missing{{Rule: execution.RulePriceBand, Data: execution.DataQuoteTooOld, AgeTradingDays: 6}},
+		},
+		"no turnover": {func(m *executionapp.Market) { m.Turnover = nil }, []execution.Missing{{Rule: execution.RuleMinimumLiquidity, Data: execution.DataTurnover}}},
+		"neither": {func(m *executionapp.Market) { *m = executionapp.Market{} }, []execution.Missing{
+			{Rule: execution.RulePriceBand, Data: execution.DataQuote}, {Rule: execution.RuleMinimumLiquidity, Data: execution.DataTurnover},
+		}},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := newLedgerFixture(t)
+			f.waiting(t)
+			market, before := f.sources.market, f.everything(t)
+			tt.lose(&f.sources.market)
+			got, err := f.ledger.Approve(t.Context(), "buy-1", ownerApproval)
+			noErr(t, "approving", err)
+			if got.Result.Outcome != execution.ApprovalNotTaken || got.Result.Intent.State != execution.StateAwaitingApproval {
+				t.Errorf("the approval came out as %s and left the intent %s, want it not taken", got.Result.Outcome, got.Result.Intent.State)
+			}
+			if diff := cmp.Diff(tt.want, got.Result.Missing); diff != "" {
+				t.Errorf("what was missing (-want +got):\n%s", diff)
+			}
+			if diff := cmp.Diff(before, f.everything(t)); diff != "" {
+				t.Errorf("the approval wrote something (-before +after):\n%s", diff)
+			}
+			f.sources.market = market
+			got, err = f.ledger.Approve(t.Context(), "buy-1", ownerApproval)
+			noErr(t, "approving again", err)
+			if got.Result.Outcome != execution.ApprovalRouted {
+				t.Errorf("the second approval came out as %s, want it routed", got.Result.Outcome)
+			}
+			f.wantApprovedOnce(t, execution.StateRouted)
+		})
+	}
+}
+
+// TestShortTurnoverDeniesAnApproval checks that an instrument with too few days
+// traded isn't taken for one whose days couldn't be read (D-273).
+func TestShortTurnoverDeniesAnApproval(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.waiting(t)
+	f.sources.market.Turnover = &execution.Turnover{}
+	got, err := f.ledger.Approve(t.Context(), "buy-1", ownerApproval)
+	noErr(t, "approving", err)
+	if got.Result.Outcome != execution.ApprovalDenied || !slices.Equal(got.Result.Intent.RoutingDecision.Rules, []execution.RuleID{execution.RuleMinimumLiquidity}) {
+		t.Errorf("the approval came out as %s by %v, want it denied for its liquidity", got.Result.Outcome, got.Result.Intent.RoutingDecision.Rules)
+	}
+}
+
+// TestDecisionsKeepTheirQuote checks that each decision reads back with the quote
+// its price band judged: the one it was sent on, the one it was approved on, and
+// that of an intent the rules or the lease rejected (P-71).
+func TestDecisionsKeepTheirQuote(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	sent := &fiefs.Quote{Price: zloty(t, "100.5"), Basis: fiefs.QuoteLastClose, AgeTradingDays: 1, Tick: kernel.NewDecimal(5, -2)}
+	approved := &fiefs.Quote{Price: zloty(t, "101"), Basis: fiefs.QuoteLastCloseInSession, AgeTradingDays: 2}
+	f.sources.market.Quote = sent
+	f.waiting(t)
+	_, err := f.ledger.Submit(t.Context(), f.submission(t, "fief-1", "too-big", execution.SideBuy, 48))
+	noErr(t, "submitting too much", err)
+	f.sources.market.Quote = approved
+	_, err = f.ledger.Approve(t.Context(), "buy-1", ownerApproval)
+	noErr(t, "approving", err)
+	old := &fiefs.Quote{Price: zloty(t, "100"), Basis: fiefs.QuoteLastClose, AgeTradingDays: 6}
+	f.sources.market.Quote = old
+	_, err = f.ledger.Submit(t.Context(), f.submission(t, "fief-1", "stale", execution.SideBuy, 1))
+	noErr(t, "submitting with an old quote", err)
+	f.sources.market.Quote = nil
+	far := f.submission(t, "fief-1", "unquoted", execution.SideBuy, 1)
+	_, err = f.ledger.Submit(t.Context(), far)
+	noErr(t, "submitting with no quote", err)
+	for _, tt := range []struct {
+		intent          execution.IntentID
+		first, approval fiefs.Quote
+	}{{"buy-1", *sent, *approved}, {"too-big", *sent, fiefs.Quote{}}, {"stale", *old, fiefs.Quote{}}, {"unquoted", fiefs.Quote{}, fiefs.Quote{}}} {
+		p, err := executionpg.New(joined(f.pool)).Intent(t.Context(), tt.intent)
+		noErr(t, "reading the intent", err)
+		if diff := cmp.Diff([]fiefs.Quote{tt.first, tt.approval}, []fiefs.Quote{p.Intent.Decision.BandQuote, p.Intent.RoutingDecision.BandQuote}); diff != "" {
+			t.Errorf("%s: the quotes (-want +got):\n%s", tt.intent, diff)
+		}
 	}
 }

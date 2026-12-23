@@ -104,6 +104,10 @@ func (s *Store) Insert(ctx context.Context, i *execution.Intent, at time.Time) e
 	if err != nil {
 		return err
 	}
+	quote, err := bandOf(&i.Decision)
+	if err != nil {
+		return err
+	}
 	b := &pgx.Batch{}
 	b.Queue(`
 		INSERT INTO execution.intent (
@@ -112,9 +116,11 @@ func (s *Store) Insert(ctx context.Context, i *execution.Intent, at time.Time) e
 		string(i.ID), string(i.Fief), string(i.Origin), string(i.Side), i.Instrument.ISIN.String(), i.Instrument.Symbol, n[0], n[1],
 		i.Limit.Currency().String(), i.ThesisVersion, string(i.State), string(i.Route), at)
 	b.Queue(`
-		INSERT INTO execution.policy_decision (intent_id, outcome, rules, policy_version, reservation_id, decided_at)
-		VALUES ($1, $2, $3, $4, NULLIF($5, ''), $6)`,
-		string(i.ID), string(i.Decision.Outcome), names(i.Decision.Rules), i.Decision.PolicyVersion, string(i.Decision.Reservation), at)
+		INSERT INTO execution.policy_decision (
+			intent_id, outcome, rules, policy_version, reservation_id, decided_at, band_price, band_currency, band_basis, band_age_days, band_tick)
+		VALUES ($1, $2, $3, $4, NULLIF($5, ''), $6, $7, $8, $9, $10, $11)`,
+		string(i.ID), string(i.Decision.Outcome), names(i.Decision.Rules), i.Decision.PolicyVersion, string(i.Decision.Reservation), at,
+		quote.price, quote.currency, quote.basis, quote.age, quote.tick)
 	err = s.send(ctx, b)
 	if violates(err, "intent_pkey") {
 		return app.ErrIntentExists
@@ -156,11 +162,8 @@ func (s *Store) Save(ctx context.Context, p *app.Placed, at time.Time) error {
 	b := &pgx.Batch{}
 	b.Queue("UPDATE execution.intent SET state = $2, route = $3, changed_at = $4 WHERE intent_id = $1",
 		string(p.Intent.ID), string(p.Intent.State), string(p.Intent.Route), at)
-	if d := &p.Intent.RoutingDecision; d.Outcome != "" {
-		b.Queue(`
-			INSERT INTO execution.routing_decision (intent_id, outcome, rules, policy_version, decided_at)
-			VALUES ($1, $2, $3, $4, $5) ON CONFLICT (intent_id) DO NOTHING`,
-			string(p.Intent.ID), string(d.Outcome), names(d.Rules), d.PolicyVersion, at)
+	if err := queueRouting(b, &p.Intent, at); err != nil {
+		return err
 	}
 	if p.Order != nil {
 		if err := s.queueOrder(ctx, b, p.Order, at); err != nil {
@@ -175,6 +178,58 @@ func (s *Store) Save(ctx context.Context, p *app.Placed, at time.Time) error {
 		return fmt.Errorf("%w: the broker's order is another intent's", execution.ErrInvalidOrder)
 	}
 	return asCorrupt(err)
+}
+
+// queueRouting queues the intent's routing decision, if it has one that isn't
+// stored yet.
+func queueRouting(b *pgx.Batch, i *execution.Intent, at time.Time) error {
+	d := &i.RoutingDecision
+	if d.Outcome == "" {
+		return nil
+	}
+	quote, err := bandOf(d)
+	if err != nil {
+		return err
+	}
+	b.Queue(`
+		INSERT INTO execution.routing_decision (
+			intent_id, outcome, rules, policy_version, decided_at, band_price, band_currency, band_basis, band_age_days, band_tick)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) ON CONFLICT (intent_id) DO NOTHING`,
+		string(i.ID), string(d.Outcome), names(d.Rules), d.PolicyVersion, at, quote.price, quote.currency, quote.basis, quote.age, quote.tick)
+	return nil
+}
+
+// band is the quote of a decision's price band as its columns have it, all nil
+// when it judged none.
+type band struct {
+	price, currency, basis *string
+	age                    *int
+	tick                   *string
+}
+
+// bandOf returns the columns of d's quote.
+func bandOf(d *execution.PolicyDecision) (band, error) {
+	q := &d.BandQuote
+	if q.Basis == "" {
+		return band{}, nil
+	}
+	n, err := nums(q.Price.Amount(), q.Tick)
+	if err != nil {
+		return band{}, err
+	}
+	currency, basis := q.Price.Currency().String(), string(q.Basis)
+	return band{price: &n[0], currency: &currency, basis: &basis, age: &q.AgeTradingDays, tick: &n[1]}, nil
+}
+
+// quote decodes the columns.
+func (b *band) quote(d *decoder) fiefs.Quote {
+	if b.price == nil || b.currency == nil || b.basis == nil || b.age == nil || b.tick == nil {
+		return fiefs.Quote{}
+	}
+	return fiefs.Quote{
+		Price: kernel.NewMoney(decode(d, *b.price, kernel.ParseDecimal), decode(d, *b.currency, kernel.ParseCurrency)),
+		Basis: fiefs.QuoteBasis(*b.basis), AgeTradingDays: *b.age, Tick: decode(d, *b.tick, kernel.ParseDecimal),
+	}
 }
 
 // KeepUnbooked adds u, unless its intent has a row of that fill. One that isn't
@@ -318,7 +373,9 @@ func (s *Store) Account(ctx context.Context, fief fiefs.ID) (ledger.AccountID, e
 const readIntents = `
 	SELECT i.intent_id, i.fief_id, i.origin, i.side, i.isin, i.symbol, i.units::text, i.limit_price::text, i.currency, i.thesis_version, i.state, i.route,
 		d.outcome, d.rules, d.policy_version, COALESCE(d.reservation_id, ''),
+		d.band_price::text, d.band_currency, d.band_basis, d.band_age_days, d.band_tick::text,
 		COALESCE(r.outcome, ''), r.rules, COALESCE(r.policy_version, ''),
+		r.band_price::text, r.band_currency, r.band_basis, r.band_age_days, r.band_tick::text,
 		(SELECT json_build_object('account', o.account_id, 'broker', o.broker_order_id, 'units', o.units::text, 'limit', o.limit_price::text,
 				'state', o.state, 'confirmed', o.confirmed_filled::text, 'settled', o.settled, 'forReconciler', o.for_reconciler)
 			FROM execution.broker_order o WHERE o.intent_id = i.intent_id),
@@ -481,6 +538,7 @@ type intentRow struct {
 	outcome                                                      string
 	rules                                                        []execution.RuleID
 	policyVersion, reservation                                   string
+	band                                                         band
 	routing                                                      routingRow
 	order                                                        *orderRow
 	fills                                                        []fillRow
@@ -492,6 +550,7 @@ type routingRow struct {
 	outcome       string
 	rules         []execution.RuleID
 	policyVersion string
+	band          band
 }
 
 type orderRow struct {
@@ -524,7 +583,10 @@ func scanIntent(row pgx.CollectableRow) (intentRow, error) {
 	var r intentRow
 	err := row.Scan(&r.id, &r.fief, &r.origin, &r.side, &r.isin, &r.symbol, &r.units, &r.limit, &r.currency, &r.thesisVersion, &r.state, &r.route,
 		&r.outcome, &r.rules, &r.policyVersion, &r.reservation,
-		&r.routing.outcome, &r.routing.rules, &r.routing.policyVersion, &r.order, &r.fills, &r.confirmations)
+		&r.band.price, &r.band.currency, &r.band.basis, &r.band.age, &r.band.tick,
+		&r.routing.outcome, &r.routing.rules, &r.routing.policyVersion,
+		&r.routing.band.price, &r.routing.band.currency, &r.routing.band.basis, &r.routing.band.age, &r.routing.band.tick,
+		&r.order, &r.fills, &r.confirmations)
 	if err != nil {
 		return intentRow{}, fmt.Errorf("scanning an intent: %w", err)
 	}
@@ -544,8 +606,11 @@ func (r *intentRow) placed() (app.Placed, error) {
 		Origin: execution.Origin(r.origin), State: execution.State(r.state), Route: execution.Route(r.route),
 		Decision: execution.PolicyDecision{
 			Outcome: execution.Outcome(r.outcome), Rules: r.rules, PolicyVersion: r.policyVersion, Reservation: fiefs.ReservationID(r.reservation),
+			BandQuote: r.band.quote(d),
 		},
-		RoutingDecision: execution.PolicyDecision{Outcome: execution.Outcome(r.routing.outcome), Rules: r.routing.rules, PolicyVersion: r.routing.policyVersion},
+		RoutingDecision: execution.PolicyDecision{
+			Outcome: execution.Outcome(r.routing.outcome), Rules: r.routing.rules, PolicyVersion: r.routing.policyVersion, BandQuote: r.routing.band.quote(d),
+		},
 	}}
 	if o := r.order; o != nil {
 		p.Order = &execution.Order{

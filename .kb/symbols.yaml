@@ -258697,6 +258697,8 @@ symbols:
       - type: implements
         target: REQ-decision-d268-1-mode-read-when-routing
       - type: implements
+        target: REQ-execution-approval-not-taken
+      - type: implements
         target: REQ-execution-lifecycle
       - type: implements
         target: REQ-execution-mode-at-routing
@@ -259021,6 +259023,8 @@ symbols:
         target: TEST-execution-policy
       - type: implements
         target: REQ-decision-d242-3-decision-names-rules-and-version
+      - type: implements
+        target: REQ-execution-band-quote-recorded
       - type: implements
         target: REQ-execution-policy-decision
   - id: SYM-m1-execution-policy-newpolicydecision
@@ -265346,6 +265350,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-sellall
       - type: implements
+        target: REQ-fiefs-latest-quote
+      - type: implements
         target: REQ-fiefs-sale-price
   - id: SYM-m1-fiefs-pricing-quote-usable
     title: Quote.Usable
@@ -265359,6 +265365,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-sellall
+      - type: implements
+        target: REQ-fiefs-latest-quote
       - type: implements
         target: REQ-fiefs-sale-price
   - id: SYM-m1-fiefs-pricing-defaultsalepercent
@@ -266318,6 +266326,8 @@ symbols:
         target: REQ-decision-d243-1-price-band-measures-from-the-latest-quote
       - type: implements
         target: REQ-execution-rule-types
+      - type: implements
+        target: REQ-fiefs-latest-quote
   - id: SYM-m1-execution-rules-ratelimit
     title: rateLimit
     status: active
@@ -270422,20 +270432,6 @@ symbols:
         target: TEST-fiefs-sellall
       - type: implements
         target: REQ-fiefs-sell-all
-  - id: SYM-m1-execution-policy-policy-checkrules
-    title: Policy.checkRules
-    status: active
-    sourceFile: internal/execution/policy.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: Review of the phase 3 fief domain branch before it lands on main, 2026-12-23
-      recorded_at: 2026-12-23T10:48:39.197Z
-    relationships:
-      - type: covered_by
-        target: TEST-execution-policy
-      - type: implements
-        target: REQ-execution-policy-decision
   - id: SYM-m1-fiefs-sellall-test-testsellallofoneisinundertwosymbols
     title: TestSellAllOfOneISINUnderTwoSymbols
     status: active
@@ -274116,6 +274112,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-routing
       - type: implements
+        target: REQ-execution-approval-not-taken
+      - type: implements
         target: REQ-execution-rules-at-routing
   - id: SYM-m1-execution-rules-submission
     title: Submission
@@ -274802,3 +274800,433 @@ symbols:
         target: TEST-core-budget-ledger
       - type: implements
         target: REQ-execution-corrections-stored
+  - id: SYM-m1-execution-policy-data
+    title: Data
+    status: active
+    sourceFile: internal/execution/policy.go
+    origin:
+      kind: agent
+      ref: Proposal P-85 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:15:14.443Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-routing
+      - type: implements
+        target: REQ-execution-approval-not-taken
+  - id: SYM-m1-execution-policy-missing
+    title: Missing
+    status: active
+    sourceFile: internal/execution/policy.go
+    origin:
+      kind: agent
+      ref: Proposal P-85 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:15:24.025Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-routing
+      - type: implements
+        target: REQ-execution-approval-not-taken
+  - id: SYM-m1-execution-policy-missingdataerror
+    title: MissingDataError
+    status: active
+    sourceFile: internal/execution/policy.go
+    origin:
+      kind: agent
+      ref: Proposal P-85 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:15:33.699Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-routing
+      - type: implements
+        target: REQ-execution-approval-not-taken
+  - id: SYM-m1-execution-policy-missingdataerror-error
+    title: MissingDataError.Error
+    status: active
+    sourceFile: internal/execution/policy.go
+    origin:
+      kind: agent
+      ref: Proposal P-85 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:15:42.719Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-routing
+      - type: implements
+        target: REQ-execution-approval-not-taken
+  - id: SYM-m1-execution-policy-missingof
+    title: missingOf
+    status: active
+    sourceFile: internal/execution/policy.go
+    origin:
+      kind: agent
+      ref: Proposal P-85 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:15:50.603Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-routing
+      - type: implements
+        target: REQ-execution-approval-not-taken
+  - id: SYM-m1-execution-policy-ruling
+    title: ruling
+    status: active
+    sourceFile: internal/execution/policy.go
+    origin:
+      kind: agent
+      ref: Proposal P-85 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:15:57.709Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-policy
+      - type: implements
+        target: REQ-execution-policy-decision
+  - id: SYM-m1-execution-policy-policy-judge
+    title: Policy.judge
+    status: active
+    sourceFile: internal/execution/policy.go
+    origin:
+      kind: agent
+      ref: Proposal P-85 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:16:04.178Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-policy
+      - type: implements
+        target: REQ-execution-policy-decision
+  - id: SYM-m1-execution-policy-policy-decide
+    title: Policy.decide
+    status: active
+    sourceFile: internal/execution/policy.go
+    origin:
+      kind: agent
+      ref: Proposal P-85 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:16:11.332Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-policy
+      - type: implements
+        target: REQ-execution-policy-decision
+  - id: SYM-m1-execution-policy-checkrules
+    title: checkRules
+    status: active
+    sourceFile: internal/execution/policy.go
+    origin:
+      kind: agent
+      ref: Proposal P-85 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:16:32.357Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-policy
+      - type: implements
+        target: REQ-execution-policy-decision
+  - id: SYM-m1-execution-rules-always
+    title: always
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Proposal P-85 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:16:41.822Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-intent-approvaloutcome
+    title: ApprovalOutcome
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: Proposal P-85 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:16:50.212Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-routing
+      - type: implements
+        target: REQ-execution-approval-not-taken
+      - type: implements
+        target: REQ-execution-rules-at-routing
+  - id: SYM-m1-execution-intent-approvalresult
+    title: ApprovalResult
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: Proposal P-85 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:16:58.551Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-routing
+      - type: implements
+        target: REQ-execution-approval-not-taken
+      - type: implements
+        target: REQ-execution-rules-at-routing
+  - id: SYM-m1-execution-routing-test-testapprovewithmissingdata
+    title: TestApproveWithMissingData
+    status: active
+    sourceFile: internal/execution/routing_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-85 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:17:24.409Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-routing
+  - id: SYM-m1-execution-routing-test-rulesagain
+    title: rulesAgain
+    status: active
+    sourceFile: internal/execution/routing_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-85 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:17:34.430Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-routing
+  - id: SYM-m1-fiefs-pricing-quotebasis
+    title: QuoteBasis
+    status: active
+    sourceFile: internal/fiefs/pricing.go
+    origin:
+      kind: agent
+      ref: Proposal P-71 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:38:21.674Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-sellall
+      - type: implements
+        target: REQ-fiefs-latest-quote
+  - id: SYM-m1-fiefs-pricing-quotebases
+    title: QuoteBases
+    status: active
+    sourceFile: internal/fiefs/pricing.go
+    origin:
+      kind: agent
+      ref: Proposal P-71 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:38:28.324Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-sellall
+      - type: implements
+        target: REQ-fiefs-latest-quote
+  - id: SYM-m1-fiefs-pricing-quote-wellformed
+    title: Quote.WellFormed
+    status: active
+    sourceFile: internal/fiefs/pricing.go
+    origin:
+      kind: agent
+      ref: Proposal P-71 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:38:35.958Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-sellall
+      - type: implements
+        target: REQ-fiefs-latest-quote
+  - id: SYM-m1-fiefs-pricing-quote-tooold
+    title: Quote.TooOld
+    status: active
+    sourceFile: internal/fiefs/pricing.go
+    origin:
+      kind: agent
+      ref: Proposal P-71 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:38:42.592Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-sellall
+      - type: implements
+        target: REQ-fiefs-latest-quote
+  - id: SYM-m1-execution-policy-bandquote
+    title: bandQuote
+    status: active
+    sourceFile: internal/execution/policy.go
+    origin:
+      kind: agent
+      ref: Proposal P-71 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:39:07.753Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-band-quote-recorded
+  - id: SYM-m1-execution-rules-test-policyof
+    title: policyOf
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-71 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:39:19.412Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-lastclose
+    title: lastClose
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-71 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:39:25.980Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-testdecisionrecordsthebandquote
+    title: TestDecisionRecordsTheBandQuote
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-71 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:39:33.013Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-fiefs-sellall-test-testquoteusable
+    title: TestQuoteUsable
+    status: active
+    sourceFile: internal/fiefs/sellall_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-71 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:39:39.958Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-sellall
+  - id: SYM-m1-cmd-core-budgetledger-corrections-test-ledgerfixture-everything
+    title: ledgerFixture.everything
+    status: active
+    sourceFile: cmd/core/budgetledger_corrections_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T19:32:16.347Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-corrections-test-testapprovalnottakenwritesnothing
+    title: TestApprovalNotTakenWritesNothing
+    status: active
+    sourceFile: cmd/core/budgetledger_corrections_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T19:32:20.335Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-corrections-test-testshortturnoverdeniesanapproval
+    title: TestShortTurnoverDeniesAnApproval
+    status: active
+    sourceFile: cmd/core/budgetledger_corrections_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T19:32:24.257Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-corrections-test-testdecisionskeeptheirquote
+    title: TestDecisionsKeepTheirQuote
+    status: active
+    sourceFile: cmd/core/budgetledger_corrections_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T19:32:28.170Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-execution-app-orders-step-approved
+    title: step.approved
+    status: active
+    sourceFile: internal/execution/app/orders.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T19:32:32.246Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-postgres-store-queuerouting
+    title: queueRouting
+    status: active
+    sourceFile: internal/execution/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T19:32:36.075Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-ledger-fails-closed
+  - id: SYM-m1-execution-postgres-store-band
+    title: band
+    status: active
+    sourceFile: internal/execution/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T19:32:39.871Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-ledger-fails-closed
+  - id: SYM-m1-execution-postgres-store-bandof
+    title: bandOf
+    status: active
+    sourceFile: internal/execution/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T19:32:43.993Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-ledger-fails-closed
+  - id: SYM-m1-execution-postgres-store-band-quote
+    title: band.quote
+    status: active
+    sourceFile: internal/execution/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T19:32:47.983Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-ledger-fails-closed

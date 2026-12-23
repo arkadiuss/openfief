@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d242-3-decision-names-rules-and-version",
+  "sourceFile": "internal/execution/policy.go",
+  "symbol": "Policy.Evaluate",
+  "verdict": "keeps",
+  "note": "Every decision still names the rules that matched and the policy version; only what a rule lacked now carries the price's age.",
+  "statementHash": "sha256:4fc05359de08105db26797ced646291b7a2f78630a0d10c1c2db5cbde5ad4f95",
+  "codeHash": "sha256:35ffa67d203a8c7c641a042675d366592d92157ef6768561da8241b782db6655",
+  "startLine": 197,
+  "endLine": 208,
+  "recordedAt": "2026-12-23T19:16:04.825Z"
+}

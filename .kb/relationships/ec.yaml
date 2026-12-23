@@ -1518,3 +1518,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-44d8734aebb5
+  - type: validates
+    from: TEST-execution-rules
+    to: REQ-fiefs-latest-quote
+    created_at: 2026-12-23T18:38:16.484Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-60885ed5a03f
+  - type: validates
+    from: TEST-execution-rules
+    to: REQ-execution-band-quote-recorded
+    created_at: 2026-12-23T18:38:16.611Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-428cc99b2e5d

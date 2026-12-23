@@ -113,6 +113,32 @@ type Intent struct {
 	RoutingDecision PolicyDecision
 }
 
+// ApprovalOutcome is what came of the owner's approval of an intent.
+type ApprovalOutcome string
+
+// The outcomes of an approval, a closed set.
+const (
+	// ApprovalRouted: every rule still allows the intent, and it is routed.
+	ApprovalRouted ApprovalOutcome = "routed"
+	// ApprovalDenied: a rule denies the intent now. It is released, and its
+	// reservation is to release.
+	ApprovalDenied ApprovalOutcome = "denied"
+	// ApprovalNotTaken: a rule couldn't be checked for want of data. The intent
+	// keeps waiting with its reservation, and the owner has to approve it again.
+	ApprovalNotTaken ApprovalOutcome = "not_taken"
+)
+
+// ApprovalResult is what Intent.Approve did: its outcome, and the intent after it.
+// The intent's RoutingDecision has the second decision for a routed or a denied
+// one, whose rules the agent and the owner are told. Missing has, for an approval
+// not taken, each rule that couldn't be checked and the data it lacked, for the
+// screen to show.
+type ApprovalResult struct {
+	Outcome ApprovalOutcome
+	Intent  Intent
+	Missing []Missing
+}
+
 // Submit returns a submitted intent of the agent of the fief f for r, which
 // must name an ID, f and a valid instrument, buy or sell, and have a positive
 // quantity and limit price. Only an active fief's intents are accepted
@@ -246,31 +272,36 @@ func (i *Intent) AutoApprove(f *fiefs.Fief) (Intent, error) {
 // while the intent awaited the owner: a raise never routes it for them (D-268).
 //
 // The intent has waited, so p, the fief's policy, checks it once more on s, the
-// state as it is now (P-85, Policy.EvaluateAtRouting), and RoutingDecision
-// records what it decided next to the first Decision. An allow routes the intent.
-// A deny releases it, on the edge an awaiting intent denied by its owner takes:
-// the returned intent is StateReleased with no error, its RoutingDecision names
-// the rules for the agent and the owner, and its reservation is to release. An
-// evaluation that fails is an error, and the intent stays awaiting the owner.
-func (i *Intent) Approve(p *Policy, s *RuleState) (Intent, error) {
+// state as it is now (P-85, Policy.EvaluateAtRouting). What came of it is the
+// result's outcome: ApprovalRouted when every rule allows it, and it routes at
+// once; ApprovalDenied when a rule denies it, on the edge an awaiting intent denied
+// by its owner takes; or ApprovalNotTaken when none denies and one can't be
+// checked for want of data. The approval then has no effect, and the owner approves
+// again later. An evaluation that fails is an error, with nothing changed either.
+func (i *Intent) Approve(p *Policy, s *RuleState) (ApprovalResult, error) {
 	if s == nil {
-		return Intent{}, fmt.Errorf("%w: no state to evaluate", ErrInvalidDecision)
+		return ApprovalResult{}, fmt.Errorf("%w: no state to evaluate", ErrInvalidDecision)
 	}
 	next, err := i.moveIn(s.Fief, EventApprove, RouteBroker)
 	if err != nil {
-		return Intent{}, err
+		return ApprovalResult{}, err
 	}
-	d, err := p.EvaluateAtRouting(i, s)
+	d, missing, err := p.EvaluateAtRouting(i, s)
 	if err != nil {
-		return Intent{}, err
+		return ApprovalResult{}, err
 	}
+	if len(missing) > 0 {
+		return ApprovalResult{Outcome: ApprovalNotTaken, Intent: *i, Missing: missing}, nil
+	}
+	outcome := ApprovalRouted
 	if d.Outcome == OutcomeDeny {
+		outcome = ApprovalDenied
 		if next, err = i.Deny(); err != nil {
-			return Intent{}, err
+			return ApprovalResult{}, err
 		}
 	}
 	next.RoutingDecision = d
-	return next, nil
+	return ApprovalResult{Outcome: outcome, Intent: next}, nil
 }
 
 // PlaceByHand records that the owner placed an awaiting intent's order by hand

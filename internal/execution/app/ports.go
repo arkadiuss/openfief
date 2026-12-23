@@ -167,8 +167,11 @@ type Policy struct {
 	Params  map[execution.RuleID]execution.RuleParams
 }
 
-// Market is what the rules read of an instrument: its latest quote and its
-// turnover, each nil when the owner's connector has none (D-243).
+// Market is what the rules read of an instrument (D-243). Quote is its latest
+// one, with its basis and its age by the instrument's trading calendar, and nil
+// when the owner's connector has none. Turnover has the trading days there are,
+// however few, and is nil only when they couldn't be read: a short history denies
+// an intent, and a missing one leaves an owner's approval not taken.
 type Market struct {
 	Quote    *fiefs.Quote
 	Turnover *execution.Turnover

@@ -1,12 +1,14 @@
 package main
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"slices"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
+	"github.com/jackc/pgx/v5"
 
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
@@ -55,8 +57,9 @@ func damages() map[string]damage {
 		},
 		"the intent's decision, gone": {
 			do: asOwner("execution.policy_decision", "DELETE FROM execution.policy_decision WHERE intent_id = 'buy-1'"),
-			undo: []string{`INSERT INTO execution.policy_decision
-				SELECT 'buy-1', outcome, rules, policy_version, 'buy-1', decided_at FROM execution.policy_decision WHERE intent_id = 'held'`},
+			undo: []string{`INSERT INTO execution.policy_decision (
+					intent_id, outcome, rules, policy_version, reservation_id, decided_at, band_price, band_currency, band_basis, band_age_days, band_tick)
+				SELECT 'buy-1', outcome, rules, policy_version, 'buy-1', decided_at, band_price, band_currency, band_basis, band_age_days, band_tick FROM execution.policy_decision WHERE intent_id = 'held'`},
 		},
 		"the order": {
 			do:   []string{"UPDATE execution.broker_order SET units = repeat('9', 500)::numeric WHERE intent_id = 'buy-1'"},
@@ -78,6 +81,12 @@ func (f *ledgerFixture) exec(t *testing.T, sql ...string) {
 	t.Helper()
 	tx, err := f.pool.Begin(t.Context())
 	noErr(t, "opening a transaction", err)
+	// A statement that fails ends the test, which then waits for the connection.
+	defer func() {
+		if undone := tx.Rollback(context.WithoutCancel(t.Context())); undone != nil && !errors.Is(undone, pgx.ErrTxClosed) {
+			t.Errorf("rolling back: %v", undone)
+		}
+	}()
 	for _, s := range sql {
 		_, err = tx.Exec(t.Context(), s)
 		noErr(t, s, err)

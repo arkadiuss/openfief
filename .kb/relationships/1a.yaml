@@ -1210,3 +1210,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-669ead29bee7
+  - type: implements
+    from: SYM-m1-fiefs-pricing-quote
+    to: REQ-fiefs-latest-quote
+    created_at: 2026-12-23T18:38:52.305Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9e018745373
