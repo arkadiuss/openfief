@@ -1115,6 +1115,24 @@ async function viewerEmpty(browser) {
   }
 }
 
+// cachedPaths lists the path of every entry in every cache of the page's origin.
+async function cachedPaths(page) {
+  return page.evaluate(async () => {
+    const urls = [];
+    for (const name of await caches.keys()) {
+      for (const request of await (await caches.open(name)).keys()) {
+        urls.push(new URL(request.url).pathname);
+      }
+    }
+    return urls;
+  });
+}
+
+// isStatic says whether the service worker may cache url: a static file or the manifest, never a page.
+function isStatic(url) {
+  return url.startsWith('/static/') || url === '/manifest.webmanifest';
+}
+
 async function app() {
   const profile = mkdtempSync(path.join(os.tmpdir(), 'openfief-ui-'));
   const ctx = await chromium.launchPersistentContext(profile, { ...browserOptions(), viewport: { width: 1280, height: 800 } });
@@ -1129,18 +1147,10 @@ async function app() {
   const manifest = await cdp.send('Page.getAppManifest');
   check(manifest.errors.length === 0, `manifest errors: ${JSON.stringify(manifest.errors)}`);
   check(await page.evaluate(() => navigator.serviceWorker.controller !== null), 'the service worker does not control the page');
-  const cached = await page.evaluate(async () => {
-    const urls = [];
-    for (const name of await caches.keys()) {
-      for (const request of await (await caches.open(name)).keys()) {
-        urls.push(new URL(request.url).pathname);
-      }
-    }
-    return urls;
-  });
+  const cached = await cachedPaths(page);
   check(cached.length > 0, 'the service worker cached nothing');
   for (const url of cached) {
-    check(url.startsWith('/static/') || url === '/manifest.webmanifest', `the service worker cached ${url}`);
+    check(isStatic(url), `the service worker cached ${url}`);
   }
   await ctx.setOffline(true);
   await page.goto(base + '/accounts', { waitUntil: 'load' }).catch(() => {});
@@ -1149,9 +1159,14 @@ async function app() {
   await page.screenshot({ path: path.join(out, 'desktop-light-offline-navigation.png') });
   await ctx.setOffline(false);
   await page.goto(base + '/', { waitUntil: 'networkidle' });
+  // Sign-out wipes the cache, and the login page then registers the worker again, which fills a new one at any moment. So count no
+  // caches: an entry planted before the sign-out must be gone, and whatever is cached by now must be a static file.
+  const planted = '/planted-before-sign-out';
+  await page.evaluate(async (at) => (await caches.open((await caches.keys())[0])).put(at, new Response('synthetic')), planted);
+  check((await cachedPaths(page)).includes(planted), 'the entry planted before the sign-out is not in the cache');
   await Promise.all([page.waitForURL('**/login'), page.click('form[action="/logout"] button')]);
-  const left = await page.evaluate(async () => (await caches.keys()).length);
-  check(left === 0, `sign-out left ${left} caches`);
+  const left = (await cachedPaths(page)).filter((url) => !isStatic(url));
+  check(left.length === 0, `sign-out left in the cache: ${JSON.stringify(left)}`);
   await ctx.close();
   rmSync(profile, { recursive: true, force: true });
 }
