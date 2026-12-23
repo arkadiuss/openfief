@@ -1490,3 +1490,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1ecd2bf58323
+  - type: specified_by
+    from: REQ-decision-d266-1-sale-priced-below-the-latest-quote
+    to: SCEN-fiefs-sale-price
+    created_at: 2026-12-23T12:18:55.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66d09fb27875
+  - type: specified_by
+    from: REQ-decision-d266-1-sale-priced-below-the-latest-quote
+    to: SCEN-fiefs-sell-all
+    created_at: 2026-12-23T12:18:55.424Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ad3733cfcd0

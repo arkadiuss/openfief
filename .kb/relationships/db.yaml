@@ -1210,3 +1210,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-25baf9222e8c
+  - type: depends_on
+    from: REQ-fiefs-reactivation-limit
+    to: REQ-decision-d267-1-highest-value-never-reset
+    created_at: 2026-12-23T12:19:50.654Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eda081fecd08
+  - type: depends_on
+    from: REQ-fiefs-reactivation-limit
+    to: REQ-decision-d267-2-reactivated-only-with-a-wider-limit
+    created_at: 2026-12-23T12:20:25.214Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5330346dc0f6

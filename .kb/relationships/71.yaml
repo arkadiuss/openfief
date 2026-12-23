@@ -1301,3 +1301,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-97ec5df2cb99
+  - type: specified_by
+    from: REQ-decision-d267-1-highest-value-never-reset
+    to: SCEN-fiefs-reactivation-limit
+    created_at: 2026-12-23T12:19:31.410Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c39fbc10e379

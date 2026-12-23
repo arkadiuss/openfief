@@ -1091,3 +1091,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9abf295c9964
+  - type: validates
+    from: TEST-execution-policy
+    to: REQ-decision-d242-4-a-rule-allows-or-denies
+    created_at: 2026-12-23T12:17:48.034Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-215240c0352b

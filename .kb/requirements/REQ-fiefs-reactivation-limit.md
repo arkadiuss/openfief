@@ -1,7 +1,7 @@
 ---
-title: A suspended fief is reactivated only with a drawdown limit wider than its fall, and wider than the one that suspended it
+title: A suspended fief is reactivated only with a drawdown limit wider than its fall from its highest value, whatever suspended it
 status: open
-semantic_text: A suspended fief's reactivation is refused unless its drawdown limit is then wider than its fall from its highest value now, whatever suspended it, and, for a fief suspended at its drawdown limit, wider than that limit too; the highest value is never reset, and the current fall in percent is computed from the peak and the value the caller gives, rounded up at 8 decimal places for the owner and compared exactly.
+semantic_text: A suspended fief's reactivation is refused unless its drawdown limit is then wider than its fall from its highest value now, whatever suspended it; the current fall in percent is computed from the highest value and the value the caller gives, rounded up at 8 decimal places for the owner and compared exactly.
 tags:
   - control-plane
   - decision:D-267
@@ -15,33 +15,33 @@ origin:
 rationale: Reason not stated beyond the texts quoted in its source
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 74443c4fd676413d2a4525b58c1b0db2069ae10133ca70cccfeedbcc29a8b884
+semantic_source_hash: 26d259981e5b3192d87c7ffd293aeb7f12eddeea9cfa3076c9e0f687056b21f9
 semantic_inventory:
-  - claim_key: CLAIM-E7687AE9752A77B5
-    claim_text: A suspended fief's reactivation is refused unless its drawdown limit is then wider than its fall from its highest value now, whatever suspended it, and, for a fief suspended at its drawdown limit, wider than that limit too
+  - claim_key: CLAIM-5FDA58752F5891C3
+    claim_text: A suspended fief's reactivation is refused unless its drawdown limit is then wider than its fall from its highest value now, whatever suspended it
     role: exception
     status: missing
     span:
       start: 0
-      end: 222
+      end: 146
     subjects:
       - fiefs.reactivation_limit
-  - claim_key: CLAIM-67582F54DBB39360
-    claim_text: the highest value is never reset, and the current fall in percent is computed from the peak and the value the caller gives, rounded up at 8 decimal places for the owner and compared exactly
+  - claim_key: CLAIM-41B405AA40392CEF
+    claim_text: the current fall in percent is computed from the highest value and the value the caller gives, rounded up at 8 decimal places for the owner and compared exactly
     role: descriptive
     status: missing
     span:
-      start: 224
-      end: 413
+      start: 148
+      end: 308
     subjects:
       - fiefs.reactivation_limit
 logic_claims:
-  - CLAIM-E7687AE9752A77B5
-  - CLAIM-67582F54DBB39360
+  - CLAIM-5FDA58752F5891C3
+  - CLAIM-41B405AA40392CEF
 id: REQ-fiefs-reactivation-limit
 type: req
 ---
-A suspended fief's reactivation is refused unless its drawdown limit is then wider than its fall from its highest value now, whatever suspended it, and, for a fief suspended at its drawdown limit, wider than that limit too; the highest value is never reset, and the current fall in percent is computed from the peak and the value the caller gives, rounded up at 8 decimal places for the owner and compared exactly.
+A suspended fief's reactivation is refused unless its drawdown limit is then wider than its fall from its highest value now, whatever suspended it; the current fall in percent is computed from the highest value and the value the caller gives, rounded up at 8 decimal places for the owner and compared exactly.
 
 ## Context
 

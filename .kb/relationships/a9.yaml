@@ -1245,3 +1245,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cb6475ba9e98
+  - type: implements
+    from: SYM-m1-fiefs-tuning-settings
+    to: REQ-decision-d265-1-settings-change-after-approval
+    created_at: 2026-12-23T12:18:14.238Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53125ecc9e00

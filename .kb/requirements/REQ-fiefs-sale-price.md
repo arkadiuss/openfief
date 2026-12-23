@@ -1,5 +1,5 @@
 ---
-title: Each order of a sell-all is limited a percentage below its instrument's latest quote, or at a price the owner confirmed for want of one
+title: A sell-all's percentage is above 0 and under 100, its price exact or rounded up to a tick, and an instrument with no current quote takes a price the owner confirmed
 status: open
 firmness: exploratory
 tags:
@@ -7,20 +7,20 @@ tags:
   - decision:D-266
   - decision:D-243
   - proposal:P-76
-semantic_text: Each order of the owner's sell-all is a limit order priced a percentage, above 0 and under 100, below its instrument's latest quote from the current trading day, with 3 percent suggested; the price is exact, or with a tick given rounded once, up to a whole number of ticks; with no quote from the current trading day the order takes only a price the owner explicitly confirmed, as it is, and without one it is not placed.
+semantic_text: The percentage an order of the owner's sell-all is priced below its instrument's latest quote is above 0 and under 100, with 3 percent suggested, and the quote is from the current trading day; the price is exact, or with a tick given rounded once, up to a whole number of ticks; with no quote from the current trading day the order takes only a price the owner explicitly confirmed, as it is, and without one it is not placed.
 rationale: Reason not stated beyond the decisions' own text
 origin:
   kind: agent
   ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
   recorded_at: '2026-12-23T09:53:25.901Z'
 semantic_inventory:
-  - claim_key: CLAIM-465A305580F9D78D
-    claim_text: Each order of the owner's sell-all is a limit order priced a percentage, above 0 and under 100, below its instrument's latest quote from the current trading day, with 3 percent suggested
+  - claim_key: CLAIM-E7F5361BCE866EB1
+    claim_text: The percentage an order of the owner's sell-all is priced below its instrument's latest quote is above 0 and under 100, with 3 percent suggested, and the quote is from the current trading day
     role: descriptive
     status: missing
     span:
       start: 0
-      end: 186
+      end: 191
     subjects:
       - fiefs.sale_price
   - claim_key: CLAIM-46C263DF9F90B42A
@@ -28,8 +28,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 188
-      end: 272
+      start: 193
+      end: 277
     subjects:
       - fiefs.sale_price
   - claim_key: CLAIM-D7BB8DCF966C82A8
@@ -37,21 +37,21 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 274
-      end: 420
+      start: 279
+      end: 425
     subjects:
       - fiefs.sale_price
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: efc5ac80a87e905e4fe36c3f859d0bfb5dee43abaf9a2a11b4f716ca9f8e48d6
+semantic_source_hash: 6fc5f0a1dd70d72ae2adaa33e3b720bac793e1161a52ff430665bf303889bafd
 logic_claims:
-  - CLAIM-465A305580F9D78D
+  - CLAIM-E7F5361BCE866EB1
   - CLAIM-46C263DF9F90B42A
   - CLAIM-D7BB8DCF966C82A8
 id: REQ-fiefs-sale-price
 type: req
 ---
-Each order of the owner's sell-all is a limit order priced a percentage, above 0 and under 100, below its instrument's latest quote from the current trading day, with 3 percent suggested; the price is exact, or with a tick given rounded once, up to a whole number of ticks; with no quote from the current trading day the order takes only a price the owner explicitly confirmed, as it is, and without one it is not placed.
+The percentage an order of the owner's sell-all is priced below its instrument's latest quote is above 0 and under 100, with 3 percent suggested, and the quote is from the current trading day; the price is exact, or with a tick given rounded once, up to a whole number of ticks; with no quote from the current trading day the order takes only a price the owner explicitly confirmed, as it is, and without one it is not placed.
 
 ## Context
 

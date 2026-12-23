@@ -1182,3 +1182,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-68560c2b8310
+  - type: implements
+    from: SYM-m1-fiefs-sellall-fief-sellall
+    to: REQ-decision-d266-1-sale-priced-below-the-latest-quote
+    created_at: 2026-12-23T12:19:15.299Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9868f7e71a40

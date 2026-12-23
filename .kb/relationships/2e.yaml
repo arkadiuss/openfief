@@ -1392,3 +1392,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aadb899de11c
+  - type: implements
+    from: SYM-m1-fiefs-valuation-valuation-at
+    to: REQ-decision-d267-1-highest-value-never-reset
+    created_at: 2026-12-23T12:19:42.234Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5992a4ced64e

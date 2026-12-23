@@ -1,5 +1,5 @@
 ---
-title: The owner changes a fief's gains setting, ceiling and drawdown limit after approval, with an approval only when any of them loosens
+title: A change of a fief's settings that loosens any is a loosening, a suspended fief is only tightened, and a ceiling is at least the lease
 status: open
 firmness: exploratory
 tags:
@@ -9,29 +9,29 @@ tags:
   - decision:D-246
   - proposal:P-75
   - proposal:P-81
-semantic_text: The owner can change an active fief's gains setting, ceiling and drawdown limit; a change that loosens any of them, by a higher ceiling, sweep to compound or a wider drawdown limit, needs the owner's passkey approval whatever it tightens besides, and one that only tightens does not; a suspended fief's settings are only tightened that way and leave it suspended, and are loosened only by its reactivation, whose one approval carries its mode and settings; a ceiling below the lease as it is now, compounded gains included, is refused, and a move from compound to sweep leaves the lease as it is; a drawdown limit narrowed to or past the fief's fall from its peak suspends it in the same step for the drawdown limit.
+semantic_text: A change of a fief's settings that loosens any of them is a loosening whatever it tightens besides; a drawdown limit narrowed to exactly the fief's fall suspends it as one narrowed past it does; a suspended fief's settings are only tightened that way and leave it suspended, and are loosened only by its reactivation, whose one approval carries its mode and settings; a ceiling below the lease as it is now, compounded gains included, is refused, and a move from compound to sweep leaves the lease as it is.
 rationale: Reason not stated beyond the decisions' own text
 origin:
   kind: agent
   ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
   recorded_at: '2026-12-23T09:53:23.518Z'
 semantic_inventory:
-  - claim_key: CLAIM-E04226802580D24A
-    claim_text: The owner can change an active fief's gains setting, ceiling and drawdown limit
+  - claim_key: CLAIM-8820134B42C3011A
+    claim_text: A change of a fief's settings that loosens any of them is a loosening whatever it tightens besides
     role: descriptive
     status: missing
     span:
       start: 0
-      end: 79
+      end: 98
     subjects:
       - fiefs.settings_change
-  - claim_key: CLAIM-40A05433A7AEB3BE
-    claim_text: a change that loosens any of them, by a higher ceiling, sweep to compound or a wider drawdown limit, needs the owner's passkey approval whatever it tightens besides, and one that only tightens does not
+  - claim_key: CLAIM-C0AF1D298EA12FFF
+    claim_text: a drawdown limit narrowed to exactly the fief's fall suspends it as one narrowed past it does
     role: descriptive
     status: missing
     span:
-      start: 81
-      end: 282
+      start: 100
+      end: 193
     subjects:
       - fiefs.settings_change
   - claim_key: CLAIM-012074EEE855634D
@@ -39,8 +39,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 284
-      end: 455
+      start: 195
+      end: 366
     subjects:
       - fiefs.settings_change
   - claim_key: CLAIM-5B01353D1CB49F5B
@@ -48,32 +48,22 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 457
-      end: 595
-    subjects:
-      - fiefs.settings_change
-  - claim_key: CLAIM-00E1F1EEA3E4FBC6
-    claim_text: a drawdown limit narrowed to or past the fief's fall from its peak suspends it in the same step for the drawdown limit
-    role: descriptive
-    status: missing
-    span:
-      start: 597
-      end: 715
+      start: 368
+      end: 506
     subjects:
       - fiefs.settings_change
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 922e96f84170a79e76020ac68851bb8b3bb64f9daee68e9bcb1916edf8b48818
+semantic_source_hash: 38511c30cd1edad5ae334070010c46016bf5cc5f33c46d529c4de88e91490d4e
 logic_claims:
-  - CLAIM-E04226802580D24A
-  - CLAIM-40A05433A7AEB3BE
+  - CLAIM-8820134B42C3011A
+  - CLAIM-C0AF1D298EA12FFF
   - CLAIM-012074EEE855634D
   - CLAIM-5B01353D1CB49F5B
-  - CLAIM-00E1F1EEA3E4FBC6
 id: REQ-fiefs-settings-change
 type: req
 ---
-The owner can change an active fief's gains setting, ceiling and drawdown limit; a change that loosens any of them, by a higher ceiling, sweep to compound or a wider drawdown limit, needs the owner's passkey approval whatever it tightens besides, and one that only tightens does not; a suspended fief's settings are only tightened that way and leave it suspended, and are loosened only by its reactivation, whose one approval carries its mode and settings; a ceiling below the lease as it is now, compounded gains included, is refused, and a move from compound to sweep leaves the lease as it is; a drawdown limit narrowed to or past the fief's fall from its peak suspends it in the same step for the drawdown limit.
+A change of a fief's settings that loosens any of them is a loosening whatever it tightens besides; a drawdown limit narrowed to exactly the fief's fall suspends it as one narrowed past it does; a suspended fief's settings are only tightened that way and leave it suspended, and are loosened only by its reactivation, whose one approval carries its mode and settings; a ceiling below the lease as it is now, compounded gains included, is refused, and a move from compound to sweep leaves the lease as it is.
 
 ## Context
 

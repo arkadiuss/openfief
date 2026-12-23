@@ -1252,3 +1252,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1bd386c3a318
+  - type: validates
+    from: TEST-fiefs-sellall
+    to: REQ-decision-d266-1-sale-priced-below-the-latest-quote
+    created_at: 2026-12-23T12:18:59.564Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97c7854ea309

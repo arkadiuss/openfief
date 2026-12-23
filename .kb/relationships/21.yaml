@@ -1273,3 +1273,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c4f305282a91
+  - type: specified_by
+    from: REQ-decision-d265-2-loosening-needs-an-approval
+    to: SCEN-fiefs-settings-change
+    created_at: 2026-12-23T12:18:19.984Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dbc11537feef
+  - type: specified_by
+    from: REQ-decision-d265-2-loosening-needs-an-approval
+    to: SCEN-fiefs-passkey-approval
+    created_at: 2026-12-23T12:18:20.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a9b97f212a5

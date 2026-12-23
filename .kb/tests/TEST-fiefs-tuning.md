@@ -10,4 +10,4 @@ origin:
 id: TEST-fiefs-tuning
 type: test
 ---
-Changes a fief's gains setting, ceiling and drawdown limit in every direction, alone and mixed, with and without an approval; narrows the drawdown limit to just under, at and past the fief's fall; and refuses settings a new fief couldn't have, a ceiling below the lease compounding raised, a narrowing with no valuation and a suspended fief.
+Changes a fief's gains setting, ceiling and drawdown limit in every direction, alone and mixed, with and without an approval; narrows the drawdown limit to just under, at and past the fief's fall; and refuses settings a new fief couldn't have, a ceiling below the lease compounding raised, a narrowing with no valuation and loosening a suspended fief's, which it checks is only ever tightened.

@@ -263615,6 +263615,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-settings
       - type: implements
+        target: REQ-decision-d267-2-reactivated-only-with-a-wider-limit
+      - type: implements
         target: REQ-fiefs-mode
       - type: implements
         target: REQ-fiefs-reactivation-needs-exit-reserve
@@ -263634,6 +263636,10 @@ symbols:
         target: TEST-fiefs-settings
       - type: implements
         target: REQ-decision-d239-7-reactivation-needs-the-owner-and-orders-done
+      - type: implements
+        target: REQ-decision-d267-1-highest-value-never-reset
+      - type: implements
+        target: REQ-decision-d267-2-reactivated-only-with-a-wider-limit
       - type: implements
         target: REQ-fiefs-mode
       - type: implements
@@ -264472,6 +264478,8 @@ symbols:
       - type: implements
         target: REQ-decision-d245-2-selling-everything-is-confirmed-separately
       - type: implements
+        target: REQ-decision-d266-1-sale-priced-below-the-latest-quote
+      - type: implements
         target: REQ-fiefs-sell-all
   - id: SYM-m1-fiefs-sellall-fief-cansellall
     title: Fief.canSellAll
@@ -264682,6 +264690,8 @@ symbols:
         target: TEST-execution-policy
       - type: implements
         target: REQ-decision-d242-3-decision-names-rules-and-version
+      - type: implements
+        target: REQ-decision-d242-4-a-rule-allows-or-denies
       - type: implements
         target: REQ-execution-policy-decision
   - id: SYM-m1-execution-intent-test-intentpaths
@@ -265140,6 +265150,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-tuning
       - type: implements
+        target: REQ-decision-d265-1-settings-change-after-approval
+      - type: implements
         target: REQ-fiefs-settings-change
   - id: SYM-m1-fiefs-tuning-hundred
     title: hundred
@@ -265167,6 +265179,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-tuning
+      - type: implements
+        target: REQ-decision-d265-2-loosening-needs-an-approval
       - type: implements
         target: REQ-fiefs-settings-change
   - id: SYM-m1-fiefs-tuning-settings-check
@@ -265228,6 +265242,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-tuning
+      - type: implements
+        target: REQ-decision-d265-1-settings-change-after-approval
+      - type: implements
+        target: REQ-decision-d265-2-loosening-needs-an-approval
+      - type: implements
+        target: REQ-decision-d265-3-narrowed-limit-suspends-at-once
       - type: implements
         target: REQ-fiefs-settings-change
   - id: SYM-m1-fiefs-pricing-quote
@@ -265300,6 +265320,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-sellall
       - type: implements
+        target: REQ-decision-d266-1-sale-priced-below-the-latest-quote
+      - type: implements
         target: REQ-fiefs-sale-price
   - id: SYM-m1-fiefs-pricing-sellallrequest-limitfor
     title: SellAllRequest.limitFor
@@ -265313,6 +265335,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-sellall
+      - type: implements
+        target: REQ-decision-d266-1-sale-priced-below-the-latest-quote
       - type: implements
         target: REQ-fiefs-sale-price
   - id: SYM-m1-fiefs-fief-fief-reactivatedmode
@@ -265331,6 +265355,8 @@ symbols:
         target: TEST-fiefs-valuation
       - type: implements
         target: REQ-decision-d235-7-more-autonomy-needs-approval
+      - type: implements
+        target: REQ-decision-d267-2-reactivated-only-with-a-wider-limit
       - type: implements
         target: REQ-fiefs-mode
       - type: implements
@@ -265657,6 +265683,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-mode
+      - type: implements
+        target: REQ-decision-d266-1-sale-priced-below-the-latest-quote
       - type: implements
         target: REQ-fiefs-sell-all
   - id: SYM-m1-execution-sellall-unsold
@@ -266836,6 +266864,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-valuation
       - type: implements
+        target: REQ-decision-d267-1-highest-value-never-reset
+      - type: implements
         target: REQ-fiefs-drawdown-per-unit
   - id: SYM-m1-fiefs-valuation-valuation-flow
     title: Valuation.Flow
@@ -266998,6 +267028,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-valuation
+      - type: implements
+        target: REQ-decision-d267-2-reactivated-only-with-a-wider-limit
       - type: implements
         target: REQ-fiefs-reactivation-limit
   - id: SYM-m1-fiefs-sellall-unpriced
