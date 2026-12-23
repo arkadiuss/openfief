@@ -1406,3 +1406,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0cd7a5ee2192
+  - type: executable_for
+    from: SYM-approval-identity-app-approvallist-test-testlistapprovalsinpages
+    to: TEST-identity-approval-list-app
+    created_at: 2026-12-23T20:32:27.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9c567d79509
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable-countpendingapprovals
+    to: TEST-identity-approval-list-postgres
+    created_at: 2026-12-23T20:34:00.403Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-071e144c4b11
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-approvaltable-countpendingapprovals
+    to: REQ-identity-approval-requests-bounded
+    created_at: 2026-12-23T20:34:00.511Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-453d4940a09f
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalrequest-getsessiontoken
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T20:41:27.149Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd6887ad076a
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalrequest-getsessiontoken
+    to: REQ-identity-approval-owner-withdraws
+    created_at: 2026-12-23T20:41:27.200Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e05b83a8545

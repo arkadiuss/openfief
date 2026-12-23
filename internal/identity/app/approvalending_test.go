@@ -131,6 +131,7 @@ func TestExpireDue(t *testing.T) {
 	t.Parallel()
 	f := newApprovalFixture(t)
 	const stuck = 130
+	f.serve(app.ApprovalKinds{kindChange: {Lifetime: lifetime, MaxPending: 2 * stuck, Ender: f.ended}})
 	for i := range stuck { // more than the sweep reads at a time, all before the others
 		f.request(t, changeItem("stuck-"+strconv.Itoa(i), "b"))
 	}

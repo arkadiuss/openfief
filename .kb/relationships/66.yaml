@@ -1196,3 +1196,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-22fa5f2d4eb8
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable-approvedapprovals
+    to: TEST-identity-approval-list-postgres
+    created_at: 2026-12-23T20:34:08.330Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55cbdb034bbd
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-approvaltable-approvedapprovals
+    to: REQ-identity-approval-owner-withdraws
+    created_at: 2026-12-23T20:34:08.405Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b2bb1054efe

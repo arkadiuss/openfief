@@ -1,31 +1,59 @@
 package app
 
 import (
+	"cmp"
 	"context"
 	"crypto/subtle"
 	"errors"
 	"fmt"
 	"io"
 	"slices"
+	"time"
 
 	"github.com/arkadiuss/openfief/internal/identity"
 )
 
 // ErrApprovalNotOpen reports an approval request the owner can't decide on any
-// more: it expired, was decided, superseded or withdrawn. Read the list again.
+// more: it expired, was decided, superseded or withdrawn, or, to withdraw, was
+// not approved or was used. Read the list again.
 var ErrApprovalNotOpen = errors.New("the approval request is not open")
 
-// OpenApprovals returns the requests that wait for the owner, the one that
-// expires first first, for an owner session (D-244).
-func (a *Auth) OpenApprovals(ctx context.Context, origin, token string) ([]identity.Approval, error) {
+const (
+	// defaultApprovalPage and maxApprovalPage are how many approvals a page of
+	// ListApprovals has, when the caller doesn't say and at most.
+	defaultApprovalPage = 50
+	maxApprovalPage     = 200
+)
+
+// ApprovalPage is one page of the approvals the owner can still do something
+// about, the one that expires first first.
+type ApprovalPage struct {
+	Approvals []identity.ApprovalSummary
+	// Next is the cursor for the page after this one; zero when this is the
+	// last.
+	Next identity.ApprovalCursor
+}
+
+// ListApprovals returns the page of up to size approvals after the cursor after
+// that the owner can still do something about, for an owner session (D-244): the
+// open ones, to decide on, and those approved and not used yet, to withdraw. It
+// leaves the content to Approval. A zero size is defaultApprovalPage.
+func (a *Auth) ListApprovals(ctx context.Context, origin, token string, after identity.ApprovalCursor, size int) (ApprovalPage, error) {
 	if _, _, err := a.sessionOn(ctx, origin, token, identity.SessionScopeOwner); err != nil {
-		return nil, err
+		return ApprovalPage{}, err
 	}
-	open, err := a.store.OpenApprovals(ctx, a.now().UTC())
+	if size < 0 || size > maxApprovalPage {
+		return ApprovalPage{}, fmt.Errorf("%w: a page has 1 to %d approvals", ErrInvalidRequest, maxApprovalPage)
+	}
+	size = cmp.Or(size, defaultApprovalPage)
+	found, err := a.store.PendingApprovals(ctx, a.now().UTC(), after, size+1)
 	if err != nil {
-		return nil, fmt.Errorf("listing the open approvals: %w", err)
+		return ApprovalPage{}, fmt.Errorf("listing the approvals: %w", err)
 	}
-	return open, nil
+	if len(found) <= size {
+		return ApprovalPage{Approvals: found}, nil
+	}
+	return ApprovalPage{Approvals: found[:size], Next: found[size-1].Cursor()}, nil
 }
 
 // Approval returns the approval id, whatever became of it, for an owner
@@ -69,9 +97,11 @@ func (a *Auth) openApproval(ctx context.Context, id identity.ApprovalID) (identi
 // BeginApproval starts signing the open request id in the owner session of
 // token on the allowed origin text: the challenge in the options is the
 // request's own (identity.ApprovalRequest.Challenge), with a new nonce, for the
-// owner's passkeys on the origin's host. shown is the SHA-256 of the content
-// the page shows the owner; when it is not the request's it is refused, so a
-// page that shows an older or a wrong content finds out before the owner signs.
+// owner's passkeys on the origin's host. shown is the digest the page
+// made of the request it shows the owner (identity.ApprovalRequest.ShownDigest);
+// when it is not the request's it is refused, so a page that shows another
+// request, a wrong content or expiry, or one rendered as another format finds
+// out before the owner signs.
 func (a *Auth) BeginApproval(ctx context.Context, origin, token string, id identity.ApprovalID, shown []byte) (Started, error) {
 	o, s, err := a.sessionOn(ctx, origin, token, identity.SessionScopeOwner)
 	if err != nil {
@@ -81,8 +111,8 @@ func (a *Auth) BeginApproval(ctx context.Context, origin, token string, id ident
 	if err != nil {
 		return Started{}, err
 	}
-	if content := stored.Request.Item.Content.Hash(); subtle.ConstantTimeCompare(content[:], shown) != 1 {
-		return Started{}, fmt.Errorf("%w: the content shown is not the request's", ErrInvalidRequest)
+	if want := stored.Request.ShownDigest(); subtle.ConstantTimeCompare(want[:], shown) != 1 {
+		return Started{}, fmt.Errorf("%w: what is shown is not the request", ErrInvalidRequest)
 	}
 	keys, err := a.ownerHostPasskeys(ctx, o)
 	if err != nil {
@@ -331,4 +361,85 @@ func (a *Auth) DenyApproval(ctx context.Context, origin, token string, id identi
 		return identity.Approval{}, approvalNotStored(err)
 	}
 	return next, nil
+}
+
+// WithdrawApproval takes back the owner's approval id, given and not used yet,
+// in the owner session of token on the allowed origin text, with the context
+// that asked letting go of what it held for it (ApprovalEnder). Like a denial it
+// needs no passkey. An open request is denied instead (DenyApproval), and what
+// was made with an approval stands.
+func (a *Auth) WithdrawApproval(ctx context.Context, origin, token string, id identity.ApprovalID) (identity.Approval, error) {
+	_, s, err := a.sessionOn(ctx, origin, token, identity.SessionScopeOwner)
+	if err != nil {
+		return identity.Approval{}, err
+	}
+	stored, err := a.approval(ctx, id)
+	if err != nil {
+		return identity.Approval{}, err
+	}
+	now := a.now().UTC()
+	if stored.State != identity.ApprovalApproved || stored.Request.ExpiredAt(now) {
+		return identity.Approval{}, fmt.Errorf("%w: there is no approval to withdraw", ErrApprovalNotOpen)
+	}
+	var next identity.Approval
+	if err := within(ctx, a.store, func(ctx context.Context) error {
+		if holdErr := a.holdSession(ctx, &s); holdErr != nil {
+			return holdErr
+		}
+		var dropErr error
+		next, dropErr = a.withdraw(ctx, &s, &stored, now)
+		return dropErr
+	}); err != nil {
+		return identity.Approval{}, approvalNotStored(err)
+	}
+	return next, nil
+}
+
+// withdraw takes back the approval stored at now as the owner in the session s,
+// in the transaction ctx carries.
+func (a *Auth) withdraw(ctx context.Context, s *identity.Session, stored *identity.Approval, now time.Time) (identity.Approval, error) {
+	next, err := stored.Drop(identity.ApprovalWithdrawn, now)
+	if err != nil {
+		return identity.Approval{}, fmt.Errorf("approval %s: %w", stored.Request.ID, err)
+	}
+	if err := a.kinds.ended(ctx, &next); err != nil {
+		return identity.Approval{}, err
+	}
+	if err := a.decide(ctx, s, stored.State, &next); err != nil {
+		return identity.Approval{}, err
+	}
+	return next, nil
+}
+
+// withdrawApproved takes back every approval given and not used yet that which
+// picks, as the owner in the session s, and returns how many. The caller first
+// did, in the transaction ctx carries, what stops another approval from being
+// finished. One that was used or ended meanwhile is left as it is. When a
+// context can't let go of what it holds, this fails, and with it what the
+// caller is doing.
+func (a *Auth) withdrawApproved(ctx context.Context, s *identity.Session, which func(*identity.Approval) bool) (int, error) {
+	now, n := a.now().UTC(), 0
+	approved, err := a.store.ApprovedApprovals(ctx, now)
+	if err != nil {
+		return 0, fmt.Errorf("listing the approvals to withdraw: %w", err)
+	}
+	for i := range approved {
+		stored := &approved[i]
+		if !which(stored) {
+			continue
+		}
+		// A step of its own, so one that came too late leaves nothing behind.
+		err := within(ctx, a.store, func(ctx context.Context) error {
+			_, dropErr := a.withdraw(ctx, s, stored, now)
+			return dropErr
+		})
+		if err == nil {
+			n++
+			continue
+		}
+		if current, readErr := a.store.Approval(ctx, stored.Request.ID); readErr != nil || current.State.Pending() {
+			return 0, fmt.Errorf("withdrawing approval %s: %w", stored.Request.ID, err)
+		}
+	}
+	return n, nil
 }

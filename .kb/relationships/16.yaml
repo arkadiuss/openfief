@@ -1322,3 +1322,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1088a190d798
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalports-approvallists
+    to: TEST-identity-approval-list-app
+    created_at: 2026-12-23T20:32:16.951Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42b77113be7a
+  - type: implements
+    from: SYM-approval-identity-app-approvalports-approvallists
+    to: REQ-identity-approval-requests-bounded
+    created_at: 2026-12-23T20:32:17.025Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-249014badbb4
+  - type: implements
+    from: SYM-approval-identity-app-approvalports-approvallists
+    to: REQ-identity-approval-owner-withdraws
+    created_at: 2026-12-23T20:32:17.101Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65b4a5936c76

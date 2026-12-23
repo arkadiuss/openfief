@@ -1526,20 +1526,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-0f3a7ee45b4a
   - type: covered_by
-    from: SYM-approval-identity-postgres-approvals-approvaltable-openapprovals
-    to: TEST-identity-approval-postgres
-    created_at: 2026-12-23T17:47:50.847Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c22073a9e7ed
-  - type: implements
-    from: SYM-approval-identity-postgres-approvals-approvaltable-openapprovals
-    to: REQ-identity-approval-expires
-    created_at: 2026-12-23T17:47:50.892Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-dc01686d9abb
-  - type: covered_by
     from: SYM-approval-identity-postgres-approvals-approvaltable-dueapprovals
     to: TEST-identity-approval-postgres
     created_at: 2026-12-23T17:47:56.340Z
@@ -1602,3 +1588,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9316f98e5fcf
+  - type: executable_for
+    from: SYM-approval-identity-app-approvallist-test-testownerwithdraws
+    to: TEST-identity-approval-list-app
+    created_at: 2026-12-23T20:32:54.025Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e24ce06788c
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-scansummary
+    to: TEST-identity-approval-list-postgres
+    created_at: 2026-12-23T20:34:14.813Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a219bded8789
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-scansummary
+    to: REQ-identity-approval-requests-bounded
+    created_at: 2026-12-23T20:34:14.858Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5001fe38d8e8

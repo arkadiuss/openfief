@@ -195,13 +195,13 @@ func TestSignOutEverywhere(t *testing.T) {
 	if demoErr != nil {
 		t.Fatalf("demo login: %v", demoErr)
 	}
-	if _, err := f.auth.SignOutEverywhere(t.Context(), devo, read.Token); !errors.Is(err, identity.ErrSessionScope) {
+	if _, err := f.auth.SignOutEverywhere(t.Context(), devo, read.Token, false); !errors.Is(err, identity.ErrSessionScope) {
 		t.Errorf("SignOutEverywhere with a read session = %v, want %v", err, identity.ErrSessionScope)
 	}
 	// Long after signing in: no passkey check is needed to sign out.
 	f.clock.set(authStart().Add(time.Hour))
-	if n, err := f.auth.SignOutEverywhere(t.Context(), local, other.Token); err != nil || n != 3 {
-		t.Errorf("SignOutEverywhere = %d, %v; want 3 sessions revoked", n, err)
+	if out, err := f.auth.SignOutEverywhere(t.Context(), local, other.Token, false); err != nil || out.Sessions != 3 {
+		t.Errorf("SignOutEverywhere = %+v, %v; want 3 sessions revoked", out, err)
 	}
 	for _, s := range []struct{ origin, token string }{{local, ns.Token}, {local, other.Token}, {devo, read.Token}} {
 		if _, _, err := f.auth.WhoAmI(t.Context(), s.origin, s.token); !errors.Is(err, identity.ErrSessionRevoked) {

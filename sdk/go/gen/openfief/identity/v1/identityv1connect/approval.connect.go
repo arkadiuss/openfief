@@ -11,13 +11,19 @@
 // How an approval is signed:
 // 1. GetApproval returns the request with its content, the exact bytes that
 //    are signed and later applied. The page shows those bytes, and nothing it
-//    got elsewhere, in a form it derives from them; for a content_format it
-//    doesn't know it shows them as text.
-// 2. BeginApproval, with the SHA-256 of the bytes the page shows, returns
-//    WebAuthn request options. Their challenge is the hash of the request's
-//    ID, kind, subject, content, times and a nonce, so the signature is good
-//    for this request in this ceremony alone.
+//    got elsewhere, in a form it derives from them.
+// 2. BeginApproval, with the digest of what the page shows (shown_sha256),
+//    returns WebAuthn request options. Their challenge is the hash of the
+//    request's ID, kind, subject, content, times and a nonce, so the signature
+//    is good for this request in this ceremony alone.
 // 3. FinishApproval verifies the assertion and approves the request, once.
+//
+// A page approves only what it can render. For a pair of kind and content_format
+// it doesn't know it may show the content as text, to deny it, and must offer no
+// way to approve it: it never makes a shown_sha256 for a request it did not
+// render as the format it names there. A form that can't show every part of a
+// content it reads, such as a field it doesn't know, counts as unable to render
+// it.
 //
 // No other call approves anything. A notification or a link may carry an
 // approval's ID, to open its page; it never carries a ceremony, a credential
@@ -73,19 +79,24 @@ const (
 	// ApprovalServiceDenyApprovalProcedure is the fully-qualified name of the ApprovalService's
 	// DenyApproval RPC.
 	ApprovalServiceDenyApprovalProcedure = "/openfief.identity.v1.ApprovalService/DenyApproval"
+	// ApprovalServiceWithdrawApprovalProcedure is the fully-qualified name of the ApprovalService's
+	// WithdrawApproval RPC.
+	ApprovalServiceWithdrawApprovalProcedure = "/openfief.identity.v1.ApprovalService/WithdrawApproval"
 )
 
 // ApprovalServiceClient is a client for the openfief.identity.v1.ApprovalService service.
 type ApprovalServiceClient interface {
-	// ListApprovals returns the requests that wait for the owner, the one that
-	// expires first first.
+	// ListApprovals returns a page of the approvals the owner can still do
+	// something about, the one that expires first first: the open ones, to
+	// approve or deny, and those approved and not used yet, to withdraw. It
+	// leaves out the content, which GetApproval returns.
 	ListApprovals(context.Context, *connect.Request[v1.ListApprovalsRequest]) (*connect.Response[v1.ListApprovalsResponse], error)
 	// GetApproval returns one request with its content, whatever became of it.
 	// An unknown ID fails with NOT_FOUND.
 	GetApproval(context.Context, *connect.Request[v1.GetApprovalRequest]) (*connect.Response[v1.GetApprovalResponse], error)
 	// BeginApproval starts signing a request with one of the owner's passkeys on
 	// origin's host. It fails with FAILED_PRECONDITION when the request is no
-	// longer open, with INVALID_ARGUMENT when content_sha256 is not the
+	// longer open, with INVALID_ARGUMENT when shown_sha256 is not the
 	// request's: the page shows something else than what would be signed, and
 	// reads it again, and with PERMISSION_DENIED when the owner has no passkey on
 	// the host.
@@ -100,6 +111,11 @@ type ApprovalServiceClient interface {
 	// DenyApproval denies an open request. It needs no passkey. A request that
 	// is no longer open fails with FAILED_PRECONDITION.
 	DenyApproval(context.Context, *connect.Request[v1.DenyApprovalRequest]) (*connect.Response[v1.DenyApprovalResponse], error)
+	// WithdrawApproval takes back an approval the owner gave that wasn't used
+	// yet. It needs no passkey. One that is open, used or ended fails with
+	// FAILED_PRECONDITION: an open request is denied instead, and what was done
+	// with an approval stands.
+	WithdrawApproval(context.Context, *connect.Request[v1.WithdrawApprovalRequest]) (*connect.Response[v1.WithdrawApprovalResponse], error)
 }
 
 // NewApprovalServiceClient constructs a client for the openfief.identity.v1.ApprovalService
@@ -143,16 +159,23 @@ func NewApprovalServiceClient(httpClient connect.HTTPClient, baseURL string, opt
 			connect.WithSchema(approvalServiceMethods.ByName("DenyApproval")),
 			connect.WithClientOptions(opts...),
 		),
+		withdrawApproval: connect.NewClient[v1.WithdrawApprovalRequest, v1.WithdrawApprovalResponse](
+			httpClient,
+			baseURL+ApprovalServiceWithdrawApprovalProcedure,
+			connect.WithSchema(approvalServiceMethods.ByName("WithdrawApproval")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
 // approvalServiceClient implements ApprovalServiceClient.
 type approvalServiceClient struct {
-	listApprovals  *connect.Client[v1.ListApprovalsRequest, v1.ListApprovalsResponse]
-	getApproval    *connect.Client[v1.GetApprovalRequest, v1.GetApprovalResponse]
-	beginApproval  *connect.Client[v1.BeginApprovalRequest, v1.BeginApprovalResponse]
-	finishApproval *connect.Client[v1.FinishApprovalRequest, v1.FinishApprovalResponse]
-	denyApproval   *connect.Client[v1.DenyApprovalRequest, v1.DenyApprovalResponse]
+	listApprovals    *connect.Client[v1.ListApprovalsRequest, v1.ListApprovalsResponse]
+	getApproval      *connect.Client[v1.GetApprovalRequest, v1.GetApprovalResponse]
+	beginApproval    *connect.Client[v1.BeginApprovalRequest, v1.BeginApprovalResponse]
+	finishApproval   *connect.Client[v1.FinishApprovalRequest, v1.FinishApprovalResponse]
+	denyApproval     *connect.Client[v1.DenyApprovalRequest, v1.DenyApprovalResponse]
+	withdrawApproval *connect.Client[v1.WithdrawApprovalRequest, v1.WithdrawApprovalResponse]
 }
 
 // ListApprovals calls openfief.identity.v1.ApprovalService.ListApprovals.
@@ -180,17 +203,24 @@ func (c *approvalServiceClient) DenyApproval(ctx context.Context, req *connect.R
 	return c.denyApproval.CallUnary(ctx, req)
 }
 
+// WithdrawApproval calls openfief.identity.v1.ApprovalService.WithdrawApproval.
+func (c *approvalServiceClient) WithdrawApproval(ctx context.Context, req *connect.Request[v1.WithdrawApprovalRequest]) (*connect.Response[v1.WithdrawApprovalResponse], error) {
+	return c.withdrawApproval.CallUnary(ctx, req)
+}
+
 // ApprovalServiceHandler is an implementation of the openfief.identity.v1.ApprovalService service.
 type ApprovalServiceHandler interface {
-	// ListApprovals returns the requests that wait for the owner, the one that
-	// expires first first.
+	// ListApprovals returns a page of the approvals the owner can still do
+	// something about, the one that expires first first: the open ones, to
+	// approve or deny, and those approved and not used yet, to withdraw. It
+	// leaves out the content, which GetApproval returns.
 	ListApprovals(context.Context, *connect.Request[v1.ListApprovalsRequest]) (*connect.Response[v1.ListApprovalsResponse], error)
 	// GetApproval returns one request with its content, whatever became of it.
 	// An unknown ID fails with NOT_FOUND.
 	GetApproval(context.Context, *connect.Request[v1.GetApprovalRequest]) (*connect.Response[v1.GetApprovalResponse], error)
 	// BeginApproval starts signing a request with one of the owner's passkeys on
 	// origin's host. It fails with FAILED_PRECONDITION when the request is no
-	// longer open, with INVALID_ARGUMENT when content_sha256 is not the
+	// longer open, with INVALID_ARGUMENT when shown_sha256 is not the
 	// request's: the page shows something else than what would be signed, and
 	// reads it again, and with PERMISSION_DENIED when the owner has no passkey on
 	// the host.
@@ -205,6 +235,11 @@ type ApprovalServiceHandler interface {
 	// DenyApproval denies an open request. It needs no passkey. A request that
 	// is no longer open fails with FAILED_PRECONDITION.
 	DenyApproval(context.Context, *connect.Request[v1.DenyApprovalRequest]) (*connect.Response[v1.DenyApprovalResponse], error)
+	// WithdrawApproval takes back an approval the owner gave that wasn't used
+	// yet. It needs no passkey. One that is open, used or ended fails with
+	// FAILED_PRECONDITION: an open request is denied instead, and what was done
+	// with an approval stands.
+	WithdrawApproval(context.Context, *connect.Request[v1.WithdrawApprovalRequest]) (*connect.Response[v1.WithdrawApprovalResponse], error)
 }
 
 // NewApprovalServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -244,6 +279,12 @@ func NewApprovalServiceHandler(svc ApprovalServiceHandler, opts ...connect.Handl
 		connect.WithSchema(approvalServiceMethods.ByName("DenyApproval")),
 		connect.WithHandlerOptions(opts...),
 	)
+	approvalServiceWithdrawApprovalHandler := connect.NewUnaryHandler(
+		ApprovalServiceWithdrawApprovalProcedure,
+		svc.WithdrawApproval,
+		connect.WithSchema(approvalServiceMethods.ByName("WithdrawApproval")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/openfief.identity.v1.ApprovalService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case ApprovalServiceListApprovalsProcedure:
@@ -256,6 +297,8 @@ func NewApprovalServiceHandler(svc ApprovalServiceHandler, opts ...connect.Handl
 			approvalServiceFinishApprovalHandler.ServeHTTP(w, r)
 		case ApprovalServiceDenyApprovalProcedure:
 			approvalServiceDenyApprovalHandler.ServeHTTP(w, r)
+		case ApprovalServiceWithdrawApprovalProcedure:
+			approvalServiceWithdrawApprovalHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -283,4 +326,8 @@ func (UnimplementedApprovalServiceHandler) FinishApproval(context.Context, *conn
 
 func (UnimplementedApprovalServiceHandler) DenyApproval(context.Context, *connect.Request[v1.DenyApprovalRequest]) (*connect.Response[v1.DenyApprovalResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("openfief.identity.v1.ApprovalService.DenyApproval is not implemented"))
+}
+
+func (UnimplementedApprovalServiceHandler) WithdrawApproval(context.Context, *connect.Request[v1.WithdrawApprovalRequest]) (*connect.Response[v1.WithdrawApprovalResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("openfief.identity.v1.ApprovalService.WithdrawApproval is not implemented"))
 }

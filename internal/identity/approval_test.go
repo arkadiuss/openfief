@@ -160,6 +160,32 @@ func TestApprovalChallengeBindsEverything(t *testing.T) {
 	}
 }
 
+// TestShownDigestBindsWhatIsShown checks the digest a page makes of what it
+// shows against one computed outside this code, as approval.proto describes it,
+// and that showing another part, or rendering another format, changes it.
+func TestShownDigestBindsWhatIsShown(t *testing.T) {
+	t.Parallel()
+	base := approvalRequest(t, nil)
+	want := base.ShownDigest()
+	const golden = "d8f392524c19bd556274d9e5a0d049be2b739520c608144ee48f8b0e4533e4ad"
+	if got := hex.EncodeToString(want[:]); got != golden {
+		t.Errorf("digest = %s, want %s", got, golden)
+	}
+	for name, edit := range map[string]func(*identity.ApprovalRequest){
+		"ID":      func(r *identity.ApprovalRequest) { r.ID = approvalOther },
+		"kind":    func(r *identity.ApprovalRequest) { r.Item.Kind = "test.other" },
+		"subject": func(r *identity.ApprovalRequest) { r.Item.Subject = "subject-2" },
+		"format":  func(r *identity.ApprovalRequest) { r.Item.Content.Format = "test.change.v2" },
+		"content": func(r *identity.ApprovalRequest) { r.Item.Content.Bytes = []byte(`{"to":"c"}`) },
+		"expiry":  func(r *identity.ApprovalRequest) { r.ExpiresAt = r.ExpiresAt.Add(time.Microsecond) },
+		"shifted": func(r *identity.ApprovalRequest) { r.Item.Kind, r.Item.Subject = "test.changes", "ubject-1" },
+	} {
+		if r := approvalRequest(t, edit); r.ShownDigest() == want {
+			t.Errorf("another %s has the same digest", name)
+		}
+	}
+}
+
 // TestApprovalExpiry checks when a request expires: after its kind's lifetime
 // or at the consumer's own time, the earlier of the two.
 func TestApprovalExpiry(t *testing.T) {

@@ -1630,3 +1630,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2634c8bc12d1
+  - type: verified_by
+    from: SCEN-identity-approval-shown-is-signed
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T20:29:51.867Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dab48b321efb

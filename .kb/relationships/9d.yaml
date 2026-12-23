@@ -1259,3 +1259,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9c11c7ad0b8c
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable-pendingapprovals
+    to: TEST-identity-approval-list-postgres
+    created_at: 2026-12-23T20:33:53.233Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6bc70218c85
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-approvaltable-pendingapprovals
+    to: REQ-identity-approval-requests-bounded
+    created_at: 2026-12-23T20:33:53.339Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1465dde2c3e

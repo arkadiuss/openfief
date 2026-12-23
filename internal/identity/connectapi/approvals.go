@@ -2,7 +2,10 @@ package connectapi
 
 import (
 	"context"
+	"fmt"
 	"log/slog"
+	"strconv"
+	"strings"
 	"time"
 
 	"connectrpc.com/connect"
@@ -23,17 +26,46 @@ type approvalService struct {
 
 var _ identityv1connect.ApprovalServiceHandler = (*approvalService)(nil)
 
-// ListApprovals returns the requests that wait for the owner.
+// ListApprovals returns a page of the approvals the owner can still do something
+// about, without their content.
 func (s *approvalService) ListApprovals(ctx context.Context, req *connect.Request[identityv1.ListApprovalsRequest]) (*connect.Response[identityv1.ListApprovalsResponse], error) {
-	open, err := s.auth.OpenApprovals(ctx, req.Msg.GetOrigin(), req.Msg.GetSessionToken())
+	after, err := approvalCursor(req.Msg.GetPageToken())
 	if err != nil {
 		return nil, toConnectError(ctx, s.log, err)
 	}
-	out := &identityv1.ListApprovalsResponse{Approvals: make([]*identityv1.Approval, 0, len(open))}
-	for i := range open {
-		out.Approvals = append(out.Approvals, pbApproval(&open[i]))
+	page, err := s.auth.ListApprovals(ctx, req.Msg.GetOrigin(), req.Msg.GetSessionToken(), after, int(req.Msg.GetPageSize()))
+	if err != nil {
+		return nil, toConnectError(ctx, s.log, err)
+	}
+	out := &identityv1.ListApprovalsResponse{Approvals: make([]*identityv1.Approval, 0, len(page.Approvals)), NextPageToken: approvalPageToken(page.Next)}
+	for i := range page.Approvals {
+		out.Approvals = append(out.Approvals, pbSummary(&page.Approvals[i]))
 	}
 	return connect.NewResponse(out), nil
+}
+
+// approvalPageToken returns the page token of the place next: the microseconds
+// of its expiry and its ID, or nothing for the zero place.
+func approvalPageToken(next identity.ApprovalCursor) string {
+	if next.ID == "" {
+		return ""
+	}
+	return strconv.FormatInt(next.ExpiresAt.UnixMicro(), 10) + "." + string(next.ID)
+}
+
+// approvalCursor reads the place a page token carries: zero for none; anything
+// that no page handed out wraps app.ErrInvalidRequest.
+func approvalCursor(tok string) (identity.ApprovalCursor, error) {
+	if tok == "" {
+		return identity.ApprovalCursor{}, nil
+	}
+	at, id, _ := strings.Cut(tok, ".")
+	micros, err := strconv.ParseInt(at, 10, 64)
+	c := identity.ApprovalCursor{ExpiresAt: time.UnixMicro(micros).UTC(), ID: identity.ApprovalID(id)}
+	if err != nil || micros <= 0 || approvalPageToken(c) != tok {
+		return identity.ApprovalCursor{}, fmt.Errorf("%w: bad page token", app.ErrInvalidRequest)
+	}
+	return c, nil
 }
 
 // GetApproval returns one request with the content that is signed.
@@ -43,13 +75,13 @@ func (s *approvalService) GetApproval(ctx context.Context, req *connect.Request[
 	if err != nil {
 		return nil, toConnectError(ctx, s.log, err)
 	}
-	return connect.NewResponse(&identityv1.GetApprovalResponse{Approval: pbApproval(&a)}), nil
+	return connect.NewResponse(&identityv1.GetApprovalResponse{Approval: pbApproval(&a), Content: a.Request.Item.Content.Bytes}), nil
 }
 
 // BeginApproval starts signing a request.
 func (s *approvalService) BeginApproval(ctx context.Context, req *connect.Request[identityv1.BeginApprovalRequest]) (*connect.Response[identityv1.BeginApprovalResponse], error) {
 	m := req.Msg
-	st, err := s.auth.BeginApproval(ctx, m.GetOrigin(), m.GetSessionToken(), identity.ApprovalID(m.GetApprovalId()), m.GetContentSha256())
+	st, err := s.auth.BeginApproval(ctx, m.GetOrigin(), m.GetSessionToken(), identity.ApprovalID(m.GetApprovalId()), m.GetShownSha256())
 	if err != nil {
 		return nil, toConnectError(ctx, s.log, err)
 	}
@@ -87,6 +119,16 @@ func (s *approvalService) DenyApproval(ctx context.Context, req *connect.Request
 	return connect.NewResponse(&identityv1.DenyApprovalResponse{Approval: pbApproval(&a)}), nil
 }
 
+// WithdrawApproval takes back an approval that wasn't used yet.
+func (s *approvalService) WithdrawApproval(ctx context.Context, req *connect.Request[identityv1.WithdrawApprovalRequest]) (*connect.Response[identityv1.WithdrawApprovalResponse], error) {
+	m := req.Msg
+	a, err := s.auth.WithdrawApproval(ctx, m.GetOrigin(), m.GetSessionToken(), identity.ApprovalID(m.GetApprovalId()))
+	if err != nil {
+		return nil, toConnectError(ctx, s.log, err)
+	}
+	return connect.NewResponse(&identityv1.WithdrawApprovalResponse{Approval: pbApproval(&a)}), nil
+}
+
 // pbApprovalStates is the contract value of each domain value.
 func pbApprovalStates() map[identity.ApprovalState]identityv1.ApprovalState {
 	return map[identity.ApprovalState]identityv1.ApprovalState{
@@ -101,15 +143,19 @@ func pbApprovalStates() map[identity.ApprovalState]identityv1.ApprovalState {
 	}
 }
 
-// pbApproval returns a without its evidence, which no page needs.
+// pbApproval returns a without its content, which only GetApproval has, and its
+// evidence, which no page needs.
 func pbApproval(a *identity.Approval) *identityv1.Approval {
-	r := &a.Request
-	hash := r.Item.Content.Hash()
+	s := a.Summary()
+	return pbSummary(&s)
+}
+
+// pbSummary returns s in the contract's form.
+func pbSummary(s *identity.ApprovalSummary) *identityv1.Approval {
 	return &identityv1.Approval{
-		Id: string(r.ID), Kind: string(r.Item.Kind), Subject: r.Item.Subject,
-		ContentFormat: r.Item.Content.Format, Content: r.Item.Content.Bytes, ContentSha256: hash[:],
-		RequestedAt: timestamppb.New(r.RequestedAt), ExpiresAt: timestamppb.New(r.ExpiresAt),
-		State: pbApprovalStates()[a.State], DecidedAt: pbTimeOrNone(a.DecidedAt), RefusedByRule: a.RefusedBy,
+		Id: string(s.ID), Kind: string(s.Kind), Subject: s.Subject, ContentFormat: s.Format,
+		RequestedAt: timestamppb.New(s.RequestedAt), ExpiresAt: timestamppb.New(s.ExpiresAt),
+		State: pbApprovalStates()[s.State], DecidedAt: pbTimeOrNone(s.DecidedAt), RefusedByRule: s.RefusedBy,
 	}
 }
 

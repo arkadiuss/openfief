@@ -514,7 +514,7 @@ func (a *authed) ownerActions(t *testing.T) []string {
 	tok, secret, err := a.auth.CreateScriptToken(ctx, localUI, a.session, app.NewToken{Name: "nightly"})
 	must(t, "CreateScriptToken", err)
 	must(t, "RevokeScriptToken", a.auth.RevokeScriptToken(ctx, localUI, a.session, string(tok.ID)))
-	_, err = a.auth.SignOutEverywhere(ctx, localUI, a.session)
+	_, err = a.auth.SignOutEverywhere(ctx, localUI, a.session, false)
 	must(t, "SignOutEverywhere", err)
 	// A refused sign-in is recorded on its own.
 	_, err = a.auth.Login(ctx, a.auth.Passkey(), localUI, app.Proof{CeremonyID: "nope", Credential: []byte("{}")})
@@ -627,7 +627,7 @@ func TestAuditFailsClosedOnRevoke(t *testing.T) {
 	if err != nil || !got.RevokedAt.IsZero() {
 		t.Errorf("token after the failed revoke = %+v, %v; want it not revoked", got, err)
 	}
-	_, err = a.down.SignOutEverywhere(ctx, localUI, a.session)
+	_, err = a.down.SignOutEverywhere(ctx, localUI, a.session, false)
 	if !errors.Is(err, errTest) {
 		t.Errorf("SignOutEverywhere = %v, want %v", err, errTest)
 	}

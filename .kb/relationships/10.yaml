@@ -1371,13 +1371,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0fdc483a984c
-  - type: executable_for
-    from: SYM-approval-identity-app-approvals-test-approvalfixture-wantopen
-    to: TEST-identity-approval-app
-    created_at: 2026-12-23T17:42:59.881Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9d63cf504b2c
   - type: covered_by
     from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalnottaken-descriptor
     to: TEST-identity-approval-connectapi

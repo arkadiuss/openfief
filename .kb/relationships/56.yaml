@@ -1231,3 +1231,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d1813bcb10f4
+  - type: covered_by
+    from: SYM-approval-identity-approval-approvalsummary-cursor
+    to: TEST-identity-approval-list-app
+    created_at: 2026-12-23T20:30:42.696Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-509fe7f108cc
+  - type: implements
+    from: SYM-approval-identity-approval-approvalsummary-cursor
+    to: REQ-identity-approval-requests-bounded
+    created_at: 2026-12-23T20:30:42.801Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11b9e698e3f8
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalresponse-protoreflect
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T20:42:07.337Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c543523c37ed
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalresponse-protoreflect
+    to: REQ-identity-approval-owner-withdraws
+    created_at: 2026-12-23T20:42:07.389Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4827c775d51

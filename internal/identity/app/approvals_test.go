@@ -85,7 +85,7 @@ func (f *approvalFixture) begin(t *testing.T, origin, token string, id identity.
 	if err != nil {
 		t.Fatalf("Approval: %v", err)
 	}
-	shown := stored.Request.Item.Content.Hash()
+	shown := stored.Request.ShownDigest()
 	st, err := f.auth.BeginApproval(t.Context(), origin, token, id, shown[:])
 	return st, wrap(err)
 }
@@ -181,17 +181,17 @@ func wantErr(t *testing.T, what string, err, want error) {
 	}
 }
 
-// wantOpen checks which requests the owner is shown as waiting.
-func (f *approvalFixture) wantOpen(t *testing.T, want ...identity.ApprovalID) {
+// wantListed checks which requests the owner is shown.
+func (f *approvalFixture) wantListed(t *testing.T, want ...identity.ApprovalID) {
 	t.Helper()
-	open, err := f.auth.OpenApprovals(t.Context(), local, f.token)
-	must(t, "OpenApprovals", err)
-	got := make([]identity.ApprovalID, 0, len(open))
-	for i := range open {
-		got = append(got, open[i].Request.ID)
+	page, err := f.auth.ListApprovals(t.Context(), local, f.token, identity.ApprovalCursor{}, 0)
+	must(t, "ListApprovals", err)
+	got := make([]identity.ApprovalID, 0, len(page.Approvals))
+	for i := range page.Approvals {
+		got = append(got, page.Approvals[i].ID)
 	}
 	if !slices.Equal(got, want) {
-		t.Errorf("open requests = %q, want %q", got, want)
+		t.Errorf("listed approvals = %q, want %q", got, want)
 	}
 }
 
@@ -202,7 +202,7 @@ func TestApproveAndUse(t *testing.T) {
 	f := newApprovalFixture(t)
 	item := changeItem("subject-1", "b")
 	id := f.request(t, item)
-	f.wantOpen(t, id)
+	f.wantListed(t, id)
 	shown, err := f.auth.Approval(t.Context(), local, f.token, id)
 	must(t, "Approval", err)
 	if !shown.Request.Item.Content.Equal(&item.Content) || !shown.Request.ExpiresAt.Equal(authStart().Add(lifetime)) {
@@ -213,10 +213,11 @@ func TestApproveAndUse(t *testing.T) {
 	if approved.State != identity.ApprovalApproved || approved.DecidedIn == "" || !bytes.Equal(approved.Signature.CredentialID, f.dev.CredentialID()) {
 		t.Errorf("approved = %+v", approved)
 	}
+	f.wantListed(t, id)
 	f.wantUse(t, "it", id, item, nil)
 	f.wantUse(t, "it again", id, item, identity.ErrNotApproved)
 	f.wantEntries(t, id, "system approval_requested ok", "owner approval_approved ok", "system approval_used ok")
-	f.wantOpen(t)
+	f.wantListed(t)
 }
 
 // TestUseOnlyWhatWasSigned checks that the content about to be applied must be
@@ -289,7 +290,7 @@ func TestApprovalExpires(t *testing.T) {
 	_, err = f.auth.DenyApproval(t.Context(), local, f.token, left)
 	wantErr(t, "denying at the expiry", err, identity.ErrApprovalExpired)
 	f.wantUse(t, "it at the expiry", used, changeItem("subject-2", "b"), identity.ErrApprovalExpired)
-	f.wantOpen(t)
+	f.wantListed(t)
 }
 
 // TestRequestLifetimes checks that a consumer's own expiry counts and that an
@@ -420,8 +421,11 @@ func TestApprovalNeedsTheOwnersSession(t *testing.T) {
 	}
 	for name, c := range callers {
 		calls := map[string]func() error{
-			"list": func() error { _, err := f.auth.OpenApprovals(t.Context(), c.origin, c.token); return wrap(err) },
-			"get":  func() error { _, err := f.auth.Approval(t.Context(), c.origin, c.token, id); return wrap(err) },
+			"list": func() error {
+				_, err := f.auth.ListApprovals(t.Context(), c.origin, c.token, identity.ApprovalCursor{}, 0)
+				return wrap(err)
+			},
+			"get": func() error { _, err := f.auth.Approval(t.Context(), c.origin, c.token, id); return wrap(err) },
 			"begin": func() error {
 				_, err := f.begin(t, c.origin, c.token, id)
 				return err
@@ -432,6 +436,10 @@ func TestApprovalNeedsTheOwnersSession(t *testing.T) {
 				return wrap(err)
 			},
 			"deny": func() error { _, err := f.auth.DenyApproval(t.Context(), c.origin, c.token, id); return wrap(err) },
+			"withdraw": func() error {
+				_, err := f.auth.WithdrawApproval(t.Context(), c.origin, c.token, id)
+				return wrap(err)
+			},
 		}
 		for call, do := range calls {
 			if err := do(); !errors.Is(err, c.want) {
@@ -451,8 +459,8 @@ func TestViewerApprovesNothing(t *testing.T) {
 	viewerDev, viewer := g.enrollViewer(t, &app.NewSession{Token: f.token}, identity.Household())
 	id := f.request(t, changeItem("subject-1", "b"))
 	token := viewer.Session.Token
-	if _, err := f.auth.OpenApprovals(t.Context(), local, token); !errors.Is(err, app.ErrForbidden) {
-		t.Errorf("OpenApprovals = %v, want %v", err, app.ErrForbidden)
+	if _, err := f.auth.ListApprovals(t.Context(), local, token, identity.ApprovalCursor{}, 0); !errors.Is(err, app.ErrForbidden) {
+		t.Errorf("ListApprovals = %v, want %v", err, app.ErrForbidden)
 	}
 	if _, err := f.begin(t, local, token, id); !errors.Is(err, app.ErrForbidden) {
 		t.Errorf("BeginApproval = %v, want %v", err, app.ErrForbidden)
@@ -583,14 +591,30 @@ func TestApprovalStaysInItsSession(t *testing.T) {
 	f.wantState(t, id, identity.ApprovalOpen)
 }
 
-// TestBeginApprovalChecksWhatIsShown checks that a page showing another content
-// than the request's can't begin.
+// TestBeginApprovalChecksWhatIsShown checks that a page that shows another
+// request than the one it names, or anything of it otherwise, can't begin.
 func TestBeginApprovalChecksWhatIsShown(t *testing.T) {
 	t.Parallel()
 	f := newApprovalFixture(t)
 	id := f.request(t, changeItem("subject-1", "b"))
-	other := changeItem("subject-1", "c").Content.Hash()
-	for name, shown := range map[string][]byte{"another content": other[:], "nothing": nil} {
+	stored, err := f.store.Approval(t.Context(), id)
+	must(t, "Approval", err)
+	shows := func(edit func(r *identity.ApprovalRequest)) []byte {
+		r := stored.Request
+		edit(&r)
+		digest := r.ShownDigest()
+		return digest[:]
+	}
+	content := stored.Request.Item.Content.Hash()
+	for name, shown := range map[string][]byte{
+		"nothing": nil, "the content alone": content[:],
+		"another content":   shows(func(r *identity.ApprovalRequest) { r.Item = *changeItem("subject-1", "c") }),
+		"another subject":   shows(func(r *identity.ApprovalRequest) { r.Item = *changeItem("subject-2", "b") }),
+		"another request":   shows(func(r *identity.ApprovalRequest) { r.ID = "00000000000000ff" }),
+		"another kind":      shows(func(r *identity.ApprovalRequest) { r.Item.Kind = kindTold }),
+		"a format it lacks": shows(func(r *identity.ApprovalRequest) { r.Item.Content.Format = "test.change.v0" }),
+		"a later expiry":    shows(func(r *identity.ApprovalRequest) { r.ExpiresAt = r.ExpiresAt.Add(time.Hour) }),
+	} {
 		if _, err := f.auth.BeginApproval(t.Context(), local, f.token, id, shown); !errors.Is(err, app.ErrInvalidRequest) {
 			t.Errorf("BeginApproval showing %s = %v, want %v", name, err, app.ErrInvalidRequest)
 		}

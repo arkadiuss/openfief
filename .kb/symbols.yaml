@@ -269976,20 +269976,6 @@ symbols:
         target: TEST-identity-approval-app
       - type: implements
         target: REQ-identity-approval-audited
-  - id: SYM-approval-identity-app-ownerapprovals-auth-openapprovals
-    title: Auth.OpenApprovals
-    status: active
-    sourceFile: internal/identity/app/ownerapprovals.go
-    origin:
-      kind: agent
-      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
-      recorded_at: 2026-12-23T17:38:24.154Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-identity-approval-app
-      - type: implements
-        target: REQ-identity-approval-owner-passkey-only
   - id: SYM-approval-identity-app-ownerapprovals-auth-approval
     title: Auth.approval
     status: active
@@ -270325,17 +270311,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-identity-approval-app
-  - id: SYM-approval-identity-app-approvals-test-approvalfixture-wantopen
-    title: approvalFixture.wantOpen
-    status: active
-    sourceFile: internal/identity/app/approvals_test.go
-    origin:
-      kind: agent
-      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
-      recorded_at: 2026-12-23T17:42:55.180Z
-    relationships:
-      - type: executable_for
-        target: TEST-identity-approval-app
   - id: SYM-approval-identity-app-approvals-test-testapproveanduse
     title: TestApproveAndUse
     status: active
@@ -270556,17 +270531,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-identity-approval-app
-  - id: SYM-approval-identity-app-approvalstore-test-memauthstore-openapprovals
-    title: memAuthStore.OpenApprovals
-    status: active
-    sourceFile: internal/identity/app/approvalstore_test.go
-    origin:
-      kind: agent
-      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
-      recorded_at: 2026-12-23T17:46:01.127Z
-    relationships:
-      - type: executable_for
-        target: TEST-identity-approval-app
   - id: SYM-approval-identity-app-approvalstore-test-memauthstore-dueapprovals
     title: memAuthStore.DueApprovals
     status: active
@@ -270751,20 +270715,6 @@ symbols:
         target: TEST-identity-approval-postgres
       - type: implements
         target: REQ-identity-approval-used-once
-  - id: SYM-approval-identity-postgres-approvals-approvaltable-openapprovals
-    title: approvalTable.OpenApprovals
-    status: active
-    sourceFile: internal/identity/postgres/approvals.go
-    origin:
-      kind: agent
-      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
-      recorded_at: 2026-12-23T17:47:47.962Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-identity-approval-postgres
-      - type: implements
-        target: REQ-identity-approval-expires
   - id: SYM-approval-identity-postgres-approvals-approvaltable-dueapprovals
     title: approvalTable.DueApprovals
     status: active
@@ -272121,17 +272071,6 @@ symbols:
       kind: agent
       ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
       recorded_at: 2026-12-23T18:37:26.154Z
-    relationships:
-      - type: executable_for
-        target: TEST-identity-approval-connectapi
-  - id: SYM-approval-identity-connectapi-approvals-test-approvalstore-openapprovals
-    title: approvalStore.OpenApprovals
-    status: active
-    sourceFile: internal/identity/connectapi/approvals_test.go
-    origin:
-      kind: agent
-      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
-      recorded_at: 2026-12-23T18:37:31.222Z
     relationships:
       - type: executable_for
         target: TEST-identity-approval-connectapi
@@ -274299,20 +274238,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-identity-approval-domain
-  - id: SYM-approval-identity-app-approvals-approvals-checkentered
-    title: Approvals.checkEntered
-    status: active
-    sourceFile: internal/identity/app/approvals.go
-    origin:
-      kind: agent
-      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
-      recorded_at: 2026-12-23T19:44:19.581Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-identity-approval-postgres
-      - type: implements
-        target: REQ-identity-approval-entered-before-use
   - id: SYM-approval-identity-app-ownerapprovals-auth-approvalspent
     title: Auth.approvalSpent
     status: active
@@ -275117,3 +275042,969 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-approvals
+  - id: SYM-approval-identity-approval-approvalrequest-showndigest
+    title: ApprovalRequest.ShownDigest
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:30:12.609Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-app
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-identity-approval-hashparts
+    title: hashParts
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:30:22.285Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-identity-approval-approvalsummary
+    title: ApprovalSummary
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:30:30.246Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-list-app
+      - type: implements
+        target: REQ-identity-approval-requests-bounded
+  - id: SYM-approval-identity-approval-approvalsummary-cursor
+    title: ApprovalSummary.Cursor
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:30:38.643Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-list-app
+      - type: implements
+        target: REQ-identity-approval-requests-bounded
+  - id: SYM-approval-identity-approval-approval-summary
+    title: Approval.Summary
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:30:46.363Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-list-app
+      - type: implements
+        target: REQ-identity-approval-requests-bounded
+  - id: SYM-approval-identity-approval-test-testshowndigestbindswhatisshown
+    title: TestShownDigestBindsWhatIsShown
+    status: active
+    sourceFile: internal/identity/approval_test.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:30:54.191Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-domain
+  - id: SYM-approval-identity-app-approvalkinds-approvalkinds-maxpending
+    title: ApprovalKinds.maxPending
+    status: active
+    sourceFile: internal/identity/app/approvalkinds.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:31:00.504Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-list-app
+      - type: implements
+        target: REQ-identity-approval-requests-bounded
+  - id: SYM-approval-identity-app-approvals-approvals-checkevidence
+    title: Approvals.checkEvidence
+    status: active
+    sourceFile: internal/identity/app/approvals.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:31:08.926Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-app
+      - type: covered_by
+        target: TEST-identity-approval-list-app
+      - type: implements
+        target: REQ-identity-approval-entered-before-use
+  - id: SYM-approval-identity-app-approvals-approvals-checkroom
+    title: Approvals.checkRoom
+    status: active
+    sourceFile: internal/identity/app/approvals.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:31:19.139Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-list-app
+      - type: implements
+        target: REQ-identity-approval-requests-bounded
+  - id: SYM-approval-identity-app-ownerapprovals-approvalpage
+    title: ApprovalPage
+    status: active
+    sourceFile: internal/identity/app/ownerapprovals.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:31:26.404Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-list-app
+      - type: implements
+        target: REQ-identity-approval-requests-bounded
+  - id: SYM-approval-identity-app-ownerapprovals-auth-listapprovals
+    title: Auth.ListApprovals
+    status: active
+    sourceFile: internal/identity/app/ownerapprovals.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:31:34.893Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-list-app
+      - type: implements
+        target: REQ-identity-approval-owner-withdraws
+      - type: implements
+        target: REQ-identity-approval-requests-bounded
+  - id: SYM-approval-identity-app-ownerapprovals-auth-withdrawapproval
+    title: Auth.WithdrawApproval
+    status: active
+    sourceFile: internal/identity/app/ownerapprovals.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:31:45.288Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-list-app
+      - type: implements
+        target: REQ-identity-approval-owner-withdraws
+  - id: SYM-approval-identity-app-ownerapprovals-auth-withdraw
+    title: Auth.withdraw
+    status: active
+    sourceFile: internal/identity/app/ownerapprovals.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:31:54.066Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-list-app
+      - type: covered_by
+        target: TEST-identity-approval-list-postgres
+      - type: implements
+        target: REQ-identity-approval-owner-withdraws
+  - id: SYM-approval-identity-app-ownerapprovals-auth-withdrawapproved
+    title: Auth.withdrawApproved
+    status: active
+    sourceFile: internal/identity/app/ownerapprovals.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:32:01.660Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-list-app
+      - type: covered_by
+        target: TEST-identity-approval-list-postgres
+      - type: implements
+        target: REQ-identity-approval-owner-withdraws
+  - id: SYM-approval-identity-app-approvalports-approvallists
+    title: ApprovalLists
+    status: active
+    sourceFile: internal/identity/app/approvalports.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:32:12.445Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-list-app
+      - type: implements
+        target: REQ-identity-approval-owner-withdraws
+      - type: implements
+        target: REQ-identity-approval-requests-bounded
+  - id: SYM-approval-identity-app-approvallist-test-testlistapprovalsinpages
+    title: TestListApprovalsInPages
+    status: active
+    sourceFile: internal/identity/app/approvallist_test.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:32:20.449Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-list-app
+  - id: SYM-approval-identity-app-approvallist-test-testpendingrequestsarebounded
+    title: TestPendingRequestsAreBounded
+    status: active
+    sourceFile: internal/identity/app/approvallist_test.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:32:31.442Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-list-app
+  - id: SYM-approval-identity-app-approvallist-test-testpendingrequestsareboundedbydefault
+    title: TestPendingRequestsAreBoundedByDefault
+    status: active
+    sourceFile: internal/identity/app/approvallist_test.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:32:39.716Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-list-app
+  - id: SYM-approval-identity-app-approvallist-test-testownerwithdraws
+    title: TestOwnerWithdraws
+    status: active
+    sourceFile: internal/identity/app/approvallist_test.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:32:50.024Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-list-app
+  - id: SYM-approval-identity-app-approvallist-test-testsignouteverywherewithdraws
+    title: TestSignOutEverywhereWithdraws
+    status: active
+    sourceFile: internal/identity/app/approvallist_test.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:32:59.143Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-list-app
+  - id: SYM-approval-identity-app-approvallist-test-testuseofakindthecoredoesnotserve
+    title: TestUseOfAKindTheCoreDoesNotServe
+    status: active
+    sourceFile: internal/identity/app/approvallist_test.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:33:07.460Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-list-app
+  - id: SYM-approval-identity-app-approvals-test-approvalfixture-wantlisted
+    title: approvalFixture.wantListed
+    status: active
+    sourceFile: internal/identity/app/approvals_test.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:33:15.279Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-app
+  - id: SYM-approval-identity-app-approvalstore-test-memauthstore-pendingapprovals
+    title: memAuthStore.PendingApprovals
+    status: active
+    sourceFile: internal/identity/app/approvalstore_test.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:33:25.164Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-app
+  - id: SYM-approval-identity-app-approvalstore-test-memauthstore-countpendingapprovals
+    title: memAuthStore.CountPendingApprovals
+    status: active
+    sourceFile: internal/identity/app/approvalstore_test.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:33:31.474Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-app
+  - id: SYM-approval-identity-app-approvalstore-test-memauthstore-approvedapprovals
+    title: memAuthStore.ApprovedApprovals
+    status: active
+    sourceFile: internal/identity/app/approvalstore_test.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:33:38.999Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-app
+  - id: SYM-approval-identity-postgres-approvals-approvaltable-pendingapprovals
+    title: approvalTable.PendingApprovals
+    status: active
+    sourceFile: internal/identity/postgres/approvals.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:33:47.693Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-list-postgres
+      - type: implements
+        target: REQ-identity-approval-requests-bounded
+  - id: SYM-approval-identity-postgres-approvals-approvaltable-countpendingapprovals
+    title: approvalTable.CountPendingApprovals
+    status: active
+    sourceFile: internal/identity/postgres/approvals.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:33:56.543Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-list-postgres
+      - type: implements
+        target: REQ-identity-approval-requests-bounded
+  - id: SYM-approval-identity-postgres-approvals-approvaltable-approvedapprovals
+    title: approvalTable.ApprovedApprovals
+    status: active
+    sourceFile: internal/identity/postgres/approvals.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:34:03.757Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-list-postgres
+      - type: implements
+        target: REQ-identity-approval-owner-withdraws
+  - id: SYM-approval-identity-postgres-approvals-scansummary
+    title: scanSummary
+    status: active
+    sourceFile: internal/identity/postgres/approvals.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:34:11.765Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-list-postgres
+      - type: implements
+        target: REQ-identity-approval-requests-bounded
+  - id: SYM-approval-identity-postgres-approvallist-test-testpendingapprovalsinthestore
+    title: TestPendingApprovalsInTheStore
+    status: active
+    sourceFile: internal/identity/postgres/approvallist_test.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:34:17.079Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-list-postgres
+  - id: SYM-approval-identity-postgres-approvallist-test-testapprovalsbystate
+    title: TestApprovalsByState
+    status: active
+    sourceFile: internal/identity/postgres/approvallist_test.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:34:21.954Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-list-postgres
+  - id: SYM-approval-identity-postgres-approvallist-test-testsignouteverywhereagainstanapprovalbeingfinished
+    title: TestSignOutEverywhereAgainstAnApprovalBeingFinished
+    status: active
+    sourceFile: internal/identity/postgres/approvallist_test.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:34:27.155Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-list-postgres
+  - id: SYM-approval-identity-postgres-approvallist-test-testsignouteverywhereagainstause
+    title: TestSignOutEverywhereAgainstAUse
+    status: active
+    sourceFile: internal/identity/postgres/approvallist_test.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:34:37.718Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-list-postgres
+  - id: SYM-approval-identity-postgres-approvallist-test-withdrawalorder
+    title: withdrawalOrder
+    status: active
+    sourceFile: internal/identity/postgres/approvallist_test.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:34:50.545Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-list-postgres
+  - id: SYM-approval-identity-postgres-approvallist-test-withdrawalorders
+    title: withdrawalOrders
+    status: active
+    sourceFile: internal/identity/postgres/approvallist_test.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:35:01.398Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-list-postgres
+  - id: SYM-approval-identity-postgres-approvallist-test-approvalworld-againstause
+    title: approvalWorld.againstAUse
+    status: active
+    sourceFile: internal/identity/postgres/approvallist_test.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:35:10.308Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-list-postgres
+  - id: SYM-approval-identity-postgres-approvallist-test-approvalworld-usesunderlock
+    title: approvalWorld.usesUnderLock
+    status: active
+    sourceFile: internal/identity/postgres/approvallist_test.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:35:23.667Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-list-postgres
+  - id: SYM-approval-identity-connectapi-approvals-approvalpagetoken
+    title: approvalPageToken
+    status: active
+    sourceFile: internal/identity/connectapi/approvals.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:35:28.881Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-requests-bounded
+  - id: SYM-approval-identity-connectapi-approvals-approvalcursor
+    title: approvalCursor
+    status: active
+    sourceFile: internal/identity/connectapi/approvals.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:35:35.513Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-requests-bounded
+  - id: SYM-approval-identity-connectapi-approvals-approvalservice-withdrawapproval
+    title: approvalService.WithdrawApproval
+    status: active
+    sourceFile: internal/identity/connectapi/approvals.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:35:43.164Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-owner-withdraws
+  - id: SYM-approval-identity-connectapi-approvals-pbsummary
+    title: pbSummary
+    status: active
+    sourceFile: internal/identity/connectapi/approvals.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:35:50.129Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-requests-bounded
+  - id: SYM-approval-identity-connectapi-approvals-test-approvalstore-pendingapprovals
+    title: approvalStore.PendingApprovals
+    status: active
+    sourceFile: internal/identity/connectapi/approvals_test.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:35:56.823Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-connectapi
+  - id: SYM-approval-identity-connectapi-approvals-test-newrequest
+    title: newRequest
+    status: active
+    sourceFile: internal/identity/connectapi/approvals_test.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:36:04.694Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-connectapi
+  - id: SYM-approval-identity-connectapi-approvals-test-somesignature
+    title: someSignature
+    status: active
+    sourceFile: internal/identity/connectapi/approvals_test.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:36:12.131Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-connectapi
+  - id: SYM-approval-identity-connectapi-approvals-test-testapprovalservicedecides
+    title: TestApprovalServiceDecides
+    status: active
+    sourceFile: internal/identity/connectapi/approvals_test.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:36:20.195Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-connectapi
+  - id: SYM-approval-identity-connectapi-approvals-test-testlistapprovalspages
+    title: TestListApprovalsPages
+    status: active
+    sourceFile: internal/identity/connectapi/approvals_test.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:36:29.493Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-connectapi
+  - id: SYM-approval-cmd-core-approvals-test-shownonpage
+    title: shownOnPage
+    status: active
+    sourceFile: cmd/core/approvals_test.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:36:35.278Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals
+  - id: SYM-approval-identity-app-auth-signedout
+    title: SignedOut
+    status: active
+    sourceFile: internal/identity/app/auth.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:39:49.103Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-list-app
+      - type: implements
+        target: REQ-identity-approval-owner-withdraws
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsrequest-getpagesize
+    title: ListApprovalsRequest.GetPageSize
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:39:56.142Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-requests-bounded
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsrequest-getpagetoken
+    title: ListApprovalsRequest.GetPageToken
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:40:03.145Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-requests-bounded
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsresponse-getnextpagetoken
+    title: ListApprovalsResponse.GetNextPageToken
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:40:10.690Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-requests-bounded
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-getapprovalresponse-getcontent
+    title: GetApprovalResponse.GetContent
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:40:17.827Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalrequest-getshownsha256
+    title: BeginApprovalRequest.GetShownSha256
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:40:25.878Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-shown-is-signed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalrequest
+    title: WithdrawApprovalRequest
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:40:34.119Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-owner-withdraws
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalrequest-reset
+    title: WithdrawApprovalRequest.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:40:42.262Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-owner-withdraws
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalrequest-string
+    title: WithdrawApprovalRequest.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:40:49.418Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-owner-withdraws
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalrequest-protomessage
+    title: WithdrawApprovalRequest.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:40:56.184Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-owner-withdraws
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalrequest-protoreflect
+    title: WithdrawApprovalRequest.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:41:03.451Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-owner-withdraws
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalrequest-descriptor
+    title: WithdrawApprovalRequest.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:41:10.205Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-owner-withdraws
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalrequest-getorigin
+    title: WithdrawApprovalRequest.GetOrigin
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:41:16.807Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-owner-withdraws
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalrequest-getsessiontoken
+    title: WithdrawApprovalRequest.GetSessionToken
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:41:23.554Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-owner-withdraws
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalrequest-getapprovalid
+    title: WithdrawApprovalRequest.GetApprovalId
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:41:29.800Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-owner-withdraws
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalresponse
+    title: WithdrawApprovalResponse
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:41:35.466Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-owner-withdraws
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalresponse-reset
+    title: WithdrawApprovalResponse.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:41:42.303Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-owner-withdraws
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalresponse-string
+    title: WithdrawApprovalResponse.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:41:48.877Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-owner-withdraws
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalresponse-protomessage
+    title: WithdrawApprovalResponse.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:41:56.279Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-owner-withdraws
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalresponse-protoreflect
+    title: WithdrawApprovalResponse.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:42:03.290Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-owner-withdraws
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalresponse-descriptor
+    title: WithdrawApprovalResponse.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:42:10.369Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-owner-withdraws
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalresponse-getapproval
+    title: WithdrawApprovalResponse.GetApproval
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:42:18.566Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-owner-withdraws
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-signouteverywhererequest-getwithdrawapprovals
+    title: SignOutEverywhereRequest.GetWithdrawApprovals
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:42:27.544Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-owner-withdraws
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-signouteverywhereresponse-getwithdrawnapprovals
+    title: SignOutEverywhereResponse.GetWithdrawnApprovals
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:42:39.510Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-owner-withdraws
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-approvalserviceclient-withdrawapproval
+    title: approvalServiceClient.WithdrawApproval
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/approval.connect.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:42:49.865Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-owner-withdraws
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-unimplementedapprovalservicehandler-withdrawapproval
+    title: UnimplementedApprovalServiceHandler.WithdrawApproval
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/approval.connect.go
+    origin:
+      kind: agent
+      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
+      recorded_at: 2026-12-23T20:43:00.588Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-connectapi
+      - type: implements
+        target: REQ-identity-approval-owner-withdraws

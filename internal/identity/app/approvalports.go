@@ -23,6 +23,7 @@ var (
 // transactions.
 type ApprovalStore interface {
 	Atomic
+	ApprovalLists
 	// AddApproval stores a new open approval. There is at most one pending
 	// approval of a kind for a subject.
 	AddApproval(ctx context.Context, a *identity.Approval) error
@@ -48,9 +49,20 @@ type ApprovalStore interface {
 	// the owner or a use, not expired at that step's time. So of two steps from
 	// one state only one succeeds.
 	MoveApproval(ctx context.Context, was identity.ApprovalState, next *identity.Approval) error
-	// OpenApprovals returns the approvals that wait for the owner at at, the
-	// one that expires first first.
-	OpenApprovals(ctx context.Context, at time.Time) ([]identity.Approval, error)
+}
+
+// ApprovalLists is what an ApprovalStore finds by where approvals are.
+type ApprovalLists interface {
+	// PendingApprovals returns up to limit approvals the owner can still do
+	// something about at at, open, or approved and not used, in the order of
+	// their cursors, from the one that follows after.
+	PendingApprovals(ctx context.Context, at time.Time, after identity.ApprovalCursor, limit int) ([]identity.ApprovalSummary, error)
+	// CountPendingApprovals returns how many approvals of kind PendingApprovals
+	// has at at.
+	CountPendingApprovals(ctx context.Context, kind identity.ApprovalKind, at time.Time) (int, error)
+	// ApprovedApprovals returns every approval approved and not used, and not
+	// expired at at, by kind and subject.
+	ApprovedApprovals(ctx context.Context, at time.Time) ([]identity.Approval, error)
 	// DueApprovals returns up to limit pending approvals whose expiry has come
 	// by at, in the order of their cursors, from the one that follows after.
 	DueApprovals(ctx context.Context, at time.Time, after identity.ApprovalCursor, limit int) ([]identity.Approval, error)

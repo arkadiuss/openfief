@@ -128,7 +128,8 @@ service AuthService {
   rpc FinishPasskeyCheck(FinishPasskeyCheckRequest) returns (FinishPasskeyCheckResponse);
 
   // SignOutEverywhere revokes every session, on every host and of either
-  // scope, the caller's own included (D-183). Owner scope.
+  // scope, the caller's own included (D-183), and takes back the approvals the
+  // owner gave that weren't used yet, if asked to. Owner scope.
   rpc SignOutEverywhere(SignOutEverywhereRequest) returns (SignOutEverywhereResponse);
 
   // ListAuditEntries returns a page of the audit log (D-211), newest first,
@@ -568,11 +569,17 @@ message FinishPasskeyCheckResponse {
 message SignOutEverywhereRequest {
   string origin = 1;
   string session_token = 2;
+  // Also takes back every approval the owner gave that wasn't used yet, in the
+  // same step (ApprovalService.WithdrawApproval, D-244): the end of a session
+  // leaves what was approved in it.
+  bool withdraw_approvals = 3;
 }
 
 message SignOutEverywhereResponse {
   // How many sessions were revoked, the caller's own included.
   int64 revoked_sessions = 1;
+  // How many approvals were taken back; zero unless withdraw_approvals.
+  int64 withdrawn_approvals = 2;
 }
 
 // AuditActorKind is what kind of party made a change an audit entry records.

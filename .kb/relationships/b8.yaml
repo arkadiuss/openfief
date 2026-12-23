@@ -1413,3 +1413,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0818e3c35335
+  - type: covered_by
+    from: SYM-approval-identity-connectapi-approvals-approvalservice-withdrawapproval
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T20:35:46.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f2396ea1d07
+  - type: implements
+    from: SYM-approval-identity-connectapi-approvals-approvalservice-withdrawapproval
+    to: REQ-identity-approval-owner-withdraws
+    created_at: 2026-12-23T20:35:46.484Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d91116e60944

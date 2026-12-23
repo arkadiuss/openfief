@@ -1413,3 +1413,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1bf9800372b1
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvallist-test-withdrawalorder
+    to: TEST-identity-approval-list-postgres
+    created_at: 2026-12-23T20:34:55.844Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa111db133d0

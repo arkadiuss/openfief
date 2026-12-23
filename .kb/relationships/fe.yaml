@@ -902,3 +902,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a9283a27752c
+  - type: covered_by
+    from: SYM-approval-identity-approval-approval-summary
+    to: TEST-identity-approval-list-app
+    created_at: 2026-12-23T20:30:50.944Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dfdf2bae08cb
+  - type: implements
+    from: SYM-approval-identity-approval-approval-summary
+    to: REQ-identity-approval-requests-bounded
+    created_at: 2026-12-23T20:30:51.013Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce31559a28ba

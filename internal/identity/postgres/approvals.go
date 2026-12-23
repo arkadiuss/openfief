@@ -216,11 +216,38 @@ func (t approvalTable) MoveApproval(ctx context.Context, was identity.ApprovalSt
 	return nil
 }
 
-// OpenApprovals returns the approvals that wait for the owner at at, the one
-// that expires first first.
-func (t approvalTable) OpenApprovals(ctx context.Context, at time.Time) ([]identity.Approval, error) {
-	return t.many(ctx, `SELECT `+approvalColumns+` FROM identity.approvals
-		WHERE state = 'open' AND expires_at > $1 ORDER BY expires_at, id`, at)
+// pendingAt holds for the approvals the owner can still do something about at $1.
+const pendingAt = `state IN ('open', 'approved') AND expires_at > $1`
+
+// PendingApprovals returns up to limit approvals that are pending at at, in the
+// order of their cursors, from the one that follows after. It reads no content.
+func (t approvalTable) PendingApprovals(ctx context.Context, at time.Time, after identity.ApprovalCursor, limit int) ([]identity.ApprovalSummary, error) {
+	rows, err := t.on(ctx).Query(ctx, `SELECT id, kind, subject, content_format, requested_at, expires_at, state, decided_at FROM identity.approvals
+		WHERE `+pendingAt+` AND (expires_at, id) > ($2, $3) ORDER BY expires_at, id LIMIT $4`,
+		at, after.ExpiresAt, string(after.ID), limit)
+	if err != nil {
+		return nil, fmt.Errorf("listing approvals: %w", err)
+	}
+	found, err := pgx.CollectRows(rows, scanSummary)
+	if err != nil {
+		return nil, fmt.Errorf("listing approvals: %w", err)
+	}
+	return found, nil
+}
+
+// CountPendingApprovals returns how many approvals of kind are pending at at.
+func (t approvalTable) CountPendingApprovals(ctx context.Context, kind identity.ApprovalKind, at time.Time) (int, error) {
+	var n int
+	if err := t.on(ctx).QueryRow(ctx, `SELECT count(*) FROM identity.approvals WHERE `+pendingAt+` AND kind = $2`, at, string(kind)).Scan(&n); err != nil {
+		return 0, fmt.Errorf("counting approvals: %w", err)
+	}
+	return n, nil
+}
+
+// ApprovedApprovals returns every approval approved and not used, and not
+// expired at at, by kind and subject.
+func (t approvalTable) ApprovedApprovals(ctx context.Context, at time.Time) ([]identity.Approval, error) {
+	return t.many(ctx, `SELECT `+approvalColumns+` FROM identity.approvals WHERE state = 'approved' AND expires_at > $1 ORDER BY kind, subject`, at)
 }
 
 // DueApprovals returns up to limit pending approvals whose expiry has come by
@@ -317,6 +344,27 @@ func scanApproval(row pgx.CollectableRow) (identity.Approval, error) {
 		}
 	}
 	return a, nil
+}
+
+// scanSummary reads a row of PendingApprovals.
+func scanSummary(row pgx.CollectableRow) (identity.ApprovalSummary, error) {
+	var (
+		s       identity.ApprovalSummary
+		state   string
+		decided *time.Time
+	)
+	if err := row.Scan(&s.ID, &s.Kind, &s.Subject, &s.Format, &s.RequestedAt, &s.ExpiresAt, &state, &decided); err != nil {
+		return identity.ApprovalSummary{}, fmt.Errorf("scanning an approval: %w", err)
+	}
+	var err error
+	if s.State, err = identity.ParseApprovalState(state); err != nil {
+		return identity.ApprovalSummary{}, fmt.Errorf("approval %s: %w", s.ID, err)
+	}
+	s.RequestedAt, s.ExpiresAt = s.RequestedAt.UTC(), s.ExpiresAt.UTC()
+	if decided != nil {
+		s.DecidedAt = decided.UTC()
+	}
+	return s, nil
 }
 
 // timeOrNull returns at, or nil when it is zero.

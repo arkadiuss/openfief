@@ -214,11 +214,13 @@ func (s *authService) FinishPasskeyCheck(ctx context.Context, req *connect.Reque
 
 // SignOutEverywhere revokes every session (D-183).
 func (s *authService) SignOutEverywhere(ctx context.Context, req *connect.Request[identityv1.SignOutEverywhereRequest]) (*connect.Response[identityv1.SignOutEverywhereResponse], error) {
-	n, err := s.auth.SignOutEverywhere(ctx, req.Msg.GetOrigin(), req.Msg.GetSessionToken())
+	done, err := s.auth.SignOutEverywhere(ctx, req.Msg.GetOrigin(), req.Msg.GetSessionToken(), req.Msg.GetWithdrawApprovals())
 	if err != nil {
 		return nil, s.fail(ctx, err)
 	}
-	return connect.NewResponse(&identityv1.SignOutEverywhereResponse{RevokedSessions: int64(n)}), nil
+	return connect.NewResponse(&identityv1.SignOutEverywhereResponse{
+		RevokedSessions: int64(done.Sessions), WithdrawnApprovals: int64(done.Approvals),
+	}), nil
 }
 
 // ListAuditEntries returns a page of the audit log (D-211) for an owner

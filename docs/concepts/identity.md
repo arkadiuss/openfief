@@ -212,10 +212,10 @@ sequenceDiagram
   participant B as Owner's browser
   K->>A: Approvals.Request(kind, subject, content, until)
   U->>A: GetApproval
-  A-->>U: the content, its SHA-256
-  U-->>B: shows the content
+  A-->>U: the request and its content
+  U-->>B: shows them
   B->>U: approve
-  U->>A: BeginApproval(SHA-256 of what is shown)
+  U->>A: BeginApproval(digest of what is shown)
   A-->>B: options, challenge = hash of the request and a nonce
   B->>B: passkey signs, owner verified
   B->>A: FinishApproval(assertion)
@@ -247,7 +247,11 @@ An error rolls back everything, and the request stays open too. Whatever the ans
 
 Expired requests are ended by a job of the core, `identity.expire_approvals`, at its start and every minute ([approvals.go](../../cmd/core/approvals.go)). It ends them one by one, each in its own transaction, and passes over one that fails, which stays for the next run and still can't be approved or used. Two replicas, or the job and an approval given just before the expiry, may meet: the second finds the request ended, and what its consumer had let go of rolls back.
 
-The core's owner side and its consumers are given the same `ApprovalKinds`, a kind's lifetime, taker and ender in one place, and refuse to begin or end a request of a kind that isn't there.
+The core's owner side and its consumers are given the same `ApprovalKinds`, a kind's lifetime, taker and ender in one place, and refuse to begin, use or end a request of a kind that isn't there.
+
+**What the owner can take back.** The list the owner gets holds the open requests and those approved and not used yet, in pages and without their content. An open one is denied. An approved one is withdrawn (`WithdrawApproval`), in the owner's session and without a passkey, because it only takes away. The end of a session leaves approvals as they are, so signing out everywhere takes them back too when it is asked to (`withdraw_approvals`).
+
+**How many can wait.** A kind has at most 100 requests pending, unless its rules set another number (`MaxPending`), so a consumer that asks without end is refused and doesn't bury the others. Requests made at the same moment may go a little over it.
 
 **What a kill ends.** `Approvals.Void` ends what is pending for the subjects a consumer names, open or approved and not used, inside the consumer's own transaction. An approval being finished at that moment waits for the kill and is refused, or was first and is then voided, unless its change is already made. A taker and a kill both lock the consumer's records first and the approval after, so neither waits for the other in a circle.
 
@@ -257,7 +261,9 @@ The core's owner side and its consumers are given the same `ApprovalKinds`, a ki
 
 **Evidence.** An approved request keeps the nonce, the origin, the credential ID, the public key as it was then, the authenticator data, the client data and the signature. `VerifyApproval` in [webauthn/approval.go](../../internal/identity/webauthn/approval.go) is a pure function over the request and that evidence: it needs no browser, session or passkey, and still verifies after the passkey is removed. It shows that the holder of that public key's passkey signed this content. That the key was the owner's rests on the check made when it was approved and on the audit entry, which names the passkey.
 
-**What the owner sees is what is signed, as far as the core can make it.** The contract returns the bytes that are signed, not a summary beside them, and says that the page derives what it shows from those bytes alone. `BeginApproval` wants the SHA-256 of the bytes shown and refuses another, so a stale or mixed-up page is stopped before the owner signs. Content that was not signed is never applied, because `Use` compares it.
+**What the owner sees is what is signed, as far as the core can make it.** The contract returns the bytes that are signed, not a summary beside them, and says that the page derives what it shows from those bytes alone. `BeginApproval` wants a digest the page makes of the whole request as it shows it: the ID, kind, subject, content format, content and expiry (`ShownDigest`). It refuses another, so a stale or mixed-up page is stopped before the owner signs. Content that was not signed is never applied, because `Use` compares it.
+
+A page can approve only what it can render. The format in its digest is the one it rendered, by its own name for it, so for a kind and format it doesn't know it has no digest to give. It may show such content as text, for the owner to deny. The core can't see what a page rendered, so this is a rule of the contract that an honest page follows.
 
 The content is text that shows all it holds: a control character but newline and tab, a bidirectional override, a zero-width character and others that show as nothing are refused. An encoding that writes characters as escapes, as JSON can, has to refuse them itself.
 

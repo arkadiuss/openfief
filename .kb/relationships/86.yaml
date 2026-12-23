@@ -1000,3 +1000,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0a103f508491
+  - type: executable_for
+    from: SYM-approval-identity-connectapi-approvals-test-testapprovalservicedecides
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T20:36:26.119Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ebe76caac87b

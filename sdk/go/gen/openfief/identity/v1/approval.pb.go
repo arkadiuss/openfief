@@ -11,13 +11,19 @@
 // How an approval is signed:
 // 1. GetApproval returns the request with its content, the exact bytes that
 //    are signed and later applied. The page shows those bytes, and nothing it
-//    got elsewhere, in a form it derives from them; for a content_format it
-//    doesn't know it shows them as text.
-// 2. BeginApproval, with the SHA-256 of the bytes the page shows, returns
-//    WebAuthn request options. Their challenge is the hash of the request's
-//    ID, kind, subject, content, times and a nonce, so the signature is good
-//    for this request in this ceremony alone.
+//    got elsewhere, in a form it derives from them.
+// 2. BeginApproval, with the digest of what the page shows (shown_sha256),
+//    returns WebAuthn request options. Their challenge is the hash of the
+//    request's ID, kind, subject, content, times and a nonce, so the signature
+//    is good for this request in this ceremony alone.
 // 3. FinishApproval verifies the assertion and approves the request, once.
+//
+// A page approves only what it can render. For a pair of kind and content_format
+// it doesn't know it may show the content as text, to deny it, and must offer no
+// way to approve it: it never makes a shown_sha256 for a request it did not
+// render as the format it names there. A form that can't show every part of a
+// content it reads, such as a field it doesn't know, counts as unable to render
+// it.
 //
 // No other call approves anything. A notification or a link may carry an
 // approval's ID, to open its page; it never carries a ceremony, a credential
@@ -62,7 +68,7 @@ const (
 	ApprovalState_APPROVAL_STATE_EXPIRED ApprovalState = 5
 	// A later request for the same subject took its place.
 	ApprovalState_APPROVAL_STATE_SUPERSEDED ApprovalState = 6
-	// The core no longer asks.
+	// The core no longer asks, or the owner took the approval back.
 	ApprovalState_APPROVAL_STATE_WITHDRAWN ApprovalState = 7
 	// The owner approved it, and a rule then denied it: refused_by_rule. It
 	// counts neither as approved nor as denied by the owner.
@@ -122,7 +128,7 @@ func (ApprovalState) EnumDescriptor() ([]byte, []int) {
 	return file_openfief_identity_v1_approval_proto_rawDescGZIP(), []int{0}
 }
 
-// Approval is a request for the owner's approval.
+// Approval is a request for the owner's approval, without its content.
 type Approval struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 16 hex digits; not secret.
@@ -133,19 +139,15 @@ type Approval struct {
 	// The ID of the record it is about.
 	Subject string `protobuf:"bytes,3,opt,name=subject,proto3" json:"subject,omitempty"`
 	// The versioned name of the content's encoding.
-	ContentFormat string `protobuf:"bytes,4,opt,name=content_format,json=contentFormat,proto3" json:"content_format,omitempty"`
-	// What the owner approves: UTF-8 text, exactly as signed and applied.
-	Content []byte `protobuf:"bytes,5,opt,name=content,proto3" json:"content,omitempty"`
-	// The SHA-256 of content.
-	ContentSha256 []byte                 `protobuf:"bytes,6,opt,name=content_sha256,json=contentSha256,proto3" json:"content_sha256,omitempty"`
-	RequestedAt   *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=requested_at,json=requestedAt,proto3" json:"requested_at,omitempty"`
+	ContentFormat string                 `protobuf:"bytes,4,opt,name=content_format,json=contentFormat,proto3" json:"content_format,omitempty"`
+	RequestedAt   *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=requested_at,json=requestedAt,proto3" json:"requested_at,omitempty"`
 	// From this moment on it can be neither approved nor used.
-	ExpiresAt *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
-	State     ApprovalState          `protobuf:"varint,9,opt,name=state,proto3,enum=openfief.identity.v1.ApprovalState" json:"state,omitempty"`
+	ExpiresAt *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	State     ApprovalState          `protobuf:"varint,7,opt,name=state,proto3,enum=openfief.identity.v1.ApprovalState" json:"state,omitempty"`
 	// When the owner approved or denied it; unset before.
-	DecidedAt *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=decided_at,json=decidedAt,proto3" json:"decided_at,omitempty"`
+	DecidedAt *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=decided_at,json=decidedAt,proto3" json:"decided_at,omitempty"`
 	// The ID of the rule that refused it; empty unless state is REFUSED.
-	RefusedByRule string `protobuf:"bytes,11,opt,name=refused_by_rule,json=refusedByRule,proto3" json:"refused_by_rule,omitempty"`
+	RefusedByRule string `protobuf:"bytes,9,opt,name=refused_by_rule,json=refusedByRule,proto3" json:"refused_by_rule,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -208,20 +210,6 @@ func (x *Approval) GetContentFormat() string {
 	return ""
 }
 
-func (x *Approval) GetContent() []byte {
-	if x != nil {
-		return x.Content
-	}
-	return nil
-}
-
-func (x *Approval) GetContentSha256() []byte {
-	if x != nil {
-		return x.ContentSha256
-	}
-	return nil
-}
-
 func (x *Approval) GetRequestedAt() *timestamppb.Timestamp {
 	if x != nil {
 		return x.RequestedAt
@@ -258,9 +246,14 @@ func (x *Approval) GetRefusedByRule() string {
 }
 
 type ListApprovalsRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Origin        string                 `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
-	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	Origin       string                 `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
+	// The page size: 50 when zero, at most 200.
+	PageSize int32 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// The next_page_token of the previous page; empty starts from the one that
+	// expires first.
+	PageToken     string `protobuf:"bytes,4,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -309,9 +302,25 @@ func (x *ListApprovalsRequest) GetSessionToken() string {
 	return ""
 }
 
+func (x *ListApprovalsRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListApprovalsRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
 type ListApprovalsResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Approvals     []*Approval            `protobuf:"bytes,1,rep,name=approvals,proto3" json:"approvals,omitempty"`
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Approvals []*Approval            `protobuf:"bytes,1,rep,name=approvals,proto3" json:"approvals,omitempty"`
+	// Empty on the last page.
+	NextPageToken string `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -351,6 +360,13 @@ func (x *ListApprovalsResponse) GetApprovals() []*Approval {
 		return x.Approvals
 	}
 	return nil
+}
+
+func (x *ListApprovalsResponse) GetNextPageToken() string {
+	if x != nil {
+		return x.NextPageToken
+	}
+	return ""
 }
 
 type GetApprovalRequest struct {
@@ -414,8 +430,10 @@ func (x *GetApprovalRequest) GetApprovalId() string {
 }
 
 type GetApprovalResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Approval      *Approval              `protobuf:"bytes,1,opt,name=approval,proto3" json:"approval,omitempty"`
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Approval *Approval              `protobuf:"bytes,1,opt,name=approval,proto3" json:"approval,omitempty"`
+	// What the owner approves: UTF-8 text, exactly as signed and applied.
+	Content       []byte `protobuf:"bytes,2,opt,name=content,proto3" json:"content,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -457,13 +475,30 @@ func (x *GetApprovalResponse) GetApproval() *Approval {
 	return nil
 }
 
+func (x *GetApprovalResponse) GetContent() []byte {
+	if x != nil {
+		return x.Content
+	}
+	return nil
+}
+
 type BeginApprovalRequest struct {
 	state        protoimpl.MessageState `protogen:"open.v1"`
 	Origin       string                 `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
 	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	ApprovalId   string                 `protobuf:"bytes,3,opt,name=approval_id,json=approvalId,proto3" json:"approval_id,omitempty"`
-	// The SHA-256 the page computed of the content it shows the owner.
-	ContentSha256 []byte `protobuf:"bytes,4,opt,name=content_sha256,json=contentSha256,proto3" json:"content_sha256,omitempty"`
+	// The digest the page made of what it shows the owner: the SHA-256 of these
+	// seven parts, each written as its length in bytes in decimal, a colon and
+	// its bytes, one after the other:
+	// 1. the text "openfief.approval.shown.v1";
+	// 2. the request's ID;
+	// 3. the kind;
+	// 4. the subject;
+	// 5. the content format the page rendered, by the name it knows it by and not
+	//    copied from the response;
+	// 6. the SHA-256, as 32 bytes, of the content the page rendered;
+	// 7. the expiry shown, as the decimal microseconds since 1970 of expires_at.
+	ShownSha256   []byte `protobuf:"bytes,4,opt,name=shown_sha256,json=shownSha256,proto3" json:"shown_sha256,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -519,9 +554,9 @@ func (x *BeginApprovalRequest) GetApprovalId() string {
 	return ""
 }
 
-func (x *BeginApprovalRequest) GetContentSha256() []byte {
+func (x *BeginApprovalRequest) GetShownSha256() []byte {
 	if x != nil {
-		return x.ContentSha256
+		return x.ShownSha256
 	}
 	return nil
 }
@@ -875,44 +910,151 @@ func (x *DenyApprovalResponse) GetApproval() *Approval {
 	return nil
 }
 
+type WithdrawApprovalRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Origin        string                 `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
+	ApprovalId    string                 `protobuf:"bytes,3,opt,name=approval_id,json=approvalId,proto3" json:"approval_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WithdrawApprovalRequest) Reset() {
+	*x = WithdrawApprovalRequest{}
+	mi := &file_openfief_identity_v1_approval_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WithdrawApprovalRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WithdrawApprovalRequest) ProtoMessage() {}
+
+func (x *WithdrawApprovalRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_identity_v1_approval_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WithdrawApprovalRequest.ProtoReflect.Descriptor instead.
+func (*WithdrawApprovalRequest) Descriptor() ([]byte, []int) {
+	return file_openfief_identity_v1_approval_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *WithdrawApprovalRequest) GetOrigin() string {
+	if x != nil {
+		return x.Origin
+	}
+	return ""
+}
+
+func (x *WithdrawApprovalRequest) GetSessionToken() string {
+	if x != nil {
+		return x.SessionToken
+	}
+	return ""
+}
+
+func (x *WithdrawApprovalRequest) GetApprovalId() string {
+	if x != nil {
+		return x.ApprovalId
+	}
+	return ""
+}
+
+type WithdrawApprovalResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The approval, withdrawn.
+	Approval      *Approval `protobuf:"bytes,1,opt,name=approval,proto3" json:"approval,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WithdrawApprovalResponse) Reset() {
+	*x = WithdrawApprovalResponse{}
+	mi := &file_openfief_identity_v1_approval_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WithdrawApprovalResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WithdrawApprovalResponse) ProtoMessage() {}
+
+func (x *WithdrawApprovalResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_identity_v1_approval_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WithdrawApprovalResponse.ProtoReflect.Descriptor instead.
+func (*WithdrawApprovalResponse) Descriptor() ([]byte, []int) {
+	return file_openfief_identity_v1_approval_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *WithdrawApprovalResponse) GetApproval() *Approval {
+	if x != nil {
+		return x.Approval
+	}
+	return nil
+}
+
 var File_openfief_identity_v1_approval_proto protoreflect.FileDescriptor
 
 const file_openfief_identity_v1_approval_proto_rawDesc = "" +
 	"\n" +
-	"#openfief/identity/v1/approval.proto\x12\x14openfief.identity.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xc8\x03\n" +
+	"#openfief/identity/v1/approval.proto\x12\x14openfief.identity.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\x87\x03\n" +
 	"\bApproval\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04kind\x18\x02 \x01(\tR\x04kind\x12\x18\n" +
 	"\asubject\x18\x03 \x01(\tR\asubject\x12%\n" +
-	"\x0econtent_format\x18\x04 \x01(\tR\rcontentFormat\x12\x18\n" +
-	"\acontent\x18\x05 \x01(\fR\acontent\x12%\n" +
-	"\x0econtent_sha256\x18\x06 \x01(\fR\rcontentSha256\x12=\n" +
-	"\frequested_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\vrequestedAt\x129\n" +
+	"\x0econtent_format\x18\x04 \x01(\tR\rcontentFormat\x12=\n" +
+	"\frequested_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\vrequestedAt\x129\n" +
 	"\n" +
-	"expires_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\x129\n" +
-	"\x05state\x18\t \x01(\x0e2#.openfief.identity.v1.ApprovalStateR\x05state\x129\n" +
+	"expires_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\x129\n" +
+	"\x05state\x18\a \x01(\x0e2#.openfief.identity.v1.ApprovalStateR\x05state\x129\n" +
 	"\n" +
-	"decided_at\x18\n" +
-	" \x01(\v2\x1a.google.protobuf.TimestampR\tdecidedAt\x12&\n" +
-	"\x0frefused_by_rule\x18\v \x01(\tR\rrefusedByRule\"S\n" +
+	"decided_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\tdecidedAt\x12&\n" +
+	"\x0frefused_by_rule\x18\t \x01(\tR\rrefusedByRule\"\x8f\x01\n" +
 	"\x14ListApprovalsRequest\x12\x16\n" +
 	"\x06origin\x18\x01 \x01(\tR\x06origin\x12#\n" +
-	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\"U\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x04 \x01(\tR\tpageToken\"}\n" +
 	"\x15ListApprovalsResponse\x12<\n" +
-	"\tapprovals\x18\x01 \x03(\v2\x1e.openfief.identity.v1.ApprovalR\tapprovals\"r\n" +
+	"\tapprovals\x18\x01 \x03(\v2\x1e.openfief.identity.v1.ApprovalR\tapprovals\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"r\n" +
 	"\x12GetApprovalRequest\x12\x16\n" +
 	"\x06origin\x18\x01 \x01(\tR\x06origin\x12#\n" +
 	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x1f\n" +
 	"\vapproval_id\x18\x03 \x01(\tR\n" +
-	"approvalId\"Q\n" +
+	"approvalId\"k\n" +
 	"\x13GetApprovalResponse\x12:\n" +
-	"\bapproval\x18\x01 \x01(\v2\x1e.openfief.identity.v1.ApprovalR\bapproval\"\x9b\x01\n" +
+	"\bapproval\x18\x01 \x01(\v2\x1e.openfief.identity.v1.ApprovalR\bapproval\x12\x18\n" +
+	"\acontent\x18\x02 \x01(\fR\acontent\"\x97\x01\n" +
 	"\x14BeginApprovalRequest\x12\x16\n" +
 	"\x06origin\x18\x01 \x01(\tR\x06origin\x12#\n" +
 	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x1f\n" +
 	"\vapproval_id\x18\x03 \x01(\tR\n" +
-	"approvalId\x12%\n" +
-	"\x0econtent_sha256\x18\x04 \x01(\fR\rcontentSha256\"\x96\x01\n" +
+	"approvalId\x12!\n" +
+	"\fshown_sha256\x18\x04 \x01(\fR\vshownSha256\"\x96\x01\n" +
 	"\x15BeginApprovalResponse\x12\x1f\n" +
 	"\vceremony_id\x18\x01 \x01(\tR\n" +
 	"ceremonyId\x12!\n" +
@@ -937,6 +1079,13 @@ const file_openfief_identity_v1_approval_proto_rawDesc = "" +
 	"\vapproval_id\x18\x03 \x01(\tR\n" +
 	"approvalId\"R\n" +
 	"\x14DenyApprovalResponse\x12:\n" +
+	"\bapproval\x18\x01 \x01(\v2\x1e.openfief.identity.v1.ApprovalR\bapproval\"w\n" +
+	"\x17WithdrawApprovalRequest\x12\x16\n" +
+	"\x06origin\x18\x01 \x01(\tR\x06origin\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x1f\n" +
+	"\vapproval_id\x18\x03 \x01(\tR\n" +
+	"approvalId\"V\n" +
+	"\x18WithdrawApprovalResponse\x12:\n" +
 	"\bapproval\x18\x01 \x01(\v2\x1e.openfief.identity.v1.ApprovalR\bapproval*\x8e\x02\n" +
 	"\rApprovalState\x12\x1e\n" +
 	"\x1aAPPROVAL_STATE_UNSPECIFIED\x10\x00\x12\x17\n" +
@@ -947,13 +1096,14 @@ const file_openfief_identity_v1_approval_proto_rawDesc = "" +
 	"\x16APPROVAL_STATE_EXPIRED\x10\x05\x12\x1d\n" +
 	"\x19APPROVAL_STATE_SUPERSEDED\x10\x06\x12\x1c\n" +
 	"\x18APPROVAL_STATE_WITHDRAWN\x10\a\x12\x1a\n" +
-	"\x16APPROVAL_STATE_REFUSED\x10\b2\x9d\x04\n" +
+	"\x16APPROVAL_STATE_REFUSED\x10\b2\x90\x05\n" +
 	"\x0fApprovalService\x12h\n" +
 	"\rListApprovals\x12*.openfief.identity.v1.ListApprovalsRequest\x1a+.openfief.identity.v1.ListApprovalsResponse\x12b\n" +
 	"\vGetApproval\x12(.openfief.identity.v1.GetApprovalRequest\x1a).openfief.identity.v1.GetApprovalResponse\x12h\n" +
 	"\rBeginApproval\x12*.openfief.identity.v1.BeginApprovalRequest\x1a+.openfief.identity.v1.BeginApprovalResponse\x12k\n" +
 	"\x0eFinishApproval\x12+.openfief.identity.v1.FinishApprovalRequest\x1a,.openfief.identity.v1.FinishApprovalResponse\x12e\n" +
-	"\fDenyApproval\x12).openfief.identity.v1.DenyApprovalRequest\x1a*.openfief.identity.v1.DenyApprovalResponseB\xe5\x01\n" +
+	"\fDenyApproval\x12).openfief.identity.v1.DenyApprovalRequest\x1a*.openfief.identity.v1.DenyApprovalResponse\x12q\n" +
+	"\x10WithdrawApproval\x12-.openfief.identity.v1.WithdrawApprovalRequest\x1a..openfief.identity.v1.WithdrawApprovalResponseB\xe5\x01\n" +
 	"\x18com.openfief.identity.v1B\rApprovalProtoP\x01ZHgithub.com/arkadiuss/openfief/sdk/go/gen/openfief/identity/v1;identityv1\xa2\x02\x03OIX\xaa\x02\x14Openfief.Identity.V1\xca\x02\x14Openfief\\Identity\\V1\xe2\x02 Openfief\\Identity\\V1\\GPBMetadata\xea\x02\x16Openfief::Identity::V1b\x06proto3"
 
 var (
@@ -969,49 +1119,54 @@ func file_openfief_identity_v1_approval_proto_rawDescGZIP() []byte {
 }
 
 var file_openfief_identity_v1_approval_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_openfief_identity_v1_approval_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_openfief_identity_v1_approval_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
 var file_openfief_identity_v1_approval_proto_goTypes = []any{
-	(ApprovalState)(0),             // 0: openfief.identity.v1.ApprovalState
-	(*Approval)(nil),               // 1: openfief.identity.v1.Approval
-	(*ListApprovalsRequest)(nil),   // 2: openfief.identity.v1.ListApprovalsRequest
-	(*ListApprovalsResponse)(nil),  // 3: openfief.identity.v1.ListApprovalsResponse
-	(*GetApprovalRequest)(nil),     // 4: openfief.identity.v1.GetApprovalRequest
-	(*GetApprovalResponse)(nil),    // 5: openfief.identity.v1.GetApprovalResponse
-	(*BeginApprovalRequest)(nil),   // 6: openfief.identity.v1.BeginApprovalRequest
-	(*BeginApprovalResponse)(nil),  // 7: openfief.identity.v1.BeginApprovalResponse
-	(*FinishApprovalRequest)(nil),  // 8: openfief.identity.v1.FinishApprovalRequest
-	(*FinishApprovalResponse)(nil), // 9: openfief.identity.v1.FinishApprovalResponse
-	(*ApprovalNotTaken)(nil),       // 10: openfief.identity.v1.ApprovalNotTaken
-	(*DenyApprovalRequest)(nil),    // 11: openfief.identity.v1.DenyApprovalRequest
-	(*DenyApprovalResponse)(nil),   // 12: openfief.identity.v1.DenyApprovalResponse
-	(*timestamppb.Timestamp)(nil),  // 13: google.protobuf.Timestamp
+	(ApprovalState)(0),               // 0: openfief.identity.v1.ApprovalState
+	(*Approval)(nil),                 // 1: openfief.identity.v1.Approval
+	(*ListApprovalsRequest)(nil),     // 2: openfief.identity.v1.ListApprovalsRequest
+	(*ListApprovalsResponse)(nil),    // 3: openfief.identity.v1.ListApprovalsResponse
+	(*GetApprovalRequest)(nil),       // 4: openfief.identity.v1.GetApprovalRequest
+	(*GetApprovalResponse)(nil),      // 5: openfief.identity.v1.GetApprovalResponse
+	(*BeginApprovalRequest)(nil),     // 6: openfief.identity.v1.BeginApprovalRequest
+	(*BeginApprovalResponse)(nil),    // 7: openfief.identity.v1.BeginApprovalResponse
+	(*FinishApprovalRequest)(nil),    // 8: openfief.identity.v1.FinishApprovalRequest
+	(*FinishApprovalResponse)(nil),   // 9: openfief.identity.v1.FinishApprovalResponse
+	(*ApprovalNotTaken)(nil),         // 10: openfief.identity.v1.ApprovalNotTaken
+	(*DenyApprovalRequest)(nil),      // 11: openfief.identity.v1.DenyApprovalRequest
+	(*DenyApprovalResponse)(nil),     // 12: openfief.identity.v1.DenyApprovalResponse
+	(*WithdrawApprovalRequest)(nil),  // 13: openfief.identity.v1.WithdrawApprovalRequest
+	(*WithdrawApprovalResponse)(nil), // 14: openfief.identity.v1.WithdrawApprovalResponse
+	(*timestamppb.Timestamp)(nil),    // 15: google.protobuf.Timestamp
 }
 var file_openfief_identity_v1_approval_proto_depIdxs = []int32{
-	13, // 0: openfief.identity.v1.Approval.requested_at:type_name -> google.protobuf.Timestamp
-	13, // 1: openfief.identity.v1.Approval.expires_at:type_name -> google.protobuf.Timestamp
+	15, // 0: openfief.identity.v1.Approval.requested_at:type_name -> google.protobuf.Timestamp
+	15, // 1: openfief.identity.v1.Approval.expires_at:type_name -> google.protobuf.Timestamp
 	0,  // 2: openfief.identity.v1.Approval.state:type_name -> openfief.identity.v1.ApprovalState
-	13, // 3: openfief.identity.v1.Approval.decided_at:type_name -> google.protobuf.Timestamp
+	15, // 3: openfief.identity.v1.Approval.decided_at:type_name -> google.protobuf.Timestamp
 	1,  // 4: openfief.identity.v1.ListApprovalsResponse.approvals:type_name -> openfief.identity.v1.Approval
 	1,  // 5: openfief.identity.v1.GetApprovalResponse.approval:type_name -> openfief.identity.v1.Approval
-	13, // 6: openfief.identity.v1.BeginApprovalResponse.expires_at:type_name -> google.protobuf.Timestamp
+	15, // 6: openfief.identity.v1.BeginApprovalResponse.expires_at:type_name -> google.protobuf.Timestamp
 	1,  // 7: openfief.identity.v1.FinishApprovalResponse.approval:type_name -> openfief.identity.v1.Approval
 	10, // 8: openfief.identity.v1.FinishApprovalResponse.not_taken:type_name -> openfief.identity.v1.ApprovalNotTaken
 	1,  // 9: openfief.identity.v1.DenyApprovalResponse.approval:type_name -> openfief.identity.v1.Approval
-	2,  // 10: openfief.identity.v1.ApprovalService.ListApprovals:input_type -> openfief.identity.v1.ListApprovalsRequest
-	4,  // 11: openfief.identity.v1.ApprovalService.GetApproval:input_type -> openfief.identity.v1.GetApprovalRequest
-	6,  // 12: openfief.identity.v1.ApprovalService.BeginApproval:input_type -> openfief.identity.v1.BeginApprovalRequest
-	8,  // 13: openfief.identity.v1.ApprovalService.FinishApproval:input_type -> openfief.identity.v1.FinishApprovalRequest
-	11, // 14: openfief.identity.v1.ApprovalService.DenyApproval:input_type -> openfief.identity.v1.DenyApprovalRequest
-	3,  // 15: openfief.identity.v1.ApprovalService.ListApprovals:output_type -> openfief.identity.v1.ListApprovalsResponse
-	5,  // 16: openfief.identity.v1.ApprovalService.GetApproval:output_type -> openfief.identity.v1.GetApprovalResponse
-	7,  // 17: openfief.identity.v1.ApprovalService.BeginApproval:output_type -> openfief.identity.v1.BeginApprovalResponse
-	9,  // 18: openfief.identity.v1.ApprovalService.FinishApproval:output_type -> openfief.identity.v1.FinishApprovalResponse
-	12, // 19: openfief.identity.v1.ApprovalService.DenyApproval:output_type -> openfief.identity.v1.DenyApprovalResponse
-	15, // [15:20] is the sub-list for method output_type
-	10, // [10:15] is the sub-list for method input_type
-	10, // [10:10] is the sub-list for extension type_name
-	10, // [10:10] is the sub-list for extension extendee
-	0,  // [0:10] is the sub-list for field type_name
+	1,  // 10: openfief.identity.v1.WithdrawApprovalResponse.approval:type_name -> openfief.identity.v1.Approval
+	2,  // 11: openfief.identity.v1.ApprovalService.ListApprovals:input_type -> openfief.identity.v1.ListApprovalsRequest
+	4,  // 12: openfief.identity.v1.ApprovalService.GetApproval:input_type -> openfief.identity.v1.GetApprovalRequest
+	6,  // 13: openfief.identity.v1.ApprovalService.BeginApproval:input_type -> openfief.identity.v1.BeginApprovalRequest
+	8,  // 14: openfief.identity.v1.ApprovalService.FinishApproval:input_type -> openfief.identity.v1.FinishApprovalRequest
+	11, // 15: openfief.identity.v1.ApprovalService.DenyApproval:input_type -> openfief.identity.v1.DenyApprovalRequest
+	13, // 16: openfief.identity.v1.ApprovalService.WithdrawApproval:input_type -> openfief.identity.v1.WithdrawApprovalRequest
+	3,  // 17: openfief.identity.v1.ApprovalService.ListApprovals:output_type -> openfief.identity.v1.ListApprovalsResponse
+	5,  // 18: openfief.identity.v1.ApprovalService.GetApproval:output_type -> openfief.identity.v1.GetApprovalResponse
+	7,  // 19: openfief.identity.v1.ApprovalService.BeginApproval:output_type -> openfief.identity.v1.BeginApprovalResponse
+	9,  // 20: openfief.identity.v1.ApprovalService.FinishApproval:output_type -> openfief.identity.v1.FinishApprovalResponse
+	12, // 21: openfief.identity.v1.ApprovalService.DenyApproval:output_type -> openfief.identity.v1.DenyApprovalResponse
+	14, // 22: openfief.identity.v1.ApprovalService.WithdrawApproval:output_type -> openfief.identity.v1.WithdrawApprovalResponse
+	17, // [17:23] is the sub-list for method output_type
+	11, // [11:17] is the sub-list for method input_type
+	11, // [11:11] is the sub-list for extension type_name
+	11, // [11:11] is the sub-list for extension extendee
+	0,  // [0:11] is the sub-list for field type_name
 }
 
 func init() { file_openfief_identity_v1_approval_proto_init() }
@@ -1025,7 +1180,7 @@ func file_openfief_identity_v1_approval_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_openfief_identity_v1_approval_proto_rawDesc), len(file_openfief_identity_v1_approval_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   12,
+			NumMessages:   14,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

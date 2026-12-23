@@ -5,10 +5,12 @@ import (
 	"context"
 	"crypto/sha256"
 	"errors"
+	"fmt"
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
 	"slices"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -196,6 +198,21 @@ func TestServeAsksForNoApprovals(t *testing.T) {
 	}
 }
 
+// shownOnPage is the digest a page makes of the approval it shows and rendered
+// as format, written from what approval.proto says of it and not with the core's
+// own function.
+func shownOnPage(a *identityv1.GetApprovalResponse, format string) [sha256.Size]byte {
+	r, content := a.GetApproval(), sha256.Sum256(a.GetContent())
+	var b strings.Builder
+	for _, part := range []string{
+		"openfief.approval.shown.v1", r.GetId(), r.GetKind(), r.GetSubject(), format, string(content[:]),
+		strconv.FormatInt(r.GetExpiresAt().GetSeconds()*1_000_000+int64(r.GetExpiresAt().GetNanos())/1_000, 10),
+	} {
+		fmt.Fprintf(&b, "%d:%s", len(part), part)
+	}
+	return sha256.Sum256([]byte(b.String()))
+}
+
 // approveInUI approves the one open request, id, as the built-in UI does for
 // the owner of session, whose passkey is dev's.
 func approveInUI(t *testing.T, srv *httptest.Server, dev *virtual.Authenticator, session, id string) {
@@ -205,9 +222,13 @@ func approveInUI(t *testing.T, srv *httptest.Server, dev *virtual.Authenticator,
 	if err != nil || len(open.Msg.GetApprovals()) != 1 || open.Msg.GetApprovals()[0].GetId() != id {
 		t.Fatalf("ListApprovals = %v, %v", open, err)
 	}
-	shown := sha256.Sum256(open.Msg.GetApprovals()[0].GetContent())
+	full, err := ui.GetApproval(t.Context(), connect.NewRequest(&identityv1.GetApprovalRequest{Origin: localUI, SessionToken: session, ApprovalId: id}))
+	if err != nil {
+		t.Fatalf("GetApproval: %v", err)
+	}
+	shown := shownOnPage(full.Msg, "test.change.v1")
 	begun, err := ui.BeginApproval(t.Context(), connect.NewRequest(&identityv1.BeginApprovalRequest{
-		Origin: localUI, SessionToken: session, ApprovalId: id, ContentSha256: shown[:],
+		Origin: localUI, SessionToken: session, ApprovalId: id, ShownSha256: shown[:],
 	}))
 	if err != nil {
 		t.Fatalf("BeginApproval: %v", err)
@@ -245,6 +266,9 @@ func TestApprovalServiceIsTheBuiltInUIsAlone(t *testing.T) {
 		},
 		"FinishApproval": func() error {
 			return outcome(c.FinishApproval(t.Context(), connect.NewRequest(&identityv1.FinishApprovalRequest{})))
+		},
+		"WithdrawApproval": func() error {
+			return outcome(c.WithdrawApproval(t.Context(), connect.NewRequest(&identityv1.WithdrawApprovalRequest{})))
 		},
 		"DenyApproval": func() error {
 			return outcome(c.DenyApproval(t.Context(), connect.NewRequest(&identityv1.DenyApprovalRequest{})))

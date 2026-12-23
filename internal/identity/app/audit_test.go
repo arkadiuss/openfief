@@ -53,7 +53,7 @@ func TestAuditTrail(t *testing.T) {
 	_, err = f.auth.CreateEnrollmentLink(ctx, local, second.Token, devo, 0)
 	must(t, "CreateEnrollmentLink", err)
 	must(t, "Logout", f.auth.Logout(ctx, local, first.Token))
-	_, err = f.auth.SignOutEverywhere(ctx, local, second.Token)
+	_, err = f.auth.SignOutEverywhere(ctx, local, second.Token, false)
 	must(t, "SignOutEverywhere", err)
 	want := []string{
 		"system enrollment_link_issued ok enrollment_code",
@@ -182,7 +182,7 @@ func TestAuditFailsClosed(t *testing.T) {
 		},
 		"sign-out": func() error { return f.auth.Logout(ctx, local, first.Token) },
 		"sign-out everywhere": func() error {
-			_, err := f.auth.SignOutEverywhere(ctx, local, first.Token)
+			_, err := f.auth.SignOutEverywhere(ctx, local, first.Token, false)
 			return wrap(err)
 		},
 		"passkey removal": func() error {

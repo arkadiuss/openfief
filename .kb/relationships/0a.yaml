@@ -1518,3 +1518,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bdca8f5d17fc
+  - type: executable_for
+    from: SYM-approval-identity-app-approvals-test-approvalfixture-wantlisted
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T20:33:20.901Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7fa7bb8eec06
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalstore-test-memauthstore-countpendingapprovals
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T20:33:35.305Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cea2058a2498

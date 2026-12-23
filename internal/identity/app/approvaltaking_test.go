@@ -102,7 +102,7 @@ func TestApprovalNotTakenIsGivenAgain(t *testing.T) {
 			if !errors.Is(err, tt.fails) || !cmp.Equal(done.NotTaken, tt.shown) {
 				t.Fatalf("FinishApproval = %+v, %v; want %v", done, err, tt.fails)
 			}
-			f.wantOpen(t, id)
+			f.wantListed(t, id)
 			if stored, readErr := f.store.Approval(t.Context(), id); readErr != nil || stored.Signature != nil || f.takerWrote(t) {
 				t.Errorf("the request holds %+v, %v, and the taker's writes are kept: %t", stored, readErr, f.takerWrote(t))
 			}
@@ -193,7 +193,7 @@ func TestTakerThatBreaksItsContract(t *testing.T) {
 			k.take = tt.take
 			_, err := f.finish(t, f.sign(t, id))
 			wantErr(t, "FinishApproval", err, tt.want)
-			f.wantOpen(t, id)
+			f.wantListed(t, id)
 			f.wantEntries(t, id, "system approval_requested ok", "owner approval_not_taken refused")
 		})
 	}
@@ -213,7 +213,7 @@ func TestApproveAfterTheTakerReturned(t *testing.T) {
 	}
 	f.approve(t, id)
 	wantErr(t, "approve after the taker returned", kept(), app.ErrApprovalTaker)
-	f.wantOpen(t, id)
+	f.wantListed(t, id)
 }
 
 // TestVoid checks that a kill ends what is pending for its subjects, open or
@@ -236,6 +236,6 @@ func TestVoid(t *testing.T) {
 	wantErr(t, "finishing after the kill", err, app.ErrApprovalNotOpen)
 	f.wantUse(t, "one approved before the kill", approved, changeItem("subject-2", "b"), identity.ErrNotApproved)
 	f.wantState(t, used, identity.ApprovalUsed)
-	f.wantOpen(t, other)
+	f.wantListed(t, other)
 	f.wantEntries(t, open, "system approval_requested ok", "system approval_withdrawn ok")
 }

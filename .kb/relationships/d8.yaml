@@ -1287,3 +1287,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5ae1fb6c91b8
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-signouteverywhereresponse-getwithdrawnapprovals
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T20:42:44.939Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e6ae629cabf
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-signouteverywhereresponse-getwithdrawnapprovals
+    to: REQ-identity-approval-owner-withdraws
+    created_at: 2026-12-23T20:42:45.101Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9d7c6bd0bdb

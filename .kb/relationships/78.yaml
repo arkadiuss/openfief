@@ -1441,3 +1441,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2d529359b256
+  - type: covered_by
+    from: SYM-approval-identity-connectapi-approvals-approvalpagetoken
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T20:35:31.877Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ecf1f80c35a
+  - type: implements
+    from: SYM-approval-identity-connectapi-approvals-approvalpagetoken
+    to: REQ-identity-approval-requests-bounded
+    created_at: 2026-12-23T20:35:31.933Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a8406755fcf

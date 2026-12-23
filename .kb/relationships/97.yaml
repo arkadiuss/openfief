@@ -1245,3 +1245,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-142f718b61bb
+  - type: specified_by
+    from: REQ-identity-approval-owner-withdraws
+    to: SCEN-identity-approval-owner-withdraws
+    created_at: 2026-12-23T20:30:04.507Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-597ddac2dc53

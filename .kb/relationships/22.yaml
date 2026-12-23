@@ -1294,3 +1294,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6c73f0079965
+  - type: covered_by
+    from: SYM-approval-identity-approval-approvalrequest-showndigest
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T20:30:17.003Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb8a0467bb51
+  - type: covered_by
+    from: SYM-approval-identity-approval-approvalrequest-showndigest
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T20:30:17.123Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73660d448d55
+  - type: implements
+    from: SYM-approval-identity-approval-approvalrequest-showndigest
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T20:30:17.232Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-afe2ed5d193f

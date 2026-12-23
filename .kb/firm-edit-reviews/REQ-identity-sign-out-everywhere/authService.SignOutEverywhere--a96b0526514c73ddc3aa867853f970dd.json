@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-sign-out-everywhere",
+  "sourceFile": "internal/identity/connectapi/service.go",
+  "symbol": "authService.SignOutEverywhere",
+  "verdict": "keeps",
+  "note": "It still passes the owner's call on and returns how many sessions ended, with the new option and count of approvals beside it. Agent's review, not shown to the author.",
+  "statementHash": "sha256:d59498317ba4ff0303794934cd9ea4f3bfd5ef84c475c4060e5ebd1ed57f92da",
+  "codeHash": "sha256:ba3014d96aab9a69559e349ca1b36faa0b8618db6d4b3f5e28a22ba4544afe48",
+  "startLine": 216,
+  "endLine": 224,
+  "recordedAt": "2026-12-23T20:44:24.950Z"
+}

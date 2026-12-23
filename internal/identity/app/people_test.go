@@ -221,7 +221,7 @@ func TestViewerSessionChangesNothing(t *testing.T) {
 		"CreateEnrollmentLink": func() error { return passErr(a.CreateEnrollmentLink(ctx, local, token, "", 0)) },
 		"InviteViewer":         func() error { return passErr(a.InviteViewer(ctx, local, token, "Eve", nil, "", 0)) },
 		"BeginPasskeyCheck":    func() error { return passErr(a.BeginPasskeyCheck(ctx, local, token)) },
-		"SignOutEverywhere":    func() error { return passErr(a.SignOutEverywhere(ctx, local, token)) },
+		"SignOutEverywhere":    func() error { return passErr(a.SignOutEverywhere(ctx, local, token, false)) },
 		"ListAuditEntries":     func() error { return passErr(a.AuditEntries(ctx, local, token, &identity.AuditFilter{})) },
 		"CreateGrant":          func() error { return passErr(a.CreateGrant(ctx, local, token, tok, identity.Household())) },
 		"RevokeGrant":          func() error { return passErr(0, a.RevokeGrant(ctx, local, token, tok, identity.Household())) },

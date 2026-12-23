@@ -1259,3 +1259,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2dbfd8dae0cc
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalrequest-getapprovalid
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T20:41:32.873Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8eb11372b2c7
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalrequest-getapprovalid
+    to: REQ-identity-approval-owner-withdraws
+    created_at: 2026-12-23T20:41:32.920Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a50303ff1e9

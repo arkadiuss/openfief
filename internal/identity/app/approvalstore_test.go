@@ -59,9 +59,26 @@ func (m *memAuthStore) MoveApproval(_ context.Context, was identity.ApprovalStat
 	return nil
 }
 
-func (m *memAuthStore) OpenApprovals(_ context.Context, at time.Time) ([]identity.Approval, error) {
+func (m *memAuthStore) PendingApprovals(_ context.Context, at time.Time, after identity.ApprovalCursor, limit int) ([]identity.ApprovalSummary, error) {
+	found := m.approvalsWhere(func(a *identity.Approval) bool {
+		return a.State.Pending() && !a.Request.ExpiredAt(at) && a.Request.Cursor().Compare(after) > 0
+	})
+	out := make([]identity.ApprovalSummary, 0, limit)
+	for i := range found[:min(limit, len(found))] {
+		out = append(out, found[i].Summary())
+	}
+	return out, nil
+}
+
+func (m *memAuthStore) CountPendingApprovals(_ context.Context, kind identity.ApprovalKind, at time.Time) (int, error) {
+	return len(m.approvalsWhere(func(a *identity.Approval) bool {
+		return a.State.Pending() && !a.Request.ExpiredAt(at) && a.Request.Item.Kind == kind
+	})), nil
+}
+
+func (m *memAuthStore) ApprovedApprovals(_ context.Context, at time.Time) ([]identity.Approval, error) {
 	return m.approvalsWhere(func(a *identity.Approval) bool {
-		return a.State == identity.ApprovalOpen && !a.Request.ExpiredAt(at)
+		return a.State == identity.ApprovalApproved && !a.Request.ExpiredAt(at)
 	}), nil
 }
 

@@ -242,27 +242,43 @@ func (a *Auth) Identify(ctx context.Context, origin, token string) (identity.Own
 	return owner, s, person, nil
 }
 
+// SignedOut is what SignOutEverywhere ended.
+type SignedOut struct {
+	// Sessions is how many sessions it revoked.
+	Sessions int
+	// Approvals is how many approvals it took back.
+	Approvals int
+}
+
 // SignOutEverywhere revokes every session, on every host and of either
 // scope, the owner session of token among them (D-183), and returns how
-// many it revoked. It needs an owner session but no recent passkey check:
-// it only takes ways in away.
-func (a *Auth) SignOutEverywhere(ctx context.Context, origin, token string) (int, error) {
+// many it revoked. With withdraw it also takes back every approval the owner
+// gave that wasn't used yet (WithdrawApproval), which a session that ends does
+// not. It needs an owner session but no recent passkey check: it only takes
+// ways in away.
+func (a *Auth) SignOutEverywhere(ctx context.Context, origin, token string, withdraw bool) (SignedOut, error) {
 	_, s, err := a.sessionOn(ctx, origin, token, identity.SessionScopeOwner)
 	if err != nil {
-		return 0, err
+		return SignedOut{}, err
 	}
-	var n int
+	var out SignedOut
 	err = within(ctx, a.store, func(ctx context.Context) error {
 		var revokeErr error
-		if n, revokeErr = a.store.RevokeSessions(ctx, a.now().UTC()); revokeErr != nil {
+		if out.Sessions, revokeErr = a.store.RevokeSessions(ctx, a.now().UTC()); revokeErr != nil {
 			return fmt.Errorf("revoking every session: %w", revokeErr)
+		}
+		if withdraw {
+			var dropErr error
+			if out.Approvals, dropErr = a.withdrawApproved(ctx, &s, func(*identity.Approval) bool { return true }); dropErr != nil {
+				return dropErr
+			}
 		}
 		return a.record(ctx, ownerActor(&s), identity.ActionSignOutEverywhere, identity.OutcomeOK)
 	})
 	if err != nil {
-		return 0, fmt.Errorf("signing out everywhere: %w", err)
+		return SignedOut{}, fmt.Errorf("signing out everywhere: %w", err)
 	}
-	return n, nil
+	return out, nil
 }
 
 // Principal is who a read API bearer token stands for: the owner or a viewer

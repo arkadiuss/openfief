@@ -48,6 +48,9 @@ const (
 	// encoding never changes once approvals are signed with it: a new one gets
 	// a new name.
 	approvalChallengeV1 = "openfief.approval.v1"
+	// approvalShownV1 names the encoding of what a page showed the owner
+	// (ShownDigest).
+	approvalShownV1 = "openfief.approval.shown.v1"
 )
 
 // ApprovalID identifies an approval request, and the approval it becomes. It
@@ -220,10 +223,9 @@ func (c ApprovalCursor) Compare(other ApprovalCursor) int {
 // r: the SHA-256 of the encoding's name, the request's ID, kind, subject,
 // content format, content hash and times, and nonce, each written as its
 // length in decimal, a colon and its bytes, so no two requests encode alike.
-// So a signature is good for
-// this request alone, whatever another one asks for, and nonce, random bytes
-// the core makes each time a signing begins, makes it good for that signing
-// alone.
+// So a signature is good for this request alone, whatever another one asks for,
+// and nonce, random bytes the core makes each time a signing begins, makes it
+// good for that signing alone.
 func (r *ApprovalRequest) Challenge(nonce []byte) ([]byte, error) {
 	if len(nonce) != ApprovalNonceBytes {
 		return nil, fmt.Errorf("%w: want a %d-byte nonce", ErrInvalidApproval, ApprovalNonceBytes)
@@ -232,16 +234,32 @@ func (r *ApprovalRequest) Challenge(nonce []byte) ([]byte, error) {
 		return nil, err
 	}
 	content := r.Item.Content.Hash()
+	sum := hashParts([]byte(approvalChallengeV1), []byte(r.ID), []byte(r.Item.Kind), []byte(r.Item.Subject), []byte(r.Item.Content.Format),
+		content[:], micros(r.RequestedAt), micros(r.ExpiresAt), nonce)
+	return sum[:], nil
+}
+
+// ShownDigest returns what a page that shows the owner r, and nothing else,
+// computes of what it shows: the SHA-256 of the encoding's name, the request's
+// ID, kind, subject, the content format it rendered, the hash of the content's
+// bytes and the expiry, each written as in Challenge. The page makes it itself
+// (approval.proto), so one that shows another request, an older one, or a
+// content it doesn't know how to render comes to another digest or has none.
+func (r *ApprovalRequest) ShownDigest() [sha256.Size]byte {
+	content := r.Item.Content.Hash()
+	return hashParts([]byte(approvalShownV1), []byte(r.ID), []byte(r.Item.Kind), []byte(r.Item.Subject), []byte(r.Item.Content.Format),
+		content[:], micros(r.ExpiresAt))
+}
+
+// hashParts returns the SHA-256 of parts, each written as its length in decimal,
+// a colon and its bytes.
+func hashParts(parts ...[]byte) [sha256.Size]byte {
 	var b []byte
-	for _, part := range [][]byte{
-		[]byte(approvalChallengeV1), []byte(r.ID), []byte(r.Item.Kind), []byte(r.Item.Subject), []byte(r.Item.Content.Format),
-		content[:], micros(r.RequestedAt), micros(r.ExpiresAt), nonce,
-	} {
+	for _, part := range parts {
 		b = append(strconv.AppendInt(b, int64(len(part)), decimal), ':')
 		b = append(b, part...)
 	}
-	sum := sha256.Sum256(b)
-	return sum[:], nil
+	return sha256.Sum256(b)
 }
 
 // micros returns t as the decimal microseconds since 1970.
@@ -334,6 +352,34 @@ type Approval struct {
 	RefusedBy string
 	// EndedAt is when it was used, expired, superseded, withdrawn or refused.
 	EndedAt time.Time
+}
+
+// ApprovalSummary is an approval in a list: what it is of and where it is,
+// without its content and its evidence.
+type ApprovalSummary struct {
+	ID          ApprovalID
+	Kind        ApprovalKind
+	Subject     string
+	Format      string
+	RequestedAt time.Time
+	ExpiresAt   time.Time
+	State       ApprovalState
+	DecidedAt   time.Time
+	RefusedBy   string
+}
+
+// Cursor returns s's place in a list of requests.
+func (s *ApprovalSummary) Cursor() ApprovalCursor {
+	return ApprovalCursor{ExpiresAt: s.ExpiresAt, ID: s.ID}
+}
+
+// Summary returns a as a list shows it.
+func (a *Approval) Summary() ApprovalSummary {
+	r := &a.Request
+	return ApprovalSummary{
+		ID: r.ID, Kind: r.Item.Kind, Subject: r.Item.Subject, Format: r.Item.Content.Format,
+		RequestedAt: r.RequestedAt, ExpiresAt: r.ExpiresAt, State: a.State, DecidedAt: a.DecidedAt, RefusedBy: a.RefusedBy,
+	}
 }
 
 // OpenApproval returns the approval of r waiting for the owner.

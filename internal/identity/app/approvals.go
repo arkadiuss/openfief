@@ -17,8 +17,8 @@ import (
 
 // Approvals is the side of approvals (D-244) for the contexts of the core that
 // need one: each asks for the owner's approval of a content of its own, and
-// makes the change with it. The owner's side is Auth's (OpenApprovals,
-// BeginApproval, FinishApproval, DenyApproval). No plugin, agent or token
+// makes the change with it. The owner's side is Auth's (ListApprovals,
+// BeginApproval, FinishApproval, DenyApproval, WithdrawApproval). No plugin, agent or token
 // reaches either.
 type Approvals struct {
 	store    ApprovalStore
@@ -45,6 +45,11 @@ func NewApprovals(store ApprovalStore, verifier ApprovalVerifier, audit EntryQue
 // the same subject, open or approved and not used, is superseded: only the
 // latest request can be approved and used. Inside the caller's transaction it
 // is part of it, and the caller locked its own records first.
+//
+// When the kind has as many pending as it may (ApprovalRules.MaxPending) it
+// fails with an error wrapping ErrTooManyApprovals, and a request that would
+// have been superseded stays. Requests made at the same moment don't see each
+// other, so there may be a few more than that.
 func (a *Approvals) Request(ctx context.Context, item *identity.ApprovalItem, until time.Time) (identity.ApprovalRequest, error) {
 	now := a.now().UTC()
 	expires, err := a.kinds.lifetimes().Expiry(item.Kind, now, until)
@@ -62,6 +67,9 @@ func (a *Approvals) Request(ctx context.Context, item *identity.ApprovalItem, un
 	err = within(ctx, a.store, func(ctx context.Context) error {
 		if dropErr := a.supersede(ctx, item, now); dropErr != nil {
 			return dropErr
+		}
+		if fullErr := a.checkRoom(ctx, item.Kind, now); fullErr != nil {
+			return fullErr
 		}
 		open := identity.OpenApproval(&r)
 		if addErr := a.store.AddApproval(ctx, &open); addErr != nil {
@@ -105,10 +113,7 @@ func (a *Approvals) Use(ctx context.Context, id identity.ApprovalID, item *ident
 		if err != nil {
 			return fmt.Errorf("approval %s: %w", id, err)
 		}
-		if err := a.verifier.VerifyApproval(&stored.Request, stored.Signature); err != nil {
-			return fmt.Errorf("%w: the signature kept with approval %s does not verify: %w", identity.ErrNotApproved, id, err)
-		}
-		if err := a.checkEntered(ctx, &stored); err != nil {
+		if err := a.checkEvidence(ctx, &stored); err != nil {
 			return err
 		}
 		if err := a.move(ctx, stored.State, &used, now); err != nil {
@@ -244,8 +249,15 @@ func (a *Approvals) ExpireDue(ctx context.Context) ([]identity.ApprovalID, error
 	return ended, nil
 }
 
-// checkEntered returns nil when the audit log holds the owner's approval stored.
-func (a *Approvals) checkEntered(ctx context.Context, stored *identity.Approval) error {
+// checkEvidence returns nil when stored is of a kind the core serves, its
+// signature verifies and the audit log holds the owner's approval.
+func (a *Approvals) checkEvidence(ctx context.Context, stored *identity.Approval) error {
+	if err := a.kinds.check(stored.Request.Item.Kind); err != nil {
+		return err
+	}
+	if err := a.verifier.VerifyApproval(&stored.Request, stored.Signature); err != nil {
+		return fmt.Errorf("%w: the signature kept with approval %s does not verify: %w", identity.ErrNotApproved, stored.Request.ID, err)
+	}
 	entered, err := a.store.ApprovalEntered(ctx, stored)
 	if err != nil {
 		return fmt.Errorf("looking for the audit entry of approval %s: %w", stored.Request.ID, err)
@@ -287,6 +299,18 @@ func (a *Approvals) supersede(ctx context.Context, item *identity.ApprovalItem, 
 		return fmt.Errorf("looking for a pending request: %w", err)
 	}
 	return a.drop(ctx, &pending, identity.ApprovalSuperseded, now)
+}
+
+// checkRoom returns nil when one more request of kind may be pending at now.
+func (a *Approvals) checkRoom(ctx context.Context, kind identity.ApprovalKind, now time.Time) error {
+	n, err := a.store.CountPendingApprovals(ctx, kind, now)
+	if err != nil {
+		return fmt.Errorf("counting the pending requests: %w", err)
+	}
+	if n >= a.kinds.maxPending(kind) {
+		return fmt.Errorf("%w: %d of kind %s", ErrTooManyApprovals, n, kind)
+	}
+	return nil
 }
 
 // drop ends the pending approval stored at now as to, or as expired.

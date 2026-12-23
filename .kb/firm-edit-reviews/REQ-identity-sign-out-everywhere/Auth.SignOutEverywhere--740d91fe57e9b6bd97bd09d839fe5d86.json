@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-sign-out-everywhere",
+  "sourceFile": "internal/identity/app/auth.go",
+  "symbol": "Auth.SignOutEverywhere",
+  "verdict": "keeps",
+  "note": "It still revokes every session in one step and transaction; only when asked to, it also withdraws the approvals not used yet in that transaction, and TestSignOutEverywhere still passes. If a context can't let go of an approval that optional step fails the whole call, and the plain sign-out still works. Agent's review, not shown to the author.",
+  "statementHash": "sha256:d59498317ba4ff0303794934cd9ea4f3bfd5ef84c475c4060e5ebd1ed57f92da",
+  "codeHash": "sha256:baa3ac30c2905f9672dfb2a722194401365fa3319aa5880fb1053445ea522a83",
+  "startLine": 259,
+  "endLine": 282,
+  "recordedAt": "2026-12-23T20:44:24.950Z"
+}

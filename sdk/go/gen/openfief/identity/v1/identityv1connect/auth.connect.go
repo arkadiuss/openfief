@@ -217,7 +217,8 @@ type AuthServiceClient interface {
 	// link and create a script token for five minutes. Owner scope.
 	FinishPasskeyCheck(context.Context, *connect.Request[v1.FinishPasskeyCheckRequest]) (*connect.Response[v1.FinishPasskeyCheckResponse], error)
 	// SignOutEverywhere revokes every session, on every host and of either
-	// scope, the caller's own included (D-183). Owner scope.
+	// scope, the caller's own included (D-183), and takes back the approvals the
+	// owner gave that weren't used yet, if asked to. Owner scope.
 	SignOutEverywhere(context.Context, *connect.Request[v1.SignOutEverywhereRequest]) (*connect.Response[v1.SignOutEverywhereResponse], error)
 	// ListAuditEntries returns a page of the audit log (D-211), newest first,
 	// filtered by actor, action and time. Owner scope only: a read-scoped
@@ -708,7 +709,8 @@ type AuthServiceHandler interface {
 	// link and create a script token for five minutes. Owner scope.
 	FinishPasskeyCheck(context.Context, *connect.Request[v1.FinishPasskeyCheckRequest]) (*connect.Response[v1.FinishPasskeyCheckResponse], error)
 	// SignOutEverywhere revokes every session, on every host and of either
-	// scope, the caller's own included (D-183). Owner scope.
+	// scope, the caller's own included (D-183), and takes back the approvals the
+	// owner gave that weren't used yet, if asked to. Owner scope.
 	SignOutEverywhere(context.Context, *connect.Request[v1.SignOutEverywhereRequest]) (*connect.Response[v1.SignOutEverywhereResponse], error)
 	// ListAuditEntries returns a page of the audit log (D-211), newest first,
 	// filtered by actor, action and time. Owner scope only: a read-scoped

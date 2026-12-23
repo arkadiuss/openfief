@@ -165,7 +165,7 @@ func (w *approvalWorld) sign(t *testing.T, id identity.ApprovalID) app.Proof {
 	if err != nil {
 		t.Fatalf("Approval: %v", err)
 	}
-	shown := stored.Request.Item.Content.Hash()
+	shown := stored.Request.ShownDigest()
 	st, err := w.auth.BeginApproval(t.Context(), localUI, w.session, id, shown[:])
 	if err != nil {
 		t.Fatalf("BeginApproval: %v", err)
@@ -502,7 +502,7 @@ func TestRequestsForOneSubject(t *testing.T) {
 			t.Errorf("Request: %v", err)
 		}
 	}
-	open, err := w.store.OpenApprovals(t.Context(), w.clock())
+	open, err := w.store.PendingApprovals(t.Context(), w.clock(), identity.ApprovalCursor{}, n)
 	if err != nil || len(open) != 1 {
 		t.Errorf("%d open requests, %v; want 1", len(open), err)
 	}
@@ -521,8 +521,8 @@ func TestExpireDueInTheStore(t *testing.T) {
 		t.Errorf("ExpireDue before the expiry = %d, %v; want 0", len(expired), err)
 	}
 	w.set(expiry)
-	if open, err := w.store.OpenApprovals(t.Context(), expiry); err != nil || len(open) != 0 {
-		t.Errorf("OpenApprovals at the expiry = %d, %v; want 0", len(open), err)
+	if open, err := w.store.PendingApprovals(t.Context(), expiry, identity.ApprovalCursor{}, 10); err != nil || len(open) != 0 {
+		t.Errorf("PendingApprovals at the expiry = %d, %v; want 0", len(open), err)
 	}
 	if expired, err := w.approvals.ExpireDue(t.Context()); err != nil || len(expired) != 2 {
 		t.Errorf("ExpireDue at the expiry = %d, %v; want 2", len(expired), err)

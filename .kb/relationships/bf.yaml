@@ -1532,3 +1532,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-15c2cd7eb462
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalkinds-approvalkinds-maxpending
+    to: TEST-identity-approval-list-app
+    created_at: 2026-12-23T20:31:03.880Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d0fab82fcb0
+  - type: implements
+    from: SYM-approval-identity-app-approvalkinds-approvalkinds-maxpending
+    to: REQ-identity-approval-requests-bounded
+    created_at: 2026-12-23T20:31:03.974Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-393094c99b5b
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-withdrawapproved
+    to: TEST-identity-approval-list-app
+    created_at: 2026-12-23T20:32:06.935Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f675107f5bd1
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-withdrawapproved
+    to: TEST-identity-approval-list-postgres
+    created_at: 2026-12-23T20:32:07.127Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-317f2fb30b0a
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-withdrawapproved
+    to: REQ-identity-approval-owner-withdraws
+    created_at: 2026-12-23T20:32:07.256Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee3725b505cc

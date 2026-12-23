@@ -1084,3 +1084,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-48d1acd53ec0
+  - type: verified_by
+    from: SCEN-identity-approval-requests-bounded
+    to: TEST-identity-approval-list-app
+    created_at: 2026-12-23T20:29:54.923Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3935e0c83a9
+  - type: verified_by
+    from: SCEN-identity-approval-requests-bounded
+    to: TEST-identity-approval-list-postgres
+    created_at: 2026-12-23T20:29:55.053Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16bf2ef2138b
+  - type: verified_by
+    from: SCEN-identity-approval-requests-bounded
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T20:29:55.204Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53a94e78a64b

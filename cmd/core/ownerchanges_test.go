@@ -427,6 +427,7 @@ func auditedByTheirOwn() map[string]string {
 		identityv1connect.AuthServiceUpdateGrantsProcedure:           "TestUpdateGrants: grant_created, grant_revoked",
 		identityv1connect.ApprovalServiceFinishApprovalProcedure:     "TestApproveAndUse: approval_approved",
 		identityv1connect.ApprovalServiceDenyApprovalProcedure:       "TestDeny: approval_denied",
+		identityv1connect.ApprovalServiceWithdrawApprovalProcedure:   "TestOwnerWithdraws: approval_withdrawn",
 		modelsv1connect.AskModelServiceAskQuestionProcedure:          "TestRouterAuditsBeforeCalling: model_call, model_call_result",
 		portfoliov1connect.MaintainerServiceAskMaintainerProcedure:   "TestMaintainerRunsOnARealCore: maintainer_run",
 		portfoliov1connect.MaintainerServiceApplyProposalProcedure:   "TestApplyChangesTheTargetsAndTradesNothing: maintainer_proposal_applied",

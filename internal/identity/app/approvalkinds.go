@@ -2,11 +2,21 @@ package app
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/identity"
 )
+
+// DefaultMaxPending is how many requests of one kind may be pending at once,
+// unless its rules say otherwise: far more than an owner can read, and few
+// enough that whatever asks without end doesn't bury the others.
+const DefaultMaxPending = 100
+
+// ErrTooManyApprovals reports a request of a kind that has as many pending as it
+// may (ApprovalRules.MaxPending).
+var ErrTooManyApprovals = errors.New("too many approval requests of this kind are pending")
 
 // ApprovalKinds are the kinds of approval the core serves (D-244), each with
 // the rules of the context that asks for it. The owner's side
@@ -19,6 +29,9 @@ type ApprovalRules struct {
 	// Lifetime is how long a request lives at most; zero has the context say
 	// when each one expires (identity.ApprovalLifetimes).
 	Lifetime time.Duration
+	// MaxPending is how many requests of the kind may be pending at once; zero is
+	// DefaultMaxPending.
+	MaxPending int
 	// Taker acts on the approval in the transaction that gives it. Without one
 	// an approval waits, approved, for the context to use it (Approvals.Use). A
 	// kind that authorizes orders must have one (ApprovalTaker).
@@ -50,7 +63,8 @@ type ApprovalEnder interface {
 }
 
 // WithApprovalKinds has the owner's side serve kinds. An approval of a kind that
-// is not among them can't be begun or ended: nothing would tell who asked.
+// is not among them can't be begun, used or
+// ended: nothing would tell who asked.
 func WithApprovalKinds(kinds ApprovalKinds) AuthOption {
 	return func(a *Auth) { a.kinds = kinds }
 }
@@ -62,6 +76,14 @@ func (k ApprovalKinds) lifetimes() identity.ApprovalLifetimes {
 		out[kind] = rules.Lifetime
 	}
 	return out
+}
+
+// maxPending returns how many requests of kind may be pending at once.
+func (k ApprovalKinds) maxPending(kind identity.ApprovalKind) int {
+	if n := k[kind].MaxPending; n > 0 {
+		return n
+	}
+	return DefaultMaxPending
 }
 
 // check returns nil when the core serves kind.

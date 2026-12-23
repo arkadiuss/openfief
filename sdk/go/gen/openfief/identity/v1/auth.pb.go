@@ -3372,11 +3372,15 @@ func (x *FinishPasskeyCheckResponse) GetSession() *Session {
 }
 
 type SignOutEverywhereRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Origin        string                 `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
-	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	Origin       string                 `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
+	// Also takes back every approval the owner gave that wasn't used yet, in the
+	// same step (ApprovalService.WithdrawApproval, D-244): the end of a session
+	// leaves what was approved in it.
+	WithdrawApprovals bool `protobuf:"varint,3,opt,name=withdraw_approvals,json=withdrawApprovals,proto3" json:"withdraw_approvals,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *SignOutEverywhereRequest) Reset() {
@@ -3423,12 +3427,21 @@ func (x *SignOutEverywhereRequest) GetSessionToken() string {
 	return ""
 }
 
+func (x *SignOutEverywhereRequest) GetWithdrawApprovals() bool {
+	if x != nil {
+		return x.WithdrawApprovals
+	}
+	return false
+}
+
 type SignOutEverywhereResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// How many sessions were revoked, the caller's own included.
 	RevokedSessions int64 `protobuf:"varint,1,opt,name=revoked_sessions,json=revokedSessions,proto3" json:"revoked_sessions,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// How many approvals were taken back; zero unless withdraw_approvals.
+	WithdrawnApprovals int64 `protobuf:"varint,2,opt,name=withdrawn_approvals,json=withdrawnApprovals,proto3" json:"withdrawn_approvals,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *SignOutEverywhereResponse) Reset() {
@@ -3464,6 +3477,13 @@ func (*SignOutEverywhereResponse) Descriptor() ([]byte, []int) {
 func (x *SignOutEverywhereResponse) GetRevokedSessions() int64 {
 	if x != nil {
 		return x.RevokedSessions
+	}
+	return 0
+}
+
+func (x *SignOutEverywhereResponse) GetWithdrawnApprovals() int64 {
+	if x != nil {
+		return x.WithdrawnApprovals
 	}
 	return 0
 }
@@ -5572,12 +5592,14 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	"ceremonyId\x12'\n" +
 	"\x0fcredential_json\x18\x04 \x01(\tR\x0ecredentialJson\"U\n" +
 	"\x1aFinishPasskeyCheckResponse\x127\n" +
-	"\asession\x18\x01 \x01(\v2\x1d.openfief.identity.v1.SessionR\asession\"W\n" +
+	"\asession\x18\x01 \x01(\v2\x1d.openfief.identity.v1.SessionR\asession\"\x86\x01\n" +
 	"\x18SignOutEverywhereRequest\x12\x16\n" +
 	"\x06origin\x18\x01 \x01(\tR\x06origin\x12#\n" +
-	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\"F\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12-\n" +
+	"\x12withdraw_approvals\x18\x03 \x01(\bR\x11withdrawApprovals\"w\n" +
 	"\x19SignOutEverywhereResponse\x12)\n" +
-	"\x10revoked_sessions\x18\x01 \x01(\x03R\x0frevokedSessions\"s\n" +
+	"\x10revoked_sessions\x18\x01 \x01(\x03R\x0frevokedSessions\x12/\n" +
+	"\x13withdrawn_approvals\x18\x02 \x01(\x03R\x12withdrawnApprovals\"s\n" +
 	"\n" +
 	"AuditActor\x128\n" +
 	"\x04kind\x18\x01 \x01(\x0e2$.openfief.identity.v1.AuditActorKindR\x04kind\x12\x0e\n" +
