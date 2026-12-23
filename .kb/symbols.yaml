@@ -264805,3 +264805,35 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-fiefs-settings
+  - id: SYM-plugins-install-resolve-install-version
+    title: ResolveInstallVersion
+    status: active
+    sourceFile: internal/plugins/install.go
+    origin:
+      kind: agent
+      recorded_at: 2026-12-23T08:49:39.123Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-install-version
+      - type: implements
+        target: REQ-plugins-cli-install-version
+  - id: SYM-plugins-test-install-test-resolve-install-version
+    title: TestResolveInstallVersion
+    status: active
+    sourceFile: internal/plugins/install_test.go
+    origin:
+      kind: agent
+      recorded_at: 2026-12-23T08:49:45.460Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-install-version
+  - id: SYM-plugins-test-install-test-ambiguous-name-names-the-version-flag
+    title: TestAmbiguousNameNamesTheVersionFlag
+    status: active
+    sourceFile: internal/plugins/install_test.go
+    origin:
+      kind: agent
+      recorded_at: 2026-12-23T08:49:51.335Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-install-version

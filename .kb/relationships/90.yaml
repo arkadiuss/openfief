@@ -1133,3 +1133,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-07f582efac3b
+  - type: executable_for
+    from: SYM-plugins-test-install-test-ambiguous-name-names-the-version-flag
+    to: TEST-plugins-install-version
+    created_at: 2026-12-23T08:49:54.434Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a03fb84d5292

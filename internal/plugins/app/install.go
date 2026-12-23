@@ -202,7 +202,10 @@ type InstanceStore interface {
 // the owner picked for a manifest that asks for one (D-74), or nil, and
 // whether the owner expects an extra CA bundle for the instance.
 type InstallRequest struct {
-	Arg            string
+	Arg string
+	// Version picks the catalog entry of that version when Arg is a catalog
+	// name (D-90); empty resolves Arg alone.
+	Version        string
 	Name           string
 	Config         []byte
 	ClusterService *plugins.ClusterService
@@ -252,8 +255,11 @@ type Installer struct {
 
 // Prepare resolves, verifies and plans an install without changing
 // anything. An image the trust policy refuses fails with ErrNotTrusted.
-func (in *Installer) Prepare(ctx context.Context, req InstallRequest) (Proposal, error) {
+func (in *Installer) Prepare(ctx context.Context, req *InstallRequest) (Proposal, error) {
 	src, err := plugins.ResolveInstallSource(in.Catalog, req.Arg)
+	if req.Version != "" {
+		src, err = plugins.ResolveInstallVersion(in.Catalog, req.Arg, req.Version)
+	}
 	if err != nil {
 		return Proposal{}, fmt.Errorf("resolve %q: %w", req.Arg, err)
 	}

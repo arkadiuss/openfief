@@ -152,7 +152,7 @@ func TestInstallerPrepare(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
-			p, err := installer(t).Prepare(context.Background(), tt.req)
+			p, err := installer(t).Prepare(context.Background(), &tt.req)
 			if !errors.Is(err, tt.wantErr) {
 				t.Fatalf("error = %v, want %v", err, tt.wantErr)
 			}
@@ -240,7 +240,7 @@ func installSamples(t *testing.T) *fakeStore {
 		{Name: "unrelated", HasPlugin: true, HasGrant: true, Secrets: []string{"other-credentials"}},
 	}}
 	for _, name := range []string{"sample-b", "sample-a"} {
-		p, err := in.Prepare(ctx, app.InstallRequest{Arg: "sample", Name: name})
+		p, err := in.Prepare(ctx, &app.InstallRequest{Arg: "sample", Name: name})
 		if err != nil {
 			t.Fatalf("prepare %s: %v", name, err)
 		}
@@ -255,7 +255,7 @@ func TestInstall(t *testing.T) {
 	t.Parallel()
 	ctx := context.Background()
 	store := installSamples(t)
-	again, err := installer(t).Prepare(ctx, app.InstallRequest{Arg: "sample", Name: "sample-a"})
+	again, err := installer(t).Prepare(ctx, &app.InstallRequest{Arg: "sample", Name: "sample-a"})
 	if err != nil {
 		t.Fatalf("prepare again: %v", err)
 	}
@@ -263,7 +263,7 @@ func TestInstall(t *testing.T) {
 		t.Errorf("installing over sample-a: error = %v, want ErrInstanceExists", installErr)
 	}
 	// A grant naming sample-b's Secret is refused (D-182).
-	clash, err := installer(t).Prepare(ctx, app.InstallRequest{Arg: "sample", Name: "sample"})
+	clash, err := installer(t).Prepare(ctx, &app.InstallRequest{Arg: "sample", Name: "sample"})
 	if err != nil {
 		t.Fatalf("prepare clash: %v", err)
 	}
@@ -334,7 +334,7 @@ func TestUninstallLeavesSecretsNotOwned(t *testing.T) {
 
 func TestPrepareRefusesReservedName(t *testing.T) {
 	t.Parallel()
-	_, err := installer(t).Prepare(context.Background(), app.InstallRequest{Arg: "sample", Name: "openfief"})
+	_, err := installer(t).Prepare(context.Background(), &app.InstallRequest{Arg: "sample", Name: "openfief"})
 	if !errors.Is(err, plugins.ErrReservedName) {
 		t.Errorf("install as openfief: error = %v, want ErrReservedName", err)
 	}
