@@ -1112,3 +1112,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cc7ae8ca6ac9
+  - type: specified_by
+    from: REQ-fiefs-settings-change
+    to: SCEN-fiefs-settings-change
+    created_at: 2026-12-23T09:53:23.529Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f04ff034bb7

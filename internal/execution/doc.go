@@ -8,8 +8,8 @@
 // this package and its tests uses it yet:
 //
 //   - D-249, the intent, order and fill lifecycle, as two machines linked by
-//     the order, the intent's path following its fief's mode (D-235): the
-//     intent's (Transition and the methods of Intent), until
+//     the order, the intent's path following the mode its fief has at each
+//     step (D-235): the intent's (Transition and the methods of Intent), until
 //     it is routed or its reservation released, and the order's
 //     (OrderTransition and the methods of Order), from the broker's answer
 //     until its fills are reconciled. A fill is the broker's fact, keyed by
@@ -17,6 +17,8 @@
 //     confirmation or final fill, and one past the limit, the order's
 //     remaining units or what the cancel confirmed filled raises a breach for
 //     the fief (fiefs.Breach).
+//   - P-75, a ruling the author may overrule: a changed mode's effect on the
+//     intents not yet routed (ChangeMode).
 //   - P-26, the control-plane entities, still a proposal: the fields of
 //     Intent, Order, Fill and PolicyDecision.
 //   - D-242, limit orders only: an intent always carries a limit price,
@@ -25,7 +27,8 @@
 // D-242's rules are Rule values a Policy evaluates into a PolicyDecision,
 // which names the rules that made it and the rule set's version; no rule
 // type is built in yet. SellAll makes the sale intents of the owner's
-// sell-all (D-245).
+// sell-all (D-245, D-266), which the fief's mode doesn't apply to (P-76), and
+// UnsoldOf says what their orders left unsold.
 //
 // The package is pure: no I/O, no clock, no logging. Amounts and prices are
 // kernel.Money, quantities kernel.Quantity, never float64, and an error never

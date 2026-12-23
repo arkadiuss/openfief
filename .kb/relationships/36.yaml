@@ -1168,3 +1168,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9fe564f3bfb0
+  - type: covered_by
+    from: SYM-m1-fiefs-tuning-settings-check
+    to: TEST-fiefs-tuning
+    created_at: 2026-12-23T09:55:50.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4eb09903cf08
+  - type: implements
+    from: SYM-m1-fiefs-tuning-settings-check
+    to: REQ-fiefs-settings-change
+    created_at: 2026-12-23T09:55:50.329Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d53ca3ef0c45
+  - type: covered_by
+    from: SYM-m1-fiefs-pricing-defaultsalepercent
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-23T09:56:22.282Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3361185276e0
+  - type: implements
+    from: SYM-m1-fiefs-pricing-defaultsalepercent
+    to: REQ-fiefs-sale-price
+    created_at: 2026-12-23T09:56:22.327Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f79b5826b76a

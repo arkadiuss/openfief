@@ -19,14 +19,20 @@ type SellAllRequest struct {
 	ID string
 	// Approval is the owner's passkey approval of this sell-all alone.
 	Approval Approval
-	// Limits is the limit price of each holding's sale, which the caller
-	// sets: every order is a limit order (D-242). A holding without one
-	// is refused.
-	Limits map[ledger.Instrument]kernel.Money
+	// BelowPercent is how far below its latest quote each order's limit price
+	// is, in percent, above 0 and under 100 (SalePrice). The dialog starts at
+	// DefaultSalePercent; zero is refused, not defaulted (D-266).
+	BelowPercent kernel.Decimal
+	// Quotes is the latest quote of each holding.
+	Quotes map[ledger.Instrument]Quote
+	// Confirmed is, for a holding with no quote from the current trading day
+	// alone, the limit price the owner was shown and explicitly confirmed,
+	// used as it is, with nothing taken off. It is never filled in for them.
+	Confirmed map[ledger.Instrument]kernel.Money
 }
 
 // Exit is one sale a sell-all reserved: a complete exit of one holding,
-// every unit no other sale reserved, at its limit price. The execution
+// every unit no other sale reserved, at its limit price (D-266). The execution
 // context makes a sale intent of it (execution.SellAll).
 type Exit struct {
 	Reservation ReservationID
@@ -36,7 +42,8 @@ type Exit struct {
 }
 
 // SellAll reserves, on the owner's confirmation r, a sale of every holding of
-// a suspended or revoked fief: whole, the holding's complete exit of every
+// a suspended or revoked fief, each priced r.BelowPercent below its latest
+// quote, or at the price the owner confirmed for want of one: whole, the holding's complete exit of every
 // unit no other sale reserved, each paying its fee from the holding's
 // round-trip exit-fee reserve first and never refused for it
 // (Budget.ReserveSale). It returns the exits, by ISIN, for the execution
@@ -46,8 +53,9 @@ type Exit struct {
 // It fails with ErrApprovalNeeded without the owner's approval, with
 // ErrInvalidFief without an ID, with ErrNotActive in any other state or once
 // a revoked fief handed its holdings over, and with
-// ErrInvalidAmount for a holding with no limit price; a refused sell-all
-// reserves nothing. It is the one way a suspended or revoked fief sells, and
+// ErrNoQuote for a holding with neither a quote from the current trading day
+// nor a price the owner confirmed, and with ErrInvalidAmount for a percentage
+// out of range; a refused sell-all reserves nothing. It is the one way a suspended or revoked fief sells, and
 // it never runs on its own.
 func (f *Fief) SellAll(r *SellAllRequest, fees FeeSchedule) (Fief, []Exit, error) {
 	if err := f.canSellAll(r); err != nil {
@@ -66,9 +74,9 @@ func (f *Fief) SellAll(r *SellAllRequest, fees FeeSchedule) (Fief, []Exit, error
 		if free.Sign() <= 0 {
 			continue
 		}
-		limit, ok := r.Limits[in]
-		if !ok {
-			return Fief{}, nil, fmt.Errorf("%w: a holding has no limit price", ErrInvalidAmount)
+		limit, err := r.limitFor(in)
+		if err != nil {
+			return Fief{}, nil, err
 		}
 		id := ReservationID(r.ID + "/" + in.ISIN.String())
 		budget, err := next.Budget.ReserveSale(id, &SaleReservation{Instrument: in, Units: free, Limit: limit, Fee: next.Budget.zero()}, fees)
@@ -92,5 +100,5 @@ func (f *Fief) canSellAll(r *SellAllRequest) error {
 	case (f.State != StateSuspended && f.State != StateRevoked) || !f.HandedOverAt.IsZero():
 		return fmt.Errorf("%w: a sell-all is for a suspended or revoked fief, not %s", ErrNotActive, f.State)
 	}
-	return nil
+	return checkSalePercent(r.BelowPercent)
 }

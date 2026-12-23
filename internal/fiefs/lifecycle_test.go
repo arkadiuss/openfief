@@ -7,8 +7,8 @@ import (
 	"github.com/arkadiuss/openfief/internal/fiefs"
 )
 
-// p24 is every edge of D-239's diagram, written out here so the test does not
-// read the table it checks.
+// p24 is every edge of D-239's diagram, and lowering a suspended fief's mode,
+// written out here so the test does not read the table it checks.
 func p24() map[fiefs.State]map[fiefs.Event]fiefs.State {
 	return map[fiefs.State]map[fiefs.Event]fiefs.State{
 		fiefs.StateProposed: {
@@ -21,16 +21,18 @@ func p24() map[fiefs.State]map[fiefs.Event]fiefs.State {
 			fiefs.EventExpire:   fiefs.StateClosed,
 		},
 		fiefs.StateActive: {
-			fiefs.EventChangeLease: fiefs.StateActive,
-			fiefs.EventChangeMode:  fiefs.StateActive,
-			fiefs.EventSuspend:     fiefs.StateSuspended,
-			fiefs.EventRevoke:      fiefs.StateRevoked,
-			fiefs.EventClose:       fiefs.StateClosed,
+			fiefs.EventChangeLease:    fiefs.StateActive,
+			fiefs.EventChangeMode:     fiefs.StateActive,
+			fiefs.EventChangeSettings: fiefs.StateActive,
+			fiefs.EventSuspend:        fiefs.StateSuspended,
+			fiefs.EventRevoke:         fiefs.StateRevoked,
+			fiefs.EventClose:          fiefs.StateClosed,
 		},
 		fiefs.StateSuspended: {
-			fiefs.EventReapprove: fiefs.StateActive,
-			fiefs.EventRevoke:    fiefs.StateRevoked,
-			fiefs.EventClose:     fiefs.StateClosed,
+			fiefs.EventChangeMode: fiefs.StateSuspended,
+			fiefs.EventReapprove:  fiefs.StateActive,
+			fiefs.EventRevoke:     fiefs.StateRevoked,
+			fiefs.EventClose:      fiefs.StateClosed,
 		},
 	}
 }
@@ -69,8 +71,9 @@ func checkTransition(t *testing.T, edges map[fiefs.State]map[fiefs.Event]fiefs.S
 }
 
 // TestTransitionCountsP24Edges guards the cross product above: D-239 draws 12
-// edges between states, and D-239 the change of an active fief's mode, one
-// more from active to active; the final states have none out.
+// edges between states and two more from active to active, a change of mode
+// and of a setting, and a suspended fief's lowered mode adds one from suspended to suspended;
+// the final states have none out.
 func TestTransitionCountsP24Edges(t *testing.T) {
 	t.Parallel()
 	allowed := 0
@@ -84,7 +87,7 @@ func TestTransitionCountsP24Edges(t *testing.T) {
 			}
 		}
 	}
-	const p24Edges = 13
+	const p24Edges = 15
 	if allowed != p24Edges {
 		t.Fatalf("%d edges allowed; D-239 draws %d", allowed, p24Edges)
 	}

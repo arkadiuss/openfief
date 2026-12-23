@@ -1161,3 +1161,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-787e85d5e892
+  - type: verified_by
+    from: SCEN-fiefs-sale-price
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-23T09:53:13.560Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b04201e4b9db

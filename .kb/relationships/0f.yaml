@@ -1385,3 +1385,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3356002761a1
+  - type: executable_for
+    from: SYM-m1-fiefs-sellall-test-testsaleprice
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-23T09:59:07.276Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00f1d7bc1297

@@ -1168,3 +1168,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f10bc07da852
+  - type: covered_by
+    from: SYM-m1-fiefs-sellall-fief-sellall
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-23T09:56:56.960Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2c8cf860033

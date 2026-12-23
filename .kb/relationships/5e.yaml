@@ -1315,3 +1315,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-071be976ef7d
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-testunsoldof
+    to: TEST-execution-mode
+    created_at: 2026-12-23T10:03:15.240Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fb15c1c778d

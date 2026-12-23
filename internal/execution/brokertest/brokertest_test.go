@@ -491,7 +491,8 @@ func keep(t *testing.T) func(fiefs.Fief, error) fiefs.Fief {
 // routedIntent returns a buy of 5 units of in at 20 PLN, routed.
 func routedIntent(t *testing.T, in ledger.Instrument) execution.Intent {
 	t.Helper()
-	i, err := execution.Submit(&execution.Request{ID: "intent-1", Fief: "fief-1", Instrument: in, Side: execution.SideBuy, Quantity: units(5), Limit: pln(t, "20"), Mode: fiefs.ModeAutotrade})
+	f := activeFief(t)
+	i, err := execution.Submit(&execution.Request{ID: "intent-1", Fief: "fief-1", Instrument: in, Side: execution.SideBuy, Quantity: units(5), Limit: pln(t, "20")}, f)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -503,8 +504,8 @@ func routedIntent(t *testing.T, in ledger.Instrument) execution.Intent {
 		t.Fatal(err)
 	}
 	for _, move := range []func(*execution.Intent) (execution.Intent, error){
-		func(i *execution.Intent) (execution.Intent, error) { return i.Reserve(&d) },
-		(*execution.Intent).AutoApprove,
+		func(i *execution.Intent) (execution.Intent, error) { return i.Reserve(&d, f) },
+		func(i *execution.Intent) (execution.Intent, error) { return i.AutoApprove(f) },
 	} {
 		if i, err = move(&i); err != nil {
 			t.Fatal(err)

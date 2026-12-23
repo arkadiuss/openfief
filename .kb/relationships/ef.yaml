@@ -1105,3 +1105,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-02627319619f
+  - type: executable_for
+    from: SYM-m1-fiefs-tuning-test-compounding
+    to: TEST-fiefs-tuning
+    created_at: 2026-12-23T09:58:14.630Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd4b95726677

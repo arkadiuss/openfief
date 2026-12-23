@@ -1399,10 +1399,3 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eaa1526fca70
-  - type: executable_for
-    from: SYM-m1-fiefs-settings-test-fullyused
-    to: TEST-fiefs-settings
-    created_at: 2026-12-23T08:56:46.362Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f9561b60b0a3

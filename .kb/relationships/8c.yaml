@@ -1301,3 +1301,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-21bddab01d39
+  - type: verified_by
+    from: SCEN-execution-mode-at-routing
+    to: TEST-execution-mode
+    created_at: 2026-12-23T09:53:12.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30789c7013ad

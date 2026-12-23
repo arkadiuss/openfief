@@ -1245,3 +1245,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c70b35f335c1
+  - type: covered_by
+    from: SYM-m1-fiefs-pricing-sellallrequest-limitfor
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-23T09:56:38.988Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c3cd5c95c882
+  - type: implements
+    from: SYM-m1-fiefs-pricing-sellallrequest-limitfor
+    to: REQ-fiefs-sale-price
+    created_at: 2026-12-23T09:56:39.030Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86ec27216dfe

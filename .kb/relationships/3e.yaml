@@ -1063,3 +1063,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e6f5f755c7bb
+  - type: executable_for
+    from: SYM-m1-fiefs-sellall-test-testsellall
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-23T09:59:43.090Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-870cbf550ef0

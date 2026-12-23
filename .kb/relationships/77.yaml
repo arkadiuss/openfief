@@ -1210,3 +1210,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-66d42fed4629
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-checkroutes
+    to: TEST-execution-mode
+    created_at: 2026-12-23T10:02:35.262Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da6c3e2b95a0

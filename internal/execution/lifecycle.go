@@ -21,11 +21,15 @@ var ErrTransition = errors.New("transition not allowed by the intent or order li
 // late fill, which the broker made before its cancel took hold or reports
 // after its final fill.
 //
-// The intent's path depends on its fief's mode (fiefs.Mode, D-235, D-249): in
-// draft_only no intent is submitted at all; in approve_each and manual a
-// reserved intent awaits the owner, who approves it with a passkey or, in
-// manual, places its order by hand at an institution OpenFief has no trading
-// connection to, and the order, handed in with its fills, starts working; in autotrade an allowed one is routed straight away.
+// The intent's path depends on its fief's mode (fiefs.Mode, D-235, D-249),
+// which the intent doesn't carry: it is read when a step is taken. In
+// draft_only no intent is submitted, and one left from a higher mode is
+// released; in approve_each and manual a reserved intent awaits the owner, who
+// approves it with a passkey or, in manual, places its order by hand at an
+// institution OpenFief has no trading connection to, and the order, handed in
+// with its fills, starts working; in autotrade a reserved one is routed
+// straight away. How an intent was routed (Route) is a fact, which no later
+// mode changes.
 
 // State is where an intent is in its lifecycle, the first of D-249's two
 // machines.
@@ -42,8 +46,9 @@ const (
 	// (D-241).
 	StateReserved State = "reserved"
 	// StateAwaitingApproval: the intent awaits the owner: their passkey
-	// approval in approve_each mode, or in autotrade when the policy needs
-	// it, and their placing its order by hand in manual mode.
+	// approval in approve_each mode, and their placing its order by hand in
+	// manual mode. It is reached in those two alone, and an intent stays in it
+	// when the mode is raised to autotrade.
 	StateAwaitingApproval State = "awaiting_approval"
 	// StateReleased: the reservation is released outright, before any order
 	// reached the broker; nothing more happens. Final.
@@ -59,6 +64,21 @@ const (
 func States() []State {
 	return []State{StateSubmitted, StateRejected, StateReserved, StateAwaitingApproval, StateReleased, StateRouted}
 }
+
+// Route is how a routed intent's order reaches the institution. It is recorded
+// when the intent is routed and stays, whatever the fief's mode becomes.
+type Route string
+
+// The routes, a closed set.
+const (
+	// RouteBroker: the gateway sends the order to the broker.
+	RouteBroker Route = "broker"
+	// RouteByHand: the owner placed the order by hand.
+	RouteByHand Route = "by_hand"
+)
+
+// Routes returns every route.
+func Routes() []Route { return []Route{RouteBroker, RouteByHand} }
 
 // Final says whether no event leaves s: rejected and released.
 func (s State) Final() bool { return s == StateRejected || s == StateReleased }
@@ -109,10 +129,13 @@ const (
 	EventAutoApprove   Event = "auto_approve"
 	EventApprove       Event = "approve"
 	// EventPlaceByHand: in manual mode, the owner placed the order by hand.
-	EventPlaceByHand  Event = "place_by_hand"
-	EventDeny         Event = "deny"
-	EventExpire       Event = "expire"
-	EventKill         Event = "kill"
+	EventPlaceByHand Event = "place_by_hand"
+	EventDeny        Event = "deny"
+	EventExpire      Event = "expire"
+	EventKill        Event = "kill"
+	// EventDraftOnly: the fief's mode was lowered to draft_only, which
+	// releases an intent not yet routed (ChangeMode).
+	EventDraftOnly    Event = "draft_only"
 	EventBrokerAccept Event = "broker_accept"
 	EventBrokerReject Event = "broker_reject"
 	// EventHandIn: in manual mode, the order the owner placed by hand is
@@ -132,23 +155,32 @@ const (
 func Events() []Event {
 	return []Event{
 		EventReject, EventReserve, EventAwaitApproval, EventAutoApprove, EventApprove, EventPlaceByHand,
-		EventDeny, EventExpire, EventKill, EventBrokerAccept, EventBrokerReject, EventHandIn,
+		EventDeny, EventExpire, EventKill, EventDraftOnly, EventBrokerAccept, EventBrokerReject, EventHandIn,
 		EventPartialFill, EventFinalFill, EventLateFill, EventCancel, EventCommit, EventReconcile,
 	}
 }
 
 // TransitionError is an event the intent's machine does not allow in a
-// state under a fief's mode, or an intent's order cannot start with. It
-// wraps ErrTransition.
+// state, or an intent's order cannot start with. Mode is the fief's mode the
+// step was taken under, empty for a step no mode changes, and Route the route
+// of an intent whose order did not start. It wraps ErrTransition.
 type TransitionError struct {
 	Mode  fiefs.Mode
+	Route Route
 	From  State
 	Event Event
 }
 
-// Error names the mode, the state and the event.
+// Error names the state and the event, and the mode or route if there is one.
 func (e *TransitionError) Error() string {
-	return fmt.Sprintf("%v: %s in state %s under mode %s", ErrTransition, e.Event, e.From, e.Mode)
+	msg := fmt.Sprintf("%v: %s in state %s", ErrTransition, e.Event, e.From)
+	if e.Mode != "" {
+		msg += fmt.Sprintf(" under mode %s", e.Mode)
+	}
+	if e.Route != "" {
+		msg += fmt.Sprintf(" routed %s", e.Route)
+	}
+	return msg
 }
 
 // Unwrap returns ErrTransition.
@@ -175,15 +207,12 @@ type edge struct {
 	event Event
 }
 
-// intentLifecycle is the intent's machine under mode: every edge, and the
-// state it leads to (D-249). An edge that is not here is refused. In
-// draft_only mode no intent is submitted, so it draws none, and neither does
-// a mode outside the set.
-func intentLifecycle(mode fiefs.Mode) map[edge]State {
-	edges := map[edge]State{
+// anyMode is the part of the intent's machine no mode changes: an intent is
+// rejected, denied, expired or killed, and the broker rejects one routed
+// before, whatever the fief's mode is now. None of these edges routes.
+func anyMode() map[edge]State {
+	return map[edge]State{
 		{StateSubmitted, EventReject}:        StateRejected,
-		{StateSubmitted, EventReserve}:       StateReserved,
-		{StateReserved, EventAwaitApproval}:  StateAwaitingApproval,
 		{StateReserved, EventKill}:           StateReleased,
 		{StateReserved, EventExpire}:         StateReleased,
 		{StateAwaitingApproval, EventDeny}:   StateReleased,
@@ -191,19 +220,34 @@ func intentLifecycle(mode fiefs.Mode) map[edge]State {
 		{StateAwaitingApproval, EventKill}:   StateReleased,
 		{StateRouted, EventBrokerReject}:     StateReleased,
 	}
+}
+
+// intentLifecycle is the intent's machine under mode: every edge, and the
+// state it leads to (D-249). An edge that is not here is refused. In
+// draft_only mode nothing is reserved, awaits or routes, and what a higher
+// mode left is released; a mode outside the set adds no edge, so it routes
+// nothing either.
+func intentLifecycle(mode fiefs.Mode) map[edge]State {
+	edges := anyMode()
 	switch mode {
 	case fiefs.ModeManual:
+		edges[edge{StateReserved, EventAwaitApproval}] = StateAwaitingApproval
 		edges[edge{StateAwaitingApproval, EventPlaceByHand}] = StateRouted
 	case fiefs.ModeApproveEach:
+		edges[edge{StateReserved, EventAwaitApproval}] = StateAwaitingApproval
 		edges[edge{StateAwaitingApproval, EventApprove}] = StateRouted
 	case fiefs.ModeAutotrade:
+		// Only an intent that awaited the owner before the raise is there.
 		edges[edge{StateAwaitingApproval, EventApprove}] = StateRouted
 		edges[edge{StateReserved, EventAutoApprove}] = StateRouted
 	case fiefs.ModeDraftOnly:
-		return nil
+		edges[edge{StateReserved, EventDraftOnly}] = StateReleased
+		edges[edge{StateAwaitingApproval, EventDraftOnly}] = StateReleased
+		return edges
 	default:
-		return nil
+		return edges
 	}
+	edges[edge{StateSubmitted, EventReserve}] = StateReserved
 	return edges
 }
 
@@ -235,19 +279,17 @@ func orderLifecycle() map[orderEdge]OrderState {
 	}
 }
 
-// orderStarts is how a routed intent's order starts under mode: working when
-// the broker accepts it, or in manual mode when the order the owner placed
-// by hand is handed in, and cancelled when a kill or an expiry is
-// confirmed before that.
-func orderStarts(mode fiefs.Mode) map[Event]OrderState {
+// orderStarts is how an intent's order starts, given the route the intent
+// took: working when the broker accepts it, or when the order the owner placed
+// by hand is handed in, and cancelled when a kill or an expiry is confirmed
+// before that. The fief's mode plays no part: it may have changed since.
+func orderStarts(route Route) map[Event]OrderState {
 	starts := map[Event]OrderState{EventKill: OrderCancelled, EventExpire: OrderCancelled}
-	switch mode {
-	case fiefs.ModeManual:
-		starts[EventHandIn] = OrderWorking
-	case fiefs.ModeApproveEach, fiefs.ModeAutotrade:
+	switch route {
+	case RouteBroker:
 		starts[EventBrokerAccept] = OrderWorking
-	case fiefs.ModeDraftOnly:
-		return nil
+	case RouteByHand:
+		starts[EventHandIn] = OrderWorking
 	default:
 		return nil
 	}
@@ -255,10 +297,10 @@ func orderStarts(mode fiefs.Mode) map[Event]OrderState {
 }
 
 // Transition returns the state that event leads an intent to, from the state
-// from, under its fief's mode, following the intent's machine of D-249 with the
-// path the mode gives it, or a *TransitionError for any edge it does not
-// draw. It checks only the edge; the methods of Intent also check what an
-// edge needs, such as the decision that fits it.
+// from, under the mode its fief has now, following the intent's machine of
+// D-249 with the path the mode gives it, or a *TransitionError for any edge it
+// does not draw. It checks only the edge; the methods of Intent also check
+// what an edge needs, such as the decision that fits it.
 func Transition(mode fiefs.Mode, from State, event Event) (State, error) {
 	to, ok := intentLifecycle(mode)[edge{from, event}]
 	if !ok {
@@ -278,13 +320,13 @@ func OrderTransition(from OrderState, event Event) (OrderState, error) {
 	return to, nil
 }
 
-// OrderStart returns the state a routed intent's order starts in on event
-// under its fief's mode, the edges that link D-249's two machines (D-249), or a
-// *TransitionError from StateRouted for an event that starts no order.
-func OrderStart(mode fiefs.Mode, event Event) (OrderState, error) {
-	to, ok := orderStarts(mode)[event]
+// OrderStart returns the state a routed intent's order starts in on event,
+// given the route the intent took, the edges that link D-249's two machines,
+// or a *TransitionError from StateRouted for an event that starts no order.
+func OrderStart(route Route, event Event) (OrderState, error) {
+	to, ok := orderStarts(route)[event]
 	if !ok {
-		return "", &TransitionError{Mode: mode, From: StateRouted, Event: event}
+		return "", &TransitionError{Route: route, From: StateRouted, Event: event}
 	}
 	return to, nil
 }
