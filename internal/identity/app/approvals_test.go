@@ -644,29 +644,3 @@ func TestApprovalWithoutItsAuditEntry(t *testing.T) {
 	f.store.failAudit(nil)
 	f.wantState(t, id, identity.ApprovalOpen)
 }
-
-// TestApprovalVerifiesAfterThePasskeyIsGone checks that the evidence outlives
-// the passkey: its approval is used, and verifies, after the removal.
-func TestApprovalVerifiesAfterThePasskeyIsGone(t *testing.T) {
-	t.Parallel()
-	f := newApprovalFixture(t)
-	item := changeItem("subject-1", "b")
-	id := f.request(t, item)
-	f.approve(t, id)
-	if _, _, err := f.register(t, local, app.RegistrationGrant{SessionToken: f.token}); err != nil {
-		t.Fatalf("adding a passkey: %v", err)
-	}
-	if err := f.store.DeletePasskey(t.Context(), f.dev.CredentialID(), f.clock.now()); err != nil {
-		t.Fatalf("DeletePasskey: %v", err)
-	}
-	stored, err := f.approvals.Approval(t.Context(), id)
-	if err != nil {
-		t.Fatalf("Approval: %v", err)
-	}
-	if err := webauthn.VerifyApproval(&stored.Request, stored.Signature); err != nil {
-		t.Errorf("VerifyApproval after the passkey is gone: %v", err)
-	}
-	if ran, err := f.use(t, id, item); !ran || err != nil {
-		t.Errorf("Use after the passkey is gone: ran %t, %v", ran, err)
-	}
-}

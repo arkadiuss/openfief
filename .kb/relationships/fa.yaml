@@ -1231,3 +1231,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fecd19cd69d3
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-withdrawsignedwith
+    to: TEST-identity-approval-passkey-app
+    created_at: 2026-12-23T21:22:11.727Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e86d5f2e00f
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-withdrawsignedwith
+    to: TEST-identity-approval-passkey-postgres
+    created_at: 2026-12-23T21:22:11.827Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a4e299c194e
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-withdrawsignedwith
+    to: REQ-decision-d276-6-removed-passkey-voids-unused-approvals
+    created_at: 2026-12-23T21:22:11.875Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-391d22c176ef

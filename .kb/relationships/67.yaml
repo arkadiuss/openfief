@@ -1441,3 +1441,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-72d5f271bcb8
+  - type: covered_by
+    from: SYM-identity-app-passkeys-auth-remove-passkey
+    to: TEST-identity-approval-passkey-app
+    created_at: 2026-12-23T21:23:03.823Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b0bfb6bd988
+  - type: covered_by
+    from: SYM-identity-app-passkeys-auth-remove-passkey
+    to: TEST-identity-approval-passkey-postgres
+    created_at: 2026-12-23T21:23:03.919Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ab4cf714bde
+  - type: implements
+    from: SYM-identity-app-passkeys-auth-remove-passkey
+    to: REQ-decision-d276-6-removed-passkey-voids-unused-approvals
+    created_at: 2026-12-23T21:23:03.974Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-867106352b81

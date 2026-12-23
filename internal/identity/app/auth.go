@@ -269,7 +269,7 @@ func (a *Auth) SignOutEverywhere(ctx context.Context, origin, token string, with
 		}
 		if withdraw {
 			var dropErr error
-			if out.Approvals, dropErr = a.withdrawApproved(ctx, &s, func(*identity.Approval) bool { return true }); dropErr != nil {
+			if out.Approvals, dropErr = a.withdrawApproved(ctx, ownerActor(&s), func(*identity.Approval) bool { return true }); dropErr != nil {
 				return dropErr
 			}
 		}

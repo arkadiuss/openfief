@@ -4,10 +4,10 @@
   "sourceFile": "sdk/go/gen/openfief/identity/v1/identityv1connect/auth.connect.go",
   "symbol": "AuthServiceClient",
   "verdict": "keeps",
-  "note": "Only the generated comment of SignOutEverywhere changed; the client still speaks the protobuf contract over Connect. Agent's review, not shown to the author.",
+  "note": "Only the generated comment of RemovePasskey changed; the client still speaks the protobuf contract over Connect. Agent's review, not shown to the author.",
   "statementHash": "sha256:2f2b0c8cde618cc68530c24b25a4c6187b030163f811b8c48b2c0d11db1f010e",
-  "codeHash": "sha256:3bb162b023aeaa43eb6a8b26aa6c26ee17922b6575a9cc62032edaf4804bc913",
+  "codeHash": "sha256:79b2c3b4da1adf942afa4069b0029c21d108b2f58ca3c8d566ea95041d8d015a",
   "startLine": 160,
-  "endLine": 295,
-  "recordedAt": "2026-12-23T20:44:24.950Z"
+  "endLine": 296,
+  "recordedAt": "2026-12-23T21:24:56.367Z"
 }

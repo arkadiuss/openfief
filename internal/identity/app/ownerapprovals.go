@@ -1,6 +1,7 @@
 package app
 
 import (
+	"bytes"
 	"cmp"
 	"context"
 	"crypto/subtle"
@@ -260,7 +261,7 @@ func (a *Auth) storeApproval(ctx context.Context, s *identity.Session, stored *i
 		}
 		taker := a.kinds[stored.Request.Item.Kind].Taker
 		if taker == nil {
-			return a.decide(ctx, s, stored.State, &next, identity.Ref{Kind: identity.RefPasskey, ID: signed.used.ID()})
+			return a.decide(ctx, ownerActor(s), stored.State, &next, identity.Ref{Kind: identity.RefPasskey, ID: signed.used.ID()})
 		}
 		var takeErr error
 		next, takeErr = a.takeApproval(ctx, taker, s, stored, signed)
@@ -276,10 +277,10 @@ func (a *Auth) storeApproval(ctx context.Context, s *identity.Session, stored *i
 	return nil
 }
 
-// decide stores next, the owner's decision in the session s on an approval in
-// the state was, with its audit entry, which names refs too. The caller
-// holds the session (holdSession) in the same transaction.
-func (a *Auth) decide(ctx context.Context, s *identity.Session, was identity.ApprovalState, next *identity.Approval, refs ...identity.Ref) error {
+// decide stores next, the decision of by on an approval in the state was, with
+// its audit entry, which names refs too. When by is a session, the caller holds
+// it (holdSession), or revoked it, in the same transaction.
+func (a *Auth) decide(ctx context.Context, by identity.Actor, was identity.ApprovalState, next *identity.Approval, refs ...identity.Ref) error {
 	if err := a.store.MoveApproval(ctx, was, next); err != nil {
 		return fmt.Errorf("deciding on an approval: %w", err)
 	}
@@ -287,7 +288,7 @@ func (a *Auth) decide(ctx context.Context, s *identity.Session, was identity.App
 	if err != nil {
 		return fmt.Errorf("deciding on an approval: %w", err)
 	}
-	return a.record(ctx, ownerActor(s), action, identity.OutcomeOK, append([]identity.Ref{approvalRef(next.Request.ID)}, refs...)...)
+	return a.record(ctx, by, action, identity.OutcomeOK, append([]identity.Ref{approvalRef(next.Request.ID)}, refs...)...)
 }
 
 // holdSession has a revocation of the session s wait for the transaction ctx
@@ -356,7 +357,7 @@ func (a *Auth) DenyApproval(ctx context.Context, origin, token string, id identi
 		if endErr := a.kinds.ended(ctx, &next); endErr != nil {
 			return endErr
 		}
-		return a.decide(ctx, &s, stored.State, &next)
+		return a.decide(ctx, ownerActor(&s), stored.State, &next)
 	}); err != nil {
 		return identity.Approval{}, approvalNotStored(err)
 	}
@@ -387,7 +388,7 @@ func (a *Auth) WithdrawApproval(ctx context.Context, origin, token string, id id
 			return holdErr
 		}
 		var dropErr error
-		next, dropErr = a.withdraw(ctx, &s, &stored, now)
+		next, dropErr = a.withdraw(ctx, ownerActor(&s), &stored, now)
 		return dropErr
 	}); err != nil {
 		return identity.Approval{}, approvalNotStored(err)
@@ -395,9 +396,9 @@ func (a *Auth) WithdrawApproval(ctx context.Context, origin, token string, id id
 	return next, nil
 }
 
-// withdraw takes back the approval stored at now as the owner in the session s,
-// in the transaction ctx carries.
-func (a *Auth) withdraw(ctx context.Context, s *identity.Session, stored *identity.Approval, now time.Time) (identity.Approval, error) {
+// withdraw has by take back the approval stored at now, in the transaction ctx
+// carries.
+func (a *Auth) withdraw(ctx context.Context, by identity.Actor, stored *identity.Approval, now time.Time) (identity.Approval, error) {
 	next, err := stored.Drop(identity.ApprovalWithdrawn, now)
 	if err != nil {
 		return identity.Approval{}, fmt.Errorf("approval %s: %w", stored.Request.ID, err)
@@ -405,19 +406,19 @@ func (a *Auth) withdraw(ctx context.Context, s *identity.Session, stored *identi
 	if err := a.kinds.ended(ctx, &next); err != nil {
 		return identity.Approval{}, err
 	}
-	if err := a.decide(ctx, s, stored.State, &next); err != nil {
+	if err := a.decide(ctx, by, stored.State, &next); err != nil {
 		return identity.Approval{}, err
 	}
 	return next, nil
 }
 
-// withdrawApproved takes back every approval given and not used yet that which
-// picks, as the owner in the session s, and returns how many. The caller first
+// withdrawApproved has by take back every approval given and not used yet that
+// which picks, and returns how many. The caller first
 // did, in the transaction ctx carries, what stops another approval from being
 // finished. One that was used or ended meanwhile is left as it is. When a
 // context can't let go of what it holds, this fails, and with it what the
 // caller is doing.
-func (a *Auth) withdrawApproved(ctx context.Context, s *identity.Session, which func(*identity.Approval) bool) (int, error) {
+func (a *Auth) withdrawApproved(ctx context.Context, by identity.Actor, which func(*identity.Approval) bool) (int, error) {
 	now, n := a.now().UTC(), 0
 	approved, err := a.store.ApprovedApprovals(ctx, now)
 	if err != nil {
@@ -430,7 +431,7 @@ func (a *Auth) withdrawApproved(ctx context.Context, s *identity.Session, which 
 		}
 		// A step of its own, so one that came too late leaves nothing behind.
 		err := within(ctx, a.store, func(ctx context.Context) error {
-			_, dropErr := a.withdraw(ctx, s, stored, now)
+			_, dropErr := a.withdraw(ctx, by, stored, now)
 			return dropErr
 		})
 		if err == nil {
@@ -442,4 +443,17 @@ func (a *Auth) withdrawApproved(ctx context.Context, s *identity.Session, which 
 		}
 	}
 	return n, nil
+}
+
+// withdrawSignedWith has by take back every approval not used yet that the
+// passkey with credential ID id signed (D-276). Whatever ends a passkey calls it,
+// in the same transaction and after the passkey stopped working: an approval
+// that was being finished with it is then either stored, and taken back here, or
+// refused (UsePasskey). One that was used stands, and its evidence still
+// verifies.
+func (a *Auth) withdrawSignedWith(ctx context.Context, by identity.Actor, id []byte) error {
+	_, err := a.withdrawApproved(ctx, by, func(approved *identity.Approval) bool {
+		return approved.Signature != nil && bytes.Equal(approved.Signature.CredentialID, id)
+	})
+	return err
 }

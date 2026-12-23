@@ -383,8 +383,10 @@ func (a *Auth) Passkeys(ctx context.Context, origin, token string) ([]identity.P
 // RemovePasskey removes the passkey id (Passkey.ID) for an owner session
 // with a passkey check in the last five minutes (D-183), and revokes every
 // session that passkey signed in, so a session opened with a lost or stolen
-// passkey ends with it. The last passkey can't be removed. It reports
-// whether the session of token was among those revoked.
+// passkey ends with it. It takes back every approval that passkey signed and
+// nothing used yet too (D-276), all in one transaction: when a context can't let
+// go of what it holds for one, the passkey stays. The last passkey can't be
+// removed. It reports whether the session of token was among those revoked.
 func (a *Auth) RemovePasskey(ctx context.Context, origin, token, id string) (bool, error) {
 	_, s, err := a.recentOwner(ctx, origin, token)
 	if err != nil {
@@ -397,6 +399,9 @@ func (a *Auth) RemovePasskey(ctx context.Context, origin, token, id string) (boo
 	err = within(ctx, a.store, func(ctx context.Context) error {
 		if deleteErr := a.store.DeletePasskey(ctx, credID, a.now().UTC()); deleteErr != nil {
 			return fmt.Errorf("deleting the passkey: %w", deleteErr)
+		}
+		if withdrawErr := a.withdrawSignedWith(ctx, ownerActor(&s), credID); withdrawErr != nil {
+			return withdrawErr
 		}
 		return a.record(ctx, ownerActor(&s), identity.ActionPasskeyRemoved, identity.OutcomeOK, identity.Ref{Kind: identity.RefPasskey, ID: id})
 	})

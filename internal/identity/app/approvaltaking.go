@@ -121,7 +121,7 @@ func (a *Auth) approveAndUse(ctx context.Context, s *identity.Session, stored *i
 	if err != nil {
 		return fmt.Errorf("approval %s: %w", stored.Request.ID, err)
 	}
-	if err := a.decide(ctx, s, stored.State, &signed.approval, identity.Ref{Kind: identity.RefPasskey, ID: signed.used.ID()}); err != nil {
+	if err := a.decide(ctx, ownerActor(s), stored.State, &signed.approval, identity.Ref{Kind: identity.RefPasskey, ID: signed.used.ID()}); err != nil {
 		return err
 	}
 	return a.endApproval(ctx, identity.ApprovalApproved, &used)

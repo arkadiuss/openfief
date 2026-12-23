@@ -1315,3 +1315,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e4811a5fa041
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalpasskey-test-testremovedpasskeyagainstause
+    to: TEST-identity-approval-passkey-postgres
+    created_at: 2026-12-23T21:22:50.582Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54873fe0a3a1

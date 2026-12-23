@@ -228,7 +228,8 @@ func (a *Auth) activeViewer(ctx context.Context, id string) (identity.Person, er
 
 // revokeStored revokes person in the store, inside the transaction ctx
 // carries, and records it: the person, each passkey disabled and each grant
-// ended, by actor.
+// ended, by actor. A disabled passkey takes its approvals not used yet with it,
+// as a removed one does; only the owner's sign any today.
 func (a *Auth) revokeStored(ctx context.Context, actor identity.Actor, person *identity.Person, match identity.GrantMatch) (Revocation, error) {
 	keys, sessions, err := a.store.RevokePerson(ctx, person.ID, a.now().UTC())
 	if errors.Is(err, ErrUnknownPerson) {
@@ -245,6 +246,9 @@ func (a *Auth) revokeStored(ctx context.Context, actor identity.Actor, person *i
 		passkey := identity.Ref{Kind: identity.RefPasskey, ID: keys[i].ID()}
 		if recordErr := a.record(ctx, actor, identity.ActionPasskeyRemoved, identity.OutcomeOK, passkey, person.Ref()); recordErr != nil {
 			return Revocation{}, recordErr
+		}
+		if withdrawErr := a.withdrawSignedWith(ctx, actor, keys[i].CredentialID); withdrawErr != nil {
+			return Revocation{}, withdrawErr
 		}
 	}
 	if a.grants == nil {

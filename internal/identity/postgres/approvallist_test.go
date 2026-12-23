@@ -144,8 +144,8 @@ func withdrawalOrders() []withdrawalOrder {
 // againstAUse has takeBack, which takes back what the owner approved, meet a
 // consumer that uses an approval in its own transaction, in the order tt says.
 // The consumer locks its fief, then uses the approval, as a kind that acts later
-// does.
-func (w *approvalWorld) againstAUse(t *testing.T, tt withdrawalOrder, takeBack func(ctx context.Context) error) {
+// does. It returns the approval.
+func (w *approvalWorld) againstAUse(t *testing.T, tt withdrawalOrder, takeBack func(ctx context.Context) error) identity.ApprovalID {
 	t.Helper()
 	item := testItem("subject-1", "b")
 	id := w.approved(t, item)
@@ -164,7 +164,11 @@ func (w *approvalWorld) againstAUse(t *testing.T, tt withdrawalOrder, takeBack f
 	}
 	firstDone, secondDone := make(chan error, 1), make(chan error, 1)
 	go func() { firstDone <- first(t.Context()) }()
-	<-inside
+	select {
+	case <-inside:
+	case err := <-firstDone:
+		t.Fatalf("the first ended without coming to the approval: %v", err)
+	}
 	go func() { secondDone <- second(t.Context()) }()
 	w.awaitBlocked(t)
 	release()
@@ -178,6 +182,7 @@ func (w *approvalWorld) againstAUse(t *testing.T, tt withdrawalOrder, takeBack f
 	if n := w.lines(t, "applied"); n != 1-tt.letGo {
 		t.Errorf("%d changes made, want %d", n, 1-tt.letGo)
 	}
+	return id
 }
 
 // usesUnderLock returns a consumer that locks its fief, uses the approval id for

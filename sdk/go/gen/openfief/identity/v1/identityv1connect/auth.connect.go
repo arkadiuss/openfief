@@ -186,7 +186,8 @@ type AuthServiceClient interface {
 	WhoAmI(context.Context, *connect.Request[v1.WhoAmIRequest]) (*connect.Response[v1.WhoAmIResponse], error)
 	// ListPasskeys returns every passkey, on every host. Owner scope.
 	ListPasskeys(context.Context, *connect.Request[v1.ListPasskeysRequest]) (*connect.Response[v1.ListPasskeysResponse], error)
-	// RemovePasskey removes a passkey and revokes every session it signed in.
+	// RemovePasskey removes a passkey, revokes every session it signed in and
+	// takes back every approval it signed that wasn't used yet (D-276).
 	// The last passkey can't be removed (FAILED_PRECONDITION). Owner scope,
 	// with a recent passkey check (D-183).
 	RemovePasskey(context.Context, *connect.Request[v1.RemovePasskeyRequest]) (*connect.Response[v1.RemovePasskeyResponse], error)
@@ -678,7 +679,8 @@ type AuthServiceHandler interface {
 	WhoAmI(context.Context, *connect.Request[v1.WhoAmIRequest]) (*connect.Response[v1.WhoAmIResponse], error)
 	// ListPasskeys returns every passkey, on every host. Owner scope.
 	ListPasskeys(context.Context, *connect.Request[v1.ListPasskeysRequest]) (*connect.Response[v1.ListPasskeysResponse], error)
-	// RemovePasskey removes a passkey and revokes every session it signed in.
+	// RemovePasskey removes a passkey, revokes every session it signed in and
+	// takes back every approval it signed that wasn't used yet (D-276).
 	// The last passkey can't be removed (FAILED_PRECONDITION). Owner scope,
 	// with a recent passkey check (D-183).
 	RemovePasskey(context.Context, *connect.Request[v1.RemovePasskeyRequest]) (*connect.Response[v1.RemovePasskeyResponse], error)

@@ -1042,13 +1042,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-262b0a7b7cd9
-  - type: executable_for
-    from: SYM-approval-identity-app-approvals-test-testapprovalverifiesafterthepasskeyisgone
-    to: TEST-identity-approval-app
-    created_at: 2026-12-23T17:45:32.034Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-77386934b0fe
   - type: covered_by
     from: SYM-approval-identity-postgres-approvals-newapprovals
     to: TEST-identity-approval-postgres

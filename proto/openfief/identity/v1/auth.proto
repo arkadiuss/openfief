@@ -90,7 +90,8 @@ service AuthService {
   // ListPasskeys returns every passkey, on every host. Owner scope.
   rpc ListPasskeys(ListPasskeysRequest) returns (ListPasskeysResponse);
 
-  // RemovePasskey removes a passkey and revokes every session it signed in.
+  // RemovePasskey removes a passkey, revokes every session it signed in and
+  // takes back every approval it signed that wasn't used yet (D-276).
   // The last passkey can't be removed (FAILED_PRECONDITION). Owner scope,
   // with a recent passkey check (D-183).
   rpc RemovePasskey(RemovePasskeyRequest) returns (RemovePasskeyResponse);

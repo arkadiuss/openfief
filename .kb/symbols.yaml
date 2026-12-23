@@ -49270,7 +49270,13 @@ symbols:
       recorded_at: 2026-10-28T19:38:23.270Z
     relationships:
       - type: covered_by
+        target: TEST-identity-approval-passkey-app
+      - type: covered_by
+        target: TEST-identity-approval-passkey-postgres
+      - type: covered_by
         target: TEST-identity-auth-app
+      - type: implements
+        target: REQ-decision-d276-6-removed-passkey-voids-unused-approvals
       - type: implements
         target: REQ-identity-passkey-ceremonies
   - id: SYM-identity-app-passkeys-auth-check-grant
@@ -197309,7 +197315,11 @@ symbols:
       recorded_at: 2026-11-13T20:00:00.000Z
     relationships:
       - type: covered_by
+        target: TEST-identity-approval-passkey-app
+      - type: covered_by
         target: TEST-identity-people-app
+      - type: implements
+        target: REQ-decision-d276-6-removed-passkey-voids-unused-approvals
       - type: implements
         target: REQ-identity-revoke-viewer
   - id: SYM-viewers-internal-identity-app-people-auth-enrollviewerrows
@@ -270476,17 +270486,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-identity-approval-app
-  - id: SYM-approval-identity-app-approvals-test-testapprovalverifiesafterthepasskeyisgone
-    title: TestApprovalVerifiesAfterThePasskeyIsGone
-    status: active
-    sourceFile: internal/identity/app/approvals_test.go
-    origin:
-      kind: agent
-      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
-      recorded_at: 2026-12-23T17:45:28.098Z
-    relationships:
-      - type: executable_for
-        target: TEST-identity-approval-app
   - id: SYM-approval-identity-app-approvalstore-test-memauthstore-addapproval
     title: memAuthStore.AddApproval
     status: active
@@ -275245,6 +275244,12 @@ symbols:
         target: TEST-identity-approval-list-app
       - type: covered_by
         target: TEST-identity-approval-list-postgres
+      - type: covered_by
+        target: TEST-identity-approval-passkey-app
+      - type: covered_by
+        target: TEST-identity-approval-passkey-postgres
+      - type: implements
+        target: REQ-decision-d276-6-removed-passkey-voids-unused-approvals
       - type: implements
         target: REQ-identity-approval-owner-withdraws
   - id: SYM-approval-identity-app-approvalports-approvallists
@@ -276008,3 +276013,96 @@ symbols:
         target: TEST-identity-approval-connectapi
       - type: implements
         target: REQ-identity-approval-owner-withdraws
+  - id: SYM-approval-identity-app-ownerapprovals-auth-withdrawsignedwith
+    title: Auth.withdrawSignedWith
+    status: active
+    sourceFile: internal/identity/app/ownerapprovals.go
+    origin:
+      kind: agent
+      ref: design-decisions:D-276, docs/DESIGN.md at 9c839c5b, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T21:22:08.118Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-passkey-app
+      - type: covered_by
+        target: TEST-identity-approval-passkey-postgres
+      - type: implements
+        target: REQ-decision-d276-6-removed-passkey-voids-unused-approvals
+  - id: SYM-approval-identity-app-approvalpasskey-test-testremovedpasskeytakesitsunusedapprovals
+    title: TestRemovedPasskeyTakesItsUnusedApprovals
+    status: active
+    sourceFile: internal/identity/app/approvalpasskey_test.go
+    origin:
+      kind: agent
+      ref: design-decisions:D-276, docs/DESIGN.md at 9c839c5b, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T21:22:14.914Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-passkey-app
+  - id: SYM-approval-identity-app-approvalpasskey-test-testdisabledpasskeytakesitsunusedapprovals
+    title: TestDisabledPasskeyTakesItsUnusedApprovals
+    status: active
+    sourceFile: internal/identity/app/approvalpasskey_test.go
+    origin:
+      kind: agent
+      ref: design-decisions:D-276, docs/DESIGN.md at 9c839c5b, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T21:22:21.715Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-passkey-app
+  - id: SYM-approval-identity-app-approvalpasskey-test-testanotherpasskeyleavesapprovals
+    title: TestAnotherPasskeyLeavesApprovals
+    status: active
+    sourceFile: internal/identity/app/approvalpasskey_test.go
+    origin:
+      kind: agent
+      ref: design-decisions:D-276, docs/DESIGN.md at 9c839c5b, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T21:22:28.125Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-passkey-app
+  - id: SYM-approval-identity-postgres-approvalpasskey-test-approvalworld-removesigner
+    title: approvalWorld.removeSigner
+    status: active
+    sourceFile: internal/identity/postgres/approvalpasskey_test.go
+    origin:
+      kind: agent
+      ref: design-decisions:D-276, docs/DESIGN.md at 9c839c5b, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T21:22:34.381Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-passkey-postgres
+  - id: SYM-approval-identity-postgres-approvalpasskey-test-approvalworld-addpasskey
+    title: approvalWorld.addPasskey
+    status: active
+    sourceFile: internal/identity/postgres/approvalpasskey_test.go
+    origin:
+      kind: agent
+      ref: design-decisions:D-276, docs/DESIGN.md at 9c839c5b, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T21:22:40.661Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-passkey-postgres
+  - id: SYM-approval-identity-postgres-approvalpasskey-test-testremovedpasskeyagainstause
+    title: TestRemovedPasskeyAgainstAUse
+    status: active
+    sourceFile: internal/identity/postgres/approvalpasskey_test.go
+    origin:
+      kind: agent
+      ref: design-decisions:D-276, docs/DESIGN.md at 9c839c5b, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T21:22:47.150Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-passkey-postgres
+  - id: SYM-approval-identity-postgres-approvalpasskey-test-testremovedpasskeyagainstanapprovalbeingfinished
+    title: TestRemovedPasskeyAgainstAnApprovalBeingFinished
+    status: active
+    sourceFile: internal/identity/postgres/approvalpasskey_test.go
+    origin:
+      kind: agent
+      ref: design-decisions:D-276, docs/DESIGN.md at 9c839c5b, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T21:22:53.469Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-passkey-postgres

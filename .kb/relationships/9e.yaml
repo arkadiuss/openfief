@@ -1350,3 +1350,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7885cb4268b3
+  - type: verified_by
+    from: SCEN-identity-approval-passkey-gone
+    to: TEST-identity-approval-passkey-app
+    created_at: 2026-12-23T21:21:56.213Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3ff4488a2bd
+  - type: verified_by
+    from: SCEN-identity-approval-passkey-gone
+    to: TEST-identity-approval-passkey-postgres
+    created_at: 2026-12-23T21:21:56.309Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61ad6e667e37
