@@ -64,8 +64,13 @@ const (
 	// EventChangeLease: the owner approved a change of an active fief's lease.
 	EventChangeLease Event = "change_lease"
 	// EventChangeMode: the owner changes an active fief's mode, with a
-	// passkey approval when it raises it (Fief.ChangeMode; D-235, D-239).
+	// passkey approval when it raises it, or lowers a suspended fief's
+	// (Fief.ChangeMode; D-235, D-239).
 	EventChangeMode Event = "change_mode"
+	// EventChangeSettings: the owner changes an active fief's gains setting,
+	// ceiling or drawdown limit, with a passkey approval when it loosens one
+	// (Fief.ChangeSettings; D-265).
+	EventChangeSettings Event = "change_settings"
 	// EventSuspend: a kill, a lease breach, the fief's drawdown limit or a
 	// reconciliation mismatch suspends an active fief (Suspension says which).
 	EventSuspend Event = "suspend"
@@ -81,7 +86,7 @@ const (
 func Events() []Event {
 	return []Event{
 		EventApprove, EventReject, EventWithdraw, EventActivate, EventExpire,
-		EventChangeLease, EventChangeMode, EventSuspend, EventReapprove, EventRevoke, EventClose,
+		EventChangeLease, EventChangeMode, EventChangeSettings, EventSuspend, EventReapprove, EventRevoke, EventClose,
 	}
 }
 
@@ -134,29 +139,33 @@ type edge struct {
 	event Event
 }
 
-// lifecycle is D-239's diagram: every edge, and the state it leads to. An edge
-// that is not here is refused.
+// lifecycle is D-239's diagram: every edge, and the state it leads to, and one
+// edge P-75 rules on that the diagram doesn't draw, lowering a
+// suspended fief's mode, which leaves it suspended. An edge that is not here
+// is refused.
 func lifecycle() map[edge]State {
 	return map[edge]State{
-		{StateProposed, EventApprove}:    StateApproved,
-		{StateProposed, EventReject}:     StateClosed,
-		{StateProposed, EventWithdraw}:   StateClosed,
-		{StateApproved, EventActivate}:   StateActive,
-		{StateApproved, EventExpire}:     StateClosed,
-		{StateActive, EventChangeLease}:  StateActive,
-		{StateActive, EventChangeMode}:   StateActive,
-		{StateActive, EventSuspend}:      StateSuspended,
-		{StateSuspended, EventReapprove}: StateActive,
-		{StateActive, EventRevoke}:       StateRevoked,
-		{StateSuspended, EventRevoke}:    StateRevoked,
-		{StateActive, EventClose}:        StateClosed,
-		{StateSuspended, EventClose}:     StateClosed,
+		{StateProposed, EventApprove}:      StateApproved,
+		{StateProposed, EventReject}:       StateClosed,
+		{StateProposed, EventWithdraw}:     StateClosed,
+		{StateApproved, EventActivate}:     StateActive,
+		{StateApproved, EventExpire}:       StateClosed,
+		{StateActive, EventChangeLease}:    StateActive,
+		{StateActive, EventChangeMode}:     StateActive,
+		{StateActive, EventChangeSettings}: StateActive,
+		{StateActive, EventSuspend}:        StateSuspended,
+		{StateSuspended, EventChangeMode}:  StateSuspended,
+		{StateSuspended, EventReapprove}:   StateActive,
+		{StateActive, EventRevoke}:         StateRevoked,
+		{StateSuspended, EventRevoke}:      StateRevoked,
+		{StateActive, EventClose}:          StateClosed,
+		{StateSuspended, EventClose}:       StateClosed,
 	}
 }
 
 // Transition returns the state event leads to from from, following D-239's
-// diagram, or a *TransitionError for any edge the diagram does
-// not draw. It checks only the edge; Fief.Apply also checks what an edge needs
+// diagram with a suspended fief's change of mode, or a *TransitionError for
+// any other edge. It checks only the edge; Fief.Apply also checks what an edge needs
 // of the fief's lease.
 func Transition(from State, event Event) (State, error) {
 	to, ok := lifecycle()[edge{from, event}]

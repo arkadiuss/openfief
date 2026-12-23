@@ -47,11 +47,25 @@ func fiefMethods(t *testing.T) map[fiefs.Event]func(*fiefs.Fief) (fiefs.Fief, er
 		fiefs.EventActivate:    (*fiefs.Fief).Activate,
 		fiefs.EventExpire:      (*fiefs.Fief).Expire,
 		fiefs.EventChangeLease: func(f *fiefs.Fief) (fiefs.Fief, error) { return f.ChangeLease(lease(t, "6000"), "passkey-1") },
-		fiefs.EventChangeMode:  func(f *fiefs.Fief) (fiefs.Fief, error) { return f.ChangeMode(fiefs.ModeManual, "") },
-		fiefs.EventSuspend:     func(f *fiefs.Fief) (fiefs.Fief, error) { return f.Suspend(fiefs.SuspensionReconciliation) },
-		fiefs.EventReapprove:   func(f *fiefs.Fief) (fiefs.Fief, error) { return f.Reapprove(nil) },
-		fiefs.EventRevoke:      (*fiefs.Fief).Revoke,
-		fiefs.EventClose:       (*fiefs.Fief).Close,
+		fiefs.EventChangeMode: func(f *fiefs.Fief) (fiefs.Fief, error) {
+			next, _, err := f.ChangeMode(fiefs.ModeManual, "")
+			if err != nil {
+				return fiefs.Fief{}, fmt.Errorf("changing the mode: %w", err)
+			}
+			return next, nil
+		},
+		fiefs.EventChangeSettings: func(f *fiefs.Fief) (fiefs.Fief, error) {
+			to := sweeping(60)
+			next, _, err := f.ChangeSettings(&to, "passkey-1", nil)
+			if err != nil {
+				return fiefs.Fief{}, fmt.Errorf("changing the settings: %w", err)
+			}
+			return next, nil
+		},
+		fiefs.EventSuspend:   func(f *fiefs.Fief) (fiefs.Fief, error) { return f.Suspend(fiefs.SuspensionReconciliation) },
+		fiefs.EventReapprove: func(f *fiefs.Fief) (fiefs.Fief, error) { return f.Reapprove("passkey-2", nil) },
+		fiefs.EventRevoke:    (*fiefs.Fief).Revoke,
+		fiefs.EventClose:     (*fiefs.Fief).Close,
 	}
 }
 
@@ -665,16 +679,16 @@ func TestReactivationNeedsTheExitFeeReserve(t *testing.T) {
 	before := f.Budget.Used()
 	done := []fiefs.BrokerOrder{order(true)}
 
-	if _, err := f.Reapprove(done); !errors.Is(err, fiefs.ErrExitUncovered) {
+	if _, err := f.Reapprove("passkey-2", done); !errors.Is(err, fiefs.ErrExitUncovered) {
 		t.Errorf("a bare reapproval: err = %v; want ErrExitUncovered", err)
 	}
-	if _, _, err := f.ReapproveWith(&fiefs.Reactivation{Restore: true}, done); !errors.Is(err, fiefs.ErrNotAvailable) {
+	if _, _, err := f.ReapproveWith(&fiefs.Reactivation{Approval: "passkey-2", Restore: true}, done); !errors.Is(err, fiefs.ErrNotAvailable) {
 		t.Errorf("restoring more than is available: err = %v; want ErrNotAvailable", err)
 	}
 	if f.State != fiefs.StateSuspended || !f.Budget.Used().Equal(before) {
 		t.Fatalf("a refused reactivation changed the fief: %s, used %s", f.State, f.Budget.Used())
 	}
-	got, rest, err := f.ReapproveWith(&fiefs.Reactivation{TopUp: pln(t, "22")}, done)
+	got, rest, err := f.ReapproveWith(&fiefs.Reactivation{Approval: "passkey-2", TopUp: pln(t, "22")}, done)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -698,10 +712,10 @@ func TestReactivationRestoresFromWhatIsAvailable(t *testing.T) {
 	f = then(t)(f.ReleaseUnfilled("s-1", &fiefs.Unfilled{Units: units(10)}))
 	f = then(t)(f.Release("s-1"))
 	f = then(t)(f.Suspend(fiefs.SuspensionDrawdownLimit))
-	if _, err := f.Reapprove(nil); !errors.Is(err, fiefs.ErrExitUncovered) {
+	if _, err := f.Reapprove("passkey-2", nil); !errors.Is(err, fiefs.ErrExitUncovered) {
 		t.Fatalf("a bare reapproval: err = %v; want ErrExitUncovered", err)
 	}
-	got, _, err := f.ReapproveWith(&fiefs.Reactivation{Restore: true}, nil)
+	got, _, err := f.ReapproveWith(&fiefs.Reactivation{Approval: "passkey-2", Restore: true}, nil)
 	if err != nil || got.State != fiefs.StateActive {
 		t.Fatalf("ReapproveWith = %s, %v; want active", got.State, err)
 	}
@@ -710,7 +724,7 @@ func TestReactivationRestoresFromWhatIsAvailable(t *testing.T) {
 	whole := fiefIn(t, fiefs.StateActive)
 	whole.Budget = buyWith(t, &whole.Budget, 20, "2000", "0", minFee())
 	whole = then(t)(whole.Suspend(fiefs.SuspensionKill))
-	if got, err := whole.Reapprove(nil); err != nil || got.State != fiefs.StateActive {
+	if got, err := whole.Reapprove("passkey-2", nil); err != nil || got.State != fiefs.StateActive {
 		t.Errorf("a whole reserve: %s, %v; want active", got.State, err)
 	}
 }
@@ -726,9 +740,9 @@ func TestReactivationNeedsSettledBooks(t *testing.T) {
 		name string
 		r    fiefs.Reactivation
 	}{
-		{"a reapproval", fiefs.Reactivation{}},
-		{"a reapproval that restores the exit-fee reserve", fiefs.Reactivation{Restore: true}},
-		{"a reapproval with a top-up", fiefs.Reactivation{TopUp: pln(t, "100")}},
+		{"a reapproval", fiefs.Reactivation{Approval: "passkey-2"}},
+		{"a reapproval that restores the exit-fee reserve", fiefs.Reactivation{Approval: "passkey-2", Restore: true}},
+		{"a reapproval with a top-up", fiefs.Reactivation{Approval: "passkey-2", TopUp: pln(t, "100")}},
 	}
 	open := fiefIn(t, fiefs.StateActive)
 	open.Budget = buyWith(t, &open.Budget, 20, "2000", "10", minFee())
@@ -756,11 +770,11 @@ func TestReactivationNeedsSettledBooks(t *testing.T) {
 			})
 		}
 	}
-	if _, err := open.Reapprove(nil); !errors.Is(err, fiefs.ErrNotSettled) {
+	if _, err := open.Reapprove("passkey-2", nil); !errors.Is(err, fiefs.ErrNotSettled) {
 		t.Errorf("Reapprove with a reservation open: err = %v; want ErrNotSettled", err)
 	}
 	settled := fiefIn(t, fiefs.StateSuspended)
-	if got, err := settled.Reapprove([]fiefs.BrokerOrder{order(true), order(true)}); err != nil || got.State != fiefs.StateActive {
+	if got, err := settled.Reapprove("passkey-2", []fiefs.BrokerOrder{order(true), order(true)}); err != nil || got.State != fiefs.StateActive {
 		t.Errorf("Reapprove with every order confirmed done: %s, %v; want active", got.State, err)
 	}
 }

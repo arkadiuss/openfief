@@ -1350,3 +1350,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-091e9ec89c2b
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-checksellallstarts
+    to: TEST-execution-mode
+    created_at: 2026-12-23T10:03:24.670Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06212a541e7a
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-freeunits
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:25:57.262Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d9ff1d40f19
+  - type: executable_for
+    from: SYM-m1-execution-rules-test-testlimitonlyrule
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:28:48.226Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fbcc962e4d0a

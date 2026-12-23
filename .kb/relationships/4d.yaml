@@ -1336,3 +1336,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-317775363eb1
+  - type: covered_by
+    from: SYM-m1-execution-rules-noleverage
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:27:22.528Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7bf1d2493dcd
+  - type: implements
+    from: SYM-m1-execution-rules-noleverage
+    to: REQ-execution-rule-types
+    created_at: 2026-12-23T10:27:22.579Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf26f542546e

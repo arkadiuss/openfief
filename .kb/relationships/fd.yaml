@@ -1301,3 +1301,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4c2fda4f54ff
+  - type: specified_by
+    from: REQ-execution-rule-types
+    to: SCEN-execution-rule-types
+    created_at: 2026-12-23T10:25:52.804Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7d3049c6801
+  - type: specified_by
+    from: REQ-execution-rule-types
+    to: SCEN-execution-rule-fails-closed
+    created_at: 2026-12-23T10:25:52.867Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad897f6ee25e
+  - type: covered_by
+    from: SYM-m1-execution-rules-ratelimit
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:27:17.006Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-977b4e419843
+  - type: implements
+    from: SYM-m1-execution-rules-ratelimit
+    to: REQ-execution-rule-types
+    created_at: 2026-12-23T10:27:17.065Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b312857c8e20

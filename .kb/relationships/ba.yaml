@@ -1266,3 +1266,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ad39bb64128f
+  - type: covered_by
+    from: SYM-m1-execution-intent-intent-reserve
+    to: TEST-execution-mode
+    created_at: 2026-12-23T10:01:13.270Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef8760cc8313
+  - type: implements
+    from: SYM-m1-execution-intent-intent-reserve
+    to: REQ-execution-mode-at-routing
+    created_at: 2026-12-23T10:01:13.331Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed3cddcf5a69

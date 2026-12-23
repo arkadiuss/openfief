@@ -1217,3 +1217,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2cabbd8fc2d2
+  - type: covered_by
+    from: SYM-m1-execution-sellall-exitintent
+    to: TEST-execution-mode
+    created_at: 2026-12-23T10:00:31.203Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf130ffb41a5
+  - type: implements
+    from: SYM-m1-execution-sellall-exitintent
+    to: REQ-fiefs-sell-all
+    created_at: 2026-12-23T10:00:31.258Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6158387c646b

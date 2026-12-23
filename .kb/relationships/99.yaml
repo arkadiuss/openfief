@@ -1252,3 +1252,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b23574a64754
+  - type: covered_by
+    from: SYM-m1-execution-rules-minimumliquidity
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:27:27.900Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-864e92af1f73
+  - type: implements
+    from: SYM-m1-execution-rules-minimumliquidity
+    to: REQ-execution-rule-types
+    created_at: 2026-12-23T10:27:27.954Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29d68b62c9fa

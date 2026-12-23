@@ -12,7 +12,7 @@ import (
 var (
 	// ErrApprovalNeeded reports a change that needs the owner's passkey
 	// approval and came without one: a lease change, a raise of the fief's
-	// mode, or a sell-all.
+	// mode, a reactivation, or a sell-all.
 	ErrApprovalNeeded = errors.New("the change needs the owner's passkey approval")
 	// ErrDraftOnly reports a reservation asked of a fief in draft_only mode,
 	// where the agent's intents are drafts and nothing is reserved.
@@ -25,15 +25,16 @@ var (
 // Approval is the owner's passkey approval of one change, as the gateway
 // verified it: the ID of its record. Domain code cannot verify a passkey;
 // it refuses, with ErrApprovalNeeded, a change that needs one and comes
-// with none. A lease change, a raise of the fief's mode and a sell-all each
-// need one (D-244, D-245).
+// with none. A lease change, a raise of the fief's mode, a suspended fief's
+// reactivation and a sell-all each need one (D-239, D-244, D-245).
 type Approval string
 
 // Mode is how far a fief's agent acts on its own, one of four the owner sets
 // (glossary: Fief mode). From the least autonomy to the most: draft_only,
 // manual, approve_each, autotrade. Raising it needs the owner's passkey
 // approval, like a lease change; lowering it is free, with no waiting
-// period. The intent's machine takes its path from it (execution.Transition).
+// period. An intent doesn't carry it: the intent's machine reads the fief's
+// mode at the moment of each step (execution.Transition).
 type Mode string
 
 // The modes, a closed set, in order of autonomy.
@@ -70,6 +71,48 @@ func (m Mode) Raises(next Mode) bool {
 	return slices.Index(Modes(), next) > slices.Index(Modes(), m)
 }
 
+// PendingEffect is what a mode change does to the fief's agent's intents not
+// yet routed (Fief.ChangeMode). An order already routed or working is never
+// touched: that is what a kill is for.
+type PendingEffect string
+
+// The effects, a closed set.
+const (
+	// PendingUnchanged: a raise, or no change. An intent already awaiting the
+	// owner stays there until they decide or it expires.
+	PendingUnchanged PendingEffect = "unchanged"
+	// PendingAwaits: lowered to approve_each or manual. A reserved intent
+	// now awaits the owner.
+	PendingAwaits PendingEffect = "awaits_owner"
+	// PendingReleased: lowered to draft_only. Reserved and awaiting intents
+	// are released, with their reservations.
+	PendingReleased PendingEffect = "released"
+)
+
+// EffectOf returns what changing from m to next does to the fief's agent's
+// intents not yet routed.
+func (m Mode) EffectOf(next Mode) PendingEffect {
+	switch {
+	case m == next || m.Raises(next):
+		return PendingUnchanged
+	case next == ModeDraftOnly:
+		return PendingReleased
+	default:
+		return PendingAwaits
+	}
+}
+
+// suggestedDrawdownPercent is SuggestedDrawdownLimit's percentage.
+const suggestedDrawdownPercent = 20
+
+// SuggestedDrawdownLimit is the drawdown limit, 20%, the approval form of a
+// new fief starts with. It is a default of the form and not a decision:
+// nothing in this package applies it, and Fief.Approve refuses Terms without
+// a limit the owner confirmed (D-246, P-77).
+func SuggestedDrawdownLimit() kernel.Decimal {
+	return kernel.NewDecimal(suggestedDrawdownPercent, 0)
+}
+
 // Gains is what a fief does with realized gains above its shortfall
 // (glossary: Gains setting). Usage stays at cost either way.
 type Gains string
@@ -98,7 +141,8 @@ type Terms struct {
 	Ceiling kernel.Money
 	// DrawdownLimit is the fief's drawdown limit: the percentage below its
 	// peak value at which it is suspended (Fief.CheckDrawdown), above zero
-	// and at most 100. Every fief has one (D-246).
+	// and at most 100, which switches it off (P-77). Every fief has one
+	// (D-246), so zero is refused and never defaulted; a form may suggest SuggestedDrawdownLimit.
 	DrawdownLimit kernel.Decimal
 }
 
@@ -115,36 +159,9 @@ func (t *Terms) withDefaults(l Lease) (Terms, error) {
 	if !out.Mode.Valid() {
 		return Terms{}, fmt.Errorf("%w: unknown mode", ErrInvalidFief)
 	}
-	if err := out.checkGains(l); err != nil {
+	settings := Settings{Gains: out.Gains, Ceiling: out.Ceiling, DrawdownLimit: out.DrawdownLimit}
+	if err := settings.check(l); err != nil {
 		return Terms{}, err
 	}
-	if out.DrawdownLimit.Sign() <= 0 || out.DrawdownLimit.Cmp(kernel.NewDecimal(percentBase, 0)) > 0 {
-		return Terms{}, fmt.Errorf("%w: a drawdown limit is a percentage above 0 and up to 100", ErrInvalidFief)
-	}
 	return out, nil
-}
-
-// percentBase is what a percentage is a part of.
-const percentBase = 100
-
-// checkGains checks t's gains setting and its ceiling against the lease l: a
-// ceiling only for compounding gains, in the lease's currency and at least
-// the lease.
-func (t *Terms) checkGains(l Lease) error {
-	switch t.Gains {
-	case GainsSweep:
-		if !t.Ceiling.IsZero() {
-			return fmt.Errorf("%w: a ceiling is for compounding gains", ErrInvalidFief)
-		}
-	case GainsCompound:
-		if !t.Ceiling.Currency().Equal(l.Currency()) {
-			return &kernel.CurrencyMismatchError{Left: l.Currency(), Right: t.Ceiling.Currency()}
-		}
-		if t.Ceiling.Amount().Cmp(l.Amount().Amount()) < 0 {
-			return fmt.Errorf("%w: the ceiling is below the lease", ErrInvalidFief)
-		}
-	default:
-		return fmt.Errorf("%w: unknown gains setting", ErrInvalidFief)
-	}
-	return nil
 }

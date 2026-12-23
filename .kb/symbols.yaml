@@ -257921,7 +257921,8 @@ symbols:
       kind: agent
       ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
       recorded_at: 2026-12-22T23:16:31.898Z
-    symbol_role: behavioral
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
     relationships:
       - type: covered_by
         target: TEST-execution-brokertest
@@ -257935,7 +257936,8 @@ symbols:
       kind: agent
       ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
       recorded_at: 2026-12-22T23:16:38.658Z
-    symbol_role: behavioral
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
     relationships:
       - type: covered_by
         target: TEST-execution-brokertest
@@ -258510,7 +258512,8 @@ symbols:
       kind: agent
       ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
       recorded_at: 2026-12-22T23:22:37.222Z
-    symbol_role: behavioral
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
     relationships:
       - type: covered_by
         target: TEST-execution-intent
@@ -258543,8 +258546,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-intent
+      - type: covered_by
+        target: TEST-execution-mode
       - type: implements
         target: REQ-execution-lifecycle
+      - type: implements
+        target: REQ-execution-mode-at-routing
   - id: SYM-m1-execution-intent-intent-notional
     title: Intent.Notional
     status: active
@@ -258601,8 +258608,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-intent
+      - type: covered_by
+        target: TEST-execution-mode
       - type: implements
         target: REQ-execution-lifecycle
+      - type: implements
+        target: REQ-execution-mode-at-routing
   - id: SYM-m1-execution-intent-intent-awaitapproval
     title: Intent.AwaitApproval
     status: active
@@ -258615,8 +258626,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-intent
+      - type: covered_by
+        target: TEST-execution-mode
       - type: implements
         target: REQ-execution-lifecycle
+      - type: implements
+        target: REQ-execution-mode-at-routing
   - id: SYM-m1-execution-intent-intent-autoapprove
     title: Intent.AutoApprove
     status: active
@@ -258629,8 +258644,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-intent
+      - type: covered_by
+        target: TEST-execution-mode
       - type: implements
         target: REQ-execution-lifecycle
+      - type: implements
+        target: REQ-execution-mode-at-routing
   - id: SYM-m1-execution-intent-intent-approve
     title: Intent.Approve
     status: active
@@ -258643,8 +258662,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-intent
+      - type: covered_by
+        target: TEST-execution-mode
       - type: implements
         target: REQ-execution-lifecycle
+      - type: implements
+        target: REQ-execution-mode-at-routing
   - id: SYM-m1-execution-intent-intent-deny
     title: Intent.Deny
     status: active
@@ -258862,7 +258885,8 @@ symbols:
       kind: agent
       ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
       recorded_at: 2026-12-22T23:28:00.409Z
-    symbol_role: behavioral
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
     relationships:
       - type: covered_by
         target: TEST-execution-lifecycle
@@ -260253,7 +260277,8 @@ symbols:
       kind: agent
       ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
       recorded_at: 2026-12-22T23:43:54.967Z
-    symbol_role: behavioral
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
     relationships:
       - type: covered_by
         target: TEST-fiefs-lifecycle
@@ -260649,7 +260674,8 @@ symbols:
       kind: agent
       ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
       recorded_at: 2026-12-23T01:45:14.725Z
-    symbol_role: behavioral
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
     relationships:
       - type: covered_by
         target: TEST-execution-lifecycle
@@ -261041,7 +261067,8 @@ symbols:
       kind: agent
       ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
       recorded_at: 2026-12-23T01:48:04.161Z
-    symbol_role: behavioral
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
     relationships:
       - type: covered_by
         target: TEST-fiefs-fief
@@ -261289,7 +261316,8 @@ symbols:
       kind: agent
       ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
       recorded_at: 2026-12-23T01:49:40.094Z
-    symbol_role: behavioral
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
     relationships:
       - type: covered_by
         target: TEST-fiefs-budget
@@ -261303,7 +261331,8 @@ symbols:
       kind: agent
       ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
       recorded_at: 2026-12-23T01:49:45.425Z
-    symbol_role: behavioral
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
     relationships:
       - type: covered_by
         target: TEST-fiefs-budget
@@ -261427,7 +261456,7 @@ symbols:
       - type: implements
         target: REQ-fiefs-gains-swept
   - id: SYM-m1-fiefs-lease-budget-freeunits
-    title: Budget.freeUnits
+    title: Budget.FreeUnits
     status: active
     sourceFile: internal/fiefs/lease.go
     origin:
@@ -261436,6 +261465,8 @@ symbols:
       recorded_at: 2026-12-23T01:50:47.667Z
     symbol_role: behavioral
     relationships:
+      - type: covered_by
+        target: TEST-execution-rules
       - type: covered_by
         target: TEST-fiefs-budget
       - type: implements
@@ -261482,7 +261513,8 @@ symbols:
       kind: agent
       ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
       recorded_at: 2026-12-23T01:51:06.054Z
-    symbol_role: behavioral
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
     relationships:
       - type: covered_by
         target: TEST-fiefs-budget
@@ -263350,6 +263382,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-fief
+      - type: covered_by
+        target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-fiefs-mode
       - type: implements
         target: REQ-fiefs-reactivation-needs-exit-reserve
   - id: SYM-m1-fiefs-fief-fief-reapprovewith
@@ -263364,6 +263400,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-fief
+      - type: covered_by
+        target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-fiefs-mode
+      - type: implements
+        target: REQ-fiefs-passkey-approval
       - type: implements
         target: REQ-fiefs-reactivation-needs-exit-reserve
   - id: SYM-m1-fiefs-lease-test-percentfee
@@ -264010,20 +264052,6 @@ symbols:
         target: REQ-fiefs-gains-swept
       - type: implements
         target: REQ-fiefs-mode
-  - id: SYM-m1-fiefs-settings-terms-checkgains
-    title: Terms.checkGains
-    status: active
-    sourceFile: internal/fiefs/settings.go
-    origin:
-      kind: agent
-      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
-      recorded_at: 2026-12-23T08:51:20.572Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-fiefs-settings
-      - type: implements
-        target: REQ-fiefs-gains-swept
   - id: SYM-m1-fiefs-drawdown-drawdowncheck
     title: DrawdownCheck
     status: active
@@ -264067,6 +264095,8 @@ symbols:
         target: TEST-fiefs-fief
       - type: covered_by
         target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-execution-mode-at-routing
       - type: implements
         target: REQ-fiefs-mode
       - type: implements
@@ -264127,7 +264157,11 @@ symbols:
     granularity_reason: module-level-behavior
     relationships:
       - type: covered_by
+        target: TEST-fiefs-sellall
+      - type: covered_by
         target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-fiefs-sale-price
       - type: implements
         target: REQ-fiefs-sell-all
   - id: SYM-m1-fiefs-sellall-exit
@@ -264141,6 +264175,8 @@ symbols:
     symbol_role: type-shape
     granularity_reason: module-level-behavior
     relationships:
+      - type: covered_by
+        target: TEST-fiefs-sellall
       - type: covered_by
         target: TEST-fiefs-settings
       - type: implements
@@ -264158,6 +264194,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-mode
       - type: covered_by
+        target: TEST-fiefs-sellall
+      - type: covered_by
         target: TEST-fiefs-settings
       - type: implements
         target: REQ-fiefs-sell-all
@@ -264173,6 +264211,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-mode
+      - type: covered_by
+        target: TEST-fiefs-sellall
       - type: covered_by
         target: TEST-fiefs-settings
       - type: implements
@@ -264193,24 +264233,6 @@ symbols:
         target: TEST-execution-mode
       - type: implements
         target: REQ-fiefs-sell-all
-  - id: SYM-m1-execution-intent-checkmode
-    title: checkMode
-    status: active
-    sourceFile: internal/execution/intent.go
-    origin:
-      kind: agent
-      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
-      recorded_at: 2026-12-23T08:52:35.192Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-execution-intent
-      - type: covered_by
-        target: TEST-execution-mode
-      - type: implements
-        target: REQ-execution-lifecycle
-      - type: implements
-        target: REQ-fiefs-mode
   - id: SYM-m1-execution-intent-intent-placebyhand
     title: Intent.PlaceByHand
     status: active
@@ -264227,6 +264249,8 @@ symbols:
         target: TEST-execution-mode
       - type: implements
         target: REQ-execution-lifecycle
+      - type: implements
+        target: REQ-execution-mode-at-routing
   - id: SYM-m1-execution-intent-intent-handin
     title: Intent.HandIn
     status: active
@@ -264673,17 +264697,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-fiefs-settings
-  - id: SYM-m1-fiefs-settings-test-testchangemoderefuses
-    title: TestChangeModeRefuses
-    status: active
-    sourceFile: internal/fiefs/settings_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
-      recorded_at: 2026-12-23T08:55:57.097Z
-    relationships:
-      - type: executable_for
-        target: TEST-fiefs-settings
   - id: SYM-m1-fiefs-settings-test-testdraftonlyreservesnothing
     title: TestDraftOnlyReservesNothing
     status: active
@@ -264750,58 +264763,1430 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-fiefs-settings
-  - id: SYM-m1-fiefs-settings-test-testb
+  - id: SYM-plugins-install-resolve-install-version
+    title: ResolveInstallVersion
+    status: active
+    sourceFile: internal/plugins/install.go
+    origin:
+      kind: agent
+      recorded_at: 2026-12-23T08:49:39.123Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-install-version
+      - type: implements
+        target: REQ-plugins-cli-install-version
+  - id: SYM-plugins-test-install-test-resolve-install-version
+    title: TestResolveInstallVersion
+    status: active
+    sourceFile: internal/plugins/install_test.go
+    origin:
+      kind: agent
+      recorded_at: 2026-12-23T08:49:45.460Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-install-version
+  - id: SYM-plugins-test-install-test-ambiguous-name-names-the-version-flag
+    title: TestAmbiguousNameNamesTheVersionFlag
+    status: active
+    sourceFile: internal/plugins/install_test.go
+    origin:
+      kind: agent
+      recorded_at: 2026-12-23T08:49:51.335Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-install-version
+  - id: SYM-m1-fiefs-settings-pendingeffect
+    title: PendingEffect
+    status: active
+    sourceFile: internal/fiefs/settings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:55:13.503Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-execution-mode-at-routing
+  - id: SYM-m1-fiefs-settings-mode-effectof
+    title: Mode.EffectOf
+    status: active
+    sourceFile: internal/fiefs/settings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:55:19.251Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-mode
+      - type: covered_by
+        target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-execution-mode-at-routing
+  - id: SYM-m1-fiefs-settings-suggesteddrawdownlimit
+    title: SuggestedDrawdownLimit
+    status: active
+    sourceFile: internal/fiefs/settings.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:55:24.860Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-fiefs-drawdown-limit
+  - id: SYM-m1-fiefs-tuning-settings
+    title: Settings
+    status: active
+    sourceFile: internal/fiefs/tuning.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:55:30.403Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-tuning
+      - type: implements
+        target: REQ-fiefs-settings-change
+  - id: SYM-m1-fiefs-tuning-hundred
+    title: hundred
+    status: active
+    sourceFile: internal/fiefs/tuning.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:55:36.217Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-tuning
+      - type: implements
+        target: REQ-fiefs-settings-change
+  - id: SYM-m1-fiefs-tuning-settings-loosens
+    title: Settings.Loosens
+    status: active
+    sourceFile: internal/fiefs/tuning.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:55:41.842Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-tuning
+      - type: implements
+        target: REQ-fiefs-settings-change
+  - id: SYM-m1-fiefs-tuning-settings-check
+    title: Settings.check
+    status: active
+    sourceFile: internal/fiefs/tuning.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:55:47.348Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-tuning
+      - type: implements
+        target: REQ-fiefs-settings-change
+  - id: SYM-m1-fiefs-tuning-valuation
+    title: Valuation
+    status: active
+    sourceFile: internal/fiefs/tuning.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:55:52.716Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-tuning
+      - type: implements
+        target: REQ-fiefs-settings-change
+  - id: SYM-m1-fiefs-tuning-fief-settings
+    title: Fief.Settings
+    status: active
+    sourceFile: internal/fiefs/tuning.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:55:57.996Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-tuning
+      - type: implements
+        target: REQ-fiefs-settings-change
+  - id: SYM-m1-fiefs-tuning-fief-changesettings
+    title: Fief.ChangeSettings
+    status: active
+    sourceFile: internal/fiefs/tuning.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:56:03.275Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-tuning
+      - type: implements
+        target: REQ-fiefs-settings-change
+  - id: SYM-m1-fiefs-pricing-quote
+    title: Quote
+    status: active
+    sourceFile: internal/fiefs/pricing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:56:08.561Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-sellall
+      - type: implements
+        target: REQ-fiefs-sale-price
+  - id: SYM-m1-fiefs-pricing-quote-usable
+    title: Quote.Usable
+    status: active
+    sourceFile: internal/fiefs/pricing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:56:13.908Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-sellall
+      - type: implements
+        target: REQ-fiefs-sale-price
+  - id: SYM-m1-fiefs-pricing-defaultsalepercent
+    title: DefaultSalePercent
+    status: active
+    sourceFile: internal/fiefs/pricing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:56:19.310Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-sellall
+      - type: implements
+        target: REQ-fiefs-sale-price
+  - id: SYM-m1-fiefs-pricing-checksalepercent
+    title: checkSalePercent
+    status: active
+    sourceFile: internal/fiefs/pricing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:56:24.844Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-sellall
+      - type: implements
+        target: REQ-fiefs-sale-price
+  - id: SYM-m1-fiefs-pricing-saleprice
+    title: SalePrice
+    status: active
+    sourceFile: internal/fiefs/pricing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:56:30.431Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-sellall
+      - type: implements
+        target: REQ-fiefs-sale-price
+  - id: SYM-m1-fiefs-pricing-sellallrequest-limitfor
+    title: SellAllRequest.limitFor
+    status: active
+    sourceFile: internal/fiefs/pricing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:56:35.967Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-sellall
+      - type: implements
+        target: REQ-fiefs-sale-price
+  - id: SYM-m1-fiefs-fief-fief-reactivatedmode
+    title: Fief.reactivatedMode
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:57:21.881Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-fiefs-mode
+      - type: implements
+        target: REQ-fiefs-passkey-approval
+  - id: SYM-m1-fiefs-settings-test-effects
+    title: effects
+    status: active
+    sourceFile: internal/fiefs/settings_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:57:27.840Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-settings
+  - id: SYM-m1-fiefs-settings-test-testchangemoderefusesunknownmodes
+    title: TestChangeModeRefusesUnknownModes
+    status: active
+    sourceFile: internal/fiefs/settings_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:57:33.715Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-settings
+  - id: SYM-m1-fiefs-settings-test-testreapprovalsetsthemode
+    title: TestReapprovalSetsTheMode
+    status: active
+    sourceFile: internal/fiefs/settings_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:57:39.901Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-settings
+  - id: SYM-m1-fiefs-settings-test-checkreapproval
+    title: checkReapproval
+    status: active
+    sourceFile: internal/fiefs/settings_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:57:46.137Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-settings
+  - id: SYM-m1-fiefs-settings-test-testreapprovalrefusesunknownmodes
+    title: TestReapprovalRefusesUnknownModes
+    status: active
+    sourceFile: internal/fiefs/settings_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:57:52.381Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-settings
+  - id: SYM-m1-fiefs-settings-test-testsuggesteddrawdownlimit
+    title: TestSuggestedDrawdownLimit
+    status: active
+    sourceFile: internal/fiefs/settings_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:57:58.528Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-settings
+  - id: SYM-m1-fiefs-tuning-test-sweeping
+    title: sweeping
+    status: active
+    sourceFile: internal/fiefs/tuning_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:58:04.932Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-tuning
+  - id: SYM-m1-fiefs-tuning-test-compounding
+    title: compounding
+    status: active
+    sourceFile: internal/fiefs/tuning_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:58:11.181Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-tuning
+  - id: SYM-m1-fiefs-tuning-test-testchangesettings
+    title: TestChangeSettings
+    status: active
+    sourceFile: internal/fiefs/tuning_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:58:18.115Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-tuning
+  - id: SYM-m1-fiefs-tuning-test-checksettingschange
+    title: checkSettingsChange
+    status: active
+    sourceFile: internal/fiefs/tuning_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:58:25.916Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-tuning
+  - id: SYM-m1-fiefs-tuning-test-testnarroweddrawdownlimitsuspendsatonce
+    title: TestNarrowedDrawdownLimitSuspendsAtOnce
+    status: active
+    sourceFile: internal/fiefs/tuning_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:58:31.859Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-tuning
+  - id: SYM-m1-fiefs-tuning-test-testchangesettingsrefuses
+    title: TestChangeSettingsRefuses
+    status: active
+    sourceFile: internal/fiefs/tuning_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:58:38.336Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-tuning
+  - id: SYM-m1-fiefs-sellall-test-quote
+    title: quote
+    status: active
+    sourceFile: internal/fiefs/sellall_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:58:45.005Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-sellall
+  - id: SYM-m1-fiefs-sellall-test-decimalof
+    title: decimalOf
+    status: active
+    sourceFile: internal/fiefs/sellall_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:58:56.106Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-sellall
+  - id: SYM-m1-fiefs-sellall-test-testsaleprice
+    title: TestSalePrice
+    status: active
+    sourceFile: internal/fiefs/sellall_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:59:03.563Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-sellall
+  - id: SYM-m1-fiefs-sellall-test-testsellallataconfirmedprice
+    title: TestSellAllAtAConfirmedPrice
+    status: active
+    sourceFile: internal/fiefs/sellall_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:59:10.452Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-sellall
+  - id: SYM-m1-fiefs-sellall-test-testb
     title: testb
     status: active
-    sourceFile: internal/fiefs/settings_test.go
+    sourceFile: internal/fiefs/sellall_test.go
     origin:
       kind: agent
-      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
-      recorded_at: 2026-12-23T08:56:33.456Z
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:59:17.849Z
     relationships:
       - type: executable_for
-        target: TEST-fiefs-settings
-  - id: SYM-m1-fiefs-settings-test-holdingtwo
+        target: TEST-fiefs-sellall
+  - id: SYM-m1-fiefs-sellall-test-holdingtwo
     title: holdingTwo
     status: active
-    sourceFile: internal/fiefs/settings_test.go
+    sourceFile: internal/fiefs/sellall_test.go
     origin:
       kind: agent
-      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
-      recorded_at: 2026-12-23T08:56:38.567Z
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:59:25.356Z
     relationships:
       - type: executable_for
-        target: TEST-fiefs-settings
-  - id: SYM-m1-fiefs-settings-test-fullyused
+        target: TEST-fiefs-sellall
+  - id: SYM-m1-fiefs-sellall-test-fullyused
     title: fullyUsed
     status: active
-    sourceFile: internal/fiefs/settings_test.go
+    sourceFile: internal/fiefs/sellall_test.go
     origin:
       kind: agent
-      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
-      recorded_at: 2026-12-23T08:56:43.648Z
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:59:32.761Z
     relationships:
       - type: executable_for
-        target: TEST-fiefs-settings
-  - id: SYM-m1-fiefs-settings-test-testsellall
+        target: TEST-fiefs-sellall
+  - id: SYM-m1-fiefs-sellall-test-testsellall
     title: TestSellAll
     status: active
-    sourceFile: internal/fiefs/settings_test.go
+    sourceFile: internal/fiefs/sellall_test.go
     origin:
       kind: agent
-      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
-      recorded_at: 2026-12-23T08:56:48.679Z
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:59:39.552Z
     relationships:
       - type: executable_for
-        target: TEST-fiefs-settings
-  - id: SYM-m1-fiefs-settings-test-testsellallrefuses
+        target: TEST-fiefs-sellall
+  - id: SYM-m1-fiefs-sellall-test-testsellallrefuses
     title: TestSellAllRefuses
     status: active
-    sourceFile: internal/fiefs/settings_test.go
+    sourceFile: internal/fiefs/sellall_test.go
     origin:
       kind: agent
-      ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
-      recorded_at: 2026-12-23T08:56:53.574Z
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:59:45.738Z
     relationships:
       - type: executable_for
-        target: TEST-fiefs-settings
+        target: TEST-fiefs-sellall
+  - id: SYM-m1-execution-mode-changemode
+    title: ChangeMode
+    status: active
+    sourceFile: internal/execution/mode.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:59:51.595Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-mode
+      - type: implements
+        target: REQ-execution-mode-at-routing
+  - id: SYM-m1-execution-mode-moveunrouted
+    title: moveUnrouted
+    status: active
+    sourceFile: internal/execution/mode.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T09:59:59.608Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-mode
+      - type: implements
+        target: REQ-execution-mode-at-routing
+  - id: SYM-m1-execution-mode-intent-lowered
+    title: Intent.lowered
+    status: active
+    sourceFile: internal/execution/mode.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T10:00:05.659Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-mode
+      - type: implements
+        target: REQ-execution-mode-at-routing
+  - id: SYM-m1-execution-mode-checkeveryintent
+    title: checkEveryIntent
+    status: active
+    sourceFile: internal/execution/mode.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T10:00:11.980Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-mode
+      - type: implements
+        target: REQ-execution-mode-at-routing
+  - id: SYM-m1-execution-sellall-connection
+    title: Connection
+    status: active
+    sourceFile: internal/execution/sellall.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T10:00:19.617Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-mode
+      - type: implements
+        target: REQ-fiefs-sell-all
+  - id: SYM-m1-execution-sellall-exitintent
+    title: exitIntent
+    status: active
+    sourceFile: internal/execution/sellall.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T10:00:27.898Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-mode
+      - type: implements
+        target: REQ-fiefs-sell-all
+  - id: SYM-m1-execution-sellall-unsold
+    title: Unsold
+    status: active
+    sourceFile: internal/execution/sellall.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T10:00:34.643Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-mode
+      - type: implements
+        target: REQ-fiefs-sell-all
+  - id: SYM-m1-execution-sellall-unsoldof
+    title: UnsoldOf
+    status: active
+    sourceFile: internal/execution/sellall.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T10:00:41.159Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-mode
+      - type: implements
+        target: REQ-fiefs-sell-all
+  - id: SYM-m1-execution-intent-origin
+    title: Origin
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T10:00:48.749Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-mode
+      - type: implements
+        target: REQ-execution-mode-at-routing
+  - id: SYM-m1-execution-intent-newintent
+    title: newIntent
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T10:01:03.333Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-intent-intent-modein
+    title: Intent.modeIn
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T10:01:42.337Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-mode
+      - type: implements
+        target: REQ-execution-mode-at-routing
+  - id: SYM-m1-execution-intent-intent-movein
+    title: Intent.moveIn
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T10:01:47.130Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-mode
+      - type: implements
+        target: REQ-execution-mode-at-routing
+  - id: SYM-m1-execution-lifecycle-route
+    title: Route
+    status: active
+    sourceFile: internal/execution/lifecycle.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T10:01:51.888Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-lifecycle
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-routes
+    title: Routes
+    status: active
+    sourceFile: internal/execution/lifecycle.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T10:01:56.921Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-lifecycle
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-anymode
+    title: anyMode
+    status: active
+    sourceFile: internal/execution/lifecycle.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T10:02:02.049Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-lifecycle
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-mode-test-unrouted
+    title: unrouted
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T10:02:07.233Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-mode-test-afterlowering
+    title: afterLowering
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T10:02:12.488Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-mode-test-testchangemodemovesunroutedintents
+    title: TestChangeModeMovesUnroutedIntents
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T10:02:17.668Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-mode-test-checkmodepair
+    title: checkModePair
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T10:02:22.637Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-mode-test-checkchangemode
+    title: checkChangeMode
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T10:02:27.402Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-mode-test-checkroutes
+    title: checkRoutes
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T10:02:32.337Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-mode-test-testroutingreadsthemodenow
+    title: TestRoutingReadsTheModeNow
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T10:02:38.245Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-mode-test-testsubmitneedsanactivefief
+    title: TestSubmitNeedsAnActiveFief
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T10:02:43.121Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-mode-test-testchangemoderefuses
+    title: TestChangeModeRefuses
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T10:02:48.166Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-mode-test-testchangemodeleavesthesellall
+    title: TestChangeModeLeavesTheSellAll
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T10:02:52.929Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-mode-test-testhandinafterthemodechanged
+    title: TestHandInAfterTheModeChanged
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T10:02:57.796Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-mode-test-checksellall
+    title: checkSellAll
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T10:03:02.782Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-mode-test-testsellallrefuses
+    title: TestSellAllRefuses
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T10:03:07.685Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-mode-test-testunsoldof
+    title: TestUnsoldOf
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T10:03:12.671Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-mode-test-sellallintents
+    title: sellAllIntents
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T10:03:17.547Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-mode-test-checksellallstarts
+    title: checkSellAllStarts
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T10:03:22.231Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-intent-test-submittedunder
+    title: submittedUnder
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T10:03:27.077Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-lifecycle-test-routes
+    title: routes
+    status: active
+    sourceFile: internal/execution/lifecycle_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T10:03:32.144Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-lifecycle
+  - id: SYM-m1-execution-rules-activity
+    title: Activity
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:25:59.415Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-activity-since
+    title: Activity.since
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:26:05.056Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-turnover
+    title: Turnover
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:26:10.342Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-newpolicy
+    title: NewPolicy
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:26:15.845Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-policy-decision
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-builtinrules
+    title: BuiltInRules
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:26:21.315Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-builtinrule
+    title: builtInRule
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:26:26.620Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-verdict
+    title: verdict
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:26:32.071Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-builtin
+    title: builtIn
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:26:39.161Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-builtinrule-check
+    title: builtInRule.check
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:26:45.321Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-builtinrule-rule
+    title: builtInRule.rule
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:26:51.696Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-allowlist
+    title: allowList
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:26:58.149Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-limitonly
+    title: limitOnly
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:27:03.500Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-priceband
+    title: priceBand
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:27:08.831Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-ratelimit
+    title: rateLimit
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:27:14.098Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-noleverage
+    title: noLeverage
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:27:19.567Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-minimumliquidity
+    title: minimumLiquidity
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:27:24.979Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-haslimit
+    title: hasLimit
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:27:30.373Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-ruleparams-only
+    title: RuleParams.only
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:27:35.681Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-ruleparams-positive
+    title: RuleParams.positive
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:27:40.944Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-ruleparams-clone
+    title: RuleParams.clone
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:27:46.709Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-test-rulenow
+    title: ruleNow
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:27:51.927Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-ago
+    title: ago
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:27:57.281Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-inusd
+    title: inUSD
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:28:02.579Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-ruleparams
+    title: ruleParams
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:28:08.106Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-rulestate
+    title: ruleState
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:28:13.407Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-buying
+    title: buying
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:28:18.675Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-rulecase
+    title: ruleCase
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:28:23.732Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-checkrule
+    title: checkRule
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:28:28.789Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-sell
+    title: sell
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:28:34.759Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-testallowlistrule
+    title: TestAllowListRule
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:28:40.202Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-testlimitonlyrule
+    title: TestLimitOnlyRule
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:28:45.367Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-testpricebandrule
+    title: TestPriceBandRule
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:28:50.792Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-testratelimitrule
+    title: TestRateLimitRule
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:28:56.069Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-testnoleveragerule
+    title: TestNoLeverageRule
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:29:01.458Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-withsalereserved
+    title: withSaleReserved
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:29:06.818Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-testminimumliquidityrule
+    title: TestMinimumLiquidityRule
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:29:12.373Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-testrulesrefusebadparameters
+    title: TestRulesRefuseBadParameters
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:29:18.365Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-allrules
+    title: allRules
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:29:26.563Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-testnewpolicydecides
+    title: TestNewPolicyDecides
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:29:31.909Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-testnewpolicyrefuses
+    title: TestNewPolicyRefuses
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-243 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the rule types and its ruling that a price band with no current quote denies (P-71 not decided), 2026-12-23
+      recorded_at: 2026-12-23T10:29:37.315Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules

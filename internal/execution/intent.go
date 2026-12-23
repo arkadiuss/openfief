@@ -18,10 +18,13 @@ var (
 	// price that is not positive.
 	ErrInvalidIntent = errors.New("invalid intent")
 	// ErrDecisionMismatch reports a decision that does not fit the event: a
-	// reservation without an allow or needs-approval naming it, a rejection
-	// without a deny, or an auto-approval of an intent whose policy needs the
-	// owner.
+	// reservation without an allow naming it, or a rejection without a deny.
 	ErrDecisionMismatch = errors.New("the policy decision does not allow this")
+	// ErrWrongFief reports a step taken with another fief than the intent's.
+	ErrWrongFief = errors.New("the intent belongs to another fief")
+	// ErrIntentMissing reports a lowered mode whose caller left out the intent
+	// of one of the fief's open reservations.
+	ErrIntentMissing = errors.New("an open reservation's intent is missing")
 	// ErrInvalidOrder reports a broker order without its broker ID, or for
 	// another quantity or limit price than the intent's.
 	ErrInvalidOrder = errors.New("invalid order")
@@ -49,10 +52,9 @@ const (
 
 // Request is what an agent asks for when it submits an intent (P-26): the
 // fief, the instrument, the side, the quantity and the limit price, every
-// order being a limit order (D-242), and the thesis version it acts on,
-// with the fief's mode when it was submitted, which gives the intent its path
-// (Transition) for good: a mode lowered later governs the intents submitted
-// after it. The
+// order being a limit order (D-242), and the thesis version it acts on. It
+// doesn't carry the fief's mode, which is read when the intent would route.
+// The
 // other attributes P-26 lists, such as its time in force, invalidation
 // conditions and source references, come with the code that uses them.
 type Request struct {
@@ -63,26 +65,70 @@ type Request struct {
 	Quantity      kernel.Quantity
 	Limit         kernel.Money
 	ThesisVersion int
-	Mode          fiefs.Mode
 }
+
+// Origin says who an intent comes from.
+type Origin string
+
+// The origins, a closed set.
+const (
+	// OriginAgent: the fief's agent submitted it, so the fief's mode gives it
+	// its path.
+	OriginAgent Origin = "agent"
+	// OriginSellAll: it is an exit of the owner's sell-all (SellAll), which
+	// the fief's mode doesn't apply to.
+	OriginSellAll Origin = "sell_all"
+)
 
 // Intent is an agent's structured request to trade (glossary: Intent), with
 // where it is in the intent's machine of D-249 and the policy
 // decision on it. Once routed, its Order carries on. It is a value: every
 // method returns a new Intent and leaves the old one as it was.
+//
+// An intent never holds its fief's mode. Every step towards an order, Reserve,
+// AwaitApproval, AutoApprove, Approve and PlaceByHand, takes the fief itself
+// and reads its mode then, so none can be routed under a mode it no longer
+// has, nor by a caller that forgot to ask. The steps that end an intent take
+// no fief: they always go through.
 type Intent struct {
 	Request
 
-	State    State
+	// Origin is who the intent comes from. Anything but OriginSellAll follows
+	// the fief's mode.
+	Origin Origin
+	State  State
+	// Route is how the intent was routed, empty until it is.
+	Route    Route
 	Decision PolicyDecision
 }
 
-// Submit returns a submitted intent for r, which must name an ID, a fief and
-// a valid instrument, buy or sell, one of the fief modes, and have a positive
-// quantity and limit price. A fief in draft_only mode submits no intent
-// (D-249): its agent writes up what it would do, outside this machine, and
-// Submit fails with fiefs.ErrDraftOnly.
-func Submit(r *Request) (Intent, error) {
+// Submit returns a submitted intent of the agent of the fief f for r, which
+// must name an ID, f and a valid instrument, buy or sell, and have a positive
+// quantity and limit price. Only an active fief's intents are accepted
+// (D-239), or Submit fails with fiefs.ErrNotActive. A fief in draft_only mode
+// submits no intent (D-249): its agent writes up what it would do, outside
+// this machine, and Submit fails with fiefs.ErrDraftOnly.
+func Submit(r *Request, f *fiefs.Fief) (Intent, error) {
+	i, err := newIntent(r, OriginAgent)
+	if err != nil {
+		return Intent{}, err
+	}
+	mode, err := i.modeIn(f)
+	if err != nil {
+		return Intent{}, err
+	}
+	switch {
+	case !mode.Valid():
+		return Intent{}, fmt.Errorf("%w: the fief's mode is one of the four", ErrInvalidIntent)
+	case mode == fiefs.ModeDraftOnly:
+		return Intent{}, fmt.Errorf("%w: in draft_only mode no intent is submitted", fiefs.ErrDraftOnly)
+	}
+	return i, nil
+}
+
+// newIntent returns a submitted intent of origin for r, checked as Submit
+// says.
+func newIntent(r *Request, origin Origin) (Intent, error) {
 	switch {
 	case r.ID == "" || r.Fief == "":
 		return Intent{}, fmt.Errorf("%w: an intent names its ID and fief", ErrInvalidIntent)
@@ -93,22 +139,7 @@ func Submit(r *Request) (Intent, error) {
 	case r.Quantity.Sign() <= 0 || r.Limit.Sign() <= 0 || r.Limit.Currency().IsZero():
 		return Intent{}, fmt.Errorf("%w: a limit order needs a positive quantity and limit price", ErrInvalidIntent)
 	}
-	if err := checkMode(r.Mode); err != nil {
-		return Intent{}, err
-	}
-	return Intent{Request: *r, State: StateSubmitted}, nil
-}
-
-// checkMode fails for a mode outside the set, and for draft_only, in which no
-// intent is submitted.
-func checkMode(m fiefs.Mode) error {
-	switch {
-	case !m.Valid():
-		return fmt.Errorf("%w: the fief's mode is one of the four", ErrInvalidIntent)
-	case m == fiefs.ModeDraftOnly:
-		return fmt.Errorf("%w: in draft_only mode no intent is submitted", fiefs.ErrDraftOnly)
-	}
-	return nil
+	return Intent{Request: *r, Origin: origin, State: StateSubmitted}, nil
 }
 
 // Notional returns the intent's quantity times its limit price: the most its
@@ -164,64 +195,73 @@ func (i *Intent) Reject(d *PolicyDecision) (Intent, error) {
 	if d.Outcome != OutcomeDeny {
 		return Intent{}, fmt.Errorf("%w: a rejection needs a deny", ErrDecisionMismatch)
 	}
-	return i.decide(EventReject, d)
+	return i.decide("", EventReject, d)
 }
 
-// Reserve records that the policy allowed the intent, or needs the owner for
-// it, and that the lease reserved its notional under the decision's
-// reservation (D-241).
-func (i *Intent) Reserve(d *PolicyDecision) (Intent, error) {
+// Reserve records that the policy allowed the intent, and that the lease
+// reserved its notional under the decision's reservation (D-241). f is the intent's fief as it is now.
+func (i *Intent) Reserve(d *PolicyDecision, f *fiefs.Fief) (Intent, error) {
 	if err := d.validate(); err != nil {
 		return Intent{}, err
 	}
-	if d.Outcome == OutcomeDeny || d.Reservation == "" {
-		return Intent{}, fmt.Errorf("%w: a reservation needs an allow or a needs-approval naming it", ErrDecisionMismatch)
+	if d.Outcome != OutcomeAllow || d.Reservation == "" {
+		return Intent{}, fmt.Errorf("%w: a reservation needs an allow naming it", ErrDecisionMismatch)
 	}
-	return i.decide(EventReserve, d)
+	mode, err := i.modeIn(f)
+	if err != nil {
+		return Intent{}, err
+	}
+	return i.decide(mode, EventReserve, d)
 }
 
 // AwaitApproval sends a reserved intent to the owner, as approve_each and
-// manual mode always do, and autotrade mode does when the policy needs the
-// owner. In manual mode the owner is shown its order to place by hand.
-func (i *Intent) AwaitApproval() (Intent, error) { return i.move(EventAwaitApproval) }
-
-// AutoApprove routes a reserved intent of a fief in autotrade mode, within
-// the lease and the rules, without the owner. An intent whose policy
-// decision needs approval is refused with ErrDecisionMismatch, and one of a
-// fief in any other mode with a *TransitionError.
-func (i *Intent) AutoApprove() (Intent, error) {
-	if i.Decision.Outcome == OutcomeNeedsApproval {
-		return Intent{}, fmt.Errorf("%w: the policy needs the owner's approval", ErrDecisionMismatch)
-	}
-	return i.move(EventAutoApprove)
+// manual mode always do and no other mode does. In manual mode the owner is
+// shown its order to place by hand. f is the intent's fief as it is now.
+func (i *Intent) AwaitApproval(f *fiefs.Fief) (Intent, error) {
+	return i.moveIn(f, EventAwaitApproval, "")
 }
 
-// Approve routes an intent the owner approved with a passkey, in
-// approve_each or autotrade mode.
-func (i *Intent) Approve() (Intent, error) { return i.move(EventApprove) }
+// AutoApprove routes a reserved intent whose fief f is in autotrade mode now,
+// within the lease and the rules, without the owner. One of a fief in any
+// other mode is refused with a *TransitionError, and one of a fief that isn't
+// active with fiefs.ErrNotActive.
+func (i *Intent) AutoApprove(f *fiefs.Fief) (Intent, error) {
+	return i.moveIn(f, EventAutoApprove, RouteBroker)
+}
 
-// PlaceByHand records that the owner placed a manual-mode intent's order by
-// hand at the institution: it is routed, and its order starts once it is
-// handed in (HandIn). Its reservation stays until then.
-func (i *Intent) PlaceByHand() (Intent, error) { return i.move(EventPlaceByHand) }
+// Approve routes an awaiting intent the owner approved with a passkey, whose
+// fief f is in approve_each mode now, or in autotrade since the mode was raised
+// while the intent awaited the owner: a raise never routes it for them (P-75).
+func (i *Intent) Approve(f *fiefs.Fief) (Intent, error) {
+	return i.moveIn(f, EventApprove, RouteBroker)
+}
+
+// PlaceByHand records that the owner placed an awaiting intent's order by hand
+// at the institution, its fief f being in manual mode now, or the intent being
+// a sell-all's of an account with no trading connection, whatever f's mode:
+// it is routed, and its order starts once it is handed in (HandIn). Its
+// reservation stays until then.
+func (i *Intent) PlaceByHand(f *fiefs.Fief) (Intent, error) {
+	return i.moveIn(f, EventPlaceByHand, RouteByHand)
+}
 
 // Deny ends an intent the owner denied, or in manual mode dismissed without
 // placing it; its reservation is to release.
-func (i *Intent) Deny() (Intent, error) { return i.move(EventDeny) }
+func (i *Intent) Deny() (Intent, error) { return i.move("", EventDeny) }
 
 // Expire ends an intent whose approval expired, or that expired before it
 // was routed; its reservation is released outright. A routed intent's
 // expiry cancels its order: CancelBeforeAccept, or Order.Expire.
-func (i *Intent) Expire() (Intent, error) { return i.move(EventExpire) }
+func (i *Intent) Expire() (Intent, error) { return i.move("", EventExpire) }
 
 // Kill ends an intent awaiting approval or not yet routed, as a kill does
 // (D-245); its reservation is released outright. A routed intent's kill
 // cancels its order: CancelBeforeAccept, or Order.Kill.
-func (i *Intent) Kill() (Intent, error) { return i.move(EventKill) }
+func (i *Intent) Kill() (Intent, error) { return i.move("", EventKill) }
 
 // BrokerReject ends a routed intent the broker refused; its reservation is
 // released outright.
-func (i *Intent) BrokerReject() (Intent, error) { return i.move(EventBrokerReject) }
+func (i *Intent) BrokerReject() (Intent, error) { return i.move("", EventBrokerReject) }
 
 // Accept returns the working order the broker accepted for a routed intent,
 // which must be for the intent's quantity and limit price (D-249's link from
@@ -233,8 +273,8 @@ func (i *Intent) Accept(o *Order) (Order, error) {
 	return i.start(EventBrokerAccept, o)
 }
 
-// HandIn returns the working order of a routed intent of a fief in manual
-// mode, which the owner placed by hand: the order under the ID its import
+// HandIn returns the working order of an intent the owner placed by hand,
+// whatever its fief's mode became since: the order under the ID its import
 // gives it, for the intent's quantity and limit price, whose fills, handed
 // in, are booked against the intent's reservation as a routed order's are.
 // Which imported transaction is the order is decided outside this package,
@@ -256,9 +296,9 @@ func (i *Intent) CancelBeforeAccept(event Event) (Order, error) {
 // start returns the order the intent starts on event.
 func (i *Intent) start(event Event, o *Order) (Order, error) {
 	if i.State != StateRouted {
-		return Order{}, &TransitionError{Mode: i.Mode, From: i.State, Event: event}
+		return Order{}, &TransitionError{Route: i.Route, From: i.State, Event: event}
 	}
-	state, err := OrderStart(i.Mode, event)
+	state, err := OrderStart(i.Route, event)
 	if err != nil {
 		return Order{}, err
 	}
@@ -267,9 +307,9 @@ func (i *Intent) start(event Event, o *Order) (Order, error) {
 	return out, nil
 }
 
-// decide applies event and records d.
-func (i *Intent) decide(event Event, d *PolicyDecision) (Intent, error) {
-	next, err := i.move(event)
+// decide applies event under mode and records d.
+func (i *Intent) decide(mode fiefs.Mode, event Event, d *PolicyDecision) (Intent, error) {
+	next, err := i.move(mode, event)
 	if err != nil {
 		return Intent{}, err
 	}
@@ -278,9 +318,42 @@ func (i *Intent) decide(event Event, d *PolicyDecision) (Intent, error) {
 	return next, nil
 }
 
-// move applies event to the intent's state.
-func (i *Intent) move(event Event) (Intent, error) {
-	to, err := Transition(i.Mode, i.State, event)
+// modeIn returns the mode that gives the intent its path now: its fief f's,
+// which must be active, the only state its agent's intents are accepted in
+// (D-239). A sell-all's intent isn't the agent's, so neither f's mode nor its
+// state applies: one that awaits the owner is one of an account with no
+// trading connection (SellAll), and takes the manual path.
+func (i *Intent) modeIn(f *fiefs.Fief) (fiefs.Mode, error) {
+	switch {
+	case f == nil || f.ID != i.Fief:
+		return "", ErrWrongFief
+	case i.Origin == OriginSellAll:
+		return fiefs.ModeManual, nil
+	case f.State != fiefs.StateActive:
+		return "", fmt.Errorf("%w: %s", fiefs.ErrNotActive, f.State)
+	}
+	return f.Mode, nil
+}
+
+// moveIn applies event under the mode the fief f has now, and records the
+// route if the event routes the intent.
+func (i *Intent) moveIn(f *fiefs.Fief, event Event, route Route) (Intent, error) {
+	mode, err := i.modeIn(f)
+	if err != nil {
+		return Intent{}, err
+	}
+	next, err := i.move(mode, event)
+	if err != nil {
+		return Intent{}, err
+	}
+	next.Route = route
+	return next, nil
+}
+
+// move applies event to the intent's state under mode, empty for an event no
+// mode changes.
+func (i *Intent) move(mode fiefs.Mode, event Event) (Intent, error) {
+	to, err := Transition(mode, i.State, event)
 	if err != nil {
 		return Intent{}, err
 	}

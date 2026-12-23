@@ -163,25 +163,34 @@ func (f *Fief) ChangeLease(l Lease, by Approval) (Fief, error) {
 	return next, nil
 }
 
-// ChangeMode changes an active or suspended fief's mode to to. Raising it,
-// giving the agent more autonomy (Mode.Raises), needs the owner's passkey
-// approval by, like a lease change, and fails with ErrApprovalNeeded
-// without one; lowering it is free and takes effect at once, with no
-// waiting period. A mode outside the set fails with ErrInvalidFief. A
-// suspended fief stays suspended, for the same cause.
-func (f *Fief) ChangeMode(to Mode, by Approval) (Fief, error) {
+// ChangeMode changes an active or suspended fief's mode to to, and returns
+// what that does to its agent's intents not yet routed. This package doesn't
+// know intents: execution.ChangeMode calls this and applies the effect, and is
+// what a caller uses.
+//
+// Raising the mode, giving the agent more autonomy (Mode.Raises), needs the
+// owner's passkey approval by, like a lease change, and fails with
+// ErrApprovalNeeded without one; lowering it is free and takes effect at
+// once, with no waiting period. A mode outside the set fails with
+// ErrInvalidFief. A suspended fief's mode is only lowered here, and it stays
+// suspended for the same cause: raising it fails with ErrNotActive, approved
+// or not, since only its reactivation may (Reactivation.Mode).
+func (f *Fief) ChangeMode(to Mode, by Approval) (Fief, PendingEffect, error) {
 	next, err := f.move(EventChangeMode)
 	if err != nil {
-		return Fief{}, err
+		return Fief{}, "", err
 	}
-	if !to.Valid() {
-		return Fief{}, fmt.Errorf("%w: unknown mode", ErrInvalidFief)
-	}
-	if f.Mode.Raises(to) && by == "" {
-		return Fief{}, fmt.Errorf("%w: raising the mode", ErrApprovalNeeded)
+	raises := f.Mode.Raises(to)
+	switch {
+	case !to.Valid():
+		return Fief{}, "", fmt.Errorf("%w: unknown mode", ErrInvalidFief)
+	case raises && f.State == StateSuspended:
+		return Fief{}, "", fmt.Errorf("%w: a suspended fief's mode is raised only by its reactivation", ErrNotActive)
+	case raises && by == "":
+		return Fief{}, "", fmt.Errorf("%w: raising the mode", ErrApprovalNeeded)
 	}
 	next.Mode = to
-	return next, nil
+	return next, f.Mode.EffectOf(to), nil
 }
 
 // Suspend suspends an active fief for one of D-239's causes.
@@ -197,19 +206,25 @@ func (f *Fief) Suspend(why Suspension) (Fief, error) {
 	return next, nil
 }
 
-// Reapprove makes a suspended fief active again, on the owner's approval,
-// with nothing else in the step: ReapproveWith with no top-up and no
-// restoring, so it fails with ErrNotSettled while one of orders is not
+// Reapprove makes a suspended fief active again, on the owner's passkey
+// approval by, with nothing else in the step: ReapproveWith with the fief's
+// mode kept, no top-up and no restoring, so it fails with ErrNotSettled while one of orders is not
 // confirmed done or a reservation is open, and with ErrExitUncovered while a
 // holding lacks its exit-fee reserve.
-func (f *Fief) Reapprove(orders []BrokerOrder) (Fief, error) {
-	next, _, err := f.ReapproveWith(&Reactivation{}, orders)
+func (f *Fief) Reapprove(by Approval, orders []BrokerOrder) (Fief, error) {
+	next, _, err := f.ReapproveWith(&Reactivation{Approval: by}, orders)
 	return next, err
 }
 
 // Reactivation is what the owner approves with a suspended fief's
-// reactivation besides the reactivation itself (D-236, D-237, D-241).
+// reactivation, and the approval itself (D-236, D-237, D-239, D-241).
 type Reactivation struct {
+	// Approval is the owner's passkey approval of the reactivation and of
+	// everything in it.
+	Approval Approval
+	// Mode is the mode the fief is active again in, higher or lower than the
+	// one it was suspended in, since the approval covers it. Empty keeps it.
+	Mode Mode
 	// TopUp is a top-up the owner approved in the same step, booked first:
 	// it fills the shortfall (Budget.TopUp), and the exit-fee reserve is
 	// then restored from what is available. Zero for none.
@@ -219,8 +234,10 @@ type Reactivation struct {
 	Restore bool
 }
 
-// ReapproveWith makes a suspended fief active again, on the owner's approval
-// of r with it. Like HandOver, it fails with ErrNotSettled unless every one of
+// ReapproveWith makes a suspended fief active again, on the owner's passkey
+// approval of r, which it fails with ErrApprovalNeeded without, and in r's
+// mode if it sets one; no intent of the fief is then left to carry over, since
+// it needs every reservation closed. Like HandOver, it fails with ErrNotSettled unless every one of
 // orders, the fief's orders, is confirmed done, cancelled, filled or
 // reconciled, and while a reservation is still open: a fief is reactivated
 // only from settled books, so the exit-fee reserve it checks and restores is
@@ -236,6 +253,9 @@ type Reactivation struct {
 func (f *Fief) ReapproveWith(r *Reactivation, orders []BrokerOrder) (Fief, kernel.Money, error) {
 	next, err := f.move(EventReapprove)
 	if err != nil {
+		return Fief{}, kernel.Money{}, err
+	}
+	if next.Mode, err = f.reactivatedMode(r); err != nil {
 		return Fief{}, kernel.Money{}, err
 	}
 	if bad := f.settledOrders(orders); bad != nil {
@@ -398,6 +418,20 @@ func (f *Fief) TopUp(amount kernel.Money) (Fief, kernel.Money, error) {
 	next := *f
 	next.Budget = budget
 	return next, rest, nil
+}
+
+// reactivatedMode returns the mode a reactivation r leaves the fief in, and
+// fails without the owner's approval or for a mode outside the set.
+func (f *Fief) reactivatedMode(r *Reactivation) (Mode, error) {
+	switch {
+	case r.Approval == "":
+		return "", fmt.Errorf("%w: a reactivation", ErrApprovalNeeded)
+	case r.Mode == "":
+		return f.Mode, nil
+	case !r.Mode.Valid():
+		return "", fmt.Errorf("%w: unknown mode", ErrInvalidFief)
+	}
+	return r.Mode, nil
 }
 
 // withReservation applies a reservation to an active fief's budget, unless

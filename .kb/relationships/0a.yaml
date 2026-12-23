@@ -1448,3 +1448,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-49ca9d6f499d
+  - type: specified_by
+    from: REQ-plugins-cli-install-version
+    to: SCEN-plugins-cli-install-picks-version
+    created_at: 2026-12-22T23:49:32.890Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-001a2f927101
+  - type: constrains
+    from: REQ-plugins-cli-install-version
+    to: FACT-SUBJECT-BDF67386A1A22E37
+    created_at: 2026-12-22T23:57:11.238Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6d5c814b06f
+  - type: requires_property
+    from: REQ-plugins-cli-install-version
+    to: FACT-PROP-PLUGINS-INSTALL-BY-NAME-AND-VERSION
+    created_at: 2026-12-22T23:57:11.375Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7382aa3fb993
+  - type: requires_property
+    from: REQ-plugins-cli-install-version
+    to: FACT-PROP-PLUGINS-INSTALL-REFUSES-VERSION-WITH-IMAGE
+    created_at: 2026-12-22T23:57:11.468Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1716694d8cbf
+  - type: covered_by
+    from: SYM-m1-execution-sellall-unsoldof
+    to: TEST-execution-mode
+    created_at: 2026-12-23T10:00:44.449Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-665b728c9d12
+  - type: implements
+    from: SYM-m1-execution-sellall-unsoldof
+    to: REQ-fiefs-sell-all
+    created_at: 2026-12-23T10:00:44.550Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ecd2bf58323

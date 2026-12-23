@@ -1112,3 +1112,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f9e917573631
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-testchangemodeleavesthesellall
+    to: TEST-execution-mode
+    created_at: 2026-12-23T10:02:55.495Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b70b99d415f6
+  - type: executable_for
+    from: SYM-m1-execution-rules-test-rulestate
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:28:16.216Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c5334fb0484

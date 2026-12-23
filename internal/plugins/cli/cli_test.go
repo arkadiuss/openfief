@@ -283,6 +283,10 @@ func TestRun(t *testing.T) {
 			name: "an owner's GitHub signer by subject alone is refused (D-187)",
 			args: []string{"plugin", "install", ownerImage, "--print", "--trusted-signers", "unpinned.json"}, wantErr: plugins.ErrInvalidSigner,
 		},
+		{
+			name: "--version goes with a catalog name, not an image (D-90)", args: []string{"plugin", "install", sampleImage, "--version", "1.0", "--print"},
+			wantErr: plugins.ErrVersionOfImage,
+		},
 		{name: "cluster unreachable", args: []string{"plugin", "install", sampleImage}, wantErr: errNoCluster},
 		{name: "missing config file", args: []string{"plugin", "install", sampleImage, "--config", "nope.json"}, cluster: installed(), wantErr: fs.ErrNotExist},
 		{

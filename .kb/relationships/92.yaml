@@ -1266,3 +1266,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-04ab29397d98
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-testchangemoderefuses
+    to: TEST-execution-mode
+    created_at: 2026-12-23T10:02:50.659Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb91ab80afe8
+  - type: covered_by
+    from: SYM-m1-execution-rules-haslimit
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:27:33.182Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d47e40484f1e
+  - type: implements
+    from: SYM-m1-execution-rules-haslimit
+    to: REQ-execution-rule-types
+    created_at: 2026-12-23T10:27:33.235Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad16354804e8

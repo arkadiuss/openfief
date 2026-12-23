@@ -10,7 +10,7 @@ import (
 )
 
 // TestNewPolicyDecision checks which decisions are well formed: every
-// outcome carries a policy version, a deny or a needs-approval names the rule
+// outcome carries a policy version, a deny names the rule
 // that made it (D-242), and no rule is empty or named twice.
 func TestNewPolicyDecision(t *testing.T) {
 	t.Parallel()
@@ -24,9 +24,8 @@ func TestNewPolicyDecision(t *testing.T) {
 		{"an allow with no rule", execution.OutcomeAllow, "policy-7", nil, false},
 		{"an allow naming the rules it passed", execution.OutcomeAllow, "policy-7", []execution.RuleID{"scope.instrument", "price-band"}, false},
 		{"a deny naming its rule", execution.OutcomeDeny, "policy-7", []execution.RuleID{"order.limit-only"}, false},
-		{"a needs-approval naming its tier", execution.OutcomeNeedsApproval, "policy-7", []execution.RuleID{"tier.above-500"}, false},
 		{"a deny naming no rule", execution.OutcomeDeny, "policy-7", nil, true},
-		{"a needs-approval naming no rule", execution.OutcomeNeedsApproval, "policy-7", nil, true},
+		{"an outcome that asks for the owner's approval", "needs_approval", "policy-7", []execution.RuleID{"r"}, true},
 		{"no policy version", execution.OutcomeAllow, "", nil, true},
 		{"an unknown outcome", "maybe", "policy-7", []execution.RuleID{"r"}, true},
 		{"an empty rule ID", execution.OutcomeDeny, "policy-7", []execution.RuleID{""}, true},
@@ -49,7 +48,7 @@ func TestNewPolicyDecision(t *testing.T) {
 	}
 }
 
-// TestWithReservation checks that an allow or a needs-approval names the
+// TestWithReservation checks that an allow names the
 // lease's reservation (P-26) and a deny never does.
 func TestWithReservation(t *testing.T) {
 	t.Parallel()
@@ -86,15 +85,13 @@ var errRule = errors.New("unreadable parameters")
 
 // TestPolicyEvaluate checks how a fief's rules make one policy decision
 // (D-242), which keeps the IDs of the rules that made it: a deny names every
-// rule that denied, a needs-approval every rule that needs the owner, and an
-// allow every rule it passed. A rule that fails, decides something outside
+// rule that denied, and an allow every rule it passed. A rule that fails, decides something outside
 // the set, has no ID or version, or shares its ID fails the evaluation
 // closed (D-248).
 func TestPolicyEvaluate(t *testing.T) {
 	t.Parallel()
 	allowA, allowB := rule("scope.instrument", execution.OutcomeAllow, nil), rule("price-band", execution.OutcomeAllow, nil)
 	denyC, denyD := rule("order.limit-only", execution.OutcomeDeny, nil), rule("max-notional", execution.OutcomeDeny, nil)
-	needsE := rule("tier.new-instrument", execution.OutcomeNeedsApproval, nil)
 	tests := []struct {
 		name    string
 		rules   []execution.Rule
@@ -104,9 +101,9 @@ func TestPolicyEvaluate(t *testing.T) {
 	}{
 		{"no rules", nil, execution.OutcomeAllow, nil, false},
 		{"every rule allows", []execution.Rule{allowA, allowB}, execution.OutcomeAllow, []execution.RuleID{"scope.instrument", "price-band"}, false},
-		{"one needs the owner", []execution.Rule{allowA, needsE, allowB}, execution.OutcomeNeedsApproval, []execution.RuleID{"tier.new-instrument"}, false},
-		{"denies outrank the owner", []execution.Rule{denyC, needsE, allowA, denyD}, execution.OutcomeDeny, []execution.RuleID{"order.limit-only", "max-notional"}, false},
+		{"denies outrank allows", []execution.Rule{denyC, allowA, denyD}, execution.OutcomeDeny, []execution.RuleID{"order.limit-only", "max-notional"}, false},
 		{"a rule fails", []execution.Rule{allowA, rule("broken", "", errRule)}, "", nil, true},
+		{"a rule asks for the owner's approval", []execution.Rule{allowA, rule("tier", "needs_approval", nil)}, "", nil, true},
 		{"a rule decides outside the set", []execution.Rule{rule("maybe", "maybe", nil)}, "", nil, true},
 		{"a rule with no ID", []execution.Rule{rule("", execution.OutcomeAllow, nil)}, "", nil, true},
 		{"a rule with no version", []execution.Rule{execution.RuleFunc{RuleID: "v"}}, "", nil, true},
@@ -137,13 +134,13 @@ func TestRuleReadsItsParameters(t *testing.T) {
 	f := activeFief(t)
 	band := execution.RuleFunc{RuleID: "price-band", RuleVersion: "2", Fn: func(params execution.RuleParams, _ *execution.Intent, s *execution.RuleState) (execution.Outcome, error) {
 		if params["width"] == "5%" && s.Fief.Mode == fiefs.ModeAutotrade {
-			return execution.OutcomeNeedsApproval, nil
+			return execution.OutcomeDeny, nil
 		}
 		return execution.OutcomeAllow, nil
 	}}
 	p := execution.Policy{Version: "policy-9", Rules: []execution.Rule{band}, Params: map[execution.RuleID]execution.RuleParams{"price-band": {"width": "5%"}}}
 	got, err := p.Evaluate(intentIn(t, execution.StateSubmitted), &execution.RuleState{Fief: f})
-	if err != nil || got.Outcome != execution.OutcomeNeedsApproval || band.Version() != "2" {
-		t.Fatalf("Evaluate = %+v, %v; want a needs-approval", got, err)
+	if err != nil || got.Outcome != execution.OutcomeDeny || band.Version() != "2" {
+		t.Fatalf("Evaluate = %+v, %v; want a deny", got, err)
 	}
 }

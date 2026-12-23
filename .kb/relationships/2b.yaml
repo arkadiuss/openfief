@@ -1336,17 +1336,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4fdd21f34dd7
-  - type: implements
-    from: SYM-m1-fiefs-settings-terms-checkgains
-    to: REQ-fiefs-gains-swept
-    created_at: 2026-12-23T08:51:24.170Z
+  - type: executable_for
+    from: SYM-m1-fiefs-sellall-test-holdingtwo
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-23T09:59:29.349Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-a8b82c3d16b4
-  - type: covered_by
-    from: SYM-m1-fiefs-settings-terms-checkgains
-    to: TEST-fiefs-settings
-    created_at: 2026-12-23T08:51:24.243Z
+    id: rel-af858b9e4850
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-sellallintents
+    to: TEST-execution-mode
+    created_at: 2026-12-23T10:03:20.063Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-9d735ae1c6c8
+    id: rel-fde4307e6709

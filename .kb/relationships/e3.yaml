@@ -1273,3 +1273,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-faa1f0809d44
+  - type: executable_for
+    from: SYM-m1-execution-rules-test-ago
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:28:00.119Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ae4bf10d45c1

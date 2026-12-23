@@ -1119,3 +1119,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-337dfcd726df
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-afterlowering
+    to: TEST-execution-mode
+    created_at: 2026-12-23T10:02:15.235Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41882d5ba76b

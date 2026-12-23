@@ -70,7 +70,7 @@ func TestUpgradeRefusesSharedSecret(t *testing.T) {
 	ctx := context.Background()
 	store := installSamples(t)
 	in := installer(t)
-	p, err := in.Prepare(ctx, app.InstallRequest{Arg: "sample", Name: "sample"})
+	p, err := in.Prepare(ctx, &app.InstallRequest{Arg: "sample", Name: "sample"})
 	if err != nil {
 		t.Fatalf("prepare sample: %v", err)
 	}

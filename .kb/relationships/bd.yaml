@@ -1231,3 +1231,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-83cc452d96cd
+  - type: executable_for
+    from: SYM-m1-fiefs-tuning-test-sweeping
+    to: TEST-fiefs-tuning
+    created_at: 2026-12-23T09:58:08.390Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c6775d2a3f4

@@ -2,23 +2,24 @@
 title: An intent follows the path of its fief's mode along D-249's edges and every other transition is refused with a typed error
 status: open
 firmness: exploratory
-semantic_text: An intent and its order move only along the edges of D-249's two machines, the intent's path set by the mode its fief had when it was submitted, and every other transition is refused with a typed transition error; in draft_only mode no intent is submitted; in approve_each and manual mode a reserved intent awaits the owner, who approves it in approve_each and places it by hand in manual, and in autotrade mode it is routed without the owner unless its policy needs the owner; a manual intent's order starts working when the owner hands it in with the intent's quantity and limit, and its fills are booked as a routed order's are, with no matching of imported transactions; a kill or expiry releases an unrouted reservation outright and cancels a routed or working order, releasing only what the broker confirms unfilled; a rejection carries a deny, a reservation an allow or needs-approval naming it, and an intent whose policy needs the owner is never auto-approved.
+semantic_text: An intent and its order move only along the edges of D-249's two machines, the intent's path set by its fief's mode, and every other transition is refused with a typed transition error; in draft_only mode no intent is submitted; in approve_each and manual mode a reserved intent awaits the owner, who approves it in approve_each and places it by hand in manual, and in autotrade mode it is routed without the owner; an order placed by hand starts working when the owner hands it in with the intent's quantity and limit, and its fills are booked as a routed order's are, with no matching of imported transactions; a kill or expiry releases an unrouted reservation outright and cancels a routed or working order, releasing only what the broker confirms unfilled; a rejection carries a deny and a reservation an allow naming it.
 tags:
   - control-plane
   - decision:D-249
   - decision:D-235
+  - decision:D-242
 origin:
   kind: agent
-  ref: Author decisions D-235 to D-249 in section 4 of docs/DESIGN.md (branch ccr-10de05b3-q4kiz2), with the coordinator session's rulings on manual mode (P-70 not decided) and price bands (P-71 not decided), 2026-12-23
-  recorded_at: '2026-12-23T08:49:28.448Z'
+  ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
+  recorded_at: '2026-12-23T09:53:31.268Z'
 semantic_inventory:
-  - claim_key: CLAIM-69DDF2655A53A90D
-    claim_text: An intent and its order move only along the edges of D-249's two machines, the intent's path set by the mode its fief had when it was submitted, and every other transition is refused with a typed transition error
-    role: normative
-    status: ontology_gap
+  - claim_key: CLAIM-E17B3A4B2895F4D5
+    claim_text: An intent and its order move only along the edges of D-249's two machines, the intent's path set by its fief's mode, and every other transition is refused with a typed transition error
+    role: descriptive
+    status: missing
     span:
       start: 0
-      end: 212
+      end: 184
     subjects:
       - execution.intent_lifecycle
   - claim_key: CLAIM-07480E485D3C83DA
@@ -26,26 +27,26 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 214
-      end: 255
+      start: 186
+      end: 227
     subjects:
       - execution.intent_lifecycle
-  - claim_key: CLAIM-9E416E54C50DE390
-    claim_text: in approve_each and manual mode a reserved intent awaits the owner, who approves it in approve_each and places it by hand in manual, and in autotrade mode it is routed without the owner unless its policy needs the owner
-    role: exception
-    status: ontology_gap
+  - claim_key: CLAIM-06169C3F6040B6C7
+    claim_text: in approve_each and manual mode a reserved intent awaits the owner, who approves it in approve_each and places it by hand in manual, and in autotrade mode it is routed without the owner
+    role: descriptive
+    status: missing
     span:
-      start: 257
-      end: 476
+      start: 229
+      end: 414
     subjects:
       - execution.intent_lifecycle
-  - claim_key: CLAIM-33C7EE90B30701AF
-    claim_text: a manual intent's order starts working when the owner hands it in with the intent's quantity and limit, and its fills are booked as a routed order's are, with no matching of imported transactions
+  - claim_key: CLAIM-F0EABA2B0DF2D06D
+    claim_text: an order placed by hand starts working when the owner hands it in with the intent's quantity and limit, and its fills are booked as a routed order's are, with no matching of imported transactions
     role: normative
     status: ontology_gap
     span:
-      start: 478
-      end: 673
+      start: 416
+      end: 611
     subjects:
       - execution.intent_lifecycle
   - claim_key: CLAIM-EC5F95E848188E5F
@@ -53,34 +54,34 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 675
-      end: 821
+      start: 613
+      end: 759
     subjects:
       - execution.intent_lifecycle
-  - claim_key: CLAIM-87F5AB9C59C4F577
-    claim_text: a rejection carries a deny, a reservation an allow or needs-approval naming it, and an intent whose policy needs the owner is never auto-approved
+  - claim_key: CLAIM-581CA44FFED678FD
+    claim_text: a rejection carries a deny and a reservation an allow naming it
     role: descriptive
     status: missing
     span:
-      start: 823
-      end: 968
+      start: 761
+      end: 824
     subjects:
       - execution.intent_lifecycle
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 27123da19a78088d7b0c392bf76bd019aea7f67b5e5a80ba939052a0577799ce
+semantic_source_hash: 882b0bbbd205f12e653da256baf47644b5407b6b56e786c1178e8c48d885974b
 logic_claims:
-  - CLAIM-69DDF2655A53A90D
+  - CLAIM-E17B3A4B2895F4D5
   - CLAIM-07480E485D3C83DA
-  - CLAIM-9E416E54C50DE390
-  - CLAIM-33C7EE90B30701AF
+  - CLAIM-06169C3F6040B6C7
+  - CLAIM-F0EABA2B0DF2D06D
   - CLAIM-EC5F95E848188E5F
-  - CLAIM-87F5AB9C59C4F577
+  - CLAIM-581CA44FFED678FD
 id: REQ-execution-lifecycle
 type: req
 rationale: Reason not stated beyond the decisions' own text
 ---
-An intent and its order move only along the edges of D-249's two machines, the intent's path set by the mode its fief had when it was submitted, and every other transition is refused with a typed transition error; in draft_only mode no intent is submitted; in approve_each and manual mode a reserved intent awaits the owner, who approves it in approve_each and places it by hand in manual, and in autotrade mode it is routed without the owner unless its policy needs the owner; a manual intent's order starts working when the owner hands it in with the intent's quantity and limit, and its fills are booked as a routed order's are, with no matching of imported transactions; a kill or expiry releases an unrouted reservation outright and cancels a routed or working order, releasing only what the broker confirms unfilled; a rejection carries a deny, a reservation an allow or needs-approval naming it, and an intent whose policy needs the owner is never auto-approved.
+An intent and its order move only along the edges of D-249's two machines, the intent's path set by its fief's mode, and every other transition is refused with a typed transition error; in draft_only mode no intent is submitted; in approve_each and manual mode a reserved intent awaits the owner, who approves it in approve_each and places it by hand in manual, and in autotrade mode it is routed without the owner; an order placed by hand starts working when the owner hands it in with the intent's quantity and limit, and its fills are booked as a routed order's are, with no matching of imported transactions; a kill or expiry releases an unrouted reservation outright and cancels a routed or working order, releasing only what the broker confirms unfilled; a rejection carries a deny and a reservation an allow naming it.
 
 ## Context
 
@@ -92,6 +93,6 @@ Reason not stated beyond the decisions' own text
 >
 > Manual: for an account with no trading connection. OpenFief shows the order, the owner places it by hand at the institution, and it is matched when the import arrives.
 >
-> Coordinator: build the state path only (reserved, awaiting, routed on placed by hand, then booking a fill handed in); matching an imported transaction is only proposed (P-70), so write no matcher.
+> A rule allows or denies; none asks for the owner's approval, which only the fief's mode does (D-235).
 
-D-249, D-235, docs/DESIGN.md.
+D-249, D-235, D-242, docs/DESIGN.md and docs/proposals/control-plane.md.

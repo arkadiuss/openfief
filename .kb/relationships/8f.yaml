@@ -1056,3 +1056,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e2ec8e77f71a
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-testhandinafterthemodechanged
+    to: TEST-execution-mode
+    created_at: 2026-12-23T10:03:00.398Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aca4fee4883f

@@ -1294,3 +1294,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-30ac76cd0c30
+  - type: covered_by
+    from: SYM-m1-fiefs-settings-mode-effectof
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T09:55:22.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79f5220611c8
+  - type: covered_by
+    from: SYM-m1-fiefs-settings-mode-effectof
+    to: TEST-execution-mode
+    created_at: 2026-12-23T09:55:22.356Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-37f90430d3aa
+  - type: implements
+    from: SYM-m1-fiefs-settings-mode-effectof
+    to: REQ-execution-mode-at-routing
+    created_at: 2026-12-23T09:55:22.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dfd7db4fa966
+  - type: executable_for
+    from: SYM-m1-fiefs-sellall-test-decimalof
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-23T09:59:00.130Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f60f30ba942

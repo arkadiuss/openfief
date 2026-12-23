@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-plugins-cli-install",
+  "sourceFile": "internal/plugins/install.go",
+  "symbol": "ResolveInstallSource",
+  "verdict": "keeps",
+  "note": "Only the refusal's text changes, to name --version; a shared name is still refused.",
+  "statementHash": "sha256:d2c36cf28f47c37429afa3a326256f32a130066baf29bc594937597cf0ccbaef",
+  "codeHash": "sha256:5fc978f98ffba25665b41162a20cf9d37c3e82ffdcbb45d11c12624f5ca4bdad",
+  "startLine": 43,
+  "endLine": 73,
+  "recordedAt": "2026-12-23T08:32:34.510Z"
+}

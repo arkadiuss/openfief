@@ -424,7 +424,7 @@ func (b *Budget) payFee(r *Reservation, s *Sale, fees FeeSchedule) ([]Breach, er
 // claimed, and their share of its exit-fee reserve is released with them.
 func (b *Budget) takeUnits(r *Reservation, sold kernel.Quantity) error {
 	if extra := fewer(sold, r.Units); extra.Sign() > 0 {
-		free := b.freeUnits(r.Instrument)
+		free := b.FreeUnits(r.Instrument)
 		taken, err := share(b.ExitReserve(r.Instrument), smallerQuantity(extra, free), free)
 		if err != nil {
 			return err

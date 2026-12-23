@@ -1147,3 +1147,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4ea13e634552
+  - type: specified_by
+    from: REQ-fiefs-sale-price
+    to: SCEN-fiefs-sale-price
+    created_at: 2026-12-23T09:53:25.913Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f2519d8f414
+  - type: covered_by
+    from: SYM-m1-execution-rules-builtinrules
+    to: TEST-execution-rules
+    created_at: 2026-12-23T10:26:24.217Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3d54dfba478
+  - type: implements
+    from: SYM-m1-execution-rules-builtinrules
+    to: REQ-execution-rule-types
+    created_at: 2026-12-23T10:26:24.264Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-481d8b0044a4

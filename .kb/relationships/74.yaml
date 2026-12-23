@@ -1588,3 +1588,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d43ac7d9fef3
+  - type: covered_by
+    from: SYM-m1-fiefs-tuning-valuation
+    to: TEST-fiefs-tuning
+    created_at: 2026-12-23T09:55:55.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f4ba71bb3bf
+  - type: implements
+    from: SYM-m1-fiefs-tuning-valuation
+    to: REQ-fiefs-settings-change
+    created_at: 2026-12-23T09:55:55.610Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03a9930ab618

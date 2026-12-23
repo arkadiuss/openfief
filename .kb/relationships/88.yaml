@@ -1028,3 +1028,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f1fe24327645
+  - type: specified_by
+    from: REQ-execution-mode-at-routing
+    to: SCEN-execution-mode-at-routing
+    created_at: 2026-12-23T09:53:21.128Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-718cfc052a60

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-plugins-cli-install",
+  "sourceFile": "internal/plugins/cli/cli.go",
+  "symbol": "parseFlags",
+  "verdict": "keeps",
+  "note": "Parses --version for install only; the flow that verifies, shows and asks is unchanged.",
+  "statementHash": "sha256:d2c36cf28f47c37429afa3a326256f32a130066baf29bc594937597cf0ccbaef",
+  "codeHash": "sha256:1b748cd3a4c47510b2c60bea0bf7c0962fe45e6eeb05939e9153983f36538e81",
+  "startLine": 147,
+  "endLine": 192,
+  "recordedAt": "2026-12-23T08:32:34.510Z"
+}

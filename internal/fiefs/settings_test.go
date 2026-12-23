@@ -7,7 +7,6 @@ import (
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	"github.com/arkadiuss/openfief/internal/kernel"
-	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
 // activeWith returns a fief with a 5,000 PLN lease the owner approved with
@@ -107,52 +106,136 @@ func TestApproveRefuses(t *testing.T) {
 	}
 }
 
-// TestChangeMode checks every change of mode between the four, with and
-// without the owner's passkey approval: raising the agent's autonomy
-// (draft_only < manual < approve_each < autotrade) needs it, lowering it or
-// keeping it does not, and a refused change leaves the fief as it was
-// (D-235, D-244).
+// effects is what each lowering of the mode does to the agent's intents not
+// yet routed, written out; every pair missing is a raise or no change.
+func effects() map[[2]fiefs.Mode]fiefs.PendingEffect {
+	return map[[2]fiefs.Mode]fiefs.PendingEffect{
+		{fiefs.ModeAutotrade, fiefs.ModeApproveEach}: fiefs.PendingAwaits,
+		{fiefs.ModeAutotrade, fiefs.ModeManual}:      fiefs.PendingAwaits,
+		{fiefs.ModeAutotrade, fiefs.ModeDraftOnly}:   fiefs.PendingReleased,
+		{fiefs.ModeApproveEach, fiefs.ModeManual}:    fiefs.PendingAwaits,
+		{fiefs.ModeApproveEach, fiefs.ModeDraftOnly}: fiefs.PendingReleased,
+		{fiefs.ModeManual, fiefs.ModeDraftOnly}:      fiefs.PendingReleased,
+	}
+}
+
+// TestChangeMode checks every change of mode between the four, of an active
+// and of a suspended fief, with and without the owner's passkey approval:
+// raising the agent's autonomy (draft_only < manual < approve_each <
+// autotrade) needs it, and is refused in suspended even with it; lowering it
+// or keeping it needs none in either state; the change says what it does to
+// intents not yet routed; and a refused change leaves the fief as it was
+// (D-235, D-239, D-244).
 func TestChangeMode(t *testing.T) {
 	t.Parallel()
 	for i, from := range fiefs.Modes() {
 		for j, to := range fiefs.Modes() {
 			for _, by := range []fiefs.Approval{"", "passkey-1"} {
+				var inActive, inSuspended error
+				if j > i {
+					inSuspended = fiefs.ErrNotActive
+				}
+				if j > i && by == "" {
+					inActive = fiefs.ErrApprovalNeeded
+				}
 				t.Run(fmt.Sprintf("%s to %s approved %t", from, to, by != ""), func(t *testing.T) {
 					t.Parallel()
-					checkModeChange(t, from, to, by, j > i)
+					active := activeWith(t, &fiefs.Terms{Mode: from})
+					checkModeChange(t, active, to, by, inActive)
+					checkModeChange(t, then(t)(active.Suspend(fiefs.SuspensionKill)), to, by, inSuspended)
 				})
 			}
 		}
 	}
 }
 
-// checkModeChange changes an active fief's mode, first from, to the mode to
-// with the approval by, and checks it: refused without one when it raises the mode.
-func checkModeChange(t *testing.T, from, to fiefs.Mode, by fiefs.Approval, raises bool) {
+// checkModeChange changes the mode of f to the mode to with the approval by,
+// and checks that it fails with refused, or changes the mode alone and says
+// what it does to intents not yet routed.
+func checkModeChange(t *testing.T, f *fiefs.Fief, to fiefs.Mode, by fiefs.Approval, refused error) {
 	t.Helper()
-	f := activeWith(t, &fiefs.Terms{Mode: from})
-	got, err := f.ChangeMode(to, by)
-	if raises && by == "" {
-		if !errors.Is(err, fiefs.ErrApprovalNeeded) || f.Mode != from {
-			t.Fatalf("err = %v, mode %s; want ErrApprovalNeeded and %s", err, f.Mode, from)
+	from := f.Mode
+	got, effect, err := f.ChangeMode(to, by)
+	if refused != nil {
+		if !errors.Is(err, refused) || f.Mode != from {
+			t.Fatalf("%s: err = %v, mode %s; want %v and %s", f.State, err, f.Mode, refused, from)
 		}
 		return
 	}
-	if err != nil || got.Mode != to || got.State != fiefs.StateActive {
-		t.Fatalf("ChangeMode = %s, %s, %v; want active in %s", got.State, got.Mode, err, to)
+	want, lowers := effects()[[2]fiefs.Mode{from, to}]
+	if !lowers {
+		want = fiefs.PendingUnchanged
+	}
+	if err != nil || got.Mode != to || got.State != f.State || got.Suspension != f.Suspension || effect != want {
+		t.Fatalf("ChangeMode = %s, %s, %s, %s, %v; want %s in %s, %s", got.State, got.Suspension, got.Mode, effect, err, f.State, to, want)
 	}
 }
 
-// TestChangeModeRefuses checks that only an active fief's mode changes
-// (D-239), and only to one of the four.
-func TestChangeModeRefuses(t *testing.T) {
+// TestChangeModeRefusesUnknownModes checks that a mode changes only to one of
+// the four.
+func TestChangeModeRefusesUnknownModes(t *testing.T) {
 	t.Parallel()
-	suspended := then(t)(activeWith(t, &fiefs.Terms{Mode: fiefs.ModeAutotrade}).Suspend(fiefs.SuspensionKill))
-	if _, err := suspended.ChangeMode(fiefs.ModeDraftOnly, ""); !errors.Is(err, fiefs.ErrTransition) {
-		t.Errorf("changing a suspended fief's mode: err = %v; want ErrTransition (D-239)", err)
+	for _, state := range []fiefs.State{fiefs.StateActive, fiefs.StateSuspended} {
+		for _, to := range []fiefs.Mode{"", "yolo"} {
+			if _, _, err := fiefIn(t, state).ChangeMode(to, "passkey-1"); !errors.Is(err, fiefs.ErrInvalidFief) {
+				t.Errorf("%s to %q: err = %v; want ErrInvalidFief", state, to, err)
+			}
+		}
 	}
-	if _, err := activeWith(t, &fiefs.Terms{}).ChangeMode("yolo", "passkey-1"); !errors.Is(err, fiefs.ErrInvalidFief) {
-		t.Errorf("an unknown mode: err = %v; want ErrInvalidFief", err)
+}
+
+// TestReapprovalSetsTheMode checks that a suspended fief's reactivation needs
+// the owner's passkey approval and may set any mode, higher or lower than the
+// one it was suspended in, or keep it; without the approval, or for an unknown
+// mode, it is refused.
+func TestReapprovalSetsTheMode(t *testing.T) {
+	t.Parallel()
+	for _, from := range fiefs.Modes() {
+		t.Run(string(from), func(t *testing.T) {
+			t.Parallel()
+			checkReapproval(t, from)
+		})
+	}
+}
+
+// checkReapproval reapproves a fief suspended in the mode from, keeping it and
+// setting each mode, with and without the owner's approval.
+func checkReapproval(t *testing.T, from fiefs.Mode) {
+	t.Helper()
+	suspended := then(t)(activeWith(t, &fiefs.Terms{Mode: from}).Suspend(fiefs.SuspensionKill))
+	if got, err := suspended.Reapprove("passkey-2", nil); err != nil || got.State != fiefs.StateActive || got.Mode != from {
+		t.Errorf("reapproving in %s: %s, %s, %v; want the mode kept", from, got.State, got.Mode, err)
+	}
+	if _, err := suspended.Reapprove("", nil); !errors.Is(err, fiefs.ErrApprovalNeeded) {
+		t.Errorf("reapproving with no passkey approval: err = %v; want ErrApprovalNeeded", err)
+	}
+	for _, to := range fiefs.Modes() {
+		if got, _, err := suspended.ReapproveWith(&fiefs.Reactivation{Approval: "passkey-2", Mode: to}, nil); err != nil || got.State != fiefs.StateActive || got.Mode != to {
+			t.Errorf("reapproving from %s to %s: %s, %s, %v", from, to, got.State, got.Mode, err)
+		}
+		if _, _, err := suspended.ReapproveWith(&fiefs.Reactivation{Mode: to}, nil); !errors.Is(err, fiefs.ErrApprovalNeeded) {
+			t.Errorf("reapproving to %s with no passkey approval: err = %v; want ErrApprovalNeeded", to, err)
+		}
+	}
+}
+
+// TestReapprovalRefusesUnknownModes checks that a reactivation sets only one of
+// the four modes.
+func TestReapprovalRefusesUnknownModes(t *testing.T) {
+	t.Parallel()
+	if _, _, err := fiefIn(t, fiefs.StateSuspended).ReapproveWith(&fiefs.Reactivation{Approval: "passkey-2", Mode: "yolo"}, nil); !errors.Is(err, fiefs.ErrInvalidFief) {
+		t.Errorf("err = %v; want ErrInvalidFief", err)
+	}
+}
+
+// TestSuggestedDrawdownLimit checks that the approval form's 20% is a limit a
+// fief can be approved with, and only a suggestion: terms without a limit are
+// refused, not defaulted to it (TestApproveRefuses).
+func TestSuggestedDrawdownLimit(t *testing.T) {
+	t.Parallel()
+	limit := fiefs.SuggestedDrawdownLimit()
+	if f := activeWith(t, &fiefs.Terms{DrawdownLimit: limit}); !limit.Equal(percent(20)) || !f.DrawdownLimit.Equal(limit) {
+		t.Errorf("SuggestedDrawdownLimit = %s, set as %s; want 20", limit, f.DrawdownLimit)
 	}
 }
 
@@ -247,7 +330,7 @@ func TestCompoundingFillsTheShortfallFirst(t *testing.T) {
 // peak of 1,000 PLN, a value of 800 PLN or less suspends an active fief with
 // cause drawdown_limit and asks for an attention item offering a sell-all,
 // while 800.01
-// PLN does nothing. Nothing is sold: the budget is as it was. A fief already
+// PLN does nothing. A limit of 100% switches the check off (P-77). Nothing is sold: the budget is as it was. A fief already
 // suspended is left as it is, and one not yet approved has no limit to check.
 func TestCheckDrawdown(t *testing.T) {
 	t.Parallel()
@@ -263,6 +346,8 @@ func TestCheckDrawdown(t *testing.T) {
 		{"above the limit", activeWith(t, &fiefs.Terms{DrawdownLimit: percent(20)}), "800.01", false, false, fiefs.StateActive, ""},
 		{"at the limit", activeWith(t, &fiefs.Terms{DrawdownLimit: percent(20)}), "800", true, true, fiefs.StateSuspended, fiefs.SuspensionDrawdownLimit},
 		{"past the limit", activeWith(t, &fiefs.Terms{DrawdownLimit: percent(20)}), "0", true, true, fiefs.StateSuspended, fiefs.SuspensionDrawdownLimit},
+		{"switched off, with nothing left", activeWith(t, &fiefs.Terms{DrawdownLimit: percent(100)}), "0", false, false, fiefs.StateActive, ""},
+		{"at 99.99%", activeWith(t, &fiefs.Terms{DrawdownLimit: kernel.NewDecimal(9999, -2)}), "0.1", true, true, fiefs.StateSuspended, fiefs.SuspensionDrawdownLimit},
 		{"a killed fief", killed, "500", true, false, fiefs.StateSuspended, fiefs.SuspensionKill},
 	}
 	for _, tt := range tests {
@@ -305,124 +390,5 @@ func TestCheckDrawdownRefuses(t *testing.T) {
 	}
 	if _, _, err := f.CheckDrawdown(usd, pln(t, "1")); !isMismatch(err) {
 		t.Errorf("a peak in USD: err = %v; want a currency mismatch", err)
-	}
-}
-
-// testb is a second synthetic instrument.
-func testb(t *testing.T) ledger.Instrument {
-	t.Helper()
-	isin, err := ledger.ParseISIN("PLTEST000028")
-	if err != nil {
-		t.Fatal(err)
-	}
-	return ledger.Instrument{ISIN: isin, Symbol: "TESTB"}
-}
-
-// holdingTwo returns an active fief holding 996 units of TESTA, its lease
-// bought with their exit-fee reserve under minFee, and 10 units of TESTB
-// bought with none, on a lease of 5,200 PLN.
-func holdingTwo(t *testing.T) *fiefs.Fief {
-	t.Helper()
-	f := activeWith(t, &fiefs.Terms{Mode: fiefs.ModeAutotrade})
-	f = then(t)(f.ChangeLease(lease(t, "5200"), "passkey-1"))
-	r := &fiefs.BuyReservation{Instrument: testb(t), Units: units(10), Limit: pln(t, "10"), Fee: pln(t, "0")}
-	f = then(t)(f.Reserve("b-1", r, noFees()))
-	p := &fiefs.Purchase{ID: fillID(), Instrument: testb(t), Units: units(10), Price: pln(t, "10"), Cost: pln(t, "100"), Fee: pln(t, "0")}
-	f = booked(t)(f.Commit("b-1", p, noFees()))
-	f = then(t)(f.Release("b-1"))
-	f.Budget = buyWith(t, &f.Budget, 996, "4980", "10", minFee())
-	return f
-}
-
-// fullyUsed returns holdingTwo's fief with 6 of its TESTA units reserved for
-// a sale, its lease lowered to what it uses, brought to state, suspended by a
-// kill or revoked.
-func fullyUsed(t *testing.T, state fiefs.State) *fiefs.Fief {
-	t.Helper()
-	f := holdingTwo(t)
-	f = then(t)(f.ReserveSale("s-1", saleReservation(t, 6, "5", "0"), minFee()))
-	full, err := fiefs.NewLease(f.Budget.Used())
-	if err != nil {
-		t.Fatal(err)
-	}
-	f = then(t)(f.ChangeLease(full, "passkey-1"))
-	if state == fiefs.StateSuspended {
-		return then(t)(f.Suspend(fiefs.SuspensionKill))
-	}
-	return then(t)(f.Revoke())
-}
-
-// TestSellAll checks the owner's sell-all of a suspended or revoked fief:
-// one complete exit of every holding, all its units no other sale reserved,
-// at the limit the owner's step sets, each paying its fee from the round-trip
-// exit-fee reserve, so a lease used to the last grosz takes them, TESTB's
-// whose buy reserved none included: a complete exit is never refused for its
-// fee. It changes the usage by nothing, and a second sell-all finds nothing
-// left to sell.
-func TestSellAll(t *testing.T) {
-	t.Parallel()
-	limits := map[ledger.Instrument]kernel.Money{testa(t): pln(t, "5"), testb(t): pln(t, "9")}
-	for _, state := range []fiefs.State{fiefs.StateSuspended, fiefs.StateRevoked} {
-		t.Run(string(state), func(t *testing.T) {
-			t.Parallel()
-			f := fullyUsed(t, state)
-			used := f.Budget.Used()
-			got, exits, err := f.SellAll(&fiefs.SellAllRequest{ID: "sa-1", Approval: "passkey-2", Limits: limits}, minFee())
-			if err != nil {
-				t.Fatal(err)
-			}
-			want := []fiefs.Exit{
-				{Reservation: "sa-1/PLTEST000010", Instrument: testa(t), Units: units(990), Limit: pln(t, "5")},
-				{Reservation: "sa-1/PLTEST000028", Instrument: testb(t), Units: units(10), Limit: pln(t, "9")},
-			}
-			if fmt.Sprint(exits) != fmt.Sprint(want) {
-				t.Fatalf("exits = %v; want %v", exits, want)
-			}
-			equalMoney(t, "used", got.Budget.Used(), used)
-			if got.State != state || len(got.Budget.Reservations()) != 3 {
-				t.Errorf("after the sell-all: %s with %d reservations", got.State, len(got.Budget.Reservations()))
-			}
-			again, more, err := got.SellAll(&fiefs.SellAllRequest{ID: "sa-2", Approval: "passkey-3", Limits: limits}, minFee())
-			if err != nil || len(more) != 0 || len(again.Budget.Reservations()) != 3 {
-				t.Errorf("a second sell-all: %v, %v", more, err)
-			}
-		})
-	}
-}
-
-// TestSellAllRefuses checks what a sell-all needs: the owner's own approval,
-// an ID, a suspended or revoked fief whose holdings are not handed over, and
-// a limit price for every holding. A refused sell-all reserves nothing. A
-// kill sells nothing: only a sell-all does.
-func TestSellAllRefuses(t *testing.T) {
-	t.Parallel()
-	limits := map[ledger.Instrument]kernel.Money{testa(t): pln(t, "5"), testb(t): pln(t, "9")}
-	suspended := then(t)(holdingTwo(t).Suspend(fiefs.SuspensionKill))
-	if len(suspended.Budget.Reservations()) != 0 {
-		t.Fatalf("a kill reserved a sale: %v", suspended.Budget.Reservations())
-	}
-	handed := then(t)(fiefIn(t, fiefs.StateRevoked).HandOver(handOverAt(), nil))
-	tests := []struct {
-		name string
-		fief *fiefs.Fief
-		req  fiefs.SellAllRequest
-		want error
-	}{
-		{"no approval", suspended, fiefs.SellAllRequest{ID: "sa-1", Limits: limits}, fiefs.ErrApprovalNeeded},
-		{"no ID", suspended, fiefs.SellAllRequest{Approval: "passkey-1", Limits: limits}, fiefs.ErrInvalidFief},
-		{"an active fief", holdingTwo(t), fiefs.SellAllRequest{ID: "sa-1", Approval: "passkey-1", Limits: limits}, fiefs.ErrNotActive},
-		{"a handed-over fief", handed, fiefs.SellAllRequest{ID: "sa-1", Approval: "passkey-1", Limits: limits}, fiefs.ErrNotActive},
-		{"a holding with no limit", suspended, fiefs.SellAllRequest{ID: "sa-1", Approval: "passkey-1", Limits: map[ledger.Instrument]kernel.Money{testa(t): pln(t, "5")}}, fiefs.ErrInvalidAmount},
-	}
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			t.Parallel()
-			if _, _, err := tt.fief.SellAll(&tt.req, minFee()); !errors.Is(err, tt.want) {
-				t.Fatalf("err = %v; want %v", err, tt.want)
-			}
-			if len(tt.fief.Budget.Reservations()) != 0 {
-				t.Errorf("a refused sell-all reserved")
-			}
-		})
 	}
 }

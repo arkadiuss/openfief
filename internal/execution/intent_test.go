@@ -41,13 +41,12 @@ func instrument(t *testing.T) ledger.Instrument {
 	return ledger.Instrument{ISIN: isin, Symbol: "TESTA"}
 }
 
-// request is a buy of 10 units of TESTA at a limit of 100 PLN, of a fief in
-// autotrade mode.
+// request is a buy of 10 units of TESTA at a limit of 100 PLN, of fief-1.
 func request(t *testing.T) *execution.Request {
 	t.Helper()
 	return &execution.Request{
 		ID: "intent-1", Fief: "fief-1", Instrument: instrument(t), Side: execution.SideBuy,
-		Quantity: units(10), Limit: pln(t, "100"), ThesisVersion: 1, Mode: fiefs.ModeAutotrade,
+		Quantity: units(10), Limit: pln(t, "100"), ThesisVersion: 1,
 	}
 }
 
@@ -84,18 +83,23 @@ func fill(t *testing.T, n int64, price string) *execution.Fill {
 
 // intentMethods maps each event of the intent's machine to the Intent method
 // that applies it, with arguments that fit an intent in a state the machine
-// leaves on it.
-func intentMethods(t *testing.T) map[execution.Event]func(*execution.Intent) (execution.Intent, error) {
+// leaves on it, its fief in mode now. EventDraftOnly has none: ChangeMode
+// applies it.
+func intentMethods(t *testing.T, mode fiefs.Mode) map[execution.Event]func(*execution.Intent) (execution.Intent, error) {
 	t.Helper()
 	deny := decision(t, execution.OutcomeDeny, "price-band")
 	allow := reservedDecision(t)
+	f := fiefWith(t, mode)
+	in := func(step func(*execution.Intent, *fiefs.Fief) (execution.Intent, error)) func(*execution.Intent) (execution.Intent, error) {
+		return func(i *execution.Intent) (execution.Intent, error) { return step(i, f) }
+	}
 	return map[execution.Event]func(*execution.Intent) (execution.Intent, error){
 		execution.EventReject:        func(i *execution.Intent) (execution.Intent, error) { return i.Reject(&deny) },
-		execution.EventReserve:       func(i *execution.Intent) (execution.Intent, error) { return i.Reserve(&allow) },
-		execution.EventAwaitApproval: (*execution.Intent).AwaitApproval,
-		execution.EventPlaceByHand:   (*execution.Intent).PlaceByHand,
-		execution.EventAutoApprove:   (*execution.Intent).AutoApprove,
-		execution.EventApprove:       (*execution.Intent).Approve,
+		execution.EventReserve:       func(i *execution.Intent) (execution.Intent, error) { return i.Reserve(&allow, f) },
+		execution.EventAwaitApproval: in((*execution.Intent).AwaitApproval),
+		execution.EventPlaceByHand:   in((*execution.Intent).PlaceByHand),
+		execution.EventAutoApprove:   in((*execution.Intent).AutoApprove),
+		execution.EventApprove:       in((*execution.Intent).Approve),
 		execution.EventDeny:          (*execution.Intent).Deny,
 		execution.EventExpire:        (*execution.Intent).Expire,
 		execution.EventKill:          (*execution.Intent).Kill,
@@ -171,7 +175,8 @@ func intentIn(t *testing.T, state execution.State) *execution.Intent {
 
 // intentPaths is how an intent reaches each state its fief's mode's path
 // has: a state missing from a mode's map is one the mode never reaches, and
-// draft_only mode submits no intent.
+// draft_only mode submits no intent, so an intent of a fief in it now is one
+// left from approve_each (submittedUnder).
 func intentPaths() map[fiefs.Mode]map[execution.State][]execution.Event {
 	reserve, await := execution.EventReserve, execution.EventAwaitApproval
 	common := func(route ...execution.Event) map[execution.State][]execution.Event {
@@ -185,10 +190,22 @@ func intentPaths() map[fiefs.Mode]map[execution.State][]execution.Event {
 		}
 	}
 	return map[fiefs.Mode]map[execution.State][]execution.Event{
+		fiefs.ModeDraftOnly:   common(await, execution.EventApprove),
 		fiefs.ModeManual:      common(await, execution.EventPlaceByHand),
 		fiefs.ModeApproveEach: common(await, execution.EventApprove),
 		fiefs.ModeAutotrade:   common(execution.EventAutoApprove),
 	}
+}
+
+// submittedUnder is the mode the tests' intent of a fief in mode now took its
+// steps to state under: mode, or approve_each for draft_only, lowered since,
+// and for an intent that awaited the owner in autotrade, raised since.
+func submittedUnder(mode fiefs.Mode, state execution.State) fiefs.Mode {
+	awaited := state == execution.StateAwaitingApproval || state == execution.StateReleased
+	if mode == fiefs.ModeDraftOnly || (mode == fiefs.ModeAutotrade && awaited) {
+		return fiefs.ModeApproveEach
+	}
+	return mode
 }
 
 // intentInMode returns the request's intent, of a fief in mode, brought to
@@ -200,13 +217,11 @@ func intentInMode(t *testing.T, mode fiefs.Mode, state execution.State) (*execut
 	if !ok {
 		return nil, false
 	}
-	r := request(t)
-	r.Mode = mode
-	i, err := execution.Submit(r)
+	i, err := execution.Submit(request(t), fiefWith(t, submittedUnder(mode, state)))
 	if err != nil {
 		t.Fatal(err)
 	}
-	methods := intentMethods(t)
+	methods := intentMethods(t, submittedUnder(mode, state))
 	for _, event := range path {
 		if i, err = methods[event](&i); err != nil {
 			t.Fatalf("bringing an intent to %s in %s: %s: %v", state, mode, event, err)
@@ -265,7 +280,7 @@ func TestIntentMethodsFollowP25(t *testing.T) {
 	t.Parallel()
 	for _, mode := range fiefs.Modes() {
 		for _, from := range reachable(mode) {
-			for event, method := range intentMethods(t) {
+			for event, method := range intentMethods(t, mode) {
 				t.Run(string(mode)+"/"+string(from)+"/"+string(event), func(t *testing.T) {
 					t.Parallel()
 					before, _ := intentInMode(t, mode, from)
@@ -321,8 +336,8 @@ func TestOrderMethodsFollowP25(t *testing.T) {
 
 // TestIntentStartsItsOrder checks the edges that link the two machines in
 // every intent state under every mode: only a routed intent starts an order,
-// working once the broker accepts it or, in manual mode, once the order the
-// owner placed by hand is handed in, and cancelled when a kill or an expiry
+// working once the broker accepts it or, placed by hand, once the order the
+// owner placed is handed in, and cancelled when a kill or an expiry
 // is confirmed before that; an agent's cancel starts none.
 func TestIntentStartsItsOrder(t *testing.T) {
 	t.Parallel()
@@ -366,7 +381,7 @@ func checkStart(t *testing.T, mode fiefs.Mode, from execution.State, event execu
 	t.Helper()
 	i, _ := intentInMode(t, mode, from)
 	o, err := start(i)
-	want, allowed := p25Start(mode)[event]
+	want, allowed := p25Start(i.Route)[event]
 	checkMethod(t, o.State, err, want, allowed && from == execution.StateRouted, isTransitionError[*execution.TransitionError])
 	if err == nil && (o.Intent != "intent-1" || o.Side != execution.SideBuy || !o.Remaining().Equal(units(10))) {
 		t.Errorf("order %+v; want intent-1's buy of 10 units", o)
@@ -661,7 +676,7 @@ func activeFief(t *testing.T) *fiefs.Fief {
 	if err != nil {
 		t.Fatal(err)
 	}
-	f, err := fiefs.Propose("f-1", l)
+	f, err := fiefs.Propose("fief-1", l)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -718,11 +733,11 @@ func cancelled(t *testing.T) func(execution.Order, []fiefs.Breach, error) *execu
 // working returns the order of r's intent, working at the broker.
 func working(t *testing.T, r *execution.Request) *execution.Order {
 	t.Helper()
-	i, err := execution.Submit(r)
+	i, err := execution.Submit(r, fiefWith(t, fiefs.ModeAutotrade))
 	if err != nil {
 		t.Fatal(err)
 	}
-	methods := intentMethods(t)
+	methods := intentMethods(t, fiefs.ModeAutotrade)
 	for _, event := range []execution.Event{execution.EventReserve, execution.EventAutoApprove} {
 		if i, err = methods[event](&i); err != nil {
 			t.Fatal(err)
@@ -748,31 +763,18 @@ func TestIntentGuards(t *testing.T) {
 		{"reserving with a deny", func(t *testing.T) error {
 			t.Helper()
 			d := decision(t, execution.OutcomeDeny, "scope.instrument")
-			return errOf(intentIn(t, execution.StateSubmitted).Reserve(&d))
+			return errOf(intentIn(t, execution.StateSubmitted).Reserve(&d, fiefWith(t, fiefs.ModeAutotrade)))
 		}, execution.ErrDecisionMismatch},
 		{"reserving with no reservation named", func(t *testing.T) error {
 			t.Helper()
 			d := decision(t, execution.OutcomeAllow)
-			return errOf(intentIn(t, execution.StateSubmitted).Reserve(&d))
+			return errOf(intentIn(t, execution.StateSubmitted).Reserve(&d, fiefWith(t, fiefs.ModeAutotrade)))
 		}, execution.ErrDecisionMismatch},
 		{"reserving with a decision built by hand without a version", func(t *testing.T) error {
 			t.Helper()
 			d := execution.PolicyDecision{Outcome: execution.OutcomeAllow, Reservation: "res-1"}
-			return errOf(intentIn(t, execution.StateSubmitted).Reserve(&d))
+			return errOf(intentIn(t, execution.StateSubmitted).Reserve(&d, fiefWith(t, fiefs.ModeAutotrade)))
 		}, execution.ErrInvalidDecision},
-		{"auto-approving what needs the owner", func(t *testing.T) error {
-			t.Helper()
-			d := decision(t, execution.OutcomeNeedsApproval, "tier.new-instrument")
-			d, err := d.WithReservation("res-1")
-			if err != nil {
-				t.Fatal(err)
-			}
-			i, err := intentIn(t, execution.StateSubmitted).Reserve(&d)
-			if err != nil {
-				t.Fatal(err)
-			}
-			return errOf(i.AutoApprove())
-		}, execution.ErrDecisionMismatch},
 		{"accepting an order for another quantity", func(t *testing.T) error {
 			t.Helper()
 			i := intentIn(t, execution.StateRouted)
@@ -781,12 +783,12 @@ func TestIntentGuards(t *testing.T) {
 		{"auto-approving in approve_each", func(t *testing.T) error {
 			t.Helper()
 			i, _ := intentInMode(t, fiefs.ModeApproveEach, execution.StateReserved)
-			return errOf(i.AutoApprove())
+			return errOf(i.AutoApprove(fiefWith(t, fiefs.ModeApproveEach)))
 		}, execution.ErrTransition},
 		{"approving a manual intent with a passkey instead of placing it", func(t *testing.T) error {
 			t.Helper()
 			i, _ := intentInMode(t, fiefs.ModeManual, execution.StateAwaitingApproval)
-			return errOf(i.Approve())
+			return errOf(i.Approve(fiefWith(t, fiefs.ModeManual)))
 		}, execution.ErrTransition},
 		{"accepting a manual intent's order at a broker", func(t *testing.T) error {
 			t.Helper()
@@ -805,9 +807,7 @@ func TestIntentGuards(t *testing.T) {
 		}, execution.ErrInvalidOrder},
 		{"submitting in draft_only mode", func(t *testing.T) error {
 			t.Helper()
-			r := request(t)
-			r.Mode = fiefs.ModeDraftOnly
-			return errOf(execution.Submit(r))
+			return errOf(execution.Submit(request(t), fiefWith(t, fiefs.ModeDraftOnly)))
 		}, fiefs.ErrDraftOnly},
 		{"accepting an order with no broker ID", func(t *testing.T) error {
 			t.Helper()
@@ -837,8 +837,6 @@ func TestSubmitRefusesInvalidRequests(t *testing.T) {
 		{"no fief", func(r *execution.Request) { r.Fief = "" }},
 		{"no instrument", func(r *execution.Request) { r.Instrument = ledger.Instrument{} }},
 		{"no side", func(r *execution.Request) { r.Side = "" }},
-		{"no mode", func(r *execution.Request) { r.Mode = "" }},
-		{"an unknown mode", func(r *execution.Request) { r.Mode = "yolo" }},
 		{"short selling is no side", func(r *execution.Request) { r.Side = "short" }},
 		{"no units", func(r *execution.Request) { r.Quantity = units(0) }},
 		{"negative units", func(r *execution.Request) { r.Quantity = units(-1) }},
@@ -849,7 +847,7 @@ func TestSubmitRefusesInvalidRequests(t *testing.T) {
 			t.Parallel()
 			r := request(t)
 			tt.change(r)
-			if _, err := execution.Submit(r); !errors.Is(err, execution.ErrInvalidIntent) {
+			if _, err := execution.Submit(r, fiefWith(t, fiefs.ModeAutotrade)); !errors.Is(err, execution.ErrInvalidIntent) {
 				t.Fatalf("err = %v; want ErrInvalidIntent", err)
 			}
 		})
@@ -906,7 +904,7 @@ func TestToReserveSale(t *testing.T) {
 	t.Parallel()
 	r := request(t)
 	r.Side = execution.SideSell
-	sale, err := execution.Submit(r)
+	sale, err := execution.Submit(r, fiefWith(t, fiefs.ModeAutotrade))
 	if err != nil {
 		t.Fatal(err)
 	}

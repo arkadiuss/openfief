@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-plugins-in-cluster-service-grant",
+  "sourceFile": "internal/plugins/cli/cli.go",
+  "symbol": "prepare",
+  "verdict": "keeps",
+  "note": "Passes the version through; the picked cluster service still reaches the plan and the grant as before.",
+  "statementHash": "sha256:6d4d53bee6fde0b8c2dc741210236d3bcca36b34e083a70d1c08c19ba6c6cdc7",
+  "codeHash": "sha256:de57e923389a3a4fc3ff45f411dbdaece145dd25720f845a75dee7ec3edb23db",
+  "startLine": 243,
+  "endLine": 268,
+  "recordedAt": "2026-12-23T08:32:39.012Z"
+}

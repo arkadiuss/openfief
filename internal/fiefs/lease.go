@@ -290,6 +290,17 @@ func (b *Budget) Available() kernel.Money {
 	return difference(b.lease.amount, b.Used())
 }
 
+// FreeUnits returns the units of in the fief holds that no sale reserved.
+func (b *Budget) FreeUnits(in ledger.Instrument) kernel.Quantity {
+	free := b.units[in]
+	for i := range b.reservations {
+		if r := &b.reservations[i]; r.Sale && r.Instrument == in {
+			free = free.Sub(r.Units)
+		}
+	}
+	return free
+}
+
 // Reserve holds a buy's notional, its units at the limit price and its fee,
 // and the exit-fee reserve of its units, the fee schedule's fee for selling
 // them at the limit (D-241). Its fee is the larger of the agent's estimate and
@@ -343,7 +354,7 @@ func (b *Budget) ReserveSale(id ReservationID, s *SaleReservation, fees FeeSched
 	if s.Units.Sign() <= 0 {
 		return Budget{}, fmt.Errorf("%w: a sale of no units", ErrInvalidAmount)
 	}
-	free := b.freeUnits(s.Instrument)
+	free := b.FreeUnits(s.Instrument)
 	if s.Units.Cmp(free) > 0 {
 		return Budget{}, fmt.Errorf("%w: reserving for %s", ErrUnitsNotAvailable, id)
 	}
@@ -536,17 +547,6 @@ func (b *Budget) scheduled(fees FeeSchedule, units kernel.Quantity, price kernel
 		return kernel.Money{}, fmt.Errorf("estimating a fee: %w", err)
 	}
 	return fee, nil
-}
-
-// freeUnits returns the units of in the fief holds that no sale reserved.
-func (b *Budget) freeUnits(in ledger.Instrument) kernel.Quantity {
-	free := b.units[in]
-	for i := range b.reservations {
-		if r := &b.reservations[i]; r.Sale && r.Instrument == in {
-			free = free.Sub(r.Units)
-		}
-	}
-	return free
 }
 
 // setExit sets the exit-fee reserve of the holding of in, forgetting one of

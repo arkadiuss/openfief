@@ -1308,3 +1308,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-639ee560b8b5
+  - type: covered_by
+    from: SYM-m1-execution-mode-moveunrouted
+    to: TEST-execution-mode
+    created_at: 2026-12-23T10:00:03.095Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc1573aaa233
+  - type: implements
+    from: SYM-m1-execution-mode-moveunrouted
+    to: REQ-execution-mode-at-routing
+    created_at: 2026-12-23T10:00:03.158Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a750350172b8

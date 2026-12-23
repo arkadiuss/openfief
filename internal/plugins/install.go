@@ -16,6 +16,9 @@ var (
 	// ErrAmbiguousCatalogName reports a name that several catalog entries
 	// share, one per reviewed version (D-44); the owner picks one by image.
 	ErrAmbiguousCatalogName = errors.New("several catalog entries share that name")
+	// ErrVersionOfImage reports a catalog version given with an image
+	// reference, which names its version by digest already.
+	ErrVersionOfImage = errors.New("a version goes with a catalog name, not an image")
 )
 
 // maxInstanceNameLen is the longest instance name the Plugin CRD accepts, so
@@ -65,7 +68,35 @@ func ResolveInstallSource(c *Catalog, arg string) (InstallSource, error) {
 	case 1:
 		return InstallSource{Image: found[0].Image, Entry: &found[0]}, nil
 	}
-	return InstallSource{}, fmt.Errorf("%w: %q: install one of %s by image", ErrAmbiguousCatalogName, arg, listEntries(found))
+	return InstallSource{}, fmt.Errorf("%w: %q: install one of %s with --version or by image",
+		ErrAmbiguousCatalogName, arg, listEntries(found))
+}
+
+// ResolveInstallVersion reads `openfief plugin install <name> --version
+// <version>`: the catalog entry of that name and that version, which the
+// owner picked among the versions the catalog reviewed (D-44, D-90). The
+// catalog keeps every release's entries, so this is how a name that several
+// versions share is installed without spelling out its digest. No such entry
+// fails with ErrNotInCatalog; several, which only a hand-edited catalog
+// holds, fail with ErrAmbiguousCatalogName.
+func ResolveInstallVersion(c *Catalog, name, version string) (InstallSource, error) {
+	if strings.ContainsAny(name, "/:@") {
+		return InstallSource{}, fmt.Errorf("%w: %q", ErrVersionOfImage, name)
+	}
+	var found []CatalogEntry
+	for i := range c.Entries {
+		if c.Entries[i].Name == name && c.Entries[i].Version == version {
+			found = append(found, c.Entries[i])
+		}
+	}
+	switch len(found) {
+	case 0:
+		return InstallSource{}, fmt.Errorf("%w: %q version %q", ErrNotInCatalog, name, version)
+	case 1:
+		return InstallSource{Image: found[0].Image, Entry: &found[0]}, nil
+	}
+	return InstallSource{}, fmt.Errorf("%w: %q version %q: install one of %s by image",
+		ErrAmbiguousCatalogName, name, version, listEntries(found))
 }
 
 // DefaultInstanceName is the instance name an install uses when the owner
