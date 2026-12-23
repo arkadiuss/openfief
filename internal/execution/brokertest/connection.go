@@ -38,6 +38,9 @@ const (
 	// DelayRequest: the answer is lost and the broker does what was asked at the
 	// next Land.
 	DelayRequest Fault = "delay_request"
+	// RejectLate: the broker rejects the order, the answer is lost, and the event
+	// that says so comes at the next Release.
+	RejectLate Fault = "reject_late"
 )
 
 // Connection is the trading connection to a simulated broker (app.Broker), with
@@ -51,21 +54,33 @@ type Connection struct {
 	ids    map[execution.ClientRef][]execution.BrokerOrderID
 	refs   map[execution.BrokerOrderID]execution.ClientRef
 
-	log      []app.BrokerEvent
-	held     []app.BrokerEvent
-	holding  bool
-	faults   []Fault
-	cancels  []Fault
-	over     []kernel.Quantity
-	late     []*app.PlaceOrder
-	down     bool
-	frozen   *figures
+	log     []app.BrokerEvent
+	held    []app.BrokerEvent
+	holding bool
+	faults  []Fault
+	cancels []Fault
+	over    []kernel.Quantity
+	late    []*app.PlaceOrder
+	down    bool
+	frozen  *figures
+	// listed are the orders as Orders and OpenOrders show them, while they lag.
+	listed map[execution.BrokerOrderID]OrderStatus
+	// forgotten are the orders Orders doesn't show any more, and lost the kinds of
+	// event that never come.
+	forgotten map[execution.BrokerOrderID]bool
+	lost      []app.BrokerEventKind
+	// deaf says that Events fails, and hung is closed when the calls that hang go
+	// on.
+	deaf     bool
+	hung     chan struct{}
 	placed   int
 	confirms int
 
 	// BeforePlace is called with each order before the broker sees it, and
 	// AfterPlace once the broker has it and before the answer, if set.
 	BeforePlace, AfterPlace func(*app.PlaceOrder)
+	// BeforeOpenOrders is called before the open orders are listed, if set.
+	BeforeOpenOrders func()
 }
 
 // figures are the units and the cash as they were.
@@ -76,7 +91,10 @@ type figures struct {
 
 // Connect returns a connection to b.
 func Connect(b *Broker) *Connection {
-	return &Connection{broker: b, ids: map[execution.ClientRef][]execution.BrokerOrderID{}, refs: map[execution.BrokerOrderID]execution.ClientRef{}}
+	return &Connection{
+		broker: b, ids: map[execution.ClientRef][]execution.BrokerOrderID{}, refs: map[execution.BrokerOrderID]execution.ClientRef{},
+		forgotten: map[execution.BrokerOrderID]bool{},
+	}
 }
 
 // FaultNext scripts what goes wrong with the next orders placed, one each.
@@ -153,6 +171,79 @@ func (c *Connection) Thaw() {
 	c.frozen = nil
 }
 
+// FreezeOrders makes Orders and OpenOrders show the orders as they are now until
+// ThawOrders, as a list that lags behind the events.
+func (c *Connection) FreezeOrders() {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	c.listed = map[execution.BrokerOrderID]OrderStatus{}
+	for id := range c.refs {
+		if s, err := c.broker.Status(id); err == nil {
+			c.listed[id] = s
+		}
+	}
+}
+
+// ThawOrders ends what FreezeOrders began.
+func (c *Connection) ThawOrders() {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	c.listed = nil
+}
+
+// Forget has the broker forget every order it is done with: Orders doesn't show
+// them any more.
+func (c *Connection) Forget() {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	for id := range c.refs {
+		if s, err := c.broker.Status(id); err == nil && s.State != OrderWorking {
+			c.forgotten[id] = true
+		}
+	}
+}
+
+// Lose makes the events of these kinds from now on never come, and those of all
+// others come again.
+func (c *Connection) Lose(kinds ...app.BrokerEventKind) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	c.lost = kinds
+}
+
+// Deafen makes Events alone fail, or no more.
+func (c *Connection) Deafen(deaf bool) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	c.deaf = deaf
+}
+
+// Hang makes every call wait until its context is done, or until Resume.
+func (c *Connection) Hang() {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.hung == nil {
+		c.hung = make(chan struct{})
+	}
+}
+
+// Resume ends what Hang began.
+func (c *Connection) Resume() {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.hung != nil {
+		close(c.hung)
+		c.hung = nil
+	}
+}
+
+// Report reports the event as it is, whatever it says.
+func (c *Connection) Report(e *app.BrokerEvent) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	c.report(*e)
+}
+
 // Land has the broker get the orders that DelayRequest delayed.
 func (c *Connection) Land() {
 	c.mu.Lock()
@@ -219,6 +310,7 @@ func (c *Connection) Place(ctx context.Context, o *app.PlaceOrder) (execution.Br
 
 // Cancel cancels every open order under the reference (app.Broker).
 func (c *Connection) Cancel(ctx context.Context, account ledger.AccountID, ref execution.ClientRef) error {
+	c.wait(ctx)
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	if err := c.up(ctx, account); err != nil {
@@ -257,6 +349,7 @@ func (c *Connection) Correct(id execution.BrokerOrderID) error {
 
 // Orders returns the orders under the references (app.Broker).
 func (c *Connection) Orders(ctx context.Context, account ledger.AccountID, refs []execution.ClientRef) ([]execution.ReportedOrder, error) {
+	c.wait(ctx)
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	if err := c.up(ctx, account); err != nil {
@@ -265,11 +358,13 @@ func (c *Connection) Orders(ctx context.Context, account ledger.AccountID, refs 
 	var out []execution.ReportedOrder
 	for _, ref := range refs {
 		for _, id := range c.ids[ref] {
-			s, err := c.broker.Status(id)
+			s, known, err := c.status(id)
 			if err != nil {
 				return nil, err
 			}
-			out = append(out, c.reported(&s))
+			if known && !c.forgotten[id] {
+				out = append(out, c.reported(&s))
+			}
 		}
 	}
 	return out, nil
@@ -277,12 +372,19 @@ func (c *Connection) Orders(ctx context.Context, account ledger.AccountID, refs 
 
 // OpenOrders returns the account's open orders (app.Broker).
 func (c *Connection) OpenOrders(ctx context.Context, account ledger.AccountID) ([]execution.ReportedOrder, error) {
+	c.wait(ctx)
+	if do := c.BeforeOpenOrders; do != nil {
+		do()
+	}
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	if err := c.up(ctx, account); err != nil {
 		return nil, err
 	}
 	open := c.broker.OpenOrders()
+	if c.listed != nil {
+		open = slices.DeleteFunc(slices.Collect(maps.Values(c.listed)), func(s OrderStatus) bool { return s.State != OrderWorking })
+	}
 	out := make([]execution.ReportedOrder, 0, len(open))
 	for i := range open {
 		out = append(out, c.reported(&open[i]))
@@ -292,6 +394,7 @@ func (c *Connection) OpenOrders(ctx context.Context, account ledger.AccountID) (
 
 // Holdings returns the units the account holds (app.Broker).
 func (c *Connection) Holdings(ctx context.Context, account ledger.AccountID) (map[ledger.Instrument]kernel.Quantity, error) {
+	c.wait(ctx)
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	if err := c.up(ctx, account); err != nil {
@@ -305,6 +408,7 @@ func (c *Connection) Holdings(ctx context.Context, account ledger.AccountID) (ma
 
 // Cash returns the account's cash (app.Broker).
 func (c *Connection) Cash(ctx context.Context, account ledger.AccountID) (map[kernel.Currency]kernel.Money, error) {
+	c.wait(ctx)
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	if err := c.up(ctx, account); err != nil {
@@ -319,10 +423,14 @@ func (c *Connection) Cash(ctx context.Context, account ledger.AccountID) (map[ke
 
 // Events returns the events after the cursor (app.Broker).
 func (c *Connection) Events(ctx context.Context, account ledger.AccountID, after string) ([]app.BrokerEvent, string, error) {
+	c.wait(ctx)
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	if err := c.up(ctx, account); err != nil {
 		return nil, "", err
+	}
+	if c.deaf {
+		return nil, "", ErrDisconnected
 	}
 	from := 0
 	if after != "" {
@@ -354,7 +462,7 @@ func (c *Connection) fill(id execution.BrokerOrderID, qty kernel.Quantity, late 
 	}
 	e := c.event(app.EventFill, &s)
 	e.Fill = f
-	if late {
+	if late && !slices.Contains(c.lost, e.Kind) {
 		c.held = append(c.held, e)
 	} else {
 		c.report(e)
@@ -370,11 +478,38 @@ func (c *Connection) event(kind app.BrokerEventKind, s *OrderStatus) app.BrokerE
 
 // report logs the event, or holds it back.
 func (c *Connection) report(e app.BrokerEvent) { //nolint:gocritic // it is kept by value
+	if slices.Contains(c.lost, e.Kind) {
+		return
+	}
 	if c.holding {
 		c.held = append(c.held, e)
 		return
 	}
 	c.log = append(c.log, e)
+}
+
+// wait waits while the calls hang.
+func (c *Connection) wait(ctx context.Context) {
+	c.mu.Lock()
+	hung := c.hung
+	c.mu.Unlock()
+	if hung == nil {
+		return
+	}
+	select {
+	case <-hung:
+	case <-ctx.Done():
+	}
+}
+
+// status returns the order as Orders shows it, and whether it shows it.
+func (c *Connection) status(id execution.BrokerOrderID) (OrderStatus, bool, error) {
+	if c.listed != nil {
+		s, known := c.listed[id]
+		return s, known, nil
+	}
+	s, err := c.broker.Status(id)
+	return s, err == nil, err
 }
 
 // up says whether a call can be made about the account.
@@ -391,6 +526,7 @@ func (c *Connection) up(ctx context.Context, account ledger.AccountID) error {
 }
 
 func (c *Connection) place(ctx context.Context, o *app.PlaceOrder) (execution.BrokerOrderID, error) {
+	c.wait(ctx)
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	if err := c.up(ctx, o.Account); err != nil {
@@ -401,6 +537,9 @@ func (c *Connection) place(ctx context.Context, o *app.PlaceOrder) (execution.Br
 		return "", ErrLost
 	case DelayRequest:
 		c.late = append(c.late, o)
+		return "", ErrLost
+	case RejectLate:
+		c.held = append(c.held, app.BrokerEvent{Kind: app.EventRejected, Ref: o.Ref, Quantity: o.Quantity, Limit: o.Limit})
 		return "", ErrLost
 	case LoseReply:
 		_, _ = c.take(o) //nolint:errcheck // nobody hears of it

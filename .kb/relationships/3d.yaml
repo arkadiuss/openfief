@@ -1273,3 +1273,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0bc07680090a
+  - type: covered_by
+    from: SYM-gateway-execution-clientref-newsaleref
+    to: TEST-execution-client-reference
+    created_at: 2026-12-23T23:30:53.456Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7488261cc7b
+  - type: implements
+    from: SYM-gateway-execution-clientref-newsaleref
+    to: REQ-execution-order-named-by-client-reference
+    created_at: 2026-12-23T23:30:53.497Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82f50fac99cc

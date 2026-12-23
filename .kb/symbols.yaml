@@ -279664,3 +279664,356 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-order-gateway
+  - id: SYM-gateway-execution-brokertest-connection-connection-freezeorders
+    title: Connection.FreezeOrders
+    status: active
+    sourceFile: internal/execution/brokertest/connection.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T23:28:40.386Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-broker-connection
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-gateway-execution-brokertest-connection-connection-thaworders
+    title: Connection.ThawOrders
+    status: active
+    sourceFile: internal/execution/brokertest/connection.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T23:28:46.186Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-broker-connection
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-gateway-execution-brokertest-connection-connection-forget
+    title: Connection.Forget
+    status: active
+    sourceFile: internal/execution/brokertest/connection.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T23:28:51.631Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-broker-connection
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-gateway-execution-brokertest-connection-connection-lose
+    title: Connection.Lose
+    status: active
+    sourceFile: internal/execution/brokertest/connection.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T23:28:57.208Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-broker-connection
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-gateway-execution-brokertest-connection-connection-deafen
+    title: Connection.Deafen
+    status: active
+    sourceFile: internal/execution/brokertest/connection.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T23:29:02.745Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-broker-connection
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-gateway-execution-brokertest-connection-connection-hang
+    title: Connection.Hang
+    status: active
+    sourceFile: internal/execution/brokertest/connection.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T23:29:08.360Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-broker-connection
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-gateway-execution-brokertest-connection-connection-resume
+    title: Connection.Resume
+    status: active
+    sourceFile: internal/execution/brokertest/connection.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T23:29:13.987Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-broker-connection
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-gateway-execution-brokertest-connection-connection-report-exported
+    title: Connection.Report
+    status: active
+    sourceFile: internal/execution/brokertest/connection.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T23:29:19.700Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-broker-connection
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-gateway-execution-brokertest-connection-connection-wait
+    title: Connection.wait
+    status: active
+    sourceFile: internal/execution/brokertest/connection.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T23:29:26.113Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-broker-connection
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-gateway-execution-brokertest-connection-connection-status
+    title: Connection.status
+    status: active
+    sourceFile: internal/execution/brokertest/connection.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T23:29:32.684Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-broker-connection
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-gateway-execution-brokertest-connections-connections
+    title: Connections
+    status: active
+    sourceFile: internal/execution/brokertest/connections.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T23:29:38.801Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-broker-connection
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-gateway-execution-brokertest-connections-connections-place
+    title: Connections.Place
+    status: active
+    sourceFile: internal/execution/brokertest/connections.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T23:29:45.253Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-broker-connection
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-gateway-execution-brokertest-connections-connections-cancel
+    title: Connections.Cancel
+    status: active
+    sourceFile: internal/execution/brokertest/connections.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T23:29:51.707Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-broker-connection
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-gateway-execution-brokertest-connections-connections-orders
+    title: Connections.Orders
+    status: active
+    sourceFile: internal/execution/brokertest/connections.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T23:29:57.870Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-broker-connection
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-gateway-execution-brokertest-connections-connections-openorders
+    title: Connections.OpenOrders
+    status: active
+    sourceFile: internal/execution/brokertest/connections.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T23:30:04.186Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-broker-connection
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-gateway-execution-brokertest-connections-connections-holdings
+    title: Connections.Holdings
+    status: active
+    sourceFile: internal/execution/brokertest/connections.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T23:30:10.512Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-broker-connection
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-gateway-execution-brokertest-connections-connections-cash
+    title: Connections.Cash
+    status: active
+    sourceFile: internal/execution/brokertest/connections.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T23:30:16.776Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-broker-connection
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-gateway-execution-brokertest-connections-connections-events
+    title: Connections.Events
+    status: active
+    sourceFile: internal/execution/brokertest/connections.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T23:30:22.428Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-broker-connection
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-gateway-execution-brokertest-connections-connections-of
+    title: Connections.of
+    status: active
+    sourceFile: internal/execution/brokertest/connections.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T23:30:28.524Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-broker-connection
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-gateway-execution-brokertest-connection-test-testconnectionrejectslate
+    title: TestConnectionRejectsLate
+    status: active
+    sourceFile: internal/execution/brokertest/connection_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T23:30:34.054Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-broker-connection
+  - id: SYM-gateway-execution-brokertest-connection-test-testconnectionforgetsandlags
+    title: TestConnectionForgetsAndLags
+    status: active
+    sourceFile: internal/execution/brokertest/connection_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T23:30:39.662Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-broker-connection
+  - id: SYM-gateway-execution-brokertest-connection-test-testconnectionsfailapart
+    title: TestConnectionsFailApart
+    status: active
+    sourceFile: internal/execution/brokertest/connection_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T23:30:45.001Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-broker-connection
+  - id: SYM-gateway-execution-clientref-newsaleref
+    title: NewSaleRef
+    status: active
+    sourceFile: internal/execution/clientref.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T23:30:50.540Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-client-reference
+      - type: implements
+        target: REQ-execution-order-named-by-client-reference
+  - id: SYM-gateway-execution-clientref-newref
+    title: newRef
+    status: active
+    sourceFile: internal/execution/clientref.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T23:30:55.952Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-client-reference
+      - type: implements
+        target: REQ-execution-order-named-by-client-reference
+  - id: SYM-gateway-execution-clientref-clientref-ownerssale
+    title: ClientRef.OwnersSale
+    status: active
+    sourceFile: internal/execution/clientref.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T23:31:01.297Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-client-reference
+      - type: implements
+        target: REQ-execution-order-named-by-client-reference
+  - id: SYM-gateway-execution-clientref-test-testsalerefsaysthatitistheowners
+    title: TestSaleRefSaysThatItIsTheOwners
+    status: active
+    sourceFile: internal/execution/clientref_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
+      recorded_at: 2026-12-23T23:31:06.754Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-client-reference

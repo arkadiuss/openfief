@@ -14,15 +14,20 @@ import (
 // of being sent again, and it says whose order it is without the ledger, so
 // orders are cancelled while the ledger can't be read (D-248).
 //
-// It holds hashes and no ID, so it tells the broker nothing: a mark, then a tag
-// each of the agent, the sleeve, the fief and the intent, 38 letters and digits
-// in all. The intent's and the fief's are long enough that no two meet; another
-// agent's or sleeve's tag would at worst have an order of theirs cancelled too.
+// It holds hashes and no ID, so it tells the broker nothing: a mark, which is
+// another one for the owner's own sale, then a tag each of the agent, the sleeve,
+// the fief and the intent, 38 letters and digits in all, which brokers take. No
+// two intents' tags meet by chance. An agent that names its intents could search
+// for two that do: the second is then never placed (app.ErrReferenceTaken).
+// Another agent's or sleeve's tag would at worst have an order of theirs
+// cancelled too.
 type ClientRef string
 
-// The mark of OpenFief's references, and how long each tag is.
+// The marks of OpenFief's references, of an agent's order and of the owner's
+// sale, and how long each tag is.
 const (
 	refMark   = "of1-"
+	saleMark  = "of1s"
 	agentTag  = 5
 	sleeveTag = 5
 	fiefTag   = 8
@@ -38,16 +43,34 @@ const (
 	refLen   = intentAt + intentTag
 )
 
-// NewClientRef returns the reference of the order of the intent, of a fief of
-// the agent's and the sleeve's. The same intent always has the same one.
+// NewClientRef returns the reference of the order of the agent's intent, of a fief
+// of the agent's and the sleeve's. The same intent always has the same one.
 func NewClientRef(agent, sleeve string, fief fiefs.ID, intent IntentID) ClientRef {
-	return ClientRef(refMark + tag("agent", agent, agentTag) + tag("sleeve", sleeve, sleeveTag) +
+	return newRef(refMark, agent, sleeve, fief, intent)
+}
+
+// NewSaleRef returns the reference of the order of an intent of the owner's
+// sell-all (OriginSellAll).
+func NewSaleRef(agent, sleeve string, fief fiefs.ID, intent IntentID) ClientRef {
+	return newRef(saleMark, agent, sleeve, fief, intent)
+}
+
+func newRef(mark, agent, sleeve string, fief fiefs.ID, intent IntentID) ClientRef {
+	return ClientRef(mark + tag("agent", agent, agentTag) + tag("sleeve", sleeve, sleeveTag) +
 		tag("fief", string(fief), fiefTag) + tag("intent", string(fief)+"\x00"+string(intent), intentTag))
 }
 
 // Ours says whether r is a reference of OpenFief's. An order with any other, or
 // with none, is the owner's own.
-func (r ClientRef) Ours() bool { return len(r) == refLen && strings.HasPrefix(string(r), refMark) }
+func (r ClientRef) Ours() bool {
+	return len(r) == refLen && (strings.HasPrefix(string(r), refMark) || r.OwnersSale())
+}
+
+// OwnersSale says whether r is of an order of the owner's sell-all, which no halt
+// but a kill given while it is open has cancelled.
+func (r ClientRef) OwnersSale() bool {
+	return len(r) == refLen && strings.HasPrefix(string(r), saleMark)
+}
 
 // OfAgent says whether r is of a fief of the agent's.
 func (r ClientRef) OfAgent(agent string) bool {

@@ -57,3 +57,20 @@ func TestOwnersReferencesAreNotOurs(t *testing.T) {
 		}
 	}
 }
+
+// TestSaleRefSaysThatItIsTheOwners checks that the reference of the owner's sale is
+// told from an agent's, and matches the same scopes.
+func TestSaleRefSaysThatItIsTheOwners(t *testing.T) {
+	t.Parallel()
+	agents := execution.NewClientRef("agent-1", "sleeve-1", "fief-1", "intent-1")
+	sale := execution.NewSaleRef("agent-1", "sleeve-1", "fief-1", "intent-1")
+	if !sale.Ours() || !sale.OwnersSale() || agents.OwnersSale() || len(sale) != len(agents) {
+		t.Errorf("the sale's %q and the agent's %q aren't told apart", sale, agents)
+	}
+	if !sale.OfAgent("agent-1") || !sale.OfSleeve("sleeve-1") || !sale.OfFief("fief-1") || sale.OfFief("fief-2") {
+		t.Errorf("the sale's %q isn't of its agent, sleeve and fief alone", sale)
+	}
+	if execution.ClientRef("of1s-of-the-owner").OwnersSale() {
+		t.Error("a reference the owner gave an order is taken for one of ours")
+	}
+}

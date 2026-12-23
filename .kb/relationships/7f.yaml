@@ -979,3 +979,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ebf819e89a86
+  - type: executable_for
+    from: SYM-gateway-execution-brokertest-connection-test-testconnectionsfailapart
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T23:30:47.929Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab68bd92c615

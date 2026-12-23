@@ -1245,3 +1245,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5960fc009b01
+  - type: covered_by
+    from: SYM-gateway-execution-brokertest-connection-connection-wait
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T23:29:29.713Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1623d2b690a7
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connection-connection-wait
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T23:29:29.765Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a211ad6424fd

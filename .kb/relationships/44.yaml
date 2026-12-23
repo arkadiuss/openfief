@@ -1727,5 +1727,23 @@ relationships:
         created_by: kibi/upsert,
         source: mcp://kibi/upsert,
         id: rel-cca518110539
+      },
+    {
+        type: covered_by,
+        from: SYM-gateway-execution-brokertest-connections-connections-cash,
+        to: TEST-execution-broker-connection,
+        created_at: 2026-12-23T23:30:19.895Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-2e3f0dcbea39
+      },
+    {
+        type: implements,
+        from: SYM-gateway-execution-brokertest-connections-connections-cash,
+        to: REQ-execution-simulated-broker,
+        created_at: 2026-12-23T23:30:19.939Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-d68bb5086a15
       }
   ]

@@ -3,6 +3,7 @@ package brokertest_test
 import (
 	"context"
 	"errors"
+	"fmt"
 	"slices"
 	"testing"
 
@@ -104,6 +105,94 @@ func TestConnectionFaultsOfPlacing(t *testing.T) {
 		if got := [2]int{before, len(c.IDs(o.Ref))}; got != want {
 			t.Errorf("%s: the broker has %v orders, want %v", fault, got, want)
 		}
+	}
+}
+
+// TestConnectionRejectsLate checks that the rejection is told later, and nothing at
+// once.
+func TestConnectionRejectsLate(t *testing.T) {
+	t.Parallel()
+	c, o := connected(t)
+	c.FaultNext(brokertest.RejectLate)
+	if _, err := c.Place(t.Context(), o); !errors.Is(err, brokertest.ErrLost) {
+		t.Errorf("placing: %v, want ErrLost", err)
+	}
+	if got := events(t, c, ""); len(got) != 0 || len(c.IDs(o.Ref)) != 0 {
+		t.Errorf("%d events and %d orders, want none", len(got), len(c.IDs(o.Ref)))
+	}
+	c.Release()
+	if got := events(t, c, ""); len(got) != 1 || got[0].Kind != app.EventRejected {
+		t.Errorf("the events are %+v, want the rejection", got)
+	}
+}
+
+// TestConnectionForgetsAndLags has the broker's list lag behind, and then forget
+// the order once it is done.
+func TestConnectionForgetsAndLags(t *testing.T) {
+	t.Parallel()
+	c, o := connected(t)
+	c.Lose(app.EventCancelled)
+	mustPlace(t, c, o)
+	shown := func() string {
+		t.Helper()
+		orders, err := c.Orders(t.Context(), paper, []execution.ClientRef{o.Ref})
+		noErr(t, err)
+		open, err := c.OpenOrders(t.Context(), paper)
+		noErr(t, err)
+		if len(orders) == 0 {
+			return "none"
+		}
+		return fmt.Sprintf("%s, %d open", orders[0].State, len(open))
+	}
+	c.Forget()
+	c.FreezeOrders()
+	noErr(t, c.Cancel(t.Context(), paper, o.Ref))
+	if got := shown(); got != "open, 1 open" {
+		t.Errorf("while the list lags it shows %s", got)
+	}
+	c.ThawOrders()
+	if got := shown(); got != "cancelled, 0 open" {
+		t.Errorf("the list shows %s", got)
+	}
+	c.Forget()
+	if got := shown(); got != "none" {
+		t.Errorf("once forgotten the list shows %s", got)
+	}
+	if got := events(t, c, ""); len(got) != 1 || got[0].Kind != app.EventAccepted {
+		t.Errorf("the events are %+v, want the acceptance and no cancel", got)
+	}
+}
+
+// TestConnectionsFailApart checks that events fail alone, and one account's calls
+// hang alone, until they are resumed.
+func TestConnectionsFailApart(t *testing.T) {
+	t.Parallel()
+	c, o := connected(t)
+	both := brokertest.Connections{paper: c}
+	c.Deafen(true)
+	if _, _, err := both.Events(t.Context(), paper, ""); !errors.Is(err, brokertest.ErrDisconnected) {
+		t.Errorf("the events: %v, want ErrDisconnected", err)
+	}
+	_, err := both.Place(t.Context(), o)
+	noErr(t, err)
+	if _, err := both.Holdings(t.Context(), "another"); !errors.Is(err, brokertest.ErrOtherAccount) {
+		t.Errorf("another account: %v, want ErrOtherAccount", err)
+	}
+	c.Hang()
+	done := make(chan error)
+	go func() { done <- both.Cancel(t.Context(), paper, o.Ref) }()
+	select {
+	case err := <-done:
+		t.Fatalf("the cancel doesn't hang: %v", err)
+	default:
+	}
+	c.Resume()
+	noErr(t, <-done)
+	c.Hang()
+	ctx, cancel := context.WithCancel(t.Context())
+	cancel()
+	if err := c.Cancel(ctx, paper, o.Ref); !errors.Is(err, brokertest.ErrLost) {
+		t.Errorf("a call that hung until its context ended: %v, want ErrLost", err)
 	}
 }
 
