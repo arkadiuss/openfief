@@ -1056,3 +1056,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-33b0474ab071
+  - type: specified_by
+    from: REQ-askbench-opinions-set
+    to: SCEN-askbench-opinions-decline-names-size
+    created_at: 2026-12-22T23:49:51.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21a623e6e98a
+  - type: specified_by
+    from: REQ-askbench-opinions-set
+    to: SCEN-askbench-opinions-etf-quoted
+    created_at: 2026-12-22T23:49:51.422Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67f441c4aab1

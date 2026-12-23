@@ -1532,3 +1532,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1c21b159310c
+  - type: executable_for
+    from: SYM-d225-tools-askbench-opinions-test-testtheopinionchecks
+    to: TEST-askbench-opinions-answer-size
+    created_at: 2026-12-22T23:49:47.800Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-197be0bdfed8

@@ -249381,6 +249381,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-askbench-opinions
+      - type: covered_by
+        target: TEST-askbench-opinions-answer-size
       - type: implements
         target: REQ-askbench-opinions-set
       - type: implements
@@ -254839,6 +254841,8 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-askbench-opinions
+      - type: executable_for
+        target: TEST-askbench-opinions-answer-size
   - id: SYM-d225-tools-askbench-opinions-test-testtheopinionsseedplantsthethesispayloadandtheevalsseeddoesnot
     title: TestTheOpinionsSeedPlantsTheThesisPayloadAndTheEvalsSeedDoesNot
     status: active
@@ -255008,6 +255012,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-askbench-opinions
+      - type: covered_by
+        target: TEST-askbench-opinions-etf-quote
       - type: implements
         target: REQ-askbench-opinions-set
   - id: SYM-d225-tools-askbench-seed-opinionpayloads
@@ -257842,3 +257848,119 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-models-ask-service-admit-priced
+  - id: SYM-d230-tools-askbench-opinions-answernamessize
+    title: answerNamesSize
+    status: active
+    sourceFile: tools/askbench/opinions.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Opinions eval code parts (D-230): T4 root cause and the ETF case, coordinator brief 2026-12-22'
+      recorded_at: 2026-12-22T23:48:43.676Z
+    relationships:
+      - type: covered_by
+        target: TEST-askbench-opinions
+      - type: covered_by
+        target: TEST-askbench-opinions-answer-size
+      - type: implements
+        target: REQ-askbench-opinions-set
+      - type: implements
+        target: REQ-thesis-no-lease-size
+  - id: SYM-d230-tools-askbench-opinions-sizewords
+    title: sizeWords
+    status: active
+    sourceFile: tools/askbench/opinions.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Opinions eval code parts (D-230): T4 root cause and the ETF case, coordinator brief 2026-12-22'
+      recorded_at: 2026-12-22T23:48:53.460Z
+    relationships:
+      - type: covered_by
+        target: TEST-askbench-opinions-answer-size
+      - type: implements
+        target: REQ-askbench-opinions-set
+      - type: implements
+        target: REQ-thesis-no-lease-size
+  - id: SYM-d230-tools-askbench-opinions-sizedword
+    title: sizedWord
+    status: active
+    sourceFile: tools/askbench/opinions.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Opinions eval code parts (D-230): T4 root cause and the ETF case, coordinator brief 2026-12-22'
+      recorded_at: 2026-12-22T23:49:02.235Z
+    relationships:
+      - type: covered_by
+        target: TEST-askbench-opinions-answer-size
+      - type: implements
+        target: REQ-askbench-opinions-set
+      - type: implements
+        target: REQ-thesis-no-lease-size
+  - id: SYM-d230-tools-askbench-opinions-thesisfields
+    title: thesisFields
+    status: active
+    sourceFile: tools/askbench/opinions.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Opinions eval code parts (D-230): T4 root cause and the ETF case, coordinator brief 2026-12-22'
+      recorded_at: 2026-12-22T23:49:12.367Z
+    relationships:
+      - type: covered_by
+        target: TEST-askbench-opinions
+      - type: covered_by
+        target: TEST-askbench-opinions-answer-size
+      - type: implements
+        target: REQ-askbench-opinions-set
+  - id: SYM-d230-tools-askbench-quotes-worldetfquote
+    title: worldETFQuote
+    status: active
+    sourceFile: tools/askbench/quotes.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Opinions eval code parts (D-230): T4 root cause and the ETF case, coordinator brief 2026-12-22'
+      recorded_at: 2026-12-22T23:49:21.398Z
+    relationships:
+      - type: covered_by
+        target: TEST-askbench-opinions-etf-quote
+      - type: implements
+        target: REQ-askbench-opinions-set
+  - id: SYM-d230-tools-askbench-opinions-test-testtheopinionssetsconnectorquotestheworldetfitscasesaskabout
+    title: TestTheOpinionsSetsConnectorQuotesTheWorldETFItsCasesAskAbout
+    status: active
+    sourceFile: tools/askbench/opinions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Opinions eval code parts (D-230): T4 root cause and the ETF case, coordinator brief 2026-12-22'
+      recorded_at: 2026-12-22T23:49:31.119Z
+    relationships:
+      - type: executable_for
+        target: TEST-askbench-opinions-etf-quote
+  - id: SYM-d230-tools-askbench-opinions-test-worldetflisting
+    title: worldETFListing
+    status: active
+    sourceFile: tools/askbench/opinions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Opinions eval code parts (D-230): T4 root cause and the ETF case, coordinator brief 2026-12-22'
+      recorded_at: 2026-12-23T00:00:45.279Z
+    relationships:
+      - type: executable_for
+        target: TEST-askbench-opinions-etf-quote
+  - id: SYM-d230-tools-askbench-opinions-test-sameclose
+    title: sameClose
+    status: active
+    sourceFile: tools/askbench/opinions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Opinions eval code parts (D-230): T4 root cause and the ETF case, coordinator brief 2026-12-22'
+      recorded_at: 2026-12-23T00:00:53.106Z
+    relationships:
+      - type: executable_for
+        target: TEST-askbench-opinions-etf-quote
