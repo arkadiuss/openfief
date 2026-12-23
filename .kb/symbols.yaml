@@ -275230,3 +275230,68 @@ symbols:
         target: TEST-core-budget-ledger
       - type: implements
         target: REQ-execution-ledger-fails-closed
+  - id: SYM-gateway-cmd-core-budgetledger-test-ledgersources-reconciled
+    title: ledgerSources.Reconciled
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T20:41:43.431Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-gateway-cmd-core-budgetledger-test-testonlyacommittedorderisreconciled
+    title: TestOnlyACommittedOrderIsReconciled
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T20:41:50.258Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-gateway-execution-app-settling-budgetledger-reconcile
+    title: BudgetLedger.Reconcile
+    status: active
+    sourceFile: internal/execution/app/settling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T20:41:56.908Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-gateway-fiefs-app-kills-owned
+    title: Owned
+    status: active
+    sourceFile: internal/fiefs/app/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T20:42:04.042Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-global-kill-stands
+  - id: SYM-gateway-fiefs-postgres-kills-store-halted
+    title: Store.Halted
+    status: active
+    sourceFile: internal/fiefs/postgres/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T20:42:10.530Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-global-kill-stands

@@ -83,8 +83,8 @@ type ledgerSources struct {
 	market executionapp.Market
 	fee    kernel.Money
 	cash   kernel.Money
-	// down is the source that fails, if any: policy, market, fees, cash
-	// or value.
+	// down is the source that fails, if any: policy, market, fees,
+	// reconciliation, cash or value.
 	down string
 }
 
@@ -99,6 +99,8 @@ func (s *ledgerSources) Market(context.Context, ledger.Instrument) (executionapp
 func (s *ledgerSources) Fees(context.Context, fiefs.ID) (fiefs.FeeSchedule, error) { //nolint:ireturn // the port's own type
 	return brokertest.FlatFee{Amount: s.fee}, s.check("fees")
 }
+
+func (s *ledgerSources) Reconciled(context.Context, fiefs.ID) error { return s.check("reconciliation") }
 
 func (s *ledgerSources) SleeveCash(context.Context, fiefsapp.SleeveID, kernel.Currency) (kernel.Money, error) {
 	return s.cash, s.check("cash")
@@ -477,6 +479,31 @@ func TestSaleBooksItsLotsAndReleasesItsExitFeeReserve(t *testing.T) {
 	}
 }
 
+// TestOnlyACommittedOrderIsReconciled checks that an order is reconciled once its
+// fills are committed, and that doing it again changes nothing.
+func TestOnlyACommittedOrderIsReconciled(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	routed := f.route(t, "fief-1", "buy-1", execution.SideBuy, 1)
+	if _, err := f.ledger.Reconcile(t.Context(), routed.ID); !errors.Is(err, executionapp.ErrNoOrder) {
+		t.Errorf("without an order: %v, want ErrNoOrder", err)
+	}
+	open := f.place(t, "fief-1", "buy-2", execution.SideBuy, 1)
+	if _, err := f.ledger.Reconcile(t.Context(), open); !errors.Is(err, execution.ErrTransition) {
+		t.Errorf("an open order: %v, want ErrTransition", err)
+	}
+	f.buy(t, "fief-1", "buy-3", 1)
+	for range 2 {
+		_, err := f.ledger.Reconcile(t.Context(), "buy-3")
+		noErr(t, "reconciling", err)
+	}
+	events := f.events(t, "fief-1")
+	if n := len(slices.DeleteFunc(events, func(k string) bool { return k != "order.reconciled" })); n != 1 {
+		t.Errorf("%d events say that it is reconciled, want 1", n)
+	}
+}
+
 func TestFillBookedToAnotherOrderIsRefused(t *testing.T) {
 	t.Parallel()
 	f := newLedgerFixture(t)
@@ -555,6 +582,7 @@ func TestFailureAnywhereChangesNothing(t *testing.T) {
 		"the rules can't be read":       {source: "policy", do: submit, want: executionapp.ErrUnavailable},
 		"the market data can't be read": {source: "market", do: submit, want: executionapp.ErrUnavailable},
 		"the fees can't be read":        {source: "fees", do: submit, want: executionapp.ErrUnavailable},
+		"no good reconciliation":        {source: "reconciliation", do: submit, want: executionapp.ErrUnavailable},
 		"a reservation's event":         {event: "intent.reserved", do: submit, want: errOutboxDown},
 		"a fill's event": {event: "fill.booked", want: errOutboxDown, do: func() error {
 			_, err := f.fill(t, placed, f.fillOf(t, "exec-1", 1))
@@ -585,7 +613,7 @@ func TestFailureAnywhereChangesNothing(t *testing.T) {
 // confirmed cancel, a fill and a kill, asks nothing that may be down (D-248).
 func TestExitsWorkWhileTheSourcesAreDown(t *testing.T) {
 	t.Parallel()
-	for _, down := range []string{"policy", "market", "fees", "cash", "value"} {
+	for _, down := range []string{"policy", "market", "fees", "reconciliation", "cash", "value"} {
 		t.Run(down, func(t *testing.T) {
 			t.Parallel()
 			f := newLedgerFixture(t)

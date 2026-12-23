@@ -1497,3 +1497,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a6a0ccb90bef
+  - type: covered_by
+    from: SYM-gateway-fiefs-app-kills-owned
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T20:42:07.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2cdc14f96d5c
+  - type: implements
+    from: SYM-gateway-fiefs-app-kills-owned
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T20:42:07.689Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b942fc09d498

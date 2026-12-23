@@ -39,8 +39,9 @@ var (
 	// orders are on. A fill on one is kept (WhyOtherAccount).
 	ErrOtherAccount = errors.New("the fief trades on another account")
 	// ErrUnavailable reports an intent refused because what it is checked
-	// against, the rules, the market data or the fees, can't be read now
-	// (D-248). Nothing is stored, and it may be sent again.
+	// against, the rules, the market data or the fees, can't be read now, or
+	// because the ledger wasn't compared with the broker lately (D-248). Nothing
+	// is stored, and it may be sent again.
 	ErrUnavailable = errors.New("the intent can't be checked now")
 )
 
@@ -187,6 +188,9 @@ type Sources interface {
 	Market(ctx context.Context, in ledger.Instrument) (Market, error)
 	// Fees returns the fee schedule of the fief's broker.
 	Fees(ctx context.Context, fief fiefs.ID) (fiefs.FeeSchedule, error)
+	// Reconciled fails unless the fief's account was compared with the broker's
+	// not long ago and nothing of the fief's differed (D-247, D-248).
+	Reconciled(ctx context.Context, fief fiefs.ID) error
 }
 
 // OpenOrder is an order that may still be filled at the broker, with what a

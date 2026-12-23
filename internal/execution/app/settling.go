@@ -152,6 +152,27 @@ func (l *BudgetLedger) Settle(ctx context.Context, id execution.IntentID) (Outco
 	})
 }
 
+// Reconcile records that a committed order's fills are the broker's too
+// (D-249), once the caller has compared them. One that is recorded already
+// changes nothing.
+func (l *BudgetLedger) Reconcile(ctx context.Context, id execution.IntentID) (Outcome, error) {
+	return l.onIntent(ctx, id, func(_ context.Context, s *step, p *Placed) error {
+		if p.Order == nil {
+			return ErrNoOrder
+		}
+		if p.Order.State == execution.OrderReconciled {
+			s.same = true
+			return nil
+		}
+		next, err := p.Order.Reconcile()
+		if err != nil {
+			return fmt.Errorf("reconciling the order: %w", err)
+		}
+		s.changed = append(s.changed, Placed{Intent: p.Intent, Order: &next})
+		return nil
+	})
+}
+
 // SettledAtBooked is what the owner's settling of an order did, and the units it
 // found booked, confirmed and missing, for its audit entry and the screen.
 type SettledAtBooked struct {
