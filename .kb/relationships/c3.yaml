@@ -1308,3 +1308,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bebe56738cfb
+  - type: executable_for
+    from: SYM-m1-fiefs-fief-test-testclosedfieftakesnofill
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T14:04:00.258Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0573a630735

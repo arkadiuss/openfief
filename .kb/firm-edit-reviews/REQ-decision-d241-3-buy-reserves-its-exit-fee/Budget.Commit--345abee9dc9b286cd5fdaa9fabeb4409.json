@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d241-3-buy-reserves-its-exit-fee",
+  "sourceFile": "internal/fiefs/fill.go",
+  "symbol": "Budget.Commit",
+  "verdict": "keeps",
+  "note": "A buy with a reservation moves its exit-fee reserve to the holding exactly as before. A fill whose reservation is already released has none left to move, as units past a reservation had before, and is a breach that suspends the fief.",
+  "statementHash": "sha256:0ef2b8667a783d604c2887d34c045a9b29d411dd164c430119ab9feb4f689ad7",
+  "codeHash": "sha256:36f0d16e9639fddf4519e4fd77e49e750ac158f56aa036de92e8c32477db6a08",
+  "startLine": 233,
+  "endLine": 263,
+  "recordedAt": "2026-12-23T14:10:11.412Z"
+}

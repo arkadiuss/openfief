@@ -13,8 +13,9 @@
 //     it is routed or its reservation released, and the order's
 //     (OrderTransition and the methods of Order), from the broker's answer
 //     until its fills are reconciled. A fill is the broker's fact, keyed by
-//     its execution ID: it is booked once, also after the order's cancel
-//     confirmation or final fill, and one past the limit, the order's
+//     its execution ID: it is booked once, also before the broker's
+//     acceptance or after its rejection (Intent.Fill), and after the order's
+//     cancel confirmation, final fill or commit, and one past the limit, the order's
 //     remaining units or what the cancel confirmed filled raises a breach for
 //     the fief (fiefs.Breach).
 //   - D-268 and D-269: a changed mode's effect on the intents not yet routed,

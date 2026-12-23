@@ -147,14 +147,14 @@ func orderMethods(t *testing.T) map[execution.Event]func(*execution.Order) (exec
 }
 
 // fillEvent is the event Order.Fill takes event's fill as in state from: a
-// fill reported once the order is cancelled or filled is a late fill,
+// fill reported once the order is cancelled, filled or past that is a late fill,
 // whatever its size, and a late fill before that is a partial or final one.
 func fillEvent(from execution.OrderState, event execution.Event) execution.Event {
 	isFill := event == execution.EventPartialFill || event == execution.EventFinalFill || event == execution.EventLateFill
 	switch {
 	case !isFill:
 		return event
-	case from == execution.OrderCancelled || from == execution.OrderFilled:
+	case from != execution.OrderWorking && from != execution.OrderPartiallyFilled:
 		return execution.EventLateFill
 	case event == execution.EventLateFill:
 		return execution.EventPartialFill
@@ -568,7 +568,7 @@ func cancelledAhead(t *testing.T, first *execution.Fill) *execution.Order {
 }
 
 // TestOrderLateFillsPastTheOrder checks that a fill beyond what a cancel
-// confirmed, or beyond a filled order, is booked with BreachPastOrder, keeps
+// confirmed, or beyond a filled, committed or reconciled order, is booked with BreachPastOrder, keeps
 // the order's state and marks it for the reconciler.
 func TestOrderLateFillsPastTheOrder(t *testing.T) {
 	t.Parallel()
@@ -586,6 +586,22 @@ func TestOrderLateFillsPastTheOrder(t *testing.T) {
 			t.Helper()
 			return mustOrder(t)(working(t, request(t)).Fill(fill(t, 10, "100")))
 		}, execution.OrderFilled},
+		{"past a committed order", func(t *testing.T) *execution.Order {
+			t.Helper()
+			return orderIn(t, execution.OrderCommitted)
+		}, execution.OrderCommitted},
+		{"past an order committed after its cancel", func(t *testing.T) *execution.Order {
+			t.Helper()
+			o, err := cancelled(t)(working(t, request(t)).Cancel(units(0))).Commit()
+			if err != nil {
+				t.Fatal(err)
+			}
+			return &o
+		}, execution.OrderCommitted},
+		{"past a reconciled order", func(t *testing.T) *execution.Order {
+			t.Helper()
+			return orderIn(t, execution.OrderReconciled)
+		}, execution.OrderReconciled},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -928,3 +944,82 @@ func TestToReserveSale(t *testing.T) {
 // errOf returns the error of an operation's results, for a case that checks
 // only how it is refused.
 func errOf[T any](_ T, err error) error { return err }
+
+// brokerOrder is the broker's order for i, as its reports name it.
+func brokerOrder(i *execution.Intent) *execution.Order {
+	return &execution.Order{BrokerID: "b-1", Account: "acc-1", Quantity: i.Quantity, Limit: i.Limit}
+}
+
+// TestIntentFillWithNoOrder checks what a fill of an intent that has no order is
+// (D-247): before the broker's acceptance it proves it, so the order starts and
+// books it with no breach, one placed by hand too; after the broker's rejection
+// it is booked past the order, for the reconciler; and for an intent never
+// routed it is unexplained, with nothing booked.
+func TestIntentFillWithNoOrder(t *testing.T) {
+	t.Parallel()
+	rejected, err := intentIn(t, execution.StateRouted).BrokerReject()
+	if err != nil {
+		t.Fatal(err)
+	}
+	past := []fiefs.Breach{fiefs.BreachPastOrder}
+	tests := []struct {
+		name        string
+		intent      *execution.Intent
+		state       execution.OrderState
+		breaches    []fiefs.Breach
+		unexplained bool
+	}{
+		{"before the acceptance", intentIn(t, execution.StateRouted), execution.OrderPartiallyFilled, nil, false},
+		{"placed by hand, not handed in", handPlaced(t), execution.OrderPartiallyFilled, nil, false},
+		{"after the rejection", &rejected, execution.OrderCancelled, past, false},
+		{"submitted", intentIn(t, execution.StateSubmitted), "", nil, true},
+		{"rejected by a rule", intentIn(t, execution.StateRejected), "", nil, true},
+		{"reserved", intentIn(t, execution.StateReserved), "", nil, true},
+		{"released before it was routed", intentIn(t, execution.StateReleased), "", nil, true},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			o, booking, err := tt.intent.Fill(brokerOrder(tt.intent), fill(t, 3, "100"))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if booking.Unexplained != tt.unexplained || !slices.Equal(booking.Breaches, tt.breaches) || booking.Repeated {
+				t.Errorf("booking = %+v; want breaches %v, unexplained %t", booking, tt.breaches, tt.unexplained)
+			}
+			if o.State != tt.state || o.Filled().IsZero() != tt.unexplained || o.ForReconciler != (tt.breaches != nil) {
+				t.Errorf("order %s with %s filled, for the reconciler %t; want %s", o.State, o.Filled(), o.ForReconciler, tt.state)
+			}
+		})
+	}
+}
+
+// handPlaced returns the request's intent, of a fief in manual mode, whose
+// order the owner placed by hand and has not handed in.
+func handPlaced(t *testing.T) *execution.Intent {
+	t.Helper()
+	i, ok := intentInMode(t, fiefs.ModeManual, execution.StateRouted)
+	if !ok {
+		t.Fatal("no routed intent in manual mode")
+	}
+	return i
+}
+
+// TestIntentFillRefuses checks that what is no fill of the intent stays an
+// error, whatever its state: an invalid fill, or another order's.
+func TestIntentFillRefuses(t *testing.T) {
+	t.Parallel()
+	for _, state := range []execution.State{execution.StateRouted, execution.StateReserved} {
+		i, bad := intentIn(t, state), fill(t, 3, "100")
+		bad.ID = ""
+		if _, _, err := i.Fill(brokerOrder(i), bad); !errors.Is(err, execution.ErrInvalidFill) {
+			t.Errorf("%s: a fill with no ID: err = %v; want ErrInvalidFill", state, err)
+		}
+	}
+	i := intentIn(t, execution.StateRouted)
+	other := brokerOrder(i)
+	other.Quantity = units(1)
+	if _, _, err := i.Fill(other, fill(t, 1, "100")); !errors.Is(err, execution.ErrInvalidOrder) {
+		t.Errorf("another order's fill: err = %v; want ErrInvalidOrder", err)
+	}
+}

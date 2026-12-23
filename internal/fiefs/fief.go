@@ -18,9 +18,10 @@ var (
 	// ErrNotActive reports a reservation asked of a fief that is not active:
 	// only an active fief's agent is accepted (D-239).
 	ErrNotActive = errors.New("the fief is not active")
-	// ErrBudgetClosed reports a fill, a release or a top-up booked to a fief
-	// whose lease is not open, or to a revoked fief that handed its holdings
-	// over.
+	// ErrBudgetClosed reports a release or a top-up booked to a fief whose lease
+	// is not open, or to a revoked fief that handed its holdings over, or a fill
+	// booked to a fief never activated, which had no order to fill. A fill for a
+	// fief that is over is no error (Booking.OutsideFief).
 	ErrBudgetClosed = errors.New("the fief's budget is not open")
 	// ErrNotSettled reports closing a fief that still holds a reservation or
 	// holdings, as D-239 closes a fief only once its holdings are exited and its
@@ -399,13 +400,20 @@ func (f *Fief) ReserveSale(id ReservationID, s *SaleReservation, fees FeeSchedul
 
 // Commit books a fill of a buy. It works in every state an order can still
 // be at the broker in, active, suspended and revoked until the hand-over,
-// since a fill the broker made has to be booked. A fill that raises a breach
+// since a fill the broker made has to be booked, also once its order is
+// committed or its reservation released (D-247). A fief that is over, handed
+// over or closed, can't take it: the fill comes back with Booking.OutsideFief,
+// for the caller to book to the account outside any fief, and the fief as it
+// was. A fill that raises a breach
 // suspends an active fief, for a lease breach or a reconciliation mismatch as
 // SuspensionFor says (D-239), and every breach it raises joins the fief's
 // history (Fief.Breaches), in any state. A fill already booked changes
 // nothing, after the hand-over too, and comes back Repeated; Budget.Commit
 // says the rest.
 func (f *Fief) Commit(id ReservationID, p *Purchase, fees FeeSchedule) (Fief, Booking, error) {
+	if f.outside(p.ID) {
+		return f.leaveOutside(f.Budget.checkPurchase(p), p.Breaches)
+	}
 	return f.book(p.ID, func(b *Budget) (Budget, Booking, error) { return b.Commit(id, p, fees) })
 }
 
@@ -415,6 +423,9 @@ func (f *Fief) Commit(id ReservationID, p *Purchase, fees FeeSchedule) (Fief, Bo
 // (BreachPastFeeSchedule), suspends it for a reconciliation mismatch;
 // Budget.Sell says the rest.
 func (f *Fief) Sell(id ReservationID, s *Sale, fees FeeSchedule) (Fief, Booking, error) {
+	if f.outside(s.ID) {
+		return f.leaveOutside(f.Budget.checkSale(s), s.Breaches)
+	}
 	return f.book(s.ID, func(b *Budget) (Budget, Booking, error) { return b.Sell(id, s, fees) })
 }
 
@@ -504,6 +515,21 @@ func (f *Fief) reactivated(r *Reactivation) (Fief, error) {
 		next.Budget.gains, next.Budget.ceiling, next.DrawdownLimit = r.Settings.Gains, r.Settings.Ceiling, r.Settings.DrawdownLimit
 	}
 	return next, f.limitWidened(next.DrawdownLimit, r.Now)
+}
+
+// outside says whether the fief is over, closed or its holdings handed over,
+// so that the fill id, not booked to it yet, is outside it.
+func (f *Fief) outside(id FillID) bool {
+	return (f.State == StateClosed || !f.HandedOverAt.IsZero()) && !f.Budget.repeated(id)
+}
+
+// leaveOutside returns the fief as it is and the booking of a fill outside it,
+// for which the caller found breaches, or bad, what makes it no fill.
+func (f *Fief) leaveOutside(bad error, breaches []Breach) (Fief, Booking, error) {
+	if bad != nil {
+		return Fief{}, Booking{}, bad
+	}
+	return *f, Booking{Swept: f.Budget.zero(), Compounded: f.Budget.zero(), Breaches: slices.Clone(breaches), OutsideFief: true}, nil
 }
 
 // limitWidened fails with ErrLimitNotWider unless limit is wider than the fief's

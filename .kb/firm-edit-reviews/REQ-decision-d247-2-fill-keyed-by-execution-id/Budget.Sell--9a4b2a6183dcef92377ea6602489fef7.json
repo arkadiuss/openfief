@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d247-2-fill-keyed-by-execution-id",
+  "sourceFile": "internal/fiefs/fill.go",
+  "symbol": "Budget.Sell",
+  "verdict": "keeps",
+  "note": "The execution ID is checked first in every path, after the hand-over too, so a repeat still changes nothing.",
+  "statementHash": "sha256:123f3661e2349a4ba7cb3ae40b367a57083c88424fa7b201d6ce6e829e88bb7f",
+  "codeHash": "sha256:2eec9778121456bd7279a7bb7253341e2c5cf607d178e9fdd361494dc23323fe",
+  "startLine": 362,
+  "endLine": 394,
+  "recordedAt": "2026-12-23T14:10:11.412Z"
+}

@@ -1217,3 +1217,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fb403d2c7a62
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-test-testfillwithoutafeeschedule
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T14:04:20.368Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39e6bcf42d67

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d239-9-revoked-fief-books-a-fill-that-arrives-first",
+  "sourceFile": "internal/fiefs/fief.go",
+  "symbol": "Fief.Sell",
+  "verdict": "keeps",
+  "note": "A fill that arrives before a revoked fief's order is cancelled is still booked; one after its reservation is released now is too, until the hand-over.",
+  "statementHash": "sha256:f83d80cfabe1ad441015251c20330837783a29d9295d0aa86e5f286eb9041852",
+  "codeHash": "sha256:deb0b3e293c67414625bc82b755d227c73e805df216f3a9c89c8d19dd4cf8a51",
+  "startLine": 425,
+  "endLine": 430,
+  "recordedAt": "2026-12-23T14:10:11.412Z"
+}

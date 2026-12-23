@@ -259379,6 +259379,8 @@ symbols:
       - type: implements
         target: REQ-decision-d249-4-each-fill-commits-its-notional
       - type: implements
+        target: REQ-fiefs-fill-out-of-turn
+      - type: implements
         target: REQ-fiefs-lease-within-limit
   - id: SYM-m1-fiefs-fief-fief-release
     title: Fief.Release
@@ -259412,6 +259414,8 @@ symbols:
         target: TEST-fiefs-fief
       - type: implements
         target: REQ-decision-d239-9-revoked-fief-books-a-fill-that-arrives-first
+      - type: implements
+        target: REQ-fiefs-fill-out-of-turn
       - type: implements
         target: REQ-fiefs-gains-swept
       - type: implements
@@ -261006,6 +261010,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-intent
       - type: implements
+        target: REQ-decision-d249-8-cancelled-released-or-committed
+      - type: implements
         target: REQ-execution-late-fills
       - type: implements
         target: REQ-execution-lifecycle
@@ -261388,6 +261394,8 @@ symbols:
         target: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
       - type: implements
         target: REQ-decision-d249-4-each-fill-commits-its-notional
+      - type: implements
+        target: REQ-decision-d249-8-cancelled-released-or-committed
       - type: implements
         target: REQ-execution-fills-idempotent
       - type: implements
@@ -261934,6 +261942,8 @@ symbols:
       - type: implements
         target: REQ-decision-d249-5-cancel-releases-only-the-confirmed-unfilled
       - type: implements
+        target: REQ-decision-d249-8-cancelled-released-or-committed
+      - type: implements
         target: REQ-execution-late-fills
   - id: SYM-m1-execution-order-order-pending
     title: Order.Pending
@@ -262032,6 +262042,8 @@ symbols:
         target: REQ-decision-d247-5-a-cancellation-never-passes-the-lease
       - type: implements
         target: REQ-decision-d249-5-cancel-releases-only-the-confirmed-unfilled
+      - type: implements
+        target: REQ-decision-d249-8-cancelled-released-or-committed
       - type: implements
         target: REQ-execution-late-fills
       - type: implements
@@ -267559,3 +267571,202 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-fiefs-valuation
+  - id: SYM-m1-execution-intent-intent-fill
+    title: Intent.Fill
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: D-235, D-236, D-239, D-246, D-247, D-249, D-265 and D-267 to D-274 in docs/DESIGN.md as c35f7ad2 adopts them, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T14:02:57.344Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-fill-before-order
+  - id: SYM-m1-execution-intent-intent-startfilled
+    title: Intent.startFilled
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: D-235, D-236, D-239, D-246, D-247, D-249, D-265 and D-267 to D-274 in docs/DESIGN.md as c35f7ad2 adopts them, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T14:03:02.225Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-fill-before-order
+  - id: SYM-m1-fiefs-fief-fief-outside
+    title: Fief.outside
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: D-235, D-236, D-239, D-246, D-247, D-249, D-265 and D-267 to D-274 in docs/DESIGN.md as c35f7ad2 adopts them, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T14:03:07.236Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-fill-out-of-turn
+  - id: SYM-m1-fiefs-fief-fief-leaveoutside
+    title: Fief.leaveOutside
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: D-235, D-236, D-239, D-246, D-247, D-249, D-265 and D-267 to D-274 in docs/DESIGN.md as c35f7ad2 adopts them, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T14:03:12.201Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-fill-out-of-turn
+  - id: SYM-m1-execution-intent-test-brokerorder
+    title: brokerOrder
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: D-235, D-236, D-239, D-246, D-247, D-249, D-265 and D-267 to D-274 in docs/DESIGN.md as c35f7ad2 adopts them, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T14:03:27.228Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-testintentfillwithnoorder
+    title: TestIntentFillWithNoOrder
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: D-235, D-236, D-239, D-246, D-247, D-249, D-265 and D-267 to D-274 in docs/DESIGN.md as c35f7ad2 adopts them, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T14:03:32.169Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-handplaced
+    title: handPlaced
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: D-235, D-236, D-239, D-246, D-247, D-249, D-265 and D-267 to D-274 in docs/DESIGN.md as c35f7ad2 adopts them, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T14:03:37.164Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-testintentfillrefuses
+    title: TestIntentFillRefuses
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: D-235, D-236, D-239, D-246, D-247, D-249, D-265 and D-267 to D-274 in docs/DESIGN.md as c35f7ad2 adopts them, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T14:03:42.184Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-mode-test-testcancelwithnothingfilled
+    title: TestCancelWithNothingFilled
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: D-235, D-236, D-239, D-246, D-247, D-249, D-265 and D-267 to D-274 in docs/DESIGN.md as c35f7ad2 adopts them, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T14:03:47.294Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-fiefs-fief-test-checkoutside
+    title: checkOutside
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: D-235, D-236, D-239, D-246, D-247, D-249, D-265 and D-267 to D-274 in docs/DESIGN.md as c35f7ad2 adopts them, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T14:03:52.414Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-fief-test-testclosedfieftakesnofill
+    title: TestClosedFiefTakesNoFill
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: D-235, D-236, D-239, D-246, D-247, D-249, D-265 and D-267 to D-274 in docs/DESIGN.md as c35f7ad2 adopts them, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T14:03:57.624Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-fief-test-testfillafteritsreservationisreleased
+    title: TestFillAfterItsReservationIsReleased
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: D-235, D-236, D-239, D-246, D-247, D-249, D-265 and D-267 to D-274 in docs/DESIGN.md as c35f7ad2 adopts them, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T14:04:02.654Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-fief-test-checkunreserved
+    title: checkUnreserved
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: D-235, D-236, D-239, D-246, D-247, D-249, D-265 and D-267 to D-274 in docs/DESIGN.md as c35f7ad2 adopts them, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T14:04:07.602Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-fief-test-checkpastreservation
+    title: checkPastReservation
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: D-235, D-236, D-239, D-246, D-247, D-249, D-265 and D-267 to D-274 in docs/DESIGN.md as c35f7ad2 adopts them, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T14:04:12.642Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-lease-test-testfillwithoutafeeschedule
+    title: TestFillWithoutAFeeSchedule
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: D-235, D-236, D-239, D-246, D-247, D-249, D-265 and D-267 to D-274 in docs/DESIGN.md as c35f7ad2 adopts them, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T14:04:17.752Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-test-commitunscheduled
+    title: commitUnscheduled
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: D-235, D-236, D-239, D-246, D-247, D-249, D-265 and D-267 to D-274 in docs/DESIGN.md as c35f7ad2 adopts them, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T14:04:22.782Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-test-sellunscheduled
+    title: sellUnscheduled
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: D-235, D-236, D-239, D-246, D-247, D-249, D-265 and D-267 to D-274 in docs/DESIGN.md as c35f7ad2 adopts them, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T14:04:28.468Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget

@@ -660,3 +660,29 @@ func wrap(what string, err error) error {
 	}
 	return fmt.Errorf("%s: %w", what, err)
 }
+
+// TestCancelWithNothingFilled checks that an order cancelled with nothing filled
+// has its whole reservation released, with no commit needed (D-249).
+func TestCancelWithNothingFilled(t *testing.T) {
+	t.Parallel()
+	f, i := placedByHand(t)
+	o, err := i.HandIn(brokerOrder(i))
+	if err != nil {
+		t.Fatal(err)
+	}
+	o, breaches, err := o.Kill(units(0))
+	if err != nil || len(breaches) != 0 {
+		t.Fatalf("Kill = %v, %v", breaches, err)
+	}
+	unfilled := o.Unfilled()
+	if !unfilled.Units.Equal(i.Quantity) || !o.Pending().IsZero() || !o.Confirmed() {
+		t.Errorf("unfilled %s, pending %s, confirmed %t; want all of it unfilled", unfilled.Units, o.Pending(), o.Confirmed())
+	}
+	freed, _, err := f.ReleaseUnfilled("res-1", &unfilled)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if freed, _, err = freed.Release("res-1"); err != nil || !freed.Budget.Used().IsZero() {
+		t.Errorf("used = %s, %v; want nothing", freed.Budget.Used(), err)
+	}
+}

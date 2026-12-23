@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d237-2-sweep-above-the-lease",
+  "sourceFile": "internal/fiefs/fill.go",
+  "symbol": "Budget.Sell",
+  "verdict": "keeps",
+  "note": "The sweep is unchanged; only what a fill whose reservation is gone or whose fee schedule fails raises changed.",
+  "statementHash": "sha256:bb62db5d45475d4025403a81a49773406f131f20ebed8f7c369d539f360f36a3",
+  "codeHash": "sha256:2eec9778121456bd7279a7bb7253341e2c5cf607d178e9fdd361494dc23323fe",
+  "startLine": 362,
+  "endLine": 394,
+  "recordedAt": "2026-12-23T14:10:11.412Z"
+}
