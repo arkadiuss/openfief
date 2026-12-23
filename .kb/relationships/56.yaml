@@ -1168,3 +1168,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d65ad15a35d5
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-testflatfee
+    to: TEST-execution-brokertest
+    created_at: 2026-12-23T04:34:59.194Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6645910c5e40
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-property-test-emptyholding
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T04:36:28.538Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15245353acf8

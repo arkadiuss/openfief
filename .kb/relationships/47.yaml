@@ -1231,3 +1231,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0db00ae7e9c1
+  - type: verified_by
+    from: SCEN-fiefs-suspension-causes
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T04:32:08.994Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55edba85479f
+  - type: verified_by
+    from: SCEN-fiefs-suspension-causes
+    to: TEST-execution-intent
+    created_at: 2026-12-23T04:32:09.049Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5725211d94ac

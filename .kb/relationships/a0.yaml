@@ -1294,3 +1294,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7d11c8b51fac
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-unfilledsale
+    to: REQ-fiefs-release-never-breaches
+    created_at: 2026-12-23T04:33:33.612Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-350fe771cff6
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-unfilledsale
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:33:33.648Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0fb76ae31f64
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-unfilledsale
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T04:33:33.675Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b8a98c77813b

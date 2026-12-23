@@ -741,31 +741,44 @@ func TestSubmitRefusesInvalidRequests(t *testing.T) {
 	}
 }
 
-// TestToReserve checks what the lease reserves for a buy (P-13): its
-// notional plus its fee allowance.
+// TestToReserve checks what the lease reserves for a buy (P-13): its units at
+// its limit and its fee allowance, to which the lease adds the exit-fee
+// reserve.
 func TestToReserve(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
 		name string
 		fee  string
-		want string
 	}{
-		{"a buy", "5", "1005"},
-		{"a buy with no fee", "0", "1000"},
+		{"a buy", "5"},
+		{"a buy with no fee", "0"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 			i := intentIn(t, execution.StateSubmitted)
 			got, err := i.ToReserve(pln(t, tt.fee))
-			if err != nil || !got.Equal(pln(t, tt.want)) {
-				t.Fatalf("ToReserve = %s, %v; want %s", got, err, tt.want)
+			if err != nil || got.Instrument != instrument(t) || !got.Units.Equal(units(10)) || !got.Limit.Equal(pln(t, "100")) || !got.Fee.Equal(pln(t, tt.fee)) {
+				t.Fatalf("ToReserve = %+v, %v; want 10 units at 100 with a fee of %s", got, err, tt.fee)
 			}
 		})
 	}
+}
+
+// TestToReserveRefuses checks what a buy's reservation refuses: a negative
+// fee allowance, one in another currency, and a buy's sale reservation.
+func TestToReserveRefuses(t *testing.T) {
+	t.Parallel()
 	buy := intentIn(t, execution.StateSubmitted)
 	if _, err := buy.ToReserve(pln(t, "-1")); !errors.Is(err, execution.ErrInvalidIntent) {
 		t.Errorf("a negative fee allowance: err = %v; want ErrInvalidIntent", err)
+	}
+	usd, err := kernel.ParseCurrency("USD")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := buy.ToReserve(kernel.NewMoney(kernel.NewDecimal(1, 0), usd)); !isTransitionError[*kernel.CurrencyMismatchError](err) {
+		t.Errorf("a fee allowance in another currency: err = %v; want a *kernel.CurrencyMismatchError", err)
 	}
 	if _, err := buy.ToReserveSale(pln(t, "1")); !errors.Is(err, execution.ErrInvalidIntent) {
 		t.Errorf("a buy's sale reservation: err = %v; want ErrInvalidIntent", err)

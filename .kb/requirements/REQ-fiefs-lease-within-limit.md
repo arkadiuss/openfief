@@ -2,23 +2,23 @@
 title: Nothing a fief asks for takes its usage past its lease, and a fill that does is booked with a breach
 status: open
 firmness: exploratory
-semantic_text: Nothing a fief asks for, a reservation, a sale or a lease change, may take its usage past its lease, and such a request is refused; a fill that does take it past is booked and raises a breach.
+semantic_text: Nothing a fief asks for, a reservation with the exit-fee reserve of what it buys, a sale or a lease change, may take its usage past its lease, and such a request is refused; a fill that does take it past is booked and raises a breach.
 tags:
   - control-plane
   - proposal:P-12
   - proposal:P-13
 origin:
   kind: agent
-  ref: Proposals P-12 and P-13 of docs/proposals/control-plane.md, pending the author's decision; design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25, 2026-12-23
-  recorded_at: '2026-12-23T01:36:50.422Z'
+  ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+  recorded_at: '2026-12-23T04:31:25.031Z'
 semantic_inventory:
-  - claim_key: CLAIM-42B213AA1E633C58
-    claim_text: Nothing a fief asks for, a reservation, a sale or a lease change, may take its usage past its lease, and such a request is refused
+  - claim_key: CLAIM-21B0C8388D58CD6F
+    claim_text: Nothing a fief asks for, a reservation with the exit-fee reserve of what it buys, a sale or a lease change, may take its usage past its lease, and such a request is refused
     role: descriptive
     status: missing
     span:
       start: 0
-      end: 130
+      end: 172
     subjects:
       - fiefs.lease_usage
   - claim_key: CLAIM-2A49489243F1A940
@@ -26,27 +26,30 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 132
-      end: 191
+      start: 174
+      end: 233
     subjects:
       - fiefs.lease_usage
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: d66eeb421f3a048d10eea074ed039cc8470743ced628bbe85bba8079b4a1a59b
+semantic_source_hash: 692ee1ad9d2301933ec49a63a7b78189bcf69036323d7ce56f62179bfb96d5e2
 logic_claims:
-  - CLAIM-42B213AA1E633C58
+  - CLAIM-21B0C8388D58CD6F
   - CLAIM-2A49489243F1A940
 id: REQ-fiefs-lease-within-limit
 type: req
+rationale: Reason not stated
 ---
-Nothing a fief asks for, a reservation, a sale or a lease change, may take its usage past its lease, and such a request is refused; a fill that does take it past is booked and raises a breach.
+Nothing a fief asks for, a reservation with the exit-fee reserve of what it buys, a sale or a lease change, may take its usage past its lease, and such a request is refused; a fill that does take it past is booked and raises a breach.
 
 ## Context
 
-The behaviour follows proposals P-12 and P-13 of docs/proposals/control-plane.md, which are not decisions; the design session answered the implementer's questions on them and is updating them. This requirement is exploratory, records no approval, and stands only until the author decides them, when it is confirmed, changed or closed. Reason not stated beyond the proposals' own text.
+Reason not stated
 
 ## Source
 
+> A buy reserves its own fee plus the estimated exit fee, from a fee schedule passed into the domain.
+>
 > A fill is the broker's fact. A fill whose cost plus fee exceeds what's left of its reservation, a fill priced past its limit, or a fill larger than its order's remaining units is booked, not refused.
 
-Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25, 2026-12-23.
+Design session ruling (e) on reserving the round trip and its two refinements on breaches, 2026-12-23, as the coordinator session relayed them.

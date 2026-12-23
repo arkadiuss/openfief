@@ -1308,3 +1308,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dbe697d9978a
+  - type: executable_for
+    from: SYM-m1-fiefs-helpers-test-badfees
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:35:49.046Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e67e45f28b6c

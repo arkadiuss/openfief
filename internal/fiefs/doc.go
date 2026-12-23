@@ -17,14 +17,18 @@
 //     fill the shortfall first with whatever passes the lease swept to the
 //     sleeve.
 //   - P-13, reserve before approval: Budget.Reserve, Budget.ReserveSale,
-//     Budget.Commit, Budget.Sell, Budget.ReleaseUnfilled and Budget.Release.
-//     A fill is the broker's fact, one record keyed by its execution ID: it is
-//     booked once, and one past its reservation, the lease or the fief's
-//     holdings raises a Breach that suspends an active fief, for a lease
-//     breach or a reconciliation mismatch (SuspensionFor). A sale's fee nets
-//     against its own fill's proceeds, its reserved fee covering it, and a
-//     breach is judged on the fill's net effect. A release never raises the
-//     usage, so a cancel never breaches.
+//     Budget.Commit, Budget.Sell, Budget.ReleaseUnfilled and Budget.Release,
+//     with the round trip reserved: a buy reserves the exit-fee reserve of
+//     its units as a FeeSchedule the caller passes in estimates, which stays
+//     with the holding while the fief holds them and pays a sale's fee first,
+//     so a sale reserves only what its estimated fee is more than its units'
+//     share of it, nothing offset by expected proceeds. A fill is the
+//     broker's fact, one record keyed by its execution ID: it is booked once,
+//     and one past its reservation, the lease, the fee schedule or the fief's
+//     holdings raises a Breach, a closed set, that suspends an active fief for
+//     a lease breach or a reconciliation mismatch (SuspensionFor); the fief
+//     keeps every breach on its history (Fief.Breaches). A release never
+//     raises the usage, so a cancel never breaches.
 //   - P-26, the control-plane entities: the fields of Fief and Lease.
 //
 // The package is pure: no I/O, no clock, no logging. Amounts are

@@ -382,9 +382,9 @@ func cancelledBeforeAReport(t *testing.T, b *brokertest.Broker, f *fiefs.Fief, i
 		t.Fatalf("Kill = %v, %v", breaches, err)
 	}
 	unfilled := o.Unfilled()
-	next, released, err := f.ReleaseUnfilled("res-1", &unfilled)
-	if err != nil || !released.Notional.Equal(pln(t, "40")) {
-		t.Fatalf("ReleaseUnfilled = %s, %v; want 40", released.Notional, err)
+	next, released, err := f.ReleaseUnfilled("res-1", &unfilled, fees(t))
+	if err != nil || !released.Notional.Equal(pln(t, "40")) || !released.Exit.Equal(pln(t, "0.8")) {
+		t.Fatalf("ReleaseUnfilled = %s and %s of exit-fee reserve, %v; want 40 and 0.8", released.Notional, released.Exit, err)
 	}
 	*f = next
 	return o
@@ -409,16 +409,22 @@ func purchaseOf(in ledger.Instrument, fill *execution.Fill, breaches []fiefs.Bre
 	return &fiefs.Purchase{ID: fill.ID, Instrument: in, Units: fill.Quantity, Cost: fill.Cost(), Fee: fill.Fee, Breaches: breaches}
 }
 
-// reserveAndPlace reserves routed intent i's notional and its broker's 2 PLN
-// fee in fief f, places its order with broker b and returns the order the
-// broker accepted.
+// fees is the broker's fee schedule: its flat 2 PLN for any execution.
+func fees(t *testing.T) brokertest.FlatFee {
+	t.Helper()
+	return brokertest.FlatFee{Amount: pln(t, "2")}
+}
+
+// reserveAndPlace reserves routed intent i's notional, its broker's 2 PLN fee
+// and the 2 PLN exit-fee reserve of its units in fief f, places its order with
+// broker b and returns the order the broker accepted.
 func reserveAndPlace(t *testing.T, b *brokertest.Broker, f *fiefs.Fief, i *execution.Intent) execution.Order {
 	t.Helper()
-	notional, err := i.ToReserve(pln(t, "2"))
+	r, err := i.ToReserve(pln(t, "2"))
 	if err != nil {
 		t.Fatal(err)
 	}
-	*f = keep(t)(f.Reserve("res-1", notional))
+	*f = keep(t)(f.Reserve("res-1", &r, fees(t)))
 	placed, err := b.Place(i.Instrument, i.Side, i.Quantity, i.Limit)
 	if err != nil {
 		t.Fatal(err)
@@ -536,3 +542,20 @@ func mustFill(t *testing.T, b *brokertest.Broker, id execution.BrokerOrderID, n 
 
 // errOf returns the error of an operation's results.
 func errOf[T any](_ T, err error) error { return err }
+
+// TestFlatFee checks the synthetic fee schedule: its amount for any units at
+// any price in its currency, and a price in another currency refused.
+func TestFlatFee(t *testing.T) {
+	t.Parallel()
+	got, err := fees(t).Fee(units(1000), pln(t, "123.45"))
+	if err != nil || !got.Equal(pln(t, "2")) {
+		t.Errorf("Fee = %s, %v; want 2 PLN", got, err)
+	}
+	usd, err := kernel.ParseCurrency("USD")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := fees(t).Fee(units(1), kernel.NewMoney(kernel.NewDecimal(1, 0), usd)); err == nil {
+		t.Error("a price in another currency: no error")
+	}
+}

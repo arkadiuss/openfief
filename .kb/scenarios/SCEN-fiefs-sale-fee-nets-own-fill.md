@@ -1,13 +1,13 @@
 ---
-title: Given a fief with room for a sale's fee, when a partial sale's fill charges a fee above its own proceeds, then the reserved fee covers it and the fill is judged on its net effect
+title: Given a fief's sale, when a fill charges a fee, then the fee is paid from the exit-fee reserve and then the sale's own reservation, and a fee past both is past_fee_schedule or past_reservation
 status: active
 origin:
   kind: agent
-  ref: Proposal P-25 of docs/proposals/control-plane.md, pending the author's decision; design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over, 2026-12-23; design session rulings on cancels, the oversell remainder, the two causes of a suspension and cancel confirmations outside the order's quantity, 2026-12-23
-  recorded_at: '2026-12-23T03:27:05.082Z'
+  ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+  recorded_at: '2026-12-23T04:32:07.413Z'
 id: SCEN-fiefs-sale-fee-nets-own-fill
 type: scenario
 ---
-Given a fief with a 5,000 PLN lease that used 4,950 PLN on 990 units at 5 PLN and reserved their sale at a 5 PLN limit with a 10 PLN fee, when the broker fills 1 unit at 5 PLN and charges the whole 10 PLN fee on it, then the fill is booked with no breach, the paid fee is reserved usage in full and the usage is 4,955 PLN; when the other 989 units fill at about 5.02 PLN, their gain wins the fee back and 9.98 PLN is swept, as one fill of the whole sale would; a fee above the reserved fee and the fill's own proceeds raises past_reservation; and a fief that used its whole lease breaches past_lease on the partial fill that pays the fee, not on a later release.
+Given a fief that sells 10 units it bought for 1,000 PLN, reserved at a 100 PLN limit with a 1 PLN fee and a fee schedule that charges nothing, when the broker fills all 10 at 1,000 PLN with a 2 PLN fee, or 1 unit at 100 PLN with a 102 PLN fee, then the fill is booked whole and raises past_fee_schedule; when the sale is reserved with a fee schedule of 0.1% with a 10 PLN minimum at a 100 PLN limit and filled at 1,500 PLN with the 15 PLN the schedule charges there, the fee past the reservation raises past_reservation; given the 998-unit round trip, a 1-unit fill that charges the whole 10 PLN fee is paid by the exit-fee reserve and raises no breach; given a fief that used its whole lease with no exit-fee reserve, a 10 PLN fee on a 1-unit fill raises past_fee_schedule and past_lease; a lease breach is judged on the fill's net effect only.
 
-Amounts and instruments are synthetic. It assumes the proposals in docs/proposals/control-plane.md as the design session ruled on them, which the author has not decided.
+Amounts and instruments are synthetic, and the fee schedules are test fakes, no broker's fee table. It assumes the proposals in docs/proposals/control-plane.md as the design session ruled on them, which the author has not decided.

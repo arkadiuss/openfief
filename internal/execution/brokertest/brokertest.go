@@ -9,7 +9,8 @@
 // and deliver it afterwards (Deliver). ManualTrade books a trade no order made,
 // as an owner placing one directly at the broker would, for reconciliation
 // tests (P-27 6). It opens no connection and reads no clock: every fill is
-// dated from the start time it is given.
+// dated from the start time it is given. FlatFee is a fee schedule of its flat
+// fee, for the fiefs' exit-fee reserves (fiefs.FeeSchedule).
 //
 // Everything in it is synthetic: its instruments' ISINs carry the XSSIMU
 // marker, which no real ISIN has.
@@ -107,6 +108,21 @@ type Config struct {
 	Fee         kernel.Money
 	Instruments []ledger.Instrument
 	Start       time.Time
+}
+
+// FlatFee is a synthetic fee schedule (fiefs.FeeSchedule), no real broker's:
+// Amount for any execution, as the simulated broker charges its flat fee.
+type FlatFee struct {
+	Amount kernel.Money
+}
+
+// Fee returns Amount, whatever the units and the price, which must be in
+// Amount's currency.
+func (f FlatFee) Fee(_ kernel.Quantity, price kernel.Money) (kernel.Money, error) {
+	if !price.Currency().Equal(f.Amount.Currency()) {
+		return kernel.Money{}, &kernel.CurrencyMismatchError{Left: f.Amount.Currency(), Right: price.Currency()}
+	}
+	return f.Amount, nil
 }
 
 // Broker is the simulated broker. It is safe for concurrent use.

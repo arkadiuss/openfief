@@ -1378,3 +1378,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-94eef2b116f2
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-fees
+    to: TEST-execution-brokertest
+    created_at: 2026-12-23T04:34:54.114Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3356002761a1

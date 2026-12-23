@@ -48,9 +48,17 @@ type ID string
 type Fief struct {
 	ID    ID
 	State State
-	// Suspension is why the fief is suspended, while it is.
+	// Suspension is why the fief is suspended, while it is: the headline the
+	// owner sees, a reconciliation mismatch whenever one of its breaches calls
+	// for one (SuspensionFor).
 	Suspension Suspension
-	Budget     Budget
+	// Breaches is the fief's history of breaches, every one of them, in the
+	// order they were raised: those of one booking together, and those raised
+	// after it was suspended, which change its headline only from a lease
+	// breach to a reconciliation mismatch. The audit log (P-18), outside this
+	// package, records them too.
+	Breaches []BreachRecord
+	Budget   Budget
 	// HandedOverAt is when a revoked fief's holdings passed to the owner, and
 	// HandedOver what passed; nothing is booked to it after that. Zero until
 	// then.
@@ -59,10 +67,21 @@ type Fief struct {
 }
 
 // Holdings is what a revoked fief hands over to the owner: the units of each
-// instrument it held and the cost of their lots.
+// instrument it held and the cost of their lots, and the exit-fee reserve it
+// held for them, which the hand-over releases from its lease.
 type Holdings struct {
-	Units map[ledger.Instrument]kernel.Quantity
-	Cost  kernel.Money
+	Units       map[ledger.Instrument]kernel.Quantity
+	Cost        kernel.Money
+	ExitReserve kernel.Money
+}
+
+// BreachRecord is one breach on a fief's history: its kind, the cause of the
+// suspension it calls for, and the execution ID of the fill that raised it,
+// none for a breach raised outside a fill (Fief.Raise).
+type BreachRecord struct {
+	Kind  Breach
+	Cause Suspension
+	Fill  FillID
 }
 
 // Propose returns a new fief in state proposed, with the lease asked for and
@@ -177,46 +196,51 @@ func (f *Fief) HandOver(at time.Time, orders []BrokerOrder) (Fief, Holdings, err
 	if len(f.Budget.reservations) > 0 {
 		return Fief{}, Holdings{}, fmt.Errorf("%w: a reservation is still open", ErrNotSettled)
 	}
-	held := Holdings{Units: f.Budget.Holdings(), Cost: f.Budget.cost}
+	usage := f.Budget.Usage()
+	held := Holdings{Units: f.Budget.Holdings(), Cost: f.Budget.cost, ExitReserve: usage.ExitReserve}
 	next := *f
 	next.Budget = f.Budget.clone()
 	next.Budget.units = nil
+	next.Budget.exit = nil
 	next.Budget.cost = f.Budget.zero()
 	next.HandedOverAt = at
 	next.HandedOver = held
 	return next, held, nil
 }
 
-// Reserve holds notional of the lease for one buy. Only an active fief
-// reserves (P-24); Budget.Reserve says the rest.
-func (f *Fief) Reserve(id ReservationID, notional kernel.Money) (Fief, error) {
-	return f.withReservation(func(b *Budget) (Budget, error) { return b.Reserve(id, notional) })
+// Reserve holds a buy's notional and the exit-fee reserve of its units, as
+// fees estimates it. Only an active fief reserves (P-24); Budget.Reserve says
+// the rest.
+func (f *Fief) Reserve(id ReservationID, r *BuyReservation, fees FeeSchedule) (Fief, error) {
+	return f.withReservation(func(b *Budget) (Budget, error) { return b.Reserve(id, r, fees) })
 }
 
-// ReserveSale holds a sale's fee and units. Only an active fief reserves, so
-// a suspended or revoked fief never starts a sale; Budget.ReserveSale says the
-// rest.
-func (f *Fief) ReserveSale(id ReservationID, s *SaleReservation) (Fief, error) {
-	return f.withReservation(func(b *Budget) (Budget, error) { return b.ReserveSale(id, s) })
+// ReserveSale holds a sale's units and its estimated fee. Only an active fief
+// reserves, so a suspended or revoked fief never starts a sale;
+// Budget.ReserveSale says the rest.
+func (f *Fief) ReserveSale(id ReservationID, s *SaleReservation, fees FeeSchedule) (Fief, error) {
+	return f.withReservation(func(b *Budget) (Budget, error) { return b.ReserveSale(id, s, fees) })
 }
 
 // Commit books a fill of a buy. It works in every state an order can still
 // be at the broker in, active, suspended and revoked until the hand-over,
 // since a fill the broker made has to be booked. A fill that raises a breach
 // suspends an active fief, for a lease breach or a reconciliation mismatch as
-// SuspensionFor says (P-24). A fill already
-// booked changes nothing, after the hand-over too, and comes back Repeated;
-// Budget.Commit says the rest.
+// SuspensionFor says (P-24), and every breach it raises joins the fief's
+// history (Fief.Breaches), in any state. A fill already booked changes
+// nothing, after the hand-over too, and comes back Repeated; Budget.Commit
+// says the rest.
 func (f *Fief) Commit(id ReservationID, p *Purchase) (Fief, Booking, error) {
 	return f.book(p.ID, func(b *Budget) (Budget, Booking, error) { return b.Commit(id, p) })
 }
 
 // Sell books a fill of a sale, in the same states as Commit and with the same
 // suspension on a breach: a sale of more units than the fief holds
-// (BreachPastHoldings) suspends it for a reconciliation mismatch;
+// (BreachPastHoldings), or whose fee passes the fee schedule
+// (BreachPastFeeSchedule), suspends it for a reconciliation mismatch;
 // Budget.Sell says the rest.
-func (f *Fief) Sell(id ReservationID, s *Sale) (Fief, Booking, error) {
-	return f.book(s.ID, func(b *Budget) (Budget, Booking, error) { return b.Sell(id, s) })
+func (f *Fief) Sell(id ReservationID, s *Sale, fees FeeSchedule) (Fief, Booking, error) {
+	return f.book(s.ID, func(b *Budget) (Budget, Booking, error) { return b.Sell(id, s, fees) })
 }
 
 // Release ends a reservation, in the same states as Commit, since a
@@ -229,16 +253,21 @@ func (f *Fief) Release(id ReservationID) (Fief, Released, error) {
 // ReleaseUnfilled releases what a confirmed cancel left unfilled of a
 // reservation's order, in the same states as Release, and like it never
 // suspends the fief; Budget.ReleaseUnfilled says the rest.
-func (f *Fief) ReleaseUnfilled(id ReservationID, u *Unfilled) (Fief, Released, error) {
-	return f.release(func(b *Budget) (Budget, Released, error) { return b.ReleaseUnfilled(id, u) })
+func (f *Fief) ReleaseUnfilled(id ReservationID, u *Unfilled, fees FeeSchedule) (Fief, Released, error) {
+	return f.release(func(b *Budget) (Budget, Released, error) { return b.ReleaseUnfilled(id, u, fees) })
 }
 
 // Raise suspends an active fief for breaches the execution context found
 // outside a fill, such as a cancel's confirmation of more units than its order
-// had (BreachPastOrder), for the cause SuspensionFor names. A fief in any other
-// state, or no breach, is left as it is, as for a fill.
+// had (BreachPastOrder), for the cause SuspensionFor names, and records them on
+// its history with no fill. A fief in any other state is only recorded, and
+// no breach leaves it as it is, as for a fill. A breach outside the set fails
+// with ErrInvalidFief.
 func (f *Fief) Raise(breaches []Breach) (Fief, error) {
-	return f.withBudget(&f.Budget, breaches)
+	if err := checkBreaches(breaches); err != nil {
+		return Fief{}, fmt.Errorf("%w: %w", ErrInvalidFief, err)
+	}
+	return f.withBudget(&f.Budget, breaches, "")
 }
 
 // TopUp books a top-up the owner approved for an active or suspended fief:
@@ -284,7 +313,7 @@ func (f *Fief) book(id FillID, op func(*Budget) (Budget, Booking, error)) (Fief,
 	if err != nil {
 		return Fief{}, Booking{}, err
 	}
-	next, err := f.withBudget(&budget, booking.Breaches)
+	next, err := f.withBudget(&budget, booking.Breaches, id)
 	if err != nil {
 		return Fief{}, Booking{}, err
 	}
@@ -306,13 +335,26 @@ func (f *Fief) release(op func(*Budget) (Budget, Released, error)) (Fief, Releas
 	return next, released, nil
 }
 
-// withBudget returns the fief with budget, suspended for the cause breaches
-// call for (SuspensionFor) if it is active and they call for one.
-func (f *Fief) withBudget(budget *Budget, breaches []Breach) (Fief, error) {
+// withBudget returns the fief with budget and breaches, raised by the fill
+// fill, on its history, suspended for the cause they call for (SuspensionFor)
+// if it is active and they call for one. A fief suspended for a lease breach
+// whose new breaches call for a reconciliation mismatch takes the mismatch as
+// its headline, which takes precedence; any other cause stays.
+func (f *Fief) withBudget(budget *Budget, breaches []Breach, fill FillID) (Fief, error) {
 	next := *f
 	next.Budget = *budget
-	if why, ok := SuspensionFor(breaches); ok && f.State == StateActive {
+	next.Breaches = slices.Clone(f.Breaches)
+	for _, b := range breaches {
+		next.Breaches = append(next.Breaches, BreachRecord{Kind: b, Cause: b.Cause(), Fill: fill})
+	}
+	why, ok := SuspensionFor(breaches)
+	switch {
+	case !ok:
+		return next, nil
+	case f.State == StateActive:
 		return next.Suspend(why)
+	case f.State == StateSuspended && f.Suspension == SuspensionLeaseBreach && why == SuspensionReconciliation:
+		next.Suspension = why
 	}
 	return next, nil
 }

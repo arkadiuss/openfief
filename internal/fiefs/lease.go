@@ -18,10 +18,10 @@ var (
 	// ErrInvalidLease reports a lease that is not a positive amount.
 	ErrInvalidLease = errors.New("invalid lease")
 	// ErrInvalidAmount reports an amount the lease arithmetic cannot take: a
-	// reservation that is not positive, a negative cost, fee or proceeds, a
-	// fill of no units, or a sale of more lots' cost than the fief's holdings
-	// carry. A sale of more units than the fief holds is booked, with
-	// BreachPastHoldings.
+	// buy or a sale of no units or with no limit price, a negative cost, fee
+	// or proceeds, a fill of no units, a fee schedule's fee that is negative,
+	// or a sale of more lots' cost than the fief's holdings carry. A sale of
+	// more units than the fief holds is booked, with BreachPastHoldings.
 	ErrInvalidAmount = errors.New("invalid amount")
 	// ErrNotAvailable reports a reservation, a sale reservation or a lease
 	// change that would put the fief's usage above its lease (GR-6).
@@ -35,7 +35,7 @@ var (
 	// longer does.
 	ErrNoReservation = errors.New("no such reservation")
 	// ErrWrongReservation reports a fill booked to a reservation of the other
-	// side, or a sale of another instrument than its reservation's.
+	// side, or of another instrument than its reservation's.
 	ErrWrongReservation = errors.New("the fill is not its reservation's")
 	// ErrLotsMismatch reports a budget whose cost differs from the cost of the
 	// fief's lots in the ledger.
@@ -63,49 +63,74 @@ func (l Lease) Amount() kernel.Money { return l.amount }
 // Currency returns the lease's currency, the currency of all its arithmetic.
 func (l Lease) Currency() kernel.Currency { return l.amount.Currency() }
 
+// FeeSchedule is the broker's fee table as the gateway knows it: the fee one
+// execution of units at price is charged, in price's currency. The lease
+// takes it from its caller on every operation that estimates a fee, and keeps
+// none, so a schedule the gateway updates applies from its next call. It must
+// be pure: the same units and price always cost the same fee. A fee the
+// broker charges above it is booked, with BreachPastFeeSchedule: the table is
+// stale (P-13, not decided).
+type FeeSchedule interface {
+	Fee(units kernel.Quantity, price kernel.Money) (kernel.Money, error)
+}
+
 // ReservationID names one reservation: in practice the intent it is held for.
 type ReservationID string
 
 // Reservation is what the lease holds for one intent until it is filled,
-// released or killed (P-13, not decided): notional for a buy, and for a sale
-// its fee and the units it sells, so two sales never sell the same units.
+// released or killed (P-13, not decided). A buy's holds its notional with its
+// fee allowance, and the exit-fee reserve of the units it buys; a sale's holds
+// the units it sells, so two sales never sell the same units, the exit-fee
+// reserve it claimed for them from the holding, and the part of its estimated
+// fee that reserve does not cover.
 type Reservation struct {
 	ID ReservationID
-	// Notional is what the reservation still holds of the lease: for a buy,
-	// its units at the limit price and its fee allowance, less what its fills
-	// cost; for a sale, what is left of its fee allowance.
-	Notional kernel.Money
-	// Sale says the reservation is for a sale, which also holds Units of
-	// Instrument, each to bring at least Limit.
+	// Sale says the reservation is for a sale.
 	Sale       bool
+	Instrument ledger.Instrument
+	// Units are the units still to buy, or still to sell.
+	Units kernel.Quantity
+	// Limit is the limit price: the most a buy's units cost, the least a
+	// sale's bring.
+	Limit kernel.Money
+	// Notional is what the reservation itself still holds of the lease: for a
+	// buy, its units at the limit price and its fee allowance, less what its
+	// fills cost; for a sale, what is left of the part of its estimated fee
+	// the exit-fee reserve does not cover, which is what the agent reserved
+	// for an extra order.
+	Notional kernel.Money
+	// Exit is the exit-fee reserve the reservation holds: for a buy, the
+	// estimated fee of selling the units it still buys, which each fill moves
+	// to the holding pro rata; for a sale, the holding's exit-fee reserve it
+	// claimed for the units it sells, which pays its fills' fees first.
+	Exit kernel.Money
+}
+
+// Uses returns how much of the lease r uses: its notional and its exit-fee
+// reserve, in full. Nothing is offset by what a sale is expected to bring.
+func (r *Reservation) Uses() kernel.Money { return sum(r.Notional, r.Exit) }
+
+// BuyReservation is what a buy asks the lease for: the units of one
+// instrument it buys, the limit price each costs at most, and the most its
+// fills may charge in fees. The lease adds the exit-fee reserve, the fee
+// schedule's fee for selling those units at the limit.
+type BuyReservation struct {
 	Instrument ledger.Instrument
 	Units      kernel.Quantity
 	Limit      kernel.Money
-	// FeePaid is, for a sale, the part of its fills' fees its reserved fee
-	// covered that their gains have not won back yet. It is reserved usage in
-	// full from the fill that paid it, and joins the shortfall, leaving the
-	// usage as it was, when the reservation is released.
-	FeePaid kernel.Money
+	Fee        kernel.Money
 }
 
-// Uses returns how much of the lease r uses: a buy's notional; for a sale, the
-// fee its fills paid, in full, and the part of what is left of its fee
-// allowance that its units still to sell at the limit price would not bring,
-// since those units' proceeds pay the fee they are still to be charged.
-//
-// A paid fee is never offset by the units still to sell: it was reserved
-// (P-13), so it counts from the fill that paid it, and a lease breach it
-// causes is judged on that fill. Moving it to the shortfall on a release then
-// changes nothing, and a release never raises the usage.
-func (r *Reservation) Uses() kernel.Money {
-	if !r.Sale {
-		return r.Notional
-	}
-	return sum(r.FeePaid, difference(r.Notional, r.saleValue()))
+// SaleReservation is what a sale asks the lease for: the units of one
+// instrument it sells, the limit price each brings at least, and the fee the
+// agent expects its fills to charge. Its estimated fee is the larger of that
+// and the fee schedule's fee for its units at the limit.
+type SaleReservation struct {
+	Instrument ledger.Instrument
+	Units      kernel.Quantity
+	Limit      kernel.Money
+	Fee        kernel.Money
 }
-
-// saleValue returns what a sale's units still to sell bring at its limit.
-func (r *Reservation) saleValue() kernel.Money { return r.Limit.Mul(r.Units.Decimal()) }
 
 // Unfilled is what a confirmed cancel left unfilled of an order: its units
 // and, for a buy, their notional at the limit price. Only that is released;
@@ -116,52 +141,50 @@ type Unfilled struct {
 }
 
 // Released is what ending a reservation, or releasing the unfilled part of
-// one, did: the notional it returned to the available amount (for a sale, fee
-// allowance), a sale's units it returned to what can be sold, and the fee a
-// sale's fills paid that their gains did not win back, which moves from the
-// reservation to the shortfall. A release never raises the usage, so it never
-// breaches the lease: breaches are judged on fills alone.
+// one, did: the notional it released (for a sale, the fee it reserved for
+// itself), the exit-fee reserve it released, the exit-fee reserve a sale gave
+// back to the holding of the units it no longer sells (Returned, still
+// usage), and a reservation's units it gave back. A release never raises the
+// usage, so it never breaches the lease: breaches are judged on fills alone.
 type Released struct {
 	Notional kernel.Money
+	Exit     kernel.Money
+	Returned kernel.Money
 	Units    kernel.Quantity
-	FeePaid  kernel.Money
 }
 
-// SaleReservation is what a sale asks the lease for: the units of one
-// instrument it sells, the limit price each brings at least, and the most
-// its fills may charge in fees.
-type SaleReservation struct {
-	Instrument ledger.Instrument
-	Units      kernel.Quantity
-	Limit      kernel.Money
-	Fee        kernel.Money
-}
-
-// Usage is how much of a lease a fief uses, following P-12 (not decided):
-// what its reservations use, the cost of its holdings' lots, and its
-// shortfall, the fees and realized losses not yet won back or topped up, one
-// number with no order between them. Market value never counts, so a gain
-// adds no buying power.
+// Usage is how much of a lease a fief uses, following P-12 and P-13 (not
+// decided): what its reservations use, the cost of its holdings' lots, their
+// exit-fee reserve, and its shortfall, the fees and realized losses not yet
+// won back or topped up, one number with no order between them. Market value
+// never counts, so a gain adds no buying power.
 type Usage struct {
-	Reserved  kernel.Money
-	Cost      kernel.Money
-	Shortfall kernel.Money
+	Reserved    kernel.Money
+	Cost        kernel.Money
+	ExitReserve kernel.Money
+	Shortfall   kernel.Money
 }
 
 // Total returns the sum of the parts: what the lease must cover.
-func (u *Usage) Total() kernel.Money { return sum(u.Reserved, u.Cost, u.Shortfall) }
+func (u *Usage) Total() kernel.Money { return sum(u.Reserved, u.Cost, u.ExitReserve, u.Shortfall) }
 
 // Budget is a fief's lease and what uses it: P-11 (c)'s budget ledger for one
 // fief (P-12, P-13; not decided). It is a value: every operation returns a new
 // Budget and leaves the old one as it was, and an operation that fails changes
 // nothing. No part of its usage is negative; its usage passes the lease only by
 // a fill, which is booked with a Breach.
+//
+// The exit-fee reserve is held per holding: for each instrument, the fee of
+// selling its units that no sale has claimed yet. A buy's fill adds its
+// units' share of the buy's reserve; a sale reservation claims its units'
+// share; a holding sold to none releases what is left of it.
 type Budget struct {
 	lease        Lease
 	reservations []Reservation
 	cost         kernel.Money
 	shortfall    kernel.Money
 	units        map[ledger.Instrument]kernel.Quantity
+	exit         map[ledger.Instrument]kernel.Money
 	booked       map[FillID]bool
 }
 
@@ -194,13 +217,25 @@ func (b *Budget) Units(in ledger.Instrument) kernel.Quantity { return b.units[in
 // Holdings returns the units of every instrument the fief holds any of.
 func (b *Budget) Holdings() map[ledger.Instrument]kernel.Quantity { return maps.Clone(b.units) }
 
+// ExitReserve returns the exit-fee reserve the holding of in holds for the
+// units no sale has claimed.
+func (b *Budget) ExitReserve(in ledger.Instrument) kernel.Money {
+	if m, ok := b.exit[in]; ok {
+		return m
+	}
+	return b.zero()
+}
+
 // Usage returns how much of the lease the fief uses (P-12).
 func (b *Budget) Usage() Usage {
-	reserved := b.zero()
+	reserved, exit := b.zero(), b.zero()
 	for i := range b.reservations {
 		reserved = sum(reserved, b.reservations[i].Uses())
 	}
-	return Usage{Reserved: reserved, Cost: b.cost, Shortfall: b.shortfall}
+	for _, m := range b.exit {
+		exit = sum(exit, m)
+	}
+	return Usage{Reserved: reserved, Cost: b.cost, ExitReserve: exit, Shortfall: b.shortfall}
 }
 
 // Used returns the total of b's usage: what its lease must cover.
@@ -215,21 +250,46 @@ func (b *Budget) Available() kernel.Money {
 	return difference(b.lease.amount, b.Used())
 }
 
-// Reserve holds notional against the lease for one buy (P-13). It fails with
-// ErrNotAvailable when notional is more than is available, so two intents can
-// never both be funded past the lease.
-func (b *Budget) Reserve(id ReservationID, notional kernel.Money) (Budget, error) {
-	if err := b.positive(notional); err != nil {
+// Reserve holds a buy's notional, its units at the limit price and its fee
+// allowance, and the exit-fee reserve of its units, the fee schedule's fee for
+// selling them at the limit (P-13). It fails with ErrNotAvailable when the two
+// together are more than is available, so two intents can never both be
+// funded past the lease, and a fief never uses its whole lease without the
+// exit of what it holds covered.
+func (b *Budget) Reserve(id ReservationID, r *BuyReservation, fees FeeSchedule) (Budget, error) {
+	if err := b.positive(r.Limit); err != nil {
 		return Budget{}, err
 	}
-	return b.add(&Reservation{ID: id, Notional: notional})
+	if err := b.nonNegative(r.Fee); err != nil {
+		return Budget{}, err
+	}
+	if r.Units.Sign() <= 0 {
+		return Budget{}, fmt.Errorf("%w: a buy of no units", ErrInvalidAmount)
+	}
+	exit, err := b.scheduled(fees, r.Units, r.Limit)
+	if err != nil {
+		return Budget{}, err
+	}
+	res := Reservation{ID: id, Instrument: r.Instrument, Units: r.Units, Limit: r.Limit, Notional: sum(r.Limit.Mul(r.Units.Decimal()), r.Fee), Exit: exit}
+	return b.add(&res, res.Uses())
 }
 
-// ReserveSale holds a sale's fee allowance and the units it sells (P-13). It
-// fails with ErrUnitsNotAvailable when the fief does not hold the units or
-// another sale already reserved them, and with ErrNotAvailable when the fee is
-// more than the units bring at the limit price and what is available.
-func (b *Budget) ReserveSale(id ReservationID, s *SaleReservation) (Budget, error) {
+// ReserveSale holds a sale's units and its estimated fee (P-13): the larger
+// of the fee the agent expects and the fee schedule's fee for the units at
+// the limit. It claims the units' share of the holding's exit-fee reserve,
+// pro rata to the units no other sale reserved, which moves from the holding
+// to the reservation and leaves the usage as it was, and reserves of the
+// lease only what the estimated fee is more than that share: nothing is
+// offset by what the units are expected to bring.
+//
+// It fails with ErrUnitsNotAvailable when the fief does not hold the units or
+// another sale already reserved them, and with ErrNotAvailable when what it
+// reserves of the lease is more than is available: an agent may split an
+// exit, but each extra order's fee beyond the exit-fee reserve must fit. A
+// sale of every unit no other sale reserved, the holding's one complete exit,
+// is never refused for its fee: it reserves of the lease at most what is
+// available.
+func (b *Budget) ReserveSale(id ReservationID, s *SaleReservation, fees FeeSchedule) (Budget, error) {
 	if err := b.positive(s.Limit); err != nil {
 		return Budget{}, err
 	}
@@ -239,20 +299,41 @@ func (b *Budget) ReserveSale(id ReservationID, s *SaleReservation) (Budget, erro
 	if s.Units.Sign() <= 0 {
 		return Budget{}, fmt.Errorf("%w: a sale of no units", ErrInvalidAmount)
 	}
-	if s.Units.Cmp(b.freeUnits(s.Instrument)) > 0 {
+	free := b.freeUnits(s.Instrument)
+	if s.Units.Cmp(free) > 0 {
 		return Budget{}, fmt.Errorf("%w: reserving for %s", ErrUnitsNotAvailable, id)
 	}
-	return b.add(&Reservation{ID: id, Notional: s.Fee, Sale: true, Instrument: s.Instrument, Units: s.Units, Limit: s.Limit, FeePaid: b.zero()})
+	scheduled, err := b.scheduled(fees, s.Units, s.Limit)
+	if err != nil {
+		return Budget{}, err
+	}
+	claim, err := share(b.ExitReserve(s.Instrument), s.Units, free)
+	if err != nil {
+		return Budget{}, err
+	}
+	own := difference(larger(s.Fee, scheduled), claim)
+	if s.Units.Equal(free) {
+		own = smaller(own, b.Available())
+	}
+	res := Reservation{ID: id, Sale: true, Instrument: s.Instrument, Units: s.Units, Limit: s.Limit, Notional: own, Exit: claim}
+	out, err := b.add(&res, own)
+	if err != nil {
+		return Budget{}, err
+	}
+	out.setExit(s.Instrument, difference(out.ExitReserve(s.Instrument), claim))
+	return out, nil
 }
 
-// Release ends the reservation id and returns what it still held to the
-// available amount (P-13, P-25), and a sale's units to what can be sold: what
-// a cancelled order left once its confirmed fills are booked, what a filled
-// order's price left unused, or the whole of an intent that was denied,
-// expired, killed or rejected by the broker. The fee a sale's fills paid that
-// their gains did not win back moves to the shortfall: it was reserved usage,
-// so the usage stays as it was. A release only ever lowers the usage, or
-// leaves it, and raises no breach.
+// Release ends the reservation id (P-13, P-25): what a cancelled order left
+// once its confirmed fills are booked, what a filled order's price left
+// unused, or the whole of an intent that was denied, expired, killed or
+// rejected by the broker. It releases what the reservation itself still held,
+// and a buy's exit-fee reserve of units it did not buy. A sale gives its units
+// back to what can be sold; the exit-fee reserve it claimed and did not spend
+// on fees goes back to the holding while any of its units are unsold, and is
+// released once all of them are sold, as the exit it was reserved for is
+// done. A release only ever lowers the usage, or leaves it, and raises no
+// breach.
 func (b *Budget) Release(id ReservationID) (Budget, Released, error) {
 	i := b.find(id)
 	if i < 0 {
@@ -260,24 +341,26 @@ func (b *Budget) Release(id ReservationID) (Budget, Released, error) {
 	}
 	out := b.clone()
 	r := out.reservations[i]
-	released := Released{Notional: r.Notional, Units: r.Units, FeePaid: b.zero()}
-	if r.Sale {
-		released.FeePaid = r.FeePaid
-		out.shortfall = sum(out.shortfall, r.FeePaid)
+	released := Released{Notional: r.Notional, Exit: r.Exit, Returned: b.zero(), Units: r.Units}
+	if r.Sale && r.Units.Sign() > 0 {
+		out.returnExit(r.Instrument, r.Exit, &released)
 	}
 	out.reservations = slices.Delete(out.reservations, i, i+1)
 	return out, released, nil
 }
 
-// ReleaseUnfilled returns to the available amount what a confirmed cancel
-// left unfilled of the order reservation id is held for (P-25): a buy's
-// unfilled notional, at most what it still holds, and a sale's unfilled
-// units, at most what it still holds, with the part of its fee allowance
-// those units were to pay for at the limit, so that what the reservation uses
-// does not rise when they are no longer sold. The rest stays reserved for the
-// fills the broker confirmed and has not reported yet, and Release ends it
-// once they are booked. It never raises the usage and raises no breach.
-func (b *Budget) ReleaseUnfilled(id ReservationID, u *Unfilled) (Budget, Released, error) {
+// ReleaseUnfilled releases what a confirmed cancel left unfilled of the order
+// reservation id is held for (P-25); the rest stays reserved for the fills the
+// broker confirmed and has not reported yet, and Release ends it once they are
+// booked. For a buy, it releases the unfilled notional, at most what the
+// reservation still holds, and the exit-fee reserve of the unfilled units, pro
+// rata (shareRounding). For a sale, it gives back the unfilled units, at most
+// what it still holds, and keeps, of its claimed exit-fee reserve first and
+// then of its own fee, the fee schedule's fee for the units still to be
+// reported at the limit, so a late fill's fee stays covered: the rest of the
+// exit-fee reserve goes back to the holding and the rest of its own fee is
+// released. It never raises the usage and raises no breach.
+func (b *Budget) ReleaseUnfilled(id ReservationID, u *Unfilled, fees FeeSchedule) (Budget, Released, error) {
 	i := b.find(id)
 	if i < 0 {
 		return Budget{}, Released{}, fmt.Errorf("%w: %s", ErrNoReservation, id)
@@ -287,23 +370,25 @@ func (b *Budget) ReleaseUnfilled(id ReservationID, u *Unfilled) (Budget, Release
 	}
 	out := b.clone()
 	r := &out.reservations[i]
-	released := Released{Notional: b.zero(), FeePaid: b.zero()}
 	if r.Sale {
-		released.Units = smallerQuantity(r.Units, u.Units)
-		before := difference(r.Notional, r.saleValue())
-		r.Units = r.Units.Sub(released.Units)
-		// Keep only the allowance the units left at the limit cover, and what
-		// they did not cover before: the offset term of Uses stays as it was.
-		keep := smaller(r.Notional, sum(before, r.saleValue()))
-		released.Notional = difference(r.Notional, keep)
-		r.Notional = keep
-	} else {
-		if err := b.nonNegative(u.Notional); err != nil {
+		released, err := out.unfilledSale(r, smallerQuantity(r.Units, u.Units), fees)
+		if err != nil {
 			return Budget{}, Released{}, err
 		}
-		released.Notional = smaller(r.Notional, u.Notional)
-		r.Notional = difference(r.Notional, released.Notional)
+		return out, released, nil
 	}
+	if err := b.nonNegative(u.Notional); err != nil {
+		return Budget{}, Released{}, err
+	}
+	n := smallerQuantity(r.Units, u.Units)
+	exit, err := share(r.Exit, n, r.Units)
+	if err != nil {
+		return Budget{}, Released{}, err
+	}
+	released := Released{Notional: smaller(r.Notional, u.Notional), Exit: exit, Returned: b.zero(), Units: n}
+	r.Notional = difference(r.Notional, released.Notional)
+	r.Exit = difference(r.Exit, exit)
+	r.Units = r.Units.Sub(n)
 	return out, released, nil
 }
 
@@ -339,9 +424,9 @@ func (b *Budget) ChangeLease(l Lease) (Budget, error) {
 }
 
 // Settled says whether the fief holds nothing: no reservation, no cost of
-// holdings and no units. Only then can it close.
+// holdings, no units and no exit-fee reserve. Only then can it close.
 func (b *Budget) Settled() bool {
-	return len(b.reservations) == 0 && b.cost.IsZero() && len(b.units) == 0
+	return len(b.reservations) == 0 && b.cost.IsZero() && len(b.units) == 0 && len(b.exit) == 0
 }
 
 // CheckLots compares the budget's cost with the cost of the fief's lots in the
@@ -373,18 +458,50 @@ func LotsCost(lots []ledger.Lot, c kernel.Currency) (kernel.Money, error) {
 	return total, nil
 }
 
-// add holds r, unless its ID is taken or what it uses is more than is
-// available.
-func (b *Budget) add(r *Reservation) (Budget, error) {
+// unfilledSale gives back n unfilled units of the sale r, which out holds,
+// and what of its fees the units still to be reported do not need.
+func (b *Budget) unfilledSale(r *Reservation, n kernel.Quantity, fees FeeSchedule) (Released, error) {
+	r.Units = r.Units.Sub(n)
+	keep := b.zero()
+	if r.Units.Sign() > 0 {
+		var err error
+		if keep, err = b.scheduled(fees, r.Units, r.Limit); err != nil {
+			return Released{}, err
+		}
+	}
+	keepExit := smaller(r.Exit, keep)
+	keepOwn := smaller(r.Notional, difference(keep, keepExit))
+	released := Released{Notional: difference(r.Notional, keepOwn), Units: n}
+	b.returnExit(r.Instrument, difference(r.Exit, keepExit), &released)
+	r.Exit, r.Notional = keepExit, keepOwn
+	return released, nil
+}
+
+// add holds r, unless its ID is taken or what it adds to the usage, uses, is
+// more than is available.
+func (b *Budget) add(r *Reservation, uses kernel.Money) (Budget, error) {
 	if b.find(r.ID) >= 0 {
 		return Budget{}, fmt.Errorf("%w: %s", ErrReservationExists, r.ID)
 	}
-	if r.Uses().Amount().Cmp(b.Available().Amount()) > 0 {
+	if uses.Amount().Cmp(b.Available().Amount()) > 0 {
 		return Budget{}, fmt.Errorf("%w: reserving for %s", ErrNotAvailable, r.ID)
 	}
 	out := b.clone()
 	out.reservations = append(out.reservations, *r)
 	return out, nil
+}
+
+// scheduled returns the fee schedule's fee for units at price, which must be
+// in the lease's currency and not negative.
+func (b *Budget) scheduled(fees FeeSchedule, units kernel.Quantity, price kernel.Money) (kernel.Money, error) {
+	fee, err := fees.Fee(units, price)
+	if err != nil {
+		return kernel.Money{}, fmt.Errorf("estimating a fee: %w", err)
+	}
+	if err := b.nonNegative(fee); err != nil {
+		return kernel.Money{}, fmt.Errorf("estimating a fee: %w", err)
+	}
+	return fee, nil
 }
 
 // freeUnits returns the units of in the fief holds that no sale reserved.
@@ -396,6 +513,31 @@ func (b *Budget) freeUnits(in ledger.Instrument) kernel.Quantity {
 		}
 	}
 	return free
+}
+
+// setExit sets the exit-fee reserve of the holding of in, forgetting one of
+// nothing.
+func (b *Budget) setExit(in ledger.Instrument, m kernel.Money) {
+	if m.IsZero() {
+		delete(b.exit, in)
+		return
+	}
+	if b.exit == nil {
+		b.exit = map[ledger.Instrument]kernel.Money{}
+	}
+	b.exit[in] = m
+}
+
+// returnExit gives m of exit-fee reserve back to the holding of in and sets
+// what it gave back and what it released instead in released: all of it is
+// released when the fief holds none of in, as no exit is left to pay for.
+func (b *Budget) returnExit(in ledger.Instrument, m kernel.Money, released *Released) {
+	if b.units[in].Sign() <= 0 {
+		released.Returned, released.Exit = b.zero(), m
+		return
+	}
+	b.setExit(in, sum(b.ExitReserve(in), m))
+	released.Returned, released.Exit = m, b.zero()
 }
 
 // over says whether the usage is above the lease, as only a booked fill can
@@ -424,6 +566,7 @@ func (b *Budget) clone() Budget {
 	out := *b
 	out.reservations = slices.Clone(b.reservations)
 	out.units = maps.Clone(b.units)
+	out.exit = maps.Clone(b.exit)
 	out.booked = maps.Clone(b.booked)
 	return out
 }
@@ -456,6 +599,35 @@ func (b *Budget) nonNegative(amounts ...kernel.Money) error {
 	return nil
 }
 
+// The rounding of a pro rata share of an exit-fee reserve, the one place it
+// is rounded (REQ-kernel-decimal-quotient): to sharePlaces decimal places,
+// with shareRounding, down toward zero. Only the share is rounded; what is
+// left is the reserve less the share, exactly, so the reserve never leaks and
+// never goes negative, and what a holding keeps for its other units is never
+// less than their share.
+const (
+	sharePlaces   = 8
+	shareRounding = kernel.RoundDown
+)
+
+// share returns part's share of total, which is held for whole units: total
+// times part over whole, computed exactly and rounded once at the end
+// (sharePlaces, shareRounding). No part has no share, and a part of the whole
+// or more has all of it, exactly.
+func share(total kernel.Money, part, whole kernel.Quantity) (kernel.Money, error) {
+	switch {
+	case part.Sign() <= 0:
+		return kernel.NewMoney(kernel.Decimal{}, total.Currency()), nil
+	case part.Cmp(whole) >= 0:
+		return total, nil
+	}
+	d, err := total.Amount().Mul(part.Decimal()).Quo(whole.Decimal(), sharePlaces, shareRounding)
+	if err != nil {
+		return kernel.Money{}, fmt.Errorf("sharing an exit-fee reserve: %w", err)
+	}
+	return kernel.NewMoney(d, total.Currency()), nil
+}
+
 // sum adds amounts of one currency, which the callers have checked.
 func sum(first kernel.Money, rest ...kernel.Money) kernel.Money {
 	total := first.Amount()
@@ -485,6 +657,14 @@ func smallerQuantity(a, b kernel.Quantity) kernel.Quantity {
 // smaller returns the smaller of a and b, of one currency.
 func smaller(a, b kernel.Money) kernel.Money {
 	if a.Amount().Cmp(b.Amount()) <= 0 {
+		return a
+	}
+	return b
+}
+
+// larger returns the larger of a and b, of one currency.
+func larger(a, b kernel.Money) kernel.Money {
+	if a.Amount().Cmp(b.Amount()) >= 0 {
 		return a
 	}
 	return b

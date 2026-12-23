@@ -3,6 +3,7 @@ package fiefs_test
 import (
 	"crypto/rand"
 	"errors"
+	"fmt"
 	"testing"
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
@@ -113,4 +114,74 @@ func equalMoney(t *testing.T, what string, got, want kernel.Money) {
 func isMismatch(err error) bool {
 	_, ok := errors.AsType[*kernel.CurrencyMismatchError](err)
 	return ok
+}
+
+// feeTable is a synthetic fee schedule, no real broker's: rate times an
+// execution's value, and at least minimum, in the price's currency.
+type feeTable struct{ minimum, rate kernel.Decimal }
+
+// Fee returns the fee one execution of units at price is charged.
+func (f feeTable) Fee(units kernel.Quantity, price kernel.Money) (kernel.Money, error) {
+	fee := price.Mul(units.Decimal()).Mul(f.rate)
+	if fee.Amount().Cmp(f.minimum) < 0 {
+		return kernel.NewMoney(f.minimum, price.Currency()), nil
+	}
+	return fee, nil
+}
+
+// String names the schedule in a failure.
+func (f feeTable) String() string {
+	return "fees of " + f.rate.String() + ", at least " + f.minimum.String()
+}
+
+// noFees is a synthetic fee schedule that charges nothing.
+func noFees() feeTable { return feeTable{} }
+
+// minFee is a synthetic fee schedule of 0.1% of an execution's value with a
+// 10 PLN minimum.
+func minFee() feeTable {
+	return feeTable{minimum: kernel.NewDecimal(10, 0), rate: kernel.NewDecimal(1, -3)}
+}
+
+// badFees is a broken fee schedule that charges a negative fee.
+func badFees() feeTable {
+	return feeTable{minimum: kernel.NewDecimal(-1, 0), rate: kernel.NewDecimal(-1, 0)}
+}
+
+// notional returns a buy of one unit of TESTA at amount PLN with no fee
+// allowance: a reservation of amount PLN when the fee schedule charges none.
+func notional(t *testing.T, amount string) *fiefs.BuyReservation {
+	t.Helper()
+	return buyReservation(t, 1, amount, "0")
+}
+
+// buyReservation returns a buy of n units of TESTA at a limit of limit PLN
+// with a fee allowance of fee PLN.
+func buyReservation(t *testing.T, n int64, limit, fee string) *fiefs.BuyReservation {
+	t.Helper()
+	return &fiefs.BuyReservation{Instrument: testa(t), Units: units(n), Limit: pln(t, limit), Fee: pln(t, fee)}
+}
+
+// errFeeSchedule is failingFees' error.
+var errFeeSchedule = errors.New("no fee for that")
+
+// failingFees is a fee schedule that knows no fee.
+type failingFees struct{}
+
+// Fee fails.
+func (failingFees) Fee(kernel.Quantity, kernel.Money) (kernel.Money, error) {
+	return kernel.Money{}, errFeeSchedule
+}
+
+// usdFees is a fee schedule that charges 1 USD, whatever the price's
+// currency.
+type usdFees struct{}
+
+// Fee returns 1 USD.
+func (usdFees) Fee(kernel.Quantity, kernel.Money) (kernel.Money, error) {
+	usd, err := kernel.ParseCurrency("USD")
+	if err != nil {
+		return kernel.Money{}, fmt.Errorf("usdFees: %w", err)
+	}
+	return kernel.NewMoney(kernel.NewDecimal(1, 0), usd), nil
 }

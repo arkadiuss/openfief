@@ -1168,3 +1168,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b7cb940e481a
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-test-testexitfeereservecoverstheroundtrip
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:37:02.973Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b72cde704d5

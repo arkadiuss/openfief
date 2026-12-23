@@ -1091,3 +1091,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-30d1ce9976fa
+  - type: specified_by
+    from: REQ-fiefs-round-trip-reserve
+    to: SCEN-fiefs-round-trip-reserve
+    created_at: 2026-12-23T04:38:29.302Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea73bc7749a7

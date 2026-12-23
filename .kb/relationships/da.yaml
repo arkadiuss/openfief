@@ -1280,3 +1280,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d784b9e0fa24
+  - type: executable_for
+    from: SYM-m1-fiefs-helpers-test-failingfees
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:36:03.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57386e9ca248
+  - type: executable_for
+    from: SYM-m1-fiefs-helpers-test-failingfees-fee
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:36:08.630Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30ac76cd0c30

@@ -258567,6 +258567,8 @@ symbols:
         target: TEST-execution-intent
       - type: implements
         target: REQ-execution-lifecycle
+      - type: implements
+        target: REQ-fiefs-round-trip-reserve
   - id: SYM-m1-execution-intent-intent-reject
     title: Intent.Reject
     status: active
@@ -259705,6 +259707,8 @@ symbols:
         target: TEST-fiefs-budget
       - type: implements
         target: REQ-fiefs-lease-within-limit
+      - type: implements
+        target: REQ-fiefs-round-trip-reserve
   - id: SYM-m1-fiefs-lease-usage-total
     title: Usage.Total
     status: active
@@ -259846,6 +259850,8 @@ symbols:
         target: TEST-fiefs-budget
       - type: implements
         target: REQ-fiefs-lease-within-limit
+      - type: implements
+        target: REQ-fiefs-round-trip-reserve
   - id: SYM-m1-fiefs-lease-budget-release
     title: Budget.Release
     status: active
@@ -261173,6 +261179,8 @@ symbols:
         target: REQ-execution-fills-within-order
       - type: implements
         target: REQ-fiefs-lease-within-limit
+      - type: implements
+        target: REQ-fiefs-round-trip-reserve
   - id: SYM-m1-fiefs-fill-budget-sell
     title: Budget.Sell
     status: active
@@ -261213,6 +261221,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-round-trip-reserve
       - type: implements
         target: REQ-fiefs-sale-reserves-units
   - id: SYM-m1-fiefs-fill-budget-checklease
@@ -262323,17 +262333,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-fiefs-budget-property
-  - id: SYM-m1-fiefs-lease-test-testpartialsalefeenetsagainstitsownfill
-    title: TestPartialSaleFeeNetsAgainstItsOwnFill
-    status: active
-    sourceFile: internal/fiefs/lease_test.go
-    origin:
-      kind: agent
-      ref: Design session rulings on the implementer's questions about partial sell fills, sales past the holdings, late fills and the hand-over of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
-      recorded_at: 2026-12-23T02:51:09.340Z
-    relationships:
-      - type: executable_for
-        target: TEST-fiefs-budget
   - id: SYM-m1-fiefs-lease-test-testreleaseunfilled
     title: TestReleaseUnfilled
     status: active
@@ -262356,22 +262355,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-fiefs-budget
-  - id: SYM-m1-fiefs-lease-reservation-salevalue
-    title: Reservation.saleValue
-    status: active
-    sourceFile: internal/fiefs/lease.go
-    origin:
-      kind: agent
-      ref: Design session rulings on cancels, the oversell remainder, the two causes of a suspension and cancel confirmations outside the order's quantity, of proposals P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
-      recorded_at: 2026-12-23T03:30:45.044Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-fiefs-budget
-      - type: covered_by
-        target: TEST-fiefs-budget-property
-      - type: implements
-        target: REQ-fiefs-release-never-breaches
   - id: SYM-m1-fiefs-fill-unattributed
     title: Unattributed
     status: active
@@ -262659,3 +262642,629 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-feeschedule
+    title: FeeSchedule
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:33:17.508Z
+    symbol_role: type-shape
+  - id: SYM-m1-fiefs-lease-buyreservation
+    title: BuyReservation
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:33:21.869Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+      - type: implements
+        target: REQ-fiefs-round-trip-reserve
+  - id: SYM-m1-fiefs-lease-budget-exitreserve
+    title: Budget.ExitReserve
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:33:26.559Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-round-trip-reserve
+  - id: SYM-m1-fiefs-lease-budget-unfilledsale
+    title: Budget.unfilledSale
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:33:31.197Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-budget-property
+      - type: implements
+        target: REQ-fiefs-release-never-breaches
+  - id: SYM-m1-fiefs-lease-budget-scheduled
+    title: Budget.scheduled
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:33:35.830Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-round-trip-reserve
+  - id: SYM-m1-fiefs-lease-budget-setexit
+    title: Budget.setExit
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:33:40.460Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-round-trip-reserve
+  - id: SYM-m1-fiefs-lease-budget-returnexit
+    title: Budget.returnExit
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:33:45.177Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-budget-property
+      - type: implements
+        target: REQ-fiefs-release-never-breaches
+  - id: SYM-m1-fiefs-lease-share
+    title: share
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:33:50.481Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-round-trip-reserve
+  - id: SYM-m1-fiefs-lease-larger
+    title: larger
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:33:55.223Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-sale-reserves-units
+  - id: SYM-m1-fiefs-fill-breach-valid
+    title: Breach.Valid
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:33:59.791Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-suspension-causes
+  - id: SYM-m1-fiefs-fill-storedcause
+    title: StoredCause
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:34:04.375Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-suspension-causes
+  - id: SYM-m1-fiefs-fill-checkbreaches
+    title: checkBreaches
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:34:08.944Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-suspension-causes
+  - id: SYM-m1-fiefs-fill-budget-checkpurchase
+    title: Budget.checkPurchase
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:34:13.610Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-fill-budget-salebooking
+    title: Budget.saleBooking
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:34:18.352Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-sale-fee-nets-own-fill
+  - id: SYM-m1-fiefs-fill-pastreservation
+    title: pastReservation
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:34:23.106Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-sale-fee-nets-own-fill
+  - id: SYM-m1-fiefs-fill-budget-payfee
+    title: Budget.payFee
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:34:27.815Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-round-trip-reserve
+      - type: implements
+        target: REQ-fiefs-sale-fee-nets-own-fill
+  - id: SYM-m1-fiefs-fill-budget-takeunits
+    title: Budget.takeUnits
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:34:32.542Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-round-trip-reserve
+  - id: SYM-m1-fiefs-fief-breachrecord
+    title: BreachRecord
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:34:36.989Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-suspension-causes
+  - id: SYM-m1-execution-brokertest-brokertest-flatfee
+    title: FlatFee
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:34:41.645Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-flatfee-fee
+    title: FlatFee.Fee
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:34:46.437Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-test-fees
+    title: fees
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest_test.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:34:51.414Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-brokertest
+  - id: SYM-m1-execution-brokertest-brokertest-test-testflatfee
+    title: TestFlatFee
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest_test.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:34:56.489Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-brokertest
+  - id: SYM-m1-execution-intent-test-testtoreserverefuses
+    title: TestToReserveRefuses
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:35:01.499Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-fiefs-fief-test-testfiefbreachespastthefeeschedule
+    title: TestFiefBreachesPastTheFeeSchedule
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:35:06.491Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-fief-test-testfiefkeepseverybreach
+    title: TestFiefKeepsEveryBreach
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:35:11.497Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-fief-test-testeverybreachhasacause
+    title: TestEveryBreachHasACause
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:35:16.501Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-helpers-test-feetable
+    title: feeTable
+    status: active
+    sourceFile: internal/fiefs/helpers_test.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:35:21.465Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-helpers-test-feetable-fee
+    title: feeTable.Fee
+    status: active
+    sourceFile: internal/fiefs/helpers_test.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:35:26.967Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-helpers-test-feetable-string
+    title: feeTable.String
+    status: active
+    sourceFile: internal/fiefs/helpers_test.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:35:31.809Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-helpers-test-nofees
+    title: noFees
+    status: active
+    sourceFile: internal/fiefs/helpers_test.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:35:36.665Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-helpers-test-minfee
+    title: minFee
+    status: active
+    sourceFile: internal/fiefs/helpers_test.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:35:41.561Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-helpers-test-badfees
+    title: badFees
+    status: active
+    sourceFile: internal/fiefs/helpers_test.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:35:46.450Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-helpers-test-notional
+    title: notional
+    status: active
+    sourceFile: internal/fiefs/helpers_test.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:35:51.334Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-helpers-test-buyreservation
+    title: buyReservation
+    status: active
+    sourceFile: internal/fiefs/helpers_test.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:35:56.180Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-helpers-test-failingfees
+    title: failingFees
+    status: active
+    sourceFile: internal/fiefs/helpers_test.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:36:01.059Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-helpers-test-failingfees-fee
+    title: failingFees.Fee
+    status: active
+    sourceFile: internal/fiefs/helpers_test.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:36:06.037Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-helpers-test-usdfees
+    title: usdFees
+    status: active
+    sourceFile: internal/fiefs/helpers_test.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:36:10.896Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-helpers-test-usdfees-fee
+    title: usdFees.Fee
+    status: active
+    sourceFile: internal/fiefs/helpers_test.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:36:15.822Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-property-test-rng-fees
+    title: rng.fees
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:36:20.711Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-property-test-emptyholding
+    title: emptyHolding
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:36:25.889Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-property-test-levels
+    title: levels
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:36:30.861Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-property-test-levelsof
+    title: levelsOf
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:36:35.795Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-property-test-levels-raised
+    title: levels.raised
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:36:40.746Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-test-priceof
+    title: priceOf
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:36:45.639Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-test-limitof
+    title: limitOf
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:36:50.528Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-test-buywith
+    title: buyWith
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:36:55.523Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-test-testexitfeereservecoverstheroundtrip
+    title: TestExitFeeReserveCoversTheRoundTrip
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:37:00.424Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-test-testfiefcannotuseitswholeleasewithoutitsexit
+    title: TestFiefCannotUseItsWholeLeaseWithoutItsExit
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:37:05.883Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-test-testexitfeereserveisheldperholding
+    title: TestExitFeeReserveIsHeldPerHolding
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:37:10.770Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-test-sellall
+    title: sellAll
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T04:37:15.766Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget

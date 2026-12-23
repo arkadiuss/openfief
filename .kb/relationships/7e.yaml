@@ -1231,3 +1231,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2f6ad7354857
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-payfee
+    to: REQ-fiefs-sale-fee-nets-own-fill
+    created_at: 2026-12-23T04:34:30.281Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a0258e238fe
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-payfee
+    to: REQ-fiefs-round-trip-reserve
+    created_at: 2026-12-23T04:34:30.316Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0feb8db7a422
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-payfee
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:34:30.342Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-107dfebf7435
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-payfee
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T04:34:30.358Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-efd89f735345
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-test-buywith
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:36:58.071Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-beb6758147dc
