@@ -1238,3 +1238,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0c6775d2a3f4
+  - type: executable_for
+    from: SYM-m1-execution-postgres-migrations-test-testembeddedmigrationsload
+    to: TEST-execution-migrations
+    created_at: 2026-12-23T11:21:39.376Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45e1aba15134
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-ledgerfixture-sellat
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:42:29.799Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1d20c58a65f

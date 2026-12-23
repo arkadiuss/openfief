@@ -1329,3 +1329,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b312857c8e20
+  - type: specified_by
+    from: REQ-execution-ledger-fails-closed
+    to: SCEN-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:07:30.036Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8bc4f9c14fa5
+  - type: implements
+    from: SYM-m1-fiefs-postgres-store-store-intx
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:31:18.277Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-300553b6735d
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-store-store-intx
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:31:18.298Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4aac91f4109

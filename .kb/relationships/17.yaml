@@ -1084,3 +1084,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-500a3ab26179
+  - type: specified_by
+    from: REQ-execution-stop-releases-intents
+    to: SCEN-execution-stop-releases-intents
+    created_at: 2026-12-23T11:07:26.368Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba5e26672c36
+  - type: implements
+    from: SYM-m1-execution-postgres-migrate-appliedversions
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:21:24.330Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c76f61b7711
+  - type: covered_by
+    from: SYM-m1-execution-postgres-migrate-appliedversions
+    to: TEST-execution-migrations
+    created_at: 2026-12-23T11:21:24.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80892223ab19
+  - type: covered_by
+    from: SYM-m1-execution-postgres-migrate-appliedversions
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:21:24.371Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4609e1ced8dd
+  - type: implements
+    from: SYM-m1-fiefs-record-reservationrecord
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:31:50.582Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-efcb253c3bc4
+  - type: covered_by
+    from: SYM-m1-fiefs-record-reservationrecord
+    to: TEST-fiefs-budget-record
+    created_at: 2026-12-23T11:31:50.602Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99e791d2fa36

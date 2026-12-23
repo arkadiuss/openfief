@@ -1686,3 +1686,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-131bccb746ff
+  - type: implements
+    from: SYM-m1-execution-app-ledger-step-decide
+    to: REQ-fiefs-flows-and-decisions-kept
+    created_at: 2026-12-23T11:42:45.857Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a66f639beee2
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-step-decide
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:42:45.883Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fc15bdb8bb7

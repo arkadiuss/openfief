@@ -1238,3 +1238,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e67c31e16c21
+  - type: implements
+    from: SYM-m1-execution-app-submit-budgetledger-insert
+    to: REQ-fiefs-reservation-atomic
+    created_at: 2026-12-23T11:20:01.415Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89c17c8e9eb6
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-insert
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:20:01.438Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b2b4cd4950f
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-insert
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:20:01.457Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09eae9af730a
+  - type: implements
+    from: SYM-m1-execution-app-submit-judge-fund
+    to: REQ-fiefs-reservation-atomic
+    created_at: 2026-12-23T11:20:24.515Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9330317300f6
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-judge-fund
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:20:24.534Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0fa43655a6b2
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-judge-fund
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:20:24.557Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-acdfbc09e612

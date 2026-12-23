@@ -1252,3 +1252,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-43ed380811f1
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-newledgerfixture
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:10:22.466Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d413b11972aa
+  - type: implements
+    from: SYM-m1-fiefs-app-ports-sleeveid
+    to: REQ-fiefs-sleeve-cash
+    created_at: 2026-12-23T11:26:57.686Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec7e7753490c
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-sleeveid
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:26:57.717Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a92f4d9556f

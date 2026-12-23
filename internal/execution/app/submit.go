@@ -1,0 +1,308 @@
+package app
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"time"
+
+	"github.com/arkadiuss/openfief/internal/execution"
+	"github.com/arkadiuss/openfief/internal/fiefs"
+	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	"github.com/arkadiuss/openfief/internal/kernel"
+	"github.com/arkadiuss/openfief/internal/ledger"
+)
+
+// RuleLease names the lease in the decision that rejects an intent the rules
+// allow and the lease can't reserve (D-249).
+const RuleLease execution.RuleID = "lease.reservation"
+
+// maxDigits is the longest number, as text, an intent may carry. Its products
+// stay well within what the store reads back (kernel.MaxDecimalBytes), so an
+// agent can't make its own fief unreadable, which would keep it from being
+// killed.
+const maxDigits = 40
+
+// Submission is an intent as an agent sends it: the request, and the fee it
+// expects its order to be charged, which only ever raises what is reserved.
+type Submission struct {
+	Request execution.Request
+	MaxFee  kernel.Money
+}
+
+// Submit takes an agent's intent: the fief's rules decide on it, and if they
+// allow it, the lease reserves it, in one transaction with the intent's row and
+// the decision (D-241, D-242). It returns the intent as it is then: reserved in
+// autotrade mode, awaiting the owner in approve_each and manual, or rejected,
+// with the rule that said so in its Decision.
+//
+// An intent that can't be judged is an error and leaves no trace: one that is
+// malformed or whose ID is taken, one of a fief that isn't active or is in
+// draft_only mode, or one whose rules, market data or fees can't be read, with
+// ErrUnavailable (D-248).
+//
+// The reservation is tried without the fief's lock first: the intent is judged
+// on the fief as it was read, and the update that reserves takes effect only if
+// the fief is still that one and has the room (Fiefs.Reserve). When it isn't,
+// and for anything but an allow, the intent is judged again under the lock,
+// whose answer stands.
+func (l *BudgetLedger) Submit(ctx context.Context, s *Submission) (execution.Intent, error) {
+	err := s.check()
+	if err != nil {
+		return execution.Intent{}, fmt.Errorf("submitting an intent: %w", err)
+	}
+	j, err := l.judge(ctx, s)
+	if err != nil {
+		return execution.Intent{}, fmt.Errorf("submitting an intent: %w", err)
+	}
+	var out execution.Intent
+	err = l.fiefs.InTx(ctx, func(ctx context.Context) error {
+		r, bad := l.tryReserve(ctx, j)
+		if bad == nil && r == nil {
+			r, bad = l.submitLocked(ctx, j)
+		}
+		if errors.Is(bad, fiefs.ErrReservationExists) {
+			// Its reservation has its ID, so another intent had it first.
+			return fmt.Errorf("%w: %w", ErrIntentExists, bad)
+		}
+		if bad != nil {
+			return bad
+		}
+		out = r.intent
+		return nil
+	})
+	if err != nil {
+		return execution.Intent{}, fmt.Errorf("submitting an intent: %w", err)
+	}
+	return out, nil
+}
+
+// check refuses an intent whose numbers are too long.
+func (s *Submission) check() error {
+	for _, d := range []kernel.Decimal{s.Request.Quantity.Decimal(), s.Request.Limit.Amount(), s.MaxFee.Amount()} {
+		if len(d.String()) > maxDigits {
+			return fmt.Errorf("%w: a number of more than %d digits", execution.ErrInvalidIntent, maxDigits)
+		}
+	}
+	return nil
+}
+
+// judge is what an intent is judged with, read before the transaction.
+type judge struct {
+	submission *Submission
+	policy     execution.Policy
+	window     time.Duration
+	market     Market
+	fees       fiefs.FeeSchedule
+}
+
+// judge reads what the intent of s is checked against.
+func (l *BudgetLedger) judge(ctx context.Context, s *Submission) (*judge, error) {
+	set, err := l.sources.Policy(ctx, s.Request.Fief)
+	if err != nil {
+		return nil, fmt.Errorf("%w: reading the rules: %w", ErrUnavailable, err)
+	}
+	policy, err := execution.NewPolicy(set.Version, set.Params)
+	if err != nil {
+		return nil, fmt.Errorf("%w: reading the rules: %w", ErrUnavailable, err)
+	}
+	window, err := time.ParseDuration(set.Params[execution.RuleRateLimit][execution.ParamWindow])
+	if err != nil {
+		return nil, fmt.Errorf("%w: reading the rate limit: %w", ErrUnavailable, err)
+	}
+	market, err := l.sources.Market(ctx, s.Request.Instrument)
+	if err != nil {
+		return nil, fmt.Errorf("%w: reading the market data: %w", ErrUnavailable, err)
+	}
+	fees, err := l.sources.Fees(ctx, s.Request.Fief)
+	if err != nil {
+		return nil, fmt.Errorf("%w: reading the fees: %w", ErrUnavailable, err)
+	}
+	return &judge{submission: s, policy: policy, window: window, market: market, fees: fees}, nil
+}
+
+// ruling is a judged intent, and the fief with its reservation, or as it was
+// when the intent is rejected.
+type ruling struct {
+	intent execution.Intent
+	fief   fiefs.Fief
+	at     time.Time
+}
+
+// tryReserve judges the intent on the fief as it is, without holding it, and
+// reserves it if it is allowed and the fief hasn't changed by then. Otherwise
+// it returns nil: nothing is stored and the lock decides.
+func (l *BudgetLedger) tryReserve(ctx context.Context, j *judge) (*ruling, error) {
+	rec, err := l.fiefs.Read(ctx, j.submission.Request.Fief)
+	if err != nil {
+		return nil, fmt.Errorf("reading the fief: %w", err)
+	}
+	r, err := l.rule(ctx, j, &rec)
+	if errors.Is(err, errStore) {
+		return nil, err
+	}
+	if err != nil || r.intent.State == execution.StateRejected {
+		return nil, nil //nolint:nilerr,nilnil // the lock's answer stands, a refusal's too
+	}
+	done, err := l.reserve(ctx, &rec, &r)
+	if err != nil || !done {
+		return nil, err
+	}
+	return &r, nil
+}
+
+// submitLocked judges the intent on the locked fief and stores the ruling.
+func (l *BudgetLedger) submitLocked(ctx context.Context, j *judge) (*ruling, error) {
+	rec, err := l.fiefs.Lock(ctx, j.submission.Request.Fief)
+	if err != nil {
+		return nil, fmt.Errorf("locking the fief: %w", err)
+	}
+	r, err := l.rule(ctx, j, &rec)
+	if err != nil {
+		return nil, err
+	}
+	if r.intent.State == execution.StateRejected {
+		// A new version of the fief, though nothing of it changed: the rate limit
+		// counts rejected intents too, so one judged meanwhile is judged again.
+		if err = l.fiefs.Save(ctx, &fiefsapp.Change{Was: &rec, Next: r.fief, Lots: rec.Lots, At: r.at}); err != nil {
+			return nil, fmt.Errorf("storing the fief: %w", err)
+		}
+		return &r, l.insert(ctx, &r)
+	}
+	done, err := l.reserve(ctx, &rec, &r)
+	if err == nil && !done {
+		err = fiefsapp.ErrStale
+	}
+	return &r, err
+}
+
+// reserve stores an allowed intent with its reservation, if the fief is still
+// rec and has the room.
+func (l *BudgetLedger) reserve(ctx context.Context, rec *fiefsapp.Record, r *ruling) (bool, error) {
+	c := &fiefsapp.Change{Was: rec, Next: r.fief, Lots: rec.Lots, At: r.at}
+	done, err := l.fiefs.Reserve(ctx, c, r.intent.Decision.Reservation)
+	if err != nil || !done {
+		return false, err //nolint:wrapcheck // the store says what failed
+	}
+	return true, l.insert(ctx, r)
+}
+
+// insert stores the ruling's intent and its event.
+func (l *BudgetLedger) insert(ctx context.Context, r *ruling) error {
+	if err := l.store.Insert(ctx, &r.intent, r.at); err != nil {
+		return fmt.Errorf("storing the intent: %w", err)
+	}
+	e := (&Placed{Intent: r.intent}).event("")
+	e.Fief, e.At = r.intent.Fief, r.at
+	return l.publish(ctx, []fiefsapp.Event{e})
+}
+
+// errStore marks a failure of the store while an intent is judged, which the
+// lock would not change.
+var errStore = errors.New("reading what the intent is judged on")
+
+// rule judges the intent on the fief rec.
+func (l *BudgetLedger) rule(ctx context.Context, j *judge, rec *fiefsapp.Record) (ruling, error) {
+	at := l.now().UTC()
+	earlier, err := l.store.SubmittedSince(ctx, rec.Fief.ID, at.Add(-j.window))
+	if err != nil {
+		return ruling{}, fmt.Errorf("%w: %w", errStore, err)
+	}
+	state := &execution.RuleState{
+		Fief: &rec.Fief, Now: at, Activity: &execution.Activity{SubmittedAt: earlier},
+		Quotes: map[ledger.Instrument]fiefs.Quote{}, Turnovers: map[ledger.Instrument]execution.Turnover{},
+	}
+	in := j.submission.Request.Instrument
+	if j.market.Quote != nil {
+		state.Quotes[in] = *j.market.Quote
+	}
+	if j.market.Turnover != nil {
+		state.Turnovers[in] = *j.market.Turnover
+	}
+	r, err := j.rule(state)
+	r.at = at
+	return r, err
+}
+
+// rule judges the intent in state: rejected by a rule or by the lease, or
+// reserved and, unless the fief trades on its own, awaiting the owner. An error
+// is an intent that can't be judged.
+func (j *judge) rule(state *execution.RuleState) (ruling, error) {
+	i, err := execution.Submit(&j.submission.Request, state.Fief)
+	if err != nil {
+		return ruling{}, fmt.Errorf("the intent: %w", err)
+	}
+	d, err := j.policy.Evaluate(&i, state)
+	if err != nil {
+		return ruling{}, fmt.Errorf("evaluating the rules: %w", err)
+	}
+	if d.Outcome != execution.OutcomeAllow {
+		return reject(&i, state.Fief, &d)
+	}
+	return j.fund(&i, state.Fief, &d)
+}
+
+// fund reserves the intent i, which the rules allowed with d, in the fief f, or
+// rejects it when the lease has no room or no units for it.
+func (j *judge) fund(i *execution.Intent, f *fiefs.Fief, d *execution.PolicyDecision) (ruling, error) {
+	next, err := j.hold(i, f)
+	if errors.Is(err, fiefs.ErrNotAvailable) || errors.Is(err, fiefs.ErrUnitsNotAvailable) {
+		deny, bad := execution.NewPolicyDecision(execution.OutcomeDeny, j.policy.Version, RuleLease)
+		if bad != nil {
+			return ruling{}, fmt.Errorf("denying the intent: %w", bad)
+		}
+		return reject(i, f, &deny)
+	}
+	if err != nil {
+		return ruling{}, fmt.Errorf("reserving: %w", err)
+	}
+	allow, err := d.WithReservation(reservationOf(i))
+	if err != nil {
+		return ruling{}, fmt.Errorf("the decision: %w", err)
+	}
+	held, err := i.Reserve(&allow, &next)
+	if err != nil {
+		return ruling{}, fmt.Errorf("the intent: %w", err)
+	}
+	if next.Mode == fiefs.ModeApproveEach || next.Mode == fiefs.ModeManual {
+		if held, err = held.AwaitApproval(&next); err != nil {
+			return ruling{}, fmt.Errorf("the intent: %w", err)
+		}
+	}
+	return ruling{intent: held, fief: next}, nil
+}
+
+// reject returns the ruling that d denies i.
+func reject(i *execution.Intent, f *fiefs.Fief, d *execution.PolicyDecision) (ruling, error) {
+	next, err := i.Reject(d)
+	if err != nil {
+		return ruling{}, fmt.Errorf("rejecting the intent: %w", err)
+	}
+	return ruling{intent: next, fief: *f}, nil
+}
+
+// reservationOf names the reservation of an intent, by the intent.
+func reservationOf(i *execution.Intent) fiefs.ReservationID { return fiefs.ReservationID(i.ID) }
+
+// hold returns the fief with the intent's reservation.
+func (j *judge) hold(i *execution.Intent, f *fiefs.Fief) (fiefs.Fief, error) {
+	var (
+		next fiefs.Fief
+		err  error
+	)
+	if i.Side == execution.SideBuy {
+		var r fiefs.BuyReservation
+		if r, err = i.ToReserve(j.submission.MaxFee); err == nil {
+			next, err = f.Reserve(reservationOf(i), &r, j.fees)
+		}
+	} else {
+		var r fiefs.SaleReservation
+		if r, err = i.ToReserveSale(j.submission.MaxFee); err == nil {
+			next, err = f.ReserveSale(reservationOf(i), &r, j.fees)
+		}
+	}
+	if err != nil {
+		return fiefs.Fief{}, fmt.Errorf("holding the intent's part of the lease: %w", err)
+	}
+	return next, nil
+}

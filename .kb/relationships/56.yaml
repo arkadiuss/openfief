@@ -1182,3 +1182,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-15245353acf8
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-testsettingsroundtrip
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:12:45.536Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a61ed01c98de
+  - type: executable_for
+    from: SYM-m1-fiefs-postgres-migrations-test-testembeddedmigrationsload
+    to: TEST-fiefs-migrations
+    created_at: 2026-12-23T11:28:12.786Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-317f843f2bf3
+  - type: implements
+    from: SYM-m1-fiefs-postgres-save-queuereservation
+    to: REQ-fiefs-reservation-atomic
+    created_at: 2026-12-23T11:30:27.801Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-802693264880
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-save-queuereservation
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:30:27.832Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47b5e100480c
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-save-queuereservation
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:30:27.853Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e35cb517c708

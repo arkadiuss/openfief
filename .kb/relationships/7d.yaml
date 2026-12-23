@@ -1483,3 +1483,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-db1ce86f162a
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-confirmcancel
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T11:17:13.015Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f893104e658
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-budgetledger-confirmcancel
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:17:13.044Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6e2b4f99e0a
+  - type: implements
+    from: SYM-m1-execution-app-submit-judge-rule
+    to: REQ-execution-policy-decision
+    created_at: 2026-12-23T11:20:16.597Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9920cd077ef8
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-judge-rule
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:20:16.626Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2aa8efa3b544
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-judge-rule
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:20:16.649Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b002be4cce1e
+  - type: implements
+    from: SYM-m1-fiefs-postgres-migrate-migratetx
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:27:57.535Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9634bec1b97c
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-migrate-migratetx
+    to: TEST-fiefs-migrations
+    created_at: 2026-12-23T11:27:57.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4a2ab664d7f
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-migrate-migratetx
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:27:57.585Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b19e4a89683

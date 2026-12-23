@@ -1,0 +1,129 @@
+// Package app holds the execution context's use cases over the budget ledger
+// (docs/DESIGN.md D-241, D-247 to D-249): an agent's intent, checked by the
+// fief's rules and reserved, its way to an order, the order's fills and cancel,
+// and the changes of a fief that touch its open intents: its mode, its
+// settings, a kill, a suspension, a revoke, a hand-over and a reactivation.
+//
+// It sends no order and asks no broker: the gateway, not built yet, does what
+// an Outcome says to cancel and reports back what the broker confirmed. Nor
+// does it check who calls: an approval is the reference of one the core
+// verified (fiefs.Approval, D-244).
+package app
+
+import (
+	"context"
+	"errors"
+	"time"
+
+	"github.com/arkadiuss/openfief/internal/execution"
+	"github.com/arkadiuss/openfief/internal/fiefs"
+	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	"github.com/arkadiuss/openfief/internal/ledger"
+)
+
+// Errors of the use cases and the store. None quotes an amount or a quantity
+// (GR-12).
+var (
+	// ErrUnknownIntent reports an intent ID with no intent.
+	ErrUnknownIntent = errors.New("unknown intent")
+	// ErrIntentExists reports an intent sent under an ID that is taken.
+	ErrIntentExists = errors.New("the intent already exists")
+	// ErrNoOrder reports a fill or a settlement of an intent with no order: the
+	// broker's acceptance is recorded first (BudgetLedger.Accept).
+	ErrNoOrder = errors.New("the intent has no order")
+	// ErrUnavailable reports an intent refused because what it is checked
+	// against, the rules, the market data or the fees, can't be read now
+	// (D-248). Nothing is stored, and it may be sent again.
+	ErrUnavailable = errors.New("the intent can't be checked now")
+)
+
+// Placed is an intent with the order it became, nil until it has one.
+type Placed struct {
+	Intent execution.Intent
+	Order  *execution.Order
+}
+
+// done says whether nothing of the intent can still reach the broker or be
+// filled there: it is over, or its order is confirmed done.
+func (p *Placed) done() bool {
+	return p.Intent.State != execution.StateRouted || (p.Order != nil && p.Order.Confirmed())
+}
+
+// Store keeps the intents, their policy decisions, orders and fills. Its
+// methods join the transaction ctx carries (Fiefs.InTx). A fief's intents
+// change only while the fief is locked, or with its version.
+type Store interface {
+	// Insert stores a new intent with its policy decision, or fails with
+	// ErrIntentExists.
+	Insert(ctx context.Context, i *execution.Intent, at time.Time) error
+	// Fief returns the fief of an intent, which never changes, or fails with
+	// ErrUnknownIntent.
+	Fief(ctx context.Context, id execution.IntentID) (fiefs.ID, error)
+	// Intent returns an intent with its order and fills.
+	Intent(ctx context.Context, id execution.IntentID) (Placed, error)
+	// Open returns every intent of the fief that holds a reservation: reserved,
+	// awaiting the owner, or routed with an order not yet settled.
+	Open(ctx context.Context, fief fiefs.ID) ([]Placed, error)
+	// SubmittedSince returns when each intent of the fief's agent since from was
+	// submitted, whatever became of it.
+	SubmittedSince(ctx context.Context, fief fiefs.ID, from time.Time) ([]time.Time, error)
+	// Save stores where an intent and its order are now and the order's new
+	// fills. It fails with fiefsapp.ErrFillElsewhere for a fill whose execution
+	// ID is booked to another order.
+	Save(ctx context.Context, p *Placed, at time.Time) error
+}
+
+// Fiefs is what the use cases need of the fiefs' store
+// (internal/fiefs/app.Store).
+type Fiefs interface {
+	InTx(ctx context.Context, fn func(ctx context.Context) error) error
+	Read(ctx context.Context, id fiefs.ID) (fiefsapp.Record, error)
+	Lock(ctx context.Context, id fiefs.ID) (fiefsapp.Record, error)
+	Save(ctx context.Context, c *fiefsapp.Change) error
+	// Reserve stores the new reservation id of c in one conditional update of
+	// the fief (D-241), and says whether it did: false when the fief changed
+	// since it was read or has no room for it any more.
+	Reserve(ctx context.Context, c *fiefsapp.Change, id fiefs.ReservationID) (bool, error)
+	// InScope returns the fiefs a kill of scope reaches.
+	InScope(ctx context.Context, scope fiefsapp.Scope) ([]fiefs.ID, error)
+}
+
+// Policy is what the owner set for a fief's rules (D-242): the parameters of
+// each, under the version of this set of them.
+type Policy struct {
+	Version string
+	Params  map[execution.RuleID]execution.RuleParams
+}
+
+// Market is what the rules read of an instrument: its latest quote and its
+// turnover, each nil when the owner's connector has none (D-243).
+type Market struct {
+	Quote    *fiefs.Quote
+	Turnover *execution.Turnover
+}
+
+// Sources tells what an intent is checked against. Every method is asked before
+// the transaction opens, so it may go over the network. An error refuses the
+// intent (D-248), never a missing check.
+type Sources interface {
+	// Policy returns the policy of the fief.
+	Policy(ctx context.Context, fief fiefs.ID) (Policy, error)
+	// Market returns the market data of the instrument.
+	Market(ctx context.Context, in ledger.Instrument) (Market, error)
+	// Fees returns the fee schedule of the fief's broker.
+	Fees(ctx context.Context, fief fiefs.ID) (fiefs.FeeSchedule, error)
+}
+
+// Outcome is what a change left for the gateway: the state of the fief, the
+// intents released before they became an order, and, once the fief isn't active,
+// the intents whose order may still be filled, which the gateway cancels at the
+// broker (D-245).
+type Outcome struct {
+	Fief     fiefs.State
+	Released []execution.IntentID
+	Cancel   []execution.IntentID
+	// Unvalued says that a fill's swept gain was stored without the fief's value
+	// around it, which couldn't be read, so the drawdown limit's peak isn't
+	// moved for it (P-78). The caller raises it.
+	Unvalued bool
+}

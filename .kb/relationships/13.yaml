@@ -1231,3 +1231,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fae7b17c284f
+  - type: implements
+    from: SYM-m1-execution-app-control-budgetledger-revoke
+    to: REQ-execution-stop-releases-intents
+    created_at: 2026-12-23T11:13:53.237Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1adeb700bf05
+  - type: covered_by
+    from: SYM-m1-execution-app-control-budgetledger-revoke
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:13:53.287Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f915e8c4cb4c
+  - type: implements
+    from: SYM-m1-fiefs-app-flows-positive
+    to: REQ-fiefs-flows-and-decisions-kept
+    created_at: 2026-12-23T11:43:27.578Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3a2f198f3b1
+  - type: covered_by
+    from: SYM-m1-fiefs-app-flows-positive
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:43:27.607Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de2ea9225c19

@@ -1399,3 +1399,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-76a3d8b9cd3a
+  - type: implements
+    from: SYM-m1-fiefs-postgres-save-fiefcolumns
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:30:07.613Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89438568102e
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-save-fiefcolumns
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:30:07.634Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69cac4865d1a

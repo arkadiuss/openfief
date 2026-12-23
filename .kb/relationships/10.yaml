@@ -1315,3 +1315,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e67e45f28b6c
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-ledgersources-fees
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:10:01.170Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7eb11a8d7562
+  - type: implements
+    from: SYM-m1-execution-app-control-budgetledger-changemode
+    to: REQ-execution-stop-releases-intents
+    created_at: 2026-12-23T11:13:23.590Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e492a815251e
+  - type: covered_by
+    from: SYM-m1-execution-app-control-budgetledger-changemode
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:13:23.614Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1785b63e2f91
+  - type: covered_by
+    from: SYM-m1-execution-app-control-budgetledger-changemode
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:13:23.665Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-531aa8875ddd
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-withdraw
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-23T11:25:20.725Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a9c06ffd54c
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-withdraw
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:25:20.743Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fcf6c2e7b3f7

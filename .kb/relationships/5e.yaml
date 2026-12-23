@@ -1322,3 +1322,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6fb15c1c778d
+  - type: implements
+    from: SYM-m1-fiefs-postgres-migrate-appliedversions
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:28:02.863Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a7ec6b13590e
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-migrate-appliedversions
+    to: TEST-fiefs-migrations
+    created_at: 2026-12-23T11:28:02.881Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea36ee0dde1a
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-migrate-appliedversions
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:28:02.902Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df99488be111
+  - type: implements
+    from: SYM-m1-fiefs-postgres-reserve-find
+    to: REQ-fiefs-reservation-atomic
+    created_at: 2026-12-23T11:29:46.975Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b490a091313f
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-reserve-find
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:29:46.998Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bcc16fd3f0e6
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-reserve-find
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:29:47.022Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-642fd8cf55ec
+  - type: implements
+    from: SYM-m1-fiefs-postgres-save-queueflows
+    to: REQ-fiefs-flows-and-decisions-kept
+    created_at: 2026-12-23T11:43:53.377Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1232a409c236
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-save-queueflows
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:43:53.398Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-390e5274dcc9

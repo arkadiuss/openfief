@@ -1105,3 +1105,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-26565b872872
+  - type: implements
+    from: SYM-m1-execution-app-ledger-stepfunc
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:14:37.830Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc05f2afb7fa
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-stepfunc
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:14:37.851Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-60cd5d0d11d8

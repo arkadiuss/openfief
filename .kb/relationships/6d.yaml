@@ -1546,3 +1546,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-56b9dc60028b
+  - type: implements
+    from: SYM-m1-execution-postgres-store-store-intent
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T11:22:58.939Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d24579e0e53
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-store-intent
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:22:58.975Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-676dc2896f4b
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-store-intent
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:22:59.007Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dad3907cb39a
+  - type: implements
+    from: SYM-m1-fiefs-postgres-save-flowvalue
+    to: REQ-fiefs-flows-and-decisions-kept
+    created_at: 2026-12-23T11:43:58.729Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b081fd025f4
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-save-flowvalue
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:43:58.752Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a9ef3e08e5b

@@ -1161,3 +1161,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-af7de74d0147
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-approve
+    to: REQ-fiefs-sleeve-cash
+    created_at: 2026-12-23T11:25:02.957Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7be6fcd12df2
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-approve
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:25:02.974Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50be40bff0d1
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-approve
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:25:02.990Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c041c1bc9e55

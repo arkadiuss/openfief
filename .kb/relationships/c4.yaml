@@ -1399,3 +1399,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-13a7d3c50ab4
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-testcashflowsanddecisionsarekept
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:42:19.493Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb9bf67ec7a4

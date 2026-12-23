@@ -1,0 +1,87 @@
+-- The execution context's schema: the intents of the fiefs' agents, the policy decisions on them, their orders and the
+-- orders' fills (docs/DESIGN.md D-55, D-247, D-249). Only the execution context reads or writes it. The rules are the
+-- domain's (internal/execution); the constraints here are the second line of defence. What an intent reserves of its
+-- fief is in the fiefs schema, under the intent's ID.
+
+-- An amount of money, in the currency its intent names, and a number of units. Exact, never negative, NaN or infinite.
+CREATE DOMAIN execution.amount AS numeric CHECK (VALUE >= 0 AND VALUE < 'Infinity');
+CREATE DOMAIN execution.units AS numeric CHECK (VALUE >= 0 AND VALUE < 'Infinity');
+
+CREATE TABLE execution.intent (
+    intent_id      text PRIMARY KEY CHECK (intent_id <> ''),
+    fief_id        text NOT NULL CHECK (fief_id <> ''),
+    origin         text NOT NULL CHECK (origin IN ('agent', 'sell_all')),
+    side           text NOT NULL CHECK (side IN ('buy', 'sell')),
+    isin           text NOT NULL,
+    symbol         text NOT NULL,
+    units          execution.units  NOT NULL CHECK (units > 0),
+    limit_price    execution.amount NOT NULL CHECK (limit_price > 0),
+    currency       text NOT NULL CHECK (currency ~ '^[A-Z]{3}$'),
+    thesis_version integer NOT NULL,
+    state          text NOT NULL CHECK (state IN ('rejected', 'reserved', 'awaiting_approval', 'released', 'routed')),
+    route          text NOT NULL CHECK (route IN ('', 'broker', 'by_hand')),
+    submitted_at   timestamptz NOT NULL,
+    changed_at     timestamptz NOT NULL,
+    CONSTRAINT intent_routed_has_route CHECK (state NOT IN ('rejected', 'reserved', 'awaiting_approval') OR route = ''),
+    CONSTRAINT intent_route_named CHECK (state <> 'routed' OR route <> '')
+);
+CREATE INDEX intent_activity ON execution.intent (fief_id, submitted_at);
+CREATE INDEX intent_open ON execution.intent (fief_id) WHERE state IN ('reserved', 'awaiting_approval', 'routed');
+
+-- The decision on each intent, never changed: what the rules said, and the reservation an allow made. The unique
+-- reservation keeps two intents from sharing one.
+CREATE TABLE execution.policy_decision (
+    intent_id      text PRIMARY KEY REFERENCES execution.intent (intent_id),
+    outcome        text   NOT NULL CHECK (outcome IN ('allow', 'deny')),
+    rules          text[] NOT NULL,
+    policy_version text   NOT NULL CHECK (policy_version <> ''),
+    reservation_id text   UNIQUE,
+    decided_at     timestamptz NOT NULL,
+    CONSTRAINT decision_deny_names_rule CHECK (outcome <> 'deny' OR cardinality(rules) > 0),
+    CONSTRAINT decision_only_allow_reserves CHECK ((outcome = 'allow') = (reservation_id IS NOT NULL))
+);
+
+-- The one order of a routed intent. An order cancelled before the broker accepted it has no broker ID.
+CREATE TABLE execution.broker_order (
+    intent_id        text PRIMARY KEY REFERENCES execution.intent (intent_id),
+    account_id       text NOT NULL,
+    broker_order_id  text NOT NULL,
+    units            execution.units  NOT NULL CHECK (units > 0),
+    limit_price      execution.amount NOT NULL CHECK (limit_price > 0),
+    state            text NOT NULL CHECK (state IN ('working', 'partially_filled', 'filled', 'cancelled', 'committed', 'reconciled')),
+    -- What the broker's cancel confirmed filled in all.
+    confirmed_filled execution.units NOT NULL,
+    for_reconciler   boolean NOT NULL,
+    created_at       timestamptz NOT NULL,
+    changed_at       timestamptz NOT NULL
+);
+CREATE UNIQUE INDEX broker_order_broker_id ON execution.broker_order (account_id, broker_order_id) WHERE broker_order_id <> '';
+
+-- One row per fill the broker reported, under its execution ID, so a fill reported again is not a second one (D-247).
+CREATE TABLE execution.fill (
+    execution_id text PRIMARY KEY CHECK (execution_id <> ''),
+    intent_id    text NOT NULL REFERENCES execution.broker_order (intent_id),
+    seq          integer NOT NULL CHECK (seq >= 1),
+    units        execution.units  NOT NULL CHECK (units > 0),
+    price        execution.amount NOT NULL CHECK (price > 0),
+    fee          execution.amount NOT NULL,
+    filled_at    timestamptz NOT NULL,
+    booked_at    timestamptz NOT NULL,
+    UNIQUE (intent_id, seq)
+);
+
+-- What happened is never changed or removed, as in the ledger schema: a trigger binds every role, the owner included.
+CREATE FUNCTION execution.refuse_change() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    RAISE EXCEPTION 'execution.%: % refused', TG_TABLE_NAME, TG_OP USING ERRCODE = 'restrict_violation';
+END
+$$;
+
+CREATE TRIGGER policy_decision_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON execution.policy_decision
+    FOR EACH STATEMENT EXECUTE FUNCTION execution.refuse_change();
+CREATE TRIGGER fill_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON execution.fill
+    FOR EACH STATEMENT EXECUTE FUNCTION execution.refuse_change();
+CREATE TRIGGER intent_stays BEFORE DELETE OR TRUNCATE ON execution.intent
+    FOR EACH STATEMENT EXECUTE FUNCTION execution.refuse_change();
+CREATE TRIGGER broker_order_stays BEFORE DELETE OR TRUNCATE ON execution.broker_order
+    FOR EACH STATEMENT EXECUTE FUNCTION execution.refuse_change();

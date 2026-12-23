@@ -1196,3 +1196,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fe3fdf13d04d
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:24:26.924Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-825ec2f4d48e
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:24:26.964Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0661889e7e4f

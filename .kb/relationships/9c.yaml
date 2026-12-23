@@ -1259,3 +1259,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-508e2a871510
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-ledgersources-market
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:09:55.966Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b472799712c0

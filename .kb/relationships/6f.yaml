@@ -1273,3 +1273,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1f6412381196
+  - type: implements
+    from: SYM-m1-fiefs-postgres-store-store-locksleeve
+    to: REQ-fiefs-sleeve-cash
+    created_at: 2026-12-23T11:31:32.069Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff4881bf9165
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-store-store-locksleeve
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:31:32.085Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f6b69cb8708
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-store-store-locksleeve
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:31:32.101Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abc418b49066

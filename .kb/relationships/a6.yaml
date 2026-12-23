@@ -1154,3 +1154,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-136788000e57
+  - type: implements
+    from: SYM-m1-execution-app-ledger-budgetledger-change
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:14:44.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f911f2996e63
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-budgetledger-change
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:14:44.807Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43c5a648678a
+  - type: implements
+    from: SYM-m1-fiefs-app-ports-connection-check
+    to: REQ-fiefs-flows-and-decisions-kept
+    created_at: 2026-12-23T11:43:48.201Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb4cf29cf318
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-connection-check
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:43:48.218Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c28e00371ab

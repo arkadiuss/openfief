@@ -1280,3 +1280,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-68b641b0d8ce
+  - type: implements
+    from: SYM-m1-execution-app-ledger-step-find
+    to: REQ-execution-stop-releases-intents
+    created_at: 2026-12-23T11:14:57.177Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-569592c092e2
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-step-find
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:14:57.196Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9017488a5195
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-step-find
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:14:57.217Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-854a1b087f66

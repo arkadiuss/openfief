@@ -1294,3 +1294,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e39d2efe1a0f
+  - type: implements
+    from: SYM-m1-execution-app-ledger-budgetledger-valueflow
+    to: REQ-fiefs-flows-and-decisions-kept
+    created_at: 2026-12-23T11:42:50.977Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74fa50642652
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-budgetledger-valueflow
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:42:50.996Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5bc511cdc5e

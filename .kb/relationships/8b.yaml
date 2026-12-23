@@ -1308,3 +1308,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ecd8a8951ae3
+  - type: implements
+    from: SYM-m1-execution-app-control-budgetledger-changesettings
+    to: REQ-fiefs-settings-change
+    created_at: 2026-12-23T11:13:31.571Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ff58c59b41f
+  - type: covered_by
+    from: SYM-m1-execution-app-control-budgetledger-changesettings
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:13:31.683Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a184e2c9e94

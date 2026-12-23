@@ -1371,3 +1371,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-23f0f447a821
+  - type: implements
+    from: SYM-m1-execution-app-orders-dayof
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T11:16:43.285Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8475208d1b3
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-dayof
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:16:43.304Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31d6b76709b8
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-dayof
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:16:43.328Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fda9b8274348
+  - type: implements
+    from: SYM-m1-execution-app-submit-budgetledger-submit
+    to: REQ-fiefs-reservation-atomic
+    created_at: 2026-12-23T11:19:02.317Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36e7b422311f
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-submit
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:19:02.342Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53d8ee372228
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-submit
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:19:02.368Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6abc8164e691

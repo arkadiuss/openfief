@@ -1287,3 +1287,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f68618b18394
+  - type: implements
+    from: SYM-m1-execution-postgres-migrate-migration
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:20:56.164Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffe23f887e81
+  - type: covered_by
+    from: SYM-m1-execution-postgres-migrate-migration
+    to: TEST-execution-migrations
+    created_at: 2026-12-23T11:20:56.203Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-935e4b2ebadf
+  - type: covered_by
+    from: SYM-m1-execution-postgres-migrate-migration
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:20:56.236Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-023d4278d9f4

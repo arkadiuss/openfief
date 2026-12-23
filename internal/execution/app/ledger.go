@@ -1,0 +1,227 @@
+package app
+
+import (
+	"context"
+	"fmt"
+	"time"
+
+	"github.com/arkadiuss/openfief/internal/execution"
+	"github.com/arkadiuss/openfief/internal/fiefs"
+	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	"github.com/arkadiuss/openfief/internal/ledger"
+)
+
+// BudgetLedger are the use cases of a fief's intents (D-241). Each changes the
+// fief, its intents, their orders and the outbox in one transaction, so a
+// failure anywhere changes nothing (D-248), and holds the fief's lock while it
+// does, so the changes of one fief happen one after another.
+type BudgetLedger struct {
+	fiefs   Fiefs
+	store   Store
+	sources Sources
+	flows   fiefsapp.FlowValuer
+	outbox  fiefsapp.Outbox
+	now     func() time.Time
+}
+
+// New returns the use cases over the two stores, which must join one
+// transaction, with intents checked against sources, a fief's value
+// around a cash flow told by flows, the events put in outbox and the time taken from now.
+func New(f Fiefs, store Store, sources Sources, flows fiefsapp.FlowValuer, outbox fiefsapp.Outbox, now func() time.Time) *BudgetLedger {
+	return &BudgetLedger{fiefs: f, store: store, sources: sources, flows: flows, outbox: outbox, now: now}
+}
+
+// step is what one use case does to a locked fief.
+type step struct {
+	was  *fiefsapp.Record
+	next fiefs.Fief
+	lots []ledger.Lot
+	fill *fiefsapp.Fill
+	// changed are the intents it moved, their orders with them.
+	changed []Placed
+	// event is what it does to the fief itself, if anything, and approval the
+	// owner's approval of it.
+	event    string
+	approval fiefs.Approval
+	// decision is the decision on the fief's mode or settings it is, if it is
+	// one (decide).
+	decision *fiefsapp.Decision
+	// same says it changed nothing, so nothing is stored or published.
+	same bool
+}
+
+// stepFunc fills in the step of one use case, from s.was.
+type stepFunc func(ctx context.Context, s *step) error
+
+// change runs one use case on the fief id: it locks the fief, computes the step
+// and stores it with its events. A step that leaves the fief no longer active
+// also releases its agent's intents that aren't orders yet, here and nowhere
+// else, so no use case can suspend a fief and forget them.
+func (l *BudgetLedger) change(ctx context.Context, id fiefs.ID, do stepFunc) (Outcome, error) {
+	var out Outcome
+	err := l.fiefs.InTx(ctx, func(ctx context.Context) error {
+		r, err := l.fiefs.Lock(ctx, id)
+		if err != nil {
+			return fmt.Errorf("locking the fief: %w", err)
+		}
+		s := &step{was: &r, next: r.Fief, lots: r.Lots}
+		if err := do(ctx, s); err != nil {
+			return err
+		}
+		if err := l.halt(ctx, s, &out); err != nil {
+			return err
+		}
+		if s.same {
+			return nil
+		}
+		return l.commit(ctx, s, &out)
+	})
+	if err != nil {
+		return Outcome{}, fmt.Errorf("changing the budget ledger: %w", err)
+	}
+	return out, nil
+}
+
+// halt completes a step that leaves the fief suspended or revoked. If the step
+// is what stopped it, its agent's intents not yet routed are released with
+// their reservations; a sell-all's, the owner's own, stay. It tells the caller
+// which orders are still to cancel, whenever the fief is stopped.
+func (l *BudgetLedger) halt(ctx context.Context, s *step, out *Outcome) error {
+	out.Fief = s.next.State
+	if s.next.State != fiefs.StateSuspended && s.next.State != fiefs.StateRevoked {
+		return nil
+	}
+	open, err := l.store.Open(ctx, s.next.ID)
+	if err != nil {
+		return fmt.Errorf("reading the fief's open intents: %w", err)
+	}
+	for i := range open {
+		p := &open[i]
+		if at := s.find(p.Intent.ID); at != nil {
+			p = at
+		}
+		switch {
+		case !p.done():
+			out.Cancel = append(out.Cancel, p.Intent.ID)
+		case p.Intent.State == execution.StateRouted, p.Intent.State.Final(), p.Intent.Origin == execution.OriginSellAll, s.was.Fief.State == s.next.State:
+		default:
+			if err := s.release(p, (*execution.Intent).Kill); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
+}
+
+// decide makes the step the decision d, whose event and approval are then its
+// own.
+func (s *step) decide(d *fiefsapp.Decision) {
+	s.decision, s.event, s.approval = d, string(d.Event), d.Approval
+}
+
+// find returns the intent id as the step changed it, or nil.
+func (s *step) find(id execution.IntentID) *Placed {
+	for i := range s.changed {
+		if s.changed[i].Intent.ID == id {
+			return &s.changed[i]
+		}
+	}
+	return nil
+}
+
+// release ends p's intent with end, and its reservation with it.
+func (s *step) release(p *Placed, end func(*execution.Intent) (execution.Intent, error)) error {
+	next, err := end(&p.Intent)
+	if err != nil {
+		return fmt.Errorf("ending the intent: %w", err)
+	}
+	if s.next, _, err = s.next.Release(next.Decision.Reservation); err != nil {
+		return fmt.Errorf("releasing the reservation: %w", err)
+	}
+	s.changed = append(s.changed, Placed{Intent: next, Order: p.Order})
+	return nil
+}
+
+// commit stores the step and its events.
+func (l *BudgetLedger) commit(ctx context.Context, s *step, out *Outcome) error {
+	at := l.now().UTC()
+	c := &fiefsapp.Change{Was: s.was, Next: s.next, Lots: s.lots, Fill: s.fill, Decision: s.decision, At: at}
+	if err := l.valueFlow(ctx, c, out); err != nil {
+		return err
+	}
+	if err := l.fiefs.Save(ctx, c); err != nil {
+		return fmt.Errorf("storing the fief: %w", err)
+	}
+	for i := range s.changed {
+		p := &s.changed[i]
+		if err := l.store.Save(ctx, p, at); err != nil {
+			return fmt.Errorf("storing the intent: %w", err)
+		}
+		if p.Intent.State == execution.StateReleased {
+			out.Released = append(out.Released, p.Intent.ID)
+		}
+	}
+	return l.publish(ctx, s.events(at))
+}
+
+// valueFlow values the fief around c's cash flow. A change that can't be valued
+// is refused, but a fill is the broker's fact: it is booked all the same, and
+// out says that its flow has no value. It is valued in a savepoint, so a
+// failure leaves the transaction usable.
+func (l *BudgetLedger) valueFlow(ctx context.Context, c *fiefsapp.Change, out *Outcome) error {
+	err := l.fiefs.InTx(ctx, func(ctx context.Context) error { return c.ValueFlow(ctx, l.flows) })
+	if err != nil && c.Fill != nil {
+		out.Unvalued = true
+		return nil
+	}
+	if err != nil {
+		return fmt.Errorf("valuing the fief: %w", err)
+	}
+	return nil
+}
+
+// publish puts events in the outbox.
+func (l *BudgetLedger) publish(ctx context.Context, events []fiefsapp.Event) error {
+	if err := l.outbox.Enqueue(ctx, events); err != nil {
+		return fmt.Errorf("enqueuing the events: %w", err)
+	}
+	return nil
+}
+
+// events returns what the step changed: the fief, its intents and orders, a
+// fill, its breaches, and the suspension they or a setting led to.
+func (s *step) events(at time.Time) []fiefsapp.Event {
+	var out []fiefsapp.Event
+	add := func(e fiefsapp.Event) {
+		e.Fief, e.At = s.next.ID, at
+		out = append(out, e)
+	}
+	var fill fiefs.FillID
+	if s.fill != nil {
+		fill = s.fill.ID
+		add(fiefsapp.Event{Kind: "fill.booked", Intent: string(s.fill.Reservation), Fill: fill})
+	}
+	for i := range s.changed {
+		add(s.changed[i].event(s.approval))
+	}
+	for _, b := range s.next.Breaches[len(s.was.Fief.Breaches):] {
+		add(fiefsapp.Event{Kind: "breach." + string(b.Kind), Fill: fill})
+	}
+	if s.event != "" {
+		add(fiefsapp.Event{Kind: "fief." + s.event, Approval: s.approval})
+	}
+	suspend := string(fiefs.EventSuspend)
+	if s.next.State == fiefs.StateSuspended && s.was.Fief.State != fiefs.StateSuspended && s.event != suspend {
+		add(fiefsapp.Event{Kind: "fief." + suspend, Fill: fill})
+	}
+	return out
+}
+
+// event returns what p is now: the state of its order once it has one.
+func (p *Placed) event(by fiefs.Approval) fiefsapp.Event {
+	kind := "intent." + string(p.Intent.State)
+	if p.Order != nil {
+		kind = "order." + string(p.Order.State)
+	}
+	return fiefsapp.Event{Kind: kind, Intent: string(p.Intent.ID), Approval: by}
+}

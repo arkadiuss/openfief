@@ -965,3 +965,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6279d034542c
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-zloty
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:10:27.823Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34cc385a44a6
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-ledgerfixture-place
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:11:11.247Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d409b839be9b
+  - type: implements
+    from: SYM-m1-execution-postgres-migrate-migrations
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:21:31.951Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-058d95e0ac42
+  - type: covered_by
+    from: SYM-m1-execution-postgres-migrate-migrations
+    to: TEST-execution-migrations
+    created_at: 2026-12-23T11:21:31.971Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65ebecd53f29
+  - type: covered_by
+    from: SYM-m1-execution-postgres-migrate-migrations
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:21:31.999Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ff017e0bd3a
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-fund
+    to: REQ-fiefs-sleeve-cash
+    created_at: 2026-12-23T11:25:51.078Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a9414673950
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-fund
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:25:51.095Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a647bebcd4f
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-fund
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:25:51.110Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ddb09bb0a34
+  - type: implements
+    from: SYM-m1-fiefs-app-ports-store
+    to: REQ-fiefs-reservation-atomic
+    created_at: 2026-12-23T11:27:21.047Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7dc43a9bd5a6
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-store
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:27:21.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5973336a033
