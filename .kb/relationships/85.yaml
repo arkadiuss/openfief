@@ -909,3 +909,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8ef95ee36da2
+  - type: covered_by
+    from: SYM-auditchain-cmd-core-audithead-auditheads
+    to: TEST-core-audit-head
+    created_at: 2026-12-23T16:30:42.299Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c581a3d25d39
+  - type: implements
+    from: SYM-auditchain-cmd-core-audithead-auditheads
+    to: REQ-core-audit-head-daily
+    created_at: 2026-12-23T16:30:42.400Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f252d7ee364

@@ -1644,3 +1644,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-964321c118f6
+  - type: covered_by
+    from: SYM-auditchain-cmd-core-audithead-auditheadargs-insertopts
+    to: TEST-core-audit-head
+    created_at: 2026-12-23T16:31:10.075Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72f68a5db191
+  - type: implements
+    from: SYM-auditchain-cmd-core-audithead-auditheadargs-insertopts
+    to: REQ-core-audit-head-daily
+    created_at: 2026-12-23T16:31:10.192Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2900eae66aa

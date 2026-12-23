@@ -61,7 +61,7 @@ func appendChained(ctx context.Context, tx pgx.Tx, entries []pendingAudit) error
 	}
 	// A statement of its own: it sees what the last holder of the lock
 	// committed.
-	head, ids, err := auditHead(ctx, tx, len(entries))
+	head, ids, err := newestAudit(ctx, tx, len(entries))
 	if err != nil {
 		return fmt.Errorf("appending an audit entry: %w", err)
 	}
@@ -86,15 +86,26 @@ func appendChained(ctx context.Context, tx pgx.Tx, entries []pendingAudit) error
 	return nil
 }
 
-// auditHead returns the newest entry's ID and hash, zero for an empty log, and
-// the IDs of the next n entries.
-func auditHead(ctx context.Context, tx pgx.Tx, n int) (identity.AuditHead, []int64, error) {
+// AuditHead returns the newest entry's ID and hash as they are stored, zero for
+// an empty log. It checks nothing (see app.VerifyAuditChain) and doesn't wait
+// for writers.
+func (s *Store) AuditHead(ctx context.Context) (identity.AuditHead, error) {
+	h, _, err := newestAudit(ctx, s.db(ctx), 0)
+	if err != nil {
+		return identity.AuditHead{}, fmt.Errorf("the audit log's head: %w", err)
+	}
+	return h, nil
+}
+
+// newestAudit returns the newest entry's ID and hash, zero for an empty log,
+// and the IDs of the next n entries.
+func newestAudit(ctx context.Context, q querier, n int) (identity.AuditHead, []int64, error) {
 	var (
 		id   *int64
 		hash []byte
 		ids  []int64
 	)
-	err := tx.QueryRow(ctx, `
+	err := q.QueryRow(ctx, `
 		SELECT newest.id, newest.entry_hash, ARRAY(SELECT nextval('identity.audit_log_id_seq') FROM generate_series(1, $1::int))
 		FROM (SELECT) AS one LEFT JOIN (SELECT id, entry_hash FROM identity.audit_log ORDER BY id DESC LIMIT 1) AS newest ON true`, n).
 		Scan(&id, &hash, &ids)

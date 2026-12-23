@@ -1182,3 +1182,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c0de929a102d
+  - type: executable_for
+    from: SYM-auditchain-cmd-core-audithead-test-fakeheads-audithead
+    to: TEST-core-audit-head
+    created_at: 2026-12-23T16:31:45.502Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68daf7bd2bbf

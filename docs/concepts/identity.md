@@ -290,7 +290,7 @@ flowchart LR
 kubectl -n openfief exec deploy/openfief-core -- /core audit verify
 ```
 
-An intact log prints its length and its head, `ID:HASH`. Keep the head outside the database: in a password manager, on paper, in another system's log. Later, `--expect-head ID:HASH` also checks that the log still holds that entry with that hash. The log may have grown since; everything up to a kept head is then as it was when the head was printed. A damaged log prints the first damaged entry's ID, what is wrong and the last good entry, and the command exits with status 1:
+An intact log prints its length and its head, `ID:HASH`. Keep the head outside the database: in a password manager, on paper, in another system's log. The core also writes it to its own log once a day ([below](#the-daily-head)). Later, `--expect-head ID:HASH` also checks that the log still holds that entry with that hash. The log may have grown since; everything up to a kept head is then as it was when the head was printed. A damaged log prints the first damaged entry's ID, what is wrong and the last good entry, and the command exits with status 1:
 
 | It says | It means |
 |---|---|
@@ -310,6 +310,16 @@ It stops at the first one, since what follows a broken link proves nothing about
 - That every change has its entry. An entry waiting in [the outbox](#the-outbox) is not in the chain until the worker writes it, so a waiting job someone deletes leaves no trace here.
 
 Nothing deletes or changes an entry: there is no retention, a person's revocation keeps their entries, and the demo's reset leaves the identity schema alone, so its log and its chain go on. That reset does delete the demo's waiting jobs, audit entries among them, which then never enter the log. Restoring the database from a backup restores a shorter valid chain, so a head kept after the backup was made is reported missing, as it should be. A core older than the chain can't write to the log after the upgrade, so going back to one means restoring the backup.
+
+#### The daily head
+
+**(P)** A head nobody kept proves nothing, so once a UTC day the core writes one line to its own log, with the message `audit head` and the head in the field `head`, as `--expect-head` takes it ([audithead.go](../../cmd/core/audithead.go)). Collected with your other logs, outside the cluster's database, these lines are the outside copies the check needs:
+
+```bash
+kubectl -n openfief logs deploy/openfief-core | grep 'audit head'
+```
+
+The line holds the newest entry's ID and hash, and nothing of the entry. It is due at 00:10 UTC, and a core that was down then writes it when it starts. It is a River job on the core's one client, unique per UTC day, so several replicas write it once. A pod's own log is gone with the pod, so on its own it is a weak copy: a log collector makes it a good one.
 
 ### In the core
 
@@ -335,7 +345,7 @@ Nothing deletes or changes an entry: there is no retention, a person's revocatio
 
 ## Verification
 
-- TEST-identity-audit-chain-domain: the encoding of version 1 pinned to hashes computed outside the code, a hash that changes with every field, and each kind of damage found at the right entry, with and without a kept head. TEST-identity-audit-chain-postgres, under `task test:pg`: many writers over two pools keep one chain, a change takes the chain's lock last, the table refuses a fork, the migration chains the entries of an older install and keeps every field, and tampering with each column and with whole rows is found. TEST-core-audit-verify: the command over two replicas' outbox workers and direct writers at once.
+- TEST-identity-audit-chain-domain: the encoding of version 1 pinned to hashes computed outside the code, a hash that changes with every field, and each kind of damage found at the right entry, with and without a kept head. TEST-identity-audit-chain-postgres, under `task test:pg`: many writers over two pools keep one chain, a change takes the chain's lock last, the table refuses a fork, the migration chains the entries of an older install and keeps every field, and tampering with each column and with whole rows is found. TEST-core-audit-verify: the command over two replicas' outbox workers and direct writers at once. TEST-core-audit-head: the daily line with the head, once for two replicas and once a UTC day.
 - TEST-identity-domain and TEST-identity-auth-domain: table tests of script tokens, origins, sessions and their checks, scopes, passkeys and the counter rule, enrollment codes and ceremonies.
 - TEST-identity-app: script tokens over an in-memory store.
 - TEST-identity-demo-loading: the demo rules as a table of the flag and the marker: demo sessions only with both, the demo data loading with the flag alone. TEST-identity-auth-app checks that `LoginMethods` and `DemoLoading` report it, and TEST-core-demo-loading that the core refuses the SleeveService's and AccountService's changes while the demo data loads and serves their reads (REQ-demo-no-wizard-until-loaded, REQ-demo-owner-changes-after-load, REQ-identity-demo-loading-no-wizard).

@@ -260,6 +260,9 @@ func checkChainAfterUpgrade(t *testing.T, store *postgres.Store) {
 		t.Fatalf("AppendAudit: %v", err)
 	}
 	got := verify(t, store)
+	if head, err := store.AuditHead(t.Context()); err != nil || head != got.Head {
+		t.Errorf("AuditHead = %s, %v; want %s", head, err, got.Head)
+	}
 	want := identity.AuditChainReport{Head: got.Head, Entries: 6, ByUpgrade: 5, UpgradedThrough: 9}
 	if got != want || got.Head.ID != 10 {
 		t.Errorf("the report = %+v, want %+v with the head at 10", got, want)

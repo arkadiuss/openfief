@@ -1364,3 +1364,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3aa6c831afcc
+  - type: executable_for
+    from: SYM-auditchain-cmd-core-audithead-test-headreplica-stop
+    to: TEST-core-audit-head
+    created_at: 2026-12-23T16:39:33.637Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-acc835f81aa8

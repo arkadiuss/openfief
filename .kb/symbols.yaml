@@ -257999,17 +257999,19 @@ symbols:
       - type: implements
         target: REQ-identity-audit-chain-one-writer
   - id: SYM-auditchain-identity-postgres-auditchain-audithead
-    title: auditHead
+    title: newestAudit
     status: active
     sourceFile: internal/identity/postgres/auditchain.go
     origin:
       kind: agent
-      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
-      recorded_at: 2026-12-23T16:10:26.452Z
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:32:32.977Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
         target: TEST-identity-audit-chain-postgres
+      - type: implements
+        target: REQ-core-audit-head-daily
       - type: implements
         target: REQ-identity-audit-chain-link
       - type: implements
@@ -258439,3 +258441,219 @@ symbols:
         target: TEST-identity-audit-chain-postgres
       - type: implements
         target: REQ-identity-audit-chain-one-writer
+  - id: SYM-auditchain-cmd-core-audithead-auditheads
+    title: auditHeads
+    status: active
+    sourceFile: cmd/core/audithead.go
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:30:26.871Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-audit-head
+      - type: implements
+        target: REQ-core-audit-head-daily
+  - id: SYM-auditchain-cmd-core-audithead-auditheadargs
+    title: auditHeadArgs
+    status: active
+    sourceFile: cmd/core/audithead.go
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:30:46.534Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-audit-head
+      - type: implements
+        target: REQ-core-audit-head-daily
+  - id: SYM-auditchain-cmd-core-audithead-auditheadargs-kind
+    title: auditHeadArgs.Kind
+    status: active
+    sourceFile: cmd/core/audithead.go
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:30:56.306Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-audit-head
+      - type: implements
+        target: REQ-core-audit-head-daily
+  - id: SYM-auditchain-cmd-core-audithead-auditheadargs-insertopts
+    title: auditHeadArgs.InsertOpts
+    status: active
+    sourceFile: cmd/core/audithead.go
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:31:06.068Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-audit-head
+      - type: implements
+        target: REQ-core-audit-head-daily
+  - id: SYM-auditchain-cmd-core-audithead-auditheadworker
+    title: auditHeadWorker
+    status: active
+    sourceFile: cmd/core/audithead.go
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:31:13.124Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-audit-head
+      - type: implements
+        target: REQ-core-audit-head-daily
+  - id: SYM-auditchain-cmd-core-audithead-auditheadworker-work
+    title: auditHeadWorker.Work
+    status: active
+    sourceFile: cmd/core/audithead.go
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:31:20.970Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-audit-head
+      - type: implements
+        target: REQ-core-audit-head-daily
+  - id: SYM-auditchain-cmd-core-audithead-auditheadjob
+    title: auditHeadJob
+    status: active
+    sourceFile: cmd/core/audithead.go
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:31:28.520Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-audit-head
+      - type: implements
+        target: REQ-core-audit-head-daily
+  - id: SYM-auditchain-cmd-core-audithead-test-fakeheads
+    title: fakeHeads
+    status: active
+    sourceFile: cmd/core/audithead_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:31:35.779Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-head
+  - id: SYM-auditchain-cmd-core-audithead-test-fakeheads-audithead
+    title: fakeHeads.AuditHead
+    status: active
+    sourceFile: cmd/core/audithead_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:31:41.935Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-head
+  - id: SYM-auditchain-cmd-core-audithead-test-loglines
+    title: logLines
+    status: active
+    sourceFile: cmd/core/audithead_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:31:51.067Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-head
+  - id: SYM-auditchain-cmd-core-audithead-test-testauditheadworkerwritesoneline
+    title: TestAuditHeadWorkerWritesOneLine
+    status: active
+    sourceFile: cmd/core/audithead_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:31:58.020Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-head
+  - id: SYM-auditchain-cmd-core-audithead-test-startaudithead
+    title: startAuditHead
+    status: active
+    sourceFile: cmd/core/audithead_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:32:09.025Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-head
+  - id: SYM-auditchain-cmd-core-audithead-test-testauditheadisloggedonceaday
+    title: TestAuditHeadIsLoggedOnceADay
+    status: active
+    sourceFile: cmd/core/audithead_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:32:15.884Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-head
+  - id: SYM-auditchain-identity-postgres-auditchain-store-audithead
+    title: Store.AuditHead
+    status: active
+    sourceFile: internal/identity/postgres/auditchain.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:32:27.149Z
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-postgres
+      - type: implements
+        target: REQ-core-audit-head-daily
+  - id: SYM-auditchain-cmd-core-audithead-test-headreplica
+    title: headReplica
+    status: active
+    sourceFile: cmd/core/audithead_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:39:20.646Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-head
+  - id: SYM-auditchain-cmd-core-audithead-test-headreplica-stop
+    title: headReplica.stop
+    status: active
+    sourceFile: cmd/core/audithead_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:39:29.112Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-head
+  - id: SYM-auditchain-cmd-core-audithead-test-jobdone
+    title: jobDone
+    status: active
+    sourceFile: cmd/core/audithead_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-83 in docs/proposals/ (commit 1801253c, not decided), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:39:37.220Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-head

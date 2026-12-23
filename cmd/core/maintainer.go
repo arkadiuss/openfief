@@ -287,8 +287,10 @@ func newRevaluation(pool *pgxpool.Pool, vstore *valuationpg.Store, cfg *serveCon
 		return revaluation{}, err
 	}
 	// The audit entries the changes enqueued are written to the log by a
-	// worker on this client too (D-211).
-	client, err := revaluationClient(pool, vstore, cfg, attn, now, log, job, auditJob(identitypg.New(pool)))
+	// worker on this client too (D-211), and the chain's head to the core's
+	// log once a day (P-83).
+	audit := identitypg.New(pool)
+	client, err := revaluationClient(pool, vstore, cfg, attn, now, log, job, auditJob(audit), auditHeadJob(audit, log))
 	if err != nil {
 		return revaluation{}, err
 	}
