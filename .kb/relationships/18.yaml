@@ -1413,3 +1413,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6abc8164e691
+  - type: implements
+    from: SYM-m1-execution-order-order-unfilled
+    to: REQ-decision-d249-5-cancel-releases-only-the-confirmed-unfilled
+    created_at: 2026-12-23T11:04:21.330Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d864dcb11a4

@@ -324,7 +324,7 @@ func TestConcurrentApprovalsNeverLeaseMoreThanTheSleevesCash(t *testing.T) {
 		}
 		errs := make([]error, proposals)
 		atOnce(proposals, func(i int) {
-			errs[i] = f.fiefs.Approve(t.Context(), ids[i], terms(fiefs.ModeManual), fiefsapp.ConnectionTrading)
+			errs[i] = f.fiefs.Approve(t.Context(), ids[i], terms(fiefs.ModeManual), fiefsapp.ConnectionNone)
 		})
 		approved := 0
 		for i, err := range errs {

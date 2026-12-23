@@ -10,4 +10,4 @@ origin:
 id: FACT-SUBJECT-FIEFS-UNFILLED-FEE-HOLD
 type: fact
 ---
-What of an order's reserved fee a confirmed cancel's release of the unfilled part keeps under proposals P-13 and P-25: the whole of it, the agent's higher estimate included, until every fill the cancel confirmed is booked, and what the reservation's release then gives back.
+What of an order's reserved fee a confirmed cancel's release of the unfilled part keeps under D-241 and D-249: the whole of it, the agent's higher estimate included, until every fill the cancel confirmed is booked, and what the reservation's release then gives back.

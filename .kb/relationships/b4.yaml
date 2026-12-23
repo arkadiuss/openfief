@@ -1294,3 +1294,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e305c8e649f9
+  - type: specified_by
+    from: REQ-decision-d247-5-a-cancellation-never-passes-the-lease
+    to: SCEN-fiefs-release-never-breaches
+    created_at: 2026-12-23T11:00:03.131Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10a81ff98d22

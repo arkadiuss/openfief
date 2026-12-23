@@ -1182,3 +1182,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7c28e00371ab
+  - type: implements
+    from: SYM-m1-fiefs-lifecycle-suspensions
+    to: REQ-decision-d239-5-what-suspends-a-fief
+    created_at: 2026-12-23T11:12:16.660Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c531463452d3

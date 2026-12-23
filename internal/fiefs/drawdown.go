@@ -20,8 +20,8 @@ type DrawdownCheck struct {
 
 // CheckDrawdown checks the fief's value against its drawdown limit (glossary:
 // Drawdown limit): the percentage below its peak value at which it is
-// suspended. The peak and the value are inputs, in the lease's currency,
-// since valuing the fief is outside this package; the peak is positive and
+// suspended. The peak and the value are inputs, in the lease's currency, a
+// Valuation's; the peak is positive and
 // the value not negative. An active fief whose value is its limit or more
 // below the peak, value <= peak * (100 - limit) / 100, compared exactly with
 // no rounding, is suspended with
@@ -30,20 +30,14 @@ type DrawdownCheck struct {
 // left as it is, a suspended one keeping its cause. A limit of 100% switches
 // the check off: no value reaches it, not even zero (P-77).
 func (f *Fief) CheckDrawdown(peak, value kernel.Money) (Fief, DrawdownCheck, error) {
-	for _, m := range []kernel.Money{peak, value} {
-		if !m.Currency().Equal(f.Budget.Lease().Currency()) {
-			return Fief{}, DrawdownCheck{}, &kernel.CurrencyMismatchError{Left: f.Budget.Lease().Currency(), Right: m.Currency()}
-		}
-	}
-	if peak.Sign() <= 0 || value.Sign() < 0 {
-		return Fief{}, DrawdownCheck{}, fmt.Errorf("%w: a peak is positive and a value not negative", ErrInvalidAmount)
+	now := Valuation{Peak: peak, Value: value}
+	if err := now.check(f.Budget.Lease().Currency()); err != nil {
+		return Fief{}, DrawdownCheck{}, err
 	}
 	if f.DrawdownLimit.Sign() <= 0 {
 		return Fief{}, DrawdownCheck{}, fmt.Errorf("%w: a fief not yet approved has no drawdown limit", ErrInvalidFief)
 	}
-	// (peak - value) * 100 >= limit * peak, with no division.
-	fall := peak.Amount().Sub(value.Amount()).Mul(hundred())
-	reached := f.DrawdownLimit.Cmp(hundred()) < 0 && fall.Cmp(f.DrawdownLimit.Mul(peak.Amount())) >= 0
+	reached := f.DrawdownLimit.Cmp(hundred()) < 0 && now.fell(f.DrawdownLimit)
 	if !reached || f.State != StateActive {
 		return *f, DrawdownCheck{Reached: reached}, nil
 	}

@@ -3,6 +3,7 @@ package fiefs_test
 import (
 	"errors"
 	"fmt"
+	"slices"
 	"testing"
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
@@ -78,8 +79,8 @@ func TestSalePrice(t *testing.T) {
 
 // TestSellAllAtAConfirmedPrice checks a holding with no quote from the current
 // trading day: it is sold only at the price the owner confirmed for it, as it
-// is, while the other is priced from its quote. A stale quote alone never
-// prices it, and a confirmed price beside a usable quote is refused.
+// is, while the other is priced from its quote. A confirmed price beside a
+// usable quote is refused.
 func TestSellAllAtAConfirmedPrice(t *testing.T) {
 	t.Parallel()
 	f := then(t)(holdingTwo(t).Suspend(fiefs.SuspensionKill))
@@ -89,11 +90,8 @@ func TestSellAllAtAConfirmedPrice(t *testing.T) {
 		ID: "sa-1", Approval: "passkey-2", BelowPercent: fiefs.DefaultSalePercent(),
 		Quotes: map[ledger.Instrument]fiefs.Quote{testa(t): quote(t, "10"), testb(t): stale},
 	}
-	if _, _, err := f.SellAll(&r, minFee()); !errors.Is(err, fiefs.ErrNoQuote) {
-		t.Errorf("a stale quote with no confirmed price: err = %v; want ErrNoQuote", err)
-	}
 	r.Confirmed = map[ledger.Instrument]kernel.Money{testb(t): pln(t, "17")}
-	_, exits, err := f.SellAll(&r, minFee())
+	_, exits, _, err := f.SellAll(&r, minFee())
 	if err != nil || len(exits) != 2 {
 		t.Fatalf("SellAll = %v, %v", exits, err)
 	}
@@ -101,12 +99,71 @@ func TestSellAllAtAConfirmedPrice(t *testing.T) {
 	equalMoney(t, "at the confirmed price", exits[1].Limit, pln(t, "17"))
 
 	r.Confirmed = map[ledger.Instrument]kernel.Money{testb(t): pln(t, "0")}
-	if _, _, err := f.SellAll(&r, minFee()); !errors.Is(err, fiefs.ErrInvalidAmount) {
+	if _, _, _, err := f.SellAll(&r, minFee()); !errors.Is(err, fiefs.ErrInvalidAmount) {
 		t.Errorf("a confirmed price of zero: err = %v; want ErrInvalidAmount", err)
 	}
 	r.Confirmed = map[ledger.Instrument]kernel.Money{testa(t): pln(t, "9"), testb(t): pln(t, "17")}
-	if _, _, err := f.SellAll(&r, minFee()); !errors.Is(err, fiefs.ErrInvalidAmount) {
+	if _, _, _, err := f.SellAll(&r, minFee()); !errors.Is(err, fiefs.ErrInvalidAmount) {
 		t.Errorf("a confirmed price beside a quote: err = %v; want ErrInvalidAmount", err)
+	}
+}
+
+// TestSellAllLeavesTheUnpriced checks that a holding with no price doesn't hold
+// back the rest (P-76): the other is sold, and it comes back with its units, and
+// nothing reserved, for the owner to price in a sell-all of its own. A quote
+// that is missing, from an earlier day, zero, in another currency or with a
+// negative tick prices nothing.
+func TestSellAllLeavesTheUnpriced(t *testing.T) {
+	t.Parallel()
+	stale, offTick, usd := quote(t, "18"), quote(t, "18"), quote(t, "18")
+	stale.CurrentTradingDay = false
+	offTick.Tick = decimalOf(t, "-0.01")
+	usd.Price = kernel.NewMoney(usd.Price.Amount(), currency(t, "USD"))
+	for name, q := range map[string]fiefs.Quote{"no quote": {}, "a stale quote": stale, "a quote of zero": quote(t, "0"), "a quote in USD": usd, "a negative tick": offTick} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			checkUnpriced(t, q)
+		})
+	}
+}
+
+// checkUnpriced sells all of two holdings of which q, that of TESTB, prices
+// nothing, then again with the price the owner gave it.
+func checkUnpriced(t *testing.T, q fiefs.Quote) {
+	t.Helper()
+	f := then(t)(holdingTwo(t).Suspend(fiefs.SuspensionKill))
+	r := fiefs.SellAllRequest{ID: "sa-1", Approval: "passkey-2", BelowPercent: percent(3), Quotes: map[ledger.Instrument]fiefs.Quote{testa(t): quote(t, "10"), testb(t): q}}
+	next, exits, unpriced, err := f.SellAll(&r, minFee())
+	if err != nil || len(next.Budget.Reservations()) != 1 {
+		t.Fatalf("SellAll: %d reservations, %v; want one", len(next.Budget.Reservations()), err)
+	}
+	soldOnly(t, exits, testa(t))
+	if len(unpriced) != 1 || unpriced[0].Instrument != testb(t) || !unpriced[0].Units.Equal(units(10)) {
+		t.Fatalf("unpriced = %v; want 10 units of TESTB", unpriced)
+	}
+	r.ID, r.Confirmed = "sa-2", map[ledger.Instrument]kernel.Money{testb(t): pln(t, "17")}
+	_, exits, unpriced, err = next.SellAll(&r, minFee())
+	if err != nil || len(unpriced) != 0 {
+		t.Fatalf("once the owner priced it: unpriced %v, %v", unpriced, err)
+	}
+	soldOnly(t, exits, testb(t))
+}
+
+// soldOnly checks that exits sell in and nothing else.
+func soldOnly(t *testing.T, exits []fiefs.Exit, in ledger.Instrument) {
+	t.Helper()
+	if len(exits) != 1 || exits[0].Instrument != in {
+		t.Fatalf("exits = %v; want only %s", exits, in.Symbol)
+	}
+}
+
+// TestSellAllWithNoPrices checks that a sell-all with no price for any holding
+// returns every one, and sells nothing (P-76).
+func TestSellAllWithNoPrices(t *testing.T) {
+	t.Parallel()
+	f := then(t)(holdingTwo(t).Suspend(fiefs.SuspensionKill))
+	if _, exits, unpriced, err := f.SellAll(&fiefs.SellAllRequest{ID: "sa-1", Approval: "passkey-2", BelowPercent: percent(3)}, minFee()); err != nil || len(exits) != 0 || len(unpriced) != 2 {
+		t.Errorf("with no quotes: %v, %v, %v; want both back", exits, unpriced, err)
 	}
 }
 
@@ -126,7 +183,7 @@ func testb(t *testing.T) ledger.Instrument {
 func holdingTwo(t *testing.T) *fiefs.Fief {
 	t.Helper()
 	f := activeWith(t, &fiefs.Terms{Mode: fiefs.ModeAutotrade})
-	f = then(t)(f.ChangeLease(lease(t, "5200"), "passkey-1"))
+	f = then(t)(f.ChangeLease(lease(t, "5200"), "passkey-1", worth(t, "5000")))
 	r := &fiefs.BuyReservation{Instrument: testb(t), Units: units(10), Limit: pln(t, "10"), Fee: pln(t, "0")}
 	f = then(t)(f.Reserve("b-1", r, noFees()))
 	p := &fiefs.Purchase{ID: fillID(), Instrument: testb(t), Units: units(10), Price: pln(t, "10"), Cost: pln(t, "100"), Fee: pln(t, "0")}
@@ -147,7 +204,7 @@ func fullyUsed(t *testing.T, state fiefs.State) *fiefs.Fief {
 	if err != nil {
 		t.Fatal(err)
 	}
-	f = then(t)(f.ChangeLease(full, "passkey-1"))
+	f = then(t)(f.ChangeLease(full, "passkey-1", worth(t, "5200")))
 	if state == fiefs.StateSuspended {
 		return then(t)(f.Suspend(fiefs.SuspensionKill))
 	}
@@ -169,7 +226,7 @@ func TestSellAll(t *testing.T) {
 			t.Parallel()
 			f := fullyUsed(t, state)
 			used := f.Budget.Used()
-			got, exits, err := f.SellAll(&fiefs.SellAllRequest{ID: "sa-1", Approval: "passkey-2", BelowPercent: percent(50), Quotes: quotes}, minFee())
+			got, exits, _, err := f.SellAll(&fiefs.SellAllRequest{ID: "sa-1", Approval: "passkey-2", BelowPercent: percent(50), Quotes: quotes}, minFee())
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -184,7 +241,7 @@ func TestSellAll(t *testing.T) {
 			if got.State != state || len(got.Budget.Reservations()) != 3 {
 				t.Errorf("after the sell-all: %s with %d reservations", got.State, len(got.Budget.Reservations()))
 			}
-			again, more, err := got.SellAll(&fiefs.SellAllRequest{ID: "sa-2", Approval: "passkey-3", BelowPercent: percent(50), Quotes: quotes}, minFee())
+			again, more, _, err := got.SellAll(&fiefs.SellAllRequest{ID: "sa-2", Approval: "passkey-3", BelowPercent: percent(50), Quotes: quotes}, minFee())
 			if err != nil || len(more) != 0 || len(again.Budget.Reservations()) != 3 {
 				t.Errorf("a second sell-all: %v, %v", more, err)
 			}
@@ -192,9 +249,36 @@ func TestSellAll(t *testing.T) {
 	}
 }
 
+// TestSellAllOfOneISINUnderTwoSymbols checks that a fief holding one ISIN under
+// two venue symbols, two holdings of the ledger, still sells both: each exit
+// has a reservation of its own, always the same one.
+func TestSellAllOfOneISINUnderTwoSymbols(t *testing.T) {
+	t.Parallel()
+	renamed := testa(t)
+	renamed.Symbol = "TESTANEW"
+	f := holdingTwo(t)
+	f = then(t)(f.Reserve("b-2", &fiefs.BuyReservation{Instrument: renamed, Units: units(1), Limit: pln(t, "10"), Fee: pln(t, "0")}, noFees()))
+	p := &fiefs.Purchase{ID: fillID(), Instrument: renamed, Units: units(1), Price: pln(t, "10"), Cost: pln(t, "10"), Fee: pln(t, "0")}
+	f = booked(t)(f.Commit("b-2", p, noFees()))
+	f = then(t)(f.Suspend(fiefs.SuspensionKill))
+	quotes := map[ledger.Instrument]fiefs.Quote{testa(t): quote(t, "10"), testb(t): quote(t, "18"), renamed: quote(t, "10")}
+	_, exits, _, err := f.SellAll(&fiefs.SellAllRequest{ID: "sa-1", Approval: "passkey-2", BelowPercent: percent(50), Quotes: quotes}, noFees())
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := []fiefs.ReservationID{"sa-1/PLTEST000010", "sa-1/PLTEST000010/TESTANEW", "sa-1/PLTEST000028"}
+	got := make([]fiefs.ReservationID, 0, len(exits))
+	for _, e := range exits {
+		got = append(got, e.Reservation)
+	}
+	if !slices.Equal(got, want) {
+		t.Errorf("reservations = %v; want %v", got, want)
+	}
+}
+
 // TestSellAllRefuses checks what a sell-all needs: the owner's own approval,
 // an ID, a suspended or revoked fief whose holdings are not handed over, a
-// percentage in range and a price for every holding. A refused sell-all reserves nothing. A
+// percentage in range. A refused sell-all reserves nothing. A
 // kill sells nothing: only a sell-all does.
 func TestSellAllRefuses(t *testing.T) {
 	t.Parallel()
@@ -214,14 +298,13 @@ func TestSellAllRefuses(t *testing.T) {
 		{"no ID", suspended, fiefs.SellAllRequest{Approval: "passkey-1", BelowPercent: percent(50), Quotes: quotes}, fiefs.ErrInvalidFief},
 		{"an active fief", holdingTwo(t), fiefs.SellAllRequest{ID: "sa-1", Approval: "passkey-1", BelowPercent: percent(50), Quotes: quotes}, fiefs.ErrNotActive},
 		{"a handed-over fief", handed, fiefs.SellAllRequest{ID: "sa-1", Approval: "passkey-1", BelowPercent: percent(50), Quotes: quotes}, fiefs.ErrNotActive},
-		{"a holding with no quote", suspended, fiefs.SellAllRequest{ID: "sa-1", Approval: "passkey-1", BelowPercent: percent(3), Quotes: map[ledger.Instrument]fiefs.Quote{testa(t): quote(t, "10")}}, fiefs.ErrNoQuote},
 		{"no percentage", suspended, fiefs.SellAllRequest{ID: "sa-1", Approval: "passkey-1", Quotes: quotes}, fiefs.ErrInvalidAmount},
 		{"100 percent below", suspended, fiefs.SellAllRequest{ID: "sa-1", Approval: "passkey-1", BelowPercent: percent(100), Quotes: quotes}, fiefs.ErrInvalidAmount},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
-			if _, _, err := tt.fief.SellAll(&tt.req, minFee()); !errors.Is(err, tt.want) {
+			if _, _, _, err := tt.fief.SellAll(&tt.req, minFee()); !errors.Is(err, tt.want) {
 				t.Fatalf("err = %v; want %v", err, tt.want)
 			}
 			if len(tt.fief.Budget.Reservations()) != 0 {

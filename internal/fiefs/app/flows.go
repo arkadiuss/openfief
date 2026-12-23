@@ -55,6 +55,10 @@ type FlowValue struct {
 // FlowValuer values a fief around a cash flow and moves its peak with it. The
 // rule is P-78's and the domain's to work out; this is where it is called.
 type FlowValuer interface {
+	// Valuation returns the fief's peak and value now, which the domain's own
+	// steps ask for. It is asked inside a transaction, so it makes no network
+	// call.
+	Valuation(ctx context.Context, r *Record) (fiefs.Valuation, error)
 	// ValueFlow returns the value of the fief around f, which takes it from was
 	// to next. A sweep comes after the fill it is of, so its value before is with
 	// the fill booked. It is asked inside the change's transaction, so it makes no

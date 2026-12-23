@@ -96,6 +96,12 @@ func (s *ledgerSources) SleeveCash(context.Context, fiefsapp.SleeveID, kernel.Cu
 	return s.cash, s.check("cash")
 }
 
+// Valuation says the fief is worth its lease and has been worth no more.
+func (s *ledgerSources) Valuation(_ context.Context, r *fiefsapp.Record) (fiefs.Valuation, error) {
+	lease := r.Fief.Budget.Lease().Amount()
+	return fiefs.Valuation{Peak: lease, Value: lease}, s.check("value")
+}
+
 // ValueFlow returns made-up figures, told apart by the flow's kind: the rule is
 // the domain's (P-78), and what is tested is that they are stored.
 func (s *ledgerSources) ValueFlow(_ context.Context, _ *fiefsapp.Record, _ *fiefs.Fief, f *fiefsapp.Flow) (fiefsapp.FlowValue, error) {
@@ -155,7 +161,7 @@ func newLedgerFixture(t *testing.T) *ledgerFixture {
 		fee: zloty(t, "1"), cash: zloty(t, "1000000"),
 		market: executionapp.Market{
 			Quote:    &fiefs.Quote{Price: zloty(t, "100"), CurrentTradingDay: true},
-			Turnover: &execution.Turnover{Value: zloty(t, "1000000"), LastTradingDay: true},
+			Turnover: tradedDaily(t, f.at, 10000),
 		},
 		params: map[execution.RuleID]execution.RuleParams{
 			execution.RuleAllowList:        {execution.ParamISINs: ins[0].ISIN.String()},
@@ -171,6 +177,19 @@ func newLedgerFixture(t *testing.T) *ledgerFixture {
 	f.fiefs = fiefsapp.New(store, f.sources, f.sources, f.outbox, now)
 	f.ledger = executionapp.New(store, executionpg.New(joined(pool)), f.sources, f.sources, f.outbox, now)
 	return f
+}
+
+// tradedDaily is a turnover of units at 100 PLN on each of the 20 days before at.
+func tradedDaily(t *testing.T, at time.Time, units int64) *execution.Turnover {
+	t.Helper()
+	const days = 20
+	today, err := kernel.NewDate(at.Year(), at.Month(), at.Day())
+	noErr(t, "the day", err)
+	out := &execution.Turnover{}
+	for i := range days {
+		out.Days = append(out.Days, execution.TradingDay{Date: today.AddDays(-1 - i), Volume: quantity(units), Close: zloty(t, "100")})
+	}
+	return out
 }
 
 // zloty returns amount in PLN.
@@ -566,7 +585,8 @@ func TestSuspendedFiefIsReapproved(t *testing.T) {
 	if _, err = f.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{}, fiefsapp.ConnectionTrading); !errors.Is(err, fiefs.ErrApprovalNeeded) {
 		t.Errorf("reapproving without the owner: %v, want ErrApprovalNeeded", err)
 	}
-	_, err = f.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Approval: ownerApproval}, fiefsapp.ConnectionTrading)
+	wider := &fiefs.Settings{Gains: fiefs.GainsSweep, DrawdownLimit: kernel.NewDecimal(30, 0)}
+	_, err = f.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Approval: ownerApproval, Settings: wider}, fiefsapp.ConnectionTrading)
 	noErr(t, "reapproving", err)
 	f.submit(t, "fief-1", "buy-1", execution.SideBuy, 1)
 }
@@ -649,7 +669,7 @@ func TestSleeveLeasesStayWithinItsCash(t *testing.T) {
 	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
 	f.propose(t, "fief-2", "3001")
 	approve := func() error {
-		return f.fiefs.Approve(t.Context(), "fief-2", terms(fiefs.ModeManual), fiefsapp.ConnectionTrading)
+		return f.fiefs.Approve(t.Context(), "fief-2", terms(fiefs.ModeManual), fiefsapp.ConnectionNone)
 	}
 	if err := approve(); !errors.Is(err, fiefsapp.ErrSleeveCash) {
 		t.Errorf("approving past the cash: %v, want ErrSleeveCash", err)
@@ -742,7 +762,8 @@ func TestCashFlowsAndDecisionsAreKept(t *testing.T) {
 	f.sellAt(t, "fief-1", "lost", "95")
 	_, err = f.ledger.Suspend(ctx, "fief-1", fiefs.SuspensionDrawdownLimit)
 	noErr(t, "suspending", err)
-	_, err = f.ledger.Reapprove(ctx, "fief-1", &fiefs.Reactivation{Approval: "approval-4", Mode: fiefs.ModeApproveEach, TopUp: zloty(t, "1000")}, fiefsapp.ConnectionTrading)
+	to.DrawdownLimit = kernel.NewDecimal(30, 0)
+	_, err = f.ledger.Reapprove(ctx, "fief-1", &fiefs.Reactivation{Approval: "approval-4", Mode: fiefs.ModeApproveEach, Settings: &to, TopUp: zloty(t, "1000")}, fiefsapp.ConnectionTrading)
 	noErr(t, "reapproving", err)
 
 	flows := one[[]string](t, f, "SELECT array_agg(concat_ws(' ', kind, trim_scale(amount), value_before, value_after, peak_after, execution_id) ORDER BY flow_id) FROM fiefs.cash_flow")
@@ -756,7 +777,7 @@ func TestCashFlowsAndDecisionsAreKept(t *testing.T) {
 	}
 	want := []string{
 		"approve approval-1 true autotrade sweep 20", "change_settings approval-2 - autotrade compound 20", "change_lease approval-3 - autotrade compound 20",
-		"change_lease approval-3 - autotrade compound 20", "reapprove approval-4 true approve_each compound 20",
+		"change_lease approval-3 - autotrade compound 20", "reapprove approval-4 true approve_each compound 30",
 	}
 	got := one[[]string](t, f, `
 		SELECT array_agg(concat_ws(' ', event, approval_ref, COALESCE(trading_connection::text, '-'), mode, gains, drawdown_limit) ORDER BY decision_id)

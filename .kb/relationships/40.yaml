@@ -1014,3 +1014,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4fff4b9f623b
+  - type: verified_by
+    from: SCEN-models-ask-ticket-serves-one-conversation
+    to: TEST-models-ask-ticket-conversation
+    created_at: 2026-12-22T23:13:09.186Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-764346a592ef
+  - type: verified_by
+    from: SCEN-models-ask-ticket-serves-one-conversation
+    to: TEST-models-ask-door-conversation
+    created_at: 2026-12-22T23:13:09.242Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c573f278026
+  - type: verified_by
+    from: SCEN-models-ask-ticket-serves-one-conversation
+    to: TEST-models-ask-tickets-pg-conversation
+    created_at: 2026-12-22T23:13:09.293Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a856931aacb0

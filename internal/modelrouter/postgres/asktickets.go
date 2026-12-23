@@ -43,10 +43,10 @@ func (s *Store) UpdateAskTicket(ctx context.Context, id string, change func(mode
 	err := pgx.BeginFunc(ctx, s.pool, func(tx pgx.Tx) error {
 		var t modelrouter.AskTicket
 		err := tx.QueryRow(ctx, `SELECT session_id, opinions, issued_at, expires_at, cap_model_calls, cap_tool_rounds, cap_tool_calls,
-			cap_output_tokens, model_calls, tool_rounds, tool_calls, output_tokens, handed_calls
+			cap_output_tokens, model_calls, tool_rounds, tool_calls, output_tokens, handed_calls, conversation, conversation_messages
 			FROM modelrouter.ask_tickets WHERE id = $1 FOR UPDATE`, id).Scan(
 			&t.Session, &t.Opinions, &t.Issued, &t.Expires, &t.Caps.ModelCalls, &t.Caps.ToolRounds, &t.Caps.ToolCalls,
-			&t.Caps.OutputTokens, &t.ModelCalls, &t.ToolRounds, &t.ToolCalls, &t.OutputTokens, &t.HandedCalls,
+			&t.Caps.OutputTokens, &t.ModelCalls, &t.ToolRounds, &t.ToolCalls, &t.OutputTokens, &t.HandedCalls, &t.Conversation, &t.Messages,
 		)
 		if errors.Is(err, pgx.ErrNoRows) {
 			return modelrouter.ErrNoAskTicket
@@ -59,8 +59,10 @@ func (s *Store) UpdateAskTicket(ctx context.Context, id string, change func(mode
 			return err
 		}
 		_, err = tx.Exec(ctx, `UPDATE modelrouter.ask_tickets
-			SET model_calls = $2, tool_rounds = $3, tool_calls = $4, output_tokens = $5, handed_calls = $6 WHERE id = $1`,
-			id, next.ModelCalls, next.ToolRounds, next.ToolCalls, max(next.OutputTokens, 0), handedCalls(next.HandedCalls))
+			SET model_calls = $2, tool_rounds = $3, tool_calls = $4, output_tokens = $5, handed_calls = $6,
+				conversation = $7, conversation_messages = $8 WHERE id = $1`,
+			id, next.ModelCalls, next.ToolRounds, next.ToolCalls, max(next.OutputTokens, 0), handedCalls(next.HandedCalls),
+			next.Conversation, next.Messages)
 		if err != nil {
 			return fmt.Errorf("counting against the ticket: %w", err)
 		}

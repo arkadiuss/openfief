@@ -1301,3 +1301,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a78f6ee8f0fc
+  - type: implements
+    from: SYM-m1-fiefs-settings-mode-raises
+    to: REQ-decision-d235-7-more-autonomy-needs-approval
+    created_at: 2026-12-23T11:13:05.119Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1540966b951f

@@ -78,14 +78,23 @@ func (s *Fiefs) Approve(ctx context.Context, id fiefs.ID, terms *fiefs.Terms, on
 	if err := on.Check(); err != nil {
 		return fmt.Errorf("approving a fief: %w", err)
 	}
-	return s.fund(ctx, id, &Decision{Event: fiefs.EventApprove, Approval: terms.Approval, Connection: on}, func(f *fiefs.Fief) (fiefs.Fief, error) { return f.Approve(terms) })
+	t := *terms
+	t.Account = fiefs.Connection(on)
+	return s.fund(ctx, id, &Decision{Event: fiefs.EventApprove, Approval: t.Approval, Connection: on}, func(_ context.Context, r *Record) (fiefs.Fief, error) { return r.Fief.Approve(&t) })
 }
 
 // ChangeLease changes an active fief's lease on the owner's approval by
 // (fiefs.Fief.ChangeLease). A raise is checked against the sleeve's cash as a
 // new fief is; lowering isn't, since it only makes room.
 func (s *Fiefs) ChangeLease(ctx context.Context, id fiefs.ID, l fiefs.Lease, by fiefs.Approval) error {
-	return s.fund(ctx, id, &Decision{Event: fiefs.EventChangeLease, Approval: by}, func(f *fiefs.Fief) (fiefs.Fief, error) { return f.ChangeLease(l, by) })
+	return s.fund(ctx, id, &Decision{Event: fiefs.EventChangeLease, Approval: by}, func(ctx context.Context, r *Record) (fiefs.Fief, error) {
+		now, err := s.flows.Valuation(ctx, r)
+		if err != nil {
+			return fiefs.Fief{}, fmt.Errorf("%w: %w", ErrFlowUnvalued, err)
+		}
+		next, _, err := r.Fief.ChangeLease(l, by, &now)
+		return next, err //nolint:wrapcheck // the caller says which change failed
+	})
 }
 
 // Reject closes a proposed fief the owner rejected.
@@ -126,7 +135,7 @@ func (s *Fiefs) move(ctx context.Context, id fiefs.ID, event fiefs.Event, change
 
 // fund applies change, which may take more of the sleeve's cash. The sleeve is
 // locked before the fief, and always in that order.
-func (s *Fiefs) fund(ctx context.Context, id fiefs.ID, d *Decision, change func(*fiefs.Fief) (fiefs.Fief, error)) error {
+func (s *Fiefs) fund(ctx context.Context, id fiefs.ID, d *Decision, change changeFunc) error {
 	r, err := s.Get(ctx, id)
 	if err != nil {
 		return err
@@ -137,7 +146,7 @@ func (s *Fiefs) fund(ctx context.Context, id fiefs.ID, d *Decision, change func(
 			return fmt.Errorf("locking the sleeve: %w", err)
 		}
 		return s.apply(ctx, id, &Event{Kind: "fief." + string(d.Event), Approval: d.Approval}, d, func(ctx context.Context, r *Record) (fiefs.Fief, error) {
-			next, err := change(&r.Fief)
+			next, err := change(ctx, r)
 			if err != nil {
 				return fiefs.Fief{}, err
 			}

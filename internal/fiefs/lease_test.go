@@ -30,9 +30,9 @@ func (w *want) check(t *testing.T, b *fiefs.Budget, swept kernel.Money) {
 	}
 }
 
-// TestBudgetFollowsP12 walks the cases D-236, D-237, D-241 and D-249 spell out for a
+// TestBudgetFollowsD236 walks the cases D-236, D-237, D-241 and D-249 spell out for a
 // 5,000 PLN lease, each from a fresh budget.
-func TestBudgetFollowsP12(t *testing.T) {
+func TestBudgetFollowsD236(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
 		name string
@@ -443,7 +443,12 @@ func TestBudgetBooksBreaches(t *testing.T) {
 			p := purchase(t, 2, "50", "0")
 			p.Breaches = []fiefs.Breach{fiefs.BreachPastOrder}
 			return mustBook(t)(b.Commit("i-1", p, minFee()))
-		}, []fiefs.Breach{fiefs.BreachPastOrder}, "100"},
+		}, []fiefs.Breach{fiefs.BreachPastOrder, fiefs.BreachPastReservation}, "100"},
+		{"a buy of more units than its reservation held, for less than it held", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
+			t.Helper()
+			b = must(t)(b.Reserve("i-1", buyReservation(t, 5, "100", "0"), noFees()))
+			return mustBook(t)(b.Commit("i-1", purchase(t, 7, "350", "0"), noFees()))
+		}, []fiefs.Breach{fiefs.BreachPastReservation}, "500"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

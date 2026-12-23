@@ -1301,3 +1301,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f6448f37bbe5
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-reserved
+    to: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+    created_at: 2026-12-23T11:09:26.148Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-259ab8482da5

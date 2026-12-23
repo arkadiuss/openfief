@@ -1406,3 +1406,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fb9bf67ec7a4
+  - type: implements
+    from: SYM-m1-fiefs-fill-breaches
+    to: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+    created_at: 2026-12-23T11:08:47.817Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea934157250c
+  - type: implements
+    from: SYM-m1-fiefs-tuning-settings-loosens
+    to: REQ-decision-d265-2-loosening-needs-an-approval
+    created_at: 2026-12-23T12:18:34.697Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ddcc93028606

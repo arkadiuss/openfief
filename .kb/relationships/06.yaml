@@ -1322,3 +1322,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-13c97be9be72
+  - type: implements
+    from: SYM-m1-execution-lifecycle-intentlifecycle
+    to: REQ-decision-d249-1-intent-lifecycle
+    created_at: 2026-12-23T11:02:30.339Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff2839657624
+  - type: implements
+    from: SYM-m1-fiefs-settings-modes
+    to: REQ-decision-d235-1-every-fief-has-a-mode
+    created_at: 2026-12-23T11:13:26.464Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98cfe972d13a

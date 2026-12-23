@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d245-2-selling-everything-is-confirmed-separately",
+  "sourceFile": "internal/execution/sellall.go",
+  "symbol": "SellAll",
+  "verdict": "keeps",
+  "note": "The approval is still required and nothing else starts the sale; a holding with no price is returned instead of refusing the whole sale.",
+  "statementHash": "sha256:2a864005d0b9528c721bfda7907e4a97bcf12cd13200452c6bdbe7547f4bfd2d",
+  "codeHash": "sha256:e7ce67572f2f8d60c6f23e07417bfeb9d250a37a627516d8a4754b4fa26fbef0",
+  "startLine": 32,
+  "endLine": 49,
+  "recordedAt": "2026-12-23T11:56:50.313Z"
+}

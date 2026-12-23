@@ -1182,3 +1182,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c22a952cfbb3
+  - type: executable_for
+    from: SYM-m1-fiefs-sellall-test-testsellallofoneisinundertwosymbols
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-23T10:48:47.594Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7abae7c024b
+  - type: specified_by
+    from: REQ-decision-d235-5-autotrade-routes-directly
+    to: SCEN-execution-lifecycle
+    created_at: 2026-12-23T10:58:50.585Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43891cd81082

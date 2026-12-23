@@ -1469,3 +1469,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fedfd1eefe83
+  - type: executable_for
+    from: SYM-m1-fiefs-valuation-test-testflowscalesthepeak
+    to: TEST-fiefs-valuation
+    created_at: 2026-12-23T11:42:06.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8544fdf1b6b
+  - type: executable_for
+    from: SYM-m1-fiefs-settings-test-accountfor
+    to: TEST-fiefs-settings
+    created_at: 2026-12-23T11:43:31.878Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e96e613ef33

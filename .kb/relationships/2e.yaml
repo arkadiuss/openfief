@@ -1371,3 +1371,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-90817fd7bf17
+  - type: implements
+    from: SYM-m1-execution-lifecycle-orderlifecycle
+    to: REQ-decision-d249-2-order-lifecycle
+    created_at: 2026-12-23T11:02:35.786Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e001ceed1690
+  - type: implements
+    from: SYM-m1-fiefs-valuation-valuation-at
+    to: REQ-fiefs-drawdown-per-unit
+    created_at: 2026-12-23T11:40:06.887Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9b86fb79798
+  - type: covered_by
+    from: SYM-m1-fiefs-valuation-valuation-at
+    to: TEST-fiefs-valuation
+    created_at: 2026-12-23T11:40:06.978Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aadb899de11c
+  - type: implements
+    from: SYM-m1-fiefs-valuation-valuation-at
+    to: REQ-decision-d267-1-highest-value-never-reset
+    created_at: 2026-12-23T12:19:42.234Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5992a4ced64e

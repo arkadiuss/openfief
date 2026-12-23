@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-3-core-enforces-the-roles-limits",
+  "sourceFile": "internal/modelrouter/askticket.go",
+  "symbol": "messageBytes",
+  "verdict": "keeps",
+  "note": "Length-prefixed encoding of what Continue compares, so different messages never encode alike; it changes no cap or counter.",
+  "statementHash": "sha256:3ee4a33fd4864ee3a3c85fb245b033d781128d87aa48c9b8984fdc3e01e1be18",
+  "codeHash": "sha256:5c6d630380a91d5b63bc31f638651443605434038328232ccf70df67b57220fd",
+  "startLine": 254,
+  "endLine": 266,
+  "recordedAt": "2026-12-23T08:33:05.589Z"
+}

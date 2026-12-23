@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-3-tier-from-provenance-never-a-label",
+  "sourceFile": "internal/modelrouter/app/router.go",
+  "symbol": "Router.generate",
+  "verdict": "keeps",
+  "note": "Still passes the caller's tiers, or ones read from the messages, to admit unchanged; it only wraps pre-send errors as Unsent.",
+  "statementHash": "sha256:0ba87fd0fd406a1afc4169c524c98c95729c4c2275eb84f99ae9c86f852741bd",
+  "codeHash": "sha256:10e831f63c6d2b932faebe2c637a4b1badd3d286eb2a2a5e3932ac9657b2ea2b",
+  "startLine": 160,
+  "endLine": 167,
+  "recordedAt": "2026-12-23T08:33:19.966Z"
+}

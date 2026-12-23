@@ -1077,3 +1077,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-500afcd76910
+  - type: validates
+    from: TEST-execution-policy
+    to: REQ-decision-d242-2-owner-sets-parameters-writes-no-rule
+    created_at: 2026-12-23T11:00:25.804Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61996901dcc1
+  - type: validates
+    from: TEST-execution-policy
+    to: REQ-decision-d242-3-decision-names-rules-and-version
+    created_at: 2026-12-23T11:00:25.852Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9abf295c9964
+  - type: validates
+    from: TEST-execution-policy
+    to: REQ-decision-d242-4-a-rule-allows-or-denies
+    created_at: 2026-12-23T12:17:48.034Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-215240c0352b

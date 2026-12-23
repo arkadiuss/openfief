@@ -64,7 +64,7 @@ A sale's fill of more units than the fief holds is booked with a past_holdings b
 
 ## Context
 
-The behaviour follows proposal P-25 of docs/proposals/control-plane.md, which is not a decision; the design session ruled on the implementer's questions about it. This requirement is exploratory, records no approval, and stands only until the author decides it, when it is confirmed, changed or closed. Reason not stated beyond the ruling's own text.
+The author has since decided D-247 in docs/DESIGN.md. This requirement keeps the finer points of the design session's ruling, which the decision doesn't spell out; it is exploratory and records no approval. Reason not stated beyond the ruling's own text.
 
 ## Source
 

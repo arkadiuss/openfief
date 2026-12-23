@@ -58,7 +58,7 @@ func ruleState(t *testing.T) *execution.RuleState {
 		Fief:      activeFief(t),
 		Now:       ruleNow(),
 		Quotes:    map[ledger.Instrument]fiefs.Quote{instrument(t): {Price: pln(t, "100"), CurrentTradingDay: true}},
-		Turnovers: map[ledger.Instrument]execution.Turnover{instrument(t): {Value: pln(t, "50000"), LastTradingDay: true}},
+		Turnovers: map[ledger.Instrument]execution.Turnover{instrument(t): traded(t, "50000")},
 		Activity:  &execution.Activity{},
 	}
 }
@@ -235,7 +235,7 @@ func TestNoLeverageRule(t *testing.T) {
 // reserved for a sale.
 func withSaleReserved(t *testing.T, n int64) *fiefs.Fief {
 	t.Helper()
-	f, err := holding(t, fiefs.ModeAutotrade).Reapprove("passkey-2", nil)
+	f, err := holding(t, fiefs.ModeAutotrade).Reapprove("passkey-2", fiefs.ConnectionTrading, &fiefs.Valuation{Peak: pln(t, "5000"), Value: pln(t, "5000")}, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -246,26 +246,65 @@ func withSaleReserved(t *testing.T, n int64) *fiefs.Fief {
 	return &f
 }
 
-// TestMinimumLiquidityRule checks a turnover at, under and over the minimum,
-// and that a missing or old one denies.
+// traded returns the turnover of 20 completed trading days, each of 500 units
+// at a close of a 500th of average PLN.
+func traded(t *testing.T, average string) execution.Turnover {
+	t.Helper()
+	first, err := kernel.ParseDate("2026-01-05")
+	if err != nil {
+		t.Fatal(err)
+	}
+	price := pln(t, average).Mul(kernel.NewDecimal(2, -3))
+	days := make([]execution.TradingDay, 0, 20)
+	for n := range 20 {
+		days = append(days, execution.TradingDay{Date: first.AddDays(n), Volume: units(500), Close: price})
+	}
+	return execution.Turnover{Days: days}
+}
+
+// TestMinimumLiquidityRule checks the average daily turnover of 20 completed
+// trading days, volume times close, at, under and over the minimum (P-79): one
+// busy day counts by its share, a day with no trade as zero, and fewer than 20
+// days, or a day that can't be used, denies. A minimum of zero allows with no
+// turnover at all.
 func TestMinimumLiquidityRule(t *testing.T) {
 	t.Parallel()
-	traded := func(v execution.Turnover) func(*execution.Intent, *execution.RuleState) {
-		return func(i *execution.Intent, s *execution.RuleState) { s.Turnovers[i.Instrument] = v }
+	with := func(average string, change func(d []execution.TradingDay) []execution.TradingDay) func(*execution.Intent, *execution.RuleState) {
+		return func(i *execution.Intent, s *execution.RuleState) {
+			v := traded(t, average)
+			if change != nil {
+				v.Days = change(v.Days)
+			}
+			s.Turnovers[i.Instrument] = v
+		}
 	}
+	first := func(set func(d *execution.TradingDay)) func([]execution.TradingDay) []execution.TradingDay {
+		return func(d []execution.TradingDay) []execution.TradingDay { set(&d[0]); return d }
+	}
+	off := execution.RuleParams{execution.ParamMinTurnover: "0", execution.ParamCurrency: "PLN"}
 	checkRule(t, execution.RuleMinimumLiquidity, []ruleCase{
 		{"exactly the minimum", nil, nil, true},
-		{"over it", nil, traded(execution.Turnover{Value: pln(t, "50000.01"), LastTradingDay: true}), true},
-		{"just under it", nil, traded(execution.Turnover{Value: pln(t, "49999.99"), LastTradingDay: true}), false},
+		{"over it", nil, with("50000.01", nil), true},
+		{"just under it", nil, with("49999.99", nil), false},
 		{"a sale under it", nil, func(i *execution.Intent, s *execution.RuleState) {
 			sell(i, s)
-			traded(execution.Turnover{Value: pln(t, "49999.99"), LastTradingDay: true})(i, s)
+			with("49999.99", nil)(i, s)
 		}, false},
-		{"nothing traded", nil, traded(execution.Turnover{Value: pln(t, "0"), LastTradingDay: true}), false},
-		{"a negative turnover", nil, traded(execution.Turnover{Value: pln(t, "-1"), LastTradingDay: true}), false},
-		{"another currency", nil, traded(execution.Turnover{Value: inUSD(t, "50000"), LastTradingDay: true}), false},
-		{"an earlier day's turnover", nil, traded(execution.Turnover{Value: pln(t, "50000")}), false},
+		{"one busy day lifts the average", nil, with("40000", first(func(d *execution.TradingDay) { d.Volume = units(3000) })), true},
+		{"one day just too quiet", nil, with("50000", first(func(d *execution.TradingDay) { d.Volume = units(499) })), false},
+		{"a day with no trade", nil, with("60000", first(func(d *execution.TradingDay) { d.Volume = units(0) })), true},
+		{"19 days", nil, with("99999", func(d []execution.TradingDay) []execution.TradingDay { return d[1:] }), false},
+		{"21 days", nil, with("99999", func(d []execution.TradingDay) []execution.TradingDay {
+			return append(d, execution.TradingDay{Date: d[19].Date.AddDays(1), Volume: units(500), Close: pln(t, "200")})
+		}), false},
+		{"a day given twice", nil, with("99999", first(func(d *execution.TradingDay) { d.Date = d.Date.AddDays(1) })), false},
+		{"a day with no date", nil, with("99999", first(func(d *execution.TradingDay) { d.Date = kernel.Date{} })), false},
+		{"a negative volume", nil, with("99999", first(func(d *execution.TradingDay) { d.Volume = units(-1) })), false},
+		{"a close of zero", nil, with("99999", first(func(d *execution.TradingDay) { d.Close = pln(t, "0") })), false},
+		{"a close in another currency", nil, with("99999", first(func(d *execution.TradingDay) { d.Close = inUSD(t, "200") })), false},
 		{"no turnover", nil, func(_ *execution.Intent, s *execution.RuleState) { s.Turnovers = nil }, false},
+		{"switched off", off, with("0.01", nil), true},
+		{"switched off, with no turnover", off, func(_ *execution.Intent, s *execution.RuleState) { s.Turnovers = nil }, true},
 	})
 }
 
@@ -308,7 +347,6 @@ func TestRulesRefuseBadParameters(t *testing.T) {
 		{"a window with no unit", execution.RuleRateLimit, rate("1", "60")},
 		{"a parameter of no leverage", execution.RuleNoLeverage, execution.RuleParams{"factor": "2"}},
 		{"no minimum turnover", execution.RuleMinimumLiquidity, nil},
-		{"a zero minimum turnover", execution.RuleMinimumLiquidity, liquid("0", "PLN")},
 		{"a negative minimum turnover", execution.RuleMinimumLiquidity, liquid("-1", "PLN")},
 		{"an unreadable minimum turnover", execution.RuleMinimumLiquidity, liquid("lots", "PLN")},
 		{"no currency", execution.RuleMinimumLiquidity, liquid("1", "")},

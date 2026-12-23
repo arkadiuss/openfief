@@ -1147,3 +1147,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-20c6f038795c
+  - type: specified_by
+    from: REQ-decision-d236-4-market-value-never-counts
+    to: SCEN-fiefs-lease-within-limit
+    created_at: 2026-12-23T10:59:01.506Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c9a64906e27
+  - type: specified_by
+    from: REQ-decision-d249-1-intent-lifecycle
+    to: SCEN-execution-lifecycle
+    created_at: 2026-12-23T11:00:04.822Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f68573a6f777

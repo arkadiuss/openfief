@@ -2,7 +2,9 @@ package fiefs
 
 import (
 	"cmp"
+	"errors"
 	"fmt"
+	"maps"
 	"slices"
 
 	"github.com/arkadiuss/openfief/internal/kernel"
@@ -15,7 +17,9 @@ import (
 // attention item (D-130) that offers one (DrawdownCheck.RaiseSellAll; D-245,
 // D-246).
 type SellAllRequest struct {
-	// ID names this sell-all; each sale's reservation is ID/ISIN.
+	// ID names this sell-all; each sale's reservation is ID/ISIN, or
+	// ID/ISIN/symbol for a further holding of the same ISIN under another
+	// symbol.
 	ID string
 	// Approval is the owner's passkey approval of this sell-all alone.
 	Approval Approval
@@ -23,7 +27,7 @@ type SellAllRequest struct {
 	// is, in percent, above 0 and under 100 (SalePrice). The dialog starts at
 	// DefaultSalePercent; zero is refused, not defaulted (D-266).
 	BelowPercent kernel.Decimal
-	// Quotes is the latest quote of each holding.
+	// Quotes is the latest quote of each holding that has one.
 	Quotes map[ledger.Instrument]Quote
 	// Confirmed is, for a holding with no quote from the current trading day
 	// alone, the limit price the owner was shown and explicitly confirmed,
@@ -41,6 +45,13 @@ type Exit struct {
 	Limit       kernel.Money
 }
 
+// Unpriced is a holding a sell-all left unsold for want of a price, for the
+// owner to price: its units no other sale reserved.
+type Unpriced struct {
+	Instrument ledger.Instrument
+	Units      kernel.Quantity
+}
+
 // SellAll reserves, on the owner's confirmation r, a sale of every holding of
 // a suspended or revoked fief, each priced r.BelowPercent below its latest
 // quote, or at the price the owner confirmed for want of one: whole, the holding's complete exit of every
@@ -50,43 +61,64 @@ type Exit struct {
 // context to make sale intents of. A holding whose units are all reserved for
 // another sale has none.
 //
+// A holding with neither a quote that prices it nor a price the owner confirmed
+// doesn't hold back the rest: it is returned as unpriced, also by ISIN, with
+// nothing reserved, for the owner to price in a sell-all of its own (P-76).
+//
 // It fails with ErrApprovalNeeded without the owner's approval, with
 // ErrInvalidFief without an ID, with ErrNotActive in any other state or once
-// a revoked fief handed its holdings over, and with
-// ErrNoQuote for a holding with neither a quote from the current trading day
-// nor a price the owner confirmed, and with ErrInvalidAmount for a percentage
-// out of range; a refused sell-all reserves nothing. It is the one way a suspended or revoked fief sells, and
+// a revoked fief handed its holdings over, and with ErrInvalidAmount for a
+// percentage out of range or a confirmed price beside a quote; a refused sell-all reserves nothing. It is the one way a suspended or revoked fief sells, and
 // it never runs on its own.
-func (f *Fief) SellAll(r *SellAllRequest, fees FeeSchedule) (Fief, []Exit, error) {
+func (f *Fief) SellAll(r *SellAllRequest, fees FeeSchedule) (Fief, []Exit, []Unpriced, error) {
 	if err := f.canSellAll(r); err != nil {
-		return Fief{}, nil, err
+		return Fief{}, nil, nil, err
 	}
-	held := make([]ledger.Instrument, 0, len(f.Budget.units))
-	for in := range f.Budget.units {
-		held = append(held, in)
-	}
-	slices.SortFunc(held, func(x, y ledger.Instrument) int { return cmp.Compare(x.ISIN.String(), y.ISIN.String()) })
 	next := *f
 	next.Budget = f.Budget.clone()
-	exits := make([]Exit, 0, len(held))
-	for _, in := range held {
+	var exits []Exit
+	var unpriced []Unpriced
+	for _, in := range f.Budget.instruments() {
 		free := next.Budget.FreeUnits(in)
 		if free.Sign() <= 0 {
 			continue
 		}
-		limit, err := r.limitFor(in)
-		if err != nil {
-			return Fief{}, nil, err
+		limit, err := r.limitFor(in, f.Budget.Lease().Currency())
+		if errors.Is(err, ErrNoQuote) {
+			unpriced = append(unpriced, Unpriced{Instrument: in, Units: free})
+			continue
 		}
-		id := ReservationID(r.ID + "/" + in.ISIN.String())
+		if err != nil {
+			return Fief{}, nil, nil, err
+		}
+		id := r.reservationFor(in, exits)
 		budget, err := next.Budget.ReserveSale(id, &SaleReservation{Instrument: in, Units: free, Limit: limit, Fee: next.Budget.zero()}, fees)
 		if err != nil {
-			return Fief{}, nil, err
+			return Fief{}, nil, nil, err
 		}
 		next.Budget = budget
 		exits = append(exits, Exit{Reservation: id, Instrument: in, Units: free, Limit: limit})
 	}
-	return next, exits, nil
+	return next, exits, unpriced, nil
+}
+
+// instruments returns every instrument the fief holds any of, by ISIN and
+// symbol.
+func (b *Budget) instruments() []ledger.Instrument {
+	return slices.SortedFunc(maps.Keys(b.units), func(x, y ledger.Instrument) int {
+		return cmp.Or(cmp.Compare(x.ISIN.String(), y.ISIN.String()), cmp.Compare(x.Symbol, y.Symbol))
+	})
+}
+
+// reservationFor returns the ID of the reservation of in's sale, given the
+// exits before it, in order: one ISIN held under two symbols is two holdings,
+// and each sale needs an ID of its own.
+func (r *SellAllRequest) reservationFor(in ledger.Instrument, before []Exit) ReservationID {
+	id := r.ID + "/" + in.ISIN.String()
+	if n := len(before); n > 0 && before[n-1].Instrument.ISIN.Equal(in.ISIN) {
+		id += "/" + in.Symbol
+	}
+	return ReservationID(id)
 }
 
 // canSellAll fails unless r carries the owner's approval and an ID, and the

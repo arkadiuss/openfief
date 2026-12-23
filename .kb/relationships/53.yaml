@@ -1196,3 +1196,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d76689212bcc
+  - type: validates
+    from: TEST-fiefs-lifecycle
+    to: REQ-decision-d239-1-fief-lifecycle-states
+    created_at: 2026-12-23T11:00:30.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e1968cc9fa7
+  - type: validates
+    from: TEST-fiefs-lifecycle
+    to: REQ-decision-d239-5-what-suspends-a-fief
+    created_at: 2026-12-23T11:00:30.606Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0303e61a0176
+  - type: validates
+    from: TEST-fiefs-lifecycle
+    to: REQ-decision-d239-8-revocation-is-for-good
+    created_at: 2026-12-23T11:00:30.653Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d8b5ece8d8f
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-handover
+    to: REQ-decision-d239-10-revoked-holdings-pass-to-the-owner
+    created_at: 2026-12-23T11:06:52.625Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d7c3ec7c41c

@@ -10,4 +10,4 @@ origin:
 id: FACT-SUBJECT-FIEFS-SALE-PAST-HOLDINGS
 type: fact
 ---
-What a fief books for a sale's fill of more units than it holds under proposals P-11 (d) and P-25: the breach it raises, the suspension, and the units, lots and proceeds it gives up, its holdings never going below none.
+What a fief books for a sale's fill of more units than it holds under D-247: the breach it raises, the suspension, and the units, lots and proceeds it gives up, its holdings never going below none.

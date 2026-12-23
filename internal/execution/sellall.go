@@ -1,7 +1,6 @@
 package execution
 
 import (
-	"errors"
 	"fmt"
 	"slices"
 
@@ -17,25 +16,10 @@ const (
 	SellAllVersion string = "owner-confirmed"
 )
 
-// Connection says whether the account a fief trades in has a trading
-// connection, through which the gateway can send an order.
-type Connection string
-
-// The connections, a closed set.
-const (
-	// ConnectionTrading: the gateway sends orders to the broker.
-	ConnectionTrading Connection = "trading"
-	// ConnectionNone: the owner places orders by hand.
-	ConnectionNone Connection = "none"
-)
-
-// ErrUnknownConnection reports a sell-all that doesn't say whether the account
-// has a trading connection.
-var ErrUnknownConnection = errors.New("the account's trading connection is not known")
-
 // SellAll reserves the owner's sell-all of a suspended or revoked fief
 // (fiefs.Fief.SellAll, which says when it is refused) and returns a sale
-// intent for each exit, by ISIN: a complete exit of one holding, named by its
+// intent for each exit, by ISIN, and the holdings it left unsold for want of a
+// price, for the owner to price (P-76): a complete exit of one holding, named by its
 // reservation, at the price fiefs.SalePrice gives it, allowed by SellAllRule.
 //
 // It is the owner's action, not an intent of the fief's agent, so the fief's
@@ -43,31 +27,31 @@ var ErrUnknownConnection = errors.New("the account's trading connection is not k
 // one, the owner's confirmation, a passkey approval, routes each order; with
 // none, each intent awaits the owner, who places it by hand
 // (Intent.PlaceByHand). A connection outside the set fails with
-// ErrUnknownConnection (D-245, D-246, D-266, P-76). Nothing calls it but the owner's
+// fiefs.ErrUnknownConnection (D-245, D-246, D-266, P-76). Nothing calls it but the owner's
 // confirmation; a refused sell-all reserves nothing and returns no intent.
-func SellAll(f *fiefs.Fief, r *fiefs.SellAllRequest, account Connection, fees fiefs.FeeSchedule) (fiefs.Fief, []Intent, error) {
-	if account != ConnectionTrading && account != ConnectionNone {
-		return fiefs.Fief{}, nil, ErrUnknownConnection
+func SellAll(f *fiefs.Fief, r *fiefs.SellAllRequest, account fiefs.Connection, fees fiefs.FeeSchedule) (fiefs.Fief, []Intent, []fiefs.Unpriced, error) {
+	if err := account.Check(); err != nil {
+		return fiefs.Fief{}, nil, nil, fmt.Errorf("selling all: %w", err)
 	}
-	next, exits, err := f.SellAll(r, fees)
+	next, exits, unpriced, err := f.SellAll(r, fees)
 	if err != nil {
-		return fiefs.Fief{}, nil, fmt.Errorf("selling all: %w", err)
+		return fiefs.Fief{}, nil, nil, fmt.Errorf("selling all: %w", err)
 	}
 	intents := make([]Intent, 0, len(exits))
 	for _, e := range exits {
 		i, err := exitIntent(f.ID, &e, account)
 		if err != nil {
-			return fiefs.Fief{}, nil, err
+			return fiefs.Fief{}, nil, nil, err
 		}
 		intents = append(intents, i)
 	}
-	return next, intents, nil
+	return next, intents, unpriced, nil
 }
 
 // exitIntent returns the sale intent of one exit e of the fief, taken along the
 // intent's machine as far as the owner's confirmation takes it: routed with a
 // trading connection, awaiting the owner with none.
-func exitIntent(fief fiefs.ID, e *fiefs.Exit, account Connection) (Intent, error) {
+func exitIntent(fief fiefs.ID, e *fiefs.Exit, account fiefs.Connection) (Intent, error) {
 	i, err := newIntent(&Request{
 		ID: IntentID(e.Reservation), Fief: fief, Instrument: e.Instrument, Side: SideSell,
 		Quantity: e.Units, Limit: e.Limit,
@@ -85,13 +69,13 @@ func exitIntent(fief fiefs.ID, e *fiefs.Exit, account Connection) (Intent, error
 	}
 	// The path of an order the owner approves, or places by hand.
 	path := fiefs.ModeManual
-	if account == ConnectionTrading {
+	if account == fiefs.ConnectionTrading {
 		path = fiefs.ModeApproveEach
 	}
 	if i, err = i.decide(path, EventReserve, &d); err != nil {
 		return Intent{}, err
 	}
-	if i, err = i.move(path, EventAwaitApproval); err != nil || account == ConnectionNone {
+	if i, err = i.move(path, EventAwaitApproval); err != nil || account == fiefs.ConnectionNone {
 		return i, err
 	}
 	if i, err = i.move(path, EventApprove); err != nil {

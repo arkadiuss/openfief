@@ -10,4 +10,4 @@ origin:
 id: FACT-SUBJECT-EXECUTION-SIMULATED-BROKER
 type: fact
 ---
-The deterministic in-process broker that tests of the execution context drive, as proposal P-27 asks: its cash, units, limit orders, scripted prices and fills, rejections and manual trades. It is test support, never a real venue.
+The deterministic in-process broker that tests of the execution context drive, as D-233 asks: its cash, units, limit orders, scripted prices and fills, rejections and manual trades. It is test support, never a real venue.

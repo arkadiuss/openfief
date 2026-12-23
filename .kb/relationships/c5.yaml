@@ -1210,3 +1210,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b222e1b1f87c
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-reserve
+    to: REQ-decision-d235-2-draft-only-places-nothing
+    created_at: 2026-12-23T11:07:30.382Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b393229133ca
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-reserve
+    to: REQ-decision-d239-3-proposed-holds-no-reservation
+    created_at: 2026-12-23T11:07:30.462Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55a2855ab422
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-reserve
+    to: REQ-decision-d239-4-only-active-accepts-intents
+    created_at: 2026-12-23T11:07:30.515Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b851b2c6c33
+  - type: implements
+    from: SYM-m1-fiefs-settings-terms
+    to: REQ-decision-d235-6-mode-picked-at-approval
+    created_at: 2026-12-23T11:13:35.052Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fc8b198036d
+  - type: implements
+    from: SYM-m1-fiefs-settings-terms
+    to: REQ-decision-d237-3-compound-raises-the-lease-to-its-ceiling
+    created_at: 2026-12-23T11:13:35.180Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86704c6a09ce
+  - type: implements
+    from: SYM-m1-fiefs-settings-terms
+    to: REQ-decision-d246-1-fief-has-a-drawdown-limit
+    created_at: 2026-12-23T11:13:35.241Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a94f15e91e5e

@@ -916,3 +916,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-64fe40bab7fb
+  - type: depends_on
+    from: REQ-fiefs-mode
+    to: REQ-decision-d235-1-every-fief-has-a-mode
+    created_at: 2026-12-23T11:00:51.166Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36476386cf21
+  - type: implements
+    from: SYM-m1-execution-lifecycle-transition
+    to: REQ-decision-d249-1-intent-lifecycle
+    created_at: 2026-12-23T11:03:03.173Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67a684af2feb
+  - type: executable_for
+    from: SYM-m1-fiefs-valuation-test-testflowskeepwhatthelimitallows
+    to: TEST-fiefs-valuation
+    created_at: 2026-12-23T11:42:12.155Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98f7231a8cbb

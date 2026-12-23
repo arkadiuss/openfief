@@ -27,7 +27,7 @@ func (l *BudgetLedger) ChangeMode(ctx context.Context, fief fiefs.ID, to fiefs.M
 		if err != nil {
 			return fmt.Errorf("reading the fief's open intents: %w", err)
 		}
-		next, moved, err := execution.ChangeMode(&s.was.Fief, to, by, intentsOf(open))
+		next, moved, err := execution.ChangeMode(&s.was.Fief, to, fiefs.Connection(on), by, intentsOf(open))
 		if err != nil {
 			return fmt.Errorf("the fief: %w", err)
 		}
@@ -180,9 +180,17 @@ func (l *BudgetLedger) Reapprove(ctx context.Context, fief fiefs.ID, r *fiefs.Re
 		if err != nil {
 			return fmt.Errorf("reading the fief's open intents: %w", err)
 		}
-		if s.next, rest, err = s.was.Fief.ReapproveWith(r, ordersOf(open)); err != nil {
+		now, err := l.flows.Valuation(ctx, s.was)
+		if err != nil {
+			return fmt.Errorf("%w: %w", fiefsapp.ErrFlowUnvalued, err)
+		}
+		asked := *r
+		asked.Account, asked.Now = fiefs.Connection(on), &now
+		next, did, err := s.was.Fief.ReapproveWith(&asked, ordersOf(open))
+		if err != nil {
 			return fmt.Errorf("the fief: %w", err)
 		}
+		s.next, rest = next, did.Rest
 		s.decide(&fiefsapp.Decision{Event: fiefs.EventReapprove, Approval: r.Approval, Connection: on})
 		return nil
 	})

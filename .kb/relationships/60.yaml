@@ -1252,3 +1252,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fe0ef96a75d1
+  - type: validates
+    from: TEST-fiefs-sellall
+    to: REQ-decision-d245-2-selling-everything-is-confirmed-separately
+    created_at: 2026-12-23T11:00:31.364Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5143364bf530
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-markbooked
+    to: REQ-decision-d247-2-fill-keyed-by-execution-id
+    created_at: 2026-12-23T11:09:02.977Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1bd386c3a318
+  - type: validates
+    from: TEST-fiefs-sellall
+    to: REQ-decision-d266-1-sale-priced-below-the-latest-quote
+    created_at: 2026-12-23T12:18:59.564Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97c7854ea309

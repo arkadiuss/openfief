@@ -1371,3 +1371,206 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bf291a33af20
+  - type: validates
+    from: TEST-execution-mode
+    to: REQ-decision-d235-2-draft-only-places-nothing
+    created_at: 2026-12-23T11:00:24.832Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-672dc178e982
+  - type: validates
+    from: TEST-execution-mode
+    to: REQ-decision-d235-3-manual-placed-by-hand
+    created_at: 2026-12-23T11:00:24.926Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eabf102529f2
+  - type: validates
+    from: TEST-execution-mode
+    to: REQ-decision-d235-4-approve-each-waits-for-the-owner
+    created_at: 2026-12-23T11:00:24.978Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ccb18e8d199
+  - type: validates
+    from: TEST-execution-mode
+    to: REQ-decision-d235-5-autotrade-routes-directly
+    created_at: 2026-12-23T11:00:25.020Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f355dfd3f8b
+  - type: validates
+    from: TEST-execution-mode
+    to: REQ-decision-d239-4-only-active-accepts-intents
+    created_at: 2026-12-23T11:00:25.057Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-283ac221d4f8
+  - type: validates
+    from: TEST-execution-mode
+    to: REQ-decision-d245-2-selling-everything-is-confirmed-separately
+    created_at: 2026-12-23T11:00:25.083Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb87e36291a7
+  - type: validates
+    from: TEST-execution-mode
+    to: REQ-decision-d249-7-draft-only-submits-no-intent
+    created_at: 2026-12-23T11:00:25.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89b501ed6d3b
+  - type: validates
+    from: TEST-fiefs-budget
+    to: REQ-decision-d236-1-lease-one-amount-one-currency
+    created_at: 2026-12-23T11:00:27.428Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a29ba23a536e
+  - type: validates
+    from: TEST-fiefs-budget
+    to: REQ-decision-d236-2-trades-only-the-lease-currency
+    created_at: 2026-12-23T11:00:27.499Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d670c9d92f5f
+  - type: validates
+    from: TEST-fiefs-budget
+    to: REQ-decision-d236-3-what-usage-is
+    created_at: 2026-12-23T11:00:27.543Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-873d62f197bc
+  - type: validates
+    from: TEST-fiefs-budget
+    to: REQ-decision-d236-4-market-value-never-counts
+    created_at: 2026-12-23T11:00:27.576Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-194785bab879
+  - type: validates
+    from: TEST-fiefs-budget
+    to: REQ-decision-d237-2-sweep-above-the-lease
+    created_at: 2026-12-23T11:00:27.610Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06160c4552e5
+  - type: validates
+    from: TEST-fiefs-budget
+    to: REQ-decision-d237-4-shortfall-filled-before-sweeping
+    created_at: 2026-12-23T11:00:27.639Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49c010273554
+  - type: validates
+    from: TEST-fiefs-budget
+    to: REQ-decision-d237-5-top-up-keeps-the-lease
+    created_at: 2026-12-23T11:00:27.666Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8307e19ecdd5
+  - type: validates
+    from: TEST-fiefs-budget
+    to: REQ-decision-d238-1-lease-not-below-usage
+    created_at: 2026-12-23T11:00:27.696Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e97a9fed36c8
+  - type: validates
+    from: TEST-fiefs-budget
+    to: REQ-decision-d241-1-reserved-before-approval
+    created_at: 2026-12-23T11:00:27.717Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9acb94720cc
+  - type: validates
+    from: TEST-fiefs-budget
+    to: REQ-decision-d241-2-reservation-released-on-denial-expiry-cancel-kill
+    created_at: 2026-12-23T11:00:27.736Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c52d4be05f8
+  - type: validates
+    from: TEST-fiefs-budget
+    to: REQ-decision-d241-3-buy-reserves-its-exit-fee
+    created_at: 2026-12-23T11:00:27.755Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d2471a38035
+  - type: validates
+    from: TEST-fiefs-budget
+    to: REQ-decision-d241-4-sell-reserves-its-units
+    created_at: 2026-12-23T11:00:27.772Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d6866a86997
+  - type: validates
+    from: TEST-fiefs-budget
+    to: REQ-decision-d241-5-sell-reserves-only-the-fee-past-the-held-one
+    created_at: 2026-12-23T11:00:27.789Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8603c86e26f
+  - type: validates
+    from: TEST-fiefs-budget
+    to: REQ-decision-d247-1-fill-booked-whole-net-of-its-fee
+    created_at: 2026-12-23T11:00:27.807Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f61c8be3964
+  - type: validates
+    from: TEST-fiefs-budget
+    to: REQ-decision-d247-2-fill-keyed-by-execution-id
+    created_at: 2026-12-23T11:00:27.825Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf8afc489528
+  - type: validates
+    from: TEST-fiefs-budget
+    to: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+    created_at: 2026-12-23T11:00:27.842Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d1cd83a53a1
+  - type: validates
+    from: TEST-fiefs-budget
+    to: REQ-decision-d247-4-own-requests-refused-past-the-lease
+    created_at: 2026-12-23T11:00:27.860Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9d6e143394d
+  - type: validates
+    from: TEST-fiefs-budget
+    to: REQ-decision-d247-5-a-cancellation-never-passes-the-lease
+    created_at: 2026-12-23T11:00:27.879Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d5e9aa96d1b
+  - type: validates
+    from: TEST-fiefs-budget
+    to: REQ-decision-d249-4-each-fill-commits-its-notional
+    created_at: 2026-12-23T11:00:27.895Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30550737a546
+  - type: validates
+    from: TEST-fiefs-budget
+    to: REQ-decision-d249-5-cancel-releases-only-the-confirmed-unfilled
+    created_at: 2026-12-23T11:00:27.913Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb1d2071dd02
+  - type: validates
+    from: TEST-fiefs-budget
+    to: REQ-decision-d249-6-late-fill-booked-against-the-confirmed
+    created_at: 2026-12-23T11:00:27.930Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86b777b12469
+  - type: validates
+    from: TEST-execution-mode
+    to: REQ-decision-d266-1-sale-priced-below-the-latest-quote
+    created_at: 2026-12-23T12:19:00.336Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-109c6c1cfd3d

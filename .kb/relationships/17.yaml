@@ -1126,3 +1126,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-99e791d2fa36
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-available
+    to: REQ-decision-d236-4-market-value-never-counts
+    created_at: 2026-12-23T11:09:55.309Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca2dc5d8b302

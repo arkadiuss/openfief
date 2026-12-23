@@ -1378,3 +1378,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-093d84adf132
+  - type: executable_for
+    from: SYM-attention-app-test-sweep-keeps-what-is-pushed
+    to: TEST-attention-app-items
+    created_at: 2026-12-23T09:26:09.227Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1402d844f2f
+  - type: specified_by
+    from: REQ-decision-d246-2-reaching-the-limit-suspends
+    to: SCEN-fiefs-drawdown-limit
+    created_at: 2026-12-23T10:59:52.522Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a506b6cdca2d

@@ -1308,3 +1308,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e5bc511cdc5e
+  - type: implements
+    from: SYM-m1-execution-order-order-room
+    to: REQ-decision-d249-6-late-fill-booked-against-the-confirmed
+    created_at: 2026-12-23T11:04:14.094Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed0a04451a76
+  - type: implements
+    from: SYM-m1-execution-policy-policy-evaluate
+    to: REQ-decision-d242-3-decision-names-rules-and-version
+    created_at: 2026-12-23T11:04:36.618Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-067390b08420
+  - type: implements
+    from: SYM-m1-execution-policy-policy-evaluate
+    to: REQ-decision-d242-4-a-rule-allows-or-denies
+    created_at: 2026-12-23T12:17:53.595Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e40690f587d

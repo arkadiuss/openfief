@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d237-3-compound-raises-the-lease-to-its-ceiling",
+  "sourceFile": "internal/fiefs/settings.go",
+  "symbol": "Terms",
+  "verdict": "keeps",
+  "note": "The terms only gained the account's connection; the ceiling and compounding are untouched.",
+  "statementHash": "sha256:29448f46b95ec9f2841c585547357fff19bdce20391fed8ff67db1749f4b4917",
+  "codeHash": "sha256:2a2d2593fbf8933d197816f4b26edf01215eca63dc1c049b85cde3b1ffaf4a61",
+  "startLine": 182,
+  "endLine": 201,
+  "recordedAt": "2026-12-23T11:56:50.313Z"
+}

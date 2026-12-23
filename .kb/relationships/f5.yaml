@@ -1364,3 +1364,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bdf9024a8db5
+  - type: specified_by
+    from: REQ-decision-d237-5-top-up-keeps-the-lease
+    to: SCEN-fiefs-gains-swept
+    created_at: 2026-12-23T10:59:11.158Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b29bb1287034
+  - type: depends_on
+    from: REQ-execution-policy-decision
+    to: REQ-decision-d242-3-decision-names-rules-and-version
+    created_at: 2026-12-23T11:00:38.890Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4df8ee95bc38
+  - type: specified_by
+    from: REQ-decision-d242-4-a-rule-allows-or-denies
+    to: SCEN-execution-rules
+    created_at: 2026-12-23T12:17:43.585Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4375f026ee1a
+  - type: depends_on
+    from: REQ-execution-policy-decision
+    to: REQ-decision-d242-4-a-rule-allows-or-denies
+    created_at: 2026-12-23T12:17:57.202Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f05134d1b82

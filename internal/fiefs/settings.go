@@ -22,6 +22,37 @@ var (
 	ErrAboveCeiling = errors.New("above the fief's lease ceiling")
 )
 
+// Errors about the account a fief trades in.
+var (
+	// ErrUnknownConnection reports a step that doesn't say whether the account
+	// has a trading connection.
+	ErrUnknownConnection = errors.New("the account's trading connection is not known")
+	// ErrModeConnection reports a mode the account's trading connection, or its
+	// lack of one, doesn't allow (Mode.AllowedOn).
+	ErrModeConnection = errors.New("the account's trading connection does not allow the mode")
+)
+
+// Connection says whether the account a fief trades in has a trading
+// connection, through which the gateway can send an order. The caller knows
+// the account; this package takes the connection as an input.
+type Connection string
+
+// The connections, a closed set.
+const (
+	// ConnectionTrading: the gateway sends orders to the broker.
+	ConnectionTrading Connection = "trading"
+	// ConnectionNone: the owner places orders by hand.
+	ConnectionNone Connection = "none"
+)
+
+// Check fails with ErrUnknownConnection for a connection outside the set.
+func (c Connection) Check() error {
+	if c != ConnectionTrading && c != ConnectionNone {
+		return ErrUnknownConnection
+	}
+	return nil
+}
+
 // Approval is the owner's passkey approval of one change, as the gateway
 // verified it: the ID of its record. Domain code cannot verify a passkey;
 // it refuses, with ErrApprovalNeeded, a change that needs one and comes
@@ -69,6 +100,25 @@ func (m Mode) Valid() bool { return slices.Contains(Modes(), m) }
 // which needs the owner's passkey approval.
 func (m Mode) Raises(next Mode) bool {
 	return slices.Index(Modes(), next) > slices.Index(Modes(), m)
+}
+
+// AllowedOn fails unless a fief of an account with the connection account can
+// have the mode (P-75): manual only without a trading connection, approve_each
+// and autotrade only with one, and draft_only with either. It fails with
+// ErrInvalidFief for a mode outside the set, ErrUnknownConnection for a
+// connection outside its own and ErrModeConnection for a pair the account
+// rules out.
+func (m Mode) AllowedOn(account Connection) error {
+	if !m.Valid() {
+		return fmt.Errorf("%w: unknown mode", ErrInvalidFief)
+	}
+	if err := account.Check(); err != nil {
+		return err
+	}
+	if m != ModeDraftOnly && (m == ModeManual) != (account == ConnectionNone) {
+		return fmt.Errorf("%w: %s", ErrModeConnection, m)
+	}
+	return nil
 }
 
 // PendingEffect is what a mode change does to the fief's agent's intents not
@@ -132,7 +182,11 @@ const (
 type Terms struct {
 	// Approval is the owner's passkey approval of the new fief.
 	Approval Approval
-	// Mode is the fief's mode; empty takes DefaultMode.
+	// Account says whether the fief's account has a trading connection, which
+	// decides the modes it can have (Mode.AllowedOn).
+	Account Connection
+	// Mode is the fief's mode; empty takes DefaultMode, which an account with
+	// no trading connection refuses, so its mode is always named.
 	Mode Mode
 	// Gains is the fief's gains setting; empty takes GainsSweep.
 	Gains Gains
@@ -156,8 +210,8 @@ func (t *Terms) withDefaults(l Lease) (Terms, error) {
 	if out.Gains == "" {
 		out.Gains = GainsSweep
 	}
-	if !out.Mode.Valid() {
-		return Terms{}, fmt.Errorf("%w: unknown mode", ErrInvalidFief)
+	if err := out.Mode.AllowedOn(out.Account); err != nil {
+		return Terms{}, err
 	}
 	settings := Settings{Gains: out.Gains, Ceiling: out.Ceiling, DrawdownLimit: out.DrawdownLimit}
 	if err := settings.check(l); err != nil {
