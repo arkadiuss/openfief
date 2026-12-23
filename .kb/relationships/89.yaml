@@ -1231,3 +1231,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e26de9f8327e
+  - type: executable_for
+    from: SYM-auditchain-cmd-core-auditupgrade-test-prechainlog-appendauditonce
+    to: TEST-core-audit-upgrade
+    created_at: 2026-12-23T18:34:24.554Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-37bded87ba9d

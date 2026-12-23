@@ -1120,6 +1120,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-19155af53d05
   - type: covered_by
+    from: SYM-auditchain-identity-postgres-store-change
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:17:12.809Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-27ee1ae29fb2
+  - type: implements
+    from: SYM-auditchain-identity-postgres-store-change
+    to: REQ-identity-audit-chain-one-writer
+    created_at: 2026-12-23T16:17:12.863Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16e2fb35dc52
+  - type: covered_by
     from: SYM-d230-tools-askbench-cases-checkseed
     to: TEST-askbench-opinions-clean-seed
     created_at: 2026-12-23T15:26:36.220Z

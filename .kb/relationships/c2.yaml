@@ -1175,6 +1175,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a93c5ed74d38
+  - type: executable_for
+    from: SYM-auditchain-identity-postgres-auditchain-test-testverifyfindstampering
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:12:20.190Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5bf8d27c5e95
   - type: covered_by
     from: SYM-hostlabel-plugin-sayserved
     to: TEST-models-reply-says-where-served

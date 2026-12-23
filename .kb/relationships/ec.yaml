@@ -1392,6 +1392,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-637cb4f51c37
+  - type: covered_by
+    from: SYM-auditchain-identity-auditchain-audithead
+    to: TEST-identity-audit-chain-domain
+    created_at: 2026-12-23T16:07:51.210Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93456d442d44
+  - type: implements
+    from: SYM-auditchain-identity-auditchain-audithead
+    to: REQ-identity-audit-chain-link
+    created_at: 2026-12-23T16:07:51.264Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4aa284ab9702
+  - type: covered_by
+    from: SYM-auditchain-identity-auditchain-auditdamage
+    to: TEST-identity-audit-chain-domain
+    created_at: 2026-12-23T16:08:11.283Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6814cb108e9
+  - type: implements
+    from: SYM-auditchain-identity-auditchain-auditdamage
+    to: REQ-identity-audit-chain-verify
+    created_at: 2026-12-23T16:08:11.336Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa9f2c274c4b
+  - type: executable_for
+    from: SYM-auditchain-identity-postgres-auditchain-test-checkcolumnchange
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:12:35.134Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3fb965d5d54c
   - type: executable_for
     from: SYM-m1-execution-mode-test-testsellallrefuses
     to: TEST-execution-mode

@@ -1147,6 +1147,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f10866a737a6
+  - type: executable_for
+    from: SYM-auditchain-cmd-core-auditverify-test-tamperwithaudit
+    to: TEST-core-audit-verify
+    created_at: 2026-12-23T16:13:23.453Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a78e774d6d0
   - type: covered_by
     from: SYM-hostlabel-modelrouter-served
     to: TEST-models-reply-says-where-served

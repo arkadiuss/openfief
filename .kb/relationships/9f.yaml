@@ -980,6 +980,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-493c8c906091
   - type: executable_for
+    from: SYM-auditchain-identity-auditchain-test-testaudithashcoverseveryfield
+    to: TEST-identity-audit-chain-domain
+    created_at: 2026-12-23T16:09:29.850Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a43526f622a
+  - type: executable_for
     from: SYM-m1-fiefs-helpers-test-mustbook
     to: TEST-fiefs-budget
     created_at: 2026-12-23T01:49:59.418Z

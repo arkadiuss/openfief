@@ -1098,6 +1098,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7962b0499365
+  - type: executable_for
+    from: SYM-auditchain-identity-auditchain-test-testparseaudithead
+    to: TEST-identity-audit-chain-domain
+    created_at: 2026-12-23T16:09:57.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb045953fa90
   - type: verified_by
     from: SCEN-askbench-rejection-reasons
     to: TEST-askbench-rejection-reasons

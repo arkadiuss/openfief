@@ -1084,6 +1084,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aa28cdb78020
+  - type: executable_for
+    from: SYM-auditchain-cmd-core-auditverify-test-startauditworkers
+    to: TEST-core-audit-verify
+    created_at: 2026-12-23T16:13:00.884Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38e5278f7730
   - type: implements
     from: SYM-m1-execution-lifecycle-orderstarts
     to: REQ-execution-lifecycle

@@ -1112,6 +1112,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2ce92a97dccc
+  - type: covered_by
+    from: SYM-auditchain-identity-app-auditchain-verifyauditchain
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:10:08.310Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3c72b3da120
+  - type: covered_by
+    from: SYM-auditchain-identity-app-auditchain-verifyauditchain
+    to: TEST-core-audit-verify
+    created_at: 2026-12-23T16:10:08.362Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e82fce99fb9
+  - type: implements
+    from: SYM-auditchain-identity-app-auditchain-verifyauditchain
+    to: REQ-identity-audit-chain-verify
+    created_at: 2026-12-23T16:10:08.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51a7d59920e2
   - type: verified_by
     from: SCEN-execution-fills-within-order
     to: TEST-execution-intent
@@ -1175,3 +1196,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9021bc49dd68
+  - type: implements
+    from: SYM-auditchain-identity-app-auditchain-verifyauditchain
+    to: REQ-decision-d250-2-a-command-verifies-the-chain
+    created_at: 2026-12-23T18:30:26.820Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8fc9f0cf56b8

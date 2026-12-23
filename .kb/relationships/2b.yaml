@@ -1294,6 +1294,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c63cd8f8747a
+  - type: executable_for
+    from: SYM-auditchain-identity-postgres-auditchain-test-tamper
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:12:09.962Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7ebb021a636
   - type: implements
     from: SYM-m1-execution-brokertest-brokertest-broker-openorders
     to: REQ-execution-simulated-broker

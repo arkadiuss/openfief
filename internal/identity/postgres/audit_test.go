@@ -27,6 +27,11 @@ const (
 	auditTarget  = "00112233445566ff"
 )
 
+// rawChain is the values of chain_version, prev_hash and entry_hash for a row
+// a test inserts around the store: they satisfy the table, with a previous hash
+// of no entry, and no check of the chain accepts them.
+const rawChain = `1, sha256(gen_random_uuid()::text::bytea), sha256('')`
+
 // sqlState returns the SQLSTATE of err, or "" when it is no database error.
 func sqlState(err error) string {
 	if pgErr, ok := errors.AsType[*pgconn.PgError](err); ok {
@@ -134,7 +139,8 @@ func TestAuditLogKeepsModelCalls(t *testing.T) {
 func TestAuditLogRefusesFreeText(t *testing.T) {
 	t.Parallel()
 	pool := newPool(t)
-	const insert = `INSERT INTO identity.audit_log (at, actor_kind, actor_id, action, outcome, refs) VALUES (now(), $1, $2, $3, $4, $5::jsonb)`
+	const insert = `INSERT INTO identity.audit_log (at, actor_kind, actor_id, action, outcome, refs, chain_version, prev_hash, entry_hash)
+		VALUES (now(), $1, $2, $3, $4, $5::jsonb, ` + rawChain + `)`
 	tests := []struct {
 		name                            string
 		kind, id, action, outcome, refs string

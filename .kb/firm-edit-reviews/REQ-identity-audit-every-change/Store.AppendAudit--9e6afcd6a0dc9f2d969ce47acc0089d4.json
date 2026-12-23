@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-audit-every-change",
+  "sourceFile": "internal/identity/postgres/audit.go",
+  "symbol": "Store.AppendAudit",
+  "verdict": "keeps",
+  "note": "In a change the entry is validated and queued, and written before the commit in the same transaction; outside one it is written at once. An entry that can't be written still fails the change.",
+  "statementHash": "sha256:76bda3d68b663230d6c32dc1fc9044d5b5901518976a1dc3b8395be0cced9c11",
+  "codeHash": "sha256:fe4c860cb3eae7a26129f8c7e8f40def254068d9b79c497827a2a77ab2d46d79",
+  "startLine": 31,
+  "endLine": 41,
+  "recordedAt": "2026-12-23T16:20:25.548Z"
+}

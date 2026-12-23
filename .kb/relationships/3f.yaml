@@ -1386,6 +1386,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-c6c2e07bccc7
   - type: executable_for
+    from: SYM-auditchain-identity-postgres-auditchain-test-testarolledbackchangeleavesthechainwhole
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:11:38.555Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffdf01803da6
+  - type: executable_for
     from: SYM-m1-fiefs-fief-test-testfiefbreachespastthefeeschedule
     to: TEST-fiefs-fief
     created_at: 2026-12-23T04:35:09.103Z

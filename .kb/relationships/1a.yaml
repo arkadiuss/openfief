@@ -1210,3 +1210,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fcd1f8a86860
+  - type: executable_for
+    from: SYM-auditchain-cmd-core-auditupgrade-test-execer
+    to: TEST-core-audit-upgrade
+    created_at: 2026-12-23T18:34:18.772Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2288a73411ff

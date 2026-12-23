@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-audit-append-only",
+  "sourceFile": "internal/identity/postgres/audit.go",
+  "symbol": "Store.AppendAudit",
+  "verdict": "keeps",
+  "note": "It still only INSERTs, now through appendChained. The core's role keeps INSERT and SELECT only and the trigger still refuses UPDATE, DELETE and TRUNCATE. Migration 0018 lifts both inside its own transaction to fill the four new chain columns, and restores them; tests check that no stored field changes and that an UPDATE is refused afterwards. Agent's review, not shown to the author.",
+  "statementHash": "sha256:a9a11b9005826efbb19ed9447543a7b43387c53fccf9d2f8a466c32f84902095",
+  "codeHash": "sha256:fe4c860cb3eae7a26129f8c7e8f40def254068d9b79c497827a2a77ab2d46d79",
+  "startLine": 31,
+  "endLine": 41,
+  "recordedAt": "2026-12-23T16:20:25.548Z"
+}

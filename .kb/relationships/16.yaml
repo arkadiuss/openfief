@@ -1231,6 +1231,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cb60966b882b
+  - type: covered_by
+    from: SYM-auditchain-cmd-core-auditverify-auditreport
+    to: TEST-core-audit-verify
+    created_at: 2026-12-23T16:12:50.408Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f835bf7c95ca
+  - type: implements
+    from: SYM-auditchain-cmd-core-auditverify-auditreport
+    to: REQ-identity-audit-chain-verify
+    created_at: 2026-12-23T16:12:50.465Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffb78df25508
   - type: executable_for
     from: SYM-m1-fiefs-lease-property-test-request
     to: TEST-fiefs-budget-property

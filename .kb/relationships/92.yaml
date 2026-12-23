@@ -1273,6 +1273,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-11806c6c224b
+  - type: executable_for
+    from: SYM-auditchain-cmd-core-auditverify-test-wantauditdamage
+    to: TEST-core-audit-verify
+    created_at: 2026-12-23T16:13:28.659Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb4354cbac8a
   - type: covered_by
     from: SYM-d230-tools-askbench-seedworld-cleanworld
     to: TEST-askbench-opinions-clean-seed

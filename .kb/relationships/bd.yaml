@@ -1225,6 +1225,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-58b0bf34ab2d
   - type: covered_by
+    from: SYM-auditchain-identity-auditchain-auditchaincheck
+    to: TEST-identity-audit-chain-domain
+    created_at: 2026-12-23T16:08:36.843Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5495a77a15a1
+  - type: implements
+    from: SYM-auditchain-identity-auditchain-auditchaincheck
+    to: REQ-identity-audit-chain-verify
+    created_at: 2026-12-23T16:08:36.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-669ad0c20794
+  - type: covered_by
     from: SYM-hostlabel-genresp-getbaseurl
     to: TEST-models-reply-says-where-served
     created_at: 2026-12-23T15:39:45.777Z

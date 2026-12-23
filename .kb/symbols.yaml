@@ -173744,9 +173744,13 @@ symbols:
       recorded_at: 2026-11-12T20:15:26.147Z
     relationships:
       - type: covered_by
+        target: TEST-identity-audit-chain-postgres
+      - type: covered_by
         target: TEST-identity-audit-postgres
       - type: implements
         target: REQ-identity-audit-append-only
+      - type: implements
+        target: REQ-identity-audit-chain-one-writer
       - type: implements
         target: REQ-identity-audit-every-change
   - id: SYM-audit-identity-postgres-store-store-atomically
@@ -173759,7 +173763,11 @@ symbols:
       recorded_at: 2026-11-12T20:15:33.335Z
     relationships:
       - type: covered_by
+        target: TEST-identity-audit-chain-postgres
+      - type: covered_by
         target: TEST-identity-audit-postgres
+      - type: implements
+        target: REQ-identity-audit-chain-one-writer
       - type: implements
         target: REQ-identity-audit-every-change
   - id: SYM-audit-identity-postgres-audit-store-audit-entries
@@ -212630,7 +212638,11 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-identity-audit-chain-postgres
+      - type: covered_by
         target: TEST-identity-audit-once-postgres
+      - type: implements
+        target: REQ-identity-audit-chain-one-writer
       - type: implements
         target: REQ-identity-audit-outbox
   - id: SYM-s9-internal-identity-postgres-auditchange-test-testappendauditoncewritesanentryonceperkey
@@ -267122,6 +267134,978 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-tooling-pr-runs-read-only
+  - id: SYM-auditchain-identity-auditchain-audithash
+    title: AuditHash
+    status: active
+    sourceFile: internal/identity/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:06:44.241Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-domain
+      - type: implements
+        target: REQ-identity-audit-chain-link
+  - id: SYM-auditchain-identity-auditchain-audithash-string
+    title: AuditHash.String
+    status: active
+    sourceFile: internal/identity/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:06:53.294Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-domain
+      - type: implements
+        target: REQ-identity-audit-chain-link
+  - id: SYM-auditchain-identity-auditchain-chainedauditentry
+    title: ChainedAuditEntry
+    status: active
+    sourceFile: internal/identity/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:06:59.543Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-domain
+      - type: implements
+        target: REQ-identity-audit-chain-link
+  - id: SYM-auditchain-identity-auditchain-chainedauditentry-computehash
+    title: ChainedAuditEntry.ComputeHash
+    status: active
+    sourceFile: internal/identity/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:07:07.154Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-domain
+      - type: implements
+        target: REQ-identity-audit-chain-link
+  - id: SYM-auditchain-identity-auditchain-appendint64
+    title: appendInt64
+    status: active
+    sourceFile: internal/identity/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:07:16.183Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-domain
+      - type: implements
+        target: REQ-identity-audit-chain-link
+  - id: SYM-auditchain-identity-auditchain-appendlength
+    title: appendLength
+    status: active
+    sourceFile: internal/identity/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:07:26.041Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-domain
+      - type: implements
+        target: REQ-identity-audit-chain-link
+  - id: SYM-auditchain-identity-auditchain-appendtext
+    title: appendText
+    status: active
+    sourceFile: internal/identity/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:07:33.418Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-domain
+      - type: implements
+        target: REQ-identity-audit-chain-link
+  - id: SYM-auditchain-identity-auditchain-appendbool
+    title: appendBool
+    status: active
+    sourceFile: internal/identity/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:07:42.397Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-domain
+      - type: implements
+        target: REQ-identity-audit-chain-link
+  - id: SYM-auditchain-identity-auditchain-audithead
+    title: AuditHead
+    status: active
+    sourceFile: internal/identity/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:07:48.392Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-domain
+      - type: implements
+        target: REQ-identity-audit-chain-link
+  - id: SYM-auditchain-identity-auditchain-audithead-chain
+    title: AuditHead.Chain
+    status: active
+    sourceFile: internal/identity/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:07:53.700Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-domain
+      - type: implements
+        target: REQ-decision-d250-2-entry-carries-the-previous-hash
+      - type: implements
+        target: REQ-identity-audit-chain-link
+  - id: SYM-auditchain-identity-auditchain-audithead-string
+    title: AuditHead.String
+    status: active
+    sourceFile: internal/identity/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:07:58.955Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-domain
+      - type: implements
+        target: REQ-identity-audit-chain-verify
+  - id: SYM-auditchain-identity-auditchain-parseaudithead
+    title: ParseAuditHead
+    status: active
+    sourceFile: internal/identity/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:08:03.884Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-domain
+      - type: implements
+        target: REQ-identity-audit-chain-verify
+  - id: SYM-auditchain-identity-auditchain-auditdamage
+    title: AuditDamage
+    status: active
+    sourceFile: internal/identity/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:08:08.646Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-domain
+      - type: implements
+        target: REQ-identity-audit-chain-verify
+  - id: SYM-auditchain-identity-auditchain-auditdamage-explain
+    title: AuditDamage.explain
+    status: active
+    sourceFile: internal/identity/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:08:13.691Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-domain
+      - type: implements
+        target: REQ-identity-audit-chain-verify
+  - id: SYM-auditchain-identity-auditchain-auditchainerror
+    title: AuditChainError
+    status: active
+    sourceFile: internal/identity/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:08:18.652Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-domain
+      - type: implements
+        target: REQ-identity-audit-chain-verify
+  - id: SYM-auditchain-identity-auditchain-auditchainerror-error
+    title: AuditChainError.Error
+    status: active
+    sourceFile: internal/identity/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:08:23.992Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-domain
+      - type: implements
+        target: REQ-identity-audit-chain-verify
+  - id: SYM-auditchain-identity-auditchain-auditchainreport
+    title: AuditChainReport
+    status: active
+    sourceFile: internal/identity/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:08:29.117Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-domain
+      - type: implements
+        target: REQ-identity-audit-chain-verify
+  - id: SYM-auditchain-identity-auditchain-auditchaincheck
+    title: AuditChainCheck
+    status: active
+    sourceFile: internal/identity/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:08:34.112Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-domain
+      - type: implements
+        target: REQ-identity-audit-chain-verify
+  - id: SYM-auditchain-identity-auditchain-newauditchaincheck
+    title: NewAuditChainCheck
+    status: active
+    sourceFile: internal/identity/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:08:39.369Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-domain
+      - type: implements
+        target: REQ-identity-audit-chain-verify
+  - id: SYM-auditchain-identity-auditchain-auditchaincheck-add
+    title: AuditChainCheck.Add
+    status: active
+    sourceFile: internal/identity/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:08:44.366Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-domain
+      - type: implements
+        target: REQ-identity-audit-chain-verify
+  - id: SYM-auditchain-identity-auditchain-auditchaincheck-finish
+    title: AuditChainCheck.Finish
+    status: active
+    sourceFile: internal/identity/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:08:49.561Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-domain
+      - type: implements
+        target: REQ-identity-audit-chain-verify
+  - id: SYM-auditchain-identity-auditchain-auditchaincheck-report
+    title: AuditChainCheck.Report
+    status: active
+    sourceFile: internal/identity/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:08:54.965Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-domain
+      - type: implements
+        target: REQ-identity-audit-chain-verify
+  - id: SYM-auditchain-identity-auditchain-auditchaincheck-damage
+    title: AuditChainCheck.damage
+    status: active
+    sourceFile: internal/identity/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:09:00.585Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-domain
+      - type: implements
+        target: REQ-identity-audit-chain-verify
+  - id: SYM-auditchain-identity-auditchain-test-chainat
+    title: chainAt
+    status: active
+    sourceFile: internal/identity/auditchain_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:09:05.937Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-audit-chain-domain
+  - id: SYM-auditchain-identity-auditchain-test-chained
+    title: chained
+    status: active
+    sourceFile: internal/identity/auditchain_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:09:11.349Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-audit-chain-domain
+  - id: SYM-auditchain-identity-auditchain-test-rehash
+    title: rehash
+    status: active
+    sourceFile: internal/identity/auditchain_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:09:16.595Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-audit-chain-domain
+  - id: SYM-auditchain-identity-auditchain-test-testaudithashversion1isfixed
+    title: TestAuditHashVersion1IsFixed
+    status: active
+    sourceFile: internal/identity/auditchain_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:09:21.729Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-audit-chain-domain
+  - id: SYM-auditchain-identity-auditchain-test-testaudithashcoverseveryfield
+    title: TestAuditHashCoversEveryField
+    status: active
+    sourceFile: internal/identity/auditchain_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:09:27.079Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-audit-chain-domain
+  - id: SYM-auditchain-identity-auditchain-test-check
+    title: check
+    status: active
+    sourceFile: internal/identity/auditchain_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:09:32.320Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-audit-chain-domain
+  - id: SYM-auditchain-identity-auditchain-test-testauditchaincheckfindsthefirstdamage
+    title: TestAuditChainCheckFindsTheFirstDamage
+    status: active
+    sourceFile: internal/identity/auditchain_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:09:37.509Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-audit-chain-domain
+  - id: SYM-auditchain-identity-auditchain-test-testauditchaincheckofakepthead
+    title: TestAuditChainCheckOfAKeptHead
+    status: active
+    sourceFile: internal/identity/auditchain_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:09:43.164Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-audit-chain-domain
+  - id: SYM-auditchain-identity-auditchain-test-testauditchainreport
+    title: TestAuditChainReport
+    status: active
+    sourceFile: internal/identity/auditchain_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:09:49.144Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-audit-chain-domain
+  - id: SYM-auditchain-identity-auditchain-test-testparseaudithead
+    title: TestParseAuditHead
+    status: active
+    sourceFile: internal/identity/auditchain_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:09:54.477Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-audit-chain-domain
+  - id: SYM-auditchain-identity-app-auditchain-auditchain
+    title: AuditChain
+    status: active
+    sourceFile: internal/identity/app/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:09:59.710Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-audit-verify
+      - type: covered_by
+        target: TEST-identity-audit-chain-postgres
+      - type: implements
+        target: REQ-identity-audit-chain-verify
+  - id: SYM-auditchain-identity-app-auditchain-verifyauditchain
+    title: VerifyAuditChain
+    status: active
+    sourceFile: internal/identity/app/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:10:05.323Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-audit-verify
+      - type: covered_by
+        target: TEST-identity-audit-chain-postgres
+      - type: implements
+        target: REQ-decision-d250-2-a-command-verifies-the-chain
+      - type: implements
+        target: REQ-identity-audit-chain-verify
+  - id: SYM-auditchain-identity-postgres-auditchain-pendingaudit
+    title: pendingAudit
+    status: active
+    sourceFile: internal/identity/postgres/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:10:10.725Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-postgres
+      - type: implements
+        target: REQ-identity-audit-chain-link
+      - type: implements
+        target: REQ-identity-audit-chain-one-writer
+  - id: SYM-auditchain-identity-postgres-auditchain-store-appendnow
+    title: Store.appendNow
+    status: active
+    sourceFile: internal/identity/postgres/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:10:15.831Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-postgres
+      - type: implements
+        target: REQ-identity-audit-chain-link
+      - type: implements
+        target: REQ-identity-audit-chain-one-writer
+  - id: SYM-auditchain-identity-postgres-auditchain-appendchained
+    title: appendChained
+    status: active
+    sourceFile: internal/identity/postgres/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:10:21.115Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-postgres
+      - type: implements
+        target: REQ-decision-d250-2-entry-carries-the-previous-hash
+      - type: implements
+        target: REQ-identity-audit-chain-link
+      - type: implements
+        target: REQ-identity-audit-chain-one-writer
+  - id: SYM-auditchain-identity-postgres-auditchain-audithead
+    title: auditHead
+    status: active
+    sourceFile: internal/identity/postgres/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:10:26.452Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-postgres
+      - type: implements
+        target: REQ-identity-audit-chain-link
+      - type: implements
+        target: REQ-identity-audit-chain-one-writer
+  - id: SYM-auditchain-identity-postgres-auditchain-insertchained
+    title: insertChained
+    status: active
+    sourceFile: internal/identity/postgres/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:10:31.884Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-postgres
+      - type: implements
+        target: REQ-decision-d250-2-entry-carries-the-previous-hash
+      - type: implements
+        target: REQ-identity-audit-chain-link
+      - type: implements
+        target: REQ-identity-audit-chain-one-writer
+  - id: SYM-auditchain-identity-postgres-auditchain-store-auditchain
+    title: Store.AuditChain
+    status: active
+    sourceFile: internal/identity/postgres/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:10:37.253Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-postgres
+      - type: implements
+        target: REQ-identity-audit-chain-verify
+  - id: SYM-auditchain-identity-postgres-auditchain-visitchain
+    title: visitChain
+    status: active
+    sourceFile: internal/identity/postgres/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:10:43.252Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-postgres
+      - type: implements
+        target: REQ-identity-audit-chain-verify
+  - id: SYM-auditchain-identity-postgres-auditchain-chainrow
+    title: chainRow
+    status: active
+    sourceFile: internal/identity/postgres/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:10:49.058Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-postgres
+      - type: implements
+        target: REQ-identity-audit-chain-verify
+  - id: SYM-auditchain-identity-postgres-auditchain-chainrow-entry
+    title: chainRow.entry
+    status: active
+    sourceFile: internal/identity/postgres/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:10:54.874Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-postgres
+      - type: implements
+        target: REQ-identity-audit-chain-verify
+  - id: SYM-auditchain-identity-postgres-auditchain-chainrow-complete
+    title: chainRow.complete
+    status: active
+    sourceFile: internal/identity/postgres/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:11:01.058Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-postgres
+      - type: implements
+        target: REQ-identity-audit-chain-verify
+  - id: SYM-auditchain-identity-postgres-auditchain-refsof
+    title: refsOf
+    status: active
+    sourceFile: internal/identity/postgres/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:11:09.139Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-postgres
+      - type: implements
+        target: REQ-identity-audit-chain-verify
+  - id: SYM-auditchain-identity-postgres-auditchain-hashof
+    title: hashOf
+    status: active
+    sourceFile: internal/identity/postgres/auditchain.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:11:14.910Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-postgres
+      - type: implements
+        target: REQ-identity-audit-chain-verify
+  - id: SYM-auditchain-identity-postgres-auditchain-test-verify
+    title: verify
+    status: active
+    sourceFile: internal/identity/postgres/auditchain_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:11:20.396Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-audit-chain-postgres
+  - id: SYM-auditchain-identity-postgres-auditchain-test-testconcurrentwriterskeeponechain
+    title: TestConcurrentWritersKeepOneChain
+    status: active
+    sourceFile: internal/identity/postgres/auditchain_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:11:25.766Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-audit-chain-postgres
+  - id: SYM-auditchain-identity-postgres-auditchain-test-testauditentryischainedlast
+    title: TestAuditEntryIsChainedLast
+    status: active
+    sourceFile: internal/identity/postgres/auditchain_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:11:30.966Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-audit-chain-postgres
+  - id: SYM-auditchain-identity-postgres-auditchain-test-testarolledbackchangeleavesthechainwhole
+    title: TestARolledBackChangeLeavesTheChainWhole
+    status: active
+    sourceFile: internal/identity/postgres/auditchain_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:11:36.001Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-audit-chain-postgres
+  - id: SYM-auditchain-identity-postgres-auditchain-test-testthetablerefusesafork
+    title: TestTheTableRefusesAFork
+    status: active
+    sourceFile: internal/identity/postgres/auditchain_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:11:41.129Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-audit-chain-postgres
+  - id: SYM-auditchain-identity-postgres-auditchain-test-testmigrationchainstheentriesstored
+    title: TestMigrationChainsTheEntriesStored
+    status: active
+    sourceFile: internal/identity/postgres/auditchain_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:11:46.265Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-audit-chain-postgres
+  - id: SYM-auditchain-identity-postgres-auditchain-test-checkappendonly
+    title: checkAppendOnly
+    status: active
+    sourceFile: internal/identity/postgres/auditchain_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:11:51.389Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-audit-chain-postgres
+  - id: SYM-auditchain-identity-postgres-auditchain-test-checkchainafterupgrade
+    title: checkChainAfterUpgrade
+    status: active
+    sourceFile: internal/identity/postgres/auditchain_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:11:56.755Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-audit-chain-postgres
+  - id: SYM-auditchain-identity-postgres-auditchain-test-oldcolumns
+    title: oldColumns
+    status: active
+    sourceFile: internal/identity/postgres/auditchain_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:12:01.745Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-audit-chain-postgres
+  - id: SYM-auditchain-identity-postgres-auditchain-test-tamper
+    title: tamper
+    status: active
+    sourceFile: internal/identity/postgres/auditchain_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:12:07.265Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-audit-chain-postgres
+  - id: SYM-auditchain-identity-postgres-auditchain-test-wantdamage
+    title: wantDamage
+    status: active
+    sourceFile: internal/identity/postgres/auditchain_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:12:12.356Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-audit-chain-postgres
+  - id: SYM-auditchain-identity-postgres-auditchain-test-testverifyfindstampering
+    title: TestVerifyFindsTampering
+    status: active
+    sourceFile: internal/identity/postgres/auditchain_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:12:17.497Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-audit-chain-postgres
+  - id: SYM-auditchain-identity-postgres-auditchain-test-testverifycoverseverycolumn
+    title: TestVerifyCoversEveryColumn
+    status: active
+    sourceFile: internal/identity/postgres/auditchain_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:12:22.523Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-audit-chain-postgres
+  - id: SYM-auditchain-identity-postgres-auditchain-test-auditcolumns
+    title: auditColumns
+    status: active
+    sourceFile: internal/identity/postgres/auditchain_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:12:27.545Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-audit-chain-postgres
+  - id: SYM-auditchain-identity-postgres-auditchain-test-checkcolumnchange
+    title: checkColumnChange
+    status: active
+    sourceFile: internal/identity/postgres/auditchain_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:12:32.557Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-audit-chain-postgres
+  - id: SYM-auditchain-identity-postgres-auditchain-test-testverifyreadsalonglog
+    title: TestVerifyReadsALongLog
+    status: active
+    sourceFile: internal/identity/postgres/auditchain_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:12:37.564Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-audit-chain-postgres
+  - id: SYM-auditchain-cmd-core-auditverify-verifyaudit
+    title: verifyAudit
+    status: active
+    sourceFile: cmd/core/auditverify.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:12:42.704Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-audit-verify
+      - type: implements
+        target: REQ-decision-d250-2-a-command-verifies-the-chain
+      - type: implements
+        target: REQ-identity-audit-chain-verify
+  - id: SYM-auditchain-cmd-core-auditverify-auditreport
+    title: auditReport
+    status: active
+    sourceFile: cmd/core/auditverify.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:12:47.702Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-audit-verify
+      - type: implements
+        target: REQ-identity-audit-chain-verify
+  - id: SYM-auditchain-cmd-core-auditverify-test-auditverify
+    title: auditVerify
+    status: active
+    sourceFile: cmd/core/auditverify_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:12:52.934Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-verify
+  - id: SYM-auditchain-cmd-core-auditverify-test-startauditworkers
+    title: startAuditWorkers
+    status: active
+    sourceFile: cmd/core/auditverify_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:12:58.188Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-verify
+  - id: SYM-auditchain-cmd-core-auditverify-test-testauditverifyovereverywriter
+    title: TestAuditVerifyOverEveryWriter
+    status: active
+    sourceFile: cmd/core/auditverify_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:13:03.248Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-verify
+  - id: SYM-auditchain-cmd-core-auditverify-test-outboxfixture-changeatonce
+    title: outboxFixture.changeAtOnce
+    status: active
+    sourceFile: cmd/core/auditverify_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:13:08.500Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-verify
+  - id: SYM-auditchain-cmd-core-auditverify-test-oldestauditentry
+    title: oldestAuditEntry
+    status: active
+    sourceFile: cmd/core/auditverify_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:13:14.223Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-verify
+  - id: SYM-auditchain-cmd-core-auditverify-test-tamperwithaudit
+    title: tamperWithAudit
+    status: active
+    sourceFile: cmd/core/auditverify_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:13:20.247Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-verify
+  - id: SYM-auditchain-cmd-core-auditverify-test-wantauditdamage
+    title: wantAuditDamage
+    status: active
+    sourceFile: cmd/core/auditverify_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:13:25.941Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-verify
+  - id: SYM-auditchain-cmd-core-config-parseauditverify
+    title: parseAuditVerify
+    status: active
+    sourceFile: cmd/core/config.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:13:31.046Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-unit
+      - type: implements
+        target: REQ-identity-audit-chain-verify
+  - id: SYM-auditchain-identity-postgres-store-change
+    title: change
+    status: active
+    sourceFile: internal/identity/postgres/store.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decision D-250, second sentence, docs/DESIGN.md, with the coordinator session's brief for the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T16:17:09.751Z
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-chain-postgres
+      - type: implements
+        target: REQ-identity-audit-chain-one-writer
   - id: SYM-d230-tools-askbench-seedworld-seedworld
     title: seedWorld
     status: active
@@ -267703,3 +268687,183 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-execution-mode
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-migrationfile
+    title: migrationFile
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:33:47.736Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-identitymigration
+    title: identityMigration
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:33:55.752Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-beforethechain
+    title: beforeTheChain
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:34:02.884Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-prechainlog
+    title: preChainLog
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:34:09.875Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-execer
+    title: execer
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:34:15.788Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-prechainlog-appendauditonce
+    title: preChainLog.AppendAuditOnce
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:34:21.544Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-prechainlog-append
+    title: preChainLog.append
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:34:27.223Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-outboxfixture-enqueue
+    title: outboxFixture.enqueue
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:34:32.916Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-outboxfixture-loggedas
+    title: outboxFixture.loggedAs
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:34:39.288Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-testupgradetothechainwithentrieswaiting
+    title: TestUpgradeToTheChainWithEntriesWaiting
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:34:45.604Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-outboxfixture-waitforauditjobs
+    title: outboxFixture.waitForAuditJobs
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:34:52.369Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-outboxfixture-waituntil
+    title: outboxFixture.waitUntil
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:34:59.101Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-outboxfixture-wantintact
+    title: outboxFixture.wantIntact
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:35:06.060Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-testanoldcoreaftertheupgrade
+    title: TestAnOldCoreAfterTheUpgrade
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:35:13.187Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-testanoldcoreduringtheupgrade
+    title: TestAnOldCoreDuringTheUpgrade
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:35:20.739Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade
+  - id: SYM-auditchain-cmd-core-auditupgrade-test-codeof
+    title: codeOf
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for landing the audit chain, 2026-12-23
+      recorded_at: 2026-12-23T18:35:28.733Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-upgrade

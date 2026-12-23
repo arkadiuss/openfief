@@ -1035,6 +1035,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b0a0d3f58308
+  - type: executable_for
+    from: SYM-auditchain-identity-postgres-auditchain-test-verify
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:11:23.295Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c554ec8e6164
+  - type: executable_for
+    from: SYM-auditchain-identity-postgres-auditchain-test-testauditentryischainedlast
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:11:33.553Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c105996b687c
   - type: covered_by
     from: SYM-m1-execution-lifecycle-anymode
     to: TEST-execution-lifecycle

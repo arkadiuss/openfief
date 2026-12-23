@@ -1350,6 +1350,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9d77360c68e9
+  - type: covered_by
+    from: SYM-audit-identity-postgres-store-store-atomically
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:17:24.130Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5d6d5a695b1
+  - type: implements
+    from: SYM-audit-identity-postgres-store-store-atomically
+    to: REQ-identity-audit-chain-one-writer
+    created_at: 2026-12-23T16:17:24.181Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3aa6c831afcc
   - type: implements
     from: SYM-m1-execution-brokertest-brokertest-flatfee-fee
     to: REQ-execution-simulated-broker

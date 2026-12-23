@@ -1224,3 +1224,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-74a335924192
+  - type: covered_by
+    from: SYM-auditchain-identity-postgres-auditchain-audithead
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:10:29.395Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46defe2fea12
+  - type: implements
+    from: SYM-auditchain-identity-postgres-auditchain-audithead
+    to: REQ-identity-audit-chain-one-writer
+    created_at: 2026-12-23T16:10:29.431Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f118843e87b
+  - type: implements
+    from: SYM-auditchain-identity-postgres-auditchain-audithead
+    to: REQ-identity-audit-chain-link
+    created_at: 2026-12-23T16:10:29.463Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ce7ae17eeb0

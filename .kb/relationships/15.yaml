@@ -1322,6 +1322,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ba0f9754dadc
+  - type: covered_by
+    from: SYM-auditchain-identity-auditchain-auditdamage-explain
+    to: TEST-identity-audit-chain-domain
+    created_at: 2026-12-23T16:08:16.376Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd06768a7295
+  - type: implements
+    from: SYM-auditchain-identity-auditchain-auditdamage-explain
+    to: REQ-identity-audit-chain-verify
+    created_at: 2026-12-23T16:08:16.423Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1871147874a4
   - type: implements
     from: SYM-m1-execution-intent-submit
     to: REQ-execution-lifecycle

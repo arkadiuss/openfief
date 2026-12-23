@@ -1035,6 +1035,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f9b649a3e99d
+  - type: executable_for
+    from: SYM-auditchain-identity-postgres-auditchain-test-checkchainafterupgrade
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:11:59.410Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-976e85c745f1
   - type: implements
     from: SYM-m1-fiefs-lease-lease-amount
     to: REQ-fiefs-lease-within-limit

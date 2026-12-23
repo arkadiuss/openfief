@@ -1189,6 +1189,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-143ac1dbec61
+  - type: covered_by
+    from: SYM-auditchain-identity-auditchain-chainedauditentry
+    to: TEST-identity-audit-chain-domain
+    created_at: 2026-12-23T16:07:03.789Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b1adb0969aa
+  - type: implements
+    from: SYM-auditchain-identity-auditchain-chainedauditentry
+    to: REQ-identity-audit-chain-link
+    created_at: 2026-12-23T16:07:03.845Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6fc9a2daf59
   - type: executable_for
     from: SYM-m1-execution-brokertest-brokertest-test-testplacerejects
     to: TEST-execution-brokertest

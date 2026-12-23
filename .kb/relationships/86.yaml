@@ -965,3 +965,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-50f508e82210
+  - type: specified_by
+    from: REQ-decision-d250-2-entry-carries-the-previous-hash
+    to: SCEN-identity-audit-chain-link
+    created_at: 2026-12-23T18:29:20.119Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc822ed8e8b0

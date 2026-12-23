@@ -40,26 +40,49 @@ type executor struct {
 	querier
 }
 
-// txKey is the context key of the transaction Atomically opened.
+// txKey is the context key of the change Atomically opened, a *change.
 type txKey struct{}
+
+// change is a transaction Atomically opened, and the audit entries to append
+// to the chain when it ends.
+type change struct {
+	pgx.Tx
+
+	entries []pendingAudit
+}
 
 // Atomically runs fn in one database transaction, committed when fn returns
 // nil and rolled back on any error. The ctx fn receives carries the
 // transaction, so every store method called with it joins it. Inside a
 // transaction already, it opens a savepoint instead, so a nested call rolls
 // back alone when its error is handled and commits with the outer one.
+//
+// The audit entries fn appends are written last, right before the outermost
+// transaction commits: writing them takes the chain's lock (see appendChained),
+// which every other writer of the log then waits for, so it is held as briefly
+// as it can be, and no change takes another lock while it holds this one. An
+// entry that can't be written fails the change.
 func (s *Store) Atomically(ctx context.Context, fn func(ctx context.Context) error) error {
 	var begin interface {
 		Begin(ctx context.Context) (pgx.Tx, error)
 	} = s.pool
-	if tx, ok := ctx.Value(txKey{}).(pgx.Tx); ok {
-		begin = tx
+	outer, nested := ctx.Value(txKey{}).(*change)
+	if nested {
+		begin = outer
 	}
+	var c *change
 	err := pgx.BeginFunc(ctx, begin, func(tx pgx.Tx) error {
-		return fn(context.WithValue(ctx, txKey{}, tx))
+		c = &change{Tx: tx}
+		if err := fn(context.WithValue(ctx, txKey{}, c)); err != nil || nested {
+			return err
+		}
+		return appendChained(ctx, tx, c.entries)
 	})
 	if err != nil {
 		return fmt.Errorf("in a transaction: %w", err)
+	}
+	if nested {
+		outer.entries = append(outer.entries, c.entries...)
 	}
 	return nil
 }
@@ -127,8 +150,8 @@ func (s *Store) ScriptTokens(ctx context.Context) ([]identity.ScriptToken, error
 // pool: every method of the store runs inside the caller's transaction when
 // there is one, so a state change and its audit entry commit together.
 func (s *Store) db(ctx context.Context) executor {
-	if tx, ok := ctx.Value(txKey{}).(pgx.Tx); ok {
-		return executor{tx}
+	if c, ok := ctx.Value(txKey{}).(*change); ok {
+		return executor{c}
 	}
 	return executor{s.pool}
 }

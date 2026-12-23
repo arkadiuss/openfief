@@ -1259,3 +1259,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c0306351eea5
+  - type: executable_for
+    from: SYM-auditchain-cmd-core-auditupgrade-test-outboxfixture-wantintact
+    to: TEST-core-audit-upgrade
+    created_at: 2026-12-23T18:35:09.580Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61b20560f12e

@@ -1133,6 +1133,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e6129804c232
+  - type: covered_by
+    from: SYM-auditchain-identity-postgres-auditchain-store-appendnow
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:10:18.569Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e0fd4371b1c
+  - type: implements
+    from: SYM-auditchain-identity-postgres-auditchain-store-appendnow
+    to: REQ-identity-audit-chain-one-writer
+    created_at: 2026-12-23T16:10:18.624Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e72e1865f2b
+  - type: implements
+    from: SYM-auditchain-identity-postgres-auditchain-store-appendnow
+    to: REQ-identity-audit-chain-link
+    created_at: 2026-12-23T16:10:18.654Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4f0e3d25bd1
   - type: verified_by
     from: SCEN-ui-ask-note-keyed-by-host
     to: TEST-ui-ask-note-keyed-by-host

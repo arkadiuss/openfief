@@ -1252,6 +1252,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1ef93ca9ebf7
+  - type: covered_by
+    from: SYM-auditchain-identity-auditchain-auditchainerror-error
+    to: TEST-identity-audit-chain-domain
+    created_at: 2026-12-23T16:08:26.820Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-76ae00e5dd42
+  - type: implements
+    from: SYM-auditchain-identity-auditchain-auditchainerror-error
+    to: REQ-identity-audit-chain-verify
+    created_at: 2026-12-23T16:08:26.858Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa11100c9e96
   - type: implements
     from: SYM-m1-fiefs-lease-budget-returnexit
     to: REQ-fiefs-release-never-breaches

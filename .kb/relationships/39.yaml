@@ -1028,6 +1028,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2c5fa24b2688
+  - type: covered_by
+    from: SYM-auditchain-cmd-core-auditverify-verifyaudit
+    to: TEST-core-audit-verify
+    created_at: 2026-12-23T16:12:45.376Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c38f2c0300d3
+  - type: implements
+    from: SYM-auditchain-cmd-core-auditverify-verifyaudit
+    to: REQ-identity-audit-chain-verify
+    created_at: 2026-12-23T16:12:45.427Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd07cf692ab0
   - type: executable_for
     from: SYM-m1-fiefs-helpers-test-units
     to: TEST-fiefs-budget
@@ -1105,3 +1119,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4bfab121de6b
+  - type: implements
+    from: SYM-auditchain-cmd-core-auditverify-verifyaudit
+    to: REQ-decision-d250-2-a-command-verifies-the-chain
+    created_at: 2026-12-23T18:30:19.756Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e369acdf7a63
