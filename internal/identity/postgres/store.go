@@ -17,6 +17,8 @@ import (
 // Store is the identity context's app.Store in PostgreSQL, in the identity
 // schema that Migrate creates.
 type Store struct {
+	approvalTable
+
 	pool *pgxpool.Pool
 }
 
@@ -24,7 +26,9 @@ var _ app.Store = (*Store)(nil)
 
 // New returns the store over pool. Run Migrate first.
 func New(pool *pgxpool.Pool) *Store {
-	return &Store{pool: pool}
+	s := &Store{pool: pool}
+	s.approvalTable = approvalTable{on: s.db}
+	return s
 }
 
 // querier is what a pool and a transaction share.

@@ -993,3 +993,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-33a5dcd625a5
+  - type: executable_for
+    from: SYM-approval-identity-app-approvals-test-testapprovalwithoutitsauditentry
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:45:24.786Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-138d056058a4

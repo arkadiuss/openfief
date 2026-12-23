@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"log/slog"
+	"maps"
 	"strconv"
 	"time"
 
@@ -327,7 +328,7 @@ func pbActorKinds() map[identity.ActorKind]identityv1.AuditActorKind {
 
 // pbActions is the contract value of each domain value.
 func pbActions() map[identity.AuditAction]identityv1.AuditAction {
-	return map[identity.AuditAction]identityv1.AuditAction{
+	out := map[identity.AuditAction]identityv1.AuditAction{
 		identity.ActionSignIn:                  identityv1.AuditAction_AUDIT_ACTION_SIGN_IN,
 		identity.ActionSignOut:                 identityv1.AuditAction_AUDIT_ACTION_SIGN_OUT,
 		identity.ActionSignOutEverywhere:       identityv1.AuditAction_AUDIT_ACTION_SIGN_OUT_EVERYWHERE,
@@ -385,6 +386,22 @@ func pbActions() map[identity.AuditAction]identityv1.AuditAction {
 		identity.ActionThesisSaved:            identityv1.AuditAction_AUDIT_ACTION_THESIS_SAVED,
 		identity.ActionThesisEdited:           identityv1.AuditAction_AUDIT_ACTION_THESIS_EDITED,
 	}
+	maps.Copy(out, pbApprovalActions())
+	return out
+}
+
+// pbApprovalActions is the contract value of each audit action of an approval,
+// for pbActions.
+func pbApprovalActions() map[identity.AuditAction]identityv1.AuditAction {
+	return map[identity.AuditAction]identityv1.AuditAction{
+		identity.ActionApprovalRequested:  identityv1.AuditAction_AUDIT_ACTION_APPROVAL_REQUESTED,
+		identity.ActionApprovalApproved:   identityv1.AuditAction_AUDIT_ACTION_APPROVAL_APPROVED,
+		identity.ActionApprovalDenied:     identityv1.AuditAction_AUDIT_ACTION_APPROVAL_DENIED,
+		identity.ActionApprovalUsed:       identityv1.AuditAction_AUDIT_ACTION_APPROVAL_USED,
+		identity.ActionApprovalExpired:    identityv1.AuditAction_AUDIT_ACTION_APPROVAL_EXPIRED,
+		identity.ActionApprovalSuperseded: identityv1.AuditAction_AUDIT_ACTION_APPROVAL_SUPERSEDED,
+		identity.ActionApprovalWithdrawn:  identityv1.AuditAction_AUDIT_ACTION_APPROVAL_WITHDRAWN,
+	}
 }
 
 // pbOutcomes is the contract value of each domain value.
@@ -427,6 +444,7 @@ func pbRefKinds() map[identity.RefKind]identityv1.AuditRefKind {
 		identity.RefMCPTool:          identityv1.AuditRefKind_AUDIT_REF_KIND_MCP_TOOL,
 		identity.RefThesis:           identityv1.AuditRefKind_AUDIT_REF_KIND_THESIS,
 		identity.RefThesisVersion:    identityv1.AuditRefKind_AUDIT_REF_KIND_THESIS_VERSION,
+		identity.RefApproval:         identityv1.AuditRefKind_AUDIT_REF_KIND_APPROVAL,
 	}
 }
 

@@ -1196,3 +1196,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-be5617be44b4
+  - type: covered_by
+    from: SYM-approval-identity-webauthn-approval-ceremonies-beginapproval
+    to: TEST-identity-approval-webauthn
+    created_at: 2026-12-23T17:34:04.581Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e93cb5197889
+  - type: implements
+    from: SYM-approval-identity-webauthn-approval-ceremonies-beginapproval
+    to: REQ-identity-approval-binds-content
+    created_at: 2026-12-23T17:34:04.681Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f483e75b4c9

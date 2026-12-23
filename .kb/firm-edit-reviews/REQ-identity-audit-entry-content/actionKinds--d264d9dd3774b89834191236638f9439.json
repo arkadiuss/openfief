@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-audit-entry-content",
+  "sourceFile": "internal/identity/audit.go",
+  "symbol": "actionKinds",
+  "verdict": "keeps",
+  "note": "Seven actions of an approval join the closed list, each with the actor kinds that may do it; an entry of one still names who, what, the approval by ID, when and the outcome. Agent's review, not shown to the author.",
+  "statementHash": "sha256:2f2541d7cfaaa3b7b632cd3ba8b382db0b48d1851923c5cceda3f8d23db30b35",
+  "codeHash": "sha256:f02720b6794d2a00f25c8b50af0eea888c3cd25395a6102bd4d60eba61a5c26a",
+  "startLine": 206,
+  "endLine": 235,
+  "recordedAt": "2026-12-23T17:59:55.201Z"
+}

@@ -1182,3 +1182,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7854e96d3840
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-request
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:37:06.736Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-308c0a315f4e
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-request
+    to: REQ-identity-approval-changed-content
+    created_at: 2026-12-23T17:37:06.803Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-514d8f67688d
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:47:21.380Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d45c5acdb606
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-approvaltable
+    to: REQ-identity-approval-used-once
+    created_at: 2026-12-23T17:47:21.448Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7916279b382

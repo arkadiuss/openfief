@@ -867,3 +867,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ad60a67a4f89
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvals-atomically
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:47:15.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96a0320c93f6
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-approvals-atomically
+    to: REQ-identity-approval-used-once
+    created_at: 2026-12-23T17:47:15.780Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4f4de63b818

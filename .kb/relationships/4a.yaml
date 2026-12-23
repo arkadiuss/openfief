@@ -1252,3 +1252,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8c74bdb68821
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-openapprovals
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:38:29.022Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e21b00163d48
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-openapprovals
+    to: REQ-identity-approval-owner-passkey-only
+    created_at: 2026-12-23T17:38:29.163Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1e2ff75af29
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-finishapproval
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:39:23.832Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fbb35b376425
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-finishapproval
+    to: REQ-identity-approval-owner-passkey-only
+    created_at: 2026-12-23T17:39:23.908Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e720a8122f74

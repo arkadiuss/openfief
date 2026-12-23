@@ -1070,3 +1070,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d0dfba7f4a97
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-approvalnotstored
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:40:14.051Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6aba452c690a
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-approvalnotstored
+    to: REQ-identity-approval-owner-passkey-only
+    created_at: 2026-12-23T17:40:14.136Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-501ed2705713

@@ -495,6 +495,22 @@ const (
 	// The owner editing a draft thesis, which keeps the earlier versions
 	// (D-229): names the thesis and the new version, never its text.
 	AuditAction_AUDIT_ACTION_THESIS_EDITED AuditAction = 67
+	// The core asked the owner to approve something (D-244). This and the other
+	// actions of an approval name it by its ID.
+	AuditAction_AUDIT_ACTION_APPROVAL_REQUESTED AuditAction = 68
+	// The owner approved a request with the passkey named, or, refused, a
+	// signature that didn't verify.
+	AuditAction_AUDIT_ACTION_APPROVAL_APPROVED AuditAction = 69
+	// The owner denied a request.
+	AuditAction_AUDIT_ACTION_APPROVAL_DENIED AuditAction = 70
+	// What an approval was for was done with it.
+	AuditAction_AUDIT_ACTION_APPROVAL_USED AuditAction = 71
+	// A request, or an approval not used yet, expired.
+	AuditAction_AUDIT_ACTION_APPROVAL_EXPIRED AuditAction = 72
+	// A later request for the same subject took its place.
+	AuditAction_AUDIT_ACTION_APPROVAL_SUPERSEDED AuditAction = 73
+	// The core no longer asks.
+	AuditAction_AUDIT_ACTION_APPROVAL_WITHDRAWN AuditAction = 74
 )
 
 // Enum value maps for AuditAction.
@@ -555,6 +571,13 @@ var (
 		65: "AUDIT_ACTION_MCP_CALL",
 		66: "AUDIT_ACTION_THESIS_SAVED",
 		67: "AUDIT_ACTION_THESIS_EDITED",
+		68: "AUDIT_ACTION_APPROVAL_REQUESTED",
+		69: "AUDIT_ACTION_APPROVAL_APPROVED",
+		70: "AUDIT_ACTION_APPROVAL_DENIED",
+		71: "AUDIT_ACTION_APPROVAL_USED",
+		72: "AUDIT_ACTION_APPROVAL_EXPIRED",
+		73: "AUDIT_ACTION_APPROVAL_SUPERSEDED",
+		74: "AUDIT_ACTION_APPROVAL_WITHDRAWN",
 	}
 	AuditAction_value = map[string]int32{
 		"AUDIT_ACTION_UNSPECIFIED":                   0,
@@ -612,6 +635,13 @@ var (
 		"AUDIT_ACTION_MCP_CALL":                      65,
 		"AUDIT_ACTION_THESIS_SAVED":                  66,
 		"AUDIT_ACTION_THESIS_EDITED":                 67,
+		"AUDIT_ACTION_APPROVAL_REQUESTED":            68,
+		"AUDIT_ACTION_APPROVAL_APPROVED":             69,
+		"AUDIT_ACTION_APPROVAL_DENIED":               70,
+		"AUDIT_ACTION_APPROVAL_USED":                 71,
+		"AUDIT_ACTION_APPROVAL_EXPIRED":              72,
+		"AUDIT_ACTION_APPROVAL_SUPERSEDED":           73,
+		"AUDIT_ACTION_APPROVAL_WITHDRAWN":            74,
 	}
 )
 
@@ -764,6 +794,8 @@ const (
 	AuditRefKind_AUDIT_REF_KIND_THESIS AuditRefKind = 42
 	// The version of a draft thesis, a decimal number from 1.
 	AuditRefKind_AUDIT_REF_KIND_THESIS_VERSION AuditRefKind = 43
+	// An approval request, and the approval it becomes (D-244).
+	AuditRefKind_AUDIT_REF_KIND_APPROVAL AuditRefKind = 44
 )
 
 // Enum value maps for AuditRefKind.
@@ -797,6 +829,7 @@ var (
 		41: "AUDIT_REF_KIND_MCP_TOOL",
 		42: "AUDIT_REF_KIND_THESIS",
 		43: "AUDIT_REF_KIND_THESIS_VERSION",
+		44: "AUDIT_REF_KIND_APPROVAL",
 	}
 	AuditRefKind_value = map[string]int32{
 		"AUDIT_REF_KIND_UNSPECIFIED":       0,
@@ -827,6 +860,7 @@ var (
 		"AUDIT_REF_KIND_MCP_TOOL":          41,
 		"AUDIT_REF_KIND_THESIS":            42,
 		"AUDIT_REF_KIND_THESIS_VERSION":    43,
+		"AUDIT_REF_KIND_APPROVAL":          44,
 	}
 )
 
@@ -5708,7 +5742,7 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	"\x17AUDIT_ACTOR_KIND_VIEWER\x10\x05\x12\x1d\n" +
 	"\x19AUDIT_ACTOR_KIND_OPERATOR\x10\x06\x12\x1a\n" +
 	"\x16AUDIT_ACTOR_KIND_ADMIN\x10\a\x12!\n" +
-	"\x1dAUDIT_ACTOR_KIND_SCRIPT_TOKEN\x10\b*\xbb\x0f\n" +
+	"\x1dAUDIT_ACTOR_KIND_SCRIPT_TOKEN\x10\b*\xb4\x11\n" +
 	"\vAuditAction\x12\x1c\n" +
 	"\x18AUDIT_ACTION_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\x14AUDIT_ACTION_SIGN_IN\x10\x01\x12\x19\n" +
@@ -5765,13 +5799,20 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	"\x1dAUDIT_ACTION_CONNECTOR_SYNCED\x10@\x12\x19\n" +
 	"\x15AUDIT_ACTION_MCP_CALL\x10A\x12\x1d\n" +
 	"\x19AUDIT_ACTION_THESIS_SAVED\x10B\x12\x1e\n" +
-	"\x1aAUDIT_ACTION_THESIS_EDITED\x10C*\x90\x01\n" +
+	"\x1aAUDIT_ACTION_THESIS_EDITED\x10C\x12#\n" +
+	"\x1fAUDIT_ACTION_APPROVAL_REQUESTED\x10D\x12\"\n" +
+	"\x1eAUDIT_ACTION_APPROVAL_APPROVED\x10E\x12 \n" +
+	"\x1cAUDIT_ACTION_APPROVAL_DENIED\x10F\x12\x1e\n" +
+	"\x1aAUDIT_ACTION_APPROVAL_USED\x10G\x12!\n" +
+	"\x1dAUDIT_ACTION_APPROVAL_EXPIRED\x10H\x12$\n" +
+	" AUDIT_ACTION_APPROVAL_SUPERSEDED\x10I\x12#\n" +
+	"\x1fAUDIT_ACTION_APPROVAL_WITHDRAWN\x10J*\x90\x01\n" +
 	"\fAuditOutcome\x12\x1d\n" +
 	"\x19AUDIT_OUTCOME_UNSPECIFIED\x10\x00\x12\x14\n" +
 	"\x10AUDIT_OUTCOME_OK\x10\x01\x12\x19\n" +
 	"\x15AUDIT_OUTCOME_REFUSED\x10\x02\x12\x18\n" +
 	"\x14AUDIT_OUTCOME_FAILED\x10\x03\x12\x16\n" +
-	"\x12AUDIT_OUTCOME_SENT\x10\x04*\xef\x06\n" +
+	"\x12AUDIT_OUTCOME_SENT\x10\x04*\x8c\a\n" +
 	"\fAuditRefKind\x12\x1e\n" +
 	"\x1aAUDIT_REF_KIND_UNSPECIFIED\x10\x00\x12\x1a\n" +
 	"\x16AUDIT_REF_KIND_SESSION\x10\x01\x12\x1a\n" +
@@ -5801,7 +5842,8 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	"\x19AUDIT_REF_KIND_SYNC_COUNT\x10(\x12\x1b\n" +
 	"\x17AUDIT_REF_KIND_MCP_TOOL\x10)\x12\x19\n" +
 	"\x15AUDIT_REF_KIND_THESIS\x10*\x12!\n" +
-	"\x1dAUDIT_REF_KIND_THESIS_VERSION\x10+*\x99\x01\n" +
+	"\x1dAUDIT_REF_KIND_THESIS_VERSION\x10+\x12\x1b\n" +
+	"\x17AUDIT_REF_KIND_APPROVAL\x10,*\x99\x01\n" +
 	"\x0fGrantHolderKind\x12!\n" +
 	"\x1dGRANT_HOLDER_KIND_UNSPECIFIED\x10\x00\x12\x1c\n" +
 	"\x18GRANT_HOLDER_KIND_PERSON\x10\x01\x12\"\n" +

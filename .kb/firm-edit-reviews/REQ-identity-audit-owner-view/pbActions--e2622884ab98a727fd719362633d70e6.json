@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/connectapi/service.go",
   "symbol": "pbActions",
   "verdict": "keeps",
-  "note": "The owner's audit view maps and words the new actions and refs, so its entries stay listed and filterable. Reviewed and approved by the author in chat with the orchestrator, 2026-11-21.",
+  "note": "Returns the same map with the approvals' seven actions added, so the owner's page can show and filter them; the test over every action still passes. Agent's review, not shown to the author.",
   "statementHash": "sha256:30fa4044defc81449034bfbbfd0c5174601da18c85196f28e942a315aab40ab3",
-  "codeHash": "sha256:48680ce9582566dd5afa74dc520ba6b9ab8a06ff9a7b7d749f573d0e892dc284",
-  "startLine": 329,
-  "endLine": 388,
-  "recordedAt": "2026-11-21T21:37:18.811Z"
+  "codeHash": "sha256:35ee2cfea5b191f8cda329ba59d0f3678aa3babfab9f7fc31915bd98dcea7bca",
+  "startLine": 330,
+  "endLine": 391,
+  "recordedAt": "2026-12-23T17:59:55.201Z"
 }

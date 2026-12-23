@@ -1,0 +1,227 @@
+package app
+
+import (
+	"context"
+	"crypto/rand"
+	"encoding/hex"
+	"errors"
+	"fmt"
+	"io"
+	"maps"
+	"time"
+
+	"github.com/arkadiuss/openfief/internal/identity"
+)
+
+// Approvals is the side of approvals (D-244) for the contexts of the core that
+// need one: each asks for the owner's approval of a content of its own, and
+// makes the change with it. The owner's side is Auth's (OpenApprovals,
+// BeginApproval, FinishApproval, DenyApproval). No plugin, agent or token
+// reaches either.
+type Approvals struct {
+	store     ApprovalStore
+	verifier  ApprovalVerifier
+	audit     EntryQueue
+	lifetimes identity.ApprovalLifetimes
+	now       func() time.Time
+	random    io.Reader
+}
+
+// NewApprovals returns the use cases over store, for the kinds lifetimes names,
+// reading the time from now and IDs from random; a nil random is
+// crypto/rand.Reader. Each step's audit entry is enqueued in audit in the
+// step's transaction.
+func NewApprovals(store ApprovalStore, verifier ApprovalVerifier, audit EntryQueue, lifetimes identity.ApprovalLifetimes, now func() time.Time, random io.Reader) *Approvals {
+	if random == nil {
+		random = rand.Reader
+	}
+	return &Approvals{store: store, verifier: verifier, audit: audit, lifetimes: maps.Clone(lifetimes), now: now, random: random}
+}
+
+// Request asks the owner to approve item, until its kind's lifetime ends or
+// until, when that is given and earlier. A pending approval of the same kind for
+// the same subject, open or approved and not used, is superseded: only the
+// latest request can be approved and used. Inside the caller's transaction it
+// is part of it.
+func (a *Approvals) Request(ctx context.Context, item *identity.ApprovalItem, until time.Time) (identity.ApprovalRequest, error) {
+	now := a.now().UTC()
+	expires, err := a.lifetimes.Expiry(item.Kind, now, until)
+	if err != nil {
+		return identity.ApprovalRequest{}, fmt.Errorf("requesting an approval: %w", err)
+	}
+	id := make([]byte, identity.IDBytes)
+	if _, readErr := io.ReadFull(a.random, id); readErr != nil {
+		return identity.ApprovalRequest{}, fmt.Errorf("requesting an approval: random ID: %w", readErr)
+	}
+	r, err := identity.NewApprovalRequest(identity.ApprovalID(hex.EncodeToString(id)), item, now, expires)
+	if err != nil {
+		return identity.ApprovalRequest{}, fmt.Errorf("requesting an approval: %w", err)
+	}
+	err = within(ctx, a.store, func(ctx context.Context) error {
+		if dropErr := a.supersede(ctx, item, now); dropErr != nil {
+			return dropErr
+		}
+		open := identity.OpenApproval(&r)
+		if addErr := a.store.AddApproval(ctx, &open); addErr != nil {
+			return fmt.Errorf("storing the request: %w", addErr)
+		}
+		return a.record(ctx, &open, now)
+	})
+	if err != nil {
+		return identity.ApprovalRequest{}, fmt.Errorf("requesting an approval: %w", err)
+	}
+	return r, nil
+}
+
+// Use makes change, which item describes, with the owner's approval id, and
+// uses the approval up, all in one transaction: the caller's when ctx carries
+// one. item is what the caller is about to apply, encoded anew, never what the
+// request holds: it must be exactly what the owner signed.
+//
+// It verifies the stored signature again, marks the approval used in one
+// conditional write, and runs change. So of two callers with one approval only
+// one makes its change, and when change fails, or the transaction rolls back,
+// the approval is still there to use. Without the owner's approval in force it
+// fails with an error wrapping identity.ErrNotApproved,
+// identity.ErrApprovalExpired or identity.ErrApprovalMismatch, and change is
+// not run.
+func (a *Approvals) Use(ctx context.Context, id identity.ApprovalID, item *identity.ApprovalItem, change func(ctx context.Context) error) error {
+	err := within(ctx, a.store, func(ctx context.Context) error {
+		stored, err := a.Approval(ctx, id)
+		if err != nil {
+			return err
+		}
+		now := a.now().UTC()
+		used, err := stored.Use(now, item)
+		if err != nil {
+			return fmt.Errorf("approval %s: %w", id, err)
+		}
+		if err := a.verifier.VerifyApproval(&stored.Request, stored.Signature); err != nil {
+			return fmt.Errorf("%w: the signature kept with approval %s does not verify: %w", identity.ErrNotApproved, id, err)
+		}
+		if err := a.move(ctx, stored.State, &used, now); err != nil {
+			if errors.Is(err, ErrApprovalMoved) {
+				return fmt.Errorf("%w: %w", identity.ErrNotApproved, err)
+			}
+			return err
+		}
+		return change(ctx)
+	})
+	if err != nil {
+		return fmt.Errorf("using an approval: %w", err)
+	}
+	return nil
+}
+
+// Withdraw ends the pending approval id, because what it asks for no longer
+// stands, such as the intent of a fief a kill suspended. It fails with an error
+// wrapping identity.ErrApprovalDecided when there is nothing left to end.
+func (a *Approvals) Withdraw(ctx context.Context, id identity.ApprovalID) error {
+	err := within(ctx, a.store, func(ctx context.Context) error {
+		stored, err := a.Approval(ctx, id)
+		if err != nil {
+			return err
+		}
+		return a.drop(ctx, &stored, identity.ApprovalWithdrawn, a.now().UTC())
+	})
+	if errors.Is(err, ErrApprovalMoved) {
+		err = fmt.Errorf("%w: %w", identity.ErrApprovalDecided, err)
+	}
+	if err != nil {
+		return fmt.Errorf("withdrawing an approval: %w", err)
+	}
+	return nil
+}
+
+// Approval returns the approval id with its evidence, or an error wrapping
+// ErrUnknownApproval. It says nothing of whether the approval may be used: only
+// Use does.
+func (a *Approvals) Approval(ctx context.Context, id identity.ApprovalID) (identity.Approval, error) {
+	stored, err := a.store.Approval(ctx, id)
+	if err != nil {
+		return identity.Approval{}, fmt.Errorf("reading approval %s: %w", id, err)
+	}
+	return stored, nil
+}
+
+// ExpireDue marks up to limit pending approvals whose expiry has come as
+// expired, each in its own transaction with its audit entry, and returns those
+// it marked. Nothing depends on it having run: an approval past its expiry is
+// refused whatever its state says. One that something else moved meanwhile is
+// left out.
+func (a *Approvals) ExpireDue(ctx context.Context, limit int) ([]identity.Approval, error) {
+	now := a.now().UTC()
+	due, err := a.store.DueApprovals(ctx, now, limit)
+	if err != nil {
+		return nil, fmt.Errorf("listing the approvals that expired: %w", err)
+	}
+	var out []identity.Approval
+	for i := range due {
+		expired, err := due[i].Expire(now)
+		if err != nil {
+			return out, fmt.Errorf("expiring approval %s: %w", due[i].Request.ID, err)
+		}
+		err = within(ctx, a.store, func(ctx context.Context) error { return a.move(ctx, due[i].State, &expired, now) })
+		if errors.Is(err, ErrApprovalMoved) {
+			continue
+		}
+		if err != nil {
+			return out, fmt.Errorf("expiring approval %s: %w", due[i].Request.ID, err)
+		}
+		out = append(out, expired)
+	}
+	return out, nil
+}
+
+// supersede ends the pending approval of item's kind for its subject, if there
+// is one, for a new request made at now.
+func (a *Approvals) supersede(ctx context.Context, item *identity.ApprovalItem, now time.Time) error {
+	pending, err := a.store.PendingApproval(ctx, item.Kind, item.Subject)
+	if errors.Is(err, ErrUnknownApproval) {
+		return nil
+	}
+	if err != nil {
+		return fmt.Errorf("looking for a pending request: %w", err)
+	}
+	return a.drop(ctx, &pending, identity.ApprovalSuperseded, now)
+}
+
+// drop ends the pending approval stored at now as to, or as expired.
+func (a *Approvals) drop(ctx context.Context, stored *identity.Approval, to identity.ApprovalState, now time.Time) error {
+	next, err := stored.Drop(to, now)
+	if err != nil {
+		return fmt.Errorf("approval %s: %w", stored.Request.ID, err)
+	}
+	return a.move(ctx, stored.State, &next, now)
+}
+
+// move stores next, the step at now from the state was, with its audit entry.
+func (a *Approvals) move(ctx context.Context, was identity.ApprovalState, next *identity.Approval, now time.Time) error {
+	if err := a.store.MoveApproval(ctx, was, next); err != nil {
+		return fmt.Errorf("approval %s: %w", next.Request.ID, err)
+	}
+	return a.record(ctx, next, now)
+}
+
+// record enqueues the audit entry of the state the approval came to at now, as
+// the system's: the change it is for has the owner's.
+func (a *Approvals) record(ctx context.Context, approval *identity.Approval, now time.Time) error {
+	action, err := identity.ApprovalAction(approval.State)
+	if err != nil {
+		return fmt.Errorf("the audit entry of an approval: %w", err)
+	}
+	system := identity.Actor{Kind: identity.ActorSystem, ID: identity.SystemActorID}
+	e, err := identity.NewAuditEntry(now, system, action, identity.OutcomeOK, approvalRef(approval.Request.ID))
+	if err != nil {
+		return fmt.Errorf("the audit entry of an approval: %w", err)
+	}
+	if err := a.audit.Enqueue(ctx, &e); err != nil {
+		return fmt.Errorf("the audit entry of an approval: %w", err)
+	}
+	return nil
+}
+
+// approvalRef names the approval id in an audit entry.
+func approvalRef(id identity.ApprovalID) identity.Ref {
+	return identity.Ref{Kind: identity.RefApproval, ID: string(id)}
+}

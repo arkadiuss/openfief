@@ -1294,3 +1294,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6016c71e5fb4
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalports-approvalverifier
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:36:40.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4070e1f01efe
+  - type: implements
+    from: SYM-approval-identity-app-approvalports-approvalverifier
+    to: REQ-identity-approval-verifiable-later
+    created_at: 2026-12-23T17:36:40.238Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d8f83e72eef

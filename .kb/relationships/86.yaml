@@ -972,3 +972,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dc822ed8e8b0
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-supersede
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:37:45.302Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bacab198242a
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-supersede
+    to: REQ-identity-approval-changed-content
+    created_at: 2026-12-23T17:37:45.405Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7617c8cb0f7f

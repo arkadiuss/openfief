@@ -1133,3 +1133,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9a93d29ff444
+  - type: executable_for
+    from: SYM-approval-identity-webauthn-approval-test-approvalrequest
+    to: TEST-identity-approval-webauthn
+    created_at: 2026-12-23T17:34:42.465Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9689d0619f24
