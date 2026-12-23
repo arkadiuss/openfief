@@ -268173,20 +268173,6 @@ symbols:
         target: TEST-execution-correction
       - type: implements
         target: REQ-execution-corrections
-  - id: SYM-m1-execution-correction-order-repeats
-    title: Order.repeats
-    status: active
-    sourceFile: internal/execution/correction.go
-    origin:
-      kind: agent
-      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
-      recorded_at: 2026-12-23T16:05:42.911Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-execution-correction
-      - type: implements
-        target: REQ-execution-corrections
   - id: SYM-m1-execution-correction-order-kept
     title: Order.kept
     status: active
@@ -268209,20 +268195,6 @@ symbols:
       kind: agent
       ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
       recorded_at: 2026-12-23T16:05:55.395Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-execution-correction
-      - type: implements
-        target: REQ-execution-corrections
-  - id: SYM-m1-execution-correction-order-checkconfirmation
-    title: Order.checkConfirmation
-    status: active
-    sourceFile: internal/execution/correction.go
-    origin:
-      kind: agent
-      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
-      recorded_at: 2026-12-23T16:06:02.745Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -268323,17 +268295,6 @@ symbols:
       kind: agent
       ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
       recorded_at: 2026-12-23T16:09:11.609Z
-    relationships:
-      - type: executable_for
-        target: TEST-execution-correction
-  - id: SYM-m1-execution-correction-test-samecorrection
-    title: sameCorrection
-    status: active
-    sourceFile: internal/execution/correction_test.go
-    origin:
-      kind: agent
-      ref: Proposal P-82 in docs/proposals/control-plane.md (commit 1801253c), with the coordinator session's brief, 2026-12-23
-      recorded_at: 2026-12-23T16:09:16.797Z
     relationships:
       - type: executable_for
         target: TEST-execution-correction
@@ -268533,3 +268494,125 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-tooling-pr-runs-read-only
+  - id: SYM-m1-execution-correction-confirmation-check
+    title: Confirmation.check
+    status: active
+    sourceFile: internal/execution/correction.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:50:06.750Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-newest-confirmation
+  - id: SYM-m1-execution-correction-confirmation-same
+    title: Confirmation.same
+    status: active
+    sourceFile: internal/execution/correction.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:50:13.852Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-newest-confirmation
+  - id: SYM-m1-execution-correction-confirmation-after
+    title: Confirmation.after
+    status: active
+    sourceFile: internal/execution/correction.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:50:21.276Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-newest-confirmation
+  - id: SYM-m1-execution-correction-confirmation-newest
+    title: Confirmation.newest
+    status: active
+    sourceFile: internal/execution/correction.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:50:29.226Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-correction
+      - type: implements
+        target: REQ-execution-newest-confirmation
+  - id: SYM-m1-execution-correction-test-untimed
+    title: untimed
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:51:27.359Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-sameconfirmation
+    title: sameConfirmation
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:51:35.022Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-testnewestconfirmationcounts
+    title: TestNewestConfirmationCounts
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:51:43.845Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-checktaken
+    title: checkTaken
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:51:56.222Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-testcancelbeforeacceptrefuses
+    title: TestCancelBeforeAcceptRefuses
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T16:52:05.409Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction
+  - id: SYM-m1-execution-correction-test-nextconfirmation
+    title: nextConfirmation
+    status: active
+    sourceFile: internal/execution/correction_test.go
+    origin:
+      kind: agent
+      ref: Proposals P-82 and P-85 in docs/proposals/control-plane.md (commit e175d54f), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T17:12:16.357Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-correction

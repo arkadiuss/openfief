@@ -1490,3 +1490,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2c7a68444802
+  - type: verified_by
+    from: SCEN-execution-newest-confirmation
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:49:46.558Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69353fa2fd8d

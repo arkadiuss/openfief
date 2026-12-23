@@ -1371,3 +1371,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-79a3e58c4671
+  - type: executable_for
+    from: SYM-m1-execution-correction-test-testcancelbeforeacceptrefuses
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:52:09.789Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec2be16e0010

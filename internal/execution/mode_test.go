@@ -674,11 +674,11 @@ func TestCancelWithNothingFilled(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			return confirmedCancel(t)(o.Kill(units(0)))
+			return confirmedCancel(t)(o.Kill(confirms(0, "ref-0", 0)))
 		},
 		"killed before its order was accepted": func(t *testing.T, i *execution.Intent) execution.Order {
 			t.Helper()
-			o, err := i.CancelBeforeAccept(execution.EventKill)
+			o, err := i.CancelBeforeAccept(execution.EventKill, confirms(0, "ref-0", 0))
 			if err != nil {
 				t.Fatal(err)
 			}

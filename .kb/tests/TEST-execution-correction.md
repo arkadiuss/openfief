@@ -10,4 +10,4 @@ origin:
 id: TEST-execution-correction
 type: test
 ---
-Corrects a cancelled, committed, reconciled and settled order up and down and checks the record, what is released, what is awaited and the reconciler's mark; repeats, staleness and refusals; settles an order with and without the owner; drives a suspended fief whose reservation is stuck through both ways out to its reactivation, hand-over and close; and books a missing fill after settling.
+Corrects a cancelled, committed, reconciled and settled order up and down and checks the record, what is released, what is awaited and the reconciler's mark; which of several confirmations is the newest, with and without a time from the broker, repeats and refusals; settles an order with and without the owner; drives a suspended fief whose reservation is stuck through both ways out to its reactivation, hand-over and close; and books a missing fill after settling.

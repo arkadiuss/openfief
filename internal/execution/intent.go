@@ -315,14 +315,22 @@ func (i *Intent) HandIn(o *Order) (Order, error) {
 }
 
 // CancelBeforeAccept returns the cancelled order of a routed intent whose kill
-// or expiry (event) the broker confirmed before it accepted the order. Nothing
-// is filled, so the whole reservation is released (ReleaseCancelled). Any other event
-// is refused with a *TransitionError.
-func (i *Intent) CancelBeforeAccept(event Event) (Order, error) {
+// or expiry (event) the broker confirmed, as c, before it accepted the order.
+// Nothing is filled, so the whole reservation is released (ReleaseCancelled). Any
+// other event is refused with a *TransitionError, and a c that confirms units
+// filled with ErrInvalidConfirmation: those prove the broker accepted the order, so
+// the caller takes the acceptance first (Accept) and then the cancel.
+func (i *Intent) CancelBeforeAccept(event Event, c *Confirmation) (Order, error) {
 	if event != EventKill && event != EventExpire {
 		return Order{}, &TransitionError{Route: i.Route, From: i.State, Event: event}
 	}
-	return i.start(event, &Order{Quantity: i.Quantity, Limit: i.Limit})
+	if err := c.check(); err != nil {
+		return Order{}, err
+	}
+	if !c.Filled.IsZero() {
+		return Order{}, fmt.Errorf("%w: an order never accepted has nothing filled", ErrInvalidConfirmation)
+	}
+	return i.start(event, &Order{Quantity: i.Quantity, Limit: i.Limit, Confirmations: []Confirmation{*c}})
 }
 
 // Fill books a fill the broker reports for an intent that has no order yet, and

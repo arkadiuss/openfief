@@ -1231,3 +1231,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5f641f6684e7
+  - type: executable_for
+    from: SYM-m1-execution-correction-test-sameconfirmation
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:51:39.969Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e321b8299a6c

@@ -15,9 +15,14 @@ import (
 func confirmedAt(n int) time.Time { return time.Date(2026, 12, 1, 12+n, 0, 0, 0, time.UTC) }
 
 // confirms returns the broker's confirmation of filled units under reference ref,
-// sent n hours after the first.
+// sent n hours after the first and received n after it.
 func confirms(filled int64, ref string, n int) *execution.Confirmation {
-	return &execution.Confirmation{Filled: units(filled), Reference: ref, At: confirmedAt(n)}
+	return &execution.Confirmation{Filled: units(filled), Reference: ref, At: confirmedAt(n), Received: int64(n) + 1}
+}
+
+// untimed returns a confirmation the broker gave no time.
+func untimed(filled int64, ref string, received int64) *execution.Confirmation {
+	return &execution.Confirmation{Filled: units(filled), Reference: ref, Received: received}
 }
 
 // overReported returns an order of 10 units in state, with booked units filled
@@ -25,7 +30,7 @@ func confirms(filled int64, ref string, n int) *execution.Confirmation {
 func overReported(t *testing.T, state execution.OrderState, confirmed, booked int64) *execution.Order {
 	t.Helper()
 	o := working(t, request(t))
-	o.State, o.ConfirmedFilled = state, units(confirmed)
+	o.State, o.ConfirmedFilled, o.Confirmations = state, units(confirmed), []execution.Confirmation{*confirms(confirmed, "ref-0", 0)}
 	if booked > 0 {
 		o.Fills = []execution.Fill{*fill(t, booked, "100")}
 	}
@@ -64,7 +69,7 @@ func TestCorrect(t *testing.T) {
 			if err != nil || done.Repeated {
 				t.Fatalf("Correct = %+v, %v", done, err)
 			}
-			want := execution.Correction{Was: units(tt.was), Is: units(tt.is), At: confirmedAt(1), Reference: "ref-1"}
+			want := execution.Correction{Was: units(tt.was), Confirmation: *confirms(tt.is, "ref-1", 1)}
 			checkRecorded(t, o, &got, &done.Correction, &want)
 			if !done.Release.Units.Equal(units(tt.frees)) || !done.Release.Notional.Equal(o.Limit.Mul(units(tt.frees).Decimal())) {
 				t.Errorf("releases %s units, %s; want %d at the limit", done.Release.Units, done.Release.Notional, tt.frees)
@@ -76,48 +81,97 @@ func TestCorrect(t *testing.T) {
 	}
 }
 
-// checkRecorded checks that a correction of before was want, that after records it
-// alone and that before is as it was.
+// checkRecorded checks that a correction of before was want, that after records its
+// confirmation after the first, and that before is as it was.
 func checkRecorded(t *testing.T, before, after *execution.Order, got, want *execution.Correction) {
 	t.Helper()
-	if len(after.Corrections) != 1 || len(before.Corrections) != 0 {
-		t.Fatalf("%d corrections on the order, %d before; want 1 and none", len(after.Corrections), len(before.Corrections))
+	if len(after.Confirmations) != 2 || len(before.Confirmations) != 1 {
+		t.Fatalf("%d confirmations on the order, %d before; want 2 and 1", len(after.Confirmations), len(before.Confirmations))
 	}
-	if !sameCorrection(got, want) || !sameCorrection(&after.Corrections[0], want) {
-		t.Errorf("recorded %+v, on the order %+v; want %+v", got, after.Corrections[0], want)
+	if !got.Was.Equal(want.Was) || !sameConfirmation(&got.Confirmation, &want.Confirmation) || !sameConfirmation(&after.Confirmations[1], &want.Confirmation) {
+		t.Errorf("corrected %+v, on the order %+v; want %+v", got, after.Confirmations[1], want)
 	}
 }
 
-// sameCorrection says whether a and b record the same correction.
-func sameCorrection(a, b *execution.Correction) bool {
-	return a.Was.Equal(b.Was) && a.Is.Equal(b.Is) && a.At.Equal(b.At) && a.Reference == b.Reference
+// sameConfirmation says whether a and b are equal in every field.
+func sameConfirmation(a, b *execution.Confirmation) bool {
+	return a.Filled.Equal(b.Filled) && a.At.Equal(b.At) && a.Reference == b.Reference && a.Received == b.Received
 }
 
-// TestCorrectRepeats checks that a repeat of the confirmation the order has, or
-// of one recorded before, changes nothing, and that one older than the last
-// correction, such as the first confirmation delivered again, undoes nothing.
-func TestCorrectRepeats(t *testing.T) {
+// nextConfirmation is a confirmation an order is given, whether it is applied,
+// repeated or stale, and the units the order has confirmed after it.
+type nextConfirmation struct {
+	c    *execution.Confirmation
+	want string
+	now  int64
+}
+
+// TestNewestConfirmationCounts checks which of an order's confirmations is the
+// newer (P-82): by the broker's time between two that have one, by the receive
+// sequence otherwise or at the same time. The first confirms 6 of 10 units with 2
+// booked; each case takes the others in turn.
+func TestNewestConfirmationCounts(t *testing.T) {
 	t.Parallel()
-	o := overReported(t, execution.OrderCancelled, 8, 4)
-	once := corrected(t, o, confirms(6, "ref-1", 1))
-	twice := corrected(t, once, confirms(5, "ref-2", 2))
-	for name, tt := range map[string]struct {
-		order *execution.Order
-		again *execution.Confirmation
+	timed := func(filled int64, ref string, hours int, received int64) *execution.Confirmation {
+		c := untimed(filled, ref, received)
+		c.At = confirmedAt(hours)
+		return c
+	}
+	const applied, repeated, stale = "applied", "repeated", "stale"
+	tests := []struct {
+		name  string
+		first *execution.Confirmation
+		steps []nextConfirmation
 	}{
-		"the first confirmation again, before any correction": {o, confirms(8, "ref-0", 0)},
-		"the current figure under another reference":          {twice, confirms(5, "ref-3", 3)},
-		"the last correction again":                           {twice, confirms(5, "ref-2", 2)},
-		"an earlier correction again":                         {twice, confirms(6, "ref-1", 1)},
-	} {
-		got, done, err := tt.order.Correct(tt.again)
-		if err != nil || !done.Repeated || len(got.Corrections) != len(tt.order.Corrections) || !got.ConfirmedFilled.Equal(tt.order.ConfirmedFilled) || !done.Release.Units.IsZero() {
-			t.Errorf("%s: %+v, %v; want nothing changed", name, done, err)
+		{"both timed, the later sent received first", timed(6, "a", 0, 1), []nextConfirmation{{timed(4, "c", 2, 2), applied, 4}, {timed(5, "b", 1, 3), stale, 4}}},
+		{"both timed, sent at once", timed(6, "a", 0, 1), []nextConfirmation{{timed(4, "b", 0, 3), applied, 4}, {timed(5, "c", 0, 2), stale, 4}}},
+		{"none timed", untimed(6, "a", 1), []nextConfirmation{{untimed(4, "c", 3), applied, 4}, {untimed(5, "b", 2), stale, 4}}},
+		{"only the first timed", timed(6, "a", 0, 1), []nextConfirmation{{untimed(4, "b", 2), applied, 4}}},
+		{"only the later timed", untimed(6, "a", 1), []nextConfirmation{{timed(4, "b", -5, 2), applied, 4}}},
+		{"one with no time, received before a timed one", timed(6, "a", 0, 2), []nextConfirmation{{untimed(4, "b", 1), stale, 6}}},
+		{"one timed, received before one with no time", untimed(6, "a", 2), []nextConfirmation{{timed(4, "b", 9, 1), stale, 6}}},
+		{"an old timed one after one with no time", timed(6, "a", 1, 1), []nextConfirmation{{untimed(4, "b", 2), applied, 4}, {timed(5, "c", 0, 3), stale, 4}, {timed(3, "d", 2, 4), applied, 3}}},
+		{"the first delivered again, once corrected", untimed(6, "a", 1), []nextConfirmation{{untimed(4, "b", 2), applied, 4}, {untimed(6, "a", 3), repeated, 4}}},
+		{"the last delivered again", timed(6, "a", 0, 1), []nextConfirmation{{timed(4, "b", 1, 2), applied, 4}, {timed(4, "b", 1, 3), repeated, 4}}},
+		{"back to the first quantity, in a new confirmation", timed(6, "a", 0, 1), []nextConfirmation{{timed(4, "b", 1, 2), applied, 4}, {timed(6, "a", 2, 3), applied, 6}}},
+		{"a newer one of the same quantity holds off an older one", untimed(6, "a", 1), []nextConfirmation{{untimed(6, "c", 3), applied, 6}, {untimed(4, "b", 2), stale, 6}}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			o := cancelled(t)(mustOrder(t)(working(t, request(t)).Fill(fill(t, 2, "100"))).Kill(tt.first))
+			for n, s := range tt.steps {
+				o = checkTaken(t, n, o, s.c, s.want == repeated, s.want == stale)
+				if !o.ConfirmedFilled.Equal(units(s.now)) {
+					t.Fatalf("step %d: confirmed %s; want %d", n, o.ConfirmedFilled, s.now)
+				}
+			}
+		})
+	}
+}
+
+// checkTaken corrects o with c, checks that it is a repeat, stale or neither, and
+// that only one that is neither is recorded, and returns the order.
+func checkTaken(t *testing.T, step int, o *execution.Order, c *execution.Confirmation, repeated, stale bool) *execution.Order {
+	t.Helper()
+	got, done, err := o.Correct(c)
+	if stale {
+		if !errors.Is(err, execution.ErrStaleConfirmation) {
+			t.Fatalf("step %d: %v; want ErrStaleConfirmation", step, err)
 		}
+		return o
 	}
-	if _, _, err := twice.Correct(confirms(8, "ref-0", 0)); !errors.Is(err, execution.ErrStaleConfirmation) {
-		t.Errorf("the first confirmation again, once corrected: err = %v; want ErrStaleConfirmation", err)
+	if err != nil || done.Repeated != repeated {
+		t.Fatalf("step %d: %+v, %v; want repeated %t", step, done, err, repeated)
 	}
+	more := 1
+	if repeated {
+		more = 0
+	}
+	if len(got.Confirmations) != len(o.Confirmations)+more {
+		t.Fatalf("step %d: %d confirmations recorded, %d before", step, len(got.Confirmations), len(o.Confirmations))
+	}
+	return &got
 }
 
 // corrected returns o corrected by c, or fails the test.
@@ -141,15 +195,16 @@ func TestCorrectRefuses(t *testing.T) {
 		c     *execution.Confirmation
 		want  error
 	}{
-		"below what is booked":            {cancelled, confirms(3, "ref-1", 1), execution.ErrCorrectionBounds},
-		"more than the order":             {cancelled, confirms(11, "ref-1", 1), execution.ErrCorrectionBounds},
-		"below what is booked, committed": {overReported(t, execution.OrderCommitted, 4, 4), confirms(3, "ref-1", 1), execution.ErrCorrectionBounds},
-		"a negative figure":               {cancelled, confirms(-1, "ref-1", 1), execution.ErrInvalidConfirmation},
-		"no reference":                    {cancelled, confirms(4, "", 1), execution.ErrInvalidConfirmation},
-		"no time":                         {cancelled, &execution.Confirmation{Filled: units(4), Reference: "ref-1"}, execution.ErrInvalidConfirmation},
-		"a working order":                 {working(t, request(t)), confirms(4, "ref-1", 1), execution.ErrNoConfirmation},
-		"a filled order":                  {orderIn(t, execution.OrderFilled), confirms(10, "ref-1", 1), execution.ErrNoConfirmation},
-		"a filled order, committed":       {orderIn(t, execution.OrderCommitted), confirms(10, "ref-1", 1), execution.ErrNoConfirmation},
+		"below what is booked":                    {cancelled, confirms(3, "ref-1", 1), execution.ErrCorrectionBounds},
+		"more than the order":                     {cancelled, confirms(11, "ref-1", 1), execution.ErrCorrectionBounds},
+		"below what is booked, committed":         {overReported(t, execution.OrderCommitted, 4, 4), confirms(3, "ref-1", 1), execution.ErrCorrectionBounds},
+		"a negative figure":                       {cancelled, confirms(-1, "ref-1", 1), execution.ErrInvalidConfirmation},
+		"no reference":                            {cancelled, confirms(4, "", 1), execution.ErrInvalidConfirmation},
+		"no receive sequence":                     {cancelled, untimed(4, "ref-1", 0), execution.ErrInvalidConfirmation},
+		"another confirmation's receive sequence": {cancelled, untimed(4, "ref-1", 1), execution.ErrInvalidConfirmation},
+		"a working order":                         {working(t, request(t)), confirms(4, "ref-1", 1), execution.ErrNoConfirmation},
+		"a filled order":                          {orderIn(t, execution.OrderFilled), confirms(10, "ref-1", 1), execution.ErrNoConfirmation},
+		"a filled order, committed":               {orderIn(t, execution.OrderCommitted), confirms(10, "ref-1", 1), execution.ErrNoConfirmation},
 	} {
 		if _, _, err := tt.order.Correct(tt.c); !errors.Is(err, tt.want) {
 			t.Errorf("%s: err = %v; want %v", name, err, tt.want)
@@ -165,6 +220,17 @@ func ownerActor(t *testing.T) fiefs.OwnerActor {
 		t.Fatal(err)
 	}
 	return o
+}
+
+// TestCancelBeforeAcceptRefuses checks that a cancel before the acceptance
+// carries a well-formed confirmation of nothing filled.
+func TestCancelBeforeAcceptRefuses(t *testing.T) {
+	t.Parallel()
+	for name, c := range map[string]*execution.Confirmation{"units filled": confirms(1, "ref-0", 0), "no reference": confirms(0, "", 0)} {
+		if _, err := intentIn(t, execution.StateRouted).CancelBeforeAccept(execution.EventKill, c); !errors.Is(err, execution.ErrInvalidConfirmation) {
+			t.Errorf("%s: err = %v; want ErrInvalidConfirmation", name, err)
+		}
+	}
 }
 
 // TestSettleAtBooked checks the owner's settling of a cancelled order whose
@@ -229,7 +295,7 @@ func TestCorrectAfterSettling(t *testing.T) {
 	}
 	for _, is := range []int64{4, 8} {
 		got, done, err := settled.Correct(confirms(is, "ref-1", 1))
-		if err != nil || !done.Release.Units.IsZero() || !got.Pending().IsZero() || len(got.Corrections) != 1 || got.ForReconciler != (is > 6) {
+		if err != nil || !done.Release.Units.IsZero() || !got.Pending().IsZero() || len(got.Confirmations) != 2 || got.ForReconciler != (is > 6) {
 			t.Errorf("corrected to %d: %+v, pending %s, %v; want it recorded alone", is, done, got.Pending(), err)
 		}
 	}
@@ -248,7 +314,7 @@ func stuck(t *testing.T, booked int64) (*fiefs.Fief, *execution.Intent, *executi
 	if booked > 0 {
 		f, o = bookOn(t, f, &o, fill(t, booked, "100"))
 	}
-	o = *cancelled(t)(o.Kill(units(6)))
+	o = *cancelled(t)(o.Kill(confirms(6, "ref-0", 0)))
 	unfilled := o.Unfilled()
 	next, _, err := f.ReleaseUnfilled("res-1", &unfilled)
 	if err != nil {

@@ -125,9 +125,9 @@ func orderMethods(t *testing.T) map[execution.Event]func(*execution.Order) (exec
 		}
 	}
 	// A cancel's confirmation carries what the order filled so far.
-	confirm := func(cancel func(*execution.Order, kernel.Quantity) (execution.Order, []fiefs.Breach, error)) func(*execution.Order) (execution.Order, error) {
+	confirm := func(cancel func(*execution.Order, *execution.Confirmation) (execution.Order, []fiefs.Breach, error)) func(*execution.Order) (execution.Order, error) {
 		return func(o *execution.Order) (execution.Order, error) {
-			next, _, err := cancel(o, o.Filled())
+			next, _, err := cancel(o, &execution.Confirmation{Filled: o.Filled(), Reference: "ref-0", Received: 1})
 			return next, err
 		}
 	}
@@ -351,9 +351,15 @@ func TestIntentStartsItsOrder(t *testing.T) {
 		execution.EventHandIn: func(i *execution.Intent) (execution.Order, error) {
 			return i.HandIn(&execution.Order{BrokerID: "import-1", Quantity: i.Quantity, Limit: i.Limit})
 		},
-		execution.EventKill:   func(i *execution.Intent) (execution.Order, error) { return i.CancelBeforeAccept(execution.EventKill) },
-		execution.EventExpire: func(i *execution.Intent) (execution.Order, error) { return i.CancelBeforeAccept(execution.EventExpire) },
-		execution.EventCancel: func(i *execution.Intent) (execution.Order, error) { return i.CancelBeforeAccept(execution.EventCancel) },
+		execution.EventKill: func(i *execution.Intent) (execution.Order, error) {
+			return i.CancelBeforeAccept(execution.EventKill, confirms(0, "ref-0", 0))
+		},
+		execution.EventExpire: func(i *execution.Intent) (execution.Order, error) {
+			return i.CancelBeforeAccept(execution.EventExpire, confirms(0, "ref-0", 0))
+		},
+		execution.EventCancel: func(i *execution.Intent) (execution.Order, error) {
+			return i.CancelBeforeAccept(execution.EventCancel, confirms(0, "ref-0", 0))
+		},
 	}
 	for _, mode := range fiefs.Modes() {
 		for _, from := range reachable(mode) {
@@ -565,7 +571,7 @@ func TestConfirmedFillsStayExpected(t *testing.T) {
 	for _, state := range []execution.OrderState{execution.OrderCancelled, execution.OrderCommitted, execution.OrderReconciled} {
 		t.Run(string(state), func(t *testing.T) {
 			t.Parallel()
-			o := cancelled(t)(mustOrder(t)(working(t, request(t)).Fill(fill(t, 4, "100"))).Cancel(units(6)))
+			o := cancelled(t)(mustOrder(t)(working(t, request(t)).Fill(fill(t, 4, "100"))).Cancel(confirms(6, "ref-0", 0)))
 			if _, err := o.Commit(); !errors.Is(err, execution.ErrFillsPending) {
 				t.Fatalf("committing with 2 fills pending: err = %v; want ErrFillsPending", err)
 			}
@@ -600,7 +606,7 @@ func checkTwoPending(t *testing.T, o *execution.Order) {
 func cancelledAhead(t *testing.T, first *execution.Fill) *execution.Order {
 	t.Helper()
 	o := mustOrder(t)(working(t, request(t)).Fill(first))
-	o = cancelled(t)(o.Cancel(units(5)))
+	o = cancelled(t)(o.Cancel(confirms(5, "ref-0", 0)))
 	if u := o.Unfilled(); !u.Units.Equal(units(5)) || !u.Notional.Equal(pln(t, "500")) || !o.Pending().Equal(units(2)) {
 		t.Fatalf("unfilled %s units (%s), pending %s; want 5 (500 PLN) and 2", u.Units, u.Notional, o.Pending())
 	}
@@ -623,7 +629,7 @@ func TestOrderLateFillsPastTheOrder(t *testing.T) {
 		{"past what a cancel confirmed", func(t *testing.T) *execution.Order {
 			t.Helper()
 			o := mustOrder(t)(working(t, request(t)).Fill(fill(t, 3, "100")))
-			return cancelled(t)(o.Cancel(units(4)))
+			return cancelled(t)(o.Cancel(confirms(4, "ref-0", 0)))
 		}, execution.OrderCancelled},
 		{"past a filled order", func(t *testing.T) *execution.Order {
 			t.Helper()
@@ -635,7 +641,7 @@ func TestOrderLateFillsPastTheOrder(t *testing.T) {
 		}, execution.OrderCommitted},
 		{"past an order committed after its cancel", func(t *testing.T) *execution.Order {
 			t.Helper()
-			o, err := cancelled(t)(mustOrder(t)(working(t, request(t)).Fill(fill(t, 4, "100"))).Cancel(units(4))).Commit()
+			o, err := cancelled(t)(mustOrder(t)(working(t, request(t)).Fill(fill(t, 4, "100"))).Cancel(confirms(4, "ref-0", 0))).Commit()
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -666,10 +672,10 @@ func TestOrderCancelConfirmation(t *testing.T) {
 	t.Parallel()
 	o := working(t, request(t))
 	o = mustOrder(t)(o.Fill(fill(t, 3, "100")))
-	if _, _, err := o.Kill(units(-1)); !errors.Is(err, execution.ErrInvalidOrder) {
-		t.Errorf("Kill(-1) = %v; want ErrInvalidOrder", err)
+	if _, _, err := o.Kill(confirms(-1, "ref-0", 0)); !errors.Is(err, execution.ErrInvalidConfirmation) {
+		t.Errorf("Kill(-1) = %v; want ErrInvalidConfirmation", err)
 	}
-	short := cancelled(t)(o.Expire(units(2)))
+	short := cancelled(t)(o.Expire(confirms(2, "ref-0", 0)))
 	if !short.ForReconciler || !short.Unfilled().Units.Equal(units(7)) || !short.Pending().IsZero() {
 		t.Errorf("a confirmation below the reported fills: for the reconciler %t, unfilled %s, pending %s", short.ForReconciler, short.Unfilled().Units, short.Pending())
 	}
@@ -688,7 +694,7 @@ func TestOrderCancelConfirmsMoreThanTheOrder(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
 		name   string
-		cancel func(*execution.Order, kernel.Quantity) (execution.Order, []fiefs.Breach, error)
+		cancel func(*execution.Order, *execution.Confirmation) (execution.Order, []fiefs.Breach, error)
 	}{
 		{"cancel", (*execution.Order).Cancel},
 		{"kill", (*execution.Order).Kill},
@@ -698,7 +704,7 @@ func TestOrderCancelConfirmsMoreThanTheOrder(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 			o := mustOrder(t)(working(t, request(t)).Fill(fill(t, 3, "100")))
-			got, breaches, err := tt.cancel(o, units(12))
+			got, breaches, err := tt.cancel(o, confirms(12, "ref-0", 0))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -841,7 +847,7 @@ func TestIntentGuards(t *testing.T) {
 		}, execution.ErrInvalidOrder},
 		{"cancelling before acceptance on the broker's acceptance", func(t *testing.T) error {
 			t.Helper()
-			return errOf(intentIn(t, execution.StateRouted).CancelBeforeAccept(execution.EventBrokerAccept))
+			return errOf(intentIn(t, execution.StateRouted).CancelBeforeAccept(execution.EventBrokerAccept, confirms(0, "ref-0", 0)))
 		}, execution.ErrTransition},
 		{"auto-approving in approve_each", func(t *testing.T) error {
 			t.Helper()
