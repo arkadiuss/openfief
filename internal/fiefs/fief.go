@@ -58,11 +58,6 @@ type Fief struct {
 	// owner sees, a reconciliation mismatch whenever one of its breaches calls
 	// for one (SuspensionFor).
 	Suspension Suspension
-	// SuspendingLimit is the drawdown limit that suspended the fief, while it is
-	// suspended for SuspensionDrawdownLimit, and zero otherwise. It stays as it
-	// was when the limit is tightened since: a reactivation needs a limit wider
-	// than this one (D-267, P-75). It is stored with the fief.
-	SuspendingLimit kernel.Decimal
 	// Breaches is the fief's history of breaches, every one of them, in the
 	// order they were raised: those of one booking together, and those raised
 	// after it was suspended, which change its headline only from a lease
@@ -212,8 +207,7 @@ func (f *Fief) ChangeMode(to Mode, account Connection, by Approval) (Fief, Pendi
 	return next, f.Mode.EffectOf(to), nil
 }
 
-// Suspend suspends an active fief for one of D-239's causes, and keeps the
-// drawdown limit it has if that is the cause (SuspendingLimit).
+// Suspend suspends an active fief for one of D-239's causes.
 func (f *Fief) Suspend(why Suspension) (Fief, error) {
 	if !slices.Contains(Suspensions(), why) {
 		return Fief{}, fmt.Errorf("%w: unknown cause of a suspension", ErrInvalidFief)
@@ -223,9 +217,6 @@ func (f *Fief) Suspend(why Suspension) (Fief, error) {
 		return Fief{}, err
 	}
 	next.Suspension = why
-	if why == SuspensionDrawdownLimit {
-		next.SuspendingLimit = f.DrawdownLimit
-	}
 	return next, nil
 }
 
@@ -299,8 +290,7 @@ type ToppedUp struct {
 //
 // The drawdown limit the fief is active again with, r's or the one it had, must
 // be wider than its fall from its peak now, and for a fief suspended at its
-// drawdown limit wider than the one that suspended it too, whatever it was
-// tightened to since (SuspendingLimit, P-75), or the step fails with
+// drawdown limit wider than that limit too, or the step fails with
 // ErrLimitNotWider (D-267): the peak is never reset, so the fief would
 // otherwise be suspended again at once. That holds whatever suspended the fief,
 // and a top-up changes nothing about it, since it moves the peak with the value
@@ -517,9 +507,7 @@ func (f *Fief) reactivated(r *Reactivation) (Fief, error) {
 }
 
 // limitWidened fails with ErrLimitNotWider unless limit is wider than the fief's
-// fall now, and than the limit that suspended it if one did (D-267), or the
-// one it has if that is wider, which only a fief restored without its
-// SuspendingLimit can have.
+// fall now, and than the limit it has if that is what suspended it (D-267).
 func (f *Fief) limitWidened(limit kernel.Decimal, now *Valuation) error {
 	if now == nil {
 		return fmt.Errorf("%w: a reactivation needs the fief's peak and value", ErrInvalidAmount)
@@ -527,7 +515,7 @@ func (f *Fief) limitWidened(limit kernel.Decimal, now *Valuation) error {
 	if err := now.check(f.Budget.Lease().Currency()); err != nil {
 		return err
 	}
-	kept := f.Suspension == SuspensionDrawdownLimit && (limit.Cmp(f.SuspendingLimit) <= 0 || limit.Cmp(f.DrawdownLimit) <= 0)
+	kept := f.Suspension == SuspensionDrawdownLimit && limit.Cmp(f.DrawdownLimit) <= 0
 	if kept || now.fell(limit) {
 		return ErrLimitNotWider
 	}
@@ -636,7 +624,7 @@ func (f *Fief) move(event Event) (Fief, error) {
 	next := *f
 	next.State = to
 	if to != StateSuspended {
-		next.Suspension, next.SuspendingLimit = "", kernel.Decimal{}
+		next.Suspension = ""
 	}
 	return next, nil
 }

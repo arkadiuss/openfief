@@ -4,10 +4,10 @@
   "sourceFile": "internal/fiefs/fief.go",
   "symbol": "Fief.Suspend",
   "verdict": "keeps",
-  "note": "The causes are the same; suspending for the drawdown limit now also keeps the limit that did it.",
+  "note": "The causes are the same; suspending only stops keeping the limit that did it.",
   "statementHash": "sha256:e2b07aad6c9e8148b2dd406263cb31b62479b532594531d91b9b028a500946c4",
-  "codeHash": "sha256:8971059e2c418ecfc3c74396b7a5c84512e67275cb0cc6e3f2dfc7b01e8cd196",
-  "startLine": 217,
-  "endLine": 230,
-  "recordedAt": "2026-12-23T12:48:43.631Z"
+  "codeHash": "sha256:3e5ac9cf372708a0fba2e2afc9b7e446e0627651185131144140e7b230606814",
+  "startLine": 211,
+  "endLine": 221,
+  "recordedAt": "2026-12-23T13:00:04.497Z"
 }

@@ -4,10 +4,10 @@
   "sourceFile": "internal/fiefs/fief.go",
   "symbol": "Fief.limitWidened",
   "verdict": "keeps",
-  "note": "A stricter reading of the same rule: wider than the limit that suspended the fief, not than one it was tightened to since.",
+  "note": "Back to the check before: the new limit must be wider than the fief's current limit and its fall.",
   "statementHash": "sha256:7f54db680da0b5adc934115c07dce5f0d95d67b0dc156cb201835d3e0c494cab",
-  "codeHash": "sha256:01252774d7c3313a10377b6839f41ff51df679f89f47eb77e449635a079051a5",
-  "startLine": 523,
-  "endLine": 535,
-  "recordedAt": "2026-12-23T12:48:43.631Z"
+  "codeHash": "sha256:c8144044f3650c2c54db1a24afb034ea2e8e762f992a5ea9091e2fcad15ac667",
+  "startLine": 511,
+  "endLine": 523,
+  "recordedAt": "2026-12-23T13:00:04.497Z"
 }

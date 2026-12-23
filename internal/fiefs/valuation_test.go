@@ -298,61 +298,6 @@ func TestReactivationNeedsAWiderLimit(t *testing.T) {
 	}
 }
 
-// TestReactivationComparesWithTheSuspendingLimit checks that the limit a
-// reactivation must exceed is the one that suspended the fief, whatever it was
-// tightened to since (P-75): suspended at 20% and tightened to 10%, 15% and 20%
-// are refused and 21% isn't. A limit narrowed past the fall is itself the
-// suspending one (D-265), and the fief forgets it once active again.
-func TestReactivationComparesWithTheSuspendingLimit(t *testing.T) {
-	t.Parallel()
-	peak, fallen := valued(t, "1000", "1000"), valued(t, "1000", "800")
-	active := activeWith(t, &fiefs.Terms{DrawdownLimit: percent(20)})
-	atLimit, _, err := active.CheckDrawdown(fallen.Peak, fallen.Value)
-	if err != nil {
-		t.Fatal(err)
-	}
-	narrow := sweeping(10)
-	tightened, _, err := atLimit.ChangeSettings(&narrow, "", &fallen)
-	if err != nil {
-		t.Fatal(err)
-	}
-	narrowed, _, err := active.ChangeSettings(&narrow, "", &fallen)
-	if err != nil {
-		t.Fatal(err)
-	}
-	killed := then(t)(active.Suspend(fiefs.SuspensionKill))
-	tests := []struct {
-		name       string
-		fief       *fiefs.Fief
-		suspending int64
-		limit      int64
-		want       error
-	}{
-		{"tightened since, between the two", &tightened, 20, 15, fiefs.ErrLimitNotWider},
-		{"tightened since, the suspending limit", &tightened, 20, 20, fiefs.ErrLimitNotWider},
-		{"tightened since, wider than it", &tightened, 20, 21, nil},
-		{"suspended by the narrowing", &narrowed, 10, 10, fiefs.ErrLimitNotWider},
-		{"suspended by the narrowing, wider than it", &narrowed, 10, 11, nil},
-		{"killed", killed, 0, 5, nil},
-	}
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			t.Parallel()
-			if !tt.fief.SuspendingLimit.Equal(percent(tt.suspending)) {
-				t.Errorf("SuspendingLimit = %s; want %d", tt.fief.SuspendingLimit, tt.suspending)
-			}
-			to := sweeping(tt.limit)
-			got, _, err := tt.fief.ReapproveWith(&fiefs.Reactivation{Approval: "passkey-2", Account: fiefs.ConnectionTrading, Settings: &to, Now: &peak}, nil)
-			if !errors.Is(err, tt.want) {
-				t.Fatalf("err = %v; want %v", err, tt.want)
-			}
-			if !got.SuspendingLimit.IsZero() {
-				t.Errorf("SuspendingLimit = %s once active; want none", got.SuspendingLimit)
-			}
-		})
-	}
-}
-
 // TestReactivationCarriesModeAndSettings checks that one approval sets a
 // suspended fief's mode and settings, looser ones too (P-75), and that it is
 // refused without the approval, a valuation, settings a new fief could have or

@@ -4,10 +4,10 @@
   "sourceFile": "internal/fiefs/fief.go",
   "symbol": "Fief.Suspend",
   "verdict": "keeps",
-  "note": "Suspending still leaves the budget and holdings as they are; it only records the suspending limit besides.",
+  "note": "Suspending still leaves the budget and holdings as they are.",
   "statementHash": "sha256:0f2aa0ff6cee0884f26284f4bd570785b7c0fd8ce428e8726cba1f3a20757388",
-  "codeHash": "sha256:8971059e2c418ecfc3c74396b7a5c84512e67275cb0cc6e3f2dfc7b01e8cd196",
-  "startLine": 217,
-  "endLine": 230,
-  "recordedAt": "2026-12-23T12:48:43.631Z"
+  "codeHash": "sha256:3e5ac9cf372708a0fba2e2afc9b7e446e0627651185131144140e7b230606814",
+  "startLine": 211,
+  "endLine": 221,
+  "recordedAt": "2026-12-23T13:00:04.497Z"
 }
