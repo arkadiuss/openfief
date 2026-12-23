@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d245-1-a-kill-sells-nothing",
+  "sourceFile": "internal/fiefs/fief.go",
+  "symbol": "Fief.Suspend",
+  "verdict": "keeps",
+  "note": "Suspending for a kill still sells nothing; the added field is set for a drawdown suspension only.",
+  "statementHash": "sha256:f3fd5b071ccd95d62bca131493993db7f5b1a5979e68d08f0ec257ebbf1d87fd",
+  "codeHash": "sha256:8971059e2c418ecfc3c74396b7a5c84512e67275cb0cc6e3f2dfc7b01e8cd196",
+  "startLine": 217,
+  "endLine": 230,
+  "recordedAt": "2026-12-23T12:48:43.631Z"
+}

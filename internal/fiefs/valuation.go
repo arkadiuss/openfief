@@ -15,7 +15,8 @@ var (
 	ErrNoValue = errors.New("a fief whose value is zero takes no money")
 	// ErrLimitNotWider reports a reactivation whose drawdown limit is not
 	// wider than the fief's fall from its peak, or, for a fief suspended at its
-	// drawdown limit, than the limit it was suspended with (D-267).
+	// drawdown limit, than the limit that suspended it (Fief.SuspendingLimit,
+	// D-267).
 	ErrLimitNotWider = errors.New("the drawdown limit is not wide enough to reactivate the fief")
 )
 

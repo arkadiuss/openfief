@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d239-5-what-suspends-a-fief",
+  "sourceFile": "internal/fiefs/fief.go",
+  "symbol": "Fief.Suspend",
+  "verdict": "keeps",
+  "note": "The causes are the same; suspending for the drawdown limit now also keeps the limit that did it.",
+  "statementHash": "sha256:e2b07aad6c9e8148b2dd406263cb31b62479b532594531d91b9b028a500946c4",
+  "codeHash": "sha256:8971059e2c418ecfc3c74396b7a5c84512e67275cb0cc6e3f2dfc7b01e8cd196",
+  "startLine": 217,
+  "endLine": 230,
+  "recordedAt": "2026-12-23T12:48:43.631Z"
+}
