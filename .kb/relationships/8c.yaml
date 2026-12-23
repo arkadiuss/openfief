@@ -1385,3 +1385,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0d4f05f3f580
+  - type: executable_for
+    from: SYM-gateway-execution-reconcile-test-atbroker
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-23T21:05:48.934Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a13765b1ca0b

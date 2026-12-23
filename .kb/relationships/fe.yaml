@@ -937,3 +937,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-252a8d90a458
+  - type: covered_by
+    from: SYM-gateway-execution-reconcile-sent-sameterms
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-23T21:08:40.298Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-215ee6b56abe
+  - type: implements
+    from: SYM-gateway-execution-reconcile-sent-sameterms
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:08:40.334Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e6446748025

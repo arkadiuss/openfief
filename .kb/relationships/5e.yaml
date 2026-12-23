@@ -1448,3 +1448,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4d42cda9d07a
+  - type: verified_by
+    from: SCEN-execution-reconciled-with-broker
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-23T21:05:33.966Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ced33ba37416

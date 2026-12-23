@@ -276172,3 +276172,506 @@ symbols:
         target: TEST-execution-broker-connection
       - type: implements
         target: REQ-execution-simulated-broker
+  - id: SYM-gateway-execution-reconcile-test-sentorder
+    title: sentOrder
+    status: active
+    sourceFile: internal/execution/reconcile_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:05:38.410Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-with-broker
+  - id: SYM-gateway-execution-reconcile-test-atbroker
+    title: atBroker
+    status: active
+    sourceFile: internal/execution/reconcile_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:05:45.179Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-with-broker
+  - id: SYM-gateway-execution-reconcile-test-kinds
+    title: kinds
+    status: active
+    sourceFile: internal/execution/reconcile_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:05:52.132Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-with-broker
+  - id: SYM-gateway-execution-reconcile-test-testcompareorders
+    title: TestCompareOrders
+    status: active
+    sourceFile: internal/execution/reconcile_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:05:59.204Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-with-broker
+  - id: SYM-gateway-execution-reconcile-test-checkorder
+    title: checkOrder
+    status: active
+    sourceFile: internal/execution/reconcile_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:06:05.793Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-with-broker
+  - id: SYM-gateway-execution-reconcile-test-testtwoordersunderonereferencediffer
+    title: TestTwoOrdersUnderOneReferenceDiffer
+    status: active
+    sourceFile: internal/execution/reconcile_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:06:12.297Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-with-broker
+  - id: SYM-gateway-execution-reconcile-test-account
+    title: account
+    status: active
+    sourceFile: internal/execution/reconcile_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:06:18.719Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-with-broker
+  - id: SYM-gateway-execution-reconcile-test-share
+    title: share
+    status: active
+    sourceFile: internal/execution/reconcile_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:06:25.239Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-with-broker
+  - id: SYM-gateway-execution-reconcile-test-testcompareaccounts
+    title: TestCompareAccounts
+    status: active
+    sourceFile: internal/execution/reconcile_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:06:31.863Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-with-broker
+  - id: SYM-gateway-execution-reconcile-test-testfiefwithnothingintheaccountlacksnothing
+    title: TestFiefWithNothingInTheAccountLacksNothing
+    status: active
+    sourceFile: internal/execution/reconcile_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:06:38.400Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-with-broker
+  - id: SYM-gateway-execution-reconcile-test-testjudgeconfirmswhatstays
+    title: TestJudgeConfirmsWhatStays
+    status: active
+    sourceFile: internal/execution/reconcile_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:06:45.156Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-with-broker
+  - id: SYM-gateway-execution-reconcile-test-testunspentneedswhatreservationsmayspend
+    title: TestUnspentNeedsWhatReservationsMaySpend
+    status: active
+    sourceFile: internal/execution/reconcile_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:06:51.763Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-with-broker
+  - id: SYM-gateway-execution-reconcile-test-testexplainedkinds
+    title: TestExplainedKinds
+    status: active
+    sourceFile: internal/execution/reconcile_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:06:58.733Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-with-broker
+  - id: SYM-gateway-execution-reconcile-reportedstate
+    title: ReportedState
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:07:05.258Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-reconciled-with-broker
+  - id: SYM-gateway-execution-reconcile-reportedorder
+    title: ReportedOrder
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:07:11.587Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-reconciled-with-broker
+  - id: SYM-gateway-execution-reconcile-figures
+    title: Figures
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:07:17.695Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-reconciled-with-broker
+  - id: SYM-gateway-execution-reconcile-share
+    title: Share
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:07:23.376Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-reconciled-with-broker
+  - id: SYM-gateway-execution-reconcile-sent
+    title: Sent
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:07:29.115Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-reconciled-with-broker
+  - id: SYM-gateway-execution-reconcile-books
+    title: Books
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:07:34.955Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-reconciled-with-broker
+  - id: SYM-gateway-execution-reconcile-unspentof
+    title: UnspentOf
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:07:40.461Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-reconciled-with-broker
+  - id: SYM-gateway-execution-reconcile-differencekind
+    title: DifferenceKind
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:07:46.952Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-reconciled-with-broker
+  - id: SYM-gateway-execution-reconcile-differencekinds
+    title: DifferenceKinds
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:07:53.658Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-reconciled-with-broker
+  - id: SYM-gateway-execution-reconcile-differencekind-explained
+    title: DifferenceKind.Explained
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:08:00.258Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-reconciled-with-broker
+  - id: SYM-gateway-execution-reconcile-difference
+    title: Difference
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:08:06.630Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-reconciled-with-broker
+  - id: SYM-gateway-execution-reconcile-difference-key
+    title: Difference.key
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:08:13.224Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-reconciled-with-broker
+  - id: SYM-gateway-execution-reconcile-compare
+    title: Compare
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:08:18.900Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-reconciled-with-broker
+  - id: SYM-gateway-execution-reconcile-sent-matches
+    title: Sent.Matches
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:08:24.646Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-reconciled-with-broker
+  - id: SYM-gateway-execution-reconcile-sent-compare
+    title: Sent.compare
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:08:30.754Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-reconciled-with-broker
+  - id: SYM-gateway-execution-reconcile-sent-sameterms
+    title: Sent.sameTerms
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:08:37.105Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-reconciled-with-broker
+  - id: SYM-gateway-execution-reconcile-sent-comparefilled
+    title: Sent.compareFilled
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:08:42.941Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-reconciled-with-broker
+  - id: SYM-gateway-execution-reconcile-sent-unsure
+    title: Sent.unsure
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:08:48.943Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-reconciled-with-broker
+  - id: SYM-gateway-execution-reconcile-books-compareunits
+    title: Books.compareUnits
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:08:54.749Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-reconciled-with-broker
+  - id: SYM-gateway-execution-reconcile-books-comparecash
+    title: Books.compareCash
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:09:00.965Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-reconciled-with-broker
+  - id: SYM-gateway-execution-reconcile-instruments
+    title: instruments
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:09:07.508Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-reconciled-with-broker
+  - id: SYM-gateway-execution-reconcile-patience
+    title: Patience
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:09:13.846Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-reconciled-with-broker
+  - id: SYM-gateway-execution-reconcile-finding
+    title: Finding
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:09:19.455Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-reconciled-with-broker
+  - id: SYM-gateway-execution-reconcile-judge
+    title: Judge
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:09:26.482Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-reconciled-with-broker
+  - id: SYM-gateway-execution-reconcile-finding-confirmedin
+    title: Finding.ConfirmedIn
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
+      recorded_at: 2026-12-23T21:09:34.217Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-reconciled-with-broker

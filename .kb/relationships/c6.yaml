@@ -1280,3 +1280,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d788e34b07e6
+  - type: covered_by
+    from: SYM-gateway-execution-reconcile-difference-key
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-23T21:08:16.261Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf0a1b686f49
+  - type: implements
+    from: SYM-gateway-execution-reconcile-difference-key
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:08:16.304Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-164ae832f729

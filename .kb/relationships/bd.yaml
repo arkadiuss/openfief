@@ -1252,3 +1252,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d1d20c58a65f
+  - type: covered_by
+    from: SYM-gateway-execution-reconcile-reportedorder
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-23T21:07:15.141Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5cb09775091f
+  - type: implements
+    from: SYM-gateway-execution-reconcile-reportedorder
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:07:15.211Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b0a64f99441
+  - type: covered_by
+    from: SYM-gateway-execution-reconcile-sent-matches
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-23T21:08:27.824Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4c58acdc6ba
+  - type: implements
+    from: SYM-gateway-execution-reconcile-sent-matches
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:08:27.864Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52c40c20de21

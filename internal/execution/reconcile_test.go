@@ -1,0 +1,244 @@
+package execution_test
+
+import (
+	"slices"
+	"testing"
+	"time"
+
+	"github.com/arkadiuss/openfief/internal/execution"
+	"github.com/arkadiuss/openfief/internal/fiefs"
+	"github.com/arkadiuss/openfief/internal/kernel"
+	"github.com/arkadiuss/openfief/internal/ledger"
+)
+
+// sentOrder is a buy of 10 units at 100 PLN, open, with filled units booked.
+func sentOrder(t *testing.T, filled int64) execution.Sent {
+	t.Helper()
+	return execution.Sent{
+		Ref: "ref-1", Intent: "intent-1", Fief: "fief-1", Instrument: instrument(t), Side: execution.SideBuy,
+		Quantity: units(10), Limit: pln(t, "100"), Open: true, Filled: units(filled),
+	}
+}
+
+// atBroker is the order s as the broker has it, with filled units filled.
+func atBroker(s *execution.Sent, state execution.ReportedState, filled int64) execution.ReportedOrder {
+	return execution.ReportedOrder{Ref: s.Ref, Instrument: s.Instrument, Side: s.Side, Quantity: s.Quantity, Limit: s.Limit, Filled: units(filled), State: state}
+}
+
+// kinds returns the differences' kinds.
+func kinds(found []execution.Difference) []execution.DifferenceKind {
+	out := make([]execution.DifferenceKind, 0, len(found))
+	for i := range found {
+		out = append(out, found[i].Kind)
+	}
+	return out
+}
+
+func TestCompareOrders(t *testing.T) {
+	t.Parallel()
+	const open, filled, cancelled = execution.ReportedOpen, execution.ReportedFilled, execution.ReportedCancelled
+	done := func(s *execution.Sent) { s.Open = false }
+	for name, tt := range map[string]struct {
+		booked int64
+		change func(*execution.Sent)
+		state  execution.ReportedState // Empty for an order the broker doesn't know.
+		has    int64
+		report func(*execution.ReportedOrder)
+		want   execution.DifferenceKind
+	}{
+		"agree, open":                    {booked: 4, state: open, has: 4},
+		"agree, filled":                  {booked: 10, change: done, state: filled, has: 10},
+		"agree, forgotten once done":     {booked: 10, change: done},
+		"filled more than booked":        {booked: 4, state: open, has: 6, want: execution.DiffUnreportedFill},
+		"filled whole and not booked":    {state: filled, has: 10, want: execution.DiffUnreportedFill},
+		"filled after the end":           {booked: 4, change: done, state: cancelled, has: 5, want: execution.DiffUnreportedFill},
+		"booked more than filled":        {booked: 6, state: open, has: 4, want: execution.DiffOverbooked},
+		"booked lately":                  {booked: 6, change: func(s *execution.Sent) { s.Late = units(2) }, state: open, has: 4},
+		"booked lately and more":         {booked: 6, change: func(s *execution.Sent) { s.Late = units(1) }, state: open, has: 4, want: execution.DiffOverbooked},
+		"cancel confirmed more":          {booked: 4, change: func(s *execution.Sent) { s.Open, s.Pending = false, units(2) }, state: cancelled, has: 4, want: execution.DiffMissingFill},
+		"settled by the owner":           {booked: 4, change: func(s *execution.Sent) { s.Open, s.Settled = false, true }, state: cancelled, has: 6},
+		"cancelled and not told":         {booked: 4, state: cancelled, has: 4, want: execution.DiffUnreportedEnd},
+		"unknown to the broker":          {want: execution.DiffUnknownOrder},
+		"done here and open there":       {change: done, state: open, want: execution.DiffStillOpen},
+		"another quantity":               {state: open, report: func(o *execution.ReportedOrder) { o.Quantity = units(11) }, want: execution.DiffOtherTerms},
+		"another limit":                  {state: open, report: func(o *execution.ReportedOrder) { o.Limit = pln(t, "101") }, want: execution.DiffOtherTerms},
+		"another side":                   {state: open, report: func(o *execution.ReportedOrder) { o.Side = execution.SideSell }, want: execution.DiffOtherTerms},
+		"another instrument":             {state: open, report: func(o *execution.ReportedOrder) { o.Instrument = ledger.Instrument{Symbol: "OTHER"} }, want: execution.DiffOtherTerms},
+		"another quantity, and overdone": {booked: 4, state: open, report: func(o *execution.ReportedOrder) { o.Quantity = units(11) }, want: execution.DiffOtherTerms},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			s := sentOrder(t, tt.booked)
+			if tt.change != nil {
+				tt.change(&s)
+			}
+			o := atBroker(&s, tt.state, tt.has)
+			if tt.report != nil {
+				tt.report(&o)
+			}
+			checkOrder(t, &s, &o, tt.want)
+		})
+	}
+}
+
+// checkOrder fails the test unless the order s, which the broker has as o, or not
+// at all when o has no state, differs by want alone.
+func checkOrder(t *testing.T, s *execution.Sent, o *execution.ReportedOrder, want execution.DifferenceKind) {
+	t.Helper()
+	f := &execution.Figures{}
+	if o.State != "" {
+		f.Orders = append(f.Orders, *o)
+	}
+	got := kinds(execution.Compare(&execution.Books{Sent: []execution.Sent{*s}}, f))
+	if want == "" && len(got) != 0 || want != "" && !slices.Equal(got, []execution.DifferenceKind{want}) {
+		t.Errorf("found %v, want %q", got, want)
+	}
+	if match := s.Matches(f.Orders); match != (want == "" && !s.Open && s.Late.IsZero()) {
+		t.Errorf("the order matches: %t", match)
+	}
+}
+
+func TestTwoOrdersUnderOneReferenceDiffer(t *testing.T) {
+	t.Parallel()
+	s := sentOrder(t, 0)
+	o := atBroker(&s, execution.ReportedOpen, 0)
+	found := execution.Compare(&execution.Books{Sent: []execution.Sent{s}}, &execution.Figures{Orders: []execution.ReportedOrder{o, o}})
+	if got := kinds(found); !slices.Equal(got, []execution.DifferenceKind{execution.DiffDuplicateOrder}) {
+		t.Errorf("found %v, want the two orders", got)
+	}
+}
+
+// account is what the broker has: units of the test instrument and cash.
+func account(t *testing.T, held int64, cash string, orders ...execution.ReportedOrder) *execution.Figures {
+	t.Helper()
+	m := pln(t, cash)
+	return &execution.Figures{
+		Orders: orders, Units: map[ledger.Instrument]kernel.Quantity{instrument(t): units(held)}, Cash: map[kernel.Currency]kernel.Money{m.Currency(): m},
+	}
+}
+
+// share is a fief's units of the test instrument and unspent cash.
+func share(t *testing.T, fief fiefs.ID, held int64, unspent string) execution.Share {
+	t.Helper()
+	return execution.Share{Fief: fief, Units: map[ledger.Instrument]kernel.Quantity{instrument(t): units(held)}, Unspent: pln(t, unspent)}
+}
+
+// TestCompareAccounts checks that only what the account lacks is a difference,
+// and what is on its way isn't.
+func TestCompareAccounts(t *testing.T) {
+	t.Parallel()
+	two := []execution.Share{share(t, "fief-1", 6, "500"), share(t, "fief-2", 4, "300")}
+	sale := sentOrder(t, 1)
+	sale.Side = execution.SideSell
+	soldMore := atBroker(&sale, execution.ReportedOpen, 3)
+	lateBuy := sentOrder(t, 5)
+	lateBuy.Late = units(5)
+	lateSale := sentOrder(t, 5)
+	lateSale.Side, lateSale.Late, lateSale.Brought = execution.SideSell, units(5), pln(t, "499")
+	units2 := []execution.DifferenceKind{execution.DiffMissingUnits, execution.DiffMissingUnits}
+	cash2 := []execution.DifferenceKind{execution.DiffMissingCash, execution.DiffMissingCash}
+	for name, tt := range map[string]struct {
+		sent    []execution.Sent
+		figures *execution.Figures
+		want    []execution.DifferenceKind
+	}{
+		"exactly the fiefs'":           {figures: account(t, 10, "800")},
+		"the owner's own above":        {figures: account(t, 90, "70000")},
+		"units missing":                {figures: account(t, 9, "800"), want: units2},
+		"cash missing":                 {figures: account(t, 10, "799.99"), want: cash2},
+		"no cash at all":               {figures: &execution.Figures{Units: account(t, 10, "0").Units}, want: cash2},
+		"a sale not reported yet":      {sent: []execution.Sent{sale}, figures: account(t, 8, "800", soldMore), want: []execution.DifferenceKind{execution.DiffUnreportedFill}},
+		"more gone than the sale sold": {sent: []execution.Sent{sale}, figures: account(t, 7, "800", soldMore), want: append([]execution.DifferenceKind{execution.DiffUnreportedFill}, units2...)},
+		"a buy not in the figures yet": {sent: []execution.Sent{lateBuy}, figures: account(t, 5, "800", atBroker(&lateBuy, execution.ReportedOpen, 5))},
+		"a sale's cash not there yet":  {sent: []execution.Sent{lateSale}, figures: account(t, 10, "301", atBroker(&lateSale, execution.ReportedOpen, 5))},
+		"less than without it":         {sent: []execution.Sent{lateSale}, figures: account(t, 10, "300", atBroker(&lateSale, execution.ReportedOpen, 5)), want: cash2},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			found := execution.Compare(&execution.Books{Shares: two, Sent: tt.sent}, tt.figures)
+			if got := kinds(found); !slices.Equal(got, tt.want) {
+				t.Errorf("found %v, want %v", got, tt.want)
+			}
+		})
+	}
+}
+
+// TestFiefWithNothingInTheAccountLacksNothing checks that a shortage is only of
+// the fiefs that have what is short.
+func TestFiefWithNothingInTheAccountLacksNothing(t *testing.T) {
+	t.Parallel()
+	b := &execution.Books{Shares: []execution.Share{share(t, "fief-1", 6, "0"), {Fief: "fief-2", Unspent: pln(t, "300")}}}
+	for _, d := range execution.Compare(b, account(t, 0, "0")) {
+		if want := map[execution.DifferenceKind]fiefs.ID{execution.DiffMissingUnits: "fief-1", execution.DiffMissingCash: "fief-2"}[d.Kind]; d.Fief != want {
+			t.Errorf("%s is %s's, want %s's", d.Kind, d.Fief, want)
+		}
+	}
+}
+
+func TestJudgeConfirmsWhatStays(t *testing.T) {
+	t.Parallel()
+	at := time.Date(2026, 12, 1, 12, 0, 0, 0, time.UTC)
+	patience := execution.Patience{Confirm: 20 * time.Second, InFlight: 2 * time.Minute}
+	missing := func(has, broker int64) execution.Difference {
+		return execution.Difference{Kind: execution.DiffMissingUnits, Fief: "fief-1", Ledger: units(has).Decimal(), Broker: units(broker).Decimal()}
+	}
+	late := execution.Difference{Kind: execution.DiffUnreportedFill, Fief: "fief-1", Intent: "i", Ledger: units(2).Decimal(), Broker: units(3).Decimal()}
+	more := late
+	more.Broker = units(9).Decimal()
+	booked := late
+	booked.Ledger = units(3).Decimal()
+	for name, tt := range map[string]struct {
+		first, then execution.Difference
+		after       time.Duration
+		confirmed   bool
+	}{
+		"too soon":                        {missing(10, 6), missing(10, 6), 19 * time.Second, false},
+		"long enough":                     {missing(10, 6), missing(10, 6), 20 * time.Second, true},
+		"the same lack of other figures":  {missing(10, 6), missing(12, 8), time.Hour, true},
+		"another lack":                    {missing(10, 6), missing(10, 5), time.Hour, false},
+		"a late fill, in time":            {late, late, 119 * time.Second, false},
+		"a late fill, too late":           {late, late, 2 * time.Minute, true},
+		"a late fill, and another behind": {late, more, 2 * time.Minute, true},
+		"a late fill, and one booked":     {late, booked, time.Hour, false},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			first := execution.Judge([]execution.Difference{tt.first}, nil, at, patience)
+			if len(first) != 1 || first[0].Confirmed || !first[0].Since.Equal(at) {
+				t.Fatalf("seen once: %+v", first)
+			}
+			then := execution.Judge([]execution.Difference{tt.then}, first, at.Add(tt.after), patience)
+			if then[0].Confirmed != tt.confirmed {
+				t.Errorf("confirmed: %t, want %t", then[0].Confirmed, tt.confirmed)
+			}
+			if then[0].ConfirmedIn(first) || then[0].ConfirmedIn(then) != tt.confirmed {
+				t.Error("it isn't confirmed where it was")
+			}
+		})
+	}
+}
+
+// TestUnspentNeedsWhatReservationsMaySpend checks that what open orders hold
+// isn't expected in the account.
+func TestUnspentNeedsWhatReservationsMaySpend(t *testing.T) {
+	t.Parallel()
+	f := activeFief(t)
+	lease, used := f.Budget.Lease().Amount(), f.Budget.Usage()
+	want := lease.Amount().Sub(used.Reserved.Amount()).Sub(used.Cost.Amount()).Sub(used.Shortfall.Amount())
+	if got := execution.UnspentOf(&f.Budget); got.Amount().Cmp(want) != 0 || !got.Currency().Equal(lease.Currency()) {
+		t.Errorf("unspent is %s, want %s", got.Amount(), want)
+	}
+}
+
+func TestExplainedKinds(t *testing.T) {
+	t.Parallel()
+	var explained []execution.DifferenceKind
+	for _, k := range execution.DifferenceKinds() {
+		if k.Explained() {
+			explained = append(explained, k)
+		}
+	}
+	if want := []execution.DifferenceKind{execution.DiffUnreportedFill, execution.DiffMissingFill, execution.DiffUnreportedEnd}; !slices.Equal(explained, want) {
+		t.Errorf("explained: %v, want %v", explained, want)
+	}
+}

@@ -1511,3 +1511,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-543c2f66a5b8
+  - type: executable_for
+    from: SYM-gateway-execution-reconcile-test-testunspentneedswhatreservationsmayspend
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-23T21:06:55.124Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41274e8d824e
