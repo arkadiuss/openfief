@@ -188,7 +188,7 @@ func (l *BudgetLedger) commit(ctx context.Context, s *step, out *Outcome) error 
 		if err := l.store.Save(ctx, p, at); err != nil {
 			return fmt.Errorf("storing the intent: %w", err)
 		}
-		if p.Intent.State == execution.StateReleased {
+		if p.Intent.State == execution.StateReleased && p.Order == nil {
 			out.Released = append(out.Released, p.Intent.ID)
 		}
 	}
@@ -235,10 +235,11 @@ func (s *step) events(at time.Time) []fiefsapp.Event {
 	return out
 }
 
-// event returns what p is now: the state of its order once it has one.
+// event returns what p is now: the state of its order once it has one, but for
+// an intent released with its order cancelled and nothing of it filled.
 func (p *Placed) event(by fiefs.Approval) fiefsapp.Event {
 	kind := "intent." + string(p.Intent.State)
-	if p.Order != nil {
+	if p.Order != nil && (p.Intent.State != execution.StateReleased || !p.Order.Filled().IsZero()) {
 		kind = "order." + string(p.Order.State)
 	}
 	return fiefsapp.Event{Kind: kind, Intent: string(p.Intent.ID), Approval: by}

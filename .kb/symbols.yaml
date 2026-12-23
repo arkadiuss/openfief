@@ -272531,3 +272531,94 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-execution-mode
+  - id: SYM-m1-cmd-core-budgetledger-fills-test-testcancelledorderwithnothingfilledisreleased
+    title: TestCancelledOrderWithNothingFilledIsReleased
+    status: active
+    sourceFile: cmd/core/budgetledger_fills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T16:25:49.170Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-fills-test-ledgerfixture-wantsettled
+    title: ledgerFixture.wantSettled
+    status: active
+    sourceFile: cmd/core/budgetledger_fills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T16:25:56.049Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-fills-test-testorderafterarejectionissettled
+    title: TestOrderAfterARejectionIsSettled
+    status: active
+    sourceFile: cmd/core/budgetledger_fills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T16:26:02.043Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-fills-test-testfillwithinitsmoneyisbookedwiththeexitunchecked
+    title: TestFillWithinItsMoneyIsBookedWithTheExitUnchecked
+    status: active
+    sourceFile: cmd/core/budgetledger_fills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T16:26:07.808Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-fills-test-testcommittedordertakesafillitscancelconfirmed
+    title: TestCommittedOrderTakesAFillItsCancelConfirmed
+    status: active
+    sourceFile: cmd/core/budgetledger_fills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T16:26:13.217Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-fills-test-testsuspendedfiefoveritsleasesellseverything
+    title: TestSuspendedFiefOverItsLeaseSellsEverything
+    status: active
+    sourceFile: cmd/core/budgetledger_fills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T16:26:18.523Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-fills-test-ledgerfixture-sellall
+    title: ledgerFixture.sellAll
+    status: active
+    sourceFile: cmd/core/budgetledger_fills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T16:26:24.211Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-execution-app-orders-placed-settle
+    title: Placed.settle
+    status: active
+    sourceFile: internal/execution/app/orders.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T16:26:30.343Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-lifecycle

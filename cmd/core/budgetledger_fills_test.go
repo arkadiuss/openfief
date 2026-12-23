@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"errors"
 	"slices"
 	"strings"
@@ -8,8 +9,12 @@ import (
 
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
+	"github.com/arkadiuss/openfief/internal/execution/brokertest"
+	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
+	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
@@ -147,6 +152,9 @@ func (l *lateFill) check(t *testing.T, got *executionapp.Booked) {
 	if got.Repeated || got.OutsideFief != (l.why == executionapp.WhyOutsideFief) || got.Unexplained != (l.why == executionapp.WhyUnexplained) {
 		t.Errorf("the fill left %+v (repeated: %t), want it told as %q", got.Outcome, got.Repeated, l.why)
 	}
+	if len(got.Released) != 0 {
+		t.Errorf("the fill is said to have released %v", got.Released)
+	}
 	if l.booked && !slices.Equal(got.Booking.Breaches, l.breaches) {
 		t.Errorf("the fill breached %v, want %v", got.Booking.Breaches, l.breaches)
 	}
@@ -187,6 +195,188 @@ func (f *ledgerFixture) checkKept(t *testing.T, want *lateFill) {
 	if n := one[int](t, f, "SELECT count(*) FROM river.river_job WHERE args->'event'->>'Kind' = $1 AND args->'event'->>'Fill' = 'exec-late'", event); n != 1 {
 		t.Errorf("%d %s events name the fill, want 1", n, event)
 	}
+}
+
+// TestCancelledOrderWithNothingFilledIsReleased checks that settling such an
+// order releases its intent and its reservation once, that a late fill is still
+// booked with its breaches, and that the order can then be settled (D-249).
+func TestCancelledOrderWithNothingFilledIsReleased(t *testing.T) {
+	t.Parallel()
+	for name, cancel := range map[string]func(*testing.T, *ledgerFixture) execution.IntentID{
+		"accepted": cancelled,
+		"killed before the acceptance": func(t *testing.T, f *ledgerFixture) execution.IntentID {
+			t.Helper()
+			i := f.route(t, "fief-1", "buy-1", execution.SideBuy, 2)
+			_, err := f.ledger.ConfirmCancel(t.Context(), i.ID, executionapp.Cancellation{Event: execution.EventKill})
+			noErr(t, "killing", err)
+			return i.ID
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := newLedgerFixture(t)
+			f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+			i := cancel(t, f)
+			_, err := f.ledger.Settle(t.Context(), i)
+			noErr(t, "settling", err)
+			f.wantSettled(t, "released cancelled", "0 0 0 0")
+			if _, err = f.ledger.Settle(t.Context(), i); !errors.Is(err, execution.ErrTransition) {
+				t.Errorf("settling again with nothing new: %v, want ErrTransition", err)
+			}
+			late, err := f.fill(t, i, f.fillOf(t, "exec-late", 1))
+			noErr(t, "filling late", err)
+			if want := []fiefs.Breach{fiefs.BreachPastOrder, fiefs.BreachPastReservation}; !slices.Equal(late.Booking.Breaches, want) {
+				t.Errorf("the late fill breached %v, want %v", late.Booking.Breaches, want)
+			}
+			_, err = f.ledger.Settle(t.Context(), i)
+			noErr(t, "settling after the late fill", err)
+			f.wantSettled(t, "released committed", "0 100 1 1")
+			if got := f.events(t, "fief-1"); got[len(got)-1] != "order.committed" || slices.Index(got, "intent.released") < 0 {
+				t.Errorf("events are %v, want the release, then the commit last", got)
+			}
+		})
+	}
+}
+
+// wantSettled checks the states of buy-1 and its order, that its reservation was
+// released once, and the fief's usage.
+func (f *ledgerFixture) wantSettled(t *testing.T, states, usage string) {
+	t.Helper()
+	if got := one[string](t, f, "SELECT i.state || ' ' || o.state FROM execution.intent i JOIN execution.broker_order o USING (intent_id)"); got != states {
+		t.Errorf("the intent and its order are %s, want %s", got, states)
+	}
+	if n := one[int](t, f, "SELECT count(*) FROM fiefs.reservation WHERE released_at IS NOT NULL"); n != 1 {
+		t.Errorf("%d reservations are released, want 1", n)
+	}
+	if got := f.usage(t, "fief-1"); got != usage {
+		t.Errorf("usage is %s, want %s", got, usage)
+	}
+}
+
+// TestOrderAfterARejectionIsSettled checks that an order the broker filled after
+// rejecting it is settled though its reservation is long released.
+func TestOrderAfterARejectionIsSettled(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	i := f.route(t, "fief-1", "buy-1", execution.SideBuy, 1)
+	_, err := f.ledger.BrokerReject(t.Context(), i.ID)
+	noErr(t, "rejecting", err)
+	_, err = f.fill(t, i.ID, f.fillOf(t, "exec-1", 1))
+	noErr(t, "filling", err)
+	_, err = f.ledger.Settle(t.Context(), i.ID)
+	noErr(t, "settling", err)
+	f.wantSettled(t, "released committed", "0 100 1 1")
+}
+
+// TestFillWithinItsMoneyIsBookedWithTheExitUnchecked checks that a fill of more
+// units than its order, for less than its reservation holds, is booked while the
+// fees can't be read, and that its fief reads back.
+func TestFillWithinItsMoneyIsBookedWithTheExitUnchecked(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	i := f.place(t, "fief-1", "buy-1", execution.SideBuy, 2)
+	f.sources.down = "fees"
+	fill := f.fillOf(t, "exec-1", 3)
+	fill.Price = zloty(t, "50")
+	got, err := f.fill(t, i, fill)
+	noErr(t, "filling", err)
+	want := []fiefs.Breach{fiefs.BreachPastOrder, fiefs.BreachPastReservation, fiefs.BreachFeeNotChecked}
+	if !slices.Equal(got.Booking.Breaches, want) || len(f.get(t, "fief-1").Fief.Breaches) != len(want) {
+		t.Errorf("the fill breached %v, want %v, all of them stored", got.Booking.Breaches, want)
+	}
+}
+
+// TestCommittedOrderTakesAFillItsCancelConfirmed checks that the store keeps a
+// committed order whose cancel confirmed more than is booked, and that a fill
+// within that raises no breach.
+func TestCommittedOrderTakesAFillItsCancelConfirmed(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	i := f.place(t, "fief-1", "buy-1", execution.SideBuy, 2)
+	_, err := f.ledger.ConfirmCancel(t.Context(), i, executionapp.Cancellation{Event: execution.EventCancel, Filled: quantity(1)})
+	noErr(t, "cancelling", err)
+	if _, err = f.ledger.Settle(t.Context(), i); !errors.Is(err, execution.ErrFillsPending) {
+		t.Errorf("settling before the confirmed fill came: %v, want ErrFillsPending", err)
+	}
+	// No use case leaves an order so; the row stands for one that did.
+	_, err = f.pool.Exec(t.Context(), "UPDATE execution.broker_order SET state = 'committed'")
+	noErr(t, "committing by hand", err)
+	got, err := f.fill(t, i, f.fillOf(t, "exec-1", 1))
+	noErr(t, "filling", err)
+	if len(got.Booking.Breaches) != 0 || got.Fief != fiefs.StateActive {
+		t.Errorf("the fill breached %v and left the fief %s, want none and active", got.Booking.Breaches, got.Fief)
+	}
+}
+
+// TestSuspendedFiefOverItsLeaseSellsEverything checks that a fief late fills took
+// past its lease reads back, and that the owner's sell-all sells every holding of
+// it (D-266).
+func TestSuspendedFiefOverItsLeaseSellsEverything(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	ins, err := brokertest.Instruments(2)
+	noErr(t, "the instruments", err)
+	f.sources.params[execution.RuleAllowList][execution.ParamISINs] = ins[0].ISIN.String() + "," + ins[1].ISIN.String()
+	f.open(t, "fief-1", "1000", fiefs.ModeAutotrade)
+	f.buy(t, "fief-1", "buy-1", 4)
+	f.in = ins[1]
+	f.buy(t, "fief-1", "buy-2", 4)
+	late, err := f.fill(t, "buy-2", f.fillOf(t, "exec-late", 3))
+	noErr(t, "filling late", err)
+	if late.Fief != fiefs.StateSuspended || !slices.Contains(late.Booking.Breaches, fiefs.BreachPastLease) {
+		t.Fatalf("the late fill left the fief %s with %v, want it suspended past its lease", late.Fief, late.Booking.Breaches)
+	}
+	for _, i := range f.sellAll(t) {
+		_, err = f.ledger.Accept(t.Context(), i.ID, orderOf(&i))
+		noErr(t, "accepting", err)
+		fill := f.fillOf(t, "exec-"+string(i.ID), 1)
+		fill.Quantity, fill.Price = i.Quantity, i.Limit
+		sold, bad := f.fill(t, i.ID, fill)
+		noErr(t, "selling", bad)
+		if len(sold.Booking.Breaches) != 0 {
+			t.Errorf("the sale breached %v", sold.Booking.Breaches)
+		}
+		_, err = f.ledger.Settle(t.Context(), i.ID)
+		noErr(t, "settling", err)
+	}
+	r := f.get(t, "fief-1")
+	if u := r.Fief.Budget.Usage(); len(r.Lots) != 0 || !u.Cost.IsZero() || !u.Reserved.IsZero() || !u.ExitReserve.IsZero() {
+		t.Errorf("sold out, the fief has %d lots and uses %s", len(r.Lots), f.usage(t, "fief-1"))
+	}
+}
+
+// sellAll stores the owner's sell-all of fief-1 as its use case will, which isn't
+// built yet, and returns its two routed intents.
+func (f *ledgerFixture) sellAll(t *testing.T) []execution.Intent {
+	t.Helper()
+	store, intents := fiefspg.New(joined(f.pool)), executionpg.New(joined(f.pool))
+	var out []execution.Intent
+	err := store.InTx(t.Context(), func(ctx context.Context) error {
+		r, err := store.Lock(ctx, "fief-1")
+		noErr(t, "locking", err)
+		quotes := map[ledger.Instrument]fiefs.Quote{}
+		for i := range r.Lots {
+			quotes[r.Lots[i].Instrument] = *f.sources.market.Quote
+		}
+		next, sales, unpriced, err := execution.SellAll(&r.Fief, &fiefs.SellAllRequest{
+			ID: "sell-all-1", Approval: ownerApproval, BelowPercent: kernel.NewDecimal(3, 0), Quotes: quotes,
+		}, fiefs.ConnectionTrading, brokertest.FlatFee{Amount: f.sources.fee})
+		noErr(t, "selling all", err)
+		if len(sales) != 2 || len(unpriced) != 0 {
+			t.Errorf("the sell-all makes %d sales and leaves %d holdings, want both sold", len(sales), len(unpriced))
+		}
+		noErr(t, "storing the fief", store.Save(ctx, &fiefsapp.Change{Was: &r, Next: next, Lots: r.Lots, At: f.at}))
+		for i := range sales {
+			noErr(t, "storing a sale", intents.Insert(ctx, &sales[i], f.at))
+		}
+		out = sales
+		return nil
+	})
+	noErr(t, "selling all", err)
+	return out
 }
 
 // TestAcceptanceKeepsTheOrderAFillStarted checks that the broker's acceptance

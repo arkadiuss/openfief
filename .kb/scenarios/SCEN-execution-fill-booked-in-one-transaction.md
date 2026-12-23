@@ -4,10 +4,10 @@ status: active
 origin:
   kind: agent
   ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-  recorded_at: '2026-12-23T15:55:38.384Z'
+  recorded_at: '2026-12-23T16:24:45.323Z'
 id: SCEN-execution-fill-booked-in-one-transaction
 type: scenario
 ---
-Given a working order of 10 units, when a fill of 4 is reported five times and a cancel confirming 4 filled twice, all at once, then the fill is booked once, the fief stays active, and once settled only the cost of 4 units, their share of the exit-fee reserve and the fill's fee as a shortfall are left; an execution ID of another order of its account, of the same fief or another, changes nothing. Given a fill that comes before the broker's acceptance, after its rejection, after the final fill, a cancel, a kill or the settlement, or to a revoked fief, when it is reported twice, then it is booked once to its order and its fief; to a fief handed over or closed, or for an intent never routed, it is kept apart once with that reason. Given one execution ID on two accounts, when both fills are reported, then both are booked.
+Given a working order of 10 units, when a fill of 4 is reported five times and a cancel confirming 4 filled twice, all at once, then the fill is booked once, the fief stays active, and once settled only the cost of 4 units, their share of the exit-fee reserve and the fill's fee as a shortfall are left; an execution ID of another order of its account, of the same fief or another, changes nothing. Given a fill that comes before the broker's acceptance, after its rejection, after the final fill, a cancel, a kill or the settlement, or to a revoked fief, when it is reported twice, then it is booked once to its order and its fief; to a fief handed over or closed, or for an intent never routed, it is kept apart once with that reason. Given one execution ID on two accounts, when both fills are reported, then both are booked. Given an order cancelled with nothing filled, when it is settled, then its intent is released, the order stays cancelled and the reservation is released once; when a late fill then comes, it is booked with its breaches and the order can be settled.
 
 Amounts and instruments are synthetic.

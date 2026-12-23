@@ -351,8 +351,12 @@ func (c *Cancellation) apply(p *Placed) (execution.Order, []fiefs.Breach, error)
 }
 
 // Settle ends a filled or cancelled order once every fill the broker confirmed
-// is booked, and releases what its reservation still holds
-// (execution.Order.Commit). A fill reported afterwards is still booked, but as
+// is booked, and releases what its reservation still holds, if the fief has it
+// still: a rejection or an earlier settlement released it already. The order is
+// committed (execution.Order.Commit), but for one cancelled with nothing filled,
+// which stays as it is while its intent is released
+// (execution.Intent.ReleaseCancelled); a late fill of it can be settled in turn.
+// A fill reported afterwards is still booked, but as
 // one the order had no room and the fief no reservation for, so it suspends the
 // fief (D-247): when to settle is the caller's to decide.
 func (l *BudgetLedger) Settle(ctx context.Context, id execution.IntentID) (Outcome, error) {
@@ -360,16 +364,32 @@ func (l *BudgetLedger) Settle(ctx context.Context, id execution.IntentID) (Outco
 		if p.Order == nil {
 			return ErrNoOrder
 		}
-		order, err := p.Order.Commit()
+		next, err := p.settle()
 		if err != nil {
 			return fmt.Errorf("settling the order: %w", err)
 		}
-		if s.next, _, err = s.next.Release(p.Intent.Decision.Reservation); err != nil {
-			return fmt.Errorf("releasing the reservation: %w", err)
+		if _, held := s.next.Budget.Reservation(p.Intent.Decision.Reservation); held {
+			if s.next, _, err = s.next.Release(p.Intent.Decision.Reservation); err != nil {
+				return fmt.Errorf("releasing the reservation: %w", err)
+			}
 		}
-		s.changed = append(s.changed, Placed{Intent: p.Intent, Order: &order})
+		s.changed = append(s.changed, next)
 		return nil
 	})
+}
+
+// settle returns p with its order committed, or its intent released when the
+// order is cancelled with nothing filled and nothing to come.
+func (p *Placed) settle() (Placed, error) {
+	next := *p
+	if p.Order.State == execution.OrderCancelled && p.Order.Filled().IsZero() && p.Order.Pending().IsZero() {
+		intent, err := p.Intent.ReleaseCancelled(p.Order)
+		next.Intent = intent
+		return next, err //nolint:wrapcheck // the caller says what failed
+	}
+	order, err := p.Order.Commit()
+	next.Order = &order
+	return next, err //nolint:wrapcheck // the caller says what failed
 }
 
 // onIntent runs a use case on one intent, under its fief's lock.

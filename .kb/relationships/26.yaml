@@ -1301,3 +1301,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-af299aae4add
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-fills-test-testsuspendedfiefoveritsleasesellseverything
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T16:26:22.277Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3b6ae5b4279

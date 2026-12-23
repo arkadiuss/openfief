@@ -9,7 +9,7 @@ tags:
 origin:
   kind: agent
   ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-  recorded_at: '2026-12-23T15:55:38.612Z'
+  recorded_at: '2026-12-23T16:24:45.576Z'
 semantic_text: A fill is booked to its order, its fief's budget and its lots in one transaction, once, whatever arrives at the same time and whenever it comes; one that no fief can take is kept apart once, with what booking it to its account needs, and its caller is told; one booked to another order of its account is refused.
 rationale: A fill is always booked, keyed by the broker's execution ID, and one for a fief that is over belongs to its account (D-247), and a cancel's confirmation can cross it (D-249).
 semantic_inventory_version: kibi.semantic-inventory.v1
