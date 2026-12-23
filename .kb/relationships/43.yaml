@@ -1063,3 +1063,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-858acc42f1ae
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-addunits
+    to: REQ-fiefs-sale-reserves-units
+    created_at: 2026-12-23T01:49:20.933Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7274f7e95f8
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-addunits
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T01:49:20.971Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24b48b7a07b8
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-reservesale
+    to: REQ-fiefs-sale-reserves-units
+    created_at: 2026-12-23T01:50:24.874Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c45c7b79b3c5
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-reservesale
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T01:50:24.920Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79c3e0b0fa30

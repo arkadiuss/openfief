@@ -6,6 +6,7 @@ import (
 	"slices"
 
 	"github.com/arkadiuss/openfief/internal/kernel"
+	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
 // Errors about a fief as a whole.
@@ -16,13 +17,14 @@ var (
 	// ErrNotActive reports a reservation asked of a fief that is not active:
 	// only an active fief's token is valid (P-24).
 	ErrNotActive = errors.New("the fief is not active")
-	// ErrBudgetClosed reports a fill or a release booked to a fief whose lease
-	// is not open, or a sale booked to a fief that no longer owns its
-	// holdings.
+	// ErrBudgetClosed reports a fill, a release or a top-up booked to a fief
+	// whose lease is not open, or to a revoked fief that handed its holdings
+	// over.
 	ErrBudgetClosed = errors.New("the fief's budget is not open")
 	// ErrNotSettled reports closing a fief that still holds a reservation or
-	// holdings: P-24 closes a fief only once its holdings are exited and its
-	// capital returned.
+	// holdings, as P-24 closes a fief only once its holdings are exited and its
+	// capital returned, or handing over a revoked fief's holdings while a
+	// reservation is still open.
 	ErrNotSettled = errors.New("the fief still holds reservations or holdings")
 )
 
@@ -40,6 +42,16 @@ type Fief struct {
 	// Suspension is why the fief is suspended, while it is.
 	Suspension Suspension
 	Budget     Budget
+	// HandedOver says a revoked fief's holdings passed to the owner; nothing
+	// is booked to it after that.
+	HandedOver bool
+}
+
+// Holdings is what a revoked fief hands over to the owner: the units of each
+// instrument it held and the cost of their lots.
+type Holdings struct {
+	Units map[ledger.Instrument]kernel.Quantity
+	Cost  kernel.Money
 }
 
 // Propose returns a new fief in state proposed, with the lease asked for and
@@ -71,7 +83,8 @@ func (f *Fief) Activate() (Fief, error) { return f.move(EventActivate) }
 func (f *Fief) Expire() (Fief, error) { return f.move(EventExpire) }
 
 // ChangeLease replaces an active fief's lease after the owner approved the
-// change. A lease below what the fief uses fails with ErrNotAvailable.
+// change: P-24's own edge, apart from a top-up, which never changes the lease.
+// A lease below what the fief uses fails with ErrNotAvailable (Q22, open).
 func (f *Fief) ChangeLease(l Lease) (Fief, error) {
 	next, err := f.move(EventChangeLease)
 	if err != nil {
@@ -101,14 +114,18 @@ func (f *Fief) Suspend(why Suspension) (Fief, error) {
 // Reapprove makes a suspended fief active again, on the owner's approval.
 func (f *Fief) Reapprove() (Fief, error) { return f.move(EventReapprove) }
 
-// Revoke withdraws an active or suspended fief's authority for good. It
-// leaves the budget as it is: fills and releases of orders still at the broker
-// are booked after it, and the holdings pass to the owner outside the fief.
+// Revoke withdraws an active or suspended fief's authority for good. The
+// gateway then cancels the working orders of its reservations; a fill that
+// arrives before a cancel is confirmed is still booked, buy or sale, and
+// Release returns what each cancel confirms unfilled. A revoked fief reserves
+// nothing, so it never starts a sale. Once no reservation is left, HandOver
+// passes its holdings to the owner, outside any fief.
 func (f *Fief) Revoke() (Fief, error) { return f.move(EventRevoke) }
 
 // Close ends an active or suspended fief whose holdings are exited and
 // capital returned, and fails with ErrNotSettled while its budget holds a
-// reservation or holdings.
+// reservation or holdings. It never sells: exiting the holdings is the
+// owner's or the agent's own sale.
 func (f *Fief) Close() (Fief, error) {
 	next, err := f.move(EventClose)
 	if err != nil {
@@ -120,35 +137,53 @@ func (f *Fief) Close() (Fief, error) {
 	return next, nil
 }
 
-// Reserve holds notional of the lease for one intent. Only an active fief
-// reserves (P-24); Budget.Reserve says the rest.
-func (f *Fief) Reserve(id ReservationID, notional kernel.Money) (Fief, error) {
-	if f.State != StateActive {
-		return Fief{}, fmt.Errorf("%w: %s", ErrNotActive, f.State)
+// HandOver ends a revoked fief's hold on its holdings: they pass to the owner,
+// outside any fief (P-24's revoked), and it returns them. It is the last thing
+// that happens to a fief: it fails with ErrNotSettled while a reservation is
+// still open, since a fill may still arrive for it, and afterwards nothing is
+// booked to the fief.
+func (f *Fief) HandOver() (Fief, Holdings, error) {
+	if err := f.budgetOpen(StateRevoked); err != nil {
+		return Fief{}, Holdings{}, err
 	}
-	budget, err := f.Budget.Reserve(id, notional)
-	if err != nil {
-		return Fief{}, err
+	if len(f.Budget.reservations) > 0 {
+		return Fief{}, Holdings{}, fmt.Errorf("%w: a reservation is still open", ErrNotSettled)
 	}
+	held := Holdings{Units: f.Budget.Holdings(), Cost: f.Budget.cost}
 	next := *f
-	next.Budget = budget
-	return next, nil
+	next.Budget = f.Budget.clone()
+	next.Budget.units = nil
+	next.Budget.cost = f.Budget.zero()
+	next.HandedOver = true
+	return next, held, nil
 }
 
-// Commit books a fill. It works in every state an order can still be at the
-// broker in, active, suspended and revoked, since a fill the broker made has
-// to be booked; Budget.Commit says the rest.
-func (f *Fief) Commit(id ReservationID, p Purchase) (Fief, error) {
-	if err := f.budgetOpen(StateActive, StateSuspended, StateRevoked); err != nil {
-		return Fief{}, err
-	}
-	budget, err := f.Budget.Commit(id, p)
-	if err != nil {
-		return Fief{}, err
-	}
-	next := *f
-	next.Budget = budget
-	return next, nil
+// Reserve holds notional of the lease for one buy. Only an active fief
+// reserves (P-24); Budget.Reserve says the rest.
+func (f *Fief) Reserve(id ReservationID, notional kernel.Money) (Fief, error) {
+	return f.withReservation(func(b *Budget) (Budget, error) { return b.Reserve(id, notional) })
+}
+
+// ReserveSale holds a sale's fee and units. Only an active fief reserves, so
+// a suspended or revoked fief never starts a sale; Budget.ReserveSale says the
+// rest.
+func (f *Fief) ReserveSale(id ReservationID, s *SaleReservation) (Fief, error) {
+	return f.withReservation(func(b *Budget) (Budget, error) { return b.ReserveSale(id, s) })
+}
+
+// Commit books a fill of a buy. It works in every state an order can still
+// be at the broker in, active, suspended and revoked until the hand-over,
+// since a fill the broker made has to be booked. A fill that breaches the
+// lease suspends an active fief for a lease breach (P-24); Budget.Commit says
+// the rest.
+func (f *Fief) Commit(id ReservationID, p *Purchase) (Fief, Booking, error) {
+	return f.book(func(b *Budget) (Budget, Booking, error) { return b.Commit(id, p) })
+}
+
+// Sell books a fill of a sale, in the same states as Commit and with the same
+// suspension on a breach; Budget.Sell says the rest.
+func (f *Fief) Sell(id ReservationID, s *Sale) (Fief, Booking, error) {
+	return f.book(func(b *Budget) (Budget, Booking, error) { return b.Sell(id, s) })
 }
 
 // Release ends a reservation, in the same states as Commit, since a
@@ -166,20 +201,54 @@ func (f *Fief) Release(id ReservationID) (Fief, kernel.Money, error) {
 	return next, released, nil
 }
 
-// Sell books a sale of the fief's holdings while the fief owns them: active
-// or suspended (P-24's suspended to closed exits them). It returns what is
-// swept to the offensive sleeve; Budget.Sell says the rest.
-func (f *Fief) Sell(s *Sale) (Fief, kernel.Money, error) {
+// TopUp books a top-up the owner approved for an active or suspended fief:
+// it fills the shortfall and never raises the lease; Budget.TopUp says the
+// rest.
+func (f *Fief) TopUp(amount kernel.Money) (Fief, kernel.Money, error) {
 	if err := f.budgetOpen(StateActive, StateSuspended); err != nil {
 		return Fief{}, kernel.Money{}, err
 	}
-	budget, swept, err := f.Budget.Sell(s)
+	budget, rest, err := f.Budget.TopUp(amount)
 	if err != nil {
 		return Fief{}, kernel.Money{}, err
 	}
 	next := *f
 	next.Budget = budget
-	return next, swept, nil
+	return next, rest, nil
+}
+
+// withReservation applies a reservation to an active fief's budget.
+func (f *Fief) withReservation(op func(*Budget) (Budget, error)) (Fief, error) {
+	if f.State != StateActive {
+		return Fief{}, fmt.Errorf("%w: %s", ErrNotActive, f.State)
+	}
+	budget, err := op(&f.Budget)
+	if err != nil {
+		return Fief{}, err
+	}
+	next := *f
+	next.Budget = budget
+	return next, nil
+}
+
+// book applies a fill to the budget and suspends an active fief whose fill
+// breached the lease.
+func (f *Fief) book(op func(*Budget) (Budget, Booking, error)) (Fief, Booking, error) {
+	if err := f.budgetOpen(StateActive, StateSuspended, StateRevoked); err != nil {
+		return Fief{}, Booking{}, err
+	}
+	budget, booking, err := op(&f.Budget)
+	if err != nil {
+		return Fief{}, Booking{}, err
+	}
+	next := *f
+	next.Budget = budget
+	if booking.Breached() && f.State == StateActive {
+		if next, err = next.Suspend(SuspensionLeaseBreach); err != nil {
+			return Fief{}, Booking{}, err
+		}
+	}
+	return next, booking, nil
 }
 
 // move applies event to the fief's state, and clears the cause of a
@@ -197,9 +266,10 @@ func (f *Fief) move(event Event) (Fief, error) {
 	return next, nil
 }
 
-// budgetOpen fails with ErrBudgetClosed unless the fief is in one of states.
+// budgetOpen fails with ErrBudgetClosed unless the fief is in one of states
+// and has not handed its holdings over.
 func (f *Fief) budgetOpen(states ...State) error {
-	if !slices.Contains(states, f.State) {
+	if !slices.Contains(states, f.State) || f.HandedOver {
 		return fmt.Errorf("%w: %s", ErrBudgetClosed, f.State)
 	}
 	return nil

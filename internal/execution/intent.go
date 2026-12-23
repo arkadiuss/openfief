@@ -4,7 +4,6 @@ import (
 	"errors"
 	"fmt"
 	"slices"
-	"time"
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	"github.com/arkadiuss/openfief/internal/kernel"
@@ -26,9 +25,9 @@ var (
 	// ErrInvalidOrder reports a broker order without its broker ID, or for
 	// another quantity or limit price than the intent's.
 	ErrInvalidOrder = errors.New("invalid order")
-	// ErrInvalidFill reports a fill that is not positive, that is in another
-	// currency, that fills more than the order has left, or whose price is
-	// beyond the limit.
+	// ErrInvalidFill reports a fill that cannot be booked: one of no units or
+	// no price, a negative fee, or one in another currency. A fill past the
+	// limit or the order's remaining units is booked with a breach instead.
 	ErrInvalidFill = errors.New("invalid fill")
 )
 
@@ -43,9 +42,6 @@ const (
 	SideBuy  Side = "buy"
 	SideSell Side = "sell"
 )
-
-// BrokerOrderID is the broker's own ID of an order.
-type BrokerOrderID string
 
 // Request is what an agent asks for when it submits an intent (P-26): the
 // fief, the instrument, the side, the quantity and the limit price, every
@@ -62,40 +58,15 @@ type Request struct {
 	ThesisVersion int
 }
 
-// Order is the broker order the gateway made of an approved intent
-// (glossary: Order; P-26): the broker's ID, the account, the quantity and the
-// limit price.
-type Order struct {
-	BrokerID BrokerOrderID
-	Account  ledger.AccountID
-	Quantity kernel.Quantity
-	Limit    kernel.Money
-}
-
-// Fill is one execution against an order (glossary: Fill; P-26): its
-// quantity, its price per unit, its fee and when the broker made it.
-type Fill struct {
-	Quantity kernel.Quantity
-	Price    kernel.Money
-	Fee      kernel.Money
-	At       time.Time
-}
-
-// Cost returns what the fill's units cost, or bring for a sale, before its
-// fee: its quantity times its price.
-func (f *Fill) Cost() kernel.Money { return f.Price.Mul(f.Quantity.Decimal()) }
-
 // Intent is an agent's structured request to trade (glossary: Intent), with
-// where it is in P-25's lifecycle (not decided): the policy decision on it,
-// the broker order made of it and its fills. It is a value: every method
-// returns a new Intent and leaves the old one as it was.
+// where it is in the intent's machine of P-25 (not decided) and the policy
+// decision on it. Once routed, its Order carries on. It is a value: every
+// method returns a new Intent and leaves the old one as it was.
 type Intent struct {
 	Request
 
 	State    State
 	Decision PolicyDecision
-	Order    Order
-	Fills    []Fill
 }
 
 // Submit returns a submitted intent for r, which must name an ID, a fief and
@@ -119,20 +90,16 @@ func Submit(r *Request) (Intent, error) {
 // units can cost, or the least they can bring.
 func (i *Intent) Notional() kernel.Money { return i.Limit.Mul(i.Quantity.Decimal()) }
 
-// ToReserve returns what the fief's lease reserves for the intent (P-13): for
-// a buy its notional plus maxFee, the most its fills may charge, so every
-// fill's cost and fee fit in the reservation; for a sell only maxFee, since
-// selling held units needs no buying power. maxFee is in the limit price's
-// currency.
+// ToReserve returns what the fief's lease reserves for a buy (P-13): its
+// notional plus maxFee, the most its fills may charge, so every fill's cost
+// and fee fit in the reservation. maxFee is in the limit price's currency. A
+// sale reserves units as well, through ToReserveSale.
 func (i *Intent) ToReserve(maxFee kernel.Money) (kernel.Money, error) {
+	if i.Side != SideBuy {
+		return kernel.Money{}, fmt.Errorf("%w: a sale reserves through ToReserveSale", ErrInvalidIntent)
+	}
 	if maxFee.Sign() < 0 {
 		return kernel.Money{}, fmt.Errorf("%w: a negative fee", ErrInvalidIntent)
-	}
-	if i.Side == SideSell {
-		if !maxFee.Currency().Equal(i.Limit.Currency()) {
-			return kernel.Money{}, &kernel.CurrencyMismatchError{Left: i.Limit.Currency(), Right: maxFee.Currency()}
-		}
-		return maxFee, nil
 	}
 	total, err := i.Notional().Add(maxFee)
 	if err != nil {
@@ -141,17 +108,23 @@ func (i *Intent) ToReserve(maxFee kernel.Money) (kernel.Money, error) {
 	return total, nil
 }
 
-// Filled returns how many units the fills have filled.
-func (i *Intent) Filled() kernel.Quantity {
-	var q kernel.Quantity
-	for j := range i.Fills {
-		q = q.Add(i.Fills[j].Quantity)
+// ToReserveSale returns what the fief's lease reserves for a sale (P-13): the
+// units it sells, so no other sale sells them, each bringing at least the
+// limit price, and maxFee, the most its fills may charge. The lease refuses
+// it when the fee is more than the proceeds at the limit and what is
+// available (fiefs.Budget.ReserveSale).
+func (i *Intent) ToReserveSale(maxFee kernel.Money) (fiefs.SaleReservation, error) {
+	if i.Side != SideSell {
+		return fiefs.SaleReservation{}, fmt.Errorf("%w: a buy reserves through ToReserve", ErrInvalidIntent)
 	}
-	return q
+	if maxFee.Sign() < 0 {
+		return fiefs.SaleReservation{}, fmt.Errorf("%w: a negative fee", ErrInvalidIntent)
+	}
+	if !maxFee.Currency().Equal(i.Limit.Currency()) {
+		return fiefs.SaleReservation{}, &kernel.CurrencyMismatchError{Left: i.Limit.Currency(), Right: maxFee.Currency()}
+	}
+	return fiefs.SaleReservation{Instrument: i.Instrument, Units: i.Quantity, Limit: i.Limit, Fee: maxFee}, nil
 }
-
-// Remaining returns how many units of the intent are not filled.
-func (i *Intent) Remaining() kernel.Quantity { return i.Quantity.Sub(i.Filled()) }
 
 // Reject ends a submitted intent with the decision that denied it: a policy
 // deny, or a deny naming the token, scope or lease rule that failed.
@@ -198,80 +171,49 @@ func (i *Intent) Approve() (Intent, error) { return i.move(EventApprove) }
 // Deny ends an intent the owner denied; its reservation is to release.
 func (i *Intent) Deny() (Intent, error) { return i.move(EventDeny) }
 
-// Expire ends an intent whose approval expired, or cancels its working order
-// at its expiry.
+// Expire ends an intent whose approval expired, or that expired before it
+// was routed; its reservation is released outright. A routed intent's
+// expiry cancels its order: CancelBeforeAccept, or Order.Expire.
 func (i *Intent) Expire() (Intent, error) { return i.move(EventExpire) }
 
-// Kill ends an intent awaiting approval, or cancels its working order, as a
-// kill does (P-17).
+// Kill ends an intent awaiting approval or not yet routed, as a kill does
+// (P-17); its reservation is released outright. A routed intent's kill
+// cancels its order: CancelBeforeAccept, or Order.Kill.
 func (i *Intent) Kill() (Intent, error) { return i.move(EventKill) }
 
-// Cancel cancels the intent's working order on the agent's request.
-func (i *Intent) Cancel() (Intent, error) { return i.move(EventCancel) }
-
-// BrokerAccept records the broker's acceptance of the routed order, which
-// must be for the intent's quantity and limit price.
-func (i *Intent) BrokerAccept(o *Order) (Intent, error) {
-	if o.BrokerID == "" || !o.Quantity.Equal(i.Quantity) || !o.Limit.Equal(i.Limit) {
-		return Intent{}, fmt.Errorf("%w: the broker's order is not the intent's", ErrInvalidOrder)
-	}
-	next, err := i.move(EventBrokerAccept)
-	if err != nil {
-		return Intent{}, err
-	}
-	next.Order = *o
-	return next, nil
-}
-
-// BrokerReject ends a routed intent the broker refused; its reservation is to
-// release.
+// BrokerReject ends a routed intent the broker refused; its reservation is
+// released outright.
 func (i *Intent) BrokerReject() (Intent, error) { return i.move(EventBrokerReject) }
 
-// Fill records one fill of the working order: a partial fill while units are
-// left, the final fill when it fills the rest. A fill must be positive, in the
-// limit price's currency and within the limit (a buy at or below it, a sale at
-// or above it), and never fill more than is left.
-func (i *Intent) Fill(f *Fill) (Intent, error) {
-	event := EventPartialFill
-	if f.Quantity.Cmp(i.Remaining()) >= 0 {
-		event = EventFinalFill
+// Accept returns the working order the broker accepted for a routed intent,
+// which must be for the intent's quantity and limit price (P-25's link from
+// the intent's machine to the order's).
+func (i *Intent) Accept(o *Order) (Order, error) {
+	if o.BrokerID == "" || !o.Quantity.Equal(i.Quantity) || !o.Limit.Equal(i.Limit) {
+		return Order{}, fmt.Errorf("%w: the broker's order is not the intent's", ErrInvalidOrder)
 	}
-	next, err := i.move(event)
-	if err != nil {
-		return Intent{}, err
-	}
-	if err := i.checkFill(f); err != nil {
-		return Intent{}, err
-	}
-	if f.Quantity.Cmp(i.Remaining()) > 0 {
-		return Intent{}, fmt.Errorf("%w: it fills more than the order has left", ErrInvalidFill)
-	}
-	next.Fills = append(next.Fills, *f)
-	return next, nil
+	return i.start(EventBrokerAccept, o)
 }
 
-// Release ends a cancelled intent once its unfilled notional is released.
-func (i *Intent) Release() (Intent, error) { return i.move(EventRelease) }
+// CancelBeforeAccept returns the cancelled order of a routed intent whose kill
+// or expiry (event) the broker confirmed before it accepted the order. Nothing
+// is filled, so committing it releases the whole reservation.
+func (i *Intent) CancelBeforeAccept(event Event) (Order, error) {
+	return i.start(event, &Order{Quantity: i.Quantity, Limit: i.Limit})
+}
 
-// Commit records that a filled intent's fills are booked to the ledger.
-func (i *Intent) Commit() (Intent, error) { return i.move(EventCommit) }
-
-// Reconcile records that a committed intent's fills match the broker's.
-func (i *Intent) Reconcile() (Intent, error) { return i.move(EventReconcile) }
-
-// checkFill checks f against the intent's limit price.
-func (i *Intent) checkFill(f *Fill) error {
-	if f.Quantity.Sign() <= 0 || f.Price.Sign() <= 0 || f.Fee.Sign() < 0 {
-		return fmt.Errorf("%w: a fill needs a positive quantity and price and no negative fee", ErrInvalidFill)
+// start returns the order a routed intent starts on event.
+func (i *Intent) start(event Event, o *Order) (Order, error) {
+	if i.State != StateRouted {
+		return Order{}, &TransitionError{From: i.State, Event: event}
 	}
-	if !f.Price.Currency().Equal(i.Limit.Currency()) || !f.Fee.Currency().Equal(i.Limit.Currency()) {
-		return fmt.Errorf("%w: a fill is in the limit price's currency", ErrInvalidFill)
+	state, err := OrderStart(event)
+	if err != nil {
+		return Order{}, err
 	}
-	beyond := f.Price.Amount().Cmp(i.Limit.Amount())
-	if (i.Side == SideBuy && beyond > 0) || (i.Side == SideSell && beyond < 0) {
-		return fmt.Errorf("%w: its price is beyond the limit", ErrInvalidFill)
-	}
-	return nil
+	out := *o
+	out.Intent, out.Side, out.State, out.Fills = i.ID, i.Side, state, nil
+	return out, nil
 }
 
 // decide applies event and records d.
@@ -292,7 +234,7 @@ func (i *Intent) move(event Event) (Intent, error) {
 		return Intent{}, err
 	}
 	next := *i
-	next.Fills = slices.Clone(i.Fills)
+	next.Decision.Rules = slices.Clone(i.Decision.Rules)
 	next.State = to
 	return next, nil
 }

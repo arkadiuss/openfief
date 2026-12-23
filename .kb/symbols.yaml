@@ -258410,28 +258410,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-execution-intent
-  - id: SYM-m1-execution-intent-test-checkintentmethod
-    title: checkIntentMethod
-    status: active
-    sourceFile: internal/execution/intent_test.go
-    origin:
-      kind: agent
-      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
-      recorded_at: 2026-12-22T23:21:10.979Z
-    relationships:
-      - type: executable_for
-        target: TEST-execution-intent
-  - id: SYM-m1-execution-intent-test-testintentfillsaccumulate
-    title: TestIntentFillsAccumulate
-    status: active
-    sourceFile: internal/execution/intent_test.go
-    origin:
-      kind: agent
-      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
-      recorded_at: 2026-12-22T23:21:18.358Z
-    relationships:
-      - type: executable_for
-        target: TEST-execution-intent
   - id: SYM-m1-execution-intent-test-fillscost
     title: fillsCost
     status: active
@@ -258440,17 +258418,6 @@ symbols:
       kind: agent
       ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
       recorded_at: 2026-12-22T23:21:25.553Z
-    relationships:
-      - type: executable_for
-        target: TEST-execution-intent
-  - id: SYM-m1-execution-intent-test-testintentrefusesbadfills
-    title: TestIntentRefusesBadFills
-    status: active
-    sourceFile: internal/execution/intent_test.go
-    origin:
-      kind: agent
-      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
-      recorded_at: 2026-12-22T23:21:32.827Z
     relationships:
       - type: executable_for
         target: TEST-execution-intent
@@ -258527,15 +258494,6 @@ symbols:
       ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
       recorded_at: 2026-12-22T23:22:22.888Z
     symbol_role: type-shape
-  - id: SYM-m1-execution-intent-brokerorderid
-    title: BrokerOrderID
-    status: active
-    sourceFile: internal/execution/intent.go
-    origin:
-      kind: agent
-      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
-      recorded_at: 2026-12-22T23:22:29.957Z
-    symbol_role: type-shape
   - id: SYM-m1-execution-intent-request
     title: Request
     status: active
@@ -258550,49 +258508,6 @@ symbols:
         target: TEST-execution-intent
       - type: implements
         target: REQ-execution-lifecycle
-  - id: SYM-m1-execution-intent-order
-    title: Order
-    status: active
-    sourceFile: internal/execution/intent.go
-    origin:
-      kind: agent
-      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
-      recorded_at: 2026-12-22T23:22:44.389Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-execution-intent
-      - type: implements
-        target: REQ-execution-lifecycle
-  - id: SYM-m1-execution-intent-fill
-    title: Fill
-    status: active
-    sourceFile: internal/execution/intent.go
-    origin:
-      kind: agent
-      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
-      recorded_at: 2026-12-22T23:22:51.275Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-execution-intent
-      - type: implements
-        target: REQ-execution-fills-within-order
-  - id: SYM-m1-execution-intent-fill-cost
-    title: Fill.Cost
-    status: active
-    sourceFile: internal/execution/intent.go
-    origin:
-      kind: agent
-      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
-      recorded_at: 2026-12-22T23:22:59.266Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-execution-intent
-      - type: implements
-        target: REQ-execution-fills-within-order
   - id: SYM-m1-execution-intent-intent
     title: Intent
     status: active
@@ -258650,34 +258565,6 @@ symbols:
         target: TEST-execution-intent
       - type: implements
         target: REQ-execution-lifecycle
-  - id: SYM-m1-execution-intent-intent-filled
-    title: Intent.Filled
-    status: active
-    sourceFile: internal/execution/intent.go
-    origin:
-      kind: agent
-      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
-      recorded_at: 2026-12-22T23:23:37.258Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-execution-intent
-      - type: implements
-        target: REQ-execution-fills-within-order
-  - id: SYM-m1-execution-intent-intent-remaining
-    title: Intent.Remaining
-    status: active
-    sourceFile: internal/execution/intent.go
-    origin:
-      kind: agent
-      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
-      recorded_at: 2026-12-22T23:23:44.355Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-execution-intent
-      - type: implements
-        target: REQ-execution-fills-within-order
   - id: SYM-m1-execution-intent-intent-reject
     title: Intent.Reject
     status: active
@@ -258790,34 +258677,6 @@ symbols:
         target: TEST-execution-intent
       - type: implements
         target: REQ-execution-lifecycle
-  - id: SYM-m1-execution-intent-intent-cancel
-    title: Intent.Cancel
-    status: active
-    sourceFile: internal/execution/intent.go
-    origin:
-      kind: agent
-      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
-      recorded_at: 2026-12-22T23:24:51.417Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-execution-intent
-      - type: implements
-        target: REQ-execution-lifecycle
-  - id: SYM-m1-execution-intent-intent-brokeraccept
-    title: Intent.BrokerAccept
-    status: active
-    sourceFile: internal/execution/intent.go
-    origin:
-      kind: agent
-      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
-      recorded_at: 2026-12-22T23:24:58.950Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-execution-intent
-      - type: implements
-        target: REQ-execution-lifecycle
   - id: SYM-m1-execution-intent-intent-brokerreject
     title: Intent.BrokerReject
     status: active
@@ -258832,76 +258691,6 @@ symbols:
         target: TEST-execution-intent
       - type: implements
         target: REQ-execution-lifecycle
-  - id: SYM-m1-execution-intent-intent-fill
-    title: Intent.Fill
-    status: active
-    sourceFile: internal/execution/intent.go
-    origin:
-      kind: agent
-      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
-      recorded_at: 2026-12-22T23:25:14.223Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-execution-intent
-      - type: implements
-        target: REQ-execution-fills-within-order
-  - id: SYM-m1-execution-intent-intent-release
-    title: Intent.Release
-    status: active
-    sourceFile: internal/execution/intent.go
-    origin:
-      kind: agent
-      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
-      recorded_at: 2026-12-22T23:25:21.613Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-execution-intent
-      - type: implements
-        target: REQ-execution-lifecycle
-  - id: SYM-m1-execution-intent-intent-commit
-    title: Intent.Commit
-    status: active
-    sourceFile: internal/execution/intent.go
-    origin:
-      kind: agent
-      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
-      recorded_at: 2026-12-22T23:25:29.308Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-execution-intent
-      - type: implements
-        target: REQ-execution-lifecycle
-  - id: SYM-m1-execution-intent-intent-reconcile
-    title: Intent.Reconcile
-    status: active
-    sourceFile: internal/execution/intent.go
-    origin:
-      kind: agent
-      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
-      recorded_at: 2026-12-22T23:25:36.882Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-execution-intent
-      - type: implements
-        target: REQ-execution-lifecycle
-  - id: SYM-m1-execution-intent-intent-checkfill
-    title: Intent.checkFill
-    status: active
-    sourceFile: internal/execution/intent.go
-    origin:
-      kind: agent
-      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
-      recorded_at: 2026-12-22T23:25:44.349Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-execution-intent
-      - type: implements
-        target: REQ-execution-fills-within-order
   - id: SYM-m1-execution-intent-intent-decide
     title: Intent.decide
     status: active
@@ -258930,17 +258719,6 @@ symbols:
         target: TEST-execution-intent
       - type: implements
         target: REQ-execution-lifecycle
-  - id: SYM-m1-execution-lifecycle-test-p25
-    title: p25
-    status: active
-    sourceFile: internal/execution/lifecycle_test.go
-    origin:
-      kind: agent
-      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
-      recorded_at: 2026-12-22T23:26:11.609Z
-    relationships:
-      - type: executable_for
-        target: TEST-execution-lifecycle
   - id: SYM-m1-execution-lifecycle-test-testtransitionfollowsp25
     title: TestTransitionFollowsP25
     status: active
@@ -258949,17 +258727,6 @@ symbols:
       kind: agent
       ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
       recorded_at: 2026-12-22T23:26:22.128Z
-    relationships:
-      - type: executable_for
-        target: TEST-execution-lifecycle
-  - id: SYM-m1-execution-lifecycle-test-checktransition
-    title: checkTransition
-    status: active
-    sourceFile: internal/execution/lifecycle_test.go
-    origin:
-      kind: agent
-      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
-      recorded_at: 2026-12-22T23:26:32.668Z
     relationships:
       - type: executable_for
         target: TEST-execution-lifecycle
@@ -259085,20 +258852,6 @@ symbols:
       kind: agent
       ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
       recorded_at: 2026-12-22T23:28:00.409Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-execution-lifecycle
-      - type: implements
-        target: REQ-execution-lifecycle
-  - id: SYM-m1-execution-lifecycle-lifecycle
-    title: lifecycle
-    status: active
-    sourceFile: internal/execution/lifecycle.go
-    origin:
-      kind: agent
-      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
-      recorded_at: 2026-12-22T23:28:07.426Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -259491,14 +259244,16 @@ symbols:
     sourceFile: internal/fiefs/fief.go
     origin:
       kind: agent
-      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
-      recorded_at: 2026-12-22T23:31:51.550Z
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:47:57.744Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
         target: TEST-fiefs-fief
       - type: implements
         target: REQ-fiefs-lease-within-limit
+      - type: implements
+        target: REQ-fiefs-lifecycle
   - id: SYM-m1-fiefs-fief-fief-commit
     title: Fief.Commit
     status: active
@@ -259929,12 +259684,15 @@ symbols:
       kind: agent
       ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
       recorded_at: 2026-12-22T23:36:54.037Z
-    symbol_role: behavioral
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
     relationships:
       - type: covered_by
         target: TEST-fiefs-budget
       - type: implements
         target: REQ-fiefs-lease-within-limit
+      - type: implements
+        target: REQ-fiefs-sale-reserves-units
   - id: SYM-m1-fiefs-lease-usage
     title: Usage
     status: active
@@ -259964,34 +259722,6 @@ symbols:
         target: TEST-fiefs-budget
       - type: implements
         target: REQ-fiefs-lease-within-limit
-  - id: SYM-m1-fiefs-lease-purchase
-    title: Purchase
-    status: active
-    sourceFile: internal/fiefs/lease.go
-    origin:
-      kind: agent
-      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
-      recorded_at: 2026-12-22T23:37:22.468Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-fiefs-budget
-      - type: implements
-        target: REQ-fiefs-lease-within-limit
-  - id: SYM-m1-fiefs-lease-sale
-    title: Sale
-    status: active
-    sourceFile: internal/fiefs/lease.go
-    origin:
-      kind: agent
-      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
-      recorded_at: 2026-12-22T23:37:31.832Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-fiefs-budget
-      - type: implements
-        target: REQ-fiefs-gains-swept
   - id: SYM-m1-fiefs-lease-budget
     title: Budget
     status: active
@@ -260119,20 +259849,6 @@ symbols:
         target: TEST-fiefs-budget
       - type: implements
         target: REQ-fiefs-lease-within-limit
-  - id: SYM-m1-fiefs-lease-budget-commit
-    title: Budget.Commit
-    status: active
-    sourceFile: internal/fiefs/lease.go
-    origin:
-      kind: agent
-      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
-      recorded_at: 2026-12-22T23:39:00.903Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-fiefs-budget
-      - type: implements
-        target: REQ-fiefs-lease-within-limit
   - id: SYM-m1-fiefs-lease-budget-release
     title: Budget.Release
     status: active
@@ -260147,20 +259863,6 @@ symbols:
         target: TEST-fiefs-budget
       - type: implements
         target: REQ-fiefs-lease-within-limit
-  - id: SYM-m1-fiefs-lease-budget-sell
-    title: Budget.Sell
-    status: active
-    sourceFile: internal/fiefs/lease.go
-    origin:
-      kind: agent
-      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
-      recorded_at: 2026-12-22T23:39:20.803Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-fiefs-budget
-      - type: implements
-        target: REQ-fiefs-gains-swept
   - id: SYM-m1-fiefs-lease-budget-topup
     title: Budget.TopUp
     status: active
@@ -260231,20 +259933,6 @@ symbols:
         target: TEST-fiefs-budget
       - type: implements
         target: REQ-fiefs-lease-within-limit
-  - id: SYM-m1-fiefs-lease-budget-winback
-    title: Budget.winBack
-    status: active
-    sourceFile: internal/fiefs/lease.go
-    origin:
-      kind: agent
-      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
-      recorded_at: 2026-12-22T23:40:16.532Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-fiefs-budget
-      - type: implements
-        target: REQ-fiefs-gains-swept
   - id: SYM-m1-fiefs-lease-budget-find
     title: Budget.find
     status: active
@@ -260578,5 +260266,1265 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-lifecycle
+      - type: implements
+        target: REQ-fiefs-lifecycle
+  - id: SYM-m1-execution-brokertest-brokertest-test-activefief
+    title: activeFief
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:42:25.110Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-brokertest
+  - id: SYM-m1-execution-brokertest-brokertest-test-bookfill
+    title: bookFill
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:42:30.806Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-brokertest
+  - id: SYM-m1-execution-brokertest-brokertest-test-keep
+    title: keep
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:42:36.515Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-brokertest
+  - id: SYM-m1-execution-brokertest-brokertest-test-reserveandplace
+    title: reserveAndPlace
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:42:42.631Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-brokertest
+  - id: SYM-m1-execution-intent-intent-accept
+    title: Intent.Accept
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:42:48.467Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-intent-intent-cancelbeforeaccept
+    title: Intent.CancelBeforeAccept
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:42:54.139Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-intent-intent-toreservesale
+    title: Intent.ToReserveSale
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:42:59.902Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-fiefs-sale-reserves-units
+  - id: SYM-m1-execution-intent-intent-start
+    title: Intent.start
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:43:05.595Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-intent-test-testintentstartsitsorder
+    title: TestIntentStartsItsOrder
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:43:11.384Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-testorderbookseveryfill
+    title: TestOrderBooksEveryFill
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:43:16.819Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-testorderfillsaccumulate
+    title: TestOrderFillsAccumulate
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:43:22.533Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-testordermethodsfollowp25
+    title: TestOrderMethodsFollowP25
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:43:28.403Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-testorderrefusesunbookablefills
+    title: TestOrderRefusesUnbookableFills
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:43:34.182Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-testtoreservesale
+    title: TestToReserveSale
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:43:40.284Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-accept
+    title: accept
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:43:46.485Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-checkmethod
+    title: checkMethod
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:43:52.499Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-istransitionerror
+    title: isTransitionError
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:43:58.755Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-orderin
+    title: orderIn
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:44:05.094Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-ordermethods
+    title: orderMethods
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:44:11.067Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-reconcile
+    title: reconcile
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:44:16.751Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-lifecycle-orderstart
+    title: OrderStart
+    status: active
+    sourceFile: internal/execution/lifecycle.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:44:22.313Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-lifecycle
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-orderstate
+    title: OrderState
+    status: active
+    sourceFile: internal/execution/lifecycle.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:44:27.590Z
+    symbol_role: type-shape
+  - id: SYM-m1-execution-lifecycle-orderstate-final
+    title: OrderState.Final
+    status: active
+    sourceFile: internal/execution/lifecycle.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:44:33.235Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-lifecycle
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-orderstates
+    title: OrderStates
+    status: active
+    sourceFile: internal/execution/lifecycle.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:44:39.392Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-lifecycle
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-ordertransition
+    title: OrderTransition
+    status: active
+    sourceFile: internal/execution/lifecycle.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:44:45.075Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-lifecycle
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-ordertransitionerror
+    title: OrderTransitionError
+    status: active
+    sourceFile: internal/execution/lifecycle.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:44:51.159Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-lifecycle
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-ordertransitionerror-error
+    title: OrderTransitionError.Error
+    status: active
+    sourceFile: internal/execution/lifecycle.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:44:57.398Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-lifecycle
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-ordertransitionerror-unwrap
+    title: OrderTransitionError.Unwrap
+    status: active
+    sourceFile: internal/execution/lifecycle.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:45:03.561Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-lifecycle
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-intentlifecycle
+    title: intentLifecycle
+    status: active
+    sourceFile: internal/execution/lifecycle.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:45:09.390Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-lifecycle
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-orderedge
+    title: orderEdge
+    status: active
+    sourceFile: internal/execution/lifecycle.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:45:14.725Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-lifecycle
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-orderlifecycle
+    title: orderLifecycle
+    status: active
+    sourceFile: internal/execution/lifecycle.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:45:20.178Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-lifecycle
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-orderstarts
+    title: orderStarts
+    status: active
+    sourceFile: internal/execution/lifecycle.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:45:25.755Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-lifecycle
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-test-testorderstartfollowsp25
+    title: TestOrderStartFollowsP25
+    status: active
+    sourceFile: internal/execution/lifecycle_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:45:31.367Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-test-testordertransitionfollowsp25
+    title: TestOrderTransitionFollowsP25
+    status: active
+    sourceFile: internal/execution/lifecycle_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:45:36.962Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-test-checkedge
+    title: checkEdge
+    status: active
+    sourceFile: internal/execution/lifecycle_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:45:42.512Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-test-countedges
+    title: countEdges
+    status: active
+    sourceFile: internal/execution/lifecycle_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:45:48.070Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-test-p25intent
+    title: p25Intent
+    status: active
+    sourceFile: internal/execution/lifecycle_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:45:53.783Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-test-p25order
+    title: p25Order
+    status: active
+    sourceFile: internal/execution/lifecycle_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:45:59.274Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-test-p25start
+    title: p25Start
+    status: active
+    sourceFile: internal/execution/lifecycle_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:46:04.820Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-lifecycle
+  - id: SYM-m1-execution-order-brokerorderid
+    title: BrokerOrderID
+    status: active
+    sourceFile: internal/execution/order.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:46:10.243Z
+    symbol_role: type-shape
+  - id: SYM-m1-execution-order-fill
+    title: Fill
+    status: active
+    sourceFile: internal/execution/order.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:46:15.544Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-fills-within-order
+  - id: SYM-m1-execution-order-fill-cost
+    title: Fill.Cost
+    status: active
+    sourceFile: internal/execution/order.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:46:21.174Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-fills-within-order
+  - id: SYM-m1-execution-order-order
+    title: Order
+    status: active
+    sourceFile: internal/execution/order.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:46:26.642Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-order-order-cancel
+    title: Order.Cancel
+    status: active
+    sourceFile: internal/execution/order.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:46:32.815Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-order-order-commit
+    title: Order.Commit
+    status: active
+    sourceFile: internal/execution/order.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:46:38.506Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-order-order-expire
+    title: Order.Expire
+    status: active
+    sourceFile: internal/execution/order.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:46:44.147Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-order-order-fill
+    title: Order.Fill
+    status: active
+    sourceFile: internal/execution/order.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:46:49.987Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-fills-within-order
+  - id: SYM-m1-execution-order-order-filled
+    title: Order.Filled
+    status: active
+    sourceFile: internal/execution/order.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:46:56.040Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-fills-within-order
+  - id: SYM-m1-execution-order-order-kill
+    title: Order.Kill
+    status: active
+    sourceFile: internal/execution/order.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:47:02.276Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-order-order-reconcile
+    title: Order.Reconcile
+    status: active
+    sourceFile: internal/execution/order.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:47:08.394Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-order-order-remaining
+    title: Order.Remaining
+    status: active
+    sourceFile: internal/execution/order.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:47:14.653Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-fills-within-order
+  - id: SYM-m1-execution-order-order-checkfill
+    title: Order.checkFill
+    status: active
+    sourceFile: internal/execution/order.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:47:20.690Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-fills-within-order
+  - id: SYM-m1-execution-order-order-move
+    title: Order.move
+    status: active
+    sourceFile: internal/execution/order.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:47:26.783Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-fiefs-fief-fief-handover
+    title: Fief.HandOver
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:47:32.806Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-lifecycle
+  - id: SYM-m1-fiefs-fief-fief-reservesale
+    title: Fief.ReserveSale
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:47:38.992Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-lifecycle
+      - type: implements
+        target: REQ-fiefs-sale-reserves-units
+  - id: SYM-m1-fiefs-fief-fief-topup
+    title: Fief.TopUp
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:47:45.163Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-gains-swept
+  - id: SYM-m1-fiefs-fief-fief-book
+    title: Fief.book
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:47:51.429Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-execution-fills-within-order
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-fief-holdings
+    title: Holdings
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:48:04.161Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-lifecycle
+  - id: SYM-m1-fiefs-fief-test-testfiefsuspendsonabreach
+    title: TestFiefSuspendsOnABreach
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:48:10.495Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-fief-test-testfieftopupkeepsthelease
+    title: TestFiefTopUpKeepsTheLease
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:48:16.551Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-fief-test-testrevokedfiefhandsover
+    title: TestRevokedFiefHandsOver
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:48:22.477Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-fief-test-booked
+    title: booked
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:48:28.161Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-fief-test-reservedin
+    title: reservedIn
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:48:34.215Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-fief-test-then
+    title: then
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:48:39.845Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-fill-booking
+    title: Booking
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:48:45.154Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-execution-fills-within-order
+  - id: SYM-m1-fiefs-fill-booking-breached
+    title: Booking.Breached
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:48:50.548Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-execution-fills-within-order
+  - id: SYM-m1-fiefs-fill-breach
+    title: Breach
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:48:55.797Z
+    symbol_role: type-shape
+  - id: SYM-m1-fiefs-fill-breaches
+    title: Breaches
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:49:01.224Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-execution-fills-within-order
+  - id: SYM-m1-fiefs-fill-budget-commit
+    title: Budget.Commit
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:49:06.870Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-execution-fills-within-order
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-fill-budget-sell
+    title: Budget.Sell
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:49:12.477Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-execution-fills-within-order
+      - type: implements
+        target: REQ-fiefs-gains-swept
+  - id: SYM-m1-fiefs-fill-budget-addunits
+    title: Budget.addUnits
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:49:17.985Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-sale-reserves-units
+  - id: SYM-m1-fiefs-fill-budget-checklease
+    title: Budget.checkLease
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:49:23.499Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-fill-budget-checksale
+    title: Budget.checkSale
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:49:29.215Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-gains-swept
+  - id: SYM-m1-fiefs-fill-budget-reserved
+    title: Budget.reserved
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:49:34.697Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-execution-fills-within-order
+  - id: SYM-m1-fiefs-fill-purchase
+    title: Purchase
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:49:40.094Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-fill-sale
+    title: Sale
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:49:45.425Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-gains-swept
+  - id: SYM-m1-fiefs-fill-fewer
+    title: fewer
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:49:50.819Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-sale-reserves-units
+  - id: SYM-m1-fiefs-helpers-test-mustbook
+    title: mustBook
+    status: active
+    sourceFile: internal/fiefs/helpers_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:49:56.340Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-helpers-test-testa
+    title: testa
+    status: active
+    sourceFile: internal/fiefs/helpers_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:50:02.074Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-helpers-test-units
+    title: units
+    status: active
+    sourceFile: internal/fiefs/helpers_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:50:08.234Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-budget-holdings
+    title: Budget.Holdings
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:50:14.811Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-sale-reserves-units
+  - id: SYM-m1-fiefs-lease-budget-reservesale
+    title: Budget.ReserveSale
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:50:21.483Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-sale-reserves-units
+  - id: SYM-m1-fiefs-lease-budget-units
+    title: Budget.Units
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:50:28.305Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-sale-reserves-units
+  - id: SYM-m1-fiefs-lease-budget-add
+    title: Budget.add
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:50:34.599Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-lease-budget-fill
+    title: Budget.fill
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:50:41.311Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-gains-swept
+  - id: SYM-m1-fiefs-lease-budget-freeunits
+    title: Budget.freeUnits
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:50:47.667Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-sale-reserves-units
+  - id: SYM-m1-fiefs-lease-budget-over
+    title: Budget.over
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:50:54.020Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-lease-reservation-uses
+    title: Reservation.Uses
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:51:00.242Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-sale-reserves-units
+  - id: SYM-m1-fiefs-lease-salereservation
+    title: SaleReservation
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:51:06.054Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-sale-reserves-units
+  - id: SYM-m1-fiefs-lease-property-test-fillof
+    title: fillOf
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:51:12.198Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-property-test-negative
+    title: negative
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:51:17.851Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-property-test-request
+    title: request
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:51:23.487Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-test-testbudgetbooksbreaches
+    title: TestBudgetBooksBreaches
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:51:28.962Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-test-testbudgetleaseincrease
+    title: TestBudgetLeaseIncrease
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:51:34.432Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-test-purchase
+    title: purchase
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:51:39.887Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-test-sale
+    title: sale
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:51:45.386Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-test-salereservation
+    title: saleReservation
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:51:50.864Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-test-sell
+    title: sell
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T01:51:56.629Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-fief-fief-withreservation
+    title: Fief.withReservation
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+      recorded_at: 2026-12-23T02:00:49.710Z
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
       - type: implements
         target: REQ-fiefs-lifecycle

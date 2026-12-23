@@ -1301,3 +1301,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a4049df3ba15
+  - type: specified_by
+    from: REQ-fiefs-sale-reserves-units
+    to: SCEN-fiefs-sale-reserves-units
+    created_at: 2026-12-23T01:37:40.957Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d96f4ca75f33

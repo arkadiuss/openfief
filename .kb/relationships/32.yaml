@@ -1134,16 +1134,16 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-1343ef8dd166
   - type: implements
-    from: SYM-m1-fiefs-lease-budget-winback
-    to: REQ-fiefs-gains-swept
-    created_at: 2026-12-22T23:40:22.291Z
+    from: SYM-m1-execution-intent-intent-accept
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T01:42:51.491Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-a5248b6a646a
+    id: rel-50abc814cd36
   - type: covered_by
-    from: SYM-m1-fiefs-lease-budget-winback
-    to: TEST-fiefs-budget
-    created_at: 2026-12-22T23:40:22.392Z
+    from: SYM-m1-execution-intent-intent-accept
+    to: TEST-execution-intent
+    created_at: 2026-12-23T01:42:51.531Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-9a3ffd66410f
+    id: rel-a99d35a942a7

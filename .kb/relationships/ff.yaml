@@ -1427,3 +1427,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-925e3ec4f9a1
+  - type: executable_for
+    from: SYM-m1-execution-intent-test-testintentstartsitsorder
+    to: TEST-execution-intent
+    created_at: 2026-12-23T01:43:14.282Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0b311485fb1

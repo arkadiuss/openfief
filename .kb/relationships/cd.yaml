@@ -1329,3 +1329,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cc412270deaa
+  - type: implements
+    from: SYM-m1-execution-order-order-kill
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T01:47:05.585Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-096466a46edf
+  - type: covered_by
+    from: SYM-m1-execution-order-order-kill
+    to: TEST-execution-intent
+    created_at: 2026-12-23T01:47:05.634Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6030f8a62834

@@ -8,8 +8,13 @@
 // the author's decision on them; until then nothing outside this package and
 // its tests uses it:
 //
-//   - P-25, the intent, order and fill lifecycle: Transition and the methods
-//     of Intent.
+//   - P-25, the intent, order and fill lifecycle, as two machines linked by
+//     the order: the intent's (Transition and the methods of Intent), until
+//     it is routed or its reservation released, and the order's
+//     (OrderTransition and the methods of Order), from the broker's answer
+//     until its fills are reconciled. A fill is the broker's fact: it is
+//     always booked, and one past the limit or the order's remaining units
+//     raises a breach for the fief (fiefs.Breach).
 //   - P-26, the control-plane entities: the fields of Intent, Order, Fill and
 //     PolicyDecision.
 //   - P-11 (d), limit orders only: an intent always carries a limit price,

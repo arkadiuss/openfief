@@ -7,6 +7,7 @@ import (
 
 	"github.com/arkadiuss/openfief/internal/execution"
 	"github.com/arkadiuss/openfief/internal/execution/brokertest"
+	"github.com/arkadiuss/openfief/internal/fiefs"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
@@ -296,26 +297,101 @@ func TestManualTrade(t *testing.T) {
 	}
 }
 
-// TestDrivesAnIntent runs an intent's order through the simulated broker,
-// from routed to reconciled, as the gateway would (P-25, P-27).
+// TestDrivesAnIntent runs a buy through the simulated broker and a fief's
+// budget, from its reservation to its reconciled order, as the gateway would
+// (P-13, P-25, P-27): every fill is booked to the fief, and the order's
+// commit releases what the reservation still held.
 func TestDrivesAnIntent(t *testing.T) {
 	t.Parallel()
 	b, ins := newBroker(t)
+	f := activeFief(t)
 	i := routedIntent(t, ins[0])
-	o, err := b.Place(i.Instrument, i.Side, i.Quantity, i.Limit)
+	o := reserveAndPlace(t, b, f, &i)
+	mustSetPrice(t, b, ins[0], "19")
+	for _, n := range []int64{2, 3} {
+		fill := mustFill(t, b, o.BrokerID, n)
+		o = bookFill(t, f, &o, i.Instrument, &fill)
+	}
+	o = step(t)(o.Commit())
+	settled, rest, err := f.Release("res-1")
 	if err != nil {
 		t.Fatal(err)
 	}
-	step(t, &i)(i.BrokerAccept(&o))
-	mustSetPrice(t, b, ins[0], "20")
-	for _, n := range []int64{2, 3} {
-		f := mustFill(t, b, o.BrokerID, n)
-		step(t, &i)(i.Fill(&f))
+	o = step(t)(o.Reconcile())
+	if o.State != execution.OrderReconciled || !o.Filled().Equal(units(5)) || !settled.Budget.Units(ins[0]).Equal(units(5)) {
+		t.Fatalf("order %s with %s filled, fief holding %s; want reconciled with 5", o.State, o.Filled(), settled.Budget.Units(ins[0]))
 	}
-	step(t, &i)(i.Commit())
-	step(t, &i)(i.Reconcile())
-	if i.State != execution.StateReconciled || !i.Filled().Equal(units(5)) {
-		t.Fatalf("intent %s with %s filled; want reconciled with 5", i.State, i.Filled())
+	if u := settled.Budget.Usage(); !u.Cost.Equal(pln(t, "95")) || !u.Shortfall.Equal(pln(t, "2")) || !rest.Equal(pln(t, "5")) {
+		t.Errorf("cost %s, shortfall %s, released %s; want 95, 2 and 5", u.Cost, u.Shortfall, rest)
+	}
+}
+
+// reserveAndPlace reserves routed intent i's notional and its broker's 2 PLN
+// fee in fief f, places its order with broker b and returns the order the
+// broker accepted.
+func reserveAndPlace(t *testing.T, b *brokertest.Broker, f *fiefs.Fief, i *execution.Intent) execution.Order {
+	t.Helper()
+	notional, err := i.ToReserve(pln(t, "2"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	*f = keep(t)(f.Reserve("res-1", notional))
+	placed, err := b.Place(i.Instrument, i.Side, i.Quantity, i.Limit)
+	if err != nil {
+		t.Fatal(err)
+	}
+	o, err := i.Accept(&placed)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return o
+}
+
+// bookFill books fill, of instrument in, to order o and to fief f, as the
+// gateway would, and returns the order.
+func bookFill(t *testing.T, f *fiefs.Fief, o *execution.Order, in ledger.Instrument, fill *execution.Fill) execution.Order {
+	t.Helper()
+	next, breaches, err := o.Fill(fill)
+	if err != nil {
+		t.Fatal(err)
+	}
+	booked, booking, err := f.Commit("res-1", &fiefs.Purchase{Instrument: in, Units: fill.Quantity, Cost: fill.Cost(), Fee: fill.Fee, Breaches: breaches})
+	if err != nil || booking.Breached() {
+		t.Fatalf("booking a fill: %v, %v", booking.Breaches, err)
+	}
+	*f = booked
+	return next
+}
+
+// activeFief returns an active fief with a 1,000 PLN lease.
+func activeFief(t *testing.T) *fiefs.Fief {
+	t.Helper()
+	l, err := fiefs.NewLease(pln(t, "1000"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	f, err := fiefs.Propose("fief-1", l)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, move := range []func(*fiefs.Fief) (fiefs.Fief, error){(*fiefs.Fief).Approve, (*fiefs.Fief).Activate} {
+		if f, err = move(&f); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return &f
+}
+
+// keep returns a function that fails the test on a fief operation's error
+// and returns its fief.
+func keep(t *testing.T) func(fiefs.Fief, error) fiefs.Fief {
+	t.Helper()
+	return func(f fiefs.Fief, err error) fiefs.Fief {
+		t.Helper()
+		if err != nil {
+			t.Fatal(err)
+		}
+		return f
 	}
 }
 
@@ -333,21 +409,27 @@ func routedIntent(t *testing.T, in ledger.Instrument) execution.Intent {
 	if d, err = d.WithReservation("res-1"); err != nil {
 		t.Fatal(err)
 	}
-	step(t, &i)(i.Reserve(&d))
-	step(t, &i)(i.AutoApprove())
+	for _, move := range []func(*execution.Intent) (execution.Intent, error){
+		func(i *execution.Intent) (execution.Intent, error) { return i.Reserve(&d) },
+		(*execution.Intent).AutoApprove,
+	} {
+		if i, err = move(&i); err != nil {
+			t.Fatal(err)
+		}
+	}
 	return i
 }
 
-// step returns a function that stores an intent method's result in i, or
-// fails the test.
-func step(t *testing.T, i *execution.Intent) func(execution.Intent, error) {
+// step returns a function that fails the test on an order method's error and
+// returns its order.
+func step(t *testing.T) func(execution.Order, error) execution.Order {
 	t.Helper()
-	return func(next execution.Intent, err error) {
+	return func(next execution.Order, err error) execution.Order {
 		t.Helper()
 		if err != nil {
 			t.Fatal(err)
 		}
-		*i = next
+		return next
 	}
 }
 

@@ -1448,3 +1448,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9ef58d24c455
+  - type: implements
+    from: SYM-m1-execution-lifecycle-ordertransitionerror
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T01:44:54.576Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b9e5ccdd671
+  - type: covered_by
+    from: SYM-m1-execution-lifecycle-ordertransitionerror
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-23T01:44:54.630Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a86cea77050

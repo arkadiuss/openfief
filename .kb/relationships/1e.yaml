@@ -1231,3 +1231,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-889abc6d1e50
+  - type: implements
+    from: SYM-m1-fiefs-lease-reservation-uses
+    to: REQ-fiefs-sale-reserves-units
+    created_at: 2026-12-23T01:51:03.512Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d142bdfa17a
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-reservation-uses
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T01:51:03.557Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4df201497bb

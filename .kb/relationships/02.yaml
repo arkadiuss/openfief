@@ -1357,3 +1357,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4ae27883f50a
+  - type: executable_for
+    from: SYM-m1-fiefs-fief-test-testfiefsuspendsonabreach
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T01:48:13.799Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4b5020526c7

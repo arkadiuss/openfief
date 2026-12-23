@@ -1365,20 +1365,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-8c9390ef3086
   - type: implements
-    from: SYM-m1-execution-intent-intent-cancel
-    to: REQ-execution-lifecycle
-    created_at: 2026-12-22T23:24:55.467Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-da252a214a6f
-  - type: covered_by
-    from: SYM-m1-execution-intent-intent-cancel
-    to: TEST-execution-intent
-    created_at: 2026-12-22T23:24:55.523Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-bb4f8ebf2bee
-  - type: implements
     from: SYM-m1-fiefs-fief-fief-revoke
     to: REQ-fiefs-lifecycle
     created_at: 2026-12-22T23:31:41.013Z
@@ -1392,3 +1378,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a823c9396a1d
+  - type: implements
+    from: SYM-m1-execution-intent-intent-start
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T01:43:08.699Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a5ed0a0b1fa
+  - type: covered_by
+    from: SYM-m1-execution-intent-intent-start
+    to: TEST-execution-intent
+    created_at: 2026-12-23T01:43:08.745Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5bf6b34680a

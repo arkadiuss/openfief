@@ -6,6 +6,7 @@ import (
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	"github.com/arkadiuss/openfief/internal/kernel"
+	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
 // currency parses an ISO code or fails the test.
@@ -36,6 +37,19 @@ func lease(t *testing.T, amount string) fiefs.Lease {
 		t.Fatalf("NewLease(%s): %v", amount, err)
 	}
 	return l
+}
+
+// units returns n units.
+func units(n int64) kernel.Quantity { return kernel.NewQuantity(kernel.NewDecimal(n, 0)) }
+
+// testa is the synthetic instrument the fiefs hold.
+func testa(t *testing.T) ledger.Instrument {
+	t.Helper()
+	isin, err := ledger.ParseISIN("PLTEST000010")
+	if err != nil {
+		t.Fatal(err)
+	}
+	return ledger.Instrument{ISIN: isin, Symbol: "TESTA"}
 }
 
 // newBudget returns a fresh budget of a 5,000 PLN lease, the synthetic fiefs'.
@@ -70,6 +84,15 @@ func mustMoney(t *testing.T) func(fiefs.Budget, kernel.Money, error) fiefs.Budge
 	return func(b fiefs.Budget, _ kernel.Money, err error) fiefs.Budget {
 		t.Helper()
 		return must(t)(b, err)
+	}
+}
+
+// mustBook is must for a fill, which also returns its booking.
+func mustBook(t *testing.T) func(fiefs.Budget, fiefs.Booking, error) (fiefs.Budget, fiefs.Booking) {
+	t.Helper()
+	return func(b fiefs.Budget, booking fiefs.Booking, err error) (fiefs.Budget, fiefs.Booking) {
+		t.Helper()
+		return must(t)(b, err), booking
 	}
 }
 

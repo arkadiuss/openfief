@@ -5,68 +5,88 @@ import (
 	"fmt"
 )
 
-// ErrTransition reports an event that the intent, order and fill lifecycle
-// (P-25) does not allow in the intent's state. The error is a
-// *TransitionError.
-var ErrTransition = errors.New("transition not allowed by the intent lifecycle")
+// ErrTransition reports an event that the intent's or the order's lifecycle
+// (P-25) does not allow in its state. The error is a *TransitionError or an
+// *OrderTransitionError.
+var ErrTransition = errors.New("transition not allowed by the intent or order lifecycle")
 
-// State is where an intent, and the order made of it, is in the lifecycle of
-// P-25 (not decided): one diagram for both, since an order exists only for an
-// intent.
+// P-25 (not decided) is two machines linked by the order: the intent's, from
+// its submission until it is routed to the broker or its reservation is
+// released, and the order's, from the broker's answer until its fills are
+// reconciled. A routed intent's order starts working when the broker accepts
+// it, or starts cancelled when a kill or an expiry is confirmed before the
+// broker accepted it (OrderStart).
+
+// State is where an intent is in its lifecycle, the first of P-25's two
+// machines.
 type State string
 
-// The states of P-25's diagram, a closed set.
+// The states of the intent's machine, a closed set.
 const (
 	// StateSubmitted: the agent called the submit-intent tool.
 	StateSubmitted State = "submitted"
 	// StateRejected: the token or its scope was invalid, the policy denied
 	// the intent, or the lease could not reserve it. Final.
 	StateRejected State = "rejected"
-	// StateReserved: the policy allowed the intent and its notional is
-	// reserved against the fief's lease (P-13).
+	// StateReserved: the policy allowed the intent and the lease reserved it
+	// (P-13).
 	StateReserved State = "reserved"
 	// StateAwaitingApproval: the approval tier needs the owner.
 	StateAwaitingApproval State = "awaiting_approval"
-	// StateReleased: the reservation is released; nothing more happens.
-	// Final.
+	// StateReleased: the reservation is released outright, before any order
+	// reached the broker; nothing more happens. Final.
 	StateReleased State = "released"
-	// StateRouted: the order is sent to the broker.
+	// StateRouted: the order is sent to the broker. The order's machine takes
+	// over once the broker accepts it or confirms its cancel; a broker
+	// rejection releases the reservation.
 	StateRouted State = "routed"
-	// StateWorking: the broker accepted the order.
-	StateWorking State = "working"
-	// StatePartiallyFilled: some of the order is filled.
-	StatePartiallyFilled State = "partially_filled"
-	// StateFilled: all of the order is filled.
-	StateFilled State = "filled"
-	// StateCancelled: the rest of the order is cancelled; its unfilled
-	// notional is still to release.
-	StateCancelled State = "cancelled"
-	// StateCommitted: the fills are booked to the ledger: the reservation
-	// became the cost of the fief's holdings.
-	StateCommitted State = "committed"
-	// StateReconciled: the fills match the broker's. Final.
-	StateReconciled State = "reconciled"
 )
 
-// States returns every state, in the order of P-25's diagram.
+// States returns every state of the intent's machine, in P-25's order.
 func States() []State {
-	return []State{
-		StateSubmitted, StateRejected, StateReserved, StateAwaitingApproval, StateReleased, StateRouted,
-		StateWorking, StatePartiallyFilled, StateFilled, StateCancelled, StateCommitted, StateReconciled,
-	}
+	return []State{StateSubmitted, StateRejected, StateReserved, StateAwaitingApproval, StateReleased, StateRouted}
 }
 
-// Final says whether no event leaves s: rejected, released and reconciled.
-func (s State) Final() bool {
-	return s == StateRejected || s == StateReleased || s == StateReconciled
+// Final says whether no event leaves s: rejected and released.
+func (s State) Final() bool { return s == StateRejected || s == StateReleased }
+
+// OrderState is where an order is in its lifecycle, the second of P-25's two
+// machines.
+type OrderState string
+
+// The states of the order's machine, a closed set.
+const (
+	// OrderWorking: the broker accepted the order.
+	OrderWorking OrderState = "working"
+	// OrderPartiallyFilled: some of the order is filled.
+	OrderPartiallyFilled OrderState = "partially_filled"
+	// OrderFilled: all of the order is filled.
+	OrderFilled OrderState = "filled"
+	// OrderCancelled: the broker confirmed the cancel of the rest of the
+	// order; what it left unfilled is to release.
+	OrderCancelled OrderState = "cancelled"
+	// OrderCommitted: the fills are booked to the ledger and the unfilled
+	// rest of the reservation released.
+	OrderCommitted OrderState = "committed"
+	// OrderReconciled: the fills match the broker's. Final.
+	OrderReconciled OrderState = "reconciled"
+)
+
+// OrderStates returns every state of the order's machine, in P-25's order.
+func OrderStates() []OrderState {
+	return []OrderState{OrderWorking, OrderPartiallyFilled, OrderFilled, OrderCancelled, OrderCommitted, OrderReconciled}
 }
 
-// Event is what moves an intent from one state to another: one label of an
-// edge of P-25's diagram. Kill and expiry end an intent awaiting approval and
-// cancel a working order, the same event leading to different states.
+// Final says whether no event leaves s: reconciled.
+func (s OrderState) Final() bool { return s == OrderReconciled }
+
+// Event is what moves an intent or its order from one state to another: one
+// label of an edge of P-25's two machines. Kill and expiry release an
+// unrouted intent's reservation outright, and cancel a routed or working
+// order, the same event leading to different states.
 type Event string
 
-// The events of P-25's diagram, a closed set.
+// The events of P-25's two machines, a closed set.
 const (
 	EventReject        Event = "reject"
 	EventReserve       Event = "reserve"
@@ -81,7 +101,6 @@ const (
 	EventPartialFill   Event = "partial_fill"
 	EventFinalFill     Event = "final_fill"
 	EventCancel        Event = "cancel"
-	EventRelease       Event = "release"
 	EventCommit        Event = "commit"
 	EventReconcile     Event = "reconcile"
 )
@@ -91,12 +110,12 @@ func Events() []Event {
 	return []Event{
 		EventReject, EventReserve, EventAwaitApproval, EventAutoApprove, EventApprove, EventDeny,
 		EventExpire, EventKill, EventBrokerAccept, EventBrokerReject, EventPartialFill, EventFinalFill,
-		EventCancel, EventRelease, EventCommit, EventReconcile,
+		EventCancel, EventCommit, EventReconcile,
 	}
 }
 
-// TransitionError is an event the lifecycle does not allow in a state. It
-// wraps ErrTransition.
+// TransitionError is an event the intent's machine does not allow in a
+// state, or a routed intent's order cannot start with. It wraps ErrTransition.
 type TransitionError struct {
 	From  State
 	Event Event
@@ -110,50 +129,112 @@ func (e *TransitionError) Error() string {
 // Unwrap returns ErrTransition.
 func (e *TransitionError) Unwrap() error { return ErrTransition }
 
-// edge is one edge of P-25's diagram.
+// OrderTransitionError is an event the order's machine does not allow in a
+// state. It wraps ErrTransition.
+type OrderTransitionError struct {
+	From  OrderState
+	Event Event
+}
+
+// Error names the state and the event.
+func (e *OrderTransitionError) Error() string {
+	return fmt.Sprintf("%v: %s in order state %s", ErrTransition, e.Event, e.From)
+}
+
+// Unwrap returns ErrTransition.
+func (e *OrderTransitionError) Unwrap() error { return ErrTransition }
+
+// edge is one edge of the intent's machine.
 type edge struct {
 	from  State
 	event Event
 }
 
-// lifecycle is P-25's diagram: every edge, and the state it leads to. An edge
-// that is not here is refused.
-func lifecycle() map[edge]State {
+// intentLifecycle is the intent's machine: every edge, and the state it leads
+// to. An edge that is not here is refused.
+func intentLifecycle() map[edge]State {
 	return map[edge]State{
-		{StateSubmitted, EventReject}:            StateRejected,
-		{StateSubmitted, EventReserve}:           StateReserved,
-		{StateReserved, EventAwaitApproval}:      StateAwaitingApproval,
-		{StateReserved, EventAutoApprove}:        StateRouted,
-		{StateAwaitingApproval, EventApprove}:    StateRouted,
-		{StateAwaitingApproval, EventDeny}:       StateReleased,
-		{StateAwaitingApproval, EventExpire}:     StateReleased,
-		{StateAwaitingApproval, EventKill}:       StateReleased,
-		{StateRouted, EventBrokerAccept}:         StateWorking,
-		{StateRouted, EventBrokerReject}:         StateReleased,
-		{StateWorking, EventPartialFill}:         StatePartiallyFilled,
-		{StatePartiallyFilled, EventPartialFill}: StatePartiallyFilled,
-		{StateWorking, EventFinalFill}:           StateFilled,
-		{StatePartiallyFilled, EventFinalFill}:   StateFilled,
-		{StateWorking, EventCancel}:              StateCancelled,
-		{StateWorking, EventKill}:                StateCancelled,
-		{StateWorking, EventExpire}:              StateCancelled,
-		{StatePartiallyFilled, EventCancel}:      StateCancelled,
-		{StatePartiallyFilled, EventKill}:        StateCancelled,
-		{StatePartiallyFilled, EventExpire}:      StateCancelled,
-		{StateCancelled, EventRelease}:           StateReleased,
-		{StateFilled, EventCommit}:               StateCommitted,
-		{StateCommitted, EventReconcile}:         StateReconciled,
+		{StateSubmitted, EventReject}:         StateRejected,
+		{StateSubmitted, EventReserve}:        StateReserved,
+		{StateReserved, EventAwaitApproval}:   StateAwaitingApproval,
+		{StateReserved, EventAutoApprove}:     StateRouted,
+		{StateReserved, EventKill}:            StateReleased,
+		{StateReserved, EventExpire}:          StateReleased,
+		{StateAwaitingApproval, EventApprove}: StateRouted,
+		{StateAwaitingApproval, EventDeny}:    StateReleased,
+		{StateAwaitingApproval, EventExpire}:  StateReleased,
+		{StateAwaitingApproval, EventKill}:    StateReleased,
+		{StateRouted, EventBrokerReject}:      StateReleased,
 	}
 }
 
-// Transition returns the state event leads to from from, following P-25's
-// diagram (not decided), or a *TransitionError for any edge the diagram does
-// not draw. It checks only the edge; the methods of Intent also check what an
-// edge needs, such as a fill's quantity.
+// orderEdge is one edge of the order's machine.
+type orderEdge struct {
+	from  OrderState
+	event Event
+}
+
+// orderLifecycle is the order's machine: every edge, and the state it leads
+// to. An edge that is not here is refused.
+func orderLifecycle() map[orderEdge]OrderState {
+	return map[orderEdge]OrderState{
+		{OrderWorking, EventPartialFill}:         OrderPartiallyFilled,
+		{OrderPartiallyFilled, EventPartialFill}: OrderPartiallyFilled,
+		{OrderWorking, EventFinalFill}:           OrderFilled,
+		{OrderPartiallyFilled, EventFinalFill}:   OrderFilled,
+		{OrderWorking, EventCancel}:              OrderCancelled,
+		{OrderWorking, EventKill}:                OrderCancelled,
+		{OrderWorking, EventExpire}:              OrderCancelled,
+		{OrderPartiallyFilled, EventCancel}:      OrderCancelled,
+		{OrderPartiallyFilled, EventKill}:        OrderCancelled,
+		{OrderPartiallyFilled, EventExpire}:      OrderCancelled,
+		{OrderFilled, EventCommit}:               OrderCommitted,
+		{OrderCancelled, EventCommit}:            OrderCommitted,
+		{OrderCommitted, EventReconcile}:         OrderReconciled,
+	}
+}
+
+// orderStarts is how a routed intent's order starts: working when the broker
+// accepts it, cancelled when a kill or an expiry is confirmed before the
+// broker accepted it.
+func orderStarts() map[Event]OrderState {
+	return map[Event]OrderState{
+		EventBrokerAccept: OrderWorking,
+		EventKill:         OrderCancelled,
+		EventExpire:       OrderCancelled,
+	}
+}
+
+// Transition returns the state event leads an intent to from from, following
+// the intent's machine of P-25 (not decided), or a *TransitionError for any
+// edge it does not draw. It checks only the edge; the methods of Intent also
+// check what an edge needs, such as the decision that fits it.
 func Transition(from State, event Event) (State, error) {
-	to, ok := lifecycle()[edge{from, event}]
+	to, ok := intentLifecycle()[edge{from, event}]
 	if !ok {
 		return "", &TransitionError{From: from, Event: event}
+	}
+	return to, nil
+}
+
+// OrderTransition returns the state event leads an order to from from,
+// following the order's machine of P-25 (not decided), or an
+// *OrderTransitionError for any edge it does not draw.
+func OrderTransition(from OrderState, event Event) (OrderState, error) {
+	to, ok := orderLifecycle()[orderEdge{from, event}]
+	if !ok {
+		return "", &OrderTransitionError{From: from, Event: event}
+	}
+	return to, nil
+}
+
+// OrderStart returns the state a routed intent's order starts in on event,
+// the edge that links P-25's two machines, or a *TransitionError from
+// StateRouted for an event that starts no order.
+func OrderStart(event Event) (OrderState, error) {
+	to, ok := orderStarts()[event]
+	if !ok {
+		return "", &TransitionError{From: StateRouted, Event: event}
 	}
 	return to, nil
 }

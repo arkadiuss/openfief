@@ -937,3 +937,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-07ab4ee4c6ad
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-bookfill
+    to: TEST-execution-brokertest
+    created_at: 2026-12-23T01:42:33.926Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c0c38bc2d18

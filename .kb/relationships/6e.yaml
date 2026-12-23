@@ -1329,3 +1329,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-466ccbaebc08
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-freeunits
+    to: REQ-fiefs-sale-reserves-units
+    created_at: 2026-12-23T01:50:51.139Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c02dad2e001d
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-freeunits
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T01:50:51.185Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-522a6fd6895c

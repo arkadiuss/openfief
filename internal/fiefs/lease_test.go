@@ -2,6 +2,7 @@ package fiefs_test
 
 import (
 	"errors"
+	"slices"
 	"testing"
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
@@ -12,7 +13,7 @@ import (
 // want is a budget's expected usage, available amount and, for a sale or a
 // top-up, what went back to the offensive sleeve. Amounts are PLN.
 type want struct {
-	reserved, cost, fees, losses, available, swept string
+	reserved, cost, shortfall, available, swept string
 }
 
 // check compares b, and swept when the case sets it, with w.
@@ -21,9 +22,9 @@ func (w *want) check(t *testing.T, b *fiefs.Budget, swept kernel.Money) {
 	u := b.Usage()
 	equalMoney(t, "reserved", u.Reserved, pln(t, w.reserved))
 	equalMoney(t, "cost", u.Cost, pln(t, w.cost))
-	equalMoney(t, "fees", u.Fees, pln(t, w.fees))
-	equalMoney(t, "losses", u.Losses, pln(t, w.losses))
+	equalMoney(t, "shortfall", u.Shortfall, pln(t, w.shortfall))
 	equalMoney(t, "available", b.Available(), pln(t, w.available))
+	equalMoney(t, "lease", b.Lease().Amount(), pln(t, "5000"))
 	if w.swept != "" {
 		equalMoney(t, "swept", swept, pln(t, w.swept))
 	}
@@ -41,7 +42,7 @@ func TestBudgetFollowsP12(t *testing.T) {
 		{
 			name: "a fresh lease is all available",
 			run:  func(_ *testing.T, b fiefs.Budget) (fiefs.Budget, kernel.Money) { return b, kernel.Money{} },
-			want: want{"0", "0", "0", "0", "5000", ""},
+			want: want{"0", "0", "0", "5000", ""},
 		},
 		{
 			name: "a reservation is usage before any approval (P-13)",
@@ -49,7 +50,7 @@ func TestBudgetFollowsP12(t *testing.T) {
 				t.Helper()
 				return must(t)(b.Reserve("i-1", pln(t, "1200"))), kernel.Money{}
 			},
-			want: want{"1200", "0", "0", "0", "3800", ""},
+			want: want{"1200", "0", "0", "3800", ""},
 		},
 		{
 			name: "a denied, expired or killed intent releases its whole reservation",
@@ -60,138 +61,143 @@ func TestBudgetFollowsP12(t *testing.T) {
 				equalMoney(t, "released", released, pln(t, "1200"))
 				return must(t)(out, err), kernel.Money{}
 			},
-			want: want{"0", "0", "0", "0", "5000", ""},
+			want: want{"0", "0", "0", "5000", ""},
 		},
 		{
-			name: "a partial fill moves its cost and fee from reserved to the holdings' cost and fees",
+			name: "a partial fill moves its cost and fee from reserved to the holdings' cost and the shortfall",
 			run: func(t *testing.T, b fiefs.Budget) (fiefs.Budget, kernel.Money) {
 				t.Helper()
 				b = must(t)(b.Reserve("i-1", pln(t, "1010")))
-				return must(t)(b.Commit("i-1", fiefs.Purchase{Cost: pln(t, "400"), Fee: pln(t, "4")})), kernel.Money{}
+				b, _ = mustBook(t)(b.Commit("i-1", purchase(t, 4, "400", "4")))
+				return b, kernel.Money{}
 			},
-			want: want{"606", "400", "4", "0", "3990", ""},
+			want: want{"606", "400", "4", "3990", ""},
 		},
 		{
 			name: "cancelling after a partial fill releases only the unfilled remainder",
 			run: func(t *testing.T, b fiefs.Budget) (fiefs.Budget, kernel.Money) {
 				t.Helper()
 				b = must(t)(b.Reserve("i-1", pln(t, "1010")))
-				b = must(t)(b.Commit("i-1", fiefs.Purchase{Cost: pln(t, "400"), Fee: pln(t, "4")}))
+				b, _ = mustBook(t)(b.Commit("i-1", purchase(t, 4, "400", "4")))
 				return mustMoney(t)(b.Release("i-1")), kernel.Money{}
 			},
-			want: want{"0", "400", "4", "0", "4596", ""},
+			want: want{"0", "400", "4", "4596", ""},
 		},
 		{
 			name: "a final fill below the limit leaves the price improvement to release",
 			run: func(t *testing.T, b fiefs.Budget) (fiefs.Budget, kernel.Money) {
 				t.Helper()
 				b = must(t)(b.Reserve("i-1", pln(t, "1010")))
-				b = must(t)(b.Commit("i-1", fiefs.Purchase{Cost: pln(t, "400"), Fee: pln(t, "4")}))
-				b = must(t)(b.Commit("i-1", fiefs.Purchase{Cost: pln(t, "590"), Fee: pln(t, "6")}))
+				b, _ = mustBook(t)(b.Commit("i-1", purchase(t, 4, "400", "4")))
+				b, _ = mustBook(t)(b.Commit("i-1", purchase(t, 6, "590", "6")))
 				return mustMoney(t)(b.Release("i-1")), kernel.Money{}
 			},
-			want: want{"0", "990", "10", "0", "4000", ""},
-		},
-		{
-			name: "fees shrink what is available",
-			run: func(t *testing.T, b fiefs.Budget) (fiefs.Budget, kernel.Money) {
-				t.Helper()
-				b = must(t)(b.Reserve("i-1", pln(t, "1000")))
-				b = must(t)(b.Commit("i-1", fiefs.Purchase{Cost: pln(t, "990"), Fee: pln(t, "10")}))
-				return mustMoney(t)(b.Release("i-1")), kernel.Money{}
-			},
-			want: want{"0", "990", "10", "0", "4000", ""},
+			want: want{"0", "990", "10", "4000", ""},
 		},
 		{
 			name: "a loss shrinks what the agent can redeploy",
 			run: func(t *testing.T, b fiefs.Budget) (fiefs.Budget, kernel.Money) {
 				t.Helper()
-				b = buy(t, &b, "1000", "0")
-				out, swept, err := b.Sell(&fiefs.Sale{LotsCost: pln(t, "1000"), Proceeds: pln(t, "700"), Fee: pln(t, "0")})
-				return must(t)(out, err), swept
+				b = buy(t, &b, 10, "1000", "0")
+				return sell(t, &b, 10, "1000", "700", "0")
 			},
-			want: want{"0", "0", "0", "300", "4700", "0"},
+			want: want{"0", "0", "300", "4700", "0"},
 		},
 		{
-			name: "a sale's fee adds to the fees",
+			name: "a sale's fee adds to the shortfall",
 			run: func(t *testing.T, b fiefs.Budget) (fiefs.Budget, kernel.Money) {
 				t.Helper()
-				b = buy(t, &b, "1000", "0")
-				out, swept, err := b.Sell(&fiefs.Sale{LotsCost: pln(t, "1000"), Proceeds: pln(t, "1000"), Fee: pln(t, "5")})
-				return must(t)(out, err), swept
+				b = buy(t, &b, 10, "1000", "0")
+				return sell(t, &b, 10, "1000", "1000", "5")
 			},
-			want: want{"0", "0", "5", "0", "4995", "0"},
+			want: want{"0", "0", "5", "4995", "0"},
 		},
 		{
 			name: "a gain returns the proceeds up to the lease and sweeps the rest to the sleeve",
 			run: func(t *testing.T, b fiefs.Budget) (fiefs.Budget, kernel.Money) {
 				t.Helper()
-				b = buy(t, &b, "1000", "0")
-				out, swept, err := b.Sell(&fiefs.Sale{LotsCost: pln(t, "1000"), Proceeds: pln(t, "1500"), Fee: pln(t, "0")})
-				return must(t)(out, err), swept
+				b = buy(t, &b, 10, "1000", "0")
+				return sell(t, &b, 10, "1000", "1500", "0")
 			},
-			want: want{"0", "0", "0", "0", "5000", "500"},
+			want: want{"0", "0", "0", "5000", "500"},
 		},
 		{
-			name: "a gain wins back the fees first and only sweeps what is left",
+			name: "a gain fills the shortfall of fees first and only sweeps what is left",
 			run: func(t *testing.T, b fiefs.Budget) (fiefs.Budget, kernel.Money) {
 				t.Helper()
-				b = buy(t, &b, "1000", "10")
-				out, swept, err := b.Sell(&fiefs.Sale{LotsCost: pln(t, "1000"), Proceeds: pln(t, "1100"), Fee: pln(t, "10")})
-				return must(t)(out, err), swept
+				b = buy(t, &b, 10, "1000", "10")
+				return sell(t, &b, 10, "1000", "1100", "10")
 			},
-			want: want{"0", "0", "0", "0", "5000", "80"},
+			want: want{"0", "0", "0", "5000", "80"},
 		},
 		{
-			name: "a gain wins back earlier losses before anything is swept",
+			name: "a gain fills the shortfall of earlier losses before anything is swept",
 			run: func(t *testing.T, b fiefs.Budget) (fiefs.Budget, kernel.Money) {
 				t.Helper()
-				b = buy(t, &b, "1000", "0")
-				b = mustMoney(t)(b.Sell(&fiefs.Sale{LotsCost: pln(t, "1000"), Proceeds: pln(t, "600"), Fee: pln(t, "0")}))
-				b = buy(t, &b, "1000", "0")
-				out, swept, err := b.Sell(&fiefs.Sale{LotsCost: pln(t, "1000"), Proceeds: pln(t, "1300"), Fee: pln(t, "0")})
-				return must(t)(out, err), swept
+				b = buy(t, &b, 10, "1000", "0")
+				b, _ = sell(t, &b, 10, "1000", "600", "0")
+				b = buy(t, &b, 10, "1000", "0")
+				return sell(t, &b, 10, "1000", "1300", "0")
 			},
-			want: want{"0", "0", "0", "100", "4900", "0"},
+			want: want{"0", "0", "100", "4900", "0"},
+		},
+		{
+			name: "losses and fees are one shortfall that one gain fills",
+			run: func(t *testing.T, b fiefs.Budget) (fiefs.Budget, kernel.Money) {
+				t.Helper()
+				b = buy(t, &b, 10, "1000", "10")
+				b, _ = sell(t, &b, 5, "500", "300", "5")
+				return sell(t, &b, 5, "500", "800", "5")
+			},
+			want: want{"0", "0", "0", "5000", "80"},
 		},
 		{
 			name: "selling part of the holdings keeps the rest's cost in usage",
 			run: func(t *testing.T, b fiefs.Budget) (fiefs.Budget, kernel.Money) {
 				t.Helper()
-				b = buy(t, &b, "1000", "0")
-				out, swept, err := b.Sell(&fiefs.Sale{LotsCost: pln(t, "400"), Proceeds: pln(t, "450"), Fee: pln(t, "0")})
-				return must(t)(out, err), swept
+				b = buy(t, &b, 10, "1000", "0")
+				return sell(t, &b, 4, "400", "450", "0")
 			},
-			want: want{"0", "600", "0", "0", "4400", "50"},
+			want: want{"0", "600", "0", "4400", "50"},
 		},
 		{
-			name: "a top-up wins back losses and keeps the rest in the sleeve",
+			name: "a sale reservation uses only the fee its proceeds at the limit would not pay",
 			run: func(t *testing.T, b fiefs.Budget) (fiefs.Budget, kernel.Money) {
 				t.Helper()
-				b = buy(t, &b, "1000", "0")
-				b = mustMoney(t)(b.Sell(&fiefs.Sale{LotsCost: pln(t, "1000"), Proceeds: pln(t, "700"), Fee: pln(t, "0")}))
+				b = buy(t, &b, 10, "1000", "0")
+				return must(t)(b.ReserveSale("s-1", saleReservation(t, 10, "0.10", "5"))), kernel.Money{}
+			},
+			want: want{"4", "1000", "0", "3996", ""},
+		},
+		{
+			name: "a fief that used its whole lease can still sell when the proceeds pay the fee",
+			run: func(t *testing.T, b fiefs.Budget) (fiefs.Budget, kernel.Money) {
+				t.Helper()
+				b = buy(t, &b, 50, "5000", "0")
+				return must(t)(b.ReserveSale("s-1", saleReservation(t, 50, "90", "5"))), kernel.Money{}
+			},
+			want: want{"0", "5000", "0", "0", ""},
+		},
+		{
+			name: "a top-up fills the shortfall, keeps the rest in the sleeve and leaves the lease as it was",
+			run: func(t *testing.T, b fiefs.Budget) (fiefs.Budget, kernel.Money) {
+				t.Helper()
+				b = buy(t, &b, 10, "1000", "0")
+				b, _ = sell(t, &b, 10, "1000", "700", "0")
 				out, rest, err := b.TopUp(pln(t, "500"))
 				return must(t)(out, err), rest
 			},
-			want: want{"0", "0", "0", "0", "5000", "200"},
-		},
-		{
-			name: "a lease increase adds to what is available",
-			run: func(t *testing.T, b fiefs.Budget) (fiefs.Budget, kernel.Money) {
-				t.Helper()
-				b = buy(t, &b, "1000", "0")
-				return must(t)(b.ChangeLease(lease(t, "6000"))), kernel.Money{}
-			},
-			want: want{"0", "1000", "0", "0", "5000", ""},
+			want: want{"0", "0", "0", "5000", "200"},
 		},
 		{
 			name: "a lease decrease down to the usage leaves nothing available",
 			run: func(t *testing.T, b fiefs.Budget) (fiefs.Budget, kernel.Money) {
 				t.Helper()
-				b = buy(t, &b, "1000", "0")
-				return must(t)(b.ChangeLease(lease(t, "1000"))), kernel.Money{}
+				b = buy(t, &b, 10, "1000", "0")
+				b = must(t)(b.ChangeLease(lease(t, "1000")))
+				return must(t)(b.ChangeLease(lease(t, "5000"))), kernel.Money{}
 			},
-			want: want{"0", "1000", "0", "0", "0", ""},
+			want: want{"0", "1000", "0", "4000", ""},
 		},
 	}
 	for _, tt := range tests {
@@ -203,9 +209,38 @@ func TestBudgetFollowsP12(t *testing.T) {
 	}
 }
 
-// buy reserves cost plus fee for one intent, fills it in one go and releases
-// what is left.
-func buy(t *testing.T, b *fiefs.Budget, cost, fee string) fiefs.Budget {
+// TestBudgetLeaseIncrease checks that a lease change, unlike a top-up, adds
+// to what is available.
+func TestBudgetLeaseIncrease(t *testing.T) {
+	t.Parallel()
+	b := newBudget(t)
+	b = buy(t, &b, 10, "1000", "0")
+	b = must(t)(b.ChangeLease(lease(t, "6000")))
+	equalMoney(t, "available", b.Available(), pln(t, "5000"))
+}
+
+// purchase returns a fill of n units of TESTA, with its cost and fee in PLN.
+func purchase(t *testing.T, n int64, cost, fee string) *fiefs.Purchase {
+	t.Helper()
+	return &fiefs.Purchase{Instrument: testa(t), Units: units(n), Cost: pln(t, cost), Fee: pln(t, fee)}
+}
+
+// saleReservation returns a sale of n units of TESTA at a limit of limit PLN
+// with fee PLN of fees.
+func saleReservation(t *testing.T, n int64, limit, fee string) *fiefs.SaleReservation {
+	t.Helper()
+	return &fiefs.SaleReservation{Instrument: testa(t), Units: units(n), Limit: pln(t, limit), Fee: pln(t, fee)}
+}
+
+// sale returns a fill of a sale of n units of TESTA.
+func sale(t *testing.T, n int64, lotsCost, proceeds, fee string) *fiefs.Sale {
+	t.Helper()
+	return &fiefs.Sale{Instrument: testa(t), Units: units(n), LotsCost: pln(t, lotsCost), Proceeds: pln(t, proceeds), Fee: pln(t, fee)}
+}
+
+// buy reserves cost plus fee for one intent buying n units of TESTA, fills it
+// in one go and releases what is left.
+func buy(t *testing.T, b *fiefs.Budget, n int64, cost, fee string) fiefs.Budget {
 	t.Helper()
 	id := fiefs.ReservationID("buy-" + cost + "-" + fee + "-" + b.Used().Amount().String())
 	notional, err := pln(t, cost).Add(pln(t, fee))
@@ -213,8 +248,89 @@ func buy(t *testing.T, b *fiefs.Budget, cost, fee string) fiefs.Budget {
 		t.Fatal(err)
 	}
 	out := must(t)(b.Reserve(id, notional))
-	out = must(t)(out.Commit(id, fiefs.Purchase{Cost: pln(t, cost), Fee: pln(t, fee)}))
+	out, booking := mustBook(t)(out.Commit(id, purchase(t, n, cost, fee)))
+	if booking.Breached() {
+		t.Fatalf("buying: %v", booking.Breaches)
+	}
 	return mustMoney(t)(out.Release(id))
+}
+
+// sell reserves a sale of n units of TESTA with its fee, at a limit its
+// proceeds reach, fills it in one go, releases what is left and returns what
+// it swept.
+func sell(t *testing.T, b *fiefs.Budget, n int64, lotsCost, proceeds, fee string) (fiefs.Budget, kernel.Money) {
+	t.Helper()
+	id := fiefs.ReservationID("sell-" + lotsCost + "-" + proceeds + "-" + b.Used().Amount().String())
+	out := must(t)(b.ReserveSale(id, saleReservation(t, n, "0.01", fee)))
+	out, booking := mustBook(t)(out.Sell(id, sale(t, n, lotsCost, proceeds, fee)))
+	if booking.Breached() {
+		t.Fatalf("selling: %v", booking.Breaches)
+	}
+	return mustMoney(t)(out.Release(id)), booking.Swept
+}
+
+// TestBudgetBooksBreaches checks that a fill is the broker's fact: one past
+// its reservation or the lease is booked, never refused, and its booking says
+// which breach it raised, the caller's first.
+func TestBudgetBooksBreaches(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name     string
+		run      func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking)
+		breaches []fiefs.Breach
+		used     string
+	}{
+		{"a buy within its reservation", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
+			t.Helper()
+			b = must(t)(b.Reserve("i-1", pln(t, "100")))
+			return mustBook(t)(b.Commit("i-1", purchase(t, 1, "99", "1")))
+		}, nil, "100"},
+		{"a buy whose cost and fee pass its reservation", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
+			t.Helper()
+			b = must(t)(b.Reserve("i-1", pln(t, "100")))
+			return mustBook(t)(b.Commit("i-1", purchase(t, 1, "100", "0.01")))
+		}, []fiefs.Breach{fiefs.BreachPastReservation}, "100.01"},
+		{"a buy that passes the lease", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
+			t.Helper()
+			b = must(t)(b.Reserve("i-1", pln(t, "5000")))
+			return mustBook(t)(b.Commit("i-1", purchase(t, 50, "5000", "1")))
+		}, []fiefs.Breach{fiefs.BreachPastReservation, fiefs.BreachPastLease}, "5001"},
+		{"a buy the caller found past its limit", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
+			t.Helper()
+			b = must(t)(b.Reserve("i-1", pln(t, "100")))
+			p := purchase(t, 1, "50", "0")
+			p.Breaches = []fiefs.Breach{fiefs.BreachPastLimit}
+			return mustBook(t)(b.Commit("i-1", p))
+		}, []fiefs.Breach{fiefs.BreachPastLimit}, "100"},
+		{"a sale of more units than its reservation held", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
+			t.Helper()
+			b = buy(t, &b, 10, "1000", "0")
+			b = must(t)(b.ReserveSale("s-1", saleReservation(t, 5, "100", "1")))
+			return mustBook(t)(b.Sell("s-1", sale(t, 7, "700", "700", "1")))
+		}, []fiefs.Breach{fiefs.BreachPastReservation}, "301"},
+		{"a sale whose fee passes its reservation", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
+			t.Helper()
+			b = buy(t, &b, 10, "1000", "0")
+			b = must(t)(b.ReserveSale("s-1", saleReservation(t, 10, "100", "1")))
+			return mustBook(t)(b.Sell("s-1", sale(t, 10, "1000", "1000", "2")))
+		}, []fiefs.Breach{fiefs.BreachPastReservation}, "2"},
+		{"a sale whose fee passes its proceeds and what is available", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
+			t.Helper()
+			b = buy(t, &b, 50, "5000", "0")
+			b = must(t)(b.ReserveSale("s-1", saleReservation(t, 1, "100", "1")))
+			return mustBook(t)(b.Sell("s-1", sale(t, 1, "100", "0.5", "1")))
+		}, []fiefs.Breach{fiefs.BreachPastLease}, "5000.5"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			b, booking := tt.run(t, newBudget(t))
+			if !slices.Equal(booking.Breaches, tt.breaches) || booking.Breached() != (len(tt.breaches) > 0) {
+				t.Errorf("breaches = %v; want %v", booking.Breaches, tt.breaches)
+			}
+			equalMoney(t, "used", b.Used(), pln(t, tt.used))
+		})
+	}
 }
 
 // TestBudgetRefuses checks every refusal of the lease arithmetic, each leaving
@@ -244,25 +360,68 @@ func TestBudgetRefuses(t *testing.T) {
 			b = must(t)(b.Reserve("i-1", pln(t, "1")))
 			return errOf(b.Reserve("i-1", pln(t, "1")))
 		}, fiefs.ErrReservationExists},
+		{"a sale of units the fief does not hold", func(t *testing.T, b fiefs.Budget) error {
+			t.Helper()
+			return errOf(b.ReserveSale("s-1", saleReservation(t, 1, "100", "1")))
+		}, fiefs.ErrUnitsNotAvailable},
+		{"two sales of the same units", func(t *testing.T, b fiefs.Budget) error {
+			t.Helper()
+			b = buy(t, &b, 10, "1000", "0")
+			b = must(t)(b.ReserveSale("s-1", saleReservation(t, 6, "100", "1")))
+			return errOf(b.ReserveSale("s-2", saleReservation(t, 5, "100", "1")))
+		}, fiefs.ErrUnitsNotAvailable},
+		{"a sale whose fee is more than its proceeds at the limit and what is available", func(t *testing.T, b fiefs.Budget) error {
+			t.Helper()
+			b = buy(t, &b, 50, "5000", "0")
+			return errOf(b.ReserveSale("s-1", saleReservation(t, 1, "1", "1.01")))
+		}, fiefs.ErrNotAvailable},
+		{"a sale of no units", func(t *testing.T, b fiefs.Budget) error {
+			t.Helper()
+			return errOf(b.ReserveSale("s-1", saleReservation(t, 0, "100", "1")))
+		}, fiefs.ErrInvalidAmount},
+		{"a sale with no limit price", func(t *testing.T, b fiefs.Budget) error {
+			t.Helper()
+			return errOf(b.ReserveSale("s-1", saleReservation(t, 1, "0", "1")))
+		}, fiefs.ErrInvalidAmount},
 		{"a fill of an unknown reservation", func(t *testing.T, b fiefs.Budget) error {
 			t.Helper()
-			return errOf(b.Commit("i-1", fiefs.Purchase{Cost: pln(t, "1"), Fee: pln(t, "0")}))
+			return errOf2(b.Commit("i-1", purchase(t, 1, "1", "0")))
 		}, fiefs.ErrNoReservation},
-		{"a fill above its reservation", func(t *testing.T, b fiefs.Budget) error {
-			t.Helper()
-			b = must(t)(b.Reserve("i-1", pln(t, "100")))
-			return errOf(b.Commit("i-1", fiefs.Purchase{Cost: pln(t, "100"), Fee: pln(t, "0.01")}))
-		}, fiefs.ErrExceedsReservation},
 		{"a fill of zero cost", func(t *testing.T, b fiefs.Budget) error {
 			t.Helper()
 			b = must(t)(b.Reserve("i-1", pln(t, "100")))
-			return errOf(b.Commit("i-1", fiefs.Purchase{Cost: pln(t, "0"), Fee: pln(t, "1")}))
+			return errOf2(b.Commit("i-1", purchase(t, 1, "0", "1")))
+		}, fiefs.ErrInvalidAmount},
+		{"a fill of no units", func(t *testing.T, b fiefs.Budget) error {
+			t.Helper()
+			b = must(t)(b.Reserve("i-1", pln(t, "100")))
+			return errOf2(b.Commit("i-1", purchase(t, 0, "10", "1")))
 		}, fiefs.ErrInvalidAmount},
 		{"a negative fee", func(t *testing.T, b fiefs.Budget) error {
 			t.Helper()
 			b = must(t)(b.Reserve("i-1", pln(t, "100")))
-			return errOf(b.Commit("i-1", fiefs.Purchase{Cost: pln(t, "10"), Fee: pln(t, "-1")}))
+			return errOf2(b.Commit("i-1", purchase(t, 1, "10", "-1")))
 		}, fiefs.ErrInvalidAmount},
+		{"a buy's fill booked to a sale reservation", func(t *testing.T, b fiefs.Budget) error {
+			t.Helper()
+			b = buy(t, &b, 10, "1000", "0")
+			b = must(t)(b.ReserveSale("s-1", saleReservation(t, 1, "100", "1")))
+			return errOf2(b.Commit("s-1", purchase(t, 1, "10", "0")))
+		}, fiefs.ErrWrongReservation},
+		{"a sale's fill booked to a buy reservation", func(t *testing.T, b fiefs.Budget) error {
+			t.Helper()
+			b = buy(t, &b, 10, "1000", "0")
+			b = must(t)(b.Reserve("i-1", pln(t, "100")))
+			return errOf2(b.Sell("i-1", sale(t, 1, "100", "100", "0")))
+		}, fiefs.ErrWrongReservation},
+		{"a sale's fill of another instrument", func(t *testing.T, b fiefs.Budget) error {
+			t.Helper()
+			b = buy(t, &b, 10, "1000", "0")
+			b = must(t)(b.ReserveSale("s-1", saleReservation(t, 1, "100", "1")))
+			s := sale(t, 1, "100", "100", "0")
+			s.Instrument.Symbol = "OTHER"
+			return errOf2(b.Sell("s-1", s))
+		}, fiefs.ErrWrongReservation},
 		{"a release of an unknown reservation", func(_ *testing.T, b fiefs.Budget) error {
 			return errOf2(b.Release("i-1"))
 		}, fiefs.ErrNoReservation},
@@ -274,15 +433,17 @@ func TestBudgetRefuses(t *testing.T) {
 		}, fiefs.ErrNoReservation},
 		{"a sale of more cost than the holdings carry", func(t *testing.T, b fiefs.Budget) error {
 			t.Helper()
-			b = buy(t, &b, "100", "0")
-			return errOf2(b.Sell(&fiefs.Sale{LotsCost: pln(t, "100.01"), Proceeds: pln(t, "200"), Fee: pln(t, "0")}))
+			b = buy(t, &b, 10, "100", "0")
+			b = must(t)(b.ReserveSale("s-1", saleReservation(t, 10, "1", "0")))
+			return errOf2(b.Sell("s-1", sale(t, 10, "100.01", "200", "0")))
 		}, fiefs.ErrInvalidAmount},
-		{"a sale whose fee is more than its proceeds and what is available", func(t *testing.T, b fiefs.Budget) error {
+		{"a sale of more units than the holdings carry", func(t *testing.T, b fiefs.Budget) error {
 			t.Helper()
-			b = buy(t, &b, "5000", "0")
-			return errOf2(b.Sell(&fiefs.Sale{LotsCost: pln(t, "10"), Proceeds: pln(t, "0"), Fee: pln(t, "1")}))
-		}, fiefs.ErrNotAvailable},
-		{"a lease decrease below the usage", func(t *testing.T, b fiefs.Budget) error {
+			b = buy(t, &b, 10, "100", "0")
+			b = must(t)(b.ReserveSale("s-1", saleReservation(t, 10, "1", "0")))
+			return errOf2(b.Sell("s-1", sale(t, 11, "100", "200", "0")))
+		}, fiefs.ErrInvalidAmount},
+		{"a lease decrease below the usage (Q22)", func(t *testing.T, b fiefs.Budget) error {
 			t.Helper()
 			b = must(t)(b.Reserve("i-1", pln(t, "1000")))
 			return errOf(b.ChangeLease(lease(t, "999.99")))
@@ -303,7 +464,7 @@ func TestBudgetRefuses(t *testing.T) {
 }
 
 // TestBudgetRefusesOtherCurrencies checks that every amount must be in the
-// lease's currency: no conversion happens in a fief's budget.
+// lease's currency: no conversion happens in a fief's budget (Q21).
 func TestBudgetRefusesOtherCurrencies(t *testing.T) {
 	t.Parallel()
 	usd, err := kernel.ParseMoney("10", currency(t, "USD"))
@@ -315,11 +476,21 @@ func TestBudgetRefusesOtherCurrencies(t *testing.T) {
 		t.Fatal(err)
 	}
 	fresh := newBudget(t)
-	b := must(t)(fresh.Reserve("i-1", pln(t, "100")))
+	b := buy(t, &fresh, 10, "1000", "0")
+	b = must(t)(b.Reserve("i-1", pln(t, "100")))
+	b = must(t)(b.ReserveSale("s-1", saleReservation(t, 1, "100", "1")))
+	usdSale := sale(t, 1, "100", "100", "0")
+	usdSale.Proceeds = usd
+	usdLimit := saleReservation(t, 1, "100", "1")
+	usdLimit.Limit = usd
+	usdFee := saleReservation(t, 1, "100", "1")
+	usdFee.Fee = usd
 	attempts := map[string]error{}
 	_, attempts["reserve"] = b.Reserve("i-2", usd)
-	_, attempts["commit"] = b.Commit("i-1", fiefs.Purchase{Cost: usd, Fee: pln(t, "0")})
-	_, _, attempts["sell"] = b.Sell(&fiefs.Sale{LotsCost: pln(t, "0"), Proceeds: usd, Fee: pln(t, "0")})
+	_, attempts["reserve a sale's limit"] = b.ReserveSale("s-2", usdLimit)
+	_, attempts["reserve a sale's fee"] = b.ReserveSale("s-2", usdFee)
+	_, _, attempts["commit"] = b.Commit("i-1", &fiefs.Purchase{Instrument: testa(t), Units: units(1), Cost: usd, Fee: pln(t, "0")})
+	_, _, attempts["sell"] = b.Sell("s-1", usdSale)
 	_, _, attempts["top-up"] = b.TopUp(usd)
 	_, attempts["change lease"] = b.ChangeLease(usdLease)
 	for name, err := range attempts {
@@ -335,7 +506,7 @@ func TestBudgetIsAValue(t *testing.T) {
 	t.Parallel()
 	fresh := newBudget(t)
 	before := must(t)(fresh.Reserve("i-1", pln(t, "100")))
-	after := must(t)(before.Commit("i-1", fiefs.Purchase{Cost: pln(t, "60"), Fee: pln(t, "0")}))
+	after, _ := mustBook(t)(before.Commit("i-1", purchase(t, 1, "60", "0")))
 	_ = mustMoney(t)(after.Release("i-1"))
 	r, ok := before.Reservation("i-1")
 	if !ok {
@@ -343,8 +514,11 @@ func TestBudgetIsAValue(t *testing.T) {
 	}
 	equalMoney(t, "reserved before", r.Notional, pln(t, "100"))
 	equalMoney(t, "cost before", before.Usage().Cost, pln(t, "0"))
-	if got := after.Reservations(); len(got) != 1 {
-		t.Fatalf("after has %d reservations; want 1", len(got))
+	if !before.Units(testa(t)).IsZero() || len(before.Holdings()) != 0 {
+		t.Errorf("the units bought joined the budget before: %v", before.Holdings())
+	}
+	if got := after.Reservations(); len(got) != 1 || !after.Units(testa(t)).Equal(units(1)) {
+		t.Fatalf("after has %d reservations and %s units; want 1 and 1", len(got), after.Units(testa(t)))
 	}
 }
 
@@ -416,7 +590,7 @@ func TestCheckLots(t *testing.T) {
 		return ledger.Lot{Instrument: ledger.Instrument{ISIN: isin, Symbol: "TESTA"}, Quantity: kernel.NewQuantity(kernel.NewDecimal(1, 0)), Cost: pln(t, cost)}
 	}
 	fresh := newBudget(t)
-	b := buy(t, &fresh, "400", "4")
+	b := buy(t, &fresh, 4, "400", "4")
 	if err := b.CheckLots([]ledger.Lot{lot("150"), lot("250")}); err != nil {
 		t.Errorf("CheckLots of 400 PLN of lots = %v; want a match", err)
 	}

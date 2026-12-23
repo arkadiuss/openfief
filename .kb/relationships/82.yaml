@@ -1098,3 +1098,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7f2c5b3e5763
+  - type: implements
+    from: SYM-m1-execution-lifecycle-orderstart
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T01:44:25.272Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43553aac32dd
+  - type: covered_by
+    from: SYM-m1-execution-lifecycle-orderstart
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-23T01:44:25.308Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b15c0d8f3f6c
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-sell
+    to: REQ-fiefs-gains-swept
+    created_at: 2026-12-23T01:49:15.385Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-955215f50dcf
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-sell
+    to: REQ-execution-fills-within-order
+    created_at: 2026-12-23T01:49:15.422Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7cd8e0e639b7
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-sell
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T01:49:15.448Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44877cca6d7e

@@ -2,6 +2,7 @@ package fiefs_test
 
 import (
 	"fmt"
+	"slices"
 	"testing"
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
@@ -42,10 +43,10 @@ func (r *rng) grosze(t *testing.T, maxGrosze int) kernel.Money {
 }
 
 // TestBudgetInvariantsHoldOverRandomSequences applies random sequences of
-// reservations, fills, releases, sales, top-ups and lease changes, some of
-// them refused, and checks after every step that the reserved notional plus
-// what is committed (the holdings' cost, fees and losses) never exceeds the
-// lease and that nothing is negative (P-12, P-13).
+// reservations, sale reservations, fills, sales, releases, top-ups and lease
+// changes, some of them refused, and checks after every step that nothing is
+// negative, that nothing the fief asks for takes its usage past the lease,
+// and that a fill that does is booked with BreachPastLease (P-12, P-13).
 func TestBudgetInvariantsHoldOverRandomSequences(t *testing.T) {
 	t.Parallel()
 	r := &rng{state: propertySeed}
@@ -53,19 +54,32 @@ func TestBudgetInvariantsHoldOverRandomSequences(t *testing.T) {
 		b := newBudget(t)
 		var ids []fiefs.ReservationID
 		for step := range propertySteps {
-			op := r.intn(6)
-			b = randomStep(t, r, &b, op, &ids, fmt.Sprintf("r-%d-%d", c, step))
-			if msg := brokenInvariant(&b); msg != "" {
+			op := r.intn(opCount)
+			next, booking := randomStep(t, r, &b, op, &ids, fmt.Sprintf("r-%d-%d", c, step))
+			if msg := brokenInvariant(&b, &next, booking); msg != "" {
 				t.Fatalf("seed %d, case %d, step %d (op %d): %s", propertySeed, c, step, op, msg)
 			}
+			b = next
 		}
 	}
 }
 
+// The operations randomStep draws from.
+const (
+	opReserve = iota
+	opReserveSale
+	opCommit
+	opSell
+	opRelease
+	opTopUp
+	opChangeLease
+	opCount
+)
+
 // randomStep applies one random operation to b and returns the budget it
-// leads to, or b itself when the operation is refused. Amounts are drawn so
-// that some operations are refused.
-func randomStep(t *testing.T, r *rng, b *fiefs.Budget, op int, ids *[]fiefs.ReservationID, fresh string) fiefs.Budget {
+// leads to, or b itself when the operation is refused, with a fill's booking.
+// Amounts are drawn so that some operations are refused and some fills breach.
+func randomStep(t *testing.T, r *rng, b *fiefs.Budget, op int, ids *[]fiefs.ReservationID, fresh string) (fiefs.Budget, *fiefs.Booking) {
 	t.Helper()
 	pick := func() fiefs.ReservationID {
 		if len(*ids) == 0 {
@@ -81,47 +95,104 @@ func randomStep(t *testing.T, r *rng, b *fiefs.Budget, op int, ids *[]fiefs.Rese
 	}
 	keep2 := func(next fiefs.Budget, _ kernel.Money, err error) fiefs.Budget { return keep(next, err) }
 	switch op {
-	case 0:
+	case opReserve, opReserveSale:
 		id := fiefs.ReservationID(fresh)
 		*ids = append(*ids, id)
-		return keep(b.Reserve(id, r.grosze(t, 300_000)))
-	case 1:
-		return keep(b.Commit(pick(), fiefs.Purchase{Cost: r.grosze(t, 150_000), Fee: r.grosze(t, 1_000)}))
-	case 2:
-		return keep2(b.Release(pick()))
-	case 3:
-		return keep2(b.Sell(&fiefs.Sale{LotsCost: r.grosze(t, 150_000), Proceeds: r.grosze(t, 250_000), Fee: r.grosze(t, 1_000)}))
-	case 4:
-		return keep2(b.TopUp(r.grosze(t, 50_000)))
+		return request(t, r, b, op, id), nil
+	case opCommit, opSell:
+		return fillOf(t, r, b, op, pick())
+	case opRelease:
+		return keep2(b.Release(pick())), nil
+	case opTopUp:
+		return keep2(b.TopUp(r.grosze(t, 50_000))), nil
 	default:
 		l, err := fiefs.NewLease(r.grosze(t, 1_000_000))
 		if err != nil {
-			return *b
+			return *b, nil
 		}
-		return keep(b.ChangeLease(l))
+		return keep(b.ChangeLease(l)), nil
 	}
 }
 
-// brokenInvariant says what is wrong with b, or "".
-func brokenInvariant(b *fiefs.Budget) string {
+// request makes a random reservation, a buy's or a sale's, under id, and
+// returns the budget it leads to, or b when it is refused.
+func request(t *testing.T, r *rng, b *fiefs.Budget, op int, id fiefs.ReservationID) fiefs.Budget {
+	t.Helper()
+	var next fiefs.Budget
+	var err error
+	if op == opReserve {
+		next, err = b.Reserve(id, r.grosze(t, 300_000))
+	} else {
+		next, err = b.ReserveSale(id, &fiefs.SaleReservation{Instrument: testa(t), Units: units(int64(r.intn(20))), Limit: r.grosze(t, 20_000), Fee: r.grosze(t, 2_000)})
+	}
+	if err != nil {
+		return *b
+	}
+	return next
+}
+
+// fillOf books a random fill, a buy's or a sale's, to reservation id, and
+// returns the budget it leads to and its booking, or b and nil when it cannot
+// be booked.
+func fillOf(t *testing.T, r *rng, b *fiefs.Budget, op int, id fiefs.ReservationID) (fiefs.Budget, *fiefs.Booking) {
+	t.Helper()
+	n := units(int64(r.intn(20)))
+	var next fiefs.Budget
+	var booking fiefs.Booking
+	var err error
+	if op == opCommit {
+		next, booking, err = b.Commit(id, &fiefs.Purchase{Instrument: testa(t), Units: n, Cost: r.grosze(t, 150_000), Fee: r.grosze(t, 1_000)})
+	} else {
+		next, booking, err = b.Sell(id, &fiefs.Sale{Instrument: testa(t), Units: n, LotsCost: r.grosze(t, 150_000), Proceeds: r.grosze(t, 250_000), Fee: r.grosze(t, 1_000)})
+	}
+	if err != nil {
+		return *b, nil
+	}
+	return next, &booking
+}
+
+// brokenInvariant says what is wrong with the step from before to after, or
+// "". booking is the step's, when it booked a fill.
+func brokenInvariant(before, after *fiefs.Budget, booking *fiefs.Booking) string {
+	if msg := negative(after); msg != "" {
+		return msg
+	}
+	used, lease := after.Used().Amount(), after.Lease().Amount().Amount()
+	over := used.Cmp(lease) > 0
+	switch {
+	case booking != nil:
+		if over != slices.Contains(booking.Breaches, fiefs.BreachPastLease) {
+			return "usage " + after.Used().String() + " against the lease and breaches " + fmt.Sprint(booking.Breaches) + " disagree"
+		}
+	case over && used.Cmp(before.Used().Amount()) > 0:
+		return "a request took the usage " + after.Used().String() + " past the lease " + after.Lease().Amount().String()
+	}
+	if !over && !used.Add(after.Available().Amount()).Equal(lease) {
+		return "usage plus available is not the lease"
+	}
+	return ""
+}
+
+// negative says which part of b is negative, or "".
+func negative(b *fiefs.Budget) string {
 	u := b.Usage()
 	for name, m := range map[string]kernel.Money{
-		"reserved": u.Reserved, "cost": u.Cost, "fees": u.Fees, "losses": u.Losses, "available": b.Available(),
+		"reserved": u.Reserved, "cost": u.Cost, "shortfall": u.Shortfall, "available": b.Available(),
 	} {
 		if m.Sign() < 0 {
 			return name + " is negative: " + m.String()
 		}
 	}
-	for _, res := range b.Reservations() {
-		if res.Notional.Sign() < 0 {
+	reservations := b.Reservations()
+	for i := range reservations {
+		if res := &reservations[i]; res.Notional.Sign() < 0 || res.Units.Sign() < 0 {
 			return "reservation " + string(res.ID) + " is negative"
 		}
 	}
-	if u.Total().Amount().Cmp(b.Lease().Amount().Amount()) > 0 {
-		return "usage " + u.Total().String() + " exceeds the lease " + b.Lease().Amount().String()
-	}
-	if !u.Total().Amount().Add(b.Available().Amount()).Equal(b.Lease().Amount().Amount()) {
-		return "usage plus available is not the lease"
+	for _, q := range b.Holdings() {
+		if q.Sign() <= 0 {
+			return "a holding of no units is kept"
+		}
 	}
 	return ""
 }

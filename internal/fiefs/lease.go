@@ -3,6 +3,7 @@ package fiefs
 import (
 	"errors"
 	"fmt"
+	"maps"
 	"slices"
 
 	"github.com/arkadiuss/openfief/internal/kernel"
@@ -10,32 +11,38 @@ import (
 )
 
 // Errors of the lease arithmetic (P-12, P-13; not decided). None quotes an
-// amount (GR-12).
+// amount (GR-12). A fill is never refused for its size or price: it is the
+// broker's fact, booked with a Breach (fill.go). Only what the fief asks for, a
+// reservation, a sale reservation or a lease change, is refused for the lease.
 var (
 	// ErrInvalidLease reports a lease that is not a positive amount.
 	ErrInvalidLease = errors.New("invalid lease")
 	// ErrInvalidAmount reports an amount the lease arithmetic cannot take: a
-	// reservation that is not positive, a negative cost, fee or proceeds, or a
-	// sale of more cost than the fief's holdings carry.
+	// reservation that is not positive, a negative cost, fee or proceeds, a
+	// fill of no units, or a sale of more cost or units than the fief's
+	// holdings carry.
 	ErrInvalidAmount = errors.New("invalid amount")
-	// ErrNotAvailable reports a reservation, a sale or a lease change that
-	// would put the fief's usage above its lease (GR-6).
+	// ErrNotAvailable reports a reservation, a sale reservation or a lease
+	// change that would put the fief's usage above its lease (GR-6).
 	ErrNotAvailable = errors.New("not available within the lease")
+	// ErrUnitsNotAvailable reports a sale reservation of more units than the
+	// fief holds and has not already reserved for another sale.
+	ErrUnitsNotAvailable = errors.New("units not available to sell")
 	// ErrReservationExists reports a second reservation under one ID.
 	ErrReservationExists = errors.New("reservation already exists")
 	// ErrNoReservation reports a reservation that does not exist, or no
 	// longer does.
 	ErrNoReservation = errors.New("no such reservation")
-	// ErrExceedsReservation reports a fill whose cost and fee are more than
-	// what its reservation still holds.
-	ErrExceedsReservation = errors.New("fill exceeds its reservation")
+	// ErrWrongReservation reports a fill booked to a reservation of the other
+	// side, or a sale of another instrument than its reservation's.
+	ErrWrongReservation = errors.New("the fill is not its reservation's")
 	// ErrLotsMismatch reports a budget whose cost differs from the cost of the
 	// fief's lots in the ledger.
 	ErrLotsMismatch = errors.New("budget cost differs from the cost of the fief's lots")
 )
 
-// Lease is a fief's amount and currency: the limit GR-6 holds, which the fief's
-// usage never exceeds (P-12, not decided).
+// Lease is a fief's amount and currency: the limit GR-6 holds, which nothing
+// the fief asks for takes its usage past (P-12, not decided).
 type Lease struct {
 	amount kernel.Money
 }
@@ -58,63 +65,75 @@ func (l Lease) Currency() kernel.Currency { return l.amount.Currency() }
 // ReservationID names one reservation: in practice the intent it is held for.
 type ReservationID string
 
-// Reservation is notional held against a lease for one intent until it is
-// filled, released or killed (P-13, not decided). Notional is what it still
-// holds: a fill takes its cost and fee from it.
+// Reservation is what the lease holds for one intent until it is filled,
+// released or killed (P-13, not decided): notional for a buy, and for a sale
+// its fee and the units it sells, so two sales never sell the same units.
 type Reservation struct {
-	ID       ReservationID
+	ID ReservationID
+	// Notional is what the reservation still holds of the lease: for a buy,
+	// its units at the limit price and its fee allowance, less what its fills
+	// cost; for a sale, what is left of its fee allowance.
 	Notional kernel.Money
+	// Sale says the reservation is for a sale, which also holds Units of
+	// Instrument, each to bring at least Limit.
+	Sale       bool
+	Instrument ledger.Instrument
+	Units      kernel.Quantity
+	Limit      kernel.Money
+}
+
+// Uses returns how much of the lease r uses: a buy's notional, and the part of
+// a sale's fee that its units at the limit price would not bring, since a
+// sale's proceeds pay its fee.
+func (r *Reservation) Uses() kernel.Money {
+	if !r.Sale {
+		return r.Notional
+	}
+	return difference(r.Notional, r.Limit.Mul(r.Units.Decimal()))
+}
+
+// SaleReservation is what a sale asks the lease for: the units of one
+// instrument it sells, the limit price each brings at least, and the most
+// its fills may charge in fees.
+type SaleReservation struct {
+	Instrument ledger.Instrument
+	Units      kernel.Quantity
+	Limit      kernel.Money
+	Fee        kernel.Money
 }
 
 // Usage is how much of a lease a fief uses, following P-12 (not decided):
-// the notional its reservations hold, the cost of its holdings' lots, and the
-// fees and realized losses not yet won back or topped up. Market value never
-// counts, so a gain adds no buying power.
+// what its reservations use, the cost of its holdings' lots, and its
+// shortfall, the fees and realized losses not yet won back or topped up, one
+// number with no order between them. Market value never counts, so a gain
+// adds no buying power.
 type Usage struct {
-	Reserved kernel.Money
-	Cost     kernel.Money
-	Fees     kernel.Money
-	Losses   kernel.Money
+	Reserved  kernel.Money
+	Cost      kernel.Money
+	Shortfall kernel.Money
 }
 
 // Total returns the sum of the parts: what the lease must cover.
-func (u *Usage) Total() kernel.Money {
-	return sum(u.Reserved, u.Cost, u.Fees, u.Losses)
-}
-
-// Purchase is what one fill of a buy costs the fief: the cost of the units,
-// which becomes the cost of their lot, and the fee.
-type Purchase struct {
-	Cost kernel.Money
-	Fee  kernel.Money
-}
-
-// Sale is what one sale gives back: the cost of the lots it consumed (FIFO,
-// ledger.ConsumeFIFO), the gross proceeds and the fee.
-type Sale struct {
-	LotsCost kernel.Money
-	Proceeds kernel.Money
-	Fee      kernel.Money
-}
+func (u *Usage) Total() kernel.Money { return sum(u.Reserved, u.Cost, u.Shortfall) }
 
 // Budget is a fief's lease and what uses it: P-11 (c)'s budget ledger for one
 // fief (P-12, P-13; not decided). It is a value: every operation returns a new
 // Budget and leaves the old one as it was, and an operation that fails changes
-// nothing. Its invariant: no part of its usage is negative, and its usage
-// never exceeds the lease.
+// nothing. No part of its usage is negative; its usage passes the lease only by
+// a fill, which is booked with a Breach.
 type Budget struct {
 	lease        Lease
 	reservations []Reservation
 	cost         kernel.Money
-	fees         kernel.Money
-	losses       kernel.Money
+	shortfall    kernel.Money
+	units        map[ledger.Instrument]kernel.Quantity
 }
 
-// NewBudget returns the budget of a fief that has just opened its lease: nothing
-// used, the whole lease available.
+// NewBudget returns the budget of a fief that has just opened its lease:
+// nothing used, the whole lease available.
 func NewBudget(lease Lease) Budget {
 	zero := kernel.NewMoney(kernel.Decimal{}, lease.Currency())
-	return Budget{lease: lease, cost: zero, fees: zero, losses: zero}
+	return Budget{lease: lease, cost: zero, shortfall: zero}
 }
 
 // Lease returns the budget's lease.
@@ -133,13 +152,19 @@ func (b *Budget) Reservation(id ReservationID) (Reservation, bool) {
 	return b.reservations[i], true
 }
 
+// Units returns how many units of in the fief holds.
+func (b *Budget) Units(in ledger.Instrument) kernel.Quantity { return b.units[in] }
+
+// Holdings returns the units of every instrument the fief holds any of.
+func (b *Budget) Holdings() map[ledger.Instrument]kernel.Quantity { return maps.Clone(b.units) }
+
 // Usage returns how much of the lease the fief uses (P-12).
 func (b *Budget) Usage() Usage {
 	reserved := b.zero()
-	for _, r := range b.reservations {
-		reserved = sum(reserved, r.Notional)
+	for i := range b.reservations {
+		reserved = sum(reserved, b.reservations[i].Uses())
 	}
-	return Usage{Reserved: reserved, Cost: b.cost, Fees: b.fees, Losses: b.losses}
+	return Usage{Reserved: reserved, Cost: b.cost, Shortfall: b.shortfall}
 }
 
 // Used returns the total of b's usage: what its lease must cover.
@@ -154,57 +179,41 @@ func (b *Budget) Available() kernel.Money {
 	return difference(b.lease.amount, b.Used())
 }
 
-// Reserve holds notional against the lease for one intent (P-13). It fails
-// with ErrNotAvailable when notional is more than is available, so two
-// intents can never both be funded past the lease.
+// Reserve holds notional against the lease for one buy (P-13). It fails with
+// ErrNotAvailable when notional is more than is available, so two intents can
+// never both be funded past the lease.
 func (b *Budget) Reserve(id ReservationID, notional kernel.Money) (Budget, error) {
 	if err := b.positive(notional); err != nil {
 		return Budget{}, err
 	}
-	if b.find(id) >= 0 {
-		return Budget{}, fmt.Errorf("%w: %s", ErrReservationExists, id)
-	}
-	if notional.Amount().Cmp(b.Available().Amount()) > 0 {
-		return Budget{}, fmt.Errorf("%w: reserving for %s", ErrNotAvailable, id)
-	}
-	out := b.clone()
-	out.reservations = append(out.reservations, Reservation{ID: id, Notional: notional})
-	return out, nil
+	return b.add(&Reservation{ID: id, Notional: notional})
 }
 
-// Commit books one fill of the intent id reserved for (P-25): its cost and fee
-// move from the reservation to the cost of the fief's holdings and to its
-// fees, so the usage does not change. What the reservation still holds stays
-// reserved until Release, for the rest of the order or, after the final fill,
-// to be released. A fill whose cost and fee are more than the reservation
-// still holds fails with ErrExceedsReservation and books nothing.
-func (b *Budget) Commit(id ReservationID, p Purchase) (Budget, error) {
-	i := b.find(id)
-	if i < 0 {
-		return Budget{}, fmt.Errorf("%w: %s", ErrNoReservation, id)
-	}
-	if err := b.positive(p.Cost); err != nil {
+// ReserveSale holds a sale's fee allowance and the units it sells (P-13). It
+// fails with ErrUnitsNotAvailable when the fief does not hold the units or
+// another sale already reserved them, and with ErrNotAvailable when the fee is
+// more than the units bring at the limit price and what is available.
+func (b *Budget) ReserveSale(id ReservationID, s *SaleReservation) (Budget, error) {
+	if err := b.positive(s.Limit); err != nil {
 		return Budget{}, err
 	}
-	if err := b.nonNegative(p.Fee); err != nil {
+	if err := b.nonNegative(s.Fee); err != nil {
 		return Budget{}, err
 	}
-	used := sum(p.Cost, p.Fee)
-	if used.Amount().Cmp(b.reservations[i].Notional.Amount()) > 0 {
-		return Budget{}, fmt.Errorf("%w: %s", ErrExceedsReservation, id)
+	if s.Units.Sign() <= 0 {
+		return Budget{}, fmt.Errorf("%w: a sale of no units", ErrInvalidAmount)
 	}
-	out := b.clone()
-	out.reservations[i].Notional = difference(out.reservations[i].Notional, used)
-	out.cost = sum(out.cost, p.Cost)
-	out.fees = sum(out.fees, p.Fee)
-	return out, nil
+	if s.Units.Cmp(b.freeUnits(s.Instrument)) > 0 {
+		return Budget{}, fmt.Errorf("%w: reserving for %s", ErrUnitsNotAvailable, id)
+	}
+	return b.add(&Reservation{ID: id, Notional: s.Fee, Sale: true, Instrument: s.Instrument, Units: s.Units, Limit: s.Limit})
 }
 
 // Release ends the reservation id and returns what it still held to the
-// available amount (P-13, P-25): the unfilled remainder of a cancelled order,
-// what a filled order's price left unused, or the whole of an intent that was
-// denied, expired, killed or rejected by the broker. It returns the amount
-// released.
+// available amount (P-13, P-25), and a sale's units to what can be sold: the
+// unfilled remainder of a cancelled order, what a filled order's price left
+// unused, or the whole of an intent that was denied, expired, killed or
+// rejected by the broker. It returns the notional released.
 func (b *Budget) Release(id ReservationID) (Budget, kernel.Money, error) {
 	i := b.find(id)
 	if i < 0 {
@@ -216,48 +225,25 @@ func (b *Budget) Release(id ReservationID) (Budget, kernel.Money, error) {
 	return out, released, nil
 }
 
-// Sell books one sale of the fief's holdings, following P-12: the cost of the
-// lots it consumed leaves the holdings' cost, and the fee adds to the fees. A
-// loss adds to the losses, so it shrinks what the agent can redeploy. A gain
-// wins back earlier losses and then fees, which returns the proceeds to the
-// available amount up to the lease; the rest is swept to the offensive sleeve
-// and returned. So a gain never adds buying power above the lease.
-func (b *Budget) Sell(s *Sale) (Budget, kernel.Money, error) {
-	if err := b.nonNegative(s.LotsCost, s.Proceeds, s.Fee); err != nil {
-		return Budget{}, kernel.Money{}, err
-	}
-	if s.LotsCost.Amount().Cmp(b.cost.Amount()) > 0 {
-		return Budget{}, kernel.Money{}, fmt.Errorf("%w: a sale of more cost than the holdings carry", ErrInvalidAmount)
-	}
-	out := b.clone()
-	out.cost = difference(out.cost, s.LotsCost)
-	out.fees = sum(out.fees, s.Fee)
-	gain := kernel.NewMoney(s.Proceeds.Amount().Sub(s.LotsCost.Amount()), b.lease.Currency())
-	if gain.Sign() < 0 {
-		out.losses = sum(out.losses, gain.Neg())
-	}
-	swept := out.winBack(gain)
-	if out.Used().Amount().Cmp(b.lease.amount.Amount()) > 0 {
-		return Budget{}, kernel.Money{}, fmt.Errorf("%w: a sale whose fee is more than its proceeds and what is available", ErrNotAvailable)
-	}
-	return out, swept, nil
-}
-
 // TopUp books capital the offensive sleeve puts back into the fief after an
-// approved top-up: it wins back losses and then fees, as a gain would, and
-// returns what was more than they were, which stays in the sleeve. It never
-// changes the lease; ChangeLease does.
+// approved top-up: it fills the shortfall and returns what was more than the
+// shortfall, which stays in the sleeve. It never changes the lease: a lease
+// change is P-24's own edge, ChangeLease.
 func (b *Budget) TopUp(amount kernel.Money) (Budget, kernel.Money, error) {
 	if err := b.positive(amount); err != nil {
 		return Budget{}, kernel.Money{}, err
 	}
 	out := b.clone()
-	rest := out.winBack(amount)
+	rest := out.fill(amount)
 	return out, rest, nil
 }
 
 // ChangeLease replaces the lease with one in the same currency. It fails with
 // ErrNotAvailable when the fief already uses more than the new amount.
+//
+// Both refusals are open questions to the author: whether a lease may change
+// currency (Q21), and whether a lease may be lowered below what the fief
+// already uses (Q22). Until they are answered, both are refused.
 func (b *Budget) ChangeLease(l Lease) (Budget, error) {
 	if !l.Currency().Equal(b.lease.Currency()) {
 		return Budget{}, &kernel.CurrencyMismatchError{Left: b.lease.Currency(), Right: l.Currency()}
@@ -270,14 +256,16 @@ func (b *Budget) ChangeLease(l Lease) (Budget, error) {
 	return out, nil
 }
 
-// Settled says whether the fief holds nothing: no reservation and no cost of
-// holdings. Only then can it close.
-func (b *Budget) Settled() bool { return len(b.reservations) == 0 && b.cost.IsZero() }
+// Settled says whether the fief holds nothing: no reservation, no cost of
+// holdings and no units. Only then can it close.
+func (b *Budget) Settled() bool {
+	return len(b.reservations) == 0 && b.cost.IsZero() && len(b.units) == 0
+}
 
 // CheckLots compares the budget's cost with the cost of the fief's lots in the
-// ledger (ledger.Lot.Cost, their fees being in the budget's fees), and fails with
-// ErrLotsMismatch when they differ, which a reconciliation treats as a
-// mismatch (P-15).
+// ledger (ledger.Lot.Cost, their fees being in the budget's shortfall), and
+// fails with ErrLotsMismatch when they differ, which a reconciliation treats
+// as a mismatch (P-15).
 func (b *Budget) CheckLots(lots []ledger.Lot) error {
 	cost, err := LotsCost(lots, b.lease.Currency())
 	if err != nil {
@@ -303,20 +291,45 @@ func LotsCost(lots []ledger.Lot, c kernel.Currency) (kernel.Money, error) {
 	return total, nil
 }
 
-// winBack applies amount to the losses first and then the fees, and returns
-// what is left of it: what goes to the offensive sleeve. A non-positive amount
-// changes nothing and leaves nothing.
-func (b *Budget) winBack(amount kernel.Money) kernel.Money {
-	left := amount
-	if left.Sign() <= 0 {
+// add holds r, unless its ID is taken or what it uses is more than is
+// available.
+func (b *Budget) add(r *Reservation) (Budget, error) {
+	if b.find(r.ID) >= 0 {
+		return Budget{}, fmt.Errorf("%w: %s", ErrReservationExists, r.ID)
+	}
+	if r.Uses().Amount().Cmp(b.Available().Amount()) > 0 {
+		return Budget{}, fmt.Errorf("%w: reserving for %s", ErrNotAvailable, r.ID)
+	}
+	out := b.clone()
+	out.reservations = append(out.reservations, *r)
+	return out, nil
+}
+
+// freeUnits returns the units of in the fief holds that no sale reserved.
+func (b *Budget) freeUnits(in ledger.Instrument) kernel.Quantity {
+	free := b.units[in]
+	for i := range b.reservations {
+		if r := &b.reservations[i]; r.Sale && r.Instrument == in {
+			free = free.Sub(r.Units)
+		}
+	}
+	return free
+}
+
+// over says whether the usage is above the lease, as only a booked fill can
+// make it.
+func (b *Budget) over() bool { return b.Used().Amount().Cmp(b.lease.amount.Amount()) > 0 }
+
+// fill applies amount to the shortfall and returns what is left of it: what
+// goes to the offensive sleeve. A non-positive amount changes nothing and
+// leaves nothing.
+func (b *Budget) fill(amount kernel.Money) kernel.Money {
+	if amount.Sign() <= 0 {
 		return b.zero()
 	}
-	for _, part := range []*kernel.Money{&b.losses, &b.fees} {
-		take := smaller(*part, left)
-		*part = difference(*part, take)
-		left = difference(left, take)
-	}
-	return left
+	take := smaller(b.shortfall, amount)
+	b.shortfall = difference(b.shortfall, take)
+	return difference(amount, take)
 }
 
 // find returns the index of reservation id, or -1.
@@ -328,6 +341,7 @@ func (b *Budget) find(id ReservationID) int {
 func (b *Budget) clone() Budget {
 	out := *b
 	out.reservations = slices.Clone(b.reservations)
+	out.units = maps.Clone(b.units)
 	return out
 }
 
@@ -346,7 +360,7 @@ func (b *Budget) positive(m kernel.Money) error {
 }
 
 // nonNegative checks that every amount is zero or more and in the lease's
-// currency.
+// currency. A budget never converts: another currency is refused (Q21).
 func (b *Budget) nonNegative(amounts ...kernel.Money) error {
 	for _, m := range amounts {
 		if !m.Currency().Equal(b.lease.Currency()) {

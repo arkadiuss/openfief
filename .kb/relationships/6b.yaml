@@ -1442,20 +1442,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-15cb646440a9
   - type: implements
-    from: SYM-m1-fiefs-lease-purchase
-    to: REQ-fiefs-lease-within-limit
-    created_at: 2026-12-22T23:37:27.763Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ad64b1be5eef
-  - type: covered_by
-    from: SYM-m1-fiefs-lease-purchase
-    to: TEST-fiefs-budget
-    created_at: 2026-12-22T23:37:27.866Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-786ab37e0a35
-  - type: implements
     from: SYM-m1-fiefs-lease-budget-changelease
     to: REQ-fiefs-lease-within-limit
     created_at: 2026-12-22T23:39:43.690Z

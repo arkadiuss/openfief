@@ -1,13 +1,13 @@
 ---
-title: Given a 5,000 PLN lease, when intents reserve, fill, cancel and sell, then usage never exceeds the lease
+title: Given a 5,000 PLN lease, when a fief reserves, fills, sells and changes its lease, then no request passes the lease and a fill that does raises a breach
 status: active
 origin:
   kind: agent
-  ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
-  recorded_at: '2026-12-22T23:12:26.404Z'
+  ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+  recorded_at: '2026-12-23T01:37:13.766Z'
 id: SCEN-fiefs-lease-within-limit
 type: scenario
 ---
-Given a fief's budget of a 5,000 PLN lease, when intents reserve notional, fills commit their cost and fee, cancellations release the unfilled remainder, holdings are sold and the lease is changed, then the usage stays the reserved notional plus the holdings' lots cost plus fees and losses, a reservation above what is available is refused, and over 300 seeded random sequences of 60 steps the usage never exceeds the lease and nothing is negative.
+Given a fief's budget of a 5,000 PLN lease, when intents reserve notional, fills commit their cost and fee, cancellations release the unfilled remainder, holdings are sold and the lease is changed, then a reservation above what is available and a lease lowered below the usage are refused; a fill whose cost and fee pass its reservation, or that takes the usage past the lease, is booked with a past-reservation or past-lease breach; and over 300 seeded random sequences of 60 steps nothing is negative, no request takes the usage past the lease, and every fill that does reports a past-lease breach.
 
-Amounts are synthetic, in PLN, with no FX: every amount is in the lease's currency.
+Amounts and instruments are synthetic. It assumes the proposals in docs/proposals/control-plane.md as the design session answered them, which the author has not decided.

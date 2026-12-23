@@ -1,13 +1,13 @@
 ---
-title: Given an intent in each state of P-25, when each lifecycle event is applied, then only P-25's edges succeed
+title: Given an intent or an order in each state of P-25's two machines, when each event is applied, then only their edges succeed
 status: active
 origin:
   kind: agent
-  ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
-  recorded_at: '2026-12-22T23:12:32.715Z'
+  ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
+  recorded_at: '2026-12-23T01:37:12.204Z'
 id: SCEN-execution-lifecycle
 type: scenario
 ---
-Given an intent brought to each of P-25's twelve states, when each of its sixteen events is applied through Transition and through the Intent method that takes it, then each of the twenty-three edges P-25 draws leads to the state it draws and every other pair is refused with a *TransitionError; a rejection with an allow, a reservation with a deny or without a reservation, and an auto-approval of a needs-approval intent are refused.
+Given an intent brought to each of the six states of P-25's intent machine and an order brought to each of the six states of its order machine, when each of the fifteen events is applied through Transition, OrderTransition and OrderStart and through the Intent and Order method that takes it, then each of the eleven intent edges, the thirteen order edges and the three edges from a routed intent to its order (accepted, or killed or expired before the broker accepted it) leads to the state it draws, and every other pair is refused with a *TransitionError or an *OrderTransitionError; a kill or expiry of a reserved intent releases it, a rejection with an allow, a reservation with a deny or without a reservation, and an auto-approval of a needs-approval intent are refused.
 
-It assumes the diagram in docs/proposals/control-plane.md as it stands, which the author has not decided.
+Amounts and instruments are synthetic. It assumes the proposals in docs/proposals/control-plane.md as the design session answered them, which the author has not decided.

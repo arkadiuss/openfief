@@ -1,50 +1,52 @@
 ---
-title: Following proposals P-12 and P-13, pending the author's decision, a fief's usage never exceeds its lease
+title: Nothing a fief asks for takes its usage past its lease, and a fill that does is booked with a breach
 status: open
-firmness: default
-semantic_text: Following proposals P-12 and P-13, pending the author's decision, a fief's usage, the notional its reservations hold plus the cost of its holdings' lots plus its fees and losses not won back, never exceeds its lease and no part of it is negative; a reservation, sale or lease change that would break this is refused, a fill moves its cost and fee from its reservation into that usage, and releasing a reservation returns what it still holds.
+firmness: exploratory
+semantic_text: Nothing a fief asks for, a reservation, a sale or a lease change, may take its usage past its lease, and such a request is refused; a fill that does take it past is booked and raises a breach.
 tags:
   - control-plane
+  - proposal:P-12
+  - proposal:P-13
 origin:
   kind: agent
-  ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
-  recorded_at: '2026-12-22T23:11:59.887Z'
+  ref: Proposals P-12 and P-13 of docs/proposals/control-plane.md, pending the author's decision; design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25, 2026-12-23
+  recorded_at: '2026-12-23T01:36:50.422Z'
 semantic_inventory:
-  - claim_key: CLAIM-8E88F60D450881AB
-    claim_text: Following proposals P-12 and P-13, pending the author's decision, a fief's usage, the notional its reservations hold plus the cost of its holdings' lots plus its fees and losses not won back, never exceeds its lease and no part of it is negative
+  - claim_key: CLAIM-42B213AA1E633C58
+    claim_text: Nothing a fief asks for, a reservation, a sale or a lease change, may take its usage past its lease, and such a request is refused
     role: descriptive
     status: missing
     span:
       start: 0
-      end: 245
+      end: 130
     subjects:
       - fiefs.lease_usage
-  - claim_key: CLAIM-FE3C7934B1BEE28E
-    claim_text: a reservation, sale or lease change that would break this is refused, a fill moves its cost and fee from its reservation into that usage, and releasing a reservation returns what it still holds
+  - claim_key: CLAIM-2A49489243F1A940
+    claim_text: a fill that does take it past is booked and raises a breach
     role: descriptive
     status: missing
     span:
-      start: 247
-      end: 440
+      start: 132
+      end: 191
     subjects:
       - fiefs.lease_usage
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 33ec9bb91691841701ec262fcaa81f8c7ea1d5867e944516a144f85ceb71da7c
+semantic_source_hash: d66eeb421f3a048d10eea074ed039cc8470743ced628bbe85bba8079b4a1a59b
 logic_claims:
-  - CLAIM-8E88F60D450881AB
-  - CLAIM-FE3C7934B1BEE28E
+  - CLAIM-42B213AA1E633C58
+  - CLAIM-2A49489243F1A940
 id: REQ-fiefs-lease-within-limit
 type: req
 ---
-Following proposals P-12 and P-13, pending the author's decision, a fief's usage, the notional its reservations hold plus the cost of its holdings' lots plus its fees and losses not won back, never exceeds its lease and no part of it is negative; a reservation, sale or lease change that would break this is refused, a fill moves its cost and fee from its reservation into that usage, and releasing a reservation returns what it still holds.
+Nothing a fief asks for, a reservation, a sale or a lease change, may take its usage past its lease, and such a request is refused; a fill that does take it past is booked and raises a breach.
 
 ## Context
 
-The coordinator session asked for pure domain code for M1's offensive agents, on a branch that does not merge until the author answers the design questions. The behaviour follows a proposal in docs/proposals/control-plane.md, which is not a decision: this requirement is default strength, records no approval, and stands only until the author decides that proposal, when it is confirmed, changed or closed. Reason not stated beyond the proposal's own text.
+The behaviour follows proposals P-12 and P-13 of docs/proposals/control-plane.md, which are not decisions; the design session answered the implementer's questions on them and is updating them. This requirement is exploratory, records no approval, and stands only until the author decides them, when it is confirmed, changed or closed. Reason not stated beyond the proposals' own text.
 
 ## Source
 
-> Lease arithmetic (P-12, P-13) as pure decimal functions: available, and reserve; commit on fill, and release on cancel of the unfilled remainder; fees and losses. Usage = reserved notional + cost of the fief's holdings' lots + fees. A property test over random sequences: reserved + committed never exceeds the lease, and nothing goes negative.
+> A fill is the broker's fact. A fill whose cost plus fee exceeds what's left of its reservation, a fill priced past its limit, or a fill larger than its order's remaining units is booked, not refused.
 
-Coordinator brief, 2026-12-22.
+Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25, 2026-12-23.
