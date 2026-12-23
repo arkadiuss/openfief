@@ -269938,17 +269938,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-budget-ledger
-  - id: SYM-m1-cmd-core-budgetledger-test-testmodeisnotdecidedwithouttheaccountsconnection
-    title: TestModeIsNotDecidedWithoutTheAccountsConnection
-    status: active
-    sourceFile: cmd/core/budgetledger_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T11:42:31.432Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-budget-ledger
   - id: SYM-m1-cmd-core-budgetledger-test-testunvaluedflowstopsallbutafill
     title: TestUnvaluedFlowStopsAllButAFill
     status: active
@@ -270114,35 +270103,6 @@ symbols:
       recorded_at: 2026-12-23T11:43:34.106Z
     symbol_role: type-shape
     granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: implements
-        target: REQ-fiefs-flows-and-decisions-kept
-  - id: SYM-m1-fiefs-app-ports-connection
-    title: Connection
-    status: active
-    sourceFile: internal/fiefs/app/ports.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T11:43:39.363Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: implements
-        target: REQ-fiefs-flows-and-decisions-kept
-  - id: SYM-m1-fiefs-app-ports-connection-check
-    title: Connection.Check
-    status: active
-    sourceFile: internal/fiefs/app/ports.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T11:43:44.522Z
-    symbol_role: behavioral
     relationships:
       - type: covered_by
         target: TEST-core-budget-ledger
@@ -271303,6 +271263,39 @@ symbols:
       kind: agent
       ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
       recorded_at: 2026-12-23T12:55:13.816Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-race-test-testnointentisleftwaitingoutsidemanual
+    title: TestNoIntentIsLeftWaitingOutsideManual
+    status: active
+    sourceFile: cmd/core/budgetledger_race_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:05:23.436Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger-races
+  - id: SYM-m1-cmd-core-budgetledger-test-testmodefollowstheaccountsconnection
+    title: TestModeFollowsTheAccountsConnection
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:05:28.180Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-test-testmanualisleftoncenointentwaits
+    title: TestManualIsLeftOnceNoIntentWaits
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T13:05:32.748Z
     relationships:
       - type: executable_for
         target: TEST-core-budget-ledger

@@ -28,10 +28,6 @@ var (
 	// ErrInvalidProposal reports a proposal that names no agent, sleeve or
 	// thesis.
 	ErrInvalidProposal = errors.New("invalid proposal")
-	// ErrConnectionUnknown reports a decision on a fief's mode that doesn't say
-	// whether its account has a trading connection, which decides the modes the
-	// fief may have (P-75).
-	ErrConnectionUnknown = errors.New("whether the account has a trading connection isn't given")
 	// ErrSleeveCash reports a new fief or a raised lease that would take the
 	// sleeve's leases above its cash (D-238).
 	ErrSleeveCash = errors.New("the sleeve's leases would be more than its cash")
@@ -89,25 +85,7 @@ type Change struct {
 type Decision struct {
 	Event      fiefs.Event
 	Approval   fiefs.Approval
-	Connection Connection
-}
-
-// Connection says whether a fief's account has a trading connection. Its zero
-// value is not known, which no decision on a mode is made on.
-type Connection string
-
-// The connections, a closed set.
-const (
-	ConnectionTrading Connection = "trading"
-	ConnectionNone    Connection = "none"
-)
-
-// Check returns ErrConnectionUnknown unless c is one of the two.
-func (c Connection) Check() error {
-	if c != ConnectionTrading && c != ConnectionNone {
-		return ErrConnectionUnknown
-	}
-	return nil
+	Connection fiefs.Connection
 }
 
 // Fill is what booking one fill did, kept under its execution ID.

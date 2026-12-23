@@ -71,16 +71,11 @@ func (s *Fiefs) Get(ctx context.Context, id fiefs.ID) (Record, error) {
 // Approve approves a proposed fief on the owner's terms (fiefs.Fief.Approve),
 // if its lease and the sleeve's others fit in the sleeve's cash (D-238), and
 // fails with ErrSleeveCash otherwise. Approvals for one sleeve run one after
-// another, so two can't count the same cash. on says whether the fief's account
-// has a trading connection: which modes that allows (P-75) is the domain's to
-// say, and until it does, on is only kept with the decision.
-func (s *Fiefs) Approve(ctx context.Context, id fiefs.ID, terms *fiefs.Terms, on Connection) error {
-	if err := on.Check(); err != nil {
-		return fmt.Errorf("approving a fief: %w", err)
-	}
-	t := *terms
-	t.Account = fiefs.Connection(on)
-	return s.fund(ctx, id, &Decision{Event: fiefs.EventApprove, Approval: t.Approval, Connection: on}, func(_ context.Context, r *Record) (fiefs.Fief, error) { return r.Fief.Approve(&t) })
+// another, so two can't count the same cash. A mode the account's trading
+// connection doesn't allow fails with fiefs.ErrModeConnection (P-75), and terms
+// that don't say what connection it has with fiefs.ErrUnknownConnection.
+func (s *Fiefs) Approve(ctx context.Context, id fiefs.ID, terms *fiefs.Terms) error {
+	return s.fund(ctx, id, &Decision{Event: fiefs.EventApprove, Approval: terms.Approval, Connection: terms.Account}, func(_ context.Context, r *Record) (fiefs.Fief, error) { return r.Fief.Approve(terms) })
 }
 
 // ChangeLease changes an active fief's lease on the owner's approval by

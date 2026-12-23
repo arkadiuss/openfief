@@ -187,7 +187,7 @@ func TestNoFiefEscapesAGlobalKill(t *testing.T) {
 			ids[i] = fiefs.ID(fmt.Sprintf("fief-%d-%d", run, i))
 			if i < each {
 				f.propose(t, ids[i], "5000")
-				noErr(t, "approving", f.fiefs.Approve(t.Context(), ids[i], terms(fiefs.ModeAutotrade), fiefsapp.ConnectionTrading))
+				noErr(t, "approving", f.fiefs.Approve(t.Context(), ids[i], terms(fiefs.ModeAutotrade)))
 				continue
 			}
 			f.open(t, ids[i], "5000", fiefs.ModeAutotrade)
@@ -221,7 +221,7 @@ func (f *ledgerFixture) activateAndSubmit(t *testing.T, id fiefs.ID, approved bo
 	if approved {
 		err = f.fiefs.Activate(t.Context(), id)
 	} else {
-		_, err = f.ledger.Reapprove(t.Context(), id, &fiefs.Reactivation{Approval: ownerApproval}, fiefsapp.ConnectionTrading)
+		_, err = f.ledger.Reapprove(t.Context(), id, &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: ownerApproval})
 	}
 	if err == nil {
 		_, err = f.ledger.Submit(t.Context(), f.submission(t, id, string(id)+"-buy", execution.SideBuy, 1))
@@ -262,7 +262,7 @@ func lowerWhileReserving(t *testing.T, f *ledgerFixture, fief fiefs.ID, to fiefs
 	errs := make([]error, intents+1)
 	atOnce(intents+1, func(i int) {
 		if i == intents {
-			_, errs[i] = f.ledger.ChangeMode(t.Context(), fief, to, "", fiefsapp.ConnectionTrading)
+			_, errs[i] = f.ledger.ChangeMode(t.Context(), fief, to, fiefs.ConnectionTrading, "")
 			return
 		}
 		if _, err := f.ledger.Submit(t.Context(), subs[i]); !errors.Is(err, fiefs.ErrDraftOnly) {
@@ -274,6 +274,38 @@ func lowerWhileReserving(t *testing.T, f *ledgerFixture, fief fiefs.ID, to fiefs
 		t.Errorf("%s: %d intents aren't %s after the mode was lowered to %s", fief, n, want, to)
 	}
 	f.get(t, fief)
+}
+
+// TestNoIntentIsLeftWaitingOutsideManual races a move out of manual against
+// intents being submitted: either the move is refused because one waits, or the
+// fief has moved and none does.
+func TestNoIntentIsLeftWaitingOutsideManual(t *testing.T) {
+	t.Parallel()
+	const runs, intents = 20, 6
+	f := newLedgerFixture(t)
+	for run := range runs {
+		fief := fiefs.ID(fmt.Sprintf("fief-%d", run))
+		f.open(t, fief, "5000", fiefs.ModeManual)
+		errs := make([]error, intents+1)
+		atOnce(intents+1, func(i int) {
+			if i == intents {
+				_, errs[i] = f.ledger.ChangeMode(t.Context(), fief, fiefs.ModeDraftOnly, fiefs.ConnectionNone, "")
+				return
+			}
+			if _, err := f.ledger.Submit(t.Context(), f.submission(t, fief, fmt.Sprintf("%s-%d", fief, i), execution.SideBuy, 1)); !errors.Is(err, fiefs.ErrDraftOnly) {
+				errs[i] = err
+			}
+		})
+		refused := errors.Is(errs[intents], execution.ErrIntentWaits)
+		if refused {
+			errs[intents] = nil
+		}
+		noErr(t, "submitting or leaving manual", errors.Join(errs...))
+		waiting := one[int](t, f, "SELECT count(*) FROM execution.intent WHERE fief_id = $1 AND state = 'awaiting_approval'", string(fief))
+		if mode := f.get(t, fief).Fief.Mode; (mode == fiefs.ModeManual) != refused || (!refused && waiting != 0) {
+			t.Errorf("run %d: the fief is in %s with %d intents waiting", run, mode, waiting)
+		}
+	}
 }
 
 // TestFillRacingACancelIsBookedOnce races an order's fill, reported five times,
@@ -324,7 +356,7 @@ func TestConcurrentApprovalsNeverLeaseMoreThanTheSleevesCash(t *testing.T) {
 		}
 		errs := make([]error, proposals)
 		atOnce(proposals, func(i int) {
-			errs[i] = f.fiefs.Approve(t.Context(), ids[i], terms(fiefs.ModeManual), fiefsapp.ConnectionNone)
+			errs[i] = f.fiefs.Approve(t.Context(), ids[i], terms(fiefs.ModeManual))
 		})
 		approved := 0
 		for i, err := range errs {

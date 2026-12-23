@@ -13,26 +13,22 @@ import (
 
 // ChangeMode changes a fief's mode, on the owner's approval by when it is
 // raised, and moves or releases the intents not yet routed in the same
-// transaction (execution.ChangeMode, P-75). on says whether the fief's account
-// has a trading connection. Which modes that allows, and that no intent may
-// wait when a fief leaves manual, is execution.ChangeMode's to say, given the
-// open intents under the fief's lock; until it does, on is only kept with the
-// decision.
-func (l *BudgetLedger) ChangeMode(ctx context.Context, fief fiefs.ID, to fiefs.Mode, by fiefs.Approval, on fiefsapp.Connection) (Outcome, error) {
-	if err := on.Check(); err != nil {
-		return Outcome{}, fmt.Errorf("changing the mode: %w", err)
-	}
+// transaction (execution.ChangeMode, P-75). account says whether the fief's
+// account has a trading connection now, which decides the modes it can have.
+// Moving out of manual fails with execution.ErrIntentWaits while an intent
+// awaits the owner; the fief's lock keeps one from being reserved meanwhile.
+func (l *BudgetLedger) ChangeMode(ctx context.Context, fief fiefs.ID, to fiefs.Mode, account fiefs.Connection, by fiefs.Approval) (Outcome, error) {
 	return l.change(ctx, fief, func(ctx context.Context, s *step) error {
 		open, err := l.store.Open(ctx, fief)
 		if err != nil {
 			return fmt.Errorf("reading the fief's open intents: %w", err)
 		}
-		next, moved, err := execution.ChangeMode(&s.was.Fief, to, fiefs.Connection(on), by, intentsOf(open))
+		next, moved, err := execution.ChangeMode(&s.was.Fief, to, account, by, intentsOf(open))
 		if err != nil {
 			return fmt.Errorf("the fief: %w", err)
 		}
 		s.next = next
-		s.decide(&fiefsapp.Decision{Event: fiefs.EventChangeMode, Approval: by, Connection: on})
+		s.decide(&fiefsapp.Decision{Event: fiefs.EventChangeMode, Approval: by, Connection: account})
 		for i := range moved {
 			// Only an intent not yet routed moves, so it has no order.
 			s.changed = append(s.changed, Placed{Intent: moved[i]})
@@ -168,12 +164,13 @@ func (l *BudgetLedger) HandOver(ctx context.Context, fief fiefs.ID) (fiefs.Holdi
 
 // Reapprove makes a suspended fief active again on the owner's approval of r
 // (fiefs.Fief.ReapproveWith), once its orders are done and settled. It returns
-// what of a top-up stays in the sleeve. The mode and settings it carries are kept
-// with its approval as one decision (D-267); on is as for ChangeMode.
-func (l *BudgetLedger) Reapprove(ctx context.Context, fief fiefs.ID, r *fiefs.Reactivation, on fiefsapp.Connection) (kernel.Money, error) {
-	if err := on.Check(); err != nil {
-		return kernel.Money{}, fmt.Errorf("reapproving the fief: %w", err)
-	}
+// what of a top-up stays in the sleeve. The mode and settings r carries are kept
+// with its approval as one decision (D-267, P-75). The fief's peak and value are
+// read here, so r.Now is ignored.
+//
+// No intent waits then: what suspended the fief released its agent's, and a
+// sell-all's still open fails it with fiefs.ErrNotSettled.
+func (l *BudgetLedger) Reapprove(ctx context.Context, fief fiefs.ID, r *fiefs.Reactivation) (kernel.Money, error) {
 	var rest kernel.Money
 	_, err := l.change(ctx, fief, func(ctx context.Context, s *step) error {
 		open, err := l.store.Open(ctx, fief)
@@ -185,13 +182,13 @@ func (l *BudgetLedger) Reapprove(ctx context.Context, fief fiefs.ID, r *fiefs.Re
 			return fmt.Errorf("%w: %w", fiefsapp.ErrFlowUnvalued, err)
 		}
 		asked := *r
-		asked.Account, asked.Now = fiefs.Connection(on), &now
+		asked.Now = &now
 		next, did, err := s.was.Fief.ReapproveWith(&asked, ordersOf(open))
 		if err != nil {
 			return fmt.Errorf("the fief: %w", err)
 		}
 		s.next, rest = next, did.Rest
-		s.decide(&fiefsapp.Decision{Event: fiefs.EventReapprove, Approval: r.Approval, Connection: on})
+		s.decide(&fiefsapp.Decision{Event: fiefs.EventReapprove, Approval: r.Approval, Connection: r.Account})
 		return nil
 	})
 	if err != nil {

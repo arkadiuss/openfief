@@ -289,7 +289,7 @@ func queueDecision(b *pgx.Batch, c *app.Change) error {
 	}
 	var trading *bool
 	if c.Decision.Connection != "" {
-		on := c.Decision.Connection == app.ConnectionTrading
+		on := c.Decision.Connection == fiefs.ConnectionTrading
 		trading = &on
 	}
 	b.Queue(`
