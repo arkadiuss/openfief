@@ -3,8 +3,8 @@ title: The rules are checked as the owner approves
 status: active
 origin:
   kind: agent
-  ref: Proposals P-85 and P-86, docs/proposals/control-plane.md (commit 40fc4243, not decided), with the coordinator session's brief for approvals, 2026-12-23
-  recorded_at: '2026-12-23T18:18:42.630Z'
+  ref: Decisions D-275 and D-277, docs/DESIGN.md at 9c839c5b, with the coordinator session's brief for approvals, 2026-12-23
+  recorded_at: '2026-12-23T22:02:08.644Z'
 id: SCEN-identity-approval-rules-checked-again
 type: scenario
 ---

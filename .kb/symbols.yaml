@@ -272542,34 +272542,6 @@ symbols:
         target: TEST-identity-approval-connectapi
       - type: implements
         target: REQ-identity-approval-shown-is-signed
-  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-getcontent
-    title: Approval.GetContent
-    status: active
-    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
-    origin:
-      kind: agent
-      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
-      recorded_at: 2026-12-23T18:43:53.658Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-identity-approval-connectapi
-      - type: implements
-        target: REQ-identity-approval-shown-is-signed
-  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-getcontentsha256
-    title: Approval.GetContentSha256
-    status: active
-    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
-    origin:
-      kind: agent
-      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
-      recorded_at: 2026-12-23T18:43:59.942Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-identity-approval-connectapi
-      - type: implements
-        target: REQ-identity-approval-shown-is-signed
   - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-getrequestedat
     title: Approval.GetRequestedAt
     status: active
@@ -273199,20 +273171,6 @@ symbols:
       kind: agent
       ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
       recorded_at: 2026-12-23T18:49:01.380Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-identity-approval-connectapi
-      - type: implements
-        target: REQ-identity-approval-shown-is-signed
-  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalrequest-getcontentsha256
-    title: BeginApprovalRequest.GetContentSha256
-    status: active
-    sourceFile: sdk/go/gen/openfief/identity/v1/approval.pb.go
-    origin:
-      kind: agent
-      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
-      recorded_at: 2026-12-23T18:49:08.088Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
