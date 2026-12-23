@@ -1056,3 +1056,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5f0877de7807
+  - type: executable_for
+    from: SYM-m1-fiefs-fief-test-checkfiefmethod
+    to: TEST-fiefs-fief
+    created_at: 2026-12-22T23:29:49.881Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df35c4714223
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-expire
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-22T23:31:11.554Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8ecbd62a7d4
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-expire
+    to: TEST-fiefs-fief
+    created_at: 2026-12-22T23:31:11.602Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a144ae8ed541

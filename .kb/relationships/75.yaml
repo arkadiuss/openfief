@@ -1196,3 +1196,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-726765e736f6
+  - type: implements
+    from: SYM-m1-fiefs-lease-usage-total
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-22T23:37:17.858Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34cec0592359
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-usage-total
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:37:17.947Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99869d52472a

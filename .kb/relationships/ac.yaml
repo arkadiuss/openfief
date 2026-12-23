@@ -1042,3 +1042,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e3faf0a3957d
+  - type: implements
+    from: SYM-m1-fiefs-lease-smaller
+    to: REQ-fiefs-gains-swept
+    created_at: 2026-12-22T23:41:36.311Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b6bcd68aa13f
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-smaller
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:41:36.371Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56b944aaa494

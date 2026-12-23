@@ -1042,3 +1042,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aeea51148575
+  - type: implements
+    from: SYM-m1-execution-policy-outcomes
+    to: REQ-execution-policy-decision
+    created_at: 2026-12-22T23:28:45.513Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c664f45e15c1
+  - type: covered_by
+    from: SYM-m1-execution-policy-outcomes
+    to: TEST-execution-policy
+    created_at: 2026-12-22T23:28:45.558Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23717553d15a
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-topup
+    to: REQ-fiefs-gains-swept
+    created_at: 2026-12-22T23:39:34.762Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5916ff83dd7f
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-topup
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:39:34.842Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d96e7924465

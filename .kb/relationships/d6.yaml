@@ -1637,3 +1637,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9cb7f676f191
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-testdrivesanintent
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:15:38.020Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a90c056c050

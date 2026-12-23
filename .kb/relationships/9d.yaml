@@ -1091,3 +1091,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cb124c86adc1
+  - type: implements
+    from: SYM-m1-execution-intent-intent-toreserve
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-22T23:23:33.865Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff6506217ae5
+  - type: covered_by
+    from: SYM-m1-execution-intent-intent-toreserve
+    to: TEST-execution-intent
+    created_at: 2026-12-22T23:23:33.912Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ded87e736ced
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-budgetopen
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-22T23:32:31.145Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-88ca5d5a47c1
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-budgetopen
+    to: TEST-fiefs-fief
+    created_at: 2026-12-22T23:32:31.218Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b22057dfd87

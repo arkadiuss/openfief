@@ -257634,3 +257634,2949 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-owner-changes-audited
+  - id: SYM-m1-execution-brokertest-brokertest-test-start
+    title: start
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:13:30.704Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-brokertest
+  - id: SYM-m1-execution-brokertest-brokertest-test-pln
+    title: pln
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:13:38.010Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-brokertest
+  - id: SYM-m1-execution-brokertest-brokertest-test-units
+    title: units
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:13:45.335Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-brokertest
+  - id: SYM-m1-execution-brokertest-brokertest-orderstate
+    title: OrderState
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:13:52.676Z
+    symbol_role: type-shape
+  - id: SYM-m1-fiefs-lease-lease
+    title: Lease
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:14:00.150Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-execution-brokertest-brokertest-test-newbroker
+    title: newBroker
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:14:11.774Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-brokertest
+  - id: SYM-m1-execution-brokertest-brokertest-test-testinstrumentsaresynthetic
+    title: TestInstrumentsAreSynthetic
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:14:19.264Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-brokertest
+  - id: SYM-m1-execution-brokertest-brokertest-test-testplacerejects
+    title: TestPlaceRejects
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:14:27.380Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-brokertest
+  - id: SYM-m1-execution-brokertest-brokertest-test-testrejectnextrejectsonlyonce
+    title: TestRejectNextRejectsOnlyOnce
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:14:34.942Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-brokertest
+  - id: SYM-m1-execution-brokertest-brokertest-test-testbuyfillsinparts
+    title: TestBuyFillsInParts
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:14:42.426Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-brokertest
+  - id: SYM-m1-execution-brokertest-brokertest-test-checkfilled
+    title: checkFilled
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:14:49.623Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-brokertest
+  - id: SYM-m1-execution-brokertest-brokertest-test-checkfills
+    title: checkFills
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:14:56.991Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-brokertest
+  - id: SYM-m1-execution-brokertest-brokertest-test-testsalefills
+    title: TestSaleFills
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:15:04.491Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-brokertest
+  - id: SYM-m1-execution-brokertest-brokertest-test-testcancel
+    title: TestCancel
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:15:11.964Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-brokertest
+  - id: SYM-m1-execution-brokertest-brokertest-test-testfillrefusesoverfill
+    title: TestFillRefusesOverfill
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:15:19.240Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-brokertest
+  - id: SYM-m1-execution-brokertest-brokertest-test-testmanualtrade
+    title: TestManualTrade
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:15:26.681Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-brokertest
+  - id: SYM-m1-execution-brokertest-brokertest-test-testdrivesanintent
+    title: TestDrivesAnIntent
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:15:34.045Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-brokertest
+  - id: SYM-m1-execution-brokertest-brokertest-test-routedintent
+    title: routedIntent
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:15:41.463Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-brokertest
+  - id: SYM-m1-execution-brokertest-brokertest-test-step
+    title: step
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:15:48.757Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-brokertest
+  - id: SYM-m1-execution-brokertest-brokertest-test-mustsetprice
+    title: mustSetPrice
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:15:56.086Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-brokertest
+  - id: SYM-m1-execution-brokertest-brokertest-test-mustfill
+    title: mustFill
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:16:03.975Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-brokertest
+  - id: SYM-m1-execution-brokertest-brokertest-test-errof
+    title: errOf
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:16:11.185Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-brokertest
+  - id: SYM-m1-execution-brokertest-brokertest-orderstatus
+    title: OrderStatus
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:16:18.128Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-orderstatus-remaining
+    title: OrderStatus.Remaining
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:16:25.086Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-trade
+    title: Trade
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:16:31.898Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-config
+    title: Config
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:16:38.658Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-broker
+    title: Broker
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:16:45.623Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-new
+    title: New
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:16:52.495Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-instruments
+    title: Instruments
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:16:59.220Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-syntheticisin
+    title: syntheticISIN
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:17:06.232Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-broker-setprice
+    title: Broker.SetPrice
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:17:13.332Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-broker-rejectnext
+    title: Broker.RejectNext
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:17:20.480Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-broker-place
+    title: Broker.Place
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:17:27.766Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-broker-fill
+    title: Broker.Fill
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:17:34.978Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-broker-fillrest
+    title: Broker.FillRest
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:17:42.253Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-broker-cancel
+    title: Broker.Cancel
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:17:49.481Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-broker-manualtrade
+    title: Broker.ManualTrade
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:17:56.642Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-broker-cash
+    title: Broker.Cash
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:18:03.764Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-broker-units
+    title: Broker.Units
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:18:10.734Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-broker-holdings
+    title: Broker.Holdings
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:18:17.659Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-broker-status
+    title: Broker.Status
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:18:24.483Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-broker-openorders
+    title: Broker.OpenOrders
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:18:31.451Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-broker-manualtrades
+    title: Broker.ManualTrades
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:18:38.632Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-broker-fillable
+    title: Broker.fillable
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:18:45.867Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-broker-check
+    title: Broker.check
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:18:53.056Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-broker-checkcash
+    title: Broker.checkCash
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:19:00.424Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-broker-freecash
+    title: Broker.freeCash
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:19:07.769Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-broker-freeunits
+    title: Broker.freeUnits
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:19:14.989Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-broker-book
+    title: Broker.book
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:19:22.062Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-broker-tick
+    title: Broker.tick
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:19:29.391Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-plus
+    title: plus
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:19:36.741Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-brokertest-brokertest-minus
+    title: minus
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:19:44.511Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-m1-execution-intent-test-pln
+    title: pln
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:19:52.097Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-units
+    title: units
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:19:59.525Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-instrument
+    title: instrument
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:20:06.985Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-request
+    title: request
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:20:14.435Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-decision
+    title: decision
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:20:21.900Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-reserveddecision
+    title: reservedDecision
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:20:29.874Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-fill
+    title: fill
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:20:38.119Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-intentmethods
+    title: intentMethods
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:20:46.506Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-intentin
+    title: intentIn
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:20:54.808Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-testintentmethodsfollowp25
+    title: TestIntentMethodsFollowP25
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:21:02.756Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-checkintentmethod
+    title: checkIntentMethod
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:21:10.979Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-testintentfillsaccumulate
+    title: TestIntentFillsAccumulate
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:21:18.358Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-fillscost
+    title: fillsCost
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:21:25.553Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-testintentrefusesbadfills
+    title: TestIntentRefusesBadFills
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:21:32.827Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-working
+    title: working
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:21:40.129Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-testintentguards
+    title: TestIntentGuards
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:21:47.414Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-testsubmitrefusesinvalidrequests
+    title: TestSubmitRefusesInvalidRequests
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:21:54.571Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-testtoreserve
+    title: TestToReserve
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:22:01.701Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-test-errof
+    title: errOf
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:22:09.044Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent
+  - id: SYM-m1-execution-intent-intentid
+    title: IntentID
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:22:15.996Z
+    symbol_role: type-shape
+  - id: SYM-m1-execution-intent-side
+    title: Side
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:22:22.888Z
+    symbol_role: type-shape
+  - id: SYM-m1-execution-intent-brokerorderid
+    title: BrokerOrderID
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:22:29.957Z
+    symbol_role: type-shape
+  - id: SYM-m1-execution-intent-request
+    title: Request
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:22:37.222Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-intent-order
+    title: Order
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:22:44.389Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-intent-fill
+    title: Fill
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:22:51.275Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-fills-within-order
+  - id: SYM-m1-execution-intent-fill-cost
+    title: Fill.Cost
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:22:59.266Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-fills-within-order
+  - id: SYM-m1-execution-intent-intent
+    title: Intent
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:23:06.548Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-intent-submit
+    title: Submit
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:23:13.823Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-intent-intent-notional
+    title: Intent.Notional
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:23:22.843Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-intent-intent-toreserve
+    title: Intent.ToReserve
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:23:30.047Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-intent-intent-filled
+    title: Intent.Filled
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:23:37.258Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-fills-within-order
+  - id: SYM-m1-execution-intent-intent-remaining
+    title: Intent.Remaining
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:23:44.355Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-fills-within-order
+  - id: SYM-m1-execution-intent-intent-reject
+    title: Intent.Reject
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:23:51.588Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-intent-intent-reserve
+    title: Intent.Reserve
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:23:59.076Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-intent-intent-awaitapproval
+    title: Intent.AwaitApproval
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:24:06.305Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-intent-intent-autoapprove
+    title: Intent.AutoApprove
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:24:13.418Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-intent-intent-approve
+    title: Intent.Approve
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:24:20.660Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-intent-intent-deny
+    title: Intent.Deny
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:24:27.958Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-intent-intent-expire
+    title: Intent.Expire
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:24:36.008Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-intent-intent-kill
+    title: Intent.Kill
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:24:43.743Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-intent-intent-cancel
+    title: Intent.Cancel
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:24:51.417Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-intent-intent-brokeraccept
+    title: Intent.BrokerAccept
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:24:58.950Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-intent-intent-brokerreject
+    title: Intent.BrokerReject
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:25:06.643Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-intent-intent-fill
+    title: Intent.Fill
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:25:14.223Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-fills-within-order
+  - id: SYM-m1-execution-intent-intent-release
+    title: Intent.Release
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:25:21.613Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-intent-intent-commit
+    title: Intent.Commit
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:25:29.308Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-intent-intent-reconcile
+    title: Intent.Reconcile
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:25:36.882Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-intent-intent-checkfill
+    title: Intent.checkFill
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:25:44.349Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-fills-within-order
+  - id: SYM-m1-execution-intent-intent-decide
+    title: Intent.decide
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:25:51.893Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-intent-intent-move
+    title: Intent.move
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:25:59.998Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-test-p25
+    title: p25
+    status: active
+    sourceFile: internal/execution/lifecycle_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:26:11.609Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-test-testtransitionfollowsp25
+    title: TestTransitionFollowsP25
+    status: active
+    sourceFile: internal/execution/lifecycle_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:26:22.128Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-test-checktransition
+    title: checkTransition
+    status: active
+    sourceFile: internal/execution/lifecycle_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:26:32.668Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-test-testtransitioncountsp25edges
+    title: TestTransitionCountsP25Edges
+    status: active
+    sourceFile: internal/execution/lifecycle_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:26:42.100Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-state
+    title: State
+    status: active
+    sourceFile: internal/execution/lifecycle.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:26:51.433Z
+    symbol_role: type-shape
+  - id: SYM-m1-execution-lifecycle-states
+    title: States
+    status: active
+    sourceFile: internal/execution/lifecycle.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:27:00.579Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-lifecycle
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-state-final
+    title: State.Final
+    status: active
+    sourceFile: internal/execution/lifecycle.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:27:09.340Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-lifecycle
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-event
+    title: Event
+    status: active
+    sourceFile: internal/execution/lifecycle.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:27:19.665Z
+    symbol_role: type-shape
+  - id: SYM-m1-execution-lifecycle-events
+    title: Events
+    status: active
+    sourceFile: internal/execution/lifecycle.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:27:27.618Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-lifecycle
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-transitionerror
+    title: TransitionError
+    status: active
+    sourceFile: internal/execution/lifecycle.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:27:37.567Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-lifecycle
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-transitionerror-error
+    title: TransitionError.Error
+    status: active
+    sourceFile: internal/execution/lifecycle.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:27:45.853Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-lifecycle
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-transitionerror-unwrap
+    title: TransitionError.Unwrap
+    status: active
+    sourceFile: internal/execution/lifecycle.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:27:53.052Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-lifecycle
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-edge
+    title: edge
+    status: active
+    sourceFile: internal/execution/lifecycle.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:28:00.409Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-lifecycle
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-lifecycle
+    title: lifecycle
+    status: active
+    sourceFile: internal/execution/lifecycle.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:28:07.426Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-lifecycle
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-lifecycle-transition
+    title: Transition
+    status: active
+    sourceFile: internal/execution/lifecycle.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:28:14.446Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-lifecycle
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-policy-test-testnewpolicydecision
+    title: TestNewPolicyDecision
+    status: active
+    sourceFile: internal/execution/policy_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:28:21.221Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-policy
+  - id: SYM-m1-execution-policy-test-testwithreservation
+    title: TestWithReservation
+    status: active
+    sourceFile: internal/execution/policy_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:28:28.111Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-policy
+  - id: SYM-m1-execution-policy-outcome
+    title: Outcome
+    status: active
+    sourceFile: internal/execution/policy.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:28:34.777Z
+    symbol_role: type-shape
+  - id: SYM-m1-execution-policy-outcomes
+    title: Outcomes
+    status: active
+    sourceFile: internal/execution/policy.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:28:41.700Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-policy
+      - type: implements
+        target: REQ-execution-policy-decision
+  - id: SYM-m1-execution-policy-ruleid
+    title: RuleID
+    status: active
+    sourceFile: internal/execution/policy.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:28:48.429Z
+    symbol_role: type-shape
+  - id: SYM-m1-execution-policy-policydecision
+    title: PolicyDecision
+    status: active
+    sourceFile: internal/execution/policy.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:28:55.457Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-policy
+      - type: implements
+        target: REQ-execution-policy-decision
+  - id: SYM-m1-execution-policy-newpolicydecision
+    title: NewPolicyDecision
+    status: active
+    sourceFile: internal/execution/policy.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:29:02.723Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-policy
+      - type: implements
+        target: REQ-execution-policy-decision
+  - id: SYM-m1-execution-policy-policydecision-withreservation
+    title: PolicyDecision.WithReservation
+    status: active
+    sourceFile: internal/execution/policy.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:29:09.895Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-policy
+      - type: implements
+        target: REQ-execution-policy-decision
+  - id: SYM-m1-execution-policy-policydecision-validate
+    title: PolicyDecision.validate
+    status: active
+    sourceFile: internal/execution/policy.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:29:17.130Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-policy
+      - type: implements
+        target: REQ-execution-policy-decision
+  - id: SYM-m1-fiefs-fief-test-fiefin
+    title: fiefIn
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:29:24.387Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-fief-test-fiefmethods
+    title: fiefMethods
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:29:32.131Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-fief-test-testfiefmethodsfollowp24
+    title: TestFiefMethodsFollowP24
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:29:39.097Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-fief-test-checkfiefmethod
+    title: checkFiefMethod
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:29:46.067Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-fief-test-testfiefguards
+    title: TestFiefGuards
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:29:53.097Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-fief-test-reserved
+    title: reserved
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:30:00.211Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-fief-test-testsuspendedfiefstillbooksthebroker
+    title: TestSuspendedFiefStillBooksTheBroker
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:30:07.492Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-fiefs-fief-id
+    title: ID
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:30:14.489Z
+    symbol_role: type-shape
+  - id: SYM-m1-fiefs-fief-fief
+    title: Fief
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:30:22.258Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-lifecycle
+  - id: SYM-m1-fiefs-fief-propose
+    title: Propose
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:30:29.984Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-lifecycle
+  - id: SYM-m1-fiefs-fief-fief-approve
+    title: Fief.Approve
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:30:37.414Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-lifecycle
+  - id: SYM-m1-fiefs-fief-fief-reject
+    title: Fief.Reject
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:30:44.665Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-lifecycle
+  - id: SYM-m1-fiefs-fief-fief-withdraw
+    title: Fief.Withdraw
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:30:51.849Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-lifecycle
+  - id: SYM-m1-fiefs-fief-fief-activate
+    title: Fief.Activate
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:30:58.873Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-lifecycle
+  - id: SYM-m1-fiefs-fief-fief-expire
+    title: Fief.Expire
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:31:07.652Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-lifecycle
+  - id: SYM-m1-fiefs-fief-fief-changelease
+    title: Fief.ChangeLease
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:31:15.435Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-lifecycle
+  - id: SYM-m1-fiefs-fief-fief-suspend
+    title: Fief.Suspend
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:31:22.627Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-lifecycle
+  - id: SYM-m1-fiefs-fief-fief-reapprove
+    title: Fief.Reapprove
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:31:29.898Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-lifecycle
+  - id: SYM-m1-fiefs-fief-fief-revoke
+    title: Fief.Revoke
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:31:37.159Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-lifecycle
+  - id: SYM-m1-fiefs-fief-fief-close
+    title: Fief.Close
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:31:44.341Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-lifecycle
+  - id: SYM-m1-fiefs-fief-fief-reserve
+    title: Fief.Reserve
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:31:51.550Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-fief-fief-commit
+    title: Fief.Commit
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:31:58.724Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-fief-fief-release
+    title: Fief.Release
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:32:05.838Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-fief-fief-sell
+    title: Fief.Sell
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:32:12.889Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-gains-swept
+  - id: SYM-m1-fiefs-fief-fief-move
+    title: Fief.move
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:32:20.043Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-lifecycle
+  - id: SYM-m1-fiefs-fief-fief-budgetopen
+    title: Fief.budgetOpen
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:32:27.339Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-helpers-test-currency
+    title: currency
+    status: active
+    sourceFile: internal/fiefs/helpers_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:32:34.519Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-helpers-test-pln
+    title: pln
+    status: active
+    sourceFile: internal/fiefs/helpers_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:32:41.702Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-helpers-test-lease
+    title: lease
+    status: active
+    sourceFile: internal/fiefs/helpers_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:32:48.948Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-helpers-test-newbudget
+    title: newBudget
+    status: active
+    sourceFile: internal/fiefs/helpers_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:32:56.095Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-helpers-test-errof
+    title: errOf
+    status: active
+    sourceFile: internal/fiefs/helpers_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:33:03.778Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-helpers-test-errof2
+    title: errOf2
+    status: active
+    sourceFile: internal/fiefs/helpers_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:33:11.779Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-helpers-test-must
+    title: must
+    status: active
+    sourceFile: internal/fiefs/helpers_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:33:19.748Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-helpers-test-mustmoney
+    title: mustMoney
+    status: active
+    sourceFile: internal/fiefs/helpers_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:33:27.629Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-helpers-test-equalmoney
+    title: equalMoney
+    status: active
+    sourceFile: internal/fiefs/helpers_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:33:36.018Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-helpers-test-ismismatch
+    title: isMismatch
+    status: active
+    sourceFile: internal/fiefs/helpers_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:33:43.618Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-property-test-rng
+    title: rng
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:33:50.894Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-property-test-rng-next
+    title: rng.next
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:33:58.209Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-property-test-rng-intn
+    title: rng.intn
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:34:05.252Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-property-test-rng-grosze
+    title: rng.grosze
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:34:12.462Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-property-test-testbudgetinvariantsholdoverrandomsequences
+    title: TestBudgetInvariantsHoldOverRandomSequences
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:34:19.809Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-property-test-randomstep
+    title: randomStep
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:34:27.146Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-property-test-brokeninvariant
+    title: brokenInvariant
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:34:36.002Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-m1-fiefs-lease-test-want
+    title: want
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:34:45.800Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-test-want-check
+    title: want.check
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:34:55.149Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-test-testbudgetfollowsp12
+    title: TestBudgetFollowsP12
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:35:04.910Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-test-buy
+    title: buy
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:35:14.151Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-test-testbudgetrefuses
+    title: TestBudgetRefuses
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:35:23.511Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-test-testbudgetrefusesothercurrencies
+    title: TestBudgetRefusesOtherCurrencies
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:35:33.219Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-test-testbudgetisavalue
+    title: TestBudgetIsAValue
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:35:43.054Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-test-testnewleaserefusesnonpositive
+    title: TestNewLeaseRefusesNonPositive
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:35:52.295Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-test-testlotscost
+    title: TestLotsCost
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:36:00.625Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-test-testchecklots
+    title: TestCheckLots
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:36:10.003Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-m1-fiefs-lease-newlease
+    title: NewLease
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:36:17.984Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-lease-lease-amount
+    title: Lease.Amount
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:36:27.186Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-lease-lease-currency
+    title: Lease.Currency
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:36:35.976Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-lease-reservationid
+    title: ReservationID
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:36:44.760Z
+    symbol_role: type-shape
+  - id: SYM-m1-fiefs-lease-reservation
+    title: Reservation
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:36:54.037Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-lease-usage
+    title: Usage
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:37:03.127Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-lease-usage-total
+    title: Usage.Total
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:37:12.688Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-lease-purchase
+    title: Purchase
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:37:22.468Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-lease-sale
+    title: Sale
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:37:31.832Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-gains-swept
+  - id: SYM-m1-fiefs-lease-budget
+    title: Budget
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:37:40.001Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-lease-newbudget
+    title: NewBudget
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:37:48.102Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-lease-budget-lease
+    title: Budget.Lease
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:37:56.099Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-lease-budget-reservations
+    title: Budget.Reservations
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:38:04.385Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-lease-budget-reservation
+    title: Budget.Reservation
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:38:12.188Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-lease-budget-usage
+    title: Budget.Usage
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:38:20.548Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-lease-budget-used
+    title: Budget.Used
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:38:30.346Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-lease-budget-available
+    title: Budget.Available
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:38:40.664Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-lease-budget-reserve
+    title: Budget.Reserve
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:38:50.795Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-lease-budget-commit
+    title: Budget.Commit
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:39:00.903Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-lease-budget-release
+    title: Budget.Release
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:39:10.874Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-lease-budget-sell
+    title: Budget.Sell
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:39:20.803Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-gains-swept
+  - id: SYM-m1-fiefs-lease-budget-topup
+    title: Budget.TopUp
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:39:29.880Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-gains-swept
+  - id: SYM-m1-fiefs-lease-budget-changelease
+    title: Budget.ChangeLease
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:39:38.937Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-lease-budget-settled
+    title: Budget.Settled
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:39:48.519Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-lease-budget-checklots
+    title: Budget.CheckLots
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:39:56.694Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-lease-lotscost
+    title: LotsCost
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:40:05.669Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-lease-budget-winback
+    title: Budget.winBack
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:40:16.532Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-gains-swept
+  - id: SYM-m1-fiefs-lease-budget-find
+    title: Budget.find
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:40:27.004Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-lease-budget-clone
+    title: Budget.clone
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:40:35.398Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-lease-budget-zero
+    title: Budget.zero
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:40:44.564Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-lease-budget-positive
+    title: Budget.positive
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:40:54.246Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-lease-budget-nonnegative
+    title: Budget.nonNegative
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:41:03.961Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-lease-sum
+    title: sum
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:41:12.726Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-lease-difference
+    title: difference
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:41:22.132Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-lease-within-limit
+  - id: SYM-m1-fiefs-lease-smaller
+    title: smaller
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:41:31.275Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-gains-swept
+  - id: SYM-m1-fiefs-lifecycle-test-p24
+    title: p24
+    status: active
+    sourceFile: internal/fiefs/lifecycle_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:41:40.862Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-lifecycle
+  - id: SYM-m1-fiefs-lifecycle-test-testtransitionfollowsp24
+    title: TestTransitionFollowsP24
+    status: active
+    sourceFile: internal/fiefs/lifecycle_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:41:50.636Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-lifecycle
+  - id: SYM-m1-fiefs-lifecycle-test-checktransition
+    title: checkTransition
+    status: active
+    sourceFile: internal/fiefs/lifecycle_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:42:00.552Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-lifecycle
+  - id: SYM-m1-fiefs-lifecycle-test-testtransitioncountsp24edges
+    title: TestTransitionCountsP24Edges
+    status: active
+    sourceFile: internal/fiefs/lifecycle_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:42:09.887Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-lifecycle
+  - id: SYM-m1-fiefs-lifecycle-test-testtransitionrefusesunknownstates
+    title: TestTransitionRefusesUnknownStates
+    status: active
+    sourceFile: internal/fiefs/lifecycle_test.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:42:19.277Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-lifecycle
+  - id: SYM-m1-fiefs-lifecycle-state
+    title: State
+    status: active
+    sourceFile: internal/fiefs/lifecycle.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:42:29.037Z
+    symbol_role: type-shape
+  - id: SYM-m1-fiefs-lifecycle-states
+    title: States
+    status: active
+    sourceFile: internal/fiefs/lifecycle.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:42:39.252Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-lifecycle
+      - type: implements
+        target: REQ-fiefs-lifecycle
+  - id: SYM-m1-fiefs-lifecycle-state-final
+    title: State.Final
+    status: active
+    sourceFile: internal/fiefs/lifecycle.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:42:48.951Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-lifecycle
+      - type: implements
+        target: REQ-fiefs-lifecycle
+  - id: SYM-m1-fiefs-lifecycle-event
+    title: Event
+    status: active
+    sourceFile: internal/fiefs/lifecycle.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:42:57.586Z
+    symbol_role: type-shape
+  - id: SYM-m1-fiefs-lifecycle-events
+    title: Events
+    status: active
+    sourceFile: internal/fiefs/lifecycle.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:43:05.634Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-lifecycle
+      - type: implements
+        target: REQ-fiefs-lifecycle
+  - id: SYM-m1-fiefs-lifecycle-suspension
+    title: Suspension
+    status: active
+    sourceFile: internal/fiefs/lifecycle.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:43:13.426Z
+    symbol_role: type-shape
+  - id: SYM-m1-fiefs-lifecycle-suspensions
+    title: Suspensions
+    status: active
+    sourceFile: internal/fiefs/lifecycle.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:43:21.511Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-lifecycle
+      - type: implements
+        target: REQ-fiefs-lifecycle
+  - id: SYM-m1-fiefs-lifecycle-transitionerror
+    title: TransitionError
+    status: active
+    sourceFile: internal/fiefs/lifecycle.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:43:30.105Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-lifecycle
+      - type: implements
+        target: REQ-fiefs-lifecycle
+  - id: SYM-m1-fiefs-lifecycle-transitionerror-error
+    title: TransitionError.Error
+    status: active
+    sourceFile: internal/fiefs/lifecycle.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:43:38.189Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-lifecycle
+      - type: implements
+        target: REQ-fiefs-lifecycle
+  - id: SYM-m1-fiefs-lifecycle-transitionerror-unwrap
+    title: TransitionError.Unwrap
+    status: active
+    sourceFile: internal/fiefs/lifecycle.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:43:46.567Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-lifecycle
+      - type: implements
+        target: REQ-fiefs-lifecycle
+  - id: SYM-m1-fiefs-lifecycle-edge
+    title: edge
+    status: active
+    sourceFile: internal/fiefs/lifecycle.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:43:54.967Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-lifecycle
+      - type: implements
+        target: REQ-fiefs-lifecycle
+  - id: SYM-m1-fiefs-lifecycle-lifecycle
+    title: lifecycle
+    status: active
+    sourceFile: internal/fiefs/lifecycle.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:44:49.259Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-lifecycle
+      - type: implements
+        target: REQ-fiefs-lifecycle
+  - id: SYM-m1-fiefs-lifecycle-transition
+    title: Transition
+    status: active
+    sourceFile: internal/fiefs/lifecycle.go
+    origin:
+      kind: agent
+      ref: 'Phase 3 M1 domain brief from the coordinator session, 2026-12-22: pure fiefs and execution domain code following P-12, P-13, P-24, P-25 and P-27 of docs/proposals/control-plane.md, on a branch that does not merge until the author decides them'
+      recorded_at: 2026-12-22T23:44:56.537Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-lifecycle
+      - type: implements
+        target: REQ-fiefs-lifecycle

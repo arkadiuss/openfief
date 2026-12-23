@@ -1336,3 +1336,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-44185ea22ec7
+  - type: specified_by
+    from: REQ-execution-policy-decision
+    to: SCEN-execution-policy-decision
+    created_at: 2026-12-22T23:12:40.150Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1543fc7952a2
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-pln
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:13:41.920Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73cd0d9bf82b
+  - type: implements
+    from: SYM-m1-execution-intent-intent-reconcile
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-22T23:25:40.922Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7a47dcaf270
+  - type: covered_by
+    from: SYM-m1-execution-intent-intent-reconcile
+    to: TEST-execution-intent
+    created_at: 2026-12-22T23:25:40.982Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d7c25a3350f

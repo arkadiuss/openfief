@@ -1112,3 +1112,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-50c9c10d1add
+  - type: specified_by
+    from: REQ-fiefs-lease-within-limit
+    to: SCEN-fiefs-lease-within-limit
+    created_at: 2026-12-22T23:12:27.575Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ec9458151f6
+  - type: implements
+    from: SYM-m1-execution-brokertest-brokertest-minus
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-22T23:19:48.700Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eed30417a7b9
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-brokertest-minus
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:19:48.748Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ee3c823e6d1
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-property-test-rng-grosze
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-22T23:34:16.381Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c221a7beb20c

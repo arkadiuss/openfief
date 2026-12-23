@@ -1462,3 +1462,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0dd8d2e58ce1
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-brokertest-test-testfillrefusesoverfill
+    to: TEST-execution-brokertest
+    created_at: 2026-12-22T23:15:23.275Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4470b6f803ad
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-release
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-22T23:39:16.030Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4f0761bd912
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-release
+    to: TEST-fiefs-budget
+    created_at: 2026-12-22T23:39:16.137Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96d13aa3f68a
