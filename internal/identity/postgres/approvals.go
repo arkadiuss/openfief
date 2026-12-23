@@ -54,6 +54,35 @@ func (a *Approvals) Atomically(ctx context.Context, fn func(ctx context.Context)
 	return nil
 }
 
+// JoinedTaker is a taker for app.WithApprovalTaker over this package's Store: the
+// context it hands on also carries the approval's transaction to db, so the
+// stores of the context that asks, which run on db, write in it.
+type JoinedTaker struct {
+	db   DB
+	next app.ApprovalTaker
+}
+
+// NewJoinedTaker returns taker, joined to the approval's transaction on db.
+func NewJoinedTaker(db DB, taker app.ApprovalTaker) *JoinedTaker {
+	return &JoinedTaker{db: db, next: taker}
+}
+
+// errNoTransaction reports a taker called outside the store's transaction.
+var errNoTransaction = errors.New("no transaction to join")
+
+// TakeApproval has the taker act in the transaction ctx carries.
+func (j *JoinedTaker) TakeApproval(ctx context.Context, request *identity.ApprovalRequest, approve app.Approve) (identity.ApprovalVerdict, error) {
+	c, ok := ctx.Value(txKey{}).(*change)
+	if !ok {
+		return identity.ApprovalVerdict{}, errNoTransaction
+	}
+	verdict, err := j.next.TakeApproval(j.db.Join(ctx, c), request, approve)
+	if err != nil {
+		return identity.ApprovalVerdict{}, fmt.Errorf("in the approval's transaction: %w", err)
+	}
+	return verdict, nil
+}
+
 // approvalTable is identity.approvals, on whatever on says a context's
 // statements run on.
 type approvalTable struct {
@@ -62,7 +91,7 @@ type approvalTable struct {
 
 // approvalColumns are the columns scanApproval reads, in its order.
 const approvalColumns = `id, kind, subject, content_format, content, requested_at, expires_at, state, decided_at, decided_in,
-	nonce, signed_origin, credential_id, public_key, authenticator_data, client_data_json, signature, ended_at`
+	nonce, signed_origin, credential_id, public_key, authenticator_data, client_data_json, signature, ended_at, refused_by`
 
 // AddApproval stores a new open approval.
 func (t approvalTable) AddApproval(ctx context.Context, a *identity.Approval) error {
@@ -107,17 +136,17 @@ func (t approvalTable) MoveApproval(ctx context.Context, was identity.ApprovalSt
 	switch next.State {
 	case identity.ApprovalApproved, identity.ApprovalDenied:
 		before = &next.DecidedAt
-	case identity.ApprovalUsed:
+	case identity.ApprovalUsed, identity.ApprovalRefused:
 		before = &next.EndedAt
 	case identity.ApprovalOpen, identity.ApprovalExpired, identity.ApprovalSuperseded, identity.ApprovalWithdrawn:
 	}
 	sig := signatureColumns(next.Signature)
 	tag, err := t.on(ctx).Exec(ctx, `
 		UPDATE identity.approvals SET state = $4, decided_at = $5, decided_in = $6, ended_at = $7,
-			nonce = $8, signed_origin = $9, credential_id = $10, public_key = $11, authenticator_data = $12, client_data_json = $13, signature = $14
+			nonce = $8, signed_origin = $9, credential_id = $10, public_key = $11, authenticator_data = $12, client_data_json = $13, signature = $14, refused_by = $16
 		WHERE id = $1 AND state = $2 AND content_sha256 = $3 AND ($15::timestamptz IS NULL OR expires_at > $15)`,
 		string(next.Request.ID), string(was), content[:], string(next.State), timeOrNull(next.DecidedAt), textOrNull(string(next.DecidedIn)), timeOrNull(next.EndedAt),
-		sig.nonce, sig.origin, sig.credential, sig.key, sig.authenticator, sig.client, sig.signature, before)
+		sig.nonce, sig.origin, sig.credential, sig.key, sig.authenticator, sig.client, sig.signature, before, textOrNull(next.RefusedBy))
 	if err != nil {
 		return fmt.Errorf("storing the next step of approval %s: %w", next.Request.ID, err)
 	}
@@ -192,10 +221,11 @@ func scanApproval(row pgx.CollectableRow) (identity.Approval, error) {
 		state          string
 		decided, ended *time.Time
 		session        *string
+		refused        *string
 		e              evidenceColumns
 	)
 	err := row.Scan(&r.ID, &r.Item.Kind, &r.Item.Subject, &r.Item.Content.Format, &r.Item.Content.Bytes, &r.RequestedAt, &r.ExpiresAt, &state, &decided, &session,
-		&e.nonce, &e.origin, &e.credential, &e.key, &e.authenticator, &e.client, &e.signature, &ended)
+		&e.nonce, &e.origin, &e.credential, &e.key, &e.authenticator, &e.client, &e.signature, &ended, &refused)
 	if err != nil {
 		return identity.Approval{}, fmt.Errorf("scanning an approval: %w", err)
 	}
@@ -208,6 +238,9 @@ func scanApproval(row pgx.CollectableRow) (identity.Approval, error) {
 	}
 	if session != nil {
 		a.DecidedIn = identity.SessionID(*session)
+	}
+	if refused != nil {
+		a.RefusedBy = *refused
 	}
 	if ended != nil {
 		a.EndedAt = ended.UTC()

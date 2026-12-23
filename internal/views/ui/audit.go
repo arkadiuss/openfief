@@ -131,6 +131,8 @@ func approvalActionWords() map[identityv1.AuditAction]string {
 		identityv1.AuditAction_AUDIT_ACTION_APPROVAL_EXPIRED:    "Approval expired",
 		identityv1.AuditAction_AUDIT_ACTION_APPROVAL_SUPERSEDED: "Approval request replaced",
 		identityv1.AuditAction_AUDIT_ACTION_APPROVAL_WITHDRAWN:  "Approval request withdrawn",
+		identityv1.AuditAction_AUDIT_ACTION_APPROVAL_REFUSED:    "Request refused by a rule",
+		identityv1.AuditAction_AUDIT_ACTION_APPROVAL_NOT_TAKEN:  "Approval not taken",
 	}
 }
 

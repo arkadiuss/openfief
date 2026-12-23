@@ -102,8 +102,8 @@ func (f *approvalFixture) sign(t *testing.T, id identity.ApprovalID) app.Proof {
 // finish finishes the ceremony on localhost in the owner's session.
 func (f *approvalFixture) finish(t *testing.T, proof app.Proof) (identity.Approval, error) {
 	t.Helper()
-	a, err := f.auth.FinishApproval(t.Context(), local, f.token, proof.CeremonyID, proof.Credential)
-	return a, wrap(err)
+	done, err := f.auth.FinishApproval(t.Context(), local, f.token, proof.CeremonyID, proof.Credential)
+	return done.Approval, wrap(err)
 }
 
 // approve has the owner approve id.

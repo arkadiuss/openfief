@@ -24,6 +24,13 @@ const (
 	// ActionApprovalWithdrawn is a request the context that made it no longer
 	// asks.
 	ActionApprovalWithdrawn AuditAction = "approval_withdrawn"
+	// ActionApprovalRefused is a rule denying a request when the owner approved
+	// it. The rule is in the approval's record.
+	ActionApprovalRefused AuditAction = "approval_refused"
+	// ActionApprovalNotTaken is the owner's approval, with the passkey named,
+	// not being taken, because a rule could not be checked: always refused. The
+	// request stays open.
+	ActionApprovalNotTaken AuditAction = "approval_not_taken"
 )
 
 // RefApproval is an approval request and the approval it becomes, by its ID.
@@ -40,6 +47,8 @@ func approvalActionKinds() map[AuditAction][]RefKind {
 		ActionApprovalExpired:    {RefApproval},
 		ActionApprovalSuperseded: {RefApproval},
 		ActionApprovalWithdrawn:  {RefApproval},
+		ActionApprovalRefused:    {RefApproval},
+		ActionApprovalNotTaken:   {RefApproval, RefPasskey},
 	}
 }
 
@@ -55,7 +64,7 @@ func ApprovalAction(state ApprovalState) (AuditAction, error) {
 	actions := map[ApprovalState]AuditAction{
 		ApprovalOpen: ActionApprovalRequested, ApprovalApproved: ActionApprovalApproved, ApprovalDenied: ActionApprovalDenied,
 		ApprovalUsed: ActionApprovalUsed, ApprovalExpired: ActionApprovalExpired, ApprovalSuperseded: ActionApprovalSuperseded,
-		ApprovalWithdrawn: ActionApprovalWithdrawn,
+		ApprovalWithdrawn: ActionApprovalWithdrawn, ApprovalRefused: ActionApprovalRefused,
 	}
 	action, ok := actions[state]
 	if !ok {
@@ -65,19 +74,24 @@ func ApprovalAction(state ApprovalState) (AuditAction, error) {
 }
 
 // validateApprovalEntry checks an entry of an approval: it names the approval
-// once, and one approved names the passkey too. Only an approval can be
-// refused, and then no passkey is named, since none was proven.
+// once, and one approved names the passkey too. An approval can be refused, and
+// then no passkey is named, since none was proven; one that was not taken
+// always is, with the passkey that was. No other step is refused.
 func validateApprovalEntry(e *AuditEntry) error {
 	count := map[RefKind]int{}
 	for _, r := range e.Refs {
 		count[r.Kind]++
 	}
-	refused := e.Outcome == OutcomeRefused && e.Action == ActionApprovalApproved
-	keys := 0
-	if e.Action == ActionApprovalApproved && !refused {
+	outcome, keys := OutcomeOK, 0
+	switch {
+	case e.Action == ActionApprovalNotTaken:
+		outcome, keys = OutcomeRefused, 1
+	case e.Action == ActionApprovalApproved && e.Outcome == OutcomeRefused:
+		outcome = OutcomeRefused
+	case e.Action == ActionApprovalApproved:
 		keys = 1
 	}
-	if (e.Outcome != OutcomeOK && !refused) || count[RefApproval] != 1 || count[RefPasskey] != keys {
+	if e.Outcome != outcome || count[RefApproval] != 1 || count[RefPasskey] != keys {
 		return fmt.Errorf("%w: a %s entry names its approval, and the passkey that approved it", ErrInvalidAuditEntry, e.Action)
 	}
 	return nil

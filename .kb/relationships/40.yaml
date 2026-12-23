@@ -1056,3 +1056,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-29bc5a7970cd
+  - type: covered_by
+    from: SYM-approval-identity-app-audit-systemactor
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T18:25:08.561Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-934cdd8e2261
+  - type: implements
+    from: SYM-approval-identity-app-audit-systemactor
+    to: REQ-identity-approval-audited
+    created_at: 2026-12-23T18:25:08.599Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ca9f96d68ac

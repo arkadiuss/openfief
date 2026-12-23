@@ -1259,3 +1259,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4acccfa322fb
+  - type: verified_by
+    from: SCEN-identity-approval-kill-voids
+    to: TEST-identity-approval-taking-app
+    created_at: 2026-12-23T18:18:43.870Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9dbcbd987deb
+  - type: verified_by
+    from: SCEN-identity-approval-kill-voids
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-23T18:18:44.008Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1261a88005fe
+  - type: executable_for
+    from: SYM-approval-identity-app-approvaltaking-test-newtakenfixture
+    to: TEST-identity-approval-taking-app
+    created_at: 2026-12-23T18:21:40.230Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c148f85b1a41

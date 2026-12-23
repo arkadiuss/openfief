@@ -1406,3 +1406,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-afa8c63fb931
+  - type: specified_by
+    from: REQ-identity-approval-kill-voids
+    to: SCEN-identity-approval-kill-voids
+    created_at: 2026-12-23T18:18:50.682Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0818e3c35335

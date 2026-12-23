@@ -197,7 +197,7 @@ func approvalIn(t *testing.T, state identity.ApprovalState) identity.Approval {
 	a.State = state
 	switch state {
 	case identity.ApprovalOpen:
-	case identity.ApprovalDenied, identity.ApprovalExpired, identity.ApprovalSuperseded, identity.ApprovalWithdrawn:
+	case identity.ApprovalDenied, identity.ApprovalExpired, identity.ApprovalSuperseded, identity.ApprovalWithdrawn, identity.ApprovalRefused:
 	case identity.ApprovalApproved, identity.ApprovalUsed:
 		a.Signature = approvalSignature(t)
 	}
@@ -236,6 +236,7 @@ func TestApprovalSteps(t *testing.T) {
 		open, approved, denied = identity.ApprovalOpen, identity.ApprovalApproved, identity.ApprovalDenied
 		used, expired          = identity.ApprovalUsed, identity.ApprovalExpired
 		superseded, withdrawn  = identity.ApprovalSuperseded, identity.ApprovalWithdrawn
+		refused                = identity.ApprovalRefused
 	)
 	decided, late, unapproved := identity.ErrApprovalDecided, identity.ErrApprovalExpired, identity.ErrNotApproved
 	// What a step gives just before the expiry and at it, by the state before.
@@ -247,21 +248,21 @@ func TestApprovalSteps(t *testing.T) {
 	}{
 		{"approve", []identity.ApprovalState{open}, stepResult{to: approved}, stepResult{err: late}},
 		{"approve", []identity.ApprovalState{approved}, stepResult{err: decided}, stepResult{err: late}},
-		{"approve", []identity.ApprovalState{denied, used, superseded, withdrawn}, stepResult{err: decided}, stepResult{err: decided}},
+		{"approve", []identity.ApprovalState{denied, used, superseded, withdrawn, refused}, stepResult{err: decided}, stepResult{err: decided}},
 		{"approve", []identity.ApprovalState{expired}, stepResult{err: late}, stepResult{err: late}},
 		{"deny", []identity.ApprovalState{open}, stepResult{to: denied}, stepResult{err: late}},
 		{"deny", []identity.ApprovalState{approved}, stepResult{err: decided}, stepResult{err: late}},
-		{"deny", []identity.ApprovalState{denied, used, superseded, withdrawn}, stepResult{err: decided}, stepResult{err: decided}},
+		{"deny", []identity.ApprovalState{denied, used, superseded, withdrawn, refused}, stepResult{err: decided}, stepResult{err: decided}},
 		{"use", []identity.ApprovalState{approved}, stepResult{to: used}, stepResult{err: late}},
 		{"use", []identity.ApprovalState{open}, stepResult{err: unapproved}, stepResult{err: late}},
-		{"use", []identity.ApprovalState{denied, used, superseded, withdrawn}, stepResult{err: unapproved}, stepResult{err: unapproved}},
+		{"use", []identity.ApprovalState{denied, used, superseded, withdrawn, refused}, stepResult{err: unapproved}, stepResult{err: unapproved}},
 		{"use", []identity.ApprovalState{expired}, stepResult{err: late}, stepResult{err: late}},
 		{"expire", []identity.ApprovalState{open, approved}, stepResult{err: decided}, stepResult{to: expired}},
-		{"expire", []identity.ApprovalState{denied, used, expired, superseded, withdrawn}, stepResult{err: decided}, stepResult{err: decided}},
+		{"expire", []identity.ApprovalState{denied, used, expired, superseded, withdrawn, refused}, stepResult{err: decided}, stepResult{err: decided}},
 		{"supersede", []identity.ApprovalState{open, approved}, stepResult{to: superseded}, stepResult{to: expired}},
-		{"supersede", []identity.ApprovalState{denied, used, expired, superseded, withdrawn}, stepResult{err: decided}, stepResult{err: decided}},
+		{"supersede", []identity.ApprovalState{denied, used, expired, superseded, withdrawn, refused}, stepResult{err: decided}, stepResult{err: decided}},
 		{"withdraw", []identity.ApprovalState{open, approved}, stepResult{to: withdrawn}, stepResult{to: expired}},
-		{"withdraw", []identity.ApprovalState{denied, used, expired, superseded, withdrawn}, stepResult{err: decided}, stepResult{err: decided}},
+		{"withdraw", []identity.ApprovalState{denied, used, expired, superseded, withdrawn, refused}, stepResult{err: decided}, stepResult{err: decided}},
 	}
 	expiry := approvalStart().Add(time.Hour)
 	for _, tt := range tests {

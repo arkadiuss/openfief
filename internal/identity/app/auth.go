@@ -69,6 +69,7 @@ type Auth struct {
 	random     io.Reader
 	grants     *Grants
 	outbox     ChangeOutbox
+	takers     map[identity.ApprovalKind]ApprovalTaker
 }
 
 // AuthOption configures the auth use cases.

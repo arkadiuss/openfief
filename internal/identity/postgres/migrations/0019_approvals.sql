@@ -11,7 +11,7 @@ CREATE TABLE identity.approvals (
     content_sha256 bytea NOT NULL GENERATED ALWAYS AS (sha256(content)) STORED,
     requested_at timestamptz NOT NULL,
     expires_at timestamptz NOT NULL CHECK (expires_at > requested_at),
-    state text NOT NULL CHECK (state IN ('open', 'approved', 'denied', 'used', 'expired', 'superseded', 'withdrawn')),
+    state text NOT NULL CHECK (state IN ('open', 'approved', 'denied', 'used', 'expired', 'superseded', 'withdrawn', 'refused')),
     decided_at timestamptz,
     -- The owner's session that decided. No foreign key: the evidence outlives the session's row.
     decided_in text CHECK (decided_in ~ '^[0-9a-f]{16}$'),
@@ -24,18 +24,21 @@ CREATE TABLE identity.approvals (
     client_data_json bytea,
     signature bytea,
     ended_at timestamptz,
+    -- The rule that denied it when the owner approved. It has no signature: nothing was approved.
+    refused_by text CHECK (refused_by ~ '^[a-z][a-z0-9._-]{0,63}$'),
+    CONSTRAINT approvals_refused CHECK ((state = 'refused') = (refused_by IS NOT NULL)),
     CONSTRAINT approvals_decided CHECK ((decided_at IS NULL) = (decided_in IS NULL)),
     -- The evidence is whole or absent.
     CONSTRAINT approvals_evidence CHECK (
         num_nonnulls(nonce, signed_origin, credential_id, public_key, authenticator_data, client_data_json, signature) IN (0, 7)),
-    -- An approval, and one used, has the owner's signature; a request that is open or denied has none.
+    -- An approval, and one used, has the owner's signature; a request that is open, denied or refused by a rule has none.
     CONSTRAINT approvals_signed CHECK (CASE
         WHEN state IN ('approved', 'used') THEN signature IS NOT NULL AND decided_at IS NOT NULL
-        WHEN state = 'open' THEN signature IS NULL AND decided_at IS NULL
+        WHEN state IN ('open', 'refused') THEN signature IS NULL AND decided_at IS NULL
         WHEN state = 'denied' THEN signature IS NULL AND decided_at IS NOT NULL
         ELSE (signature IS NULL) = (decided_at IS NULL) END),
     -- The owner decides, and an approval is used, only before the expiry.
-    CONSTRAINT approvals_in_time CHECK (decided_at < expires_at AND (state <> 'used' OR ended_at < expires_at)),
+    CONSTRAINT approvals_in_time CHECK (coalesce(decided_at < expires_at, true) AND (state NOT IN ('used', 'refused') OR ended_at < expires_at)),
     CONSTRAINT approvals_ended CHECK ((ended_at IS NULL) = (state IN ('open', 'approved', 'denied')))
 );
 
@@ -91,4 +94,4 @@ ALTER TABLE identity.audit_log ADD CONSTRAINT audit_log_action_check CHECK (acti
     'connector_synced', 'mcp_call',
     'thesis_saved', 'thesis_edited',
     'approval_requested', 'approval_approved', 'approval_denied', 'approval_used', 'approval_expired', 'approval_superseded',
-    'approval_withdrawn'));
+    'approval_withdrawn', 'approval_refused', 'approval_not_taken'));

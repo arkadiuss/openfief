@@ -401,6 +401,8 @@ func pbApprovalActions() map[identity.AuditAction]identityv1.AuditAction {
 		identity.ActionApprovalExpired:    identityv1.AuditAction_AUDIT_ACTION_APPROVAL_EXPIRED,
 		identity.ActionApprovalSuperseded: identityv1.AuditAction_AUDIT_ACTION_APPROVAL_SUPERSEDED,
 		identity.ActionApprovalWithdrawn:  identityv1.AuditAction_AUDIT_ACTION_APPROVAL_WITHDRAWN,
+		identity.ActionApprovalRefused:    identityv1.AuditAction_AUDIT_ACTION_APPROVAL_REFUSED,
+		identity.ActionApprovalNotTaken:   identityv1.AuditAction_AUDIT_ACTION_APPROVAL_NOT_TAKEN,
 	}
 }
 

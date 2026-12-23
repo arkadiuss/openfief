@@ -1371,3 +1371,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5e55d99fae19
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvaltaking-test-approvalworld-takes
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-23T18:23:38.776Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-578d7d805901
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvaltaking-test-approvalworld-approveagain
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-23T18:24:12.669Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47ee3d53512a

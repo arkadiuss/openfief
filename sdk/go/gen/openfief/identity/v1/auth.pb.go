@@ -511,6 +511,11 @@ const (
 	AuditAction_AUDIT_ACTION_APPROVAL_SUPERSEDED AuditAction = 73
 	// The core no longer asks.
 	AuditAction_AUDIT_ACTION_APPROVAL_WITHDRAWN AuditAction = 74
+	// A rule denied a request when the owner approved it.
+	AuditAction_AUDIT_ACTION_APPROVAL_REFUSED AuditAction = 75
+	// The owner approved a request with the passkey named, and it was not taken,
+	// because a rule could not be checked. The request stays open.
+	AuditAction_AUDIT_ACTION_APPROVAL_NOT_TAKEN AuditAction = 76
 )
 
 // Enum value maps for AuditAction.
@@ -578,6 +583,8 @@ var (
 		72: "AUDIT_ACTION_APPROVAL_EXPIRED",
 		73: "AUDIT_ACTION_APPROVAL_SUPERSEDED",
 		74: "AUDIT_ACTION_APPROVAL_WITHDRAWN",
+		75: "AUDIT_ACTION_APPROVAL_REFUSED",
+		76: "AUDIT_ACTION_APPROVAL_NOT_TAKEN",
 	}
 	AuditAction_value = map[string]int32{
 		"AUDIT_ACTION_UNSPECIFIED":                   0,
@@ -642,6 +649,8 @@ var (
 		"AUDIT_ACTION_APPROVAL_EXPIRED":              72,
 		"AUDIT_ACTION_APPROVAL_SUPERSEDED":           73,
 		"AUDIT_ACTION_APPROVAL_WITHDRAWN":            74,
+		"AUDIT_ACTION_APPROVAL_REFUSED":              75,
+		"AUDIT_ACTION_APPROVAL_NOT_TAKEN":            76,
 	}
 )
 
@@ -5742,7 +5751,7 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	"\x17AUDIT_ACTOR_KIND_VIEWER\x10\x05\x12\x1d\n" +
 	"\x19AUDIT_ACTOR_KIND_OPERATOR\x10\x06\x12\x1a\n" +
 	"\x16AUDIT_ACTOR_KIND_ADMIN\x10\a\x12!\n" +
-	"\x1dAUDIT_ACTOR_KIND_SCRIPT_TOKEN\x10\b*\xb4\x11\n" +
+	"\x1dAUDIT_ACTOR_KIND_SCRIPT_TOKEN\x10\b*\xfc\x11\n" +
 	"\vAuditAction\x12\x1c\n" +
 	"\x18AUDIT_ACTION_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\x14AUDIT_ACTION_SIGN_IN\x10\x01\x12\x19\n" +
@@ -5806,7 +5815,9 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	"\x1aAUDIT_ACTION_APPROVAL_USED\x10G\x12!\n" +
 	"\x1dAUDIT_ACTION_APPROVAL_EXPIRED\x10H\x12$\n" +
 	" AUDIT_ACTION_APPROVAL_SUPERSEDED\x10I\x12#\n" +
-	"\x1fAUDIT_ACTION_APPROVAL_WITHDRAWN\x10J*\x90\x01\n" +
+	"\x1fAUDIT_ACTION_APPROVAL_WITHDRAWN\x10J\x12!\n" +
+	"\x1dAUDIT_ACTION_APPROVAL_REFUSED\x10K\x12#\n" +
+	"\x1fAUDIT_ACTION_APPROVAL_NOT_TAKEN\x10L*\x90\x01\n" +
 	"\fAuditOutcome\x12\x1d\n" +
 	"\x19AUDIT_OUTCOME_UNSPECIFIED\x10\x00\x12\x14\n" +
 	"\x10AUDIT_OUTCOME_OK\x10\x01\x12\x19\n" +

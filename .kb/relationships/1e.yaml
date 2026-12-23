@@ -1315,3 +1315,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4a8e94131fb2
+  - type: covered_by
+    from: SYM-approval-identity-approvalverdict-approvalverdict-validate
+    to: TEST-identity-approval-verdict-domain
+    created_at: 2026-12-23T18:19:10.955Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b600d8c19f7d
+  - type: implements
+    from: SYM-approval-identity-approvalverdict-approvalverdict-validate
+    to: REQ-identity-approval-rules-checked-again
+    created_at: 2026-12-23T18:19:10.999Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b462139cae4

@@ -267,12 +267,14 @@ const (
 	// ApprovalWithdrawn: the consumer no longer asks, such as for an intent a
 	// kill released.
 	ApprovalWithdrawn ApprovalState = "withdrawn"
+	// ApprovalRefused: a rule denied it when the owner approved (Refuse).
+	ApprovalRefused ApprovalState = "refused"
 )
 
 // ParseApprovalState parses a state as its constant spells it.
 func ParseApprovalState(s string) (ApprovalState, error) {
 	states := []ApprovalState{
-		ApprovalOpen, ApprovalApproved, ApprovalDenied, ApprovalUsed, ApprovalExpired, ApprovalSuperseded, ApprovalWithdrawn,
+		ApprovalOpen, ApprovalApproved, ApprovalDenied, ApprovalUsed, ApprovalExpired, ApprovalSuperseded, ApprovalWithdrawn, ApprovalRefused,
 	}
 	if i := slices.Index(states, ApprovalState(s)); i >= 0 {
 		return states[i], nil
@@ -295,7 +297,9 @@ type Approval struct {
 	DecidedIn SessionID
 	// Signature is the owner's, once they approved it, whatever came later.
 	Signature *ApprovalSignature
-	// EndedAt is when it was used, expired, superseded or withdrawn.
+	// RefusedBy is the ID of the rule that refused it; empty otherwise.
+	RefusedBy string
+	// EndedAt is when it was used, expired, superseded, withdrawn or refused.
 	EndedAt time.Time
 }
 

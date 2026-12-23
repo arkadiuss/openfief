@@ -1217,3 +1217,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2288a73411ff
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvaltaking-test-approvalworld-killfirst
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-23T18:24:40.042Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c530d00adf0

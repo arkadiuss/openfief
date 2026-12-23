@@ -1063,3 +1063,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-432556b534d8
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-joinedtaker
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-23T18:22:50.878Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8dad85f08d03
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-joinedtaker
+    to: REQ-identity-approval-rules-checked-again
+    created_at: 2026-12-23T18:22:50.976Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a844a6cb77c

@@ -1112,3 +1112,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-58dd5286faa1
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvaltaking-test-testconsumerrollbackleavestherequestopen
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-23T18:24:06.087Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a78455ec665a

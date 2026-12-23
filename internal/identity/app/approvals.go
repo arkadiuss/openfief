@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"maps"
+	"slices"
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/identity"
@@ -133,6 +134,41 @@ func (a *Approvals) Withdraw(ctx context.Context, id identity.ApprovalID) error 
 	return nil
 }
 
+// Void ends every pending approval of subjects, open, or approved and not used,
+// because what they are about no longer stands, such as the waiting intents and
+// changes of a fief a kill suspends (D-245). It returns those it ended, and a
+// subject without one is passed over. The caller runs it in its own transaction,
+// after it locked its own records and wrote what stops new requests: an
+// approval that is being finished at that moment is then either finished first,
+// and voided here unless it was used, or finds its request ended.
+func (a *Approvals) Void(ctx context.Context, subjects ...identity.ApprovalSubject) ([]identity.ApprovalID, error) {
+	// One order for every caller, so two that void at once don't wait for each
+	// other in a circle.
+	ordered := slices.Clone(subjects)
+	slices.SortFunc(ordered, identity.ApprovalSubject.Compare)
+	var voided []identity.ApprovalID
+	err := within(ctx, a.store, func(ctx context.Context) error {
+		for _, s := range slices.Compact(ordered) {
+			pending, err := a.store.PendingApproval(ctx, s.Kind, s.ID)
+			if errors.Is(err, ErrUnknownApproval) {
+				continue
+			}
+			if err != nil {
+				return fmt.Errorf("looking for a pending request: %w", err)
+			}
+			if err := a.drop(ctx, &pending, identity.ApprovalWithdrawn, a.now().UTC()); err != nil {
+				return err
+			}
+			voided = append(voided, pending.Request.ID)
+		}
+		return nil
+	})
+	if err != nil {
+		return nil, fmt.Errorf("voiding approvals: %w", err)
+	}
+	return voided, nil
+}
+
 // Approval returns the approval id with its evidence, or an error wrapping
 // ErrUnknownApproval. It says nothing of whether the approval may be used: only
 // Use does.
@@ -210,8 +246,7 @@ func (a *Approvals) record(ctx context.Context, approval *identity.Approval, now
 	if err != nil {
 		return fmt.Errorf("the audit entry of an approval: %w", err)
 	}
-	system := identity.Actor{Kind: identity.ActorSystem, ID: identity.SystemActorID}
-	e, err := identity.NewAuditEntry(now, system, action, identity.OutcomeOK, approvalRef(approval.Request.ID))
+	e, err := identity.NewAuditEntry(now, systemActor(), action, identity.OutcomeOK, approvalRef(approval.Request.ID))
 	if err != nil {
 		return fmt.Errorf("the audit entry of an approval: %w", err)
 	}

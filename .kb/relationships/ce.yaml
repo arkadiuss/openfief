@@ -1672,3 +1672,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-042b1e3b15d2
+  - type: verified_by
+    from: SCEN-identity-approval-rules-checked-again
+    to: TEST-identity-approval-verdict-domain
+    created_at: 2026-12-23T18:18:42.645Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a4df7ebf9fc
+  - type: verified_by
+    from: SCEN-identity-approval-rules-checked-again
+    to: TEST-identity-approval-taking-app
+    created_at: 2026-12-23T18:18:42.773Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-986384ec6e7b
+  - type: verified_by
+    from: SCEN-identity-approval-rules-checked-again
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-23T18:18:42.888Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0607ffb94e2
+  - type: covered_by
+    from: SYM-approval-identity-app-approvaltaking-approve
+    to: TEST-identity-approval-taking-app
+    created_at: 2026-12-23T18:19:51.444Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-712c273730ed
+  - type: implements
+    from: SYM-approval-identity-app-approvaltaking-approve
+    to: REQ-identity-approval-rules-checked-again
+    created_at: 2026-12-23T18:19:51.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f518b3884c59
+  - type: executable_for
+    from: SYM-approval-identity-webauthn-approval-test-coordinate
+    to: TEST-identity-approval-webauthn
+    created_at: 2026-12-23T18:25:03.031Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edcd28d21afe
