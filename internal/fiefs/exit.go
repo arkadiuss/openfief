@@ -55,16 +55,19 @@ func (b *Budget) ExitShortfalls() []ExitShortfall {
 }
 
 // RestoreExitReserve gives every holding what its exit-fee reserve lacks
-// (ExitShortfalls) from what is available, a sale still reserved getting
-// back what it spent past its sold units' share, and returns what it gave. It
-// fails with ErrNotAvailable when all of it is more than is available: it
+// (ExitShortfalls) from what is available, and returns what it gave. It
+// restores settled books only: it fails with ErrNotSettled while a
+// reservation is open, as a reactivation does (Fief.ReapproveWith), and with
+// ErrNotAvailable when what the holdings lack is more than is available: it
 // never takes the usage past the lease, and never tops up on its own. Only an
-// explicit step calls it: a reactivation the owner approves with it
-// (Fief.ReapproveWith).
+// explicit step calls it: a reactivation the owner approves with it.
 func (b *Budget) RestoreExitReserve() (Budget, kernel.Money, error) {
+	if len(b.reservations) > 0 {
+		return Budget{}, kernel.Money{}, fmt.Errorf("%w: a reservation is still open", ErrNotSettled)
+	}
 	total := b.zero()
-	for _, s := range b.ExitShortfalls() {
-		total = sum(total, s.Lacks)
+	for _, m := range b.lack {
+		total = sum(total, m)
 	}
 	if total.Amount().Cmp(b.Available().Amount()) > 0 {
 		return Budget{}, kernel.Money{}, fmt.Errorf("%w: restoring the exit-fee reserve", ErrNotAvailable)
@@ -74,11 +77,6 @@ func (b *Budget) RestoreExitReserve() (Budget, kernel.Money, error) {
 		out.setExit(in, sum(out.ExitReserve(in), m))
 	}
 	out.lack = nil
-	for i := range out.reservations {
-		if r := &out.reservations[i]; r.Sale {
-			r.Exit = sum(r.Exit, r.lacks())
-		}
-	}
 	return out, total, nil
 }
 

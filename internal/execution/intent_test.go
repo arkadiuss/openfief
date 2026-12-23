@@ -741,9 +741,9 @@ func TestSubmitRefusesInvalidRequests(t *testing.T) {
 	}
 }
 
-// TestToReserve checks what the lease reserves for a buy (P-13): its units at
-// its limit and its fee allowance, to which the lease adds the exit-fee
-// reserve.
+// TestToReserve checks what a buy asks the lease for (P-13): its units at its
+// limit and the agent's fee estimate, which the lease raises to its fee
+// schedule's fee and to which it adds the exit-fee reserve.
 func TestToReserve(t *testing.T) {
 	t.Parallel()
 	tests := []struct {

@@ -1,23 +1,32 @@
 ---
-title: A buy reserves the exit fee of the units it buys, held per holding until they are sold, so a fief never reaches its whole lease without its exit covered
+title: A buy reserves at least the fee schedule's fee for buying its units and the exit fee of selling them, held per holding until they are sold, so a fief never reaches its whole lease without its exit covered
 status: open
 firmness: exploratory
 tags:
   - control-plane
   - proposal:P-13
-semantic_text: A buy reserves, besides its notional and its own fee, the fee schedule's fee for selling the units it buys at its limit; as the buy fills, that exit-fee reserve moves to the holding and stays in the fief's usage while the fief holds the units; a sale claims its units' pro rata share, which pays the sale's fee first and is released as the units are sold; every share is rounded down once to 8 decimal places with the remainder left exactly in the holding, so the exit-fee reserve never leaks or goes negative, and a fief whose usage reaches its lease still has its exit covered.
+semantic_text: A buy reserves, besides its notional, its own fee, the larger of the agent's estimate and the fee schedule's fee for buying its units at its limit, since the agent's estimate is a label and never lowers a control; it reserves the fee schedule's fee for selling the units it buys at its limit; as the buy fills, that exit-fee reserve moves to the holding and stays in the fief's usage while the fief holds the units; a sale claims its units' pro rata share, which pays the sale's fee first and is released as the units are sold; every share is rounded down once to 8 decimal places with the remainder left exactly in the holding, so the exit-fee reserve never leaks or goes negative, and a fief whose usage reaches its lease still has its exit covered.
 origin:
   kind: agent
   ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
   recorded_at: '2026-12-23T04:30:59.349Z'
 semantic_inventory:
-  - claim_key: CLAIM-F7E69199FF332882
-    claim_text: A buy reserves, besides its notional and its own fee, the fee schedule's fee for selling the units it buys at its limit
+  - claim_key: CLAIM-6E75BD533EB87D79
+    claim_text: A buy reserves, besides its notional, its own fee, the larger of the agent's estimate and the fee schedule's fee for buying its units at its limit, since the agent's estimate is a label and never lowers a control
     role: descriptive
     status: missing
     span:
       start: 0
-      end: 119
+      end: 212
+    subjects:
+      - fiefs.round_trip_reserve
+  - claim_key: CLAIM-387863868C67AF10
+    claim_text: it reserves the fee schedule's fee for selling the units it buys at its limit
+    role: descriptive
+    status: missing
+    span:
+      start: 214
+      end: 291
     subjects:
       - fiefs.round_trip_reserve
   - claim_key: CLAIM-3CAD448F062B1646
@@ -25,8 +34,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 121
-      end: 242
+      start: 293
+      end: 414
     subjects:
       - fiefs.round_trip_reserve
   - claim_key: CLAIM-62751E2B586E935B
@@ -34,8 +43,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 244
-      end: 354
+      start: 416
+      end: 526
     subjects:
       - fiefs.round_trip_reserve
   - claim_key: CLAIM-ED397BD16BC0778D
@@ -43,15 +52,16 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 356
-      end: 578
+      start: 528
+      end: 750
     subjects:
       - fiefs.round_trip_reserve
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 8bd87d5786345f56c59309854b9ecb2e956ab0c8862709f134f419275099e1f5
+semantic_source_hash: a163a7464d968debe544fc831f9e63d75dbb9366d866b8c97cc36b77dcb23966
 logic_claims:
-  - CLAIM-F7E69199FF332882
+  - CLAIM-6E75BD533EB87D79
+  - CLAIM-387863868C67AF10
   - CLAIM-3CAD448F062B1646
   - CLAIM-62751E2B586E935B
   - CLAIM-ED397BD16BC0778D
@@ -59,7 +69,7 @@ rationale: Reason not stated
 id: REQ-fiefs-round-trip-reserve
 type: req
 ---
-A buy reserves, besides its notional and its own fee, the fee schedule's fee for selling the units it buys at its limit; as the buy fills, that exit-fee reserve moves to the holding and stays in the fief's usage while the fief holds the units; a sale claims its units' pro rata share, which pays the sale's fee first and is released as the units are sold; every share is rounded down once to 8 decimal places with the remainder left exactly in the holding, so the exit-fee reserve never leaks or goes negative, and a fief whose usage reaches its lease still has its exit covered.
+A buy reserves, besides its notional, its own fee, the larger of the agent's estimate and the fee schedule's fee for buying its units at its limit, since the agent's estimate is a label and never lowers a control; it reserves the fee schedule's fee for selling the units it buys at its limit; as the buy fills, that exit-fee reserve moves to the holding and stays in the fief's usage while the fief holds the units; a sale claims its units' pro rata share, which pays the sale's fee first and is released as the units are sold; every share is rounded down once to 8 decimal places with the remainder left exactly in the holding, so the exit-fee reserve never leaks or goes negative, and a fief whose usage reaches its lease still has its exit covered.
 
 ## Context
 
@@ -72,3 +82,7 @@ Reason not stated
 > At fill, a sale's fee is paid from the exit reserve first, then from the sell's own reservation.
 
 Design session ruling (e) on reserving the round trip and its two refinements on breaches, 2026-12-23, as the coordinator session relayed them.
+
+> Buys get the fee floor. A buy reserves max(the agent's estimate, the schedule's fee for its units at its limit) for its own fee, plus the schedule's exit fee. The agent's estimate is a label, and labels never lower a control. A buy's past_reservation within the schedule is again only a bug signal.
+
+Design session ruling on the buy's fee floor, 2026-12-23, as the coordinator session relayed it, pending the author's decision.

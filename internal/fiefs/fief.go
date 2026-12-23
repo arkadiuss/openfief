@@ -24,15 +24,15 @@ var (
 	ErrBudgetClosed = errors.New("the fief's budget is not open")
 	// ErrNotSettled reports closing a fief that still holds a reservation or
 	// holdings, as P-24 closes a fief only once its holdings are exited and its
-	// capital returned, or handing over a revoked fief's holdings while one of
-	// its orders is not confirmed cancelled or filled, or a reservation still
-	// waits for the fills the broker confirmed.
+	// capital returned, or handing over a revoked fief's holdings or
+	// reactivating a suspended fief while one of its orders is not confirmed
+	// done, cancelled, filled or reconciled, or a reservation is still open.
 	ErrNotSettled = errors.New("the fief still holds reservations or holdings")
 )
 
-// BrokerOrder is what HandOver needs to know of each of a fief's broker
-// orders: whether the broker confirmed it cancelled or filled. The execution
-// context's orders are such orders.
+// BrokerOrder is what HandOver and a reactivation need to know of each of a
+// fief's broker orders: whether it is confirmed done, cancelled, filled or
+// reconciled. The execution context's orders are such orders.
 type BrokerOrder interface {
 	Confirmed() bool
 }
@@ -143,10 +143,11 @@ func (f *Fief) Suspend(why Suspension) (Fief, error) {
 
 // Reapprove makes a suspended fief active again, on the owner's approval,
 // with nothing else in the step: ReapproveWith with no top-up and no
-// restoring, so it fails with ErrExitUncovered while a holding lacks its
-// exit-fee reserve.
-func (f *Fief) Reapprove() (Fief, error) {
-	next, _, err := f.ReapproveWith(&Reactivation{})
+// restoring, so it fails with ErrNotSettled while one of orders is not
+// confirmed done or a reservation is open, and with ErrExitUncovered while a
+// holding lacks its exit-fee reserve.
+func (f *Fief) Reapprove(orders []BrokerOrder) (Fief, error) {
+	next, _, err := f.ReapproveWith(&Reactivation{}, orders)
 	return next, err
 }
 
@@ -163,18 +164,26 @@ type Reactivation struct {
 }
 
 // ReapproveWith makes a suspended fief active again, on the owner's approval
-// of r with it. It fails with ErrExitUncovered while any holding lacks its
-// exit-fee reserve (Budget.ExitShortfalls, which the reactivation screen
-// shows), unless the step restores it: r restores it from what is available,
-// or brings a top-up the owner approved, booked first, which restores it from
-// what is available after it. Restoring more than is available fails with
+// of r with it. Like HandOver, it fails with ErrNotSettled unless every one of
+// orders, the fief's orders, is confirmed done, cancelled, filled or
+// reconciled, and while a reservation is still open: a fief is reactivated
+// only from settled books, so the exit-fee reserve it checks and restores is
+// its holdings' alone, with no sale in flight. It then fails with
+// ErrExitUncovered while any holding lacks its exit-fee reserve
+// (Budget.ExitShortfalls, which the reactivation screen shows), unless the
+// step restores it: r restores it from what is available, or brings a top-up
+// the owner approved, booked first, which restores it from what is available
+// after it. Restoring more than is available fails with
 // ErrNotAvailable. Nothing tops up or restores without the owner's approval
 // in the step. It returns what of the top-up was more than the shortfall,
 // which stays in the offensive sleeve. A refused step changes nothing.
-func (f *Fief) ReapproveWith(r *Reactivation) (Fief, kernel.Money, error) {
+func (f *Fief) ReapproveWith(r *Reactivation, orders []BrokerOrder) (Fief, kernel.Money, error) {
 	next, err := f.move(EventReapprove)
 	if err != nil {
 		return Fief{}, kernel.Money{}, err
+	}
+	if bad := f.settledOrders(orders); bad != nil {
+		return Fief{}, kernel.Money{}, bad
 	}
 	rest, restore := f.Budget.zero(), r.Restore
 	if !r.TopUp.IsZero() {
@@ -199,9 +208,9 @@ func (f *Fief) ReapproveWith(r *Reactivation) (Fief, kernel.Money, error) {
 // still booked, buy or sale, ReleaseUnfilled returns what each cancel
 // confirms unfilled, and a fill the cancel confirmed but the broker reports
 // later is booked against what stays reserved. A revoked fief reserves
-// nothing, so it never starts a sale. Once every order is confirmed cancelled
-// or filled and no reservation is left, HandOver passes its holdings to the
-// owner, outside any fief.
+// nothing, so it never starts a sale. Once every order is confirmed done and
+// no reservation is left, HandOver passes its holdings to the owner, outside
+// any fief.
 func (f *Fief) Revoke() (Fief, error) { return f.move(EventRevoke) }
 
 // Close ends an active or suspended fief whose holdings are exited and
@@ -222,12 +231,12 @@ func (f *Fief) Close() (Fief, error) {
 // HandOver ends a revoked fief's hold on its holdings: they pass to the owner,
 // outside any fief (P-24's revoked), at the time at, which the caller passes
 // in, and it returns them. It stays an operation in revoked, the last thing
-// that happens to a fief: it fails with ErrNotSettled unless the broker
-// confirmed every one of orders, the fief's orders, cancelled or filled, and
-// while a reservation is still open, since a fill the broker confirmed may
-// still be reported for it. Afterwards nothing is booked to the fief. It is
-// idempotent: once the holdings are handed over, it changes nothing and
-// returns the fief and what it handed over, with the first time.
+// that happens to a fief: it fails with ErrNotSettled unless every one of
+// orders, the fief's orders, is confirmed done, cancelled, filled or
+// reconciled, and while a reservation is still open, since a fill the broker
+// confirmed may still be reported for it. Afterwards nothing is booked to the
+// fief. It is idempotent: once the holdings are handed over, it changes
+// nothing and returns the fief and what it handed over, with the first time.
 func (f *Fief) HandOver(at time.Time, orders []BrokerOrder) (Fief, Holdings, error) {
 	if !f.HandedOverAt.IsZero() && f.State == StateRevoked {
 		return *f, f.HandedOver, nil
@@ -238,13 +247,8 @@ func (f *Fief) HandOver(at time.Time, orders []BrokerOrder) (Fief, Holdings, err
 	if at.IsZero() {
 		return Fief{}, Holdings{}, fmt.Errorf("%w: a hand-over needs its time", ErrInvalidFief)
 	}
-	for _, o := range orders {
-		if !o.Confirmed() {
-			return Fief{}, Holdings{}, fmt.Errorf("%w: an order is not confirmed cancelled or filled", ErrNotSettled)
-		}
-	}
-	if len(f.Budget.reservations) > 0 {
-		return Fief{}, Holdings{}, fmt.Errorf("%w: a reservation is still open", ErrNotSettled)
+	if err := f.settledOrders(orders); err != nil {
+		return Fief{}, Holdings{}, err
 	}
 	usage := f.Budget.Usage()
 	held := Holdings{Units: f.Budget.Holdings(), Cost: f.Budget.cost, ExitReserve: usage.ExitReserve}
@@ -408,6 +412,21 @@ func (f *Fief) withBudget(budget *Budget, breaches []Breach, fill FillID) (Fief,
 		next.Suspension = why
 	}
 	return next, nil
+}
+
+// settledOrders fails with ErrNotSettled unless every one of orders is
+// confirmed done and the fief holds no reservation: what a hand-over and a
+// reactivation need of the fief's books.
+func (f *Fief) settledOrders(orders []BrokerOrder) error {
+	for _, o := range orders {
+		if !o.Confirmed() {
+			return fmt.Errorf("%w: an order is not confirmed done", ErrNotSettled)
+		}
+	}
+	if len(f.Budget.reservations) > 0 {
+		return fmt.Errorf("%w: a reservation is still open", ErrNotSettled)
+	}
+	return nil
 }
 
 // move applies event to the fief's state, and clears the cause of a

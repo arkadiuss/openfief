@@ -95,10 +95,11 @@ func Submit(r *Request) (Intent, error) {
 func (i *Intent) Notional() kernel.Money { return i.Limit.Mul(i.Quantity.Decimal()) }
 
 // ToReserve returns what the fief's lease reserves for a buy (P-13): its units
-// at its limit price and maxFee, the most its fills may charge, so every
-// fill's cost and fee fit in the reservation. maxFee is in the limit price's
-// currency. The lease adds the exit-fee reserve of the units, which its fee
-// schedule estimates (fiefs.Budget.Reserve). A sale reserves through
+// at its limit price and maxFee, the fee the agent expects its fills to
+// charge. maxFee is in the limit price's currency. It is a label: the lease
+// reserves the larger of it and its fee schedule's fee for the units at the
+// limit, and adds the exit-fee reserve of the units, which its fee schedule
+// estimates (fiefs.Budget.Reserve). A sale reserves through
 // ToReserveSale.
 func (i *Intent) ToReserve(maxFee kernel.Money) (fiefs.BuyReservation, error) {
 	if i.Side != SideBuy {

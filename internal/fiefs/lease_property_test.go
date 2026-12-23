@@ -418,7 +418,8 @@ func TestReleasesNeverRaiseUsage(t *testing.T) {
 }
 
 // releaseSequence is one enumerated sequence of TestReleasesNeverRaiseUsage:
-// under fee schedule fees, a fief that bought held units for cost PLN reserves
+// under fee schedule fees, a fief that bought held units for cost PLN and a
+// fee of buyFee PLN reserves
 // a sale of sell of them at limit with fee (or, when buy is set, a buy of 10
 // units at 10 PLN), books a number of fills (fills) of one unit each charging
 // fillFee and bringing proceeds per unit, then releases unfilled units.
@@ -426,7 +427,7 @@ type releaseSequence struct {
 	buy               bool
 	fees              feeTable
 	held              int64
-	cost              string
+	cost, buyFee      string
 	sell              int64
 	limit, fee        string
 	fills             int
@@ -491,7 +492,7 @@ func (s *releaseSequence) prepare(t *testing.T) (fiefs.Budget, bool) {
 		}
 		return b, true
 	}
-	b = buyWith(t, &b, s.held, s.cost, "0", s.fees)
+	b = buyWith(t, &b, s.held, s.cost, s.buyFee, s.fees)
 	b, err := b.ReserveSale("r-1", saleReservation(t, s.sell, s.limit, s.fee), s.fees)
 	if errors.Is(err, fiefs.ErrNotAvailable) {
 		return fiefs.Budget{}, false
@@ -509,21 +510,22 @@ func (s *releaseSequence) prepare(t *testing.T) (fiefs.Budget, bool) {
 	return b, true
 }
 
-// holding is a fief's holding before an enumerated sale: its units and what
-// they cost.
+// holding is a fief's holding before an enumerated sale: its units, what
+// they cost and the fee its buy paid.
 type holding struct {
-	n    int64
-	cost string
+	n         int64
+	cost, fee string
 }
 
 // releaseSequences enumerates the sequences: under each fee schedule, every
 // combination of the holdings, sales and fills below, and every buy. The
-// holding of 1,000 units for 4,990 PLN uses the whole 5,000 PLN lease with its
-// 10 PLN exit-fee reserve.
+// holding of 996 units for 4,980 PLN, bought with the fee schedule's fee,
+// uses the whole 5,000 PLN lease with its 10 PLN fee and its 10 PLN exit-fee
+// reserve under a fee schedule with a 10 PLN minimum.
 func releaseSequences() []releaseSequence {
 	var out []releaseSequence
 	for _, fees := range []feeTable{noFees(), minFee()} {
-		for _, h := range []holding{{10, "1000"}, {1000, "4990"}, {990, "4950"}} {
+		for _, h := range []holding{{10, "1000", "0"}, {996, "4980", "10"}, {990, "4950", "0"}} {
 			for _, sell := range []int64{h.n, 4} {
 				out = append(out, saleSequences(fees, h, sell)...)
 			}
@@ -548,7 +550,7 @@ func saleSequences(fees feeTable, h holding, sell int64) []releaseSequence {
 		for _, fee := range agentFees {
 			for fills := range 4 {
 				for _, u := range unfilled {
-					out = append(out, fillSequences(&releaseSequence{fees: fees, held: h.n, cost: h.cost, sell: sell, limit: limit, fee: fee, fills: fills, unfilled: u})...)
+					out = append(out, fillSequences(&releaseSequence{fees: fees, held: h.n, cost: h.cost, buyFee: h.fee, sell: sell, limit: limit, fee: fee, fills: fills, unfilled: u})...)
 				}
 			}
 		}

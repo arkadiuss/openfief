@@ -34,9 +34,11 @@ const (
 	// for it, judged on its net effect, by a part of its fee within the fee
 	// schedule's fee for the fill (feeBreaches), or, for a buy, by its cost.
 	// The reservation's estimate fell short of what the schedule charges,
-	// which nothing should let happen: treat that part as a bug signal and
-	// look at how the reservation was estimated, the agent's fee allowance or
-	// an order split into fills whose minimum fees add up.
+	// which nothing should let happen: a buy reserves at least the
+	// schedule's fee for its units at its limit (Budget.Reserve), whatever
+	// the agent estimated, so for a buy it is only ever a bug signal. Treat
+	// it as one and look at how the reservation was estimated, or at an
+	// order split into fills whose minimum fees add up.
 	BreachPastReservation Breach = "past_reservation"
 	// BreachPastLease: after the fill, the fief's usage passes its lease.
 	BreachPastLease Breach = "past_lease"
