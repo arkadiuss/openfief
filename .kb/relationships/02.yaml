@@ -1434,3 +1434,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ba3531d0a68e
+  - type: executable_for
+    from: SYM-e2e-upgrade-test-check-audit-chain
+    to: TEST-e2e-upgrade-keeps-stored-data
+    created_at: 2026-12-23T22:10:36.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30dc57bf629d

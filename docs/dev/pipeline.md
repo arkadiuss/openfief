@@ -272,6 +272,7 @@ With `OPENFIEF_E2E_UPGRADE` set, `TestMain` ([upgrade_test.go](../../test/e2e/up
 - **SpiceDB answers, with the cutover in it** (D-164, D-209): the upgraded core runs SpiceDB, the default, and has reconciled with it, and the script token and the UI plugin from before the upgrade, which the cutover gave the household grant, each list every stored account, which under SpiceDB only their household relationships there can answer.
 - **The agentic switch** (D-212) is off: no enabled switch row, no feature toggle, and `/mcp` answers 404 to a valid token.
 - **The core is ready and the UI serves**: `/readyz` is 200, the token issued before the upgrade still lists seeded accounts, the revoked one gets 401, and `/login` through the core serves the UI's login page after the UI's upgrade.
+- **The audit chain** (D-250): `core audit verify`, run in the core's pod, exits 0 with at least the entries the published release had written (none in `2026.11.0-alpha.1`) and the upgrade's own; after one more script token is issued, it passes with `--expect-head` set to the head printed before, and the log has grown.
 
 The run adds about twelve minutes to each e2e job (an estimate before its first run in CI), so that job's timeout is 60 minutes.
 

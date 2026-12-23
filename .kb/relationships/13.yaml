@@ -1434,3 +1434,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-532a5943b4c9
+  - type: verified_by
+    from: SCEN-e2e-upgrade-audit-chain-verifies
+    to: TEST-e2e-upgrade-keeps-stored-data
+    created_at: 2026-12-23T22:10:09.130Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6cb6dc22a19f

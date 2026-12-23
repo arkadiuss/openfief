@@ -1504,3 +1504,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bc9581b80038
+  - type: specified_by
+    from: REQ-identity-audit-chain-upgrade
+    to: SCEN-e2e-upgrade-audit-chain-verifies
+    created_at: 2026-12-23T22:10:11.174Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-597a1e425557
