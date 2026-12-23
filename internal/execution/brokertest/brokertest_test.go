@@ -372,7 +372,7 @@ func cancelledBeforeAReport(t *testing.T, b *brokertest.Broker, f *fiefs.Fief, i
 	if err := b.FillLate(o.BrokerID, units(1)); err != nil {
 		t.Fatal(err)
 	}
-	*f = keep(t)(f.Revoke())
+	*f = keep(t)(f.Revoke(owner(t)))
 	ack, err := b.Cancel(o.BrokerID)
 	if err != nil || !ack.Filled.Equal(units(3)) || !ack.Cancelled.Equal(units(2)) {
 		t.Fatalf("Cancel = %+v, %v; want 3 filled and 2 cancelled", ack, err)
@@ -387,6 +387,16 @@ func cancelledBeforeAReport(t *testing.T, b *brokertest.Broker, f *fiefs.Fief, i
 		t.Fatalf("ReleaseUnfilled = %s and %s of exit-fee reserve, %v; want 40 and 0.8", released.Notional, released.Exit, err)
 	}
 	*f = next
+	return o
+}
+
+// owner returns the owner acting in a synthetic session.
+func owner(t *testing.T) fiefs.OwnerActor {
+	t.Helper()
+	o, err := fiefs.NewOwnerActor("0011223344aabbcc")
+	if err != nil {
+		t.Fatal(err)
+	}
 	return o
 }
 

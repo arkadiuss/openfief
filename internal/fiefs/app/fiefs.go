@@ -72,7 +72,7 @@ func (s *Fiefs) Get(ctx context.Context, id fiefs.ID) (Record, error) {
 // if its lease and the sleeve's others fit in the sleeve's cash (D-238), and
 // fails with ErrSleeveCash otherwise. Approvals for one sleeve run one after
 // another, so two can't count the same cash. A mode the account's trading
-// connection doesn't allow fails with fiefs.ErrModeConnection (P-75), and terms
+// connection doesn't allow fails with fiefs.ErrModeConnection (D-269), and terms
 // that don't say what connection it has with fiefs.ErrUnknownConnection.
 func (s *Fiefs) Approve(ctx context.Context, id fiefs.ID, terms *fiefs.Terms) error {
 	return s.fund(ctx, id, &Decision{Event: fiefs.EventApprove, Approval: terms.Approval, Connection: terms.Account}, func(_ context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
@@ -118,9 +118,10 @@ func (s *Fiefs) Expire(ctx context.Context, id fiefs.ID) error {
 }
 
 // Close closes an active or suspended fief that holds nothing and reserves
-// nothing (fiefs.Fief.Close), so it has no intent left open either.
-func (s *Fiefs) Close(ctx context.Context, id fiefs.ID) error {
-	return s.move(ctx, id, fiefs.EventClose, (*fiefs.Fief).Close)
+// nothing (fiefs.Fief.Close), so it has no intent left open either. Only the
+// owner closes one, as by.
+func (s *Fiefs) Close(ctx context.Context, id fiefs.ID, by fiefs.OwnerActor) error {
+	return s.move(ctx, id, fiefs.EventClose, func(f *fiefs.Fief) (fiefs.Fief, error) { return f.Close(by) })
 }
 
 // move applies change, which needs no approval and no cash.

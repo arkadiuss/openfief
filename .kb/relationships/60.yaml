@@ -1273,3 +1273,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-97c7854ea309
+  - type: validates
+    from: TEST-fiefs-sellall
+    to: REQ-decision-d271-2-own-sale-confirmed-with-a-passkey
+    created_at: 2026-12-23T13:43:47.777Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00331f220045
+  - type: validates
+    from: TEST-fiefs-sellall
+    to: REQ-decision-d271-4-unpriced-holding-holds-back-none
+    created_at: 2026-12-23T13:44:20.682Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-142009417bc7

@@ -13,7 +13,7 @@ trap 'rm -rf "$work"' EXIT
 failures=0
 cases=0
 repo=example/openfief
-version=2026.11.0-alpha.2
+version=2026.11.0-alpha.3
 commit=0123456789abcdef0123456789abcdef01234567
 cli_id="https://github.com/$repo/.github/workflows/release.yml@refs/heads/main"
 images_id="https://github.com/$repo/.github/workflows/images.yml@refs/heads/main"
@@ -30,8 +30,13 @@ echo "openfief $*" >>"$FAKE_LOG"
 case "$1" in
   version) echo "$FAKE_CLI_VERSION" ;;
   plugin)
-    # FAKE_SHARED_UI makes the catalog hold two releases' ui, so the name is refused with their images (D-90).
-    if [ "$3" = ui ] && [ -n "${FAKE_SHARED_UI:-}" ]; then
+    # FAKE_NO_VERSION_FLAG plays a CLI without --version, as alpha.1's and alpha.2's.
+    if [ "${4:-}" = --version ] && [ -n "${FAKE_NO_VERSION_FLAG:-}" ]; then
+      echo "flag provided but not defined: -version" >&2
+      exit 2
+    fi
+    # FAKE_SHARED_UI makes the catalog hold two releases' ui, so the bare name is refused with their images (D-90).
+    if [ "$3" = ui ] && [ "${4:-}" != --version ] && [ -n "${FAKE_SHARED_UI:-}" ]; then
       echo "openfief: install: resolve \"ui\": several catalog entries share that name: \"ui\": install one of ui 2026.11.0-alpha.1 (ghcr.io/o/r/ui@sha256:$(printf 'a%.0s' {1..64})), ui $FAKE_SHARED_UI (ghcr.io/o/r/ui@sha256:$(printf 'b%.0s' {1..64})) by image" >&2
       exit 1
     fi
@@ -170,8 +175,8 @@ fails_with() {
 release "$op $eg $co"
 check "a release that verifies installs" "$(passes)"
 # The steps in the guide's order: download, CLI, images, CloudNativePG, CRDs, database, install, UI, enrol.
-order="$(grep -oE '^(gh release download|cosign verify-blob|cosign verify |kubectl apply --server-side -f [^ ]+|kubectl -n openfief wait [^ ]+|kubectl -n openfief rollout status [^ ]+|openfief plugin install ui --yes|openfief enroll|node passkey.mjs|egress-proxy audit)' "$work/log" | uniq | tr '\n' '|')"
-want="gh release download|cosign verify-blob|cosign verify |kubectl apply --server-side -f cnpg-1.30.1.yaml|kubectl apply --server-side -f openfief-crds-$version.yaml|kubectl apply --server-side -f openfief-db-$version.yaml|kubectl -n openfief wait cluster.postgresql.cnpg.io/openfief-db|kubectl apply --server-side -f openfief-install-$version.yaml|kubectl -n openfief rollout status deployment/openfief-operator|kubectl -n openfief rollout status deployment/egress-proxy|kubectl -n openfief rollout status deployment/openfief-core|kubectl -n openfief rollout status deployment/openfief-spicedb|openfief plugin install ui --yes|kubectl -n openfief wait plugin.openfief.io/ui|openfief enroll|node passkey.mjs|egress-proxy audit|"
+order="$(grep -oE '^(gh release download|cosign verify-blob|cosign verify |kubectl apply --server-side -f [^ ]+|kubectl -n openfief wait [^ ]+|kubectl -n openfief rollout status [^ ]+|openfief plugin install ui --version [^ ]+ --yes|openfief enroll|node passkey.mjs|egress-proxy audit)' "$work/log" | uniq | tr '\n' '|')"
+want="gh release download|cosign verify-blob|cosign verify |kubectl apply --server-side -f cnpg-1.30.1.yaml|kubectl apply --server-side -f openfief-crds-$version.yaml|kubectl apply --server-side -f openfief-db-$version.yaml|kubectl -n openfief wait cluster.postgresql.cnpg.io/openfief-db|kubectl apply --server-side -f openfief-install-$version.yaml|kubectl -n openfief rollout status deployment/openfief-operator|kubectl -n openfief rollout status deployment/egress-proxy|kubectl -n openfief rollout status deployment/openfief-core|kubectl -n openfief rollout status deployment/openfief-spicedb|openfief plugin install ui --version $version --yes|kubectl -n openfief wait plugin.openfief.io/ui|openfief enroll|node passkey.mjs|egress-proxy audit|"
 check "the steps run in the guide's order, then the egress audit" "$(yes_if test "$order" = "$want")"
 check "it verifies the CLI, the checksums and the SBOM" "$(yes_if test "$(grep -c "^cosign verify-blob .*--certificate-identity $cli_id " "$work/log")" -eq 3)"
 check "it tries the CLI under a wrong identity" "$(yes_if grep -q "^cosign verify-blob .*--certificate-identity $images_id .*openfief-$version-linux-amd64\$" "$work/log")"
@@ -191,9 +196,17 @@ fi
 check "a wrong identity accepted fails" "$(fails_with 'a wrong identity' FAKE_LAX=1)"
 check "a CLI reporting another version fails" "$(fails_with 'openfief version printed' FAKE_CLI_VERSION='openfief dev commit unknown')"
 check "CLI_VERSION=0 skips the version check" "$(passes FAKE_CLI_VERSION='usage' CLI_VERSION=0)"
-check "a catalog with two releases' ui installs this release's by its image (D-90)" "$(passes FAKE_SHARED_UI="$version")"
+check "a catalog with two releases' ui installs this release's by --version (D-90)" "$(passes FAKE_SHARED_UI="$version")"
+check "a CLI that refuses --version fails" "$(run FAKE_NO_VERSION_FLAG=1 && echo no || echo yes)"
+# alpha.2's CLI has no --version, so its smoke test goes by the image the CLI lists for it.
+new_version="$version"
+version=2026.11.0-alpha.2
+release "$op $eg $co"
+check "alpha.2 installs the ui its CLI lists for it, by its image (D-90)" "$(passes FAKE_NO_VERSION_FLAG=1 FAKE_SHARED_UI="$version")"
 check "the image installed is the one listed for this version" "$(yes_if grep -qxF "openfief plugin install ghcr.io/o/r/ui@sha256:$(printf 'b%.0s' {1..64}) --yes" "$work/log")"
-check "a refusal that lists no image for this version fails" "$(fails_with "listed no image for $version" FAKE_SHARED_UI=2099.1.0)"
+check "a refusal that lists no image for this version fails" "$(fails_with "listed no image for $version" FAKE_NO_VERSION_FLAG=1 FAKE_SHARED_UI=2099.1.0)"
+version="$new_version"
+release "$op $eg $co"
 check "a missing link fails" "$(fails_with 'printed no link' FAKE_LINK=)"
 check "a failed passkey fails" "$(fails_with 'first passkey' FAKE_NODE_EXIT=1)"
 check "a failed egress audit fails" "$(fails_with "the egress proxy's log breaks" FAKE_AUDIT_EXIT=1)"
@@ -230,7 +243,7 @@ for line in \
   'kubectl -n openfief wait cluster.postgresql.cnpg.io/openfief-db --for=condition=Ready --timeout=10m' \
   'for d in openfief-operator egress-proxy openfief-core openfief-spicedb; do' \
   'kubectl -n openfief rollout status "deployment/$d" --timeout=5m' \
-  'openfief plugin install ui' \
+  'openfief plugin install ui --version "$VERSION"' \
   'kubectl -n openfief wait plugin.openfief.io/ui --for=condition=Ready --timeout=5m' \
   'openfief enroll' \
   'openfief version'; do

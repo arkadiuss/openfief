@@ -125,7 +125,7 @@ CREATE TABLE fiefs.cash_flow (
     fief_id      text NOT NULL REFERENCES fiefs.fief (fief_id),
     kind         text NOT NULL CHECK (kind IN ('opened', 'raised', 'lowered', 'compounded', 'swept', 'topped_up')),
     amount       fiefs.amount NOT NULL CHECK (amount > 0),
-    -- Whether it moved money into or out of an open fief, which moves the drawdown limit's peak too (P-78).
+    -- Whether it moved money into or out of an open fief, which moves the drawdown limit's peak too (D-272).
     moves_value  boolean NOT NULL GENERATED ALWAYS AS (kind IN ('raised', 'lowered', 'swept', 'topped_up')) STORED,
     -- The fill whose gain it is.
     execution_id text REFERENCES fiefs.booking (execution_id),
@@ -135,7 +135,7 @@ CREATE TABLE fiefs.cash_flow (
 CREATE INDEX cash_flow_fief ON fiefs.cash_flow (fief_id, flow_id);
 
 -- The fief's value just before and just after each flow that moved money, at the same prices, and the drawdown limit's
--- peak after it (P-78), given once. A sweep is stored without waiting for it, so one with no row here is still to be
+-- peak after it (D-272), given once. A sweep is stored without waiting for it, so one with no row here is still to be
 -- valued, and until it is, nothing that needs the fief's peak goes through.
 CREATE TABLE fiefs.flow_value (
     flow_id      bigint PRIMARY KEY REFERENCES fiefs.cash_flow (flow_id),
@@ -153,7 +153,7 @@ CREATE TABLE fiefs.decision (
     event        text NOT NULL CHECK (event IN ('approve', 'change_lease', 'change_mode', 'change_settings', 'reapprove')),
     -- Empty for a decision that needed none, such as a lowered mode.
     approval_ref text NOT NULL CHECK (approval_ref <> '' OR event NOT IN ('approve', 'reapprove')),
-    -- Whether the fief's account had a trading connection, for a decision that sets the mode (P-75).
+    -- Whether the fief's account had a trading connection, for a decision that sets the mode (D-269).
     trading_connection boolean,
     mode           text NOT NULL,
     gains          text NOT NULL,

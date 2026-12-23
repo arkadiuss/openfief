@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d249-6-late-fill-booked-against-the-confirmed",
+  "sourceFile": "internal/execution/order.go",
+  "symbol": "Order.room",
+  "verdict": "keeps",
+  "note": "A late fill of a cancelled order is still measured against what the broker confirmed filled; only a committed order's has no room left.",
+  "statementHash": "sha256:862ac4f33387146cdb2bebd44da6aa9b884d7ad0696000938ed87c3b041c7a65",
+  "codeHash": "sha256:ea9119d09f18b7f2717983b754a0d7be44f91529b12d8d5d0e80c7ca2837f44b",
+  "startLine": 240,
+  "endLine": 249,
+  "recordedAt": "2026-12-23T14:10:11.412Z"
+}

@@ -1315,3 +1315,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a36fe0b7a674
+  - type: implements
+    from: SYM-m1-execution-rules-allowlist
+    to: REQ-decision-d274-2-leveraged-products-kept-out-by-the-list
+    created_at: 2026-12-23T13:49:47.607Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58945f79f71a

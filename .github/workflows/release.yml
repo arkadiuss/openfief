@@ -152,7 +152,8 @@ jobs:
           fi
           git switch -c "release/$VERSION"
           git add internal/plugins/catalog/plugins.json
-          git commit -s -m "chore(release): catalog the first-party plugins of $VERSION (D-88)"
+          git commit -s -m "chore(release): catalog the first-party plugins of $VERSION (D-88)" \
+            --trailer "Docs-Unchanged: the catalog gains a release's entries; how it works doesn't change"
           git push origin "release/$VERSION"
           echo "ref=$(git rev-parse HEAD)" >>"$GITHUB_OUTPUT"
         env:

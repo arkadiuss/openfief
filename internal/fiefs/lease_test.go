@@ -864,12 +864,6 @@ func TestBudgetRefuses(t *testing.T) {
 			s.Price = pln(t, "0")
 			return errOf2(b.Sell("s-1", s, noFees()))
 		}, fiefs.ErrInvalidAmount},
-		{"a sale's fee past its reservation under a fee schedule that fails", func(t *testing.T, b fiefs.Budget) error {
-			t.Helper()
-			b = buy(t, &b, 10, "1000", "0")
-			b = must(t)(b.ReserveSale("s-1", saleReservation(t, 1, "100", "1"), noFees()))
-			return errOf2(b.Sell("s-1", sale(t, 1, "100", "100", "2"), failingFees{}))
-		}, errFeeSchedule},
 		{"a sale of no units", func(t *testing.T, b fiefs.Budget) error {
 			t.Helper()
 			return errOf(b.ReserveSale("s-1", saleReservation(t, 0, "100", "1"), noFees()))
@@ -878,9 +872,9 @@ func TestBudgetRefuses(t *testing.T) {
 			t.Helper()
 			return errOf(b.ReserveSale("s-1", saleReservation(t, 1, "0", "1"), noFees()))
 		}, fiefs.ErrInvalidAmount},
-		{"a fill of an unknown reservation", func(t *testing.T, b fiefs.Budget) error {
+		{"a fill that names no reservation", func(t *testing.T, b fiefs.Budget) error {
 			t.Helper()
-			return errOf2(b.Commit("i-1", purchase(t, 1, "1", "0"), minFee()))
+			return errOf2(b.Commit("", purchase(t, 1, "1", "0"), minFee()))
 		}, fiefs.ErrNoReservation},
 		{"a fill of zero cost", func(t *testing.T, b fiefs.Budget) error {
 			t.Helper()
@@ -1236,4 +1230,62 @@ func TestExitShortfallsHaveNoRoundingDust(t *testing.T) {
 		t.Errorf("ExitShortfalls = %+v; want none", gaps)
 	}
 	equalMoney(t, "exit-fee reserve", b.ExitReserve(testa(t)), pln(t, "6.66666666"))
+}
+
+// TestFillWithoutAFeeSchedule checks that a fill past its reservation is booked
+// with the broker's fee when the fee schedule can't be read (D-247), a buy's and
+// a sale's alike, with fee_not_checked, and with past_reservation too for what
+// even its whole fee doesn't explain. One within its reservation asks no
+// schedule and raises nothing.
+func TestFillWithoutAFeeSchedule(t *testing.T) {
+	t.Parallel()
+	unchecked, past := fiefs.BreachFeeNotChecked, fiefs.BreachPastReservation
+	tests := []struct {
+		name string
+		book func(t *testing.T, b *fiefs.Budget) (fiefs.Budget, fiefs.Booking, error)
+		fee  string
+		want []fiefs.Breach
+	}{
+		{"a buy within its reservation", commitUnscheduled("100", "0"), "0", nil},
+		{"a buy's fee past it", commitUnscheduled("100", "3"), "3", []fiefs.Breach{unchecked}},
+		{"a buy's cost and fee past it", commitUnscheduled("101", "3"), "3", []fiefs.Breach{unchecked, past}},
+		{"a sale within its reservation", sellUnscheduled("1"), "1", nil},
+		{"a sale's fee past it", sellUnscheduled("2"), "2", []fiefs.Breach{unchecked}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			b := newBudget(t)
+			b = buy(t, &b, 10, "1000", "0")
+			got, booking, err := tt.book(t, &b)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !slices.Equal(booking.Breaches, tt.want) {
+				t.Errorf("breaches = %v; want %v", booking.Breaches, tt.want)
+			}
+			equalMoney(t, "shortfall", got.Usage().Shortfall, pln(t, tt.fee))
+		})
+	}
+}
+
+// commitUnscheduled books a buy's fill of 1 unit for cost and fee against a
+// reservation of 1 unit at 100 PLN and no fee, with no fee schedule to ask.
+func commitUnscheduled(cost, fee string) func(*testing.T, *fiefs.Budget) (fiefs.Budget, fiefs.Booking, error) {
+	return func(t *testing.T, b *fiefs.Budget) (fiefs.Budget, fiefs.Booking, error) {
+		t.Helper()
+		held := must(t)(b.Reserve("i-1", buyReservation(t, 1, "100", "0"), noFees()))
+		return held.Commit("i-1", purchase(t, 1, cost, fee), failingFees{})
+	}
+}
+
+// sellUnscheduled books a sale's fill of 1 unit at its limit and at its cost,
+// 100 PLN, with fee against a reservation with a fee of 1 PLN, with no fee
+// schedule to ask.
+func sellUnscheduled(fee string) func(*testing.T, *fiefs.Budget) (fiefs.Budget, fiefs.Booking, error) {
+	return func(t *testing.T, b *fiefs.Budget) (fiefs.Budget, fiefs.Booking, error) {
+		t.Helper()
+		held := must(t)(b.ReserveSale("s-1", saleReservation(t, 1, "100", "1"), noFees()))
+		return held.Sell("s-1", sale(t, 1, "100", "100", fee), failingFees{})
+	}
 }

@@ -6,13 +6,13 @@ version: '3'
 vars:
   # Tool versions are pinned here; the `# renovate:` comments let Renovate update them (renovate.json).
   # renovate: datasource=go depName=github.com/golangci/golangci-lint/v2
-  GOLANGCI_LINT_VERSION: v2.15.0
+  GOLANGCI_LINT_VERSION: v2.16.0
   # renovate: datasource=go depName=golang.org/x/vuln
   GOVULNCHECK_VERSION: v1.9.0
   # renovate: datasource=go depName=github.com/evilmartians/lefthook/v2
-  LEFTHOOK_VERSION: v2.2.2
+  LEFTHOOK_VERSION: v2.3.3
   # renovate: datasource=go depName=github.com/go-task/task/v3
-  TASK_VERSION: v3.54.0
+  TASK_VERSION: v3.55.0
   # renovate: datasource=go depName=github.com/rhysd/actionlint
   ACTIONLINT_VERSION: v1.7.12
   # renovate: datasource=go depName=github.com/CycloneDX/cyclonedx-gomod
@@ -20,9 +20,9 @@ vars:
   # renovate: datasource=go depName=sigs.k8s.io/controller-tools
   CONTROLLER_GEN_VERSION: v0.23.0
   # The API server and etcd of the operator's envtest suite; scripts/envtest-assets.sh pins their checksums.
-  ENVTEST_K8S_VERSION: 1.36.2
+  ENVTEST_K8S_VERSION: 1.37.0
   # renovate: datasource=go depName=github.com/gohugoio/hugo
-  HUGO_VERSION: v0.168.0
+  HUGO_VERSION: v0.172.4
   # zed checks the authorization model's SpiceDB schema against its assertions (authz/, D-164).
   # renovate: datasource=go depName=github.com/authzed/zed
   ZED_VERSION: v1.2.1
@@ -31,9 +31,9 @@ vars:
   # the cluster runs (the image deploy/spicedb pins by digest; scripts/tests/release-bundle.test.sh checks the
   # version) and at a release authzed-go in go.mod speaks to.
   # renovate: datasource=go depName=github.com/authzed/spicedb
-  SPICEDB_VERSION: v1.57.1
+  SPICEDB_VERSION: v1.58.0
   # renovate: datasource=go depName=github.com/bufbuild/buf
-  BUF_VERSION: v1.75.0
+  BUF_VERSION: v1.76.0
   # The code generators must match the runtime versions in sdk/go/go.mod (google.golang.org/protobuf, connectrpc.com/connect).
   # renovate: datasource=go depName=google.golang.org/protobuf
   PROTOC_GEN_GO_VERSION: v1.36.12
@@ -42,34 +42,34 @@ vars:
   # Demo machine automation (docs/dev/demo.md): the Hetzner Cloud CLI, kustomize for the GitOps manifests,
   # and gojq for JSON and YAML in the scripts.
   # renovate: datasource=go depName=github.com/hetznercloud/cli
-  HCLOUD_VERSION: v1.70.1
+  HCLOUD_VERSION: v1.72.1
   # renovate: datasource=go depName=sigs.k8s.io/kustomize/kustomize/v5
   KUSTOMIZE_VERSION: v5.8.3
   # renovate: datasource=go depName=github.com/itchyny/gojq
-  GOJQ_VERSION: v0.12.19
+  GOJQ_VERSION: v0.12.21
   # crane tags an unchanged image's signed digest for a new commit in CI (task image:carry).
   # renovate: datasource=go depName=github.com/google/go-containerregistry
   CRANE_VERSION: v0.22.1
   # What a demo machine's cloud-init (deploy/demo/cloud-init.yaml) installs. A version bump needs the new
   # checksums too, or the machine stops at the first mismatch: docs/dev/demo.md#update-the-pinned-versions.
   # renovate: datasource=github-releases depName=k3s-io/k3s
-  K3S_VERSION: v1.36.5+k3s1
-  K3S_SHA256_ARM64: 135e34cb9e8a1cfae3cb55577789e93501efe7edc080a8b2630458a85b07721e
-  K3S_SHA256_AMD64: d73847bcd3c5fccef0115b372e2f9a91f3032dc84bbf71518a4617565294d313
-  K3S_INSTALL_SHA256: 46177d4c99440b4c0311b67233823a8e8a2fc09693f6c89af1a7161e152fbfad
+  K3S_VERSION: v1.37.4+k3s1
+  K3S_SHA256_ARM64: 01b36617b995c4f796072a711c52eb82631cb7340e0de07884b80ff6125118f0
+  K3S_SHA256_AMD64: ad6b0a993104a25431e33689048daa021c446e0dbe084da22ab3efe4cea65107
+  K3S_INSTALL_SHA256: ed01f89fd977bf20ac1516bbebf8370bf3ddbaa55dac8aba610956a4c78cc00b
   # renovate: datasource=github-releases depName=fluxcd/flux2
-  FLUX_VERSION: v2.9.6
-  FLUX_INSTALL_SHA256: 9c1fda7e401429531ed1478f67ba06b3edff6513b75da7ee47bde9f1c4d4251c
+  FLUX_VERSION: v2.10.2
+  FLUX_INSTALL_SHA256: 428a968ef6b2bcb3c2b9b99ec03add8cf2384374c2df3fedb2e8c32e3c8fc374
   # The flux CLI (same release) publishes the demo's signed manifests artifact (task deploy:demo). Its module has
   # replace directives, so `go install` can't build it: the release archive is checked against these sha256s.
-  FLUX_CLI_SHA256_LINUX_AMD64: b4d22673e9246cbd628881f1a9ef3b090085dced291e42d804555cee8e8d42c5
-  FLUX_CLI_SHA256_LINUX_ARM64: 6663c154755b732f43dc993d72321f71c2fc1ff0bcb94b2696e0a8638fa562b4
+  FLUX_CLI_SHA256_LINUX_AMD64: bb8d4e122bbd22224ecbbd519e0ef65d74e2468410f4293ad56926d1db769544
+  FLUX_CLI_SHA256_LINUX_ARM64: 08465ab8689552fa14cf595e83ce643f2a8576eb8b01251d7d7e5604302a82c6
   # CloudNativePG's release manifest, which every release bundle ships (task release:bundle, docs/dev/sdlc.md) and the
   # end-to-end suite installs (task e2e): the operator version that the demo's chart pins
-  # (deploy/demo/cnpg/helmrelease.yaml, chart 0.29.1 ships 1.30.1). Bump both together, with the manifest's new sha256,
+  # (deploy/demo/cnpg/helmrelease.yaml, chart 0.29.2 ships 1.30.2). Bump both together, with the manifest's new sha256,
   # and the install guide (docs/guides/install.md), which names both; scripts/tests/release-bundle.test.sh checks it.
-  CNPG_VERSION: 1.30.1
-  CNPG_MANIFEST_SHA256: 37237f145d8138256ea25ae830f87759255665ff08f8d552fdd8224a5ec032fb
+  CNPG_VERSION: 1.30.2
+  CNPG_MANIFEST_SHA256: ea4cc355b394e10661d30c6b409cefb19029dd973bccb76b1ed8c789985bc68c
   CNPG_MANIFEST: '{{.ROOT_DIR}}/.bin/cnpg/cnpg-{{.CNPG_VERSION}}.yaml'
   # The cluster the CI e2e job creates (.github/workflows/ci.yml); task e2e:images loads the images into it.
   E2E_CLUSTER_NAME: openfief-e2e
@@ -93,11 +93,11 @@ vars:
   # Envoy Gateway on kind, from its release manifest (which brings the Gateway API CRDs), and on k3d, should k3s's
   # Traefik CRD chart bring none, the Gateway API's standard CRDs. A version bump needs the manifest's new sha256.
   # renovate: datasource=github-releases depName=envoyproxy/gateway
-  ENVOY_GATEWAY_VERSION: v1.10.0
-  ENVOY_GATEWAY_INSTALL_SHA256: f87f4d59b983aa760da52a2a0002c612028106fe69beefdf3d30cfb03905944e
+  ENVOY_GATEWAY_VERSION: v1.10.1
+  ENVOY_GATEWAY_INSTALL_SHA256: fee298f4b50aecf1e61a356ca89df7efa12b07e897ed1e1a86f57e9fbe0ffb70
   # renovate: datasource=github-releases depName=kubernetes-sigs/gateway-api
-  GATEWAY_API_VERSION: v1.6.1
-  GATEWAY_API_INSTALL_SHA256: 24d931f22abd8e40c973264319ead7cfa09d0fb7716b7ab1ee2ff174cb063a73
+  GATEWAY_API_VERSION: v1.7.1
+  GATEWAY_API_INSTALL_SHA256: cf9ea2a1d53aec68bacc6cc47985cdd8143b6fb217ef6e6944693555acb67f54
   # Generates the read API's OpenAPI document from its protobuf definitions (D-50).
   # renovate: datasource=go depName=github.com/sudorandom/protoc-gen-connect-openapi
   PROTOC_GEN_CONNECT_OPENAPI_VERSION: v0.28.0

@@ -23,14 +23,14 @@ import (
 // Moving out of manual, up or down, fails with ErrIntentWaits while any intent
 // awaits the owner, a sell-all's included: only the owner knows which of them
 // they placed by hand at the institution, so they mark or deny each one first
-// (P-75).
+// (D-269).
 //
 // An intent already routed, and its order, is never touched, nor is a
 // sell-all's, which the mode doesn't apply to. intents are all of the fief's
 // intents that may hold a reservation, routed ones included: when the mode is
 // lowered or moves out of manual, an open reservation none of them names fails with
 // ErrIntentMissing, so none is left behind to be routed once the mode is
-// raised again (P-75). An intent of another fief fails with ErrWrongFief. A refused
+// raised again (D-268). An intent of another fief fails with ErrWrongFief. A refused
 // change changes nothing.
 func ChangeMode(f *fiefs.Fief, to fiefs.Mode, account fiefs.Connection, by fiefs.Approval, intents []Intent) (fiefs.Fief, []Intent, error) {
 	next, effect, err := f.ChangeMode(to, account, by)

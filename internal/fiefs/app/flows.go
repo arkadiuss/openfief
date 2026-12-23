@@ -15,7 +15,7 @@ import (
 var (
 	// ErrFlowUnvalued reports a change that needs the fief's peak and value when
 	// they aren't known: they can't be read, or an earlier flow has no value yet,
-	// so the peak isn't what it should be (P-78).
+	// so the peak isn't what it should be (D-272).
 	ErrFlowUnvalued = errors.New("the fief's value around a cash flow isn't known")
 	// ErrNoFlowWaits reports a value for a flow that has one, or that isn't a
 	// flow of the fief that moved money.
@@ -47,7 +47,7 @@ const (
 )
 
 // MovesValue says whether the flow moves money into or out of an open fief, so
-// its value and its peak change with it (P-78). A lease that opens has no value
+// its value and its peak change with it (D-272). A lease that opens has no value
 // before it, and a compounded gain moves nothing.
 func (k FlowKind) MovesValue() bool { return k != FlowOpened && k != FlowCompounded }
 
@@ -81,7 +81,7 @@ type StoredFlow struct {
 }
 
 // FlowValue is a fief's value just before and just after a flow, at the same
-// prices, and its peak after it (P-78).
+// prices, and its peak after it (D-272).
 type FlowValue struct {
 	Before kernel.Money
 	After  kernel.Money
@@ -152,7 +152,7 @@ func (s *Fiefs) UnvaluedFlows(ctx context.Context, fief fiefs.ID) ([]StoredFlow,
 
 // ValueFlow gives the fief's flow id its value, once: before is the fief's peak
 // and value just before it (Valuer.BeforeFlow), which the domain scales by what
-// the flow moved (fiefs.Valuation.Flow, P-78). It fails with ErrNoFlowWaits for a
+// the flow moved (fiefs.Valuation.Flow, D-272). It fails with ErrNoFlowWaits for a
 // flow that has its value and with ErrFlowOrder while an earlier one has none.
 func (s *Fiefs) ValueFlow(ctx context.Context, fief fiefs.ID, id FlowID, before *fiefs.Valuation) error {
 	err := s.store.InTx(ctx, func(ctx context.Context) error {

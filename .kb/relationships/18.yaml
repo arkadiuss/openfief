@@ -1427,3 +1427,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-28717663abce
+  - type: implements
+    from: SYM-m1-execution-order-order-unfilled
+    to: REQ-decision-d249-8-cancelled-released-or-committed
+    created_at: 2026-12-23T14:02:37.880Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-444d5909cbe6

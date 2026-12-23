@@ -13,7 +13,7 @@ import (
 
 // ChangeMode changes a fief's mode, on the owner's approval by when it is
 // raised, and moves or releases the intents not yet routed in the same
-// transaction (execution.ChangeMode, P-75). account says whether the fief's
+// transaction (execution.ChangeMode, D-268, D-269). account says whether the fief's
 // account has a trading connection now, which decides the modes it can have.
 // Moving out of manual fails with execution.ErrIntentWaits while an intent
 // awaits the owner; the fief's lock keeps one from being reserved meanwhile.
@@ -134,9 +134,10 @@ func (l *BudgetLedger) ClearGlobalKill(ctx context.Context, by fiefs.Approval) e
 
 // Revoke withdraws a fief's authority for good (fiefs.Fief.Revoke). Its
 // holdings pass to the owner once its orders are done and settled (HandOver).
-func (l *BudgetLedger) Revoke(ctx context.Context, fief fiefs.ID) (Outcome, error) {
+// Only the owner revokes one, as by.
+func (l *BudgetLedger) Revoke(ctx context.Context, fief fiefs.ID, by fiefs.OwnerActor) (Outcome, error) {
 	return l.change(ctx, fief, func(_ context.Context, s *step) error {
-		next, err := s.was.Fief.Revoke()
+		next, err := s.was.Fief.Revoke(by)
 		if err != nil {
 			return fmt.Errorf("the fief: %w", err)
 		}
@@ -171,7 +172,7 @@ func (l *BudgetLedger) HandOver(ctx context.Context, fief fiefs.ID) (fiefs.Holdi
 // Reapprove makes a suspended fief active again on the owner's approval of r
 // (fiefs.Fief.ReapproveWith), once its orders are done and settled. It returns
 // what of a top-up stays in the sleeve. The mode and settings r carries are kept
-// with its approval as one decision (D-267, P-75). The fief's peak and value are
+// with its approval as one decision (D-267, D-270). The fief's peak and value are
 // read here, so r.Now is ignored, and a drawdown limit the domain doesn't find
 // wide enough for them fails with fiefs.ErrLimitNotWider.
 //

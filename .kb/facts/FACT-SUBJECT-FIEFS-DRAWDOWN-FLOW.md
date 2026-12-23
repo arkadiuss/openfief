@@ -10,4 +10,4 @@ origin:
 id: FACT-SUBJECT-FIEFS-DRAWDOWN-FLOW
 type: fact
 ---
-What money moving into or out of a fief does to its highest value, from which the drawdown limit measures the fall (P-78). Not what reaching the limit does, which fiefs.drawdown covers.
+What money moving into or out of a fief does to its highest value, from which the drawdown limit measures the fall (D-272). Not what reaching the limit does, which fiefs.drawdown covers.

@@ -11,11 +11,10 @@ import (
 // it is reactivated.
 var (
 	// ErrNoValue reports money put into a fief whose value is zero, which
-	// needs a new fief instead: there is no unit left to measure by (P-78).
+	// needs a new fief instead: there is no unit left to measure by (D-272).
 	ErrNoValue = errors.New("a fief whose value is zero takes no money")
 	// ErrLimitNotWider reports a reactivation whose drawdown limit is not
-	// wider than the fief's fall from its peak, or, for a fief suspended at its
-	// drawdown limit, than the limit it was suspended with (D-267).
+	// wider than the fief's fall from its peak (D-267).
 	ErrLimitNotWider = errors.New("the drawdown limit is not wide enough to reactivate the fief")
 )
 
@@ -33,7 +32,7 @@ const (
 // The peak is never reset (D-267). It changes in two ways only: a value above
 // it raises it (At), and money moving in or out scales it by the same factor
 // as the value (Flow), so the fall between the two is measured per unit, as a
-// fund measures it, and only a gain or a loss moves it (P-78).
+// fund measures it, and only a gain or a loss moves it (D-272).
 type Valuation struct {
 	Peak  kernel.Money
 	Value kernel.Money
@@ -53,7 +52,7 @@ func (v *Valuation) At(value kernel.Money) (Valuation, error) {
 // Flow returns the valuation once amount moved into the fief, or out of it when
 // negative, at unchanged prices: a gain swept out, a top-up, or a lease change.
 // The peak is scaled by the same factor as the value, peak * after / before, so
-// the fall in percent is the same before and after (P-78). A value above the
+// the fall in percent is the same before and after (D-272). A value above the
 // peak is the peak first, as in At.
 //
 // The division isn't exact, so the new peak is rounded up, once, at 12 decimal

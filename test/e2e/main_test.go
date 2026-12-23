@@ -224,6 +224,11 @@ func applyCNPG(ctx context.Context, k *kube, manifest []byte) error {
 	if err := k.apply(ctx, manifest); err != nil {
 		return err
 	}
+	return waitCNPG(ctx, k)
+}
+
+// waitCNPG waits until CloudNativePG's operator is available.
+func waitCNPG(ctx context.Context, k *kube) error {
 	if err := waitFor(ctx, rolloutTimeout, k.deploymentAvailable("cnpg-system", "cnpg-controller-manager")); err != nil {
 		return fmt.Errorf("waiting for the CloudNativePG operator: %w", err)
 	}

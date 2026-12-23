@@ -1,10 +1,10 @@
 ---
-title: A fief's fall is measured per unit, so money moving in or out scales its peak by the same factor as its value
+title: A fief's scaled peak is rounded up at 12 decimal places, both values at the same prices, so rounding never suspends a fief later
 status: open
-semantic_text: 'A fief''s fall from its highest value is measured per unit: when money moves in or out, by a sweep of gains, a top-up or a lease change, the peak is multiplied by the value after and divided by the value before, both at the same prices and rounded up at 12 decimal places, so the fall in percent stays the same and rounding never suspends a fief later; a top-up is no new high and lifts no fief out of a suspension; a fief whose value is zero takes no money.'
+semantic_text: When money moves in or out of a fief, its peak is multiplied by the value after and divided by the value before, both at the same prices, and rounded up at 12 decimal places, so the fall in percent stays the same but for the rounding, which never suspends a fief later.
 tags:
   - control-plane
-  - proposal:P-78
+  - decision:D-272
   - decision:D-246
   - decision:D-267
 firmness: exploratory
@@ -15,43 +15,23 @@ origin:
 rationale: Reason not stated beyond the texts quoted in its source
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 0d3b96ead5f17cea285ccb93238e37444decc0347fe6f36fb594f3e09fd19392
+semantic_source_hash: 2b699caf7fdfaf7aabdff1415e621a6c1418c30c6bd789231d8bbe685ce65a30
 semantic_inventory:
-  - claim_key: CLAIM-60486550CD8616C4
-    claim_text: 'A fief''s fall from its highest value is measured per unit: when money moves in or out, by a sweep of gains, a top-up or a lease change, the peak is multiplied by the value after and divided by the value before, both at the same prices and rounded up at 12 decimal places, so the fall in percent stays the same and rounding never suspends a fief later'
-    role: normative
+  - claim_key: CLAIM-D1D62D7FF893F057
+    claim_text: When money moves in or out of a fief, its peak is multiplied by the value after and divided by the value before, both at the same prices, and rounded up at 12 decimal places, so the fall in percent stays the same but for the rounding, which never suspends a fief later
+    role: condition
     status: missing
     span:
       start: 0
-      end: 350
-    subjects:
-      - fiefs.drawdown_flow
-  - claim_key: CLAIM-0A76380344ADC03D
-    claim_text: a top-up is no new high and lifts no fief out of a suspension
-    role: descriptive
-    status: missing
-    span:
-      start: 352
-      end: 413
-    subjects:
-      - fiefs.drawdown_flow
-  - claim_key: CLAIM-32E18340F4144B1C
-    claim_text: a fief whose value is zero takes no money
-    role: descriptive
-    status: missing
-    span:
-      start: 415
-      end: 456
+      end: 268
     subjects:
       - fiefs.drawdown_flow
 logic_claims:
-  - CLAIM-60486550CD8616C4
-  - CLAIM-0A76380344ADC03D
-  - CLAIM-32E18340F4144B1C
+  - CLAIM-D1D62D7FF893F057
 id: REQ-fiefs-drawdown-per-unit
 type: req
 ---
-A fief's fall from its highest value is measured per unit: when money moves in or out, by a sweep of gains, a top-up or a lease change, the peak is multiplied by the value after and divided by the value before, both at the same prices and rounded up at 12 decimal places, so the fall in percent stays the same and rounding never suspends a fief later; a top-up is no new high and lifts no fief out of a suspension; a fief whose value is zero takes no money.
+When money moves in or out of a fief, its peak is multiplied by the value after and divided by the value before, both at the same prices, and rounded up at 12 decimal places, so the fall in percent stays the same but for the rounding, which never suspends a fief later.
 
 ## Context
 
@@ -59,10 +39,10 @@ Reason not stated beyond the texts quoted below.
 
 ## Source
 
-> What the drawdown limit measures. The fall is measured as a fund measures it, per unit, so that money moving in or out doesn't move it. When gains are swept out, or a lease change or a top-up adds or removes money, the fief's highest value is scaled by the same factor as its value. A sweep is then not a fall, a top-up is not a new high and can't lift a fief out of a suspension, and the fall in percent is the same before and after the move. A fief whose value is zero takes no money: it needs a new fief.
+> The fall of D-246 is measured per unit, as a fund's is, so that moving money doesn't change it: when gains are swept out, or a lease change or a top-up adds or removes money, the fief's highest value is scaled by the same factor as its value. A sweep is then not a fall, and a top-up is not a new high and can't lift a suspension. A fief whose value is zero takes no money, and a fief's whole value can't be taken out: closing is how it gives everything back.
 >
-> Each fief has a drawdown limit, a percentage the owner sets. When the fief's value falls that far below its highest value so far, the fief is suspended and an attention item (D-130) offers the same separately confirmed sale. Nothing sells by itself.
+> Each fief has a drawdown limit, a percentage the owner sets. When the fief's value falls that far below its highest value so far, the fief is suspended and an attention item (D-130) offers the same separately confirmed sale. Nothing sells by itself. The limit is above 0 and at most 100%, and the approval form suggests 20%. At 100% only a fief that has lost everything is suspended. The fall is measured per unit (D-272).
 >
-> A fief's highest value is never reset. A fief suspended at its drawdown limit returns to active only with a wider limit, set in the owner's re-approval (D-239), whose screen shows how far below its highest value the fief is.
+> A fief's highest value is never reset. A fief suspended at its drawdown limit returns to active only with a limit wider than its fall at that moment, set in the owner's re-approval (D-239), whose screen shows that fall.
 
-P-78, D-246, D-267, docs/DESIGN.md and docs/proposals/control-plane.md.
+D-272, D-246, D-267, docs/DESIGN.md and docs/proposals/control-plane.md.

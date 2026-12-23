@@ -57,7 +57,7 @@ const (
 	// stableSnapshots is how many snapshots in a row must be equal before the data counts as at rest.
 	stableSnapshots = 3
 	// upgradeTimeout bounds the new release's rollout.
-	upgradeTimeout = 10 * time.Minute
+	upgradeTimeout = 15 * time.Minute
 	// ownerDB is the database the install's openfief-db cluster creates.
 	ownerDB = "openfief"
 	// householdID is the one household target (identity.GrantTarget).
@@ -95,6 +95,8 @@ var (
 	errQuery = errors.New("unexpected database answer")
 	// errCoreArgs reports an install without the core container whose args the test extends.
 	errCoreArgs = errors.New("the install has no core container to start without default sleeves")
+	// errCNPGManifest reports a CloudNativePG manifest without exactly one Deployment, its operator.
+	errCNPGManifest = errors.New("the CloudNativePG manifest has not exactly one Deployment")
 	// errSeedJob reports a loader Job that isn't the one the test expects.
 	errSeedJob = errors.New("the loader's Job has not exactly one container")
 )
@@ -233,9 +235,9 @@ func installPublished(ctx context.Context, k *kube, logf func(string, ...any)) e
 		func() error { return k.removeClusterScoped(ctx, logf) },
 		func() error {
 			logf("e2e: installing CloudNativePG from the published release")
-			return applyCNPG(ctx, k, b.cnpg)
+			return installPublishedCNPG(ctx, k, logf, b.cnpg)
 		},
-		func() error { return kubectlApply(ctx, logf, "the published release's CRDs", b.crds) },
+		func() error { return kubectlApply(ctx, logf, "the published release's CRDs", b.crds, false) },
 		func() error {
 			signer, trustErr := trustSigner(ctx, k, reg, logf)
 			if trustErr != nil {
@@ -243,14 +245,14 @@ func installPublished(ctx context.Context, k *kube, logf func(string, ...any)) e
 			}
 			return buildCLI(ctx, reg, signer, logf)
 		},
-		func() error { return kubectlApply(ctx, logf, "the published release's database", b.database) },
+		func() error { return kubectlApply(ctx, logf, "the published release's database", b.database, false) },
 		func() error { return waitDatabase(ctx, k, logf) },
 		func() error {
 			install, editErr := withoutDefaultSleeves(b.install)
 			if editErr != nil {
 				return editErr
 			}
-			return kubectlApply(ctx, logf, "the published release's install, its core without default sleeves", install)
+			return kubectlApply(ctx, logf, "the published release's install, its core without default sleeves", install, false)
 		},
 		func() error { return waitDeployments(ctx, k, b) },
 	}
@@ -258,6 +260,46 @@ func installPublished(ctx context.Context, k *kube, logf func(string, ...any)) e
 		if stepErr := step(); stepErr != nil {
 			return stepErr
 		}
+	}
+	return nil
+}
+
+// installPublishedCNPG installs CloudNativePG from the published release with kubectl, as its owner did, so the
+// upgrade applies the candidate's manifest over fields kubectl owns. It forces them: the bundle run before this one
+// leaves the checkout's CloudNativePG, whose fields belong to the suite. The upgrade itself forces nothing.
+func installPublishedCNPG(ctx context.Context, k *kube, logf func(string, ...any), manifest []byte) error {
+	if err := kubectlApply(ctx, logf, "the published release's CloudNativePG", manifest, true); err != nil {
+		return err
+	}
+	return waitCNPG(ctx, k)
+}
+
+// waitDatabaseRestarted waits, as the guide has an owner do, until the CloudNativePG of manifest has restarted the
+// database: its pod's bootstrap container then runs the operator's own image, and the pod is ready. The operator
+// restarts it some time after its own rollout, while the cluster still counts as ready.
+func waitDatabaseRestarted(ctx context.Context, k *kube, logf func(string, ...any), manifest []byte) error {
+	operators, err := deploymentsIn(manifest)
+	if err != nil {
+		return err
+	}
+	if len(operators) != 1 {
+		return fmt.Errorf("%w: %d Deployments", errCNPGManifest, len(operators))
+	}
+	want := operators[0].Spec.Template.Spec.Containers[0].Image
+	logf("e2e: waiting for the database to restart with %s", want)
+	err = waitFor(ctx, databaseTimeout, func(ctx context.Context) (string, bool, error) {
+		pod, getErr := k.clients.CoreV1().Pods(namespace).Get(ctx, "openfief-db-1", metav1.GetOptions{})
+		if apierrors.IsNotFound(getErr) {
+			return "no pod", false, nil
+		}
+		if getErr != nil {
+			return "", false, fmt.Errorf("%w: %w", errRetry, getErr)
+		}
+		got := pod.Spec.InitContainers[0].Image
+		return fmt.Sprintf("bootstrap image %s, ready %t", got, podReady(pod)), got == want && podReady(pod), nil
+	})
+	if err != nil {
+		return fmt.Errorf("waiting for the database to restart: %w", err)
 	}
 	return nil
 }
@@ -328,12 +370,16 @@ func waitDeployments(ctx context.Context, k *kube, b *bundle) error {
 }
 
 // kubectlApply runs `kubectl apply --server-side -f -` over manifest, the install guide's command for one file of
-// the bundle, with the kubeconfig the suite uses.
-func kubectlApply(ctx context.Context, logf func(string, ...any), what string, manifest []byte) error {
+// the bundle, with the kubeconfig the suite uses, taking over fields another field
+// manager owns only with force, which the guide's command never does.
+func kubectlApply(ctx context.Context, logf func(string, ...any), what string, manifest []byte, force bool) error {
 	logf("e2e: kubectl apply --server-side: %s", what)
 	ctx, cancel := context.WithTimeout(ctx, kubectlTimeout)
 	defer cancel()
 	cmd := exec.CommandContext(ctx, "kubectl", "apply", "--server-side", "-f", "-")
+	if force {
+		cmd.Args = append(cmd.Args, "--force-conflicts")
+	}
 	cmd.Stdin = bytes.NewReader(manifest)
 	out, err := cmd.CombinedOutput()
 	if err != nil {
@@ -524,15 +570,18 @@ func upgradeAsGuided(t *testing.T, k *kube, published, candidate *bundle) {
 			if bytes.Equal(published.cnpg, candidate.cnpg) {
 				return nil
 			}
-			if err := kubectlApply(ctx, t.Logf, "the candidate's CloudNativePG", candidate.cnpg); err != nil {
+			if err := kubectlApply(ctx, t.Logf, "the candidate's CloudNativePG", candidate.cnpg, false); err != nil {
 				return err
 			}
-			return waitFor(ctx, rolloutTimeout, k.deploymentAvailable("cnpg-system", "cnpg-controller-manager"))
+			if err := waitCNPG(ctx, k); err != nil {
+				return err
+			}
+			return waitDatabaseRestarted(ctx, k, t.Logf, candidate.cnpg)
 		},
-		func() error { return kubectlApply(ctx, t.Logf, "the candidate's CRDs", candidate.crds) },
-		func() error { return kubectlApply(ctx, t.Logf, "the candidate's database", candidate.database) },
+		func() error { return kubectlApply(ctx, t.Logf, "the candidate's CRDs", candidate.crds, false) },
+		func() error { return kubectlApply(ctx, t.Logf, "the candidate's database", candidate.database, false) },
 		func() error { return waitDatabase(ctx, k, t.Logf) },
-		func() error { return kubectlApply(ctx, t.Logf, "the candidate's install", candidate.install) },
+		func() error { return kubectlApply(ctx, t.Logf, "the candidate's install", candidate.install, false) },
 		func() error { return waitDeployments(ctx, k, candidate) },
 	} {
 		if err := step(); err != nil {

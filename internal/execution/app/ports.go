@@ -134,7 +134,7 @@ type Outcome struct {
 	Released []execution.IntentID
 	Cancel   []execution.IntentID
 	// Unvalued says that a gain a fill swept has no value yet, since the fief
-	// couldn't be valued, so the drawdown limit's peak isn't moved for it (P-78).
+	// couldn't be valued, so the drawdown limit's peak isn't moved for it (D-272).
 	// The caller raises it: until fiefsapp.Fiefs.ValueFlow or ValueFlows gives it
 	// one, nothing that needs the fief's peak goes through.
 	Unvalued bool

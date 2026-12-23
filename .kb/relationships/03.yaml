@@ -1273,3 +1273,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f6652be0dad0
+  - type: specified_by
+    from: REQ-decision-d268-1-mode-read-when-routing
+    to: SCEN-execution-mode-at-routing
+    created_at: 2026-12-23T13:40:14.309Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11a3b42dd1d8

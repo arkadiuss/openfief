@@ -19,8 +19,8 @@ import (
 const (
 	// trustedRootTarget is the TUF target that holds the trusted root.
 	trustedRootTarget = "trusted_root.json"
-	// filePerm is the written file's mode; git records it as 0644.
-	filePerm = 0o644 // a committed file, not a secret
+	// filePerm is the written file's mode; git, which keeps only the executable bit, checks it out as 0644.
+	filePerm = 0o600
 )
 
 // errNoOutput reports a missing -o flag.

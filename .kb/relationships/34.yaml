@@ -1217,3 +1217,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b90f38bcd828
+  - type: implements
+    from: SYM-m1-execution-rules-turnover-total
+    to: REQ-decision-d273-1-liquidity-over-twenty-days
+    created_at: 2026-12-23T13:48:51.129Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa600f2aa20d

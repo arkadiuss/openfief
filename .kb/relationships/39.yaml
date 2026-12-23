@@ -1105,3 +1105,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b449d4b17f0b
+  - type: depends_on
+    from: REQ-fiefs-drawdown-per-unit
+    to: REQ-decision-d272-1-fall-measured-per-unit
+    created_at: 2026-12-23T13:47:47.493Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a35541c86cb9
+  - type: depends_on
+    from: REQ-fiefs-drawdown-per-unit
+    to: REQ-decision-d272-2-money-scales-the-highest-value
+    created_at: 2026-12-23T13:48:07.006Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0540fb27ed5
+  - type: depends_on
+    from: REQ-fiefs-drawdown-per-unit
+    to: REQ-decision-d272-3-sweep-no-fall-top-up-no-high
+    created_at: 2026-12-23T13:48:22.809Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-864455cf3584
+  - type: depends_on
+    from: REQ-fiefs-drawdown-per-unit
+    to: REQ-decision-d272-4-worthless-fief-takes-no-money
+    created_at: 2026-12-23T13:48:33.585Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4bfab121de6b

@@ -1,5 +1,5 @@
 ---
-title: A change of a fief's settings that loosens any is a loosening, a suspended fief is only tightened, and a ceiling is at least the lease
+title: A change of a fief's settings that loosens any is a loosening, a limit narrowed to exactly the fall suspends, and a suspended fief's settings are loosened only by its reactivation
 status: open
 firmness: exploratory
 tags:
@@ -7,9 +7,8 @@ tags:
   - decision:D-265
   - decision:D-237
   - decision:D-246
-  - proposal:P-75
-  - proposal:P-81
-semantic_text: A change of a fief's settings that loosens any of them is a loosening whatever it tightens besides; a drawdown limit narrowed to exactly the fief's fall suspends it as one narrowed past it does; a suspended fief's settings are only tightened that way and leave it suspended, and are loosened only by its reactivation, whose one approval carries its mode and settings; a ceiling below the lease as it is now, compounded gains included, is refused, and a move from compound to sweep leaves the lease as it is.
+  - decision:D-270
+semantic_text: A change of a fief's settings that loosens any of them is a loosening whatever it tightens besides; a drawdown limit narrowed to exactly the fief's fall suspends it as one narrowed past it does; a suspended fief's settings are loosened only by its reactivation; a ceiling below the lease is refused with the whole change.
 rationale: Reason not stated beyond the decisions' own text
 origin:
   kind: agent
@@ -34,36 +33,36 @@ semantic_inventory:
       end: 193
     subjects:
       - fiefs.settings_change
-  - claim_key: CLAIM-012074EEE855634D
-    claim_text: a suspended fief's settings are only tightened that way and leave it suspended, and are loosened only by its reactivation, whose one approval carries its mode and settings
+  - claim_key: CLAIM-86767E708367DE62
+    claim_text: a suspended fief's settings are loosened only by its reactivation
     role: descriptive
     status: missing
     span:
       start: 195
-      end: 366
+      end: 260
     subjects:
       - fiefs.settings_change
-  - claim_key: CLAIM-5B01353D1CB49F5B
-    claim_text: a ceiling below the lease as it is now, compounded gains included, is refused, and a move from compound to sweep leaves the lease as it is
+  - claim_key: CLAIM-6A8D0943F1BB60CE
+    claim_text: a ceiling below the lease is refused with the whole change
     role: descriptive
     status: missing
     span:
-      start: 368
-      end: 506
+      start: 262
+      end: 320
     subjects:
       - fiefs.settings_change
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 38511c30cd1edad5ae334070010c46016bf5cc5f33c46d529c4de88e91490d4e
+semantic_source_hash: f849b4036d569b1ccfde01040f1892b1e553d71610e4e6a03a294c023b6b83cd
 logic_claims:
   - CLAIM-8820134B42C3011A
   - CLAIM-C0AF1D298EA12FFF
-  - CLAIM-012074EEE855634D
-  - CLAIM-5B01353D1CB49F5B
+  - CLAIM-86767E708367DE62
+  - CLAIM-6A8D0943F1BB60CE
 id: REQ-fiefs-settings-change
 type: req
 ---
-A change of a fief's settings that loosens any of them is a loosening whatever it tightens besides; a drawdown limit narrowed to exactly the fief's fall suspends it as one narrowed past it does; a suspended fief's settings are only tightened that way and leave it suspended, and are loosened only by its reactivation, whose one approval carries its mode and settings; a ceiling below the lease as it is now, compounded gains included, is refused, and a move from compound to sweep leaves the lease as it is.
+A change of a fief's settings that loosens any of them is a loosening whatever it tightens besides; a drawdown limit narrowed to exactly the fief's fall suspends it as one narrowed past it does; a suspended fief's settings are loosened only by its reactivation; a ceiling below the lease is refused with the whole change.
 
 ## Context
 
@@ -71,14 +70,12 @@ Reason not stated beyond the texts quoted below.
 
 ## Source
 
-> After a fief is approved, the owner can change its gains setting, its ceiling and its drawdown limit (D-237, D-246). Loosening one, which is a higher ceiling, sweep to compound or a wider drawdown limit, needs an approval (D-244); tightening one doesn't. A drawdown limit narrowed past where the fief already is suspends it at once.
+> After a fief is approved, the owner can change its gains setting, its ceiling and its drawdown limit (D-237, D-246). Loosening one, which is a higher ceiling, sweep to compound or a wider drawdown limit, needs an approval (D-244); tightening one doesn't. A drawdown limit narrowed past where the fief already is suspends it at once. A ceiling can't be set below the fief's current lease, which includes gains already compounded into it. A move from compound to sweep keeps the lease where it is; shrinking it is a lease change.
 >
 > Each fief has a gains setting. Sweep, the default: a sale's proceeds return to the fief up to its lease, and the rest goes back to the offensive sleeve. Compound: realized gains raise the lease up to a ceiling the owner sets when approving the fief, and above the ceiling they are swept. Losses and fees form one shortfall below the lease, which proceeds fill before anything is swept; an approved top-up fills it without raising the lease.
 >
-> Each fief has a drawdown limit, a percentage the owner sets. When the fief's value falls that far below its highest value so far, the fief is suspended and an attention item (D-130) offers the same separately confirmed sale. Nothing sells by itself.
+> Each fief has a drawdown limit, a percentage the owner sets. When the fief's value falls that far below its highest value so far, the fief is suspended and an attention item (D-130) offers the same separately confirmed sale. Nothing sells by itself. The limit is above 0 and at most 100%, and the approval form suggests 20%. At 100% only a fief that has lost everything is suspended. The fall is measured per unit (D-272).
 >
-> A mode change and intents already open. The gateway reads the fief's mode when it would route an intent, so an intent doesn't carry the mode it was sent under (D-235). Lowering applies at once to every intent not yet routed: to approve-each, a reserved intent waits for the owner; to draft-only, reserved and waiting intents are released. It doesn't touch orders already routed, which a kill stops. Raising never upgrades an intent already waiting. The account decides which modes a fief can have: manual only without a trading connection, approve-each and autotrade only with one. When an account gains a connection, the move out of manual is refused while any intent still waits, since only the owner knows which of them were placed by hand. Lowering a mode and tightening a setting (D-265) are allowed while a fief is suspended, and the owner's re-approval of a suspended fief (D-239) carries its mode and settings as one approval.
->
-> The ceiling and the lease. A ceiling can't be set below the fief's current lease, which includes gains already compounded into it. A move from compound to sweep keeps the lease where it is; shrinking it is a lease change.
+> While a fief is suspended, the owner can still lower its mode and tighten a setting (D-265). The owner's re-approval of a suspended fief (D-239) is one approval (D-244) that carries the fief's mode and settings.
 
-D-265, D-237, D-246, P-75, P-81, docs/DESIGN.md and docs/proposals/control-plane.md.
+D-265, D-237, D-246, D-270, docs/DESIGN.md and docs/proposals/control-plane.md.

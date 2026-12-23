@@ -76,7 +76,11 @@ func d249Order() map[execution.OrderState]map[execution.Event]execution.OrderSta
 			execution.EventLateFill: execution.OrderCancelled,
 			execution.EventCommit:   execution.OrderCommitted,
 		},
-		execution.OrderCommitted: {execution.EventReconcile: execution.OrderReconciled},
+		execution.OrderCommitted: {
+			execution.EventLateFill:  execution.OrderCommitted,
+			execution.EventReconcile: execution.OrderReconciled,
+		},
+		execution.OrderReconciled: {execution.EventLateFill: execution.OrderReconciled},
 	}
 }
 
@@ -185,8 +189,9 @@ func checkEdge[S ~string](t *testing.T, got S, err error, want S, allowed bool, 
 // TestTransitionCountsD249Edges guards the cross products above: the intent's
 // machine draws D-249's 10 edges in manual, approve_each and autotrade, 7 that end an intent under any mode, one outside the set
 // included, and 2 more in draft_only, which release what a higher mode left;
-// the order's machine draws 15, a late fill in cancelled and in filled among
-// them; their link 3 for each route; and the final states have none out.
+// the order's machine draws 17, a late fill in cancelled, filled, committed and
+// reconciled among them; their link 3 for each route; and no edge leads out of a
+// final state.
 func TestTransitionCountsD249Edges(t *testing.T) {
 	t.Parallel()
 	want := map[fiefs.Mode]int{
@@ -211,26 +216,27 @@ func TestTransitionCountsD249Edges(t *testing.T) {
 			t.Errorf("%s: %d linking edges; want 3", route, starts)
 		}
 	}
-	if orderEdges := countEdges(t, execution.OrderStates(), execution.OrderTransition); orderEdges != 15 {
-		t.Fatalf("%d order edges; want 15", orderEdges)
+	if orderEdges := countEdges(t, execution.OrderStates(), execution.OrderTransition); orderEdges != 17 {
+		t.Fatalf("%d order edges; want 17", orderEdges)
 	}
 }
 
 // countEdges counts the pairs of states and events transition allows, and
-// fails the test on an edge out of a final state.
+// fails the test on an edge that leads out of a final state to another one.
 func countEdges[S interface {
 	~string
 	Final() bool
-}, T any](t *testing.T, states []S, transition func(S, execution.Event) (T, error)) int {
+}](t *testing.T, states []S, transition func(S, execution.Event) (S, error)) int {
 	t.Helper()
 	allowed := 0
 	for _, from := range states {
 		for _, event := range execution.Events() {
-			if _, err := transition(from, event); err != nil {
+			to, err := transition(from, event)
+			if err != nil {
 				continue
 			}
 			allowed++
-			if from.Final() {
+			if from.Final() && to != from {
 				t.Errorf("final state %s has an edge out on %s", from, event)
 			}
 		}

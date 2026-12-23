@@ -34,7 +34,7 @@ const (
 	// units the fief holds.
 	RuleNoLeverage RuleID = "no-leverage"
 	// RuleMinimumLiquidity allows only an instrument whose average daily
-	// turnover is at least ParamMinTurnover (P-79).
+	// turnover is at least ParamMinTurnover (D-273).
 	RuleMinimumLiquidity RuleID = "minimum-liquidity"
 )
 
@@ -68,7 +68,7 @@ const builtInVersion = "1"
 const liquidityVersion = "2"
 
 // turnoverDays is how many completed trading days the minimum-liquidity rule
-// averages the turnover over (P-79).
+// averages the turnover over (D-273).
 const turnoverDays = 20
 
 // percentBase is the whole a percentage is a part of.
@@ -104,7 +104,7 @@ type TradingDay struct {
 }
 
 // Turnover is what an instrument traded on its market in its last 20 completed
-// trading days, a day's turnover being its volume times its close (P-79).
+// trading days, a day's turnover being its volume times its close (D-273).
 type Turnover struct {
 	// Days are those of the last 20 completed trading days whose volume is
 	// known, in any order. One with no volume is left out, never replaced by an
@@ -327,7 +327,7 @@ func noLeverage(params RuleParams) (verdict, error) {
 // compared without dividing: the days' turnover together is at least 20 times
 // the minimum. It denies with fewer days, or one it can't use (Turnover). A
 // minimum of zero switches the rule off: it allows every instrument and reads
-// no turnover (P-79).
+// no turnover (D-273).
 func minimumLiquidity(params RuleParams) (verdict, error) {
 	if err := params.only(ParamMinTurnover, ParamCurrency); err != nil {
 		return nil, err

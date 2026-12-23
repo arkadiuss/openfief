@@ -39,8 +39,8 @@ case "$cluster_kind" in
     ;;
 esac
 
-# registry:3.0.0 (distribution); the suite's signatures go to its referrers tag, since it has no Referrers API.
-registry_image='docker.io/library/registry:3.0.0@sha256:6c5666b861f3505b116bb9aa9b25175e71210414bd010d92035ff64018f9457e'
+# registry:3.1.5 (distribution); the suite's signatures go to its referrers tag, since it has no Referrers API.
+registry_image='docker.io/library/registry:3.1.5@sha256:4462e9291b968e7103f505f94c7613450e6939a5e74809470b3984353f116e8e'
 registry_container=openfief-e2e-registry
 registry_local=localhost:5000
 # Every manifest type the registry may hold, so it answers with the stored manifest's own digest.

@@ -41,7 +41,7 @@ func TestChangeSettings(t *testing.T) {
 	}{
 		{"nothing changes", sweeping(20), sweeping(20), false},
 		{"a wider drawdown limit", sweeping(20), sweeping(21), true},
-		{"a drawdown limit switched off", sweeping(20), sweeping(100), true},
+		{"a drawdown limit of 100%", sweeping(20), sweeping(100), true},
 		{"a narrower drawdown limit", sweeping(20), sweeping(19), false},
 		{"sweep to compound", sweeping(20), compounding(t, "5000", 20), true},
 		{"compound to sweep", compounding(t, "6000", 20), sweeping(20), false},
@@ -113,7 +113,7 @@ func TestNarrowedDrawdownLimitSuspendsAtOnce(t *testing.T) {
 
 // TestTighteningASuspendedFief checks that a suspended fief's settings are
 // tightened without an approval, keeping the state and the cause, even past its
-// fall (P-75).
+// fall (D-270).
 func TestTighteningASuspendedFief(t *testing.T) {
 	t.Parallel()
 	active := activeWith(t, &fiefs.Terms{Gains: fiefs.GainsCompound, Ceiling: pln(t, "6000"), DrawdownLimit: percent(20)})
@@ -130,7 +130,7 @@ func TestTighteningASuspendedFief(t *testing.T) {
 
 // TestLooseningASuspendedFief checks that a suspended fief's settings are never
 // loosened outside its reactivation, approved or not, whatever else the change
-// tightens (P-75).
+// tightens (D-270).
 func TestLooseningASuspendedFief(t *testing.T) {
 	t.Parallel()
 	active := activeWith(t, &fiefs.Terms{Gains: fiefs.GainsCompound, Ceiling: pln(t, "6000"), DrawdownLimit: percent(20)})
@@ -146,7 +146,7 @@ func TestLooseningASuspendedFief(t *testing.T) {
 
 // TestChangeSettingsRefuses checks what a change of settings refuses, approved
 // or not: settings a new fief couldn't have, a ceiling below the lease as it is
-// now, gains it compounded included, loosening a suspended fief's (P-75), and a
+// now, gains it compounded included, loosening a suspended fief's (D-270), and a
 // revoked fief.
 func TestChangeSettingsRefuses(t *testing.T) {
 	t.Parallel()
@@ -169,7 +169,7 @@ func TestChangeSettingsRefuses(t *testing.T) {
 		{"no drawdown limit", f, compounding(t, "6000", 0), fiefs.ErrInvalidFief},
 		{"a drawdown limit above 100", f, compounding(t, "6000", 101), fiefs.ErrInvalidFief},
 		{"loosening a suspended fief's", then(t)(f.Suspend(fiefs.SuspensionKill)), compounding(t, "6000", 21), fiefs.ErrNotActive},
-		{"a revoked fief", then(t)(f.Revoke()), compounding(t, "6000", 20), fiefs.ErrTransition},
+		{"a revoked fief", then(t)(f.Revoke(owner(t))), compounding(t, "6000", 20), fiefs.ErrTransition},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

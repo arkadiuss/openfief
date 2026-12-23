@@ -373,7 +373,9 @@ func buyPart(t *testing.T, f *ledgerFixture) {
 func revokeAndHandOver(t *testing.T, f *ledgerFixture) {
 	t.Helper()
 	ctx := t.Context()
-	out, err := f.ledger.Revoke(ctx, "fief-1")
+	owner, err := fiefs.NewOwnerActor("0123456789abcdef")
+	noErr(t, "the owner's session", err)
+	out, err := f.ledger.Revoke(ctx, "fief-1", owner)
 	noErr(t, "revoking", err)
 	if out.Fief != fiefs.StateRevoked || len(out.Cancel)+len(out.Released) != 0 {
 		t.Errorf("revoking left %+v, want no order to cancel", out)
@@ -857,7 +859,7 @@ func (f *ledgerFixture) sellAt(t *testing.T, fief fiefs.ID, id, price string) {
 }
 
 // TestModeFollowsTheAccountsConnection checks that each decision on a mode needs
-// one the account's trading connection allows (P-75), and keeps none that isn't.
+// one the account's trading connection allows (D-269), and keeps none that isn't.
 func TestModeFollowsTheAccountsConnection(t *testing.T) {
 	t.Parallel()
 	f := newLedgerFixture(t)
@@ -898,7 +900,7 @@ func TestModeFollowsTheAccountsConnection(t *testing.T) {
 }
 
 // TestManualIsLeftOnceNoIntentWaits checks that a fief leaves manual only after
-// the owner dealt with every intent they may have placed by hand (P-75).
+// the owner dealt with every intent they may have placed by hand (D-269).
 func TestManualIsLeftOnceNoIntentWaits(t *testing.T) {
 	t.Parallel()
 	f := newLedgerFixture(t)

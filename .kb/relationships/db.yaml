@@ -1266,3 +1266,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2f63d2d236f5
+  - type: depends_on
+    from: REQ-fiefs-reactivation-limit
+    to: REQ-decision-d267-2-limit-wider-than-the-fall-then
+    created_at: 2026-12-23T13:27:16.095Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f641f6684e7

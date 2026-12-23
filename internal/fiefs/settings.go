@@ -79,15 +79,17 @@ const (
 	// its fill.
 	ModeManual Mode = "manual"
 	// ModeApproveEach: every order waits for the owner's approval. The
-	// suggested default for a new fief (DefaultMode).
+	// approval form's suggestion for a new fief (SuggestedMode).
 	ModeApproveEach Mode = "approve_each"
 	// ModeAutotrade: orders within the lease and the rules go straight to
 	// routing.
 	ModeAutotrade Mode = "autotrade"
 )
 
-// DefaultMode is the mode suggested when the owner approves a new fief.
-const DefaultMode = ModeApproveEach
+// SuggestedMode is the mode the approval form of a new fief suggests (D-235).
+// Nothing applies it: the owner names the fief's mode, and Fief.Approve refuses
+// terms without one.
+const SuggestedMode = ModeApproveEach
 
 // Modes returns every mode, from the least autonomy to the most.
 func Modes() []Mode { return []Mode{ModeDraftOnly, ModeManual, ModeApproveEach, ModeAutotrade} }
@@ -103,7 +105,7 @@ func (m Mode) Raises(next Mode) bool {
 }
 
 // AllowedOn fails unless a fief of an account with the connection account can
-// have the mode (P-75): manual only without a trading connection, approve_each
+// have the mode (D-269): manual only without a trading connection, approve_each
 // and autotrade only with one, and draft_only with either. It fails with
 // ErrInvalidFief for a mode outside the set, ErrUnknownConnection for a
 // connection outside its own and ErrModeConnection for a pair the account
@@ -158,7 +160,7 @@ const suggestedDrawdownPercent = 20
 // SuggestedDrawdownLimit is the drawdown limit, 20%, the approval form of a
 // new fief starts with. It is a default of the form and not a decision:
 // nothing in this package applies it, and Fief.Approve refuses Terms without
-// a limit the owner confirmed (D-246, P-77).
+// a limit the owner confirmed (D-246).
 func SuggestedDrawdownLimit() kernel.Decimal {
 	return kernel.NewDecimal(suggestedDrawdownPercent, 0)
 }
@@ -185,8 +187,8 @@ type Terms struct {
 	// Account says whether the fief's account has a trading connection, which
 	// decides the modes it can have (Mode.AllowedOn).
 	Account Connection
-	// Mode is the fief's mode; empty takes DefaultMode, which an account with
-	// no trading connection refuses, so its mode is always named.
+	// Mode is the fief's mode. The owner always names it: empty is refused and
+	// never defaulted; a form may suggest SuggestedMode.
 	Mode Mode
 	// Gains is the fief's gains setting; empty takes GainsSweep.
 	Gains Gains
@@ -195,18 +197,15 @@ type Terms struct {
 	Ceiling kernel.Money
 	// DrawdownLimit is the fief's drawdown limit: the percentage below its
 	// peak value at which it is suspended (Fief.CheckDrawdown), above zero
-	// and at most 100, which switches it off (P-77). Every fief has one
+	// and at most 100, which only a fief that has lost everything reaches. Every fief has one
 	// (D-246), so zero is refused and never defaulted; a form may suggest SuggestedDrawdownLimit.
 	DrawdownLimit kernel.Decimal
 }
 
-// withDefaults returns t with its empty mode and gains setting defaulted,
-// checked against the lease l.
+// withDefaults returns t with its empty gains setting defaulted, checked
+// against the lease l.
 func (t *Terms) withDefaults(l Lease) (Terms, error) {
 	out := *t
-	if out.Mode == "" {
-		out.Mode = DefaultMode
-	}
 	if out.Gains == "" {
 		out.Gains = GainsSweep
 	}
