@@ -41,6 +41,11 @@ type PolicyDecision struct {
 	Rules         []RuleID
 	PolicyVersion string
 	Reservation   fiefs.ReservationID
+	// BandQuote is the quote the price band judged the intent against: the price,
+	// what it is and how old (P-71), the last close used during a session with no
+	// quote included. It is there when the band denied for the price's age too, and
+	// is the zero Quote when the policy has no price band or there was no quote.
+	BandQuote fiefs.Quote
 }
 
 // NewPolicyDecision returns a decision with no reservation. A deny names at
@@ -184,7 +189,12 @@ func (p *Policy) Evaluate(intent *Intent, state *RuleState) (PolicyDecision, err
 	if err != nil {
 		return PolicyDecision{}, err
 	}
-	return p.decide(rulings, func(r *ruling) bool { return r.outcome == OutcomeDeny || r.missing != "" })
+	d, err := p.decide(rulings, func(r *ruling) bool { return r.outcome == OutcomeDeny || r.missing != "" })
+	if err != nil {
+		return PolicyDecision{}, err
+	}
+	d.BandQuote = bandQuote(rulings, intent, state)
+	return d, nil
 }
 
 // EvaluateAtRouting evaluates p once more on an intent that waited for the owner,
@@ -222,7 +232,17 @@ func (p *Policy) EvaluateAtRouting(intent *Intent, s *RuleState) (PolicyDecision
 	if missing := missingOf(rulings); len(missing) > 0 && d.Outcome != OutcomeDeny {
 		return PolicyDecision{}, missing, nil
 	}
+	d.BandQuote = bandQuote(rulings, intent, s)
 	return d, nil, nil
+}
+
+// bandQuote returns the quote the price band among rulings judged the intent
+// against, and the zero Quote when none did.
+func bandQuote(rulings []ruling, i *Intent, s *RuleState) fiefs.Quote {
+	if !slices.ContainsFunc(rulings, func(r ruling) bool { return r.id == RulePriceBand && r.missing == "" }) {
+		return fiefs.Quote{}
+	}
+	return s.Quotes[i.Instrument]
 }
 
 // ruling is what one rule made of an intent: its outcome, or the data it lacked.

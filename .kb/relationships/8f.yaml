@@ -1091,3 +1091,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e763db235371
+  - type: implements
+    from: SYM-m1-execution-policy-policydecision
+    to: REQ-execution-band-quote-recorded
+    created_at: 2026-12-23T18:39:16.654Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc4f0469f6a7

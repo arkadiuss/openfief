@@ -4,10 +4,10 @@
   "sourceFile": "internal/execution/rules.go",
   "symbol": "priceBand",
   "verdict": "keeps",
-  "note": "The same six types, still pure functions over the intent, the fief and the prices in the state; allowList, limitOnly, noLeverage and rateLimit are only wrapped, and priceBand and minimumLiquidity now say that their data is missing instead of denying themselves.",
+  "note": "The same six types as pure functions: priceBand reads the price, what it is and its age from the quote in the state, with no clock or calendar of its own.",
   "statementHash": "sha256:1bbef71ddcc9fb967b68e508dccc043729c49831fd045151f2a156b111ec520f",
-  "codeHash": "sha256:f6961d6470a34d5fd63e55e2d9e90543f4d84a75b014d90c58bf3f7cba1ba780",
-  "startLine": 274,
-  "endLine": 300,
-  "recordedAt": "2026-12-23T18:32:44.951Z"
+  "codeHash": "sha256:2e39d475adfe244e414798f7150636d5957499fb8c4dd8d71d739963a1f5d89e",
+  "startLine": 280,
+  "endLine": 309,
+  "recordedAt": "2026-12-23T18:55:38.380Z"
 }

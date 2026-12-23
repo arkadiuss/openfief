@@ -1182,3 +1182,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-064648de8c50
+  - type: implements
+    from: SYM-m1-fiefs-pricing-quotebases
+    to: REQ-fiefs-latest-quote
+    created_at: 2026-12-23T18:38:32.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d440def2dcd
+  - type: covered_by
+    from: SYM-m1-fiefs-pricing-quotebases
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-23T18:38:32.191Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8751dde94039

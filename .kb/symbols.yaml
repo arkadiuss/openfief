@@ -259024,6 +259024,8 @@ symbols:
       - type: implements
         target: REQ-decision-d242-3-decision-names-rules-and-version
       - type: implements
+        target: REQ-execution-band-quote-recorded
+      - type: implements
         target: REQ-execution-policy-decision
   - id: SYM-m1-execution-policy-newpolicydecision
     title: NewPolicyDecision
@@ -265348,6 +265350,8 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-sellall
       - type: implements
+        target: REQ-fiefs-latest-quote
+      - type: implements
         target: REQ-fiefs-sale-price
   - id: SYM-m1-fiefs-pricing-quote-usable
     title: Quote.Usable
@@ -265361,6 +265365,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-sellall
+      - type: implements
+        target: REQ-fiefs-latest-quote
       - type: implements
         target: REQ-fiefs-sale-price
   - id: SYM-m1-fiefs-pricing-defaultsalepercent
@@ -266320,6 +266326,8 @@ symbols:
         target: REQ-decision-d243-1-price-band-measures-from-the-latest-quote
       - type: implements
         target: REQ-execution-rule-types
+      - type: implements
+        target: REQ-fiefs-latest-quote
   - id: SYM-m1-execution-rules-ratelimit
     title: rateLimit
     status: active
@@ -268941,3 +268949,118 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-execution-routing
+  - id: SYM-m1-fiefs-pricing-quotebasis
+    title: QuoteBasis
+    status: active
+    sourceFile: internal/fiefs/pricing.go
+    origin:
+      kind: agent
+      ref: Proposal P-71 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:38:21.674Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-sellall
+      - type: implements
+        target: REQ-fiefs-latest-quote
+  - id: SYM-m1-fiefs-pricing-quotebases
+    title: QuoteBases
+    status: active
+    sourceFile: internal/fiefs/pricing.go
+    origin:
+      kind: agent
+      ref: Proposal P-71 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:38:28.324Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-sellall
+      - type: implements
+        target: REQ-fiefs-latest-quote
+  - id: SYM-m1-fiefs-pricing-quote-wellformed
+    title: Quote.WellFormed
+    status: active
+    sourceFile: internal/fiefs/pricing.go
+    origin:
+      kind: agent
+      ref: Proposal P-71 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:38:35.958Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-sellall
+      - type: implements
+        target: REQ-fiefs-latest-quote
+  - id: SYM-m1-fiefs-pricing-quote-tooold
+    title: Quote.TooOld
+    status: active
+    sourceFile: internal/fiefs/pricing.go
+    origin:
+      kind: agent
+      ref: Proposal P-71 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:38:42.592Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-sellall
+      - type: implements
+        target: REQ-fiefs-latest-quote
+  - id: SYM-m1-execution-policy-bandquote
+    title: bandQuote
+    status: active
+    sourceFile: internal/execution/policy.go
+    origin:
+      kind: agent
+      ref: Proposal P-71 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:39:07.753Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-band-quote-recorded
+  - id: SYM-m1-execution-rules-test-policyof
+    title: policyOf
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-71 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:39:19.412Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-lastclose
+    title: lastClose
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-71 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:39:25.980Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-execution-rules-test-testdecisionrecordsthebandquote
+    title: TestDecisionRecordsTheBandQuote
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-71 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:39:33.013Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules
+  - id: SYM-m1-fiefs-sellall-test-testquoteusable
+    title: TestQuoteUsable
+    status: active
+    sourceFile: internal/fiefs/sellall_test.go
+    origin:
+      kind: agent
+      ref: Proposal P-71 in docs/proposals/control-plane.md (commit 40fc4243), with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T18:39:39.958Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-sellall

@@ -67,6 +67,10 @@ const builtInVersion = "1"
 // average of turnoverDays, where 1 read the last trading day alone.
 const liquidityVersion = "2"
 
+// bandVersion is the price-band rule's version: 2 since it measures from the last
+// close where the open session has no quote, as P-71 proposes.
+const bandVersion = "2"
+
 // turnoverDays is how many completed trading days the minimum-liquidity rule
 // averages the turnover over (D-273).
 const turnoverDays = 20
@@ -209,7 +213,7 @@ func builtIn() []builtInRule {
 	return []builtInRule{
 		{RuleAllowList, builtInVersion, allowList},
 		{RuleLimitOnly, builtInVersion, limitOnly},
-		{RulePriceBand, builtInVersion, priceBand},
+		{RulePriceBand, bandVersion, priceBand},
 		{RuleRateLimit, builtInVersion, rateLimit},
 		{RuleNoLeverage, builtInVersion, noLeverage},
 		{RuleMinimumLiquidity, liquidityVersion, minimumLiquidity},
@@ -269,8 +273,10 @@ func limitOnly(params RuleParams) (verdict, error) {
 // priceBand allows a limit price no further from the latest quote than the
 // width, above or below and for a buy or a sale; a limit exactly at an edge is
 // within it. The width is a percentage of the quote, compared without dividing:
-// |limit - quote| * 100 <= width * quote. With no quote from the current trading
-// day, or one in another currency than the limit, the quote is missing.
+// |limit - quote| * 100 <= width * quote. The quote is the latest price the
+// connector has, the last close included; one more than five trading days old
+// denies (P-71). With none, or one in another currency than the limit, the quote is
+// missing.
 func priceBand(params RuleParams) (verdict, error) {
 	if err := params.only(ParamWidthPercent); err != nil {
 		return nil, err
@@ -288,8 +294,11 @@ func priceBand(params RuleParams) (verdict, error) {
 			return false, nil
 		}
 		q, ok := s.Quotes[i.Instrument]
-		if !ok || !q.Usable() || !q.Price.Currency().Equal(i.Limit.Currency()) {
+		if !ok || !q.WellFormed() || !q.Price.Currency().Equal(i.Limit.Currency()) {
 			return false, &MissingDataError{Data: DataQuote}
+		}
+		if q.TooOld() {
+			return false, nil
 		}
 		gap := i.Limit.Amount().Sub(q.Price.Amount())
 		if gap.Sign() < 0 {

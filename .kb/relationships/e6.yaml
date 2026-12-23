@@ -1406,3 +1406,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5f761fbb5a64
+  - type: executable_for
+    from: SYM-m1-execution-rules-test-testdecisionrecordsthebandquote
+    to: TEST-execution-rules
+    created_at: 2026-12-23T18:39:36.880Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24e001f675d7

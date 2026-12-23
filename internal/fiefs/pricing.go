@@ -8,18 +8,49 @@ import (
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
-// ErrNoQuote reports a sale with no quote from the current trading day to
-// price it from, and no price the owner confirmed.
-var ErrNoQuote = errors.New("no quote from the current trading day")
+// ErrNoQuote reports a sale with no quote to price it from, or only one that is
+// too old (Quote.TooOld), and no price the owner confirmed.
+var ErrNoQuote = errors.New("no quote to price from")
 
-// Quote is an instrument's latest quote from the owner's own market-data
-// connector, delayed where that is what the connector serves (D-243).
+// QuoteBasis is what an instrument's latest price is, against its trading hours.
+type QuoteBasis string
+
+// The bases of a quote, a closed set.
+const (
+	// QuoteSession: a price from the trading session now open.
+	QuoteSession QuoteBasis = "session"
+	// QuoteLastClose: the last close, outside a session or before its first trade,
+	// which is the ordinary case every morning.
+	QuoteLastClose QuoteBasis = "last_close"
+	// QuoteLastCloseInSession: the last close, during a session the connector
+	// serves no price from. What prices an order then is undecided, and P-71
+	// proposes the last close, with the decision saying so.
+	QuoteLastCloseInSession QuoteBasis = "last_close_in_session"
+)
+
+// QuoteBases returns every basis of a quote.
+func QuoteBases() []QuoteBasis {
+	return []QuoteBasis{QuoteSession, QuoteLastClose, QuoteLastCloseInSession}
+}
+
+// maxQuoteAge is the oldest a quote may be, in trading days: a price more than
+// five trading days old is no quote (P-71).
+const maxQuoteAge = 5
+
+// Quote is an instrument's latest quote: the latest price the owner's own
+// market-data connector has, delayed where that is what the connector serves
+// (D-243, P-71). The caller knows the trading calendar and the hours, so it says
+// what the price is and how old; this package reads no clock.
 type Quote struct {
 	// Price is the price of one unit, positive.
 	Price kernel.Money
-	// CurrentTradingDay says the quote is from the instrument's current
-	// trading day. The caller knows the calendar; this package reads no clock.
-	CurrentTradingDay bool
+	// Basis is what the price is. A quote without one prices nothing.
+	Basis QuoteBasis
+	// AgeTradingDays is how old the price is: the number of the instrument's
+	// trading sessions that opened after the one the price is from. It is 0 for a
+	// price from the session now open and for the close of the latest session, and
+	// at least 1 for a last close used during a later session.
+	AgeTradingDays int
 	// Tick is the institution's smallest price step for the instrument at
 	// this price, in the quote's currency. Zero when it isn't known: a price
 	// worked out from the quote is then exact, on no tick, and the
@@ -27,12 +58,29 @@ type Quote struct {
 	Tick kernel.Decimal
 }
 
-// Usable says whether the quote can price an order: from the current trading
-// day, with a positive price in a currency. There is no fallback to an earlier
-// close, which is only proposed (P-71).
-func (q *Quote) Usable() bool {
-	return q.CurrentTradingDay && q.Price.Sign() > 0 && !q.Price.Currency().IsZero()
+// Usable says whether the quote can price an order: well formed and not too old.
+func (q *Quote) Usable() bool { return q.WellFormed() && !q.TooOld() }
+
+// WellFormed says whether the quote is one at all, however old: a positive price
+// in a currency, with a basis its age fits. The zero Quote isn't.
+func (q *Quote) WellFormed() bool {
+	if q.Price.Sign() <= 0 || q.Price.Currency().IsZero() {
+		return false
+	}
+	switch q.Basis {
+	case QuoteSession:
+		return q.AgeTradingDays == 0
+	case QuoteLastClose:
+		return q.AgeTradingDays >= 0
+	case QuoteLastCloseInSession:
+		return q.AgeTradingDays > 0
+	}
+	return false
 }
+
+// TooOld says whether the price is more than five trading days old, and so no
+// quote (P-71).
+func (q *Quote) TooOld() bool { return q.AgeTradingDays > maxQuoteAge }
 
 // defaultSalePercent is DefaultSalePercent's percentage.
 const defaultSalePercent = 3
@@ -82,8 +130,8 @@ func SalePrice(q *Quote, below kernel.Decimal) (kernel.Money, error) {
 
 // limitFor returns the limit price of the sale of in, by a fief whose lease is
 // in currency c: SalePrice of its quote, or, with no quote that prices it, the
-// price the owner confirmed for it, as it is. A quote prices it if it is from
-// the current trading day, positive, in c and with no negative tick. It fails
+// price the owner confirmed for it, as it is. A quote prices it if it is
+// Usable, in c and with no negative tick. It fails
 // with ErrNoQuote with neither, and with ErrInvalidAmount with both, since the
 // owner confirmed a price they were shown for want of a quote.
 func (r *SellAllRequest) limitFor(in ledger.Instrument, c kernel.Currency) (kernel.Money, error) {

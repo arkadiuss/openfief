@@ -109,7 +109,7 @@ func reserveFor(t *testing.T, f *fiefs.Fief, i *execution.Intent) fiefs.Fief {
 func TestApproveChecksTheRulesAgain(t *testing.T) {
 	t.Parallel()
 	moved := func(s *execution.RuleState) {
-		s.Quotes[instrument(t)] = fiefs.Quote{Price: pln(t, "90"), CurrentTradingDay: true}
+		s.Quotes[instrument(t)] = fiefs.Quote{Price: pln(t, "90"), Basis: fiefs.QuoteSession}
 	}
 	tests := []struct {
 		name   string
@@ -122,6 +122,12 @@ func TestApproveChecksTheRulesAgain(t *testing.T) {
 		{"past the rate limit since", execution.SideBuy, func(s *execution.RuleState) { s.Activity = ago(0, 0, 0) }, nil},
 		{"the agent's intents not read", execution.SideBuy, func(s *execution.RuleState) { s.Activity, s.Now = nil, time.Time{} }, nil},
 		{"the quote moved past the band", execution.SideBuy, moved, []execution.RuleID{execution.RulePriceBand}},
+		{"the last close, the session without a quote", execution.SideBuy, func(s *execution.RuleState) {
+			s.Quotes[instrument(t)] = lastClose(t, fiefs.QuoteLastCloseInSession, 1)
+		}, nil},
+		{"a price six trading days old", execution.SideBuy, func(s *execution.RuleState) {
+			s.Quotes[instrument(t)] = lastClose(t, fiefs.QuoteLastCloseInSession, 6)
+		}, []execution.RuleID{execution.RulePriceBand}},
 		{"the quote moved, and no turnover", execution.SideSell, func(s *execution.RuleState) {
 			moved(s)
 			s.Turnovers = nil
@@ -141,7 +147,7 @@ func TestApproveChecksTheRulesAgain(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			checkSecondDecision(t, i, &got, tt.denied)
+			checkSecondDecision(t, i, s, &got, tt.denied)
 			if _, open := s.Fief.Budget.Reservation("res-1"); !open {
 				t.Error("the evaluation released the caller's reservation")
 			}
@@ -166,7 +172,7 @@ func TestApproveWithMissingData(t *testing.T) {
 	}{
 		"no quote": {func(s *execution.RuleState) { s.Quotes = nil }, []execution.Missing{quote}},
 		"a quote in another currency": {func(s *execution.RuleState) {
-			s.Quotes[instrument(t)] = fiefs.Quote{Price: inUSD(t, "100"), CurrentTradingDay: true}
+			s.Quotes[instrument(t)] = fiefs.Quote{Price: inUSD(t, "100"), Basis: fiefs.QuoteSession}
 		}, []execution.Missing{quote}},
 		"no turnover": {func(s *execution.RuleState) { s.Turnovers = nil }, []execution.Missing{turnover}},
 		"neither":     {func(s *execution.RuleState) { s.Quotes, s.Turnovers = nil, nil }, []execution.Missing{quote, turnover}},
@@ -189,7 +195,7 @@ func TestApproveWithMissingData(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			checkSecondDecision(t, i, &again, nil)
+			checkSecondDecision(t, i, complete, &again, nil)
 		})
 	}
 }
@@ -201,11 +207,11 @@ func rulesAgain() []execution.RuleID {
 
 // checkSecondDecision checks what approving before did: routed under an allow of
 // every rule but the rate limit, or released under a deny naming denied, the first
-// decision kept.
-func checkSecondDecision(t *testing.T, before *execution.Intent, result *execution.ApprovalResult, denied []execution.RuleID) {
+// decision kept, and the band's quote that of now.
+func checkSecondDecision(t *testing.T, before *execution.Intent, now *execution.RuleState, result *execution.ApprovalResult, denied []execution.RuleID) {
 	t.Helper()
 	got := &result.Intent
-	want := execution.PolicyDecision{Outcome: execution.OutcomeAllow, Rules: rulesAgain(), PolicyVersion: "policy-12"}
+	want := execution.PolicyDecision{Outcome: execution.OutcomeAllow, Rules: rulesAgain(), PolicyVersion: "policy-12", BandQuote: now.Quotes[before.Instrument]}
 	came, state, route := execution.ApprovalRouted, execution.StateRouted, execution.RouteBroker
 	if denied != nil {
 		want.Outcome, want.Rules = execution.OutcomeDeny, denied
@@ -241,7 +247,7 @@ func TestApproveCountsOtherReservations(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	checkSecondDecision(t, i, &got, []execution.RuleID{execution.RuleNoLeverage})
+	checkSecondDecision(t, i, s, &got, []execution.RuleID{execution.RuleNoLeverage})
 }
 
 // TestApproveFailsClosed checks that an evaluation that can't be made routes

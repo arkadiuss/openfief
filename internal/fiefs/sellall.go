@@ -29,8 +29,7 @@ type SellAllRequest struct {
 	BelowPercent kernel.Decimal
 	// Quotes is the latest quote of each holding that has one.
 	Quotes map[ledger.Instrument]Quote
-	// Confirmed is, for a holding with no quote from the current trading day
-	// alone, the limit price the owner was shown and explicitly confirmed,
+	// Confirmed is, for a holding with no quote that prices it alone, the limit price the owner was shown and explicitly confirmed,
 	// used as it is, with nothing taken off. It is never filled in for them.
 	Confirmed map[ledger.Instrument]kernel.Money
 }

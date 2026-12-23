@@ -1476,3 +1476,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-021ce076748e
+  - type: implements
+    from: SYM-m1-execution-rules-priceband
+    to: REQ-fiefs-latest-quote
+    created_at: 2026-12-23T18:39:05.088Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96b15dc47d62
