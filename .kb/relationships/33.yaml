@@ -1217,3 +1217,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-07e6b4567a06
+  - type: relates_to
+    from: REQ-identity-approval-used-once
+    to: REQ-decision-d276-5-signature-used-once-kept-as-evidence
+    created_at: 2026-12-23T21:45:59.279Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e7f3762f483

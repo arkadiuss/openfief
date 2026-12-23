@@ -269094,6 +269094,8 @@ symbols:
       - type: covered_by
         target: TEST-identity-approval-domain
       - type: implements
+        target: REQ-decision-d244-3-approvals-expire
+      - type: implements
         target: REQ-identity-approval-expires
   - id: SYM-approval-identity-approval-approvalrequest-challenge
     title: ApprovalRequest.Challenge
@@ -269107,6 +269109,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-decision-d244-1-signature-bound-to-the-exact-change
       - type: implements
         target: REQ-identity-approval-binds-content
   - id: SYM-approval-identity-approval-micros
@@ -269278,6 +269282,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-decision-d276-5-signature-used-once-kept-as-evidence
       - type: implements
         target: REQ-identity-approval-used-once
   - id: SYM-approval-identity-approval-approval-drop
@@ -269845,6 +269851,8 @@ symbols:
       - type: covered_by
         target: TEST-identity-approval-app
       - type: implements
+        target: REQ-decision-d276-4-any-change-makes-a-new-request
+      - type: implements
         target: REQ-identity-approval-changed-content
   - id: SYM-approval-identity-app-approvals-approvals-use
     title: Approvals.Use
@@ -270055,6 +270063,8 @@ symbols:
       - type: covered_by
         target: TEST-identity-approval-app
       - type: implements
+        target: REQ-decision-d244-1-signature-bound-to-the-exact-change
+      - type: implements
         target: REQ-identity-approval-owner-passkey-only
   - id: SYM-approval-identity-app-ownerapprovals-signedapproval
     title: signedApproval
@@ -270097,6 +270107,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-identity-approval-app
+      - type: implements
+        target: REQ-decision-d276-5-signature-used-once-kept-as-evidence
       - type: implements
         target: REQ-identity-approval-owner-passkey-only
   - id: SYM-approval-identity-app-ownerapprovals-auth-decide

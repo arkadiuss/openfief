@@ -916,3 +916,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ce31559a28ba
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-storeapproval
+    to: REQ-decision-d276-5-signature-used-once-kept-as-evidence
+    created_at: 2026-12-23T21:40:36.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-594c1c8c541d

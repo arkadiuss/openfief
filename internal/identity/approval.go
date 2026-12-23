@@ -136,7 +136,8 @@ func isApprovalName(s string) bool {
 }
 
 // ApprovalLifetimes are the kinds of approval there are and how long a request
-// of each lives at most (P-84: not decided, so nothing here has a default).
+// of each lives at most. D-276 says how long each kind does; the consumers name
+// their kinds, so nothing here has a default.
 // Zero means that the consumer says when each request expires, as it does for
 // an order, which lives until the trading session it would trade in closes.
 type ApprovalLifetimes map[ApprovalKind]time.Duration

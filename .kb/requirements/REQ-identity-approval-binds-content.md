@@ -28,6 +28,16 @@ logic_claims:
   - CLAIM-75D2E298A6E80F1B
 id: REQ-identity-approval-binds-content
 type: req
+pair_reviews:
+  - with: REQ-decision-d244-1-signature-bound-to-the-exact-change
+    verdict: no_conflict
+    separated_by: 'how the core meets the decision, by what it hashes beside the content, against: the author''s own words on where, in which session and over what an approval is signed; everything the first adds makes the signature good for less, never for more'
+    claims:
+      - claim_key: CLAIM-75D2E298A6E80F1B
+      - claim_key: CLAIM-1FD0100E16DFCD43
+    origin:
+      kind: agent
+      ref: Agent's review of the pair as it was recorded, not shown to the author, 2026-12-23
 ---
 The owner's passkey signature on an approval must be over the hash of the request's ID, kind, subject, exact content and times and a nonce of the ceremony, so that it approves no other request, nor the same content asked for again.
 

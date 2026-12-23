@@ -1441,3 +1441,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3a694656a775
+  - type: implements
+    from: SYM-approval-identity-approval-approvalrequest-expiredat
+    to: REQ-decision-d244-3-approvals-expire
+    created_at: 2026-12-23T21:40:16.072Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52dc5bab56c0

@@ -5,13 +5,13 @@ firmness: exploratory
 tags:
   - approvals
   - decision:D-244
-  - P-84
+  - decision:D-276
 semantic_text: A request's content must never change; a new request for the same kind and subject must supersede the one that is open, or approved and not used, so that at most one of them can lead to a change.
-rationale: D-244 binds the approval to the exact change, so what changed was not approved. P-84, a proposal, says changed content is a new request; superseding an approval not used yet too is the agent's reading.
+rationale: D-276 makes any change to what is asked a new request. That the new one ends the pending one, also when it was approved and not used, is the agent's reading.
 origin:
   kind: agent
-  ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
-  recorded_at: '2026-12-23T17:32:55.435Z'
+  ref: design-decisions, docs/DESIGN.md at 9c839c5b, with the coordinator session's brief for approvals, 2026-12-23
+  recorded_at: '2026-12-23T21:39:28.512Z'
 semantic_inventory:
   - claim_key: CLAIM-9DDA1D8E56E31861
     claim_text: A request's content must never change
@@ -39,15 +39,26 @@ logic_claims:
   - CLAIM-3644B9AA0B25AF1D
 id: REQ-identity-approval-changed-content
 type: req
+pair_reviews:
+  - with: REQ-decision-d276-4-any-change-makes-a-new-request
+    verdict: no_conflict
+    separated_by: 'that a request never changes and what a new one does to the pending one, against: the author''s own words that any change makes a new request; ending the pending one is added and takes nothing from it'
+    claims:
+      - claim_key: CLAIM-9DDA1D8E56E31861
+      - claim_key: CLAIM-3644B9AA0B25AF1D
+      - claim_key: CLAIM-DB87106BABE9E718
+    origin:
+      kind: agent
+      ref: Agent's review of the pair as it was recorded, not shown to the author, 2026-12-23
 ---
 A request's content must never change; a new request for the same kind and subject must supersede the one that is open, or approved and not used, so that at most one of them can lead to a change.
 
 ## Context
 
-D-244 binds the approval to the exact change, so what changed was not approved. P-84, a proposal, says changed content is a new request; superseding an approval not used yet too is the agent's reading.
+D-276 makes any change to what is asked a new request. That the new one ends the pending one, also when it was approved and not used, is the agent's reading.
 
 ## Source
 
-> Approvals happen in the built-in UI, in an owner session, with a passkey signature (D-26) bound to the hash of the exact intent or change.
+> Any change to what is asked makes a new request, since the signature covers its exact hash.
 
-D-244, docs/DESIGN.md. P-84, docs/proposals, not decided.
+D-276, docs/DESIGN.md.

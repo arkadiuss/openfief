@@ -42,8 +42,8 @@ type authConfig struct {
 	// marker in the database.
 	DemoSessions bool
 	// ApprovalKinds are the kinds of approval the core serves (D-244). No flag
-	// sets them, and serve leaves them empty: until a session that only just
-	// signed in can't add a passkey (D-183), the built-in UI could approve
+	// sets them, and serve leaves them empty: until adding a passkey takes a
+	// signature by one the owner has (D-183), the built-in UI could approve
 	// without the owner (docs/concepts/identity.md, "Approvals").
 	ApprovalKinds identityapp.ApprovalKinds
 }

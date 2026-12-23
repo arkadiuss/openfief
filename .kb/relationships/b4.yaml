@@ -1350,3 +1350,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0fb6de1d5b7b
+  - type: specified_by
+    from: REQ-decision-d276-5-signature-used-once-kept-as-evidence
+    to: SCEN-identity-approval-used-once
+    created_at: 2026-12-23T21:39:55.602Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4050303f7af
+  - type: specified_by
+    from: REQ-decision-d276-5-signature-used-once-kept-as-evidence
+    to: SCEN-identity-approval-rules-checked-again
+    created_at: 2026-12-23T21:39:55.726Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80fac4453cbe
+  - type: specified_by
+    from: REQ-decision-d276-5-signature-used-once-kept-as-evidence
+    to: SCEN-identity-approval-verifiable-later
+    created_at: 2026-12-23T21:39:55.865Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3239445047f5

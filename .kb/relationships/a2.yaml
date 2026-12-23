@@ -1210,3 +1210,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b7916279b382
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-request
+    to: REQ-decision-d276-4-any-change-makes-a-new-request
+    created_at: 2026-12-23T21:40:22.804Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-454110f22aaf

@@ -27,7 +27,9 @@ type ApprovalKinds map[identity.ApprovalKind]ApprovalRules
 // ApprovalRules is what the context that asks for one kind says of it.
 type ApprovalRules struct {
 	// Lifetime is how long a request lives at most; zero has the context say
-	// when each one expires (identity.ApprovalLifetimes).
+	// when each one expires (identity.ApprovalLifetimes). D-276 sets it: seven
+	// days for a new fief, a lease change, a mode change and a looser setting,
+	// and for an order the context says, since only it knows the session.
 	Lifetime time.Duration
 	// MaxPending is how many requests of the kind may be pending at once; zero is
 	// DefaultMaxPending.
