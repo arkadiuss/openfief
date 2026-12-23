@@ -11,7 +11,7 @@ covers:
 
 Every OpenFief release, an alpha included, ships everything an install needs as assets of its GitHub release, its database included, and the first release is an alpha. This guide installs one on a cluster of your own, with synthetic or real data, and checks every file and image it runs against the identity of OpenFief's release pipeline, or against a pinned checksum, before anything reaches the cluster.
 
-An alpha is a GitHub pre-release, so the releases page lists it, but `latest` never points at it: name its version. The examples use `2026.11.0-alpha.1`; use the version you are installing.
+An alpha is a GitHub pre-release, so the releases page lists it, but `latest` never points at it: name its version. The examples use `2026.11.0-alpha.3`; use the version you are installing.
 
 | Asset | What it is |
 |---|---|
@@ -46,7 +46,7 @@ flowchart LR
 ## 1. Download the assets
 
 ```bash
-VERSION=2026.11.0-alpha.2
+VERSION=2026.11.0-alpha.3
 OS=linux     # or darwin
 ARCH=amd64   # or arm64
 gh release download "$VERSION" --repo arkadiuss/openfief \
@@ -148,10 +148,10 @@ SpiceDB answers authorization by default, and the install file runs it next to t
 
 ## 6. Install the built-in UI
 
-The UI is a plugin like any other ([Built-in UI](../concepts/ui.md)), and the passkey pages are its pages, so install it before the first passkey. The CLI embeds the release's catalog, which pins each first-party plugin to the digest the release signed (D-88). The catalog keeps every release's entries, and the CLI refuses a name that several versions share rather than pick one (D-90), so `openfief plugin install ui` lists each version with its image instead of installing. Install the one of your `$VERSION` by that image: the CLI finds the catalog entry that pins its digest and verifies it as it would by name. For 2026.11.0-alpha.2 that is:
+The UI is a plugin like any other ([Built-in UI](../concepts/ui.md)), and the passkey pages are its pages, so install it before the first passkey. The CLI embeds the release's catalog, which pins each first-party plugin to the digest the release signed (D-88). The catalog keeps every release's entries, and the CLI refuses a name that several versions share rather than pick one (D-90), so name the version you are installing:
 
 ```bash
-openfief plugin install ghcr.io/arkadiuss/openfief/ui@sha256:22c5ecdeec0a19dea1d94176410741d4d7c591b7e45e54cf145a102a909636db
+openfief plugin install ui --version "$VERSION"
 ```
 
 It shows what the UI's signed manifest requests and asks you to confirm.
@@ -229,7 +229,7 @@ OpenFief's end-to-end tests run this upgrade, on k3s and on kind, from the publi
 ## What next
 
 - [Expose OpenFief](expose.md): reach the install from your browser and scripts without a port-forward.
-- [Import an XTB account](xtb.md), and the other connectors in the catalog, with `openfief plugin install`, by the image the CLI lists for your version when the name is shared ([Plugins](../concepts/plugins.md)).
+- [Import an XTB account](xtb.md), and the other connectors in the catalog, with `openfief plugin install <name> --version "$VERSION"` ([Plugins](../concepts/plugins.md)).
 - [Script the read API](read-api.md).
 
 OpenFief's release pipeline runs these same steps, 1 to 7, against every release it publishes, on a fresh kind cluster with the release's own assets ([Delivery pipeline](../dev/pipeline.md#releases)).
