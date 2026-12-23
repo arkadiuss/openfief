@@ -67,7 +67,7 @@ func TestBudgetFollowsD236(t *testing.T) {
 			name: "a partial fill moves its cost and fee from reserved to the holdings' cost and the shortfall",
 			run: func(t *testing.T, b fiefs.Budget) (fiefs.Budget, kernel.Money) {
 				t.Helper()
-				b = must(t)(b.Reserve("i-1", notional(t, "1010"), noFees()))
+				b = must(t)(b.Reserve("i-1", buyReservation(t, 10, "100", "10"), noFees()))
 				b, _ = mustBook(t)(b.Commit("i-1", purchase(t, 4, "400", "4"), minFee()))
 				return b, kernel.Money{}
 			},
@@ -77,7 +77,7 @@ func TestBudgetFollowsD236(t *testing.T) {
 			name: "cancelling after a partial fill releases only the unfilled remainder",
 			run: func(t *testing.T, b fiefs.Budget) (fiefs.Budget, kernel.Money) {
 				t.Helper()
-				b = must(t)(b.Reserve("i-1", notional(t, "1010"), noFees()))
+				b = must(t)(b.Reserve("i-1", buyReservation(t, 10, "100", "10"), noFees()))
 				b, _ = mustBook(t)(b.Commit("i-1", purchase(t, 4, "400", "4"), minFee()))
 				return mustRelease(t)(b.Release("i-1")), kernel.Money{}
 			},
@@ -87,7 +87,7 @@ func TestBudgetFollowsD236(t *testing.T) {
 			name: "a final fill below the limit leaves the price improvement to release",
 			run: func(t *testing.T, b fiefs.Budget) (fiefs.Budget, kernel.Money) {
 				t.Helper()
-				b = must(t)(b.Reserve("i-1", notional(t, "1010"), noFees()))
+				b = must(t)(b.Reserve("i-1", buyReservation(t, 10, "100", "10"), noFees()))
 				b, _ = mustBook(t)(b.Commit("i-1", purchase(t, 4, "400", "4"), minFee()))
 				b, _ = mustBook(t)(b.Commit("i-1", purchase(t, 6, "590", "6"), minFee()))
 				return mustRelease(t)(b.Release("i-1")), kernel.Money{}
@@ -350,7 +350,7 @@ func TestBudgetBooksBreaches(t *testing.T) {
 		}, []fiefs.Breach{fiefs.BreachPastReservation}, "100.01"},
 		{"a buy that passes the lease", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
 			t.Helper()
-			b = must(t)(b.Reserve("i-1", notional(t, "5000"), noFees()))
+			b = must(t)(b.Reserve("i-1", buyReservation(t, 50, "100", "0"), noFees()))
 			return mustBook(t)(b.Commit("i-1", purchase(t, 50, "5000", "1"), minFee()))
 		}, []fiefs.Breach{fiefs.BreachPastReservation, fiefs.BreachPastLease}, "5001"},
 		{"a buy the caller found past its limit", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
@@ -442,8 +442,9 @@ func TestBudgetBooksBreaches(t *testing.T) {
 			b = must(t)(b.Reserve("i-1", notional(t, "100"), noFees()))
 			p := purchase(t, 2, "50", "0")
 			p.Breaches = []fiefs.Breach{fiefs.BreachPastOrder}
+			// The unit past the reservation reserves its own exit fee, 10 PLN.
 			return mustBook(t)(b.Commit("i-1", p, minFee()))
-		}, []fiefs.Breach{fiefs.BreachPastOrder, fiefs.BreachPastReservation}, "100"},
+		}, []fiefs.Breach{fiefs.BreachPastOrder, fiefs.BreachPastReservation}, "110"},
 		{"a buy of more units than its reservation held, for less than it held", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
 			t.Helper()
 			b = must(t)(b.Reserve("i-1", buyReservation(t, 5, "100", "0"), noFees()))

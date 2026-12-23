@@ -4,10 +4,10 @@
   "sourceFile": "internal/fiefs/fill.go",
   "symbol": "Budget.Commit",
   "verdict": "keeps",
-  "note": "A buy with a reservation moves its exit-fee reserve to the holding exactly as before. A fill whose reservation is already released has none left to move, as units past a reservation had before, and is a breach that suspends the fief.",
+  "note": "The reserve a buy holds moves to the holding as before, and units a fill buys past the reservation, or after it is gone, now get theirs when the fill is booked, so every unit held has one.",
   "statementHash": "sha256:0ef2b8667a783d604c2887d34c045a9b29d411dd164c430119ab9feb4f689ad7",
-  "codeHash": "sha256:36f0d16e9639fddf4519e4fd77e49e750ac158f56aa036de92e8c32477db6a08",
-  "startLine": 233,
-  "endLine": 263,
-  "recordedAt": "2026-12-23T14:10:11.412Z"
+  "codeHash": "sha256:2148c98cbf6321699fa6a8df2776c46f9f2fe52ff5c7cb4152a4100610d599ce",
+  "startLine": 238,
+  "endLine": 272,
+  "recordedAt": "2026-12-23T15:14:28.300Z"
 }

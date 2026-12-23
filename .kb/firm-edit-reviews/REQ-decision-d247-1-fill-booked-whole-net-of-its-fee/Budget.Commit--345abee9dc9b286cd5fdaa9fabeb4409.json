@@ -4,10 +4,10 @@
   "sourceFile": "internal/fiefs/fill.go",
   "symbol": "Budget.Commit",
   "verdict": "keeps",
-  "note": "Every fill is booked whole with its fee as before; one with no reservation left or no readable fee schedule now is too, instead of being refused.",
+  "note": "Every fill is still booked whole, with its fee in the shortfall; only the exit-fee reserve of units past the reservation is new.",
   "statementHash": "sha256:2cd5ec7769a837a10990ceca24a0e6fc361732e04d49b53fee087ecba6921fc6",
-  "codeHash": "sha256:36f0d16e9639fddf4519e4fd77e49e750ac158f56aa036de92e8c32477db6a08",
-  "startLine": 233,
-  "endLine": 263,
-  "recordedAt": "2026-12-23T14:10:11.412Z"
+  "codeHash": "sha256:2148c98cbf6321699fa6a8df2776c46f9f2fe52ff5c7cb4152a4100610d599ce",
+  "startLine": 238,
+  "endLine": 272,
+  "recordedAt": "2026-12-23T15:14:28.300Z"
 }

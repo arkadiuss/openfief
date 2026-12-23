@@ -1406,3 +1406,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3a8dc2ec4fec
+  - type: executable_for
+    from: SYM-m1-fiefs-overbuy-test-overitslease
+    to: TEST-fiefs-overbuy
+    created_at: 2026-12-23T15:08:46.468Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ade73ab8bd0b
