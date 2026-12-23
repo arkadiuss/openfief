@@ -147,6 +147,26 @@ func (s *Store) Save(ctx context.Context, p *app.Placed, at time.Time) error {
 	return err
 }
 
+// KeepUnbooked adds u, unless its intent has a row of that fill.
+func (s *Store) KeepUnbooked(ctx context.Context, u *app.UnbookedFill, at time.Time) (bool, error) {
+	i, f := &u.Intent, &u.Fill
+	n, err := nums(f.Quantity.Decimal(), f.Price.Amount(), f.Fee.Amount())
+	if err != nil {
+		return false, err
+	}
+	tag, err := s.db.Exec(ctx, `
+		INSERT INTO execution.unbooked_fill (
+			account_id, execution_id, intent_id, why, fief_id, broker_order_id, side, isin, symbol, units, price, fee, currency, filled_at, kept_at)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)
+		ON CONFLICT (account_id, execution_id, intent_id) DO NOTHING`,
+		string(u.Account), string(f.ID), string(i.ID), string(u.Why), string(i.Fief), string(u.Order), string(i.Side),
+		i.Instrument.ISIN.String(), i.Instrument.Symbol, n[0], n[1], n[2], f.Price.Currency().String(), f.At, at)
+	if err != nil {
+		return false, fmt.Errorf("writing the fill: %w", err)
+	}
+	return tag.RowsAffected() == 1, nil
+}
+
 // readIntents reads intents with their decision, order and fills. Numbers are
 // read as text: they are exact, and JSON's aren't.
 const readIntents = `
@@ -202,6 +222,7 @@ func (s *Store) queueOrder(ctx context.Context, b *pgx.Batch, o *execution.Order
 			intent_id, account_id, broker_order_id, units, limit_price, state, confirmed_filled, for_reconciler, created_at, changed_at)
 		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $9)
 		ON CONFLICT (intent_id) DO UPDATE SET
+			account_id = EXCLUDED.account_id, broker_order_id = EXCLUDED.broker_order_id,
 			state = EXCLUDED.state, confirmed_filled = EXCLUDED.confirmed_filled, for_reconciler = EXCLUDED.for_reconciler, changed_at = EXCLUDED.changed_at`,
 		string(o.Intent), string(o.Account), string(o.BrokerID), n[0], n[1], string(o.State), n[2], o.ForReconciler, at)
 	var stored int

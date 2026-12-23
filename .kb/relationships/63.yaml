@@ -1063,3 +1063,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7177885c54a8
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-fills-test-testacceptancekeepstheorderafillstarted
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T15:45:44.283Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5cb283bfb04b

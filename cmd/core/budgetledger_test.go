@@ -269,12 +269,32 @@ func (f *ledgerFixture) submit(t *testing.T, fief fiefs.ID, id string, side exec
 // broker accept its order.
 func (f *ledgerFixture) place(t *testing.T, fief fiefs.ID, id string, side execution.Side, n int64) execution.IntentID {
 	t.Helper()
+	i := f.route(t, fief, id, side, n)
+	_, err := f.ledger.Accept(t.Context(), i.ID, orderOf(&i))
+	noErr(t, "accepting", err)
+	return i.ID
+}
+
+// route submits an intent of a fief in autotrade mode and routes it.
+func (f *ledgerFixture) route(t *testing.T, fief fiefs.ID, id string, side execution.Side, n int64) execution.Intent {
+	t.Helper()
 	i := f.submit(t, fief, id, side, n)
 	_, err := f.ledger.Route(t.Context(), i.ID)
 	noErr(t, "routing", err)
-	_, err = f.ledger.Accept(t.Context(), i.ID, &execution.Order{BrokerID: execution.BrokerOrderID("order-" + id), Account: "account-1", Quantity: i.Quantity, Limit: i.Limit})
-	noErr(t, "accepting", err)
-	return i.ID
+	return i
+}
+
+// orderOf is the order the broker made of the intent i on account-1.
+func orderOf(i *execution.Intent) *execution.Order {
+	return &execution.Order{BrokerID: "order-" + execution.BrokerOrderID(i.ID), Account: "account-1", Quantity: i.Quantity, Limit: i.Limit}
+}
+
+// fill reports a fill of the intent id's order.
+func (f *ledgerFixture) fill(t *testing.T, id execution.IntentID, fill *execution.Fill) (executionapp.Booked, error) {
+	t.Helper()
+	p, err := executionpg.New(joined(f.pool)).Intent(t.Context(), id)
+	noErr(t, "reading the intent", err)
+	return f.ledger.Fill(t.Context(), id, orderOf(&p.Intent), fill) //nolint:wrapcheck // the test reads the ledger's own error
 }
 
 // fillOf is a fill of n units at 100 PLN, charged 1 PLN.
@@ -287,7 +307,7 @@ func (f *ledgerFixture) fillOf(t *testing.T, id string, n int64) *execution.Fill
 func (f *ledgerFixture) buy(t *testing.T, fief fiefs.ID, id string, n int64) {
 	t.Helper()
 	i := f.place(t, fief, id, execution.SideBuy, n)
-	_, err := f.ledger.Fill(t.Context(), i, f.fillOf(t, "exec-"+id, n))
+	_, err := f.fill(t, i, f.fillOf(t, "exec-"+id, n))
 	noErr(t, "filling", err)
 	_, err = f.ledger.Settle(t.Context(), i)
 	noErr(t, "settling", err)
@@ -356,10 +376,10 @@ func buyPart(t *testing.T, f *ledgerFixture) {
 	}
 	_, err := f.ledger.Approve(ctx, "buy-1", ownerApproval)
 	noErr(t, "approving the intent", err)
-	_, err = f.ledger.Accept(ctx, "buy-1", &execution.Order{BrokerID: "order-1", Account: "account-1", Quantity: i.Quantity, Limit: i.Limit})
+	_, err = f.ledger.Accept(ctx, "buy-1", orderOf(&i))
 	noErr(t, "accepting", err)
 	for _, id := range []string{"exec-1", "exec-1"} {
-		_, err = f.ledger.Fill(ctx, "buy-1", f.fillOf(t, id, 6))
+		_, err = f.fill(t, "buy-1", f.fillOf(t, id, 6))
 		noErr(t, "filling", err)
 	}
 	_, err = f.ledger.ConfirmCancel(ctx, "buy-1", executionapp.Cancellation{Event: execution.EventCancel, Filled: quantity(6)})
@@ -433,7 +453,7 @@ func TestSaleBooksItsLotsAndReleasesItsExitFeeReserve(t *testing.T) {
 	if r := f.get(t, "fief-1"); r.Fief.Budget.FreeUnits(f.in).Sign() != 0 {
 		t.Error("units are free to sell again while a sale holds all of them")
 	}
-	_, err := f.ledger.Fill(t.Context(), i, f.fillOf(t, "exec-s", 10))
+	_, err := f.fill(t, i, f.fillOf(t, "exec-s", 10))
 	noErr(t, "filling the sale", err)
 	_, err = f.ledger.Settle(t.Context(), i)
 	noErr(t, "settling the sale", err)
@@ -441,9 +461,9 @@ func TestSaleBooksItsLotsAndReleasesItsExitFeeReserve(t *testing.T) {
 	if len(r.Lots) != 0 || r.Fief.Budget.Usage().Cost.Sign() != 0 {
 		t.Errorf("sold whole, the fief still has %d lots or a cost (usage was %s, is %s)", len(r.Lots), before, f.usage(t, "fief-1"))
 	}
-	_, err = f.ledger.Fill(t.Context(), i, f.fillOf(t, "exec-buy-1", 1))
-	if !errors.Is(err, fiefsapp.ErrFillElsewhere) && !errors.Is(err, execution.ErrTransition) {
-		t.Errorf("a fill ID of another order: %v, want it refused", err)
+	_, err = f.fill(t, i, f.fillOf(t, "exec-buy-1", 1))
+	if !errors.Is(err, fiefsapp.ErrFillElsewhere) {
+		t.Errorf("a fill ID of another order: %v, want ErrFillElsewhere", err)
 	}
 }
 
@@ -456,7 +476,7 @@ func TestFillBookedToAnotherOrderIsRefused(t *testing.T) {
 	for fief, id := range map[fiefs.ID]string{"fief-1": "buy-2", "fief-2": "buy-3"} {
 		i := f.place(t, fief, id, execution.SideBuy, 1)
 		before := f.usage(t, fief)
-		if _, err := f.ledger.Fill(t.Context(), i, f.fillOf(t, "exec-buy-1", 1)); !errors.Is(err, fiefsapp.ErrFillElsewhere) {
+		if _, err := f.fill(t, i, f.fillOf(t, "exec-buy-1", 1)); !errors.Is(err, fiefsapp.ErrFillElsewhere) {
 			t.Errorf("%s: %v, want ErrFillElsewhere", fief, err)
 		}
 		if after := f.usage(t, fief); after != before {
@@ -527,8 +547,8 @@ func TestFailureAnywhereChangesNothing(t *testing.T) {
 		"the fees can't be read":        {source: "fees", do: submit, want: executionapp.ErrUnavailable},
 		"a reservation's event":         {event: "intent.reserved", do: submit, want: errOutboxDown},
 		"a fill's event": {event: "fill.booked", want: errOutboxDown, do: func() error {
-			_, err := f.ledger.Fill(t.Context(), placed, f.fillOf(t, "exec-1", 1))
-			return err //nolint:wrapcheck // the test reads the ledger's own error
+			_, err := f.fill(t, placed, f.fillOf(t, "exec-1", 1))
+			return err
 		}},
 		"a kill's last event": {event: "fief.suspend", want: errOutboxDown, do: func() error {
 			_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"})
@@ -555,7 +575,7 @@ func TestFailureAnywhereChangesNothing(t *testing.T) {
 // confirmed cancel, a fill and a kill, asks nothing that may be down (D-248).
 func TestExitsWorkWhileTheSourcesAreDown(t *testing.T) {
 	t.Parallel()
-	for _, down := range []string{"policy", "market", "fees", "cash"} {
+	for _, down := range []string{"policy", "market", "fees", "cash", "value"} {
 		t.Run(down, func(t *testing.T) {
 			t.Parallel()
 			f := newLedgerFixture(t)
@@ -563,7 +583,7 @@ func TestExitsWorkWhileTheSourcesAreDown(t *testing.T) {
 			i := f.place(t, "fief-1", "buy-1", execution.SideBuy, 3)
 			waiting := f.submit(t, "fief-1", "buy-2", execution.SideBuy, 3)
 			f.sources.down = down
-			_, err := f.ledger.Fill(t.Context(), i, f.fillOf(t, "exec-1", 1))
+			_, err := f.fill(t, i, f.fillOf(t, "exec-1", 1))
 			noErr(t, "filling", err)
 			out, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Sleeve: "sleeve-1"})
 			noErr(t, "killing", err)
@@ -590,7 +610,7 @@ func TestBreachingFillSuspendsTheFiefAndReleasesItsWaitingIntents(t *testing.T) 
 	f.submit(t, "fief-1", "buy-2", execution.SideBuy, 1)
 	fill := f.fillOf(t, "exec-1", 2)
 	fill.Price = zloty(t, "120")
-	out, err := f.ledger.Fill(t.Context(), i, fill)
+	out, err := f.fill(t, i, fill)
 	noErr(t, "filling", err)
 	if out.Fief != fiefs.StateSuspended || !slices.Equal(out.Released, []execution.IntentID{"buy-2"}) || len(out.Cancel) != 0 {
 		t.Errorf("the breach left %+v, want the fief suspended, buy-2 released and nothing to cancel", out.Outcome)
@@ -722,6 +742,7 @@ func TestConstraintsRefuseWhatTheDomainNeverWrites(t *testing.T) {
 		"DELETE FROM fiefs.booking",
 		"UPDATE execution.fill SET units = 5",
 		"INSERT INTO execution.fill SELECT execution_id, intent_id, 2, units, price, fee, filled_at, booked_at FROM execution.fill",
+		"INSERT INTO execution.unbooked_fill SELECT 'account-1', execution_id, intent_id, 'lost', 'fief-1', 'order-1', 'buy', '', '', 1, 1, 0, 'PLN', now(), now() FROM execution.fill",
 		"UPDATE execution.policy_decision SET outcome = 'deny'",
 		"UPDATE execution.intent SET units = 0",
 		"DELETE FROM execution.intent",
@@ -879,11 +900,11 @@ func (f *ledgerFixture) sellAt(t *testing.T, fief fiefs.ID, id, price string) {
 	noErr(t, "submitting the sale", err)
 	_, err = f.ledger.Route(t.Context(), i.ID)
 	noErr(t, "routing the sale", err)
-	_, err = f.ledger.Accept(t.Context(), i.ID, &execution.Order{BrokerID: execution.BrokerOrderID("order-sell-" + id), Account: "account-1", Quantity: i.Quantity, Limit: i.Limit})
+	_, err = f.ledger.Accept(t.Context(), i.ID, orderOf(&i))
 	noErr(t, "accepting the sale", err)
 	fill := f.fillOf(t, "exec-sell-"+id, 10)
 	fill.Price = zloty(t, price)
-	_, err = f.ledger.Fill(t.Context(), i.ID, fill)
+	_, err = f.fill(t, i.ID, fill)
 	noErr(t, "filling the sale", err)
 	_, err = f.ledger.Settle(t.Context(), i.ID)
 	noErr(t, "settling the sale", err)
@@ -1041,7 +1062,7 @@ func (f *ledgerFixture) sweep(t *testing.T, id string) {
 	i := f.place(t, "fief-1", id, execution.SideSell, 10)
 	fill := f.fillOf(t, "exec-"+id, 10)
 	fill.Price = zloty(t, "120")
-	booked, err := f.ledger.Fill(t.Context(), i, fill)
+	booked, err := f.fill(t, i, fill)
 	noErr(t, "filling", err)
 	if !booked.Unvalued || booked.Booking.Swept.Sign() <= 0 {
 		t.Error("the fill's sweep isn't said to have no value")

@@ -70,6 +70,30 @@ CREATE TABLE execution.fill (
     UNIQUE (intent_id, seq)
 );
 
+-- The fills no fief took, each with all that booking it to the account's ledger takes: those of a fief handed over or
+-- closed, which are the account's own and are in fill too, with their order, and those of an intent never routed, which
+-- the reconciler has to explain (D-247). One of the latter kept under a wrong intent never stands in the way of the
+-- right one's, so the intent is part of the key.
+CREATE TABLE execution.unbooked_fill (
+    account_id      text NOT NULL CHECK (account_id <> ''),
+    execution_id    text NOT NULL CHECK (execution_id <> ''),
+    intent_id       text NOT NULL REFERENCES execution.intent (intent_id),
+    why             text NOT NULL CHECK (why IN ('outside_fief', 'unexplained')),
+    fief_id         text NOT NULL CHECK (fief_id <> ''),
+    broker_order_id text NOT NULL CHECK (broker_order_id <> ''),
+    side            text NOT NULL CHECK (side IN ('buy', 'sell')),
+    isin            text NOT NULL,
+    symbol          text NOT NULL,
+    units           execution.units  NOT NULL CHECK (units > 0),
+    price           execution.amount NOT NULL CHECK (price > 0),
+    fee             execution.amount NOT NULL,
+    currency        text NOT NULL CHECK (currency ~ '^[A-Z]{3}$'),
+    filled_at       timestamptz NOT NULL,
+    kept_at         timestamptz NOT NULL,
+    PRIMARY KEY (account_id, execution_id, intent_id)
+);
+CREATE UNIQUE INDEX unbooked_fill_outside_once ON execution.unbooked_fill (account_id, execution_id) WHERE why = 'outside_fief';
+
 -- What happened is never changed or removed, as in the ledger schema: a trigger binds every role, the owner included.
 CREATE FUNCTION execution.refuse_change() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
@@ -80,6 +104,8 @@ $$;
 CREATE TRIGGER policy_decision_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON execution.policy_decision
     FOR EACH STATEMENT EXECUTE FUNCTION execution.refuse_change();
 CREATE TRIGGER fill_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON execution.fill
+    FOR EACH STATEMENT EXECUTE FUNCTION execution.refuse_change();
+CREATE TRIGGER unbooked_fill_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON execution.unbooked_fill
     FOR EACH STATEMENT EXECUTE FUNCTION execution.refuse_change();
 CREATE TRIGGER intent_stays BEFORE DELETE OR TRUNCATE ON execution.intent
     FOR EACH STATEMENT EXECUTE FUNCTION execution.refuse_change();

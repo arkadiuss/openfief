@@ -28,8 +28,9 @@ var (
 	ErrUnknownIntent = errors.New("unknown intent")
 	// ErrIntentExists reports an intent sent under an ID that is taken.
 	ErrIntentExists = errors.New("the intent already exists")
-	// ErrNoOrder reports a fill or a settlement of an intent with no order: the
-	// broker's acceptance is recorded first (BudgetLedger.Accept).
+	// ErrNoOrder reports a settlement of an intent with no order, or a cancel
+	// that confirms units filled of one: what the broker did is recorded first
+	// (BudgetLedger.Accept, BudgetLedger.Fill).
 	ErrNoOrder = errors.New("the intent has no order")
 	// ErrUnavailable reports an intent refused because what it is checked
 	// against, the rules, the market data or the fees, can't be read now
@@ -47,6 +48,30 @@ type Placed struct {
 // filled there: it is over, or its order is confirmed done.
 func (p *Placed) done() bool {
 	return p.Intent.State != execution.StateRouted || (p.Order != nil && p.Order.Confirmed())
+}
+
+// Why says why no fief took a fill.
+type Why string
+
+// The reasons, a closed set.
+const (
+	// WhyOutsideFief: the fief is handed over or closed, so the fill belongs to
+	// the account, outside any fief, and needs an attention item (D-247).
+	WhyOutsideFief Why = "outside_fief"
+	// WhyUnexplained: its intent was never routed, so no order of it can be at
+	// the broker. The reconciler has to explain it.
+	WhyUnexplained Why = "unexplained"
+)
+
+// UnbookedFill is a fill no fief took, kept with all that booking it to the
+// account's ledger takes: the account, the broker's order it names, and the
+// intent with its fief, side and instrument. Nothing books it there yet.
+type UnbookedFill struct {
+	Why     Why
+	Intent  execution.Intent
+	Account ledger.AccountID
+	Order   execution.BrokerOrderID
+	Fill    execution.Fill
 }
 
 // Store keeps the intents, their policy decisions, orders and fills. Its
@@ -71,6 +96,9 @@ type Store interface {
 	// fills. It fails with fiefsapp.ErrFillElsewhere for a fill whose execution
 	// ID is booked to another order.
 	Save(ctx context.Context, p *Placed, at time.Time) error
+	// KeepUnbooked stores a fill no fief took, and says whether it did: false
+	// for one it has for the same intent already.
+	KeepUnbooked(ctx context.Context, u *UnbookedFill, at time.Time) (bool, error)
 }
 
 // Fiefs is what the use cases need of the fiefs' store
@@ -138,4 +166,11 @@ type Outcome struct {
 	// The caller raises it: until fiefsapp.Fiefs.ValueFlow or ValueFlows gives it
 	// one, nothing that needs the fief's peak goes through.
 	Unvalued bool
+	// OutsideFief says that a fill came for a fief handed over or closed. It is
+	// kept as the account's, outside any fief (UnbookedFill), and the caller
+	// raises an attention item (D-247).
+	OutsideFief bool
+	// Unexplained says that a fill came for an intent never routed. It is kept
+	// for the reconciler (UnbookedFill) and booked nowhere.
+	Unexplained bool
 }

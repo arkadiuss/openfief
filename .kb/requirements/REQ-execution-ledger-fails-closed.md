@@ -5,16 +5,17 @@ firmness: exploratory
 tags:
   - control-plane
   - decision:D-241
+  - decision:D-247
   - decision:D-248
 origin:
   kind: agent
   ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-  recorded_at: '2026-12-23T11:55:52.477Z'
-semantic_text: A change of the budget ledger and its events are stored together or not at all; an intent whose rules, market data or fees cannot be read is refused; a kill and a confirmed cancel need none of them, and a fill needs the fees only when it takes more than its reservation held.
-rationale: Every failure fails closed, and exits keep working (D-248).
+  recorded_at: '2026-12-23T15:44:06.467Z'
+semantic_text: A change of the budget ledger and its events are stored together or not at all; an intent whose rules, market data or fees cannot be read is refused; a kill, a confirmed cancel and a fill need none of them.
+rationale: Every failure fails closed, and exits keep working (D-248), and a fill is always booked (D-247).
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: e7cf04c362ee43ec4bff328eea0932ce3b29564f05e76041021319e4a20ed712
+semantic_source_hash: 6acfa244bc033c9128373bbfeff0e4c05741e8f2c30080e4519c31b60b92b853
 semantic_inventory:
   - claim_key: CLAIM-492CA9240F7864D4
     claim_text: A change of the budget ledger and its events are stored together or not at all
@@ -34,27 +35,27 @@ semantic_inventory:
       end: 148
     subjects:
       - execution.ledger_fails_closed
-  - claim_key: CLAIM-870AD51B28349126
-    claim_text: a kill and a confirmed cancel need none of them, and a fill needs the fees only when it takes more than its reservation held
-    role: normative
-    status: ontology_gap
+  - claim_key: CLAIM-678D3C17D2F2CA5A
+    claim_text: a kill, a confirmed cancel and a fill need none of them
+    role: descriptive
+    status: missing
     span:
       start: 150
-      end: 274
+      end: 205
     subjects:
       - execution.ledger_fails_closed
 logic_claims:
   - CLAIM-492CA9240F7864D4
   - CLAIM-38B8AEE5AACED19D
-  - CLAIM-870AD51B28349126
+  - CLAIM-678D3C17D2F2CA5A
 id: REQ-execution-ledger-fails-closed
 type: req
 ---
-A change of the budget ledger and its events are stored together or not at all; an intent whose rules, market data or fees cannot be read is refused; a kill and a confirmed cancel need none of them, and a fill needs the fees only when it takes more than its reservation held.
+A change of the budget ledger and its events are stored together or not at all; an intent whose rules, market data or fees cannot be read is refused; a kill, a confirmed cancel and a fill need none of them.
 
 ## Context
 
-Every failure fails closed, and exits keep working (D-248). This requirement is exploratory: it records how the implementation reads the decisions its tags name, for the author to confirm or change.
+Every failure fails closed, and exits keep working (D-248), and a fill is always booked (D-247). This requirement is exploratory: it records how the implementation reads the decisions its tags name, for the author to confirm or change.
 
 ## Source
 

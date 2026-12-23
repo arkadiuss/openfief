@@ -1,5 +1,5 @@
 ---
-title: A fill is booked to its order, its fief's budget and its lots in one transaction, once, whatever arrives at the same time
+title: A fill is booked to its order, its fief's budget and its lots in one transaction, once, whatever arrives at the same time and whenever it comes
 status: open
 firmness: exploratory
 tags:
@@ -9,20 +9,29 @@ tags:
 origin:
   kind: agent
   ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-  recorded_at: '2026-12-23T11:55:50.886Z'
-semantic_text: A fill is booked to its order, its fief's budget and its lots in one transaction, once, whatever arrives at the same time; one booked to another order is refused.
-rationale: Fills are keyed by the broker's execution ID and booked once (D-247), and a cancel's confirmation can cross them (D-249).
+  recorded_at: '2026-12-23T15:44:04.563Z'
+semantic_text: A fill is booked to its order, its fief's budget and its lots in one transaction, once, whatever arrives at the same time and whenever it comes; one that no fief can take is kept apart once, with what booking it to its account needs, and its caller is told; one booked to another order is refused.
+rationale: A fill is always booked, keyed by the broker's execution ID, and one for a fief that is over belongs to its account (D-247), and a cancel's confirmation can cross it (D-249).
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 4b38ddc0434c04c3a958ec8b245f5be1cb428da95fce33ec3601230c8e71db88
+semantic_source_hash: 381db1a9cfd9a5d28d41db73d8ba230f6465a9a59ee37040d469fc1badaab1ad
 semantic_inventory:
-  - claim_key: CLAIM-07301B20DC377261
-    claim_text: A fill is booked to its order, its fief's budget and its lots in one transaction, once, whatever arrives at the same time
+  - claim_key: CLAIM-520B46D134FD894A
+    claim_text: A fill is booked to its order, its fief's budget and its lots in one transaction, once, whatever arrives at the same time and whenever it comes
     role: descriptive
     status: missing
     span:
       start: 0
-      end: 121
+      end: 143
+    subjects:
+      - execution.fill_booking_transaction
+  - claim_key: CLAIM-F876429F5E27070D
+    claim_text: one that no fief can take is kept apart once, with what booking it to its account needs, and its caller is told
+    role: descriptive
+    status: missing
+    span:
+      start: 145
+      end: 256
     subjects:
       - execution.fill_booking_transaction
   - claim_key: CLAIM-88DA2C85A742E7E2
@@ -30,21 +39,22 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 123
-      end: 161
+      start: 258
+      end: 296
     subjects:
       - execution.fill_booking_transaction
 logic_claims:
-  - CLAIM-07301B20DC377261
+  - CLAIM-520B46D134FD894A
+  - CLAIM-F876429F5E27070D
   - CLAIM-88DA2C85A742E7E2
 id: REQ-execution-fill-booked-in-one-transaction
 type: req
 ---
-A fill is booked to its order, its fief's budget and its lots in one transaction, once, whatever arrives at the same time; one booked to another order is refused.
+A fill is booked to its order, its fief's budget and its lots in one transaction, once, whatever arrives at the same time and whenever it comes; one that no fief can take is kept apart once, with what booking it to its account needs, and its caller is told; one booked to another order is refused.
 
 ## Context
 
-Fills are keyed by the broker's execution ID and booked once (D-247), and a cancel's confirmation can cross them (D-249). This requirement is exploratory: it records how the implementation reads the decisions its tags name, for the author to confirm or change.
+A fill is always booked, keyed by the broker's execution ID, and one for a fief that is over belongs to its account (D-247), and a cancel's confirmation can cross it (D-249). This requirement is exploratory: it records how the implementation reads the decisions its tags name, for the author to confirm or change.
 
 ## Source
 

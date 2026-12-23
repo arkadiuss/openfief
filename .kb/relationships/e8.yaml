@@ -1182,3 +1182,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1b4b893d7e78
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-fills-test-revoked
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T15:45:23.572Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42ceda2f2801

@@ -54,9 +54,18 @@ func (l *BudgetLedger) BrokerReject(ctx context.Context, id execution.IntentID) 
 	})
 }
 
-// Accept records the working order the broker accepted for a routed intent.
+// Accept records the working order the broker accepted for a routed intent. The
+// acceptance of an order that a fill started already (Fill), or a repeated one,
+// changes nothing: the intent keeps the order it has.
 func (l *BudgetLedger) Accept(ctx context.Context, id execution.IntentID, o *execution.Order) (Outcome, error) {
 	return l.onIntent(ctx, id, func(s *step, p *Placed) error {
+		if o.Account == "" {
+			return fmt.Errorf("%w: it names no account", execution.ErrInvalidOrder)
+		}
+		if p.Order != nil && p.Order.BrokerID == o.BrokerID && p.Order.Account == o.Account {
+			s.same = true
+			return nil
+		}
 		if p.Order != nil {
 			return &execution.OrderTransitionError{From: p.Order.State, Event: execution.EventBrokerAccept}
 		}
@@ -80,17 +89,26 @@ type Booked struct {
 
 // Fill books a fill of the intent's order (D-247): against the order, the
 // fief's budget and its lots at once. A fill is the broker's fact, so it is
-// booked in whatever state the fief is, and one that breaches suspends the fief
-// (Outcome). One whose execution ID is booked to this order already changes
-// nothing; one booked to another order fails with fiefsapp.ErrFillElsewhere.
+// booked whatever became of the fief, the intent and the order by then, also
+// with the fee schedule unreadable, and one that breaches suspends the fief
+// (Outcome). o is the broker's order the fill names, with its account, as Accept
+// takes it: an intent with no order yet gets that one (execution.Intent.Fill).
 //
-// It fails and stores nothing only when it can't be booked at all, so the
-// gateway reports it again. The fee schedule is needed only for a fill that took
-// more than its reservation held. What the fill swept moves the fief's peak
+// Two kinds of fill no fief can take are kept apart (UnbookedFill): one of a
+// fief handed over or closed (Outcome.OutsideFief), and one of an intent that
+// was never routed (Outcome.Unexplained).
+//
+// One whose execution ID is booked to this order already changes nothing; one
+// booked to another order of the account fails with fiefsapp.ErrFillElsewhere.
+// Only what is no fill of this order fails otherwise, with
+// execution.ErrInvalidFill or execution.ErrInvalidOrder. What the fill swept moves the fief's peak
 // (D-272), but a fill never waits for a valuation: the sweep is given its value
 // once the fill is stored, and Outcome.Unvalued says when it couldn't be.
-func (l *BudgetLedger) Fill(ctx context.Context, id execution.IntentID, f *execution.Fill) (Booked, error) {
-	var booked Booked
+func (l *BudgetLedger) Fill(ctx context.Context, id execution.IntentID, o *execution.Order, f *execution.Fill) (Booked, error) {
+	var (
+		booked   Booked
+		unbooked *UnbookedFill
+	)
 	fief, err := l.store.Fief(ctx, id)
 	if err != nil {
 		return Booked{}, fmt.Errorf("booking a fill: %w", err)
@@ -101,10 +119,17 @@ func (l *BudgetLedger) Fill(ctx context.Context, id execution.IntentID, f *execu
 		if bad != nil {
 			return fmt.Errorf("reading the intent: %w", bad)
 		}
-		return s.bookOrder(&p, f, fees, &booked)
+		if failed := s.bookOrder(&p, o, f, fees, &booked); failed != nil {
+			return failed
+		}
+		unbooked = s.unbooked
+		return l.keepUnbooked(ctx, s, &booked)
 	})
 	if err != nil {
 		return Booked{}, fmt.Errorf("booking a fill: %w", err)
+	}
+	if unbooked != nil && !booked.Repeated {
+		booked.OutsideFief, booked.Unexplained = unbooked.Why == WhyOutsideFief, unbooked.Why == WhyUnexplained
 	}
 	if booked.Booking.Swept.Sign() > 0 {
 		booked.Unvalued = l.values.ValueFlows(ctx, fief) != nil
@@ -112,25 +137,76 @@ func (l *BudgetLedger) Fill(ctx context.Context, id execution.IntentID, f *execu
 	return booked, nil
 }
 
-// bookOrder books the fill f to p's order and to the fief, unless the order has
-// it already, and says in booked what it did.
-func (s *step) bookOrder(p *Placed, f *execution.Fill, fees fiefs.FeeSchedule, booked *Booked) error {
-	if p.Order == nil {
-		return ErrNoOrder
+// keepUnbooked stores the fill the step left unbooked, if it did.
+func (l *BudgetLedger) keepUnbooked(ctx context.Context, s *step, booked *Booked) error {
+	if s.unbooked == nil {
+		return nil
 	}
-	order, found, err := p.Order.Fill(f)
+	kept, err := l.store.KeepUnbooked(ctx, s.unbooked, l.now().UTC())
+	if err != nil {
+		return fmt.Errorf("keeping a fill no fief takes: %w", err)
+	}
+	s.same, booked.Repeated = !kept, !kept
+	return nil
+}
+
+// checkReport checks what a report of a fill has to say besides what the domain
+// checks: the account and the broker's order, which key it, and its time, which
+// dates its lot.
+func checkReport(o *execution.Order, f *execution.Fill) error {
+	switch {
+	case o.Account == "" || o.BrokerID == "":
+		return fmt.Errorf("%w: a fill names its account and the broker's order", execution.ErrInvalidOrder)
+	case f.At.IsZero():
+		return fmt.Errorf("%w: a fill needs its time", execution.ErrInvalidFill)
+	}
+	return nil
+}
+
+// bookOrder books the fill f of the broker's order o to p's order and to the
+// fief, unless the order has it already, and says in booked what it did. One no
+// fief can take is left in s.unbooked.
+func (s *step) bookOrder(p *Placed, o *execution.Order, f *execution.Fill, fees fiefs.FeeSchedule, booked *Booked) error {
+	order, found, err := p.fill(o, f)
 	if err != nil {
 		return fmt.Errorf("filling the order: %w", err)
 	}
-	if found.Repeated {
+	switch {
+	case found.Repeated:
 		s.same, booked.Repeated = true, true
+		return nil
+	case found.Unexplained:
+		s.unbooked = &UnbookedFill{Why: WhyUnexplained, Intent: p.Intent, Account: o.Account, Order: o.BrokerID, Fill: *f}
 		return nil
 	}
 	if booked.Booking, err = s.book(&p.Intent, f, found.Breaches, fees); err != nil {
 		return err
 	}
+	if booked.Booking.OutsideFief {
+		s.unbooked = &UnbookedFill{Why: WhyOutsideFief, Intent: p.Intent, Account: o.Account, Order: o.BrokerID, Fill: *f}
+	}
 	s.changed = append(s.changed, Placed{Intent: p.Intent, Order: &order})
 	return nil
+}
+
+// fill books the fill f of the broker's order o to p's order, or starts the
+// order with it (execution.Intent.Fill). An order cancelled before the broker
+// accepted it learns here which one it was.
+func (p *Placed) fill(o *execution.Order, f *execution.Fill) (execution.Order, execution.FillBooking, error) {
+	if err := checkReport(o, f); err != nil {
+		return execution.Order{}, execution.FillBooking{}, err
+	}
+	if p.Order == nil {
+		return p.Intent.Fill(o, f) //nolint:wrapcheck // the caller says what failed
+	}
+	order := *p.Order
+	if order.BrokerID == "" {
+		order.BrokerID, order.Account = o.BrokerID, o.Account
+	}
+	if order.BrokerID != o.BrokerID || order.Account != o.Account {
+		return execution.Order{}, execution.FillBooking{}, fmt.Errorf("%w: the fill is of another order than the intent's", execution.ErrInvalidOrder)
+	}
+	return order.Fill(f) //nolint:wrapcheck // the caller says what failed
 }
 
 // book books the fill f of i, with the breaches the order found, to the fief's
@@ -164,6 +240,9 @@ func (s *step) book(i *execution.Intent, f *execution.Fill, breaches []fiefs.Bre
 	case booking.Repeated:
 		// The order doesn't have it, so another of the fief's orders does.
 		return fiefs.Booking{}, fiefsapp.ErrFillElsewhere
+	case booking.OutsideFief:
+		s.lots = s.was.Lots
+		return booking, nil
 	}
 	s.fill = &fiefsapp.Fill{ID: f.ID, Reservation: i.Decision.Reservation, Booking: booking}
 	return booking, nil
@@ -173,14 +252,15 @@ func (s *step) book(i *execution.Intent, f *execution.Fill, breaches []fiefs.Bre
 func dayOf(at time.Time) (kernel.Date, error) {
 	at = at.UTC()
 	d, err := kernel.NewDate(at.Year(), at.Month(), at.Day())
-	if err != nil || at.IsZero() {
-		return kernel.Date{}, fmt.Errorf("%w: a fill needs its time", execution.ErrInvalidFill)
+	if err != nil {
+		return kernel.Date{}, fmt.Errorf("%w: the day it was made: %w", execution.ErrInvalidFill, err)
 	}
 	return d, nil
 }
 
 // feesOrNone returns the fief's fee schedule, or one that fails whenever it is
-// asked, so an unreadable schedule stops only a fill that needs it.
+// asked: a fill that needs it is then booked with its fee unchecked
+// (fiefs.BreachFeeNotChecked).
 func (l *BudgetLedger) feesOrNone(ctx context.Context, fief fiefs.ID) fiefs.FeeSchedule { //nolint:ireturn // the port's own type
 	fees, err := l.sources.Fees(ctx, fief)
 	if err != nil {
@@ -269,8 +349,9 @@ func (c *Cancellation) apply(p *Placed) (execution.Order, []fiefs.Breach, error)
 
 // Settle ends a filled or cancelled order once every fill the broker confirmed
 // is booked, and releases what its reservation still holds
-// (execution.Order.Commit). No fill can be booked to the order afterwards, so
-// when to settle is the caller's to decide.
+// (execution.Order.Commit). A fill reported afterwards is still booked, but as
+// one the order had no room and the fief no reservation for, so it suspends the
+// fief (D-247): when to settle is the caller's to decide.
 func (l *BudgetLedger) Settle(ctx context.Context, id execution.IntentID) (Outcome, error) {
 	return l.onIntent(ctx, id, func(s *step, p *Placed) error {
 		if p.Order == nil {

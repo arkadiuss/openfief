@@ -1287,3 +1287,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0dfa415705f5
+  - type: implements
+    from: SYM-m1-execution-app-ports-unbookedfill
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T15:46:26.497Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3fe2af7d5ba0
+  - type: covered_by
+    from: SYM-m1-execution-app-ports-unbookedfill
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T15:46:26.518Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af299aae4add

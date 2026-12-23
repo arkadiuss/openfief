@@ -111,7 +111,7 @@ CREATE INDEX booking_fief ON fiefs.booking (fief_id);
 CREATE TABLE fiefs.breach (
     fief_id      text    NOT NULL REFERENCES fiefs.fief (fief_id),
     seq          integer NOT NULL CHECK (seq >= 1),
-    kind         text    NOT NULL CHECK (kind IN ('past_limit', 'past_order', 'past_reservation', 'past_lease', 'past_holdings', 'past_fee_schedule')),
+    kind         text    NOT NULL CHECK (kind IN ('past_limit', 'past_order', 'past_reservation', 'past_lease', 'past_holdings', 'past_fee_schedule', 'fee_not_checked')),
     execution_id text    NOT NULL,
     raised_at    timestamptz NOT NULL,
     PRIMARY KEY (fief_id, seq)

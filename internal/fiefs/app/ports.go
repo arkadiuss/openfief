@@ -171,8 +171,8 @@ type SleeveCash interface {
 // an amount or a quantity (GR-12).
 type Event struct {
 	// Kind is what changed and how: "fief." with the lifecycle's event,
-	// "intent." or "order." with the state it is in now, "fill.booked" or
-	// "breach." with the breach, "flow.valued". "global_kill.stands" and "global_kill.cleared"
+	// "intent." or "order." with the state it is in now, "fill.booked",
+	// "fill.outside_fief" or "fill.unexplained", "breach." with the breach, "flow.valued". "global_kill.stands" and "global_kill.cleared"
 	// are of no one fief.
 	Kind string
 	Fief fiefs.ID

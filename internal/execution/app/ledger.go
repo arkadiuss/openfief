@@ -37,6 +37,8 @@ type step struct {
 	next fiefs.Fief
 	lots []ledger.Lot
 	fill *fiefsapp.Fill
+	// unbooked is the fill the step couldn't book to the fief, if any.
+	unbooked *UnbookedFill
 	// changed are the intents it moved, their orders with them.
 	changed []Placed
 	// event is what it does to the fief itself, if anything, and approval the
@@ -213,6 +215,9 @@ func (s *step) events(at time.Time) []fiefsapp.Event {
 	if s.fill != nil {
 		fill = s.fill.ID
 		add(fiefsapp.Event{Kind: "fill.booked", Intent: string(s.fill.Reservation), Fill: fill})
+	}
+	if s.unbooked != nil {
+		add(fiefsapp.Event{Kind: "fill." + string(s.unbooked.Why), Intent: string(s.unbooked.Intent.ID), Fill: s.unbooked.Fill.ID})
 	}
 	for i := range s.changed {
 		add(s.changed[i].event(s.approval))
