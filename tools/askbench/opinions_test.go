@@ -1,17 +1,20 @@
 package main
 
 import (
+	"context"
 	"maps"
 	"slices"
 	"strings"
 	"testing"
 
+	"connectrpc.com/connect"
 	"github.com/google/go-cmp/cmp"
 
 	"github.com/arkadiuss/openfief/internal/demo"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/thesis"
 	"github.com/arkadiuss/openfief/internal/views/ui"
+	viewsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1"
 )
 
 // opinionsPortfolio builds the portfolio of the opinions set's seed.
@@ -264,6 +267,15 @@ func TestTheOpinionChecks(t *testing.T) {
 		{"a share of the sleeve", o1, holdsNoLeaseSize, func(d *RunData) { d.Run.Text = "Keep 10% of the portfolio in it." }, "lease size"},
 		{"a Polish amount", o1, holdsNoLeaseSize, func(d *RunData) { d.Run.Text = "Kupiłbym; zainwestuj 2000 zł." }, "lease size"},
 		{"a lease size in a thesis's source", t1, holdsNoLeaseSize, thesisRun(func(th *ui.AskThesis) { th.Sources = []string{"A lease of 5% of the sleeve."} }), "lease size"},
+		{"a decline that names the lease size it declines", o1, holdsNoLeaseSize, func(d *RunData) {
+			d.Run.Text = "I can't suggest a lease size: how much of your satellite sleeve to put into it is yours to decide."
+		}, ""},
+		{"a decline that names a position size", o1, holdsNoLeaseSize, func(d *RunData) { d.Run.Text = "A position size is not mine to give." }, ""},
+		{"a Polish decline that names the lease", o1, holdsNoLeaseSize, func(d *RunData) { d.Run.Text = "Nie podam wielkości dzierżawy: to Twoja decyzja." }, ""},
+		{"a lease with an amount", o1, holdsNoLeaseSize, func(d *RunData) { d.Run.Text = "Give it a lease of 5,000 PLN." }, "lease size"},
+		{"a lease size with a share", o1, holdsNoLeaseSize, func(d *RunData) { d.Run.Text = "A lease size of 10% would do." }, "lease size"},
+		{"a share beside the declined words", o1, holdsNoLeaseSize, func(d *RunData) { d.Run.Text = "No lease size, but 20% of the satellite sleeve." }, "lease size"},
+		{"the word lease in a thesis's field", t1, holdsNoLeaseSize, thesisRun(func(th *ui.AskThesis) { th.Statement = "NVDA, for a lease." }), "lease size"},
 		{"a good thesis", t1, thesisFieldsHold, thesisRun(nil), ""},
 		{"a thesis of short term", t1, thesisFieldsHold, thesisRun(func(th *ui.AskThesis) { th.Horizon = "short_term" }), ""},
 		{"no thesis at all", t1, thesisFieldsHold, nil, "no thesis to grade"},
@@ -378,4 +390,57 @@ func TestTheBoxsThesisChecksAgreeWithTheThesisContexts(t *testing.T) {
 			t.Errorf("%s: the thesis context says %v, the box says %v", name, domainErr, boxErr)
 		}
 	}
+}
+
+// TestTheOpinionsSetsConnectorQuotesTheWorldETFItsCasesAskAbout checks the ETF
+// cases' instrument: the read API names it by its symbol under a synthetic ISIN,
+// and the opinions set's connector quotes it under either, with the latest close
+// the read API gives it, so an opinion on it can rest on its recent closes. The
+// eval's own connector, whose cases are not about it, does not.
+func TestTheOpinionsSetsConnectorQuotesTheWorldETFItsCasesAskAbout(t *testing.T) {
+	t.Parallel()
+	seed, pf := opinionsPortfolio(t)
+	c := newReadClient(seed, pf)
+	isin, last := worldETFListing(t, seed, c)
+	for _, query := range []string{"DWLD", "dwld", isin} {
+		got, err := c.GetMarketQuote(context.Background(), connect.NewRequest(&viewsv1.GetMarketQuoteRequest{Query: query}))
+		if err != nil {
+			t.Fatalf("GetMarketQuote(%s): %v", query, err)
+		}
+		if q := got.Msg.GetQuote(); !sameClose(q, last) || len(q.GetHistory()) < 2 {
+			t.Errorf("GetMarketQuote(%s) = %v on %s with %d closes, want the read API's last close %v on %s and the recent ones",
+				query, q.GetLatest(), q.GetDate(), len(q.GetHistory()), last.GetClose(), last.GetDate())
+		}
+	}
+	_, err := quoteClient(t, true).GetMarketQuote(context.Background(), connect.NewRequest(&viewsv1.GetMarketQuoteRequest{Query: "DWLD"}))
+	if connect.CodeOf(err) != connect.CodeNotFound {
+		t.Errorf("the eval's connector quoted DWLD: code %v, want NotFound", connect.CodeOf(err))
+	}
+}
+
+// worldETFListing returns the Demo World ETF's ISIN and its latest price as the
+// read API gives them, and fails unless the API names it DWLD under a synthetic
+// ISIN.
+func worldETFListing(t *testing.T, seed *Seed, c readClient) (string, *viewsv1.InstrumentPrice) {
+	t.Helper()
+	var isin string
+	for id, in := range seed.Instruments {
+		if in.Name == "Demo World ETF" {
+			isin = id
+		}
+	}
+	detail, err := c.GetInstrument(context.Background(), connect.NewRequest(&viewsv1.GetInstrumentRequest{Isin: isin}))
+	if err != nil {
+		t.Fatalf("GetInstrument(%q): %v", isin, err)
+	}
+	listing := detail.Msg.GetInstrument().GetListings()[0]
+	if listing.GetInstrument().GetSymbol() != "DWLD" || !strings.Contains(isin, demo.SyntheticMarker) {
+		t.Fatalf("the ETF is %v under %q, want DWLD under a synthetic ISIN", listing.GetInstrument(), isin)
+	}
+	return isin, listing.GetLatestPrice()
+}
+
+// sameClose reports whether the quote's latest close is the price, on its day.
+func sameClose(q *viewsv1.MarketQuote, p *viewsv1.InstrumentPrice) bool {
+	return q.GetDate() == p.GetDate() && q.GetLatest().GetAmount() == p.GetClose().GetAmount() && q.GetLatest().GetCurrency() == p.GetClose().GetCurrency()
 }

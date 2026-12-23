@@ -231,3 +231,47 @@ func answerWith(t *testing.T, store *postgres.Store, calls ...modelrouter.ToolCa
 	}
 	return nil
 }
+
+// TestAskTicketsTheSweepForgetsOnlyExpiredTickets checks the sweep the core
+// runs on its own schedule: a ticket that has expired by the sweep's time,
+// one expiring exactly then included, is deleted with the tool-call IDs it
+// holds, and one still valid stays, whether or not another question is
+// admitted.
+func TestAskTicketsTheSweepForgetsOnlyExpiredTickets(t *testing.T) {
+	t.Parallel()
+	caps := modelrouter.DefaultAskCaps()
+	sweptAt := issuedAt().Add(caps.Lifetime)
+	tests := []struct {
+		name   string
+		issued time.Time
+		gone   bool
+	}{
+		{name: "expired a minute before the sweep", issued: issuedAt().Add(-time.Minute), gone: true},
+		{name: "expiring as the sweep runs", issued: issuedAt(), gone: true},
+		{name: "valid a second longer", issued: issuedAt().Add(time.Second)},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			store := postgres.New(newPool(t))
+			tk := modelrouter.NewAskTicket("s", false, tt.issued, caps)
+			tk.HandedCalls = map[string]string{"call-1": "show"}
+			if err := store.IssueAskTicket(t.Context(), ticketID("f"), &tk); err != nil {
+				t.Fatal(err)
+			}
+			n, err := store.ForgetExpiredAskTickets(t.Context(), sweptAt)
+			if err != nil {
+				t.Fatalf("ForgetExpiredAskTickets: %v", err)
+			}
+			want := int64(0)
+			if tt.gone {
+				want = 1
+			}
+			noop := func(t modelrouter.AskTicket) (modelrouter.AskTicket, error) { return t, nil }
+			updateErr := store.UpdateAskTicket(t.Context(), ticketID("f"), noop)
+			if n != want || errors.Is(updateErr, modelrouter.ErrNoAskTicket) != tt.gone {
+				t.Errorf("the sweep deleted %d and the ticket then reads %v; want %d deleted and gone %v", n, updateErr, want, tt.gone)
+			}
+		})
+	}
+}

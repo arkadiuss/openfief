@@ -10,7 +10,8 @@
 #      digest, and checks that cosign REFUSES the first one under the CLI's identity;
 #   4. checks CloudNativePG's manifest against the pinned sha256 and installs it;
 #   5. applies the CRDs, the database and the install, and waits for the database and every rollout;
-#   6. runs `openfief plugin install ui --yes` and waits for the UI plugin to be Ready;
+#   6. runs `openfief plugin install ui --yes` and, when the CLI refuses the name because the catalog holds several
+#      versions of it (D-90), installs the image it lists for $VERSION, as the guide says; waits for the UI to be Ready;
 #   7. runs `openfief enroll`, reads the one-time link it prints, has Chromium create the first passkey through it
 #      and sign in again (PASSKEY, test/e2e/passkey.mjs, as the end-to-end suite does), then stops it as Ctrl-C does
 #      and checks it exits cleanly;
@@ -203,7 +204,15 @@ done
 
 # 6. Install the built-in UI.
 say "6. openfief plugin install ui"
-openfief plugin install ui --yes
+# The catalog keeps every release's entries, so from the second release on the CLI refuses the name and lists each
+# version with its image (D-90); the guide then installs the image it lists for $VERSION.
+if ! openfief plugin install ui --yes >install-ui.out 2>&1; then
+  cat install-ui.out >&2
+  ui_image="$(grep -oE "ui $VERSION \([^)]+\)" install-ui.out | sed -E 's/^ui [^ ]+ \((.*)\)$/\1/' | head -n 1 || true)"
+  [ -n "$ui_image" ] || fail "openfief plugin install ui failed and listed no image for $VERSION"
+  say "6. openfief plugin install $ui_image"
+  openfief plugin install "$ui_image" --yes
+fi
 kubectl -n openfief wait plugin.openfief.io/ui --for=condition=Ready --timeout=5m
 
 # 7. Create the first passkey.
