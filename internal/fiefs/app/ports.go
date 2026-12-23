@@ -124,7 +124,7 @@ type Fill struct {
 // Store keeps the fiefs. Every method called with the context InTx hands on
 // runs in that one transaction.
 type Store interface {
-	GlobalKills
+	Kills
 	FlowStore
 
 	// InTx runs fn in one database transaction, committed when fn returns nil
@@ -157,13 +157,6 @@ type FlowStore interface {
 	SaveFlowValue(ctx context.Context, id FlowID, v *FlowValue, at time.Time) error
 }
 
-// Scope is which fiefs a kill reaches (D-245): those of an agent, those of a
-// sleeve, or with neither set, all of them.
-type Scope struct {
-	Agent  AgentID
-	Sleeve SleeveID
-}
-
 // SleeveCash tells what the leases of a sleeve may add up to (D-238).
 type SleeveCash interface {
 	// SleeveCash returns the sleeve's cash in c. It counts what the sleeve's
@@ -179,12 +172,14 @@ type SleeveCash interface {
 type Event struct {
 	// Kind is what changed and how: "fief." with the lifecycle's event,
 	// "intent." or "order." with the state it is in now, "fill.booked",
-	// "fill.outside_fief", "fill.unexplained" or "fill.unreadable", "breach." with the breach, "flow.valued". "global_kill.stands" and "global_kill.cleared"
-	// are of no one fief.
+	// "fill.outside_fief", "fill.unexplained" or "fill.unreadable", "breach." with the breach, "flow.valued". "kill.stands" and "kill.cleared"
+	// are of a Scope and of no one fief.
 	Kind string
 	Fief fiefs.ID
 	// Intent is the intent the change is of, if any.
 	Intent string
+	// Scope is the scope of a kill that began to stand or was cleared.
+	Scope Scope
 	// Fill is the execution ID of the fill behind the change, if any.
 	Fill fiefs.FillID
 	// Approval is the owner's approval of the change, if it had one.

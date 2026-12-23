@@ -1147,3 +1147,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-366c99ace26c
+  - type: implements
+    from: SYM-m1-fiefs-postgres-kills-store-standing
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T17:29:31.219Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb153e707467
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-store-standing
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T17:29:31.262Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc42258eb49f
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-store-standing
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T17:29:31.320Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3d66aaa13a2

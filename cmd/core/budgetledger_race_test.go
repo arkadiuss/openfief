@@ -157,7 +157,7 @@ func TestKillRacingReservationsLeavesNoneOpen(t *testing.T) {
 				_, errs[i] = f.ledger.Kill(t.Context(), fiefsapp.Scope{})
 				return
 			}
-			if _, err := f.ledger.Submit(t.Context(), subs[i]); !errors.Is(err, fiefs.ErrNotActive) && !errors.Is(err, fiefsapp.ErrGlobalKill) {
+			if _, err := f.ledger.Submit(t.Context(), subs[i]); !errors.Is(err, fiefs.ErrNotActive) && !errors.Is(err, fiefsapp.ErrKilled) {
 				errs[i] = err
 			}
 		})
@@ -169,19 +169,21 @@ func TestKillRacingReservationsLeavesNoneOpen(t *testing.T) {
 		if n := one[int](t, f, "SELECT count(*) FROM execution.intent WHERE fief_id = $1 AND state <> 'released'", string(fief)); n != 0 {
 			t.Errorf("run %d: %d intents survived the kill", run, n)
 		}
-		noErr(t, "clearing", f.ledger.ClearGlobalKill(t.Context(), ownerApproval))
+		noErr(t, "clearing", f.ledger.ClearKill(t.Context(), fiefsapp.Scope{}, ownerApproval))
 	}
 }
 
-// TestNoFiefEscapesAGlobalKill races a global kill against fiefs being activated,
+// TestNoFiefEscapesAKill races a kill of each scope against fiefs being activated,
 // suspended ones being reapproved, and an intent for each of them: none is active
 // afterwards, and nothing is left reserved.
-func TestNoFiefEscapesAGlobalKill(t *testing.T) {
+func TestNoFiefEscapesAKill(t *testing.T) {
 	t.Parallel()
-	const runs, each = 20, 10
+	const runs, each = 21, 10
+	scopes := killScopes()
 	f := newLedgerFixture(t)
 	f.sources.cash = zloty(t, "10000000")
 	for run := range runs {
+		scope := scopes[run%len(scopes)]
 		ids := make([]fiefs.ID, 2*each)
 		for i := range ids {
 			ids[i] = fiefs.ID(fmt.Sprintf("fief-%d-%d", run, i))
@@ -197,19 +199,19 @@ func TestNoFiefEscapesAGlobalKill(t *testing.T) {
 		errs := make([]error, len(ids)+1)
 		atOnce(len(ids)+1, func(i int) {
 			if i == len(ids) {
-				_, errs[i] = f.ledger.Kill(t.Context(), fiefsapp.Scope{})
+				_, errs[i] = f.ledger.Kill(t.Context(), scope)
 				return
 			}
 			errs[i] = f.activateAndSubmit(t, ids[i], i < each)
 		})
 		noErr(t, "killing, activating or submitting", errors.Join(errs...))
 		if n := one[int](t, f, "SELECT count(*) FROM fiefs.fief WHERE state = 'active'"); n != 0 {
-			t.Fatalf("run %d: %d fiefs are active under a global kill", run, n)
+			t.Fatalf("run %d: %d fiefs are active under a kill", run, n)
 		}
 		if n := one[int](t, f, "SELECT count(*) FROM fiefs.reservation WHERE released_at IS NULL"); n != 0 {
-			t.Errorf("run %d: %d reservations are open under a global kill", run, n)
+			t.Errorf("run %d: %d reservations are open under a kill", run, n)
 		}
-		noErr(t, "clearing", f.ledger.ClearGlobalKill(t.Context(), ownerApproval))
+		noErr(t, "clearing", f.ledger.ClearKill(t.Context(), scope, ownerApproval))
 	}
 }
 
@@ -226,7 +228,7 @@ func (f *ledgerFixture) activateAndSubmit(t *testing.T, id fiefs.ID, approved bo
 	if err == nil {
 		_, err = f.ledger.Submit(t.Context(), f.submission(t, id, string(id)+"-buy", execution.SideBuy, 1))
 	}
-	if errors.Is(err, fiefsapp.ErrGlobalKill) || errors.Is(err, fiefs.ErrNotActive) {
+	if errors.Is(err, fiefsapp.ErrKilled) || errors.Is(err, fiefs.ErrNotActive) {
 		return nil
 	}
 	return err //nolint:wrapcheck // the test reads the ledger's own error

@@ -39,8 +39,8 @@ type Submission struct {
 // An intent that can't be judged is an error and leaves no trace: one that is
 // malformed or whose ID is taken, one of a fief that isn't active or is in
 // draft_only mode, or one whose rules, market data or fees can't be read, with
-// ErrUnavailable (D-248). While a global kill stands every intent fails with
-// fiefsapp.ErrGlobalKill.
+// ErrUnavailable (D-248). While a kill stands over the fief every intent fails
+// with fiefsapp.ErrKilled.
 //
 // The reservation is tried without the fief's lock first: the intent is judged
 // on the fief as it was read, and the update that reserves takes effect only if
@@ -58,12 +58,12 @@ func (l *BudgetLedger) Submit(ctx context.Context, s *Submission) (execution.Int
 	}
 	var out execution.Intent
 	err = l.fiefs.InTx(ctx, func(ctx context.Context) error {
-		stands, bad := l.fiefs.GlobalKillStands(ctx)
+		kills, bad := l.fiefs.KillsOver(ctx, s.Request.Fief)
 		if bad != nil {
-			return fmt.Errorf("reading the global kill: %w", bad)
+			return fmt.Errorf("reading the kills: %w", bad)
 		}
-		if stands {
-			return fiefsapp.ErrGlobalKill
+		if killed := kills.Check(); killed != nil {
+			return killed //nolint:wrapcheck // wrapped below
 		}
 		r, bad := l.tryReserve(ctx, j)
 		if bad == nil && r == nil {

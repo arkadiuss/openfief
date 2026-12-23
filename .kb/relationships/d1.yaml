@@ -1189,3 +1189,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-492e6c879082
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-kills-test-ledgerfixture-wantclearedforgood
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T17:26:57.923Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a251445bf41e

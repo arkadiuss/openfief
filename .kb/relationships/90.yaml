@@ -1217,3 +1217,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c8671f74e2aa
+  - type: implements
+    from: SYM-m1-fiefs-app-kills-scopekind
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T17:27:59.639Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3cb30cca899c
+  - type: covered_by
+    from: SYM-m1-fiefs-app-kills-scopekind
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T17:27:59.663Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-287e17ea38e2
+  - type: covered_by
+    from: SYM-m1-fiefs-app-kills-scopekind
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T17:27:59.683Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c265ae87fa7

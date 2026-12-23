@@ -1595,3 +1595,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7e15901c25f0
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-kills-test-testownerssaleworksunderakill
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T17:27:15.762Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d18d40b0752

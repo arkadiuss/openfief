@@ -124,7 +124,7 @@ type Store interface {
 // Fiefs is what the use cases need of the fiefs' store
 // (internal/fiefs/app.Store).
 type Fiefs interface {
-	fiefsapp.GlobalKills
+	fiefsapp.Kills
 
 	InTx(ctx context.Context, fn func(ctx context.Context) error) error
 	Read(ctx context.Context, id fiefs.ID) (fiefsapp.Record, error)

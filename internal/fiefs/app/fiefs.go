@@ -74,7 +74,9 @@ func (s *Fiefs) Get(ctx context.Context, id fiefs.ID) (Record, error) {
 // fails with ErrSleeveCash otherwise. Approvals for one sleeve run one after
 // another, so two can't count the same cash. A mode the account's trading
 // connection doesn't allow fails with fiefs.ErrModeConnection (D-269), and terms
-// that don't say what connection it has with fiefs.ErrUnknownConnection.
+// that don't say what connection it has with fiefs.ErrUnknownConnection. While a
+// kill stands over the fief it fails with ErrKilled, also for an approval that
+// was under way when the kill began (P-86).
 func (s *Fiefs) Approve(ctx context.Context, id fiefs.ID, terms *fiefs.Terms) error {
 	return s.fund(ctx, id, &Decision{Event: fiefs.EventApprove, Approval: terms.Approval, Connection: terms.Account}, func(_ context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
 		next, err := r.Fief.Approve(terms)
@@ -106,8 +108,8 @@ func (s *Fiefs) Withdraw(ctx context.Context, id fiefs.ID) error {
 	return s.move(ctx, id, fiefs.EventWithdraw, (*fiefs.Fief).Withdraw)
 }
 
-// Activate opens an approved fief's lease. It fails with ErrGlobalKill while a
-// global kill stands.
+// Activate opens an approved fief's lease. It fails with ErrKilled while a
+// kill stands over the fief.
 func (s *Fiefs) Activate(ctx context.Context, id fiefs.ID) error {
 	return s.move(ctx, id, fiefs.EventActivate, (*fiefs.Fief).Activate)
 }
@@ -231,9 +233,9 @@ func (s *Fiefs) inTx(ctx context.Context, event fiefs.Event, fn func(context.Con
 // apply locks the fief id, changes it and stores it with the event e and the
 // decision d, if it is one.
 func (s *Fiefs) apply(ctx context.Context, id fiefs.ID, e *Event, d *Decision, change changeFunc) error {
-	stands, err := s.store.GlobalKillStands(ctx)
+	kills, err := s.store.KillsOver(ctx, id)
 	if err != nil {
-		return fmt.Errorf("reading the global kill: %w", err)
+		return fmt.Errorf("reading the kills: %w", err)
 	}
 	r, err := s.store.Lock(ctx, id)
 	if err != nil {
@@ -243,7 +245,7 @@ func (s *Fiefs) apply(ctx context.Context, id fiefs.ID, e *Event, d *Decision, c
 	if err != nil {
 		return err
 	}
-	if err := CheckActivation(stands, &r.Fief, &next); err != nil {
+	if err := CheckAuthority(kills, &r.Fief, &next); err != nil {
 		return err
 	}
 	at := s.now().UTC()

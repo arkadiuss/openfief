@@ -67,9 +67,9 @@ type stepFunc func(ctx context.Context, s *step) error
 func (l *BudgetLedger) change(ctx context.Context, id fiefs.ID, do stepFunc) (Outcome, error) {
 	var out Outcome
 	err := l.fiefs.InTx(ctx, func(ctx context.Context) error {
-		stands, err := l.fiefs.GlobalKillStands(ctx)
+		kills, err := l.fiefs.KillsOver(ctx, id)
 		if err != nil {
-			return fmt.Errorf("reading the global kill: %w", err)
+			return fmt.Errorf("reading the kills: %w", err)
 		}
 		r, err := l.fiefs.Lock(ctx, id)
 		if err != nil {
@@ -79,7 +79,7 @@ func (l *BudgetLedger) change(ctx context.Context, id fiefs.ID, do stepFunc) (Ou
 		if err := do(ctx, s); err != nil {
 			return err
 		}
-		if err := s.checkKill(stands); err != nil {
+		if err := s.checkKills(kills); err != nil {
 			return err
 		}
 		if err := l.halt(ctx, s, &out); err != nil {
@@ -96,17 +96,20 @@ func (l *BudgetLedger) change(ctx context.Context, id fiefs.ID, do stepFunc) (Ou
 	return out, nil
 }
 
-// checkKill refuses a step that activates the fief or routes its agent's intent
-// while a global kill stands, here for every use case. The owner's own sale, a
+// checkKills refuses a step that activates the fief or routes its agent's intent
+// while a kill stands over the fief, here for every use case. The owner's own sale, a
 // sell-all's, is what D-245 offers after a kill, so it is routed all the same.
-func (s *step) checkKill(stands bool) error {
-	if err := fiefsapp.CheckActivation(stands, &s.was.Fief, &s.next); err != nil {
+func (s *step) checkKills(kills fiefsapp.Standing) error {
+	if err := fiefsapp.CheckAuthority(kills, &s.was.Fief, &s.next); err != nil {
 		return err //nolint:wrapcheck // it says what was refused
 	}
 	for i := range s.changed {
 		p := &s.changed[i]
-		if stands && p.routes() && p.Intent.Origin != execution.OriginSellAll {
-			return fmt.Errorf("routing the intent: %w", fiefsapp.ErrGlobalKill)
+		if !p.routes() || p.Intent.Origin == execution.OriginSellAll {
+			continue
+		}
+		if err := kills.Check(); err != nil {
+			return fmt.Errorf("routing the intent: %w", err)
 		}
 	}
 	return nil

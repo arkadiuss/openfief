@@ -329,7 +329,7 @@ func TestSuspendedFiefOverItsLeaseSellsEverything(t *testing.T) {
 	if late.Fief != fiefs.StateSuspended || !slices.Contains(late.Booking.Breaches, fiefs.BreachPastLease) {
 		t.Fatalf("the late fill left the fief %s with %v, want it suspended past its lease", late.Fief, late.Booking.Breaches)
 	}
-	for _, i := range f.sellAll(t) {
+	for _, i := range f.sellAll(t, 2) {
 		_, err = f.ledger.Accept(t.Context(), i.ID, orderOf(&i))
 		noErr(t, "accepting", err)
 		fill := f.fillOf(t, "exec-"+string(i.ID), 1)
@@ -348,9 +348,9 @@ func TestSuspendedFiefOverItsLeaseSellsEverything(t *testing.T) {
 	}
 }
 
-// sellAll stores the owner's sell-all of fief-1 as its use case will, which isn't
-// built yet, and returns its two routed intents.
-func (f *ledgerFixture) sellAll(t *testing.T) []execution.Intent {
+// sellAll stores the owner's sell-all of fief-1, of so many holdings, as its use
+// case will, which isn't built yet, and returns its routed intents.
+func (f *ledgerFixture) sellAll(t *testing.T, holdings int) []execution.Intent {
 	t.Helper()
 	store, intents := fiefspg.New(joined(f.pool)), executionpg.New(joined(f.pool))
 	var out []execution.Intent
@@ -365,8 +365,8 @@ func (f *ledgerFixture) sellAll(t *testing.T) []execution.Intent {
 			ID: "sell-all-1", Approval: ownerApproval, BelowPercent: kernel.NewDecimal(3, 0), Quotes: quotes,
 		}, fiefs.ConnectionTrading, brokertest.FlatFee{Amount: f.sources.fee})
 		noErr(t, "selling all", err)
-		if len(sales) != 2 || len(unpriced) != 0 {
-			t.Errorf("the sell-all makes %d sales and leaves %d holdings, want both sold", len(sales), len(unpriced))
+		if len(sales) != holdings || len(unpriced) != 0 {
+			t.Errorf("the sell-all makes %d sales and leaves %d holdings, want %d sold", len(sales), len(unpriced), holdings)
 		}
 		noErr(t, "storing the fief", store.Save(ctx, &fiefsapp.Change{Was: &r, Next: next, Lots: r.Lots, At: f.at}))
 		for i := range sales {

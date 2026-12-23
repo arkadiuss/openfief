@@ -52,6 +52,8 @@ func (fiefEventArgs) Kind() string { return "fiefs.event" }
 // fiefOutbox enqueues events as River jobs in the transaction ctx carries.
 type fiefOutbox struct {
 	insert *river.Client[pgx.Tx]
+	// before is called with each event's kind before it is enqueued, if set.
+	before func(kind string)
 	// fails is the kind of event it refuses, if any.
 	fails string
 }
@@ -62,6 +64,9 @@ func (o *fiefOutbox) Enqueue(ctx context.Context, events []fiefsapp.Event) error
 		return ErrNoChangeTx
 	}
 	for i := range events {
+		if o.before != nil {
+			o.before(events[i].Kind)
+		}
 		if events[i].Kind == o.fails {
 			return errOutboxDown
 		}
@@ -550,8 +555,8 @@ func TestFailureAnywhereChangesNothing(t *testing.T) {
 			_, err := f.fill(t, placed, f.fillOf(t, "exec-1", 1))
 			return err
 		}},
-		"a kill's last event": {event: "fief.suspend", want: errOutboxDown, do: func() error {
-			_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"})
+		"a suspension's last event": {event: "fief.suspend", want: errOutboxDown, do: func() error {
+			_, err := f.ledger.Suspend(t.Context(), "fief-1", fiefs.SuspensionKill)
 			return err //nolint:wrapcheck // the test reads the ledger's own error
 		}},
 		"a mode change's event": {event: "fief.change_mode", want: errOutboxDown, do: func() error {
@@ -635,6 +640,7 @@ func TestSuspendedFiefIsReapproved(t *testing.T) {
 	if got := f.get(t, "fief-1").Fief.Suspension; got != fiefs.SuspensionDrawdownLimit {
 		t.Errorf("a kill changed the suspension's cause to %s", got)
 	}
+	noErr(t, "clearing", f.ledger.ClearKill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerApproval))
 	if _, err = f.ledger.Submit(t.Context(), f.submission(t, "fief-1", "buy-1", execution.SideBuy, 1)); !errors.Is(err, fiefs.ErrNotActive) {
 		t.Errorf("submitting to a suspended fief: %v, want ErrNotActive", err)
 	}
@@ -737,8 +743,9 @@ func TestConstraintsRefuseWhatTheDomainNeverWrites(t *testing.T) {
 		"UPDATE fiefs.cash_flow SET amount = 1",
 		"DELETE FROM fiefs.decision",
 		"INSERT INTO fiefs.flow_value VALUES (1, 1, 1, 0, now())",
-		"INSERT INTO fiefs.global_kill VALUES (2, true, '', now())",
-		"INSERT INTO fiefs.global_kill VALUES (2, false, '', now())",
+		"INSERT INTO fiefs.kill VALUES ('global', '', 2, true, '', now())",
+		"INSERT INTO fiefs.kill VALUES ('agent', 'agent-1', 2, false, '', now())",
+		"INSERT INTO fiefs.kill VALUES ('sleeve', '', 1, true, '', now())",
 		"DELETE FROM fiefs.booking",
 		"UPDATE execution.fill SET units = 5",
 		"INSERT INTO execution.fill SELECT account_id, execution_id, intent_id, 2, units, price, fee, filled_at, booked_at FROM execution.fill",
@@ -1106,79 +1113,4 @@ func (f *ledgerFixture) sweep(t *testing.T, id string) {
 	}
 	_, err = f.ledger.Settle(t.Context(), i)
 	noErr(t, "settling", err)
-}
-
-// TestGlobalKillStandsUntilTheOwnerClearsIt checks that nothing gets authority
-// while a global kill stands, and that clearing it gives none back.
-func TestGlobalKillStandsUntilTheOwnerClearsIt(t *testing.T) {
-	t.Parallel()
-	f := newLedgerFixture(t)
-	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
-	f.propose(t, "fief-2", "5000")
-	noErr(t, "approving", f.fiefs.Approve(t.Context(), "fief-2", terms(fiefs.ModeAutotrade)))
-	reapprove := func() error {
-		_, err := f.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: ownerApproval})
-		return err //nolint:wrapcheck // the test reads the ledger's own error
-	}
-	submit := func() error {
-		_, err := f.ledger.Submit(t.Context(), f.submission(t, "fief-1", "buy-1", execution.SideBuy, 1))
-		return err //nolint:wrapcheck // the test reads the ledger's own error
-	}
-	activate := func() error { return f.fiefs.Activate(t.Context(), "fief-2") }
-	for range 2 {
-		_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{})
-		noErr(t, "killing", err)
-	}
-	for name, do := range map[string]func() error{"activating": activate, "reapproving": reapprove, "submitting": submit} {
-		if err := do(); !errors.Is(err, fiefsapp.ErrGlobalKill) {
-			t.Errorf("%s under a global kill: %v, want ErrGlobalKill", name, err)
-		}
-	}
-	if err := f.ledger.ClearGlobalKill(t.Context(), ""); !errors.Is(err, fiefs.ErrApprovalNeeded) {
-		t.Errorf("clearing without the owner: %v, want ErrApprovalNeeded", err)
-	}
-	for range 2 {
-		noErr(t, "clearing", f.ledger.ClearGlobalKill(t.Context(), ownerApproval))
-	}
-	if got := f.get(t, "fief-1").Fief.State; got != fiefs.StateSuspended {
-		t.Errorf("clearing left the fief %s, want it suspended", got)
-	}
-	if diff := cmp.Diff([]string{"global_kill.stands", "global_kill.cleared"}, f.events(t, "")); diff != "" {
-		t.Errorf("events of the global kill (-want +got):\n%s", diff)
-	}
-	noErr(t, "activating or reapproving after it", errors.Join(activate(), reapprove()))
-	noErr(t, "submitting after it", submit())
-}
-
-// TestFailedGlobalKillLeavesNoAuthority makes each half of a global kill fail: one
-// that couldn't suspend a fief stands and can't be cleared before it did, and one
-// that couldn't be stored has suspended the fiefs all the same.
-func TestFailedGlobalKillLeavesNoAuthority(t *testing.T) {
-	t.Parallel()
-	f := newLedgerFixture(t)
-	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
-	waiting := f.submit(t, "fief-1", "buy-1", execution.SideBuy, 1)
-	kill := func(fails string) {
-		t.Helper()
-		f.outbox.fails = fails
-		if _, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{}); !errors.Is(err, errOutboxDown) {
-			t.Errorf("killing without %s: %v, want errOutboxDown", fails, err)
-		}
-		f.outbox.fails = ""
-	}
-	kill("fief.suspend")
-	if _, err := f.ledger.Route(t.Context(), waiting.ID); !errors.Is(err, fiefsapp.ErrGlobalKill) {
-		t.Errorf("routing in a fief the kill missed: %v, want ErrGlobalKill", err)
-	}
-	if err := f.ledger.ClearGlobalKill(t.Context(), ownerApproval); !errors.Is(err, fiefsapp.ErrFiefActive) {
-		t.Errorf("clearing with a fief active: %v, want ErrFiefActive", err)
-	}
-	_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{})
-	noErr(t, "killing again", err)
-	noErr(t, "clearing", f.ledger.ClearGlobalKill(t.Context(), ownerApproval))
-	f.open(t, "fief-2", "5000", fiefs.ModeAutotrade)
-	kill("global_kill.stands")
-	if got := f.get(t, "fief-2").Fief.State; got != fiefs.StateSuspended {
-		t.Errorf("a kill that couldn't be stored left the fief %s, want it suspended", got)
-	}
 }

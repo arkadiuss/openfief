@@ -1455,3 +1455,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-876ebfeb3576
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-kills-test-killscopes
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T17:26:10.179Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fc01dcf0697

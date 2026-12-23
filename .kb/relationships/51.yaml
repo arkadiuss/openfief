@@ -1196,3 +1196,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2a5078285551
+  - type: implements
+    from: SYM-m1-fiefs-app-kills-killchange
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T17:28:33.827Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-27b9a3139f75
+  - type: covered_by
+    from: SYM-m1-fiefs-app-kills-killchange
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T17:28:33.878Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11e13a618024
+  - type: covered_by
+    from: SYM-m1-fiefs-app-kills-killchange
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T17:28:33.926Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3685213a6023

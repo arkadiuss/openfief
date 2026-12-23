@@ -1385,3 +1385,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0715726b95e5
+  - type: implements
+    from: SYM-m1-fiefs-app-kills-checkauthority
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T17:29:01.091Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf466a8f4f93
+  - type: covered_by
+    from: SYM-m1-fiefs-app-kills-checkauthority
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T17:29:01.118Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf657404a9cc
+  - type: covered_by
+    from: SYM-m1-fiefs-app-kills-checkauthority
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T17:29:01.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91931d2058cf

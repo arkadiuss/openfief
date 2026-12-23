@@ -178,15 +178,22 @@ CREATE TABLE fiefs.handed_over (
     PRIMARY KEY (fief_id, isin, symbol)
 );
 
--- The global kill (D-245): a row each time it began to stand and each time the owner cleared it. The last one says
--- whether it stands; with none it never did. Whatever gives a fief authority reads it under the lock its writer takes.
-CREATE TABLE fiefs.global_kill (
-    generation   bigint  PRIMARY KEY CHECK (generation >= 1),
+-- The kills (D-245), of everything, of a sleeve and of an agent: a row each time one began to stand and each time the
+-- owner cleared it. The last row of a scope says whether its kill stands; with none it never did. Each scope's is its
+-- own, so clearing one leaves the others. Whatever gives a fief authority reads those over it under the locks their
+-- writers take.
+CREATE TABLE fiefs.kill (
+    scope        text    NOT NULL CHECK (scope IN ('global', 'sleeve', 'agent')),
+    -- The sleeve or the agent; empty for everything.
+    scope_id     text    NOT NULL,
+    generation   bigint  NOT NULL CHECK (generation >= 1),
     stands       boolean NOT NULL,
     approval_ref text    NOT NULL,
     at           timestamptz NOT NULL,
-    CONSTRAINT global_kill_alternates CHECK (stands = (generation % 2 = 1)),
-    CONSTRAINT global_kill_cleared_by_owner CHECK (stands = (approval_ref = ''))
+    PRIMARY KEY (scope, scope_id, generation),
+    CONSTRAINT kill_names_scope CHECK ((scope = 'global') = (scope_id = '')),
+    CONSTRAINT kill_alternates CHECK (stands = (generation % 2 = 1)),
+    CONSTRAINT kill_cleared_by_owner CHECK (stands = (approval_ref = ''))
 );
 
 -- What happened is never changed or removed, as in the ledger schema: a trigger binds every role, the owner included.
@@ -206,7 +213,7 @@ CREATE TRIGGER cash_flow_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON fief
     FOR EACH STATEMENT EXECUTE FUNCTION fiefs.refuse_change();
 CREATE TRIGGER flow_value_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON fiefs.flow_value
     FOR EACH STATEMENT EXECUTE FUNCTION fiefs.refuse_change();
-CREATE TRIGGER global_kill_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON fiefs.global_kill
+CREATE TRIGGER kill_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON fiefs.kill
     FOR EACH STATEMENT EXECUTE FUNCTION fiefs.refuse_change();
 CREATE TRIGGER decision_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON fiefs.decision
     FOR EACH STATEMENT EXECUTE FUNCTION fiefs.refuse_change();

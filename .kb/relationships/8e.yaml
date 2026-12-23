@@ -1455,3 +1455,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d944fd356e37
+  - type: implements
+    from: SYM-m1-fiefs-postgres-kills-scanscope
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T17:29:38.818Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fcd6a3dc80c0
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-scanscope
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T17:29:38.852Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92d20bb557ad
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-scanscope
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T17:29:38.887Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d1f11ae6f1b

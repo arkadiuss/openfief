@@ -1294,3 +1294,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0847bf14da62
+  - type: implements
+    from: SYM-m1-fiefs-app-kills-fiefs-checkwake
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T17:29:07.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb9e561cbe66
+  - type: covered_by
+    from: SYM-m1-fiefs-app-kills-fiefs-checkwake
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T17:29:07.959Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-801bb22929d8
+  - type: covered_by
+    from: SYM-m1-fiefs-app-kills-fiefs-checkwake
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T17:29:07.988Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4597165a8946
