@@ -1413,3 +1413,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3357f1ce5ebe
+  - type: executable_for
+    from: SYM-attention-test-steps-after
+    to: TEST-attention-rules
+    created_at: 2026-12-23T09:26:01.503Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20489658d914

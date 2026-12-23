@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-3-core-enforces-the-roles-limits",
+  "sourceFile": "internal/modelrouter/askticket.go",
+  "symbol": "AskTicket.Release",
+  "verdict": "keeps",
+  "note": "Gives back exactly what Take counted, only for a call the router refused before sending; a sent call is still settled and stays counted.",
+  "statementHash": "sha256:3ee4a33fd4864ee3a3c85fb245b033d781128d87aa48c9b8984fdc3e01e1be18",
+  "codeHash": "sha256:ec6a740a5710d78a5f5d75863fb9385ed54c6fb53ecc718946230949f8cbab5e",
+  "startLine": 210,
+  "endLine": 216,
+  "recordedAt": "2026-12-23T08:33:05.589Z"
+}

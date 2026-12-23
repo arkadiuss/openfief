@@ -78,6 +78,55 @@ func TestSweepRaisesDeduplicatesAndClears(t *testing.T) {
 	}
 }
 
+// TestSweepKeepsWhatIsPushedWhileItsCheckRuns pushes a finding after a
+// check has read what it checks and before the sweep reconciles, as the
+// owner entering a cash checkpoint, or booking its difference, while the
+// core sweeps does: the push is newer than what the check found, so the
+// sweep leaves its item alone, and the next sweep reconciles it.
+func TestSweepKeepsWhatIsPushedWhileItsCheckRuns(t *testing.T) {
+	t.Parallel()
+	const kind = attention.KindCashCheckpointMismatch
+	mismatch := attention.Condition{Kind: kind, Subject: "acc-1/2026-03-31/PLN", Detail: "derived 0, reported 250"}
+	raise := func(ctx context.Context, items *app.Items) error { return items.Raise(ctx, mismatch) }
+	clearIt := func(ctx context.Context, items *app.Items) error { return items.Clear(ctx, kind, mismatch.Subject) }
+	nothing := func(context.Context, *app.Items) error { return nil }
+	tests := []struct {
+		name string
+		// before runs before the sweep; found is what the check read before
+		// push, next what it finds afterwards.
+		before, push func(context.Context, *app.Items) error
+		found, next  []attention.Condition
+		want         string
+	}{
+		{name: "a raised item stays open", before: nothing, push: raise, next: []attention.Condition{mismatch}, want: "open"},
+		{name: "a cleared item stays resolved", before: raise, push: clearIt, found: []attention.Condition{mismatch}, want: "resolved"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			store := newMemStore()
+			pusher := app.New(store, fakeOwners{}, clock())
+			if err := tt.before(t.Context(), pusher); err != nil {
+				t.Fatalf("before the sweep: %v", err)
+			}
+			conds, push := tt.found, tt.push
+			items := app.New(store, fakeOwners{}, clock(), app.Check{Kind: kind, Find: func(ctx context.Context) ([]attention.Condition, error) {
+				found, err := conds, push(ctx, pusher)
+				conds, push = tt.next, nothing
+				return found, err
+			}})
+			for _, when := range []string{"the sweep the push overtook", "the next sweep"} {
+				if err := items.Sweep(t.Context()); err != nil {
+					t.Fatalf("Sweep: %v", err)
+				}
+				if diff := cmp.Diff(map[string]string{mismatch.Subject: tt.want}, states(t, items)); diff != "" {
+					t.Errorf("after %s (-want +got):\n%s", when, diff)
+				}
+			}
+		})
+	}
+}
+
 func TestRaiseAndClear(t *testing.T) {
 	t.Parallel()
 	store := newMemStore()

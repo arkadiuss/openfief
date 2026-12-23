@@ -993,3 +993,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-54412f4121f2
+  - type: implements
+    from: SYM-ask-followups-internal-modelrouter-app-router-router-admit
+    to: REQ-decision-d231-3-core-enforces-the-roles-limits
+    created_at: 2026-12-22T23:13:44.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74ef30c5b4d0
+  - type: implements
+    from: SYM-ask-followups-internal-modelrouter-app-router-router-admit
+    to: REQ-models-ask-question-limits
+    created_at: 2026-12-22T23:13:44.631Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce09cf4387c0
+  - type: covered_by
+    from: SYM-ask-followups-internal-modelrouter-app-router-router-admit
+    to: TEST-models-ask-door-unsent-given-back
+    created_at: 2026-12-22T23:13:44.668Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef6085d78285
