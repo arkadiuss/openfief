@@ -1140,3 +1140,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0bce94d9dc93
+  - type: executable_for
+    from: SYM-m1-fiefs-valuation-test-testflowrefuses
+    to: TEST-fiefs-valuation
+    created_at: 2026-12-23T11:42:00.011Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e51cfb649f07

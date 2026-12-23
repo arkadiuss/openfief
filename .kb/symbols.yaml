@@ -265186,7 +265186,7 @@ symbols:
   - id: SYM-m1-fiefs-tuning-valuation
     title: Valuation
     status: active
-    sourceFile: internal/fiefs/tuning.go
+    sourceFile: internal/fiefs/valuation.go
     origin:
       kind: agent
       ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
@@ -265196,6 +265196,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-tuning
+      - type: covered_by
+        target: TEST-fiefs-valuation
+      - type: implements
+        target: REQ-fiefs-drawdown-per-unit
       - type: implements
         target: REQ-fiefs-settings-change
   - id: SYM-m1-fiefs-tuning-fief-settings
@@ -265312,7 +265316,7 @@ symbols:
       - type: implements
         target: REQ-fiefs-sale-price
   - id: SYM-m1-fiefs-fief-fief-reactivatedmode
-    title: Fief.reactivatedMode
+    title: Fief.reactivated
     status: active
     sourceFile: internal/fiefs/fief.go
     origin:
@@ -265323,12 +265327,18 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-settings
+      - type: covered_by
+        target: TEST-fiefs-valuation
       - type: implements
         target: REQ-decision-d235-7-more-autonomy-needs-approval
       - type: implements
         target: REQ-fiefs-mode
       - type: implements
         target: REQ-fiefs-passkey-approval
+      - type: implements
+        target: REQ-fiefs-reactivation-limit
+      - type: implements
+        target: REQ-fiefs-settings-change
   - id: SYM-m1-fiefs-settings-test-effects
     title: effects
     status: active
@@ -265619,7 +265629,7 @@ symbols:
   - id: SYM-m1-execution-sellall-connection
     title: Connection
     status: active
-    sourceFile: internal/execution/sellall.go
+    sourceFile: internal/fiefs/settings.go
     origin:
       kind: agent
       ref: Author decisions D-242, D-265 and D-266 in section 4 of docs/DESIGN.md and the rulings P-75 to P-77 in docs/proposals/control-plane.md (branch ccr-10de05b3-q4kiz2 at 1831d310), with the coordinator session's brief, 2026-12-23
@@ -265629,6 +265639,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-execution-mode
+      - type: covered_by
+        target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-fiefs-mode
       - type: implements
         target: REQ-fiefs-sell-all
   - id: SYM-m1-execution-sellall-exitintent
@@ -266809,3 +266823,560 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-fiefs-sellall
+  - id: SYM-m1-fiefs-valuation-valuation-at
+    title: Valuation.At
+    status: active
+    sourceFile: internal/fiefs/valuation.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:40:03.594Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-valuation
+      - type: implements
+        target: REQ-fiefs-drawdown-per-unit
+  - id: SYM-m1-fiefs-valuation-valuation-flow
+    title: Valuation.Flow
+    status: active
+    sourceFile: internal/fiefs/valuation.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:40:09.908Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-valuation
+      - type: implements
+        target: REQ-fiefs-drawdown-per-unit
+  - id: SYM-m1-fiefs-valuation-valuation-fallpercent
+    title: Valuation.FallPercent
+    status: active
+    sourceFile: internal/fiefs/valuation.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:40:16.155Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-valuation
+      - type: implements
+        target: REQ-fiefs-reactivation-limit
+  - id: SYM-m1-fiefs-valuation-valuation-check
+    title: Valuation.check
+    status: active
+    sourceFile: internal/fiefs/valuation.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:40:22.356Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-valuation
+      - type: implements
+        target: REQ-fiefs-drawdown-per-unit
+  - id: SYM-m1-fiefs-valuation-valuation-fell
+    title: Valuation.fell
+    status: active
+    sourceFile: internal/fiefs/valuation.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:40:28.697Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-settings
+      - type: covered_by
+        target: TEST-fiefs-valuation
+      - type: implements
+        target: REQ-fiefs-drawdown-limit
+      - type: implements
+        target: REQ-fiefs-reactivation-limit
+  - id: SYM-m1-fiefs-valuation-fief-flowin
+    title: Fief.flowIn
+    status: active
+    sourceFile: internal/fiefs/valuation.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:40:34.950Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-valuation
+      - type: implements
+        target: REQ-fiefs-drawdown-per-unit
+  - id: SYM-m1-fiefs-valuation-quoup
+    title: quoUp
+    status: active
+    sourceFile: internal/fiefs/valuation.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:40:40.805Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-sellall
+      - type: covered_by
+        target: TEST-fiefs-valuation
+      - type: implements
+        target: REQ-fiefs-drawdown-per-unit
+      - type: implements
+        target: REQ-fiefs-sale-price
+  - id: SYM-m1-fiefs-settings-connection-check
+    title: Connection.Check
+    status: active
+    sourceFile: internal/fiefs/settings.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:40:46.578Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-fiefs-mode
+  - id: SYM-m1-fiefs-settings-mode-allowedon
+    title: Mode.AllowedOn
+    status: active
+    sourceFile: internal/fiefs/settings.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:40:52.787Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-settings
+      - type: implements
+        target: REQ-fiefs-mode
+  - id: SYM-m1-fiefs-fief-toppedup
+    title: ToppedUp
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:40:58.910Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-fief
+      - type: implements
+        target: REQ-fiefs-drawdown-per-unit
+  - id: SYM-m1-fiefs-fief-fief-topup-valued
+    title: Fief.topUp
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:41:04.862Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-valuation
+      - type: implements
+        target: REQ-fiefs-drawdown-per-unit
+  - id: SYM-m1-fiefs-fief-fief-limitwidened
+    title: Fief.limitWidened
+    status: active
+    sourceFile: internal/fiefs/fief.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:41:11.398Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-valuation
+      - type: implements
+        target: REQ-fiefs-reactivation-limit
+  - id: SYM-m1-fiefs-sellall-unpriced
+    title: Unpriced
+    status: active
+    sourceFile: internal/fiefs/sellall.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:41:17.538Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-sellall
+      - type: implements
+        target: REQ-fiefs-sell-all
+  - id: SYM-m1-fiefs-sellall-budget-instruments
+    title: Budget.instruments
+    status: active
+    sourceFile: internal/fiefs/sellall.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:41:24.023Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-sellall
+      - type: implements
+        target: REQ-fiefs-sell-all
+  - id: SYM-m1-execution-rules-ruleparams-notnegative
+    title: RuleParams.notNegative
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:41:30.527Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-tradingday
+    title: TradingDay
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:41:36.960Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-execution-rules-turnover-total
+    title: Turnover.total
+    status: active
+    sourceFile: internal/execution/rules.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:41:43.490Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-rules
+      - type: implements
+        target: REQ-execution-rule-types
+  - id: SYM-m1-fiefs-valuation-test-testfallpercent
+    title: TestFallPercent
+    status: active
+    sourceFile: internal/fiefs/valuation_test.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:41:50.061Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-valuation
+  - id: SYM-m1-fiefs-valuation-test-testflowrefuses
+    title: TestFlowRefuses
+    status: active
+    sourceFile: internal/fiefs/valuation_test.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:41:56.564Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-valuation
+  - id: SYM-m1-fiefs-valuation-test-testflowscalesthepeak
+    title: TestFlowScalesThePeak
+    status: active
+    sourceFile: internal/fiefs/valuation_test.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:42:02.890Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-valuation
+  - id: SYM-m1-fiefs-valuation-test-testflowskeepwhatthelimitallows
+    title: TestFlowsKeepWhatTheLimitAllows
+    status: active
+    sourceFile: internal/fiefs/valuation_test.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:42:08.624Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-valuation
+  - id: SYM-m1-fiefs-valuation-test-testleasechangemovesthepeak
+    title: TestLeaseChangeMovesThePeak
+    status: active
+    sourceFile: internal/fiefs/valuation_test.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:42:15.175Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-valuation
+  - id: SYM-m1-fiefs-valuation-test-testreactivationcarriesmodeandsettings
+    title: TestReactivationCarriesModeAndSettings
+    status: active
+    sourceFile: internal/fiefs/valuation_test.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:42:22.234Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-valuation
+  - id: SYM-m1-fiefs-valuation-test-testreactivationneedsawiderlimit
+    title: TestReactivationNeedsAWiderLimit
+    status: active
+    sourceFile: internal/fiefs/valuation_test.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:42:28.764Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-valuation
+  - id: SYM-m1-fiefs-valuation-test-testrepeatedflowsdontdrift
+    title: TestRepeatedFlowsDontDrift
+    status: active
+    sourceFile: internal/fiefs/valuation_test.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:42:35.370Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-valuation
+  - id: SYM-m1-fiefs-valuation-test-testtopupdoesntliftasuspension
+    title: TestTopUpDoesntLiftASuspension
+    status: active
+    sourceFile: internal/fiefs/valuation_test.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:42:42.172Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-valuation
+  - id: SYM-m1-fiefs-valuation-test-fallof
+    title: fallOf
+    status: active
+    sourceFile: internal/fiefs/valuation_test.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:42:49.045Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-valuation
+  - id: SYM-m1-fiefs-valuation-test-moved
+    title: moved
+    status: active
+    sourceFile: internal/fiefs/valuation_test.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:42:55.568Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-valuation
+  - id: SYM-m1-fiefs-valuation-test-revalued
+    title: revalued
+    status: active
+    sourceFile: internal/fiefs/valuation_test.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:43:02.197Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-valuation
+  - id: SYM-m1-fiefs-valuation-test-valued
+    title: valued
+    status: active
+    sourceFile: internal/fiefs/valuation_test.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:43:09.375Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-valuation
+  - id: SYM-m1-fiefs-valuation-test-withshortfall
+    title: withShortfall
+    status: active
+    sourceFile: internal/fiefs/valuation_test.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:43:15.827Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-valuation
+  - id: SYM-m1-fiefs-settings-test-testmodesofanaccount
+    title: TestModesOfAnAccount
+    status: active
+    sourceFile: internal/fiefs/settings_test.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:43:22.389Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-settings
+  - id: SYM-m1-fiefs-settings-test-accountfor
+    title: accountFor
+    status: active
+    sourceFile: internal/fiefs/settings_test.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:43:28.779Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-settings
+  - id: SYM-m1-fiefs-tuning-test-testlooseningasuspendedfief
+    title: TestLooseningASuspendedFief
+    status: active
+    sourceFile: internal/fiefs/tuning_test.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:43:34.798Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-tuning
+  - id: SYM-m1-fiefs-tuning-test-testtighteningasuspendedfief
+    title: TestTighteningASuspendedFief
+    status: active
+    sourceFile: internal/fiefs/tuning_test.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:43:41.498Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-tuning
+  - id: SYM-m1-fiefs-tuning-test-equalsettings
+    title: equalSettings
+    status: active
+    sourceFile: internal/fiefs/tuning_test.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:43:48.119Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-tuning
+  - id: SYM-m1-fiefs-sellall-test-testsellallleavestheunpriced
+    title: TestSellAllLeavesTheUnpriced
+    status: active
+    sourceFile: internal/fiefs/sellall_test.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:43:54.724Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-sellall
+  - id: SYM-m1-fiefs-sellall-test-testsellallwithnoprices
+    title: TestSellAllWithNoPrices
+    status: active
+    sourceFile: internal/fiefs/sellall_test.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:44:01.222Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-sellall
+  - id: SYM-m1-fiefs-sellall-test-checkunpriced
+    title: checkUnpriced
+    status: active
+    sourceFile: internal/fiefs/sellall_test.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:44:07.464Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-sellall
+  - id: SYM-m1-fiefs-sellall-test-soldonly
+    title: soldOnly
+    status: active
+    sourceFile: internal/fiefs/sellall_test.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:44:13.718Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-sellall
+  - id: SYM-m1-fiefs-fief-test-worth
+    title: worth
+    status: active
+    sourceFile: internal/fiefs/fief_test.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:44:20.206Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-fief
+  - id: SYM-m1-execution-mode-test-testleavingmanual
+    title: TestLeavingManual
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:44:26.614Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-mode-test-testsellallreturnstheunpriced
+    title: TestSellAllReturnsTheUnpriced
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:44:33.047Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-mode-test-accountfor
+    title: accountFor
+    status: active
+    sourceFile: internal/execution/mode_test.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:44:39.516Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-mode
+  - id: SYM-m1-execution-rules-test-traded
+    title: traded
+    status: active
+    sourceFile: internal/execution/rules_test.go
+    origin:
+      kind: agent
+      ref: Rulings P-75, P-76 and P-78 to P-81 in docs/proposals/control-plane.md and D-267 in docs/DESIGN.md, with the coordinator session's brief, 2026-12-23
+      recorded_at: 2026-12-23T11:44:45.894Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-rules

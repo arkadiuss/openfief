@@ -1378,3 +1378,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e001ceed1690
+  - type: implements
+    from: SYM-m1-fiefs-valuation-valuation-at
+    to: REQ-fiefs-drawdown-per-unit
+    created_at: 2026-12-23T11:40:06.887Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9b86fb79798
+  - type: covered_by
+    from: SYM-m1-fiefs-valuation-valuation-at
+    to: TEST-fiefs-valuation
+    created_at: 2026-12-23T11:40:06.978Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aadb899de11c

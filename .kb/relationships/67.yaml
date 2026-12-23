@@ -1399,3 +1399,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eaa1526fca70
+  - type: implements
+    from: SYM-m1-fiefs-valuation-valuation-check
+    to: REQ-fiefs-drawdown-per-unit
+    created_at: 2026-12-23T11:40:25.706Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b516901ed6ea
+  - type: covered_by
+    from: SYM-m1-fiefs-valuation-valuation-check
+    to: TEST-fiefs-valuation
+    created_at: 2026-12-23T11:40:25.786Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72aacf00a5ab

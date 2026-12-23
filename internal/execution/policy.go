@@ -97,7 +97,7 @@ type RuleState struct {
 	Now time.Time
 	// Quotes has each instrument's latest quote (D-243).
 	Quotes map[ledger.Instrument]fiefs.Quote
-	// Turnovers has what each instrument traded on its last trading day.
+	// Turnovers has what each instrument traded on its last trading days.
 	Turnovers map[ledger.Instrument]Turnover
 	// Activity is what the fief's agent submitted before the intent. Nil means
 	// it wasn't read, unlike an empty one, which means nothing.

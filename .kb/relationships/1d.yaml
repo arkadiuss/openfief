@@ -1686,3 +1686,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2d2548271c8e
+  - type: executable_for
+    from: SYM-m1-fiefs-valuation-test-testleasechangemovesthepeak
+    to: TEST-fiefs-valuation
+    created_at: 2026-12-23T11:42:18.649Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2e5e385935d

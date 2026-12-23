@@ -21,11 +21,23 @@ func activeWith(t *testing.T, terms *fiefs.Terms) *fiefs.Fief {
 	if approved.Approval == "" {
 		approved.Approval = "passkey-0"
 	}
+	if approved.Account == "" {
+		approved.Account = accountFor(approved.Mode)
+	}
 	if approved.DrawdownLimit.IsZero() {
 		approved.DrawdownLimit = percent(50)
 	}
 	f = *then(t)(f.Approve(&approved))
 	return then(t)(f.Activate())
+}
+
+// accountFor returns the connection of an account a fief in mode can have: none
+// for manual, a trading connection for any other.
+func accountFor(mode fiefs.Mode) fiefs.Connection {
+	if mode == fiefs.ModeManual {
+		return fiefs.ConnectionNone
+	}
+	return fiefs.ConnectionTrading
 }
 
 // percent returns n percent, as a drawdown limit.
@@ -70,7 +82,7 @@ func TestApproveSetsTheTerms(t *testing.T) {
 func checkApprove(t *testing.T, given *fiefs.Terms, wantMode fiefs.Mode, wantGains fiefs.Gains, wantErr error) {
 	t.Helper()
 	terms := *given
-	terms.Approval = "passkey-0"
+	terms.Approval, terms.Account = "passkey-0", accountFor(terms.Mode)
 	if terms.DrawdownLimit.IsZero() {
 		terms.DrawdownLimit = percent(50)
 	}
@@ -95,14 +107,54 @@ func TestApproveRefuses(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := fiefIn(t, fiefs.StateProposed).Approve(&fiefs.Terms{Approval: "passkey-0"}); !errors.Is(err, fiefs.ErrInvalidFief) {
+	if _, err := fiefIn(t, fiefs.StateProposed).Approve(&fiefs.Terms{Approval: "passkey-0", Account: fiefs.ConnectionTrading}); !errors.Is(err, fiefs.ErrInvalidFief) {
 		t.Errorf("a new fief with no drawdown limit: err = %v; want ErrInvalidFief (D-246)", err)
 	}
 	if _, err := fiefIn(t, fiefs.StateProposed).Approve(&fiefs.Terms{DrawdownLimit: percent(50)}); !errors.Is(err, fiefs.ErrApprovalNeeded) {
 		t.Errorf("a new fief with no passkey approval: err = %v; want ErrApprovalNeeded", err)
 	}
-	if _, err := fiefIn(t, fiefs.StateProposed).Approve(&fiefs.Terms{Approval: "passkey-0", Gains: fiefs.GainsCompound, Ceiling: usd, DrawdownLimit: percent(50)}); !isMismatch(err) {
+	if _, err := fiefIn(t, fiefs.StateProposed).Approve(&fiefs.Terms{Approval: "passkey-0", Account: fiefs.ConnectionTrading, Gains: fiefs.GainsCompound, Ceiling: usd, DrawdownLimit: percent(50)}); !isMismatch(err) {
 		t.Errorf("a ceiling in USD: err = %v; want a currency mismatch", err)
+	}
+}
+
+// TestModesOfAnAccount checks which modes a fief can have on an account with a
+// trading connection and without one (P-75), at approval and in a change of
+// mode: manual only without, approve_each, the default, and autotrade only
+// with, and draft_only on both.
+func TestModesOfAnAccount(t *testing.T) {
+	t.Parallel()
+	const trading, none = fiefs.ConnectionTrading, fiefs.ConnectionNone
+	tests := []struct {
+		mode    fiefs.Mode
+		account fiefs.Connection
+		want    error
+	}{
+		{fiefs.ModeDraftOnly, trading, nil},
+		{fiefs.ModeDraftOnly, none, nil},
+		{fiefs.ModeManual, trading, fiefs.ErrModeConnection},
+		{fiefs.ModeManual, none, nil},
+		{fiefs.ModeApproveEach, trading, nil},
+		{fiefs.ModeApproveEach, none, fiefs.ErrModeConnection},
+		{fiefs.ModeAutotrade, trading, nil},
+		{fiefs.ModeAutotrade, none, fiefs.ErrModeConnection},
+		{"", none, fiefs.ErrModeConnection},
+		{fiefs.ModeDraftOnly, "", fiefs.ErrUnknownConnection},
+	}
+	for _, tt := range tests {
+		t.Run(string(tt.mode)+" "+string(tt.account), func(t *testing.T) {
+			t.Parallel()
+			terms := fiefs.Terms{Approval: "passkey-0", Mode: tt.mode, Account: tt.account, DrawdownLimit: percent(20)}
+			if _, err := fiefIn(t, fiefs.StateProposed).Approve(&terms); !errors.Is(err, tt.want) {
+				t.Errorf("Approve: err = %v; want %v", err, tt.want)
+			}
+			if tt.mode == "" {
+				return
+			}
+			if _, _, err := fiefIn(t, fiefs.StateActive).ChangeMode(tt.mode, tt.account, "passkey-1"); !errors.Is(err, tt.want) {
+				t.Errorf("ChangeMode: err = %v; want %v", err, tt.want)
+			}
+		})
 	}
 }
 
@@ -155,7 +207,7 @@ func TestChangeMode(t *testing.T) {
 func checkModeChange(t *testing.T, f *fiefs.Fief, to fiefs.Mode, by fiefs.Approval, refused error) {
 	t.Helper()
 	from := f.Mode
-	got, effect, err := f.ChangeMode(to, by)
+	got, effect, err := f.ChangeMode(to, accountFor(to), by)
 	if refused != nil {
 		if !errors.Is(err, refused) || f.Mode != from {
 			t.Fatalf("%s: err = %v, mode %s; want %v and %s", f.State, err, f.Mode, refused, from)
@@ -177,7 +229,7 @@ func TestChangeModeRefusesUnknownModes(t *testing.T) {
 	t.Parallel()
 	for _, state := range []fiefs.State{fiefs.StateActive, fiefs.StateSuspended} {
 		for _, to := range []fiefs.Mode{"", "yolo"} {
-			if _, _, err := fiefIn(t, state).ChangeMode(to, "passkey-1"); !errors.Is(err, fiefs.ErrInvalidFief) {
+			if _, _, err := fiefIn(t, state).ChangeMode(to, fiefs.ConnectionTrading, "passkey-1"); !errors.Is(err, fiefs.ErrInvalidFief) {
 				t.Errorf("%s to %q: err = %v; want ErrInvalidFief", state, to, err)
 			}
 		}
@@ -203,17 +255,17 @@ func TestReapprovalSetsTheMode(t *testing.T) {
 func checkReapproval(t *testing.T, from fiefs.Mode) {
 	t.Helper()
 	suspended := then(t)(activeWith(t, &fiefs.Terms{Mode: from}).Suspend(fiefs.SuspensionKill))
-	if got, err := suspended.Reapprove("passkey-2", nil); err != nil || got.State != fiefs.StateActive || got.Mode != from {
+	if got, err := suspended.Reapprove("passkey-2", accountFor(from), worth(t, "5000"), nil); err != nil || got.State != fiefs.StateActive || got.Mode != from {
 		t.Errorf("reapproving in %s: %s, %s, %v; want the mode kept", from, got.State, got.Mode, err)
 	}
-	if _, err := suspended.Reapprove("", nil); !errors.Is(err, fiefs.ErrApprovalNeeded) {
+	if _, err := suspended.Reapprove("", accountFor(from), worth(t, "5000"), nil); !errors.Is(err, fiefs.ErrApprovalNeeded) {
 		t.Errorf("reapproving with no passkey approval: err = %v; want ErrApprovalNeeded", err)
 	}
 	for _, to := range fiefs.Modes() {
-		if got, _, err := suspended.ReapproveWith(&fiefs.Reactivation{Approval: "passkey-2", Mode: to}, nil); err != nil || got.State != fiefs.StateActive || got.Mode != to {
+		if got, _, err := suspended.ReapproveWith(&fiefs.Reactivation{Approval: "passkey-2", Mode: to, Account: accountFor(to), Now: worth(t, "5000")}, nil); err != nil || got.State != fiefs.StateActive || got.Mode != to {
 			t.Errorf("reapproving from %s to %s: %s, %s, %v", from, to, got.State, got.Mode, err)
 		}
-		if _, _, err := suspended.ReapproveWith(&fiefs.Reactivation{Mode: to}, nil); !errors.Is(err, fiefs.ErrApprovalNeeded) {
+		if _, _, err := suspended.ReapproveWith(&fiefs.Reactivation{Mode: to, Account: accountFor(to), Now: worth(t, "5000")}, nil); !errors.Is(err, fiefs.ErrApprovalNeeded) {
 			t.Errorf("reapproving to %s with no passkey approval: err = %v; want ErrApprovalNeeded", to, err)
 		}
 	}
@@ -223,7 +275,7 @@ func checkReapproval(t *testing.T, from fiefs.Mode) {
 // the four modes.
 func TestReapprovalRefusesUnknownModes(t *testing.T) {
 	t.Parallel()
-	if _, _, err := fiefIn(t, fiefs.StateSuspended).ReapproveWith(&fiefs.Reactivation{Approval: "passkey-2", Mode: "yolo"}, nil); !errors.Is(err, fiefs.ErrInvalidFief) {
+	if _, _, err := fiefIn(t, fiefs.StateSuspended).ReapproveWith(&fiefs.Reactivation{Approval: "passkey-2", Mode: "yolo", Account: fiefs.ConnectionTrading, Now: worth(t, "5000")}, nil); !errors.Is(err, fiefs.ErrInvalidFief) {
 		t.Errorf("err = %v; want ErrInvalidFief", err)
 	}
 }
@@ -295,10 +347,10 @@ func TestCompoundingGains(t *testing.T) {
 	equalMoney(t, "lease at the ceiling", f.Budget.Lease().Amount(), pln(t, "5500"))
 	equalMoney(t, "used", f.Budget.Used(), pln(t, "0"))
 
-	if _, err := f.ChangeLease(lease(t, "5500.01"), "passkey-1"); !errors.Is(err, fiefs.ErrAboveCeiling) {
+	if _, _, err := f.ChangeLease(lease(t, "5500.01"), "passkey-1", worth(t, "5000")); !errors.Is(err, fiefs.ErrAboveCeiling) {
 		t.Errorf("a lease above the ceiling: err = %v; want ErrAboveCeiling", err)
 	}
-	if got, err := f.ChangeLease(lease(t, "5200"), "passkey-1"); err != nil || !got.Budget.Lease().Amount().Equal(pln(t, "5200")) {
+	if got, _, err := f.ChangeLease(lease(t, "5200"), "passkey-1", worth(t, "5000")); err != nil || !got.Budget.Lease().Amount().Equal(pln(t, "5200")) {
 		t.Errorf("a lease below the ceiling: %s, %v", got.Budget.Lease().Amount(), err)
 	}
 	if ceiling, ok := f.Budget.Ceiling(); !ok || !ceiling.Equal(pln(t, "5500")) {

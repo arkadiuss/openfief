@@ -1098,3 +1098,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8b19dc8a870a
+  - type: executable_for
+    from: SYM-m1-fiefs-valuation-test-testtopupdoesntliftasuspension
+    to: TEST-fiefs-valuation
+    created_at: 2026-12-23T11:42:45.910Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12f4732b65df

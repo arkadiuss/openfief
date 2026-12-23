@@ -1182,3 +1182,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5a08c7aff096
+  - type: executable_for
+    from: SYM-m1-fiefs-fief-test-worth
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T11:44:23.534Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d34f51abaa5

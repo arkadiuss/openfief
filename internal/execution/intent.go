@@ -25,6 +25,9 @@ var (
 	// ErrIntentMissing reports a lowered mode whose caller left out the intent
 	// of one of the fief's open reservations.
 	ErrIntentMissing = errors.New("an open reservation's intent is missing")
+	// ErrIntentWaits reports a move out of manual while an intent still awaits
+	// the owner, who may have placed its order by hand already.
+	ErrIntentWaits = errors.New("an intent still awaits the owner, who may have placed it by hand")
 	// ErrInvalidOrder reports a broker order without its broker ID, or for
 	// another quantity or limit price than the intent's.
 	ErrInvalidOrder = errors.New("invalid order")

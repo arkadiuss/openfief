@@ -20,6 +20,15 @@ func (flatFee) Fee(_ kernel.Quantity, price kernel.Money) (kernel.Money, error) 
 	return kernel.NewMoney(kernel.NewDecimal(1, 0), price.Currency()), nil
 }
 
+// accountFor returns the connection of an account a fief in mode can have: none
+// for manual, a trading connection for any other.
+func accountFor(mode fiefs.Mode) fiefs.Connection {
+	if mode == fiefs.ModeManual {
+		return fiefs.ConnectionNone
+	}
+	return fiefs.ConnectionTrading
+}
+
 // fiefWith returns an active fief of a 5,000 PLN lease, fief-1, approved
 // in mode.
 func fiefWith(t *testing.T, mode fiefs.Mode) *fiefs.Fief {
@@ -32,7 +41,7 @@ func fiefWith(t *testing.T, mode fiefs.Mode) *fiefs.Fief {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if f, err = f.Approve(&fiefs.Terms{Approval: "passkey-0", Mode: mode, DrawdownLimit: kernel.NewDecimal(50, 0)}); err != nil {
+	if f, err = f.Approve(&fiefs.Terms{Approval: "passkey-0", Account: accountFor(mode), Mode: mode, DrawdownLimit: kernel.NewDecimal(50, 0)}); err != nil {
 		t.Fatal(err)
 	}
 	if f, err = f.Activate(); err != nil {
@@ -150,7 +159,7 @@ func unrouted(t *testing.T, from fiefs.Mode, state execution.State) (*fiefs.Fief
 		}
 		f = &reserved
 	}
-	next, _, err := f.ChangeMode(from, "passkey-1")
+	next, _, err := f.ChangeMode(from, accountFor(from), "passkey-1")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -175,7 +184,8 @@ func afterLowering() map[fiefs.Mode]map[execution.State]execution.State {
 // state of an intent, in an active and in a suspended fief: a lowered mode
 // takes effect at once on an intent not yet routed, releasing its reservation
 // in draft_only, a raise moves nothing, and a routed intent and its
-// reservation are never touched. What the change leaves is then routed only as
+// reservation are never touched. A move out of manual is refused while the
+// intent awaits the owner, who may have placed it by hand (P-75). What the change leaves is then routed only as
 // the fief's new mode allows.
 func TestChangeModeMovesUnroutedIntents(t *testing.T) {
 	t.Parallel()
@@ -204,6 +214,12 @@ func checkModePair(t *testing.T, from, to fiefs.Mode, state execution.State) {
 		want = after
 	}
 	f, i := unrouted(t, from, state)
+	if from == fiefs.ModeManual && to != from && state == execution.StateAwaitingApproval {
+		if _, moved, err := execution.ChangeMode(f, to, accountFor(to), "passkey-2", []execution.Intent{*i}); !errors.Is(err, execution.ErrIntentWaits) || moved != nil {
+			t.Fatalf("out of manual while the intent waits: %v, %v; want ErrIntentWaits", moved, err)
+		}
+		return
+	}
 	checkChangeMode(t, f, i, to, want)
 	if rank[to] > rank[from] {
 		return
@@ -221,7 +237,7 @@ func checkModePair(t *testing.T, from, to fiefs.Mode, state execution.State) {
 // allows now.
 func checkChangeMode(t *testing.T, f *fiefs.Fief, i *execution.Intent, to fiefs.Mode, want execution.State) {
 	t.Helper()
-	next, moved, err := execution.ChangeMode(f, to, "passkey-2", []execution.Intent{*i})
+	next, moved, err := execution.ChangeMode(f, to, accountFor(to), "passkey-2", []execution.Intent{*i})
 	if err != nil || next.Mode != to || next.State != f.State {
 		t.Fatalf("ChangeMode = %s in %s, %v; want %s in %s", next.Mode, next.State, err, to, f.State)
 	}
@@ -356,7 +372,7 @@ func TestChangeModeRefuses(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
-			if _, moved, err := execution.ChangeMode(f, tt.to, "", tt.intents); !errors.Is(err, tt.want) || moved != nil {
+			if _, moved, err := execution.ChangeMode(f, tt.to, accountFor(tt.to), "", tt.intents); !errors.Is(err, tt.want) || moved != nil {
 				t.Fatalf("ChangeMode = %v, %v; want %v", moved, err, tt.want)
 			}
 			if _, ok := f.Budget.Reservation("res-1"); !ok || f.Mode != fiefs.ModeApproveEach {
@@ -372,11 +388,11 @@ func TestChangeModeRefuses(t *testing.T) {
 func TestChangeModeLeavesTheSellAll(t *testing.T) {
 	t.Parallel()
 	quotes := map[ledger.Instrument]fiefs.Quote{instrument(t): {Price: pln(t, "100"), CurrentTradingDay: true}}
-	f, intents, err := execution.SellAll(holding(t, fiefs.ModeAutotrade), &fiefs.SellAllRequest{ID: "sa-1", Approval: "passkey-2", BelowPercent: kernel.NewDecimal(10, 0), Quotes: quotes}, execution.ConnectionNone, flatFee{})
+	f, intents, _, err := execution.SellAll(holding(t, fiefs.ModeAutotrade), &fiefs.SellAllRequest{ID: "sa-1", Approval: "passkey-2", BelowPercent: kernel.NewDecimal(10, 0), Quotes: quotes}, fiefs.ConnectionNone, flatFee{})
 	if err != nil {
 		t.Fatal(err)
 	}
-	next, moved, err := execution.ChangeMode(&f, fiefs.ModeDraftOnly, "", intents)
+	next, moved, err := execution.ChangeMode(&f, fiefs.ModeDraftOnly, fiefs.ConnectionNone, "", intents)
 	if err != nil || moved != nil || next.Mode != fiefs.ModeDraftOnly {
 		t.Fatalf("ChangeMode = %s, %v, %v; want draft_only and nothing moved", next.Mode, moved, err)
 	}
@@ -388,12 +404,62 @@ func TestChangeModeLeavesTheSellAll(t *testing.T) {
 	}
 }
 
+// TestLeavingManual checks that a fief leaves manual, up or down, only once no
+// intent awaits the owner, who alone knows which were placed by hand (P-75):
+// not while one waits, the agent's or a sell-all's, nor when the caller leaves
+// out an open reservation's intent; placed by hand it no longer waits.
+func TestLeavingManual(t *testing.T) {
+	t.Parallel()
+	quotes := map[ledger.Instrument]fiefs.Quote{instrument(t): {Price: pln(t, "100"), CurrentTradingDay: true}}
+	selling, sales, _, err := execution.SellAll(holding(t, fiefs.ModeManual), &fiefs.SellAllRequest{ID: "sa-1", Approval: "passkey-2", BelowPercent: kernel.NewDecimal(10, 0), Quotes: quotes}, fiefs.ConnectionNone, flatFee{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	waiting, i := unrouted(t, fiefs.ModeManual, execution.StateAwaitingApproval)
+	placed, order := placedByHand(t)
+	tests := []struct {
+		name    string
+		fief    *fiefs.Fief
+		to      fiefs.Mode
+		intents []execution.Intent
+		want    error
+	}{
+		{"up while one waits", waiting, fiefs.ModeApproveEach, []execution.Intent{*i}, execution.ErrIntentWaits},
+		{"down while one waits", waiting, fiefs.ModeDraftOnly, []execution.Intent{*i}, execution.ErrIntentWaits},
+		{"an intent left out", waiting, fiefs.ModeApproveEach, nil, execution.ErrIntentMissing},
+		{"while a sell-all's waits", &selling, fiefs.ModeDraftOnly, sales, execution.ErrIntentWaits},
+		{"staying in manual", waiting, fiefs.ModeManual, []execution.Intent{*i}, nil},
+		{"once placed by hand", placed, fiefs.ModeApproveEach, []execution.Intent{*order}, nil},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			if _, _, err := execution.ChangeMode(tt.fief, tt.to, accountFor(tt.to), "passkey-1", tt.intents); !errors.Is(err, tt.want) {
+				t.Errorf("err = %v; want %v", err, tt.want)
+			}
+		})
+	}
+}
+
+// TestSellAllReturnsTheUnpriced checks that a holding with no price comes back
+// for the owner to price, with no intent and nothing reserved (P-76).
+func TestSellAllReturnsTheUnpriced(t *testing.T) {
+	t.Parallel()
+	next, intents, unpriced, err := execution.SellAll(holding(t, fiefs.ModeAutotrade), &fiefs.SellAllRequest{ID: "sa-1", Approval: "passkey-2", BelowPercent: kernel.NewDecimal(3, 0)}, fiefs.ConnectionTrading, flatFee{})
+	if err != nil || len(intents) != 0 || len(next.Budget.Reservations()) != 0 {
+		t.Fatalf("SellAll = %v, %v; want no intent", intents, err)
+	}
+	if len(unpriced) != 1 || unpriced[0].Instrument != instrument(t) || unpriced[0].Units.Sign() <= 0 {
+		t.Errorf("unpriced = %v; want the holding", unpriced)
+	}
+}
+
 // TestHandInAfterTheModeChanged checks that an order placed by hand is handed
 // in on its own route, though its fief's mode was raised since.
 func TestHandInAfterTheModeChanged(t *testing.T) {
 	t.Parallel()
 	f, i := placedByHand(t)
-	if _, _, err := execution.ChangeMode(f, fiefs.ModeAutotrade, "passkey-1", []execution.Intent{*i}); err != nil {
+	if _, _, err := execution.ChangeMode(f, fiefs.ModeAutotrade, fiefs.ConnectionTrading, "passkey-1", []execution.Intent{*i}); err != nil {
 		t.Fatal(err)
 	}
 	order := &execution.Order{BrokerID: "import-7", Quantity: i.Quantity, Limit: i.Limit}
@@ -423,7 +489,7 @@ func holding(t *testing.T, mode fiefs.Mode) *fiefs.Fief {
 			return next, wrap("releasing", err)
 		},
 		func(f fiefs.Fief) (fiefs.Fief, error) {
-			next, _, err := f.ChangeMode(mode, "passkey-1")
+			next, _, err := f.ChangeMode(mode, accountFor(mode), "passkey-1")
 			return next, wrap("changing the mode", err)
 		},
 		func(f fiefs.Fief) (fiefs.Fief, error) { return f.Suspend(fiefs.SuspensionKill) },
@@ -446,9 +512,9 @@ func holding(t *testing.T, mode fiefs.Mode) *fiefs.Fief {
 // suspended, and the owner still places it.
 func TestSellAll(t *testing.T) {
 	t.Parallel()
-	want := map[execution.Connection]execution.State{
-		execution.ConnectionTrading: execution.StateRouted,
-		execution.ConnectionNone:    execution.StateAwaitingApproval,
+	want := map[fiefs.Connection]execution.State{
+		fiefs.ConnectionTrading: execution.StateRouted,
+		fiefs.ConnectionNone:    execution.StateAwaitingApproval,
 	}
 	for _, mode := range fiefs.Modes() {
 		for account, state := range want {
@@ -462,10 +528,10 @@ func TestSellAll(t *testing.T) {
 
 // checkSellAll sells all of a suspended fief in mode, of an account with the
 // connection account, and checks that its one intent is left in state want.
-func checkSellAll(t *testing.T, mode fiefs.Mode, account execution.Connection, want execution.State) {
+func checkSellAll(t *testing.T, mode fiefs.Mode, account fiefs.Connection, want execution.State) {
 	t.Helper()
 	quotes := map[ledger.Instrument]fiefs.Quote{instrument(t): {Price: pln(t, "100"), CurrentTradingDay: true}}
-	next, intents, err := execution.SellAll(holding(t, mode), &fiefs.SellAllRequest{ID: "sa-1", Approval: "passkey-2", BelowPercent: kernel.NewDecimal(10, 0), Quotes: quotes}, account, flatFee{})
+	next, intents, _, err := execution.SellAll(holding(t, mode), &fiefs.SellAllRequest{ID: "sa-1", Approval: "passkey-2", BelowPercent: kernel.NewDecimal(10, 0), Quotes: quotes}, account, flatFee{})
 	if err != nil || len(intents) != 1 {
 		t.Fatalf("SellAll = %v, %v", intents, err)
 	}
@@ -482,10 +548,10 @@ func checkSellAll(t *testing.T, mode fiefs.Mode, account execution.Connection, w
 func TestSellAllRefuses(t *testing.T) {
 	t.Parallel()
 	quotes := map[ledger.Instrument]fiefs.Quote{instrument(t): {Price: pln(t, "100"), CurrentTradingDay: true}}
-	if _, intents, err := execution.SellAll(holding(t, fiefs.ModeAutotrade), &fiefs.SellAllRequest{ID: "sa-1", BelowPercent: kernel.NewDecimal(10, 0), Quotes: quotes}, execution.ConnectionTrading, flatFee{}); !errors.Is(err, fiefs.ErrApprovalNeeded) || intents != nil {
+	if _, intents, _, err := execution.SellAll(holding(t, fiefs.ModeAutotrade), &fiefs.SellAllRequest{ID: "sa-1", BelowPercent: kernel.NewDecimal(10, 0), Quotes: quotes}, fiefs.ConnectionTrading, flatFee{}); !errors.Is(err, fiefs.ErrApprovalNeeded) || intents != nil {
 		t.Errorf("a sell-all with no approval: %v, %v; want ErrApprovalNeeded and no intent", intents, err)
 	}
-	if _, intents, err := execution.SellAll(holding(t, fiefs.ModeAutotrade), &fiefs.SellAllRequest{ID: "sa-1", Approval: "passkey-2", BelowPercent: kernel.NewDecimal(10, 0), Quotes: quotes}, "", flatFee{}); !errors.Is(err, execution.ErrUnknownConnection) || intents != nil {
+	if _, intents, _, err := execution.SellAll(holding(t, fiefs.ModeAutotrade), &fiefs.SellAllRequest{ID: "sa-1", Approval: "passkey-2", BelowPercent: kernel.NewDecimal(10, 0), Quotes: quotes}, "", flatFee{}); !errors.Is(err, fiefs.ErrUnknownConnection) || intents != nil {
 		t.Errorf("a sell-all with no known connection: %v, %v; want ErrUnknownConnection and no intent", intents, err)
 	}
 }
@@ -538,7 +604,7 @@ func TestUnsoldOf(t *testing.T) {
 func sellAllIntents(t *testing.T) []execution.Intent {
 	t.Helper()
 	quotes := map[ledger.Instrument]fiefs.Quote{instrument(t): {Price: pln(t, "100"), CurrentTradingDay: true}}
-	_, intents, err := execution.SellAll(holding(t, fiefs.ModeAutotrade), &fiefs.SellAllRequest{ID: "sa-1", Approval: "passkey-2", BelowPercent: kernel.NewDecimal(10, 0), Quotes: quotes}, execution.ConnectionTrading, flatFee{})
+	_, intents, _, err := execution.SellAll(holding(t, fiefs.ModeAutotrade), &fiefs.SellAllRequest{ID: "sa-1", Approval: "passkey-2", BelowPercent: kernel.NewDecimal(10, 0), Quotes: quotes}, fiefs.ConnectionTrading, flatFee{})
 	if err != nil {
 		t.Fatal(err)
 	}

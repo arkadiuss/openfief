@@ -7,7 +7,8 @@ import (
 	"github.com/arkadiuss/openfief/internal/fiefs"
 )
 
-// d239 is every edge of D-239's diagram, and lowering a suspended fief's mode,
+// d239 is every edge of D-239's diagram, and lowering a suspended fief's mode and
+// tightening its settings (P-75),
 // written out here so the test does not read the table it checks.
 func d239() map[fiefs.State]map[fiefs.Event]fiefs.State {
 	return map[fiefs.State]map[fiefs.Event]fiefs.State{
@@ -29,10 +30,11 @@ func d239() map[fiefs.State]map[fiefs.Event]fiefs.State {
 			fiefs.EventClose:          fiefs.StateClosed,
 		},
 		fiefs.StateSuspended: {
-			fiefs.EventChangeMode: fiefs.StateSuspended,
-			fiefs.EventReapprove:  fiefs.StateActive,
-			fiefs.EventRevoke:     fiefs.StateRevoked,
-			fiefs.EventClose:      fiefs.StateClosed,
+			fiefs.EventChangeMode:     fiefs.StateSuspended,
+			fiefs.EventChangeSettings: fiefs.StateSuspended,
+			fiefs.EventReapprove:      fiefs.StateActive,
+			fiefs.EventRevoke:         fiefs.StateRevoked,
+			fiefs.EventClose:          fiefs.StateClosed,
 		},
 	}
 }
@@ -72,7 +74,8 @@ func checkTransition(t *testing.T, edges map[fiefs.State]map[fiefs.Event]fiefs.S
 
 // TestTransitionCountsD239Edges guards the cross product above: D-239 draws 12
 // edges between states and two more from active to active, a change of mode
-// and of a setting, and a suspended fief's lowered mode adds one from suspended to suspended;
+// and of a setting, and a suspended fief's lowered mode and tightened setting add
+// two from suspended to suspended (P-75);
 // the final states have none out.
 func TestTransitionCountsD239Edges(t *testing.T) {
 	t.Parallel()
@@ -87,7 +90,7 @@ func TestTransitionCountsD239Edges(t *testing.T) {
 			}
 		}
 	}
-	const d239Edges = 15
+	const d239Edges = 16
 	if allowed != d239Edges {
 		t.Fatalf("%d edges allowed; D-239 draws %d", allowed, d239Edges)
 	}

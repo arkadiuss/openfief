@@ -33,8 +33,8 @@ const (
 	// RuleNoLeverage allows a buy only within the lease and a sale only of
 	// units the fief holds.
 	RuleNoLeverage RuleID = "no-leverage"
-	// RuleMinimumLiquidity allows only an instrument whose turnover is at
-	// least ParamMinTurnover.
+	// RuleMinimumLiquidity allows only an instrument whose average daily
+	// turnover is at least ParamMinTurnover (P-79).
 	RuleMinimumLiquidity RuleID = "minimum-liquidity"
 )
 
@@ -52,8 +52,8 @@ const (
 	// ParamWindow is the rate limit's window, a positive Go duration such as
 	// "1h" or "24h".
 	ParamWindow = "window"
-	// ParamMinTurnover is the lowest turnover of a trading day, a decimal
-	// amount above 0 in ParamCurrency.
+	// ParamMinTurnover is the lowest average daily turnover, a decimal amount
+	// in ParamCurrency. Zero switches the rule off.
 	ParamMinTurnover = "min_turnover"
 	// ParamCurrency is ParamMinTurnover's currency, an ISO 4217 code.
 	ParamCurrency = "currency"
@@ -62,6 +62,14 @@ const (
 // builtInVersion is the version of every built-in rule. A rule whose decisions
 // change gets a new one.
 const builtInVersion = "1"
+
+// liquidityVersion is the minimum-liquidity rule's version: 2 since it reads an
+// average of turnoverDays, where 1 read the last trading day alone.
+const liquidityVersion = "2"
+
+// turnoverDays is how many completed trading days the minimum-liquidity rule
+// averages the turnover over (P-79).
+const turnoverDays = 20
 
 // percentBase is the whole a percentage is a part of.
 const percentBase = 100
@@ -85,13 +93,42 @@ func (a *Activity) since(from time.Time) int {
 	return count
 }
 
-// Turnover is the value of an instrument traded on its market in one trading
-// day.
+// TradingDay is what an instrument traded on its market in one completed
+// trading day.
+type TradingDay struct {
+	Date kernel.Date
+	// Volume is the units traded, zero on a day with no trade.
+	Volume kernel.Quantity
+	// Close is the day's closing price of one unit.
+	Close kernel.Money
+}
+
+// Turnover is what an instrument traded on its market in its last 20 completed
+// trading days, a day's turnover being its volume times its close (P-79).
 type Turnover struct {
-	Value kernel.Money
-	// LastTradingDay says it is the turnover of the instrument's last completed
-	// trading day. The caller knows the calendar; this package reads no clock.
-	LastTradingDay bool
+	// Days are those of the last 20 completed trading days whose volume is
+	// known, in any order. One with no volume is left out, never replaced by an
+	// earlier day. The caller knows the calendar; this package reads no clock.
+	Days []TradingDay
+}
+
+// total returns the turnover of all the days together, in currency c, and
+// false unless they are 20 different days, each with a volume that isn't
+// negative and a positive close in c.
+func (t *Turnover) total(c kernel.Currency) (kernel.Decimal, bool) {
+	if len(t.Days) != turnoverDays {
+		return kernel.Decimal{}, false
+	}
+	total := kernel.Decimal{}
+	seen := make(map[kernel.Date]bool, turnoverDays)
+	for _, d := range t.Days {
+		if d.Date.IsZero() || seen[d.Date] || d.Volume.Sign() < 0 || d.Close.Sign() <= 0 || !d.Close.Currency().Equal(c) {
+			return kernel.Decimal{}, false
+		}
+		seen[d.Date] = true
+		total = total.Add(d.Close.Mul(d.Volume.Decimal()).Amount())
+	}
+	return total, true
 }
 
 // NewPolicy returns the policy of a fief: every built-in rule, with the
@@ -139,8 +176,9 @@ func BuiltInRules() []Rule {
 // builtInRule is a built-in rule: its ID, and a function that reads its
 // parameters and returns what it decides with them.
 type builtInRule struct {
-	id   RuleID
-	read func(RuleParams) (verdict, error)
+	id      RuleID
+	version string
+	read    func(RuleParams) (verdict, error)
 }
 
 // verdict says whether a rule whose parameters are read allows the intent.
@@ -149,12 +187,12 @@ type verdict func(i *Intent, s *RuleState) bool
 // builtIn returns the built-in rules.
 func builtIn() []builtInRule {
 	return []builtInRule{
-		{RuleAllowList, allowList},
-		{RuleLimitOnly, limitOnly},
-		{RulePriceBand, priceBand},
-		{RuleRateLimit, rateLimit},
-		{RuleNoLeverage, noLeverage},
-		{RuleMinimumLiquidity, minimumLiquidity},
+		{RuleAllowList, builtInVersion, allowList},
+		{RuleLimitOnly, builtInVersion, limitOnly},
+		{RulePriceBand, builtInVersion, priceBand},
+		{RuleRateLimit, builtInVersion, rateLimit},
+		{RuleNoLeverage, builtInVersion, noLeverage},
+		{RuleMinimumLiquidity, liquidityVersion, minimumLiquidity},
 	}
 }
 
@@ -166,7 +204,7 @@ func (b builtInRule) check(params RuleParams) error {
 
 // rule returns b as a RuleFunc.
 func (b builtInRule) rule() RuleFunc {
-	return RuleFunc{RuleID: b.id, RuleVersion: builtInVersion, Fn: func(params RuleParams, i *Intent, s *RuleState) (Outcome, error) {
+	return RuleFunc{RuleID: b.id, RuleVersion: b.version, Fn: func(params RuleParams, i *Intent, s *RuleState) (Outcome, error) {
 		allows, err := b.read(params)
 		if err != nil {
 			return "", err
@@ -284,14 +322,17 @@ func noLeverage(params RuleParams) (verdict, error) {
 	}, params.only()
 }
 
-// minimumLiquidity allows an instrument whose turnover on its last completed
-// trading day is at least the minimum, in the same currency. It denies with no
-// such turnover.
+// minimumLiquidity allows an instrument whose average daily turnover over its
+// last 20 completed trading days is at least the minimum, in the same currency,
+// compared without dividing: the days' turnover together is at least 20 times
+// the minimum. It denies with fewer days, or one it can't use (Turnover). A
+// minimum of zero switches the rule off: it allows every instrument and reads
+// no turnover (P-79).
 func minimumLiquidity(params RuleParams) (verdict, error) {
 	if err := params.only(ParamMinTurnover, ParamCurrency); err != nil {
 		return nil, err
 	}
-	amount, err := params.positive(ParamMinTurnover)
+	least, err := params.notNegative(ParamMinTurnover)
 	if err != nil {
 		return nil, err
 	}
@@ -299,14 +340,14 @@ func minimumLiquidity(params RuleParams) (verdict, error) {
 	if err != nil {
 		return nil, fmt.Errorf("%w: %s: %w", ErrInvalidParams, ParamCurrency, err)
 	}
-	least := kernel.NewMoney(amount, currency)
+	if least.IsZero() {
+		return func(*Intent, *RuleState) bool { return true }, nil
+	}
+	least = least.Mul(kernel.NewDecimal(turnoverDays, 0))
 	return func(i *Intent, s *RuleState) bool {
-		t, ok := s.Turnovers[i.Instrument]
-		if !ok || !t.LastTradingDay {
-			return false
-		}
-		cmp, err := t.Value.Cmp(least)
-		return err == nil && cmp >= 0
+		t := s.Turnovers[i.Instrument]
+		total, ok := t.total(currency)
+		return ok && total.Cmp(least) >= 0
 	}, nil
 }
 
@@ -330,12 +371,24 @@ func (p RuleParams) only(names ...string) error {
 
 // positive returns the parameter name as a decimal above 0.
 func (p RuleParams) positive(name string) (kernel.Decimal, error) {
+	d, err := p.notNegative(name)
+	if err != nil {
+		return kernel.Decimal{}, err
+	}
+	if d.IsZero() {
+		return kernel.Decimal{}, fmt.Errorf("%w: %s is above 0", ErrInvalidParams, name)
+	}
+	return d, nil
+}
+
+// notNegative returns the parameter name as a decimal of at least 0.
+func (p RuleParams) notNegative(name string) (kernel.Decimal, error) {
 	d, err := kernel.ParseDecimal(p[name])
 	if err != nil {
 		return kernel.Decimal{}, fmt.Errorf("%w: %s: %w", ErrInvalidParams, name, err)
 	}
-	if d.Sign() <= 0 {
-		return kernel.Decimal{}, fmt.Errorf("%w: %s is above 0", ErrInvalidParams, name)
+	if d.Sign() < 0 {
+		return kernel.Decimal{}, fmt.Errorf("%w: %s is not negative", ErrInvalidParams, name)
 	}
 	return d, nil
 }

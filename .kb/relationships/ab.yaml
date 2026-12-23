@@ -1224,3 +1224,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-252dabb9d241
+  - type: executable_for
+    from: SYM-m1-execution-mode-test-testsellallreturnstheunpriced
+    to: TEST-execution-mode
+    created_at: 2026-12-23T11:44:36.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3d0bb32f5dd

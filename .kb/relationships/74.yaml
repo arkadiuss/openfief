@@ -1616,3 +1616,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ef2ffe1c3527
+  - type: implements
+    from: SYM-m1-fiefs-tuning-valuation
+    to: REQ-fiefs-drawdown-per-unit
+    created_at: 2026-12-23T11:40:00.707Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30213ec8c16b
+  - type: covered_by
+    from: SYM-m1-fiefs-tuning-valuation
+    to: TEST-fiefs-valuation
+    created_at: 2026-12-23T11:40:00.799Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-884253d0c13c

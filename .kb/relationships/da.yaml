@@ -1336,3 +1336,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b60413a4c8e5
+  - type: validates
+    from: TEST-fiefs-valuation
+    to: REQ-fiefs-drawdown-per-unit
+    created_at: 2026-12-23T11:39:42.756Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40fc2390323b
+  - type: validates
+    from: TEST-fiefs-valuation
+    to: REQ-fiefs-reactivation-limit
+    created_at: 2026-12-23T11:39:42.867Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d757c624420
+  - type: validates
+    from: TEST-fiefs-valuation
+    to: REQ-fiefs-settings-change
+    created_at: 2026-12-23T11:39:42.986Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f1c8dd95f60
+  - type: validates
+    from: TEST-fiefs-valuation
+    to: REQ-fiefs-mode
+    created_at: 2026-12-23T11:39:43.042Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11faffbd10d7
+  - type: validates
+    from: TEST-fiefs-valuation
+    to: SCEN-fiefs-drawdown-per-unit
+    created_at: 2026-12-23T11:56:49.666Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0414d101e262
+  - type: validates
+    from: TEST-fiefs-valuation
+    to: SCEN-fiefs-reactivation-limit
+    created_at: 2026-12-23T11:56:49.745Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c9f91eb09e8
+  - type: validates
+    from: TEST-fiefs-valuation
+    to: SCEN-fiefs-settings-change
+    created_at: 2026-12-23T11:56:49.801Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14a5c0f6d33a
+  - type: validates
+    from: TEST-fiefs-valuation
+    to: SCEN-fiefs-mode
+    created_at: 2026-12-23T11:56:49.839Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed1d04499245

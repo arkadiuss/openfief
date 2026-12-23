@@ -1497,3 +1497,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aaea958da318
+  - type: executable_for
+    from: SYM-m1-fiefs-tuning-test-testtighteningasuspendedfief
+    to: TEST-fiefs-tuning
+    created_at: 2026-12-23T11:43:45.019Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f263b3405e34

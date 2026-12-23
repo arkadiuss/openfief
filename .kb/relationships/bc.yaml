@@ -1511,3 +1511,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-53f70568ef5b
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-reactivatedmode
+    to: REQ-fiefs-reactivation-limit
+    created_at: 2026-12-23T11:39:47.599Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d74b154bccc
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-reactivatedmode
+    to: REQ-fiefs-settings-change
+    created_at: 2026-12-23T11:39:47.701Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73e56a1576c8
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-reactivatedmode
+    to: TEST-fiefs-valuation
+    created_at: 2026-12-23T11:39:47.765Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ed22871f919
