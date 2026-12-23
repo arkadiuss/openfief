@@ -268924,17 +268924,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-new-passkeys
-  - id: SYM-enrolsig-cmd-core-newpasskeys-test-forgetnewpasskeys
-    title: forgetNewPasskeys
-    status: active
-    sourceFile: cmd/core/newpasskeys_test.go
-    origin:
-      kind: agent
-      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
-      recorded_at: 2026-12-23T20:37:24.713Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-new-passkeys
   - id: SYM-enrolsig-cmd-core-newpasskeys-test-removepasskeynamed
     title: removePasskeyNamed
     status: active
@@ -272545,3 +272534,16 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-core-newpasskeys-test-besides-own-passkey
+    title: besidesOwnPasskey
+    status: active
+    sourceFile: cmd/core/newpasskeys_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's report that TestAttentionChecksRaiseItems raced with the core's background tick in CI, 2026-12-23
+      recorded_at: 2026-12-23T22:49:45.216Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-attention
+      - type: executable_for
+        target: TEST-core-new-passkeys

@@ -1238,13 +1238,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-58462ca68b40
-  - type: executable_for
-    from: SYM-enrolsig-cmd-core-newpasskeys-test-forgetnewpasskeys
-    to: TEST-core-new-passkeys
-    created_at: 2026-12-23T20:37:30.006Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7ac13c4c842a
   - type: covered_by
     from: SYM-enrolsig-internal-views-ui-enrollment-server-issueenrollmentlink
     to: TEST-ui-enrollment

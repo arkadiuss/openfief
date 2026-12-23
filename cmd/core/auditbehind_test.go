@@ -47,7 +47,7 @@ type behindWatch struct {
 }
 
 // behindItems are the audit-log-behind items the read API lists, and how many
-// items it counts open.
+// items it counts open besides the notice of the passkey the test signed in with.
 type behindItems struct {
 	behind []*viewsv1.AttentionItem
 	open   int32
@@ -57,9 +57,9 @@ type behindItems struct {
 func (w *behindWatch) items() behindItems {
 	w.t.Helper()
 	w.c.attention.tick(w.t.Context(), quiet())
-	got := w.list()
-	out := behindItems{open: got.GetOpen()}
-	for _, it := range got.GetItems() {
+	others := besidesOwnPasskey(w.t, w.list())
+	out := behindItems{open: others.open}
+	for _, it := range others.items {
 		if it.GetKind() == "audit-log-behind" {
 			out.behind = append(out.behind, it)
 		}
@@ -80,7 +80,7 @@ func (w *behindWatch) openKinds() []string {
 }
 
 // wantNone fails the test when the read API lists an audit-log-behind item or
-// counts an item open, and says why none was expected.
+// counts an item open besides the passkey's notice, and says why none was expected.
 func (w *behindWatch) wantNone(why string) {
 	w.t.Helper()
 	if got := w.items(); len(got.behind) != 0 || got.open != 0 {
@@ -94,7 +94,6 @@ func newBehindWatch(t *testing.T) (*behindWatch, *pgxpool.Pool) {
 	t.Helper()
 	dsn := emptyDatabase(t)
 	c, srv, pool, secret := startCoreAsOwner(t, dsn)
-	forgetNewPasskeys(t, pool)
 	w := &behindWatch{t: t, c: c}
 	w.list = func() *viewsv1.ListAttentionItemsResponse {
 		var got viewsv1.ListAttentionItemsResponse

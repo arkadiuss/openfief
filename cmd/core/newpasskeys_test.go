@@ -6,7 +6,6 @@ import (
 	"testing"
 
 	"connectrpc.com/connect"
-	"github.com/jackc/pgx/v5/pgxpool"
 
 	"github.com/arkadiuss/openfief/internal/identity/webauthn/virtual"
 	attentionv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/attention/v1"
@@ -50,8 +49,8 @@ func addPasskey(t *testing.T, c authAPI, dev *virtual.Authenticator, session, na
 	return added
 }
 
-// readNotices are the items of new passkeys a caller reads, and how many open
-// items it is told of.
+// readNotices are the items a caller reads, and how many open items it is told
+// of.
 type readNotices struct {
 	items []*viewsv1.AttentionItem
 	open  int32
@@ -168,13 +167,26 @@ func checkNoticesAreTheOwners(t *testing.T, srv *httptest.Server, c authAPI, own
 	}
 }
 
-// forgetNewPasskeys drops the records of the passkeys a test enrolled to sign in
-// with, so their notices don't count among the items it is about.
-func forgetNewPasskeys(t *testing.T, pool *pgxpool.Pool) {
+// besidesOwnPasskey returns what got lists and counts open besides the notice of
+// the one passkey a test enrolled to sign in with (D-183). It fails unless that
+// notice is there once, open and raised once: a tick after the sign-in always
+// raises it, whatever the core's own checks in the background did before or do
+// meanwhile, so a test that ticks needs no luck with their timing.
+func besidesOwnPasskey(t *testing.T, got *viewsv1.ListAttentionItemsResponse) readNotices {
 	t.Helper()
-	if _, err := pool.Exec(t.Context(), `DELETE FROM identity.added_passkeys`); err != nil {
-		t.Fatalf("forgetting the new passkeys: %v", err)
+	out := readNotices{open: got.GetOpen() - 1}
+	var own []*viewsv1.AttentionItem
+	for _, it := range got.GetItems() {
+		if it.GetKind() == "passkey-added" {
+			own = append(own, it)
+		} else {
+			out.items = append(out.items, it)
+		}
 	}
+	if len(own) != 1 || own[0].GetState() != viewsv1.AttentionItemState_ATTENTION_ITEM_STATE_OPEN || len(own[0].GetHistory()) != 1 {
+		t.Fatalf("notices of new passkeys = %v, want the sign-in passkey's alone, open and raised once", own)
+	}
+	return out
 }
 
 // removePasskeyNamed removes the owner's passkey called name.
