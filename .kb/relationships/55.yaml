@@ -1084,3 +1084,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c8eecb70e169
+  - type: implements
+    from: SYM-m1-fiefs-lease-buyreservation
+    to: REQ-fiefs-round-trip-reserve
+    created_at: 2026-12-23T04:33:24.356Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-581399ddb9e5
+  - type: implements
+    from: SYM-m1-fiefs-lease-buyreservation
+    to: REQ-fiefs-lease-within-limit
+    created_at: 2026-12-23T04:33:24.387Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-27498adb321e
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-buyreservation
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:33:24.408Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f824c6ce434

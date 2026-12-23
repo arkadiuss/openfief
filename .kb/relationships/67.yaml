@@ -1364,3 +1364,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-41de94869a03
+  - type: implements
+    from: SYM-m1-fiefs-lease-share
+    to: REQ-fiefs-round-trip-reserve
+    created_at: 2026-12-23T04:33:53.012Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d40f29408fe
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-share
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:33:53.049Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b815be009957

@@ -1371,3 +1371,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e973b514ace4
+  - type: executable_for
+    from: SYM-m1-fiefs-helpers-test-notional
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:35:53.888Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-093d84adf132

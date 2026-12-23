@@ -1280,3 +1280,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2602e09ee4ae
+  - type: executable_for
+    from: SYM-m1-fiefs-helpers-test-minfee
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:35:44.183Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-187f5d0d88fa

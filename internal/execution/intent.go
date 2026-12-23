@@ -94,29 +94,32 @@ func Submit(r *Request) (Intent, error) {
 // units can cost, or the least they can bring.
 func (i *Intent) Notional() kernel.Money { return i.Limit.Mul(i.Quantity.Decimal()) }
 
-// ToReserve returns what the fief's lease reserves for a buy (P-13): its
-// notional plus maxFee, the most its fills may charge, so every fill's cost
-// and fee fit in the reservation. maxFee is in the limit price's currency. A
-// sale reserves units as well, through ToReserveSale.
-func (i *Intent) ToReserve(maxFee kernel.Money) (kernel.Money, error) {
+// ToReserve returns what the fief's lease reserves for a buy (P-13): its units
+// at its limit price and maxFee, the most its fills may charge, so every
+// fill's cost and fee fit in the reservation. maxFee is in the limit price's
+// currency. The lease adds the exit-fee reserve of the units, which its fee
+// schedule estimates (fiefs.Budget.Reserve). A sale reserves through
+// ToReserveSale.
+func (i *Intent) ToReserve(maxFee kernel.Money) (fiefs.BuyReservation, error) {
 	if i.Side != SideBuy {
-		return kernel.Money{}, fmt.Errorf("%w: a sale reserves through ToReserveSale", ErrInvalidIntent)
+		return fiefs.BuyReservation{}, fmt.Errorf("%w: a sale reserves through ToReserveSale", ErrInvalidIntent)
 	}
 	if maxFee.Sign() < 0 {
-		return kernel.Money{}, fmt.Errorf("%w: a negative fee", ErrInvalidIntent)
+		return fiefs.BuyReservation{}, fmt.Errorf("%w: a negative fee", ErrInvalidIntent)
 	}
-	total, err := i.Notional().Add(maxFee)
-	if err != nil {
-		return kernel.Money{}, fmt.Errorf("reserving for intent %s: %w", i.ID, err)
+	if !maxFee.Currency().Equal(i.Limit.Currency()) {
+		return fiefs.BuyReservation{}, &kernel.CurrencyMismatchError{Left: i.Limit.Currency(), Right: maxFee.Currency()}
 	}
-	return total, nil
+	return fiefs.BuyReservation{Instrument: i.Instrument, Units: i.Quantity, Limit: i.Limit, Fee: maxFee}, nil
 }
 
 // ToReserveSale returns what the fief's lease reserves for a sale (P-13): the
 // units it sells, so no other sale sells them, each bringing at least the
-// limit price, and maxFee, the most its fills may charge. The lease refuses
-// it when the fee is more than the proceeds at the limit and what is
-// available (fiefs.Budget.ReserveSale).
+// limit price, and maxFee, the fee the agent expects its fills to charge. The
+// lease takes the larger of that and its fee schedule's fee, pays it from the
+// exit-fee reserve of the units first, and refuses a split exit whose fee
+// beyond that reserve is more than what is available
+// (fiefs.Budget.ReserveSale).
 func (i *Intent) ToReserveSale(maxFee kernel.Money) (fiefs.SaleReservation, error) {
 	if i.Side != SideSell {
 		return fiefs.SaleReservation{}, fmt.Errorf("%w: a buy reserves through ToReserve", ErrInvalidIntent)

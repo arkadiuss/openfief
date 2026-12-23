@@ -1553,3 +1553,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-675b736bd53b
+  - type: implements
+    from: SYM-m1-fiefs-fill-breach-valid
+    to: REQ-fiefs-suspension-causes
+    created_at: 2026-12-23T04:34:02.197Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06e4a3cc39d9
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-breach-valid
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T04:34:02.235Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b38bf91a04f
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-salebooking
+    to: REQ-fiefs-sale-fee-nets-own-fill
+    created_at: 2026-12-23T04:34:20.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70e172adc508
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-salebooking
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:34:20.902Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2d6d937303d

@@ -1112,3 +1112,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-233e61fadbc5
+  - type: implements
+    from: SYM-m1-fiefs-lease-budget-scheduled
+    to: REQ-fiefs-round-trip-reserve
+    created_at: 2026-12-23T04:33:38.242Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b167c31d121
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-budget-scheduled
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T04:33:38.275Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ee28e76dc72

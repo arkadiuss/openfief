@@ -38,6 +38,15 @@ func (r *rng) intn(n int) int {
 	return v % n
 }
 
+// fees returns one of the tests' fee schedules: none, or 0.1% of an
+// execution's value with a 10 PLN minimum.
+func (r *rng) fees() feeTable {
+	if r.intn(2) == 0 {
+		return noFees()
+	}
+	return minFee()
+}
+
 // grosze returns between 0.00 and max-0.01 PLN, in grosze.
 func (r *rng) grosze(t *testing.T, maxGrosze int) kernel.Money {
 	t.Helper()
@@ -151,7 +160,7 @@ func releaseOf(t *testing.T, r *rng, b *fiefs.Budget, op int, id fiefs.Reservati
 	if op == opRelease {
 		next, released, err = b.Release(id)
 	} else {
-		next, released, err = b.ReleaseUnfilled(id, &fiefs.Unfilled{Units: units(int64(r.intn(20))), Notional: r.grosze(t, 300_000)})
+		next, released, err = b.ReleaseUnfilled(id, &fiefs.Unfilled{Units: units(int64(r.intn(20))), Notional: r.grosze(t, 300_000)}, r.fees())
 	}
 	if err != nil {
 		return outcome{next: *b}
@@ -185,9 +194,9 @@ func request(t *testing.T, r *rng, b *fiefs.Budget, op int, id fiefs.Reservation
 	var next fiefs.Budget
 	var err error
 	if op == opReserve {
-		next, err = b.Reserve(id, r.grosze(t, 300_000))
+		next, err = b.Reserve(id, &fiefs.BuyReservation{Instrument: testa(t), Units: units(int64(r.intn(20))), Limit: r.grosze(t, 20_000), Fee: r.grosze(t, 2_000)}, r.fees())
 	} else {
-		next, err = b.ReserveSale(id, &fiefs.SaleReservation{Instrument: testa(t), Units: units(int64(r.intn(20))), Limit: r.grosze(t, 20_000), Fee: r.grosze(t, 2_000)})
+		next, err = b.ReserveSale(id, &fiefs.SaleReservation{Instrument: testa(t), Units: units(int64(r.intn(20))), Limit: r.grosze(t, 20_000), Fee: r.grosze(t, 2_000)}, r.fees())
 	}
 	if err != nil {
 		return *b
@@ -206,8 +215,9 @@ func fillOf(t *testing.T, r *rng, b *fiefs.Budget, op int, id fiefs.ReservationI
 		p := &fiefs.Purchase{ID: fill, Instrument: testa(t), Units: n, Cost: r.grosze(t, 150_000), Fee: r.grosze(t, 1_000)}
 		book = func(b *fiefs.Budget) (fiefs.Budget, fiefs.Booking, error) { return b.Commit(id, p) }
 	} else {
-		s := &fiefs.Sale{ID: fill, Instrument: testa(t), Units: n, LotsCost: r.grosze(t, 150_000), Proceeds: r.grosze(t, 250_000), Fee: r.grosze(t, 1_000)}
-		book = func(b *fiefs.Budget) (fiefs.Budget, fiefs.Booking, error) { return b.Sell(id, s) }
+		s := &fiefs.Sale{ID: fill, Instrument: testa(t), Units: n, Price: r.grosze(t, 20_000), LotsCost: r.grosze(t, 150_000), Proceeds: r.grosze(t, 250_000), Fee: r.grosze(t, 1_000)}
+		fees := r.fees()
+		book = func(b *fiefs.Budget) (fiefs.Budget, fiefs.Booking, error) { return b.Sell(id, s, fees) }
 	}
 	next, booking, err := book(b)
 	if err != nil {
@@ -222,7 +232,7 @@ func fillOf(t *testing.T, r *rng, b *fiefs.Budget, op int, id fiefs.ReservationI
 func brokenInvariant(t *testing.T, before *fiefs.Budget, got *outcome) string {
 	t.Helper()
 	after := &got.next
-	if msg := negative(after); msg != "" {
+	if msg := negative(t, after); msg != "" {
 		return msg
 	}
 	used, lease := after.Used().Amount(), after.Lease().Amount().Amount()
@@ -270,11 +280,13 @@ func changedByRepeat(t *testing.T, before *fiefs.Budget, got *outcome) string {
 	return ""
 }
 
-// negative says which part of b is negative, or "".
-func negative(b *fiefs.Budget) string {
+// negative says which part of b is negative, or what exit-fee reserve it
+// keeps for a holding of no units, or "".
+func negative(t *testing.T, b *fiefs.Budget) string {
+	t.Helper()
 	u := b.Usage()
 	for name, m := range map[string]kernel.Money{
-		"reserved": u.Reserved, "cost": u.Cost, "shortfall": u.Shortfall, "available": b.Available(),
+		"reserved": u.Reserved, "cost": u.Cost, "exit-fee reserve": u.ExitReserve, "shortfall": u.Shortfall, "available": b.Available(),
 	} {
 		if m.Sign() < 0 {
 			return name + " is negative: " + m.String()
@@ -282,14 +294,24 @@ func negative(b *fiefs.Budget) string {
 	}
 	reservations := b.Reservations()
 	for i := range reservations {
-		if res := &reservations[i]; res.Notional.Sign() < 0 || res.Units.Sign() < 0 || res.FeePaid.Sign() < 0 {
+		if res := &reservations[i]; res.Notional.Sign() < 0 || res.Units.Sign() < 0 || res.Exit.Sign() < 0 {
 			return "reservation " + string(res.ID) + " is negative"
 		}
 	}
+	return emptyHolding(t, b)
+}
+
+// emptyHolding says what b keeps of a holding of no units, units or an
+// exit-fee reserve, or "".
+func emptyHolding(t *testing.T, b *fiefs.Budget) string {
+	t.Helper()
 	for _, q := range b.Holdings() {
 		if q.Sign() <= 0 {
 			return "a holding of no units is kept"
 		}
+	}
+	if b.Units(testa(t)).IsZero() && !b.ExitReserve(testa(t)).IsZero() {
+		return "an exit-fee reserve is kept for a holding of no units"
 	}
 	return ""
 }
@@ -297,20 +319,22 @@ func negative(b *fiefs.Budget) string {
 // releaseRaises tries, on b, the release of every reservation it holds and
 // of a range of unfilled quantities of each, none, one, a few and more than
 // any reservation holds, with an unfilled notional of none, a little and more
-// than any reservation holds, and says which one raised the usage, or "".
-// With the random sequences of TestBudgetInvariantsHoldOverRandomSequences it
-// checks that a release never raises the usage, whatever sequence led to the
-// budget.
+// than any reservation holds, under each of the tests' fee schedules, and says
+// which one raised the usage or the exit-fee reserve, or "". With the random
+// sequences of TestBudgetInvariantsHoldOverRandomSequences it checks that a
+// release never raises either, whatever sequence led to the budget.
 func releaseRaises(t *testing.T, b *fiefs.Budget) string {
 	t.Helper()
-	used := b.Used().Amount()
+	before := levelsOf(b)
 	reservations := b.Reservations()
 	for i := range reservations {
 		id := reservations[i].ID
-		if next, _, err := b.Release(id); err == nil && next.Used().Amount().Cmp(used) > 0 {
-			return "releasing " + string(id) + " raised the usage to " + next.Used().String()
+		if next, _, err := b.Release(id); err == nil {
+			if msg := before.raised(&next); msg != "" {
+				return "releasing " + string(id) + " " + msg
+			}
 		}
-		if msg := unfilledRaises(t, b, id); msg != "" {
+		if msg := unfilledRaises(t, b, &before, id); msg != "" {
 			return msg
 		}
 	}
@@ -318,28 +342,70 @@ func releaseRaises(t *testing.T, b *fiefs.Budget) string {
 }
 
 // unfilledRaises tries, on b, releases of a range of unfilled parts of
-// reservation id, and says which one raised the usage, or "".
-func unfilledRaises(t *testing.T, b *fiefs.Budget, id fiefs.ReservationID) string {
+// reservation id, with every unfilled notional for a buy and every fee
+// schedule for a sale, the one part of the release that each reads, and says
+// which one raised the usage or the exit-fee reserve, or "".
+func unfilledRaises(t *testing.T, b *fiefs.Budget, before *levels, id fiefs.ReservationID) string {
 	t.Helper()
-	used := b.Used().Amount()
+	r, _ := b.Reservation(id)
+	notionals, schedules := []string{"0", "0.01", "10000"}, []fiefs.FeeSchedule{noFees()}
+	if r.Sale {
+		notionals, schedules = []string{"0"}, []fiefs.FeeSchedule{noFees(), minFee()}
+	}
 	for _, n := range []int64{0, 1, 3, 7, 19, 1000} {
-		for _, notional := range []string{"0", "0.01", "10000"} {
-			next, _, err := b.ReleaseUnfilled(id, &fiefs.Unfilled{Units: units(n), Notional: pln(t, notional)})
-			if err == nil && next.Used().Amount().Cmp(used) > 0 {
-				return fmt.Sprintf("releasing %d unfilled units (%s PLN) of %s raised the usage to %s", n, notional, id, next.Used())
+		for _, notional := range notionals {
+			for _, fees := range schedules {
+				next, _, err := b.ReleaseUnfilled(id, &fiefs.Unfilled{Units: units(n), Notional: pln(t, notional)}, fees)
+				if err != nil {
+					continue
+				}
+				if msg := before.raised(&next); msg != "" {
+					return fmt.Sprintf("releasing %d unfilled units (%s PLN) of %s under %v %s", n, notional, id, fees, msg)
+				}
 			}
 		}
 	}
 	return ""
 }
 
+// levels are a budget's usage and all its exit-fee reserve, the holdings' and
+// the reservations'.
+type levels struct{ used, exit kernel.Decimal }
+
+// levelsOf returns b's levels.
+func levelsOf(b *fiefs.Budget) levels {
+	u := b.Usage()
+	exit := u.ExitReserve.Amount()
+	reservations := b.Reservations()
+	for i := range reservations {
+		exit = exit.Add(reservations[i].Exit.Amount())
+	}
+	return levels{used: u.Total().Amount(), exit: exit}
+}
+
+// raised says how the release that led to after raised the usage or the
+// exit-fee reserve above l, or "".
+func (l *levels) raised(after *fiefs.Budget) string {
+	got := levelsOf(after)
+	if got.used.Cmp(l.used) > 0 {
+		return "raised the usage to " + got.used.String()
+	}
+	if got.exit.Cmp(l.exit) > 0 {
+		return "raised the exit-fee reserve to " + got.exit.String()
+	}
+	return ""
+}
+
 // TestReleasesNeverRaiseUsage enumerates sequences that end in a cancel: a
-// sale reservation of some of the fief's units, at a limit that pays its fee
-// or not, filled by none to a few fills each charging a fee and bringing a
-// loss, the cost or a gain, then the release of a part, all or more than all
-// of its units as unfilled, then the release of the reservation; and a buy
-// reserved, partly filled and released the same way. It checks that neither
-// release raises the usage, so a cancel never breaches the lease (P-13, P-25).
+// fief that bought its holding with an exit-fee reserve or none reserves a
+// sale of some of its units, at a limit and with a fee the agent expects,
+// which fit what is available or not, filled by none to a few fills each
+// charging a fee and bringing a loss, the cost or a gain, then the release of
+// a part, all or more than all of its units as unfilled, then the release of
+// the reservation; and a buy reserved, partly filled and released the same
+// way. It checks that neither release raises the usage or the exit-fee
+// reserve, so a cancel never breaches the lease and never leaks a reserve
+// (P-13, P-25).
 func TestReleasesNeverRaiseUsage(t *testing.T) {
 	t.Parallel()
 	sequences := releaseSequences()
@@ -351,12 +417,13 @@ func TestReleasesNeverRaiseUsage(t *testing.T) {
 }
 
 // releaseSequence is one enumerated sequence of TestReleasesNeverRaiseUsage:
-// a fief that bought held units for cost PLN reserves a sale of sell of them
-// at limit with fee (or, when buy is set, a buy of fee PLN), books a number of
-// fills (fills) of one unit each charging fillFee and bringing proceeds per
-// unit, then releases unfilled units.
+// under fee schedule fees, a fief that bought held units for cost PLN reserves
+// a sale of sell of them at limit with fee (or, when buy is set, a buy of 10
+// units at 10 PLN), books a number of fills (fills) of one unit each charging
+// fillFee and bringing proceeds per unit, then releases unfilled units.
 type releaseSequence struct {
 	buy               bool
+	fees              feeTable
 	held              int64
 	cost              string
 	sell              int64
@@ -369,35 +436,35 @@ type releaseSequence struct {
 // String names the sequence in a failure.
 func (s *releaseSequence) String() string {
 	if s.buy {
-		return fmt.Sprintf("buy of %s, %d fills of fee %s, %d unfilled", s.fee, s.fills, s.fillFee, s.unfilled)
+		return fmt.Sprintf("under %v, buy, %d fills of fee %s, %d unfilled", s.fees, s.fills, s.fillFee, s.unfilled)
 	}
-	return fmt.Sprintf("%d held at %s, sale of %d at %s with fee %s, %d fills of fee %s at %s, %d unfilled",
-		s.held, s.cost, s.sell, s.limit, s.fee, s.fills, s.fillFee, s.proceeds, s.unfilled)
+	return fmt.Sprintf("under %v, %d held at %s, sale of %d at %s with fee %s, %d fills of fee %s at %s, %d unfilled",
+		s.fees, s.held, s.cost, s.sell, s.limit, s.fee, s.fills, s.fillFee, s.proceeds, s.unfilled)
 }
 
 // releaseRaises runs the sequence and says which of its releases raised the
-// usage, or "".
+// usage or the exit-fee reserve, or "".
 func (s *releaseSequence) releaseRaises(t *testing.T) string {
 	t.Helper()
 	b, ok := s.prepare(t)
 	if !ok {
 		return ""
 	}
-	used := b.Used()
-	b, _, err := b.ReleaseUnfilled("r-1", &fiefs.Unfilled{Units: units(s.unfilled), Notional: pln(t, s.unfilledNotional())})
+	before := levelsOf(&b)
+	next, _, err := b.ReleaseUnfilled("r-1", &fiefs.Unfilled{Units: units(s.unfilled), Notional: pln(t, s.unfilledNotional())}, s.fees)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if b.Used().Amount().Cmp(used.Amount()) > 0 {
-		return "ReleaseUnfilled raised the usage from " + used.String() + " to " + b.Used().String()
+	if msg := before.raised(&next); msg != "" {
+		return "ReleaseUnfilled " + msg
 	}
-	used = b.Used()
-	b, _, err = b.Release("r-1")
+	before = levelsOf(&next)
+	next, _, err = next.Release("r-1")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if b.Used().Amount().Cmp(used.Amount()) > 0 {
-		return "Release raised the usage from " + used.String() + " to " + b.Used().String()
+	if msg := before.raised(&next); msg != "" {
+		return "Release " + msg
 	}
 	return ""
 }
@@ -417,14 +484,14 @@ func (s *releaseSequence) prepare(t *testing.T) (fiefs.Budget, bool) {
 	t.Helper()
 	b := newBudget(t)
 	if s.buy {
-		b = must(t)(b.Reserve("r-1", pln(t, s.fee)))
+		b = must(t)(b.Reserve("r-1", buyReservation(t, 10, "10", "0"), s.fees))
 		for i := range s.fills {
 			b, _ = mustBook(t)(b.Commit("r-1", &fiefs.Purchase{ID: fiefs.FillID(fmt.Sprint("buy-", i)), Instrument: testa(t), Units: units(1), Cost: pln(t, "10"), Fee: pln(t, s.fillFee)}))
 		}
 		return b, true
 	}
-	b = buy(t, &b, s.held, s.cost, "0")
-	b, err := b.ReserveSale("r-1", saleReservation(t, s.sell, s.limit, s.fee))
+	b = buyWith(t, &b, s.held, s.cost, "0", s.fees)
+	b, err := b.ReserveSale("r-1", saleReservation(t, s.sell, s.limit, s.fee), s.fees)
 	if errors.Is(err, fiefs.ErrNotAvailable) {
 		return fiefs.Budget{}, false
 	}
@@ -435,8 +502,8 @@ func (s *releaseSequence) prepare(t *testing.T) (fiefs.Budget, bool) {
 	}
 	for i := range s.fills {
 		lots := kernel.NewMoney(perUnit, currency(t, "PLN"))
-		sale := &fiefs.Sale{ID: fiefs.FillID(fmt.Sprint("sale-", i)), Instrument: testa(t), Units: units(1), LotsCost: lots, Proceeds: pln(t, s.proceeds), Fee: pln(t, s.fillFee)}
-		b, _ = mustBook(t)(b.Sell("r-1", sale))
+		sale := &fiefs.Sale{ID: fiefs.FillID(fmt.Sprint("sale-", i)), Instrument: testa(t), Units: units(1), Price: pln(t, s.proceeds), LotsCost: lots, Proceeds: pln(t, s.proceeds), Fee: pln(t, s.fillFee)}
+		b, _ = mustBook(t)(b.Sell("r-1", sale, s.fees))
 	}
 	return b, true
 }
@@ -448,35 +515,39 @@ type holding struct {
 	cost string
 }
 
-// releaseSequences enumerates the sequences: every combination of the
-// holdings, sales and fills below, and every buy.
+// releaseSequences enumerates the sequences: under each fee schedule, every
+// combination of the holdings, sales and fills below, and every buy. The
+// holding of 1,000 units for 4,990 PLN uses the whole 5,000 PLN lease with its
+// 10 PLN exit-fee reserve.
 func releaseSequences() []releaseSequence {
 	var out []releaseSequence
-	for _, h := range []holding{{10, "1000"}, {1000, "5000"}, {990, "4950"}} {
-		for _, sell := range []int64{h.n, 4} {
-			out = append(out, saleSequences(h, sell)...)
+	for _, fees := range []feeTable{noFees(), minFee()} {
+		for _, h := range []holding{{10, "1000"}, {1000, "4990"}, {990, "4950"}} {
+			for _, sell := range []int64{h.n, 4} {
+				out = append(out, saleSequences(fees, h, sell)...)
+			}
 		}
-	}
-	for fills := range 4 {
-		for _, fillFee := range []string{"0", "1", "50"} {
-			for _, unfilled := range []int64{0, 1, 3, 2000} {
-				out = append(out, releaseSequence{buy: true, fee: "100", fills: fills, fillFee: fillFee, unfilled: unfilled})
+		for fills := range 4 {
+			for _, fillFee := range []string{"0", "1", "50"} {
+				for _, unfilled := range []int64{0, 1, 3, 2000} {
+					out = append(out, releaseSequence{buy: true, fees: fees, fills: fills, fillFee: fillFee, unfilled: unfilled})
+				}
 			}
 		}
 	}
 	return out
 }
 
-// saleSequences enumerates the sales of sell of h's units: every limit, fee,
-// number of fills and unfilled part below.
-func saleSequences(h holding, sell int64) []releaseSequence {
-	limits, fees, unfilled := []string{"0.01", "5", "100"}, []string{"0", "1", "15", "500"}, []int64{0, 1, 3, 2000}
-	out := make([]releaseSequence, 0, len(limits)*len(fees)*4*len(unfilled)*9)
+// saleSequences enumerates the sales of sell of h's units under fees: every
+// limit, fee, number of fills and unfilled part below.
+func saleSequences(fees feeTable, h holding, sell int64) []releaseSequence {
+	limits, agentFees, unfilled := []string{"0.01", "5", "100"}, []string{"0", "1", "15", "500"}, []int64{0, 1, 3, 2000}
+	out := make([]releaseSequence, 0, len(limits)*len(agentFees)*4*len(unfilled)*9)
 	for _, limit := range limits {
-		for _, fee := range fees {
+		for _, fee := range agentFees {
 			for fills := range 4 {
 				for _, u := range unfilled {
-					out = append(out, fillSequences(&releaseSequence{held: h.n, cost: h.cost, sell: sell, limit: limit, fee: fee, fills: fills, unfilled: u})...)
+					out = append(out, fillSequences(&releaseSequence{fees: fees, held: h.n, cost: h.cost, sell: sell, limit: limit, fee: fee, fills: fills, unfilled: u})...)
 				}
 			}
 		}

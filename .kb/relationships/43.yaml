@@ -1091,3 +1091,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-79c3e0b0fa30
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-addunits
+    to: REQ-fiefs-round-trip-reserve
+    created_at: 2026-12-23T04:37:32.686Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7da1897a9f38

@@ -1224,3 +1224,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4fc84146f476
+  - type: implements
+    from: SYM-m1-execution-brokertest-brokertest-flatfee
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T04:34:44.167Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-943080920bb0
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-brokertest-flatfee
+    to: TEST-execution-brokertest
+    created_at: 2026-12-23T04:34:44.201Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44ed8f336a7d
