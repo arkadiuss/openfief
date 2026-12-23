@@ -29,7 +29,14 @@ cat >"$work/openfief" <<'EOF'
 echo "openfief $*" >>"$FAKE_LOG"
 case "$1" in
   version) echo "$FAKE_CLI_VERSION" ;;
-  plugin) echo "Installed ui." ;;
+  plugin)
+    # FAKE_SHARED_UI makes the catalog hold two releases' ui, so the name is refused with their images (D-90).
+    if [ "$3" = ui ] && [ -n "${FAKE_SHARED_UI:-}" ]; then
+      echo "openfief: install: resolve \"ui\": several catalog entries share that name: \"ui\": install one of ui 2026.11.0-alpha.1 (ghcr.io/o/r/ui@sha256:$(printf 'a%.0s' {1..64})), ui $FAKE_SHARED_UI (ghcr.io/o/r/ui@sha256:$(printf 'b%.0s' {1..64})) by image" >&2
+      exit 1
+    fi
+    echo "Installed ui."
+    ;;
   enroll)
     trap 'exit "${FAKE_ENROLL_EXIT:-0}"' TERM
     [ -z "${FAKE_LINK:-}" ] || echo "$FAKE_LINK"
@@ -184,6 +191,9 @@ fi
 check "a wrong identity accepted fails" "$(fails_with 'a wrong identity' FAKE_LAX=1)"
 check "a CLI reporting another version fails" "$(fails_with 'openfief version printed' FAKE_CLI_VERSION='openfief dev commit unknown')"
 check "CLI_VERSION=0 skips the version check" "$(passes FAKE_CLI_VERSION='usage' CLI_VERSION=0)"
+check "a catalog with two releases' ui installs this release's by its image (D-90)" "$(passes FAKE_SHARED_UI="$version")"
+check "the image installed is the one listed for this version" "$(yes_if grep -qxF "openfief plugin install ghcr.io/o/r/ui@sha256:$(printf 'b%.0s' {1..64}) --yes" "$work/log")"
+check "a refusal that lists no image for this version fails" "$(fails_with "listed no image for $version" FAKE_SHARED_UI=2099.1.0)"
 check "a missing link fails" "$(fails_with 'printed no link' FAKE_LINK=)"
 check "a failed passkey fails" "$(fails_with 'first passkey' FAKE_NODE_EXIT=1)"
 check "a failed egress audit fails" "$(fails_with "the egress proxy's log breaks" FAKE_AUDIT_EXIT=1)"

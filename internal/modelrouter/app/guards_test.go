@@ -668,3 +668,66 @@ func TestAskAdmitRefusesAnInvalidSessionAndFailsClosedOnStoreErrors(t *testing.T
 		t.Errorf("an unreadable budget: error = %v, want ErrUsageUnavailable", err)
 	}
 }
+
+// TestAskAdmitRefusesAQuestionTheBudgetCouldNotCountAndCountsNothing checks
+// that, with a budget, a question whose first call the budget's guard would
+// refuse for its price is refused at admission by the same rule, as an error
+// wrapping ErrNoPrice, before it is counted and with no ticket, no call and no
+// audit entry: after a restart, while the providers have not listed their
+// models, a viewer's question no longer spends their allowance on calls that
+// all fail. A route whose priced or free models may take the question still
+// admits it, as does any route without a budget.
+func TestAskAdmitRefusesAQuestionTheBudgetCouldNotCountAndCountsNothing(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name    string
+		mod     func(f *routerFixture)
+		budget  bool
+		refused bool
+	}{
+		{name: "the catalog is empty after a restart", mod: func(f *routerFixture) { f.providers.entries = map[string][]modelrouter.ModelEntry{} }, budget: true, refused: true},
+		{name: "a provider that can't list its models yet", mod: func(f *routerFixture) { f.providers.listErr = errBoom }, budget: true, refused: true},
+		{name: "the model allowed T0 runs in a third party's cloud without a price", mod: func(f *routerFixture) { f.providers.locations = nil }, budget: true, refused: true},
+		{name: "the model allowed T0 is free on the owner's hardware", mod: func(*routerFixture) {}, budget: true},
+		{name: "only a model the question may not reach has no price", mod: func(f *routerFixture) {
+			f.providers.entries["openrouter"][0].HasPrice = false
+		}, budget: true},
+		{name: "no budget and an empty catalog", mod: func(f *routerFixture) { f.providers.entries = map[string][]modelrouter.ModelEntry{} }},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			g := app.Guards{}
+			if tt.budget {
+				g = app.Guards{Budget: budgetOf(t, "1"), Usage: &fakeUsage{}}
+			}
+			qs := &fakeQuestions{}
+			f := guardedFixture(t, g)
+			tt.mod(f)
+			f.rebuild(g)
+			ask := app.NewAsk(fakeAskers{readerToken: {Kind: app.ActorViewer, ID: "session-read"}}, f.store, f.router).
+				WithQuestionLimits(qs, modelrouter.QuestionLimits{PerHour: 10})
+			got, err := ask.Admit(t.Context(), "https://demo", readerToken, "198.51.100.7")
+			checkPricedAdmission(t, got, err, len(qs.seen), tt.refused)
+			if len(f.providers.called) != 0 || len(f.audit.results) != 0 {
+				t.Errorf("admission called %v and audited %+v, want neither", f.providers.called, f.audit.results)
+			}
+		})
+	}
+}
+
+// checkPricedAdmission checks an admission after which the store had seen
+// counted questions: refused with ErrNoPrice, no ticket and none counted, or allowed with a
+// ticket and counted once.
+func checkPricedAdmission(t *testing.T, got app.Admission, err error, counted int, refused bool) {
+	t.Helper()
+	if refused {
+		if !errors.Is(err, modelrouter.ErrNoPrice) || got.Ticket != "" || counted != 0 {
+			t.Errorf("Admit = %+v, %v with %d questions counted; want ErrNoPrice, no ticket and none counted", got, err, counted)
+		}
+		return
+	}
+	if err != nil || got.Decision != app.AdmitAllowed || got.Ticket == "" || counted != 1 {
+		t.Errorf("Admit = %+v, %v with %d questions counted; want allowed with a ticket, counted once", got, err, counted)
+	}
+}

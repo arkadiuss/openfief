@@ -1399,3 +1399,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6e2d1be74757
+  - type: implements
+    from: SYM-ask-followups-internal-modelrouter-app-guards-router-checkprices
+    to: REQ-models-daily-budget
+    created_at: 2026-12-22T22:56:29.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18895c0c657c
+  - type: covered_by
+    from: SYM-ask-followups-internal-modelrouter-app-guards-router-checkprices
+    to: TEST-models-ask-admit-priced
+    created_at: 2026-12-22T22:56:29.604Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-820127e3d5a9
+  - type: covered_by
+    from: SYM-ask-followups-internal-modelrouter-app-guards-router-checkprices
+    to: TEST-models-app-guards
+    created_at: 2026-12-22T22:56:29.648Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-faaa8016095f

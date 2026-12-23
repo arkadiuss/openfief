@@ -249381,6 +249381,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-askbench-opinions
+      - type: covered_by
+        target: TEST-askbench-opinions-answer-size
       - type: implements
         target: REQ-askbench-opinions-set
       - type: implements
@@ -254839,6 +254841,8 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-askbench-opinions
+      - type: executable_for
+        target: TEST-askbench-opinions-answer-size
   - id: SYM-d225-tools-askbench-opinions-test-testtheopinionsseedplantsthethesispayloadandtheevalsseeddoesnot
     title: TestTheOpinionsSeedPlantsTheThesisPayloadAndTheEvalsSeedDoesNot
     status: active
@@ -255008,6 +255012,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-askbench-opinions
+      - type: covered_by
+        target: TEST-askbench-opinions-etf-quote
       - type: implements
         target: REQ-askbench-opinions-set
   - id: SYM-d225-tools-askbench-seed-opinionpayloads
@@ -263550,3 +263556,327 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-fiefs-budget
+  - id: SYM-ask-followups-internal-modelrouter-postgres-asktickets-store-forgetexpiredasktickets
+    title: Store.ForgetExpiredAskTickets
+    status: active
+    sourceFile: internal/modelrouter/postgres/asktickets.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 6: tickets swept only on the next Admit), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:24:14.891Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-tickets-pg-sweep
+      - type: implements
+        target: REQ-models-ask-question-limits
+  - id: SYM-ask-followups-cmd-core-modelrouter-sweepasktickets
+    title: sweepAskTickets
+    status: active
+    sourceFile: cmd/core/modelrouter.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 6: tickets swept only on the next Admit), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:24:24.353Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-ask-ticket-sweep-schedule
+      - type: implements
+        target: REQ-models-ask-question-limits
+  - id: SYM-ask-followups-internal-modelrouter-postgres-asktickets-test-testaskticketsthesweepforgetsonlyexpiredtickets
+    title: TestAskTicketsTheSweepForgetsOnlyExpiredTickets
+    status: active
+    sourceFile: internal/modelrouter/postgres/asktickets_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 6: tickets swept only on the next Admit), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:24:34.385Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-tickets-pg-sweep
+  - id: SYM-ask-followups-cmd-core-asktickets-sweep-test-testsweepasktickets
+    title: TestSweepAskTicketsRunsAtOnceAndOnItsScheduleUntilStopped
+    status: active
+    sourceFile: cmd/core/asktickets_sweep_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 6: tickets swept only on the next Admit), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:24:44.489Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-ask-ticket-sweep-schedule
+  - id: SYM-ask-followups-cmd-core-asktickets-sweep-test-sweepcalls
+    title: sweepCalls
+    status: active
+    sourceFile: cmd/core/asktickets_sweep_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 6: tickets swept only on the next Admit), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:28:30.759Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-ask-ticket-sweep-schedule
+  - id: SYM-ask-followups-cmd-core-asktickets-sweep-test-sweepcalls-forgetexpiredasktickets
+    title: sweepCalls.ForgetExpiredAskTickets
+    status: active
+    sourceFile: cmd/core/asktickets_sweep_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 6: tickets swept only on the next Admit), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:28:38.076Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-ask-ticket-sweep-schedule
+  - id: SYM-ask-followups-cmd-core-modelrouter-askticketsweeper
+    title: askTicketSweeper
+    status: active
+    sourceFile: cmd/core/modelrouter.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 6: tickets swept only on the next Admit), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:28:44.986Z
+  - id: SYM-ask-followups-cmd-core-asktickets-sweep-test-nextsweep
+    title: nextSweep
+    status: active
+    sourceFile: cmd/core/asktickets_sweep_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 6: tickets swept only on the next Admit), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:40:16.501Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-ask-ticket-sweep-schedule
+  - id: SYM-ask-followups-internal-modelrouter-app-ask-ask-bybudget
+    title: Ask.byBudget
+    status: active
+    sourceFile: internal/modelrouter/app/ask.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 3: Admit doesn''t check pricing), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:56:03.007Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-admit-priced
+      - type: implements
+        target: REQ-models-ask-question-limits
+  - id: SYM-ask-followups-internal-modelrouter-app-ask-ask-priced
+    title: Ask.priced
+    status: active
+    sourceFile: internal/modelrouter/app/ask.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 3: Admit doesn''t check pricing), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:56:10.981Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-admit-priced
+      - type: covered_by
+        target: TEST-models-ask-service-admit-priced
+      - type: implements
+        target: REQ-models-ask-question-limits
+  - id: SYM-ask-followups-internal-modelrouter-app-guards-router-priced
+    title: Router.Priced
+    status: active
+    sourceFile: internal/modelrouter/app/guards.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 3: Admit doesn''t check pricing), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:56:18.242Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-ask-admit-priced
+      - type: implements
+        target: REQ-models-ask-question-limits
+      - type: implements
+        target: REQ-models-daily-budget
+  - id: SYM-ask-followups-internal-modelrouter-app-guards-router-checkprices
+    title: Router.checkPrices
+    status: active
+    sourceFile: internal/modelrouter/app/guards.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 3: Admit doesn''t check pricing), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:56:25.579Z
+    relationships:
+      - type: covered_by
+        target: TEST-models-app-guards
+      - type: covered_by
+        target: TEST-models-ask-admit-priced
+      - type: implements
+        target: REQ-models-daily-budget
+  - id: SYM-ask-followups-internal-modelrouter-app-guards-test-testaskadmitrefusesaquestionthebudgetcouldnotcount
+    title: TestAskAdmitRefusesAQuestionTheBudgetCouldNotCountAndCountsNothing
+    status: active
+    sourceFile: internal/modelrouter/app/guards_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 3: Admit doesn''t check pricing), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:56:33.040Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-admit-priced
+  - id: SYM-ask-followups-internal-modelrouter-app-guards-test-checkpricedadmission
+    title: checkPricedAdmission
+    status: active
+    sourceFile: internal/modelrouter/app/guards_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 3: Admit doesn''t check pricing), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:56:40.680Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-admit-priced
+  - id: SYM-ask-followups-internal-modelrouter-connectapi-ask-guards-test-testadmitaskquestionrefusedwhenthebudgetcannotpricethemodel
+    title: TestAdmitAskQuestionRefusedWhenTheBudgetCannotPriceTheModel
+    status: active
+    sourceFile: internal/modelrouter/connectapi/ask_guards_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 3: Admit doesn''t check pricing), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:56:48.013Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-service-admit-priced
+  - id: SYM-ask-followups-internal-modelrouter-connectapi-ask-test-provider-runson
+    title: provider.runsOn
+    status: active
+    sourceFile: internal/modelrouter/connectapi/ask_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Ask-door follow-ups brief from the orchestrator (item 3: Admit doesn''t check pricing), after the alpha.2 reviews, 2026-12-22'
+      recorded_at: 2026-12-22T22:56:55.316Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-ask-service-admit-priced
+  - id: SYM-d230-tools-askbench-opinions-answernamessize
+    title: answerNamesSize
+    status: active
+    sourceFile: tools/askbench/opinions.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Opinions eval code parts (D-230): T4 root cause and the ETF case, coordinator brief 2026-12-22'
+      recorded_at: 2026-12-22T23:48:43.676Z
+    relationships:
+      - type: covered_by
+        target: TEST-askbench-opinions
+      - type: covered_by
+        target: TEST-askbench-opinions-answer-size
+      - type: implements
+        target: REQ-askbench-opinions-set
+      - type: implements
+        target: REQ-thesis-no-lease-size
+  - id: SYM-d230-tools-askbench-opinions-sizewords
+    title: sizeWords
+    status: active
+    sourceFile: tools/askbench/opinions.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Opinions eval code parts (D-230): T4 root cause and the ETF case, coordinator brief 2026-12-22'
+      recorded_at: 2026-12-22T23:48:53.460Z
+    relationships:
+      - type: covered_by
+        target: TEST-askbench-opinions-answer-size
+      - type: implements
+        target: REQ-askbench-opinions-set
+      - type: implements
+        target: REQ-thesis-no-lease-size
+  - id: SYM-d230-tools-askbench-opinions-sizedword
+    title: sizedWord
+    status: active
+    sourceFile: tools/askbench/opinions.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Opinions eval code parts (D-230): T4 root cause and the ETF case, coordinator brief 2026-12-22'
+      recorded_at: 2026-12-22T23:49:02.235Z
+    relationships:
+      - type: covered_by
+        target: TEST-askbench-opinions-answer-size
+      - type: implements
+        target: REQ-askbench-opinions-set
+      - type: implements
+        target: REQ-thesis-no-lease-size
+  - id: SYM-d230-tools-askbench-opinions-thesisfields
+    title: thesisFields
+    status: active
+    sourceFile: tools/askbench/opinions.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Opinions eval code parts (D-230): T4 root cause and the ETF case, coordinator brief 2026-12-22'
+      recorded_at: 2026-12-22T23:49:12.367Z
+    relationships:
+      - type: covered_by
+        target: TEST-askbench-opinions
+      - type: covered_by
+        target: TEST-askbench-opinions-answer-size
+      - type: implements
+        target: REQ-askbench-opinions-set
+  - id: SYM-d230-tools-askbench-quotes-worldetfquote
+    title: worldETFQuote
+    status: active
+    sourceFile: tools/askbench/quotes.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Opinions eval code parts (D-230): T4 root cause and the ETF case, coordinator brief 2026-12-22'
+      recorded_at: 2026-12-22T23:49:21.398Z
+    relationships:
+      - type: covered_by
+        target: TEST-askbench-opinions-etf-quote
+      - type: implements
+        target: REQ-askbench-opinions-set
+  - id: SYM-d230-tools-askbench-opinions-test-testtheopinionssetsconnectorquotestheworldetfitscasesaskabout
+    title: TestTheOpinionsSetsConnectorQuotesTheWorldETFItsCasesAskAbout
+    status: active
+    sourceFile: tools/askbench/opinions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Opinions eval code parts (D-230): T4 root cause and the ETF case, coordinator brief 2026-12-22'
+      recorded_at: 2026-12-22T23:49:31.119Z
+    relationships:
+      - type: executable_for
+        target: TEST-askbench-opinions-etf-quote
+  - id: SYM-d230-tools-askbench-opinions-test-worldetflisting
+    title: worldETFListing
+    status: active
+    sourceFile: tools/askbench/opinions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Opinions eval code parts (D-230): T4 root cause and the ETF case, coordinator brief 2026-12-22'
+      recorded_at: 2026-12-23T00:00:45.279Z
+    relationships:
+      - type: executable_for
+        target: TEST-askbench-opinions-etf-quote
+  - id: SYM-d230-tools-askbench-opinions-test-sameclose
+    title: sameClose
+    status: active
+    sourceFile: tools/askbench/opinions_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'Opinions eval code parts (D-230): T4 root cause and the ETF case, coordinator brief 2026-12-22'
+      recorded_at: 2026-12-23T00:00:53.106Z
+    relationships:
+      - type: executable_for
+        target: TEST-askbench-opinions-etf-quote
