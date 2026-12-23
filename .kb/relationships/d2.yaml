@@ -1322,3 +1322,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f18e2e8a2276
+  - type: executable_for
+    from: SYM-gateway-execution-brokertest-connection-test-testconnectiontakesareferencetwice
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T20:47:33.427Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-01c33623cb04

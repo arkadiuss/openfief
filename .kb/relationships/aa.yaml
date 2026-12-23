@@ -1266,3 +1266,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f01c83064d9d
+  - type: executable_for
+    from: SYM-gateway-execution-clientref-test-testclientrefismatchedbyitstags
+    to: TEST-execution-client-reference
+    created_at: 2026-12-23T20:46:39.526Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8d40b9c2866
+  - type: covered_by
+    from: SYM-gateway-execution-brokertest-connection-connection-up
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T20:52:06.761Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a02f92427310
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connection-connection-up
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T20:52:06.798Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3e2f257e269

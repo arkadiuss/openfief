@@ -1140,3 +1140,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e38ddab1434d
+  - type: covered_by
+    from: SYM-gateway-execution-clientref-clientref-ofagent
+    to: TEST-execution-client-reference
+    created_at: 2026-12-23T20:48:23.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-60b0882c1b9c
+  - type: implements
+    from: SYM-gateway-execution-clientref-clientref-ofagent
+    to: REQ-execution-order-named-by-client-reference
+    created_at: 2026-12-23T20:48:23.742Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73bac1cbb6bf
+  - type: covered_by
+    from: SYM-gateway-execution-brokertest-connection-connection-clearfaults
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T20:49:37.130Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-770bc7eb0608
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connection-connection-clearfaults
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T20:49:37.170Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af394024993d
+  - type: covered_by
+    from: SYM-gateway-execution-app-broker-placeorder
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T20:52:40.243Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cac576c692c9
+  - type: implements
+    from: SYM-gateway-execution-app-broker-placeorder
+    to: REQ-execution-order-named-by-client-reference
+    created_at: 2026-12-23T20:52:40.297Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-88492e71bad3

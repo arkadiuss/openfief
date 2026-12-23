@@ -1413,3 +1413,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-209dbce8acd0
+  - type: covered_by
+    from: SYM-gateway-execution-brokertest-connection-fault
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T20:48:53.414Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d20c60ea13c9
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connection-fault
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T20:48:53.484Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02ea1a0ec7c9

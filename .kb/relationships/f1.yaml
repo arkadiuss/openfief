@@ -1441,3 +1441,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e973756f6ffb
+  - type: covered_by
+    from: SYM-gateway-execution-clientref-clientref
+    to: TEST-execution-client-reference
+    created_at: 2026-12-23T20:48:04.227Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cfde6e1d6aaa
+  - type: implements
+    from: SYM-gateway-execution-clientref-clientref
+    to: REQ-execution-order-named-by-client-reference
+    created_at: 2026-12-23T20:48:04.279Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25f5d1df712f
+  - type: covered_by
+    from: SYM-gateway-execution-brokertest-connection-connection-land
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T20:50:21.621Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1041f6edba8d
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connection-connection-land
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T20:50:21.678Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ada1b64b492a

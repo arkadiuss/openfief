@@ -1140,3 +1140,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c50c106893d3
+  - type: covered_by
+    from: SYM-gateway-execution-clientref-newclientref
+    to: TEST-execution-client-reference
+    created_at: 2026-12-23T20:48:09.986Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d795aeaa1cf5
+  - type: implements
+    from: SYM-gateway-execution-clientref-newclientref
+    to: REQ-execution-order-named-by-client-reference
+    created_at: 2026-12-23T20:48:10.052Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-17741ac6cab6

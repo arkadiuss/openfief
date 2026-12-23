@@ -1448,3 +1448,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-efa96f72b22e
+  - type: executable_for
+    from: SYM-gateway-execution-clientref-test-testownersreferencesarenotours
+    to: TEST-execution-client-reference
+    created_at: 2026-12-23T20:46:52.054Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69a18eeb66bf
+  - type: covered_by
+    from: SYM-gateway-execution-brokertest-connection-connection-cash
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T20:51:33.308Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-650400f7b270
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connection-connection-cash
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T20:51:33.364Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94391a060f96

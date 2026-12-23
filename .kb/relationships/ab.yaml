@@ -1315,3 +1315,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-73752f5374cd
+  - type: executable_for
+    from: SYM-gateway-execution-clientref-test-testclientrefisofoneintentofonefief
+    to: TEST-execution-client-reference
+    created_at: 2026-12-23T20:46:45.717Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-018bd1953219

@@ -1091,3 +1091,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d5cff059d49f
+  - type: executable_for
+    from: SYM-gateway-execution-brokertest-connection-test-testconnectionfreezesitsfigures
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T20:47:58.220Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ca83b373765
