@@ -20,9 +20,11 @@
 //     Budget.Commit, Budget.Sell, Budget.ReleaseUnfilled and Budget.Release.
 //     A fill is the broker's fact, one record keyed by its execution ID: it is
 //     booked once, and one past its reservation, the lease or the fief's
-//     holdings raises a Breach that suspends an active fief. A sale's fee nets
+//     holdings raises a Breach that suspends an active fief, for a lease
+//     breach or a reconciliation mismatch (SuspensionFor). A sale's fee nets
 //     against its own fill's proceeds, its reserved fee covering it, and a
-//     breach is judged on the fill's net effect.
+//     breach is judged on the fill's net effect. A release never raises the
+//     usage, so a cancel never breaches.
 //   - P-26, the control-plane entities: the fields of Fief and Lease.
 //
 // The package is pure: no I/O, no clock, no logging. Amounts are

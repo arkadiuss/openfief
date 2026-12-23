@@ -1224,3 +1224,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e69c03e7ad75
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-property-test-releasesequence-unfillednotional
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T03:33:23.793Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc017673a015
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-property-test-releasesequence-prepare
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T03:33:29.261Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57a40d77d1b9

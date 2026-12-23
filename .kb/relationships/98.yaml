@@ -1105,3 +1105,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-51213f1a1a4d
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-test-testsalepastholdingsattributesprorata
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T03:33:39.980Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc7ae8ca6ac9

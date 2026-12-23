@@ -1189,3 +1189,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0744e0d7649e
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-raise
+    to: REQ-fiefs-suspension-causes
+    created_at: 2026-12-23T03:32:00.113Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7857bf210fac
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-raise
+    to: REQ-execution-late-fills
+    created_at: 2026-12-23T03:32:00.149Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c22d4389d15
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-raise
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T03:32:00.171Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d977d41dfe2e
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-raise
+    to: TEST-execution-intent
+    created_at: 2026-12-23T03:32:00.191Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b0aa217fb37

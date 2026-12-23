@@ -1,15 +1,15 @@
 ---
-title: An intent books every fill the broker reports, and one past its limit, its order or its reservation raises a lease breach
+title: An intent books every fill the broker reports, and one past its limit, its order or its reservation raises a breach that suspends the fief
 status: open
 firmness: exploratory
-semantic_text: An intent books every fill the broker reports; a fill past the limit price, or larger than its order's remaining units or its reservation, is still booked and raises a lease breach.
+semantic_text: An intent books every fill the broker reports; a fill past the limit price, or larger than its order's remaining units or its reservation, is still booked and raises a breach that suspends the fief.
 tags:
   - control-plane
   - proposal:P-25
 origin:
   kind: agent
-  ref: Proposal P-25 of docs/proposals/control-plane.md, pending the author's decision; design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25, 2026-12-23
-  recorded_at: '2026-12-23T01:36:39.999Z'
+  ref: Proposal P-25 of docs/proposals/control-plane.md, pending the author's decision; design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25, 2026-12-23; design session rulings on cancels, the oversell remainder, the two causes of a suspension and cancel confirmations outside the order's quantity, 2026-12-23
+  recorded_at: '2026-12-23T03:27:55.766Z'
 semantic_inventory:
   - claim_key: CLAIM-9BD9AE7C3EB462BD
     claim_text: An intent books every fill the broker reports
@@ -20,21 +20,21 @@ semantic_inventory:
       end: 45
     subjects:
       - execution.fills
-  - claim_key: CLAIM-286669DF87B136B1
-    claim_text: a fill past the limit price, or larger than its order's remaining units or its reservation, is still booked and raises a lease breach
+  - claim_key: CLAIM-9A3C867E3E0DECC7
+    claim_text: a fill past the limit price, or larger than its order's remaining units or its reservation, is still booked and raises a breach that suspends the fief
     role: descriptive
     status: missing
     span:
       start: 47
-      end: 180
+      end: 197
     subjects:
       - execution.fills
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: fa042a4609d136bdc586443ac896fe33dc667c38670f38c0650d7c3422b89208
+semantic_source_hash: afde5bec6d6e5517da67f8f4b69478d011af502a23ada897dd39ce3ca598c41f
 logic_claims:
   - CLAIM-9BD9AE7C3EB462BD
-  - CLAIM-286669DF87B136B1
+  - CLAIM-9A3C867E3E0DECC7
 id: REQ-execution-fills-within-order
 type: req
 ---
@@ -46,6 +46,4 @@ The behaviour follows proposal P-25 of docs/proposals/control-plane.md, which is
 
 ## Source
 
-> A fill is the broker's fact. A fill whose cost plus fee exceeds what's left of its reservation, a fill priced past its limit, or a fill larger than its order's remaining units is booked, not refused. Commit returns a breach outcome rather than an error, and the fief moves to suspended.
-
-Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25, 2026-12-23.
+> Proposal P-25 of docs/proposals/control-plane.md, pending the author's decision; design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25, 2026-12-23; design session rulings on cancels, the oversell remainder, the two causes of a suspension and cancel confirmations outside the order's quantity, 2026-12-23

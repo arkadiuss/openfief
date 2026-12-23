@@ -202,8 +202,9 @@ func (f *Fief) ReserveSale(id ReservationID, s *SaleReservation) (Fief, error) {
 
 // Commit books a fill of a buy. It works in every state an order can still
 // be at the broker in, active, suspended and revoked until the hand-over,
-// since a fill the broker made has to be booked. A fill that breaches the
-// lease suspends an active fief for a lease breach (P-24). A fill already
+// since a fill the broker made has to be booked. A fill that raises a breach
+// suspends an active fief, for a lease breach or a reconciliation mismatch as
+// SuspensionFor says (P-24). A fill already
 // booked changes nothing, after the hand-over too, and comes back Repeated;
 // Budget.Commit says the rest.
 func (f *Fief) Commit(id ReservationID, p *Purchase) (Fief, Booking, error) {
@@ -211,24 +212,33 @@ func (f *Fief) Commit(id ReservationID, p *Purchase) (Fief, Booking, error) {
 }
 
 // Sell books a fill of a sale, in the same states as Commit and with the same
-// suspension on a breach, a sale of more units than the fief holds
-// (BreachPastHoldings) included; Budget.Sell says the rest.
+// suspension on a breach: a sale of more units than the fief holds
+// (BreachPastHoldings) suspends it for a reconciliation mismatch;
+// Budget.Sell says the rest.
 func (f *Fief) Sell(id ReservationID, s *Sale) (Fief, Booking, error) {
 	return f.book(s.ID, func(b *Budget) (Budget, Booking, error) { return b.Sell(id, s) })
 }
 
 // Release ends a reservation, in the same states as Commit, since a
-// cancellation always goes through, and suspends an active fief for a lease
-// breach when it raises one; Budget.Release says the rest.
+// cancellation always goes through. It never raises the usage, so it never
+// breaches the lease or suspends the fief; Budget.Release says the rest.
 func (f *Fief) Release(id ReservationID) (Fief, Released, error) {
 	return f.release(func(b *Budget) (Budget, Released, error) { return b.Release(id) })
 }
 
 // ReleaseUnfilled releases what a confirmed cancel left unfilled of a
-// reservation's order, in the same states and with the same suspension as
-// Release; Budget.ReleaseUnfilled says the rest.
+// reservation's order, in the same states as Release, and like it never
+// suspends the fief; Budget.ReleaseUnfilled says the rest.
 func (f *Fief) ReleaseUnfilled(id ReservationID, u *Unfilled) (Fief, Released, error) {
 	return f.release(func(b *Budget) (Budget, Released, error) { return b.ReleaseUnfilled(id, u) })
+}
+
+// Raise suspends an active fief for breaches the execution context found
+// outside a fill, such as a cancel's confirmation of more units than its order
+// had (BreachPastOrder), for the cause SuspensionFor names. A fief in any other
+// state, or no breach, is left as it is, as for a fill.
+func (f *Fief) Raise(breaches []Breach) (Fief, error) {
+	return f.withBudget(&f.Budget, breaches)
 }
 
 // TopUp books a top-up the owner approved for an active or suspended fief:
@@ -274,15 +284,15 @@ func (f *Fief) book(id FillID, op func(*Budget) (Budget, Booking, error)) (Fief,
 	if err != nil {
 		return Fief{}, Booking{}, err
 	}
-	next, err := f.withBudget(&budget, booking.Breached())
+	next, err := f.withBudget(&budget, booking.Breaches)
 	if err != nil {
 		return Fief{}, Booking{}, err
 	}
 	return next, booking, nil
 }
 
-// release applies a release to the budget and suspends an active fief whose
-// release breached the lease.
+// release applies a release to the budget. A release raises no breach, so it
+// never suspends the fief.
 func (f *Fief) release(op func(*Budget) (Budget, Released, error)) (Fief, Released, error) {
 	if err := f.budgetOpen(StateActive, StateSuspended, StateRevoked); err != nil {
 		return Fief{}, Released{}, err
@@ -291,20 +301,18 @@ func (f *Fief) release(op func(*Budget) (Budget, Released, error)) (Fief, Releas
 	if err != nil {
 		return Fief{}, Released{}, err
 	}
-	next, err := f.withBudget(&budget, released.Breached())
-	if err != nil {
-		return Fief{}, Released{}, err
-	}
+	next := *f
+	next.Budget = budget
 	return next, released, nil
 }
 
-// withBudget returns the fief with budget, suspended for a lease breach if
-// breached and it is active.
-func (f *Fief) withBudget(budget *Budget, breached bool) (Fief, error) {
+// withBudget returns the fief with budget, suspended for the cause breaches
+// call for (SuspensionFor) if it is active and they call for one.
+func (f *Fief) withBudget(budget *Budget, breaches []Breach) (Fief, error) {
 	next := *f
 	next.Budget = *budget
-	if breached && f.State == StateActive {
-		return next.Suspend(SuspensionLeaseBreach)
+	if why, ok := SuspensionFor(breaches); ok && f.State == StateActive {
+		return next.Suspend(why)
 	}
 	return next, nil
 }

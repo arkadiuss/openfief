@@ -1161,3 +1161,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-582909ea079a
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-sell
+    to: REQ-fiefs-release-never-breaches
+    created_at: 2026-12-23T03:31:21.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fb6545140da
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-sell
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T03:31:21.485Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-987a8f4e3203

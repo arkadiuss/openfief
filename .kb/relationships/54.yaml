@@ -1476,3 +1476,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1bd49eb92ef2
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-release-unexported
+    to: REQ-fiefs-release-never-breaches
+    created_at: 2026-12-23T03:31:16.141Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9f1815dccb7

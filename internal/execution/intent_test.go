@@ -116,8 +116,11 @@ func orderMethods(t *testing.T) map[execution.Event]func(*execution.Order) (exec
 		}
 	}
 	// A cancel's confirmation carries what the order filled so far.
-	confirm := func(cancel func(*execution.Order, kernel.Quantity) (execution.Order, error)) func(*execution.Order) (execution.Order, error) {
-		return func(o *execution.Order) (execution.Order, error) { return cancel(o, o.Filled()) }
+	confirm := func(cancel func(*execution.Order, kernel.Quantity) (execution.Order, []fiefs.Breach, error)) func(*execution.Order) (execution.Order, error) {
+		return func(o *execution.Order) (execution.Order, error) {
+			next, _, err := cancel(o, o.Filled())
+			return next, err
+		}
 	}
 	return map[execution.Event]func(*execution.Order) (execution.Order, error){
 		execution.EventPartialFill: fillWith(func(*execution.Order) *execution.Fill { return fill(t, 1, "99") }),
@@ -461,7 +464,7 @@ func TestOrderLateFills(t *testing.T) {
 func cancelledAhead(t *testing.T, first *execution.Fill) *execution.Order {
 	t.Helper()
 	o := mustOrder(t)(working(t, request(t)).Fill(first))
-	o = then(t)(o.Cancel(units(5)))
+	o = cancelled(t)(o.Cancel(units(5)))
 	if u := o.Unfilled(); !u.Units.Equal(units(5)) || !u.Notional.Equal(pln(t, "500")) || !o.Pending().Equal(units(2)) {
 		t.Fatalf("unfilled %s units (%s), pending %s; want 5 (500 PLN) and 2", u.Units, u.Notional, o.Pending())
 	}
@@ -484,7 +487,7 @@ func TestOrderLateFillsPastTheOrder(t *testing.T) {
 		{"past what a cancel confirmed", func(t *testing.T) *execution.Order {
 			t.Helper()
 			o := mustOrder(t)(working(t, request(t)).Fill(fill(t, 3, "100")))
-			return then(t)(o.Cancel(units(4)))
+			return cancelled(t)(o.Cancel(units(4)))
 		}, execution.OrderCancelled},
 		{"past a filled order", func(t *testing.T) *execution.Order {
 			t.Helper()
@@ -503,24 +506,92 @@ func TestOrderLateFillsPastTheOrder(t *testing.T) {
 }
 
 // TestOrderCancelConfirmation checks what a cancel's confirmation may carry:
-// a cumulative filled quantity between none and the order's, one below the
-// units already reported marking the order for the reconciler.
+// a negative filled quantity is refused as invalid input, one below the units
+// already reported marks the order for the reconciler, and one above the
+// order's quantity is the broker's fact, accepted, marked for the reconciler
+// and returned with past_order.
 func TestOrderCancelConfirmation(t *testing.T) {
 	t.Parallel()
 	o := working(t, request(t))
 	o = mustOrder(t)(o.Fill(fill(t, 3, "100")))
-	for _, bad := range []kernel.Quantity{units(-1), units(11)} {
-		if _, err := o.Kill(bad); !errors.Is(err, execution.ErrInvalidOrder) {
-			t.Errorf("Kill(%s) = %v; want ErrInvalidOrder", bad, err)
-		}
+	if _, _, err := o.Kill(units(-1)); !errors.Is(err, execution.ErrInvalidOrder) {
+		t.Errorf("Kill(-1) = %v; want ErrInvalidOrder", err)
 	}
-	short := then(t)(o.Expire(units(2)))
+	short := cancelled(t)(o.Expire(units(2)))
 	if !short.ForReconciler || !short.Unfilled().Units.Equal(units(7)) || !short.Pending().IsZero() {
 		t.Errorf("a confirmation below the reported fills: for the reconciler %t, unfilled %s, pending %s", short.ForReconciler, short.Unfilled().Units, short.Pending())
 	}
 	if !o.Unfilled().Units.IsZero() {
 		t.Errorf("a working order has %s units unfilled; want none until a cancel", o.Unfilled().Units)
 	}
+}
+
+// TestOrderCancelConfirmsMoreThanTheOrder checks a cancel's confirmation of
+// more units than the order had, for each way a cancel comes: the order is
+// cancelled with the broker's figure recorded and marked for the reconciler,
+// the cancel returns past_order, which suspends an active fief for a
+// reconciliation mismatch through fiefs.Fief.Raise, nothing is left unfilled
+// to release, and only the order's own units are pending.
+func TestOrderCancelConfirmsMoreThanTheOrder(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name   string
+		cancel func(*execution.Order, kernel.Quantity) (execution.Order, []fiefs.Breach, error)
+	}{
+		{"cancel", (*execution.Order).Cancel},
+		{"kill", (*execution.Order).Kill},
+		{"expire", (*execution.Order).Expire},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			o := mustOrder(t)(working(t, request(t)).Fill(fill(t, 3, "100")))
+			got, breaches, err := tt.cancel(o, units(12))
+			if err != nil {
+				t.Fatal(err)
+			}
+			checkOverConfirmed(t, &got, breaches)
+		})
+	}
+}
+
+// checkOverConfirmed checks an order of 10 units with 3 reported whose cancel
+// confirmed 12 filled, and the breaches the cancel returned: past_order,
+// which suspends an active fief for a reconciliation mismatch.
+func checkOverConfirmed(t *testing.T, got *execution.Order, breaches []fiefs.Breach) {
+	t.Helper()
+	if got.State != execution.OrderCancelled || !got.ForReconciler || !got.ConfirmedFilled.Equal(units(12)) {
+		t.Errorf("%s, for the reconciler %t, confirmed %s; want cancelled, marked, 12", got.State, got.ForReconciler, got.ConfirmedFilled)
+	}
+	if !slices.Equal(breaches, []fiefs.Breach{fiefs.BreachPastOrder}) {
+		t.Errorf("breaches = %v; want past_order", breaches)
+	}
+	if !got.Unfilled().Units.IsZero() || !got.Pending().Equal(units(7)) {
+		t.Errorf("unfilled %s, pending %s; want none and 7", got.Unfilled().Units, got.Pending())
+	}
+	suspended, err := activeFief(t).Raise(breaches)
+	if err != nil || suspended.State != fiefs.StateSuspended || suspended.Suspension != fiefs.SuspensionReconciliation {
+		t.Errorf("Raise = %s (%q), %v; want suspended for a reconciliation mismatch", suspended.State, suspended.Suspension, err)
+	}
+}
+
+// activeFief returns an active fief of a 5,000 PLN lease.
+func activeFief(t *testing.T) *fiefs.Fief {
+	t.Helper()
+	l, err := fiefs.NewLease(pln(t, "5000"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	f, err := fiefs.Propose("f-1", l)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, step := range []func(*fiefs.Fief) (fiefs.Fief, error){(*fiefs.Fief).Approve, (*fiefs.Fief).Activate} {
+		if f, err = step(&f); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return &f
 }
 
 // TestOrderConfirmed checks which orders count as confirmed cancelled or
@@ -549,14 +620,14 @@ func mustOrder(t *testing.T) func(execution.Order, execution.FillBooking, error)
 	}
 }
 
-// then returns a function that fails the test on an order operation's error
-// and returns the order it led to.
-func then(t *testing.T) func(execution.Order, error) *execution.Order {
+// cancelled returns a function that fails the test on a cancel's error or on
+// a breach it raises, and returns the order it led to.
+func cancelled(t *testing.T) func(execution.Order, []fiefs.Breach, error) *execution.Order {
 	t.Helper()
-	return func(o execution.Order, err error) *execution.Order {
+	return func(o execution.Order, breaches []fiefs.Breach, err error) *execution.Order {
 		t.Helper()
-		if err != nil {
-			t.Fatal(err)
+		if err != nil || len(breaches) > 0 {
+			t.Fatalf("cancel: %v, %v", breaches, err)
 		}
 		return &o
 	}

@@ -1287,3 +1287,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-baca27fb7d5b
+  - type: implements
+    from: SYM-m1-fiefs-lease-reservation-uses
+    to: REQ-fiefs-release-never-breaches
+    created_at: 2026-12-23T03:30:42.565Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21e97659c768

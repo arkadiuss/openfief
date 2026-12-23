@@ -9,9 +9,12 @@ import (
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
-// Breach is why a booked fill breached the fief's lease. A fill is the
-// broker's fact: it is booked whatever it is, and a breach suspends an active
-// fief (P-24's lease breach; not decided).
+// Breach is why a booked fill breached the fief's lease or disagreed with
+// what the fief and its order recorded. A fill is the broker's fact: it is
+// booked whatever it is, and a breach suspends an active fief for the cause
+// Breach.Cause names (P-24; not decided). Breaches are judged on fills, and on
+// a cancel's confirmation of more units than its order had; a release never
+// raises one.
 type Breach string
 
 // The breaches, a closed set.
@@ -25,9 +28,7 @@ const (
 	// BreachPastReservation: a buy's cost and fee, or a sale's fee or units,
 	// are more than its reservation still held.
 	BreachPastReservation Breach = "past_reservation"
-	// BreachPastLease: after the fill, the fief's usage passes its lease; or a
-	// release of a sale (Released) raised it past the lease, as the units that
-	// were to pay for the fee its fills paid are no longer sold.
+	// BreachPastLease: after the fill, the fief's usage passes its lease.
 	BreachPastLease Breach = "past_lease"
 	// BreachPastHoldings: a sale's fill is for more units than the fief
 	// holds. The fief gives up only what it held; it never holds fewer than
@@ -38,6 +39,40 @@ const (
 // Breaches returns every breach.
 func Breaches() []Breach {
 	return []Breach{BreachPastLimit, BreachPastOrder, BreachPastReservation, BreachPastLease, BreachPastHoldings}
+}
+
+// Cause returns the cause of the suspension the breach calls for: a lease
+// breach for past_lease and past_reservation, which the fief's own budget
+// finds, and a reconciliation mismatch for past_limit, past_order and
+// past_holdings, where the broker's report disagrees with the intent, the
+// order or the fief's holdings.
+func (b Breach) Cause() Suspension {
+	switch b {
+	case BreachPastLease, BreachPastReservation:
+		return SuspensionLeaseBreach
+	case BreachPastLimit, BreachPastOrder, BreachPastHoldings:
+		return SuspensionReconciliation
+	}
+	return SuspensionReconciliation
+}
+
+// SuspensionFor returns the cause of the suspension that breaches, raised
+// together by one booking, call for, and false when there is none. When they
+// call for both causes, the reconciliation mismatch takes precedence over the
+// lease breach: it says the fief's own records disagree with the broker's, so
+// its usage cannot be trusted until the reconciler has looked, and it must not
+// read as a breach the owner can clear with a top-up. The lease breaches stay
+// in the booking's Breaches.
+func SuspensionFor(breaches []Breach) (Suspension, bool) {
+	if len(breaches) == 0 {
+		return "", false
+	}
+	for _, b := range breaches {
+		if b.Cause() == SuspensionReconciliation {
+			return SuspensionReconciliation, true
+		}
+	}
+	return SuspensionLeaseBreach, true
 }
 
 // ErrInvalidFill reports a fill without the broker's execution ID, which is
@@ -80,13 +115,26 @@ type Sale struct {
 }
 
 // Booking is what booking one fill did besides changing the budget: what a
-// sale swept to the offensive sleeve, and every breach it raised, the
-// caller's first. Repeated says the fill's ID was already booked, so nothing
-// changed and nothing was raised.
+// sale swept to the offensive sleeve, what of a sale past the fief's holdings
+// is not the fief's (Unattributed), and every breach it raised, the caller's
+// first. Repeated says the fill's ID was already booked, so nothing changed
+// and nothing was raised.
 type Booking struct {
-	Swept    kernel.Money
-	Breaches []Breach
-	Repeated bool
+	Swept        kernel.Money
+	Unattributed Unattributed
+	Breaches     []Breach
+	Repeated     bool
+}
+
+// Unattributed is what of a sale's fill is not the fief's when it sold more
+// units than the fief held (BreachPastHoldings): the units past its holdings
+// and the proceeds the fief's share leaves, exactly the broker's proceeds less
+// the fief's share, so the share and Proceeds add up to the broker's fill to
+// the last digit. The fill's whole fee stays with the fief. Both are zero for
+// any other fill.
+type Unattributed struct {
+	Units    kernel.Quantity
+	Proceeds kernel.Money
 }
 
 // Breached says whether the fill breached the lease.
@@ -160,10 +208,11 @@ func (b *Budget) Commit(id ReservationID, p *Purchase) (Budget, Booking, error) 
 // the reserved fee and its own proceeds, is booked with BreachPastReservation,
 // and one that leaves the usage past the lease with BreachPastLease. A fill of
 // more units than the fief holds is booked with BreachPastHoldings: the fief
-// gives up the units and lots it held and the part of the proceeds they
-// brought, and the excess stays unattributed, as the fief never holds fewer
-// than none (no shorts, P-11 (d)); the account's ledger books the whole fill,
-// outside this package. A fill whose ID is already booked changes nothing and
+// gives up the units and lots it held and their pro rata share of the
+// proceeds (attributed), and keeps the whole fee; the rest of the units and
+// proceeds is returned, exactly, as the booking's Unattributed, as the fief
+// never holds fewer than none (no shorts, P-11 (d)); the account's ledger
+// books the whole fill, outside this package. A fill whose ID is already booked changes nothing and
 // comes back Repeated. It fails only for a sale it cannot book: one without
 // its ID, an unknown, buy or other instrument's reservation, no units, more
 // lots' cost than the holdings carry, a negative amount or another currency.
@@ -179,7 +228,10 @@ func (b *Budget) Sell(id ReservationID, s *Sale) (Budget, Booking, error) {
 	if err != nil {
 		return Budget{}, Booking{}, err
 	}
-	booking := Booking{Breaches: slices.Clone(s.Breaches)}
+	booking := Booking{
+		Breaches:     slices.Clone(s.Breaches),
+		Unattributed: Unattributed{Units: s.Units.Sub(sold), Proceeds: kernel.NewMoney(s.Proceeds.Amount().Sub(proceeds.Amount()), b.lease.Currency())},
+	}
 	if sold.Cmp(s.Units) < 0 {
 		booking.Breaches = append(booking.Breaches, BreachPastHoldings)
 	}
@@ -226,14 +278,21 @@ func (b *Budget) checkSale(s *Sale) error {
 	return nil
 }
 
-// attributedPlaces is how many decimal places the part of a sale's proceeds
-// that the fief's own units brought keeps, rounded down, so the fief is never
-// credited more than its units brought.
-const attributedPlaces = 8
+// The rounding of the fief's share of a sale past its holdings, the one place
+// the share is rounded (REQ-kernel-decimal-quotient): to attributedPlaces
+// decimal places, with attributedRounding, down toward zero, so the fief is
+// never credited more than its units brought. The remainder is not rounded:
+// it is the broker's proceeds less the share, exactly.
+const (
+	attributedPlaces   = 8
+	attributedRounding = kernel.RoundDown
+)
 
 // attributed checks the sale (checkSale) and returns its units that are the
 // fief's, at most what it holds, and the part of the proceeds they brought:
-// all of them, unless the sale sold more than the fief holds.
+// all of them, unless the sale sold more than the fief holds, when it is the
+// pro rata share, proceeds times held over sold, computed exactly and rounded
+// once at the end.
 func (b *Budget) attributed(s *Sale) (kernel.Quantity, kernel.Money, error) {
 	if err := b.checkSale(s); err != nil {
 		return kernel.Quantity{}, kernel.Money{}, err
@@ -242,7 +301,7 @@ func (b *Budget) attributed(s *Sale) (kernel.Quantity, kernel.Money, error) {
 	if s.Units.Cmp(held) <= 0 {
 		return s.Units, s.Proceeds, nil
 	}
-	part, err := s.Proceeds.Amount().Mul(held.Decimal()).Quo(s.Units.Decimal(), attributedPlaces, kernel.RoundDown)
+	part, err := s.Proceeds.Amount().Mul(held.Decimal()).Quo(s.Units.Decimal(), attributedPlaces, attributedRounding)
 	if err != nil {
 		return kernel.Quantity{}, kernel.Money{}, fmt.Errorf("attributing a sale: %w", err)
 	}

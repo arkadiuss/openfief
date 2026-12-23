@@ -1406,3 +1406,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ab9550a32a30
+  - type: implements
+    from: SYM-m1-fiefs-lease-reservation-salevalue
+    to: REQ-fiefs-release-never-breaches
+    created_at: 2026-12-23T03:30:48.326Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-975bbfa71e02
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-reservation-salevalue
+    to: TEST-fiefs-budget
+    created_at: 2026-12-23T03:30:48.373Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a0afa440107
+  - type: covered_by
+    from: SYM-m1-fiefs-lease-reservation-salevalue
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T03:30:48.405Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0fc9c53bc705

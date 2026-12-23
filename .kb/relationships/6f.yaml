@@ -1245,3 +1245,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-28c2b483b562
+  - type: executable_for
+    from: SYM-m1-fiefs-lease-property-test-releasesequence-string
+    to: TEST-fiefs-budget-property
+    created_at: 2026-12-23T03:33:18.185Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96b589e390fc

@@ -50,7 +50,7 @@ type Order struct {
 	// ForReconciler marks an order the reconciler has to look at: one of its
 	// fills was for more units than the order had, or than its cancel
 	// confirmed, or its cancel confirmed fewer units than were already
-	// reported.
+	// reported, or more than the order had.
 	ForReconciler bool
 }
 
@@ -125,16 +125,28 @@ func (o *Order) Fill(f *Fill) (Order, FillBooking, error) {
 // is cancelled on the agent's request; filled is the cumulative filled
 // quantity the confirmation carries. Only what it confirms unfilled is
 // released (Unfilled); fills it confirmed and the broker has not reported yet
-// are booked when they come (Pending).
-func (o *Order) Cancel(filled kernel.Quantity) (Order, error) { return o.cancel(EventCancel, filled) }
+// are booked when they come (Pending). A confirmation of more units than the
+// order had is the broker's fact, so it is accepted: it marks the order for
+// the reconciler and returns fiefs.BreachPastOrder, which the gateway passes
+// to fiefs.Fief.Raise to suspend the fief for a reconciliation mismatch. A
+// negative filled quantity is refused with ErrInvalidOrder as invalid input:
+// the broker adapter rejects such a confirmation at the boundary and raises an
+// attention item, so the domain never sees one.
+func (o *Order) Cancel(filled kernel.Quantity) (Order, []fiefs.Breach, error) {
+	return o.cancel(EventCancel, filled)
+}
 
 // Kill records the broker's confirmation that a kill (P-17) cancelled the
 // rest of the working order, as Cancel does.
-func (o *Order) Kill(filled kernel.Quantity) (Order, error) { return o.cancel(EventKill, filled) }
+func (o *Order) Kill(filled kernel.Quantity) (Order, []fiefs.Breach, error) {
+	return o.cancel(EventKill, filled)
+}
 
 // Expire records the broker's confirmation that the rest of the working
 // order is cancelled at its expiry, as Cancel does.
-func (o *Order) Expire(filled kernel.Quantity) (Order, error) { return o.cancel(EventExpire, filled) }
+func (o *Order) Expire(filled kernel.Quantity) (Order, []fiefs.Breach, error) {
+	return o.cancel(EventExpire, filled)
+}
 
 // Unfilled returns what a cancelled order's confirmation left unfilled, to
 // release from its reservation (fiefs.Budget.ReleaseUnfilled): the units
@@ -152,13 +164,20 @@ func (o *Order) Unfilled() fiefs.Unfilled {
 }
 
 // Pending returns the units a cancelled order's confirmation says are filled
-// that the broker has not reported yet: what stays reserved until they are
-// booked. It is none for an order that is not cancelled.
+// that the broker has not reported yet, counting no more than the order's
+// quantity: what stays reserved until they are booked. A confirmation of more
+// than the order had is the reconciler's to settle, and a fill past the
+// order's quantity raises fiefs.BreachPastOrder. It is none for an order that
+// is not cancelled.
 func (o *Order) Pending() kernel.Quantity {
 	if o.State != OrderCancelled {
 		return kernel.Quantity{}
 	}
-	left := o.ConfirmedFilled.Sub(o.Filled())
+	confirmed := o.ConfirmedFilled
+	if confirmed.Cmp(o.Quantity) > 0 {
+		confirmed = o.Quantity
+	}
+	left := confirmed.Sub(o.Filled())
 	if left.Sign() < 0 {
 		return kernel.Quantity{}
 	}
@@ -223,22 +242,26 @@ func (o *Order) has(id fiefs.FillID) bool {
 }
 
 // cancel records the broker's confirmation of a cancel on event, with the
-// cumulative filled quantity it carries, which must be between none and the
-// order's quantity. One below the units already reported marks the order for
-// the reconciler.
-func (o *Order) cancel(event Event, filled kernel.Quantity) (Order, error) {
+// cumulative filled quantity it carries, which must not be negative. One below
+// the units already reported marks the order for the reconciler; one above the
+// order's quantity marks it too and returns fiefs.BreachPastOrder.
+func (o *Order) cancel(event Event, filled kernel.Quantity) (Order, []fiefs.Breach, error) {
 	next, err := o.move(event)
 	if err != nil {
-		return Order{}, err
+		return Order{}, nil, err
 	}
-	if filled.Sign() < 0 || filled.Cmp(o.Quantity) > 0 {
-		return Order{}, fmt.Errorf("%w: a cancel confirms between none and all of the order filled", ErrInvalidOrder)
+	if filled.Sign() < 0 {
+		return Order{}, nil, fmt.Errorf("%w: a cancel cannot confirm a negative filled quantity", ErrInvalidOrder)
 	}
 	next.ConfirmedFilled = filled
 	if filled.Cmp(o.Filled()) < 0 {
 		next.ForReconciler = true
 	}
-	return next, nil
+	if filled.Cmp(o.Quantity) > 0 {
+		next.ForReconciler = true
+		return next, []fiefs.Breach{fiefs.BreachPastOrder}, nil
+	}
+	return next, nil, nil
 }
 
 // checkFill checks that f can be booked against the order.
