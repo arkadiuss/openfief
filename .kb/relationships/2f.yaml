@@ -1189,3 +1189,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-14d224bb7b61
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-market-test-week
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T14:31:05.488Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9deff4bc688a

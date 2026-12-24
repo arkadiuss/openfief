@@ -1441,3 +1441,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b0614ea348de
+  - type: implements
+    from: SYM-m1-demo-prices-walkof
+    to: REQ-demo-prices-fixed-by-day
+    created_at: 2026-12-24T14:30:39.556Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b6227c6b0d4
+  - type: covered_by
+    from: SYM-m1-demo-prices-walkof
+    to: TEST-demo-prices
+    created_at: 2026-12-24T14:30:39.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-918abf18a8ce

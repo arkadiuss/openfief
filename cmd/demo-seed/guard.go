@@ -148,17 +148,37 @@ func mark(ctx context.Context, tx pgx.Tx, action demo.LoadAction, cfg *config) e
 	return nil
 }
 
-// loadedDataset returns the seed and day of the dataset a marked database
-// holds, as its marker records them.
-func loadedDataset(ctx context.Context, pool *pgxpool.Pool) (uint64, kernel.Date, error) {
+// marker is what the demo marker says of the dataset a database holds: its
+// seed, the day it was loaded for and the build of the loader that did, empty
+// when that wasn't known.
+type marker struct {
+	seed   uint64
+	day    kernel.Date
+	loader string
+}
+
+// continuedBy reports whether cfg's load is a later day of the dataset m names,
+// by the same build of the loader: that day has the same prices up to m's, so a
+// load adds what is new. Another seed, build or an earlier day is another
+// dataset.
+func (m *marker) continuedBy(cfg *config) bool {
+	return m.seed == cfg.Seed && m.loader == cfg.Loader && m.day.Before(cfg.Today)
+}
+
+// loadedDataset returns what the marker of a marked database says.
+func loadedDataset(ctx context.Context, pool *pgxpool.Pool) (marker, error) {
+	var m marker
 	var seed, day string
-	if err := pool.QueryRow(ctx, "SELECT seed, loaded_on::text FROM demo.marker WHERE demo").Scan(&seed, &day); err != nil {
-		return 0, kernel.Date{}, fmt.Errorf("reading the demo marker: %w", err)
+	// to_jsonb reads a marker written before it recorded its loader too.
+	if err := pool.QueryRow(ctx, `SELECT seed, loaded_on::text, coalesce(to_jsonb(m) ->> 'loader', '')
+		FROM demo.marker m WHERE demo`).Scan(&seed, &day, &m.loader); err != nil {
+		return marker{}, fmt.Errorf("reading the demo marker: %w", err)
 	}
-	s, err1 := strconv.ParseUint(seed, 10, 64)
-	d, err2 := kernel.ParseDate(day)
+	var err1, err2 error
+	m.seed, err1 = strconv.ParseUint(seed, 10, 64)
+	m.day, err2 = kernel.ParseDate(day)
 	if err := errors.Join(err1, err2); err != nil {
-		return 0, kernel.Date{}, fmt.Errorf("%w: %w", errBadMarker, err)
+		return marker{}, fmt.Errorf("%w: %w", errBadMarker, err)
 	}
-	return s, d, nil
+	return m, nil
 }

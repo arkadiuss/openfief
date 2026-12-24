@@ -1217,3 +1217,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e5e9515bcf1d
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-market-test-week-closes
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T14:31:14.554Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b82846b0c50
+  - type: implements
+    from: SYM-m1-execution-brokertest-market-market-openorders
+    to: REQ-execution-simulated-market
+    created_at: 2026-12-24T14:35:35.024Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63cc5b591c94
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-market-market-openorders
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T14:35:35.046Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-616ac6688db4
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-market-market-openorders
+    to: TEST-core-demo-market
+    created_at: 2026-12-24T14:35:35.070Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-916784fc7586

@@ -1364,3 +1364,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a95020a6956b
+  - type: executable_for
+    from: SYM-m1-cmd-core-demoprices-test-storedprices
+    to: TEST-core-demo-prices
+    created_at: 2026-12-24T14:26:46.195Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d19355908c42
+  - type: executable_for
+    from: SYM-m1-demo-prices-test-testpricesarethedatasets
+    to: TEST-demo-prices
+    created_at: 2026-12-24T14:30:06.765Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e907de7ddd5

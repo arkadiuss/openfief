@@ -57,6 +57,9 @@ const (
 	// the core doesn't serve it, though its package also holds the core's
 	// own model settings service.
 	modelProviderService = "openfief.models.v1.ModelProviderService"
+	// approvalService is where the owner decides on approval requests, which
+	// the core serves only once a kind of request is configured (D-244).
+	approvalService = "openfief.identity.v1.ApprovalService"
 	// corePluginPort is the core's plugin port in its pod (D-115).
 	corePluginPort = 8081
 	// readAPIAttempts is how often one call over Connect and REST is made
@@ -584,7 +587,10 @@ func (a *readAPI) checkNotAllowed(t *testing.T, method, target string) {
 // script token with permission_denied, since only a view plugin acting
 // for an owner session calls the owner services (D-79, D-115); the
 // connector and model-provider contracts, which plugins serve, are 404 on
-// both.
+// both. So is the approval service: the core doesn't serve it while no kind
+// of request is configured (D-244), as in the install under test. Once one
+// is, it must refuse the script token like the other owner services, and
+// this check fails until it says so.
 func (a *readAPI) checkOtherServices(t *testing.T, plugin string) {
 	t.Helper()
 	probed := 0
@@ -593,7 +599,7 @@ func (a *readAPI) checkOtherServices(t *testing.T, plugin string) {
 			continue
 		}
 		want := permissionDenied
-		if sd.ParentFile().Package() == connectorPackage || sd.FullName() == modelProviderService {
+		if sd.ParentFile().Package() == connectorPackage || sd.FullName() == modelProviderService || sd.FullName() == approvalService {
 			want = ""
 		}
 		for i := range sd.Methods().Len() {
