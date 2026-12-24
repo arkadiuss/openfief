@@ -1,0 +1,246 @@
+package main
+
+import (
+	"errors"
+	"testing"
+	"time"
+
+	"github.com/arkadiuss/openfief/internal/execution"
+	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
+	"github.com/arkadiuss/openfief/internal/execution/brokertest"
+	"github.com/arkadiuss/openfief/internal/fiefs"
+	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+)
+
+// While the ledger, the audit log or the reconciliation is unavailable or stale no new
+// order goes out, what was routed waits, and every cancel is sent.
+
+// outage is one thing that is unavailable: how it breaks and is mended, whether the
+// owner's sale goes out all the same, and whether placing says that something failed.
+type outage struct {
+	breaks, mends func(*testing.T, *gatewayFixture)
+	saleGoes      bool
+	silent        bool
+}
+
+func outages() map[string]outage {
+	return map[string]outage{
+		"the audit log takes no entry": {
+			breaks: func(_ *testing.T, f *gatewayFixture) { f.sources.down = "audit" },
+			mends:  func(_ *testing.T, f *gatewayFixture) { f.sources.down = "" },
+		},
+		"the ledger stores no attempt": {
+			breaks: func(_ *testing.T, f *gatewayFixture) { f.gatewayStore.fail("Begin") },
+			mends:  func(_ *testing.T, f *gatewayFixture) { f.gatewayStore.fail() },
+		},
+		"the reconciliation is stale": {
+			breaks: func(_ *testing.T, f *gatewayFixture) { f.clock.pass(freshFor + time.Second) },
+			mends: func(t *testing.T, f *gatewayFixture) {
+				t.Helper()
+				_, err := f.gateway.ReconcileAccount(t.Context(), gatewayAccount)
+				noErr(t, "reconciling", err)
+			},
+			saleGoes: true, silent: true,
+		},
+	}
+}
+
+// TestRoutedOrdersWaitWhileSomethingIsUnavailable has an agent's order and the owner's sale
+// routed and not sent when something breaks: neither goes out, but the sale where only the
+// reconciliation is stale; the agent's open order is cancelled meanwhile, and both go out
+// once, afterwards.
+func TestRoutedOrdersWaitWhileSomethingIsUnavailable(t *testing.T) {
+	t.Parallel()
+	for name, tt := range outages() {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := newGatewayFixture(t)
+			f.halted(t) // with buy-2 of fief-2 open
+			took := f.conn.Placed()
+			f.routed(t, "fief-2", "later", execution.SideBuy, 1)
+			noErr(t, "selling", f.sellAll(t))
+			tt.breaks(t, f)
+			for range 3 {
+				if err := f.gateway.PlaceOrders(t.Context()); (err == nil) != tt.silent {
+					t.Errorf("placing: %v, want an error: %t", err, !tt.silent)
+				}
+			}
+			f.want(t, "later", "routed")
+			if (f.openSale() != "") != tt.saleGoes {
+				t.Errorf("the owner's sale is %q at the broker, want it there: %t", f.openSale(), tt.saleGoes)
+			}
+			noErr(t, "cancelling", f.gateway.Cancel(t.Context(), "fief-2", "buy-2", execution.EventCancel))
+			sales := 0
+			if tt.saleGoes {
+				sales = 1
+			}
+			f.wantBroker(t, took+sales, sales)
+			tt.mends(t, f)
+			f.run(t)
+			f.run(t)
+			f.want(t, "buy-2", "released cancelled 0")
+			f.want(t, "later", "routed working 0")
+			f.want(t, string(f.saleID(t)), "routed working 0")
+			f.wantBroker(t, took+2, 2)
+		})
+	}
+}
+
+// TestLostOrderWaitsForTheAuditLog has the request for an order lost, and the audit log
+// down once it is clear that the broker never had it: it isn't placed again until the log
+// is back.
+func TestLostOrderWaitsForTheAuditLog(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	f.trading(t, "fief-1")
+	id := f.routed(t, "fief-1", "buy-1", execution.SideBuy, 1)
+	f.placingFails(t, id, brokertest.LoseRequest)
+	f.sources.down = "audit"
+	for range 3 {
+		f.clock.pass(past)
+		if err := f.gateway.Place(t.Context(), id); !errors.Is(err, executionapp.ErrUnavailable) {
+			t.Errorf("placing: %v, want ErrUnavailable", err)
+		}
+	}
+	f.wantBroker(t, 0, 0)
+	f.sources.down = ""
+	f.clock.pass(past)
+	f.run(t)
+	f.wantBroker(t, 1, 1)
+}
+
+// TestHeldOrderEndsWithoutBeingSent has the intent of an order that waits for the audit log
+// expire, be withdrawn, or be killed, while the log is down or just as it is back, with no
+// attempt at the order and with one that was lost: it is released and never sent.
+func TestHeldOrderEndsWithoutBeingSent(t *testing.T) {
+	t.Parallel()
+	for name, end := range map[string]func(*testing.T, *gatewayFixture){
+		"expired": func(_ *testing.T, f *gatewayFixture) { f.clock.pass(10 * time.Minute) },
+		"withdrawn": func(t *testing.T, f *gatewayFixture) {
+			t.Helper()
+			noErr(t, "withdrawing", f.gateway.Cancel(t.Context(), "fief-1", "buy-1", execution.EventCancel))
+		},
+		"killed": func(t *testing.T, f *gatewayFixture) {
+			t.Helper()
+			_, err := f.replica.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"})
+			noErr(t, "killing", err)
+		},
+	} {
+		for when, lost := range map[string]bool{"never tried": false, "lost": true} {
+			for then, back := range map[string]bool{"while it is down": false, "once it is back": true} {
+				t.Run(name+", "+when+", "+then, func(t *testing.T) {
+					t.Parallel()
+					f := newGatewayFixture(t)
+					f.trading(t, "fief-1")
+					f.routedForFiveMinutes(t, lost)
+					f.sources.down = "audit"
+					f.tryFor(t, 30*time.Second)
+					end(t, f)
+					if back {
+						f.sources.down = ""
+					}
+					f.tryFor(t, time.Minute)
+					f.want(t, "buy-1", "released cancelled 0")
+					f.wantBroker(t, 0, 0)
+				})
+			}
+		}
+	}
+}
+
+// routedForFiveMinutes routes buy-1 of fief-1, which expires in five minutes, and has the
+// request for its order lost, or makes none.
+func (f *gatewayFixture) routedForFiveMinutes(t *testing.T, lost bool) {
+	t.Helper()
+	s := f.submission(t, "fief-1", "buy-1", execution.SideBuy, 1)
+	s.ExpiresAt = f.clock.now().Add(5 * time.Minute)
+	_, err := f.replica.ledger.Submit(t.Context(), s)
+	noErr(t, "submitting", err)
+	_, err = f.replica.ledger.Route(t.Context(), "buy-1")
+	noErr(t, "routing", err)
+	if lost {
+		f.placingFails(t, "buy-1", brokertest.LoseRequest)
+	}
+}
+
+// ledgerDown are the ways in which the ledger can't say what an intent's order is.
+func ledgerDown() map[string]func(*testing.T, *gatewayFixture) {
+	return map[string]func(*testing.T, *gatewayFixture){
+		"the database is gone": func(_ *testing.T, f *gatewayFixture) { f.closePools() },
+		"every connection is taken": func(t *testing.T, f *gatewayFixture) {
+			t.Helper()
+			for range f.pool.Config().MaxConns {
+				conn, err := f.pool.Acquire(t.Context())
+				noErr(t, "taking a connection", err)
+				t.Cleanup(conn.Release)
+			}
+		},
+		"the intents can't be read": func(t *testing.T, f *gatewayFixture) {
+			t.Helper()
+			f.exec(t, "ALTER TABLE execution.intent RENAME TO gone")
+		},
+	}
+}
+
+// TestCancelGoesOutWithoutTheLedger has an agent withdraw its order and the owner cancel
+// their sale while the ledger can't say what either is: the broker cancels that order and
+// no other, and the caller is told what failed. Neither ends what is the other's.
+func TestCancelGoesOutWithoutTheLedger(t *testing.T) {
+	t.Parallel()
+	for name, breaks := range ledgerDown() {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := newGatewayFixture(t)
+			f.halted(t)
+			noErr(t, "placing", f.gateway.Place(t.Context(), f.routed(t, "fief-2", "other", execution.SideBuy, 1)))
+			f.saleOpen(t)
+			id, buy, sale := f.saleID(t), f.onlyOrder(t, ref("fief-2", "buy-2")), f.openSale()
+			breaks(t, f)
+			for _, tt := range []struct {
+				what string
+				do   func() error
+				open int
+				gone execution.BrokerOrderID
+			}{
+				{"withdrawing the owner's sale", func() error { return f.gateway.Cancel(t.Context(), "fief-1", id, execution.EventCancel) }, 3, ""},
+				{"cancelling an agent's order as a sale", func() error { return f.gateway.CancelSale(t.Context(), openSaleOf("fief-2", "buy-2")) }, 3, ""},
+				{"withdrawing", func() error { return f.gateway.Cancel(t.Context(), "fief-2", "buy-2", execution.EventCancel) }, 2, buy},
+				{"cancelling the sale", func() error { return f.gateway.CancelSale(t.Context(), openSaleOf("fief-1", id)) }, 1, sale},
+			} {
+				if err := tt.do(); err == nil {
+					t.Errorf("%s says nothing of what failed", tt.what)
+				}
+				f.wantBroker(t, f.conn.Placed(), tt.open)
+				f.wantCancelled(t, tt.gone)
+			}
+		})
+	}
+}
+
+// wantCancelled checks that the broker has cancelled the order, unless id is empty.
+func (f *gatewayFixture) wantCancelled(t *testing.T, id execution.BrokerOrderID) {
+	t.Helper()
+	if id == "" {
+		return
+	}
+	if s, err := f.broker.Status(id); err != nil || s.State != brokertest.OrderCancelled {
+		t.Errorf("order %s is %s, %v, want it cancelled", id, s.State, err)
+	}
+}
+
+// openSaleOf names the sale by its intent, as a kill lists it.
+func openSaleOf(fief fiefs.ID, id execution.IntentID) *executionapp.OpenSale {
+	return &executionapp.OpenSale{OpenOrder: executionapp.OpenOrder{Intent: id}, Fief: fief}
+}
+
+// TestCancelNamesTheIntentsOwnFief refuses the cancel of an intent under another fief.
+func TestCancelNamesTheIntentsOwnFief(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	f.trading(t, "fief-1")
+	f.placed(t, "buy-1", execution.SideBuy, 1)
+	if err := f.gateway.Cancel(t.Context(), "fief-2", "buy-1", execution.EventCancel); !errors.Is(err, executionapp.ErrUnknownIntent) {
+		t.Errorf("cancelling under another fief: %v, want ErrUnknownIntent", err)
+	}
+	f.wantBroker(t, 1, 1)
+}

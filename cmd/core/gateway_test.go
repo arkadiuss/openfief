@@ -675,7 +675,7 @@ func TestOrderThatExpiresOnItsWayIsCancelled(t *testing.T) {
 		f.trading(t, "fief-1")
 		id := f.routed(t, "fief-1", "buy-1", execution.SideBuy, 10)
 		f.placingFails(t, id, fault)
-		noErr(t, "expiring", f.gateway.Cancel(t.Context(), id, execution.EventExpire))
+		noErr(t, "expiring", f.gateway.Cancel(t.Context(), "fief-1", id, execution.EventExpire))
 		f.run(t)
 		f.conn.Land()
 		f.clock.pass(past)

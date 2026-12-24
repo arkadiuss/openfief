@@ -1112,3 +1112,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-596838d6fb23
+  - type: specified_by
+    from: REQ-execution-routed-orders-wait
+    to: SCEN-execution-routed-orders-wait
+    created_at: 2026-12-24T08:18:56.248Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d112875a4be

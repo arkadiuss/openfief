@@ -49,11 +49,11 @@ func TestHaltBetweenTheAttemptAndTheCallPlacesNothing(t *testing.T) {
 		},
 		"expired": func(t *testing.T, f *gatewayFixture) {
 			t.Helper()
-			noErr(t, "expiring", f.newReplica(t).gateway.Cancel(t.Context(), "buy-1", execution.EventExpire))
+			noErr(t, "expiring", f.newReplica(t).gateway.Cancel(t.Context(), "fief-1", "buy-1", execution.EventExpire))
 		},
 		"withdrawn": func(t *testing.T, f *gatewayFixture) {
 			t.Helper()
-			noErr(t, "withdrawing", f.newReplica(t).gateway.Cancel(t.Context(), "buy-1", execution.EventCancel))
+			noErr(t, "withdrawing", f.newReplica(t).gateway.Cancel(t.Context(), "fief-1", "buy-1", execution.EventCancel))
 		},
 	} {
 		t.Run(name, func(t *testing.T) {

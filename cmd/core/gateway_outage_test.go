@@ -324,7 +324,7 @@ func TestOrderWhoseEventsAreLostIsFinished(t *testing.T) {
 			f.run(t)
 			f.conn.Lose(tt.lost)
 			if tt.cancel {
-				noErr(t, "cancelling", f.gateway.Cancel(t.Context(), "buy-1", execution.EventCancel))
+				noErr(t, "cancelling", f.gateway.Cancel(t.Context(), "fief-1", "buy-1", execution.EventCancel))
 			} else {
 				f.brokerFills(t, order, 10)
 			}
@@ -591,12 +591,12 @@ func TestExpiryOfAnIntentThatWaitsReleasesIt(t *testing.T) {
 	t.Parallel()
 	f := newGatewayFixture(t)
 	f.waitingToo(t)
-	noErr(t, "expiring", f.gateway.Cancel(t.Context(), "waits", execution.EventExpire))
+	noErr(t, "expiring", f.gateway.Cancel(t.Context(), "fief-2", "waits", execution.EventExpire))
 	f.want(t, "waits", "released")
 	if got := f.usage(t, "fief-2"); got != "0 0 0 0" {
 		t.Errorf("usage is %s, want nothing", got)
 	}
-	noErr(t, "expiring again", f.gateway.Cancel(t.Context(), "waits", execution.EventExpire))
+	noErr(t, "expiring again", f.gateway.Cancel(t.Context(), "fief-2", "waits", execution.EventExpire))
 	if n := onlyInt(t, f, "SELECT count(*) FROM execution.placement"); n != 0 {
 		t.Errorf("%d placements are stored, want none", n)
 	}
@@ -650,7 +650,7 @@ func TestTakenReferenceReleasesItsIntent(t *testing.T) {
 		_, err := f.pool.Exec(t.Context(), "UPDATE execution.placement SET client_ref = $1", string(ref("fief-1", "buy-2")))
 		noErr(t, "taking the reference", err)
 		if expires {
-			noErr(t, "expiring", f.gateway.Cancel(t.Context(), "buy-2", execution.EventExpire))
+			noErr(t, "expiring", f.gateway.Cancel(t.Context(), "fief-1", "buy-2", execution.EventExpire))
 		} else {
 			noErr(t, "placing", f.gateway.PlaceOrders(t.Context()))
 		}
@@ -666,7 +666,7 @@ func TestErrorsQuoteWhatTheAgentWrote(t *testing.T) {
 	id := f.routed(t, "fief-1", "buy\nlevel=info msg=fine", execution.SideBuy, 1)
 	f.gatewayStore.fail("Begin")
 	placing := f.gateway.PlaceOrders(t.Context())
-	stopping := f.gateway.Cancel(t.Context(), id, execution.EventExpire)
+	stopping := f.gateway.Cancel(t.Context(), "fief-1", id, execution.EventExpire)
 	for _, err := range []error{placing, stopping} {
 		if err == nil || strings.Contains(err.Error(), "\nlevel=info") {
 			t.Errorf("the error is %q, want the ID quoted", err)

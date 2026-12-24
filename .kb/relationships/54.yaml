@@ -1532,3 +1532,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-99efc2aa5696
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-held-test-gatewayfixture-routedforfiveminutes
+    to: TEST-core-gateway-held-orders
+    created_at: 2026-12-24T08:22:31.266Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3bda4f2cad5

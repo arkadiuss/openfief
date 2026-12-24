@@ -1560,3 +1560,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7604e573e25d
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-known
+    to: TEST-core-gateway-held-orders
+    created_at: 2026-12-24T08:19:26.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6597d2db3761
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-known
+    to: REQ-execution-every-cancel-goes-out
+    created_at: 2026-12-24T08:19:26.394Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4121ea35bc0

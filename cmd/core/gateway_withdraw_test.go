@@ -17,7 +17,7 @@ import (
 // withdraw has the agent withdraw the intent.
 func (f *gatewayFixture) withdraw(t *testing.T, id execution.IntentID) {
 	t.Helper()
-	noErr(t, "withdrawing", f.gateway.Cancel(t.Context(), id, execution.EventCancel))
+	noErr(t, "withdrawing", f.gateway.Cancel(t.Context(), "fief-1", id, execution.EventCancel))
 }
 
 // wantFree checks that fief-1 holds nothing and trades on.
@@ -196,7 +196,7 @@ func TestAgentWithdrawsWhileTheIntentGoesOn(t *testing.T) {
 			}
 		})
 		all.Go(func() {
-			if err := f.gateway.Cancel(t.Context(), id, execution.EventCancel); err != nil {
+			if err := f.gateway.Cancel(t.Context(), "fief-1", id, execution.EventCancel); err != nil {
 				t.Errorf("withdrawing: %v", err)
 			}
 		})
@@ -216,7 +216,7 @@ func TestAgentCantWithdrawWhatIsntItsOwn(t *testing.T) {
 	f.halted(t)
 	f.saleOpen(t)
 	sale := execution.IntentID(one[string](t, f.ledgerFixture, "SELECT intent_id FROM execution.intent WHERE origin = 'sell_all'"))
-	if err := f.gateway.Cancel(t.Context(), sale, execution.EventCancel); !errors.Is(err, executionapp.ErrOwnersSale) {
+	if err := f.gateway.Cancel(t.Context(), "fief-1", sale, execution.EventCancel); !errors.Is(err, executionapp.ErrOwnersSale) {
 		t.Errorf("withdrawing the owner's sale: %v, want ErrOwnersSale", err)
 	}
 	f.run(t)
@@ -231,7 +231,7 @@ func TestAgentCantWithdrawWhatIsntItsOwn(t *testing.T) {
 		f.exec(t, "UPDATE execution.intent SET state = 'routed', route = 'by_hand' WHERE intent_id = 'waits'")
 	}
 	for _, event := range []execution.Event{execution.EventCancel, execution.EventCancel, execution.EventExpire} {
-		if err := f.gateway.Cancel(t.Context(), id, event); !errors.Is(err, executionapp.ErrNoConnection) {
+		if err := f.gateway.Cancel(t.Context(), "fief-3", id, event); !errors.Is(err, executionapp.ErrNoConnection) {
 			t.Errorf("the %s of an order placed by hand: %v, want ErrNoConnection", event, err)
 		}
 	}

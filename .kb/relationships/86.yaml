@@ -1049,3 +1049,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0791d66eea9d
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-held-test-gatewayfixture-wantcancelled
+    to: TEST-core-gateway-held-orders
+    created_at: 2026-12-24T08:22:38.530Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e92dd75d8587

@@ -56,9 +56,11 @@ type attempt struct {
 	Placement
 
 	intent execution.Intent
-	// stopped says the order is to be placed no more, and held that it has to wait.
-	// expired says that it was too late for it, and that it is withdrawn already.
-	stopped, held, expired bool
+	// stopped says the order is to be placed no more. expired says that it was too late
+	// for it, and that it is withdrawn already.
+	stopped, expired bool
+	// held is why the order has to wait, nil when it doesn't (Gateway.held).
+	held error
 }
 
 // Place places the order of a routed intent, unless it was placed or stopped.
@@ -72,6 +74,10 @@ type attempt struct {
 //
 // An intent past its own expiry is not placed: it ends as expired, and its money is
 // released, under the same locks.
+//
+// While what the gateway needs for a new order is unavailable or stale the intent waits
+// as it is, and a later run places its order (held). Its expiry and a kill end it all the
+// same, meanwhile or then.
 //
 // An attempt without an answer isn't repeated until the broker has shown that it
 // made no order (settled).
@@ -224,8 +230,10 @@ func (g *Gateway) goes(ctx context.Context, a *attempt) (bool, error) {
 	if stopped {
 		return false, g.withdraw(ctx, a)
 	}
-	mine, err := g.stillMine(ctx, a)
-	return mine && !a.held, err
+	if a.held != nil {
+		return false, reported(a.held)
+	}
+	return g.stillMine(ctx, a)
 }
 
 // call places the order and stores the broker's answer. Without one the
@@ -282,10 +290,7 @@ func (g *Gateway) claim(ctx context.Context, id execution.IntentID, after int, e
 		return nil, fmt.Errorf("reading the intent: %w", err)
 	}
 	fief := p.Intent.Fief
-	held, err := g.held(ctx, &p.Intent)
-	if err != nil {
-		return nil, err
-	}
+	held := g.held(ctx, &p.Intent)
 	account, err := g.accounts.Account(ctx, fief)
 	if err != nil {
 		return nil, fmt.Errorf("finding the fief's account: %w", err)
@@ -301,6 +306,9 @@ func (g *Gateway) claim(ctx context.Context, id execution.IntentID, after int, e
 		}
 		return bad
 	})
+	if err == nil && out == nil {
+		err = reported(held)
+	}
 	return out, err
 }
 
@@ -409,7 +417,7 @@ func (g *Gateway) beginFirst(ctx context.Context, a *attempt) (bool, error) {
 	if a.intent.State != execution.StateRouted || a.intent.Route != execution.RouteBroker {
 		return false, nil
 	}
-	if a.held && !a.stopped {
+	if a.held != nil && !a.stopped {
 		return false, nil
 	}
 	mine, err := g.store.Begin(ctx, &a.Placement, g.now().UTC())
@@ -419,21 +427,33 @@ func (g *Gateway) beginFirst(ctx context.Context, a *attempt) (bool, error) {
 	return mine, nil
 }
 
-// held says whether the order has to wait, as an agent's does while its fief's
-// account isn't reconciled: the intent was routed, and what it was checked
-// against may not hold any more (D-248). The owner's own sale never waits.
-func (g *Gateway) held(ctx context.Context, i *execution.Intent) (bool, error) {
+// held returns why the order has to wait, nil when it doesn't. Every order waits while the
+// audit log can take no entry of it, as it does while the ledger can't store the attempt.
+// An agent's waits as well while its fief's account isn't reconciled: the intent was
+// routed, and what it was checked against may not hold any more (D-248). The owner's own
+// sale doesn't: it only sheds risk. A cancel waits for none of this.
+func (g *Gateway) held(ctx context.Context, i *execution.Intent) error {
+	ctx, cancel := context.WithTimeout(ctx, g.params.CallTimeout)
+	defer cancel()
+	if err := g.ledger.sources.AuditLog(ctx); err != nil {
+		return fmt.Errorf("%w: the audit log: %w", ErrUnavailable, err)
+	}
 	if i.Origin == execution.OriginSellAll {
-		return false, nil
+		return nil
 	}
-	err := g.ledger.sources.Reconciled(ctx, i.Fief)
-	if errors.Is(err, ErrNotReconciled) {
-		return true, nil
+	if err := g.ledger.sources.Reconciled(ctx, i.Fief); err != nil {
+		return fmt.Errorf("%w: the reconciliation: %w", ErrUnavailable, err)
 	}
-	if err != nil {
-		return true, fmt.Errorf("%w: the reconciliation: %w", ErrUnavailable, err)
+	return nil
+}
+
+// reported returns what a run says of an order that is held: nothing when only a
+// comparison is missing, which the run makes and reports on its own.
+func reported(held error) error {
+	if errors.Is(held, ErrNotReconciled) {
+		return nil
 	}
-	return false, nil
+	return held
 }
 
 // lookUp asks the broker for the order of an earlier attempt, and stores that it

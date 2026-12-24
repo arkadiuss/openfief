@@ -86,7 +86,7 @@ type ledgerSources struct {
 	fee    kernel.Money
 	cash   kernel.Money
 	// down is the source that fails, if any: policy, market, fees,
-	// reconciliation, cash or value.
+	// reconciliation, audit, cash or value.
 	down string
 	// version is the version of the rules.
 	version string
@@ -115,6 +115,8 @@ func (s *ledgerSources) Fees(context.Context, fiefs.ID) (fiefs.FeeSchedule, erro
 }
 
 func (s *ledgerSources) Reconciled(context.Context, fiefs.ID) error { return s.check("reconciliation") }
+
+func (s *ledgerSources) AuditLog(context.Context) error { return s.check("audit") }
 
 func (s *ledgerSources) SleeveCash(context.Context, fiefsapp.SleeveID, kernel.Currency) (kernel.Money, error) {
 	if s.onCash != nil {
@@ -637,6 +639,7 @@ func TestFailureAnywhereChangesNothing(t *testing.T) {
 		"the market data can't be read": {source: "market", do: submit, want: executionapp.ErrUnavailable},
 		"the fees can't be read":        {source: "fees", do: submit, want: executionapp.ErrUnavailable},
 		"no good reconciliation":        {source: "reconciliation", do: submit, want: executionapp.ErrUnavailable},
+		"the audit log takes no entry":  {source: "audit", do: submit, want: executionapp.ErrUnavailable},
 		"a reservation's event":         {event: "intent.reserved", do: submit, want: errOutboxDown},
 		"a fill's event": {event: "fill.booked", want: errOutboxDown, do: func() error {
 			_, err := f.fill(t, placed, f.fillOf(t, "exec-1", 1))

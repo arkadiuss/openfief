@@ -202,7 +202,7 @@ func TestOverReportedCancelWaitsForTheCorrection(t *testing.T) {
 	f.brokerFills(t, order, 2)
 	f.run(t)
 	f.conn.OverReportNext(quantity(3))
-	noErr(t, "cancelling", f.gateway.Cancel(t.Context(), "buy-1", execution.EventCancel))
+	noErr(t, "cancelling", f.gateway.Cancel(t.Context(), "fief-1", "buy-1", execution.EventCancel))
 	f.runFor(t, time.Minute)
 	f.wantFindings(t, "missing_fill fief-1 2/5")
 	f.wantFief(t, "fief-1", fiefs.StateActive, "")
@@ -313,7 +313,7 @@ func TestIntentsNeedARecentReconciliation(t *testing.T) {
 	f.clock.pass(time.Minute + time.Second)
 	refused("failed lately, and the last completed too old", "e")
 	f.conn.Reconnect()
-	noErr(t, "cancelling", f.gateway.Cancel(t.Context(), "b", execution.EventCancel))
+	noErr(t, "cancelling", f.gateway.Cancel(t.Context(), "fief-1", "b", execution.EventCancel))
 	if s, err := f.broker.Status(open); err != nil || s.State != brokertest.OrderCancelled {
 		t.Errorf("the order is %s, %v, want it cancelled", s.State, err)
 	}

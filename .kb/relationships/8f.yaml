@@ -1196,3 +1196,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-460e1a28ea4f
+  - type: verified_by
+    from: SCEN-execution-every-cancel-goes-out
+    to: TEST-core-gateway-held-orders
+    created_at: 2026-12-24T08:18:54.275Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c813580fba6b

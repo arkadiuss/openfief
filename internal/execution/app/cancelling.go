@@ -214,7 +214,7 @@ func (g *Gateway) cancelScope(ctx context.Context, scope fiefsapp.Scope) ([]exec
 		mu    sync.Mutex
 		sales []execution.ReportedOrder
 	)
-	_, err := g.cancelOpen(ctx, func(o *execution.ReportedOrder) bool {
+	_, err := g.cancelOpen(ctx, execution.EventKill, func(o *execution.ReportedOrder) bool {
 		if !inScope(o.Ref, scope) {
 			return false
 		}
@@ -248,28 +248,21 @@ func (g *Gateway) Revoke(ctx context.Context, fief fiefs.ID, ownerSession fiefsa
 // It takes a sale as a kill lists it (Killed.Sales): by its intent, which ends as with
 // Cancel, or by its account and reference when only the broker listed it. What the broker
 // confirms unfilled goes back to the fief as units it may sell.
+//
+// It goes out whatever is unavailable, as Cancel does.
 func (g *Gateway) CancelSale(ctx context.Context, s *OpenSale) error {
-	if s.Intent == "" {
-		if !s.Ref.OwnersSale() {
-			return fmt.Errorf("cancelling a sale: %w", ErrNotOwnersSale)
-		}
-		return errors.Join(g.stopAll(ctx, []OrderKey{{Account: s.Account, Ref: s.Ref}}, execution.EventCancel), g.book(ctx))
+	if s.Intent != "" {
+		return g.end(ctx, &ending{fief: s.Fief, intent: s.Intent, event: execution.EventCancel, sale: true})
 	}
-	p, err := g.intents.Intent(ctx, s.Intent)
-	switch {
-	case err != nil:
-		return fmt.Errorf("cancelling a sale: %w", err)
-	case p.Intent.Origin != execution.OriginSellAll:
-		return fmt.Errorf("cancelling a sale: %w", ErrNotOwnersSale)
-	case p.over():
-		return nil
+	if !s.Ref.OwnersSale() {
+		return fmt.Errorf("cancelling an order: %w", ErrNotOwnersSale)
 	}
-	return errors.Join(g.stopIntent(ctx, s.Intent, execution.EventCancel), g.book(ctx))
+	return errors.Join(g.stopAll(ctx, []OrderKey{{Account: s.Account, Ref: s.Ref}}, execution.EventCancel), g.book(ctx))
 }
 
 // Cancel ends one intent before it is filled, at its expiry (EventExpire) or since the
-// agent that sent it withdraws it (EventCancel). The caller has checked that it is that
-// agent's, and the owner's own sale is refused with ErrOwnersSale (CancelSale). One that is filled or
+// agent that sent it withdraws it (EventCancel). The caller has checked that the fief is
+// that agent's, and the owner's own sale is refused with ErrOwnersSale (CancelSale). One that is filled or
 // over already is left as it is, and one the owner placed by hand is refused with
 // ErrNoConnection.
 //
@@ -278,20 +271,74 @@ func (g *Gateway) CancelSale(ctx context.Context, s *OpenSale) error {
 // released. While a call to the broker has no answer nothing is: the order is cancelled
 // once it turns up, or the intent released once the broker has shown that it never took
 // it (Place).
-func (g *Gateway) Cancel(ctx context.Context, id execution.IntentID, event execution.Event) error {
+//
+// A cancel goes out whatever is unavailable (D-248): the order of an intent that the
+// ledger can't read, or takes too long to, is cancelled by the broker's own list. The
+// error then says what failed, and nothing asks again until the caller does.
+func (g *Gateway) Cancel(ctx context.Context, fief fiefs.ID, id execution.IntentID, event execution.Event) error {
 	if event != execution.EventCancel && event != execution.EventExpire {
 		return fmt.Errorf("cancelling an order: %w", &execution.OrderTransitionError{Event: event})
 	}
-	p, err := g.intents.Intent(ctx, id)
-	switch {
-	case err != nil:
+	return g.end(ctx, &ending{fief: fief, intent: id, event: event})
+}
+
+// ending is one intent to be ended before it is filled: of the fief, on event, and
+// whether the owner ends it as a sale of theirs.
+type ending struct {
+	fief   fiefs.ID
+	intent execution.IntentID
+	event  execution.Event
+	sale   bool
+}
+
+// end does what Cancel and CancelSale do.
+func (g *Gateway) end(ctx context.Context, e *ending) error {
+	p, err := g.known(ctx, e.intent)
+	if err != nil && !errors.Is(err, ErrUnknownIntent) {
+		_, listed := g.cancelOpen(ctx, e.event, func(o *execution.ReportedOrder) bool {
+			return o.Ref.OfIntent(e.fief, e.intent) && o.Ref.OwnersSale() == e.sale
+		})
+		return errors.Join(fmt.Errorf("cancelling an order: %w", err), listed)
+	}
+	if err == nil {
+		err = e.check(&p)
+	}
+	if err != nil {
 		return fmt.Errorf("cancelling an order: %w", err)
-	case event == execution.EventCancel && p.Intent.Origin == execution.OriginSellAll:
-		return fmt.Errorf("cancelling an order: %w", ErrOwnersSale)
-	case p.over():
+	}
+	if p.over() {
 		return nil
 	}
-	return errors.Join(g.stopIntent(ctx, id, event), g.book(ctx))
+	return errors.Join(g.stopIntent(ctx, e.intent, e.event), g.book(ctx))
+}
+
+// known returns the intent, once the ledger could read both it and what became of its
+// order. The database is given only so long.
+func (g *Gateway) known(ctx context.Context, id execution.IntentID) (Placed, error) {
+	ctx, cancel := context.WithTimeout(ctx, dbPatience)
+	defer cancel()
+	p, err := g.intents.Intent(ctx, id)
+	if err != nil {
+		return Placed{}, fmt.Errorf("reading the intent: %w", err)
+	}
+	if _, err := g.store.Placement(ctx, id); err != nil && !errors.Is(err, ErrNoPlacement) {
+		return Placed{}, fmt.Errorf("reading the placement: %w", err)
+	}
+	return p, nil
+}
+
+// check fails unless p is the intent that is to end, and whose it is said to be.
+func (e *ending) check(p *Placed) error {
+	sale := p.Intent.Origin == execution.OriginSellAll
+	switch {
+	case p.Intent.Fief != e.fief:
+		return fmt.Errorf("%w: the fief has none of the ID", ErrUnknownIntent)
+	case e.sale && !sale:
+		return ErrNotOwnersSale
+	case sale && !e.sale && e.event == execution.EventCancel:
+		return ErrOwnersSale
+	}
+	return nil
 }
 
 // over says whether there is nothing of the intent left to cancel.
@@ -394,7 +441,7 @@ func (g *Gateway) stopRouted(ctx context.Context, intents []Routed) error {
 // stopStray has the orders cancelled that the broker lists under a reference of
 // one of the fiefs' agents: orders the ledger can't read, or lost.
 func (g *Gateway) stopStray(ctx context.Context, ids []fiefs.ID) error {
-	_, err := g.cancelOpen(ctx, func(o *execution.ReportedOrder) bool {
+	_, err := g.cancelOpen(ctx, execution.EventKill, func(o *execution.ReportedOrder) bool {
 		return !o.Ref.OwnersSale() && slices.ContainsFunc(ids, o.Ref.OfFief)
 	})
 	return err
@@ -598,7 +645,7 @@ func (g *Gateway) stopUnstored(ctx context.Context) error {
 	g.mu.Unlock()
 	return all(slices.Collect(maps.Keys(stops)), func(scope fiefsapp.Scope) error {
 		since := stops[scope]
-		open, err := g.cancelOpen(ctx, func(o *execution.ReportedOrder) bool { return !o.Ref.OwnersSale() && inScope(o.Ref, scope) })
+		open, err := g.cancelOpen(ctx, execution.EventKill, func(o *execution.ReportedOrder) bool { return !o.Ref.OwnersSale() && inScope(o.Ref, scope) })
 		if err != nil {
 			return err
 		}
@@ -618,10 +665,10 @@ func (g *Gateway) forget(scope fiefsapp.Scope, since time.Time) {
 	}
 }
 
-// cancelOpen has every open order of ours cancelled that wanted picks, on every
+// cancelOpen has every open order of ours cancelled on event that wanted picks, on every
 // account by itself, and returns how many there were. wanted is called from
 // several goroutines.
-func (g *Gateway) cancelOpen(ctx context.Context, wanted func(*execution.ReportedOrder) bool) (int, error) {
+func (g *Gateway) cancelOpen(ctx context.Context, event execution.Event, wanted func(*execution.ReportedOrder) bool) (int, error) {
 	var count atomic.Int64
 	err := all(g.accounts.Trading(), func(account ledger.AccountID) error {
 		open, err := g.listOpen(ctx, account)
@@ -637,7 +684,7 @@ func (g *Gateway) cancelOpen(ctx context.Context, wanted func(*execution.Reporte
 			}
 		}
 		count.Add(int64(len(found)))
-		return g.stopAll(ctx, found, execution.EventKill)
+		return g.stopAll(ctx, found, event)
 	})
 	return int(count.Load()), err
 }

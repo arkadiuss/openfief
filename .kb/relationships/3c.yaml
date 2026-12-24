@@ -1245,3 +1245,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-008bd3da291a
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-ending-check
+    to: TEST-core-gateway-held-orders
+    created_at: 2026-12-24T08:19:31.800Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-389c6af709a2
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-ending-check
+    to: REQ-execution-every-cancel-goes-out
+    created_at: 2026-12-24T08:19:31.838Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-914dab9c9c43

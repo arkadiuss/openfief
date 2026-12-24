@@ -206,9 +206,16 @@ func (h *history) pay(t *testing.T, o *brokertest.OrderStatus, f *execution.Fill
 	t.Fatalf("a fill of %s, which nobody sent", o.Order.BrokerID)
 }
 
-// runOne runs one of the replicas, whose errors are the faults'.
+// runOne runs one of the replicas, whose errors are the faults'. It sends the broker no
+// order while the audit log is down.
 func (h *history) runOne(t *testing.T) {
 	t.Helper()
+	before := h.conn.Placed()
+	defer func() {
+		if n := h.conn.Placed() - before; n > 0 && h.sources.down == "audit" {
+			t.Errorf("%d orders were sent while the audit log was down", n)
+		}
+	}()
 	if err := h.replicas[h.rng.IntN(len(h.replicas))].gateway.Run(t.Context()); err != nil {
 		h.notef("%v", err)
 	}
@@ -391,6 +398,8 @@ func (h *history) breakSomething(*testing.T) {
 		h.broker.RejectNext,
 		func() { h.replicas[0].gatewayStore.fail("End") },
 		func() { h.replicas[0].gatewayStore.fail("Booked") },
+		func() { h.sources.down = "audit" },
+		func() { h.sources.down = "" },
 	}
 	n := h.rng.IntN(len(faults))
 	h.notef("fault %d", n)
@@ -405,7 +414,9 @@ func (h *history) cancelOne(t *testing.T) {
 	}
 	id := h.sent[h.rng.IntN(len(h.sent))]
 	event := []execution.Event{execution.EventCancel, execution.EventExpire}[h.rng.IntN(2)]
-	h.notef("%s of %s: %v", event, id, h.gateway.Cancel(t.Context(), id, event))
+	fief, err := h.gatewayStore.Fief(t.Context(), id)
+	noErr(t, "finding the fief", err)
+	h.notef("%s of %s: %v", event, id, h.gateway.Cancel(t.Context(), fief, id, event))
 }
 
 func (h *history) killAll(t *testing.T) {
@@ -477,6 +488,7 @@ func (h *history) settleDown(t *testing.T) {
 	h.conn.Deafen(false)
 	h.thaw()
 	h.replicas[0].gatewayStore.fail()
+	h.sources.down = ""
 	for range 30 {
 		h.clock.pass(10 * time.Second)
 		if err := h.gateway.Run(t.Context()); err != nil {

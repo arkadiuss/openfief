@@ -293,6 +293,8 @@ type Sources interface {
 	// Reconciled fails unless the fief's account was compared with the broker's
 	// not long ago and nothing of the fief's differed (D-247, D-248).
 	Reconciled(ctx context.Context, fief fiefs.ID) error
+	// AuditLog fails while the audit log can take no entry (D-248).
+	AuditLog(ctx context.Context) error
 }
 
 // OpenOrder is an order that may still be filled at the broker, with what a

@@ -1217,3 +1217,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eb6e87bdb092
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-held-test-opensaleof
+    to: TEST-core-gateway-held-orders
+    created_at: 2026-12-24T08:20:28.758Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-17db3edad3c0

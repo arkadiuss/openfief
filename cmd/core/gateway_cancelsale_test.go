@@ -129,7 +129,7 @@ func TestOwnerCancelsNoAgentsOrderAsASale(t *testing.T) {
 			t.Errorf("cancelling it %s: %v, want ErrNotOwnersSale", name, err)
 		}
 	}
-	if err := f.gateway.CancelSale(t.Context(), &executionapp.OpenSale{OpenOrder: executionapp.OpenOrder{Intent: "none"}}); !errors.Is(err, executionapp.ErrUnknownIntent) {
+	if err := f.gateway.CancelSale(t.Context(), &executionapp.OpenSale{OpenOrder: executionapp.OpenOrder{Intent: "none"}, Fief: "fief-1"}); !errors.Is(err, executionapp.ErrUnknownIntent) {
 		t.Errorf("cancelling a sale nobody knows: %v, want ErrUnknownIntent", err)
 	}
 	f.run(t)

@@ -1567,3 +1567,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4f43782274cd
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-held-test-testroutedorderswaitwhilesomethingisunavailable
+    to: TEST-core-gateway-held-orders
+    created_at: 2026-12-24T08:19:53.334Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87eb4da5a204

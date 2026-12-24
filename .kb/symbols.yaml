@@ -275448,9 +275448,13 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-gateway-held-orders
+      - type: covered_by
         target: TEST-core-order-gateway
       - type: implements
         target: REQ-execution-order-placed-once
+      - type: implements
+        target: REQ-execution-routed-orders-wait
   - id: SYM-gateway-execution-app-placing-gateway-call
     title: Gateway.call
     status: active
@@ -275550,9 +275554,13 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-gateway-held-orders
+      - type: covered_by
         target: TEST-core-gateway-reconciliation
       - type: implements
         target: REQ-execution-needs-fresh-reconciliation
+      - type: implements
+        target: REQ-execution-routed-orders-wait
   - id: SYM-gateway-execution-app-placing-gateway-lookup
     title: Gateway.lookUp
     status: active
@@ -286805,3 +286813,208 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-execution-compare-with-broker
+  - id: SYM-gateway-execution-app-cancelling-ending
+    title: ending
+    status: active
+    sourceFile: internal/execution/app/cancelling.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, fifth round, after the author approved the wording of D-282, D-286 and D-287, 2026-12-24
+      recorded_at: 2026-12-24T08:19:12.739Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-held-orders
+      - type: implements
+        target: REQ-execution-every-cancel-goes-out
+  - id: SYM-gateway-execution-app-cancelling-gateway-end
+    title: Gateway.end
+    status: active
+    sourceFile: internal/execution/app/cancelling.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, fifth round, after the author approved the wording of D-282, D-286 and D-287, 2026-12-24
+      recorded_at: 2026-12-24T08:19:18.102Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-held-orders
+      - type: implements
+        target: REQ-execution-every-cancel-goes-out
+  - id: SYM-gateway-execution-app-cancelling-gateway-known
+    title: Gateway.known
+    status: active
+    sourceFile: internal/execution/app/cancelling.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, fifth round, after the author approved the wording of D-282, D-286 and D-287, 2026-12-24
+      recorded_at: 2026-12-24T08:19:23.457Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-held-orders
+      - type: implements
+        target: REQ-execution-every-cancel-goes-out
+  - id: SYM-gateway-execution-app-cancelling-ending-check
+    title: ending.check
+    status: active
+    sourceFile: internal/execution/app/cancelling.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, fifth round, after the author approved the wording of D-282, D-286 and D-287, 2026-12-24
+      recorded_at: 2026-12-24T08:19:28.905Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-held-orders
+      - type: implements
+        target: REQ-execution-every-cancel-goes-out
+  - id: SYM-gateway-execution-app-placing-reported
+    title: reported
+    status: active
+    sourceFile: internal/execution/app/placing.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, fifth round, after the author approved the wording of D-282, D-286 and D-287, 2026-12-24
+      recorded_at: 2026-12-24T08:19:34.336Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-held-orders
+      - type: implements
+        target: REQ-execution-routed-orders-wait
+  - id: SYM-gateway-cmd-core-gateway-held-test-outage
+    title: outage
+    status: active
+    sourceFile: cmd/core/gateway_held_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, fifth round, after the author approved the wording of D-282, D-286 and D-287, 2026-12-24
+      recorded_at: 2026-12-24T08:19:39.936Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-held-orders
+  - id: SYM-gateway-cmd-core-gateway-held-test-outages
+    title: outages
+    status: active
+    sourceFile: cmd/core/gateway_held_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, fifth round, after the author approved the wording of D-282, D-286 and D-287, 2026-12-24
+      recorded_at: 2026-12-24T08:19:45.177Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-held-orders
+  - id: SYM-gateway-cmd-core-gateway-held-test-testroutedorderswaitwhilesomethingisunavailable
+    title: TestRoutedOrdersWaitWhileSomethingIsUnavailable
+    status: active
+    sourceFile: cmd/core/gateway_held_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, fifth round, after the author approved the wording of D-282, D-286 and D-287, 2026-12-24
+      recorded_at: 2026-12-24T08:19:50.596Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-held-orders
+  - id: SYM-gateway-cmd-core-gateway-held-test-testlostorderwaitsfortheauditlog
+    title: TestLostOrderWaitsForTheAuditLog
+    status: active
+    sourceFile: cmd/core/gateway_held_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, fifth round, after the author approved the wording of D-282, D-286 and D-287, 2026-12-24
+      recorded_at: 2026-12-24T08:19:55.841Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-held-orders
+  - id: SYM-gateway-cmd-core-gateway-held-test-testheldorderendswithoutbeingsent
+    title: TestHeldOrderEndsWithoutBeingSent
+    status: active
+    sourceFile: cmd/core/gateway_held_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, fifth round, after the author approved the wording of D-282, D-286 and D-287, 2026-12-24
+      recorded_at: 2026-12-24T08:20:01.792Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-held-orders
+  - id: SYM-gateway-cmd-core-gateway-held-test-ledgerdown
+    title: ledgerDown
+    status: active
+    sourceFile: cmd/core/gateway_held_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, fifth round, after the author approved the wording of D-282, D-286 and D-287, 2026-12-24
+      recorded_at: 2026-12-24T08:20:07.211Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-held-orders
+  - id: SYM-gateway-cmd-core-gateway-held-test-testcancelgoesoutwithouttheledger
+    title: TestCancelGoesOutWithoutTheLedger
+    status: active
+    sourceFile: cmd/core/gateway_held_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, fifth round, after the author approved the wording of D-282, D-286 and D-287, 2026-12-24
+      recorded_at: 2026-12-24T08:20:18.921Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-held-orders
+  - id: SYM-gateway-cmd-core-gateway-held-test-opensaleof
+    title: openSaleOf
+    status: active
+    sourceFile: cmd/core/gateway_held_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, fifth round, after the author approved the wording of D-282, D-286 and D-287, 2026-12-24
+      recorded_at: 2026-12-24T08:20:25.386Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-held-orders
+  - id: SYM-gateway-cmd-core-gateway-held-test-testcancelnamestheintentsownfief
+    title: TestCancelNamesTheIntentsOwnFief
+    status: active
+    sourceFile: cmd/core/gateway_held_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, fifth round, after the author approved the wording of D-282, D-286 and D-287, 2026-12-24
+      recorded_at: 2026-12-24T08:20:31.839Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-held-orders
+  - id: SYM-gateway-cmd-core-gateway-held-test-gatewayfixture-routedforfiveminutes
+    title: gatewayFixture.routedForFiveMinutes
+    status: active
+    sourceFile: cmd/core/gateway_held_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, fifth round, after the author approved the wording of D-282, D-286 and D-287, 2026-12-24
+      recorded_at: 2026-12-24T08:22:27.738Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-held-orders
+  - id: SYM-gateway-cmd-core-gateway-held-test-gatewayfixture-wantcancelled
+    title: gatewayFixture.wantCancelled
+    status: active
+    sourceFile: cmd/core/gateway_held_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, fifth round, after the author approved the wording of D-282, D-286 and D-287, 2026-12-24
+      recorded_at: 2026-12-24T08:22:34.853Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-held-orders
+  - id: SYM-gateway-cmd-core-budgetledger-test-ledgersources-auditlog
+    title: ledgerSources.AuditLog
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, fifth round, after the author approved the wording of D-282, D-286 and D-287, 2026-12-24
+      recorded_at: 2026-12-24T08:23:00.194Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+      - type: executable_for
+        target: TEST-core-gateway-held-orders
