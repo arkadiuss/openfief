@@ -1525,3 +1525,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dedded4b9249
+  - type: executable_for
+    from: SYM-m1-cmd-core-gateway-missing-test-testwithdrawaliskeptwhileitsaccountismissing
+    to: TEST-core-gateway-missing-account
+    created_at: 2026-12-24T11:03:43.175Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28185455f9ab

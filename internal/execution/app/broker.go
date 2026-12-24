@@ -15,9 +15,14 @@ var (
 	// ErrBrokerRejected reports an order the broker refused: there is none, and
 	// never will be. Every other error of Broker.Place leaves that open.
 	ErrBrokerRejected = errors.New("the broker rejected the order")
-	// ErrNoConnection reports a fief whose account has no trading connection, so
-	// its orders are the owner's to place and cancel by hand (D-269).
+	// ErrNoConnection reports a manual fief whose account has no trading connection, so
+	// its orders are the owner's to place and cancel by hand (D-269). It is final: a
+	// fief that trades by a connection which isn't there now has ErrAccountMissing, and
+	// a Broker returns neither.
 	ErrNoConnection = errors.New("the account has no trading connection")
+	// ErrAccountMissing reports a fief that isn't manual, whose account isn't among those
+	// with a trading connection (Accounts.Trading). It may be there again later.
+	ErrAccountMissing = errors.New("the account is missing from the trading connections")
 	// ErrOddFigures reports what the broker says of an account with a number no account
 	// has, too long to be stored.
 	ErrOddFigures = errors.New("the broker's figures have a number that can't be stored")
@@ -128,7 +133,8 @@ type BrokerEvent struct {
 
 // Accounts tells which accounts the gateway trades on.
 type Accounts interface {
-	// Account returns the account a fief trades on, or fails with ErrNoConnection.
+	// Account returns the account a fief trades on, also while Trading lacks it, or
+	// fails with ErrNoConnection for a manual fief whose account has no connection.
 	// A fief trades on one account for good.
 	Account(ctx context.Context, fief fiefs.ID) (ledger.AccountID, error)
 	// Trading returns every account with a trading connection. It reads no

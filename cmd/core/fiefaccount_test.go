@@ -408,11 +408,15 @@ func TestStoredAccounts(t *testing.T) {
 		err     error
 	}{
 		"fief-1": {"account-1", nil}, "fief-2": {"account-2", nil},
-		"by-hand": {"", executionapp.ErrNoConnection}, "proposed": {"", executionapp.ErrNoConnection}, "unknown": {"", fiefsapp.ErrUnknownFief},
+		"by-hand": {"", executionapp.ErrNoConnection}, "proposed": {"", executionapp.ErrAccountMissing}, "unknown": {"", fiefsapp.ErrUnknownFief},
 	} {
 		if got, err := accounts.Account(t.Context(), id); got != want.account || !errors.Is(err, want.err) {
 			t.Errorf("the account of %s is %q, %v; want %q, %v", id, got, err, want.account, want.err)
 		}
+	}
+	trading = trading[:1]
+	if got, err := accounts.Account(t.Context(), "fief-2"); err != nil || got != "account-2" {
+		t.Errorf("the account of a fief that trades by a missing connection is %q, %v; want it still", got, err)
 	}
 	if got := accounts.Trading(); len(got) != len(trading) {
 		t.Errorf("%d accounts trade, want %d", len(got), len(trading))

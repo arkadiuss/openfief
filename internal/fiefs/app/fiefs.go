@@ -365,7 +365,7 @@ func (s *Fiefs) lockCash(ctx context.Context, id fiefs.ID, sleeve SleeveID, acco
 	if account == "" {
 		// Only an approval names it, and none is under way while the sleeve is held.
 		var err error
-		if account, err = s.store.Account(ctx, id); err != nil {
+		if account, _, err = s.store.Account(ctx, id); err != nil {
 			return fmt.Errorf("reading the fief's account: %w", err)
 		}
 	}

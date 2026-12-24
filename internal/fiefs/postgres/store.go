@@ -179,17 +179,20 @@ func (s *Store) LockAccount(ctx context.Context, account ledger.AccountID) error
 	return nil
 }
 
-// Account reads the fief's account alone.
-func (s *Store) Account(ctx context.Context, id fiefs.ID) (ledger.AccountID, error) {
-	var account ledger.AccountID
-	err := s.db.QueryRow(ctx, "SELECT account_id FROM fiefs.fief WHERE fief_id = $1", string(id)).Scan(&account)
+// Account reads the fief's account and its mode alone.
+func (s *Store) Account(ctx context.Context, id fiefs.ID) (ledger.AccountID, fiefs.Mode, error) {
+	var (
+		account ledger.AccountID
+		mode    fiefs.Mode
+	)
+	err := s.db.QueryRow(ctx, "SELECT account_id, mode FROM fiefs.fief WHERE fief_id = $1", string(id)).Scan(&account, &mode)
 	if errors.Is(err, pgx.ErrNoRows) {
-		return "", app.ErrUnknownFief
+		return "", "", app.ErrUnknownFief
 	}
 	if err != nil {
-		return "", fmt.Errorf("reading the fief's account: %w", err)
+		return "", "", fmt.Errorf("reading the fief's account: %w", err)
 	}
-	return account, nil
+	return account, mode, nil
 }
 
 // LeftToSpend adds up what fiefs.Budget.LeftToSpend says of each of the account's fiefs

@@ -247,9 +247,10 @@ type AccountFiefs interface {
 	// c have left to spend (fiefs.Budget.LeftToSpend), less that of the fief except, for
 	// the fiefs whose leases Leased counts.
 	LeftToSpend(ctx context.Context, account ledger.AccountID, c kernel.Currency, except fiefs.ID) (Leases, error)
-	// Account returns the account the fief names, empty for one that names none yet, by
-	// that alone: what else of its rows can't be read doesn't matter.
-	Account(ctx context.Context, id fiefs.ID) (ledger.AccountID, error)
+	// Account returns the account the fief names and its mode, both empty until an
+	// approval names them, by those alone: what else of its rows can't be read doesn't
+	// matter.
+	Account(ctx context.Context, id fiefs.ID) (ledger.AccountID, fiefs.Mode, error)
 }
 
 // Clock tells the time.

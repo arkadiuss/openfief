@@ -12,8 +12,9 @@ import (
 
 // FiefAccounts tells which account a fief names, as the fiefs' store has it.
 type FiefAccounts interface {
-	// Account returns the account, empty for a fief that names none yet.
-	Account(ctx context.Context, id fiefs.ID) (ledger.AccountID, error)
+	// Account returns the account, empty for a fief that names none yet, and the
+	// fief's mode.
+	Account(ctx context.Context, id fiefs.ID) (ledger.AccountID, fiefs.Mode, error)
 }
 
 // StoredAccounts are the gateway's Accounts, by the account stored with each fief, which
@@ -35,14 +36,18 @@ func NewStoredAccounts(of FiefAccounts, trading func() []ledger.AccountID) (*Sto
 // errNoAccounts reports accounts without a source.
 var errNoAccounts = errors.New("the gateway's accounts need the fiefs and the trading connections")
 
-// Account returns the account the fief names. It fails with ErrNoConnection when that has
-// no trading connection, and for a fief that names none yet, which trades nowhere.
+// Account returns the account the fief names, also while trading lacks it. It fails with
+// ErrNoConnection only for a manual fief whose account has no trading connection, and with
+// ErrAccountMissing for a fief that names none yet.
 func (a *StoredAccounts) Account(ctx context.Context, fief fiefs.ID) (ledger.AccountID, error) {
-	account, err := a.fiefs.Account(ctx, fief)
+	account, mode, err := a.fiefs.Account(ctx, fief)
 	if err != nil {
 		return "", fmt.Errorf("reading the fief's account: %w", err)
 	}
-	if account == "" || !slices.Contains(a.trading(), account) {
+	switch {
+	case account == "":
+		return "", ErrAccountMissing
+	case mode == fiefs.ModeManual && !slices.Contains(a.trading(), account):
 		return "", ErrNoConnection
 	}
 	return account, nil

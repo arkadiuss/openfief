@@ -287327,13 +287327,13 @@ symbols:
       - type: implements
         target: REQ-fiefs-account-named-for-good
   - id: SYM-m1-fiefs-app-fiefs-fiefs-lockcash
-    title: Fiefs.LockCash
+    title: Fiefs.lockCash
     status: active
     sourceFile: internal/fiefs/app/fiefs.go
     origin:
       kind: agent
       ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-24T10:04:13.896Z
+      recorded_at: 2026-12-24T11:03:49.356Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -287857,3 +287857,69 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-accounts
+  - id: SYM-m1-cmd-core-gateway-missing-test-gatewayfixture-loseaccount
+    title: gatewayFixture.loseAccount
+    status: active
+    sourceFile: cmd/core/gateway_missing_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T11:03:21.291Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-missing-account
+  - id: SYM-m1-cmd-core-gateway-missing-test-testmissingaccounttakesnointent
+    title: TestMissingAccountTakesNoIntent
+    status: active
+    sourceFile: cmd/core/gateway_missing_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T11:03:26.104Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-missing-account
+  - id: SYM-m1-cmd-core-gateway-missing-test-testuntriedorderendswithoutitsaccount
+    title: TestUntriedOrderEndsWithoutItsAccount
+    status: active
+    sourceFile: cmd/core/gateway_missing_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T11:03:30.628Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-missing-account
+  - id: SYM-m1-cmd-core-gateway-missing-test-testuntriedorderwaitsforitsaccount
+    title: TestUntriedOrderWaitsForItsAccount
+    status: active
+    sourceFile: cmd/core/gateway_missing_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T11:03:35.239Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-missing-account
+  - id: SYM-m1-cmd-core-gateway-missing-test-testwithdrawaliskeptwhileitsaccountismissing
+    title: TestWithdrawalIsKeptWhileItsAccountIsMissing
+    status: active
+    sourceFile: cmd/core/gateway_missing_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T11:03:39.911Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-missing-account
+  - id: SYM-m1-cmd-core-gateway-missing-test-testagentwithdrawsfromamanualfief
+    title: TestAgentWithdrawsFromAManualFief
+    status: active
+    sourceFile: cmd/core/gateway_missing_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T11:03:44.729Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-missing-account
