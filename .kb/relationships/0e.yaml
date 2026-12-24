@@ -1427,3 +1427,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c35d70cd58e8
+  - type: covered_by
+    from: SYM-m1-valuation-postgres-store-store-pricesbetween
+    to: TEST-valuation-price-volume
+    created_at: 2026-12-24T18:43:00.168Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96c58cba2e73
+  - type: implements
+    from: SYM-m1-valuation-postgres-store-store-pricesbetween
+    to: REQ-valuation-price-volume
+    created_at: 2026-12-24T18:43:00.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c01d98d37720

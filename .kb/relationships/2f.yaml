@@ -1196,3 +1196,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9deff4bc688a
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefturnover-test-testonlythesimulatedvenuehasacalendar
+    to: TEST-core-stored-turnover
+    created_at: 2026-12-24T18:37:57.410Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ed28333b35c
+  - type: executable_for
+    from: SYM-m1-valuation-postgres-volume-test-testvolumeisstoredbesidetheclose
+    to: TEST-valuation-price-volume
+    created_at: 2026-12-24T18:43:47.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fea95523d6b2

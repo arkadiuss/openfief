@@ -158,17 +158,20 @@ func execBatch(ctx context.Context, tx pgx.Tx, batch *pgx.Batch, n int) (int, er
 }
 
 // SavePricesChanged is SavePrices that also returns how many prices were new
-// or differed from the stored one: prices sent again unchanged are none.
+// or differed from the stored one, in their volume too: prices sent again
+// unchanged are none. A price sent again without a volume has none from then
+// on, so that no volume stays beside a close it didn't come with.
 func (s *Store) SavePricesChanged(ctx context.Context, prices []valuation.Price, revals []valuation.Revaluation) (int, error) {
 	changed := 0
 	err := s.inTx(ctx, revals, func(tx pgx.Tx) error {
 		batch := &pgx.Batch{}
 		for _, p := range prices {
 			batch.Queue(`
-				INSERT INTO valuation.prices AS t (instrument, date, close, currency, source) VALUES ($1, $2, $3, $4, $5)
-				ON CONFLICT (instrument, date, source) DO UPDATE SET close = EXCLUDED.close, currency = EXCLUDED.currency
-				WHERE (t.close, t.currency) IS DISTINCT FROM (EXCLUDED.close, EXCLUDED.currency)`,
-				p.Instrument, p.Date.String(), p.Close.Amount().String(), p.Close.Currency().String(), p.Source)
+				INSERT INTO valuation.prices AS t (instrument, date, close, currency, source, volume) VALUES ($1, $2, $3, $4, $5, $6)
+				ON CONFLICT (instrument, date, source) DO UPDATE SET close = EXCLUDED.close, currency = EXCLUDED.currency,
+				    volume = EXCLUDED.volume
+				WHERE (t.close, t.currency, t.volume) IS DISTINCT FROM (EXCLUDED.close, EXCLUDED.currency, EXCLUDED.volume)`,
+				p.Instrument, p.Date.String(), p.Close.Amount().String(), p.Close.Currency().String(), p.Source, volumeColumn(p.Volume))
 		}
 		var err error
 		changed, err = execBatch(ctx, tx, batch, len(prices))

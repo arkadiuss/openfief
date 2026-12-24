@@ -27,7 +27,8 @@ const (
 const (
 	// ParamSides are the sides allowed, SideBuy and SideSell, separated by commas.
 	ParamSides = "sides"
-	// ParamMaxNotional is the most an intent is worth, a decimal amount above 0.
+	// ParamMaxNotional is the most one intent is worth, a decimal amount above 0: a
+	// bound on each order, never on their total, which the lease bounds.
 	ParamMaxNotional = "max_notional"
 	// ParamExpires is the first moment nothing is allowed any more, in RFC 3339.
 	ParamExpires = "expires"

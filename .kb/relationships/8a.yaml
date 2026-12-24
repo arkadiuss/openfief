@@ -1469,3 +1469,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-930e26796705
+  - type: executable_for
+    from: SYM-m1-valuation-eodhd-volume-test-traded
+    to: TEST-valuation-eodhd-volume
+    created_at: 2026-12-24T18:42:36.295Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35d963c735c3

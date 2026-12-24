@@ -306939,3 +306939,564 @@ symbols:
         target: TEST-core-fief-rules
       - type: implements
         target: REQ-fiefs-rule-set-approved
+  - id: SYM-m1-cmd-core-fiefcalendar-simulatedvenue
+    title: simulatedVenue
+    status: active
+    sourceFile: cmd/core/fiefcalendar.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:35:28.146Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-stored-turnover
+      - type: implements
+        target: REQ-execution-simulated-calendar
+  - id: SYM-m1-cmd-core-fiefcalendar-simulatedvenue-sessions
+    title: simulatedVenue.Sessions
+    status: active
+    sourceFile: cmd/core/fiefcalendar.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:35:36.379Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-stored-turnover
+      - type: implements
+        target: REQ-execution-simulated-calendar
+  - id: SYM-m1-cmd-core-fiefcalendar-simulatedvenue-turnoverdays
+    title: simulatedVenue.TurnoverDays
+    status: active
+    sourceFile: cmd/core/fiefcalendar.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:35:45.306Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-stored-turnover
+      - type: implements
+        target: REQ-execution-simulated-calendar
+  - id: SYM-m1-cmd-core-fiefturnover-pricesbetween
+    title: pricesBetween
+    status: active
+    sourceFile: cmd/core/fiefturnover.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:35:54.354Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-stored-turnover
+      - type: implements
+        target: REQ-execution-stored-turnover
+  - id: SYM-m1-cmd-core-fiefturnover-turnoverdays
+    title: turnoverDays
+    status: active
+    sourceFile: cmd/core/fiefturnover.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:36:03.360Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-stored-turnover
+      - type: implements
+        target: REQ-execution-stored-turnover
+  - id: SYM-m1-cmd-core-fiefturnover-storedturnovers
+    title: storedTurnovers
+    status: active
+    sourceFile: cmd/core/fiefturnover.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:36:11.595Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-stored-turnover
+      - type: implements
+        target: REQ-execution-stored-turnover
+  - id: SYM-m1-cmd-core-fiefturnover-storedturnovers-turnover
+    title: storedTurnovers.Turnover
+    status: active
+    sourceFile: cmd/core/fiefturnover.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:36:20.736Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-stored-turnover
+      - type: implements
+        target: REQ-execution-stored-turnover
+  - id: SYM-m1-cmd-core-fiefturnover-test-latestof
+    title: latestOf
+    status: active
+    sourceFile: cmd/core/fiefturnover_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:36:30.041Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-stored-turnover
+  - id: SYM-m1-cmd-core-fiefturnover-test-latestof-latestprice
+    title: latestOf.LatestPrice
+    status: active
+    sourceFile: cmd/core/fiefturnover_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:36:40.133Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-stored-turnover
+  - id: SYM-m1-cmd-core-fiefturnover-test-noturnovers
+    title: noTurnovers
+    status: active
+    sourceFile: cmd/core/fiefturnover_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:36:50.192Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-stored-turnover
+  - id: SYM-m1-cmd-core-fiefturnover-test-noturnovers-turnover
+    title: noTurnovers.Turnover
+    status: active
+    sourceFile: cmd/core/fiefturnover_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:37:00.477Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-stored-turnover
+  - id: SYM-m1-cmd-core-fiefturnover-test-fixedclock
+    title: fixedClock
+    status: active
+    sourceFile: cmd/core/fiefturnover_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:37:10.434Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-stored-turnover
+  - id: SYM-m1-cmd-core-fiefturnover-test-fixedclock-now
+    title: fixedClock.Now
+    status: active
+    sourceFile: cmd/core/fiefturnover_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:37:20.065Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-stored-turnover
+  - id: SYM-m1-cmd-core-fiefturnover-test-demovenue
+    title: demoVenue
+    status: active
+    sourceFile: cmd/core/fiefturnover_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:37:31.729Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-stored-turnover
+  - id: SYM-m1-cmd-core-fiefturnover-test-teststoredturnovers
+    title: TestStoredTurnovers
+    status: active
+    sourceFile: cmd/core/fiefturnover_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:37:43.019Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-stored-turnover
+  - id: SYM-m1-cmd-core-fiefturnover-test-testonlythesimulatedvenuehasacalendar
+    title: TestOnlyTheSimulatedVenueHasACalendar
+    status: active
+    sourceFile: cmd/core/fiefturnover_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:37:52.122Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-stored-turnover
+  - id: SYM-m1-demo-prices-volumeof
+    title: volumeOf
+    status: active
+    sourceFile: internal/demo/prices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:38:02.030Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-day-volume
+      - type: implements
+        target: REQ-demo-day-volume
+  - id: SYM-m1-demo-volume-test-testeverydemopricehasavolume
+    title: TestEveryDemoPriceHasAVolume
+    status: active
+    sourceFile: internal/demo/volume_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:38:11.497Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-day-volume
+  - id: SYM-m1-demo-volume-test-testvolumesgolden
+    title: TestVolumesGolden
+    status: active
+    sourceFile: internal/demo/volume_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:38:22.598Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-day-volume
+  - id: SYM-m1-execution-simulatedvenue-simulatedtradingday
+    title: SimulatedTradingDay
+    status: active
+    sourceFile: internal/execution/simulatedvenue.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:38:34.415Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-simulated-venue
+      - type: implements
+        target: REQ-execution-simulated-calendar
+  - id: SYM-m1-execution-simulatedvenue-simulatedsessions
+    title: SimulatedSessions
+    status: active
+    sourceFile: internal/execution/simulatedvenue.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:38:43.859Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-simulated-venue
+      - type: implements
+        target: REQ-execution-simulated-calendar
+  - id: SYM-m1-execution-simulatedvenue-midnight
+    title: midnight
+    status: active
+    sourceFile: internal/execution/simulatedvenue.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:38:53.732Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-simulated-venue
+      - type: implements
+        target: REQ-execution-simulated-calendar
+  - id: SYM-m1-execution-simulatedvenue-simulatedturnoverdays
+    title: SimulatedTurnoverDays
+    status: active
+    sourceFile: internal/execution/simulatedvenue.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:39:08.444Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-simulated-venue
+      - type: implements
+        target: REQ-execution-stored-turnover
+  - id: SYM-m1-execution-simulatedvenue-test-testsimulatedtradingday
+    title: TestSimulatedTradingDay
+    status: active
+    sourceFile: internal/execution/simulatedvenue_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:39:26.110Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-venue
+  - id: SYM-m1-execution-simulatedvenue-test-testsimulatedsessionsageaprice
+    title: TestSimulatedSessionsAgeAPrice
+    status: active
+    sourceFile: internal/execution/simulatedvenue_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:39:41.097Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-venue
+  - id: SYM-m1-execution-simulatedvenue-test-testsimulatedsessionswhentheclockschange
+    title: TestSimulatedSessionsWhenTheClocksChange
+    status: active
+    sourceFile: internal/execution/simulatedvenue_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:39:57.769Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-venue
+  - id: SYM-m1-execution-simulatedvenue-test-testsimulatedturnoverdays
+    title: TestSimulatedTurnoverDays
+    status: active
+    sourceFile: internal/execution/simulatedvenue_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:40:13.294Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-venue
+  - id: SYM-m1-execution-simulatedvenue-test-testturnoverof
+    title: TestTurnoverOf
+    status: active
+    sourceFile: internal/execution/simulatedvenue_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:40:29.676Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-venue
+  - id: SYM-m1-execution-turnover-marketday
+    title: MarketDay
+    status: active
+    sourceFile: internal/execution/turnover.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:40:44.481Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-simulated-venue
+      - type: implements
+        target: REQ-execution-stored-turnover
+  - id: SYM-m1-execution-turnover-turnoverof
+    title: TurnoverOf
+    status: active
+    sourceFile: internal/execution/turnover.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:40:58.456Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-simulated-venue
+      - type: implements
+        target: REQ-execution-stored-turnover
+  - id: SYM-m1-valuation-app-record-checkprice
+    title: checkPrice
+    status: active
+    sourceFile: internal/valuation/app/record.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:41:44.697Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-price-volume
+      - type: implements
+        target: REQ-valuation-price-volume
+  - id: SYM-m1-valuation-eodhd-client-bar-volume
+    title: bar.volume
+    status: active
+    sourceFile: internal/valuation/eodhd/client.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:41:57.876Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-eodhd-volume
+      - type: implements
+        target: REQ-ingest-price-volume
+  - id: SYM-m1-valuation-eodhd-client-splitsince
+    title: splitSince
+    status: active
+    sourceFile: internal/valuation/eodhd/client.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:42:13.396Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-eodhd-volume
+      - type: implements
+        target: REQ-ingest-price-volume
+  - id: SYM-m1-valuation-eodhd-volume-test-traded
+    title: traded
+    status: active
+    sourceFile: internal/valuation/eodhd/volume_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:42:27.428Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-eodhd-volume
+  - id: SYM-m1-valuation-eodhd-volume-test-testclosesvolume
+    title: TestClosesVolume
+    status: active
+    sourceFile: internal/valuation/eodhd/volume_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:42:41.502Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-eodhd-volume
+  - id: SYM-m1-valuation-postgres-store-store-pricesbetween
+    title: Store.PricesBetween
+    status: active
+    sourceFile: internal/valuation/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:42:53.367Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-price-volume
+      - type: implements
+        target: REQ-valuation-price-volume
+  - id: SYM-m1-valuation-postgres-store-parsevolume
+    title: parseVolume
+    status: active
+    sourceFile: internal/valuation/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:43:06.990Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-price-volume
+      - type: implements
+        target: REQ-valuation-price-volume
+  - id: SYM-m1-valuation-postgres-store-volumecolumn
+    title: volumeColumn
+    status: active
+    sourceFile: internal/valuation/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:43:21.378Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-price-volume
+      - type: implements
+        target: REQ-valuation-price-volume
+  - id: SYM-m1-valuation-postgres-volume-test-volumeprice
+    title: volumePrice
+    status: active
+    sourceFile: internal/valuation/postgres/volume_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:43:30.025Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-price-volume
+  - id: SYM-m1-valuation-postgres-volume-test-testvolumeisstoredbesidetheclose
+    title: TestVolumeIsStoredBesideTheClose
+    status: active
+    sourceFile: internal/valuation/postgres/volume_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:43:39.286Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-price-volume
+  - id: SYM-m1-valuation-postgres-volume-test-saved
+    title: saved
+    status: active
+    sourceFile: internal/valuation/postgres/volume_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:43:54.575Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-price-volume
+  - id: SYM-m1-valuation-postgres-volume-test-testpricesbetween
+    title: TestPricesBetween
+    status: active
+    sourceFile: internal/valuation/postgres/volume_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
+      recorded_at: 2026-12-24T18:44:08.149Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-price-volume
+  - id: SYM-m1-valuation-postgres-store-scantraded
+    title: scanTraded
+    status: active
+    sourceFile: internal/valuation/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-94 and D-273 in section 4 of docs/DESIGN.md, with the coordinator session's brief, 2026-12-24
+      recorded_at: 2026-12-24T19:17:10.363Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-price-volume
+      - type: implements
+        target: REQ-valuation-price-volume
+  - id: SYM-m1-valuation-postgres-store-priceof
+    title: priceOf
+    status: active
+    sourceFile: internal/valuation/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-94 and D-273 in section 4 of docs/DESIGN.md, with the coordinator session's brief, 2026-12-24
+      recorded_at: 2026-12-24T19:17:20.483Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-price-volume
+      - type: implements
+        target: REQ-valuation-price-volume

@@ -1644,3 +1644,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4bc67755a4ea
+  - type: verified_by
+    from: SCEN-demo-day-volume
+    to: TEST-demo-day-volume
+    created_at: 2026-12-24T18:27:22.744Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ddaa96918f7d

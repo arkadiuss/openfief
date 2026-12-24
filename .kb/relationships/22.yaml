@@ -1371,3 +1371,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8617ff9b5315
+  - type: executable_for
+    from: SYM-m1-valuation-postgres-volume-test-testpricesbetween
+    to: TEST-valuation-price-volume
+    created_at: 2026-12-24T18:44:14.495Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abdbaf26b062

@@ -1609,3 +1609,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2a8341f7236e
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefturnover-storedturnovers-turnover
+    to: TEST-core-stored-turnover
+    created_at: 2026-12-24T18:36:25.170Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5897f14e98d8
+  - type: implements
+    from: SYM-m1-cmd-core-fiefturnover-storedturnovers-turnover
+    to: REQ-execution-stored-turnover
+    created_at: 2026-12-24T18:36:25.318Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8622ede1fa58

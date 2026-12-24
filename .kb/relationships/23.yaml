@@ -1329,3 +1329,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c23045116c9a
+  - type: specified_by
+    from: REQ-execution-simulated-calendar
+    to: SCEN-execution-simulated-calendar
+    created_at: 2026-12-24T18:26:59.380Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a45ab3874857
+  - type: constrains
+    from: REQ-execution-simulated-calendar
+    to: FACT-SUBJECT-EXECUTION-SIMULATED-CALENDAR
+    created_at: 2026-12-24T18:26:59.451Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bcabdae59224

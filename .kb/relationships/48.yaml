@@ -1532,3 +1532,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-76705dc7dbf5
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefcalendar-simulatedvenue-turnoverdays
+    to: TEST-core-stored-turnover
+    created_at: 2026-12-24T18:35:49.949Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d94dfe53117e
+  - type: implements
+    from: SYM-m1-cmd-core-fiefcalendar-simulatedvenue-turnoverdays
+    to: REQ-execution-simulated-calendar
+    created_at: 2026-12-24T18:35:50.022Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-591b36faffe2

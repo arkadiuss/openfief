@@ -1371,3 +1371,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e1da51e445f0
+  - type: executable_for
+    from: SYM-m1-execution-simulatedvenue-test-testsimulatedturnoverdays
+    to: TEST-execution-simulated-venue
+    created_at: 2026-12-24T18:40:21.684Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c21385433a54

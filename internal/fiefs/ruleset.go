@@ -33,8 +33,8 @@ type RuleSpec struct {
 	Instruments []ledger.ISIN
 	// Sides are the sides it may trade on, at least one.
 	Sides []Side
-	// MaxNotional is the most one intent may be worth at its limit price, above zero.
-	// It says nothing of several together: the lease does.
+	// MaxNotional is the most one intent may be worth at its limit price, above zero. It
+	// bounds each order alone: what all of them together may use is the lease's to bound.
 	MaxNotional kernel.Money
 	// Expires is the first moment the agent's intents are no longer accepted, to the
 	// second.

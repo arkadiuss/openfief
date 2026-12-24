@@ -1469,3 +1469,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5c179a49f2f4
+  - type: specified_by
+    from: REQ-ingest-price-volume
+    to: SCEN-ingest-price-volume
+    created_at: 2026-12-24T18:26:38.856Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a2cec9547a6
+  - type: constrains
+    from: REQ-ingest-price-volume
+    to: FACT-SUBJECT-INGEST-PRICE-VOLUME
+    created_at: 2026-12-24T18:26:39.013Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce472ee68c9e

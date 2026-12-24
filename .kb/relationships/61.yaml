@@ -1469,3 +1469,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b83e735e91ac
+  - type: specified_by
+    from: REQ-demo-day-volume
+    to: SCEN-demo-day-volume
+    created_at: 2026-12-24T18:33:48.689Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56ca5fb1f355
+  - type: constrains
+    from: REQ-demo-day-volume
+    to: FACT-SUBJECT-DEMO-DAY-VOLUME
+    created_at: 2026-12-24T18:33:48.852Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d6052baf78f

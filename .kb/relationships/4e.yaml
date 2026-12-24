@@ -1238,3 +1238,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6ce700c26abe
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefturnover-test-noturnovers
+    to: TEST-core-stored-turnover
+    created_at: 2026-12-24T18:36:55.622Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f0370502ce7
