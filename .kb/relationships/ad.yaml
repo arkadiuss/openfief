@@ -1504,20 +1504,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d5c078d8da7b
-  - type: covered_by
-    from: SYM-ab3-internal-views-ui-askstructured-go-isaskcommand
-    to: TEST-ui-ask-structured
-    created_at: 2026-11-14T14:57:17.827Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8ef61e4d12e7
-  - type: implements
-    from: SYM-ab3-internal-views-ui-askstructured-go-isaskcommand
-    to: REQ-ui-ask-model-structured-answer
-    created_at: 2026-11-14T14:57:17.878Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7d1d28a7e638
   - type: implements
     from: SYM-askbench-modelclient-model-run-generate
     to: REQ-askbench-measures-cost-exactly
@@ -1714,3 +1700,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c380a3ed6b5e
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-answer-kind-descriptor
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:37:11.692Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29ccb0cd4a7f
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-answer-kind-descriptor
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:37:11.712Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-964321c118f6
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-voided-test-testremovedpasskeyvoidsitsapprovals
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T22:08:29.342Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d090fe45d1e7

@@ -882,20 +882,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-32f9206c4348
   - type: implements
-    from: SYM-d225-internal-views-ui-askrun-askopinionsineligiblenote
-    to: REQ-askbench-opinions-set
-    created_at: 2026-11-21T17:27:43.202Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ccbb7ee74679
-  - type: covered_by
-    from: SYM-d225-internal-views-ui-askrun-askopinionsineligiblenote
-    to: TEST-askbench-opinions
-    created_at: 2026-11-21T17:27:43.253Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f93c49c8754b
-  - type: implements
     from: SYM-d225-sdk-go-gen-openfief-thesis-v1-thesis-pb-getthesisrequest-getorigin
     to: REQ-thesis-owner-only
     created_at: 2026-11-21T17:42:08.431Z
@@ -951,6 +937,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-154d7eafdf26
+  - type: implements
+    from: SYM-a1-internal-ask-connectapi-ask-card-to
+    to: REQ-ui-ask-model-answer-drawn-from-fields
+    created_at: 2026-12-23T10:25:51.682Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3680fb2b8106
+  - type: covered_by
+    from: SYM-a1-internal-ask-connectapi-ask-card-to
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:25:51.694Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd904efbb147
   - type: implements
     from: SYM-m1-execution-brokertest-brokertest-broker-freeunits
     to: REQ-execution-simulated-broker
@@ -1063,3 +1063,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-628b6baf6ecc
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-recheck-test-testrepeatedfilltellsitsunvaluedflow
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:41:31.659Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0871446e0711
+  - type: implements
+    from: SYM-m1-execution-app-kills-budgetledger-stopscope
+    to: REQ-execution-kill-recorded-first
+    created_at: 2026-12-23T23:44:07.456Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4749a32c4c2
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-stopscope
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T23:44:07.469Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db18bb0e56a8
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-stopscope
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:44:07.485Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f0b89fd3c50
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-stopscope
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:44:07.498Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0dd56f0d2db9

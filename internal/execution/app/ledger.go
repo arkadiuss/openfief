@@ -21,14 +21,23 @@ type BudgetLedger struct {
 	sources Sources
 	money   Money
 	outbox  fiefsapp.Outbox
-	now     func() time.Time
 }
 
 // New returns the use cases over the two stores, which must join one
-// transaction, with intents checked against sources, what a
-// fief is worth told by money, the events put in outbox and the time taken from now.
-func New(f Fiefs, store Store, sources Sources, money Money, outbox fiefsapp.Outbox, now func() time.Time) *BudgetLedger {
-	return &BudgetLedger{fiefs: f, store: store, sources: sources, money: money, outbox: outbox, now: now}
+// transaction and tell the time, with intents checked against sources, what a
+// fief is worth told by money and the events put in outbox.
+func New(f Fiefs, store Store, sources Sources, money Money, outbox fiefsapp.Outbox) *BudgetLedger {
+	return &BudgetLedger{fiefs: f, store: store, sources: sources, money: money, outbox: outbox}
+}
+
+// now returns the database's time, the one every replica shares: a rate limit
+// counted by the replicas' own clocks would let more through.
+func (l *BudgetLedger) now(ctx context.Context) (time.Time, error) {
+	at, err := l.fiefs.Now(ctx)
+	if err != nil {
+		return time.Time{}, fmt.Errorf("reading the time: %w", err)
+	}
+	return at.UTC(), nil
 }
 
 // step is what one use case does to a locked fief.
@@ -47,6 +56,8 @@ type step struct {
 	approval fiefs.Approval
 	// session is the owner's session behind a revoke or a settling.
 	session fiefsapp.OwnerSessionID
+	// voiding is why it voided the fief's approval, if it did.
+	voiding fiefs.Voiding
 	// note is an event of the order it changed besides those of the states, if
 	// any, and unmoved says that no state changed.
 	note    string
@@ -57,6 +68,11 @@ type step struct {
 	// value is the fief's value around the cash flow the step is, if it is one
 	// and not a fill's.
 	value *fiefsapp.FlowValue
+	// sweeps says that the step stops the fief, so it releases the agent's intents
+	// not yet routed also when the fief was stopped before, and unreleased are those
+	// whose rows didn't let it.
+	sweeps     bool
+	unreleased []execution.IntentID
 	// same says it changed nothing, so nothing is stored or published.
 	same bool
 }
@@ -64,28 +80,46 @@ type step struct {
 // stepFunc fills in the step of one use case, from s.was.
 type stepFunc func(ctx context.Context, s *step) error
 
-// change runs one use case on the fief id: it locks the fief, computes the step
-// and stores it with its events. A step that leaves the fief no longer active
-// also releases its agent's intents that aren't orders yet, here and nowhere
-// else, so no use case can suspend a fief and forget them.
+// change runs one use case on the fief id that gives no authority: it locks the
+// fief, computes the step and stores it with its events. A step that leaves the
+// fief no longer active also releases its agent's intents that aren't orders yet,
+// here and nowhere else, so no use case can suspend a fief and forget them.
+//
+// It asks for no kill, so it never waits for one that begins: a fill, a confirmed
+// cancel and the kill's own steps go through meanwhile. A step that would give
+// authority all the same is refused (fiefsapp.Unasked).
 func (l *BudgetLedger) change(ctx context.Context, id fiefs.ID, do stepFunc) (Outcome, error) {
+	unasked := func(context.Context, fiefs.ID) (fiefsapp.Standing, error) { return fiefsapp.Unasked(), nil }
+	return l.changeUnder(ctx, id, unasked, do)
+}
+
+// authorize is change for a use case that may activate the fief or route an
+// intent: it holds the kills over the fief first.
+func (l *BudgetLedger) authorize(ctx context.Context, id fiefs.ID, do stepFunc) (Outcome, error) {
+	return l.changeUnder(ctx, id, l.fiefs.KillsOver, do)
+}
+
+// killsFunc returns the kills that stand over a fief, held until the transaction
+// ends.
+type killsFunc func(ctx context.Context, fief fiefs.ID) (fiefsapp.Standing, error)
+
+// changeUnder is change with the kills over the fief told by over.
+func (l *BudgetLedger) changeUnder(ctx context.Context, id fiefs.ID, over killsFunc, do stepFunc) (Outcome, error) {
 	var out Outcome
 	err := l.fiefs.InTx(ctx, func(ctx context.Context) error {
-		s, err := l.take(ctx, id, do)
+		s, err := l.take(ctx, id, over, do)
 		if err != nil {
 			return err
 		}
 		if !s.same {
 			err = l.commit(ctx, s, &out)
 		}
-		out.Fief = s.next.State
+		out.Fief, out.Unreleased = s.next.State, s.unreleased
 		if err != nil || !s.halted() {
 			return err
 		}
 		// By the rows as the step left them.
-		if out.OpenOrders, err = l.store.OpenOrders(ctx, id); err != nil {
-			return fmt.Errorf("reading the fief's open orders: %w", err)
-		}
+		out.OpenOrders = l.openOrders(ctx, id)
 		return nil
 	})
 	if err != nil {
@@ -96,8 +130,8 @@ func (l *BudgetLedger) change(ctx context.Context, id fiefs.ID, do stepFunc) (Ou
 
 // take locks the fief id and returns the step do makes of it, checked against
 // the kills over it and with what halting it releases.
-func (l *BudgetLedger) take(ctx context.Context, id fiefs.ID, do stepFunc) (*step, error) {
-	kills, err := l.fiefs.KillsOver(ctx, id)
+func (l *BudgetLedger) take(ctx context.Context, id fiefs.ID, over killsFunc, do stepFunc) (*step, error) {
+	kills, err := over(ctx, id)
 	if err != nil {
 		return nil, fmt.Errorf("reading the kills: %w", err)
 	}
@@ -145,27 +179,40 @@ func (s *step) halted() bool {
 }
 
 // halt completes a step that suspends or revokes the fief: its agent's intents
-// not yet routed are released with their reservations; a sell-all's, the owner's
-// own, stay.
+// not yet routed are released with their reservations, one by one; a sell-all's,
+// the owner's own, stay. One whose rows can't be read or that has no reservation
+// to release keeps neither the others nor the suspension: it is told as
+// unreleased, and none of a fief that isn't active is ever routed.
 func (l *BudgetLedger) halt(ctx context.Context, s *step) error {
-	if !s.halted() || s.was.Fief.State == s.next.State {
+	if !s.halted() || (s.was.Fief.State == s.next.State && !s.sweeps) {
 		return nil
 	}
-	open, err := l.store.Open(ctx, s.next.ID)
+	ids, err := l.store.Unrouted(ctx, s.next.ID)
 	if err != nil {
-		return fmt.Errorf("reading the fief's open intents: %w", err)
+		return fmt.Errorf("listing the fief's intents not yet routed: %w", err)
 	}
-	for i := range open {
-		p := &open[i]
-		if at := s.find(p.Intent.ID); at != nil {
-			p = at
-		}
-		if p.Intent.State == execution.StateRouted || p.Intent.State.Final() || p.Intent.Origin == execution.OriginSellAll {
+	for _, id := range ids {
+		if at := s.find(id); at != nil && (at.Intent.State == execution.StateRouted || at.Intent.State.Final()) {
 			continue
 		}
-		if err := s.release(p, (*execution.Intent).Kill); err != nil {
-			return err
+		if failed := l.sweep(ctx, s, id); failed != nil {
+			return failed
 		}
+	}
+	return nil
+}
+
+// sweep releases the intent id of a fief that is stopped, or tells it as
+// unreleased.
+func (l *BudgetLedger) sweep(ctx context.Context, s *step, id execution.IntentID) error {
+	p, err := l.store.Intent(ctx, id)
+	switch {
+	case err != nil && !unreadable(err):
+		return fmt.Errorf("reading an intent to release: %w", err)
+	case err != nil || s.release(&p, (*execution.Intent).Kill) != nil:
+		s.unreleased = append(s.unreleased, id)
+	default:
+		s.same = false
 	}
 	return nil
 }
@@ -186,22 +233,42 @@ func (s *step) find(id execution.IntentID) *Placed {
 	return nil
 }
 
-// release ends p's intent with end, and its reservation with it.
+// release ends p's intent with end, and its reservation with it, or fails and
+// leaves the step as it was.
 func (s *step) release(p *Placed, end func(*execution.Intent) (execution.Intent, error)) error {
 	next, err := end(&p.Intent)
 	if err != nil {
 		return fmt.Errorf("ending the intent: %w", err)
 	}
-	if s.next, _, err = s.next.Release(next.Decision.Reservation); err != nil {
+	fief, _, err := s.next.Release(next.Decision.Reservation)
+	if err != nil {
 		return fmt.Errorf("releasing the reservation: %w", err)
 	}
-	s.changed = append(s.changed, Placed{Intent: next, Order: p.Order})
+	s.next = fief
+	s.changed = append(s.changed, p.as(&next))
 	return nil
+}
+
+// as returns p with its intent as next.
+func (p *Placed) as(next *execution.Intent) Placed {
+	out := *p
+	out.Intent = *next
+	return out
+}
+
+// with returns p with its order as order.
+func (p *Placed) with(order *execution.Order) Placed {
+	out := *p
+	out.Order = order
+	return out
 }
 
 // commit stores the step and its events.
 func (l *BudgetLedger) commit(ctx context.Context, s *step, out *Outcome) error {
-	at := l.now().UTC()
+	at, err := l.now(ctx)
+	if err != nil {
+		return err
+	}
 	c := &fiefsapp.Change{Was: s.was, Next: s.next, Lots: s.lots, Fill: s.fill, Decision: s.decision, Value: s.value, At: at}
 	if err := l.fiefs.Save(ctx, c); err != nil {
 		return fmt.Errorf("storing the fief: %w", err)
@@ -252,7 +319,7 @@ func (s *step) events(at time.Time) []fiefsapp.Event {
 		add(fiefsapp.Event{Kind: "breach." + string(b.Kind), Fill: fill})
 	}
 	if s.event != "" {
-		add(fiefsapp.Event{Kind: "fief." + s.event, Approval: s.approval, Session: s.session})
+		add(fiefsapp.Event{Kind: "fief." + s.event, Approval: s.approval, Session: s.session, Voiding: s.voiding})
 	}
 	suspend := string(fiefs.EventSuspend)
 	if s.next.State == fiefs.StateSuspended && s.was.Fief.State != fiefs.StateSuspended && s.event != suspend {

@@ -12,8 +12,9 @@ import (
 // Auditor keeps the append-only audit log (D-211). *identity/postgres.Store
 // implements it.
 type Auditor interface {
-	// AppendAudit adds e to the log, inside the transaction ctx carries (see
-	// Atomic) or, without one, on its own, and sets e.Seq. It fails without
+	// AppendAudit adds e to the log, with the transaction ctx carries (see
+	// Atomic) or, without one, on its own, and sets e.Seq once it is written,
+	// which in a transaction is when that is about to commit. It fails without
 	// writing when e is not valid.
 	AppendAudit(ctx context.Context, e *identity.AuditEntry) error
 	// AuditEntries returns the page f selects, newest first.

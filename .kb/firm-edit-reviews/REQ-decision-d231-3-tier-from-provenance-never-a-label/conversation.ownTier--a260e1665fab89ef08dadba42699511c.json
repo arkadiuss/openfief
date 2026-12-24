@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-3-tier-from-provenance-never-a-label",
+  "sourceFile": "internal/ask/app/conversation.go",
+  "symbol": "conversation.ownTier",
+  "verdict": "keeps",
+  "note": "Gives the model's own message the most sensitive tier the conversation already holds. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:0ba87fd0fd406a1afc4169c524c98c95729c4c2275eb84f99ae9c86f852741bd",
+  "codeHash": "sha256:1a01090632c6be037c8a61d7d197da00ced6159f9a7c39b25a1a0e1504cb5e54",
+  "startLine": 97,
+  "endLine": 104,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

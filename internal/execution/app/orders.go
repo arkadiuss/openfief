@@ -19,16 +19,23 @@ type Approved struct {
 	Outcome
 
 	Result execution.ApprovalResult
+	// Repeated says that the approval was taken before, so nothing changed.
+	Repeated bool
 }
 
 // Approve takes the owner's approval by of an intent that awaits them. The fief's
 // rules check it once more, on the market data and the agent's intents as they
-// are now (P-85, execution.Intent.Approve), and what comes of that is the domain's
+// are now (D-277, execution.Intent.Approve), and what comes of that is the domain's
 // to say. ApprovalRouted routes it, and sending its order is the gateway's.
 // ApprovalDenied is no error: it releases the intent and its reservation.
 // ApprovalNotTaken writes nothing: the intent keeps waiting, and Result.Missing says
 // what the rules lacked. When the rules or the market data can't be read at all it
-// fails with ErrUnavailable, and writes nothing either (D-248).
+// fails with ErrUnavailable, and writes nothing either (D-248). One past its own
+// expiry fails with ErrExpired.
+//
+// An approval is used once, when it is taken (D-276): the same one of the same intent
+// again changes nothing and returns what came of it, and one of another intent fails
+// with fiefsapp.ErrApprovalUsed.
 func (l *BudgetLedger) Approve(ctx context.Context, id execution.IntentID, by fiefs.Approval) (Approved, error) {
 	if by == "" {
 		return Approved{}, fmt.Errorf("%w: an intent", fiefs.ErrApprovalNeeded)
@@ -38,26 +45,82 @@ func (l *BudgetLedger) Approve(ctx context.Context, id execution.IntentID, by fi
 	if err != nil {
 		return Approved{}, fmt.Errorf("reading the intent: %w", err)
 	}
+	if result, done := was.approvedBy(by); done {
+		return Approved{Result: result, Repeated: true}, nil
+	}
+	if err = l.notKilled(ctx, &was); err != nil {
+		return Approved{}, fmt.Errorf("approving the intent: %w", err)
+	}
 	book, err := l.rulebook(ctx, was.Intent.Fief, was.Intent.Instrument)
 	if err != nil {
 		return Approved{}, fmt.Errorf("approving the intent: %w", err)
 	}
 	var out Approved
-	out.Outcome, err = l.onIntent(ctx, id, func(ctx context.Context, s *step, p *Placed) error {
-		state, bad := l.state(ctx, book, s.was, l.now().UTC())
+	out.Outcome, err = l.onIntent(ctx, id, l.authorize, func(ctx context.Context, s *step, p *Placed) error {
+		if out.Result, out.Repeated = p.approvedBy(by); out.Repeated {
+			s.same = true
+			return nil
+		}
+		state, bad := l.stateToRoute(ctx, book, s, p)
 		if bad != nil {
 			return bad
 		}
 		if out.Result, bad = p.Intent.Approve(&book.policy, state); bad != nil {
 			return fmt.Errorf("approving the intent: %w", bad)
 		}
-		s.approval = by
+		s.approval, p.Approval = by, by
 		return s.approved(p, &out.Result)
 	})
 	if err != nil {
 		return Approved{}, err
 	}
 	return out, nil
+}
+
+// notKilled refuses to route an agent's intent while a kill stands over its fief,
+// before the fief is waited for: one that is stuck would hold the scopes' locks
+// meanwhile, and hold up the next kill. The step asks once more (checkKills).
+func (l *BudgetLedger) notKilled(ctx context.Context, p *Placed) error {
+	if p.Intent.Origin == execution.OriginSellAll {
+		return nil
+	}
+	err := l.fiefs.InTx(ctx, func(ctx context.Context) error {
+		kills, err := l.fiefs.KillsOver(ctx, p.Intent.Fief)
+		if err != nil {
+			return fmt.Errorf("reading the kills: %w", err)
+		}
+		return kills.Check()
+	})
+	return err //nolint:wrapcheck // the caller says what was refused
+}
+
+// approvedBy returns what came of the owner's approval by, if it is the one the
+// intent's routing decision was made on.
+func (p *Placed) approvedBy(by fiefs.Approval) (execution.ApprovalResult, bool) {
+	if p.Approval != by {
+		return execution.ApprovalResult{}, false
+	}
+	outcome := execution.ApprovalRouted
+	if p.Intent.RoutingDecision.Outcome == execution.OutcomeDeny {
+		outcome = execution.ApprovalDenied
+	}
+	return execution.ApprovalResult{Outcome: outcome, Intent: p.Intent}, true
+}
+
+// stateToRoute returns what the rules read of p's intent, which is about to be
+// routed, or fails with ErrExpired when it is too late for that.
+func (l *BudgetLedger) stateToRoute(ctx context.Context, book *rulebook, s *step, p *Placed) (*execution.RuleState, error) {
+	at, err := l.now(ctx)
+	if err != nil {
+		return nil, err
+	}
+	if !p.ExpiresAt.IsZero() && !at.Before(p.ExpiresAt) {
+		return nil, ErrExpired
+	}
+	if err := l.stillHolds(ctx, book, s.was.Fief.ID, at); err != nil {
+		return nil, err
+	}
+	return l.state(ctx, book, s.was, at)
 }
 
 // approved does what came of the second check of p's intent.
@@ -76,28 +139,80 @@ func (s *step) approved(p *Placed, r *execution.ApprovalResult) error {
 }
 
 // Route routes a reserved intent of a fief in autotrade mode
-// (execution.Intent.AutoApprove).
+// (execution.Intent.AutoApprove). It may have waited since it was reserved, as when
+// the process died before it was routed, so the fief's rules check it once more on
+// how things are now, as they check one the owner approves
+// (execution.Policy.EvaluateAtRouting), and the decision is kept. One that a rule
+// denies is released with its reservation, which is no error (Outcome.Released). One
+// that can't be checked for want of data, the rules or the market data, fails with
+// ErrUnavailable and stays reserved, and one past its own expiry fails with
+// ErrExpired.
 func (l *BudgetLedger) Route(ctx context.Context, id execution.IntentID) (Outcome, error) {
-	return l.onIntent(ctx, id, func(_ context.Context, s *step, p *Placed) error {
-		return s.move(p, func(i *execution.Intent) (execution.Intent, error) { return i.AutoApprove(&s.was.Fief) })
+	was, err := l.store.Intent(ctx, id)
+	if err != nil {
+		return Outcome{}, fmt.Errorf("reading the intent: %w", err)
+	}
+	if err = l.notKilled(ctx, &was); err != nil {
+		return Outcome{}, fmt.Errorf("routing the intent: %w", err)
+	}
+	book, err := l.rulebook(ctx, was.Intent.Fief, was.Intent.Instrument)
+	if err != nil {
+		return Outcome{}, fmt.Errorf("routing the intent: %w", err)
+	}
+	return l.onIntent(ctx, id, l.authorize, func(ctx context.Context, s *step, p *Placed) error {
+		routed, err := p.Intent.AutoApprove(&s.was.Fief)
+		if err != nil {
+			return fmt.Errorf("moving the intent: %w", err)
+		}
+		state, err := l.stateToRoute(ctx, book, s, p)
+		if err != nil {
+			return err
+		}
+		d, missing, err := book.policy.EvaluateAtRouting(&p.Intent, state)
+		switch {
+		case err != nil:
+			return fmt.Errorf("evaluating the rules: %w", err)
+		case len(missing) > 0:
+			return fmt.Errorf("%w: rule %s has no data", ErrUnavailable, missing[0].Rule)
+		case d.Outcome == execution.OutcomeDeny:
+			// It ends on the edge of one that is too late: only the owner denies.
+			return s.release(p, func(i *execution.Intent) (execution.Intent, error) {
+				next, err := i.Expire()
+				next.RoutingDecision = d
+				return next, err //nolint:wrapcheck // the caller says what failed
+			})
+		}
+		routed.RoutingDecision = d
+		return s.move(p, func(*execution.Intent) (execution.Intent, error) { return routed, nil })
 	})
+}
+
+// Waiting returns every fief's intents that hold a reservation and are no order yet,
+// oldest first. After a restart the caller routes those reserved (Route), and expires
+// those past their expiry (Expire).
+func (l *BudgetLedger) Waiting(ctx context.Context) ([]Waiting, error) {
+	out, err := l.store.Waiting(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("listing the waiting intents: %w", err)
+	}
+	return out, nil
 }
 
 // Deny ends an intent the owner denied and releases its reservation.
 func (l *BudgetLedger) Deny(ctx context.Context, id execution.IntentID) (Outcome, error) {
-	return l.onIntent(ctx, id, func(_ context.Context, s *step, p *Placed) error { return s.release(p, (*execution.Intent).Deny) })
+	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error { return s.release(p, (*execution.Intent).Deny) })
 }
 
 // Expire ends an intent that expired before it was routed and releases its
 // reservation. A routed one's expiry cancels its order (Cancel).
 func (l *BudgetLedger) Expire(ctx context.Context, id execution.IntentID) (Outcome, error) {
-	return l.onIntent(ctx, id, func(_ context.Context, s *step, p *Placed) error { return s.release(p, (*execution.Intent).Expire) })
+	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error { return s.release(p, (*execution.Intent).Expire) })
 }
 
 // BrokerReject ends a routed intent whose order the broker refused and releases
 // its reservation. It is refused once the broker has accepted the order.
 func (l *BudgetLedger) BrokerReject(ctx context.Context, id execution.IntentID) (Outcome, error) {
-	return l.onIntent(ctx, id, func(_ context.Context, s *step, p *Placed) error {
+	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error {
 		if p.Order != nil {
 			return &execution.OrderTransitionError{From: p.Order.State, Event: execution.EventBrokerReject}
 		}
@@ -109,7 +224,7 @@ func (l *BudgetLedger) BrokerReject(ctx context.Context, id execution.IntentID) 
 // acceptance of an order that a fill started already (Fill), or a repeated one,
 // changes nothing: the intent keeps the order it has.
 func (l *BudgetLedger) Accept(ctx context.Context, id execution.IntentID, o *execution.Order) (Outcome, error) {
-	return l.onIntent(ctx, id, func(ctx context.Context, s *step, p *Placed) error {
+	return l.onIntent(ctx, id, l.change, func(ctx context.Context, s *step, p *Placed) error {
 		if o.Account == "" {
 			return fmt.Errorf("%w: it names no account", execution.ErrInvalidOrder)
 		}
@@ -127,7 +242,7 @@ func (l *BudgetLedger) Accept(ctx context.Context, id execution.IntentID, o *exe
 		if err := l.checkAccount(ctx, s.was.Fief.ID, o); err != nil {
 			return err
 		}
-		s.changed = append(s.changed, Placed{Intent: p.Intent, Order: &order})
+		s.changed = append(s.changed, p.with(&order))
 		return nil
 	})
 }
@@ -149,19 +264,24 @@ type Booked struct {
 // takes it: an intent with no order yet gets that one (execution.Intent.Fill).
 //
 // One that no fief can take, whatever the reason (Why), is kept apart, as the
-// broker may never report it again (UnbookedFill, Outcome.Unbooked). One kept
-// because rows can't be read or take no fill is booked once they are repaired
-// (BookKept).
+// broker may never report it again (UnbookedFill, Outcome.Unbooked), and suspends
+// an active fief whose books miss it then. One kept because rows can't be read or
+// take no fill is booked once they are repaired (BookKept). A fee that is a rebate
+// or in another currency is such a reason (WhyFee), as is a missing time.
 //
 // One whose execution ID is booked to this order already changes nothing; one
 // another order of the account has fails with fiefsapp.ErrFillElsewhere, as it is
-// stored there. Otherwise only a report that is no fill fails, with
-// execution.ErrInvalidFill, and one the database can't store. What the fill swept
-// moves the fief's peak (D-272), but a fill never waits for a valuation: the sweep
-// is given its value once the fill is stored, and Outcome.Unvalued says when it
-// couldn't be.
+// stored there. Otherwise only a report that is no fill fails, one with no
+// execution ID, units or price, with execution.ErrInvalidFill, and one the database
+// can't store.
+//
+// What the fill swept moves the fief's peak (D-272), but a fill never waits for a
+// valuation: the sweep is given its value once the fill is stored, and
+// Outcome.Unvalued says when it couldn't be, again for a repeated report. When the
+// process dies in between, only fiefsapp.Fiefs.UnvaluedFlows tells, which the caller
+// asks at its start.
 func (l *BudgetLedger) Fill(ctx context.Context, id execution.IntentID, o *execution.Order, f *execution.Fill) (Booked, error) {
-	if err := checkAlone(f); err != nil {
+	if err := checkIsFill(f); err != nil {
 		return Booked{}, fmt.Errorf("booking a fill: %w", err)
 	}
 	fief, err := l.store.Fief(ctx, id)
@@ -183,6 +303,9 @@ func (l *BudgetLedger) Fill(ctx context.Context, id execution.IntentID, o *execu
 func (l *BudgetLedger) bookOrRefuse(ctx context.Context, fief fiefs.ID, id execution.IntentID, o *execution.Order, f *execution.Fill) (Booked, error) {
 	if !named(o, f) {
 		return l.keep(ctx, WhyInvalidOrder, fief, id, o, f)
+	}
+	if why := unbookable(f); why != "" {
+		return l.keep(ctx, why, fief, id, o, f)
 	}
 	booked, err := l.bookFill(ctx, fief, id, o, f)
 	if why := refusal(err); why != "" {
@@ -219,7 +342,7 @@ func (l *BudgetLedger) bookFill(ctx context.Context, fief fiefs.ID, id execution
 	if unbooked != nil && !booked.Repeated {
 		booked.Unbooked = unbooked.Why
 	}
-	if booked.Booking.Swept.Sign() > 0 {
+	if booked.Booking.Swept.Sign() > 0 || booked.Repeated {
 		booked.Unvalued = l.money.ValueFlows(ctx, fief) != nil
 	}
 	return booked, nil
@@ -244,7 +367,11 @@ func (l *BudgetLedger) keepUnbooked(ctx context.Context, s *step, booked *Booked
 	if s.unbooked == nil {
 		return nil
 	}
-	kept, err := l.store.KeepUnbooked(ctx, s.unbooked, l.now().UTC())
+	at, err := l.now(ctx)
+	if err != nil {
+		return err
+	}
+	kept, err := l.store.KeepUnbooked(ctx, s.unbooked, at)
 	if err != nil {
 		return fmt.Errorf("keeping a fill no fief takes: %w", err)
 	}
@@ -288,6 +415,9 @@ func (s *step) bookOrder(p *Placed, o *execution.Order, f *execution.Fill, fees 
 		return nil
 	case found.Unexplained:
 		s.unbooked = &UnbookedFill{Why: WhyUnexplained, Intent: p.Intent, Order: *o, Fill: *f}
+		if s.was.Fief.State == fiefs.StateActive {
+			return s.suspend(fiefs.SuspensionReconciliation)
+		}
 		return nil
 	}
 	if booked.Booking, err = s.book(&p.Intent, f, found.Breaches, fees); err != nil {
@@ -299,7 +429,7 @@ func (s *step) bookOrder(p *Placed, o *execution.Order, f *execution.Fill, fees 
 	if booked.Booking.OutsideFief {
 		s.unbooked = &UnbookedFill{Why: WhyOutsideFief, Intent: p.Intent, Order: *o, Fill: *f}
 	}
-	s.changed = append(s.changed, Placed{Intent: p.Intent, Order: &order})
+	s.changed = append(s.changed, p.with(&order))
 	return nil
 }
 
@@ -355,7 +485,7 @@ func (s *step) book(i *execution.Intent, f *execution.Fill, breaches []fiefs.Bre
 		s.lots = s.was.Lots
 		return booking, nil
 	}
-	s.fill = &fiefsapp.Fill{ID: f.ID, Reservation: i.Decision.Reservation, Booking: booking}
+	s.fill = &fiefsapp.Fill{ID: f.ID, Reservation: i.Decision.Reservation, Booking: booking, At: f.At}
 	return booking, nil
 }
 
@@ -388,13 +518,14 @@ func (n noFees) Fee(kernel.Quantity, kernel.Money) (kernel.Money, error) {
 	return kernel.Money{}, fmt.Errorf("%w: reading the fees: %w", ErrUnavailable, n.err)
 }
 
-// onIntent runs a use case on one intent, under its fief's lock.
-func (l *BudgetLedger) onIntent(ctx context.Context, id execution.IntentID, do func(context.Context, *step, *Placed) error) (Outcome, error) {
+// onIntent runs a use case on one intent, under its fief's lock, by change or
+// authorize.
+func (l *BudgetLedger) onIntent(ctx context.Context, id execution.IntentID, by func(context.Context, fiefs.ID, stepFunc) (Outcome, error), do func(context.Context, *step, *Placed) error) (Outcome, error) {
 	fief, err := l.store.Fief(ctx, id)
 	if err != nil {
 		return Outcome{}, fmt.Errorf("finding the intent: %w", err)
 	}
-	return l.change(ctx, fief, func(ctx context.Context, s *step) error {
+	return by(ctx, fief, func(ctx context.Context, s *step) error {
 		p, err := l.store.Intent(ctx, id)
 		if err != nil {
 			return fmt.Errorf("reading the intent: %w", err)
@@ -409,7 +540,7 @@ func (s *step) move(p *Placed, to func(*execution.Intent) (execution.Intent, err
 	if err != nil {
 		return fmt.Errorf("moving the intent: %w", err)
 	}
-	s.changed = append(s.changed, Placed{Intent: next, Order: p.Order})
+	s.changed = append(s.changed, p.as(&next))
 	return nil
 }
 

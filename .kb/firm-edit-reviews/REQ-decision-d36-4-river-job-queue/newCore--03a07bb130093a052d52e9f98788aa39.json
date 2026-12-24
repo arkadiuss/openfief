@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/core.go",
   "symbol": "newCore",
   "verdict": "keeps",
-  "note": "Only a new parameter for the Ask door's callers; River wiring untouched. Author approved directly 27 Nov.",
+  "note": "Only the Ask box's wiring changed; the River client and the revaluation jobs are untouched. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
   "statementHash": "sha256:b8e5ef0433c746260fb018057811e951fed3b6d2ccb5aa263052aba628c4e98f",
-  "codeHash": "sha256:2036d42eed41c9ff744c3fd22a76480d3e806f922ed771e8d49faf37bbb57bfc",
-  "startLine": 207,
-  "endLine": 269,
-  "recordedAt": "2026-11-27T08:43:33.898Z"
+  "codeHash": "sha256:337252a39db5c0c4b33d5f5adbeb2e5422f616684c3de3fd8f11b4693c0d73c9",
+  "startLine": 208,
+  "endLine": 270,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
 }

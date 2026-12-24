@@ -168,8 +168,8 @@ type Inbox interface {
 	// KeepUnreadable stores an event that can't be booked, and says whether it is
 	// new.
 	KeepUnreadable(ctx context.Context, account ledger.AccountID, u *Unreadable, at time.Time) (bool, error)
-	// Waiting returns the events not booked yet, oldest first.
-	Waiting(ctx context.Context) ([]Received, error)
+	// ToBook returns the events not booked yet, oldest first.
+	ToBook(ctx context.Context) ([]Received, error)
 	// Booked records what became of an event, and says whether nothing had been.
 	Booked(ctx context.Context, r *Received, outcome EventOutcome, at time.Time) (bool, error)
 }

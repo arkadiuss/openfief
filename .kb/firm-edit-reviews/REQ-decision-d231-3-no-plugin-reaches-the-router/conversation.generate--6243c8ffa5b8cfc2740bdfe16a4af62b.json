@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-3-no-plugin-reaches-the-router",
+  "sourceFile": "internal/ask/app/conversation.go",
+  "symbol": "conversation.generate",
+  "verdict": "keeps",
+  "note": "This call from the core's loop is the only one that asks the Ask box's model for a message. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:ab63c92ce2e6f55393efeb5418a7936cdcf58b7b14b72b2a1f6355bc7d6bcaea",
+  "codeHash": "sha256:c42ab98552c46ff8a8e2a94dbdc9a5943e1caa4be33486edaa22fbfa3c4c56dc",
+  "startLine": 111,
+  "endLine": 131,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

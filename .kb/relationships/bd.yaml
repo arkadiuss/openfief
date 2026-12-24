@@ -1113,13 +1113,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-a92b7fb69c19
   - type: executable_for
-    from: SYM-m5-internal-modelrouter-connectapi-ask-guards-test-go-slowprovider-generate
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T20:50:22.193Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e779f77002cf
-  - type: executable_for
     from: SYM-tools-askbench-rescore-test-go-striptoschemaone
     to: TEST-askbench-rescore
     created_at: 2026-11-15T15:44:30.038Z
@@ -1224,6 +1217,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-13d1a82e4559
+  - type: covered_by
+    from: SYM-internal-askrun-new-asker
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:14:16.557Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58b0bf34ab2d
+  - type: covered_by
+    from: SYM-auditchain-identity-auditchain-auditchaincheck
+    to: TEST-identity-audit-chain-domain
+    created_at: 2026-12-23T16:08:36.843Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5495a77a15a1
+  - type: implements
+    from: SYM-auditchain-identity-auditchain-auditchaincheck
+    to: REQ-identity-audit-chain-verify
+    created_at: 2026-12-23T16:08:36.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-669ad0c20794
+  - type: covered_by
+    from: SYM-hostlabel-genresp-getbaseurl
+    to: TEST-models-reply-says-where-served
+    created_at: 2026-12-23T15:39:45.777Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4261d2a42380
+  - type: implements
+    from: SYM-hostlabel-genresp-getbaseurl
+    to: REQ-ui-ask-note-evaluated-on-its-host
+    created_at: 2026-12-23T15:39:45.794Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c4e3c909be5
   - type: executable_for
     from: SYM-m1-fiefs-fief-test-testsuspendedfiefstillbooksthebroker
     to: TEST-fiefs-fief
@@ -1294,3 +1322,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2586f94a4e52
+  - type: specified_by
+    from: REQ-decision-d279-5-owner-settles-at-what-is-booked
+    to: SCEN-execution-owner-settles
+    created_at: 2026-12-23T20:53:15.397Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06d9cf25dc73
+  - type: implements
+    from: SYM-m1-fiefs-app-ports-askedmoney
+    to: REQ-fiefs-approval-used-once
+    created_at: 2026-12-23T23:47:13.387Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4357289b628e
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-askedmoney
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:47:13.406Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1887e354cfe

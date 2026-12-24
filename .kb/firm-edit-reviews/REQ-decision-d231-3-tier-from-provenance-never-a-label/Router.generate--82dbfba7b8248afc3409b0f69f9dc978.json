@@ -4,10 +4,10 @@
   "sourceFile": "internal/modelrouter/app/router.go",
   "symbol": "Router.generate",
   "verdict": "keeps",
-  "note": "Still passes the caller's tiers, or ones read from the messages, to admit unchanged; it only wraps pre-send errors as Unsent.",
+  "note": "Only stops marking unsent errors for the ticket; it still decides by the tiers the core passes. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
   "statementHash": "sha256:0ba87fd0fd406a1afc4169c524c98c95729c4c2275eb84f99ae9c86f852741bd",
-  "codeHash": "sha256:10e831f63c6d2b932faebe2c637a4b1badd3d286eb2a2a5e3932ac9657b2ea2b",
-  "startLine": 160,
-  "endLine": 167,
-  "recordedAt": "2026-12-23T08:33:19.966Z"
+  "codeHash": "sha256:be0fbe5e15ab21413ebb9d19698a7c2037cad137d3c6e35d98f8fbe6467bbf7d",
+  "startLine": 152,
+  "endLine": 159,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
 }

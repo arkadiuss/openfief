@@ -1231,6 +1231,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2a51f8fd1696
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-card-descriptor
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:37:42.385Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff7a5e0f71c3
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-card-descriptor
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:37:42.402Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c44910e49b9c
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-response-get-withheld
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:42:31.582Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cfdb8ad35e44
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-response-get-withheld
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:42:31.598Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-022fabd4596d
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-turn-string
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:44:23.542Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de778645e938
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-turn-string
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:44:23.560Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e300055d0d23
   - type: executable_for
     from: SYM-m1-execution-intent-test-reserveddecision
     to: TEST-execution-intent
@@ -1343,3 +1385,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e4db64ab94d9
+  - type: verified_by
+    from: SCEN-execution-kill-recorded-first
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T23:32:24.549Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b5caa66f711
+  - type: verified_by
+    from: SCEN-execution-kill-recorded-first
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:32:24.602Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fd87ec3ab7e

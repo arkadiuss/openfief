@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d239-12-suspended-change-stays-suspended",
+  "sourceFile": "internal/fiefs/lifecycle.go",
+  "symbol": "lifecycle",
+  "verdict": "keeps",
+  "note": "The edges from suspended are unchanged: a lowered mode and a tightened setting still leave the fief suspended.",
+  "statementHash": "sha256:a33cb559f122073ef2d60b21fe5e146f287735fca0607e8a1cda6fa58d5f94d8",
+  "codeHash": "sha256:827dc9242abc061d4892c4587514e0e723cab3cb85640a5fc0c891fe8a94d0fd",
+  "startLine": 162,
+  "endLine": 182,
+  "recordedAt": "2026-12-23T20:43:17.881Z"
+}

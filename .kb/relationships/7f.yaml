@@ -930,13 +930,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-feb4c1a7d0f4
-  - type: covered_by
-    from: SYM-ask-model-ask-go-ask-service-generate-ask
-    to: TEST-models-ask-service-tiers-and-tickets
-    created_at: 2026-11-27T07:50:22.361Z
+  - type: implements
+    from: SYM-a1-internal-ask-ask-cap-answer
+    to: REQ-ui-ask-model-structured-answer
+    created_at: 2026-12-23T10:24:47.165Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-b62c4ed40859
+    id: rel-b48c5040af34
+  - type: covered_by
+    from: SYM-a1-internal-ask-ask-cap-answer
+    to: TEST-ask-core-limits
+    created_at: 2026-12-23T10:24:47.177Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3573e9430182
+  - type: implements
+    from: SYM-ask-model-ask-go-ask-service-generate-ask
+    to: REQ-decision-d231-1-conversations-run-in-the-core
+    created_at: 2026-12-23T10:26:16.818Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d653fb902d4
+  - type: implements
+    from: SYM-ask-model-ask-go-ask-service-generate-ask
+    to: REQ-decision-d231-4-view-plugin-sends-and-renders
+    created_at: 2026-12-23T10:26:16.832Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36862cc1234b
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-request-string
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:41:35.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cdc16915fac3
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-request-string
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:41:35.736Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d49c8fc6050
   - type: implements
     from: SYM-m1-fiefs-lease-newlease
     to: REQ-fiefs-lease-within-limit
@@ -1000,3 +1035,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2f2830efa0cf
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-killsteps-test-testchangethatmissedthekilliscaught
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:40:38.223Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90da2199511b

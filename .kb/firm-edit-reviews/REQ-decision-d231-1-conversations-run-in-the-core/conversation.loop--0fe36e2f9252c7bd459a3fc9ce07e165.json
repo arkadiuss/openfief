@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-1-conversations-run-in-the-core",
+  "sourceFile": "internal/ask/app/conversation.go",
+  "symbol": "conversation.loop",
+  "verdict": "keeps",
+  "note": "The rounds of model messages and tool calls happen here, in the core. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:911da58aa3250ba2a28b78f5ed63522803505f2c274ed22486b4943f821e9484",
+  "codeHash": "sha256:31b37bfee1ec0561312e9655f413f56a709f00315497c27ced85c6f181fff03d",
+  "startLine": 42,
+  "endLine": 63,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

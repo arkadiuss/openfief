@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/modelrouter.go",
   "symbol": "agentModels.attend",
   "verdict": "keeps",
-  "note": "Routes and fallbacks unchanged; only adds viewer limits beside the ticket store and tool catalog. Author approved directly.",
+  "note": "Only drops the ticket and tool-tier options from the Ask door; the router, its routes and its fallbacks are built as before. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
   "statementHash": "sha256:8f7c1fe0e1cab47ca3a90f9e88694ff7c361fcc59fb0422f5e2f4920f3bc052e",
-  "codeHash": "sha256:381d15d2e444283f0e34a227f4bf382d316f923758b5ed52d9b93683214af826",
-  "startLine": 393,
-  "endLine": 400,
-  "recordedAt": "2026-11-29T19:19:59.929Z"
+  "codeHash": "sha256:1d674c0f78c97bfc976f909826a59ff666aa75993f0bdbb5e80f1cc2e51616be",
+  "startLine": 396,
+  "endLine": 402,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
 }

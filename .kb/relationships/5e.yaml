@@ -1014,13 +1014,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-980e83f01e8d
-  - type: executable_for
-    from: SYM-ask-model-ask-test-go-ask-fixture-check-no-text
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:58:20.395Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c09e499c3eed
   - type: specified_by
     from: REQ-ui-viewer-changes-nothing
     to: SCEN-ui-viewer-changes-nothing
@@ -1483,3 +1476,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8405f3ac92bf
+  - type: validates
+    from: TEST-execution-lifecycle
+    to: REQ-decision-d275-1-kill-voids-approvals
+    created_at: 2026-12-23T20:24:27.761Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6218a238c84b
+  - type: validates
+    from: TEST-execution-lifecycle
+    to: REQ-decision-d249-9-awaiting-intent-released
+    created_at: 2026-12-23T20:48:43.409Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-346b7a024748
+  - type: specified_by
+    from: REQ-decision-d277-2-denied-at-approval-releases
+    to: SCEN-execution-rules-at-routing
+    created_at: 2026-12-23T20:49:32.168Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-268792447001
+  - type: specified_by
+    from: REQ-decision-d279-6-settling-is-the-one-exception
+    to: SCEN-execution-owner-settles
+    created_at: 2026-12-23T20:53:29.015Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8ec8439f116
+  - type: specified_by
+    from: REQ-decision-d279-6-settling-is-the-one-exception
+    to: SCEN-execution-corrections
+    created_at: 2026-12-23T20:53:29.106Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0757691f9d60
+  - type: specified_by
+    from: REQ-fiefs-voided-approval-stored
+    to: SCEN-fiefs-voided-approval-stored
+    created_at: 2026-12-23T22:05:20.092Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51cc1de55003

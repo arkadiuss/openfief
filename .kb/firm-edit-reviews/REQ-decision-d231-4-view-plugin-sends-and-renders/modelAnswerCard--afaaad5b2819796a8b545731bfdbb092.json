@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-4-view-plugin-sends-and-renders",
+  "sourceFile": "internal/views/ui/askoutcome.go",
+  "symbol": "modelAnswerCard",
+  "verdict": "keeps",
+  "note": "Reads the two new fields to draw the label; the page still only renders what the core returned.",
+  "statementHash": "sha256:5ebc928d835b41b24fc2d17bf1c27037c0b8e6289693fed36d5ac179399a611d",
+  "codeHash": "sha256:0e76bb32960632692929ccfa50a9eece323f3ea629e2edd7764e626399f557df",
+  "startLine": 21,
+  "endLine": 37,
+  "recordedAt": "2026-12-23T16:34:32.605Z"
+}

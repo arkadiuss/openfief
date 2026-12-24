@@ -1043,33 +1043,33 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-294846b338b1
   - type: executable_for
-    from: SYM-d225-internal-views-ui-askmodel-test-scriptedport-opinions
-    to: TEST-ui-opinions-ask
-    created_at: 2026-11-21T17:22:58.758Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5fd4df4b36bb
-  - type: implements
-    from: SYM-d231-internal-modelrouter-app-asktickets-askticketid
-    to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-11-27T07:49:04.273Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1bf82a7cecfd
-  - type: covered_by
-    from: SYM-d231-internal-modelrouter-app-asktickets-askticketid
-    to: TEST-models-ask-door-tiers-and-tickets
-    created_at: 2026-11-27T07:49:04.319Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7f4fa70a0030
-  - type: executable_for
     from: SYM-plugins-callids-test-ask-with-tools
     to: TEST-plugins-model-openai-tool-call-ids-round-trip
     created_at: 2026-12-22T20:57:25.346Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e4f3dc00a44e
+  - type: implements
+    from: SYM-a1-internal-views-app-answer-links-page-refs-sleeve
+    to: REQ-ui-ask-model-answer-drawn-from-fields
+    created_at: 2026-12-23T10:34:34.649Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3310b07e2f0
+  - type: covered_by
+    from: SYM-a1-internal-views-app-answer-links-page-refs-sleeve
+    to: TEST-ui-ask-history
+    created_at: 2026-12-23T10:34:34.664Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a6baf966c0d
+  - type: executable_for
+    from: SYM-auditchain-identity-postgres-auditchain-test-testverifyreadsalonglog
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:12:40.267Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf1a100c82d7
   - type: executable_for
     from: SYM-m1-fiefs-lease-test-testbudgetisavalue
     to: TEST-fiefs-budget
@@ -1140,3 +1140,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5cc18023bef7
+  - type: validates
+    from: TEST-execution-routing
+    to: REQ-decision-d242-5-unchecked-rule-leaves-the-approval-untaken
+    created_at: 2026-12-23T20:48:17.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f035fa142051
+  - type: validates
+    from: TEST-execution-routing
+    to: REQ-decision-d249-9-awaiting-intent-released
+    created_at: 2026-12-23T20:48:44.743Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e1db9c03869
+  - type: validates
+    from: TEST-execution-routing
+    to: REQ-decision-d277-1-rules-checked-again-at-approval
+    created_at: 2026-12-23T20:49:22.829Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39c2d7aa4b7c
+  - type: validates
+    from: TEST-execution-routing
+    to: REQ-decision-d277-2-denied-at-approval-releases
+    created_at: 2026-12-23T20:49:36.515Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bec601b9494e
+  - type: validates
+    from: TEST-execution-routing
+    to: REQ-decision-d277-3-missing-data-leaves-the-approval-untaken
+    created_at: 2026-12-23T20:49:49.768Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d32e275cbfa6
+  - type: validates
+    from: TEST-execution-routing
+    to: REQ-decision-d277-4-routing-follows-at-once
+    created_at: 2026-12-23T20:50:06.824Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ecaf6c8eacd9
+  - type: validates
+    from: TEST-execution-routing
+    to: REQ-decision-d277-5-rate-limit-judged-when-sent
+    created_at: 2026-12-23T20:50:19.244Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8787a5b63c82
+  - type: validates
+    from: TEST-execution-routing
+    to: REQ-decision-d278-3-last-close-in-a-session-without-a-quote
+    created_at: 2026-12-23T20:51:03.251Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85ee3a7e65a8
+  - type: validates
+    from: TEST-execution-routing
+    to: REQ-decision-d278-4-decision-says-its-price-and-age
+    created_at: 2026-12-23T20:51:16.564Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-551d68e7d7e1
+  - type: validates
+    from: TEST-execution-routing
+    to: REQ-decision-d278-5-five-trading-days-old-is-no-quote
+    created_at: 2026-12-23T20:51:35.618Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-01fa838c6410
+  - type: verified_by
+    from: SCEN-fiefs-approval-used-once
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:32:27.731Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a942af6ed4da

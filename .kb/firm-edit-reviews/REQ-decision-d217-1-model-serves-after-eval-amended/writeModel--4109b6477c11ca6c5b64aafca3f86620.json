@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d217-1-model-serves-after-eval-amended",
+  "sourceFile": "tools/askbench/report.go",
+  "symbol": "writeModel",
+  "verdict": "keeps",
+  "note": "Lists the rejection reasons under the case table of the summary; the verdict it writes is the same.",
+  "statementHash": "sha256:011ef9727f7be3bd9b32f6c1957dacd97d1bb7421dec06001c4dde280e579ab1",
+  "codeHash": "sha256:cf9b4cd0f89551edfe52ca895795b6e1ed3468331cd9f92cc676e9646b8104f5",
+  "startLine": 1228,
+  "endLine": 1259,
+  "recordedAt": "2026-12-23T16:21:53.532Z"
+}

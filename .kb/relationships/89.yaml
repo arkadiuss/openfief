@@ -1210,6 +1210,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0661889e7e4f
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-withheld-get-label
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:44:41.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-836efef4b53b
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-withheld-get-label
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:44:41.339Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49108adb4bd6
+  - type: executable_for
+    from: SYM-a1-internal-ask-connectapi-ask-test-fake-asker
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T13:12:17.206Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2986858e015f
+  - type: executable_for
+    from: SYM-models-modelrouter-connectrpc-client-test-test-generate-translates-both-ways
+    to: TEST-models-reply-says-where-served
+    created_at: 2026-12-23T15:39:55.960Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11c082d3c425
   - type: executable_for
     from: SYM-m1-fiefs-settings-test-testmodesofanaccount
     to: TEST-fiefs-settings
@@ -1217,24 +1245,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e26de9f8327e
-  - type: implements
-    from: SYM-m1-fiefs-postgres-kills-store-noneactive
-    to: REQ-fiefs-global-kill-stands
-    created_at: 2026-12-23T17:29:53.433Z
+  - type: executable_for
+    from: SYM-auditchain-cmd-core-auditupgrade-test-prechainlog-appendauditonce
+    to: TEST-core-audit-upgrade
+    created_at: 2026-12-23T18:34:24.554Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-92bd7b95a306
-  - type: covered_by
-    from: SYM-m1-fiefs-postgres-kills-store-noneactive
+    id: rel-37bded87ba9d
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-newapproval
     to: TEST-core-budget-ledger
-    created_at: 2026-12-23T17:29:53.459Z
+    created_at: 2026-12-23T23:42:01.105Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-c11373a6d136
-  - type: covered_by
-    from: SYM-m1-fiefs-postgres-kills-store-noneactive
-    to: TEST-core-budget-ledger-races
-    created_at: 2026-12-23T17:29:53.481Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e04cd8a62ffb
+    id: rel-14d855339718

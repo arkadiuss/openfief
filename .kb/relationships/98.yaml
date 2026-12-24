@@ -1063,13 +1063,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-410a4e8cc370
-  - type: executable_for
-    from: SYM-d225-internal-modelrouter-connectapi-opinions-test-opinionsfixture-opinions
-    to: TEST-models-opinions-api
-    created_at: 2026-11-21T17:12:04.549Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-59b8c07f5389
   - type: implements
     from: SYM-d225-sdk-go-gen-openfief-thesis-v1-thesis-pb-thesissummary-protomessage
     to: REQ-thesis-owner-only
@@ -1098,6 +1091,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ac0c0c6e6495
+  - type: implements
+    from: SYM-a1-internal-ask-app-ask-bounded
+    to: REQ-decision-d231-2-core-assembles-what-a-model-sees
+    created_at: 2026-12-23T10:14:24.305Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4bde43110f3
+  - type: covered_by
+    from: SYM-a1-internal-ask-app-ask-bounded
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:14:24.319Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e4bf503052a
+  - type: implements
+    from: SYM-a1-internal-views-app-answer-links-page-refs
+    to: REQ-ui-ask-model-answer-drawn-from-fields
+    created_at: 2026-12-23T13:12:26.196Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c70c6f449969
+  - type: covered_by
+    from: SYM-a1-internal-views-app-answer-links-page-refs
+    to: TEST-ui-ask-history
+    created_at: 2026-12-23T13:12:26.209Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19155af53d05
+  - type: covered_by
+    from: SYM-auditchain-identity-postgres-store-change
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:17:12.809Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-27ee1ae29fb2
+  - type: implements
+    from: SYM-auditchain-identity-postgres-store-change
+    to: REQ-identity-audit-chain-one-writer
+    created_at: 2026-12-23T16:17:12.863Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16e2fb35dc52
+  - type: covered_by
+    from: SYM-d230-tools-askbench-cases-checkseed
+    to: TEST-askbench-opinions-clean-seed
+    created_at: 2026-12-23T15:26:36.220Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb112299e72f
+  - type: implements
+    from: SYM-d230-tools-askbench-cases-checkseed
+    to: REQ-askbench-opinions-set
+    created_at: 2026-12-23T15:26:36.238Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-effefd9b65db
   - type: executable_for
     from: SYM-m1-fiefs-lease-property-test-releaseof
     to: TEST-fiefs-budget-property
@@ -1224,3 +1273,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a8089dcf6dea
+  - type: implements
+    from: SYM-m1-fiefs-postgres-kills-store-clearable
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T23:48:44.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53014e931622
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-store-clearable
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:48:44.779Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-739b656251ed
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-store-clearable
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:48:44.799Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-880912d895a7

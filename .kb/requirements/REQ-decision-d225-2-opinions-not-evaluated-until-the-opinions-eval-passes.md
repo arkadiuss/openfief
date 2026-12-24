@@ -31,7 +31,7 @@ Until the model has passed the opinions eval on its host (D-217), an answer give
 
 ## Context
 
-Author decision D-225, as the design session recorded it (commit 128c4f6): opinions ship off by default in the second alpha with their eval set not yet approved, and a model's Ask box verdict says nothing of its opinions, so every opinions answer is labelled until the model has passed the opinions eval on its host. The note reads model names only today; its host is not in the note, so the label follows the model, and keying it by host is a follow-up.
+Author decision D-225, as the design session recorded it (commit 128c4f6): opinions ship off by default in the second alpha with their eval set not yet approved, and a model's Ask box verdict says nothing of its opinions, so every opinions answer is labelled until the model has passed the opinions eval on its host. The note looks the model up with the host that served it, as the provider plugin's reply says, and counts only a pass of the opinions set there; the page then says not evaluated for opinions by OpenFief.
 
 ## Source
 

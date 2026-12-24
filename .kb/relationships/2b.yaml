@@ -1042,20 +1042,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1d13be426aa3
-  - type: implements
-    from: SYM-ask-model-ask-pb-go-check-ask-tiers-request-proto-message
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:35:02.846Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6a51cb5717c6
-  - type: covered_by
-    from: SYM-ask-model-ask-pb-go-check-ask-tiers-request-proto-message
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:35:02.917Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e83da86e5960
   - type: verified_by
     from: SCEN-maintainer-weights-computed-not-modelled
     to: TEST-portfolio-domain-drift
@@ -1308,6 +1294,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c63cd8f8747a
+  - type: executable_for
+    from: SYM-auditchain-identity-postgres-auditchain-test-tamper
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:12:09.962Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7ebb021a636
   - type: implements
     from: SYM-m1-execution-brokertest-brokertest-broker-openorders
     to: REQ-execution-simulated-broker
@@ -1392,3 +1385,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5b3a1c5edf4d
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-ledgersources-policyversion
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:42:06.432Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b1e78f9952d
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-leasesandcash
+    to: REQ-fiefs-sleeve-cash
+    created_at: 2026-12-23T23:46:23.940Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7408bfbbbe85
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-leasesandcash
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:46:23.956Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-afbf39232ab1
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-leasesandcash
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:46:23.975Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10a69178f327

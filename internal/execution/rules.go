@@ -68,7 +68,7 @@ const builtInVersion = "1"
 const liquidityVersion = "2"
 
 // bandVersion is the price-band rule's version: 2 since it measures from the last
-// close where the open session has no quote, as P-71 proposes.
+// close where the open session has no quote (D-278).
 const bandVersion = "2"
 
 // turnoverDays is how many completed trading days the minimum-liquidity rule
@@ -276,7 +276,7 @@ func limitOnly(params RuleParams) (verdict, error) {
 // |limit - quote| * 100 <= width * quote. The quote is the latest price the
 // connector has, the last close included. With none, or one in another currency
 // than the limit, the quote is missing, and so is it, with its age, when the price
-// is more than five trading days old (P-71).
+// is more than five trading days old (D-278).
 func priceBand(params RuleParams) (verdict, error) {
 	if err := params.only(ParamWidthPercent); err != nil {
 		return nil, err
@@ -310,7 +310,7 @@ func priceBand(params RuleParams) (verdict, error) {
 
 // rateLimit allows an intent when fewer than the maximum others were submitted in
 // the window that ends now. It is judged when the intent is sent and not when the
-// owner approves it (Policy.EvaluateAtRouting; P-85). One submitted exactly a window ago is still in it, and
+// owner approves it (Policy.EvaluateAtRouting; D-277). One submitted exactly a window ago is still in it, and
 // one dated after now counts too, as a wrong clock must not make room. It
 // denies when it isn't told the time or the fief's activity, or a submission
 // has no ID or time.

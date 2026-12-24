@@ -1294,6 +1294,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7674ac857dd5
+  - type: executable_for
+    from: SYM-a1-internal-ask-app-ask-test-test-aperson-who-left-ends-the-question
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:14:40.148Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba2daf712a22
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-withheld-descriptor
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:44:32.353Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2278eb2413f
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-withheld-descriptor
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:44:32.369Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0bf75127c8c1
   - type: implements
     from: SYM-m1-fiefs-fill-budget-checkpurchase
     to: REQ-fiefs-lease-within-limit

@@ -741,20 +741,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-42c1bc763dfe
-  - type: implements
-    from: SYM-ask-model-asktools-go-tier-order
-    to: REQ-decision-d203-1-ask-box-model
-    created_at: 2026-11-13T18:59:15.459Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-aa23b01b57ff
-  - type: covered_by
-    from: SYM-ask-model-asktools-go-tier-order
-    to: TEST-ui-ask-tools
-    created_at: 2026-11-13T18:59:15.509Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9dc44a2d204f
   - type: covered_by
     from: SYM-maintainer-gen-portfolio-v1-maintainer-pb-proposal-status
     to: TEST-portfolio-connectapi-maintainer
@@ -993,6 +979,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-393a9ac5a3b2
+  - type: executable_for
+    from: SYM-a1-internal-ask-app-ask-test-test-atools-result-has-the-tier-of-what-it-reads
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:14:55.909Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3aa42377d31b
   - type: specified_by
     from: REQ-decision-d236-2-trades-only-the-lease-currency
     to: SCEN-fiefs-lease-within-limit
@@ -1000,3 +993,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-51205979ebd3
+  - type: executable_for
+    from: SYM-auditchain-cmd-core-auditupgrade-test-outboxfixture-waitforauditjobs
+    to: TEST-core-audit-upgrade
+    created_at: 2026-12-23T18:34:55.940Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33a5dcd625a5
+  - type: specified_by
+    from: REQ-decision-d239-13-approved-back-to-proposed
+    to: SCEN-fiefs-voided-approval
+    created_at: 2026-12-23T20:23:55.677Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c183d09153b3
+  - type: specified_by
+    from: REQ-decision-d278-2-last-close-outside-a-session
+    to: SCEN-fiefs-latest-quote
+    created_at: 2026-12-23T20:50:41.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b0d5704125b
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-approvals-test-testapprovalracedforisusedonce
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:39:41.009Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cab83e5a5fae
+  - type: implements
+    from: SYM-m1-execution-app-kills-budgetledger-within
+    to: REQ-execution-kill-recorded-first
+    created_at: 2026-12-23T23:43:37.615Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b0848fbfb61
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-within
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T23:43:37.630Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41aef9cc9d82
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-within
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:43:37.645Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f64a0fb89dd
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-within
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:43:37.659Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f1d844675215

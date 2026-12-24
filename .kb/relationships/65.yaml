@@ -1350,3 +1350,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-16211eed5a53
+  - type: covered_by
+    from: SYM-d225-internal-views-ui-askprompt-askopinionsdeclineclasses
+    to: TEST-ui-ask-prompt
+    created_at: 2026-12-23T10:28:13.521Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c3f3f1e0287
+  - type: executable_for
+    from: SYM-a1-internal-views-app-answer-conversation-test-test-page-refs-name-every-page-and-come-apart-again
+    to: TEST-ui-ask-history
+    created_at: 2026-12-23T10:33:38.550Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d2a35754d3b
+  - type: implements
+    from: SYM-m1-fiefs-postgres-store-store-active
+    to: REQ-execution-stop-releases-intents
+    created_at: 2026-12-23T23:49:13.495Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b797ad7ec2f3
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-store-store-active
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:49:13.512Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ff2dc805276

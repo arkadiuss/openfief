@@ -756,20 +756,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-958454e34b6d
   - type: implements
-    from: SYM-ask-model-askmodel-go-tier-list
-    to: REQ-models-ask-box-tool-results-tiered
-    created_at: 2026-11-13T18:25:50.522Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-11d60e6fde4e
-  - type: covered_by
-    from: SYM-ask-model-askmodel-go-tier-list
-    to: TEST-ui-ask-model-loop
-    created_at: 2026-11-13T18:25:50.553Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-337dc5e4984d
-  - type: implements
     from: SYM-viewers-sdk-go-gen-openfief-identity-v1-auth-pb-revokepersonrequest-getpersonid
     to: REQ-identity-revoke-viewer
     created_at: 2026-11-13T20:24:25.515Z
@@ -965,13 +951,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-572025110b46
-  - type: executable_for
-    from: SYM-models-ask-guards-test-cannot-price
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-27T08:05:20.432Z
+  - type: implements
+    from: SYM-a1-internal-ask-app-ports-question
+    to: REQ-decision-d231-2-core-assembles-what-a-model-sees
+    created_at: 2026-12-23T10:22:56.879Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-24630707e53d
+    id: rel-28a7d42563d2
+  - type: covered_by
+    from: SYM-a1-internal-ask-app-ports-question
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:22:56.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f3008013e40
+  - type: executable_for
+    from: SYM-a1-internal-views-app-answer-conversation-test-test-cap-turns-trims-one-turn-to-its-field-caps
+    to: TEST-ui-ask-history
+    created_at: 2026-12-23T10:33:29.825Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0a092e3b6a7
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-link-proto-message
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:39:27.970Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-628f0b67a33b
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-link-proto-message
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:39:27.985Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1390a42528b
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-modelsv1connect-ask-connect-ask-model-service-client-ask-question
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:45:13.117Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ee0bc5b71f7
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-modelsv1connect-ask-connect-ask-model-service-client-ask-question
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:45:13.132Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f81f61cb06d7
+  - type: executable_for
+    from: SYM-a1-cmd-core-askmodel-test-reading-model
+    to: TEST-core-ask-viewer-grants
+    created_at: 2026-12-23T13:12:07.737Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7670e141d3c1
   - type: executable_for
     from: SYM-m1-fiefs-helpers-test-ismismatch
     to: TEST-fiefs-budget
@@ -1014,27 +1049,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4fff4b9f623b
-  - type: verified_by
-    from: SCEN-models-ask-ticket-serves-one-conversation
-    to: TEST-models-ask-ticket-conversation
-    created_at: 2026-12-22T23:13:09.186Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-764346a592ef
-  - type: verified_by
-    from: SCEN-models-ask-ticket-serves-one-conversation
-    to: TEST-models-ask-door-conversation
-    created_at: 2026-12-22T23:13:09.242Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9c573f278026
-  - type: verified_by
-    from: SCEN-models-ask-ticket-serves-one-conversation
-    to: TEST-models-ask-tickets-pg-conversation
-    created_at: 2026-12-22T23:13:09.293Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a856931aacb0
   - type: executable_for
     from: SYM-m1-execution-correction-test-untimed
     to: TEST-execution-correction

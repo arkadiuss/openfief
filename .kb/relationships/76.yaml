@@ -1064,20 +1064,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-e1d13666a950
   - type: implements
-    from: SYM-ask-model-ask-pb-go-generate-ask-request-proto-message
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:37:34.929Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3e76f945115e
-  - type: covered_by
-    from: SYM-ask-model-ask-pb-go-generate-ask-request-proto-message
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:37:35.000Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-60b636d963f4
-  - type: implements
     from: SYM-viewers-sdk-go-gen-openfief-identity-v1-auth-pb-personkind-enumdescriptor
     to: REQ-identity-people-listed-with-access
     created_at: 2026-11-13T20:17:53.513Z
@@ -1351,6 +1337,34 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-417c2f702dd6
   - type: implements
+    from: SYM-d224-askrun-go-asker-askafter
+    to: REQ-askbench-drives-the-boxs-loop
+    created_at: 2026-12-23T10:45:51.534Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-83f4a4492042
+  - type: covered_by
+    from: SYM-d224-askrun-go-asker-askafter
+    to: TEST-askbench-read-service
+    created_at: 2026-12-23T10:45:51.552Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d77360c68e9
+  - type: covered_by
+    from: SYM-audit-identity-postgres-store-store-atomically
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:17:24.130Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5d6d5a695b1
+  - type: implements
+    from: SYM-audit-identity-postgres-store-store-atomically
+    to: REQ-identity-audit-chain-one-writer
+    created_at: 2026-12-23T16:17:24.181Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3aa6c831afcc
+  - type: implements
     from: SYM-m1-execution-brokertest-brokertest-flatfee-fee
     to: REQ-execution-simulated-broker
     created_at: 2026-12-23T04:34:49.020Z
@@ -1427,3 +1441,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-90dbd7daa3ac
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-voided-test-ledgerfixture-lease
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T22:07:27.558Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6618b72d0503

@@ -1077,20 +1077,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-07768af23f24
-  - type: implements
-    from: SYM-ask-model-ask-pb-go-generate-ask-request-get-session-token
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:38:01.384Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3b06784797a6
-  - type: covered_by
-    from: SYM-ask-model-ask-pb-go-generate-ask-request-get-session-token
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:38:01.438Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-77994114766f
   - type: verified_by
     from: SCEN-ui-model-page-maintainer-note
     to: TEST-ui-maintainer
@@ -1224,13 +1210,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-61cb27482fba
-  - type: executable_for
-    from: SYM-m5-internal-modelrouter-connectapi-ask-guards-test-go-usageof-record
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T20:49:56.215Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-62f1c672fe07
   - type: covered_by
     from: SYM-views-pb-value-change-descriptor
     to: TEST-views-connectapi-connect
@@ -1273,13 +1252,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-abc4dab28936
-  - type: executable_for
-    from: SYM-d224-askhistory-test-go-testcaphistorylinebreaksandcontrolcharacterscannotstartamessage
-    to: TEST-ui-ask-history
-    created_at: 2026-11-21T10:38:43.470Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-818c96b9b659
   - type: executable_for
     from: SYM-d224-askhistory-test-go-testturnofkeepsananswerascompactsummariesneverhtml
     to: TEST-ui-ask-history
@@ -1350,6 +1322,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3585c3f6220c
+  - type: executable_for
+    from: SYM-a1-internal-ask-app-ask-test-test-new-needs-arouter-and-areader
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:15:09.055Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eeb8e4daf87e
   - type: implements
     from: SYM-m1-execution-lifecycle-orderlifecycle
     to: REQ-execution-lifecycle
@@ -1441,3 +1420,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2c270c0dc386
+  - type: implements
+    from: SYM-m1-execution-app-kills-told
+    to: REQ-execution-kill-recorded-first
+    created_at: 2026-12-23T23:43:12.257Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bea1d836fd2a
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-told
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T23:43:12.275Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b4aecd9ce20
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-told
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:43:12.295Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1b988831b9d
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-told
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:43:12.311Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55ca593bd513

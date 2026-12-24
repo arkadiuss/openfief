@@ -930,13 +930,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2e99fbe5d262
-  - type: executable_for
-    from: SYM-ask-limits-test-testasklimitsdefaultsandoverrides
-    to: TEST-ui-ask-model-loop
-    created_at: 2026-11-13T20:01:21.485Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b8cbc0de1933
   - type: covered_by
     from: SYM-maintainer-views-ui-inbox-inbox-evidence-proposal-of
     to: TEST-ui-maintainer
@@ -1182,13 +1175,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cf600b123b0e
-  - type: covered_by
-    from: SYM-ask-model-ask-go-new-ask
-    to: TEST-models-ask-door-tiers-and-tickets
-    created_at: 2026-11-27T07:48:49.290Z
+  - type: implements
+    from: SYM-d225-internal-views-ui-askthesis-opinionsstate
+    to: REQ-ui-ask-opinions-mode
+    created_at: 2026-12-23T10:25:13.981Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-9fb64d130a2e
+    id: rel-f5b0fd4289de
+  - type: covered_by
+    from: SYM-d225-internal-views-ui-askthesis-opinionsstate
+    to: TEST-ask-core-limits
+    created_at: 2026-12-23T10:25:13.999Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c98a308e9bfe
   - type: implements
     from: SYM-m1-execution-intent-request
     to: REQ-execution-lifecycle
@@ -1322,3 +1322,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-61ba38d18bbc
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-recheck-test-testexpiredintentisrefused
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:41:04.693Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d1038d9e995

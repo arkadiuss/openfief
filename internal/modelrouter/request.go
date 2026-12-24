@@ -166,6 +166,18 @@ type Result struct {
 	ToolCalls []ToolCall
 	Finish    FinishReason
 	Usage     Usage
+	// Served is where the provider instance served the model, as it said;
+	// zero when it did not say.
+	Served Served
+}
+
+// Served is where a model was served (D-225): the base URL of the server the
+// provider instance called, and the hosts there it is pinned to, in order
+// (OpenRouter's provider slugs; none when it is not pinned). The Ask box names
+// a model evaluated for opinions only on the host it passed their eval on.
+type Served struct {
+	BaseURL string
+	Hosts   []string
 }
 
 // Location is where a provider instance's models run.

@@ -149,7 +149,8 @@ func (e *BrokerEvent) wellFormed() bool {
 }
 
 // whole says whether e says what makes it an event of its kind: only a fill can do
-// without the order's limit price, since the ledger has it.
+// without the order's limit price, since the ledger has it. What else a fill lacks is
+// the ledger's to judge too, which keeps it.
 func (e *BrokerEvent) whole() bool {
 	switch e.Kind {
 	case EventAccepted:
@@ -157,7 +158,7 @@ func (e *BrokerEvent) whole() bool {
 	case EventRejected:
 		return true
 	case EventFill:
-		return checkAlone(&e.Fill) == nil
+		return checkIsFill(&e.Fill) == nil
 	case EventCancelled:
 		return e.BrokerID != "" && !e.Limit.Currency().IsZero() && e.Reference != "" && e.Filled.Sign() >= 0
 	case eventNotSent, eventDone:
@@ -191,7 +192,7 @@ func (e *BrokerEvent) Key() string {
 // book books every event that waits. One that can't be booked now, as while the
 // database fails, waits on and keeps none of the others.
 func (g *Gateway) book(ctx context.Context) error {
-	waiting, err := g.store.Waiting(ctx)
+	waiting, err := g.store.ToBook(ctx)
 	if err != nil {
 		return fmt.Errorf("listing the events to book: %w", err)
 	}
@@ -476,7 +477,7 @@ const settleTries = 3
 
 // settle ends the intent's order once the broker is done with it and every fill
 // it confirmed is booked, unless another replica did. What waits for fills that
-// never come waits for the broker's correction or the owner (P-82).
+// never come waits for the broker's correction or the owner (D-279).
 func (g *Gateway) settle(ctx context.Context, id execution.IntentID) error {
 	var last error
 	for range settleTries {

@@ -699,34 +699,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-87a232640bfb
-  - type: implements
-    from: SYM-ask-model-ask-go-ask-request-from
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:22:07.743Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b83003de62c4
-  - type: covered_by
-    from: SYM-ask-model-ask-go-ask-request-from
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:22:07.785Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-529b070e02b0
-  - type: implements
-    from: SYM-ask-model-askmodel-go-ask-message
-    to: REQ-decision-d203-1-ask-box-model
-    created_at: 2026-11-13T18:24:44.256Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-365b84e67d91
-  - type: covered_by
-    from: SYM-ask-model-askmodel-go-ask-message
-    to: TEST-ui-ask-model-loop
-    created_at: 2026-11-13T18:24:44.284Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-02deac1c395e
   - type: executable_for
     from: SYM-ask-model-askmodel-test-go-test-model-answer-text
     to: TEST-ui-ask-model-loop
@@ -868,6 +840,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-e8faa0ae192f
   - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-turn-reset
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:44:18.720Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31196957b5e7
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-turn-reset
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:44:18.731Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4eabf83ed055
+  - type: implements
     from: SYM-m1-fiefs-lifecycle-transitionerror-error
     to: REQ-fiefs-lifecycle
     created_at: 2026-12-22T23:43:42.976Z
@@ -951,3 +937,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5e6446748025
+  - type: depends_on
+    from: REQ-execution-approval-not-taken
+    to: REQ-decision-d242-5-unchecked-rule-leaves-the-approval-untaken
+    created_at: 2026-12-23T20:48:33.411Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70ab3226d735
+  - type: depends_on
+    from: REQ-execution-approval-not-taken
+    to: REQ-decision-d277-3-missing-data-leaves-the-approval-untaken
+    created_at: 2026-12-23T20:50:00.736Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78cd60920ed3
+  - type: depends_on
+    from: REQ-execution-approval-not-taken
+    to: REQ-decision-d278-5-five-trading-days-old-is-no-quote
+    created_at: 2026-12-23T20:51:48.474Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c2167e547a3f
+  - type: implements
+    from: SYM-m1-execution-app-kills-budgetledger-tellkills
+    to: REQ-execution-kill-recorded-first
+    created_at: 2026-12-23T23:43:57.663Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-534a23893a60
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-tellkills
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T23:43:57.678Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48734c87a51a
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-tellkills
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:43:57.694Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce5c8a5d2ed3
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-tellkills
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:43:57.708Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa348313a47d

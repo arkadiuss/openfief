@@ -4,7 +4,7 @@ status: open
 semantic_text: 'A policy decision that a price band had a part in, whether it allows or denies, records the quote the band judged the intent against, or found too old to: the price, whether it is from the open session, the last close or the last close during a session with no quote, and its age in trading days; with no quote, or no price band in the policy, it records none.'
 tags:
   - control-plane
-  - proposal:P-71
+  - decision:D-278
 firmness: exploratory
 origin:
   kind: agent
@@ -47,6 +47,6 @@ Reason not stated beyond the texts quoted below.
 
 ## Source
 
-> A price band when there is no fresh quote. The latest quote of D-243 is the latest price the connector has. Outside a session, and before a session's first trade, that is the last close (D-21): the ordinary case every morning, and no exception. During a session, where the connector serves no quote from that session for an instrument, which R-37 leaves possible for Warsaw, the band is measured from the last close too, and the policy decision says so. A price more than five trading days old is no quote, and the band denies. The owner's sale (D-266) prices from the same quote.
+> The latest quote of D-243 is the latest price the connector has. Outside a session, and before a session's first trade, that is the last close (D-21). During a session, where the connector has no quote from that session for an instrument, the band is measured from the last close too. Each policy decision says which price it used and how old it was. A price more than five trading days old is no quote: an intent an agent sends is rejected (D-248), and an approval isn't taken until there is one (D-277). The owner's sale (D-266) prices from the same quote.
 
-P-71, docs/DESIGN.md and docs/proposals/control-plane.md.
+D-278, docs/DESIGN.md.

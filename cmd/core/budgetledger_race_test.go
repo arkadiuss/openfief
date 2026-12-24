@@ -169,13 +169,13 @@ func TestKillRacingReservationsLeavesNoneOpen(t *testing.T) {
 		if n := one[int](t, f, "SELECT count(*) FROM execution.intent WHERE fief_id = $1 AND state <> 'released'", string(fief)); n != 0 {
 			t.Errorf("run %d: %d intents survived the kill", run, n)
 		}
-		noErr(t, "clearing", f.ledger.ClearKill(t.Context(), fiefsapp.Scope{}, ownerApproval))
+		noErr(t, "clearing", f.clear(t, fiefsapp.Scope{}, newApproval()))
 	}
 }
 
 // TestNoFiefEscapesAKill races a kill of each scope against fiefs being activated,
 // suspended ones being reapproved, and an intent for each of them: none is active
-// afterwards, and nothing is left reserved.
+// or approved afterwards, and nothing is left reserved.
 func TestNoFiefEscapesAKill(t *testing.T) {
 	t.Parallel()
 	const runs, each = 21, 10
@@ -205,13 +205,13 @@ func TestNoFiefEscapesAKill(t *testing.T) {
 			errs[i] = f.activateAndSubmit(t, ids[i], i < each)
 		})
 		noErr(t, "killing, activating or submitting", errors.Join(errs...))
-		if n := one[int](t, f, "SELECT count(*) FROM fiefs.fief WHERE state = 'active'"); n != 0 {
-			t.Fatalf("run %d: %d fiefs are active under a kill", run, n)
+		if n := one[int](t, f, "SELECT count(*) FROM fiefs.fief WHERE state IN ('approved', 'active')"); n != 0 {
+			t.Fatalf("run %d: %d fiefs are active or approved under a kill", run, n)
 		}
 		if n := one[int](t, f, "SELECT count(*) FROM fiefs.reservation WHERE released_at IS NULL"); n != 0 {
 			t.Errorf("run %d: %d reservations are open under a kill", run, n)
 		}
-		noErr(t, "clearing", f.ledger.ClearKill(t.Context(), scope, ownerApproval))
+		noErr(t, "clearing", f.clear(t, scope, newApproval()))
 	}
 }
 
@@ -223,12 +223,12 @@ func (f *ledgerFixture) activateAndSubmit(t *testing.T, id fiefs.ID, approved bo
 	if approved {
 		err = f.fiefs.Activate(t.Context(), id)
 	} else {
-		_, err = f.ledger.Reapprove(t.Context(), id, &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: ownerApproval})
+		_, err = f.ledger.Reapprove(t.Context(), id, &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: newApproval()})
 	}
 	if err == nil {
 		_, err = f.ledger.Submit(t.Context(), f.submission(t, id, string(id)+"-buy", execution.SideBuy, 1))
 	}
-	if errors.Is(err, fiefsapp.ErrKilled) || errors.Is(err, fiefs.ErrNotActive) {
+	if errors.Is(err, fiefsapp.ErrKilled) || errors.Is(err, fiefs.ErrNotActive) || errors.Is(err, fiefs.ErrTransition) {
 		return nil
 	}
 	return err //nolint:wrapcheck // the test reads the ledger's own error

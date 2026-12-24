@@ -278,12 +278,13 @@ func insertEvent(ctx context.Context, tx pgx.Tx, account ledger.AccountID, e *ap
 		return err
 	}
 	var (
-		execID, units, price, fee, paidIn, filled, reference *string
-		brokerAt                                             *time.Time
+		execID, units, price, fee, feeIn, paidIn, filled, reference *string
+		brokerAt                                                    *time.Time
 	)
 	if e.Kind == app.EventFill {
-		id, currency := string(e.Fill.ID), e.Fill.Price.Currency().String()
-		execID, units, price, fee, paidIn, brokerAt = &id, &n[2], &n[3], &n[4], &currency, &e.Fill.At
+		id, currency, feeCurrency := string(e.Fill.ID), e.Fill.Price.Currency().String(), e.Fill.Fee.Currency().String()
+		execID, units, price, fee, feeIn, paidIn = &id, &n[2], &n[3], &n[4], &feeCurrency, &currency
+		brokerAt = storable(e.Fill.At)
 	} else if e.Reference != "" {
 		filled, reference = &n[5], &e.Reference
 		if !e.At.IsZero() {
@@ -293,25 +294,25 @@ func insertEvent(ctx context.Context, tx pgx.Tx, account ledger.AccountID, e *ap
 	_, err = tx.Exec(ctx, `
 		INSERT INTO execution.broker_event (
 			account_id, client_ref, received, event_key, kind, intent_id, broker_order_id, order_units, order_limit, currency,
-			execution_id, units, price, fee, fill_currency, filled, reference, broker_at, received_at)
+			execution_id, units, price, fee, fill_currency, filled, reference, broker_at, received_at, fee_currency)
 		SELECT $1, $2, COALESCE((SELECT max(received) FROM execution.broker_event WHERE account_id = $1 AND client_ref = $2), 0) + 1, $3, $4,
 			(SELECT intent_id FROM execution.placement WHERE account_id = $1 AND client_ref = $2), $5, $6::numeric, $7::numeric, $8,
-			$9, $10::numeric, $11::numeric, $12::numeric, $13, $14::numeric, $15, $16::timestamptz, $17::timestamptz
+			$9, $10::numeric, $11::numeric, $12::numeric, $13, $14::numeric, $15, $16::timestamptz, $17::timestamptz, $18
 		ON CONFLICT (account_id, client_ref, event_key) DO NOTHING`,
 		string(account), string(e.Ref), e.Key(), string(e.Kind), string(e.BrokerID), n[0], n[1], e.Limit.Currency().String(),
-		execID, units, price, fee, paidIn, filled, reference, brokerAt, at)
+		execID, units, price, fee, paidIn, filled, reference, brokerAt, at, feeIn)
 	if err != nil {
 		return fmt.Errorf("adding an event: %w", err)
 	}
 	return nil
 }
 
-// Waiting returns the events not booked yet.
-func (s *Store) Waiting(ctx context.Context) ([]app.Received, error) {
+// ToBook returns the events not booked yet.
+func (s *Store) ToBook(ctx context.Context) ([]app.Received, error) {
 	rows, err := s.db.Query(ctx, `
 		SELECT account_id, client_ref, received, kind, COALESCE(intent_id, ''), broker_order_id, order_units::text, order_limit::text, currency,
 			COALESCE(execution_id, ''), COALESCE(units::text, '0'), COALESCE(price::text, '0'), COALESCE(fee::text, '0'), COALESCE(fill_currency, ''),
-			COALESCE(filled::text, '0'), COALESCE(reference, ''), broker_at
+			COALESCE(filled::text, '0'), COALESCE(reference, ''), broker_at, COALESCE(fee_currency, '')
 		FROM execution.broker_event WHERE outcome = '' ORDER BY received_at, client_ref, received`)
 	if err != nil {
 		return nil, fmt.Errorf("listing the waiting events: %w", err)
@@ -323,16 +324,16 @@ func (s *Store) Waiting(ctx context.Context) ([]app.Received, error) {
 	return out, nil
 }
 
-// scanReceived reads one row of Waiting.
+// scanReceived reads one row of ToBook.
 func scanReceived(row pgx.CollectableRow) (app.Received, error) {
 	var (
-		r                                      app.Received
-		units, limit, currency, paidIn, filled string
-		f                                      fillRow
-		brokerAt                               *time.Time
+		r                                             app.Received
+		units, limit, currency, paidIn, feeIn, filled string
+		f                                             fillRow
+		brokerAt                                      *time.Time
 	)
 	err := row.Scan(&r.Account, &r.Ref, &r.Received, &r.Kind, &r.Intent, &r.BrokerID, &units, &limit, &currency,
-		&f.ID, &f.Units, &f.Price, &f.Fee, &paidIn, &filled, &r.Reference, &brokerAt)
+		&f.ID, &f.Units, &f.Price, &f.Fee, &paidIn, &filled, &r.Reference, &brokerAt, &feeIn)
 	if err != nil {
 		return app.Received{}, fmt.Errorf("scanning an event: %w", err)
 	}
@@ -349,11 +350,21 @@ func scanReceived(row pgx.CollectableRow) (app.Received, error) {
 		f.At = r.At
 		d.currency = decode(d, paidIn, kernel.ParseCurrency)
 		r.Fill, r.At = f.fill(d), time.Time{}
+		r.Fill.Fee = d.moneyIn(f.Fee, feeIn)
 	}
 	if d.err != nil {
 		return app.Received{}, fmt.Errorf("%w: %w", app.ErrCorrupt, d.err)
 	}
 	return r, nil
+}
+
+// moneyIn is money in the currency, which is none when the row names none.
+func (d *decoder) moneyIn(s, currency string) kernel.Money {
+	var in kernel.Currency
+	if currency != "" {
+		in = decode(d, currency, kernel.ParseCurrency)
+	}
+	return kernel.NewMoney(decode(d, s, kernel.ParseDecimal), in)
 }
 
 // Booked records what became of an event, once.

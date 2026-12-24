@@ -1036,6 +1036,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-e6935ce9cd43
   - type: implements
+    from: SYM-a1-internal-ask-app-ask-asker-caller
+    to: REQ-decision-d231-2-core-assembles-what-a-model-sees
+    created_at: 2026-12-23T10:13:56.925Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e62b8152063
+  - type: covered_by
+    from: SYM-a1-internal-ask-app-ask-asker-caller
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:13:56.939Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-097ac23b5da2
+  - type: implements
     from: SYM-m1-execution-brokertest-brokertest-broker-rejectnext
     to: REQ-execution-simulated-broker
     created_at: 2026-12-22T23:17:24.380Z
@@ -1119,3 +1133,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0f586b6a248c
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-voidapprovals
+    to: REQ-fiefs-voided-approval-stored
+    created_at: 2026-12-23T22:09:36.908Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21f957b3fbca
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-voidapprovals
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T22:09:36.924Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e23612e1857

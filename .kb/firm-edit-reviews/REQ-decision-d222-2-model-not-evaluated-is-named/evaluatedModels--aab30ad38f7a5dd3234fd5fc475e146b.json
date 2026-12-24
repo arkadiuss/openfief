@@ -4,10 +4,10 @@
   "sourceFile": "internal/views/ui/askevalnote.go",
   "symbol": "evaluatedModels",
   "verdict": "keeps",
-  "note": "A model no full run covered is still named not evaluated; evaluatedModels only skips the opinions set's rows, which never count for the eval. Reviewed and approved by the author in chat with the orchestrator, 2026-11-22.",
+  "note": "Still the models, by name on any host, that a full run of the eval covered with a verdict, so one not covered is named as not evaluated; only its loop moved into evaluatedIn.",
   "statementHash": "sha256:d875955bac84293032d73b9343b0aeba82f8011f457c1b5b7ca8a7f8ac7bc0f4",
-  "codeHash": "sha256:83bbf838ee0a4b0c7f2fbf569df61557eb2fe4e4bab36e88dcec4de8502d8995",
-  "startLine": 69,
-  "endLine": 69,
-  "recordedAt": "2026-11-22T14:57:00.045Z"
+  "codeHash": "sha256:b7b3e26f7a7067bd81519158ebc7b31870f0010faa44f7b9c5401fd7ed471e1f",
+  "startLine": 143,
+  "endLine": 153,
+  "recordedAt": "2026-12-23T16:34:32.605Z"
 }

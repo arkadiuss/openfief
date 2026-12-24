@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d203-1-ask-box-model",
+  "sourceFile": "internal/ask/app/ports.go",
+  "symbol": "CallOutcome",
+  "verdict": "keeps",
+  "note": "Names how a tool call ended, for the bench's trace in memory; it carries no question or answer and is not logged. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:bb8706bd250ed2bbd545fa2ef12231fb41c175ab7eb71482125238d1ee7704f9",
+  "codeHash": "sha256:60f9b296d34004c325b4d5d373a790a6511194d5eeee22a27f362381fe90e099",
+  "startLine": 96,
+  "endLine": 96,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

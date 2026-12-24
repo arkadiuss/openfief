@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d218-1-go-harness-goeval-scorers",
+  "sourceFile": "tools/askbench/scorers.go",
+  "symbol": "showsCards",
+  "verdict": "keeps",
+  "note": "Only the card type changed; this OpenFief scorer checks the same cards. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:40b0233c0e519e7fb69ed061c962dc0b71e96a75e22532ce825e114e799ed480",
+  "codeHash": "sha256:4a74fd7c10190ee433aef50c8d3f91787ef0896f48d03464780489699990b54e",
+  "startLine": 430,
+  "endLine": 441,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

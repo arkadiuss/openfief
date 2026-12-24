@@ -1210,3 +1210,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7e2f92b3e031
+  - type: depends_on
+    from: REQ-fiefs-latest-quote
+    to: REQ-decision-d278-1-latest-quote-is-the-latest-price
+    created_at: 2026-12-23T20:50:38.432Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f40c48cc1b81
+  - type: depends_on
+    from: REQ-fiefs-latest-quote
+    to: REQ-decision-d278-2-last-close-outside-a-session
+    created_at: 2026-12-23T20:50:56.141Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d15271f48dca
+  - type: depends_on
+    from: REQ-fiefs-latest-quote
+    to: REQ-decision-d278-3-last-close-in-a-session-without-a-quote
+    created_at: 2026-12-23T20:51:09.488Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8cc00d8ffeaf
+  - type: depends_on
+    from: REQ-fiefs-latest-quote
+    to: REQ-decision-d278-5-five-trading-days-old-is-no-quote
+    created_at: 2026-12-23T20:51:46.646Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89b1c3ab34d5

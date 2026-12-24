@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d218-1-go-harness-goeval-scorers",
+  "sourceFile": "tools/askbench/toolcalls.go",
+  "symbol": "pickAlternative",
+  "verdict": "keeps",
+  "note": "Only the call type changed; it picks the same alternative. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:40b0233c0e519e7fb69ed061c962dc0b71e96a75e22532ce825e114e799ed480",
+  "codeHash": "sha256:db8169a77aedf5d026e993e04054ab5bbd8589ee26c04625396487dc222cdb0d",
+  "startLine": 179,
+  "endLine": 195,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

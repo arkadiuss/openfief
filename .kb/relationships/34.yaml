@@ -959,20 +959,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-de832458af6b
   - type: implements
-    from: SYM-ask-model-ask-connect-go-unimplemented-ask-model-service-handler-generate-ask
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:40:41.141Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-530beb880637
-  - type: covered_by
-    from: SYM-ask-model-ask-connect-go-unimplemented-ask-model-service-handler-generate-ask
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:40:41.183Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-86327e52a004
-  - type: implements
     from: SYM-viewers-internal-identity-app-people-auth-storeviewerregistration
     to: REQ-identity-viewer-enrolls-own-passkey
     created_at: 2026-11-13T20:10:57.248Z
@@ -1204,6 +1190,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-cbfd1b0e7a35
   - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-withheld-get-data
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:44:36.763Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b670a100cc95
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-withheld-get-data
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:44:36.780Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f845d1902eb
+  - type: implements
     from: SYM-m1-execution-rules-turnover-total
     to: REQ-execution-rule-types
     created_at: 2026-12-23T11:41:46.928Z
@@ -1231,3 +1231,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-65594471283f
+  - type: depends_on
+    from: REQ-execution-owner-settles
+    to: REQ-decision-d279-4-nothing-released-on-a-timer
+    created_at: 2026-12-23T20:53:12.069Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f2766e16dce
+  - type: depends_on
+    from: REQ-execution-owner-settles
+    to: REQ-decision-d279-5-owner-settles-at-what-is-booked
+    created_at: 2026-12-23T20:53:25.713Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b8fdc9cbaf49
+  - type: depends_on
+    from: REQ-execution-owner-settles
+    to: REQ-decision-d279-6-settling-is-the-one-exception
+    created_at: 2026-12-23T20:53:37.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d7cd7999ec7
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-recheck-test-testrulesthatchangedmeanwhiledecidenothing
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:41:13.749Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9686e60d3ee9

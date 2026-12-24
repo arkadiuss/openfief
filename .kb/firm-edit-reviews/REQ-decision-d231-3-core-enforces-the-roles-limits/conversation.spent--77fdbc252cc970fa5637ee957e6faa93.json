@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-3-core-enforces-the-roles-limits",
+  "sourceFile": "internal/ask/app/conversation.go",
+  "symbol": "conversation.spent",
+  "verdict": "keeps",
+  "note": "Says when the question's output tokens are used, which ends it before another call. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:3ee4a33fd4864ee3a3c85fb245b033d781128d87aa48c9b8984fdc3e01e1be18",
+  "codeHash": "sha256:ba26667ccb2377f82758d6804577f3ed3c01494348c4bbbec84ba75063eb2fd7",
+  "startLine": 74,
+  "endLine": 74,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

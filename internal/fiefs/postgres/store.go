@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"strconv"
 	"strings"
 	"time"
 
@@ -72,6 +73,28 @@ func (s *Store) InTx(ctx context.Context, fn func(ctx context.Context) error) er
 	return nil
 }
 
+// InTxWithin is InTx with no statement waiting longer than wait for a lock, and
+// none taking longer than all, whatever the connection's own timeouts say.
+func (s *Store) InTxWithin(ctx context.Context, wait, all time.Duration, fn func(ctx context.Context) error) error {
+	return s.InTx(ctx, func(ctx context.Context) error {
+		_, err := s.db.Exec(ctx, "SELECT set_config('lock_timeout', $1, true), set_config('statement_timeout', $2, true)",
+			strconv.FormatInt(wait.Milliseconds(), 10), strconv.FormatInt(all.Milliseconds(), 10))
+		if err != nil {
+			return fmt.Errorf("setting the timeouts: %w", err)
+		}
+		return fn(ctx)
+	})
+}
+
+// Now returns the database's clock, which goes on within a transaction.
+func (s *Store) Now(ctx context.Context) (time.Time, error) {
+	var at time.Time
+	if err := s.db.QueryRow(ctx, "SELECT clock_timestamp()").Scan(&at); err != nil {
+		return time.Time{}, fmt.Errorf("asking the database for its time: %w", err)
+	}
+	return at.UTC(), nil
+}
+
 // Insert stores a new fief, or fails with app.ErrFiefExists.
 func (s *Store) Insert(ctx context.Context, r *app.Record, at time.Time) error {
 	c, err := fiefColumns(&r.Fief)
@@ -81,10 +104,10 @@ func (s *Store) Insert(ctx context.Context, r *app.Record, at time.Time) error {
 	_, err = s.db.Exec(ctx, `
 		INSERT INTO fiefs.fief (
 			fief_id, agent_id, sleeve_id, thesis_id, version, state, mode, suspension, drawdown_limit, currency, lease, gains, ceiling,
-			reserved, cost, exit_reserve, shortfall, created_at, changed_at)
-		VALUES ($1, $2, $3, $4, 1, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $17)`,
+			reserved, cost, exit_reserve, shortfall, voided, created_at, changed_at)
+		VALUES ($1, $2, $3, $4, 1, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $18)`,
 		string(r.Fief.ID), string(r.Agent), string(r.Sleeve), r.Thesis, string(r.Fief.State), string(r.Fief.Mode), string(r.Fief.Suspension),
-		c.drawdown, c.currency, c.lease, string(r.Fief.Budget.Record().Gains), c.ceiling, c.reserved, c.cost, c.exit, c.shortfall, at)
+		c.drawdown, c.currency, c.lease, string(r.Fief.Budget.Record().Gains), c.ceiling, c.reserved, c.cost, c.exit, c.shortfall, string(r.Fief.Voided), at)
 	switch {
 	case violates(err, "fief_pkey"):
 		return app.ErrFiefExists
@@ -112,30 +135,74 @@ func (s *Store) LockSleeve(ctx context.Context, sleeve app.SleeveID) error {
 	return nil
 }
 
-// Leased adds up the leases of the sleeve's fiefs in currency c but except's.
-func (s *Store) Leased(ctx context.Context, sleeve app.SleeveID, c kernel.Currency, except fiefs.ID) (kernel.Money, error) {
-	var total string
+// Leased adds up the leases of the sleeve's fiefs in currency c but except's. The
+// fiefs' versions only ever rise, so their sum says whether any fief changed.
+func (s *Store) Leased(ctx context.Context, sleeve app.SleeveID, c kernel.Currency, except fiefs.ID) (app.Leases, error) {
+	var (
+		total string
+		out   app.Leases
+	)
 	err := s.db.QueryRow(ctx, `
-		SELECT COALESCE(sum(lease), 0)::text FROM fiefs.fief
-		WHERE sleeve_id = $1 AND currency = $2 AND fief_id <> $3
-			AND (state IN ('approved', 'active', 'suspended') OR (state = 'revoked' AND handed_over_at IS NULL))`,
-		string(sleeve), c.String(), string(except)).Scan(&total)
+		SELECT COALESCE(sum(lease) FILTER (WHERE currency = $2 AND fief_id <> $3
+				AND (state IN ('approved', 'active', 'suspended') OR (state = 'revoked' AND handed_over_at IS NULL))), 0)::text,
+			COALESCE(sum(version), 0)::text
+		FROM fiefs.fief WHERE sleeve_id = $1`,
+		string(sleeve), c.String(), string(except)).Scan(&total, &out.Changes)
 	if err != nil {
-		return kernel.Money{}, fmt.Errorf("adding up the leases: %w", err)
+		return app.Leases{}, fmt.Errorf("adding up the leases: %w", err)
 	}
-	m, err := kernel.ParseMoney(total, c)
-	if err != nil {
-		return kernel.Money{}, fmt.Errorf("%w: %w", app.ErrCorrupt, err)
+	if out.Total, err = kernel.ParseMoney(total, c); err != nil {
+		return app.Leases{}, fmt.Errorf("%w: %w", app.ErrCorrupt, err)
 	}
-	return m, nil
+	return out, nil
 }
 
-// InScope returns the fiefs a kill of scope reaches, by ID: those active, and
-// those suspended or revoked that may still have an order working.
+// Active reads the fief's state alone.
+func (s *Store) Active(ctx context.Context, id fiefs.ID) (bool, error) {
+	var active bool
+	if err := s.db.QueryRow(ctx, "SELECT EXISTS (SELECT FROM fiefs.fief WHERE fief_id = $1 AND state = 'active')", string(id)).Scan(&active); err != nil {
+		return false, fmt.Errorf("reading the fief's state: %w", err)
+	}
+	return active, nil
+}
+
+// Stop reads the fief's state alone, so nothing else its rows say keeps it from
+// being stopped. An approval is voided as fiefs.Fief.VoidApproval does.
+func (s *Store) Stop(ctx context.Context, id fiefs.ID, why fiefs.Suspension, at time.Time) (fiefs.State, bool, error) {
+	tag, err := s.db.Exec(ctx, `
+		UPDATE fiefs.fief SET version = version + 1, state = 'suspended', suspension = $2, changed_at = $3 WHERE fief_id = $1 AND state = 'active'`,
+		string(id), string(why), at)
+	if err != nil {
+		return "", false, fmt.Errorf("suspending the fief: %w", err)
+	}
+	changed := tag.RowsAffected() == 1
+	if !changed && why == fiefs.SuspensionKill {
+		tag, err = s.db.Exec(ctx, `
+			UPDATE fiefs.fief SET version = version + 1, state = 'proposed', voided = $2, mode = '', gains = '', ceiling = NULL, drawdown_limit = 0, changed_at = $3
+			WHERE fief_id = $1 AND state = 'approved'`, string(id), string(fiefs.VoidingKill), at)
+		if err != nil {
+			return "", false, fmt.Errorf("voiding the fief's approval: %w", err)
+		}
+		changed = tag.RowsAffected() == 1
+	}
+	var state fiefs.State
+	err = s.db.QueryRow(ctx, "SELECT state FROM fiefs.fief WHERE fief_id = $1", string(id)).Scan(&state)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return "", false, app.ErrUnknownFief
+	}
+	if err != nil {
+		return "", false, fmt.Errorf("reading the fief's state: %w", err)
+	}
+	return state, changed, nil
+}
+
+// InScope returns the fiefs a kill of scope reaches, by ID: those approved, whose
+// approval it voids, those active, and those suspended or revoked that may still
+// have an order working.
 func (s *Store) InScope(ctx context.Context, scope app.Scope) ([]fiefs.ID, error) {
 	rows, err := s.db.Query(ctx, `
 		SELECT fief_id FROM fiefs.fief
-		WHERE state IN ('active', 'suspended', 'revoked') AND handed_over_at IS NULL
+		WHERE state IN ('approved', 'active', 'suspended', 'revoked') AND handed_over_at IS NULL
 			AND ($1 = '' OR agent_id = $1) AND ($2 = '' OR sleeve_id = $2)
 		ORDER BY fief_id`, string(scope.Agent), string(scope.Sleeve))
 	if err != nil {

@@ -1,7 +1,7 @@
 ---
 title: The model's tools are the six read-only answerers, their arguments map to the commands, and a card becomes a tool result with no link or question
 status: active
-sourceFile: internal/views/ui/asktools_test.go
+sourceFile: internal/ask/app/ask_test.go
 verification_scope: unit
 origin:
   kind: agent

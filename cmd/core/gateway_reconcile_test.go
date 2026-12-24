@@ -44,7 +44,7 @@ func (f *gatewayFixture) runFor(t *testing.T, d time.Duration) {
 // findings returns what the latest comparison found, by kind and fief.
 func (f *gatewayFixture) findings(t *testing.T) string {
 	t.Helper()
-	latest, err := f.store.Latest(t.Context(), gatewayAccount)
+	latest, err := f.gatewayStore.Latest(t.Context(), gatewayAccount)
 	noErr(t, "reading the latest comparison", err)
 	found := latest.Last.Findings
 	out := make([]string, 0, len(found))
@@ -344,7 +344,7 @@ func TestReplicasDoNotConfirmForEachOther(t *testing.T) {
 	f.clock.pass(time.Minute)
 	f.run(t)
 	other := f.newReplica(t)
-	f.store.meanwhile = func() {
+	f.gatewayStore.meanwhile = func() {
 		f.clock.pass(30 * time.Second)
 		_, err := other.gateway.ReconcileAccount(t.Context(), gatewayAccount)
 		noErr(t, "comparing meanwhile", err)

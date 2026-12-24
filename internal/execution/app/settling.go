@@ -34,7 +34,7 @@ type Confirmed struct {
 // and hasn't reported yet stay reserved for their fills. It asks no rule, no
 // market data and no fees, so it goes through whatever else is down (D-248).
 //
-// The broker may confirm again, and otherwise (P-82): a newer confirmation
+// The broker may confirm again, and otherwise (D-279): a newer confirmation
 // corrects the one before it (execution.Order.Correct), and what it frees on top
 // is released, each unit once, however often the figure goes down and up. The
 // caller needn't know which of two comes first. One recorded before changes
@@ -47,7 +47,7 @@ func (l *BudgetLedger) ConfirmCancel(ctx context.Context, id execution.IntentID,
 	// when it is read back.
 	said.At = said.At.Truncate(time.Microsecond)
 	var out Confirmed
-	outcome, err := l.onIntent(ctx, id, func(_ context.Context, s *step, p *Placed) error {
+	outcome, err := l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error {
 		switch {
 		case p.Order == nil, !p.Order.Confirmed():
 			return s.cancel(p, c.Event, &said)
@@ -85,7 +85,7 @@ func (s *step) cancel(p *Placed, event execution.Event, c *execution.Confirmatio
 	if s.next, _, err = s.next.ReleaseUnfilled(p.Intent.Decision.Reservation, &left); err != nil {
 		return fmt.Errorf("releasing the unfilled part: %w", err)
 	}
-	s.changed = append(s.changed, Placed{Intent: p.Intent, Order: &order})
+	s.changed = append(s.changed, p.with(&order))
 	return nil
 }
 
@@ -126,7 +126,7 @@ func (s *step) correct(p *Placed, c *execution.Confirmation) (execution.Correcte
 		}
 	}
 	s.note, s.unmoved = "order.corrected", true
-	s.changed = append(s.changed, Placed{Intent: p.Intent, Order: &order})
+	s.changed = append(s.changed, p.with(&order))
 	return did, nil
 }
 
@@ -140,7 +140,7 @@ func (s *step) correct(p *Placed, c *execution.Confirmation) (execution.Correcte
 // one the order had no room and the fief no reservation for, so it suspends the
 // fief (D-247): when to settle is the caller's to decide.
 func (l *BudgetLedger) Settle(ctx context.Context, id execution.IntentID) (Outcome, error) {
-	return l.onIntent(ctx, id, func(_ context.Context, s *step, p *Placed) error {
+	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error {
 		if p.Order == nil {
 			return ErrNoOrder
 		}
@@ -156,7 +156,7 @@ func (l *BudgetLedger) Settle(ctx context.Context, id execution.IntentID) (Outco
 // (D-249), once the caller has compared them. One that is recorded already
 // changes nothing.
 func (l *BudgetLedger) Reconcile(ctx context.Context, id execution.IntentID) (Outcome, error) {
-	return l.onIntent(ctx, id, func(_ context.Context, s *step, p *Placed) error {
+	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error {
 		if p.Order == nil {
 			return ErrNoOrder
 		}
@@ -182,7 +182,7 @@ type SettledAtBooked struct {
 }
 
 // SettleAtBooked settles a cancelled order at what is booked though fills its
-// cancel confirmed never came (execution.Order.SettleAtBooked, P-82): it ends as
+// cancel confirmed never came (execution.Order.SettleAtBooked, D-279): it ends as
 // Settle ends one, and the rest of its reservation is released. Only the owner
 // does: ownerSession is the ID of their session, which the caller authenticated,
 // and it fails with fiefs.ErrOwnerNeeded without, and with
@@ -194,7 +194,7 @@ func (l *BudgetLedger) SettleAtBooked(ctx context.Context, id execution.IntentID
 		return SettledAtBooked{}, fmt.Errorf("settling an order: %w", err)
 	}
 	var out SettledAtBooked
-	out.Outcome, err = l.onIntent(ctx, id, func(_ context.Context, s *step, p *Placed) error {
+	out.Outcome, err = l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error {
 		if p.Order == nil {
 			return ErrNoOrder
 		}
@@ -204,7 +204,7 @@ func (l *BudgetLedger) SettleAtBooked(ctx context.Context, id execution.IntentID
 		}
 		out.Settlement = found
 		s.note, s.session = "order.settled_at_booked", ownerSession
-		next := Placed{Intent: p.Intent, Order: &order}
+		next := p.with(&order)
 		if p.Intent.State == execution.StateReleased && order.Filled().IsZero() {
 			// Released already, before the broker confirmed more: nothing is left to end.
 			s.unmoved, s.changed = true, append(s.changed, next)

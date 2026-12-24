@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"strconv"
 
 	"github.com/arkadiuss/openfief/internal/execution"
 	"github.com/arkadiuss/openfief/internal/fiefs"
@@ -17,8 +18,16 @@ import (
 // account has a trading connection now, which decides the modes it can have.
 // Moving out of manual fails with execution.ErrIntentWaits while an intent
 // awaits the owner; the fief's lock keeps one from being reserved meanwhile.
+//
+// An approval is used once (D-276), here and in ChangeSettings and Reapprove: the
+// same change on it again changes nothing, whatever became of the fief since, and
+// another one fails with fiefsapp.ErrApprovalUsed.
 func (l *BudgetLedger) ChangeMode(ctx context.Context, fief fiefs.ID, to fiefs.Mode, account fiefs.Connection, by fiefs.Approval) (Outcome, error) {
+	d := &fiefsapp.Decision{Event: fiefs.EventChangeMode, Approval: by, Connection: account, Asked: fiefsapp.Asked(string(to))}
 	return l.change(ctx, fief, func(ctx context.Context, s *step) error {
+		if done, err := l.decided(ctx, s, d); done != nil || err != nil {
+			return err
+		}
 		open, err := l.store.Open(ctx, fief)
 		if err != nil {
 			return fmt.Errorf("reading the fief's open intents: %w", err)
@@ -28,7 +37,7 @@ func (l *BudgetLedger) ChangeMode(ctx context.Context, fief fiefs.ID, to fiefs.M
 			return fmt.Errorf("the fief: %w", err)
 		}
 		s.next = next
-		s.decide(&fiefsapp.Decision{Event: fiefs.EventChangeMode, Approval: by, Connection: account})
+		s.decide(d)
 		for i := range moved {
 			// Only an intent not yet routed moves, so it has no order.
 			s.changed = append(s.changed, Placed{Intent: moved[i]})
@@ -41,10 +50,14 @@ func (l *BudgetLedger) ChangeMode(ctx context.Context, fief fiefs.ID, to fiefs.M
 // the owner's approval by when it loosens one (fiefs.Fief.ChangeSettings,
 // D-265). A narrowed drawdown limit needs the fief's peak and value, which are
 // read here: a fief already past it is suspended at once, and the check says to
-// raise an attention item.
+// raise an attention item. A repeated change has no check.
 func (l *BudgetLedger) ChangeSettings(ctx context.Context, fief fiefs.ID, to *fiefs.Settings, by fiefs.Approval) (Outcome, fiefs.DrawdownCheck, error) {
 	var check fiefs.DrawdownCheck
+	d := &fiefsapp.Decision{Event: fiefs.EventChangeSettings, Approval: by, Asked: askedSettings(to)}
 	out, err := l.change(ctx, fief, func(ctx context.Context, s *step) error {
+		if done, err := l.decided(ctx, s, d); done != nil || err != nil {
+			return err
+		}
 		// Without them the domain still takes every change that doesn't need them.
 		var now *fiefs.Valuation
 		v, unvalued := l.money.Valuation(ctx, s.was)
@@ -57,7 +70,7 @@ func (l *BudgetLedger) ChangeSettings(ctx context.Context, fief fiefs.ID, to *fi
 		}
 		check = found
 		s.next = next
-		s.decide(&fiefsapp.Decision{Event: fiefs.EventChangeSettings, Approval: by})
+		s.decide(d)
 		return nil
 	})
 	if err != nil {
@@ -68,91 +81,79 @@ func (l *BudgetLedger) ChangeSettings(ctx context.Context, fief fiefs.ID, to *fi
 
 // Suspend suspends an active fief for the cause why, as the drawdown limit and
 // reconciliation will ask. A fief that isn't active keeps its state and its
-// cause.
+// cause; one stopped already has what is left of its agent's intents released.
+// Rows that can't be read keep no fief from being suspended (stop).
 func (l *BudgetLedger) Suspend(ctx context.Context, fief fiefs.ID, why fiefs.Suspension) (Outcome, error) {
-	return l.change(ctx, fief, func(_ context.Context, s *step) error {
-		if s.was.Fief.State != fiefs.StateActive {
-			s.same = true
-			return nil
-		}
-		next, err := s.was.Fief.Suspend(why)
+	return l.stop(ctx, fief, why, func(_ context.Context, s *step) error { return s.suspend(why) })
+}
+
+// stop runs do, which takes the fief's authority for the cause why. When the fief's
+// rows can't be read, or take no change, the fief is stopped by its state alone
+// (Fiefs.Stop): its intents and reservations stay as they are, and are released
+// when it is stopped again after a repair. It gives the orders to cancel either way.
+func (l *BudgetLedger) stop(ctx context.Context, fief fiefs.ID, why fiefs.Suspension, do stepFunc) (Outcome, error) {
+	out, err := l.change(ctx, fief, do)
+	if err == nil || !unreadable(err) || errors.Is(err, fiefsapp.ErrUnknownFief) {
+		return out, err
+	}
+	state, err := l.stopUnread(ctx, fief, why)
+	if err != nil {
+		return Outcome{}, fmt.Errorf("stopping a fief that can't be read: %w", err)
+	}
+	return Outcome{Fief: state, OpenOrders: l.openOrders(ctx, fief)}, nil
+}
+
+// stopUnread stops the fief by its state alone, with its event, and returns the
+// state it is in then.
+func (l *BudgetLedger) stopUnread(ctx context.Context, fief fiefs.ID, why fiefs.Suspension) (fiefs.State, error) {
+	var state fiefs.State
+	err := l.fiefs.InTx(ctx, func(ctx context.Context) error {
+		at, err := l.now(ctx)
 		if err != nil {
-			return fmt.Errorf("the fief: %w", err)
+			return err
 		}
-		s.next, s.event = next, string(fiefs.EventSuspend)
-		return nil
+		var changed bool
+		if state, changed, err = l.fiefs.Stop(ctx, fief, why, at); err != nil || !changed {
+			return err //nolint:wrapcheck // the caller says what failed
+		}
+		e := fiefsapp.Event{Kind: "fief." + string(fiefs.EventSuspend), Fief: fief, At: at}
+		if state == fiefs.StateProposed {
+			e.Kind, e.Voiding = "fief."+string(fiefs.EventVoidApproval), fiefs.VoidingKill
+		}
+		return l.publish(ctx, []fiefsapp.Event{e})
 	})
+	return state, err //nolint:wrapcheck // the caller says what failed
 }
 
-// ErrKillNotStored reports a kill that couldn't be stored, so it doesn't stand,
-// whatever fiefs it suspended.
-var ErrKillNotStored = errors.New("the kill isn't stored")
-
-// Kill suspends every active fief in scope and says, for each fief in it, which
-// orders to cancel (D-245). It sells nothing. Each fief is a transaction of its
-// own, so one that fails, as one whose rows can't be read does, keeps none of the
-// others going: the error names those that failed. Their orders are in the
-// outcomes all the same, read apart from the fief, so the caller has every
-// outcome's orders cancelled whatever the error. Killing again is safe.
-//
-// The kill is stored first, in a transaction of its own, and stands until
-// ClearKill, whatever its scope (P-86): no fief in it is approved, activated or
-// reapproved, no intent of one is reserved and none of an agent's is routed
-// meanwhile, so a fief that this doesn't find active can't become so. A scope of
-// an agent and a sleeve at once fails with fiefsapp.ErrInvalidScope. One that
-// isn't stored fails with ErrKillNotStored, and has to be repeated.
-func (l *BudgetLedger) Kill(ctx context.Context, scope fiefsapp.Scope) (map[fiefs.ID]Outcome, error) {
-	if err := scope.Check(); err != nil {
-		return nil, fmt.Errorf("killing: %w", err)
-	}
-	var failed []error
-	// One that can't be stored still suspends the fiefs it finds.
-	if err := l.setKill(ctx, &fiefsapp.KillChange{Scope: scope, Stands: true, At: l.now().UTC()}); err != nil {
-		failed = append(failed, fmt.Errorf("%w: %w", ErrKillNotStored, err))
-	}
-	ids, err := l.fiefs.InScope(ctx, scope)
+// openOrders returns the orders of a fief whose authority is taken, or one with no
+// intent when they can't be read (OpenOrders.NotListed): that keeps no fief from
+// being stopped. It is a savepoint in a transaction, so it undoes nothing either.
+func (l *BudgetLedger) openOrders(ctx context.Context, fief fiefs.ID) OpenOrders {
+	var open OpenOrders
+	err := l.fiefs.InTx(ctx, func(ctx context.Context) error {
+		var err error
+		open, err = l.store.OpenOrders(ctx, fief)
+		return err //nolint:wrapcheck // it is told by what is listed
+	})
 	if err != nil {
-		return nil, fmt.Errorf("killing: %w", errors.Join(append(failed, err)...))
+		return OpenOrders{NotListed: []OpenOrder{{}}}
 	}
-	out := make(map[fiefs.ID]Outcome, len(ids))
-	for _, id := range ids {
-		killed, err := l.Suspend(ctx, id, fiefs.SuspensionKill)
-		if err != nil {
-			var unlisted error
-			killed.OpenOrders, unlisted = l.openOrders(ctx, id)
-			failed = append(failed, fmt.Errorf("killing fief %s: %w", id, errors.Join(err, unlisted)))
-		}
-		out[id] = killed
-	}
-	return out, errors.Join(failed...)
+	return open
 }
 
-// openOrders returns the orders of a fief that couldn't be suspended. The kill
-// stands by then, so its agent gets no other.
-func (l *BudgetLedger) openOrders(ctx context.Context, fief fiefs.ID) (OpenOrders, error) {
-	open, err := l.store.OpenOrders(ctx, fief)
+// suspend suspends the fief if it is active, and changes nothing otherwise but
+// what halt still releases.
+func (s *step) suspend(why fiefs.Suspension) error {
+	s.sweeps = true
+	if s.was.Fief.State != fiefs.StateActive {
+		s.same = true
+		return nil
+	}
+	next, err := s.was.Fief.Suspend(why)
 	if err != nil {
-		return OpenOrders{NotListed: []OpenOrder{{}}}, fmt.Errorf("reading its open orders: %w", err)
+		return fmt.Errorf("the fief: %w", err)
 	}
-	return open, nil
-}
-
-// ClearKill ends the kill of the scope on the owner's approval by, and no other:
-// a fief under two stays killed until both are cleared. It activates no fief: each
-// stays suspended until the owner approves it again (Reapprove), which is another
-// approval. It fails with fiefsapp.ErrFiefActive while a fief in the scope is still
-// active, which a kill that failed for it leaves behind. With no such kill it
-// changes nothing.
-func (l *BudgetLedger) ClearKill(ctx context.Context, scope fiefsapp.Scope, by fiefs.Approval) error {
-	if by == "" {
-		return fmt.Errorf("clearing a kill: %w", fiefs.ErrApprovalNeeded)
-	}
-	if err := scope.Check(); err != nil {
-		return fmt.Errorf("clearing a kill: %w", err)
-	}
-	if err := l.setKill(ctx, &fiefsapp.KillChange{Scope: scope, Approval: by, At: l.now().UTC()}); err != nil {
-		return fmt.Errorf("clearing a kill: %w", err)
-	}
+	s.next, s.event = next, string(fiefs.EventSuspend)
 	return nil
 }
 
@@ -187,7 +188,11 @@ func (l *BudgetLedger) HandOver(ctx context.Context, fief fiefs.ID) (fiefs.Holdi
 			return fmt.Errorf("reading the fief's open intents: %w", err)
 		}
 		s.same = !s.was.Fief.HandedOverAt.IsZero()
-		if s.next, held, err = s.was.Fief.HandOver(l.now().UTC(), ordersOf(open)); err != nil {
+		at, err := l.now(ctx)
+		if err != nil {
+			return err
+		}
+		if s.next, held, err = s.was.Fief.HandOver(at, ordersOf(open)); err != nil {
 			return fmt.Errorf("the fief: %w", err)
 		}
 		s.lots, s.event = nil, "hand_over"
@@ -209,32 +214,21 @@ func (l *BudgetLedger) HandOver(ctx context.Context, fief fiefs.ID) (fiefs.Holdi
 //
 // No intent waits then: what suspended the fief released its agent's, and a
 // sell-all's still open fails it with fiefs.ErrNotSettled. While a kill stands over
-// the fief it fails with fiefsapp.ErrKilled (P-86).
+// the fief it fails with fiefsapp.ErrKilled (D-275).
 func (l *BudgetLedger) Reapprove(ctx context.Context, fief fiefs.ID, r *fiefs.Reactivation) (kernel.Money, error) {
 	var rest kernel.Money
-	_, err := l.change(ctx, fief, func(ctx context.Context, s *step) error {
-		open, err := l.store.Open(ctx, fief)
+	d := &fiefsapp.Decision{Event: fiefs.EventReapprove, Approval: r.Approval, Connection: r.Account, Asked: askedReactivation(r)}
+	_, err := l.authorize(ctx, fief, func(ctx context.Context, s *step) error {
+		done, err := l.decided(ctx, s, d)
 		if err != nil {
-			return fmt.Errorf("reading the fief's open intents: %w", err)
+			return err
 		}
-		now, err := l.money.Valuation(ctx, s.was)
-		if err != nil {
-			return fmt.Errorf("valuing the fief: %w", err)
+		if done == nil {
+			err = l.reactivate(ctx, s, r, d)
+			done = &fiefsapp.StoredDecision{Decision: *d}
 		}
-		asked := *r
-		asked.Now = &now
-		next, did, err := s.was.Fief.ReapproveWith(&asked, ordersOf(open))
-		if err != nil {
-			return fmt.Errorf("the fief: %w", err)
-		}
-		if r.TopUp.Sign() > 0 {
-			if err := l.money.CheckTopUp(ctx, s.was); err != nil {
-				return fmt.Errorf("topping up: %w", err)
-			}
-		}
-		s.next, rest, s.value = next, did.Rest, fiefsapp.ValueAround(&now, &did.Now)
-		s.decide(&fiefsapp.Decision{Event: fiefs.EventReapprove, Approval: r.Approval, Connection: r.Account})
-		return nil
+		rest = done.Rest
+		return err
 	})
 	if err != nil {
 		return kernel.Money{}, err
@@ -242,17 +236,61 @@ func (l *BudgetLedger) Reapprove(ctx context.Context, fief fiefs.ID, r *fiefs.Re
 	return rest, nil
 }
 
-// setKill stores k with its event, unless the kill is so already.
-func (l *BudgetLedger) setKill(ctx context.Context, k *fiefsapp.KillChange) error {
-	return l.fiefs.InTx(ctx, func(ctx context.Context) error { //nolint:wrapcheck // the caller says what failed
-		changed, err := l.fiefs.SetKill(ctx, k)
-		if err != nil || !changed {
-			return err //nolint:wrapcheck // the caller says what failed
+// reactivate makes the step the reactivation r, as the decision d, whose Rest it
+// sets.
+func (l *BudgetLedger) reactivate(ctx context.Context, s *step, r *fiefs.Reactivation, d *fiefsapp.Decision) error {
+	open, err := l.store.Open(ctx, s.was.Fief.ID)
+	if err != nil {
+		return fmt.Errorf("reading the fief's open intents: %w", err)
+	}
+	now, err := l.money.Valuation(ctx, s.was)
+	if err != nil {
+		return fmt.Errorf("valuing the fief: %w", err)
+	}
+	asked := *r
+	asked.Now = &now
+	next, did, err := s.was.Fief.ReapproveWith(&asked, ordersOf(open))
+	if err != nil {
+		return fmt.Errorf("the fief: %w", err)
+	}
+	if r.TopUp.Sign() > 0 {
+		if err = l.money.CheckTopUp(ctx, s.was); err != nil {
+			return fmt.Errorf("topping up: %w", err)
 		}
-		kind := "kill.cleared"
-		if k.Stands {
-			kind = "kill.stands"
-		}
-		return l.publish(ctx, []fiefsapp.Event{{Kind: kind, Scope: k.Scope, Approval: k.Approval, At: k.At}})
-	})
+	}
+	s.next, s.value = next, fiefsapp.ValueAround(&now, &did.Now)
+	d.Rest = did.Rest
+	s.decide(d)
+	return nil
+}
+
+// decided returns the decision stored on d's approval when it is d itself, and
+// makes the step change nothing then, or nil when the approval is still unused.
+func (l *BudgetLedger) decided(ctx context.Context, s *step, d *fiefsapp.Decision) (*fiefsapp.StoredDecision, error) {
+	if d.Approval == "" {
+		return nil, nil //nolint:nilnil // the function says nil for none
+	}
+	stored, err := l.fiefs.Decided(ctx, d.Approval)
+	if err != nil {
+		return nil, fmt.Errorf("reading what the approval decided: %w", err)
+	}
+	if done, err := d.Repeats(s.was.Fief.ID, stored); !done || err != nil {
+		return nil, err //nolint:wrapcheck // it says what is wrong with the approval
+	}
+	s.same = true
+	return stored, nil
+}
+
+// askedSettings returns to as a decision keeps what was asked for.
+func askedSettings(to *fiefs.Settings) string {
+	return fiefsapp.Asked(string(to.Gains), fiefsapp.AskedMoney(to.Ceiling), to.DrawdownLimit.String())
+}
+
+// askedReactivation is askedSettings for all r sets.
+func askedReactivation(r *fiefs.Reactivation) string {
+	settings := "kept"
+	if r.Settings != nil {
+		settings = askedSettings(r.Settings)
+	}
+	return fiefsapp.Asked(string(r.Mode), settings, fiefsapp.AskedMoney(r.TopUp), strconv.FormatBool(r.Restore))
 }

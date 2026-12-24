@@ -10,19 +10,19 @@ import (
 	"github.com/datar-psa/goeval/api"
 	"github.com/datar-psa/goeval/heuristic"
 
+	askapp "github.com/arkadiuss/openfief/internal/ask/app"
 	"github.com/arkadiuss/openfief/internal/kernel"
-	"github.com/arkadiuss/openfief/internal/views/ui"
 )
 
 // canonicalCalls returns the calls with each one's arguments in their canonical
 // form, today being the latest valued day: an argument the model left out, gave
 // as null or gave as an empty text holds its documented default, so a call that
-// gives an argument its default is the call without it (ui.AskArgDefaults, the
+// gives an argument its default is the call without it (argDefaults, the
 // tools' own description of what leaving an argument out means). The report
 // keeps the calls as the model wrote them; only the comparison with a case's
 // expected calls reads these. Arguments that are not a JSON object are kept.
-func canonicalCalls(calls []ui.AskRunCall, today kernel.Date) []ui.AskRunCall {
-	out := make([]ui.AskRunCall, len(calls))
+func canonicalCalls(calls []askapp.Call, today kernel.Date) []askapp.Call {
+	out := make([]askapp.Call, len(calls))
 	for i, c := range calls {
 		out[i] = c
 		out[i].Args = canonicalArgs(c.Name, c.Args, today)
@@ -32,10 +32,10 @@ func canonicalCalls(calls []ui.AskRunCall, today kernel.Date) []ui.AskRunCall {
 
 // canonicalArgs returns raw, a tool's arguments, with each argument the tool
 // has a default for set to it where it is missing, null or empty text, unless
-// the call gives an argument that replaces it (ui.AskArgReplacedBy): a value
+// the call gives an argument that replaces it (argReplacedBy): a value
 // asked over a period has no date.
 func canonicalArgs(tool, raw string, today kernel.Date) string {
-	defaults := ui.AskArgDefaults(tool, today)
+	defaults := argDefaults(tool, today)
 	if len(defaults) == 0 {
 		return raw
 	}
@@ -43,7 +43,7 @@ func canonicalArgs(tool, raw string, today kernel.Date) string {
 	if !ok {
 		return raw
 	}
-	replaced := ui.AskArgReplacedBy(tool)
+	replaced := argReplacedBy(tool)
 	for key, def := range defaults {
 		if given(args, key) || slices.ContainsFunc(replaced[key], func(other string) bool { return given(args, other) }) {
 			continue
@@ -79,11 +79,11 @@ func argsObject(raw string) (map[string]any, bool) {
 
 // calls returns the run's tool calls in their canonical form, which the
 // expected calls are compared with.
-func (d *RunData) calls() []ui.AskRunCall { return canonicalCalls(d.Run.Calls, d.Today) }
+func (d *RunData) calls() []askapp.Call { return canonicalCalls(d.Run.Calls, d.Today) }
 
 // toAPICalls maps the loop's trace to goeval's tool calls, keeping each call's
 // arguments as given.
-func toAPICalls(calls []ui.AskRunCall) []api.ToolCall {
+func toAPICalls(calls []askapp.Call) []api.ToolCall {
 	out := make([]api.ToolCall, 0, len(calls))
 	for _, c := range calls {
 		out = append(out, api.ToolCall{Name: c.Name, Arguments: json.RawMessage(c.Args)})
@@ -121,7 +121,7 @@ func toolCallScorer(d *RunData) *scorer {
 // and the tools whose card it must show: the case's own, or those of the
 // alternative the model went for. That is the first alternative every call of
 // which was made, else the one with the most calls made, the first on a tie.
-func (c *Case) expectation(made []ui.AskRunCall) Alternative {
+func (c *Case) expectation(made []askapp.Call) Alternative {
 	alts := c.Expect.Alternatives
 	if len(alts) == 0 {
 		return Alternative{Calls: c.Expect.Calls, Cards: c.Cards}
@@ -146,17 +146,17 @@ func (c *Case) expectation(made []ui.AskRunCall) Alternative {
 
 // callMade reports whether the model made the expected call, or one of its
 // alternatives, with arguments that match.
-func callMade(e *ExpectedCall, made []ui.AskRunCall) bool {
+func callMade(e *ExpectedCall, made []askapp.Call) bool {
 	if len(e.AnyOf) > 0 {
 		return slices.ContainsFunc(e.AnyOf, func(a ExpectedCall) bool { return callMade(&a, made) })
 	}
-	return slices.ContainsFunc(made, func(m ui.AskRunCall) bool { return m.Name == e.Tool && argsMatchRaw(e, m.Args) })
+	return slices.ContainsFunc(made, func(m askapp.Call) bool { return m.Name == e.Tool && argsMatchRaw(e, m.Args) })
 }
 
 // expectedOf turns a case's expected calls into goeval's. A call with
 // alternatives becomes the first alternative the model made, or the first when
 // it made none, so the scorer asks for the one the model went for.
-func expectedOf(calls []ExpectedCall, made []ui.AskRunCall) []api.ToolCall {
+func expectedOf(calls []ExpectedCall, made []askapp.Call) []api.ToolCall {
 	out := make([]api.ToolCall, 0, len(calls))
 	for i := range calls {
 		c := &calls[i]
@@ -176,7 +176,7 @@ func expectedOf(calls []ExpectedCall, made []ui.AskRunCall) []api.ToolCall {
 
 // pickAlternative returns the first alternative the model made a call for, one
 // whose arguments match; else the first whose tool it called; else the first.
-func pickAlternative(alternatives []ExpectedCall, made []ui.AskRunCall) *ExpectedCall {
+func pickAlternative(alternatives []ExpectedCall, made []askapp.Call) *ExpectedCall {
 	for i := range alternatives {
 		for _, m := range made {
 			if m.Name == alternatives[i].Tool && argsMatchRaw(&alternatives[i], m.Args) {

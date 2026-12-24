@@ -175,4 +175,12 @@ message GenerateResponse {
   repeated ToolCall tool_calls = 2;
   FinishReason finish_reason = 3;
   Usage usage = 4;
+  // Where the model was served (D-225): the base URL of the server the
+  // plugin called, as scheme, host and path with no credentials or query,
+  // such as "https://openrouter.ai/api/v1", and at OpenRouter the hosts the
+  // entry is pinned to, by their provider slugs, in order; empty when it is
+  // not pinned. The Ask box names a model evaluated for opinions only on the
+  // host it passed the opinions eval on. A plugin that sets neither reads as served from an unknown host.
+  string base_url = 5;
+  repeated string hosts = 6;
 }

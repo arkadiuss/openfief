@@ -24,8 +24,8 @@ const (
 	dbPatience = 2 * time.Second
 )
 
-// Kill kills the scope (BudgetLedger.Kill) and has every order of the fiefs in it
-// cancelled that is open by now, the owner's sales too: those the ledger lists,
+// Kill kills the scope (BudgetLedger.KillEach) and has every order of the fiefs
+// in it cancelled that is open by now, the owner's sales too: those the ledger lists,
 // and those the broker lists with a reference of theirs. The broker is asked at
 // once, on every account by itself, whatever the ledger knows and without waiting
 // for it. So the kill cancels while the ledger, the outbox or the whole database
@@ -37,15 +37,16 @@ const (
 // sales are listed before the kill is stored, and only those are cancelled, or,
 // when they can't be listed, those the broker had by then.
 //
-// An error says what failed. A kill that wasn't stored doesn't stand, and has to
-// be repeated.
+// An error says what failed. A kill that wasn't stored fails with ErrKillNotStored:
+// it doesn't stand, and has to be given again. One that stands and couldn't stop
+// every fief is gone on with by Run (ResumeKills).
 func (g *Gateway) Kill(ctx context.Context, scope fiefsapp.Scope) (map[fiefs.ID]Outcome, error) {
 	if err := scope.Check(); err != nil {
 		return nil, fmt.Errorf("killing: %w", err)
 	}
 	since := g.remember(scope)
 	var (
-		out      map[fiefs.ID]Outcome
+		out      = map[fiefs.ID]Outcome{}
 		unlisted error
 		ready    = make(chan struct{})
 	)
@@ -58,12 +59,17 @@ func (g *Gateway) Kill(ctx context.Context, scope fiefsapp.Scope) (map[fiefs.ID]
 		},
 		func() error {
 			<-ready
-			killed, bad := g.ledger.Kill(ctx, scope)
-			if out = killed; !errors.Is(bad, ErrKillNotStored) {
-				// It stands, so CancelOrders goes on with it.
+			bad := g.stopAsTold(ctx, func(tell Told) error {
+				return g.ledger.KillEach(ctx, scope, func(fief fiefs.ID, o Outcome) {
+					out[fief] = o
+					tell(fief, o)
+				})
+			})
+			if !errors.Is(bad, ErrKillNotStored) {
+				// It stands, so ResumeKills and CancelOrders go on with it.
 				g.forget(scope, since)
 			}
-			return errors.Join(bad, g.stopWorking(ctx, slices.Collect(maps.Keys(killed))))
+			return bad
 		},
 		func() error {
 			sales, bad := g.sweep(ctx, scope)
@@ -76,6 +82,36 @@ func (g *Gateway) Kill(ctx context.Context, scope fiefsapp.Scope) (map[fiefs.ID]
 	)
 	// Once more, for what was placed before the kill stood.
 	return out, errors.Join(err, g.cancelScope(ctx, scope), g.book(ctx))
+}
+
+// ResumeKills goes on with the kills that stand and didn't stop every fief yet
+// (BudgetLedger.ResumeKills), and has the orders cancelled of those it stops.
+func (g *Gateway) ResumeKills(ctx context.Context) error {
+	return g.stopAsTold(ctx, func(tell Told) error { return g.ledger.ResumeKills(ctx, tell) })
+}
+
+// stopAsTold runs kill, and has the orders of the agent of each fief it tells
+// cancelled at once, while it goes on with the other fiefs.
+func (g *Gateway) stopAsTold(ctx context.Context, kill func(Told) error) error {
+	var (
+		mu      sync.Mutex
+		failed  []error
+		running sync.WaitGroup
+		free    = make(chan struct{}, atOnce)
+	)
+	err := kill(func(fief fiefs.ID, _ Outcome) {
+		running.Go(func() {
+			free <- struct{}{}
+			defer func() { <-free }()
+			if bad := g.stopWorking(ctx, []fiefs.ID{fief}); bad != nil {
+				mu.Lock()
+				defer mu.Unlock()
+				failed = append(failed, bad)
+			}
+		})
+	})
+	running.Wait()
+	return errors.Join(append(failed, err)...)
 }
 
 // ownersSales are the owner's sales a kill found open: the orders sent, and the
@@ -314,13 +350,11 @@ func (g *Gateway) forestall(ctx context.Context, id execution.IntentID, event ex
 	return p, nil
 }
 
-// withdrawLocked does what forestall does under the fief's locks, which it takes.
+// withdrawLocked does what forestall does under the fief's lock, which it takes. It
+// gives no authority, so it asks for no kill.
 func (g *Gateway) withdrawLocked(
 	ctx context.Context, fief fiefs.ID, id execution.IntentID, account ledger.AccountID, event execution.Event,
 ) (Placement, error) {
-	if _, err := g.fiefs.KillsOver(ctx, fief); err != nil {
-		return Placement{}, fmt.Errorf("reading the kills: %w", err)
-	}
 	rec, err := g.fiefs.Lock(ctx, fief)
 	if err != nil {
 		return Placement{}, fmt.Errorf("locking the fief: %w", err)

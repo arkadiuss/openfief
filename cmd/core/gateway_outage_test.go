@@ -161,7 +161,7 @@ func TestKillCancelsEverythingWhileTheDatabaseHangs(t *testing.T) {
 	for k := range orders {
 		f.placed(t, fmt.Sprintf("buy-%d", k), execution.SideBuy, 1)
 	}
-	f.store.hang("Request", "Working")
+	f.gatewayStore.hang("Request", "Working")
 	ctx, cancel := context.WithCancel(t.Context())
 	defer cancel()
 	killed := make(chan struct{})
@@ -337,7 +337,7 @@ func TestOrderWhoseEventsAreLostIsFinished(t *testing.T) {
 				noErr(t, "the owner settling it", err)
 				f.want(t, "buy-1", "released cancelled 0")
 			}
-			_, err := f.replica.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: ownerApproval})
+			_, err := f.replica.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: newApproval()})
 			noErr(t, "approving the fief again", err)
 		})
 	}
@@ -352,14 +352,20 @@ func TestFillThatCannotBeBookedIsKept(t *testing.T) {
 	one := func(n string) kernel.Money {
 		return kernel.NewMoney(kernel.NewDecimal(1, 0), pounds).Mul(decimal(t, n))
 	}
-	const unreadable = "SELECT count(*) FROM execution.unreadable_event"
-	for name, change := range map[string]func(*executionapp.BrokerEvent){
-		"another currency":      func(e *executionapp.BrokerEvent) { e.Fill.Price, e.Fill.Fee = one("100"), one("1") },
-		"no units":              func(e *executionapp.BrokerEvent) { e.Fill.Quantity = quantity(0) },
-		"no currency":           func(e *executionapp.BrokerEvent) { e.Fill.Price, e.Fill.Fee = kernel.Money{}, kernel.Money{} },
-		"a very long ID":        func(e *executionapp.BrokerEvent) { e.Fill.ID = fiefs.FillID(unpackable(9000)) },
-		"no time":               func(e *executionapp.BrokerEvent) { e.Fill.At = time.Time{} },
-		"an ID that is no text": func(e *executionapp.BrokerEvent) { e.Fill.ID = "a\xffb\x00c" },
+	for name, tt := range map[string]struct {
+		// why the ledger keeps it, empty for one that is no fill it could keep.
+		why    executionapp.Why
+		change func(*executionapp.BrokerEvent)
+	}{
+		"another currency":      {executionapp.WhyInvalidOrder, func(e *executionapp.BrokerEvent) { e.Fill.Price, e.Fill.Fee = one("100"), one("1") }},
+		"a fee in another":      {executionapp.WhyFee, func(e *executionapp.BrokerEvent) { e.Fill.Fee = one("1") }},
+		"a rebate":              {executionapp.WhyFee, func(e *executionapp.BrokerEvent) { e.Fill.Fee = zloty(t, "-1") }},
+		"no fee":                {executionapp.WhyFee, func(e *executionapp.BrokerEvent) { e.Fill.Fee = kernel.Money{} }},
+		"no time":               {executionapp.WhyNoTime, func(e *executionapp.BrokerEvent) { e.Fill.At = time.Time{} }},
+		"no units":              {"", func(e *executionapp.BrokerEvent) { e.Fill.Quantity = quantity(0) }},
+		"no currency":           {"", func(e *executionapp.BrokerEvent) { e.Fill.Price, e.Fill.Fee = kernel.Money{}, kernel.Money{} }},
+		"a very long ID":        {"", func(e *executionapp.BrokerEvent) { e.Fill.ID = fiefs.FillID(unpackable(9000)) }},
+		"an ID that is no text": {"", func(e *executionapp.BrokerEvent) { e.Fill.ID = "a\xffb\x00c" }},
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
@@ -370,14 +376,18 @@ func TestFillThatCannotBeBookedIsKept(t *testing.T) {
 				Kind: executionapp.EventFill, Ref: ref("fief-1", "buy-1"), BrokerID: order, Quantity: quantity(10), Limit: zloty(t, "100"),
 				Fill: execution.Fill{ID: "exec-odd", Quantity: quantity(1), Price: zloty(t, "100"), Fee: zloty(t, "1"), At: f.at},
 			}
-			change(&e)
+			tt.change(&e)
 			f.conn.Report(&e)
 			f.brokerFills(t, order, 2)
 			f.tryFor(t, 4*time.Second)
-			f.want(t, "buy-1", "routed partially_filled 2")
-			kept := unreadable
-			if name == "another currency" {
-				kept = "SELECT count(*) FROM execution.unbooked_fill WHERE why = 'invalid_order'"
+			kept := "SELECT count(*) FROM execution.unreadable_event"
+			if tt.why != "" {
+				// The fief's books miss it, so the fief is suspended and the order cancelled.
+				f.want(t, "buy-1", "routed committed 2")
+				f.wantFief(t, "fief-1", fiefs.StateSuspended, fiefs.SuspensionReconciliation)
+				kept = "SELECT count(*) FROM execution.unbooked_fill WHERE why = '" + string(tt.why) + "'"
+			} else {
+				f.want(t, "buy-1", "routed partially_filled 2")
 			}
 			if n := onlyInt(t, f, kept); n != 1 {
 				t.Errorf("%d fills are kept, want 1", n)
@@ -429,33 +439,33 @@ func decimal(t *testing.T, s string) kernel.Decimal {
 func TestKillNeverCancelsASaleConfirmedAfterIt(t *testing.T) {
 	t.Parallel()
 	for name, tt := range map[string]struct {
-		damage, repair func(*testing.T, *gatewayFixture)
+		stored bool
+		damage func(*testing.T, *gatewayFixture) func()
 	}{
-		"another fief can't be read": {
-			damage: func(t *testing.T, f *gatewayFixture) {
-				t.Helper()
-				f.sql(t, "ALTER TABLE fiefs.fief DISABLE TRIGGER ALL; UPDATE fiefs.fief SET reserved = reserved + 1 WHERE fief_id = 'fief-2'")
-			},
-			repair: func(t *testing.T, f *gatewayFixture) {
-				t.Helper()
-				f.sql(t, "UPDATE fiefs.fief SET reserved = reserved - 1 WHERE fief_id = 'fief-2'")
-			},
-		},
-		"it couldn't be stored": {
-			damage: func(_ *testing.T, f *gatewayFixture) { f.outbox.fails = "kill.stands" },
-			repair: func(_ *testing.T, f *gatewayFixture) { f.outbox.fails = "" },
-		},
+		"another fief is stuck": {true, func(t *testing.T, f *gatewayFixture) func() {
+			t.Helper()
+			return f.holdRow(t, "fief-2")
+		}},
+		"its event can't be told": {true, func(_ *testing.T, f *gatewayFixture) func() {
+			f.outbox.fails = "kill.stands"
+			return func() { f.outbox.fails = "" }
+		}},
+		"it couldn't be stored": {false, func(t *testing.T, f *gatewayFixture) func() {
+			t.Helper()
+			f.sql(t, "ALTER TABLE fiefs.kill RENAME TO kill_away")
+			return func() { f.sql(t, "ALTER TABLE fiefs.kill_away RENAME TO kill") }
+		}},
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
 			f := newGatewayFixture(t)
 			f.trading(t, "fief-2")
 			f.holds(t)
-			tt.damage(t, f)
-			if err := f.halts()["kill"](t.Context()); err == nil {
-				t.Fatal("the kill says nothing of what failed")
+			repair := tt.damage(t, f)
+			if err := f.halts()["kill"](t.Context()); err == nil || errors.Is(err, executionapp.ErrKillNotStored) == tt.stored {
+				t.Fatalf("killing: %v, and that it is stored is %t", err, tt.stored)
 			}
-			tt.repair(t, f)
+			repair()
 			noErr(t, "selling", f.sellAll(t))
 			f.tryFor(t, 30*time.Second)
 			f.wantBroker(t, 2, 1)
@@ -470,8 +480,8 @@ func TestKillIsOverOnceItIsCleared(t *testing.T) {
 	f := newGatewayFixture(t)
 	f.trading(t, "fief-1")
 	noErr(t, "killing", f.halts()["kill"](t.Context()))
-	noErr(t, "clearing", f.replica.ledger.ClearKill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerApproval))
-	_, err := f.replica.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: ownerApproval})
+	noErr(t, "clearing", f.clear(t, fiefsapp.Scope{Agent: "agent-1"}, newApproval()))
+	_, err := f.replica.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: newApproval()})
 	noErr(t, "approving the fief again", err)
 	f.placed(t, "buy-1", execution.SideBuy, 1)
 	f.run(t)
@@ -487,7 +497,7 @@ func TestKillSparesASaleConfirmedWhileItGoesOut(t *testing.T) {
 	sold := make(chan struct{})
 	f.outbox.before = func(kind string) {
 		if kind == "fief.suspend" {
-			f.store.once("Working", func() {
+			f.gatewayStore.once("Working", func() {
 				noErr(t, "selling", f.sellAll(t))
 				noErr(t, "placing", f.newReplica(t).gateway.PlaceOrders(t.Context()))
 				close(sold)
@@ -522,7 +532,7 @@ func TestHaltedFiefsSaleStaysWhateverFails(t *testing.T) {
 	noErr(t, "suspending", err)
 	noErr(t, "selling", f.sellAll(t))
 	noErr(t, "placing", f.gateway.PlaceOrders(t.Context()))
-	f.store.fail("PlacementOf")
+	f.gatewayStore.fail("PlacementOf")
 	f.tryFor(t, 4*time.Second)
 	f.wantBroker(t, 2, 1)
 }
@@ -624,7 +634,7 @@ func TestErrorsQuoteWhatTheAgentWrote(t *testing.T) {
 	f := newGatewayFixture(t)
 	f.trading(t, "fief-1")
 	id := f.routed(t, "fief-1", "buy\nlevel=info msg=fine", execution.SideBuy, 1)
-	f.store.fail("Begin")
+	f.gatewayStore.fail("Begin")
 	placing := f.gateway.PlaceOrders(t.Context())
 	stopping := f.gateway.Cancel(t.Context(), id, execution.EventExpire)
 	for _, err := range []error{placing, stopping} {

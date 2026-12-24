@@ -56,18 +56,22 @@ CREATE TABLE execution.broker_event (
     execution_id    text,
     units           execution.units,
     price           execution.amount,
-    fee             execution.amount,
     fill_currency   text CHECK (fill_currency ~ '^[A-Z]{3}$'),
+    -- As the broker reported it, a rebate below zero, and in what currency, empty when it named none: the ledger keeps a
+    -- fill whose fee it can't book.
+    fee             numeric CHECK (fee > '-Infinity' AND fee < 'Infinity'),
+    fee_currency    text CHECK (fee_currency ~ '^[A-Z]{3}$' OR fee_currency = ''),
     -- What a cancel confirms filled in all, under the broker's reference of the confirmation.
     filled          execution.units,
     reference       text,
+    -- Missing when the broker gives none, or one of no year there is.
     broker_at       timestamptz,
     received_at     timestamptz NOT NULL,
     booked_at       timestamptz,
     outcome         text NOT NULL DEFAULT '' CHECK (outcome IN ('', 'booked', 'kept', 'repeated', 'stale', 'refused')),
     PRIMARY KEY (account_id, client_ref, received),
     UNIQUE (account_id, client_ref, event_key),
-    CONSTRAINT broker_event_fill_whole CHECK ((kind = 'fill') = (num_nulls(execution_id, units, price, fee, fill_currency) = 0)),
+    CONSTRAINT broker_event_fill_whole CHECK ((kind = 'fill') = (num_nulls(execution_id, units, price, fee, fee_currency, fill_currency) = 0)),
     CONSTRAINT broker_event_cancel_whole CHECK ((kind IN ('cancelled', 'not_sent', 'done')) = (num_nulls(filled, reference) = 0)),
     CONSTRAINT broker_event_booked_once CHECK ((outcome = '') = (booked_at IS NULL))
 );

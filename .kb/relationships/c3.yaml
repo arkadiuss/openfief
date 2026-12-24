@@ -1246,40 +1246,12 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-94162eec45e8
   - type: executable_for
-    from: SYM-d225-internal-views-ui-askopinions-test-testanunreachablecoremeansnoopinions
-    to: TEST-ui-opinions-ask
-    created_at: 2026-11-21T17:24:45.812Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7046ba7eaa87
-  - type: executable_for
     from: SYM-core-authzwait-test-demo-ledger-set
     to: TEST-core-authz-wait
     created_at: 2026-11-22T09:29:55.261Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a7572ab22169
-  - type: implements
-    from: SYM-d231-internal-modelrouter-app-asktickets-askticketstore
-    to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-11-27T09:03:50.329Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a6aeef578963
-  - type: covered_by
-    from: SYM-d231-internal-modelrouter-app-asktickets-askticketstore
-    to: TEST-models-ask-door-tiers-and-tickets
-    created_at: 2026-11-27T09:03:50.383Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3cd3336898c7
-  - type: executable_for
-    from: SYM-d231-internal-modelrouter-connectapi-ask-test-askfixture-handout
-    to: TEST-models-ask-service-tiers-and-tickets
-    created_at: 2026-11-27T09:54:29.622Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2602e09ee4ae
   - type: executable_for
     from: SYM-m1-fiefs-helpers-test-minfee
     to: TEST-fiefs-budget
@@ -1364,3 +1336,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-96f68e1d0d75
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-recheck-test-testleasesandcashareofonemoment
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:41:18.225Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef1a63e51b0d
+  - type: implements
+    from: SYM-m1-execution-postgres-store-store-unrouted
+    to: REQ-execution-stop-releases-intents
+    created_at: 2026-12-23T23:46:19.610Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e456420599b7
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-store-unrouted
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:46:19.628Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-041c2a096854
+  - type: implements
+    from: SYM-m1-fiefs-app-kills-unasked
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T23:46:57.064Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f116f8ab2fa
+  - type: covered_by
+    from: SYM-m1-fiefs-app-kills-unasked
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:46:57.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46d313c9de28
+  - type: covered_by
+    from: SYM-m1-fiefs-app-kills-unasked
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:46:57.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9630a84ec3c5

@@ -7,6 +7,7 @@ tags:
   - decision:D-266
   - decision:D-243
   - decision:D-271
+  - decision:D-278
 semantic_text: The percentage an order of the owner's sell-all is priced below its instrument's latest quote is above 0 and under 100, with 3 percent suggested, and the quote is the latest price the connector has, the last close included, up to five trading days old; the price is exact, or with a tick given rounded once, up to a whole number of ticks; with no such quote the order takes only a price the owner explicitly confirmed, as it is, and without one it is not placed.
 rationale: Reason not stated beyond the decisions' own text
 origin:
@@ -64,5 +65,7 @@ Reason not stated beyond the texts quoted below.
 > A price band compares an intent's limit price with the latest quote from the owner's own market-data connector (D-22), delayed where that is what the connector serves.
 >
 > That sale is the owner's own action, not an agent's intent, so the fief's mode doesn't limit it. The owner confirms it with a passkey check. On an account with a trading connection its orders are then routed; on an account without one they are shown for the owner to place by hand and matched when the import arrives. A holding with no price doesn't hold back the rest: the others are sold, and that one is shown for the owner to price.
+>
+> The latest quote of D-243 is the latest price the connector has. Outside a session, and before a session's first trade, that is the last close (D-21). During a session, where the connector has no quote from that session for an instrument, the band is measured from the last close too. Each policy decision says which price it used and how old it was. A price more than five trading days old is no quote: an intent an agent sends is rejected (D-248), and an approval isn't taken until there is one (D-277). The owner's sale (D-266) prices from the same quote.
 
-D-266, D-243, D-271, docs/DESIGN.md and docs/proposals/control-plane.md.
+D-266, D-243, D-271, D-278, docs/DESIGN.md.

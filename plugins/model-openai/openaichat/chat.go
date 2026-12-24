@@ -304,9 +304,10 @@ const callIDPrefix = "ofc"
 
 // uniqueCallIDs gives each of calls, the tool calls of an answer to msgs, an ID
 // that is not empty and that no other call of the answer and no tool call or
-// tool result of msgs holds: the core places a tool's result by its call's ID
-// and refuses an answer whose IDs are empty or taken. A provider's own ID that
-// is neither is kept as it is, so a provider that gives good IDs, as OpenAI
+// tool result of msgs holds: a tool's result names its call by ID alone, so
+// under an empty or repeated one the provider can refuse the next request, or
+// its model take one tool's result for another's. A provider's own ID that is
+// neither is kept as it is, so a provider that gives good IDs, as OpenAI
 // and OpenRouter do, sees its own IDs come back and nothing on the wire
 // changes. One that is empty, or that the conversation or an earlier call of
 // the answer already holds, as some local servers give ("call_0" in every

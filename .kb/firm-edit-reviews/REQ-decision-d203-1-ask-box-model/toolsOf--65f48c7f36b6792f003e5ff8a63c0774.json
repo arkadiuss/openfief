@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d203-1-ask-box-model",
+  "sourceFile": "internal/ask/app/conversation.go",
+  "symbol": "toolsOf",
+  "verdict": "keeps",
+  "note": "Tells the model the name, description and schema of the shared read-only answerers and of nothing else. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:bb8706bd250ed2bbd545fa2ef12231fb41c175ab7eb71482125238d1ee7704f9",
+  "codeHash": "sha256:5680555c00ffd0c5c14846f48f5c52957972b0b8753ef07697c2d456a0b7bcef",
+  "startLine": 134,
+  "endLine": 140,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

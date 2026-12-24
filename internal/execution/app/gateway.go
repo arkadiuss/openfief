@@ -101,22 +101,23 @@ func NewGateway(d *GatewayDeps, params GatewayParams) (*Gateway, error) {
 	}, nil
 }
 
-// Run does all there is to do once: it cancels, books what the broker reported,
-// places what is routed and compares the accounts that are due. A step that fails
-// keeps none of the others from being tried, and is done again by the next run:
+// Run does all there is to do once: it goes on with the kills and cancels, books
+// what the broker reported, places what is routed and compares the accounts that
+// are due. A step that fails keeps none of the others from being tried, and is done again by the next run:
 // what is asked of the gateway is done once some run has gone well. Serve calls it.
 func (g *Gateway) Run(ctx context.Context) error {
-	return errors.Join(g.CancelOrders(ctx), g.ReceiveEvents(ctx), g.PlaceOrders(ctx), g.reconcileDue(ctx))
+	stopped := together(func() error { return g.CancelOrders(ctx) }, func() error { return g.ResumeKills(ctx) })
+	return errors.Join(stopped, g.work(ctx))
 }
 
 // Serve does what there is to do every so often until ctx is done, from as many
 // replicas as there are, and gives what fails to failed, from several goroutines.
 // Cancelling has a loop of its own, so that no placing or comparing that takes
-// long holds up a cancel, and what a kill left to cancel has another, which needs
-// no database.
+// long holds up a cancel, and so have what a kill left to cancel, which needs no
+// database, and the kills that aren't finished, which may wait for a fief.
 func (g *Gateway) Serve(ctx context.Context, every time.Duration, failed func(error)) {
 	var loops sync.WaitGroup
-	for _, do := range []func(context.Context) error{g.stopUnstored, g.CancelOrders, g.Run} {
+	for _, do := range []func(context.Context) error{g.stopUnstored, g.CancelOrders, g.ResumeKills, g.work} {
 		loops.Go(func() {
 			tick := time.NewTicker(every)
 			defer tick.Stop()
@@ -132,6 +133,11 @@ func (g *Gateway) Serve(ctx context.Context, every time.Duration, failed func(er
 		})
 	}
 	loops.Wait()
+}
+
+// work is what Run does besides stopping.
+func (g *Gateway) work(ctx context.Context) error {
+	return errors.Join(g.ReceiveEvents(ctx), g.PlaceOrders(ctx), g.reconcileDue(ctx))
 }
 
 // Freshness says whether a fief's account was reconciled lately, which

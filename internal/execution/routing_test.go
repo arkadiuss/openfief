@@ -102,7 +102,7 @@ func reserveFor(t *testing.T, f *fiefs.Fief, i *execution.Intent) fiefs.Fief {
 }
 
 // TestApproveChecksTheRulesAgain checks the second evaluation of an intent that
-// waited for the owner (P-85): it routes while every rule still allows it, its own
+// waited for the owner (D-277): it routes while every rule still allows it, its own
 // reservation not counting against it, nor any number of intents the agent sent
 // since, and is released, with no route, when a rule denies it now, whatever data
 // another lacks. The first decision stays.
@@ -160,7 +160,7 @@ func TestApproveChecksTheRulesAgain(t *testing.T) {
 }
 
 // TestApproveWithMissingData checks that an approval isn't taken while a rule can't
-// be checked for want of data (P-85): the result says which rule lacks what, the
+// be checked for want of data (D-277): the result says which rule lacks what, the
 // intent keeps waiting as it was, and the same approval given again once the data
 // is back routes it.
 func TestApproveWithMissingData(t *testing.T) {
@@ -288,7 +288,7 @@ func TestApproveFailsClosed(t *testing.T) {
 }
 
 // TestSecondCheckIsForApprovedIntentsAlone checks that an intent routed at once in
-// autotrade, or placed by hand, routes with no second decision (P-85).
+// autotrade, or placed by hand, routes with no second decision (D-277).
 func TestSecondCheckIsForApprovedIntentsAlone(t *testing.T) {
 	t.Parallel()
 	for _, mode := range []fiefs.Mode{fiefs.ModeAutotrade, fiefs.ModeManual} {

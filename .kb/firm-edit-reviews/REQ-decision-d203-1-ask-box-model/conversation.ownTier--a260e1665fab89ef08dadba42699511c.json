@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d203-1-ask-box-model",
+  "sourceFile": "internal/ask/app/conversation.go",
+  "symbol": "conversation.ownTier",
+  "verdict": "keeps",
+  "note": "Picks the tier of the model's own message; it adds no tool, writes nothing and logs nothing. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:bb8706bd250ed2bbd545fa2ef12231fb41c175ab7eb71482125238d1ee7704f9",
+  "codeHash": "sha256:1a01090632c6be037c8a61d7d197da00ced6159f9a7c39b25a1a0e1504cb5e54",
+  "startLine": 97,
+  "endLine": 104,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

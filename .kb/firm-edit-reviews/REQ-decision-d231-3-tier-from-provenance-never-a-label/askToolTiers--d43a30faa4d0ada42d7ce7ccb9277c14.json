@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/modelrouter.go",
   "symbol": "askToolTiers",
   "verdict": "keeps",
-  "note": "Per-piece tiers from the core's own tool catalog and handed-out calls, never a caller label; caps unchanged. Author approved directly 27 Nov.",
+  "note": "Removed: the loop takes the tier from the tool it ran itself, so the door needs no catalog to look it up. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
   "statementHash": "sha256:0ba87fd0fd406a1afc4169c524c98c95729c4c2275eb84f99ae9c86f852741bd",
-  "codeHash": "sha256:306081c3cfb39a7e8efaf259cc8eab554203f973ab4c5ba91499f7f517a5cc70",
-  "startLine": 404,
-  "endLine": 411,
-  "recordedAt": "2026-11-27T11:34:26.070Z"
+  "codeHash": "removed",
+  "startLine": 0,
+  "endLine": 0,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
 }

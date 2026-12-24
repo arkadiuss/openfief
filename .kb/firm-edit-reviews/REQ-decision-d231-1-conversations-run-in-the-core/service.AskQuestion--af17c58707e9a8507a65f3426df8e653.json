@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-1-conversations-run-in-the-core",
+  "sourceFile": "internal/ask/connectapi/ask.go",
+  "symbol": "service.AskQuestion",
+  "verdict": "keeps",
+  "note": "Takes a question and returns its finished answer, so no step of the conversation is left to the caller. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:911da58aa3250ba2a28b78f5ed63522803505f2c274ed22486b4943f821e9484",
+  "codeHash": "sha256:3d4849b9aaac3da083ae8a329f5f5eccf9fd0fc933f236a03b7a129273659567",
+  "startLine": 67,
+  "endLine": 79,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

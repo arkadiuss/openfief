@@ -221,9 +221,9 @@ const past = 16 * time.Second
 
 // replica is one core's gateway and ledger.
 type replica struct {
-	gateway *executionapp.Gateway
-	ledger  *executionapp.BudgetLedger
-	store   *flakyStore
+	gateway      *executionapp.Gateway
+	ledger       *executionapp.BudgetLedger
+	gatewayStore *flakyStore
 }
 
 // gatewayFixture is a budget ledger with a gateway over a simulated broker that
@@ -270,15 +270,15 @@ func (f *gatewayFixture) newReplica(t *testing.T) replica {
 func (f *gatewayFixture) newReplicaAt(t *testing.T, now func() time.Time) replica {
 	t.Helper()
 	db := joined(f.pool)
-	fiefStore, store := fiefspg.New(db), &flakyStore{Store: executionpg.New(db)}
+	fiefStore, store := &clockedStore{Store: fiefspg.New(db), now: now}, &flakyStore{Store: executionpg.New(db)}
 	fresh := executionapp.NewFreshness(f.accounts, store, freshFor, now)
 	sources := reconciledSources{ledgerSources: f.sources, fresh: fresh}
-	l := executionapp.New(fiefStore, store.Store, sources, fiefsapp.New(fiefStore, f.sources, f.sources, f.outbox, now), f.outbox, now)
+	l := executionapp.New(fiefStore, store.Store, sources, fiefsapp.New(fiefStore, f.sources, f.sources, f.outbox), f.outbox)
 	g, err := executionapp.NewGateway(&executionapp.GatewayDeps{
 		Ledger: l, Fiefs: fiefStore, Intents: store.Store, Store: store, Broker: f.brokers, Accounts: f.accounts, Outbox: f.outbox, Now: now,
 	}, f.params)
 	noErr(t, "the gateway", err)
-	return replica{gateway: g, ledger: l, store: store}
+	return replica{gateway: g, ledger: l, gatewayStore: store}
 }
 
 // run runs the gateway once, and fails the test on an error.
@@ -346,7 +346,7 @@ func (f *gatewayFixture) brokerFills(t *testing.T, id execution.BrokerOrderID, n
 // state says where the intent and its order are, and what is booked of it.
 func (f *gatewayFixture) state(t *testing.T, id string) string {
 	t.Helper()
-	p, err := f.store.Intent(t.Context(), execution.IntentID(id))
+	p, err := f.gatewayStore.Intent(t.Context(), execution.IntentID(id))
 	noErr(t, "reading the intent", err)
 	if p.Order == nil {
 		return string(p.Intent.State)
@@ -469,7 +469,7 @@ func TestCrashAroundTheCallPlacesOneOrder(t *testing.T) {
 	f.trading(t, "fief-1")
 	id := f.routed(t, "fief-1", "buy-1", execution.SideBuy, 10)
 	f.conn.Hold()
-	f.store.fail("End")
+	f.gatewayStore.fail("End")
 	if err := f.gateway.Place(t.Context(), id); !errors.Is(err, errGatewayStoreDown) {
 		t.Fatalf("placing: %v, want the store's failure", err)
 	}
@@ -599,7 +599,7 @@ func TestHaltDuringTheCallCancelsTheOrder(t *testing.T) {
 // wantNoCancelLeft fails the test if an order is still to be cancelled.
 func (f *gatewayFixture) wantNoCancelLeft(t *testing.T) {
 	t.Helper()
-	asked, err := f.store.Asked(t.Context())
+	asked, err := f.gatewayStore.Asked(t.Context())
 	noErr(t, "listing the cancels", err)
 	if len(asked) != 0 {
 		t.Errorf("%d orders are still to be cancelled, want none", len(asked))
@@ -684,14 +684,14 @@ func TestOrderThatExpiresOnItsWayIsCancelled(t *testing.T) {
 }
 
 // TestApprovedIntentIsRoutedAtOnce has the owner approve a waiting intent: it is
-// routed with the approval, and its order goes out with no other step (P-85).
+// routed with the approval, and its order goes out with no other step (D-277).
 func TestApprovedIntentIsRoutedAtOnce(t *testing.T) {
 	t.Parallel()
 	f := newGatewayFixture(t)
 	f.waitingToo(t)
 	f.run(t)
 	f.wantBroker(t, 0, 0)
-	got, err := f.replica.ledger.Approve(t.Context(), "waits", ownerApproval)
+	got, err := f.replica.ledger.Approve(t.Context(), "waits", newApproval())
 	noErr(t, "approving", err)
 	if got.Result.Outcome != execution.ApprovalRouted {
 		t.Fatalf("the approval came out as %s, want routed", got.Result.Outcome)
@@ -727,9 +727,52 @@ func TestKillEndsEveryIntentWhereverItIs(t *testing.T) {
 			t.Errorf("the usage of %s is %s, want nothing", id, got)
 		}
 	}
-	if _, err := f.replica.ledger.Approve(t.Context(), "waits", ownerApproval); !errors.Is(err, fiefs.ErrNotActive) {
-		t.Errorf("approving after the kill: %v, want ErrNotActive", err)
+	if _, err := f.replica.ledger.Approve(t.Context(), "waits", newApproval()); !errors.Is(err, fiefsapp.ErrKilled) {
+		t.Errorf("approving after the kill: %v, want ErrKilled", err)
 	}
+}
+
+// TestKillVoidsAnApprovedFief kills with a fief the owner approved and nobody
+// activated yet, and one that trades: the approval is void (D-275).
+func TestKillVoidsAnApprovedFief(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	f.trading(t, "fief-1")
+	f.placed(t, "buy-1", execution.SideBuy, 1)
+	f.propose(t, "fief-2", "5000")
+	noErr(t, "approving", f.fiefs.Approve(t.Context(), "fief-2", terms(fiefs.ModeAutotrade)))
+	out, err := f.gateway.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"})
+	noErr(t, "killing", err)
+	if got := [2]fiefs.State{out["fief-1"].Fief, out["fief-2"].Fief}; got != [2]fiefs.State{fiefs.StateSuspended, fiefs.StateProposed} {
+		t.Errorf("the kill left the fiefs %v, want them suspended and proposed", got)
+	}
+	f.wantVoided(t, "fief-2", fiefs.VoidingKill)
+	f.wantBroker(t, 1, 0)
+	if err := f.fiefs.Activate(t.Context(), "fief-2"); err == nil {
+		t.Error("the fief is activated on the void approval")
+	}
+}
+
+// TestKillGoesOnOnceAStuckFiefIsFree has a fief's row held while its agent is
+// killed: the others' orders are cancelled and theirs too, and a later run stops the
+// fief and ends the kill.
+func TestKillGoesOnOnceAStuckFiefIsFree(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	f.trading(t, "fief-1")
+	f.trading(t, "fief-2")
+	f.placed(t, "buy-1", execution.SideBuy, 1)
+	noErr(t, "placing", f.gateway.Place(t.Context(), f.routed(t, "fief-2", "buy-2", execution.SideBuy, 1)))
+	letGo := f.holdRow(t, "fief-2")
+	if err := f.halts()["kill"](t.Context()); err == nil || errors.Is(err, executionapp.ErrKillNotStored) {
+		t.Errorf("killing: %v, want that it stands and isn't finished", err)
+	}
+	f.wantBroker(t, 2, 0)
+	f.wantFief(t, "fief-1", fiefs.StateSuspended, fiefs.SuspensionKill)
+	letGo()
+	f.run(t)
+	f.wantFief(t, "fief-2", fiefs.StateSuspended, fiefs.SuspensionKill)
+	noErr(t, "clearing the finished kill", f.clear(t, fiefsapp.Scope{Agent: "agent-1"}, newApproval()))
 }
 
 // TestCancelIsAskedUntilTheBrokerConfirms loses the cancels of a kill.
@@ -782,7 +825,7 @@ func TestCancelsGoOutWithoutTheLedger(t *testing.T) {
 			_, err := f.pool.Exec(t.Context(), "ALTER TABLE execution.intent DROP CONSTRAINT IF EXISTS intent_isin_check; UPDATE execution.intent SET isin = 'broken'")
 			noErr(t, "breaking the intent", err)
 		},
-		"gateway's tables": func(_ *testing.T, f *gatewayFixture) { f.store.fail("Working", "Request") },
+		"gateway's tables": func(_ *testing.T, f *gatewayFixture) { f.gatewayStore.fail("Working", "Request") },
 		"database":         func(_ *testing.T, f *gatewayFixture) { f.pool.Close() },
 	}
 	for what, damage := range breaks {
@@ -795,14 +838,24 @@ func TestCancelsGoOutWithoutTheLedger(t *testing.T) {
 			noErr(t, "the owner's own order", err)
 			damage(t, f)
 			killed := f.halts()["kill"](t.Context())
-			if what != "rules" && what != "ledger that hangs" && killed == nil {
-				t.Error("the kill says nothing of what failed")
-			}
+			wantKillSays(t, what, killed)
 			open := f.broker.OpenOrders()
 			if len(open) != 1 || !open[0].Order.Limit.Equal(zloty(t, "90")) {
 				t.Errorf("%d orders are open after the kill, want the owner's own alone", len(open))
 			}
 		})
+	}
+}
+
+// wantKillSays checks that a kill while what is broken says so, and whether it
+// stands. The ledger stops a fief it can't read by its state alone.
+func wantKillSays(t *testing.T, what string, killed error) {
+	t.Helper()
+	if fine := what == "rules" || what == "ledger that hangs" || what == "unreadable fief"; fine != (killed == nil) {
+		t.Errorf("the kill says %v", killed)
+	}
+	if stored := what != "database"; stored == errors.Is(killed, executionapp.ErrKillNotStored) {
+		t.Errorf("the kill says %v, and that it is stored is %t", killed, stored)
 	}
 }
 
@@ -909,11 +962,11 @@ func TestEventsAreBookedOnceWhateverTheirOrder(t *testing.T) {
 	noErr(t, "cancelling", f.conn.Cancel(t.Context(), gatewayAccount, ref("fief-1", "buy-1")))
 	f.conn.Release()
 	f.conn.Repeat()
-	f.store.fail("Booked")
+	f.gatewayStore.fail("Booked")
 	if err := f.gateway.ReceiveEvents(t.Context()); !errors.Is(err, errGatewayStoreDown) {
 		t.Fatalf("receiving: %v, want the store's failure", err)
 	}
-	f.store.fail()
+	f.gatewayStore.fail()
 	other := f.newReplica(t)
 	noErr(t, "receiving", errors.Join(other.gateway.ReceiveEvents(t.Context()), other.gateway.ReceiveEvents(t.Context())))
 	f.want(t, "buy-1", "routed committed 5")
@@ -965,7 +1018,7 @@ func (f *gatewayFixture) sellAll(t *testing.T) error {
 			return err //nolint:wrapcheck // as above
 		}
 		req := &fiefs.SellAllRequest{
-			ID: "sale", Approval: ownerApproval, BelowPercent: kernel.NewDecimal(3, 0),
+			ID: "sale", Approval: newApproval(), BelowPercent: kernel.NewDecimal(3, 0),
 			Quotes: map[ledger.Instrument]fiefs.Quote{f.in: *f.sources.market.Quote},
 		}
 		next, sales, _, err := execution.SellAll(&r.Fief, req, fiefs.ConnectionTrading, brokertest.FlatFee{Amount: f.sources.fee})
@@ -976,7 +1029,7 @@ func (f *gatewayFixture) sellAll(t *testing.T) error {
 			return err //nolint:wrapcheck // as above
 		}
 		for i := range sales {
-			if err := f.store.Insert(ctx, &sales[i], f.clock.now()); err != nil {
+			if err := f.gatewayStore.Insert(ctx, &executionapp.NewIntent{Intent: sales[i]}, f.clock.now()); err != nil {
 				return err //nolint:wrapcheck // as above
 			}
 		}

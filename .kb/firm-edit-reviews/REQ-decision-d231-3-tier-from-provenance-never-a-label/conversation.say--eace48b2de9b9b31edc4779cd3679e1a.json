@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-3-tier-from-provenance-never-a-label",
+  "sourceFile": "internal/ask/app/conversation.go",
+  "symbol": "conversation.say",
+  "verdict": "keeps",
+  "note": "Tags the model's reply by the conversation's tiers and the box's fixed text as instructions. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:0ba87fd0fd406a1afc4169c524c98c95729c4c2275eb84f99ae9c86f852741bd",
+  "codeHash": "sha256:01c7db071074f9e8697c40d292b6a2eb3ca0b1c12b1446bc53dcedd0f1da8754",
+  "startLine": 187,
+  "endLine": 192,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

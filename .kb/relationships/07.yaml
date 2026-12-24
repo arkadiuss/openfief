@@ -1015,6 +1015,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-a1f87530f068
   - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-card-get-link
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:37:46.769Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b77d10684f23
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-card-get-link
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:37:46.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-37114e6699dc
+  - type: implements
     from: SYM-m1-fiefs-lease-unfilled
     to: REQ-execution-late-fills
     created_at: 2026-12-23T02:45:25.194Z
@@ -1119,3 +1133,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-241beca65f7d
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-voided-test-ledgerfixture-wantleftalone
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T22:08:34.582Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5df8903037e6
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-kills-test-ledgerfixture-wantnoneafterfailures
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:40:17.128Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d28aa20e51b
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-killsteps-test-teststuckfiefholdsupnoother
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:40:34.085Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3193b17333e3
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-testkillgoesononceastuckfiefisfree
+    to: TEST-core-order-gateway
+    created_at: 2026-12-24T01:09:22.854Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ce5dce08af0

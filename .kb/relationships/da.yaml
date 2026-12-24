@@ -1001,20 +1001,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-8d33a6f5c023
   - type: implements
-    from: SYM-ask-model-ask-pb-go-generate-ask-response-get-finish-reason
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:39:00.940Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-438f410c7a2d
-  - type: covered_by
-    from: SYM-ask-model-ask-pb-go-generate-ask-response-get-finish-reason
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:39:00.978Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-76cbcb5acf4c
-  - type: implements
     from: SYM-viewers-internal-identity-spicedb-authorizer-subject
     to: REQ-identity-viewer-views-granted-accounts
     created_at: 2026-11-13T20:16:27.590Z
@@ -1274,6 +1260,34 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-e752cbbc4807
   - type: executable_for
+    from: SYM-a1-internal-ask-ask-test-test-limits-defaults-and-overrides
+    to: TEST-ask-core-limits
+    created_at: 2026-12-23T10:25:32.743Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a56b87e3561
+  - type: executable_for
+    from: SYM-a1-internal-views-ui-askmodel-fakes-test-fake-ask-model-mount
+    to: TEST-ui-ask-model-page
+    created_at: 2026-12-23T10:35:46.155Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba991762fe83
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-request-proto-message
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:41:22.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cbd8cb462839
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-request-proto-message
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:41:22.767Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85abc678aab8
+  - type: executable_for
     from: SYM-m1-fiefs-fief-test-checkraised
     to: TEST-fiefs-fief
     created_at: 2026-12-23T03:46:17.186Z
@@ -1378,6 +1392,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b60413a4c8e5
+  - type: specified_by
+    from: REQ-identity-audit-chain-upgrade
+    to: SCEN-identity-audit-chain-upgrade
+    created_at: 2026-12-23T16:06:38.053Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35bc70174cc6
   - type: validates
     from: TEST-fiefs-valuation
     to: REQ-fiefs-drawdown-per-unit
@@ -1546,3 +1567,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7ac3b8ec4475
+  - type: depends_on
+    from: REQ-identity-audit-chain-upgrade
+    to: REQ-decision-d250-2-entry-carries-the-previous-hash
+    created_at: 2026-12-23T18:29:34.460Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-878f4df0cc30
+  - type: specified_by
+    from: REQ-identity-audit-chain-upgrade
+    to: SCEN-identity-audit-chain-core-replaced
+    created_at: 2026-12-23T18:30:33.265Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23cf4c574d1b
+  - type: implements
+    from: SYM-m1-fiefs-postgres-kills-store-tellkill
+    to: REQ-execution-kill-recorded-first
+    created_at: 2026-12-23T23:48:14.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b8f96e8e96d
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-store-tellkill
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T23:48:15.019Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-011919007265
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-store-tellkill
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:48:15.041Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55176188f73b
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-store-tellkill
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:48:15.074Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56f0eb31fe6d

@@ -18,6 +18,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/execution"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
@@ -43,12 +44,40 @@ var (
 	// because the ledger wasn't compared with the broker lately (D-248). Nothing
 	// is stored, and it may be sent again.
 	ErrUnavailable = errors.New("the intent can't be checked now")
+	// ErrExpired reports an intent past its own expiry, which is neither approved nor
+	// routed any more. It holds its reservation until BudgetLedger.Expire.
+	ErrExpired = errors.New("the intent has expired")
 )
 
 // Placed is an intent with the order it became, nil until it has one.
 type Placed struct {
 	Intent execution.Intent
 	Order  *execution.Order
+	// ExpiresAt is the intent's own expiry, zero for one sent without.
+	ExpiresAt time.Time
+	// Approval is the owner's approval that the routing decision was made on, empty
+	// without one.
+	Approval fiefs.Approval
+}
+
+// NewIntent is an intent to store for the first time.
+type NewIntent struct {
+	Intent execution.Intent
+	// ExpiresAt is its own expiry, zero for none, and MaxFee the fee its agent expects,
+	// zero for the owner's own.
+	ExpiresAt time.Time
+	MaxFee    kernel.Money
+}
+
+// Waiting is an intent that holds a reservation and is no order yet: reserved, and
+// to be routed, or awaiting the owner. ExpiresAt is zero for one with no expiry of
+// its own.
+type Waiting struct {
+	Intent      execution.IntentID
+	Fief        fiefs.ID
+	State       execution.State
+	SubmittedAt time.Time
+	ExpiresAt   time.Time
 }
 
 // Why says why no fief took a fill. A fill kept for any of these reasons that is
@@ -74,6 +103,11 @@ const (
 	// WhyInvalidOrder: the order it names, by its broker ID, account, quantity or
 	// currency, can't be its intent's.
 	WhyInvalidOrder Why = "invalid_order"
+	// WhyFee: its fee is below zero, a rebate, or in another currency than its
+	// price. How such a fee counts against the lease isn't decided.
+	WhyFee Why = "fee_not_bookable"
+	// WhyNoTime: it has no time, or one of no year from 1 to 9999, so its lot has no day.
+	WhyNoTime Why = "no_time"
 )
 
 // UnbookedFill is a fill no fief took, kept with all that booking it to the
@@ -95,9 +129,11 @@ type UnbookedFill struct {
 // methods join the transaction ctx carries (Fiefs.InTx). A fief's intents
 // change only while the fief is locked, or with its version.
 type Store interface {
+	Listings
+
 	// Insert stores a new intent with its policy decision, or fails with
 	// ErrIntentExists.
-	Insert(ctx context.Context, i *execution.Intent, at time.Time) error
+	Insert(ctx context.Context, i *NewIntent, at time.Time) error
 	// Fief returns the fief of an intent, which never changes, or fails with
 	// ErrUnknownIntent.
 	Fief(ctx context.Context, id execution.IntentID) (fiefs.ID, error)
@@ -106,16 +142,14 @@ type Store interface {
 	// Open returns every intent of the fief that holds a reservation: reserved,
 	// awaiting the owner, or routed with an order not yet settled.
 	Open(ctx context.Context, fief fiefs.ID) ([]Placed, error)
-	// OpenOrders returns the fief's orders that may still be filled, by the rows of
-	// the orders and the intents alone: what else of them, or of the fief, can't be
-	// read doesn't matter.
-	OpenOrders(ctx context.Context, fief fiefs.ID) (OpenOrders, error)
 	// SubmittedSince returns the intents the fief's agent submitted since from,
 	// whatever became of them.
 	SubmittedSince(ctx context.Context, fief fiefs.ID, from time.Time) ([]execution.Submission, error)
 	// Save stores where an intent and its order are now, the intent's routing
-	// decision, and the order's new fills and confirmations. It fails with fiefsapp.ErrFillElsewhere for a fill whose execution
-	// ID is booked to another order.
+	// decision with its approval, and the order's new fills and confirmations. It
+	// fails with fiefsapp.ErrFillElsewhere for a fill whose execution ID is booked to
+	// another order, and with fiefsapp.ErrApprovalUsed for an approval of another
+	// intent.
 	Save(ctx context.Context, p *Placed, at time.Time) error
 	// KeepUnbooked stores a fill no fief took, and says whether it did: false
 	// for one it has for the same intent already, booked or kept, though one kept
@@ -131,10 +165,26 @@ type Store interface {
 	Account(ctx context.Context, fief fiefs.ID) (ledger.AccountID, error)
 }
 
+// Listings name intents and orders by their rows' names, states and times alone:
+// what else of them, or of their fief, can't be read doesn't matter. Each is oldest
+// first.
+type Listings interface {
+	// Waiting returns every fief's intents that hold a reservation and are no order
+	// yet.
+	Waiting(ctx context.Context) ([]Waiting, error)
+	// Unrouted returns those of them that are the fief's agent's.
+	Unrouted(ctx context.Context, fief fiefs.ID) ([]execution.IntentID, error)
+	// OpenOrders returns the fief's orders that may still be filled.
+	OpenOrders(ctx context.Context, fief fiefs.ID) (OpenOrders, error)
+}
+
 // Fiefs is what the use cases need of the fiefs' store
 // (internal/fiefs/app.Store).
 type Fiefs interface {
 	fiefsapp.Kills
+	fiefsapp.Clock
+	fiefsapp.Decisions
+	Stopping
 
 	InTx(ctx context.Context, fn func(ctx context.Context) error) error
 	Read(ctx context.Context, id fiefs.ID) (fiefsapp.Record, error)
@@ -144,8 +194,22 @@ type Fiefs interface {
 	// the fief (D-241), and says whether it did: false when the fief changed
 	// since it was read or has no room for it any more.
 	Reserve(ctx context.Context, c *fiefsapp.Change, id fiefs.ReservationID) (bool, error)
-	// InScope returns the fiefs a kill of scope reaches.
+}
+
+// Stopping is what takes a fief's authority whatever else can't be done.
+type Stopping interface {
+	// InTxWithin is InTx with no statement waiting longer than wait for a lock, and
+	// none taking longer than all.
+	InTxWithin(ctx context.Context, wait, all time.Duration, fn func(ctx context.Context) error) error
+	// InScope returns the fiefs a kill of scope has to stop, always in one order.
 	InScope(ctx context.Context, scope fiefsapp.Scope) ([]fiefs.ID, error)
+	// Active says whether the fief is active, by its state alone, and false for one
+	// there is no row of.
+	Active(ctx context.Context, id fiefs.ID) (bool, error)
+	// Stop suspends the fief if it is active, by its state alone, whatever else of
+	// its rows can't be read, and for a kill voids the approval of one approved. It
+	// returns the state the fief is in then and whether that changed it.
+	Stop(ctx context.Context, id fiefs.ID, why fiefs.Suspension, at time.Time) (fiefs.State, bool, error)
 }
 
 // Money is what the use cases ask about a fief's money of the fiefs' own
@@ -178,10 +242,13 @@ type Market struct {
 	Turnover *execution.Turnover
 }
 
-// Sources tells what an intent is checked against. Every method is asked before
-// the transaction opens, so it may go over the network. An error refuses the
-// intent (D-248), never a missing check.
+// Sources tells what an intent is checked against. Every method but PolicyVersion
+// is asked before the transaction opens, so it may go over the network. An error
+// refuses the intent (D-248), never a missing check.
 type Sources interface {
+	// PolicyVersion returns the version of the fief's policy now. It is asked again
+	// inside the transaction, once the fief is held, so it makes no network call.
+	PolicyVersion(ctx context.Context, fief fiefs.ID) (string, error)
 	// Policy returns the policy of the fief.
 	Policy(ctx context.Context, fief fiefs.ID) (Policy, error)
 	// Market returns the market data of the instrument.
@@ -216,12 +283,17 @@ type OpenOrders struct {
 // Outcome is what a change left for the gateway: the state of the fief, the
 // intents released before they became an order, and, once the fief isn't active,
 // its orders to cancel at the broker (D-245). Fief is empty for one a kill
-// couldn't suspend.
+// couldn't stop, and proposed for one whose approval it voided.
 type Outcome struct {
 	OpenOrders
 
 	Fief     fiefs.State
 	Released []execution.IntentID
+	// Unreleased are the intents of a fief just stopped that couldn't be released,
+	// since rows can't be read: they still hold their reservations, and are never
+	// routed. Once the rows are repaired, suspending the fief again (Suspend, for its
+	// cause) releases them. It can't list them for a fief that can't be read itself.
+	Unreleased []execution.IntentID
 	// Unvalued says that a gain a fill swept has no value yet, since the fief
 	// couldn't be valued, so the drawdown limit's peak isn't moved for it (D-272).
 	// The caller raises it: until fiefsapp.Fiefs.ValueFlow or ValueFlows gives it
@@ -231,6 +303,8 @@ type Outcome struct {
 	// (UnbookedFill), and is empty for one that was booked. The caller raises an
 	// attention item (D-247), and for WhyUnreadable has the rows repaired and then
 	// calls BudgetLedger.BookKept. Fief is empty but for WhyOutsideFief and
-	// WhyUnexplained.
+	// WhyUnexplained, and once the fill suspended the fief: every fill kept for
+	// another reason than WhyOutsideFief and WhyUnknownIntent does, since the fief's
+	// books then miss what the broker did.
 	Unbooked Why
 }

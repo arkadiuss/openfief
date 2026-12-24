@@ -28,6 +28,8 @@ const maxDigits = 40
 type Submission struct {
 	Request execution.Request
 	MaxFee  kernel.Money
+	// ExpiresAt is when the intent is too late to be routed, zero for never.
+	ExpiresAt time.Time
 }
 
 // Submit takes an agent's intent: the fief's rules decide on it, and if they
@@ -39,7 +41,8 @@ type Submission struct {
 // An intent that can't be judged is an error and leaves no trace: one that is
 // malformed or whose ID is taken, one of a fief that isn't active or is in
 // draft_only mode, or one whose rules, market data or fees can't be read, or whose
-// account wasn't reconciled lately, with ErrUnavailable (D-248). While a kill stands over the fief every intent fails
+// account wasn't reconciled lately, with ErrUnavailable (D-248), as is one whose rules
+// changed or whose market data grew old before it was stored. While a kill stands over the fief every intent fails
 // with fiefsapp.ErrKilled.
 //
 // The reservation is tried without the fief's lock first: the intent is judged
@@ -85,19 +88,28 @@ func (l *BudgetLedger) Submit(ctx context.Context, s *Submission) (execution.Int
 	return out, nil
 }
 
-// check refuses an intent whose numbers are too long.
+// check refuses an intent whose numbers are too long, or whose fee is none in the
+// currency of its limit price.
 func (s *Submission) check() error {
 	for _, d := range []kernel.Decimal{s.Request.Quantity.Decimal(), s.Request.Limit.Amount(), s.MaxFee.Amount()} {
 		if len(d.String()) > maxDigits {
 			return fmt.Errorf("%w: a number of more than %d digits", execution.ErrInvalidIntent, maxDigits)
 		}
 	}
+	if s.MaxFee.Sign() < 0 || !s.MaxFee.Currency().Equal(s.Request.Limit.Currency()) {
+		return fmt.Errorf("%w: a fee below zero or in another currency than the limit price", execution.ErrInvalidIntent)
+	}
 	return nil
 }
 
+// maxDataAge is how old the market data may be when it is used: it is read before
+// the transaction, which may wait for the fief.
+const maxDataAge = 10 * time.Second
+
 // rulebook is what the rules check an intent for an instrument with, read before
-// the transaction.
+// the transaction, at the time at.
 type rulebook struct {
+	at     time.Time
 	policy execution.Policy
 	window time.Duration
 	in     ledger.Instrument
@@ -107,7 +119,11 @@ type rulebook struct {
 // rulebook reads the fief's rules and the instrument's market data, or fails with
 // ErrUnavailable, also while the fief's reconciliation is stale or failed.
 func (l *BudgetLedger) rulebook(ctx context.Context, fief fiefs.ID, in ledger.Instrument) (*rulebook, error) {
-	if err := l.sources.Reconciled(ctx, fief); err != nil {
+	at, err := l.now(ctx)
+	if err != nil {
+		return nil, err
+	}
+	if err = l.sources.Reconciled(ctx, fief); err != nil {
 		return nil, fmt.Errorf("%w: the reconciliation: %w", ErrUnavailable, err)
 	}
 	set, err := l.sources.Policy(ctx, fief)
@@ -126,7 +142,23 @@ func (l *BudgetLedger) rulebook(ctx context.Context, fief fiefs.ID, in ledger.In
 	if err != nil {
 		return nil, fmt.Errorf("%w: reading the market data: %w", ErrUnavailable, err)
 	}
-	return &rulebook{policy: policy, window: window, in: in, market: market}, nil
+	return &rulebook{at: at, policy: policy, window: window, in: in, market: market}, nil
+}
+
+// stillHolds fails with ErrUnavailable when the fief's rules aren't those of b any
+// more, or its market data is too old at the time at. A change of the rules
+// that commits after this is asked comes after the decision.
+func (l *BudgetLedger) stillHolds(ctx context.Context, b *rulebook, fief fiefs.ID, at time.Time) error {
+	version, err := l.sources.PolicyVersion(ctx, fief)
+	switch {
+	case err != nil:
+		return fmt.Errorf("%w: reading the version of the rules: %w", ErrUnavailable, err)
+	case version != b.policy.Version:
+		return fmt.Errorf("%w: the rules changed meanwhile", ErrUnavailable)
+	case at.Sub(b.at) > maxDataAge:
+		return fmt.Errorf("%w: the market data is too old by now", ErrUnavailable)
+	}
+	return nil
 }
 
 // state returns what the rules read of the fief rec at the time at.
@@ -192,7 +224,7 @@ func (l *BudgetLedger) tryReserve(ctx context.Context, j *judge) (*ruling, error
 	if err != nil || r.intent.State == execution.StateRejected {
 		return nil, nil //nolint:nilerr,nilnil // the lock's answer stands, a refusal's too
 	}
-	done, err := l.reserve(ctx, &rec, &r)
+	done, err := l.reserve(ctx, j, &rec, &r)
 	if err != nil || !done {
 		return nil, err
 	}
@@ -215,9 +247,9 @@ func (l *BudgetLedger) submitLocked(ctx context.Context, j *judge) (*ruling, err
 		if err = l.fiefs.Save(ctx, &fiefsapp.Change{Was: &rec, Next: r.fief, Lots: rec.Lots, At: r.at}); err != nil {
 			return nil, fmt.Errorf("storing the fief: %w", err)
 		}
-		return &r, l.insert(ctx, &r)
+		return &r, l.insert(ctx, j, &r)
 	}
-	done, err := l.reserve(ctx, &rec, &r)
+	done, err := l.reserve(ctx, j, &rec, &r)
 	if err == nil && !done {
 		err = fiefsapp.ErrStale
 	}
@@ -226,18 +258,27 @@ func (l *BudgetLedger) submitLocked(ctx context.Context, j *judge) (*ruling, err
 
 // reserve stores an allowed intent with its reservation, if the fief is still
 // rec and has the room.
-func (l *BudgetLedger) reserve(ctx context.Context, rec *fiefsapp.Record, r *ruling) (bool, error) {
+func (l *BudgetLedger) reserve(ctx context.Context, j *judge, rec *fiefsapp.Record, r *ruling) (bool, error) {
 	c := &fiefsapp.Change{Was: rec, Next: r.fief, Lots: rec.Lots, At: r.at}
 	done, err := l.fiefs.Reserve(ctx, c, r.intent.Decision.Reservation)
 	if err != nil || !done {
 		return false, err //nolint:wrapcheck // the store says what failed
 	}
-	return true, l.insert(ctx, r)
+	return true, l.insert(ctx, j, r)
 }
 
-// insert stores the ruling's intent and its event.
-func (l *BudgetLedger) insert(ctx context.Context, r *ruling) error {
-	if err := l.store.Insert(ctx, &r.intent, r.at); err != nil {
+// insert stores the ruling's intent and its event, once the fief is held, if what
+// it was judged with still holds.
+func (l *BudgetLedger) insert(ctx context.Context, j *judge, r *ruling) error {
+	at, err := l.now(ctx)
+	if err != nil {
+		return err
+	}
+	if err := l.stillHolds(ctx, j.rulebook, r.intent.Fief, at); err != nil {
+		return err
+	}
+	n := &NewIntent{Intent: r.intent, ExpiresAt: j.submission.ExpiresAt, MaxFee: j.submission.MaxFee}
+	if err := l.store.Insert(ctx, n, r.at); err != nil {
 		return fmt.Errorf("storing the intent: %w", err)
 	}
 	e := (&Placed{Intent: r.intent}).event("")
@@ -251,7 +292,13 @@ var errStore = errors.New("reading what the intent is judged on")
 
 // rule judges the intent on the fief rec.
 func (l *BudgetLedger) rule(ctx context.Context, j *judge, rec *fiefsapp.Record) (ruling, error) {
-	at := l.now().UTC()
+	at, err := l.now(ctx)
+	if err != nil {
+		return ruling{}, fmt.Errorf("%w: %w", errStore, err)
+	}
+	if e := j.submission.ExpiresAt; !e.IsZero() && !at.Before(e) {
+		return ruling{}, fmt.Errorf("%w: it has expired", execution.ErrInvalidIntent)
+	}
 	state, err := l.state(ctx, j.rulebook, rec, at)
 	if err != nil {
 		return ruling{}, err

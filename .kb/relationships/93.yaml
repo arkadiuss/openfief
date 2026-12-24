@@ -1420,13 +1420,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-12bed99d32e5
-  - type: executable_for
-    from: SYM-m5-internal-modelrouter-connectapi-ask-guards-test-go-questionsof
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T20:50:02.835Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f63e8acab109
   - type: implements
     from: SYM-ab9-internal-views-ui-askevalnote-go-evalresultrow
     to: REQ-ui-ask-shows-model-and-disclaimer
@@ -1512,27 +1505,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-9ecd6394c6e2
   - type: implements
-    from: SYM-d225-internal-views-ui-askthesis-thesiscard-forrun
-    to: REQ-ui-ask-thesis-card
-    created_at: 2026-11-21T17:29:59.209Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f994c601fd04
-  - type: implements
-    from: SYM-d225-internal-views-ui-askthesis-thesiscard-forrun
-    to: REQ-ui-ask-opinions-mode
-    created_at: 2026-11-21T17:29:59.267Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-23ba3bc4e634
-  - type: covered_by
-    from: SYM-d225-internal-views-ui-askthesis-thesiscard-forrun
-    to: TEST-ui-opinions-ask
-    created_at: 2026-11-21T17:29:59.309Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-cc9bd86d1d57
-  - type: implements
     from: SYM-d225-sdk-go-gen-openfief-thesis-v1-thesis-pb-savethesisresponse-protoreflect
     to: REQ-thesis-owner-only
     created_at: 2026-11-21T17:48:20.361Z
@@ -1547,6 +1519,34 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-798b0d5bc957
   - type: implements
+    from: SYM-d225-internal-views-ui-askmodel-starttiers
+    to: REQ-decision-d231-2-core-assembles-what-a-model-sees
+    created_at: 2026-12-23T10:14:08.554Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61d73b003bcb
+  - type: implements
+    from: SYM-d225-internal-views-ui-askmodel-starttiers
+    to: REQ-decision-d231-3-tier-from-provenance-never-a-label
+    created_at: 2026-12-23T10:14:08.571Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-677dd8435c5c
+  - type: covered_by
+    from: SYM-d225-internal-views-ui-askmodel-starttiers
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:14:08.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d0f4cfc5ffa
+  - type: covered_by
+    from: SYM-ab9-internal-views-ui-askevalnote-go-evalresultrow
+    to: TEST-ui-ask-note-keyed-by-host
+    created_at: 2026-12-23T15:40:28.453Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c4ffc3656c9
+  - type: implements
     from: SYM-m1-execution-order-fill-cost
     to: REQ-execution-fills-within-order
     created_at: 2026-12-23T01:46:24.230Z
@@ -1560,20 +1560,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cec67105ae7d
-  - type: implements
-    from: SYM-ask-followups-cmd-core-modelrouter-sweepasktickets
-    to: REQ-models-ask-question-limits
-    created_at: 2026-12-22T22:24:30.047Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-66b21ed3eb5b
-  - type: covered_by
-    from: SYM-ask-followups-cmd-core-modelrouter-sweepasktickets
-    to: TEST-core-ask-ticket-sweep-schedule
-    created_at: 2026-12-22T22:24:30.116Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-348ba32638b1
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-test-fiefeventargs
     to: TEST-core-budget-ledger
@@ -1616,3 +1602,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2eb13584807b
+  - type: implements
+    from: SYM-m1-execution-app-ledger-budgetledger-authorize
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T23:44:37.042Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-077ae908f9d2
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-budgetledger-authorize
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:44:37.062Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad2f2ea75245

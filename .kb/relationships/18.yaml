@@ -1344,6 +1344,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-7f0dda5f1f44
   - type: implements
+    from: SYM-a1-internal-views-ui-askoutcome-page-href
+    to: REQ-ui-ask-model-answer-drawn-from-fields
+    created_at: 2026-12-23T10:36:36.126Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6de07a3e8697
+  - type: covered_by
+    from: SYM-a1-internal-views-ui-askoutcome-page-href
+    to: TEST-ui-ask-model-page
+    created_at: 2026-12-23T10:36:36.143Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09894ffbb91a
+  - type: implements
     from: SYM-m1-fiefs-fill-sale
     to: REQ-fiefs-gains-swept
     created_at: 2026-12-23T01:49:48.281Z
@@ -1490,3 +1504,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-85dd62adf61b
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-voidapproval
+    to: REQ-fiefs-voided-approval-stored
+    created_at: 2026-12-23T22:09:41.369Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10bc0fb199d9
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-voidapproval
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T22:09:41.388Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5947533cde07

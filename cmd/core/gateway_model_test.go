@@ -185,7 +185,7 @@ func (h *history) runOne(t *testing.T) {
 	if err := h.replicas[h.rng.IntN(len(h.replicas))].gateway.Run(t.Context()); err != nil {
 		h.notef("%v", err)
 	}
-	h.replicas[0].store.fail()
+	h.replicas[0].gatewayStore.fail()
 }
 
 // runBoth runs both replicas at the same time.
@@ -198,7 +198,7 @@ func (h *history) runBoth(t *testing.T) {
 	}
 	running.Wait()
 	h.notef("%v", failed)
-	h.replicas[0].store.fail()
+	h.replicas[0].gatewayStore.fail()
 }
 
 // wait has time pass. An order on its way reaches the broker, and the broker's list
@@ -273,14 +273,16 @@ func (h *history) outage(t *testing.T) {
 // can.
 func (h *history) reapprove(t *testing.T) {
 	t.Helper()
-	if err := h.replica.ledger.ClearKill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerApproval); err != nil {
-		h.notef("clearing: %v", err)
+	kills, err := h.fiefs.Kills(t.Context())
+	noErr(t, "listing the kills", err)
+	if len(kills) > 0 {
+		h.notef("clearing: %v", h.clear(t, fiefsapp.Scope{Agent: "agent-1"}, newApproval()))
 	}
 	for _, id := range []fiefs.ID{"fief-1", "fief-2"} {
 		if r := h.get(t, id); r.Fief.State != fiefs.StateSuspended {
 			continue
 		}
-		_, err := h.replica.ledger.Reapprove(t.Context(), id, &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: ownerApproval})
+		_, err := h.replica.ledger.Reapprove(t.Context(), id, &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: newApproval()})
 		h.notef("%s: %v", id, err)
 	}
 }
@@ -306,8 +308,8 @@ func (h *history) breakSomething(*testing.T) {
 		func() { h.conn.OverReportNext(quantity(1)) },
 		h.conn.Repeat, h.conn.Hold, h.conn.Release, h.conn.Land, h.conn.Disconnect, h.conn.Reconnect, h.conn.Reconnect, h.conn.Freeze, h.conn.Thaw,
 		h.broker.RejectNext,
-		func() { h.replicas[0].store.fail("End") },
-		func() { h.replicas[0].store.fail("Booked") },
+		func() { h.replicas[0].gatewayStore.fail("End") },
+		func() { h.replicas[0].gatewayStore.fail("Booked") },
 	}
 	n := h.rng.IntN(len(faults))
 	h.notef("fault %d", n)
@@ -366,7 +368,7 @@ func (h *history) wantHeld(t *testing.T) {
 		ids = append(ids, open[i].Order.BrokerID)
 	}
 	for _, id := range h.sent {
-		p, err := h.store.Intent(t.Context(), id)
+		p, err := h.gatewayStore.Intent(t.Context(), id)
 		noErr(t, "reading the intent", err)
 		of := h.conn.IDs(ref(p.Intent.Fief, string(id)))
 		if p.Intent.State == execution.StateReleased && len(of) > 0 && slices.Contains(ids, of[0]) {
@@ -389,7 +391,7 @@ func (h *history) settleDown(t *testing.T) {
 	h.conn.Lose()
 	h.conn.Deafen(false)
 	h.thawOrders()
-	h.replicas[0].store.fail()
+	h.replicas[0].gatewayStore.fail()
 	for range 30 {
 		h.clock.pass(10 * time.Second)
 		if err := h.gateway.Run(t.Context()); err != nil {
@@ -406,7 +408,7 @@ func (h *history) wantAgreement(t *testing.T) {
 	if err := h.gateway.Run(t.Context()); err != nil {
 		t.Errorf("without faults, running: %v", err)
 	}
-	latest, err := h.store.Latest(t.Context(), gatewayAccount)
+	latest, err := h.gatewayStore.Latest(t.Context(), gatewayAccount)
 	noErr(t, "the latest comparison", err)
 	for i := range latest.Last.Findings {
 		if f := &latest.Last.Findings[i]; f.Kind == execution.DiffUnknownOrder {
@@ -437,7 +439,7 @@ func (h *history) wantAgreement(t *testing.T) {
 // were never reported, less than none for a sale.
 func (h *history) wantSame(t *testing.T, id execution.IntentID, suspended map[fiefs.ID]bool) kernel.Quantity {
 	t.Helper()
-	p, err := h.store.Intent(t.Context(), id)
+	p, err := h.gatewayStore.Intent(t.Context(), id)
 	noErr(t, "reading the intent", err)
 	if diff := h.differs(t, &p); diff != "" {
 		t.Errorf("%s, of a fief suspended %t: %s", id, suspended[p.Intent.Fief], diff)
@@ -479,7 +481,7 @@ func (h *history) awaitsOwner(t *testing.T, p *executionapp.Placed) bool {
 	if p.Order != nil && p.Order.Pending().Sign() > 0 {
 		return true
 	}
-	if pl, err := h.store.Placement(t.Context(), p.Intent.ID); err == nil && pl.State == executionapp.PlacementUnknown {
+	if pl, err := h.gatewayStore.Placement(t.Context(), p.Intent.ID); err == nil && pl.State == executionapp.PlacementUnknown {
 		return true
 	}
 	// The broker forgot it before its end was told.

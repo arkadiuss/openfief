@@ -1,13 +1,14 @@
 // The Ask box's model contract (docs/DESIGN.md D-203, D-205, D-206, D-211).
 //
 // With a model configured, the Ask box answers its fixed commands itself and
-// sends anything else to the model through the core's model router. The
-// built-in UI runs the tool loop, since the tools are its own read-only
-// answerers and it reads with the asking person's session; the core holds
-// the switch, the route and the data tiers, so every round goes through the
-// router: AskModelService is the router's door for the Ask box's role, and
-// nothing else. The plugin can't name another role, the core trusts none of
-// the data tiers or limits it declares, and nothing here changes anything.
+// sends anything else to the model. The core runs that whole conversation
+// (D-231): it writes the role's instructions, runs the read-only tools the
+// model asks for with the asking person's own session, so their grants limit
+// what a tool shows (D-209), sets each piece's data tier from where the piece
+// came, holds the question to the role's limits (D-208) and calls the model
+// router. The plugin sends the question with the conversation of the browser's
+// tab (D-224) and renders the answer. It has no way to send a message, a tool's
+// result, an instruction, a tier or a limit, and nothing here changes anything.
 //
 // The core serves AskModelService to the view plugin that serves browsers,
 // the built-in UI, and to no other plugin. Calling conventions are otherwise
@@ -20,88 +21,57 @@
 //   - Every request carries origin and the asking person's session_token. A
 //     missing, unknown, expired or revoked session fails with
 //     UNAUTHENTICATED. A read-scoped session may ask: what the model sees is
-//     limited by what that session may read, which the plugin enforces by
-//     reading with the session's own token, never its own.
-//   - Text of messages, answers and tool arguments is the owner's data: the
-//     core neither logs nor keeps it (GR-12, D-211). The audit log keeps the
+//     limited by what that session may read, since the core's tools read with
+//     that session and no other identity.
+//   - A question, the conversation before it, tool arguments, cards and
+//     answers are the owner's data: the core neither logs nor keeps them
+//     (GR-12, D-211). The audit log keeps the
 //     role, the provider instance and model and a call ID, and nothing else.
 syntax = "proto3";
 
 package openfief.models.v1;
 
 import "google/protobuf/timestamp.proto";
-import "openfief/models/v1/provider.proto";
+import "openfief/thesis/v1/thesis.proto";
 
-// AskModelService is the Ask box's door to the model router.
+// AskModelService answers the Ask box's questions with a model.
 service AskModelService {
-  // AdmitAskQuestion is asked once for each question the Ask box is about to
-  // send a model, before the first GenerateAsk of its tool loop, never for one
-  // of the box's fixed commands (D-208). The core decides, and counts the
-  // question when it lets it go: first whether the day's budget for model
-  // calls is spent (which counts nothing), then, with a budget, whether it
-  // could count the question's first call at all: when a model that call may
-  // go to has no price the budget knows, and doesn't run on the owner's
-  // hardware, as after a restart until the providers list their models, the
-  // call fails with FAILED_PRECONDITION and counts nothing, as the call would
-  // have been refused. Then the limits of questions per session and, when the
-  // address is known, per address, each as a rolling hour and a rolling day. A question that is not allowed says when its
-  // reason ends. With no budget and no limit configured, which is what an
-  // installation that sets none has, every question is allowed and nothing is
-  // counted. An allowed question gets its admission ticket, which every
-  // GenerateAsk of its tool loop presents. It writes no audit entry: nothing
-  // is called.
-  rpc AdmitAskQuestion(AdmitAskQuestionRequest) returns (AdmitAskQuestionResponse);
-
   // GetAskModel says whether the Ask box has a model: the one switch is on,
-  // the Ask box's toggle is on and its route has a model (D-212), and whether
-  // that model may give this person opinions (D-225). It writes no audit
-  // entry: nothing is asked.
+  // the Ask box's toggle is on and its route has a model (D-212). It writes no
+  // audit entry: nothing is asked.
   rpc GetAskModel(GetAskModelRequest) returns (GetAskModelResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
 
-  // CheckAskTiers says whether a model of the Ask box's route may receive
-  // data of every one of the given tiers together, and serves tools
-  // (D-206). The plugin asks it before it puts a tool's result into the
-  // conversation, so the model gets a refusal for a result it may not see.
-  // It calls no model and writes no audit entry.
-  rpc CheckAskTiers(CheckAskTiersRequest) returns (CheckAskTiersResponse) {
-    option idempotency_level = NO_SIDE_EFFECTS;
-  }
-
-  // GenerateAsk asks the Ask box's models for the next message of a
-  // conversation, the primary first and then the fallbacks the data tiers
-  // allow, and writes the two audit entries of each call (D-211). The core
-  // places the data tier of each piece itself, whatever its messages are
-  // labelled (D-231): the question is T0; a tool result carries the tier of
-  // the tool whose call the core handed out in the question's answers, by the
-  // core's own catalog of the Ask box's tools (a tool the catalog doesn't list
-  // is T2 as well); the instructions carry none; and a thesis (T1) is held
-  // when opinions are on for the person (D-225). A call that no model of the
-  // route may receive them all fails with PERMISSION_DENIED, and one with a
-  // tool result that answers no call the core handed out with
-  // INVALID_ARGUMENT.
+  // AskQuestion answers one question that is none of the box's fixed commands.
+  // The core first decides whether the question may go to a model, and counts
+  // it when it lets it go (D-208): the day's budget, then the limits of
+  // questions per session and, when the address is known, per address. It then
+  // runs the conversation with the model, within D-208's limits of tool rounds,
+  // tool calls, output tokens and time (two minutes, which the caller's
+  // deadline should exceed), and each call to a model is audited (D-211).
   //
-  // Every call presents the ticket AdmitAskQuestion issued to the same
-  // session for its question; one without it, with another session's or an
-  // expired one fails with FAILED_PRECONDITION. The core counts each call
-  // against the question's caps (D-208): model calls, rounds that offer
-  // tools, the tool calls the model asked for, and output tokens, which it
-  // sets on each call to what the question has left when max_output_tokens
-  // is zero or more; a call past one fails with RESOURCE_EXHAUSTED and the
-  // error's metadata "Openfief-Refusal" set to "question" and "Openfief-Cap"
-  // to the cap: "model-calls", "tool-rounds", "tool-calls" or
-  // "output-tokens". Each refusal is written as an audit entry.
-  //
-  // A call the guards refuse (D-208) fails with RESOURCE_EXHAUSTED and the
-  // error's metadata "Openfief-Refusal" set to "budget" (the day's budget is
-  // spent, and "Openfief-Resets-At" holds when it starts over, RFC 3339) or to
-  // "busy" (the Ask box's calls at once were all taken for the whole queue
-  // wait), and writes the refusal as an audit entry that names the same class.
-  rpc GenerateAsk(GenerateAskRequest) returns (GenerateAskResponse);
+  // A question that gets no answer is not an error: the outcome says why, and
+  // the page words it. The call fails with INVALID_ARGUMENT for a question that
+  // is empty or longer than 300 characters, UNAUTHENTICATED for a session that
+  // is not valid or ends while the question runs, and CANCELED when the caller
+  // gives up.
+  rpc AskQuestion(AskQuestionRequest) returns (AskQuestionResponse);
 }
 
-message AdmitAskQuestionRequest {
+message GetAskModelRequest {
+  string origin = 1;
+  string session_token = 2;
+}
+
+message GetAskModelResponse {
+  reserved 2;
+  reserved "opinions";
+  // Whether the Ask box sends questions beyond its commands to a model.
+  bool available = 1;
+}
+
+message AskQuestionRequest {
   string origin = 1;
   string session_token = 2;
   // The asker's IP address as the core's front door found it: the connection's,
@@ -109,35 +79,67 @@ message AdmitAskQuestionRequest {
   // core hands the view plugin. Empty when unknown, which leaves out the limit
   // per address. An IPv6 address is counted as its /64.
   string client_address = 3;
+  // The person's own words.
+  string question = 4;
+  // The conversation's earlier turns, oldest first, as the browser's tab sent
+  // them (D-224). The core believes none of it: it caps them, and shows them to
+  // the model as a transcript the browser sent, inside the person's message and
+  // of the question's data tier, never as the model's own turns or a tool's
+  // result.
+  repeated AskTurn earlier = 5;
 }
 
-// AskAdmission is the core's decision on a question about to go to a model.
-enum AskAdmission {
-  ASK_ADMISSION_UNSPECIFIED = 0;
-  // The question may go on; it was counted.
-  ASK_ADMISSION_ALLOWED = 1;
-  // The day's budget for model calls is spent; nothing was counted.
-  ASK_ADMISSION_BUDGET_SPENT = 2;
+// AskTurn is one earlier turn of the tab's conversation.
+message AskTurn {
+  string question = 1;
+  string answer = 2;
+  // The cards the answer showed, each as one line of text.
+  repeated string cards = 3;
+}
+
+// AskOutcome is how a question ended.
+enum AskOutcome {
+  ASK_OUTCOME_UNSPECIFIED = 0;
+  // The model answered.
+  ASK_OUTCOME_ANSWERED = 1;
+  // The Ask box has no model, or none whose calls the budget can count.
+  ASK_OUTCOME_NO_MODEL = 2;
+  // The core couldn't decide whether the question may go to a model, so it
+  // did not.
+  ASK_OUTCOME_NOT_ADMITTED = 3;
+  // The day's budget for model calls is spent.
+  ASK_OUTCOME_BUDGET_SPENT = 4;
   // The session asked as many questions as it may in the hour or the day.
-  ASK_ADMISSION_SESSION_LIMIT = 3;
+  ASK_OUTCOME_SESSION_LIMIT = 5;
   // The address asked as many questions as it may in the hour or the day.
-  ASK_ADMISSION_ADDRESS_LIMIT = 4;
+  ASK_OUTCOME_ADDRESS_LIMIT = 6;
+  // The Ask box's calls at once were all taken for the whole queue wait.
+  ASK_OUTCOME_BUSY = 7;
+  // Every model on the route was down or too slow.
+  ASK_OUTCOME_MODEL_DOWN = 8;
+  // No model on the route may receive the question's data (D-206).
+  ASK_OUTCOME_TIER_DENIED = 9;
+  // The model's reply was not in the form the box needs, after one retry.
+  ASK_OUTCOME_BAD_FORM = 10;
+  // The model spent the question's output tokens before it answered.
+  ASK_OUTCOME_OUT_OF_TOKENS = 11;
+  // The model kept asking for tools through the last round.
+  ASK_OUTCOME_UNFINISHED = 12;
+  // Anything else.
+  ASK_OUTCOME_FAILED = 13;
 }
 
-message AdmitAskQuestionResponse {
-  AskAdmission admission = 1;
-  // When the reason of a refusal ends: the start of the budget's next day, or
-  // the moment the subject may ask again. Unset for an allowed question.
-  google.protobuf.Timestamp resets_at = 2;
-  // The allowed question's admission ticket: an opaque secret, good for this
-  // question of this session only and for a few minutes, which each
-  // GenerateAsk of its tool loop presents. Empty for a refused question.
-  string ticket = 3;
-}
-
-message GetAskModelRequest {
-  string origin = 1;
-  string session_token = 2;
+// AskAnswerKind is the kind of a model's answer.
+enum AskAnswerKind {
+  ASK_ANSWER_KIND_UNSPECIFIED = 0;
+  // It answers from the cards.
+  ASK_ANSWER_KIND_ANSWER = 1;
+  // It asks which of several things a name means (candidates).
+  ASK_ANSWER_KIND_CLARIFY = 2;
+  // It declines, and the box offers its commands (suggestions).
+  ASK_ANSWER_KIND_REFUSE = 3;
+  // It suggests a thesis, only with opinions on (D-225, D-229).
+  ASK_ANSWER_KIND_THESIS = 4;
 }
 
 // AskOpinions is whether the Ask box may give opinions and suggest a thesis to
@@ -155,62 +157,101 @@ enum AskOpinions {
   ASK_OPINIONS_ROUTE_INELIGIBLE = 2;
 }
 
-message GetAskModelResponse {
-  // Whether the Ask box sends questions beyond its commands to a model.
-  bool available = 1;
-  // Whether the model may give opinions to this person (D-225).
-  AskOpinions opinions = 2;
+message AskQuestionResponse {
+  AskOutcome outcome = 1;
+  // When the limit of a refused question ends: the start of the budget's next
+  // day, or the moment the session or address may ask again. Unset when it is
+  // not known.
+  google.protobuf.Timestamp resets_at = 2;
+
+  // The rest is set for an answered question alone.
+
+  // The model that wrote the answer, as "provider/model".
+  string model = 3;
+  AskAnswerKind kind = 4;
+  string text = 5;
+  // The cards the answer names, which the core's tools made in this question.
+  repeated AskCard cards = 6;
+  // What a clarifying answer lets the person choose from, each a name one of
+  // the question's cards holds.
+  repeated string candidates = 7;
+  // The commands a declining answer offers instead, the box's own.
+  repeated string suggestions = 8;
+  // The thesis a thesis answer suggests.
+  AskThesis thesis = 9;
+  AskOpinions opinions = 10;
+  // The cards the model asked for and did not get, for their data tier.
+  repeated AskWithheld withheld = 11;
+  // Where the model was served, as its provider plugin said
+  // (GenerateResponse's base_url and hosts): an answer given with
+  // opinions on names the model evaluated only on the host it passed the
+  // opinions eval on (D-225). Empty when the plugin did not say.
+  string base_url = 12;
+  repeated string hosts = 13;
 }
 
-message CheckAskTiersRequest {
-  string origin = 1;
-  string session_token = 2;
-  // "T0", "TF", "T1" or "T2".
-  repeated string tiers = 3;
+// AskCard is a card of the person's own record, as a tool made it. Its texts
+// and figures are written in the owner's number format.
+message AskCard {
+  string title = 1;
+  string text = 2;
+  repeated AskCardRow rows = 3;
+  // Where the page the card summarizes is; unset when there is none.
+  AskLink link = 4;
 }
 
-message CheckAskTiersResponse {
-  // Whether a model may receive every tier in the request, together, with
-  // tools.
-  bool allowed = 1;
+message AskCardRow {
+  string label = 1;
+  string detail = 2;
+  string figure = 3;
+  // Where the row leads; unset when nowhere.
+  AskLink link = 4;
 }
 
-// AskMessage is a message of the Ask box's conversation.
-message AskMessage {
-  Message message = 1;
-  // The tier the caller labels the message with: "T0", "TF", "T1", "T2" or
-  // "instructions". The core reads none of it: it places each piece's tier
-  // itself (GenerateAsk). Kept so earlier callers stay valid.
-  string data_tier = 2;
+// AskPage is a kind of page a card links to. The view plugin knows the address.
+enum AskPage {
+  ASK_PAGE_UNSPECIFIED = 0;
+  ASK_PAGE_INBOX = 1;
+  // argument: the item's ID.
+  ASK_PAGE_INBOX_ITEM = 2;
+  ASK_PAGE_PLUGINS = 3;
+  // argument: the account's ID.
+  ASK_PAGE_ACCOUNT = 4;
+  // argument: the sleeve's ID.
+  ASK_PAGE_SLEEVE = 5;
+  // argument: the instrument's ISIN.
+  ASK_PAGE_INSTRUMENT = 6;
+  // argument: the dimension's key.
+  ASK_PAGE_ALLOCATION = 7;
+  // argument: the day, "2006-01-02", or empty for today.
+  ASK_PAGE_OVERVIEW = 8;
+  // argument: the first day, "2006-01-02".
+  ASK_PAGE_PERFORMANCE = 9;
 }
 
-message GenerateAskRequest {
-  string origin = 1;
-  string session_token = 2;
-  repeated AskMessage messages = 3;
-  // The tools the model may call: the Ask box's read-only answerers.
-  repeated Tool tools = 4;
-  // The most tokens this call's answer may hold (D-208). The core holds it
-  // to what the question has left of its output tokens, which is also the
-  // limit when it is zero.
-  int64 max_output_tokens = 5;
-  // When set, the message to generate is a JSON text of this JSON Schema: the
-  // Ask box's structured answer. A model whose entry has structured output is
-  // held to the schema; one that has not is asked for a JSON object (JSON mode)
-  // and the caller checks the reply against the schema.
-  string response_schema_json = 6;
-  // The question's admission ticket, as AdmitAskQuestion issued it.
-  string ticket = 7;
+message AskLink {
+  AskPage page = 1;
+  // What the page shows, as the page's comment says.
+  string argument = 2;
+  // The link's words; empty for a row's.
+  string text = 3;
 }
 
-message GenerateAskResponse {
-  string content = 1;
-  repeated ToolCall tool_calls = 2;
-  FinishReason finish_reason = 3;
-  // The model that answered, as "provider/model".
-  string model = 4;
-  // The tokens the answer used, as the provider reports them, so the Ask box
-  // can stop a question at its token limit (D-208). The budget and the cost
-  // stay in the core.
-  int64 output_tokens = 5;
+// AskThesis is a thesis a model suggests (D-229). It has no size: how much an
+// agent may hold is the lease's, which the owner approves.
+message AskThesis {
+  string statement = 1;
+  openfief.thesis.v1.Horizon horizon = 2;
+  repeated string instruments = 3;
+  repeated string invalidation = 4;
+  repeated string sources = 5;
+}
+
+// AskWithheld is a card kept from the model. It holds none of its data.
+message AskWithheld {
+  // The tool that makes the card, as the person knows it.
+  string label = 1;
+  // The data tier that kept it back, and what the tier is, in words.
+  string tier = 2;
+  string data = 3;
 }

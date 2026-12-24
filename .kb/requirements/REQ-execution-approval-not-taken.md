@@ -4,7 +4,8 @@ status: open
 semantic_text: 'When the owner approves an intent and no rule denies it but one can''t be checked because its data is missing, the approval has no effect: nothing is released, the intent keeps waiting as it was, and the result names each such rule and the data it lacked, a quote, a quote no more than five trading days old, with the age of the latest price, or a turnover, so the owner can approve again later; a rule whose data is missing when an intent is sent denies it.'
 tags:
   - control-plane
-  - proposal:P-85
+  - decision:D-277
+  - decision:D-278
 firmness: exploratory
 origin:
   kind: agent
@@ -57,6 +58,8 @@ Reason not stated beyond the texts quoted below.
 
 ## Source
 
-> Rules are checked again when the owner approves. An intent that waited for the owner is checked against the pre-trade rules once more at the moment of approval, since the quote may have moved while it waited (D-242, D-243). If a rule now denies, the reservation is released and the agent and the owner are told which rule. If a rule can't be checked just then, because its data is missing, the approval isn't taken: the request keeps waiting, with the reason on the screen, and the owner approves again later. Routing follows an approval at once, and before the session opens the order rests at the broker, so an intent never waits in an approved state. The rate limit is judged when an intent is sent and not again.
+> An intent that waited for the owner is checked against the pre-trade rules again at the moment of approval. If a rule now denies, its reservation is released and the agent and the owner are told which rule. If a rule can't be checked then, because its data is missing, the approval isn't taken: the request keeps waiting and the owner approves again later. Routing follows an approval at once, and before the session opens the order rests at the broker. The rate limit is judged when an intent is sent and not again.
+>
+> The latest quote of D-243 is the latest price the connector has. Outside a session, and before a session's first trade, that is the last close (D-21). During a session, where the connector has no quote from that session for an instrument, the band is measured from the last close too. Each policy decision says which price it used and how old it was. A price more than five trading days old is no quote: an intent an agent sends is rejected (D-248), and an approval isn't taken until there is one (D-277). The owner's sale (D-266) prices from the same quote.
 
-P-85, docs/DESIGN.md and docs/proposals/control-plane.md.
+D-277, D-278, docs/DESIGN.md.

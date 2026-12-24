@@ -812,20 +812,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-ae1b0d877f62
   - type: implements
-    from: SYM-ask-model-ask-pb-go-generate-ask-request-string
-    to: REQ-models-ask-box-model-through-router
-    created_at: 2026-11-13T18:37:27.143Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6eaa96b31840
-  - type: covered_by
-    from: SYM-ask-model-ask-pb-go-generate-ask-request-string
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:37:27.211Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-15e46615b620
-  - type: implements
     from: SYM-viewers-sdk-go-gen-openfief-identity-v1-auth-pb-revokepersonrequest-string
     to: REQ-identity-revoke-viewer
     created_at: 2026-11-13T20:23:50.865Z
@@ -1148,6 +1134,34 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-8e79fbf3cc04
   - type: executable_for
+    from: SYM-a1-internal-ask-app-ask-test-test-every-read-is-the-askers-own
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:15:04.719Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69e915c995a4
+  - type: executable_for
+    from: SYM-a1-internal-ask-app-harness-test-settings-reader-get-settings
+    to: TEST-ui-ask-model-loop
+    created_at: 2026-12-23T10:19:08.126Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5a68dc3be8f
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-card-get-text
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:37:55.628Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa6425be5432
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-card-get-text
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:37:55.644Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31bc44703f8a
+  - type: executable_for
     from: SYM-m1-fiefs-lifecycle-test-p24
     to: TEST-fiefs-lifecycle
     created_at: 2026-12-22T23:41:46.031Z
@@ -1259,3 +1273,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-278f29f102e3
+  - type: implements
+    from: SYM-m1-execution-app-unreadable-checkisfill
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T23:45:52.230Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8480453cbd69
+  - type: covered_by
+    from: SYM-m1-execution-app-unreadable-checkisfill
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:45:52.247Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f31b2006e6a9
+  - type: covered_by
+    from: SYM-m1-execution-app-unreadable-checkisfill
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:45:52.262Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-692adb42ad0b
+  - type: implements
+    from: SYM-m1-fiefs-postgres-kills-store-passbarrier
+    to: REQ-execution-kill-recorded-first
+    created_at: 2026-12-23T23:48:22.052Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e09107437288
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-store-passbarrier
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T23:48:22.101Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dea645eaf34c
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-store-passbarrier
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:48:22.117Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a6ea665fea8
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-store-passbarrier
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:48:22.151Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b53f4644fdf4

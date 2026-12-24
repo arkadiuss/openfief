@@ -867,20 +867,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c29659939c5e
-  - type: executable_for
-    from: SYM-ask-model-ask-test-go-provider
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:22:44.684Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6c834bfdef21
-  - type: executable_for
-    from: SYM-ask-model-ask-test-go-ask-fixture-available
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:58:25.809Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7a6713d7ce0a
   - type: implements
     from: SYM-viewers-sdk-go-gen-openfief-identity-v1-auth-pb-listpeoplerequest-protomessage
     to: REQ-identity-people-listed-with-access
@@ -1266,3 +1252,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f331dc15dfa4
+  - type: implements
+    from: SYM-m1-execution-intent-intent-approve
+    to: REQ-decision-d242-5-unchecked-rule-leaves-the-approval-untaken
+    created_at: 2026-12-23T20:48:30.805Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6ab198c41d2
+  - type: implements
+    from: SYM-m1-execution-intent-intent-approve
+    to: REQ-decision-d249-9-awaiting-intent-released
+    created_at: 2026-12-23T20:48:49.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48908f21811d
+  - type: implements
+    from: SYM-m1-execution-intent-intent-approve
+    to: REQ-decision-d277-1-rules-checked-again-at-approval
+    created_at: 2026-12-23T20:49:26.661Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1bf3e6d24a95
+  - type: implements
+    from: SYM-m1-execution-intent-intent-approve
+    to: REQ-decision-d277-2-denied-at-approval-releases
+    created_at: 2026-12-23T20:49:40.381Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6185216d5303
+  - type: implements
+    from: SYM-m1-execution-intent-intent-approve
+    to: REQ-decision-d277-3-missing-data-leaves-the-approval-untaken
+    created_at: 2026-12-23T20:49:53.779Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe40ded80c0d
+  - type: implements
+    from: SYM-m1-execution-intent-intent-approve
+    to: REQ-decision-d277-4-routing-follows-at-once
+    created_at: 2026-12-23T20:50:10.865Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f17aaed51a30
+  - type: specified_by
+    from: REQ-decision-d278-6-owners-sale-prices-from-the-same-quote
+    to: SCEN-fiefs-latest-quote
+    created_at: 2026-12-23T20:51:51.542Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3277e6622171
+  - type: specified_by
+    from: REQ-decision-d278-6-owners-sale-prices-from-the-same-quote
+    to: SCEN-fiefs-sale-price
+    created_at: 2026-12-23T20:51:51.611Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3232b7a41f51

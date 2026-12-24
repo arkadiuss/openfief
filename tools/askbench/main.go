@@ -41,8 +41,8 @@ import (
 
 	gevalopenai "github.com/datar-psa/goeval/openai"
 
+	"github.com/arkadiuss/openfief/internal/ask"
 	"github.com/arkadiuss/openfief/internal/kernel"
-	"github.com/arkadiuss/openfief/internal/views/ui"
 	"github.com/arkadiuss/openfief/plugins/model-openai/openaichat"
 )
 
@@ -321,7 +321,7 @@ func parseArgs(args []string, getenv func(string) string, stderr io.Writer) (*co
 	hc := &http.Client{Timeout: httpTimeout}
 	cfg := &config{out: *out, judgeModel: *judgeModel, history: *historyPath, members: memberLabels(chosen.members), opts: Options{
 		Models: chosen.list, BaseURL: *baseURL, APIKey: key, Parallel: *parallel, MaxCost: limit, MaxCalls: *maxCalls,
-		Limits: ui.AskLimits{}, Cases: splitList(*cases), HTTP: hc, Now: time.Now, Opinions: *opinions,
+		Limits: ask.Limits{}, Cases: splitList(*cases), HTTP: hc, Now: time.Now, Opinions: *opinions,
 	}}
 	if *judge {
 		cfg.opts.Judge = &adviceJudge{gen: gevalopenai.NewGenerator(*judgeModel,

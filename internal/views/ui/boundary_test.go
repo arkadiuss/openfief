@@ -26,9 +26,8 @@ import (
 // owner's ranking of market-data sources (D-94), and the TransferService
 // client the owner's decisions on suggested transfers (D-105), and the
 // AttentionService client the owner's actions on attention items (D-130),
-// and the AskModelService client the Ask box's door to the model router
-// (D-203): the model sees only what the answerers read through the public
-// read API, with the asking person's own session, and the ThesisService
+// and the AskModelService client the Ask box's questions to the core, which
+// runs the conversation with the model (D-203, D-231), and the ThesisService
 // client the owner's draft theses (D-229), which are on no read path.
 func TestReadsOnlyThroughPublicAPI(t *testing.T) {
 	t.Parallel()

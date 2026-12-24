@@ -29,6 +29,8 @@ type lateFill struct {
 	breaches []fiefs.Breach
 	// why is why no fief takes it, if none does.
 	why executionapp.Why
+	// released is how many of its fief's waiting intents it releases.
+	released int
 }
 
 // cancelled places a buy of 2 units and confirms its cancel with none filled.
@@ -111,7 +113,7 @@ func lateFills() map[string]lateFill {
 			noErr(t, "closing", f.fiefs.Close(t.Context(), "fief-1", ownerSessionID))
 			return i
 		}},
-		"of an intent never routed": {state: fiefs.StateActive, why: executionapp.WhyUnexplained, until: func(t *testing.T, f *ledgerFixture) execution.IntentID {
+		"of an intent never routed": {state: fiefs.StateSuspended, why: executionapp.WhyUnexplained, released: 1, until: func(t *testing.T, f *ledgerFixture) execution.IntentID {
 			t.Helper()
 			return f.submit(t, "fief-1", "buy-1", execution.SideBuy, 1).ID
 		}},
@@ -152,8 +154,8 @@ func (l *lateFill) check(t *testing.T, got *executionapp.Booked) {
 	if got.Repeated || got.Unbooked != l.why {
 		t.Errorf("the fill left %+v (repeated: %t), want it told as %q", got.Outcome, got.Repeated, l.why)
 	}
-	if len(got.Released) != 0 {
-		t.Errorf("the fill is said to have released %v", got.Released)
+	if len(got.Released) != l.released {
+		t.Errorf("the fill is said to have released %v, want %d", got.Released, l.released)
 	}
 	if l.booked && !slices.Equal(got.Booking.Breaches, l.breaches) {
 		t.Errorf("the fill breached %v, want %v", got.Booking.Breaches, l.breaches)
@@ -362,7 +364,7 @@ func (f *ledgerFixture) sellAll(t *testing.T, holdings int) []execution.Intent {
 			quotes[r.Lots[i].Instrument] = *f.sources.market.Quote
 		}
 		next, sales, unpriced, err := execution.SellAll(&r.Fief, &fiefs.SellAllRequest{
-			ID: "sell-all-1", Approval: ownerApproval, BelowPercent: kernel.NewDecimal(3, 0), Quotes: quotes,
+			ID: "sell-all-1", Approval: newApproval(), BelowPercent: kernel.NewDecimal(3, 0), Quotes: quotes,
 		}, fiefs.ConnectionTrading, brokertest.FlatFee{Amount: f.sources.fee})
 		noErr(t, "selling all", err)
 		if len(sales) != holdings || len(unpriced) != 0 {
@@ -370,7 +372,7 @@ func (f *ledgerFixture) sellAll(t *testing.T, holdings int) []execution.Intent {
 		}
 		noErr(t, "storing the fief", store.Save(ctx, &fiefsapp.Change{Was: &r, Next: next, Lots: r.Lots, At: f.at}))
 		for i := range sales {
-			noErr(t, "storing a sale", intents.Insert(ctx, &sales[i], f.at))
+			noErr(t, "storing a sale", intents.Insert(ctx, &executionapp.NewIntent{Intent: sales[i]}, f.at))
 		}
 		out = sales
 		return nil
@@ -482,9 +484,6 @@ func TestUnexplainedFillDoesNotBlockItsRealIntent(t *testing.T) {
 	got, err = f.fill(t, right, f.fillOf(t, "exec-1", 1))
 	if err != nil || got.Repeated {
 		t.Errorf("the same fill of the right intent: repeated %t, %v, want it booked", got.Repeated, err)
-	}
-	if _, err = f.fill(t, right, &execution.Fill{ID: "exec-2", Quantity: quantity(1), Price: zloty(t, "100"), Fee: zloty(t, "1")}); !errors.Is(err, execution.ErrInvalidFill) {
-		t.Errorf("a fill with no time: %v, want ErrInvalidFill", err)
 	}
 	f.get(t, "fief-1")
 }

@@ -972,6 +972,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-63332f8331c3
+  - type: covered_by
+    from: SYM-ab9-tools-docgen-askevalresults-go-evalresult
+    to: TEST-askeval-result-names-server
+    created_at: 2026-12-23T15:40:23.426Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9668b0bfaec7
   - type: executable_for
     from: SYM-m1-fiefs-lease-test-limitof
     to: TEST-fiefs-budget
@@ -1035,3 +1042,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-73c94d6ecf0f
+  - type: executable_for
+    from: SYM-auditchain-cmd-core-auditupgrade-test-beforethechain
+    to: TEST-core-audit-upgrade
+    created_at: 2026-12-23T18:34:06.881Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10154b406238
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-kills-test-authority-wantrefusedbytherecord
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:40:08.438Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fbbdc7bfd4bc
+  - type: implements
+    from: SYM-m1-fiefs-app-ports-leases
+    to: REQ-fiefs-sleeve-cash
+    created_at: 2026-12-23T23:47:44.064Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7dbbb6e0090
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-leases
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:47:44.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0987b0f944f
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-leases
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:47:44.094Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-943f1fa5b5bf

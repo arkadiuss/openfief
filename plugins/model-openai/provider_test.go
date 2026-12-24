@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"net/http"
+	"slices"
 	"testing"
 
 	"connectrpc.com/connect"
@@ -78,6 +79,7 @@ func TestGenerate(t *testing.T) {
 		FinishReason: modelsv1.FinishReason_FINISH_REASON_TOOL_CALLS,
 		ToolCalls:    []*modelsv1.ToolCall{{Id: "call-1", Name: "lookup", ArgumentsJson: `{"q":1}`}},
 		Usage:        &modelsv1.Usage{InputTokens: 5, OutputTokens: 2},
+		BaseUrl:      p.chat.BaseURL, // where it was served: the fake's server, which pins no host
 	}
 	if diff := cmp.Diff(want, resp.Msg, protocmp.Transform()); diff != "" {
 		t.Errorf("response (-want +got):\n%s", diff)
@@ -320,4 +322,38 @@ func wireBody(t *testing.T, body map[string]any) map[string]any {
 		t.Fatal(err)
 	}
 	return out
+}
+
+// TestSayServedSaysWhereTheModelWasServed is a table test of what a reply
+// says of where its model was served (D-225): the base URL with no
+// credentials, query or trailing slash, and the hosts the entry is pinned to
+// at OpenRouter, in order.
+func TestSayServedSaysWhereTheModelWasServed(t *testing.T) {
+	t.Parallel()
+	raw := openRouterConfig()
+	cfg, err := raw.parse()
+	if err != nil {
+		t.Fatal(err)
+	}
+	tests := []struct {
+		name, base, model string
+		wantURL           string
+		wantHosts         []string
+	}{
+		{"a pinned entry", "https://openrouter.ai/api/v1", "vendor/synthetic-26b", "https://openrouter.ai/api/v1", []string{"nextbit/bf16"}},
+		{"hosts in their order", "https://openrouter.ai/api/v1", "vendor/synthetic-120b", "https://openrouter.ai/api/v1", []string{"groq", "crusoe"}},
+		{"an entry that is not pinned", "https://openrouter.ai/api/v1", "vendor/unpinned", "https://openrouter.ai/api/v1", nil},
+		{"no credentials, query or trailing slash", "HTTPS://user:secret@Models.Example.org/v1/?k=v", "vendor/unpinned", "https://models.example.org/v1", nil},
+		{"a base URL that names no host", "not a url", "vendor/unpinned", "", nil},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			out := &modelsv1.GenerateResponse{}
+			sayServed(out, cfg.chatFor(&openaichat.Client{BaseURL: tt.base}, tt.model))
+			if out.GetBaseUrl() != tt.wantURL || !slices.Equal(out.GetHosts(), tt.wantHosts) {
+				t.Errorf("served = %q, %v; want %q, %v", out.GetBaseUrl(), out.GetHosts(), tt.wantURL, tt.wantHosts)
+			}
+		})
+	}
 }

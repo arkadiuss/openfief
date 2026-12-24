@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-3-core-enforces-the-roles-limits",
+  "sourceFile": "internal/ask/connectapi/ask.go",
+  "symbol": "service.fail",
+  "verdict": "keeps",
+  "note": "Maps errors the loop returns to codes; limits reached come back as outcomes, so none is lost here. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:3ee4a33fd4864ee3a3c85fb245b033d781128d87aa48c9b8984fdc3e01e1be18",
+  "codeHash": "sha256:7ac942f20790c7806483c8b0780996a9854ab081d9a337f76b9ae69bc1729b08",
+  "startLine": 84,
+  "endLine": 97,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

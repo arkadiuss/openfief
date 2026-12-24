@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d203-1-ask-box-model",
+  "sourceFile": "internal/ask/app/ask.go",
+  "symbol": "Asker.Available",
+  "verdict": "keeps",
+  "note": "Only asks the door whether there is a model; without one the UI answers with its commands, as before. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "statementHash": "sha256:bb8706bd250ed2bbd545fa2ef12231fb41c175ab7eb71482125238d1ee7704f9",
+  "codeHash": "sha256:3b7fc79904e7e8a785141d659d9ef57c479be64b7a8442557f92a68697deef9d",
+  "startLine": 75,
+  "endLine": 81,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
+}

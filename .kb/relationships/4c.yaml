@@ -1162,20 +1162,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-f9e59e348e43
   - type: implements
-    from: SYM-m5-sdk-go-gen-openfief-models-v1-ask-pb-go-askadmission-enum
-    to: REQ-models-ask-question-limits
-    created_at: 2026-11-14T20:59:33.819Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3c5528dd3e30
-  - type: covered_by
-    from: SYM-m5-sdk-go-gen-openfief-models-v1-ask-pb-go-askadmission-enum
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T20:59:33.865Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-593aa52112b7
-  - type: implements
     from: SYM-ab9-tools-docgen-askeval-go-parseimportargs
     to: REQ-askeval-results-page-from-committed-results
     created_at: 2026-11-15T09:07:15.413Z
@@ -1302,6 +1288,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-8be1f508c04a
   - type: implements
+    from: SYM-a1-internal-views-app-answer-links-page-refs-allocation
+    to: REQ-ui-ask-model-answer-drawn-from-fields
+    created_at: 2026-12-23T10:34:04.205Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb6228f07a81
+  - type: covered_by
+    from: SYM-a1-internal-views-app-answer-links-page-refs-allocation
+    to: TEST-ui-ask-history
+    created_at: 2026-12-23T10:34:04.220Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f61f619b6a66
+  - type: implements
     from: SYM-m1-execution-order-order-remaining
     to: REQ-execution-fills-within-order
     created_at: 2026-12-23T01:47:17.916Z
@@ -1406,3 +1406,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cd7ea4cc7f99
+  - type: implements
+    from: SYM-m1-execution-app-kills-budgetledger-stopeach
+    to: REQ-execution-kill-recorded-first
+    created_at: 2026-12-23T23:44:12.294Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9332f2db8b3d
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-stopeach
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T23:44:12.315Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89e6e2b09d4a
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-stopeach
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:44:12.341Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4fd2687d31c0
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-stopeach
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:44:12.359Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d49fd5d920ed

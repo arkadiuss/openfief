@@ -909,13 +909,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-99b23a9e63de
-  - type: executable_for
-    from: SYM-m5-internal-modelrouter-connectapi-ask-guards-test-go-budgetof
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T20:50:54.678Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3e7fe559e806
   - type: covered_by
     from: SYM-views-pb-value-change-proto-message
     to: TEST-views-connectapi-connect
@@ -1063,20 +1056,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aa99a5882900
-  - type: verified_by
-    from: SCEN-models-ask-unsent-call-given-back
-    to: TEST-models-ask-ticket-release
-    created_at: 2026-12-22T23:13:10.452Z
+  - type: covered_by
+    from: SYM-d226-internal-views-ui-askmarket-go-withnotice
+    to: TEST-ui-ask-model-loop
+    created_at: 2026-12-23T10:24:39.663Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-3514055aa5a1
-  - type: verified_by
-    from: SCEN-models-ask-unsent-call-given-back
-    to: TEST-models-ask-door-unsent-given-back
-    created_at: 2026-12-22T23:13:10.512Z
+    id: rel-b124e8d6ef35
+  - type: implements
+    from: SYM-a1-internal-views-app-answer-links-page-refs-performance-chart
+    to: REQ-ui-ask-model-answer-drawn-from-fields
+    created_at: 2026-12-23T10:34:26.141Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-1b8e3d514391
+    id: rel-022079c61b88
+  - type: covered_by
+    from: SYM-a1-internal-views-app-answer-links-page-refs-performance-chart
+    to: TEST-ui-ask-history
+    created_at: 2026-12-23T10:34:26.156Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8cf555342aa3
+  - type: specified_by
+    from: REQ-identity-audit-chain-verify
+    to: SCEN-identity-audit-chain-verify
+    created_at: 2026-12-23T16:06:42.040Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f826f7f8ad20
+  - type: covered_by
+    from: SYM-auditchain-identity-auditchain-audithead-chain
+    to: TEST-identity-audit-chain-domain
+    created_at: 2026-12-23T16:07:56.498Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45938aab8012
+  - type: implements
+    from: SYM-auditchain-identity-auditchain-audithead-chain
+    to: REQ-identity-audit-chain-link
+    created_at: 2026-12-23T16:07:56.537Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b6e0a27361a
+  - type: covered_by
+    from: SYM-auditchain-identity-postgres-auditchain-pendingaudit
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:10:13.513Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f33dc08169dd
+  - type: implements
+    from: SYM-auditchain-identity-postgres-auditchain-pendingaudit
+    to: REQ-identity-audit-chain-one-writer
+    created_at: 2026-12-23T16:10:13.550Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9797b1f40be6
+  - type: implements
+    from: SYM-auditchain-identity-postgres-auditchain-pendingaudit
+    to: REQ-identity-audit-chain-link
+    created_at: 2026-12-23T16:10:13.576Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-576109e507d6
   - type: implements
     from: SYM-m1-fiefs-lifecycle-states
     to: REQ-decision-d239-1-fief-lifecycle-states
@@ -1119,3 +1161,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ee897840616b
+  - type: implements
+    from: SYM-auditchain-identity-auditchain-audithead-chain
+    to: REQ-decision-d250-2-entry-carries-the-previous-hash
+    created_at: 2026-12-23T18:29:43.885Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c29a5da3971
+  - type: depends_on
+    from: REQ-identity-audit-chain-verify
+    to: REQ-decision-d250-2-a-command-verifies-the-chain
+    created_at: 2026-12-23T18:30:13.263Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fee1d13f6b49

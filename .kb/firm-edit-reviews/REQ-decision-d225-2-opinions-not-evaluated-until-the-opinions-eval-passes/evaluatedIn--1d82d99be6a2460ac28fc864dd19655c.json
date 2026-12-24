@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d225-2-opinions-not-evaluated-until-the-opinions-eval-passes",
+  "sourceFile": "internal/views/ui/askevalnote.go",
+  "symbol": "evaluatedIn",
+  "verdict": "keeps",
+  "note": "Picks the full runs with a verdict of one set, so a run of the eval's own cases never stands for the opinions set.",
+  "statementHash": "sha256:cb3e110324210b48e4379479ed48f0082734ba3be3ef49c1cf163883ca0b2620",
+  "codeHash": "sha256:3f0736c53a40647a2ec938078b0751040c30e18154d01738bbb3abd2855b3261",
+  "startLine": 174,
+  "endLine": 182,
+  "recordedAt": "2026-12-23T16:34:32.605Z"
+}

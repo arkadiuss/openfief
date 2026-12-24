@@ -57,7 +57,7 @@ func TestHaltBetweenTheAttemptAndTheCallPlacesNothing(t *testing.T) {
 			f := newGatewayFixture(t)
 			f.trading(t, "fief-1")
 			id := f.routed(t, "fief-1", "buy-1", execution.SideBuy, 10)
-			f.store.once("Requested", func() { halt(t, f) })
+			f.gatewayStore.once("Requested", func() { halt(t, f) })
 			noErr(t, "placing", f.gateway.Place(t.Context(), id))
 			f.wantBroker(t, 0, 0)
 			f.want(t, "buy-1", "released cancelled 0")
@@ -73,7 +73,7 @@ func TestReplicaThatStoodStillPlacesNothing(t *testing.T) {
 	f.trading(t, "fief-1")
 	id := f.routed(t, "fief-1", "buy-1", execution.SideBuy, 10)
 	other := f.newReplica(t)
-	f.store.once("Requested", func() {
+	f.gatewayStore.once("Requested", func() {
 		f.clock.pass(past)
 		noErr(t, "placing elsewhere", other.gateway.Place(t.Context(), id))
 	})
@@ -119,7 +119,7 @@ func TestKillSweepsOnceMore(t *testing.T) {
 		noErr(t, "placing", other.gateway.PlaceOrders(t.Context()))
 	}()
 	<-arrived
-	f.store.fail("Working")
+	f.gatewayStore.fail("Working")
 	f.outbox.before = func(kind string) {
 		if kind != "kill.stands" {
 			return
@@ -165,9 +165,9 @@ func TestSlowReadingDoesntMoveTheCursorBack(t *testing.T) {
 		{Next: "5", Began: f.at.Add(time.Minute)},
 		{Next: "3", Began: f.at},
 	} {
-		noErr(t, "receiving", f.store.Receive(t.Context(), gatewayAccount, &r, f.at.Add(time.Hour)))
+		noErr(t, "receiving", f.gatewayStore.Receive(t.Context(), gatewayAccount, &r, f.at.Add(time.Hour)))
 	}
-	at, err := f.store.Reached(t.Context(), gatewayAccount)
+	at, err := f.gatewayStore.Reached(t.Context(), gatewayAccount)
 	noErr(t, "reading the cursor", err)
 	if at.Cursor != "5" || !at.Read.Equal(f.at.Add(time.Minute)) {
 		t.Errorf("the events are read until %q at %s, want 5 a minute later", at.Cursor, at.Read)
@@ -205,11 +205,11 @@ func TestEventOfAReconciledOrderHasItComparedAgain(t *testing.T) {
 	if f.matched(t) {
 		t.Error("an event came, and the order isn't compared again")
 	}
-	noErr(t, "matching by an older comparison", f.store.Match(t.Context(), "buy-1", f.clock.now(), f.clock.now()))
+	noErr(t, "matching by an older comparison", f.gatewayStore.Match(t.Context(), "buy-1", f.clock.now(), f.clock.now()))
 	if f.matched(t) {
 		t.Error("a comparison that began before the event has ended the comparing")
 	}
-	noErr(t, "matching", f.store.Match(t.Context(), "buy-1", f.clock.now().Add(time.Second), f.clock.now()))
+	noErr(t, "matching", f.gatewayStore.Match(t.Context(), "buy-1", f.clock.now().Add(time.Second), f.clock.now()))
 	if !f.matched(t) {
 		t.Error("a comparison that began after the event hasn't ended the comparing")
 	}
@@ -260,7 +260,7 @@ func TestOrderSentDuringAComparisonIsNoDifference(t *testing.T) {
 	f := newGatewayFixture(t)
 	f.trading(t, "fief-1")
 	id := f.routed(t, "fief-1", "buy-1", execution.SideBuy, 10)
-	f.store.meanwhile = func() { f.placingFails(t, id, brokertest.LoseReply) }
+	f.gatewayStore.meanwhile = func() { f.placingFails(t, id, brokertest.LoseReply) }
 	_, err := f.gateway.ReconcileAccount(t.Context(), gatewayAccount)
 	noErr(t, "comparing", err)
 	f.wantBroker(t, 1, 1)
@@ -275,7 +275,7 @@ func TestAttemptIsStoredUnderTheFiefsLock(t *testing.T) {
 	f.trading(t, "fief-1")
 	id := f.routed(t, "fief-1", "buy-1", execution.SideBuy, 10)
 	locked := false
-	f.store.once("Begin", func() { locked = f.lockedFief(t, "fief-1") })
+	f.gatewayStore.once("Begin", func() { locked = f.lockedFief(t, "fief-1") })
 	noErr(t, "placing", f.gateway.Place(t.Context(), id))
 	if !locked {
 		t.Error("the fief can be halted while the attempt is stored")
@@ -354,7 +354,7 @@ func TestOwnerSettlesAnOrderNobodyKnows(t *testing.T) {
 			}
 			noErr(t, "settling", f.gateway.SettleOrder(t.Context(), id, ownerSessionID))
 			f.want(t, "buy-1", tt.ended)
-			_, err := f.replica.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: ownerApproval})
+			_, err := f.replica.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: newApproval()})
 			noErr(t, "approving the fief again", err)
 		})
 	}

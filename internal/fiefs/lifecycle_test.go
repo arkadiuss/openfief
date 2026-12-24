@@ -18,8 +18,9 @@ func d239() map[fiefs.State]map[fiefs.Event]fiefs.State {
 			fiefs.EventWithdraw: fiefs.StateClosed,
 		},
 		fiefs.StateApproved: {
-			fiefs.EventActivate: fiefs.StateActive,
-			fiefs.EventExpire:   fiefs.StateClosed,
+			fiefs.EventActivate:     fiefs.StateActive,
+			fiefs.EventExpire:       fiefs.StateClosed,
+			fiefs.EventVoidApproval: fiefs.StateProposed,
 		},
 		fiefs.StateActive: {
 			fiefs.EventChangeLease:    fiefs.StateActive,
@@ -72,7 +73,7 @@ func checkTransition(t *testing.T, edges map[fiefs.State]map[fiefs.Event]fiefs.S
 	}
 }
 
-// TestTransitionCountsD239Edges guards the cross product above: D-239 draws 12
+// TestTransitionCountsD239Edges guards the cross product above: D-239 draws 13
 // edges between states and two more from active to active, a change of mode
 // and of a setting, and a suspended fief's lowered mode and tightened setting add
 // two from suspended to suspended (D-270);
@@ -90,7 +91,7 @@ func TestTransitionCountsD239Edges(t *testing.T) {
 			}
 		}
 	}
-	const d239Edges = 16
+	const d239Edges = 17
 	if allowed != d239Edges {
 		t.Fatalf("%d edges allowed; D-239 draws %d", allowed, d239Edges)
 	}

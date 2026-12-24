@@ -714,13 +714,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-8a7fcae94352
   - type: executable_for
-    from: SYM-ask-model-ask-test-go-provider-describe
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:22:55.042Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d7203cd04244
-  - type: executable_for
     from: SYM-maintainer-cmd-core-maintainer-test-provider-fake-models
     to: TEST-core-maintainer
     created_at: 2026-11-13T21:18:57.930Z
@@ -958,13 +951,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-79822b79c29a
-  - type: verified_by
-    from: SCEN-models-ask-admit-refuses-what-the-budget-cant-count
-    to: TEST-models-ask-service-admit-priced
-    created_at: 2026-12-22T22:56:01.643Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6ffc4d0c08de
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-test-testsuspendedfiefisreapproved
     to: TEST-core-budget-ledger
@@ -1035,3 +1021,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-76bd420f01ac
+  - type: executable_for
+    from: SYM-a1-internal-ask-reply-test-answer-json
+    to: TEST-ui-ask-structured
+    created_at: 2026-12-23T10:30:32.114Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d3a90ff0a5f
+  - type: covered_by
+    from: SYM-auditchain-identity-postgres-auditchain-chainrow-entry
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:10:57.691Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45421c55ab92
+  - type: implements
+    from: SYM-auditchain-identity-postgres-auditchain-chainrow-entry
+    to: REQ-identity-audit-chain-verify
+    created_at: 2026-12-23T16:10:57.728Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c8459e5e7ad

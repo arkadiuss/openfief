@@ -425,7 +425,7 @@ func auditedByTheirOwn() map[string]string {
 		identityv1connect.AuthServiceCreateGrantProcedure:            "TestCreateGrant: grant_created",
 		identityv1connect.AuthServiceRevokeGrantProcedure:            "TestRevokeGrant: grant_revoked",
 		identityv1connect.AuthServiceUpdateGrantsProcedure:           "TestUpdateGrants: grant_created, grant_revoked",
-		modelsv1connect.AskModelServiceGenerateAskProcedure:          "TestRouterAuditsBeforeCalling: model_call, model_call_result",
+		modelsv1connect.AskModelServiceAskQuestionProcedure:          "TestRouterAuditsBeforeCalling: model_call, model_call_result",
 		portfoliov1connect.MaintainerServiceAskMaintainerProcedure:   "TestMaintainerRunsOnARealCore: maintainer_run",
 		portfoliov1connect.MaintainerServiceApplyProposalProcedure:   "TestApplyChangesTheTargetsAndTradesNothing: maintainer_proposal_applied",
 		portfoliov1connect.MaintainerServiceDismissProposalProcedure: "TestDismissLeavesTheModelAndIsAudited: maintainer_proposal_dismissed",
@@ -441,7 +441,6 @@ func unauditedByDesign() map[string]string {
 		identityv1connect.AuthServiceBeginLoginProcedure:         "stores a ceremony that expires in minutes; FinishLogin is audited",
 		identityv1connect.AuthServiceBeginPasskeyCheckProcedure:  "stores a ceremony that expires in minutes; it changes nothing the owner keeps",
 		identityv1connect.AuthServiceFinishPasskeyCheckProcedure: "stamps the session as freshly checked, which changes no record the owner keeps; a refused check is no change",
-		modelsv1connect.AskModelServiceAdmitAskQuestionProcedure: "counts a question against the limits of a session and an address (D-208), a count of at most a day that is no record the owner keeps; the call it lets through is audited (model_call, model_call_result) and a refusal of the budget or of calls at once is audited as a refused call",
 	}
 }
 
@@ -462,7 +461,7 @@ func readOnlyProcedures() []string {
 		ingestv1connect.AccountServiceListBrokerAccountsProcedure,
 		ingestv1connect.StatementServiceListStatementAccountsProcedure,
 		ingestv1connect.TickerServiceListPendingTickersProcedure, ingestv1connect.TickerServiceListConfirmedTickersProcedure,
-		modelsv1connect.AskModelServiceGetAskModelProcedure, modelsv1connect.AskModelServiceCheckAskTiersProcedure,
+		modelsv1connect.AskModelServiceGetAskModelProcedure,
 		modelsv1connect.ModelSettingsServiceGetModelSettingsProcedure, modelsv1connect.ModelSettingsServiceListModelProvidersProcedure,
 		thesisv1connect.ThesisServiceGetThesisProcedure, thesisv1connect.ThesisServiceListThesesProcedure,
 	}

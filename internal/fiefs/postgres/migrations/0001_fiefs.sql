@@ -29,6 +29,10 @@ CREATE TABLE fiefs.fief (
     cost         fiefs.amount NOT NULL,
     exit_reserve fiefs.amount NOT NULL,
     shortfall    fiefs.amount NOT NULL,
+    -- Why the last approval was voided before the fief was activated, by a kill or because the passkey that signed it was
+    -- removed (D-239, D-275, D-276). It is kept until the fief leaves proposed again. The approval's terms are gone then:
+    -- only the lease asked for stays.
+    voided text NOT NULL DEFAULT '' CHECK (voided IN ('', 'kill', 'passkey_removed')),
     -- What a revoked fief handed over to the owner, and when (D-239).
     handed_over_at   timestamptz,
     handed_over_cost fiefs.amount,
@@ -36,6 +40,7 @@ CREATE TABLE fiefs.fief (
     created_at timestamptz NOT NULL,
     changed_at timestamptz NOT NULL,
     CONSTRAINT fief_approved_has_terms CHECK (state IN ('proposed', 'closed') OR (mode <> '' AND gains <> '' AND drawdown_limit > 0)),
+    CONSTRAINT fief_voided_has_no_terms CHECK (voided = '' OR (state = 'proposed' AND mode = '' AND drawdown_limit = 0 AND ceiling IS NULL)),
     CONSTRAINT fief_suspended_has_cause CHECK ((state = 'suspended') = (suspension <> '')),
     CONSTRAINT fief_compounds_to_ceiling CHECK ((gains = 'compound') = (ceiling IS NOT NULL) AND (ceiling IS NULL OR ceiling >= lease)),
     CONSTRAINT fief_unopened_uses_nothing CHECK (state NOT IN ('proposed', 'approved', 'closed') OR reserved + cost + exit_reserve = 0),
@@ -91,6 +96,9 @@ CREATE TABLE fiefs.lot (
     opened       date NOT NULL,
     units        fiefs.units  NOT NULL CHECK (units > 0),
     cost         fiefs.amount NOT NULL,
+    -- When the broker filled the buy. Nothing sorts by it yet: two lots of one day are sold by their IDs, as the account's
+    -- ledger sells them.
+    opened_at    timestamptz,
     PRIMARY KEY (fief_id, execution_id),
     FOREIGN KEY (fief_id, isin, symbol) REFERENCES fiefs.holding (fief_id, isin, symbol) DEFERRABLE INITIALLY DEFERRED
 );
@@ -165,9 +173,16 @@ CREATE TABLE fiefs.decision (
     drawdown_limit numeric NOT NULL CHECK (drawdown_limit BETWEEN 0 AND 100),
     lease          fiefs.amount NOT NULL CHECK (lease > 0),
     decided_at     timestamptz NOT NULL,
+    -- What was asked for, so that the same change asked for again on its approval is known from another one, and what of a
+    -- reactivation's top-up stayed in the sleeve.
+    asked          text NOT NULL DEFAULT '',
+    top_up_rest    fiefs.amount,
     CONSTRAINT decision_mode_knows_connection CHECK ((event IN ('approve', 'change_mode', 'reapprove')) = (trading_connection IS NOT NULL))
 );
 CREATE INDEX decision_fief ON fiefs.decision (fief_id, decision_id);
+-- An approval is used once (D-276). One the owner gave for clearing a kill and approving its one fief again (D-275) is
+-- used once here and once in kill_clear.
+CREATE UNIQUE INDEX decision_approval ON fiefs.decision (approval_ref) WHERE approval_ref <> '';
 
 -- The units a revoked fief handed over to the owner, per instrument.
 CREATE TABLE fiefs.handed_over (
@@ -178,23 +193,42 @@ CREATE TABLE fiefs.handed_over (
     PRIMARY KEY (fief_id, isin, symbol)
 );
 
--- The kills (D-245), of everything, of a sleeve and of an agent: a row each time one began to stand and each time the
--- owner cleared it. The last row of a scope says whether its kill stands; with none it never did. Each scope's is its
--- own, so clearing one leaves the others. Whatever gives a fief authority reads those over it under the locks their
--- writers take.
+-- The kills (D-245), of everything, of a sleeve and of an agent, a row for each time one was asked for, also while one
+-- of the same scope stands. A kill stands from the commit of its row until it has a row in kill_clear. The row is one
+-- insert under an ID nobody else can take, so it waits for nobody. Whatever gives a fief authority reads those over it,
+-- under a lock that the kill waits for once its row is there (Store.PassBarrier).
 CREATE TABLE fiefs.kill (
-    scope        text    NOT NULL CHECK (scope IN ('global', 'sleeve', 'agent')),
+    kill_id  bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    scope    text NOT NULL CHECK (scope IN ('global', 'sleeve', 'agent')),
     -- The sleeve or the agent; empty for everything.
-    scope_id     text    NOT NULL,
-    generation   bigint  NOT NULL CHECK (generation >= 1),
-    stands       boolean NOT NULL,
-    approval_ref text    NOT NULL,
-    at           timestamptz NOT NULL,
-    PRIMARY KEY (scope, scope_id, generation),
-    CONSTRAINT kill_names_scope CHECK ((scope = 'global') = (scope_id = '')),
-    CONSTRAINT kill_alternates CHECK (stands = (generation % 2 = 1)),
-    CONSTRAINT kill_cleared_by_owner CHECK (stands = (approval_ref = ''))
+    scope_id text NOT NULL,
+    -- The kills of its scope that stood when it was recorded, which clearing it clears too. An ID alone doesn't say it:
+    -- one that commits late has a lower ID than a kill the owner saw without it.
+    stood    bigint[] NOT NULL DEFAULT '{}',
+    at       timestamptz NOT NULL,
+    CONSTRAINT kill_names_scope CHECK ((scope = 'global') = (scope_id = ''))
 );
+CREATE INDEX kill_scope ON fiefs.kill (scope, scope_id);
+
+-- How far a kill has come: its event is in the outbox (told), and no fief in its scope is active or approved any more nor
+-- can become so (finished). One that stands without both is unfinished, and any replica goes on with it.
+CREATE TABLE fiefs.kill_step (
+    kill_id bigint NOT NULL REFERENCES fiefs.kill (kill_id),
+    step    text   NOT NULL CHECK (step IN ('told', 'finished')),
+    at      timestamptz NOT NULL,
+    PRIMARY KEY (kill_id, step)
+);
+
+-- The kills the owner cleared, each once: the newest they saw and those that stood when it began. An approval clears one
+-- kill it saw (D-276), and never one that came after.
+CREATE TABLE fiefs.kill_clear (
+    kill_id      bigint PRIMARY KEY REFERENCES fiefs.kill (kill_id),
+    seen_kill_id bigint NOT NULL REFERENCES fiefs.kill (kill_id),
+    approval_ref text   NOT NULL CHECK (approval_ref <> ''),
+    at           timestamptz NOT NULL,
+    CONSTRAINT kill_clear_was_seen CHECK (kill_id <= seen_kill_id)
+);
+CREATE UNIQUE INDEX kill_clear_approval ON fiefs.kill_clear (approval_ref) WHERE kill_id = seen_kill_id;
 
 -- What happened is never changed or removed, as in the ledger schema: a trigger binds every role, the owner included.
 CREATE FUNCTION fiefs.refuse_change() RETURNS trigger LANGUAGE plpgsql AS $$
@@ -214,6 +248,10 @@ CREATE TRIGGER cash_flow_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON fief
 CREATE TRIGGER flow_value_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON fiefs.flow_value
     FOR EACH STATEMENT EXECUTE FUNCTION fiefs.refuse_change();
 CREATE TRIGGER kill_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON fiefs.kill
+    FOR EACH STATEMENT EXECUTE FUNCTION fiefs.refuse_change();
+CREATE TRIGGER kill_step_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON fiefs.kill_step
+    FOR EACH STATEMENT EXECUTE FUNCTION fiefs.refuse_change();
+CREATE TRIGGER kill_clear_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON fiefs.kill_clear
     FOR EACH STATEMENT EXECUTE FUNCTION fiefs.refuse_change();
 CREATE TRIGGER decision_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON fiefs.decision
     FOR EACH STATEMENT EXECUTE FUNCTION fiefs.refuse_change();

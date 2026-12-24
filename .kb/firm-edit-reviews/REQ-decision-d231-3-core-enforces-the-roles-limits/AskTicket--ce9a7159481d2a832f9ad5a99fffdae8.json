@@ -4,10 +4,10 @@
   "sourceFile": "internal/modelrouter/askticket.go",
   "symbol": "AskTicket",
   "verdict": "keeps",
-  "note": "Adds the conversation digest and message count; the caps and counters the limits use are unchanged.",
+  "note": "Removed: it tracked a plugin's use of one question; the core's conversation now holds those counts itself. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
   "statementHash": "sha256:3ee4a33fd4864ee3a3c85fb245b033d781128d87aa48c9b8984fdc3e01e1be18",
-  "codeHash": "sha256:848896ddac3465e68f7c657a777f759d1c6ca0ed7ed3efa30b2bb2ba6629f237",
-  "startLine": 108,
-  "endLine": 129,
-  "recordedAt": "2026-12-23T08:33:05.589Z"
+  "codeHash": "removed",
+  "startLine": 0,
+  "endLine": 0,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
 }

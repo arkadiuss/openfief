@@ -4,10 +4,10 @@
   "sourceFile": "internal/views/ui/askmodelclient.go",
   "symbol": "askModelClient.generate",
   "verdict": "keeps",
-  "note": "Still sends every non-command question to the router via GenerateAsk; it only adds the question's admission ticket. Author approved directly 27 Nov.",
+  "note": "Removed: the core calls its own router for each message; the UI sends the question once. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
   "statementHash": "sha256:bb8706bd250ed2bbd545fa2ef12231fb41c175ab7eb71482125238d1ee7704f9",
-  "codeHash": "sha256:2859cb065effcc50c24c76e87d12845f70403b9168a4e19f55af64939bfccceb",
-  "startLine": 91,
-  "endLine": 114,
-  "recordedAt": "2026-11-27T08:43:33.898Z"
+  "codeHash": "removed",
+  "startLine": 0,
+  "endLine": 0,
+  "recordedAt": "2026-12-23T13:54:13.833Z"
 }

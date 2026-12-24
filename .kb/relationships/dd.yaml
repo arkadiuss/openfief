@@ -895,13 +895,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7de7a52249d4
-  - type: executable_for
-    from: SYM-ask-model-askmodel-test-go-scripted-port-generate-calls
-    to: TEST-ui-ask-model-loop
-    created_at: 2026-11-13T18:30:29.169Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6e3936ff1b3d
   - type: covered_by
     from: SYM-maintainer-gen-portfolio-v1-portfoliov1connect-maintainer-connect-maintainer-service-client-2
     to: TEST-portfolio-connectapi-maintainer
@@ -980,13 +973,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-318f21121ac1
   - type: executable_for
-    from: SYM-m5-internal-modelrouter-connectapi-ask-guards-test-go-guardedask-generate
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T20:50:47.973Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3e6a054453c6
-  - type: executable_for
     from: SYM-m5-internal-modelrouter-postgres-guards-test-go-testusagesumsthedayscostspercurrencyandsurvivesanewstore
     to: TEST-models-postgres-guards
     created_at: 2026-11-14T20:53:20.974Z
@@ -1007,20 +993,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8dae027affdf
-  - type: implements
-    from: SYM-m5-sdk-go-gen-openfief-models-v1-ask-pb-go-admitaskquestionresponse-descriptor
-    to: REQ-models-ask-question-limits
-    created_at: 2026-11-14T21:01:43.382Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d01385efc4a3
-  - type: covered_by
-    from: SYM-m5-sdk-go-gen-openfief-models-v1-ask-pb-go-admitaskquestionresponse-descriptor
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T21:01:43.429Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ce7a973be98b
   - type: executable_for
     from: SYM-ui-test-period-opening
     to: TEST-ui-period-opening
@@ -1099,6 +1071,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-9c55dedf8e71
   - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-turn
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T13:12:34.831Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2e54659401f1
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-turn
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T13:12:34.847Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa28cdb78020
+  - type: executable_for
+    from: SYM-auditchain-cmd-core-auditverify-test-startauditworkers
+    to: TEST-core-audit-verify
+    created_at: 2026-12-23T16:13:00.884Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38e5278f7730
+  - type: implements
     from: SYM-m1-execution-lifecycle-orderstarts
     to: REQ-execution-lifecycle
     created_at: 2026-12-23T01:45:28.782Z
@@ -1168,20 +1161,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-78225b7d62e6
-  - type: implements
-    from: SYM-ask-followups-internal-modelrouter-askticket-conversationdigests
-    to: REQ-decision-d231-3-core-enforces-the-roles-limits
-    created_at: 2026-12-22T23:13:22.880Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c85a4d69ba18
-  - type: covered_by
-    from: SYM-ask-followups-internal-modelrouter-askticket-conversationdigests
-    to: TEST-models-ask-ticket-conversation
-    created_at: 2026-12-22T23:13:22.926Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e1ee7b26d0d1
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-unreadable-test-damage
     to: TEST-core-budget-ledger
@@ -1217,3 +1196,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c7a2c08723b5
+  - type: specified_by
+    from: REQ-decision-d279-7-missing-fill-found-is-booked
+    to: SCEN-execution-owner-settles
+    created_at: 2026-12-23T20:54:03.193Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99bf5bfe1452
+  - type: implements
+    from: SYM-m1-fiefs-postgres-kills-scopeof
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T23:47:54.277Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e2e7b0b9772
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-scopeof
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:47:54.303Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99ac99a1e119
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-scopeof
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:47:54.317Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-76e3ead29d23

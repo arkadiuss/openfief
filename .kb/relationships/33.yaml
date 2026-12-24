@@ -909,34 +909,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d3c843fb755f
-  - type: executable_for
-    from: SYM-ask-model-ask-test-go-test-ask-service-refuses-too-much
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:24:14.206Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d3faf0dbb7bd
-  - type: implements
-    from: SYM-ask-model-askanswer-go-command-answerer-run
-    to: REQ-decision-d203-1-ask-box-model
-    created_at: 2026-11-13T18:24:39.295Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5fba9157cf9a
-  - type: covered_by
-    from: SYM-ask-model-askanswer-go-command-answerer-run
-    to: TEST-ui-ask-model-page
-    created_at: 2026-11-13T18:24:39.338Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4a385e5be9b1
-  - type: executable_for
-    from: SYM-ask-model-ask-test-go-ask-fixture-may-receive
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:58:31.426Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2e3902d984a2
   - type: implements
     from: SYM-viewers-internal-identity-passkey-passkey-person
     to: REQ-identity-people-migration-owner
@@ -1119,6 +1091,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d93fb9eb88fd
+  - type: executable_for
+    from: SYM-a1-internal-ask-app-opinions-test-test-aroute-that-keeps-opinions-off-is-said-to-be
+    to: TEST-ui-opinions-ask
+    created_at: 2026-12-23T10:22:07.232Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d9aefd4627d
+  - type: executable_for
+    from: SYM-a1-internal-ask-ask-test-test-cap-answer-cuts-at-the-limit
+    to: TEST-ask-core-limits
+    created_at: 2026-12-23T10:25:28.928Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef0c5bb5c92f
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-request-get-earlier
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:41:06.123Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3c7f25b7c57
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-request-get-earlier
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:41:06.137Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cca5cb79da64
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-thesis-get-horizon
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:43:02.007Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3880d6bfc5c
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-thesis-get-horizon
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:43:02.023Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a7fcc7c33b5
   - type: implements
     from: SYM-m1-fiefs-fill-budget-attributed
     to: REQ-fiefs-sale-past-holdings
@@ -1203,3 +1217,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fb046bc584c1
+  - type: executable_for
+    from: SYM-auditchain-cmd-core-auditupgrade-test-codeof
+    to: TEST-core-audit-upgrade
+    created_at: 2026-12-23T18:35:32.509Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4dece66e39fe
+  - type: specified_by
+    from: REQ-decision-d278-4-decision-says-its-price-and-age
+    to: SCEN-execution-band-quote-recorded
+    created_at: 2026-12-23T20:51:12.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21af28ad709a
+  - type: implements
+    from: SYM-m1-execution-app-control-askedsettings
+    to: REQ-fiefs-approval-used-once
+    created_at: 2026-12-23T23:42:56.987Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6858bc7d2d2
+  - type: covered_by
+    from: SYM-m1-execution-app-control-askedsettings
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:42:57.003Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e29bd8727a67
+  - type: implements
+    from: SYM-m1-execution-app-kills-budgetledger-standing
+    to: REQ-execution-kill-recorded-first
+    created_at: 2026-12-23T23:43:47.852Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a558d294c8d
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-standing
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T23:43:47.872Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-447a897eabe6
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-standing
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:43:47.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53592bbc6b7c
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-standing
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:43:47.912Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-acfec61e24c5

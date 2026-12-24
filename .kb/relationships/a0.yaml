@@ -1070,13 +1070,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ff1238d2573b
-  - type: executable_for
-    from: SYM-ask-model-ask-test-go-audit
-    to: TEST-models-connectapi-ask
-    created_at: 2026-11-13T18:23:10.760Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6da089077f7f
   - type: implements
     from: SYM-ask-model-askmodelclient-go-ask-model-client-available
     to: REQ-decision-d203-1-ask-box-model
@@ -1240,39 +1233,32 @@ relationships:
     id: rel-9ead46690ef1
   - type: verified_by
     from: SCEN-models-ask-tiers-from-provenance
-    to: TEST-models-ask-door-tiers-and-tickets
-    created_at: 2026-11-27T07:43:25.481Z
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:11:28.153Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-cbafdec0de53
+    id: rel-4a202dbe3925
   - type: verified_by
     from: SCEN-models-ask-tiers-from-provenance
-    to: TEST-models-ask-service-tiers-and-tickets
-    created_at: 2026-11-27T07:43:25.553Z
+    to: TEST-ui-ask-model-loop
+    created_at: 2026-12-23T10:11:28.170Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-34ce6dbe4b65
+    id: rel-b18d5895db9f
   - type: verified_by
     from: SCEN-models-ask-tiers-from-provenance
-    to: TEST-models-ask-ticket-caps
-    created_at: 2026-11-27T07:43:25.614Z
+    to: TEST-models-app-ask
+    created_at: 2026-12-23T10:11:28.185Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-809f19c88a73
-  - type: verified_by
-    from: SCEN-models-ask-tiers-from-provenance
-    to: TEST-models-ask-tiers-placed
-    created_at: 2026-11-27T09:55:21.344Z
+    id: rel-ac06f06508b5
+  - type: covered_by
+    from: SYM-ask-model-askmodelclient-go-ask-model-client-available
+    to: TEST-ask-core-question
+    created_at: 2026-12-23T10:13:45.316Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-2584aab4b7a7
-  - type: verified_by
-    from: SCEN-models-ask-tiers-from-provenance
-    to: TEST-core-ask-tool-catalog
-    created_at: 2026-11-27T09:55:21.441Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0621a76f7e6a
+    id: rel-42e7b8c41a75
   - type: executable_for
     from: SYM-m1-execution-brokertest-brokertest-test-keep
     to: TEST-execution-brokertest
@@ -1413,3 +1399,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ade73ab8bd0b
+  - type: implements
+    from: SYM-m1-fiefs-pricing-saleprice
+    to: REQ-decision-d278-6-owners-sale-prices-from-the-same-quote
+    created_at: 2026-12-23T20:52:04.000Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-27829b04233b

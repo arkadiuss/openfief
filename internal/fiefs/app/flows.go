@@ -175,7 +175,10 @@ func (s *Fiefs) ValueFlow(ctx context.Context, fief fiefs.ID, id FlowID, before 
 		if err != nil {
 			return fmt.Errorf("moving the peak: %w", err)
 		}
-		at := s.now().UTC()
+		at, err := s.now(ctx)
+		if err != nil {
+			return err
+		}
 		if err := s.store.SaveFlowValue(ctx, id, ValueAround(before, &after), at); err != nil {
 			return fmt.Errorf("storing the value: %w", err)
 		}

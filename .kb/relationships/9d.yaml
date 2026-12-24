@@ -951,13 +951,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e002d00e5317
-  - type: executable_for
-    from: SYM-m5-internal-modelrouter-connectapi-ask-guards-test-go-testadmitaskquestionofnosessionisunauthenticated
-    to: TEST-models-connectapi-ask-guards
-    created_at: 2026-11-14T21:43:52.104Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-83fb1a66f718
   - type: implements
     from: SYM-m5-cmd-core-frontdoor-go-core-putfrontdoor
     to: REQ-views-client-address-trusted-proxy
@@ -1091,6 +1084,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cb124c86adc1
+  - type: covered_by
+    from: SYM-d226-internal-views-ui-askmarket-go-askconversation-tooloffered
+    to: TEST-ui-ask-model-loop
+    created_at: 2026-12-23T10:24:24.664Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09048f8c581c
+  - type: implements
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-thesis-reset
+    to: REQ-models-ask-box-model-through-router
+    created_at: 2026-12-23T10:43:37.645Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39a8bce56487
+  - type: covered_by
+    from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-thesis-reset
+    to: TEST-models-connectapi-ask
+    created_at: 2026-12-23T10:43:37.664Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-253afbb8488e
   - type: implements
     from: SYM-m1-execution-intent-intent-toreserve
     to: REQ-execution-lifecycle
@@ -1224,3 +1238,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8ae1b9c74533
+  - type: covered_by
+    from: SYM-auditchain-identity-postgres-auditchain-audithead
+    to: TEST-identity-audit-chain-postgres
+    created_at: 2026-12-23T16:10:29.395Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46defe2fea12
+  - type: implements
+    from: SYM-auditchain-identity-postgres-auditchain-audithead
+    to: REQ-identity-audit-chain-one-writer
+    created_at: 2026-12-23T16:10:29.431Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f118843e87b
+  - type: implements
+    from: SYM-auditchain-identity-postgres-auditchain-audithead
+    to: REQ-identity-audit-chain-link
+    created_at: 2026-12-23T16:10:29.463Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ce7ae17eeb0
+  - type: implements
+    from: SYM-m1-fiefs-postgres-store-store-now
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T23:49:08.618Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86be009ecda7
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-store-store-now
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:49:08.635Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f8aa9b24074
