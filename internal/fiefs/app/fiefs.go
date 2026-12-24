@@ -44,18 +44,18 @@ type Proposal struct {
 	Thesis string
 	Lease  fiefs.Lease
 	// Account is the account the fief is to trade in, when the owner says it already.
-	// It never changes after that (D-285), so a caller passes on no agent's choice while
-	// there are several: with none here the owner picks it at the approval.
+	// It never changes after that (D-285), so a caller passes on no agent's choice: with
+	// none here the owner names it at the approval.
 	Account ledger.AccountID
 }
 
 // Propose stores a proposed fief. It counts against no sleeve until the owner
 // approves it.
 //
-// It names the proposal's account, or the only one of its sleeve, and none yet when
-// there are several (fiefs.ChooseAccount): then the owner picks one when they approve
-// it. A sleeve with no account fails with fiefs.ErrNoAccount, and an account of another
-// sleeve with fiefs.ErrAccountSleeve.
+// It names the proposal's account, and none yet when the proposal has none, also when
+// the sleeve has only one: the owner names it with their approval, and the sleeve may
+// have others by then (AccountFor). A sleeve with no account fails with
+// fiefs.ErrNoAccount, and an account of another sleeve with fiefs.ErrAccountSleeve.
 func (s *Fiefs) Propose(ctx context.Context, p *Proposal) error {
 	if p.Agent == "" || p.Sleeve == "" || p.Thesis == "" {
 		return fmt.Errorf("proposing a fief: %w", ErrInvalidProposal)
@@ -70,11 +70,10 @@ func (s *Fiefs) Propose(ctx context.Context, p *Proposal) error {
 		if bad != nil {
 			return bad
 		}
-		on, bad := s.choose(ctx, p.Sleeve, p.Account, "")
-		if bad != nil && !errors.Is(bad, fiefs.ErrAccountNeeded) {
+		if _, bad = s.choose(ctx, p.Sleeve, p.Account, ""); bad != nil && !errors.Is(bad, fiefs.ErrAccountNeeded) {
 			return bad
 		}
-		r.Fief.Account = on.ID
+		r.Fief.Account = p.Account
 		if bad = s.store.Insert(ctx, r, at); bad != nil {
 			return fmt.Errorf("storing it: %w", bad)
 		}

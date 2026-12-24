@@ -31,9 +31,9 @@ func (f *ledgerFixture) wantAccount(t *testing.T, id fiefs.ID, want ledger.Accou
 	}
 }
 
-// TestProposalNamesItsAccount checks that a proposal takes the only account of its sleeve
-// or the one it names, waits for the owner's pick of several, and is refused with none,
-// with one of another sleeve, or while they aren't known (D-285).
+// TestProposalNamesItsAccount checks that a proposal has the account it names, waits for
+// the owner's approval to name one otherwise, also when its sleeve has only one, and is
+// refused with none, with one of another sleeve, or while they aren't known (D-285).
 func TestProposalNamesItsAccount(t *testing.T) {
 	t.Parallel()
 	f := newLedgerFixture(t)
@@ -46,7 +46,7 @@ func TestProposalNamesItsAccount(t *testing.T) {
 	}
 	f.sources.accounts = f.sources.accounts[:1]
 	noErr(t, "proposing with one account", f.proposeOn(t, "only", ""))
-	f.wantAccount(t, "only", "account-1")
+	f.wantAccount(t, "only", "")
 	f.sources.accounts = nil
 	if err := f.proposeOn(t, "none", ""); !errors.Is(err, fiefs.ErrNoAccount) {
 		t.Errorf("proposing with no account: %v, want ErrNoAccount", err)
@@ -84,6 +84,24 @@ func TestOwnerLearnsWhichAccountToSign(t *testing.T) {
 			t.Errorf("the account of %s in mode %q is %q, %v; want %q, %v", tt.fief, tt.mode, got, err, tt.want, tt.err)
 		}
 	}
+}
+
+// TestAccountAddedAfterTheProposalCanBePicked has the owner add a trading account to a
+// sleeve that had only one, by hand, when the fief was proposed: they can approve the fief
+// on the new one (D-285).
+func TestAccountAddedAfterTheProposalCanBePicked(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.sources.accounts = []fiefs.SleeveAccount{{ID: manualAccount, Connection: fiefs.ConnectionNone}}
+	noErr(t, "proposing", f.proposeOn(t, "fief-1", ""))
+	f.sources.accounts = append(f.sources.accounts, fiefs.SleeveAccount{ID: "account-1", Connection: fiefs.ConnectionTrading})
+	got, err := f.fiefs.AccountFor(t.Context(), "fief-1", fiefs.ModeAutotrade)
+	noErr(t, "finding the account to sign", err)
+	if got != "account-1" {
+		t.Errorf("the account to sign is %q, want the new one", got)
+	}
+	noErr(t, "approving", f.fiefs.Approve(t.Context(), "fief-1", terms(fiefs.ModeAutotrade)))
+	f.wantAccount(t, "fief-1", "account-1")
 }
 
 // TestApprovalNamesTheAccount checks that an approval with no account, another sleeve's,
