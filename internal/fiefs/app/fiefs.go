@@ -18,13 +18,15 @@ type Fiefs struct {
 	store  Store
 	cash   SleeveCash
 	valuer Valuer
+	kept   KeptFills
 	outbox Outbox
 }
 
 // New returns the use cases over store, whose time is theirs, with the sleeves'
-// cash told by cash, what a fief is worth by valuer and the events put in outbox.
-func New(store Store, cash SleeveCash, valuer Valuer, outbox Outbox) *Fiefs {
-	return &Fiefs{store: store, cash: cash, valuer: valuer, outbox: outbox}
+// cash told by cash, what a fief is worth by valuer, the fills its books lack by kept
+// and the events put in outbox.
+func New(store Store, cash SleeveCash, valuer Valuer, kept KeptFills, outbox Outbox) *Fiefs {
+	return &Fiefs{store: store, cash: cash, valuer: valuer, kept: kept, outbox: outbox}
 }
 
 // Proposal is a new fief as the owner or an agent proposes it: a lease of a
@@ -86,9 +88,10 @@ func (s *Fiefs) Get(ctx context.Context, id fiefs.ID) (Record, error) {
 // kill stands over the fief it fails with ErrKilled, also for an approval that
 // was under way when the kill began (D-275).
 //
-// An approval is used once (D-276): the same terms on it again change nothing,
-// also once the fief is closed or its approval voided, and anything else on it
-// fails with ErrApprovalUsed.
+// An approval is used once (D-276): the same terms on it again change nothing, and
+// fail with ErrApprovalSpent once they no longer hold, as when a kill voided the
+// approval or the fief is stopped or closed. Anything else on it fails with
+// ErrApprovalUsed.
 func (s *Fiefs) Approve(ctx context.Context, id fiefs.ID, terms *fiefs.Terms) error {
 	d := &Decision{
 		Event: fiefs.EventApprove, Approval: terms.Approval, Connection: terms.Account,
@@ -169,7 +172,8 @@ func (s *Fiefs) VoidApprovals(ctx context.Context, ids []fiefs.ID) ([]fiefs.ID, 
 		return nil
 	})
 	if err != nil {
-		return nil, fmt.Errorf("voiding approvals: %w", errors.Join(append(failed, err)...))
+		// Nothing is voided then, whatever kept each fief's from being: only err counts.
+		return nil, fmt.Errorf("voiding approvals: %w", err)
 	}
 	if len(failed) > 0 {
 		return voided, fmt.Errorf("voiding approvals: %w", errors.Join(failed...))
@@ -180,13 +184,24 @@ func (s *Fiefs) VoidApprovals(ctx context.Context, ids []fiefs.ID) ([]fiefs.ID, 
 // Close closes an active or suspended fief that holds nothing and reserves
 // nothing (fiefs.Fief.Close), so it has no intent left open either. Only the
 // owner closes one: ownerSession is the ID of their session, which the caller
-// authenticated (OwnerSessionID), and it fails with fiefs.ErrOwnerNeeded without.
+// authenticated (OwnerSessionID), and it fails with fiefs.ErrOwnerNeeded without. It
+// fails with ErrFillKept while a fill of its orders is kept, since the fief may hold
+// what its books lack.
 func (s *Fiefs) Close(ctx context.Context, id fiefs.ID, ownerSession OwnerSessionID) error {
 	by, err := ownerSession.Actor()
 	if err != nil {
 		return fmt.Errorf("closing a fief: %w", err)
 	}
-	return s.moveAs(ctx, id, fiefs.EventClose, ownerSession, func(f *fiefs.Fief) (fiefs.Fief, error) { return f.Close(by) })
+	e := &Event{Kind: "fief." + string(fiefs.EventClose), Session: ownerSession}
+	return s.inTx(ctx, fiefs.EventClose, func(ctx context.Context) error {
+		return s.apply(ctx, id, e, nil, func(ctx context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
+			next, err := r.Fief.Close(by)
+			if err != nil {
+				return fiefs.Fief{}, nil, err //nolint:wrapcheck // the caller says which change failed
+			}
+			return next, nil, s.noneKept(ctx, id)
+		})
+	})
 }
 
 // CheckTopUp fails with ErrSleeveCash when the sleeve can't afford a top-up of
@@ -210,14 +225,22 @@ func (s *Fiefs) voidApproval(ctx context.Context, id fiefs.ID) error {
 	})
 }
 
-// move applies change, which needs no approval and no cash.
-func (s *Fiefs) move(ctx context.Context, id fiefs.ID, event fiefs.Event, change func(*fiefs.Fief) (fiefs.Fief, error)) error {
-	return s.moveAs(ctx, id, event, "", change)
+// noneKept fails with ErrFillKept while a fill of the fief's orders is kept that isn't
+// in its books. The caller holds the fief.
+func (s *Fiefs) noneKept(ctx context.Context, id fiefs.ID) error {
+	kept, err := s.kept.KeptFills(ctx, id)
+	if err != nil {
+		return fmt.Errorf("reading the kept fills: %w", err)
+	}
+	if len(kept) > 0 {
+		return fmt.Errorf("%w: %s", ErrFillKept, kept[0])
+	}
+	return nil
 }
 
-// moveAs is move by the owner in the session ownerSession, if only they may.
-func (s *Fiefs) moveAs(ctx context.Context, id fiefs.ID, event fiefs.Event, ownerSession OwnerSessionID, change func(*fiefs.Fief) (fiefs.Fief, error)) error {
-	e := &Event{Kind: "fief." + string(event), Session: ownerSession}
+// move applies change, which needs no approval and no cash.
+func (s *Fiefs) move(ctx context.Context, id fiefs.ID, event fiefs.Event, change func(*fiefs.Fief) (fiefs.Fief, error)) error {
+	e := &Event{Kind: "fief." + string(event)}
 	return s.inTx(ctx, event, func(ctx context.Context) error {
 		return s.apply(ctx, id, e, nil, func(_ context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
 			next, err := change(&r.Fief)
@@ -338,9 +361,9 @@ func (s *Fiefs) kills(ctx context.Context, id fiefs.ID, event string) (Standing,
 	return kills, nil
 }
 
-// repeated says whether the decision d on the fief, which the caller holds, is
+// repeated says whether the decision d on the fief f, which the caller holds, is
 // stored already (Decision.Repeats).
-func (s *Fiefs) repeated(ctx context.Context, id fiefs.ID, d *Decision) (bool, error) {
+func (s *Fiefs) repeated(ctx context.Context, f *fiefs.Fief, d *Decision) (bool, error) {
 	if d == nil || d.Approval == "" {
 		return false, nil
 	}
@@ -348,7 +371,7 @@ func (s *Fiefs) repeated(ctx context.Context, id fiefs.ID, d *Decision) (bool, e
 	if err != nil {
 		return false, fmt.Errorf("reading what the approval decided: %w", err)
 	}
-	return d.Repeats(id, stored)
+	return d.Repeats(f, stored)
 }
 
 // now returns the database's time.
@@ -371,7 +394,7 @@ func (s *Fiefs) apply(ctx context.Context, id fiefs.ID, e *Event, d *Decision, c
 	if err != nil {
 		return fmt.Errorf("locking the fief: %w", err)
 	}
-	if done, bad := s.repeated(ctx, id, d); done || bad != nil {
+	if done, bad := s.repeated(ctx, &r.Fief, d); done || bad != nil {
 		return bad
 	}
 	next, value, err := change(ctx, &r)

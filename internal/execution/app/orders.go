@@ -34,8 +34,8 @@ type Approved struct {
 // expiry fails with ErrExpired.
 //
 // An approval is used once, when it is taken (D-276): the same one of the same intent
-// again changes nothing and returns what came of it, and one of another intent fails
-// with fiefsapp.ErrApprovalUsed.
+// again changes nothing and returns what came of it, with the intent as it is now in
+// Result, and one of another intent fails with fiefsapp.ErrApprovalUsed.
 func (l *BudgetLedger) Approve(ctx context.Context, id execution.IntentID, by fiefs.Approval) (Approved, error) {
 	if by == "" {
 		return Approved{}, fmt.Errorf("%w: an intent", fiefs.ErrApprovalNeeded)
@@ -265,15 +265,16 @@ type Booked struct {
 //
 // One that no fief can take, whatever the reason (Why), is kept apart, as the
 // broker may never report it again (UnbookedFill, Outcome.Unbooked), and suspends
-// an active fief whose books miss it then. One kept because rows can't be read or
+// an active fief whose books miss it then, that of the order it names by the broker's ID
+// and account as well as that of the intent. One kept because rows can't be read or
 // take no fill is booked once they are repaired (BookKept). A fee that is a rebate
 // or in another currency is such a reason (WhyFee), as is a missing time.
 //
-// One whose execution ID is booked to this order already changes nothing; one
-// another order of the account has fails with fiefsapp.ErrFillElsewhere, as it is
-// stored there. Otherwise only a report that is no fill fails, one with no
-// execution ID, units or price, with execution.ErrInvalidFill, and one the database
-// can't store.
+// One whose execution ID is booked to this order already changes nothing, and one
+// another order of the account has is kept (WhyTaken): it may be another fill. Only a
+// report that is no fill fails, one with no execution ID, units or price, with
+// execution.ErrInvalidFill, and one the database can't store. A fief that another
+// change holds for long fails it with fiefsapp.ErrBusy, and the caller reports it again.
 //
 // What the fill swept moves the fief's peak (D-272), but a fill never waits for a
 // valuation: the sweep is given its value once the fill is stored, and
@@ -362,10 +363,16 @@ func (l *BudgetLedger) bookIntent(
 	return nil
 }
 
-// keepUnbooked stores the fill the step left unbooked, if it did.
+// keepUnbooked stores the fill the step left unbooked, if it did, unless another fief
+// has to be held for it too (errOthersOrder).
 func (l *BudgetLedger) keepUnbooked(ctx context.Context, s *step, booked *Booked) error {
 	if s.unbooked == nil {
 		return nil
+	}
+	if s.unbooked.Why == WhyUnexplained {
+		if err := l.checkOwner(ctx, s.was.Fief.ID, &s.unbooked.Order); err != nil {
+			return err
+		}
 	}
 	at, err := l.now(ctx)
 	if err != nil {

@@ -15,6 +15,9 @@ var (
 	// an activation, a reservation or an order, or an agent woken, while a kill
 	// stands over it (D-245, D-275).
 	ErrKilled = errors.New("a kill stands")
+	// ErrKillUnrecorded reports a kill that couldn't be recorded. It doesn't stand, so
+	// what it didn't stop at once goes on, and it has to be repeated.
+	ErrKillUnrecorded = errors.New("the kill isn't recorded and doesn't stand")
 	// ErrKillUnfinished reports a kill that can't be cleared yet: it hasn't stopped
 	// every fief in its scope, or can't tell yet whether it has, and is to be
 	// resumed.
@@ -156,7 +159,8 @@ type Kills interface {
 	// or approved.
 	FinishKills(ctx context.Context, scope Scope, ids []KillID) error
 	// ClearKill ends the kill c.Seen and those that stood when it was recorded, and
-	// says whether it did: false for a c stored before. It fails with ErrKillChanged
+	// says whether it did: false for a c stored before, which fails with
+	// ErrApprovalSpent while another kill of the scope stands. It fails with ErrKillChanged
 	// when c.Seen isn't the newest kill standing, with ErrKillUnfinished when it
 	// isn't finished, and with ErrApprovalUsed when the approval cleared another.
 	ClearKill(ctx context.Context, c *KillClear) (bool, error)

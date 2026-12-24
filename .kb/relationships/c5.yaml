@@ -1280,3 +1280,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-39e63aae2600
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-clockedstore-lock
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T01:28:32.328Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d762edc4575

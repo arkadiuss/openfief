@@ -1308,3 +1308,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7bf22ee6c871
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-keptfills-test-ledgerfixture-wantheldback
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T01:27:49.603Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-398527ce7e5d
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-misreported-test-misreports
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T03:53:55.426Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24d5201249ce

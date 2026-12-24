@@ -39,6 +39,9 @@ var (
 	// ErrOtherAccount reports an order on another account than the fief's other
 	// orders are on. A fill on one is kept (WhyOtherAccount).
 	ErrOtherAccount = errors.New("the fief trades on another account")
+	// ErrFillKept is fiefsapp.ErrFillKept, which a settling, a hand-over and a
+	// reactivation fail with as well as a close.
+	ErrFillKept = fiefsapp.ErrFillKept
 	// ErrUnavailable reports an intent refused because what it is checked
 	// against, the rules, the market data or the fees, can't be read now
 	// (D-248). Nothing is stored, and it may be sent again.
@@ -107,6 +110,8 @@ const (
 	WhyFee Why = "fee_not_bookable"
 	// WhyNoTime: it has no time, or one of no year from 1 to 9999, so its lot has no day.
 	WhyNoTime Why = "no_time"
+	// WhyTaken: another order of its account has a fill with its execution ID.
+	WhyTaken Why = "execution_id_taken"
 )
 
 // UnbookedFill is a fill no fief took, kept with all that booking it to the
@@ -151,9 +156,10 @@ type Store interface {
 	// intent.
 	Save(ctx context.Context, p *Placed, at time.Time) error
 	// KeepUnbooked stores a fill no fief took, and says whether it did: false
-	// for one it has for the same intent already, booked or kept, though one kept
-	// as WhyUnreadable is kept again for the reason found since. It fails with
-	// fiefsapp.ErrFillElsewhere for one another intent has.
+	// for one it has for the same intent already, booked or kept, or booked to the
+	// broker's order it names, though one kept as WhyUnreadable is kept again for the
+	// reason found since. It fails with fiefsapp.ErrFillElsewhere for one another order
+	// has, unless it is kept as WhyTaken or WhyUnknownIntent.
 	KeepUnbooked(ctx context.Context, u *UnbookedFill, at time.Time) (bool, error)
 	// Unreadable returns the fief's fills kept as WhyUnreadable that aren't
 	// booked or kept as another kind since, oldest first. Their intents have
@@ -175,6 +181,26 @@ type Listings interface {
 	Unrouted(ctx context.Context, fief fiefs.ID) ([]execution.IntentID, error)
 	// OpenOrders returns the fief's orders that may still be filled.
 	OpenOrders(ctx context.Context, fief fiefs.ID) (OpenOrders, error)
+	// Owners returns the fiefs that have the order o, by its broker ID and account, in no
+	// certain order: more than one when o names no account, and none when it has no
+	// broker ID.
+	Owners(ctx context.Context, o *execution.Order) ([]fiefs.ID, error)
+	// Unresolved returns the kept fills that may be the fief's and that its books lack:
+	// those kept under it, but for those the account took (WhyOutsideFief), and those
+	// kept elsewhere whose report named one of its orders, by the broker's ID and
+	// account. One is done once it is booked, on another report, for the intent or to
+	// the order it named, which one that named no account did only when a single account
+	// has an order of that broker ID.
+	Unresolved(ctx context.Context, fief fiefs.ID) ([]KeptName, error)
+}
+
+// KeptName names a kept fill, with the intent and the broker's order its report
+// named, each of which may be the wrong one. Account is empty when it named none.
+type KeptName struct {
+	Fill    fiefs.FillID
+	Intent  execution.IntentID
+	Order   execution.BrokerOrderID
+	Account ledger.AccountID
 }
 
 // Fiefs is what the use cases need of the fiefs' store
@@ -200,6 +226,9 @@ type Stopping interface {
 	// InTxWithin is InTx with no statement waiting longer than wait for a lock, and
 	// none taking longer than all.
 	InTxWithin(ctx context.Context, wait, all time.Duration, fn func(ctx context.Context) error) error
+	// InTxToRecord is InTxWithin for recording a kill, and never waits for what goes on
+	// in one of those.
+	InTxToRecord(ctx context.Context, wait, all time.Duration, fn func(ctx context.Context) error) error
 	// InScope returns the fiefs a kill of scope has to stop, always in one order.
 	InScope(ctx context.Context, scope fiefsapp.Scope) ([]fiefs.ID, error)
 	// Active says whether the fief is active, by its state alone, and false for one
@@ -299,8 +328,10 @@ type Outcome struct {
 	// (UnbookedFill), and is empty for one that was booked. The caller raises an
 	// attention item (D-247), and for WhyUnreadable has the rows repaired and then
 	// calls BudgetLedger.BookKept. Fief is empty but for WhyOutsideFief and
-	// WhyUnexplained, and once the fill suspended the fief: every fill kept for
-	// another reason than WhyOutsideFief and WhyUnknownIntent does, since the fief's
-	// books then miss what the broker did.
+	// WhyUnexplained, and once the fill suspended the fief of the intent it named: every
+	// fill kept for another reason than WhyOutsideFief and WhyUnknownIntent does, since
+	// the fief's books then miss what the broker did. One that named another fief's
+	// order suspends that fief too, also for WhyUnknownIntent: the lists have its
+	// intents and orders as well then, and its own event says it is suspended.
 	Unbooked Why
 }

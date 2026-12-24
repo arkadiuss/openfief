@@ -1455,3 +1455,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f534f620b83a
+  - type: implements
+    from: SYM-m1-execution-app-unreadable-placed-names
+    to: REQ-execution-kept-fill-holds-back
+    created_at: 2026-12-24T01:29:39.301Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f840d7eb8151
+  - type: covered_by
+    from: SYM-m1-execution-app-unreadable-placed-names
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T01:29:39.321Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b490417d03ec

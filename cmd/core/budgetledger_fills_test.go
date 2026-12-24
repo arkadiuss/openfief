@@ -435,7 +435,7 @@ func TestFillIsBookedWithItsFeeUnchecked(t *testing.T) {
 
 // TestAccountsKeepTheirOwnExecutionIDs checks that fills with one execution ID on
 // two accounts are both booked, a repeat of each is found, and the ID is still
-// refused for another order of either account.
+// taken for another order of either account.
 func TestAccountsKeepTheirOwnExecutionIDs(t *testing.T) {
 	t.Parallel()
 	f := newLedgerFixture(t)
@@ -455,9 +455,7 @@ func TestAccountsKeepTheirOwnExecutionIDs(t *testing.T) {
 		other := f.route(t, fief, string(fief)+"-other", execution.SideBuy, 1)
 		order = orderOf(&other)
 		order.Account = account
-		if _, err := f.ledger.Fill(t.Context(), other.ID, order, f.fillOf(t, "exec-1", 1)); !errors.Is(err, fiefsapp.ErrFillElsewhere) {
-			t.Errorf("%s: the ID for another order: %v, want ErrFillElsewhere", fief, err)
-		}
+		f.wantTaken(t, fief, other.ID, order, f.fillOf(t, "exec-1", 1))
 		if got := f.usage(t, fief); got != "202.5 100 0.5 1" {
 			t.Errorf("%s: usage is %s, want one unit booked, one still reserved and the other buy", fief, got)
 		}

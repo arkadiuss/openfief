@@ -1504,3 +1504,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-38560841cacb
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-keptfills-test-ledgerfixture-wantnotsettled
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T01:27:45.090Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0849cb52d95
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-pools-test-testkillsofascopesharethework
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T02:56:40.042Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-159489ef5218

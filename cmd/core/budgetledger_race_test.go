@@ -154,7 +154,7 @@ func TestKillRacingReservationsLeavesNoneOpen(t *testing.T) {
 		errs := make([]error, intents+1)
 		atOnce(intents+1, func(i int) {
 			if i == intents {
-				_, errs[i] = f.ledger.Kill(t.Context(), fiefsapp.Scope{})
+				_, errs[i] = f.replica().Kill(t.Context(), fiefsapp.Scope{})
 				return
 			}
 			if _, err := f.ledger.Submit(t.Context(), subs[i]); !errors.Is(err, fiefs.ErrNotActive) && !errors.Is(err, fiefsapp.ErrKilled) {
@@ -199,7 +199,7 @@ func TestNoFiefEscapesAKill(t *testing.T) {
 		errs := make([]error, len(ids)+1)
 		atOnce(len(ids)+1, func(i int) {
 			if i == len(ids) {
-				_, errs[i] = f.ledger.Kill(t.Context(), scope)
+				_, errs[i] = f.replica().Kill(t.Context(), scope)
 				return
 			}
 			errs[i] = f.activateAndSubmit(t, ids[i], i < each)
