@@ -1294,3 +1294,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6be364c07640
+  - type: executable_for
+    from: SYM-gateway-execution-brokertest-connection-test-testconnectionsayswhatitremembers
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-24T01:35:06.474Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af9256d59b7f

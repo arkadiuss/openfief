@@ -114,8 +114,8 @@ func (g *Gateway) placeAfter(ctx context.Context, id execution.IntentID, after i
 // ever. It does only once the broker has shown that it made no order: the call is
 // over and the broker has had the time to know the order (GatewayParams.Settle),
 // what it reported until then has been read, it doesn't know the order, and it
-// would still know one that is done (GatewayParams.Memory). An order that is found
-// is stored as the attempt's.
+// would still know one that is done (Broker.Remembers). An order that is found is
+// stored as the attempt's.
 func (g *Gateway) settled(ctx context.Context, p *Placement) (bool, error) {
 	over := p.Deadline.Add(g.params.Settle)
 	if g.now().Before(over) {
@@ -135,11 +135,24 @@ func (g *Gateway) settled(ctx context.Context, p *Placement) (bool, error) {
 	if err != nil || found {
 		return found, err
 	}
-	// The clocks may differ by Settle.
-	if g.now().Before(p.Began.Add(g.params.Memory - g.params.Settle)) {
-		return false, nil
+	knows, err := g.remembers(ctx, p)
+	if err != nil || knows {
+		return false, err
 	}
 	return true, g.lose(ctx, p)
+}
+
+// remembers says whether the broker would still know an order of the attempt. It is
+// asked after the look-up that found none: what it forgot before that it doesn't
+// remember now.
+func (g *Gateway) remembers(ctx context.Context, p *Placement) (bool, error) {
+	call, cancel := context.WithTimeout(ctx, g.params.CallTimeout)
+	defer cancel()
+	knows, err := g.broker.Remembers(call, p.Account, p.Began.Add(-g.params.Settle))
+	if err != nil {
+		return false, fmt.Errorf("asking the broker what it remembers: %w", err)
+	}
+	return knows, nil
 }
 
 // readUntil reads the account's events unless a reading that began by then or later

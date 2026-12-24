@@ -334,9 +334,7 @@ func TestOwnerSettlesAnOrderNobodyKnows(t *testing.T) {
 			if err := f.gateway.Place(t.Context(), id); err != nil && !errors.Is(err, brokertest.ErrLost) {
 				t.Fatalf("placing: %v", err)
 			}
-			if err := f.gateway.SettleOrder(t.Context(), id, ownerSessionID); !errors.Is(err, executionapp.ErrOrderOpen) {
-				t.Errorf("settling an order that may be open: %v, want ErrOrderOpen", err)
-			}
+			f.wantMaybeOpen(t, id)
 			if tt.fault == "" {
 				f.brokerFills(t, f.onlyOrder(t, ref("fief-1", "buy-1")), 4)
 				f.run(t)
@@ -344,19 +342,248 @@ func TestOwnerSettlesAnOrderNobodyKnows(t *testing.T) {
 				noErr(t, "cancelling at the broker", f.conn.Cancel(t.Context(), gatewayAccount, ref("fief-1", "buy-1")))
 			}
 			f.clock.pass(time.Hour)
-			f.conn.Forget()
+			f.conn.Cut(f.clock.now())
+			f.run(t)
+			f.wantMaybeOpen(t, id)
 			f.tryFor(t, 3*time.Minute)
 			f.want(t, "buy-1", tt.was)
 			f.wantFindings(t, "unknown_order fief-1 "+map[bool]string{true: "4", false: "0"}[tt.fault == ""]+"/0")
 			f.wantFief(t, "fief-1", fiefs.StateSuspended, fiefs.SuspensionReconciliation)
-			if err := f.gateway.SettleOrder(t.Context(), id, ""); !errors.Is(err, fiefs.ErrOwnerNeeded) {
+			if err := f.gateway.SettleOrder(t.Context(), id, &executionapp.OwnersWord{}); !errors.Is(err, fiefs.ErrOwnerNeeded) {
 				t.Errorf("settling without the owner: %v, want ErrOwnerNeeded", err)
 			}
-			noErr(t, "settling", f.gateway.SettleOrder(t.Context(), id, ownerSessionID))
+			f.settleOnceCancelled(t, id, tt.was)
 			f.want(t, "buy-1", tt.ended)
 			_, err := f.replica.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: newApproval()})
 			noErr(t, "approving the fief again", err)
 		})
+	}
+}
+
+// settleOnceCancelled has the owner settle the intent's order, first while the broker
+// can't be asked to cancel it, which leaves it as it was.
+func (f *gatewayFixture) settleOnceCancelled(t *testing.T, id execution.IntentID, was string) {
+	t.Helper()
+	f.conn.FaultNextCancel(brokertest.LoseRequest)
+	if err := f.settle(t, id, 0); !errors.Is(err, brokertest.ErrLost) {
+		t.Errorf("settling while the broker can't be asked to cancel: %v, want ErrLost", err)
+	}
+	f.want(t, string(id), was)
+	noErr(t, "settling", f.settle(t, id, 0))
+}
+
+// wantMaybeOpen checks that the owner can't settle the intent's order, since it may
+// be open.
+func (f *gatewayFixture) wantMaybeOpen(t *testing.T, id execution.IntentID) {
+	t.Helper()
+	if err := f.settle(t, id, 0); !errors.Is(err, executionapp.ErrOrderOpen) {
+		t.Errorf("settling: %v, want ErrOrderOpen", err)
+	}
+}
+
+// settle has the owner settle the intent's order, saying that own units of the
+// instrument in the account are theirs.
+func (f *gatewayFixture) settle(t *testing.T, id execution.IntentID, own int64) error {
+	t.Helper()
+	return f.gateway.SettleOrder(t.Context(), id, &executionapp.OwnersWord{Session: ownerSessionID, OwnUnits: quantity(own)}) //nolint:wrapcheck // the test reads the gateway's own error
+}
+
+// TestOpenOrderIsNeverSettled has the owner settle an order while the broker's list
+// lags and doesn't show it, before and after a fill, for as long as the list may lag
+// and longer than a comparison takes to confirm that it isn't there (N1 of the second
+// review: 8,000 PLN were spent on a lease of 5,000).
+func TestOpenOrderIsNeverSettled(t *testing.T) {
+	t.Parallel()
+	for _, filled := range []int64{0, 4} {
+		f := newGatewayFixture(t)
+		f.trading(t, "fief-1")
+		f.conn.FreezeOrders()
+		order := f.placed(t, "buy-1", execution.SideBuy, 40)
+		if filled > 0 {
+			f.brokerFills(t, order, filled)
+		}
+		for range 5 {
+			f.wantMaybeOpen(t, "buy-1")
+			f.clock.pass(2 * time.Second)
+			f.run(t)
+		}
+		if got := f.usage(t, "fief-1"); got == "0 0 0 0" {
+			t.Error("the money of an open order is free")
+		}
+		f.conn.ThawOrders()
+		f.brokerFills(t, order, 40-filled)
+		f.run(t)
+		f.want(t, "buy-1", "routed committed 40")
+	}
+}
+
+// TestUnreportedFillKeepsAnOrderFromBeingSettled has fills of an order never
+// reported and the broker forget the order: the account holds more units than the
+// ledger knows, or fewer after a sale, so what was spent isn't given back.
+func TestUnreportedFillKeepsAnOrderFromBeingSettled(t *testing.T) {
+	t.Parallel()
+	for name, tt := range map[string]struct {
+		side      execution.Side
+		cancelled bool
+		// listed says the broker hasn't forgotten the order.
+		listed bool
+		owners int64
+	}{
+		"a buy":                              {side: execution.SideBuy},
+		"a sale":                             {side: execution.SideSell},
+		"a buy beside the owner's":           {side: execution.SideBuy, owners: 3},
+		"a buy whose cancel says so":         {side: execution.SideBuy, cancelled: true},
+		"a buy whose cancel and list say so": {side: execution.SideBuy, cancelled: true, listed: true},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := newGatewayFixture(t)
+			f.holds(t)
+			if tt.owners > 0 {
+				f.ownerTrades(t, execution.SideBuy, tt.owners)
+			}
+			order := f.placed(t, "odd", tt.side, 10)
+			lost := []executionapp.BrokerEventKind{executionapp.EventFill, executionapp.EventCancelled}
+			if tt.cancelled {
+				lost = lost[:1]
+			}
+			f.conn.Lose(lost...)
+			f.brokerFills(t, order, 5)
+			noErr(t, "cancelling at the broker", f.conn.Cancel(t.Context(), gatewayAccount, ref("fief-1", "odd")))
+			f.run(t)
+			if !tt.listed {
+				f.conn.Cut(f.clock.now())
+			}
+			f.tryFor(t, 5*time.Minute)
+			f.wantFillMissing(t, "odd", tt.owners)
+		})
+	}
+}
+
+// wantFillMissing checks that the owner can't settle the intent's order, since a fill
+// of it may be missing, and that trying changes nothing.
+func (f *gatewayFixture) wantFillMissing(t *testing.T, id execution.IntentID, own int64) {
+	t.Helper()
+	was, held := f.state(t, string(id)), f.usage(t, "fief-1")
+	if err := f.settle(t, id, own); !errors.Is(err, executionapp.ErrFillMayBeMissing) {
+		t.Errorf("settling: %v, want ErrFillMayBeMissing", err)
+	}
+	f.want(t, string(id), was)
+	if got := f.usage(t, "fief-1"); got != held {
+		t.Errorf("usage is %s, want %s as before", got, held)
+	}
+}
+
+// TestSettlingBooksWhatWasReportedFirst has the fill of an order the broker forgot
+// be reported just before the owner settles it.
+func TestSettlingBooksWhatWasReportedFirst(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	f.trading(t, "fief-1")
+	order := f.placed(t, "buy-1", execution.SideBuy, 10)
+	f.conn.Hold()
+	f.brokerFills(t, order, 10)
+	f.conn.Cut(f.clock.now())
+	f.tryFor(t, 5*time.Minute)
+	f.conn.Release()
+	if err := f.settle(t, "buy-1", 0); err == nil {
+		t.Error("an order filled in full is settled by the owner")
+	}
+	f.want(t, "buy-1", "routed committed 10")
+}
+
+// TestKillStopsAFiefWhileAnothersBrokerHangs has the broker of the first fief a kill
+// stops hang, and the list of the other's lag: what the ledger lists of the other is
+// cancelled without waiting for the first.
+func TestKillStopsAFiefWhileAnothersBrokerHangs(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	hangs := f.secondAccount(t, "fief-0")
+	f.trading(t, "fief-0")
+	f.trading(t, "fief-1")
+	noErr(t, "placing", f.gateway.Place(t.Context(), f.routed(t, "fief-0", "buy-0", execution.SideBuy, 1)))
+	f.conn.FreezeOrders()
+	f.placed(t, "buy-1", execution.SideBuy, 1)
+	hangs.Hang()
+	killed := make(chan struct{})
+	go func() {
+		defer close(killed)
+		if err := f.halts()["kill"](t.Context()); err != nil {
+			t.Logf("killing: %v", err)
+		}
+	}()
+	if !f.openWithin(t, f.broker, 0, 3*time.Second) {
+		t.Error("the order isn't cancelled while another account's broker hangs")
+	}
+	hangs.Resume()
+	<-killed
+}
+
+// TestKillThatMissedASaleSaysToRepeatIt has a sale the owner confirmed for a halted
+// fief not be at the broker yet when a kill can't list it, or can't store that it is
+// to be cancelled: the error says that the kill stands and is to be repeated, and
+// the repeated one cancels the sale.
+func TestKillThatMissedASaleSaysToRepeatIt(t *testing.T) {
+	t.Parallel()
+	for name, tt := range map[string]struct {
+		broken string
+		sent   bool
+	}{"it can't be listed": {broken: "Working"}, "its cancel can't be stored": {broken: "Request", sent: true}} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := newGatewayFixture(t)
+			f.holds(t)
+			_, err := f.replica.ledger.Suspend(t.Context(), "fief-1", fiefs.SuspensionDrawdownLimit)
+			noErr(t, "suspending", err)
+			noErr(t, "selling", f.sellAll(t))
+			if tt.sent {
+				f.conn.FaultNext(brokertest.DelayRequest)
+				if err := f.gateway.PlaceOrders(t.Context()); !errors.Is(err, brokertest.ErrLost) {
+					t.Fatalf("placing: %v, want the lost answer", err)
+				}
+			}
+			f.gatewayStore.fail(tt.broken)
+			f.wantRepeat(t)
+			f.gatewayStore.fail()
+			noErr(t, "killing again", f.halts()["kill"](t.Context()))
+			f.conn.Land()
+			f.clock.pass(past)
+			f.run(t)
+			f.run(t)
+			f.wantBroker(t, f.conn.Placed(), 0)
+		})
+	}
+}
+
+// wantRepeat kills and checks that the kill stands and has to be repeated.
+func (f *gatewayFixture) wantRepeat(t *testing.T) {
+	t.Helper()
+	if err := f.halts()["kill"](t.Context()); !errors.Is(err, executionapp.ErrRepeatKill) || errors.Is(err, executionapp.ErrKillNotStored) {
+		t.Errorf("killing: %v, want ErrRepeatKill alone", err)
+	}
+	if f.newest(t, fiefsapp.Scope{Agent: "agent-1"}).ID == 0 {
+		t.Error("no kill stands")
+	}
+}
+
+// TestOrderForgottenAtOnceIsNeverPlacedAgain has the broker forget an order right
+// after it was filled, seconds after it was sent, as at midnight.
+func TestOrderForgottenAtOnceIsNeverPlacedAgain(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	f.trading(t, "fief-1")
+	id := f.routed(t, "fief-1", "buy-1", execution.SideBuy, 10)
+	f.conn.Lose(executionapp.EventAccepted, executionapp.EventFill)
+	f.placingFails(t, id, brokertest.LoseReply)
+	f.brokerFills(t, f.onlyOrder(t, ref("fief-1", "buy-1")), 10)
+	f.conn.Cut(f.clock.now())
+	f.tryFor(t, time.Minute)
+	f.wantBroker(t, 1, 0)
+	f.want(t, "buy-1", "routed")
+	pl, err := f.gatewayStore.Placement(t.Context(), id)
+	noErr(t, "the placement", err)
+	if pl.State != executionapp.PlacementUnknown {
+		t.Errorf("the placement is %s, want unknown", pl.State)
 	}
 }
 

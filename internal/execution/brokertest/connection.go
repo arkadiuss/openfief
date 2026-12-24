@@ -8,6 +8,7 @@ import (
 	"slices"
 	"strconv"
 	"sync"
+	"time"
 
 	"github.com/arkadiuss/openfief/internal/execution"
 	"github.com/arkadiuss/openfief/internal/execution/app"
@@ -69,6 +70,10 @@ type Connection struct {
 	// event that never come.
 	forgotten map[execution.BrokerOrderID]bool
 	lost      []app.BrokerEventKind
+	// cut is when the broker last forgot, and past how many of the events are gone
+	// since then.
+	cut  time.Time
+	past int
 	// deaf says that Events fails, and hung is closed when the calls that hang go
 	// on.
 	deaf     bool
@@ -191,11 +196,13 @@ func (c *Connection) ThawOrders() {
 	c.listed = nil
 }
 
-// Forget has the broker forget every order it is done with: Orders doesn't show
-// them any more.
-func (c *Connection) Forget() {
+// Cut has the broker forget at at, as one does each midnight: Orders doesn't show
+// the orders it is done with any more, however lately that was, and Events not what
+// it reported before. The events held back still come.
+func (c *Connection) Cut(at time.Time) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
+	c.cut, c.past = at, len(c.log)
 	for id := range c.refs {
 		if s, err := c.broker.Status(id); err == nil && s.State != OrderWorking {
 			c.forgotten[id] = true
@@ -370,6 +377,17 @@ func (c *Connection) Orders(ctx context.Context, account ledger.AccountID, refs 
 	return out, nil
 }
 
+// Remembers says whether since is no earlier than the last Cut (app.Broker).
+func (c *Connection) Remembers(ctx context.Context, account ledger.AccountID, since time.Time) (bool, error) {
+	c.wait(ctx)
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if err := c.up(ctx, account); err != nil {
+		return false, err
+	}
+	return !since.Before(c.cut), nil
+}
+
 // OpenOrders returns the account's open orders (app.Broker).
 func (c *Connection) OpenOrders(ctx context.Context, account ledger.AccountID) ([]execution.ReportedOrder, error) {
 	c.wait(ctx)
@@ -440,7 +458,7 @@ func (c *Connection) Events(ctx context.Context, account ledger.AccountID, after
 		}
 		from = n
 	}
-	return slices.Clone(c.log[from:]), strconv.Itoa(len(c.log)), nil
+	return slices.Clone(c.log[max(from, c.past):]), strconv.Itoa(len(c.log)), nil
 }
 
 func (c *Connection) setDown(down bool) {

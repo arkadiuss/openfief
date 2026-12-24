@@ -1343,3 +1343,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e1887e354cfe
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-testkillstopsafiefwhileanothersbrokerhangs
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T01:51:54.105Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-762bb6deaddb

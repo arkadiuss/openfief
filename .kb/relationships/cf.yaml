@@ -1560,3 +1560,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d98f7cbb1952
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-gatewayfixture-settle
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T01:35:28.090Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c8fa27981a2

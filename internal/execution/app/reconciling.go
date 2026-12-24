@@ -45,9 +45,9 @@ func (g *Gateway) due(ctx context.Context, account ledger.AccountID) (bool, erro
 			return left, bad
 		}
 	}
-	// A fill is dated before it is committed, so one a little older may have been
-	// missed.
-	filled, err := g.store.FilledSince(ctx, account, last.Started.Add(-g.params.CallTimeout))
+	// A fill is dated before it is committed, and by the database's clock, so one a
+	// little older may have been missed.
+	filled, err := g.store.FilledSince(ctx, account, last.Started.Add(-g.params.CallTimeout-g.params.Settle))
 	if err != nil {
 		return false, fmt.Errorf("looking for a fill: %w", err)
 	}
@@ -285,7 +285,7 @@ func (g *Gateway) books(ctx context.Context, account ledger.AccountID, at time.T
 			return nil, fmt.Errorf("reading fief %q: %w", id, bad)
 		}
 	}
-	late, err := g.store.LateFills(ctx, account, at.Add(-g.params.Lag))
+	late, err := g.store.LateFills(ctx, account, at.Add(-g.params.Lag-g.params.Settle))
 	if err != nil {
 		return nil, fmt.Errorf("reading the late fills: %w", err)
 	}

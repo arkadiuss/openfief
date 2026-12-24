@@ -1378,3 +1378,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2949fbe28882
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-gateway-remembers
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T01:31:48.505Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23f19899e777
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-gateway-remembers
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-24T01:31:48.601Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d1951b37985
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-remembers
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-24T01:31:48.671Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a0d49854686

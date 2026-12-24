@@ -7,41 +7,73 @@ import (
 
 	"github.com/arkadiuss/openfief/internal/execution"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	"github.com/arkadiuss/openfief/internal/kernel"
+	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
-// ErrOrderOpen reports an order that can't be settled by the owner's word, since
-// the broker still has it open, or it is still being placed.
-var ErrOrderOpen = errors.New("the order may still be open at the broker")
+var (
+	// ErrOrderOpen reports an order that can't be settled by the owner's word, since
+	// the broker still has it open, or may have: it is still being placed, or no
+	// comparison has shown for long enough that the broker doesn't know it.
+	ErrOrderOpen = errors.New("the order may still be open at the broker")
+	// ErrFillMayBeMissing reports an order that can't be settled by the owner's word
+	// since a fill of it that nobody reported would explain what the account holds
+	// (execution.Books.MayHaveFilled): its money is spent, not free.
+	ErrFillMayBeMissing = errors.New("the account doesn't add up without a fill of the order that wasn't reported")
+	// ErrInvalidUnits reports a number of units below none.
+	ErrInvalidUnits = errors.New("the owner's own units can't be fewer than none")
+)
+
+// OwnersWord is what the owner says to settle an order.
+type OwnersWord struct {
+	// Session is the ID of the owner's session, which the caller authenticated.
+	Session fiefsapp.OwnerSessionID
+	// OwnUnits are the units of the order's instrument that the owner holds in the
+	// account outside any fief. The broker doesn't tell them from the fiefs'.
+	OwnUnits kernel.Quantity
+}
 
 // SettleOrder settles an order the broker says nothing more of, on the word of the
 // owner, who looked it up there: one whose placing was never answered and that the
-// broker may have forgotten since (PlacementUnknown), and one it no longer knows
-// though it is open here. It ends at what is booked, and what its reservation still
-// holds is released. An order whose cancel is confirmed and that lacks fills is
-// settled as BudgetLedger.SettleAtBooked does.
+// broker may have forgotten since (PlacementUnknown), one it no longer knows though
+// it is open here, and one whose cancel is confirmed and that lacks fills. It ends
+// at what is booked, and what its reservation still holds is released.
 //
-// It asks the broker first. It fails with ErrOrderOpen while an order may be open,
-// and goes by what the broker says of one it knows after all. ownerSession is the
-// ID of the owner's session, which the caller authenticated, and it fails with
-// fiefs.ErrOwnerNeeded without. A fill that comes after all is still booked.
-func (g *Gateway) SettleOrder(ctx context.Context, id execution.IntentID, ownerSession fiefsapp.OwnerSessionID) error {
-	if _, err := ownerSession.Actor(); err != nil {
+// Money is released only for an order that can neither be open nor have been filled
+// further. So it first books what the broker reported, and it fails
+//
+//   - with ErrOrderOpen while the order may be open: while its call is under way,
+//     while the broker lists it as open, and until the comparisons have confirmed,
+//     over GatewayParams.Patience and up to the latest, that the broker doesn't
+//     know it or that its fills are missing. That it isn't on the list now says
+//     nothing, since the list lags;
+//   - with ErrFillMayBeMissing while a fill nobody reported would explain what the
+//     account holds, or what the broker's list says is filled.
+//
+// The broker is asked to cancel the order all the same before anything is released.
+// One the broker's list shows done after all ends by what the list says of it, and
+// nothing that was filled is released.
+//
+// It fails with fiefs.ErrOwnerNeeded without the owner's session. A fill that comes
+// after all is still booked.
+func (g *Gateway) SettleOrder(ctx context.Context, id execution.IntentID, word *OwnersWord) error {
+	if _, err := word.Session.Actor(); err != nil {
 		return fmt.Errorf("settling an order: %w", err)
 	}
-	if err := g.settleOrder(ctx, id, ownerSession); err != nil {
+	if word.OwnUnits.Sign() < 0 {
+		return fmt.Errorf("settling an order: %w", ErrInvalidUnits)
+	}
+	if err := g.settleOrder(ctx, id, word); err != nil {
 		return fmt.Errorf("settling an order: %w", err)
 	}
 	return g.book(ctx)
 }
 
 // settleOrder stores what SettleOrder has to, to be booked.
-func (g *Gateway) settleOrder(ctx context.Context, id execution.IntentID, ownerSession fiefsapp.OwnerSessionID) error {
-	pl, err := g.store.Placement(ctx, id)
+func (g *Gateway) settleOrder(ctx context.Context, id execution.IntentID, word *OwnersWord) error {
+	pl, err := g.heard(ctx, id)
 	if err != nil {
-		return fmt.Errorf("reading the placement: %w", err)
-	}
-	if pl.State == PlacementSending {
-		return ErrOrderOpen
+		return err
 	}
 	known, err := g.doneOrder(ctx, &pl)
 	if err != nil {
@@ -56,16 +88,109 @@ func (g *Gateway) settleOrder(ctx context.Context, id execution.IntentID, ownerS
 	if err != nil {
 		return fmt.Errorf("reading the intent: %w", err)
 	}
-	if p.Order != nil && p.Order.Confirmed() {
-		_, err = g.ledger.SettleAtBooked(ctx, id, ownerSession)
+	return g.settleAs(ctx, &pl, &p, known, word)
+}
+
+// settleAs settles the order of p, known being what the broker's list has of it, if
+// anything.
+func (g *Gateway) settleAs(ctx context.Context, pl *Placement, p *Placed, known *execution.ReportedOrder, word *OwnersWord) error {
+	confirmed := p.Order != nil && p.Order.Confirmed()
+	if known != nil && !confirmed {
+		return g.endUnreported(ctx, pl, p, known, word.Session)
+	}
+	// One that lacks no fill is the ledger's to refuse.
+	if !confirmed || p.Order.Pending().Sign() > 0 {
+		if err := g.checkOver(ctx, pl, p, known, word.OwnUnits); err != nil {
+			return err
+		}
+	}
+	if confirmed {
+		_, err := g.ledger.SettleAtBooked(ctx, p.Intent.ID, word.Session)
 		return err
 	}
-	return g.endUnreported(ctx, &pl, &p, known, ownerSession)
+	return g.endUnreported(ctx, pl, p, nil, word.Session)
+}
+
+// heard returns the intent's placement once all that the broker reported by now is
+// booked.
+func (g *Gateway) heard(ctx context.Context, id execution.IntentID) (Placement, error) {
+	pl, err := g.store.Placement(ctx, id)
+	if err != nil {
+		return Placement{}, fmt.Errorf("reading the placement: %w", err)
+	}
+	if err = g.receive(ctx, pl.Account); err != nil {
+		return Placement{}, fmt.Errorf("reading the events: %w", err)
+	}
+	if bad := g.book(ctx); bad != nil {
+		return Placement{}, bad
+	}
+	if pl, err = g.store.Placement(ctx, id); err != nil {
+		return Placement{}, fmt.Errorf("reading the placement: %w", err)
+	}
+	return pl, nil
+}
+
+// checkOver fails unless the order can neither be open nor have been filled past
+// what is booked (SettleOrder), known being what the broker's list has of it, if
+// anything. Then it asks the broker to cancel it once more, and fails if that does.
+func (g *Gateway) checkOver(ctx context.Context, pl *Placement, p *Placed, known *execution.ReportedOrder, own kernel.Quantity) error {
+	var filled kernel.Quantity
+	if p.Order != nil {
+		filled = p.Order.Filled()
+	}
+	if known != nil && known.Filled.Cmp(filled) > 0 {
+		return ErrFillMayBeMissing
+	}
+	latest, err := g.store.Latest(ctx, pl.Account)
+	if err != nil {
+		return fmt.Errorf("reading the latest comparison: %w", err)
+	}
+	if latest.Last.Failed != "" || !foundOver(latest.Last.Findings, pl.Intent) {
+		return ErrOrderOpen
+	}
+	if err := g.cancel(ctx, pl.order()); err != nil {
+		return err
+	}
+	return g.checkUnits(ctx, pl.Account, pl.Ref, own)
+}
+
+// foundOver says whether the findings of a comparison confirm that the broker
+// doesn't know the intent's order, or that a cancel left fills missing.
+func foundOver(findings []execution.Finding, id execution.IntentID) bool {
+	for i := range findings {
+		f := &findings[i]
+		over := f.Kind == execution.DiffUnknownOrder || f.Kind == execution.DiffMissingFill
+		if f.Intent == id && over && f.Confirmed {
+			return true
+		}
+	}
+	return false
+}
+
+// checkUnits fails with ErrFillMayBeMissing unless the account's units add up
+// without another fill of the order of ref.
+func (g *Gateway) checkUnits(ctx context.Context, account ledger.AccountID, ref execution.ClientRef, own kernel.Quantity) error {
+	at := g.now().UTC()
+	books, err := g.books(ctx, account, at)
+	if err != nil {
+		return err
+	}
+	figures, err := g.figures(ctx, account, books, at)
+	if err != nil {
+		return err
+	}
+	if books.MayHaveFilled(ref, figures, own) {
+		return ErrFillMayBeMissing
+	}
+	return nil
 }
 
 // doneOrder returns the placement's order as the broker has it, nil when it knows
-// none, and fails with ErrOrderOpen when it is open.
+// none, and fails with ErrOrderOpen when it is open or still being placed.
 func (g *Gateway) doneOrder(ctx context.Context, pl *Placement) (*execution.ReportedOrder, error) {
+	if pl.State == PlacementSending {
+		return nil, ErrOrderOpen
+	}
 	call, cancel := context.WithTimeout(ctx, g.params.CallTimeout)
 	defer cancel()
 	orders, err := g.broker.Orders(call, pl.Account, []execution.ClientRef{pl.Ref})

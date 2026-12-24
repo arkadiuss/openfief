@@ -1238,3 +1238,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-edb73da71bdf
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-unkilledsales
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T01:31:57.187Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a5d2b1f10fe
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-unkilledsales
+    to: REQ-execution-kill-to-repeat
+    created_at: 2026-12-24T01:31:57.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-420f62ca355d
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-gatewayfixture-wantrepeat
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T01:36:28.974Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-664e85503420

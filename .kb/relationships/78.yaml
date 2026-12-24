@@ -1469,3 +1469,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-93eed775a2e3
+  - type: specified_by
+    from: REQ-execution-settling-needs-proof
+    to: SCEN-execution-settling-needs-proof
+    created_at: 2026-12-24T01:31:39.968Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6961df6b90f5

@@ -1350,3 +1350,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7344d7cea3e6
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-killsales
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T01:32:06.954Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6739caa8cbeb
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-killsales
+    to: REQ-execution-kill-to-repeat
+    created_at: 2026-12-24T01:32:07.049Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73dba43c5935
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-killsales
+    to: REQ-execution-halt-stops-orders
+    created_at: 2026-12-24T01:32:07.138Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7448f5a2bd7e

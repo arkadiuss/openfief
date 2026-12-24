@@ -24,64 +24,102 @@ const (
 	dbPatience = 2 * time.Second
 )
 
+// ErrRepeatKill reports a kill that stands, but may have missed a sale of the
+// owner's that was open or on its way: that it is to be cancelled is stored nowhere.
+// Nothing goes on with that, so the kill has to be given again. Only ErrKillNotStored
+// says that a kill doesn't stand, and no kill fails with both.
+var ErrRepeatKill = errors.New("the kill stands, but has to be repeated for the owner's sales")
+
 // Kill kills the scope (BudgetLedger.KillEach) and has every order of the fiefs
-// in it cancelled that is open by now, the owner's sales too: those the ledger lists,
-// and those the broker lists with a reference of theirs. The broker is asked at
-// once, on every account by itself, whatever the ledger knows and without waiting
-// for it. So the kill cancels while the ledger, the outbox or the whole database
-// fails or hangs, and while another account's broker does (D-248). It returns once
-// every order was asked to be cancelled, and Run asks again until the broker is
-// done with each.
+// in it cancelled that is open by now: those the ledger lists, and those the broker
+// lists with a reference of theirs. What it does to the owner's own sales is
+// killSales' to say. The broker is asked at once, on every account by itself,
+// whatever the ledger knows and without waiting for it. So the kill cancels while
+// the ledger, the outbox or the whole database fails or hangs, and while another
+// account's broker does (D-248). It returns once every order was asked to be
+// cancelled, and Run asks again until the broker is done with each.
 //
-// A sale the owner confirms after the kill isn't cancelled by it. So the owner's
-// sales are listed before the kill is stored, and only those are cancelled, or,
-// when they can't be listed, those the broker had by then.
+// An error says what failed, and which of three things the caller has to do:
 //
-// An error says what failed. A kill that wasn't stored fails with ErrKillNotStored:
-// it doesn't stand, and has to be given again. One that stands and couldn't stop
-// every fief is gone on with by Run (ResumeKills).
+//   - ErrKillNotStored: the kill doesn't stand. What it could cancel is cancelled,
+//     but agents go on. Give it again.
+//   - ErrRepeatKill: it stands and agents are stopped, but a sale of the owner's
+//     may have escaped it. Give it again, which also cancels a sale confirmed since.
+//   - Any other: it stands, and Run goes on with what isn't done, the fiefs not
+//     stopped yet (ResumeKills) and the orders not cancelled yet (CancelOrders).
 func (g *Gateway) Kill(ctx context.Context, scope fiefsapp.Scope) (map[fiefs.ID]Outcome, error) {
 	if err := scope.Check(); err != nil {
 		return nil, fmt.Errorf("killing: %w", err)
 	}
 	since := g.remember(scope)
 	var (
-		out      = map[fiefs.ID]Outcome{}
-		unlisted error
-		ready    = make(chan struct{})
+		out    = map[fiefs.ID]Outcome{}
+		killed error
+		sales  unkilledSales
+		listed = make(chan struct{})
+		shown  = make(chan []OrderKey, 1)
 	)
 	err := together(
 		func() error {
-			sales, bad := g.salesIn(ctx, scope)
-			unlisted = bad
-			close(ready)
-			return errors.Join(bad, g.stopSales(ctx, sales))
+			sales = g.killSales(ctx, scope, func() { close(listed) }, shown)
+			return sales.failed
 		},
 		func() error {
-			<-ready
-			bad := g.stopAsTold(ctx, func(tell Told) error {
+			<-listed
+			killed = g.stopAsTold(ctx, func(tell Told) error {
 				return g.ledger.KillEach(ctx, scope, func(fief fiefs.ID, o Outcome) {
 					out[fief] = o
 					tell(fief, o)
 				})
 			})
-			if !errors.Is(bad, ErrKillNotStored) {
+			if !errors.Is(killed, ErrKillNotStored) {
 				// It stands, so ResumeKills and CancelOrders go on with it.
 				g.forget(scope, since)
 			}
-			return bad
+			return killed
 		},
 		func() error {
-			sales, bad := g.sweep(ctx, scope)
-			<-ready
-			if unlisted == nil {
-				return bad
-			}
-			return errors.Join(bad, g.stopAll(ctx, sales, execution.EventKill))
+			open, bad := g.sweep(ctx, scope)
+			shown <- open
+			return bad
 		},
 	)
+	missed := sales.missed
+	if missed != nil && !errors.Is(killed, ErrKillNotStored) {
+		missed = fmt.Errorf("%w: %w", ErrRepeatKill, missed)
+	}
 	// Once more, for what was placed before the kill stood.
-	return out, errors.Join(err, g.cancelScope(ctx, scope), g.book(ctx))
+	return out, errors.Join(err, missed, g.cancelScope(ctx, scope), g.book(ctx))
+}
+
+// unkilledSales says what went wrong with the owner's sales a kill is to cancel:
+// missed kept one from being found, or from being stored as one to cancel, so that no
+// later run would, and failed is anything else.
+type unkilledSales struct {
+	missed, failed error
+}
+
+// killSales has the owner's sales in the scope cancelled that are open when the kill
+// is given. Whether a kill is to reach them isn't decided. This is the only place
+// that says it does: for a kill that spares them it only calls listed.
+//
+// A sale the owner confirms after the kill isn't cancelled by it. So the sales are
+// listed before the kill is stored, which waits for listed, and only those are
+// cancelled, or, when they can't be listed, those the broker had by then, which come
+// on shown.
+func (g *Gateway) killSales(ctx context.Context, scope fiefsapp.Scope, listed func(), shown <-chan []OrderKey) unkilledSales {
+	sales, missed := g.salesIn(ctx, scope)
+	listed()
+	if missed != nil {
+		sales.sent = <-shown
+	}
+	var unstored [2]error
+	err := together(
+		func() error { unstored[0] = g.request(ctx, sales.sent, execution.EventKill); return nil },
+		func() error { return g.cancelAll(ctx, sales.sent) },
+		func() error { unstored[1] = g.stopRouted(ctx, sales.unsent); return nil },
+	)
+	return unkilledSales{missed: errors.Join(missed, unstored[0], unstored[1]), failed: err}
 }
 
 // ResumeKills goes on with the kills that stand and didn't stop every fief yet
@@ -119,14 +157,6 @@ func (g *Gateway) stopAsTold(ctx context.Context, kill func(Told) error) error {
 type ownersSales struct {
 	sent   []OrderKey
 	unsent []Routed
-}
-
-// stopSales has the owner's sales cancelled.
-func (g *Gateway) stopSales(ctx context.Context, s ownersSales) error {
-	return together(
-		func() error { return g.stopAll(ctx, s.sent, execution.EventKill) },
-		func() error { return g.stopRouted(ctx, s.unsent) },
-	)
 }
 
 // salesIn returns the owner's sales in the scope that the ledger has open.
@@ -396,16 +426,25 @@ func (g *Gateway) withdrawFirst(
 
 // stopAll asks the broker at once to cancel the orders, and stores that they are
 // to be cancelled, so that Run goes on asking until the broker is done with them.
-// Neither waits for the other, and the database is given only so long.
+// Neither waits for the other.
 func (g *Gateway) stopAll(ctx context.Context, orders []OrderKey, event execution.Event) error {
 	return together(
-		func() error {
-			quick, cancel := context.WithTimeout(ctx, dbPatience)
-			defer cancel()
-			return each(orders, func(o OrderKey) error { return g.store.Request(quick, o, event, g.now().UTC()) })
-		},
-		func() error { return perAccount(orders, func(o OrderKey) error { return g.cancel(ctx, o) }) },
+		func() error { return g.request(ctx, orders, event) },
+		func() error { return g.cancelAll(ctx, orders) },
 	)
+}
+
+// request stores that the orders are to be cancelled. The database is given only so
+// long.
+func (g *Gateway) request(ctx context.Context, orders []OrderKey, event execution.Event) error {
+	quick, cancel := context.WithTimeout(ctx, dbPatience)
+	defer cancel()
+	return each(orders, func(o OrderKey) error { return g.store.Request(quick, o, event, g.now().UTC()) })
+}
+
+// cancelAll asks the broker to cancel the orders.
+func (g *Gateway) cancelAll(ctx context.Context, orders []OrderKey) error {
+	return perAccount(orders, func(o OrderKey) error { return g.cancel(ctx, o) })
 }
 
 // cancel asks the broker to cancel the order.

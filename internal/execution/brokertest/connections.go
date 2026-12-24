@@ -2,6 +2,7 @@ package brokertest
 
 import (
 	"context"
+	"time"
 
 	"github.com/arkadiuss/openfief/internal/execution"
 	"github.com/arkadiuss/openfief/internal/execution/app"
@@ -40,6 +41,15 @@ func (m Connections) Orders(ctx context.Context, account ledger.AccountID, refs 
 		return nil, err
 	}
 	return c.Orders(ctx, account, refs)
+}
+
+// Remembers asks the account's connection (app.Broker).
+func (m Connections) Remembers(ctx context.Context, account ledger.AccountID, since time.Time) (bool, error) {
+	c, err := m.of(account)
+	if err != nil {
+		return false, err
+	}
+	return c.Remembers(ctx, account, since)
 }
 
 // OpenOrders asks the account's connection (app.Broker).

@@ -62,7 +62,7 @@ func TestOrderTheBrokerForgotIsNeverPlacedAgain(t *testing.T) {
 			f.placingFails(t, id, brokertest.LoseReply)
 			f.brokerFills(t, f.onlyOrder(t, ref("fief-1", "buy-1")), 10)
 			f.clock.pass(24 * time.Hour)
-			f.conn.Forget()
+			f.conn.Cut(f.clock.now())
 			f.conn.Deafen(how == "the events fail")
 			if how == "placed directly" {
 				if err := f.gateway.Place(t.Context(), id); err != nil {
@@ -393,6 +393,35 @@ func TestFillThatCannotBeBookedIsKept(t *testing.T) {
 				t.Errorf("%d fills are kept, want 1", n)
 			}
 		})
+	}
+}
+
+// TestFillWithoutALimitIsBookedFirst has the answer to an order lost, and the first
+// that is heard of it be a fill that leaves its limit and quantity out.
+func TestFillWithoutALimitIsBookedFirst(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	f.trading(t, "fief-1")
+	f.conn.Hold()
+	f.placingFails(t, f.routed(t, "fief-1", "buy-1", execution.SideBuy, 10), brokertest.LoseReply)
+	order := f.onlyOrder(t, ref("fief-1", "buy-1"))
+	f.conn.Release()
+	f.conn.Cut(f.at)
+	f.conn.Lose(executionapp.EventFill)
+	fill, err := f.conn.Fill(order, quantity(4))
+	noErr(t, "filling", err)
+	f.conn.Lose()
+	f.conn.Report(&executionapp.BrokerEvent{Kind: executionapp.EventFill, Ref: ref("fief-1", "buy-1"), BrokerID: order, Fill: fill})
+	f.run(t)
+	f.want(t, "buy-1", "routed partially_filled 4")
+	f.conn.Report(&executionapp.BrokerEvent{
+		Kind: executionapp.EventAccepted, Ref: ref("fief-1", "buy-1"), BrokerID: order, Quantity: quantity(10), Limit: zloty(t, "100"),
+	})
+	f.tryFor(t, 5*time.Minute)
+	f.want(t, "buy-1", "routed partially_filled 4")
+	f.wantFief(t, "fief-1", fiefs.StateActive, "")
+	if n := onlyInt(t, f, "SELECT count(*) FROM execution.unbooked_fill"); n != 0 {
+		t.Errorf("%d fills are kept, want none", n)
 	}
 }
 

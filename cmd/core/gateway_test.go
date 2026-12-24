@@ -208,7 +208,7 @@ func (s *flakyStore) enter(ctx context.Context, method string) error {
 // gatewayParams are the durations of the tests.
 func gatewayParams() executionapp.GatewayParams {
 	return executionapp.GatewayParams{
-		CallTimeout: 5 * time.Second, Settle: 10 * time.Second, Memory: 10 * time.Minute, Every: time.Minute, Lag: 10 * time.Second,
+		CallTimeout: 5 * time.Second, Settle: 10 * time.Second, Every: time.Minute, Lag: 10 * time.Second,
 		Patience: execution.Patience{Confirm: 30 * time.Second, InFlight: 2 * time.Minute},
 	}
 }

@@ -274,3 +274,55 @@ func TestExplainedKinds(t *testing.T) {
 		t.Errorf("explained: %v, want %v", explained, want)
 	}
 }
+
+// TestMayHaveFilled has the owner settle an order of an account whose fief holds 10
+// units: only units that add up say that nothing more of it was filled.
+func TestMayHaveFilled(t *testing.T) {
+	t.Parallel()
+	sale := func(s *execution.Sent) { s.Side = execution.SideSell }
+	for name, tt := range map[string]struct {
+		order       func(*execution.Sent)
+		other       func(*execution.Sent) // Nil for no other order.
+		own, holds  int64
+		want, noRef bool
+	}{
+		"adds up":                             {holds: 10},
+		"adds up with the owner's":            {own: 3, holds: 13},
+		"adds up, a sale":                     {order: sale, holds: 10},
+		"more than the ledger knows":          {holds: 14, want: true},
+		"more, and the owner says fewer":      {own: 3, holds: 14, want: true},
+		"fewer after a sale":                  {order: sale, holds: 8, want: true},
+		"fewer than the ledger has":           {holds: 8, want: true},
+		"fewer than the owner says":           {own: 3, holds: 12, want: true},
+		"units booked lately":                 {order: func(s *execution.Sent) { s.Late = units(2) }, holds: 10, want: true},
+		"another's units booked lately":       {other: func(s *execution.Sent) { s.Open, s.Late = false, units(2) }, holds: 10, want: true},
+		"another open buy":                    {other: func(*execution.Sent) {}, holds: 10},
+		"another open sale":                   {other: sale, holds: 10, want: true},
+		"another sale that lacks fills":       {other: func(s *execution.Sent) { sale(s); s.Open, s.Pending = false, units(2) }, holds: 10, want: true},
+		"another sale the owner settled":      {other: func(s *execution.Sent) { sale(s); s.Open, s.Pending, s.Settled = false, units(2), true }, holds: 10},
+		"another sale that is done":           {other: func(s *execution.Sent) { sale(s); s.Open = false }, holds: 10},
+		"another instrument's open sale":      {other: func(s *execution.Sent) { sale(s); s.Instrument = ledger.Instrument{Symbol: "OTHER"} }, holds: 10},
+		"an order that isn't among the books": {holds: 10, noRef: true, want: true},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			order, ref := sentOrder(t, 0), execution.ClientRef("ref-1")
+			if tt.order != nil {
+				tt.order(&order)
+			}
+			b := &execution.Books{Shares: []execution.Share{share(t, "fief-1", 4, "0"), share(t, "fief-2", 6, "0")}, Sent: []execution.Sent{order}}
+			if tt.other != nil {
+				other := sentOrder(t, 0)
+				other.Ref = "ref-2"
+				tt.other(&other)
+				b.Sent = append(b.Sent, other)
+			}
+			if tt.noRef {
+				ref = "ref-3"
+			}
+			if got := b.MayHaveFilled(ref, account(t, tt.holds, "0"), units(tt.own)); got != tt.want {
+				t.Errorf("it may have filled: %t, want %t", got, tt.want)
+			}
+		})
+	}
+}

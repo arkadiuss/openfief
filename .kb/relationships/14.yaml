@@ -1371,3 +1371,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f395295d5b37
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-gatewayfixture-wantfillmissing
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T01:35:51.863Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23b3a1314af9

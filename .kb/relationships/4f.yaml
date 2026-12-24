@@ -1301,3 +1301,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4e897b74f616
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-testunreportedfillkeepsanorderfrombeingsettled
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T01:35:43.053Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33976a33d319

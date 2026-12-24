@@ -13,19 +13,16 @@ import (
 )
 
 // ErrInvalidParams reports GatewayParams that can't be worked with.
-var ErrInvalidParams = errors.New("the gateway's durations are positive, a difference is confirmed after any delay, and the broker remembers for longer than a call and its settling")
+var ErrInvalidParams = errors.New("the gateway's durations are positive, a difference is confirmed after any delay, and allows for the calls, the settling and the lag")
 
 // GatewayParams are the gateway's durations. None is decided yet.
 type GatewayParams struct {
 	// CallTimeout is how long a call to the broker may take.
 	CallTimeout time.Duration
 	// Settle is how long after a call is over an order it made may still be unknown
-	// to the broker, and how far the replicas' clocks may differ, together.
+	// to the broker, and how far the clocks of the replicas, the database and the
+	// broker may differ, together.
 	Settle time.Duration
-	// Memory is how long the broker still knows an order that is done. What
-	// became of an attempt older than that can't be asked any more, so it is never
-	// repeated, and is the owner's to settle.
-	Memory time.Duration
 	// Every is how often an account is compared with the broker, besides after each
 	// fill.
 	Every time.Duration
@@ -47,7 +44,7 @@ func (p *GatewayParams) check() error {
 	// What a call, the broker's lists and an order on its way can make look like a
 	// difference has to be over before one is confirmed.
 	late := p.CallTimeout + p.Settle + p.Lag
-	if p.Patience.Confirm < late || p.Patience.InFlight < p.Patience.Confirm || p.Memory <= p.CallTimeout+2*p.Settle {
+	if p.Patience.Confirm < late || p.Patience.InFlight < p.Patience.Confirm {
 		return ErrInvalidParams
 	}
 	return nil

@@ -15,7 +15,7 @@ CREATE TABLE execution.placement (
     -- answer never came and the broker may have forgotten the order, so none is placed again and the owner settles it.
     state      text NOT NULL CHECK (state IN ('sending', 'placed', 'rejected', 'withdrawn', 'unknown')),
     attempt    integer NOT NULL CHECK (attempt >= 1),
-    -- When the latest attempt began: the broker remembers its order for so long after.
+    -- When the latest attempt began: the broker is asked whether it still remembers what it had then.
     started_at timestamptz NOT NULL,
     -- No call of the attempt is made after it.
     deadline   timestamptz NOT NULL,

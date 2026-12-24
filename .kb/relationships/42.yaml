@@ -1371,3 +1371,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b2b1d33224cb
+  - type: covered_by
+    from: SYM-gateway-execution-app-orders-placed-filledin
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-24T01:34:13.169Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-122b29823d21
+  - type: implements
+    from: SYM-gateway-execution-app-orders-placed-filledin
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-24T01:34:13.366Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7cb3e1a19f56

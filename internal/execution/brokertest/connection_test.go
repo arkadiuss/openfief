@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"slices"
 	"testing"
+	"time"
 
 	"github.com/google/go-cmp/cmp"
 
@@ -144,7 +145,10 @@ func TestConnectionForgetsAndLags(t *testing.T) {
 		}
 		return fmt.Sprintf("%s, %d open", orders[0].State, len(open))
 	}
-	c.Forget()
+	if got := events(t, c, ""); len(got) != 1 || got[0].Kind != app.EventAccepted {
+		t.Errorf("the events are %+v, want the acceptance", got)
+	}
+	c.Cut(time.Unix(100, 0))
 	c.FreezeOrders()
 	noErr(t, c.Cancel(t.Context(), paper, o.Ref))
 	if got := shown(); got != "open, 1 open" {
@@ -154,12 +158,39 @@ func TestConnectionForgetsAndLags(t *testing.T) {
 	if got := shown(); got != "cancelled, 0 open" {
 		t.Errorf("the list shows %s", got)
 	}
-	c.Forget()
+	if got := events(t, c, ""); len(got) != 0 {
+		t.Errorf("the events are %+v, want no lost cancel", got)
+	}
+	c.Cut(time.Unix(200, 0))
 	if got := shown(); got != "none" {
 		t.Errorf("once forgotten the list shows %s", got)
 	}
-	if got := events(t, c, ""); len(got) != 1 || got[0].Kind != app.EventAccepted {
-		t.Errorf("the events are %+v, want the acceptance and no cancel", got)
+	if got := events(t, c, ""); len(got) != 0 {
+		t.Errorf("the events are %+v, want none from before it forgot", got)
+	}
+}
+
+// TestConnectionSaysWhatItRemembers checks that a broker that forgot remembers what
+// was open since then, and nothing from before, as long as it can be asked.
+func TestConnectionSaysWhatItRemembers(t *testing.T) {
+	t.Parallel()
+	c, _ := connected(t)
+	both := brokertest.Connections{paper: c}
+	if knows, err := both.Remembers(t.Context(), paper, time.Time{}); err != nil || !knows {
+		t.Errorf("one that never forgot remembers: %t, %v", knows, err)
+	}
+	c.Cut(time.Unix(200, 0))
+	for at, want := range map[int64]bool{199: false, 200: true, 201: true} {
+		if knows, err := both.Remembers(t.Context(), paper, time.Unix(at, 0)); err != nil || knows != want {
+			t.Errorf("it remembers since %d: %t, %v, want %t", at, knows, err, want)
+		}
+	}
+	c.Disconnect()
+	if _, err := both.Remembers(t.Context(), paper, time.Unix(201, 0)); !errors.Is(err, brokertest.ErrDisconnected) {
+		t.Errorf("disconnected: %v, want ErrDisconnected", err)
+	}
+	if _, err := both.Remembers(t.Context(), "account-9", time.Unix(201, 0)); err == nil {
+		t.Error("an account nobody has remembers")
 	}
 }
 

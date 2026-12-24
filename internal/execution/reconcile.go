@@ -203,6 +203,39 @@ func Compare(b *Books, f *Figures) []Difference {
 	return append(out, b.compareCash(f)...)
 }
 
+// MayHaveFilled says whether a fill of the order of ref that nobody reported could
+// be what is in the account, so that the order can't be settled at what is booked.
+// own are the units of its instrument that the owner says they hold in the account
+// outside any fief, which the broker doesn't tell from a fief's.
+//
+// It is false only for an account whose units add up: those of the fiefs and the
+// owner's are all it holds, and no more. A fill nobody reported shows as units too
+// many, or too few for a sale. Two things could hide it, so it is true with either:
+// units booked so lately that the broker's figures may not have them, and another
+// order of the instrument, on the other side, that may have filled more than is
+// booked.
+func (b *Books) MayHaveFilled(ref ClientRef, f *Figures, own kernel.Quantity) bool {
+	at := slices.IndexFunc(b.Sent, func(s Sent) bool { return s.Ref == ref })
+	if at < 0 {
+		return true
+	}
+	order, units := &b.Sent[at], own
+	for i := range b.Shares {
+		units = units.Add(b.Shares[i].Units[order.Instrument])
+	}
+	for i := range b.Sent {
+		s := &b.Sent[i]
+		if s.Instrument != order.Instrument {
+			continue
+		}
+		unsure := s.Open || (s.Pending.Sign() > 0 && !s.Settled)
+		if !s.Late.IsZero() || (s.Side != order.Side && unsure) {
+			return true
+		}
+	}
+	return !f.Units[order.Instrument].Equal(units)
+}
+
 // Matches says whether the ledger and the broker are both done with the order
 // and agree on it, found being what the broker has under its reference. One the
 // broker has none of any more is taken at the ledger's word, unless it awaits

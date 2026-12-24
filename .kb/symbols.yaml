@@ -276926,20 +276926,6 @@ symbols:
         target: TEST-execution-broker-connection
       - type: implements
         target: REQ-execution-simulated-broker
-  - id: SYM-gateway-execution-brokertest-connection-connection-forget
-    title: Connection.Forget
-    status: active
-    sourceFile: internal/execution/brokertest/connection.go
-    origin:
-      kind: agent
-      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
-      recorded_at: 2026-12-23T23:28:51.631Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-execution-broker-connection
-      - type: implements
-        target: REQ-execution-simulated-broker
   - id: SYM-gateway-execution-brokertest-connection-connection-lose
     title: Connection.Lose
     status: active
@@ -277364,20 +277350,6 @@ symbols:
         target: TEST-core-gateway-outages
       - type: implements
         target: REQ-execution-cancel-without-ledger
-  - id: SYM-gateway-execution-app-cancelling-gateway-stopsales
-    title: Gateway.stopSales
-    status: active
-    sourceFile: internal/execution/app/cancelling.go
-    origin:
-      kind: agent
-      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
-      recorded_at: 2026-12-23T23:36:00.221Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-gateway-outages
-      - type: implements
-        target: REQ-execution-cancel-without-ledger
   - id: SYM-gateway-execution-app-cancelling-gateway-salesin
     title: Gateway.salesIn
     status: active
@@ -277746,6 +277718,8 @@ symbols:
         target: TEST-core-gateway-races
       - type: implements
         target: REQ-execution-owner-settles-unknown-order
+      - type: implements
+        target: REQ-execution-settling-needs-proof
   - id: SYM-gateway-execution-app-settlingorder-gateway-settleorder-unexported
     title: Gateway.settleOrder
     status: active
@@ -277760,6 +277734,8 @@ symbols:
         target: TEST-core-gateway-races
       - type: implements
         target: REQ-execution-owner-settles-unknown-order
+      - type: implements
+        target: REQ-execution-settling-needs-proof
   - id: SYM-gateway-execution-app-settlingorder-gateway-doneorder
     title: Gateway.doneOrder
     status: active
@@ -278013,17 +277989,6 @@ symbols:
       kind: agent
       ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
       recorded_at: 2026-12-23T23:40:35.717Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-gateway-random-faults
-  - id: SYM-gateway-cmd-core-gateway-model-test-history-thaworders
-    title: history.thawOrders
-    status: active
-    sourceFile: cmd/core/gateway_model_test.go
-    origin:
-      kind: agent
-      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
-      recorded_at: 2026-12-23T23:40:40.990Z
     relationships:
       - type: executable_for
         target: TEST-core-gateway-random-faults
@@ -284182,3 +284147,453 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-order-gateway
+  - id: SYM-gateway-execution-app-placing-gateway-remembers
+    title: Gateway.remembers
+    status: active
+    sourceFile: internal/execution/app/placing.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:31:44.713Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-outages
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: implements
+        target: REQ-execution-order-placed-once
+  - id: SYM-gateway-execution-app-cancelling-unkilledsales
+    title: unkilledSales
+    status: active
+    sourceFile: internal/execution/app/cancelling.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:31:52.342Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: implements
+        target: REQ-execution-kill-to-repeat
+  - id: SYM-gateway-execution-app-cancelling-gateway-killsales
+    title: Gateway.killSales
+    status: active
+    sourceFile: internal/execution/app/cancelling.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:32:01.266Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: implements
+        target: REQ-execution-halt-stops-orders
+      - type: implements
+        target: REQ-execution-kill-to-repeat
+  - id: SYM-gateway-execution-app-cancelling-gateway-request
+    title: Gateway.request
+    status: active
+    sourceFile: internal/execution/app/cancelling.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:32:12.570Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-gateway
+      - type: implements
+        target: REQ-execution-halt-stops-orders
+  - id: SYM-gateway-execution-app-cancelling-gateway-cancelall
+    title: Gateway.cancelAll
+    status: active
+    sourceFile: internal/execution/app/cancelling.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:32:23.357Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-gateway
+      - type: implements
+        target: REQ-execution-halt-stops-orders
+  - id: SYM-gateway-execution-app-settlingorder-ownersword
+    title: OwnersWord
+    status: active
+    sourceFile: internal/execution/app/settlingorder.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:32:31.904Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: implements
+        target: REQ-execution-settling-needs-proof
+  - id: SYM-gateway-execution-app-settlingorder-gateway-settleas
+    title: Gateway.settleAs
+    status: active
+    sourceFile: internal/execution/app/settlingorder.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:32:41.711Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: implements
+        target: REQ-execution-settling-needs-proof
+  - id: SYM-gateway-execution-app-settlingorder-gateway-heard
+    title: Gateway.heard
+    status: active
+    sourceFile: internal/execution/app/settlingorder.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:32:52.456Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: implements
+        target: REQ-execution-settling-needs-proof
+  - id: SYM-gateway-execution-app-settlingorder-gateway-checkover
+    title: Gateway.checkOver
+    status: active
+    sourceFile: internal/execution/app/settlingorder.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:33:01.274Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: implements
+        target: REQ-execution-settling-needs-proof
+  - id: SYM-gateway-execution-app-settlingorder-foundover
+    title: foundOver
+    status: active
+    sourceFile: internal/execution/app/settlingorder.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:33:11.609Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: implements
+        target: REQ-execution-settling-needs-proof
+  - id: SYM-gateway-execution-app-settlingorder-gateway-checkunits
+    title: Gateway.checkUnits
+    status: active
+    sourceFile: internal/execution/app/settlingorder.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:33:23.009Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: implements
+        target: REQ-execution-settling-needs-proof
+  - id: SYM-gateway-execution-reconcile-books-mayhavefilled
+    title: Books.MayHaveFilled
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:33:54.917Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-settling-needs-proof
+  - id: SYM-gateway-execution-app-orders-placed-filledin
+    title: Placed.filledIn
+    status: active
+    sourceFile: internal/execution/app/orders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:34:05.087Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-outages
+      - type: implements
+        target: REQ-execution-broker-events-once
+  - id: SYM-gateway-execution-brokertest-connections-connections-remembers
+    title: Connections.Remembers
+    status: active
+    sourceFile: internal/execution/brokertest/connections.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:34:19.925Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-broker-connection
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-gateway-execution-brokertest-connection-connection-cut
+    title: Connection.Cut
+    status: active
+    sourceFile: internal/execution/brokertest/connection.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:34:38.418Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-broker-connection
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-gateway-execution-brokertest-connection-connection-remembers
+    title: Connection.Remembers
+    status: active
+    sourceFile: internal/execution/brokertest/connection.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:34:51.623Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-broker-connection
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-gateway-execution-brokertest-connection-test-testconnectionsayswhatitremembers
+    title: TestConnectionSaysWhatItRemembers
+    status: active
+    sourceFile: internal/execution/brokertest/connection_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:35:02.142Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-broker-connection
+  - id: SYM-gateway-cmd-core-gateway-outage-test-testfillwithoutalimitisbookedfirst
+    title: TestFillWithoutALimitIsBookedFirst
+    status: active
+    sourceFile: cmd/core/gateway_outage_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:35:10.296Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-outages
+  - id: SYM-gateway-cmd-core-gateway-races-test-gatewayfixture-settleoncecancelled
+    title: gatewayFixture.settleOnceCancelled
+    status: active
+    sourceFile: cmd/core/gateway_races_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:35:16.153Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-races
+  - id: SYM-gateway-cmd-core-gateway-races-test-gatewayfixture-settle
+    title: gatewayFixture.settle
+    status: active
+    sourceFile: cmd/core/gateway_races_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:35:22.770Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-races
+  - id: SYM-gateway-cmd-core-gateway-races-test-testopenorderisneversettled
+    title: TestOpenOrderIsNeverSettled
+    status: active
+    sourceFile: cmd/core/gateway_races_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:35:32.457Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-races
+  - id: SYM-gateway-cmd-core-gateway-races-test-testunreportedfillkeepsanorderfrombeingsettled
+    title: TestUnreportedFillKeepsAnOrderFromBeingSettled
+    status: active
+    sourceFile: cmd/core/gateway_races_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:35:39.325Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-races
+  - id: SYM-gateway-cmd-core-gateway-races-test-gatewayfixture-wantfillmissing
+    title: gatewayFixture.wantFillMissing
+    status: active
+    sourceFile: cmd/core/gateway_races_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:35:46.687Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-races
+  - id: SYM-gateway-cmd-core-gateway-races-test-testsettlingbookswhatwasreportedfirst
+    title: TestSettlingBooksWhatWasReportedFirst
+    status: active
+    sourceFile: cmd/core/gateway_races_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:35:58.213Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-races
+  - id: SYM-gateway-cmd-core-gateway-races-test-testkillthatmissedasalesaystorepeatit
+    title: TestKillThatMissedASaleSaysToRepeatIt
+    status: active
+    sourceFile: cmd/core/gateway_races_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:36:11.087Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-races
+  - id: SYM-gateway-cmd-core-gateway-races-test-gatewayfixture-wantrepeat
+    title: gatewayFixture.wantRepeat
+    status: active
+    sourceFile: cmd/core/gateway_races_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:36:22.909Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-races
+  - id: SYM-gateway-cmd-core-gateway-races-test-testorderforgottenatonceisneverplacedagain
+    title: TestOrderForgottenAtOnceIsNeverPlacedAgain
+    status: active
+    sourceFile: cmd/core/gateway_races_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:36:33.331Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-races
+  - id: SYM-gateway-cmd-core-gateway-model-test-history-pay
+    title: history.pay
+    status: active
+    sourceFile: cmd/core/gateway_model_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:36:44.346Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-cmd-core-gateway-model-test-history-thaw
+    title: history.thaw
+    status: active
+    sourceFile: cmd/core/gateway_model_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:36:51.823Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-cmd-core-gateway-model-test-history-cut
+    title: history.cut
+    status: active
+    sourceFile: cmd/core/gateway_model_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:37:01.397Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-cmd-core-gateway-model-test-history-settleone
+    title: history.settleOne
+    status: active
+    sourceFile: cmd/core/gateway_model_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:37:10.030Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-cmd-core-gateway-model-test-history-ownersunits
+    title: history.ownersUnits
+    status: active
+    sourceFile: cmd/core/gateway_model_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:37:21.111Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-cmd-core-gateway-model-test-history-lag
+    title: history.lag
+    status: active
+    sourceFile: cmd/core/gateway_model_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:37:31.952Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-execution-reconcile-test-testmayhavefilled
+    title: TestMayHaveFilled
+    status: active
+    sourceFile: internal/execution/reconcile_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:37:42.511Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-with-broker
+  - id: SYM-gateway-cmd-core-gateway-races-test-gatewayfixture-wantmaybeopen
+    title: gatewayFixture.wantMaybeOpen
+    status: active
+    sourceFile: cmd/core/gateway_races_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:39:53.580Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-races
+  - id: SYM-gateway-cmd-core-gateway-races-test-testkillstopsafiefwhileanothersbrokerhangs
+    title: TestKillStopsAFiefWhileAnothersBrokerHangs
+    status: active
+    sourceFile: cmd/core/gateway_races_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T01:51:50.843Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-races

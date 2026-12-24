@@ -30,10 +30,10 @@ var (
 //     ErrBrokerRejected says that Place made no order.
 //   - A call ends when its context does, and an order it may still have made by
 //     then is one Orders shows within GatewayParams.Settle.
-//   - The broker knows an order it took for as long as it is open and for
-//     GatewayParams.Memory after. So between the two, and at no other time, an
-//     order Orders doesn't find doesn't exist. Orders needn't show one the broker
-//     rejected.
+//   - The broker knows an order it took for as long as it is open, and once it is
+//     done until it forgets it, which may be at a time of day and so right after.
+//     So an order Orders doesn't find doesn't exist only if Remembers says that it
+//     would still find it. Orders needn't show one the broker rejected.
 //   - Events come at least once, in any order, and maybe long after the calls. One
 //     may never come.
 //   - Orders, OpenOrders, Holdings and Cash are read one after another, not at one
@@ -55,6 +55,11 @@ type Broker interface {
 	// Orders returns every order the broker knows under the references, open or
 	// not, two if it has two under one.
 	Orders(ctx context.Context, account ledger.AccountID, refs []execution.ClientRef) ([]execution.ReportedOrder, error)
+	// Remembers says whether Orders still finds every order of the account that was
+	// open at since or later, those that are done too. Only the connection can tell,
+	// from what its broker forgets when. In doubt it says no: then an order nobody
+	// finds is the owner's to settle, and none is placed twice.
+	Remembers(ctx context.Context, account ledger.AccountID, since time.Time) (bool, error)
 	// OpenOrders returns every open order of the account, the owner's own too.
 	OpenOrders(ctx context.Context, account ledger.AccountID) ([]execution.ReportedOrder, error)
 	// Holdings returns the units of everything the account holds.

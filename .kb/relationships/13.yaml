@@ -1511,3 +1511,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1d2ef59a0fae
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-request
+    to: TEST-core-order-gateway
+    created_at: 2026-12-24T01:32:19.507Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2bf2efce19a
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-request
+    to: REQ-execution-halt-stops-orders
+    created_at: 2026-12-24T01:32:19.584Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8c2f48dc805

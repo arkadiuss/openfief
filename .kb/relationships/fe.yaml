@@ -986,3 +986,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fa348313a47d
+  - type: verified_by
+    from: SCEN-execution-settling-needs-proof
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T01:31:37.114Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ef3616f3e40
+  - type: verified_by
+    from: SCEN-execution-settling-needs-proof
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T01:31:37.225Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a1f7e6a188a
+  - type: verified_by
+    from: SCEN-execution-settling-needs-proof
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-24T01:31:37.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5a3d98f05be
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-test-history-thaw
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T01:36:57.742Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2c9b2a289e5

@@ -45,11 +45,11 @@ func modelSize(t *testing.T) historySize {
 }
 
 // TestGatewayUnderRandomFaults makes random histories of two fiefs' intents, the
-// broker's fills and faults, outages longer than its memory, crashes, kills and the
-// owner's own trades, by two replicas whose clocks differ, one after the other or
+// broker's fills and faults, outages, a broker that forgets, crashes, kills and the
+// owner's own trades and settling, by two replicas whose clocks differ, one after the other or
 // both at once. Whatever happens the broker has at most one order for an intent,
-// none is open whose intent is released, and no fief reserves or spends more than
-// its lease; and once the faults end, the ledger and the broker agree or the fief is
+// none is open whose intent is released, and no fief reserves more than its lease,
+// or spends more, counted at the broker; and once the faults end, the ledger and the broker agree or the fief is
 // suspended.
 func TestGatewayUnderRandomFaults(t *testing.T) {
 	t.Parallel()
@@ -59,7 +59,7 @@ func TestGatewayUnderRandomFaults(t *testing.T) {
 		t.Run(fmt.Sprintf("seed %d", seed), func(t *testing.T) {
 			t.Parallel()
 			h := &history{
-				gatewayFixture: newGatewayFixture(t), rng: rand.New(rand.NewPCG(seed, seed)), //nolint:gosec // a test's history is to be repeated
+				gatewayFixture: newGatewayFixture(t), spent: map[fiefs.ID]kernel.Decimal{}, rng: rand.New(rand.NewPCG(seed, seed)), //nolint:gosec // a test's history is to be repeated
 			}
 			h.trading(t, "fief-1")
 			h.trading(t, "fief-2")
@@ -94,6 +94,11 @@ type history struct {
 	lags    bool
 	// unknown are the orders open in the ledger that the broker forgot.
 	unknown []execution.IntentID
+	// spent is what each fief's orders really cost at the broker, fees too, less what
+	// its sales brought.
+	spent map[fiefs.ID]kernel.Decimal
+	// settled is how many orders the owner settled.
+	settled int
 	did     []string
 }
 
@@ -117,6 +122,8 @@ func (h *history) step(t *testing.T) {
 		{2, "kill", h.killAll},
 		{8, "reapprove", h.reapprove},
 		{4, "owner buys", h.ownerBuys},
+		{10, "settle", h.settleOne},
+		{2, "cut", h.cut},
 	}
 	total := 0
 	for i := range steps {
@@ -174,9 +181,29 @@ func (h *history) fillOne(t *testing.T) {
 		fill = h.conn.FillLate
 		h.notef("late")
 	}
-	_, err := fill(o.Order.BrokerID, n)
+	done, err := fill(o.Order.BrokerID, n)
 	noErr(t, "filling", err)
+	h.pay(t, o, &done)
 	h.notef("%s: %s", o.Order.BrokerID, n)
+}
+
+// pay adds to its fief's what the fill of the broker's order really cost or brought.
+func (h *history) pay(t *testing.T, o *brokertest.OrderStatus, f *execution.Fill) {
+	t.Helper()
+	for _, id := range h.sent {
+		for _, fief := range []fiefs.ID{"fief-1", "fief-2"} {
+			if !slices.Contains(h.conn.IDs(ref(fief, string(id))), o.Order.BrokerID) {
+				continue
+			}
+			cost := f.Cost().Amount()
+			if o.Side == execution.SideSell {
+				cost = cost.Neg()
+			}
+			h.spent[fief] = h.spent[fief].Add(cost).Add(f.Fee.Amount())
+			return
+		}
+	}
+	t.Fatalf("a fill of %s, which nobody sent", o.Order.BrokerID)
 }
 
 // runOne runs one of the replicas, whose errors are the faults'.
@@ -211,13 +238,15 @@ func (h *history) wait(*testing.T) {
 		h.delayed = 0
 	}
 	if h.lagging += d; h.lags && h.lagging >= min(h.params.Settle, h.params.Lag)-skew {
-		h.thawOrders()
+		h.thaw()
 	}
 	h.clock.pass(d)
 }
 
-func (h *history) thawOrders() {
+// thaw has the broker's lists and figures catch up.
+func (h *history) thaw() {
 	h.conn.ThawOrders()
+	h.conn.Thaw()
 	h.lags = false
 }
 
@@ -233,7 +262,7 @@ func (h *history) loseTrack(t *testing.T) {
 	h.runOne(t)
 	d := h.params.CallTimeout + time.Duration(h.rng.IntN(5))*time.Second
 	h.delayed += d
-	h.thawOrders()
+	h.thaw()
 	h.clock.pass(d)
 	h.runOne(t)
 	if h.rng.IntN(2) == 0 {
@@ -249,7 +278,7 @@ func (h *history) loseTrack(t *testing.T) {
 	h.runOne(t)
 }
 
-// outage has nobody run for longer than the broker remembers an order, with every
+// outage has nobody run for long and the broker forget meanwhile, with every
 // open order filled first or not, and what it says of them lost or late.
 func (h *history) outage(t *testing.T) {
 	t.Helper()
@@ -260,13 +289,57 @@ func (h *history) outage(t *testing.T) {
 		h.conn.Hold()
 		open := h.broker.OpenOrders()
 		for i := range open {
-			_, err := h.conn.Fill(open[i].Order.BrokerID, open[i].Remaining())
+			fill, err := h.conn.Fill(open[i].Order.BrokerID, open[i].Remaining())
 			noErr(t, "filling", err)
+			h.pay(t, &open[i], &fill)
 		}
 	}
-	h.thawOrders()
-	h.clock.pass(h.params.Memory + time.Duration(h.rng.IntN(60))*time.Second)
-	h.conn.Forget()
+	h.thaw()
+	h.clock.pass(time.Duration(600+h.rng.IntN(60)) * time.Second)
+	h.cut(t)
+}
+
+// cut has the broker forget what is done, as it does each midnight, however lately
+// that was. An order on its way reaches it later.
+func (h *history) cut(*testing.T) { h.conn.Cut(h.clock.now()) }
+
+// settleOne has the owner settle an order, open or not, rather one that the latest
+// comparison found something about. It may be refused.
+func (h *history) settleOne(t *testing.T) {
+	t.Helper()
+	of := h.sent
+	latest, err := h.gatewayStore.Latest(t.Context(), gatewayAccount)
+	noErr(t, "the latest comparison", err)
+	if found := latest.Last.Findings; len(found) > 0 && h.rng.IntN(4) > 0 {
+		of = nil
+		for i := range found {
+			if found[i].Intent != "" {
+				of = append(of, found[i].Intent)
+			}
+		}
+	}
+	if len(of) == 0 {
+		return
+	}
+	id := of[h.rng.IntN(len(of))]
+	err = h.settle(t, id, h.ownersUnits(t))
+	h.notef("settling %s: %v", id, err)
+	if err == nil {
+		h.settled++
+	}
+}
+
+// ownersUnits is how many units the owner bought by hand.
+func (h *history) ownersUnits(t *testing.T) int64 {
+	t.Helper()
+	var own int64
+	trades := h.broker.ManualTrades()
+	for i := range trades {
+		n, err := strconv.ParseInt(trades[i].Quantity.String(), 10, 64)
+		noErr(t, "the owner's units", err)
+		own += n
+	}
+	return own
 }
 
 // reapprove has the owner clear the kill and approve the fiefs again, where they
@@ -287,6 +360,13 @@ func (h *history) reapprove(t *testing.T) {
 	}
 }
 
+// lag notes that the broker's lists or figures stand still from now on.
+func (h *history) lag() {
+	if !h.lags {
+		h.lags, h.lagging = true, 0
+	}
+}
+
 // breakSomething switches a fault on, or all of them off.
 func (h *history) breakSomething(*testing.T) {
 	faults := []func(){
@@ -294,7 +374,7 @@ func (h *history) breakSomething(*testing.T) {
 		func() { h.conn.FaultNext(brokertest.LoseRequest) },
 		func() { h.conn.FaultNext(brokertest.DelayRequest) },
 		func() { h.conn.FaultNext(brokertest.RejectLate) },
-		func() { h.conn.FreezeOrders(); h.lags, h.lagging = true, 0 },
+		func() { h.conn.FreezeOrders(); h.lag() },
 		func() {
 			kinds := []executionapp.BrokerEventKind{executionapp.EventAccepted, executionapp.EventRejected, executionapp.EventFill, executionapp.EventCancelled}
 			h.conn.Lose(kinds[h.rng.IntN(len(kinds))])
@@ -306,7 +386,8 @@ func (h *history) breakSomething(*testing.T) {
 		func() { h.conn.FaultNextCancel(brokertest.LoseReply) },
 		func() { h.conn.FaultNextCancel(brokertest.LoseRequest) },
 		func() { h.conn.OverReportNext(quantity(1)) },
-		h.conn.Repeat, h.conn.Hold, h.conn.Release, h.conn.Land, h.conn.Disconnect, h.conn.Reconnect, h.conn.Reconnect, h.conn.Freeze, h.conn.Thaw,
+		h.conn.Repeat, h.conn.Hold, h.conn.Release, h.conn.Land, h.conn.Disconnect, h.conn.Reconnect, h.conn.Reconnect,
+		func() { h.conn.Freeze(); h.lag() },
 		h.broker.RejectNext,
 		func() { h.replicas[0].gatewayStore.fail("End") },
 		func() { h.replicas[0].gatewayStore.fail("Booked") },
@@ -338,7 +419,8 @@ func (h *history) ownerBuys(t *testing.T) {
 }
 
 // wantBounds fails the test if the broker has two orders for one intent or one
-// open for an intent that is released, or a fief uses more than its lease.
+// open for an intent that is released, or a fief uses more than its lease, or spent
+// more at the broker, whatever the ledger knows of it.
 func (h *history) wantBounds(t *testing.T) {
 	t.Helper()
 	for _, id := range h.sent {
@@ -353,8 +435,12 @@ func (h *history) wantBounds(t *testing.T) {
 		r := h.get(t, id)
 		u := r.Fief.Budget.Usage()
 		used := u.Reserved.Amount().Add(u.Cost.Amount()).Add(u.ExitReserve.Amount()).Add(u.Shortfall.Amount())
-		if used.Cmp(r.Fief.Budget.Lease().Amount().Amount()) > 0 {
+		lease := r.Fief.Budget.Lease().Amount().Amount()
+		if used.Cmp(lease) > 0 {
 			t.Fatalf("%s uses %s of its lease\n%s", id, used, strings.Join(h.did, "\n"))
+		}
+		if h.spent[id].Cmp(lease) > 0 {
+			t.Fatalf("%s spent %s at the broker, past its lease\n%s", id, h.spent[id], strings.Join(h.did, "\n"))
 		}
 	}
 }
@@ -381,16 +467,15 @@ func (h *history) wantHeld(t *testing.T) {
 func (h *history) settleDown(t *testing.T) {
 	t.Helper()
 	filled := one[int](t, h.ledgerFixture, "SELECT count(*) FROM execution.fill")
-	h.did = append(h.did, fmt.Sprintf("settling down, with %d orders sent and %d fills booked", len(h.sent), filled))
+	h.did = append(h.did, fmt.Sprintf("settling down, with %d orders sent, %d fills booked and %d orders settled by the owner", len(h.sent), filled, h.settled))
 	t.Log(h.did[len(h.did)-1])
 	h.conn.Reconnect()
-	h.conn.Thaw()
 	h.conn.Land()
 	h.conn.Release()
 	h.conn.ClearFaults()
 	h.conn.Lose()
 	h.conn.Deafen(false)
-	h.thawOrders()
+	h.thaw()
 	h.replicas[0].gatewayStore.fail()
 	for range 30 {
 		h.clock.pass(10 * time.Second)
