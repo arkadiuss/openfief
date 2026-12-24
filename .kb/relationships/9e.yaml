@@ -1462,6 +1462,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-094a43d4f444
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-market-test-at
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T14:31:40.675Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d241ad7f4f4
   - type: covered_by
     from: SYM-approval-views-ui-approvals-approvalstatus-pill
     to: TEST-ui-approvals

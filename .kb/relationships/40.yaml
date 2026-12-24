@@ -1175,3 +1175,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ae36d24250c9
+  - type: specified_by
+    from: REQ-execution-simulated-market
+    to: SCEN-execution-simulated-market
+    created_at: 2026-12-24T14:21:55.008Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3a3058ec162

@@ -1,6 +1,6 @@
 ---
 title: A demo load of another day without --reset-demo must first record again the valuation inputs of the dataset the demo marker names, leaving the ledger unchanged, and then fail asking for --reset-demo.
-status: open
+status: closed
 text_ref: docs/DESIGN.md#D-110
 tags:
   - strict-modeling

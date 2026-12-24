@@ -25,19 +25,31 @@ func crossCheckPrices(m *market, h *ibkrHistory) []valuation.CrossCheckPrice {
 	for i := range h.statements {
 		st := &h.statements[i]
 		for j, in := range sortedInstruments(st.end.units) {
-			c, ok := closeOnOrBefore(m.paths[in], st.to)
+			day, permilles := st.to, int64(permille)
+			if i == len(h.statements)-1 && j == 0 {
+				day, permilles = flaggedDay(st.to), flaggedMarkPermille
+			}
+			c, ok := closeOnOrBefore(m.paths[in], day)
 			if !ok {
 				continue
 			}
-			if i == len(h.statements)-1 && j == 0 {
-				c = c * flaggedMarkPermille / permille
-			}
 			out = append(out, valuation.CrossCheckPrice{
-				Instrument: in.Instrument.String(), Date: st.to, Close: kernel.NewMoney(cents(c), in.Currency), Source: IBKRInstitution,
+				Instrument: in.Instrument.String(), Date: day, Close: kernel.NewMoney(cents(c*permilles/permille), in.Currency), Source: IBKRInstitution,
 			})
 		}
 	}
 	return out
+}
+
+// flaggedDay returns the day of the flagged mark in a dataset whose latest
+// statement ends on day: that day, or the one before when it is its month's
+// last. Every later dataset has an unflagged mark on a month's last day, and
+// none on another, so no dataset changes a mark another one shows.
+func flaggedDay(day kernel.Date) kernel.Date {
+	if day.Equal(lastOfMonth(day)) {
+		return day.AddDays(-1)
+	}
+	return day
 }
 
 // closeOnOrBefore returns path's latest close dated on or before day,
