@@ -1343,3 +1343,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-83088f3701e6
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-market-test-fill
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T14:32:16.784Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0aadd5594c34
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-stop-test-testrunendswithitscontext
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:12:40.173Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-319b39b19809

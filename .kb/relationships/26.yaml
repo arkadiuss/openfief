@@ -1504,3 +1504,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-50b9b5d831cd
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-testkillkeepsagentsasleep
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:18:07.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e03d3c94806
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-testownersetswhenanagentwakes
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:20:07.212Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ceec6a88deb8

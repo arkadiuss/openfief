@@ -1469,3 +1469,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c03e2a6c780d
+  - type: implements
+    from: SYM-orch-internal-orchestration-decide-causeof
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-24T15:50:16.955Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac972f379005
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-decide-causeof
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T15:50:16.987Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c5e3395ee0d
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-postgres-migrations-test-testembeddedmigrationsload
+    to: TEST-orchestration-migrations
+    created_at: 2026-12-24T16:13:21.759Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b1cf5778ced

@@ -1455,3 +1455,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f0968cff4a97
+  - type: implements
+    from: SYM-m1-execution-brokertest-market-newmarket
+    to: REQ-execution-simulated-market
+    created_at: 2026-12-24T14:34:26.223Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1fd4d778ad2d
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-market-newmarket
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T14:34:26.258Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54892ee6ddd8
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-market-newmarket
+    to: TEST-core-demo-market
+    created_at: 2026-12-24T14:34:26.298Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55814b0c6fd3
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-stop-test-wakesfixture-queued
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:06:56.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f66ad1c517b

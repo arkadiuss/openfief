@@ -28,8 +28,9 @@ import (
 )
 
 // errAlreadyLoaded explains a load that the ledger refused because the
-// demo database holds another day's or another seed's dataset.
-var errAlreadyLoaded = errors.New("the demo database holds a dataset of another day or seed: run with --reset-demo to replace it")
+// demo database holds another seed's dataset, or another day's that the load
+// doesn't continue (marker.continuedBy).
+var errAlreadyLoaded = errors.New("the demo database holds another dataset, of another seed or build or of a later day: run with --reset-demo to replace it")
 
 // run connects to the database, waits for it to accept connections, at most
 // cfg.DBWait, and loads the demo dataset into it, then stores the demo's model
@@ -118,33 +119,43 @@ func migrate(ctx context.Context, pool *pgxpool.Pool, action demo.LoadAction) er
 
 // topUpAnotherDataset tops up (topUp) a database marked as holding another
 // seed's or day's dataset than cfg's, and reports whether it did, with
-// topUp's error; a load of cfg's own dataset goes on.
+// topUp's error, none when cfg's is a later day of the same one; a load of
+// cfg's own dataset goes on.
 func topUpAnotherDataset(ctx context.Context, pool *pgxpool.Pool, cfg *config, action demo.LoadAction, log *slog.Logger) (bool, error) {
 	if action != demo.LoadAgain {
 		return false, nil
 	}
-	seed, day, err := loadedDataset(ctx, pool)
+	m, err := loadedDataset(ctx, pool)
 	if err != nil {
 		return true, err
 	}
-	if seed == cfg.Seed && day.Equal(cfg.Today) {
+	if m.seed == cfg.Seed && m.day.Equal(cfg.Today) {
 		return false, nil
 	}
-	return true, topUp(ctx, pool, cfg, seed, day, log)
+	return true, topUp(ctx, pool, cfg, &m, log)
 }
 
 // topUp records again the valuation inputs of the dataset the database
-// holds, that of seed and day, and then refuses to load cfg's with
-// errAlreadyLoaded. Every input is an upsert by its key, so this changes
-// nothing a load of that day wrote, and adds what a newer loader brings,
-// such as the cross-check prices or the FX rates of older lots' tax dates,
-// to a demo loaded by an older one. The ledger is left alone, and the
-// revaluations the inputs enqueue are the running core's to work, through
-// its own today.
-func topUp(ctx context.Context, pool *pgxpool.Pool, cfg *config, seed uint64, day kernel.Date, log *slog.Logger) error {
-	ds, err := demo.Generate(seed, day)
+// holds, m's. Every input is an upsert by its key, so this changes nothing a
+// load of that day wrote, and adds what a newer loader brings, such as the
+// cross-check prices or the FX rates of older lots' tax dates, to a demo loaded
+// by an older one. When cfg's load continues that dataset on a later day
+// (marker.continuedBy), as the Job a deploy runs again does, it also adds the
+// prices of the days since, which are cfg's dataset's too, and that is the load.
+// Otherwise it then refuses to load cfg's with errAlreadyLoaded. The ledger and
+// the marker are left alone, and the revaluations the inputs enqueue are the
+// running core's to work, through its own today.
+func topUp(ctx context.Context, pool *pgxpool.Pool, cfg *config, m *marker, log *slog.Logger) error {
+	ds, err := demo.Generate(m.seed, m.day)
 	if err != nil {
 		return fmt.Errorf("generating the loaded demo dataset: %w", err)
+	}
+	if m.continuedBy(cfg) {
+		later, laterErr := demo.Prices(m.seed, m.day.AddDays(1), cfg.Today)
+		if laterErr != nil {
+			return fmt.Errorf("the prices since the demo was loaded: %w", laterErr)
+		}
+		ds.Prices = append(ds.Prices, later...)
 	}
 	l, err := newLoader(pool, &ds, log)
 	if err != nil {
@@ -157,8 +168,11 @@ func topUp(ctx context.Context, pool *pgxpool.Pool, cfg *config, seed uint64, da
 	if err := l.inputs(ctx, rates); err != nil {
 		return err
 	}
-	log.Info("recorded the loaded dataset's valuation inputs again", "loaded_on", day.String(), "today", cfg.Today.String())
-	return fmt.Errorf("%w: it holds the dataset of %s", errAlreadyLoaded, day)
+	log.Info("recorded the loaded dataset's valuation inputs again", "loaded_on", m.day.String(), "today", cfg.Today.String())
+	if m.continuedBy(cfg) {
+		return nil
+	}
+	return fmt.Errorf("%w: it holds the dataset of %s", errAlreadyLoaded, m.day)
 }
 
 // newLoader wires the ledger, with the valuation store's import hook that

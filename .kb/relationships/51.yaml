@@ -1357,3 +1357,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0c9b80dfbad8
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-queued-consider
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:03:45.740Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c550bc1e4b6
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-queued-consider
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:03:45.766Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-acd50f7d56cd
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-queued-consider
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:03:45.802Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-579160f71bdc
+  - type: verified_by
+    from: SCEN-demo-later-day-continues
+    to: TEST-demo-seed-top-up
+    created_at: 2026-12-24T14:21:53.163Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d797a982f2d5
+  - type: verified_by
+    from: SCEN-demo-later-day-continues
+    to: TEST-demo-seed-load
+    created_at: 2026-12-24T14:21:53.195Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac6cdf4f1554
+  - type: verified_by
+    from: SCEN-demo-later-day-continues
+    to: TEST-demo-seed-continued
+    created_at: 2026-12-24T14:21:53.225Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edf3b7aa0d90
+  - type: implements
+    from: SYM-m1-cmd-core-demoprices-demopricesworker
+    to: REQ-demo-price-each-trading-day
+    created_at: 2026-12-24T14:27:29.926Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-04917bd4a567
+  - type: covered_by
+    from: SYM-m1-cmd-core-demoprices-demopricesworker
+    to: TEST-core-demo-prices
+    created_at: 2026-12-24T14:27:29.991Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-896c0f0842c0
+  - type: implements
+    from: SYM-m1-cmd-core-demoprices-parsedemoload
+    to: REQ-demo-price-each-trading-day
+    created_at: 2026-12-24T14:28:04.363Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81d9ca6c8536
+  - type: covered_by
+    from: SYM-m1-cmd-core-demoprices-parsedemoload
+    to: TEST-core-demo-prices
+    created_at: 2026-12-24T14:28:04.388Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4aed90571f7c

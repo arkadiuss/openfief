@@ -1266,3 +1266,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-608b8eafa60a
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-schedule-test-testscheduleneedsacalendarthatcoversthetime
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T16:09:44.106Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf8bcc72028b

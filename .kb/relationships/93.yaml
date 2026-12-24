@@ -1729,6 +1729,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-acbaa2407075
   - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-testreplicaswakeanagentonceatatime
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:18:32.445Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0aaf9c819077
+  - type: executable_for
     from: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-beginapproval
     to: TEST-ui-approvals
     created_at: 2026-12-24T11:58:03.493Z

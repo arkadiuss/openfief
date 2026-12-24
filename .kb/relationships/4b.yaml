@@ -1350,3 +1350,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7f5ea9517260
+  - type: verified_by
+    from: SCEN-orchestration-owner-settings
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:44:54.202Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dbed05737f9b
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-tick-kind
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:01:17.376Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd86a3797301
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-tick-kind
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:01:17.406Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4f75fe54cb8
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-tick-kind
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:01:17.442Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6412c6d2ed1
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-market-test-marketat-checkleft
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T14:32:46.171Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-626d21598c6c
+  - type: verified_by
+    from: SCEN-orchestration-owner-settings
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:01:42.843Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aea500e48eee

@@ -1245,3 +1245,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-572331e892fc
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-owner-plan
+    to: REQ-orchestration-owner-settings
+    created_at: 2026-12-24T15:57:07.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6122f86a767
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-owner-plan
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:57:07.864Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69d3f44d3289
+  - type: implements
+    from: SYM-m1-cmd-core-demoprices-demopricesjobs
+    to: REQ-demo-price-each-trading-day
+    created_at: 2026-12-24T14:28:11.866Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ab84b465672
+  - type: covered_by
+    from: SYM-m1-cmd-core-demoprices-demopricesjobs
+    to: TEST-core-demo-prices
+    created_at: 2026-12-24T14:28:11.901Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb772b0fb5da
+  - type: implements
+    from: SYM-orch-internal-orchestration-decide-situation-killedmeanwhile
+    to: REQ-orchestration-stopping
+    created_at: 2026-12-24T21:19:09.242Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36dae64ff84e
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-decide-situation-killedmeanwhile
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T21:19:09.342Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a48e02dd5707
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-decide-situation-killedmeanwhile
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T21:19:09.417Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7969d670303

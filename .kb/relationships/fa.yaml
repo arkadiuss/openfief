@@ -1336,6 +1336,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cd630029963d
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-testnobodyiswokenwhileitisntknown
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:17:58.430Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa18a7da218e
   - type: covered_by
     from: SYM-approval-views-ui-approvals-server-describeapproval
     to: TEST-ui-approvals

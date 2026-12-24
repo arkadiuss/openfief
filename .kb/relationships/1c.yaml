@@ -1462,6 +1462,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7363a4dec9f0
+  - type: implements
+    from: SYM-orch-internal-orchestration-decide-answer
+    to: REQ-orchestration-asleep
+    created_at: 2026-12-24T15:50:27.509Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e4d74cb07c3
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-decide-answer
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T15:50:27.547Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4c5de90d155
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-store-db
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:58:36.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af0f29e02c04
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-store-db
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:58:36.957Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3ee5e2043e7
+  - type: executable_for
+    from: SYM-m1-cmd-core-demomarket-test-checkfirstlowenough
+    to: TEST-core-demo-market
+    created_at: 2026-12-24T14:25:53.690Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2294b2e2c57
   - type: covered_by
     from: SYM-approval-views-ui-approvals-approvalstatuses
     to: TEST-ui-approvals

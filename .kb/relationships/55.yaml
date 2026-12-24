@@ -1280,3 +1280,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c6f71528a85b
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-wakes-store-postpone
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:59:16.214Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a13eee5e4f2
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-wakes-store-postpone
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:59:16.232Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f5e688621e8
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-jobs-jobs-test-testjobisaskedforinatransactiononly
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:12:54.637Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09d5e21980b1
+  - type: executable_for
+    from: SYM-m1-demo-prices-test-marketdata
+    to: TEST-demo-prices
+    created_at: 2026-12-24T14:29:27.540Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d75313c8ab0

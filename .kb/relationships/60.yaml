@@ -1483,3 +1483,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4b1a0ddc115d
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-schedule-test-testschedulecheck
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T16:09:15.163Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c923a255ce6
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-schedule-test-testdayofistheownersday
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T16:10:07.228Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be342a45bf5f
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-testlostjobisaskedforagain
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:19:44.443Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91733aa57b43

@@ -119,11 +119,11 @@ func TestLoadEndToEnd(t *testing.T) {
 	}
 
 	next := testConfig(t, "2026-10-29", false)
-	if err := load(t.Context(), pool, next, quiet()); !errors.Is(err, errAlreadyLoaded) {
-		t.Errorf("loading another day without --reset-demo: err = %v, want errAlreadyLoaded", err)
+	if err := load(t.Context(), pool, next, quiet()); err != nil {
+		t.Errorf("loading a later day without --reset-demo: %v", err)
 	}
 	if again := count(t, pool, "SELECT count(*) FROM ledger.transaction_versions"); again != versions {
-		t.Errorf("loading another day without --reset-demo: %d transaction versions, want %d unchanged", again, versions)
+		t.Errorf("loading a later day without --reset-demo: %d transaction versions, want %d unchanged", again, versions)
 	}
 	next.Reset, next.Loader = true, "build-1"
 	if err := load(t.Context(), pool, next, quiet()); err != nil {
@@ -213,15 +213,16 @@ func checkValued(t *testing.T, vstore *valuationpg.Store, account ledger.Account
 	}
 }
 
-// TestLoadTopsUpADemoLoadedEarlier checks that a load of another day
-// without --reset-demo, refused as before, first records again the inputs
-// of the dataset the database holds: a demo an older loader filled, here
-// one without cross-check prices and with FX rates only from go-live, gets
-// them, and its revaluations are enqueued for the core.
+// TestLoadTopsUpADemoLoadedEarlier checks that a load without --reset-demo of
+// another day records again the inputs of the dataset the database holds: a
+// demo an older loader filled, here one without cross-check prices and with FX
+// rates only from go-live, gets them, and its revaluations are enqueued for the
+// core. A later day of the same seed and build also adds the prices since, and
+// succeeds; any other dataset is refused, and adds no price.
 func TestLoadTopsUpADemoLoadedEarlier(t *testing.T) {
 	t.Parallel()
 	pool := emptyPool(t)
-	cfg := testConfig(t, "2026-10-28", false)
+	cfg := testConfig(t, "2026-10-29", false)
 	if err := load(t.Context(), pool, cfg, quiet()); err != nil {
 		t.Fatalf("load into an empty database: %v", err)
 	}
@@ -229,9 +230,14 @@ func TestLoadTopsUpADemoLoadedEarlier(t *testing.T) {
 	forgetNewerInputs(t, pool, goLive)
 	versions := count(t, pool, "SELECT count(*) FROM ledger.transaction_versions")
 
-	err := load(t.Context(), pool, testConfig(t, "2026-10-31", false), quiet())
-	if !errors.Is(err, errAlreadyLoaded) {
-		t.Fatalf("loading another day without --reset-demo: err = %v, want errAlreadyLoaded", err)
+	checkOtherDatasetsRefused(t, pool)
+	forgetNewerInputs(t, pool, goLive)
+
+	if err := load(t.Context(), pool, testConfig(t, "2026-11-01", false), quiet()); err != nil {
+		t.Fatalf("loading a later day without --reset-demo: %v", err)
+	}
+	if n := count(t, pool, "SELECT count(*) FROM valuation.prices WHERE date > '2026-10-29'"); n != 6 {
+		t.Errorf("%d prices after the day of the load, want 6: six instruments on one trading day", n)
 	}
 	if again := count(t, pool, "SELECT count(*) FROM ledger.transaction_versions"); again != versions {
 		t.Errorf("%d transaction versions, want %d unchanged", again, versions)
@@ -249,6 +255,31 @@ func TestLoadTopsUpADemoLoadedEarlier(t *testing.T) {
 	checkOneFlaggedPriceCheck(t, vstore, cfg.Today)
 	if st, err := vstore.Status(t.Context(), demo.IBKRAccount); err != nil || !st.Pending {
 		t.Errorf("IBKR status %+v, err %v; want a revaluation pending for the core", st, err)
+	}
+}
+
+// checkOtherDatasetsRefused checks that a database that holds the dataset of
+// 2026-10-29 refuses each load that doesn't continue it, and gets no price from
+// one.
+func checkOtherDatasetsRefused(t *testing.T, pool *pgxpool.Pool) {
+	t.Helper()
+	prices := count(t, pool, "SELECT count(*) FROM valuation.prices")
+	tests := []struct {
+		name string
+		edit func(*config)
+	}{
+		{name: "another seed", edit: func(c *config) { c.Seed++ }},
+		{name: "an earlier day", edit: func(c *config) { c.Today = c.Today.AddDays(-1) }},
+	}
+	for _, tt := range tests {
+		cfg := testConfig(t, "2026-10-29", false)
+		tt.edit(cfg)
+		if err := load(t.Context(), pool, cfg, quiet()); !errors.Is(err, errAlreadyLoaded) {
+			t.Errorf("loading %s without --reset-demo: err = %v, want errAlreadyLoaded", tt.name, err)
+		}
+	}
+	if n := count(t, pool, "SELECT count(*) FROM valuation.prices"); n != prices {
+		t.Errorf("%d prices after the refused loads, want %d unchanged", n, prices)
 	}
 }
 

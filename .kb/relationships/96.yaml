@@ -1259,3 +1259,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e91bd197dc53
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-ports-queue
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:53:25.402Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df51a1e38757
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-ports-queue
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:53:25.421Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14aa90f3aeb5
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-tick
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:54:09.303Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f11036d627d7
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-tick
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:54:09.320Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e669047a90b
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-wakes-store-wakes
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:00:19.102Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43cbc90fcd27
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-wakes-store-wakes
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:00:19.125Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1cf653892b19

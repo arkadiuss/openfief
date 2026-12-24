@@ -1329,3 +1329,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-862a9ed78919
+  - type: implements
+    from: SYM-orch-internal-orchestration-schedule-schedule-lastdue
+    to: REQ-orchestration-wake-schedule
+    created_at: 2026-12-24T15:46:55.079Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-736e393fc65b
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-schedule-schedule-lastdue
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T15:46:55.120Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4fcff435e61
+  - type: implements
+    from: SYM-m1-cmd-core-demoprices-loadeddemo
+    to: REQ-demo-price-each-trading-day
+    created_at: 2026-12-24T14:27:56.620Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e28277a2507d
+  - type: covered_by
+    from: SYM-m1-cmd-core-demoprices-loadeddemo
+    to: TEST-core-demo-prices
+    created_at: 2026-12-24T14:27:56.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48bbb5b01fd3

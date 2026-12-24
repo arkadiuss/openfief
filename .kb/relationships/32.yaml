@@ -1441,3 +1441,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-33997a9f1f01
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-new
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:53:55.930Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d33fb7c5269
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-new
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:53:55.950Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa83935404a6
+  - type: specified_by
+    from: REQ-demo-price-each-trading-day
+    to: SCEN-demo-price-each-trading-day
+    created_at: 2026-12-24T14:21:51.786Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6749a45e7e29
+  - type: executable_for
+    from: SYM-m1-demo-prices-test-pricesof
+    to: TEST-demo-prices
+    created_at: 2026-12-24T14:29:55.854Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a851ddf65f1
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-look-tohold
+    to: REQ-orchestration-asleep
+    created_at: 2026-12-24T19:02:58.086Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81e821d4024d
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-look-tohold
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:02:58.174Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1e9e328e21c

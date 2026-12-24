@@ -1791,3 +1791,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6b52ba6f69dc
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-store-store-readfief
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T17:24:10.813Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c327ae53312
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-store-store-readfief
+    to: REQ-orchestration-wake-schedule
+    created_at: 2026-12-24T17:24:10.872Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4167285d4984
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-store-store-readfief
+    to: TEST-core-wakes
+    created_at: 2026-12-24T17:24:10.911Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-060b2d95d8aa

@@ -1560,3 +1560,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c7f801449edc
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-store-store-setschedule
+    to: REQ-orchestration-owner-settings
+    created_at: 2026-12-24T15:57:51.425Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd5e7f03cd73
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-store-store-setschedule
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:57:51.457Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af87a574679b
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-wakes-scanwake
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:59:32.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-351d302f17f6
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-wakes-scanwake
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:59:32.106Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-269c12ffb340
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-testcaponeventwakes
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:17:38.075Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0b19c7dd8af
+  - type: implements
+    from: SYM-m1-demo-prices-prices
+    to: REQ-demo-prices-fixed-by-day
+    created_at: 2026-12-24T14:30:57.281Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab4fb5ad0337
+  - type: covered_by
+    from: SYM-m1-demo-prices-prices
+    to: TEST-demo-prices
+    created_at: 2026-12-24T14:30:57.313Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-326c3982a93c

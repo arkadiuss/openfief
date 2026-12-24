@@ -1189,6 +1189,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-faa02328f886
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-run
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:54:22.302Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b21a5bf1094
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-run
+    to: REQ-orchestration-asleep
+    created_at: 2026-12-24T15:54:22.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0157e43d1a78
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-run
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:54:22.341Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-08a75a36915c
   - type: verified_by
     from: SCEN-ui-approval-page-shows-what-is-signed
     to: TEST-ui-approvals
@@ -1210,3 +1231,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-61fb593c3f3a
+  - type: verified_by
+    from: SCEN-orchestration-stopping
+    to: TEST-core-wakes-kill
+    created_at: 2026-12-24T21:17:38.722Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f77c166e53fb
+  - type: verified_by
+    from: SCEN-orchestration-stopping
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T21:17:38.824Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce833822aabc
+  - type: verified_by
+    from: SCEN-orchestration-stopping
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T21:17:38.938Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e03684c3f9dc

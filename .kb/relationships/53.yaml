@@ -1329,6 +1329,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1fe29f5d0bb0
+  - type: verified_by
+    from: SCEN-orchestration-wake-schedule
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T15:44:53.249Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8849a4a65797
+  - type: verified_by
+    from: SCEN-orchestration-wake-schedule
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:44:53.389Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3812ecc0a780
+  - type: executable_for
+    from: SYM-m1-cmd-core-demoprices-test-recordedprices-recordpriceschanged
+    to: TEST-core-demo-prices
+    created_at: 2026-12-24T14:26:03.807Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-afebe2a5de8f
   - type: executable_for
     from: SYM-approval-views-ui-approvals-test-testunreadableapprovalscantbeapproved
     to: TEST-ui-approvals
