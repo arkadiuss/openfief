@@ -1455,3 +1455,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-00a6b5f67f53
+  - type: executable_for
+    from: SYM-approval-views-ui-approvalthesis-test-testnoapprovalwithoutthethesis
+    to: TEST-ui-approval-thesis
+    created_at: 2026-12-24T18:53:52.904Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f21e313ee97

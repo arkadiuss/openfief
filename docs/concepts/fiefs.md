@@ -257,7 +257,7 @@ A kill of a scope that is killed already is another kill, with its own ID. `Fief
 
 **Cutting the lease of a busy agent.** A lease can't go below what the fief uses (D-238), and an agent that keeps buying may use more by the time the owner signs. So the owner lowers the mode to `draft_only` first, which needs no approval and holds at once, and then asks for the smaller lease.
 
-Every ID of a fief is a plain one (`kernel.IsRecordID`): a proposal with any other is refused, and so is a content, since a line break or an invisible character in an agent's ID could fake or hide a line on the page the owner signs on.
+Every ID of a fief is a plain one (`kernel.IsRecordID`): a proposal with any other is refused, and so is a content, since a line break or an invisible character in an agent's ID could fake or hide a line on the page the owner signs on. One that starts as a secret of OpenFief's, such as `ofs_`, is refused as well, as the approvals and the audit log do: a fief with it could never be approved.
 
 The core joins these to the approvals in [fiefapprovals.go](../../cmd/core/fiefapprovals.go), as the kinds `fief.new`, `fief.lease` and `fief.mode`. The formats the owner signs, and the code that reads and writes them, are in [internal/views/app/answer/approvals](../../internal/views/app/answer/approvals/content.go), which the core and the built-in UI share. **`serve` configures none of these kinds**, so nobody can ask for one yet.
 
@@ -267,7 +267,7 @@ The core joins these to the approvals in [fiefapprovals.go](../../cmd/core/fiefa
 
 **Failing closed (D-248).** The rules, the market data, the fee schedule, whether the account was [reconciled](#reconciling) lately and whether the audit log can take an entry are read before the transaction; if one can't be, or the reconciliation is stale, or the audit log is down, the intent is refused with `ErrUnavailable` and nothing is stored. A kill and a confirmed cancel ask for none of them, and a fill is booked without the fee schedule too. A fief whose rows don't add up, its totals to its reservations and holdings and its lots to its cost, refuses every change but being stopped (`ErrCorrupt`), and a fill for it is kept until it is repaired. Only a fill the database can't store at all fails.
 
-**Events.** Each change hands its events to an outbox port last, in its own transaction, so they exist only if the change does. An event names the fief, intent, fill and approval by ID, never an amount. Revoking and closing a fief need no approval but the owner: both take the ID of the owner's session (`fiefs/app.OwnerSessionID`), which the caller has to have authenticated as theirs, since a script token's ID looks the same, and their event names it.
+**Events.** Each change hands its events to an outbox port last, in its own transaction, so they exist only if the change does. An event names the fief, intent, fill and approval by ID, never an amount. The events of the changes that `Fiefs` makes, an approval among them, also name the thesis and the number of its version (D-250), and never its text or hash. Revoking and closing a fief need no approval but the owner: both take the ID of the owner's session (`fiefs/app.OwnerSessionID`), which the caller has to have authenticated as theirs, since a script token's ID looks the same, and their event names it.
 
 ### The order gateway
 

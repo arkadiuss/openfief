@@ -1630,3 +1630,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-01b5a3548f15
+  - type: covered_by
+    from: SYM-approval-views-ui-approvalthesis-shownthesis
+    to: TEST-ui-approval-thesis
+    created_at: 2026-12-24T18:53:02.469Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21c43aa3f05f
+  - type: implements
+    from: SYM-approval-views-ui-approvalthesis-shownthesis
+    to: REQ-ui-new-fief-shows-thesis
+    created_at: 2026-12-24T18:53:02.635Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b99497e99830

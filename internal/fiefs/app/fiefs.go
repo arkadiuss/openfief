@@ -83,7 +83,7 @@ func (s *Fiefs) Propose(ctx context.Context, p *Proposal) error {
 		if bad = s.store.Insert(ctx, r, at); bad != nil {
 			return fmt.Errorf("storing it: %w", bad)
 		}
-		return s.publish(ctx, &Event{Kind: "fief.propose", Fief: p.ID, At: at})
+		return s.publish(ctx, &Event{Kind: "fief.propose", Fief: p.ID, Thesis: p.Thesis, At: at})
 	})
 	if err != nil {
 		return fmt.Errorf("proposing a fief: %w", err)
@@ -540,8 +540,17 @@ func (s *Fiefs) apply(ctx context.Context, id fiefs.ID, e *Event, d *Decision, c
 	if err = s.store.Save(ctx, &Change{Was: &r, Next: next, Lots: r.Lots, Decision: d, Value: value, At: at}); err != nil {
 		return fmt.Errorf("storing the fief: %w", err)
 	}
-	e.Fief, e.At = id, at
+	e.Fief, e.At, e.Thesis, e.ThesisVersion = id, at, r.Thesis, approvedVersion(&r, d)
 	return s.publish(ctx, e)
+}
+
+// approvedVersion returns the number of the thesis version the fief of r is approved with
+// once d is made, or 0 when it isn't.
+func approvedVersion(r *Record, d *Decision) int {
+	if d != nil && d.Event == fiefs.EventApprove {
+		return d.Thesis.Number
+	}
+	return r.ThesisVersion.Number
 }
 
 // publish puts e in the outbox.

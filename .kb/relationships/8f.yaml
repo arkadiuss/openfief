@@ -1287,3 +1287,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-165a4b273841
+  - type: covered_by
+    from: SYM-approval-views-ui-approvalthesis-server-thesissigned
+    to: TEST-ui-approval-thesis
+    created_at: 2026-12-24T18:52:36.682Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fc852f9c8ab
+  - type: implements
+    from: SYM-approval-views-ui-approvalthesis-server-thesissigned
+    to: REQ-ui-new-fief-shows-thesis
+    created_at: 2026-12-24T18:52:36.843Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89ab4d5e38bb
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-testeventsnamethethesisversion
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T18:54:16.485Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3e7219718b1

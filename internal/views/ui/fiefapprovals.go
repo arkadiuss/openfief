@@ -15,7 +15,8 @@ var errOtherFief = errors.New("the content is about another fief")
 // change and a move to a more autonomous mode (D-244). They read what the core writes
 // with the same code.
 //
-// The view of a new fief says every term of it that is signed, and those are not yet
+// The view of a new fief says every term of it that is signed, and has the page show the
+// text of the thesis version it names. Those are not yet
 // all that the owner is to decide: a fief has no list of instruments and no parameters
 // of the pre-trade rules (D-242). So the core serves no request of that kind yet.
 func FiefApprovalViews() []ApprovalView {
@@ -57,7 +58,8 @@ func newFiefWords(subject string, f *approvals.NewFief) (ApprovalWords, error) {
 			ApprovalFact{gainsLabel, gains},
 			ApprovalFact{"Drawdown limit", f.DrawdownLimit + "% below its highest value: the fief is suspended there, and nothing is sold by itself"},
 		),
-		Does: "The fief is approved on these terms and can then be activated. Until then the agent can send no orders.",
+		Thesis: &f.Thesis,
+		Does:   "The fief is approved on these terms and can then be activated. Until then the agent can send no orders.",
 	}, nil
 }
 

@@ -549,13 +549,14 @@ func TestProposalNamesPlainIDs(t *testing.T) {
 	noErr(t, "the lease", err)
 	const bad = "agent-1\nNew lease: 1 PLN"
 	for name, edit := range map[string]func(*fiefsapp.Proposal){
-		"fief": func(p *fiefsapp.Proposal) { p.ID = bad }, "agent": func(p *fiefsapp.Proposal) { p.Agent = bad }, "sleeve": func(p *fiefsapp.Proposal) { p.Sleeve = bad },
+		"fief, as a secret's": func(p *fiefsapp.Proposal) { p.ID = identity.SecretPrefix + "x1" },
+		"fief":                func(p *fiefsapp.Proposal) { p.ID = bad }, "agent": func(p *fiefsapp.Proposal) { p.Agent = bad }, "sleeve": func(p *fiefsapp.Proposal) { p.Sleeve = bad },
 		"thesis": func(p *fiefsapp.Proposal) { p.Thesis = bad }, "account": func(p *fiefsapp.Proposal) { p.Account = bad },
 	} {
 		p := &fiefsapp.Proposal{ID: "fief-1", Agent: "agent-1", Sleeve: "sleeve-1", Thesis: testThesis, Lease: l}
 		edit(p)
 		if err := f.fiefs.Propose(t.Context(), p); !errors.Is(err, fiefsapp.ErrInvalidProposal) {
-			t.Errorf("proposing with a line break in the ID of its %s: %v, want ErrInvalidProposal", name, err)
+			t.Errorf("proposing with a bad ID of its %s: %v, want ErrInvalidProposal", name, err)
 		}
 	}
 }
@@ -615,5 +616,24 @@ func TestThesisVersionMigration(t *testing.T) {
 	noErr(t, "approving the proposed fief", f.fiefs.Approve(t.Context(), "proposed", terms(fiefs.ModeAutotrade)))
 	if v := f.get(t, "proposed").ThesisVersion; v != thesisText() {
 		t.Errorf("the approved fief has the version %+v, want %+v", v, thesisText())
+	}
+}
+
+// TestEventsNameTheThesisVersion checks that the events of an approval and of a later lease
+// change name the thesis and its version by number, and never the text's hash (D-250).
+func TestEventsNameTheThesisVersion(t *testing.T) {
+	t.Parallel()
+	w := newFiefApprovalWorld(t)
+	w.open(t, "fief-1", "5000", fiefs.ModeApproveEach)
+	noErr(t, "changing the lease", leaseTo("6000")(t.Context(), t, w.ledgerFixture, "fief-1", newApproval()))
+	r := w.get(t, "fief-1")
+	for kind, version := range map[string]int{"fief.propose": 0, "fief.approve": r.ThesisVersion.Number, "fief.change_lease": r.ThesisVersion.Number} {
+		const named = `SELECT count(*) FROM river.river_job WHERE args->'event'->>'Kind' = $1 AND args->'event'->>'Thesis' = $2 AND (args->'event'->>'ThesisVersion')::int = $3`
+		if n := one[int](t, w.ledgerFixture, named, kind, r.Thesis, version); n != 1 {
+			t.Errorf("%d events %s name version %d of the thesis, want 1", n, kind, version)
+		}
+	}
+	if n := one[int](t, w.ledgerFixture, `SELECT count(*) FROM river.river_job WHERE args::text LIKE '%' || $1 || '%'`, r.ThesisVersion.SHA256); n != 0 {
+		t.Errorf("%d events hold the text's hash", n)
 	}
 }

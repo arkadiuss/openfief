@@ -1511,3 +1511,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-14f45c63695f
+  - type: verified_by
+    from: SCEN-fiefs-event-names-thesis
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T18:51:18.107Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5822869fbc9

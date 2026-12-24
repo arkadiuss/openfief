@@ -10,6 +10,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	"github.com/arkadiuss/openfief/internal/kernel"
+	"github.com/arkadiuss/openfief/internal/thesis"
 	"github.com/arkadiuss/openfief/internal/views/app/answer/approvals"
 )
 
@@ -159,4 +160,23 @@ func others(t *testing.T, v reflect.Value) []reflect.Value {
 		t.Fatalf("a part of kind %s: the test knows no other value of it", v.Kind())
 	}
 	return []reflect.Value{other}
+}
+
+// TestThesisHashIsTheSameOnBothSides checks that the page works out the hash of a thesis's
+// text as the core does: it shows no text otherwise, and nobody could approve a fief.
+func TestThesisHashIsTheSameOnBothSides(t *testing.T) {
+	t.Parallel()
+	whole := thesis.Draft{
+		Statement: "Demand for chips lasts, żółć.", Instruments: []string{"AAA", "BBB"}, Horizon: thesis.HorizonShortTerm,
+		Invalidation: []string{"Orders fall."}, Sources: []string{"A report.", "Another."},
+	}
+	if n := reflect.TypeFor[thesis.Draft]().NumField(); n != reflect.TypeFor[approvals.ThesisText]().NumField() || n != 5 {
+		t.Errorf("a draft has %d fields: put the new one in approvals.ThesisText and here", n)
+	}
+	for _, d := range []thesis.Draft{whole, {}, {Horizon: thesis.HorizonLongTerm}, {Instruments: whole.Instruments}, {Sources: whole.Instruments}} {
+		shown := approvals.ThesisText{Statement: d.Statement, Instruments: d.Instruments, Horizon: string(d.Horizon), Invalidation: d.Invalidation, Sources: d.Sources}
+		if shown.SHA256() != d.SHA256() {
+			t.Errorf("the page hashes %+v as %s, the core as %s", d, shown.SHA256(), d.SHA256())
+		}
+	}
 }

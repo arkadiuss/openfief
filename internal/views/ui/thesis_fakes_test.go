@@ -30,6 +30,8 @@ type fakeTheses struct {
 	// calls lists the changes made, as "save <id>" and "edit <id> v<base>".
 	calls []string
 	clock time.Time
+	// fails is the code GetThesis fails with; none when it is 0.
+	fails connect.Code
 }
 
 func newFakeTheses() *fakeTheses {
@@ -100,6 +102,9 @@ func (f *fakeTheses) GetThesis(_ context.Context, r *connect.Request[thesisv1.Ge
 	}
 	f.mu.Lock()
 	defer f.mu.Unlock()
+	if f.fails != 0 {
+		return nil, codeErr(f.fails, nil)
+	}
 	if len(f.byID[r.Msg.GetThesisId()]) == 0 {
 		return nil, codeErr(connect.CodeNotFound, nil)
 	}

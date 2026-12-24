@@ -208,8 +208,10 @@ type Transactions interface {
 	// InTx runs fn in one database transaction, committed when fn returns nil
 	// and rolled back otherwise.
 	InTx(ctx context.Context, fn func(ctx context.Context) error) error
-	// InTxWaiting is InTx with no statement waiting longer than wait for a lock: one that
-	// would fails with ErrBusy.
+	// InTxWaiting is InTx with no wait for any one lock longer than wait: a statement that
+	// would wait longer fails with ErrBusy. Waiting for several locks may take longer. After
+	// fn succeeds the limit holds until the transaction ends, which is the caller's when ctx
+	// carries one.
 	InTxWaiting(ctx context.Context, wait time.Duration, fn func(ctx context.Context) error) error
 }
 
@@ -345,6 +347,10 @@ type Event struct {
 	// intent.
 	Kind string
 	Fief fiefs.ID
+	// Thesis is the ID of the fief's thesis and ThesisVersion the number of the version it
+	// is approved with (D-250), 0 before an approval: for the changes that Fiefs makes.
+	Thesis        string
+	ThesisVersion int
 	// Voiding is why the fief's approval was voided, for "fief.void_approval". The
 	// fief itself forgets it once it is approved again.
 	Voiding fiefs.Voiding

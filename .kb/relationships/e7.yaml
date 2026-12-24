@@ -1686,3 +1686,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3a18e638f8a8
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-thesistext-thesistext-sha256
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T18:51:59.093Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-301c3f4dc9a4
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-thesistext-thesistext-sha256
+    to: REQ-ui-new-fief-shows-thesis
+    created_at: 2026-12-24T18:51:59.371Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2cdf19bb513b

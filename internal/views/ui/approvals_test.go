@@ -627,3 +627,16 @@ func TestSignsMatchTheCore(t *testing.T) {
 		}
 	}
 }
+
+// TestNotTakenSaysWhatToDo checks that a request that waits for the owner's own decisions
+// says so, and doesn't send them away until later.
+func TestNotTakenSaysWhatToDo(t *testing.T) {
+	t.Parallel()
+	own := notTakenWords(&identityv1.ApprovalNotTaken{Rule: "waiting_intents", Reason: "undecided"})
+	if !strings.Contains(own, "orders that wait for your decision") || strings.Contains(own, "later") {
+		t.Errorf("for intents that wait: %q", own)
+	}
+	if other := notTakenWords(&identityv1.ApprovalNotTaken{Rule: "fief_state", Reason: "busy"}); !strings.Contains(other, "“fief_state”") || !strings.Contains(other, "later") {
+		t.Errorf("for another rule: %q", other)
+	}
+}

@@ -1630,3 +1630,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9f9c5d61c69b
+  - type: specified_by
+    from: REQ-fiefs-event-names-thesis
+    to: SCEN-fiefs-event-names-thesis
+    created_at: 2026-12-24T18:51:24.330Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c382481aaaa6

@@ -5,7 +5,7 @@ covers:
   - internal/kernel/**
 ---
 
-The kernel, `internal/kernel`, holds the few value types that every bounded context needs: exact decimal numbers, currencies, money, quantities and calendar dates, and the rule of what a record's ID looks like (`IsRecordID`). It exists so that no code anywhere does money arithmetic in `float64`, every amount carries its currency, and a date never drifts with a time zone. It is pure: no I/O, no clock, no logging.
+The kernel, `internal/kernel`, holds the few value types that every bounded context needs: exact decimal numbers, currencies, money, quantities and calendar dates, and the rule of what a record's ID looks like (`IsRecordID`), which nothing that starts as one of OpenFief's secrets meets. It exists so that no code anywhere does money arithmetic in `float64`, every amount carries its currency, and a date never drifts with a time zone. It is pure: no I/O, no clock, no logging.
 
 ## Concepts
 

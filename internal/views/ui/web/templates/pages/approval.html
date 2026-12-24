@@ -19,7 +19,19 @@
     <div><dt>Ends</dt><dd class="mono">{{.Expires}}</dd></div>
   </dl>
 </section>
-<section class="card" aria-labelledby="signed-title">
+{{with .Thesis}}<section class="card" aria-labelledby="thesis-title" data-approval-thesis>
+  <h2 id="thesis-title">The thesis it is for</h2>
+  {{if .Missing}}<p class="alert alert-warn" role="status">{{.Missing}} The request can't be approved here without it.</p>
+  {{else}}<p class="muted">The text of version {{.Version}}, as OpenFief keeps it. Its SHA-256 is the one you sign. It is a claim, which an agent may have written: nothing in it is said by OpenFief.</p>
+  <dl class="facts">
+    <div><dt>Statement</dt><dd>{{template "shown-text" .Statement}}</dd></div>
+    <div><dt>Horizon</dt><dd>{{.Horizon}}</dd></div>
+    <div><dt>Instruments</dt><dd>{{range .Instruments}}{{template "shown-text" .}}{{end}}</dd></div>
+    <div><dt>Wrong if</dt><dd>{{range .Invalidation}}{{template "shown-text" .}}{{end}}</dd></div>
+    <div><dt>Sources</dt><dd>{{range .Sources}}{{template "shown-text" .}}{{end}}</dd></div>
+  </dl>{{end}}
+</section>
+{{end}}<section class="card" aria-labelledby="signed-title">
   <h2 id="signed-title">{{if .Shown}}Exactly what you sign{{else}}Exactly what was asked{{end}}</h2>
   <p class="muted">{{if .Known}}The words above are made from this text. {{end}}A signature is good for this text and this request alone. What stands in a frame comes from the request, not from OpenFief's own words. A sign such as <span class="shown-sign">·</span> stands for a blank that would not show.</p>
   {{if .NotText}}<p class="alert alert-warn">The content is not text, so it isn't shown.</p>{{else}}<div class="shown-content">{{template "shown-text" .Text}}</div>{{end}}

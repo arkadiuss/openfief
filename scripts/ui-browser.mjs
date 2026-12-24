@@ -35,7 +35,7 @@
 // an error, a timeout, a blocked script and an unsupported browser each give one message with the code; a stalled widget becomes a visible
 // one; the page reports each state and the console holds no policy violation; the first UI has no widget.
 // The owner's approvals (D-244), over a test-only kind: what waits is listed and counted, a request's page shows what is signed, one passkey
-// prompt approves it, and one this UI can't read, or a page that shows something else, can't be approved.
+// prompt approves it, and one this UI can't read, or a page that shows something else, can't be approved; a new fief's page shows its thesis's text above the button.
 // The owner's switch for the pages' client events (D-227) is in Settings: on by default, off removes the reporting script from every page.
 // Usage: node scripts/ui-browser.mjs <screenshot-dir>
 // The browser is DOCS_CHROMIUM, else a Playwright-managed Chromium, else the installed Google Chrome.
@@ -85,7 +85,7 @@ const pages = {
   'account-reconciliation': '/accounts/acc-synthetic-1?tab=reconciliation', 'account-settings': '/accounts/acc-synthetic-1?tab=settings',
   instrument: '/instruments/XX0000000001?account=acc-synthetic-1', 'instrument-isin-pending': '/instruments/PLCOI1130004', holdings: '/holdings?by=currency&key=EUR', inbox: '/inbox',
   'inbox-acknowledged': '/inbox?view=acknowledged', 'inbox-done': '/inbox?view=done', sleeves: '/sleeves', plugins: '/plugins',
-  settings: '/settings', models: '/settings/models', theses: '/settings/theses', approvals: '/inbox/approvals', approval: '/inbox/approvals/00112233445566aa', 'approval-free-text': '/inbox/approvals/00112233445566dd', 'approval-unknown-kind': '/inbox/approvals/00112233445566cc', thesis: '/settings/theses/0000000000000001', access: '/access', audit: '/settings/audit', 'audit-filtered': '/settings/audit?outcome=refused&from=2026-03-01&to=2026-03-03', setup: '/setup', model: '/model',
+  settings: '/settings', models: '/settings/models', theses: '/settings/theses', approvals: '/inbox/approvals', approval: '/inbox/approvals/00112233445566aa', 'approval-free-text': '/inbox/approvals/00112233445566dd', 'approval-unknown-kind': '/inbox/approvals/00112233445566cc', 'approval-new-fief': '/inbox/approvals/00112233445566ee', thesis: '/settings/theses/0000000000000001', access: '/access', audit: '/settings/audit', 'audit-filtered': '/settings/audit?outcome=refused&from=2026-03-01&to=2026-03-03', setup: '/setup', model: '/model',
 };
 // The check pages D-192 removed; each redirects to the Inbox.
 const removedPages = ['/attention', '/tickers', '/assertions', '/price-checks', '/transfers'];
@@ -1144,7 +1144,7 @@ async function approvals(browser) {
   const status = () => page.textContent('[data-approval-status]');
   await page.goto(base + '/inbox/approvals', { waitUntil: 'networkidle' });
   const count = await page.textContent('nav[aria-label="Inbox views"] a[aria-current="page"] .count');
-  check(count === '3', `approvals: the Inbox counts ${JSON.stringify(count)} approvals, want 3`);
+  check(count === '4', `approvals: the Inbox counts ${JSON.stringify(count)} approvals, want 4`);
   await Promise.all([page.waitForURL('**/inbox/approvals/00112233445566aa'), page.click('a[href="/inbox/approvals/00112233445566aa"]')]);
   check(await status() === 'Waiting for you', 'approvals: opening a request decided on it');
   const does = await page.locator('text=Sets the test record').boundingBox();
@@ -1195,6 +1195,9 @@ async function approvals(browser) {
   });
   check(stored.length === 4 && stored.every((x, i) => i === 0 || x > stored[i - 1]), `approvals: the signed text does not stand in stored order: ${JSON.stringify(stored)}`);
 
+  await page.goto(base + '/inbox/approvals/00112233445566ee', { waitUntil: 'networkidle' });
+  const thesis = await page.locator('[data-approval-thesis]').boundingBox();
+  check(thesis && thesis.y < (await page.locator('[data-webauthn="approve"]').boundingBox()).y, 'approvals: the page of a new fief does not show its thesis above the button');
   await page.goto(base + '/inbox/approvals/00112233445566cc', { waitUntil: 'networkidle' });
   check(await page.locator('[data-webauthn="approve"]').count() === 0, 'approvals: a request this UI cannot read can be approved');
   await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle' }), page.click('form[action$="/deny"] button[type="submit"]')]);

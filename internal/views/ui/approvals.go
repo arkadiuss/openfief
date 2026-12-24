@@ -14,6 +14,7 @@ import (
 	"connectrpc.com/connect"
 
 	"github.com/arkadiuss/openfief/internal/views/app/answer"
+	"github.com/arkadiuss/openfief/internal/views/app/answer/approvals"
 	identityv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/identity/v1"
 )
 
@@ -132,6 +133,10 @@ type approvalData struct {
 	Shown string
 	// Action is the path the page's forms and its script post under.
 	Action string
+	// Thesis is the text of the thesis version it names, nil when it names none, and
+	// named that version.
+	Thesis *approvalThesis
+	named  *approvals.Thesis
 }
 
 // approvalRoutes maps the approvals' pages and what the owner decides there, every
@@ -288,6 +293,12 @@ func (s *server) approvalPage(w http.ResponseWriter, r *http.Request, sess sessi
 		return
 	}
 	data := s.describeApproval(got)
+	if data.named != nil {
+		data.Thesis = s.thesisSigned(r.Context(), sess, data.named)
+		if data.Thesis.Missing != "" {
+			data.Shown = ""
+		}
+	}
 	if r.URL.Query().Has(notWithdrawnParam) && data.Status.Unused {
 		data.Status = notWithdrawn(data.Status)
 	}
@@ -308,7 +319,8 @@ func (s *server) getApproval(ctx context.Context, sess session, id string) (*ide
 }
 
 // describeApproval returns a request as its page shows it. It has a digest to
-// approve it with only when it is open and every part of it is in words.
+// approve it with only when it is open and every part of it is in words. When it names a
+// thesis, the caller takes the digest away again unless it shows the text.
 func (s *server) describeApproval(got *identityv1.GetApprovalResponse) *approvalData {
 	a, content := got.GetApproval(), got.GetContent()
 	hash := sha256.Sum256(content)
@@ -329,7 +341,7 @@ func (s *server) describeApproval(got *identityv1.GetApprovalResponse) *approval
 	if err != nil {
 		return d
 	}
-	d.Known, d.Asks, d.About, d.Does = true, words.Asks, shownText(words.About), words.Does
+	d.Known, d.Asks, d.About, d.Does, d.named = true, words.Asks, shownText(words.About), words.Does, words.Thesis
 	for _, f := range words.Facts {
 		d.Facts = append(d.Facts, approvalFact{Label: f.Label, Value: shownText(f.Value)})
 	}
@@ -440,11 +452,20 @@ func (s *server) approvalFinish(w http.ResponseWriter, r *http.Request, sess ses
 		return
 	}
 	if why := got.Msg.GetNotTaken(); why != nil {
-		s.jsonError(w, r, http.StatusConflict, "Not approved: the rule “"+why.GetRule()+"” can't be checked now (“"+why.GetReason()+
-			"”). Nothing was done and your signature was dropped. The request still waits, so you can try again later.")
+		s.jsonError(w, r, http.StatusConflict, notTakenWords(why))
 		return
 	}
 	s.jsonRedirect(w, r, approvalPath(got.Msg.GetApproval().GetId()))
+}
+
+// notTakenWords says why a request the owner signed still waits, and what to do about it.
+func notTakenWords(why *identityv1.ApprovalNotTaken) string {
+	if why.GetRule() == "waiting_intents" {
+		return "Not approved: the fief has orders that wait for your decision. Decide on each of those first, and then approve this request again. " +
+			"Nothing was done and your signature was dropped."
+	}
+	return "Not approved: the rule “" + why.GetRule() + "” can't be checked now (“" + why.GetReason() +
+		"”). Nothing was done and your signature was dropped. The request still waits, so you can try again later."
 }
 
 // denyApproval denies an open request (DenyApproval). It takes no passkey, since a

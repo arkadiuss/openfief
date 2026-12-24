@@ -1434,3 +1434,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4ee68b1e27d5
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-mapping-test-testthesishashisthesameonbothsides
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T18:54:08.971Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-674d8fa00815

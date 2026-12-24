@@ -11,6 +11,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"github.com/arkadiuss/openfief/internal/views/app/answer/approvals"
 	identityv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/identity/v1"
 )
 
@@ -124,6 +125,9 @@ type ApprovalWords struct {
 	Facts []ApprovalFact
 	// Does says what approving does.
 	Does string
+	// Thesis is the version of a thesis whose text the owner decides on, if any: the page
+	// shows that text, and offers no approval when it can't.
+	Thesis *approvals.Thesis
 }
 
 // ApprovalFact is one part of a content: what it is, and its value.

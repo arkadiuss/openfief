@@ -1609,3 +1609,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-28185455f9ab
+  - type: specified_by
+    from: REQ-ui-new-fief-shows-thesis
+    to: SCEN-ui-new-fief-shows-thesis
+    created_at: 2026-12-24T18:51:13.569Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25db182a145c
