@@ -87,3 +87,16 @@ index 160d75d..453f0b7 100644
      async connect(allowSpawn) {
          if (this.isRunning())
              return;
+diff --git a/node_modules/kibi-cli/dist/prolog.js b/node_modules/kibi-cli/dist/prolog.js
+index 37be8fc..64269cb 100644
+--- a/node_modules/kibi-cli/dist/prolog.js
++++ b/node_modules/kibi-cli/dist/prolog.js
+@@ -29,7 +29,7 @@ import { extractPrologErrorRecord, } from "./prolog/error-terms.js";
+ import { resolveSwipl, swiplChildEnv, } from "./prolog/swipl-resolver.js";
+ import { PROLOG_UTF8_STREAMS_GOAL, decodeGoalFromEnvGoal, encodeGoalForEnv, utf8ChunkDecoder, } from "./prolog/utf8-transport.js";
+ const importMetaDir = path.dirname(fileURLToPath(import.meta.url));
+-const DEFAULT_PROLOG_OUTPUT_MAX_BUFFER_BYTES = 8 * 1024 * 1024;
++const DEFAULT_PROLOG_OUTPUT_MAX_BUFFER_BYTES = 64 * 1024 * 1024;
+ const PROLOG_OUTPUT_OVERFLOW_ERROR = "Query exceeded bounded Prolog output capacity (ENOBUFS); narrow the operation or reduce stored entity size";
+ const INTERACTIVE_QUERY_FRAME_END = "__KIBI_QUERY_FRAME_END__";
+ /**
