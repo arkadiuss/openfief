@@ -2,6 +2,7 @@ package main
 
 import (
 	"errors"
+	"fmt"
 	"slices"
 	"strings"
 	"testing"
@@ -318,6 +319,11 @@ func TestKillStopsOrdersWithThePoolFull(t *testing.T) {
 	f.trading(t, "fief-2")
 	f.placed(t, "buy-1", execution.SideBuy, 10)
 	letGo := f.takeEveryConnection(t, "fief-2")
+	// Until then one may still be free between two statements.
+	waiting := fmt.Sprintf(`SELECT count(*) = %d FROM pg_stat_activity WHERE datname = current_database() AND wait_event_type = 'Lock'`, fewConns-1)
+	if !f.within(t, 5*time.Second, waiting) {
+		t.Fatal("the changes don't wait for the fief on every connection")
+	}
 	killed := make(chan error, 1)
 	go func() {
 		_, err := f.gateway.Kill(t.Context(), fiefsapp.Scope{})
@@ -326,7 +332,7 @@ func TestKillStopsOrdersWithThePoolFull(t *testing.T) {
 	if !f.cancelledWithin(t, 0, 2*time.Second) {
 		t.Error("the order is still open at the broker while the pool is full")
 	}
-	if !f.recordedWithin(t, 2*time.Second) {
+	if !f.within(t, 5*time.Second, "SELECT EXISTS (SELECT FROM fiefs.kill)") {
 		t.Error("the kill isn't recorded while the pool is full")
 	}
 	letGo()
@@ -339,15 +345,16 @@ func TestKillStopsOrdersWithThePoolFull(t *testing.T) {
 	f.wantBroker(t, 1, 0)
 }
 
-// recordedWithin says whether a kill is stored within d, asking on the connection that records them.
-func (f *gatewayFixture) recordedWithin(t *testing.T, d time.Duration) bool {
+// within says whether the query says true before d is over, asked on the connection that
+// records kills.
+func (f *gatewayFixture) within(t *testing.T, d time.Duration, query string) bool {
 	t.Helper()
 	tick := time.NewTicker(10 * time.Millisecond)
 	defer tick.Stop()
 	for end := time.After(d); ; {
-		var n int
-		noErr(t, "counting the kills", f.kills.recording.QueryRow(t.Context(), "SELECT count(*) FROM fiefs.kill").Scan(&n))
-		if n > 0 {
+		var is bool
+		noErr(t, "asking", f.kills.recording.QueryRow(t.Context(), query).Scan(&is))
+		if is {
 			return true
 		}
 		select {

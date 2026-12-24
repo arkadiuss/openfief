@@ -285231,17 +285231,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-gateway-kept-fills
-  - id: SYM-gateway-cmd-core-gateway-keptfills-test-gatewayfixture-recordedwithin
-    title: gatewayFixture.recordedWithin
-    status: active
-    sourceFile: cmd/core/gateway_keptfills_test.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief to merge the budget ledger's follow-ups into the order gateway, under decisions D-245, D-247, D-249 and D-275, docs/DESIGN.md at 8521efa8, 2026-12-24
-      recorded_at: 2026-12-24T02:44:32.485Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-gateway-kept-fills
   - id: SYM-gateway-cmd-core-gateway-finishedkill-test-testcrashafterafinishedkilllosesnoorder
     title: TestCrashAfterAFinishedKillLosesNoOrder
     status: active
@@ -285714,3 +285703,14 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-order-gateway
+  - id: SYM-gateway-cmd-core-gateway-keptfills-test-gatewayfixture-within
+    title: gatewayFixture.within
+    status: active
+    sourceFile: cmd/core/gateway_keptfills_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T03:48:22.066Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-kept-fills
