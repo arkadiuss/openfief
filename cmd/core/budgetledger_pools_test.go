@@ -206,6 +206,63 @@ func TestKillsOfAScopeShareTheWork(t *testing.T) {
 	}
 }
 
+// TestKillsThatShareAbandonedWorkFail has the work that three kills share panic, and the
+// one that does it recover: none of them is told that the scope is stopped, and the
+// kills stay unfinished until they are resumed.
+func TestKillsThatShareAbandonedWorkFail(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "a", "5000", fiefs.ModeAutotrade)
+	const kills = 3
+	var (
+		rounds  atomic.Int32
+		started = make(chan struct{})
+		release = make(chan struct{})
+		first   = make(chan error, 1)
+	)
+	f.store.passing = func(fiefsapp.Scope) {
+		if rounds.Add(1) > 1 {
+			panic("the work ends here")
+		}
+		close(started)
+		<-release
+	}
+	scope := fiefsapp.Scope{Agent: "agent-1"}
+	go func() {
+		_, err := f.ledger.Kill(t.Context(), scope)
+		first <- err
+	}()
+	<-started
+	var (
+		errs      [kills]error
+		recovered [kills]bool
+		later     = make(chan struct{})
+	)
+	go func() {
+		defer close(later)
+		atOnce(kills, func(n int) {
+			defer func() { recovered[n] = recover() != nil }()
+			_, errs[n] = f.ledger.Kill(t.Context(), scope)
+		})
+	}()
+	f.until(t, fmt.Sprintf("SELECT count(*) = %d FROM fiefs.kill", kills+1))
+	close(release)
+	noErr(t, "killing first", <-first)
+	<-later
+	for n, err := range errs {
+		if err == nil && !recovered[n] {
+			t.Errorf("kill %d was told that the scope is stopped, though the work was abandoned", n)
+		}
+	}
+	f.store.passing = nil
+	noErr(t, "resuming", f.ledger.ResumeKills(t.Context(), func(fiefs.ID, executionapp.Outcome) {}))
+	standing, err := f.fiefs.Kills(t.Context())
+	noErr(t, "listing the kills", err)
+	if n := len(slices.DeleteFunc(standing, func(k fiefsapp.StandingKill) bool { return !k.Finished })); n != kills+1 {
+		t.Errorf("%d kills are finished once resumed, want all %d", n, kills+1)
+	}
+}
+
 // TestKillsOfOtherScopesDontWaitForEachOther holds one agent's kill up: another
 // agent's is done meanwhile.
 func TestKillsOfOtherScopesDontWaitForEachOther(t *testing.T) {

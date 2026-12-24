@@ -1189,3 +1189,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-22ff4c7324fe
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-misreported-test-testcrossedfillsdontdeadlock
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T03:54:15.163Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7f2794247d0

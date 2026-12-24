@@ -265,7 +265,8 @@ type Booked struct {
 //
 // One that no fief can take, whatever the reason (Why), is kept apart, as the
 // broker may never report it again (UnbookedFill, Outcome.Unbooked), and suspends
-// an active fief whose books miss it then. One kept because rows can't be read or
+// an active fief whose books miss it then, that of the order it names by the broker's ID
+// and account as well as that of the intent. One kept because rows can't be read or
 // take no fill is booked once they are repaired (BookKept). A fee that is a rebate
 // or in another currency is such a reason (WhyFee), as is a missing time.
 //
@@ -362,10 +363,16 @@ func (l *BudgetLedger) bookIntent(
 	return nil
 }
 
-// keepUnbooked stores the fill the step left unbooked, if it did.
+// keepUnbooked stores the fill the step left unbooked, if it did, unless another fief
+// has to be held for it too (errOthersOrder).
 func (l *BudgetLedger) keepUnbooked(ctx context.Context, s *step, booked *Booked) error {
 	if s.unbooked == nil {
 		return nil
+	}
+	if s.unbooked.Why == WhyUnexplained {
+		if err := l.checkOwner(ctx, s.was.Fief.ID, &s.unbooked.Order); err != nil {
+			return err
+		}
 	}
 	at, err := l.now(ctx)
 	if err != nil {

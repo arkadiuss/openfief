@@ -375,11 +375,27 @@ func (s *Store) Unreadable(ctx context.Context, fief fiefs.ID) ([]app.UnbookedFi
 	return out, nil
 }
 
+// Owners finds the order by its key, or by its broker ID alone when it names no account.
+func (s *Store) Owners(ctx context.Context, o *execution.Order) ([]fiefs.ID, error) {
+	rows, err := s.db.Query(ctx, `
+		SELECT DISTINCT i.fief_id FROM execution.broker_order o JOIN execution.intent i USING (intent_id)
+		WHERE o.broker_order_id = $1 AND o.broker_order_id <> '' AND $2 IN ('', o.account_id)`, string(o.BrokerID), string(o.Account))
+	if err != nil {
+		return nil, fmt.Errorf("finding the order: %w", err)
+	}
+	out, err := pgx.CollectRows(rows, pgx.RowTo[fiefs.ID])
+	if err != nil {
+		return nil, fmt.Errorf("finding the order: %w", err)
+	}
+	return out, nil
+}
+
 // Unresolved reads the names of the kept fills that may be the fief's: those kept
 // under it, and those kept elsewhere whose report named an order of its, on its account
 // or on none. A report is done once its execution ID is booked for its intent or to the
 // broker's order it named, whatever else of it was wrong; one booked to any other order
-// may be another fill.
+// may be another fill. So may one booked to an order of the ID it named when it named no
+// account and several have one: only its intent tells then.
 func (s *Store) Unresolved(ctx context.Context, fief fiefs.ID) ([]app.KeptName, error) {
 	rows, err := s.db.Query(ctx, `
 		SELECT u.execution_id, u.intent_id, u.broker_order_id, u.account_id
@@ -391,7 +407,8 @@ func (s *Store) Unresolved(ctx context.Context, fief fiefs.ID) ([]app.KeptName, 
 			WHERE i.fief_id = $1 AND o.broker_order_id <> '' AND k.account_id IN ('', o.account_id) AND k.fief_id IS DISTINCT FROM $1) u
 		WHERE NOT EXISTS (SELECT FROM execution.fill f JOIN execution.broker_order o USING (intent_id) WHERE f.execution_id = u.execution_id
 			AND (f.intent_id = u.intent_id
-				OR (o.broker_order_id = u.broker_order_id AND o.broker_order_id <> '' AND u.account_id IN ('', f.account_id))))
+				OR (o.broker_order_id = u.broker_order_id AND o.broker_order_id <> '' AND (u.account_id = f.account_id
+					OR (u.account_id = '' AND 1 = (SELECT count(*) FROM execution.broker_order n WHERE n.broker_order_id = u.broker_order_id))))))
 		ORDER BY u.execution_id, u.intent_id, u.broker_order_id, u.account_id`, string(fief))
 	if err != nil {
 		return nil, fmt.Errorf("listing the kept fills: %w", err)

@@ -275315,20 +275315,6 @@ symbols:
         target: TEST-core-budget-ledger
       - type: implements
         target: REQ-execution-fill-booked-in-one-transaction
-  - id: SYM-m1-execution-app-unreadable-budgetledger-holdfor
-    title: BudgetLedger.holdFor
-    status: active
-    sourceFile: internal/execution/app/unreadable.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T18:24:17.868Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: implements
-        target: REQ-execution-fill-booked-in-one-transaction
   - id: SYM-m1-execution-postgres-store-ordernums
     title: orderNums
     status: active
@@ -278855,3 +278841,199 @@ symbols:
         target: TEST-core-budget-ledger
       - type: implements
         target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-cmd-core-budgetledger-misreported-test-ledgerfixture-settledorder
+    title: ledgerFixture.settledOrder
+    status: active
+    sourceFile: cmd/core/budgetledger_misreported_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T03:53:34.455Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-misreported-test-ledgerfixture-wantsuspended
+    title: ledgerFixture.wantSuspended
+    status: active
+    sourceFile: cmd/core/budgetledger_misreported_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T03:53:40.896Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-misreported-test-misreport
+    title: misreport
+    status: active
+    sourceFile: cmd/core/budgetledger_misreported_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T03:53:46.443Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-misreported-test-misreports
+    title: misreports
+    status: active
+    sourceFile: cmd/core/budgetledger_misreported_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T03:53:51.974Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-misreported-test-ledgerfixture-wantbothstopped
+    title: ledgerFixture.wantBothStopped
+    status: active
+    sourceFile: cmd/core/budgetledger_misreported_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T03:53:57.038Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-misreported-test-testmisreportedfillstopsthefiefofitsorder
+    title: TestMisreportedFillStopsTheFiefOfItsOrder
+    status: active
+    sourceFile: cmd/core/budgetledger_misreported_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T03:54:02.079Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-misreported-test-testmisreportedfillstopsnootherfief
+    title: TestMisreportedFillStopsNoOtherFief
+    status: active
+    sourceFile: cmd/core/budgetledger_misreported_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T03:54:06.731Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-misreported-test-testcrossedfillsdontdeadlock
+    title: TestCrossedFillsDontDeadlock
+    status: active
+    sourceFile: cmd/core/budgetledger_misreported_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T03:54:11.533Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-misreported-test-testfillkeptwithoutanaccountisofoneorder
+    title: TestFillKeptWithoutAnAccountIsOfOneOrder
+    status: active
+    sourceFile: cmd/core/budgetledger_misreported_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T03:54:16.747Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-pools-test-testkillsthatshareabandonedworkfail
+    title: TestKillsThatShareAbandonedWorkFail
+    status: active
+    sourceFile: cmd/core/budgetledger_pools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T03:54:21.700Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-execution-app-unreadable-budgetledger-stopmissing
+    title: BudgetLedger.stopMissing
+    status: active
+    sourceFile: internal/execution/app/unreadable.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T03:54:26.940Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-kept-fill-holds-back
+  - id: SYM-m1-execution-app-unreadable-budgetledger-lacks
+    title: BudgetLedger.lacks
+    status: active
+    sourceFile: internal/execution/app/unreadable.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T03:54:32.175Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-kept-fill-holds-back
+  - id: SYM-m1-execution-app-unreadable-budgetledger-holdall
+    title: BudgetLedger.holdAll
+    status: active
+    sourceFile: internal/execution/app/unreadable.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T03:54:37.368Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-kept-fill-holds-back
+  - id: SYM-m1-execution-app-unreadable-budgetledger-checkowner
+    title: BudgetLedger.checkOwner
+    status: active
+    sourceFile: internal/execution/app/unreadable.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T03:54:42.826Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-kept-fill-holds-back
+  - id: SYM-m1-execution-app-unreadable-budgetledger-readintent
+    title: BudgetLedger.readIntent
+    status: active
+    sourceFile: internal/execution/app/unreadable.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T03:54:48.080Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-kept-fill-holds-back
+  - id: SYM-m1-execution-postgres-store-store-owners
+    title: Store.Owners
+    status: active
+    sourceFile: internal/execution/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T03:54:53.045Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-kept-fill-holds-back
