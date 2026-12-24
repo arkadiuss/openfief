@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/execution"
@@ -26,6 +27,8 @@ func refusal(err error) Why {
 	switch {
 	case errors.Is(err, fiefsapp.ErrFillElsewhere):
 		return WhyTaken
+	case errors.Is(err, errOthersOrder):
+		return WhyUnexplained
 	case errors.Is(err, ErrOtherAccount):
 		return WhyOtherAccount
 	case errors.Is(err, execution.ErrInvalidOrder), errors.Is(err, execution.ErrInvalidFill), errors.Is(err, fiefs.ErrInvalidFill):
@@ -33,6 +36,10 @@ func refusal(err error) Why {
 	}
 	return ""
 }
+
+// errOthersOrder reports that a fill of an intent never routed names the order of
+// another fief.
+var errOthersOrder = errors.New("the order is another fief's")
 
 // misreported says whether err is the report's own fault: no repair of the rows
 // makes it a fill of the order it names.
@@ -63,8 +70,11 @@ func (l *BudgetLedger) keepAfter(
 
 // keep keeps a fill of the intent id that wasn't booked, with its event, unless
 // it is booked or kept already (Store.KeepUnbooked). One whose execution ID another
-// order has is kept for that, whatever else is wrong with it. It holds the fief, unless
-// the intent is unknown, so that it never crosses a booking of the same fill.
+// order has is kept for that, whatever else is wrong with it.
+//
+// It suspends the fief, which is empty when the intent is unknown, and every other that
+// has the order the report names, unless its books have the fill. It holds them all
+// first, so that it never crosses a booking of the same fill.
 func (l *BudgetLedger) keep(ctx context.Context, why Why, fief fiefs.ID, id execution.IntentID, o *execution.Order, f *execution.Fill) (Booked, error) {
 	u := &UnbookedFill{Why: why, Order: *o, Fill: *f}
 	u.Intent.ID = id
@@ -73,10 +83,9 @@ func (l *BudgetLedger) keep(ctx context.Context, why Why, fief fiefs.ID, id exec
 		out  Outcome
 	)
 	err := l.fiefs.InTx(ctx, func(ctx context.Context) error {
-		if why != WhyUnknownIntent {
-			if err := l.holdFor(ctx, u, fief); err != nil {
-				return err
-			}
+		held, err := l.holdAll(ctx, u, fief)
+		if err != nil {
+			return err
 		}
 		at, err := l.now(ctx)
 		if err != nil {
@@ -87,10 +96,10 @@ func (l *BudgetLedger) keep(ctx context.Context, why Why, fief fiefs.ID, id exec
 		}
 		e := u.event()
 		e.Fief, e.At = fief, at
-		if err = l.publish(ctx, []fiefsapp.Event{e}); err != nil || why == WhyUnknownIntent {
-			return err
+		if failed := l.publish(ctx, []fiefsapp.Event{e}); failed != nil {
+			return failed
 		}
-		out, err = l.stopActive(ctx, fief)
+		out, err = l.stopMissing(ctx, u, fief, held)
 		return err
 	})
 	if err != nil {
@@ -114,6 +123,46 @@ func (l *BudgetLedger) storeKept(ctx context.Context, u *UnbookedFill, at time.T
 	return kept, err //nolint:wrapcheck // the caller says what failed
 }
 
+// stopMissing suspends the fief of the intent of the kept fill u, and those of the held
+// ones whose order it names and whose books lack it. The outcome is the first's, with
+// what the others' orders and intents need added.
+func (l *BudgetLedger) stopMissing(ctx context.Context, u *UnbookedFill, fief fiefs.ID, held []fiefs.ID) (Outcome, error) {
+	var out Outcome
+	for _, id := range held {
+		if id != fief {
+			lacks, err := l.lacks(ctx, id, u)
+			if err != nil {
+				return Outcome{}, err
+			}
+			if !lacks {
+				continue
+			}
+		}
+		stopped, err := l.stopActive(ctx, id)
+		if err != nil {
+			return Outcome{}, err
+		}
+		if id == fief {
+			out.Fief = stopped.Fief
+		}
+		out.Cancel = append(out.Cancel, stopped.Cancel...)
+		out.NotListed = append(out.NotListed, stopped.NotListed...)
+		out.Released = append(out.Released, stopped.Released...)
+		out.Unreleased = append(out.Unreleased, stopped.Unreleased...)
+	}
+	return out, nil
+}
+
+// lacks says whether the kept fill u may be of an order of the fief that doesn't have
+// it.
+func (l *BudgetLedger) lacks(ctx context.Context, fief fiefs.ID, u *UnbookedFill) (bool, error) {
+	kept, err := l.store.Unresolved(ctx, fief)
+	if err != nil {
+		return false, fmt.Errorf("reading the kept fills: %w", err)
+	}
+	return slices.Contains(kept, KeptName{Fill: u.Fill.ID, Intent: u.Intent.ID, Order: u.Order.BrokerID, Account: u.Order.Account}), nil
+}
+
 // stopActive suspends the fief, which the caller holds, if it is active: a fill of
 // its orders isn't in its books, so what they say it may spend is wrong. It returns
 // an empty outcome otherwise, also for a fief whose row is gone.
@@ -128,12 +177,47 @@ func (l *BudgetLedger) stopActive(ctx context.Context, fief fiefs.ID) (Outcome, 
 	return l.Suspend(ctx, fief, fiefs.SuspensionReconciliation)
 }
 
-// holdFor locks the fief and gives u its intent, or its ID and its fief alone when
-// it can't be read.
-func (l *BudgetLedger) holdFor(ctx context.Context, u *UnbookedFill, fief fiefs.ID) error {
-	if _, err := l.fiefs.Lock(ctx, fief); err != nil && !unreadable(err) {
-		return fmt.Errorf("locking the fief: %w", err)
+// holdAll locks the fief, unless it is empty, and every fief that has the order u names,
+// and returns them. It takes them in the order of their IDs, as whoever locks several
+// does, so that two reports that cross never wait for each other. It gives u its intent
+// (readIntent).
+func (l *BudgetLedger) holdAll(ctx context.Context, u *UnbookedFill, fief fiefs.ID) ([]fiefs.ID, error) {
+	ids, err := l.store.Owners(ctx, &u.Order)
+	if err != nil {
+		return nil, fmt.Errorf("finding the order's fief: %w", err)
 	}
+	if fief != "" {
+		ids = append(ids, fief)
+	}
+	slices.Sort(ids)
+	ids = slices.Compact(ids)
+	for _, id := range ids {
+		if _, err := l.fiefs.Lock(ctx, id); err != nil && !unreadable(err) {
+			return nil, fmt.Errorf("locking the fief: %w", err)
+		}
+	}
+	if fief == "" {
+		return ids, nil
+	}
+	return ids, l.readIntent(ctx, u, fief)
+}
+
+// checkOwner fails with errOthersOrder when another fief than the one held has the order
+// o: that one can only be held before it (holdAll).
+func (l *BudgetLedger) checkOwner(ctx context.Context, held fiefs.ID, o *execution.Order) error {
+	owners, err := l.store.Owners(ctx, o)
+	if err != nil {
+		return fmt.Errorf("finding the order's fief: %w", err)
+	}
+	if slices.ContainsFunc(owners, func(id fiefs.ID) bool { return id != held }) {
+		return errOthersOrder
+	}
+	return nil
+}
+
+// readIntent gives u its intent, of the fief, or its ID and its fief alone when it can't
+// be read.
+func (l *BudgetLedger) readIntent(ctx context.Context, u *UnbookedFill, fief fiefs.ID) error {
 	id := u.Intent.ID
 	p, err := l.store.Intent(ctx, id)
 	if err != nil && !unreadable(err) {

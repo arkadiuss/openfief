@@ -1,6 +1,7 @@
 package app
 
 import (
+	"errors"
 	"sync"
 
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
@@ -14,6 +15,9 @@ type killRuns struct {
 	// last is each scope's newest run that isn't over.
 	last map[fiefsapp.Scope]*killRun
 }
+
+// errAbandoned reports that whoever did the work for others didn't come to its end.
+var errAbandoned = errors.New("the work was abandoned")
 
 // killRun is one time through all that a scope's kills leave to do.
 type killRun struct {
@@ -58,7 +62,8 @@ func (k *killRuns) next(scope fiefsapp.Scope, recorded bool, told *telling) (*ki
 	return run, true
 }
 
-// do does the work of the run once the one before it is over.
+// do does the work of the run once the one before it is over. When the work panics, the
+// others who wait for it get errAbandoned.
 func (k *killRuns) do(scope fiefsapp.Scope, run *killRun, work func(*killRun) error) {
 	if run.before != nil {
 		<-run.before.done
@@ -74,5 +79,6 @@ func (k *killRuns) do(scope fiefsapp.Scope, run *killRun, work func(*killRun) er
 		}
 		close(run.done)
 	}()
+	run.err = errAbandoned
 	run.err = work(run)
 }

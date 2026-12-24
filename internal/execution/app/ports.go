@@ -182,11 +182,16 @@ type Listings interface {
 	Unrouted(ctx context.Context, fief fiefs.ID) ([]execution.IntentID, error)
 	// OpenOrders returns the fief's orders that may still be filled.
 	OpenOrders(ctx context.Context, fief fiefs.ID) (OpenOrders, error)
+	// Owners returns the fiefs that have the order o, by its broker ID and account, in no
+	// certain order: more than one when o names no account, and none when it has no
+	// broker ID.
+	Owners(ctx context.Context, o *execution.Order) ([]fiefs.ID, error)
 	// Unresolved returns the kept fills that may be the fief's and that its books lack:
 	// those kept under it, but for those the account took (WhyOutsideFief), and those
 	// kept elsewhere whose report named one of its orders, by the broker's ID and
 	// account. One is done once it is booked, on another report, for the intent or to
-	// the order it named.
+	// the order it named, which one that named no account did only when a single account
+	// has an order of that broker ID.
 	Unresolved(ctx context.Context, fief fiefs.ID) ([]KeptName, error)
 }
 
@@ -327,8 +332,10 @@ type Outcome struct {
 	// (UnbookedFill), and is empty for one that was booked. The caller raises an
 	// attention item (D-247), and for WhyUnreadable has the rows repaired and then
 	// calls BudgetLedger.BookKept. Fief is empty but for WhyOutsideFief and
-	// WhyUnexplained, and once the fill suspended the fief: every fill kept for
-	// another reason than WhyOutsideFief and WhyUnknownIntent does, since the fief's
-	// books then miss what the broker did.
+	// WhyUnexplained, and once the fill suspended the fief of the intent it named: every
+	// fill kept for another reason than WhyOutsideFief and WhyUnknownIntent does, since
+	// the fief's books then miss what the broker did. One that named another fief's
+	// order suspends that fief too, also for WhyUnknownIntent: the lists have its
+	// intents and orders as well then, and its own event says it is suspended.
 	Unbooked Why
 }

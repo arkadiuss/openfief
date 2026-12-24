@@ -102,6 +102,34 @@ func TestFillKeptElsewhereHasItsOrderComparedOn(t *testing.T) {
 	}
 }
 
+// TestMisreportedFillCancelsTheOrdersOfTheFiefItNames has a late fill of fief-1's order
+// reported for an intent of fief-2, and for one nobody has: fief-1's other order is
+// cancelled at the broker as soon as the fill is kept.
+func TestMisreportedFillCancelsTheOrdersOfTheFiefItNames(t *testing.T) {
+	t.Parallel()
+	for intent, left := range map[string]int{"buy-2": 0, "nobody's": 1} {
+		t.Run(intent, func(t *testing.T) {
+			t.Parallel()
+			f := newGatewayFixture(t)
+			order := f.agreedOn(t, 0, true, "released cancelled 0")
+			f.trading(t, "fief-2")
+			for id, fief := range map[string]fiefs.ID{"open-1": "fief-1", "buy-2": "fief-2"} {
+				noErr(t, "placing", f.gateway.Place(t.Context(), f.routed(t, fief, id, execution.SideBuy, 1)))
+			}
+			f.run(t)
+			f.wantBroker(t, 3, 2)
+			wrong := f.reported(t, order, &execution.Fill{ID: "exec-late", Quantity: quantity(10), Price: zloty(t, "100"), Fee: zloty(t, "1"), At: f.at})
+			wrong.Ref = ref("fief-2", intent)
+			f.conn.Report(wrong)
+			noErr(t, "booking", f.gateway.ReceiveEvents(t.Context()))
+			f.wantBroker(t, 3, left)
+			f.wantFief(t, "fief-1", fiefs.StateSuspended, fiefs.SuspensionReconciliation)
+			f.run(t)
+			f.want(t, "open-1", "released cancelled 0")
+		})
+	}
+}
+
 // TestOrderWithAKeptFillIsNotSettledByTheOwner has the broker forget an order that a
 // kept fill is of, though the account holds nothing more than the books.
 func TestOrderWithAKeptFillIsNotSettledByTheOwner(t *testing.T) {

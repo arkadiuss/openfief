@@ -209,9 +209,13 @@ func (g *Gateway) book(ctx context.Context) error {
 	)
 	for i := range waiting {
 		r := &waiting[i]
-		fief, err := g.bookUnless(ctx, r, busy)
+		fief, outcome, err := g.bookUnless(ctx, r, busy)
 		if err != nil {
 			failed = append(failed, fmt.Errorf("booking an event of intent %q: %w", r.Intent, err))
+		}
+		if outcome == OutcomeKept {
+			// It may have stopped another fief too, whose order it names: look at them all.
+			touched = append(touched, "")
 		}
 		switch {
 		case fief == "":
@@ -225,13 +229,14 @@ func (g *Gateway) book(ctx context.Context) error {
 }
 
 // bookUnless books the event unless its fief is one of the busy, and returns the
-// fief, or none when it left the event alone or it has none.
-func (g *Gateway) bookUnless(ctx context.Context, r *Received, busy []fiefs.ID) (fiefs.ID, error) {
+// fief, or none when it left the event alone or it has none, and what became of it.
+func (g *Gateway) bookUnless(ctx context.Context, r *Received, busy []fiefs.ID) (fiefs.ID, EventOutcome, error) {
 	fief, err := g.fiefOf(ctx, r)
 	if err != nil || slices.Contains(busy, fief) {
-		return "", err
+		return "", "", err
 	}
-	return fief, g.bookOne(ctx, r)
+	outcome, err := g.bookOne(ctx, r)
+	return fief, outcome, err
 }
 
 // bookOne books one event, records what became of it, and does what follows: the
@@ -241,9 +246,9 @@ func (g *Gateway) bookUnless(ctx context.Context, r *Received, busy []fiefs.ID) 
 // A fill is never refused: receive lets none through that is no fill, and the ledger
 // keeps what it can't book. So whatever error a fill meets, it isn't stored yet, also
 // when the error says too why it wasn't booked.
-func (g *Gateway) bookOne(ctx context.Context, r *Received) error {
+func (g *Gateway) bookOne(ctx context.Context, r *Received) (EventOutcome, error) {
 	if err := g.bookKept(ctx, r); err != nil {
-		return err
+		return "", err
 	}
 	outcome, err := g.toLedger(ctx, r)
 	switch {
@@ -252,12 +257,12 @@ func (g *Gateway) bookOne(ctx context.Context, r *Received) error {
 	case r.Kind != EventFill && refused(err):
 		outcome = OutcomeRefused
 	case err != nil:
-		return err
+		return "", err
 	}
 	if bad := g.follow(ctx, r, outcome); bad != nil {
-		return bad
+		return outcome, bad
 	}
-	return g.finish(ctx, r, outcome)
+	return outcome, g.finish(ctx, r, outcome)
 }
 
 // fiefOf returns the fief of the event's intent, empty when it has none.
@@ -308,7 +313,7 @@ func (g *Gateway) finish(ctx context.Context, r *Received, outcome EventOutcome)
 }
 
 // haltedBy has the orders cancelled of those of the fiefs that are halted, as a
-// fill that breaches leaves its fief.
+// fill that breaches leaves its fief. An empty ID stands for every fief.
 func (g *Gateway) haltedBy(ctx context.Context, touched []fiefs.ID) error {
 	var (
 		failed []error
@@ -319,8 +324,10 @@ func (g *Gateway) haltedBy(ctx context.Context, touched []fiefs.ID) error {
 		if err != nil {
 			failed = append(failed, fmt.Errorf("looking for a halt: %w", err))
 		}
-		if len(found) > 0 {
-			halted = append(halted, fief)
+		for i := range found {
+			if id := found[i].Fief; !slices.Contains(halted, id) {
+				halted = append(halted, id)
+			}
 		}
 	}
 	return errors.Join(append(failed, g.stopFiefs(ctx, halted))...)

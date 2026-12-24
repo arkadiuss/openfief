@@ -6,7 +6,7 @@
 -- one's never is. When any other order gets the ID it may be another fill, so what 0001_execution.sql says of that holds
 -- no longer. Until it is done its order isn't settled, and its fief is neither approved again, handed over nor closed.
 -- That is so wherever it was kept: under the order's own fief, another one or none. One that named no account counts for
--- the order it named on any.
+-- the order it named on any, and is done by a booking to that order only when a single account has one of that ID.
 ALTER TABLE execution.unbooked_fill
     DROP CONSTRAINT unbooked_fill_why_check,
     DROP CONSTRAINT unbooked_fill_names_time,

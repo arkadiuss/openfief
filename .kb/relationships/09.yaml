@@ -1441,3 +1441,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0e402829f639
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-pools-test-testkillsthatshareabandonedworkfail
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T03:54:25.333Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39fbdf3dc04a
