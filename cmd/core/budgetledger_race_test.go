@@ -189,7 +189,7 @@ func TestNoFiefEscapesAKill(t *testing.T) {
 			ids[i] = fiefs.ID(fmt.Sprintf("fief-%d-%d", run, i))
 			if i < each {
 				f.propose(t, ids[i], "5000")
-				noErr(t, "approving", f.fiefs.Approve(t.Context(), ids[i], terms(fiefs.ModeAutotrade)))
+				noErr(t, "approving", f.fiefs.ApproveWithRules(t.Context(), ids[i], terms(fiefs.ModeAutotrade), f.rules(t, func(*fiefs.RuleSpec) {})))
 				continue
 			}
 			f.open(t, ids[i], "5000", fiefs.ModeAutotrade)

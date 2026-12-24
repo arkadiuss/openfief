@@ -1469,3 +1469,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-583b79496823
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrules-test-testlooseningneedsanapprovalusedonce
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:49:31.770Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aec2b78fa15f
+  - type: executable_for
+    from: SYM-m1-execution-scope-test-change
+    to: TEST-execution-scope
+    created_at: 2026-12-24T15:55:30.984Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4336542ec3dd
+  - type: covered_by
+    from: SYM-m1-fiefs-rulesetchange-ruleset-checkfor
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T16:07:05.798Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12b0c80b6210
+  - type: implements
+    from: SYM-m1-fiefs-rulesetchange-ruleset-checkfor
+    to: REQ-fiefs-rule-set
+    created_at: 2026-12-24T16:07:05.976Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ceeca28181a5

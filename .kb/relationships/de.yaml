@@ -1378,3 +1378,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-da687165a9be
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefprices-connectorprices-latestprice
+    to: TEST-core-connector-prices
+    created_at: 2026-12-24T15:48:24.045Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7b7487a17e7
+  - type: implements
+    from: SYM-m1-cmd-core-fiefprices-connectorprices-latestprice
+    to: REQ-execution-latest-price
+    created_at: 2026-12-24T15:48:24.128Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2f11accd8b1
+  - type: covered_by
+    from: SYM-m1-execution-app-fiefrules-newfiefrules
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:52:23.346Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73ba3ea42867
+  - type: implements
+    from: SYM-m1-execution-app-fiefrules-newfiefrules
+    to: REQ-execution-fief-scope-rules
+    created_at: 2026-12-24T15:52:23.486Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-252ac5924881
+  - type: covered_by
+    from: SYM-m1-execution-app-fiefrules-newmarketdata
+    to: TEST-execution-market-data
+    created_at: 2026-12-24T15:53:33.854Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb53a50dcc2c
+  - type: implements
+    from: SYM-m1-execution-app-fiefrules-newmarketdata
+    to: REQ-execution-latest-price
+    created_at: 2026-12-24T15:53:33.918Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-376805b1c858

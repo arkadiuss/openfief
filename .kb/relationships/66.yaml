@@ -1287,3 +1287,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-00fd1af69e59
+  - type: executable_for
+    from: SYM-m1-execution-latestprice-test-testquoteatofnoquote
+    to: TEST-execution-latest-price
+    created_at: 2026-12-24T15:54:26.518Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4332123aa3e5
+  - type: covered_by
+    from: SYM-m1-fiefs-ruleset-wholesecond
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T16:03:22.574Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39edf845a876
+  - type: implements
+    from: SYM-m1-fiefs-ruleset-wholesecond
+    to: REQ-fiefs-rule-set
+    created_at: 2026-12-24T16:03:22.628Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e3b6283c913

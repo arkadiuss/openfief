@@ -1329,3 +1329,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-38ea29c313b5
+  - type: covered_by
+    from: SYM-m1-execution-app-fiefrules-fiefrules-policyversion
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:52:42.703Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-047934526d70
+  - type: implements
+    from: SYM-m1-execution-app-fiefrules-fiefrules-policyversion
+    to: REQ-execution-fief-scope-rules
+    created_at: 2026-12-24T15:52:42.819Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78117cc66f66

@@ -1133,3 +1133,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3b8b3ff3b32e
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrules-test-ruledsources-policy
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:48:47.526Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-296ccd792bd5
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrules-test-ruledsources-policyversion
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:48:59.311Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-525263e50fb3
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrules-test-testnoquoteneverpasses
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:50:23.319Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54003e7d236c

@@ -1441,3 +1441,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3a1a247caa51
+  - type: covered_by
+    from: SYM-m1-fiefs-rulesetchange-ruleset-tightened
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T16:06:16.128Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2dc7ed0d6d20
+  - type: implements
+    from: SYM-m1-fiefs-rulesetchange-ruleset-tightened
+    to: REQ-fiefs-rule-set
+    created_at: 2026-12-24T16:06:16.270Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18b724afc093

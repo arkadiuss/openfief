@@ -137,7 +137,7 @@ func (l *BudgetLedger) rulebook(ctx context.Context, fief fiefs.ID, in ledger.In
 	if err != nil {
 		return nil, fmt.Errorf("%w: reading the rules: %w", ErrUnavailable, err)
 	}
-	policy, err := execution.NewPolicy(set.Version, set.Params)
+	policy, err := execution.NewFiefPolicy(set.Version, set.Params)
 	if err != nil {
 		return nil, fmt.Errorf("%w: reading the rules: %w", ErrUnavailable, err)
 	}

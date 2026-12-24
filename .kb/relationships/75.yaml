@@ -1399,3 +1399,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bf83d7f2e324
+  - type: verified_by
+    from: SCEN-execution-latest-price
+    to: TEST-execution-latest-price
+    created_at: 2026-12-24T15:47:23.164Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-716b9430842b
+  - type: verified_by
+    from: SCEN-execution-latest-price
+    to: TEST-execution-market-data
+    created_at: 2026-12-24T15:47:23.399Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d829adb9a8e
+  - type: verified_by
+    from: SCEN-execution-latest-price
+    to: TEST-core-connector-prices
+    created_at: 2026-12-24T15:47:23.531Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84f1637fe5db
+  - type: verified_by
+    from: SCEN-execution-latest-price
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:47:23.673Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-943e9a9259e7

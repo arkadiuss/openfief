@@ -1133,3 +1133,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1c4508973056
+  - type: covered_by
+    from: SYM-m1-execution-latestprice-wellformed
+    to: TEST-execution-latest-price
+    created_at: 2026-12-24T15:55:06.474Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d65d3cd3e91a
+  - type: implements
+    from: SYM-m1-execution-latestprice-wellformed
+    to: REQ-execution-latest-price
+    created_at: 2026-12-24T15:55:06.562Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cdce859ff57e

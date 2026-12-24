@@ -1441,3 +1441,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-076310b35187
+  - type: executable_for
+    from: SYM-m1-execution-app-fiefrules-test-market-now
+    to: TEST-execution-market-data
+    created_at: 2026-12-24T15:51:31.236Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7635474ff0e

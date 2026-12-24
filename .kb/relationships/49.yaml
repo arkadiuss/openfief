@@ -1147,3 +1147,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-899c52378a64
+  - type: covered_by
+    from: SYM-m1-fiefs-ruleset-ruleset-currency
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T16:04:06.417Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d999148270b
+  - type: implements
+    from: SYM-m1-fiefs-ruleset-ruleset-currency
+    to: REQ-fiefs-rule-set
+    created_at: 2026-12-24T16:04:06.558Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cadecdd70f5a

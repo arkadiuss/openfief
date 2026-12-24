@@ -303137,3 +303137,1478 @@ symbols:
         target: TEST-core-gateway-missing-account
       - type: implements
         target: REQ-execution-gateway-stored-account
+  - id: SYM-m1-cmd-core-budgetledger-test-ledgerfixture-rules
+    title: ledgerFixture.rules
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:47:26.137Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules
+  - id: SYM-m1-cmd-core-fiefprices-test-quoteof
+    title: quoteOf
+    status: active
+    sourceFile: cmd/core/fiefprices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:47:35.692Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-connector-prices
+  - id: SYM-m1-cmd-core-fiefprices-test-quoteof-quote
+    title: quoteOf.Quote
+    status: active
+    sourceFile: cmd/core/fiefprices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:47:43.523Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-connector-prices
+  - id: SYM-m1-cmd-core-fiefprices-test-testconnectorprices
+    title: TestConnectorPrices
+    status: active
+    sourceFile: cmd/core/fiefprices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:47:50.691Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-connector-prices
+  - id: SYM-m1-cmd-core-fiefprices-quoteasker
+    title: quoteAsker
+    status: active
+    sourceFile: cmd/core/fiefprices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:47:58.916Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-connector-prices
+      - type: implements
+        target: REQ-execution-latest-price
+  - id: SYM-m1-cmd-core-fiefprices-connectorprices
+    title: connectorPrices
+    status: active
+    sourceFile: cmd/core/fiefprices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:48:07.128Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-connector-prices
+      - type: implements
+        target: REQ-execution-latest-price
+  - id: SYM-m1-cmd-core-fiefprices-connectorprices-latestprice
+    title: connectorPrices.LatestPrice
+    status: active
+    sourceFile: cmd/core/fiefprices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:48:17.565Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-connector-prices
+      - type: implements
+        target: REQ-execution-latest-price
+  - id: SYM-m1-cmd-core-fiefrules-test-ruledsources
+    title: ruledSources
+    status: active
+    sourceFile: cmd/core/fiefrules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:48:28.704Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules
+  - id: SYM-m1-cmd-core-fiefrules-test-ruledsources-policy
+    title: ruledSources.Policy
+    status: active
+    sourceFile: cmd/core/fiefrules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:48:41.080Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules
+  - id: SYM-m1-cmd-core-fiefrules-test-ruledsources-policyversion
+    title: ruledSources.PolicyVersion
+    status: active
+    sourceFile: cmd/core/fiefrules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:48:52.935Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules
+  - id: SYM-m1-cmd-core-fiefrules-test-newruledfixture
+    title: newRuledFixture
+    status: active
+    sourceFile: cmd/core/fiefrules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:49:02.964Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules
+  - id: SYM-m1-cmd-core-fiefrules-test-ledgerfixture-wantrejected
+    title: ledgerFixture.wantRejected
+    status: active
+    sourceFile: cmd/core/fiefrules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:49:10.996Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules
+  - id: SYM-m1-cmd-core-fiefrules-test-testfiefisjudgedbyitsruleset
+    title: TestFiefIsJudgedByItsRuleSet
+    status: active
+    sourceFile: cmd/core/fiefrules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:49:19.273Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules
+  - id: SYM-m1-cmd-core-fiefrules-test-testlooseningneedsanapprovalusedonce
+    title: TestLooseningNeedsAnApprovalUsedOnce
+    status: active
+    sourceFile: cmd/core/fiefrules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:49:27.232Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules
+  - id: SYM-m1-cmd-core-fiefrules-test-testscopeexpires
+    title: TestScopeExpires
+    status: active
+    sourceFile: cmd/core/fiefrules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:49:35.695Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules
+  - id: SYM-m1-cmd-core-fiefrules-test-testnoactivationwithoutapprovedrules
+    title: TestNoActivationWithoutApprovedRules
+    status: active
+    sourceFile: cmd/core/fiefrules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:49:45.633Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules
+  - id: SYM-m1-cmd-core-fiefrules-test-testapprovewithrulestakesallornothing
+    title: TestApproveWithRulesTakesAllOrNothing
+    status: active
+    sourceFile: cmd/core/fiefrules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:49:54.807Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules
+  - id: SYM-m1-cmd-core-fiefrules-test-testnointentwithoutaruleset
+    title: TestNoIntentWithoutARuleSet
+    status: active
+    sourceFile: cmd/core/fiefrules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:50:05.154Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules
+  - id: SYM-m1-cmd-core-fiefrules-test-testnoquoteneverpasses
+    title: TestNoQuoteNeverPasses
+    status: active
+    sourceFile: cmd/core/fiefrules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:50:16.984Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules
+  - id: SYM-m1-cmd-core-fiefrules-test-testrulesetsarekept
+    title: TestRuleSetsAreKept
+    status: active
+    sourceFile: cmd/core/fiefrules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:50:30.069Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules
+  - id: SYM-m1-execution-app-fiefrules-test-market
+    title: market
+    status: active
+    sourceFile: internal/execution/app/fiefrules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:50:42.073Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-execution-market-data
+  - id: SYM-m1-execution-app-fiefrules-test-market-latestprice
+    title: market.LatestPrice
+    status: active
+    sourceFile: internal/execution/app/fiefrules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:50:52.882Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-market-data
+  - id: SYM-m1-execution-app-fiefrules-test-market-sessions
+    title: market.Sessions
+    status: active
+    sourceFile: internal/execution/app/fiefrules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:51:05.282Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-market-data
+  - id: SYM-m1-execution-app-fiefrules-test-market-turnover
+    title: market.Turnover
+    status: active
+    sourceFile: internal/execution/app/fiefrules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:51:16.540Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-market-data
+  - id: SYM-m1-execution-app-fiefrules-test-market-now
+    title: market.Now
+    status: active
+    sourceFile: internal/execution/app/fiefrules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:51:26.338Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-market-data
+  - id: SYM-m1-execution-app-fiefrules-test-market-fail
+    title: market.fail
+    status: active
+    sourceFile: internal/execution/app/fiefrules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:51:35.957Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-market-data
+  - id: SYM-m1-execution-app-fiefrules-test-testmarketdataneverguesses
+    title: TestMarketDataNeverGuesses
+    status: active
+    sourceFile: internal/execution/app/fiefrules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:51:45.199Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-market-data
+  - id: SYM-m1-execution-app-fiefrules-rulesets
+    title: RuleSets
+    status: active
+    sourceFile: internal/execution/app/fiefrules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:51:55.363Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules
+      - type: implements
+        target: REQ-execution-fief-scope-rules
+  - id: SYM-m1-execution-app-fiefrules-fiefrules
+    title: FiefRules
+    status: active
+    sourceFile: internal/execution/app/fiefrules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:52:06.079Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules
+      - type: implements
+        target: REQ-execution-fief-scope-rules
+  - id: SYM-m1-execution-app-fiefrules-newfiefrules
+    title: NewFiefRules
+    status: active
+    sourceFile: internal/execution/app/fiefrules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:52:16.888Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules
+      - type: implements
+        target: REQ-execution-fief-scope-rules
+  - id: SYM-m1-execution-app-fiefrules-fiefrules-policy
+    title: FiefRules.Policy
+    status: active
+    sourceFile: internal/execution/app/fiefrules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:52:27.979Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules
+      - type: implements
+        target: REQ-execution-fief-scope-rules
+  - id: SYM-m1-execution-app-fiefrules-fiefrules-policyversion
+    title: FiefRules.PolicyVersion
+    status: active
+    sourceFile: internal/execution/app/fiefrules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:52:37.148Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules
+      - type: implements
+        target: REQ-execution-fief-scope-rules
+  - id: SYM-m1-execution-app-fiefrules-latestprices
+    title: LatestPrices
+    status: active
+    sourceFile: internal/execution/app/fiefrules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:52:47.627Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-market-data
+      - type: implements
+        target: REQ-execution-latest-price
+  - id: SYM-m1-execution-app-fiefrules-calendars
+    title: Calendars
+    status: active
+    sourceFile: internal/execution/app/fiefrules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:52:59.093Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-market-data
+      - type: implements
+        target: REQ-execution-latest-price
+  - id: SYM-m1-execution-app-fiefrules-turnovers
+    title: Turnovers
+    status: active
+    sourceFile: internal/execution/app/fiefrules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:53:08.660Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-market-data
+      - type: implements
+        target: REQ-execution-latest-price
+  - id: SYM-m1-execution-app-fiefrules-marketdata
+    title: MarketData
+    status: active
+    sourceFile: internal/execution/app/fiefrules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:53:18.040Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-market-data
+      - type: implements
+        target: REQ-execution-latest-price
+  - id: SYM-m1-execution-app-fiefrules-newmarketdata
+    title: NewMarketData
+    status: active
+    sourceFile: internal/execution/app/fiefrules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:53:27.392Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-market-data
+      - type: implements
+        target: REQ-execution-latest-price
+  - id: SYM-m1-execution-app-fiefrules-marketdata-market
+    title: MarketData.Market
+    status: active
+    sourceFile: internal/execution/app/fiefrules.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:53:38.485Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-market-data
+      - type: implements
+        target: REQ-execution-latest-price
+  - id: SYM-m1-execution-latestprice-test-day
+    title: day
+    status: active
+    sourceFile: internal/execution/latestprice_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:53:48.713Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-latest-price
+  - id: SYM-m1-execution-latestprice-test-at
+    title: at
+    status: active
+    sourceFile: internal/execution/latestprice_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:53:57.046Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-latest-price
+  - id: SYM-m1-execution-latestprice-test-sessionson
+    title: sessionsOn
+    status: active
+    sourceFile: internal/execution/latestprice_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:54:05.343Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-latest-price
+  - id: SYM-m1-execution-latestprice-test-testquoteat
+    title: TestQuoteAt
+    status: active
+    sourceFile: internal/execution/latestprice_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:54:13.851Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-latest-price
+  - id: SYM-m1-execution-latestprice-test-testquoteatofnoquote
+    title: TestQuoteAtOfNoQuote
+    status: active
+    sourceFile: internal/execution/latestprice_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:54:22.028Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-latest-price
+  - id: SYM-m1-execution-latestprice-latestprice
+    title: LatestPrice
+    status: active
+    sourceFile: internal/execution/latestprice.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:54:29.898Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-latest-price
+      - type: implements
+        target: REQ-execution-latest-price
+  - id: SYM-m1-execution-latestprice-tradingsession
+    title: TradingSession
+    status: active
+    sourceFile: internal/execution/latestprice.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:54:38.359Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-latest-price
+      - type: implements
+        target: REQ-execution-latest-price
+  - id: SYM-m1-execution-latestprice-quoteat
+    title: QuoteAt
+    status: active
+    sourceFile: internal/execution/latestprice.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:54:46.554Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-latest-price
+      - type: implements
+        target: REQ-execution-latest-price
+  - id: SYM-m1-execution-latestprice-latestprice-usable
+    title: LatestPrice.usable
+    status: active
+    sourceFile: internal/execution/latestprice.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:54:54.605Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-latest-price
+      - type: implements
+        target: REQ-execution-latest-price
+  - id: SYM-m1-execution-latestprice-wellformed
+    title: wellFormed
+    status: active
+    sourceFile: internal/execution/latestprice.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:55:02.350Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-latest-price
+      - type: implements
+        target: REQ-execution-latest-price
+  - id: SYM-m1-execution-scope-test-scopedrules
+    title: scopedRules
+    status: active
+    sourceFile: internal/execution/scope_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:55:10.739Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-scope
+  - id: SYM-m1-execution-scope-test-testfiefpolicyreadstheruleset
+    title: TestFiefPolicyReadsTheRuleSet
+    status: active
+    sourceFile: internal/execution/scope_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:55:18.446Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-scope
+  - id: SYM-m1-execution-scope-test-change
+    title: change
+    status: active
+    sourceFile: internal/execution/scope_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:55:26.595Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-scope
+  - id: SYM-m1-execution-scope-test-ruled
+    title: ruled
+    status: active
+    sourceFile: internal/execution/scope_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:55:35.092Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-scope
+  - id: SYM-m1-execution-scope-test-isinof
+    title: isinOf
+    status: active
+    sourceFile: internal/execution/scope_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:55:43.826Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-scope
+  - id: SYM-m1-execution-scope-test-testfiefpolicyneedseveryrule
+    title: TestFiefPolicyNeedsEveryRule
+    status: active
+    sourceFile: internal/execution/scope_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:55:51.509Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-scope
+  - id: SYM-m1-execution-scope-test-testscopenotionalinanothercurrency
+    title: TestScopeNotionalInAnotherCurrency
+    status: active
+    sourceFile: internal/execution/scope_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:55:58.461Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-scope
+  - id: SYM-m1-execution-scope-test-testpolicyversionnamestherulesetandtherules
+    title: TestPolicyVersionNamesTheRuleSetAndTheRules
+    status: active
+    sourceFile: internal/execution/scope_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:56:05.938Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-scope
+  - id: SYM-m1-execution-scope-scoperules
+    title: scopeRules
+    status: active
+    sourceFile: internal/execution/scope.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:56:13.695Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-scope
+      - type: implements
+        target: REQ-execution-fief-scope-rules
+  - id: SYM-m1-execution-scope-newfiefpolicy
+    title: NewFiefPolicy
+    status: active
+    sourceFile: internal/execution/scope.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:56:21.548Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-scope
+      - type: implements
+        target: REQ-execution-fief-scope-rules
+  - id: SYM-m1-execution-scope-paramsof
+    title: ParamsOf
+    status: active
+    sourceFile: internal/execution/scope.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:56:29.690Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-scope
+      - type: implements
+        target: REQ-execution-fief-scope-rules
+  - id: SYM-m1-execution-scope-policyversion
+    title: PolicyVersion
+    status: active
+    sourceFile: internal/execution/scope.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:56:38.299Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-scope
+      - type: implements
+        target: REQ-execution-fief-scope-rules
+  - id: SYM-m1-execution-scope-scopeside
+    title: scopeSide
+    status: active
+    sourceFile: internal/execution/scope.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:56:47.391Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-scope
+      - type: implements
+        target: REQ-execution-fief-scope-rules
+  - id: SYM-m1-execution-scope-scopenotional
+    title: scopeNotional
+    status: active
+    sourceFile: internal/execution/scope.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:56:56.697Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-scope
+      - type: implements
+        target: REQ-execution-fief-scope-rules
+  - id: SYM-m1-execution-scope-scopeexpiry
+    title: scopeExpiry
+    status: active
+    sourceFile: internal/execution/scope.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:57:06.098Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-scope
+      - type: implements
+        target: REQ-execution-fief-scope-rules
+  - id: SYM-m1-fiefs-app-rulesets-storedruleset
+    title: StoredRuleSet
+    status: active
+    sourceFile: internal/fiefs/app/rulesets.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:57:17.989Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules
+      - type: implements
+        target: REQ-fiefs-rule-set-approved
+  - id: SYM-m1-fiefs-app-rulesets-rulesets
+    title: RuleSets
+    status: active
+    sourceFile: internal/fiefs/app/rulesets.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:57:26.934Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules
+      - type: implements
+        target: REQ-fiefs-rule-set-approved
+  - id: SYM-m1-fiefs-app-rulesets-fiefs-ruleset
+    title: Fiefs.RuleSet
+    status: active
+    sourceFile: internal/fiefs/app/rulesets.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:57:37.628Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules
+      - type: implements
+        target: REQ-fiefs-rule-set-approved
+  - id: SYM-m1-fiefs-app-rulesets-fiefs-approvewithrules
+    title: Fiefs.ApproveWithRules
+    status: active
+    sourceFile: internal/fiefs/app/rulesets.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:57:47.672Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules
+      - type: implements
+        target: REQ-fiefs-rule-set-approved
+  - id: SYM-m1-fiefs-app-rulesets-fiefs-approvedrules
+    title: Fiefs.approvedRules
+    status: active
+    sourceFile: internal/fiefs/app/rulesets.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:57:58.215Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules
+      - type: implements
+        target: REQ-fiefs-rule-set-approved
+  - id: SYM-m1-fiefs-app-rulesets-fiefs-addrules
+    title: Fiefs.addRules
+    status: active
+    sourceFile: internal/fiefs/app/rulesets.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:58:08.189Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules
+      - type: implements
+        target: REQ-fiefs-rule-set-approved
+  - id: SYM-m1-fiefs-app-rulesets-fiefs-addruleset
+    title: Fiefs.addRuleSet
+    status: active
+    sourceFile: internal/fiefs/app/rulesets.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:58:16.673Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules
+      - type: implements
+        target: REQ-fiefs-rule-set-approved
+  - id: SYM-m1-fiefs-app-rulesets-fiefs-hasapprovedrules
+    title: Fiefs.hasApprovedRules
+    status: active
+    sourceFile: internal/fiefs/app/rulesets.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:58:24.781Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules
+      - type: implements
+        target: REQ-fiefs-rule-set-approved
+  - id: SYM-m1-fiefs-app-rulesets-fiefs-changerules
+    title: Fiefs.changeRules
+    status: active
+    sourceFile: internal/fiefs/app/rulesets.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:23:42.490Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules
+      - type: implements
+        target: REQ-fiefs-rule-set-approved
+  - id: SYM-m1-fiefs-app-rulesets-fiefs-tightenrules
+    title: Fiefs.TightenRules
+    status: active
+    sourceFile: internal/fiefs/app/rulesets.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:58:40.718Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules
+      - type: implements
+        target: REQ-fiefs-rule-set-approved
+  - id: SYM-m1-fiefs-postgres-ruleset-rulesetrow
+    title: ruleSetRow
+    status: active
+    sourceFile: internal/fiefs/postgres/ruleset.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:58:54.853Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules
+      - type: implements
+        target: REQ-fiefs-rule-set-approved
+  - id: SYM-m1-fiefs-postgres-ruleset-store-ruleset
+    title: Store.RuleSet
+    status: active
+    sourceFile: internal/fiefs/postgres/ruleset.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:59:01.969Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules
+      - type: implements
+        target: REQ-fiefs-rule-set-approved
+  - id: SYM-m1-fiefs-postgres-ruleset-rulesetrow-rules
+    title: ruleSetRow.rules
+    status: active
+    sourceFile: internal/fiefs/postgres/ruleset.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:59:09.102Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules
+      - type: implements
+        target: REQ-fiefs-rule-set-approved
+  - id: SYM-m1-fiefs-postgres-ruleset-store-rulesetversion
+    title: Store.RuleSetVersion
+    status: active
+    sourceFile: internal/fiefs/postgres/ruleset.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:59:16.123Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules
+      - type: implements
+        target: REQ-fiefs-rule-set-approved
+  - id: SYM-m1-fiefs-postgres-ruleset-store-addruleset
+    title: Store.AddRuleSet
+    status: active
+    sourceFile: internal/fiefs/postgres/ruleset.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:59:25.573Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules
+      - type: implements
+        target: REQ-fiefs-rule-set-approved
+  - id: SYM-m1-fiefs-ruleset-test-isin
+    title: isin
+    status: active
+    sourceFile: internal/fiefs/ruleset_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:59:38.191Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-rule-set
+  - id: SYM-m1-fiefs-ruleset-test-rulespec
+    title: ruleSpec
+    status: active
+    sourceFile: internal/fiefs/ruleset_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T15:59:50.836Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-rule-set
+  - id: SYM-m1-fiefs-ruleset-test-ruleset
+    title: ruleSet
+    status: active
+    sourceFile: internal/fiefs/ruleset_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:00:02.637Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-rule-set
+  - id: SYM-m1-fiefs-ruleset-test-same
+    title: same
+    status: active
+    sourceFile: internal/fiefs/ruleset_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:00:14.077Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-rule-set
+  - id: SYM-m1-fiefs-ruleset-test-testrulesetneedseveryparameterinrange
+    title: TestRuleSetNeedsEveryParameterInRange
+    status: active
+    sourceFile: internal/fiefs/ruleset_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:00:24.553Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-rule-set
+  - id: SYM-m1-fiefs-ruleset-test-testrulesetcanonical
+    title: TestRuleSetCanonical
+    status: active
+    sourceFile: internal/fiefs/ruleset_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:00:36.818Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-rule-set
+  - id: SYM-m1-fiefs-ruleset-test-testrulesetneverchanges
+    title: TestRuleSetNeverChanges
+    status: active
+    sourceFile: internal/fiefs/ruleset_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:00:49.688Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-rule-set
+  - id: SYM-m1-fiefs-ruleset-test-testrulesetloosened
+    title: TestRuleSetLoosened
+    status: active
+    sourceFile: internal/fiefs/ruleset_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:01:02.261Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-rule-set
+  - id: SYM-m1-fiefs-ruleset-test-params
+    title: params
+    status: active
+    sourceFile: internal/fiefs/ruleset_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:01:16.508Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-rule-set
+  - id: SYM-m1-fiefs-ruleset-test-testrulesetloosenedwherenothingcompares
+    title: TestRuleSetLoosenedWhereNothingCompares
+    status: active
+    sourceFile: internal/fiefs/ruleset_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:01:28.858Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-rule-set
+  - id: SYM-m1-fiefs-ruleset-test-testchangerules
+    title: TestChangeRules
+    status: active
+    sourceFile: internal/fiefs/ruleset_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:01:41.265Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-rule-set
+  - id: SYM-m1-fiefs-ruleset-side
+    title: Side
+    status: active
+    sourceFile: internal/fiefs/ruleset.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:01:53.829Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-rule-set
+      - type: implements
+        target: REQ-fiefs-rule-set
+  - id: SYM-m1-fiefs-ruleset-rulespec
+    title: RuleSpec
+    status: active
+    sourceFile: internal/fiefs/ruleset.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:02:08.300Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-rule-set
+      - type: implements
+        target: REQ-fiefs-rule-set
+  - id: SYM-m1-fiefs-ruleset-ruleset
+    title: RuleSet
+    status: active
+    sourceFile: internal/fiefs/ruleset.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:02:21.104Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-rule-set
+      - type: implements
+        target: REQ-fiefs-rule-set
+  - id: SYM-m1-fiefs-ruleset-newruleset
+    title: NewRuleSet
+    status: active
+    sourceFile: internal/fiefs/ruleset.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:02:34.885Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-rule-set
+      - type: implements
+        target: REQ-fiefs-rule-set
+  - id: SYM-m1-fiefs-ruleset-distinct
+    title: distinct
+    status: active
+    sourceFile: internal/fiefs/ruleset.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:02:48.615Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-rule-set
+      - type: implements
+        target: REQ-fiefs-rule-set
+  - id: SYM-m1-fiefs-ruleset-amountin
+    title: amountIn
+    status: active
+    sourceFile: internal/fiefs/ruleset.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:02:59.528Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-rule-set
+      - type: implements
+        target: REQ-fiefs-rule-set
+  - id: SYM-m1-fiefs-ruleset-storable
+    title: storable
+    status: active
+    sourceFile: internal/fiefs/ruleset.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:03:08.402Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-rule-set
+      - type: implements
+        target: REQ-fiefs-rule-set
+  - id: SYM-m1-fiefs-ruleset-wholesecond
+    title: wholeSecond
+    status: active
+    sourceFile: internal/fiefs/ruleset.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:03:17.479Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-rule-set
+      - type: implements
+        target: REQ-fiefs-rule-set
+  - id: SYM-m1-fiefs-ruleset-rulespec-ordered
+    title: RuleSpec.ordered
+    status: active
+    sourceFile: internal/fiefs/ruleset.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:03:26.357Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-rule-set
+      - type: implements
+        target: REQ-fiefs-rule-set
+  - id: SYM-m1-fiefs-ruleset-ruleset-spec
+    title: RuleSet.Spec
+    status: active
+    sourceFile: internal/fiefs/ruleset.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:03:36.147Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-rule-set
+      - type: implements
+        target: REQ-fiefs-rule-set
+  - id: SYM-m1-fiefs-ruleset-ruleset-iszero
+    title: RuleSet.IsZero
+    status: active
+    sourceFile: internal/fiefs/ruleset.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:03:45.212Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-rule-set
+      - type: implements
+        target: REQ-fiefs-rule-set
+  - id: SYM-m1-fiefs-ruleset-ruleset-currency
+    title: RuleSet.Currency
+    status: active
+    sourceFile: internal/fiefs/ruleset.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:03:58.190Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-rule-set
+      - type: implements
+        target: REQ-fiefs-rule-set
+  - id: SYM-m1-fiefs-ruleset-ruleset-canonical
+    title: RuleSet.Canonical
+    status: active
+    sourceFile: internal/fiefs/ruleset.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:04:12.180Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-rule-set
+      - type: implements
+        target: REQ-fiefs-rule-set
+  - id: SYM-m1-fiefs-ruleset-ruleset-equal
+    title: RuleSet.Equal
+    status: active
+    sourceFile: internal/fiefs/ruleset.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:04:27.079Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-rule-set
+      - type: implements
+        target: REQ-fiefs-rule-set
+  - id: SYM-m1-fiefs-ruleset-ruleset-values
+    title: RuleSet.values
+    status: active
+    sourceFile: internal/fiefs/ruleset.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:04:43.474Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-rule-set
+      - type: implements
+        target: REQ-fiefs-rule-set
+  - id: SYM-m1-fiefs-ruleset-amounttext
+    title: amountText
+    status: active
+    sourceFile: internal/fiefs/ruleset.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:04:59.663Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-rule-set
+      - type: implements
+        target: REQ-fiefs-rule-set
+  - id: SYM-m1-fiefs-rulesetchange-ruleparameter
+    title: RuleParameter
+    status: active
+    sourceFile: internal/fiefs/rulesetchange.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:05:13.777Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-rule-set
+      - type: implements
+        target: REQ-fiefs-rule-set
+  - id: SYM-m1-fiefs-rulesetchange-ruleparameters
+    title: RuleParameters
+    status: active
+    sourceFile: internal/fiefs/rulesetchange.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:05:32.770Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-rule-set
+      - type: implements
+        target: REQ-fiefs-rule-set
+  - id: SYM-m1-fiefs-rulesetchange-ruleset-loosened
+    title: RuleSet.Loosened
+    status: active
+    sourceFile: internal/fiefs/rulesetchange.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:05:54.030Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-rule-set
+      - type: implements
+        target: REQ-fiefs-rule-set
+  - id: SYM-m1-fiefs-rulesetchange-ruleset-tightened
+    title: RuleSet.Tightened
+    status: active
+    sourceFile: internal/fiefs/rulesetchange.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:06:08.792Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-rule-set
+      - type: implements
+        target: REQ-fiefs-rule-set
+  - id: SYM-m1-fiefs-rulesetchange-adds
+    title: adds
+    status: active
+    sourceFile: internal/fiefs/rulesetchange.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:06:22.181Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-rule-set
+      - type: implements
+        target: REQ-fiefs-rule-set
+  - id: SYM-m1-fiefs-rulesetchange-atmost
+    title: atMost
+    status: active
+    sourceFile: internal/fiefs/rulesetchange.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:06:36.708Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-rule-set
+      - type: implements
+        target: REQ-fiefs-rule-set
+  - id: SYM-m1-fiefs-rulesetchange-fief-changerules
+    title: Fief.ChangeRules
+    status: active
+    sourceFile: internal/fiefs/rulesetchange.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:06:50.596Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-rule-set
+      - type: implements
+        target: REQ-fiefs-rule-set
+  - id: SYM-m1-fiefs-rulesetchange-ruleset-checkfor
+    title: RuleSet.checkFor
+    status: active
+    sourceFile: internal/fiefs/rulesetchange.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:06:59.049Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-rule-set
+      - type: implements
+        target: REQ-fiefs-rule-set
+  - id: SYM-m1-fiefs-app-rulesets-fiefs-changerules-approved
+    title: Fiefs.ChangeRules
+    status: active
+    sourceFile: internal/fiefs/app/rulesets.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
+      recorded_at: 2026-12-24T16:23:51.780Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules
+      - type: implements
+        target: REQ-fiefs-rule-set-approved

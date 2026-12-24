@@ -1,0 +1,252 @@
+package main
+
+import (
+	"context"
+	"errors"
+	"slices"
+	"testing"
+	"time"
+
+	"github.com/arkadiuss/openfief/internal/execution"
+	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
+	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
+	"github.com/arkadiuss/openfief/internal/fiefs"
+	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+)
+
+// ruledSources are the fixture's sources with the fiefs' own rule sets.
+type ruledSources struct {
+	*ledgerSources
+	*executionapp.FiefRules
+}
+
+func (s *ruledSources) Policy(ctx context.Context, fief fiefs.ID) (executionapp.Policy, error) {
+	return s.FiefRules.Policy(ctx, fief) //nolint:wrapcheck // the rules' own error
+}
+
+func (s *ruledSources) PolicyVersion(ctx context.Context, fief fiefs.ID) (string, error) {
+	return s.FiefRules.PolicyVersion(ctx, fief) //nolint:wrapcheck // the rules' own error
+}
+
+// newRuledFixture is the ledger's fixture with each fief judged by its own rule set.
+func newRuledFixture(t *testing.T) *ledgerFixture {
+	t.Helper()
+	f := newLedgerFixture(t)
+	sources := &ruledSources{ledgerSources: f.sources, FiefRules: executionapp.NewFiefRules(f.store)}
+	f.ledger = executionapp.New(f.store, executionpg.New(joined(f.pool)), sources, f.fiefs, f.outbox)
+	return f
+}
+
+// wantRejected submits a buy of one unit and checks that rule alone rejects it, under
+// the rule set's version.
+func (f *ledgerFixture) wantRejected(t *testing.T, fief fiefs.ID, id string, rule execution.RuleID, version int) {
+	t.Helper()
+	i, err := f.ledger.Submit(t.Context(), f.submission(t, fief, id, execution.SideBuy, 1))
+	noErr(t, "submitting", err)
+	if i.State != execution.StateRejected || !slices.Equal(i.Decision.Rules, []execution.RuleID{rule}) || i.Decision.PolicyVersion != execution.PolicyVersion(version) {
+		t.Errorf("intent %s is %s by %v under %s, want %s to reject it under version %d", id, i.State, i.Decision.Rules, i.Decision.PolicyVersion, rule, version)
+	}
+}
+
+// TestFiefIsJudgedByItsRuleSet follows a fief's rule set from its approval through a
+// tightening and a loosening: each intent is judged by the set that holds, and its
+// stored decision names it.
+func TestFiefIsJudgedByItsRuleSet(t *testing.T) {
+	t.Parallel()
+	f := newRuledFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	stored, err := f.fiefs.RuleSet(t.Context(), "fief-1")
+	noErr(t, "reading the rule set", err)
+	if !stored.Rules.Equal(f.rules(t, func(*fiefs.RuleSpec) {})) || stored.Version != 1 || stored.Approval == "" || !stored.SetAt.Equal(f.at) {
+		t.Errorf("the fief has %+v", stored)
+	}
+	f.submit(t, "fief-1", "buy-1", execution.SideBuy, 1)
+	if v := one[string](t, f, "SELECT policy_version FROM execution.policy_decision WHERE intent_id = 'buy-1'"); v != execution.PolicyVersion(1) {
+		t.Errorf("the stored decision names %q", v)
+	}
+
+	small := f.rules(t, func(s *fiefs.RuleSpec) { s.MaxNotional = zloty(t, "99") })
+	noErr(t, "tightening", f.fiefs.TightenRules(t.Context(), "fief-1", small, ownerSessionID))
+	f.wantRejected(t, "fief-1", "buy-2", execution.RuleScopeNotional, 2)
+	noErr(t, "tightening to the same", f.fiefs.TightenRules(t.Context(), "fief-1", small, ownerSessionID))
+}
+
+// TestLooseningNeedsAnApprovalUsedOnce tightens a fief's rule set and loosens it back:
+// that takes the owner's approval, which works for that one change (D-244, D-276).
+func TestLooseningNeedsAnApprovalUsedOnce(t *testing.T) {
+	t.Parallel()
+	f := newRuledFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	small := f.rules(t, func(s *fiefs.RuleSpec) { s.MaxNotional = zloty(t, "99") })
+	noErr(t, "tightening", f.fiefs.TightenRules(t.Context(), "fief-1", small, ownerSessionID))
+	whole := f.rules(t, func(*fiefs.RuleSpec) {})
+	if err := f.fiefs.TightenRules(t.Context(), "fief-1", whole, ownerSessionID); !errors.Is(err, fiefs.ErrApprovalNeeded) {
+		t.Errorf("loosening without an approval: %v, want ErrApprovalNeeded", err)
+	}
+	if err := f.fiefs.TightenRules(t.Context(), "fief-1", small, ""); !errors.Is(err, fiefs.ErrOwnerNeeded) {
+		t.Errorf("tightening without the owner: %v, want ErrOwnerNeeded", err)
+	}
+	by := newApproval()
+	noErr(t, "loosening", f.fiefs.ChangeRules(t.Context(), "fief-1", whole, by))
+	noErr(t, "loosening again on the approval", f.fiefs.ChangeRules(t.Context(), "fief-1", whole, by))
+	if err := f.fiefs.ChangeRules(t.Context(), "fief-1", small, by); !errors.Is(err, fiefsapp.ErrApprovalUsed) {
+		t.Errorf("another rule set on a used approval: %v, want ErrApprovalUsed", err)
+	}
+	if i := f.submit(t, "fief-1", "buy-3", execution.SideBuy, 1); i.Decision.PolicyVersion != execution.PolicyVersion(3) {
+		t.Errorf("the decision names %q, want version 3", i.Decision.PolicyVersion)
+	}
+
+	noErr(t, "tightening", f.fiefs.TightenRules(t.Context(), "fief-1", small, ownerSessionID))
+	if err := f.fiefs.ChangeRules(t.Context(), "fief-1", whole, by); !errors.Is(err, fiefsapp.ErrApprovalSpent) {
+		t.Errorf("the old approval once a tighter set holds: %v, want ErrApprovalSpent", err)
+	}
+	if n := one[int](t, f, "SELECT count(*) FROM fiefs.rule_set WHERE fief_id = 'fief-1'"); n != 4 {
+		t.Errorf("%d rule sets are kept, want 4", n)
+	}
+}
+
+// TestScopeExpires has the clock reach the rule set's expiry: from then on no intent is
+// taken, to sell neither, and one that waits isn't sent.
+func TestScopeExpires(t *testing.T) {
+	t.Parallel()
+	f := newRuledFixture(t)
+	f.propose(t, "fief-1", "5000")
+	brief := f.rules(t, func(s *fiefs.RuleSpec) { s.Expires = f.at.Add(time.Minute) })
+	noErr(t, "approving", f.fiefs.ApproveWithRules(t.Context(), "fief-1", terms(fiefs.ModeAutotrade), brief))
+	noErr(t, "activating", f.fiefs.Activate(t.Context(), "fief-1"))
+	waits := f.submit(t, "fief-1", "buy-1", execution.SideBuy, 1)
+	f.at = f.at.Add(time.Minute)
+	f.wantRejected(t, "fief-1", "buy-2", execution.RuleScopeExpiry, 1)
+	_, err := f.ledger.Route(t.Context(), waits.ID)
+	noErr(t, "routing", err)
+	if state := f.intentState(t, "buy-1"); state != string(execution.StateReleased) {
+		t.Errorf("the intent that waited is %s after the expiry, want it released", state)
+	}
+}
+
+// TestNoActivationWithoutApprovedRules checks every way a fief comes to have no rule set
+// of its present approval: approved without one, and approved afresh without one after
+// a kill voided the approval that gave it one.
+func TestNoActivationWithoutApprovedRules(t *testing.T) {
+	t.Parallel()
+	f := newRuledFixture(t)
+	want := func(id fiefs.ID) {
+		t.Helper()
+		if err := f.fiefs.Activate(t.Context(), id); !errors.Is(err, fiefsapp.ErrNoRuleSet) {
+			t.Errorf("activating %s: %v, want ErrNoRuleSet", id, err)
+		}
+	}
+	f.propose(t, "fief-1", "1000")
+	bare := terms(fiefs.ModeAutotrade)
+	noErr(t, "approving", f.fiefs.Approve(t.Context(), "fief-1", bare))
+	want("fief-1")
+	if err := f.fiefs.ApproveWithRules(t.Context(), "fief-1", bare, f.rules(t, func(*fiefs.RuleSpec) {})); !errors.Is(err, fiefsapp.ErrApprovalUsed) {
+		t.Errorf("adding rules to an approval without any: %v, want ErrApprovalUsed", err)
+	}
+
+	f.approved(t, "fief-2", "agent-2", "sleeve-1")
+	scope := fiefsapp.Scope{Agent: "agent-2"}
+	_, err := f.ledger.Kill(t.Context(), scope)
+	noErr(t, "killing", err)
+	noErr(t, "clearing", f.clear(t, scope, newApproval()))
+	noErr(t, "approving afresh without rules", f.fiefs.Approve(t.Context(), "fief-2", terms(fiefs.ModeDraftOnly)))
+	want("fief-2")
+}
+
+func TestApproveWithRulesTakesAllOrNothing(t *testing.T) {
+	t.Parallel()
+	f := newRuledFixture(t)
+	f.propose(t, "fief-1", "1000")
+	of := terms(fiefs.ModeAutotrade)
+	rules := f.rules(t, func(*fiefs.RuleSpec) {})
+	past := f.rules(t, func(s *fiefs.RuleSpec) { s.Expires = f.at })
+	if err := f.fiefs.ApproveWithRules(t.Context(), "fief-1", of, past); !errors.Is(err, fiefsapp.ErrRuleSetExpired) {
+		t.Errorf("approving an expired scope: %v, want ErrRuleSetExpired", err)
+	}
+	if err := f.fiefs.ApproveWithRules(t.Context(), "fief-1", of, &fiefs.RuleSet{}); !errors.Is(err, fiefs.ErrInvalidRuleSet) {
+		t.Errorf("approving no rule set: %v, want ErrInvalidRuleSet", err)
+	}
+	if state := f.get(t, "fief-1").Fief.State; state != fiefs.StateProposed {
+		t.Fatalf("a refused approval left the fief %s", state)
+	}
+	for range 2 {
+		noErr(t, "approving", f.fiefs.ApproveWithRules(t.Context(), "fief-1", of, rules))
+	}
+	other := f.rules(t, func(s *fiefs.RuleSpec) { s.MaxIntents = 1 })
+	if err := f.fiefs.ApproveWithRules(t.Context(), "fief-1", of, other); !errors.Is(err, fiefsapp.ErrApprovalUsed) {
+		t.Errorf("other rules on the same approval: %v, want ErrApprovalUsed", err)
+	}
+	if n := one[int](t, f, "SELECT count(*) FROM fiefs.rule_set"); n != 1 {
+		t.Errorf("%d rule sets are stored, want 1", n)
+	}
+}
+
+// TestNoIntentWithoutARuleSet takes an active fief's rule set away, as a fief from before
+// rule sets has none, and then gives it one that no rule set may be: nothing is taken.
+func TestNoIntentWithoutARuleSet(t *testing.T) {
+	t.Parallel()
+	f := newRuledFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	refused := func(why string) {
+		t.Helper()
+		if _, err := f.ledger.Submit(t.Context(), f.submission(t, "fief-1", "buy-"+why, execution.SideBuy, 1)); !errors.Is(err, executionapp.ErrUnavailable) {
+			t.Errorf("submitting with %s rule set: %v, want ErrUnavailable", why, err)
+		}
+	}
+	change := func(sql string) {
+		t.Helper()
+		_, err := f.pool.Exec(t.Context(), "ALTER TABLE fiefs.rule_set DISABLE TRIGGER rule_set_append_only; "+sql+"; ALTER TABLE fiefs.rule_set ENABLE TRIGGER rule_set_append_only")
+		noErr(t, "changing the row", err)
+	}
+	change("UPDATE fiefs.rule_set SET instruments = '{nonsense}'")
+	refused("a-corrupt")
+	change("UPDATE fiefs.rule_set SET instruments = '{PLTEST000010}', currency = 'USD'")
+	refused("another-currency")
+	change("DELETE FROM fiefs.rule_set")
+	refused("no")
+
+	// The owner's first approval of one is what it takes.
+	rules := f.rules(t, func(*fiefs.RuleSpec) {})
+	if err := f.fiefs.TightenRules(t.Context(), "fief-1", rules, ownerSessionID); !errors.Is(err, fiefs.ErrApprovalNeeded) {
+		t.Errorf("the first rule set without an approval: %v, want ErrApprovalNeeded", err)
+	}
+	noErr(t, "the first rule set", f.fiefs.ChangeRules(t.Context(), "fief-1", rules, newApproval()))
+	f.submit(t, "fief-1", "buy-1", execution.SideBuy, 1)
+}
+
+// TestNoQuoteNeverPasses: without a quote the band denies an agent's intent (D-243), and
+// the owner's approval of one that waits isn't taken (D-277).
+func TestNoQuoteNeverPasses(t *testing.T) {
+	t.Parallel()
+	f := newRuledFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeApproveEach)
+	waits := f.submit(t, "fief-1", "buy-1", execution.SideBuy, 1)
+	f.sources.market.Quote = nil
+	f.wantRejected(t, "fief-1", "buy-2", execution.RulePriceBand, 1)
+	got, err := f.ledger.Approve(t.Context(), waits.ID, newApproval())
+	noErr(t, "approving", err)
+	if got.Result.Outcome != execution.ApprovalNotTaken || got.Result.Intent.State != execution.StateAwaitingApproval {
+		t.Errorf("the approval came out as %s and left the intent %s, want it not taken", got.Result.Outcome, got.Result.Intent.State)
+	}
+}
+
+// TestRuleSetsAreKept: the database changes and deletes none, and takes none out of range.
+func TestRuleSetsAreKept(t *testing.T) {
+	t.Parallel()
+	f := newRuledFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	const again = `INSERT INTO fiefs.rule_set SELECT fief_id, version + 1, instruments, sides, currency, max_notional, expires_at, band_percent,
+		max_intents, window_seconds, min_turnover, approval_ref, set_at FROM fiefs.rule_set`
+	for _, sql := range []string{
+		"UPDATE fiefs.rule_set SET max_intents = 1", "DELETE FROM fiefs.rule_set", "TRUNCATE fiefs.rule_set",
+	} {
+		if _, err := f.pool.Exec(t.Context(), sql); err == nil {
+			t.Errorf("the database took %q", sql)
+		}
+	}
+	_, err := f.pool.Exec(t.Context(), again)
+	noErr(t, "a second version", err)
+	if err := f.store.AddRuleSet(t.Context(), "fief-1", &fiefsapp.StoredRuleSet{Rules: *f.rules(t, func(*fiefs.RuleSpec) {}), Version: 2, SetAt: f.at}); !errors.Is(err, fiefsapp.ErrStale) {
+		t.Errorf("a version that is taken: %v, want ErrStale", err)
+	}
+}

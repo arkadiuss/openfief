@@ -1413,3 +1413,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-888774af99e8
+  - type: covered_by
+    from: SYM-m1-execution-app-fiefrules-latestprices
+    to: TEST-execution-market-data
+    created_at: 2026-12-24T15:52:54.178Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8baa15031f2
+  - type: implements
+    from: SYM-m1-execution-app-fiefrules-latestprices
+    to: REQ-execution-latest-price
+    created_at: 2026-12-24T15:52:54.330Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-415b6e324e8e

@@ -1301,3 +1301,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1409a4a06d76
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-ruleset-rulesetrow
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:58:58.810Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4f0bba8c3b2
+  - type: implements
+    from: SYM-m1-fiefs-postgres-ruleset-rulesetrow
+    to: REQ-fiefs-rule-set-approved
+    created_at: 2026-12-24T15:58:58.876Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b17c932dd6d

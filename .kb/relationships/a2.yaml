@@ -1301,3 +1301,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-82d0ba77cd98
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrules-test-testfiefisjudgedbyitsruleset
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:49:23.734Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f727ff6e7a57
+  - type: executable_for
+    from: SYM-m1-execution-latestprice-test-at
+    to: TEST-execution-latest-price
+    created_at: 2026-12-24T15:54:01.517Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca69367bc8cd
+  - type: executable_for
+    from: SYM-m1-fiefs-ruleset-test-rulespec
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T15:59:57.328Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87c99a630dd4

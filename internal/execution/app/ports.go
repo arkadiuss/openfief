@@ -280,6 +280,8 @@ type Policy struct {
 type Market struct {
 	Quote    *fiefs.Quote
 	Turnover *execution.Turnover
+	// Source is the connector instance the quote is from, empty with no quote.
+	Source string
 }
 
 // Sources tells what an intent is checked against. Every method but PolicyVersion

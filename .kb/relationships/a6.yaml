@@ -1245,3 +1245,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-572331e892fc
+  - type: specified_by
+    from: REQ-fiefs-rule-set-approved
+    to: SCEN-fiefs-rule-set-approved
+    created_at: 2026-12-24T15:46:09.458Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bcee96f1bc16
+  - type: constrains
+    from: REQ-fiefs-rule-set-approved
+    to: FACT-SUBJECT-FIEFS-RULE-SET-APPROVAL
+    created_at: 2026-12-24T15:46:09.612Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21792efef86e

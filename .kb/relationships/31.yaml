@@ -1287,3 +1287,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2ee76ec6af63
+  - type: executable_for
+    from: SYM-m1-execution-app-fiefrules-test-market-fail
+    to: TEST-execution-market-data
+    created_at: 2026-12-24T15:51:40.810Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c29e4c006e2c

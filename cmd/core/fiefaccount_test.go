@@ -434,7 +434,7 @@ func TestAccountMigration(t *testing.T) {
 	f := newLedgerFixture(t)
 	ctx := t.Context()
 	// The schema as it was before the migration.
-	f.exec(t, "DROP TRIGGER fief_account_stays ON fiefs.fief", "ALTER TABLE fiefs.fief DROP COLUMN account_id CASCADE",
+	f.exec(t, "DROP TABLE fiefs.rule_set", "DROP TRIGGER fief_account_stays ON fiefs.fief", "ALTER TABLE fiefs.fief DROP COLUMN account_id CASCADE",
 		"DELETE FROM fiefs.schema_migrations WHERE version >= 2",
 		`INSERT INTO fiefs.fief (fief_id, agent_id, sleeve_id, thesis_id, version, state, mode, suspension, drawdown_limit, currency, lease, gains,
 				reserved, cost, exit_reserve, shortfall, created_at, changed_at)

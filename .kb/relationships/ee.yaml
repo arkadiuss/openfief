@@ -1280,3 +1280,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fd2e8f8aee8b
+  - type: covered_by
+    from: SYM-m1-fiefs-app-rulesets-fiefs-hasapprovedrules
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:58:29.128Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77ca727317d7
+  - type: implements
+    from: SYM-m1-fiefs-app-rulesets-fiefs-hasapprovedrules
+    to: REQ-fiefs-rule-set-approved
+    created_at: 2026-12-24T15:58:29.226Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0bca598b0eca
+  - type: covered_by
+    from: SYM-m1-fiefs-rulesetchange-ruleset-loosened
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T16:06:03.053Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a86713afe734
+  - type: implements
+    from: SYM-m1-fiefs-rulesetchange-ruleset-loosened
+    to: REQ-fiefs-rule-set
+    created_at: 2026-12-24T16:06:03.180Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fffdafac913d

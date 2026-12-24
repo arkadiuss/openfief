@@ -1315,3 +1315,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-59157a1505d6
+  - type: verified_by
+    from: SCEN-execution-fief-scope-rules
+    to: TEST-execution-scope
+    created_at: 2026-12-24T15:47:20.648Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-574e3979c7a6
+  - type: verified_by
+    from: SCEN-execution-fief-scope-rules
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:47:20.899Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-221aea944ea3
+  - type: covered_by
+    from: SYM-m1-fiefs-ruleset-ruleset-iszero
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T16:03:50.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7acbcd768471
+  - type: implements
+    from: SYM-m1-fiefs-ruleset-ruleset-iszero
+    to: REQ-fiefs-rule-set
+    created_at: 2026-12-24T16:03:50.779Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9298f8ff3847

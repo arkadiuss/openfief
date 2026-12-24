@@ -295,6 +295,9 @@ func newLedgerFixtureOf(t *testing.T, set func(*pgxpool.Config)) *ledgerFixture 
 			Turnover: tradedDaily(t, f.at, 10000),
 		},
 		params: map[execution.RuleID]execution.RuleParams{
+			execution.RuleScopeSide:        {execution.ParamSides: "buy,sell"},
+			execution.RuleScopeNotional:    {execution.ParamMaxNotional: "1000000", execution.ParamCurrency: "PLN"},
+			execution.RuleScopeExpiry:      {execution.ParamExpires: "2036-01-01T00:00:00Z"},
 			execution.RuleAllowList:        {execution.ParamISINs: ins[0].ISIN.String()},
 			execution.RuleLimitOnly:        {},
 			execution.RulePriceBand:        {execution.ParamWidthPercent: "10"},
@@ -377,8 +380,22 @@ func (f *ledgerFixture) open(t *testing.T, id fiefs.ID, amount string, mode fief
 	if account, ok := f.on[id]; ok {
 		on.Account = account
 	}
-	noErr(t, "approving", f.fiefs.Approve(t.Context(), id, on))
+	noErr(t, "approving", f.fiefs.ApproveWithRules(t.Context(), id, on, f.rules(t, func(*fiefs.RuleSpec) {})))
 	noErr(t, "activating", f.fiefs.Activate(t.Context(), id))
+}
+
+// rules is a rule set for a fief of the fixture's instrument, with what the test changes
+// of it. The fixture's sources have parameters of their own, unless a test reads these.
+func (f *ledgerFixture) rules(t *testing.T, change func(*fiefs.RuleSpec)) *fiefs.RuleSet {
+	t.Helper()
+	spec := &fiefs.RuleSpec{
+		Instruments: []ledger.ISIN{f.in.ISIN}, Sides: []fiefs.Side{fiefs.SideBuy, fiefs.SideSell}, MaxNotional: zloty(t, "2000"),
+		Expires: f.at.Add(30 * 24 * time.Hour), BandPercent: kernel.NewDecimal(10, 0), MaxIntents: 100, Window: time.Hour, MinTurnover: zloty(t, "1000"),
+	}
+	change(spec)
+	r, err := fiefs.NewRuleSet(spec, zloty(t, "0").Currency())
+	noErr(t, "the rule set", err)
+	return &r
 }
 
 // submission is an intent of n units at 100 PLN.
