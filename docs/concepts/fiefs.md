@@ -193,7 +193,7 @@ A change waits ten seconds at most for a lock another one holds, then fails with
 
 - `outside_fief`: its fief is handed over or closed, so it is the account's own.
 - `unexplained`: its intent was never routed, so the reconciler has to explain it.
-- `other_account`: it is on another account than the fief's other orders.
+- `other_account`: it is on another account than the one the fief names.
 - `unknown_intent`: it names an intent there is none of, or no intent.
 - `invalid_order`: the order it names can't be its intent's, for its broker ID, account, quantity or currency, or because it names none.
 - `fee_not_bookable`: its fee is below zero, a rebate, or in another currency than its price. How such a fee counts against the lease isn't decided, so it isn't booked at a guess.

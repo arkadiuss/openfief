@@ -352,6 +352,26 @@ func TestLeftToSpendIsAddedUpAsTheDomainSays(t *testing.T) {
 	check("a suspension")
 }
 
+// TestFirstOrderIsOnTheFiefsAccount checks that already a fief's first order and first
+// fill have to be on the account it names: the order is refused elsewhere and the fill
+// kept (D-285).
+func TestFirstOrderIsOnTheFiefsAccount(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	i := f.route(t, "fief-1", "buy-1", execution.SideBuy, 2)
+	elsewhere := orderOf(&i)
+	elsewhere.Account = "account-2"
+	if _, err := f.ledger.Accept(t.Context(), i.ID, elsewhere); !errors.Is(err, executionapp.ErrOtherAccount) {
+		t.Errorf("accepting the first order on another account: %v, want ErrOtherAccount", err)
+	}
+	booked, err := f.ledger.Fill(t.Context(), i.ID, elsewhere, f.fillOf(t, "exec-1", 1))
+	noErr(t, "filling", err)
+	if booked.Unbooked != executionapp.WhyOtherAccount {
+		t.Errorf("the fill on another account is kept as %q, want other_account", booked.Unbooked)
+	}
+}
+
 // TestStoredAccounts checks that the gateway takes a fief's account from what is stored
 // with it: none for a fief that names none or whose account has no trading connection.
 func TestStoredAccounts(t *testing.T) {

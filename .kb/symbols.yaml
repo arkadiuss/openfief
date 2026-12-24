@@ -280363,22 +280363,6 @@ symbols:
         target: TEST-core-budget-ledger-races
       - type: implements
         target: REQ-execution-fill-booked-in-one-transaction
-  - id: SYM-m1-execution-app-orders-budgetledger-checkaccount
-    title: BudgetLedger.checkAccount
-    status: active
-    sourceFile: internal/execution/app/orders.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T16:59:16.754Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: covered_by
-        target: TEST-core-budget-ledger-races
-      - type: implements
-        target: REQ-execution-fill-booked-in-one-transaction
   - id: SYM-m1-execution-app-unreadable-unreadable
     title: unreadable
     status: active
@@ -280500,22 +280484,6 @@ symbols:
       kind: agent
       ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
       recorded_at: 2026-12-23T17:00:26.728Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: covered_by
-        target: TEST-core-budget-ledger-races
-      - type: implements
-        target: REQ-execution-fill-booked-in-one-transaction
-  - id: SYM-m1-execution-postgres-store-store-account
-    title: Store.Account
-    status: active
-    sourceFile: internal/execution/postgres/store.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T17:00:34.518Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -287851,3 +287819,30 @@ symbols:
         target: TEST-core-budget-ledger
       - type: implements
         target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-cmd-core-fiefaccount-test-testfirstorderisonthefiefsaccount
+    title: TestFirstOrderIsOnTheFiefsAccount
+    status: active
+    sourceFile: cmd/core/fiefaccount_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T10:44:22.568Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-accounts
+  - id: SYM-m1-execution-app-orders-step-checkaccount
+    title: step.checkAccount
+    status: active
+    sourceFile: internal/execution/app/orders.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T10:44:27.935Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-execution-fill-booked-in-one-transaction

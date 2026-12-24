@@ -230,7 +230,7 @@ func (l *BudgetLedger) BrokerReject(ctx context.Context, id execution.IntentID) 
 // acceptance of an order that a fill started already (Fill), or a repeated one,
 // changes nothing: the intent keeps the order it has.
 func (l *BudgetLedger) Accept(ctx context.Context, id execution.IntentID, o *execution.Order) (Outcome, error) {
-	return l.onIntent(ctx, id, l.change, func(ctx context.Context, s *step, p *Placed) error {
+	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error {
 		if o.Account == "" {
 			return fmt.Errorf("%w: it names no account", execution.ErrInvalidOrder)
 		}
@@ -245,7 +245,7 @@ func (l *BudgetLedger) Accept(ctx context.Context, id execution.IntentID, o *exe
 		if err != nil {
 			return fmt.Errorf("accepting the order: %w", err)
 		}
-		if err := l.checkAccount(ctx, s.was.Fief.ID, o); err != nil {
+		if err := s.checkAccount(o); err != nil {
 			return err
 		}
 		s.changed = append(s.changed, p.with(&order))
@@ -337,7 +337,7 @@ func (l *BudgetLedger) bookFill(ctx context.Context, fief fiefs.ID, id execution
 		unbooked = s.unbooked
 		// Only a new fill of an order of the fief's has to be on its account.
 		if len(s.changed) > 0 {
-			if failed := l.checkAccount(ctx, fief, o); failed != nil {
+			if failed := s.checkAccount(o); failed != nil {
 				return failed
 			}
 		}
@@ -392,15 +392,10 @@ func (l *BudgetLedger) keepUnbooked(ctx context.Context, s *step, booked *Booked
 	return nil
 }
 
-// checkAccount checks that the broker's order o is on the fief's account, the
-// one its orders before are on: a fief trades on one, and within it a fill is
-// known by its execution ID alone.
-func (l *BudgetLedger) checkAccount(ctx context.Context, fief fiefs.ID, o *execution.Order) error {
-	account, err := l.store.Account(ctx, fief)
-	if err != nil {
-		return fmt.Errorf("reading the fief's account: %w", err)
-	}
-	if account != "" && account != o.Account {
+// checkAccount checks that the broker's order o is on the account the fief names, the
+// only one it trades on (D-285): within it a fill is known by its execution ID alone.
+func (s *step) checkAccount(o *execution.Order) error {
+	if o.Account != s.was.Fief.Account {
 		return ErrOtherAccount
 	}
 	return nil

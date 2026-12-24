@@ -45,8 +45,8 @@ var (
 	// ErrCorrupt reports stored rows that make no intent or order, or take no
 	// more of what they should. A fill they refuse is kept (BudgetLedger.Fill).
 	ErrCorrupt = errors.New("corrupt intent rows")
-	// ErrOtherAccount reports an order on another account than the fief's other
-	// orders are on. A fill on one is kept (WhyOtherAccount).
+	// ErrOtherAccount reports an order on another account than the one the fief
+	// names (D-285). A fill on one is kept (WhyOtherAccount).
 	ErrOtherAccount = errors.New("the fief trades on another account")
 	// ErrFillKept is fiefsapp.ErrFillKept, which a settling, a hand-over and a
 	// reactivation fail with as well as a close.
@@ -107,8 +107,7 @@ const (
 	// WhyUnreadable: rows of its fief, its intent or its order can't be read or
 	// take no fill. It is kept until they are repaired (BudgetLedger.BookKept).
 	WhyUnreadable Why = "unreadable"
-	// WhyOtherAccount: it is on another account than the fief's other orders are
-	// on.
+	// WhyOtherAccount: it is on another account than the one the fief names.
 	WhyOtherAccount Why = "other_account"
 	// WhyUnknownIntent: there is no intent of the ID it names, or it names none.
 	WhyUnknownIntent Why = "unknown_intent"
@@ -175,9 +174,6 @@ type Store interface {
 	// booked or kept as another kind since, oldest first. Their intents have
 	// their ID and fief alone.
 	Unreadable(ctx context.Context, fief fiefs.ID) ([]UnbookedFill, error)
-	// Account returns the account the fief's orders are on, empty before the
-	// first.
-	Account(ctx context.Context, fief fiefs.ID) (ledger.AccountID, error)
 }
 
 // Listings name intents and orders by their rows' names, states and times alone:

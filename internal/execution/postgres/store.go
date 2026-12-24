@@ -463,19 +463,6 @@ func scanUnbooked(row pgx.CollectableRow) (app.UnbookedFill, error) {
 	return u, nil
 }
 
-// Account returns the account of the fief's first order that has one: an order
-// cancelled before the broker accepted it has none.
-func (s *Store) Account(ctx context.Context, fief fiefs.ID) (ledger.AccountID, error) {
-	var account string
-	err := s.db.QueryRow(ctx, `
-		SELECT COALESCE((SELECT o.account_id FROM execution.broker_order o JOIN execution.intent i USING (intent_id)
-			WHERE i.fief_id = $1 AND o.account_id <> '' ORDER BY o.created_at, o.intent_id LIMIT 1), '')`, string(fief)).Scan(&account)
-	if err != nil {
-		return "", fmt.Errorf("reading the fief's account: %w", err)
-	}
-	return ledger.AccountID(account), nil
-}
-
 // waiting are the states of an intent that holds a reservation and is no order yet.
 const waiting = "('reserved', 'awaiting_approval')"
 
