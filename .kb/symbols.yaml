@@ -306896,21 +306896,6 @@ symbols:
         target: TEST-core-gateway-settling
       - type: implements
         target: REQ-execution-settling-suspends
-  - id: SYM-gateway-execution-unbooked-taken
-    title: taken
-    status: active
-    sourceFile: internal/execution/unbooked.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
-      recorded_at: 2026-12-24T17:58:52.649Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-execution-compare-account
-      - type: implements
-        target: REQ-execution-unbooked-order-explains
   - id: SYM-gateway-cmd-core-gateway-limits-test-gatewayfixture-boughtbeside
     title: gatewayFixture.boughtBeside
     status: active
@@ -309408,3 +309393,308 @@ symbols:
         target: REQ-identity-approval-asker
       - type: implements
         target: REQ-identity-approval-changed-content
+  - id: SYM-gateway-execution-account-books-masked
+    title: Books.masked
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief with five follow-ups of the review of the order gateway's comparison with the broker (N1 to N5), under decisions D-247 and D-281, 2026-12-24
+      recorded_at: 2026-12-24T21:37:39.575Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-unbooked-orders
+      - type: implements
+        target: REQ-execution-late-units
+  - id: SYM-gateway-execution-account-books-allowance
+    title: Books.allowance
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief with five follow-ups of the review of the order gateway's comparison with the broker (N1 to N5), under decisions D-247 and D-281, 2026-12-24
+      recorded_at: 2026-12-24T21:37:48.014Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-unbooked-orders
+      - type: implements
+        target: REQ-execution-late-units
+  - id: SYM-gateway-execution-account-sent-maybebrought
+    title: Sent.maybeBrought
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief with five follow-ups of the review of the order gateway's comparison with the broker (N1 to N5), under decisions D-247 and D-281, 2026-12-24
+      recorded_at: 2026-12-24T21:37:56.342Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-unbooked-orders
+      - type: implements
+        target: REQ-execution-sale-average
+  - id: SYM-gateway-execution-account-books-mayhavebought
+    title: Books.mayHaveBought
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief with five follow-ups of the review of the order gateway's comparison with the broker (N1 to N5), under decisions D-247 and D-281, 2026-12-24
+      recorded_at: 2026-12-24T21:38:03.930Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-unbooked-orders
+      - type: implements
+        target: REQ-execution-open-fill
+  - id: SYM-gateway-execution-account-books-mayhavesold
+    title: Books.mayHaveSold
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief with five follow-ups of the review of the order gateway's comparison with the broker (N1 to N5), under decisions D-247 and D-281, 2026-12-24
+      recorded_at: 2026-12-24T21:38:12.037Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-unbooked-orders
+      - type: implements
+        target: REQ-execution-open-fill
+  - id: SYM-gateway-execution-unbooked-maybetraded-left
+    title: maybeTraded.left
+    status: active
+    sourceFile: internal/execution/unbooked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief with five follow-ups of the review of the order gateway's comparison with the broker (N1 to N5), under decisions D-247 and D-281, 2026-12-24
+      recorded_at: 2026-12-24T21:38:20.037Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-unbooked-orders
+      - type: implements
+        target: REQ-execution-stated-first
+  - id: SYM-gateway-execution-unbooked-bylimit
+    title: byLimit
+    status: active
+    sourceFile: internal/execution/unbooked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief with five follow-ups of the review of the order gateway's comparison with the broker (N1 to N5), under decisions D-247 and D-281, 2026-12-24
+      recorded_at: 2026-12-24T21:38:27.653Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-unbooked-orders
+      - type: implements
+        target: REQ-execution-one-currency
+  - id: SYM-gateway-execution-unbooked-allowance-brought
+    title: allowance.brought
+    status: active
+    sourceFile: internal/execution/unbooked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief with five follow-ups of the review of the order gateway's comparison with the broker (N1 to N5), under decisions D-247 and D-281, 2026-12-24
+      recorded_at: 2026-12-24T21:38:35.156Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-unbooked-orders
+      - type: implements
+        target: REQ-execution-sale-average
+  - id: SYM-gateway-execution-unbooked-allowance-takestated
+    title: allowance.takeStated
+    status: active
+    sourceFile: internal/execution/unbooked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief with five follow-ups of the review of the order gateway's comparison with the broker (N1 to N5), under decisions D-247 and D-281, 2026-12-24
+      recorded_at: 2026-12-24T21:38:42.533Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-unbooked-orders
+      - type: implements
+        target: REQ-execution-stated-first
+  - id: SYM-gateway-execution-unbooked-allowance-bought
+    title: allowance.bought
+    status: active
+    sourceFile: internal/execution/unbooked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief with five follow-ups of the review of the order gateway's comparison with the broker (N1 to N5), under decisions D-247 and D-281, 2026-12-24
+      recorded_at: 2026-12-24T21:38:50.323Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-unbooked-orders
+      - type: implements
+        target: REQ-execution-stated-first
+  - id: SYM-gateway-execution-unbooked-allowance-explainfees
+    title: allowance.explainFees
+    status: active
+    sourceFile: internal/execution/unbooked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief with five follow-ups of the review of the order gateway's comparison with the broker (N1 to N5), under decisions D-247 and D-281, 2026-12-24
+      recorded_at: 2026-12-24T21:38:58.800Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-unbooked-orders
+      - type: implements
+        target: REQ-execution-stated-first
+  - id: SYM-gateway-execution-unbooked-feesof
+    title: feesOf
+    status: active
+    sourceFile: internal/execution/unbooked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief with five follow-ups of the review of the order gateway's comparison with the broker (N1 to N5), under decisions D-247 and D-281, 2026-12-24
+      recorded_at: 2026-12-24T21:39:06.423Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-unbooked-orders
+      - type: implements
+        target: REQ-execution-stated-first
+  - id: SYM-gateway-execution-unbooked-test-guess
+    title: guess
+    status: active
+    sourceFile: internal/execution/unbooked_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief with five follow-ups of the review of the order gateway's comparison with the broker (N1 to N5), under decisions D-247 and D-281, 2026-12-24
+      recorded_at: 2026-12-24T21:39:14.145Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-execution-unbooked-orders
+  - id: SYM-gateway-execution-unbooked-test-guess-costs
+    title: guess.costs
+    status: active
+    sourceFile: internal/execution/unbooked_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief with five follow-ups of the review of the order gateway's comparison with the broker (N1 to N5), under decisions D-247 and D-281, 2026-12-24
+      recorded_at: 2026-12-24T21:39:21.520Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-unbooked-orders
+  - id: SYM-gateway-execution-unbooked-test-atmost
+    title: atMost
+    status: active
+    sourceFile: internal/execution/unbooked_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief with five follow-ups of the review of the order gateway's comparison with the broker (N1 to N5), under decisions D-247 and D-281, 2026-12-24
+      recorded_at: 2026-12-24T21:39:28.707Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-unbooked-orders
+  - id: SYM-gateway-execution-unbooked-test-testeverywayordersmayhavetraded
+    title: TestEveryWayOrdersMayHaveTraded
+    status: active
+    sourceFile: internal/execution/unbooked_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief with five follow-ups of the review of the order gateway's comparison with the broker (N1 to N5), under decisions D-247 and D-281, 2026-12-24
+      recorded_at: 2026-12-24T21:39:36.175Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-unbooked-orders
+  - id: SYM-gateway-execution-unbooked-test-lacking
+    title: lacking
+    status: active
+    sourceFile: internal/execution/unbooked_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief with five follow-ups of the review of the order gateway's comparison with the broker (N1 to N5), under decisions D-247 and D-281, 2026-12-24
+      recorded_at: 2026-12-24T21:39:44.037Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-unbooked-orders
+  - id: SYM-gateway-execution-unbooked-test-testshortageoutlivessteadytrading
+    title: TestShortageOutlivesSteadyTrading
+    status: active
+    sourceFile: internal/execution/unbooked_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief with five follow-ups of the review of the order gateway's comparison with the broker (N1 to N5), under decisions D-247 and D-281, 2026-12-24
+      recorded_at: 2026-12-24T21:39:51.644Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-unbooked-orders
+  - id: SYM-gateway-execution-unbooked-test-testshortagewaitsforafillonitsway
+    title: TestShortageWaitsForAFillOnItsWay
+    status: active
+    sourceFile: internal/execution/unbooked_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief with five follow-ups of the review of the order gateway's comparison with the broker (N1 to N5), under decisions D-247 and D-281, 2026-12-24
+      recorded_at: 2026-12-24T21:39:59.214Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-unbooked-orders
+  - id: SYM-gateway-execution-unbooked-test-testunitswaitforasaleonitsway
+    title: TestUnitsWaitForASaleOnItsWay
+    status: active
+    sourceFile: internal/execution/unbooked_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief with five follow-ups of the review of the order gateway's comparison with the broker (N1 to N5), under decisions D-247 and D-281, 2026-12-24
+      recorded_at: 2026-12-24T21:40:06.855Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-unbooked-orders
+  - id: SYM-gateway-execution-unbooked-test-testsalehidesnodeposit
+    title: TestSaleHidesNoDeposit
+    status: active
+    sourceFile: internal/execution/unbooked_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief with five follow-ups of the review of the order gateway's comparison with the broker (N1 to N5), under decisions D-247 and D-281, 2026-12-24
+      recorded_at: 2026-12-24T21:40:14.257Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-unbooked-orders
+  - id: SYM-gateway-execution-unbooked-test-testlimitscomparewithinacurrency
+    title: TestLimitsCompareWithinACurrency
+    status: active
+    sourceFile: internal/execution/unbooked_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief with five follow-ups of the review of the order gateway's comparison with the broker (N1 to N5), under decisions D-247 and D-281, 2026-12-24
+      recorded_at: 2026-12-24T21:40:21.799Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-unbooked-orders
+  - id: SYM-gateway-execution-unbooked-test-knownof
+    title: knownOf
+    status: active
+    sourceFile: internal/execution/unbooked_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T21:54:35.158Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-unbooked-orders
+  - id: SYM-gateway-execution-unbooked-unitsof
+    title: unitsOf
+    status: active
+    sourceFile: internal/execution/unbooked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T22:03:19.531Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-unbooked-orders
+      - type: implements
+        target: REQ-execution-stated-first

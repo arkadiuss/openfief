@@ -32,7 +32,11 @@ type ReportedOrder struct {
 	Quantity   kernel.Quantity
 	Limit      kernel.Money
 	Filled     kernel.Quantity
-	State      ReportedState
+	// Average is the average price of the units filled, in the currency of the limit. It is
+	// zero when the broker doesn't say. A broker's adapter rounds it up, so that units at
+	// that price are never worth less than they brought.
+	Average kernel.Money
+	State   ReportedState
 }
 
 // Figures are what the broker says of one account: every order it knows under
@@ -159,6 +163,9 @@ type Difference struct {
 	// itself has the account short of what its fiefs need, as after a direct trade that
 	// is booked, or the broker lists an order nobody sent from here.
 	Known bool
+	// Masked says that something on its way may explain it, and only may (Books.masked). It
+	// is no difference unless the comparison before found it (Judge).
+	Masked bool
 }
 
 // key names the difference from one comparison to the next. What is booked of an
@@ -335,7 +342,8 @@ type Finding struct {
 // once two comparisons in a row at least have found it the same, over the time
 // that patience gives its kind, and at once when it is known (Difference.Known). unseen is how much of the time since the comparison
 // before nobody could compare, as while the broker was away: what differs at both
-// ends of that may be two things, so it doesn't count.
+// ends of that may be two things, so it doesn't count. A masked one (Difference.Masked) keeps
+// the one that was there and its time, and starts none.
 func Judge(found []Difference, before []Finding, unseen time.Duration, now time.Time, patience Patience) []Finding {
 	since := make(map[string]time.Time, len(before))
 	for i := range before {
@@ -346,10 +354,14 @@ func Judge(found []Difference, before []Finding, unseen time.Duration, now time.
 	out := make([]Finding, 0, len(found))
 	for i := range found {
 		first, seen := since[found[i].key()]
-		if !seen {
+		switch {
+		case !seen && found[i].Masked:
+			continue
+		case !seen:
 			first = now
 		}
 		f := Finding{Difference: found[i], Since: first}
+		f.Masked = false
 		f.Confirmed = f.Known || (seen && patience.Counts(&f, now))
 		out = append(out, f)
 	}

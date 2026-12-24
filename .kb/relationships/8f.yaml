@@ -1315,3 +1315,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-165a4b273841
+  - type: verified_by
+    from: SCEN-execution-open-fill
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T21:36:40.439Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd0abe330977
+  - type: executable_for
+    from: SYM-gateway-execution-unbooked-test-testunitswaitforasaleonitsway
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T21:40:10.297Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffc41881f009

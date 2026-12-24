@@ -1231,3 +1231,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-95b1e45cec9b
+  - type: covered_by
+    from: SYM-gateway-execution-account-sent-maybebrought
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T21:37:59.753Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73e0a8051b87
+  - type: implements
+    from: SYM-gateway-execution-account-sent-maybebrought
+    to: REQ-execution-sale-average
+    created_at: 2026-12-24T21:37:59.791Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2bea60ad873d

@@ -1490,3 +1490,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-203b5261145b
+  - type: executable_for
+    from: SYM-gateway-execution-unbooked-test-guess
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T21:39:17.588Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f7564dc5e2f

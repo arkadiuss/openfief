@@ -1126,3 +1126,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9e6342268dc7
+  - type: verified_by
+    from: SCEN-execution-sale-average
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T21:36:57.971Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fedf503f08d0

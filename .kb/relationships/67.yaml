@@ -1637,3 +1637,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9b2aecfb80de
+  - type: specified_by
+    from: REQ-execution-sale-average
+    to: SCEN-execution-sale-average
+    created_at: 2026-12-24T21:37:02.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71b97dc69a90

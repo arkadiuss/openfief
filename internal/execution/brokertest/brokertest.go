@@ -67,7 +67,10 @@ type OrderStatus struct {
 	Instrument ledger.Instrument
 	Side       execution.Side
 	Filled     kernel.Quantity
-	State      OrderState
+	// Average is the price of the units filled, zero when they had more than one: the broker
+	// doesn't say then, as one may not.
+	Average kernel.Money
+	State   OrderState
 }
 
 // Remaining returns the units of the order not filled.
@@ -396,6 +399,12 @@ func (b *Broker) execute(id execution.BrokerOrderID, qty kernel.Quantity) (execu
 		fee = b.fee
 	}
 	b.book(o.Instrument, o.Side, qty, price, fee)
+	switch {
+	case o.Filled.IsZero():
+		o.Average = price
+	case !o.Average.Equal(price):
+		o.Average = kernel.NewMoney(kernel.Decimal{}, price.Currency())
+	}
 	o.Filled = o.Filled.Add(qty)
 	if o.Remaining().IsZero() {
 		o.State = OrderFilled

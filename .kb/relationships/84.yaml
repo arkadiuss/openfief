@@ -1588,3 +1588,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1cc105977621
+  - type: covered_by
+    from: SYM-gateway-execution-unbooked-bylimit
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T21:38:31.144Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10396d451aca
+  - type: implements
+    from: SYM-gateway-execution-unbooked-bylimit
+    to: REQ-execution-one-currency
+    created_at: 2026-12-24T21:38:31.201Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58e54423ec8b
