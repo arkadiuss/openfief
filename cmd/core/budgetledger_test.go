@@ -90,6 +90,8 @@ type ledgerSources struct {
 	down string
 	// auditHangs has the audit log answer nothing.
 	auditHangs bool
+	// onAudit, if there is one, runs whenever the audit log is asked.
+	onAudit func()
 	// version is the version of the rules.
 	version string
 	// onMarket is called when the market data is read, if set, and onCash when the
@@ -119,6 +121,9 @@ func (s *ledgerSources) Fees(context.Context, fiefs.ID) (fiefs.FeeSchedule, erro
 func (s *ledgerSources) Reconciled(context.Context, fiefs.ID) error { return s.check("reconciliation") }
 
 func (s *ledgerSources) AuditLog(ctx context.Context) error {
+	if s.onAudit != nil {
+		s.onAudit()
+	}
 	if s.auditHangs {
 		<-ctx.Done()
 		return errSourceDown

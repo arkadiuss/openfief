@@ -18,8 +18,10 @@ import (
 // Every account's are placed on their own, oldest first, and none is begun later
 // than one call may take: the next run goes on with what is left. So a broker
 // that hangs holds up neither the other accounts nor the rest of a run for long. The audit
-// log is asked once, before any is begun, so that one that hangs doesn't keep the orders
-// behind the first from expiring.
+// log is asked before any is begun, and once it can't take an entry then, no more: one that
+// hangs doesn't keep the orders behind the first from expiring. While it can it is asked again
+// before each order, for no longer than the run has left to begin one, so that none is sent
+// after it broke, and one that hangs then costs what is left of this run alone.
 func (g *Gateway) PlaceOrders(ctx context.Context) error {
 	routed, err := g.store.Unplaced(ctx)
 	if err != nil {
@@ -42,17 +44,27 @@ func (g *Gateway) PlaceOrders(ctx context.Context) error {
 	starts, cancel := context.WithTimeout(ctx, g.params.CallTimeout)
 	defer cancel()
 	failed = append(failed, all(slices.Collect(maps.Values(on)), func(ids []execution.IntentID) error {
-		var bad []error
-		for _, id := range ids {
-			if starts.Err() != nil {
-				break
-			}
-			if err := g.placeWith(ctx, id, log); err != nil {
-				bad = append(bad, fmt.Errorf("placing the order of intent %q: %w", id, err))
-			}
-		}
-		return errors.Join(bad...)
+		return g.placeEach(ctx, starts, ids, log)
 	}))
+	return errors.Join(failed...)
+}
+
+// placeEach places the orders of the intents one after another, and begins none once
+// starts is done. log is what the audit log said before the first.
+func (g *Gateway) placeEach(ctx, starts context.Context, ids []execution.IntentID, log error) error {
+	var failed []error
+	for _, id := range ids {
+		if starts.Err() != nil {
+			break
+		}
+		now := log
+		if now == nil {
+			now = g.auditLog(starts)
+		}
+		if err := g.placeWith(ctx, id, now); err != nil {
+			failed = append(failed, fmt.Errorf("placing the order of intent %q: %w", id, err))
+		}
+	}
 	return errors.Join(failed...)
 }
 

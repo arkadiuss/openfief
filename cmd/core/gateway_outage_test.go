@@ -690,7 +690,7 @@ func TestOutageLeavesFewRows(t *testing.T) {
 }
 
 // TestDifferenceIsntConfirmedAcrossAnOutage has units missing just before an
-// outage and just after it.
+// outage that is longer than a comparison is good for, and just after it.
 func TestDifferenceIsntConfirmedAcrossAnOutage(t *testing.T) {
 	t.Parallel()
 	f := newGatewayFixture(t)
@@ -700,7 +700,7 @@ func TestDifferenceIsntConfirmedAcrossAnOutage(t *testing.T) {
 	f.run(t)
 	f.wantFindings(t, "missing_units fief-1 10/6")
 	f.conn.Disconnect()
-	f.tryFor(t, 4*time.Minute)
+	f.tryFor(t, freshFor+2*time.Second)
 	f.conn.Reconnect()
 	f.run(t)
 	f.wantFindings(t, "missing_units fief-1 10/6")

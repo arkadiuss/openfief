@@ -250,6 +250,51 @@ func TestHangingAuditLogHoldsUpNoExpiry(t *testing.T) {
 	f.wantBroker(t, 0, 0)
 }
 
+// TestAuditLogBreaksInTheMiddleOfARun has the audit log fail, or hang, once a run has
+// placed the first of three orders: neither of the others is sent. The third is too late,
+// and ends in the same run, or in the next when the log hangs.
+func TestAuditLogBreaksInTheMiddleOfARun(t *testing.T) {
+	t.Parallel()
+	for name, breaks := range map[string]func(*ledgerSources){
+		"it fails": func(s *ledgerSources) { s.down = "audit" },
+		"it hangs": func(s *ledgerSources) { s.auditHangs = true },
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := newGatewayFixture(t)
+			f.params.CallTimeout = time.Second
+			f.replica = f.newReplica(t)
+			f.ledgerFixture.ledger = f.replica.ledger
+			f.trading(t, "fief-1")
+			f.routed(t, "fief-1", "buy-1", execution.SideBuy, 1)
+			f.routed(t, "fief-1", "buy-2", execution.SideBuy, 1)
+			f.routedUntil(t, "late", time.Minute)
+			f.clock.pass(2 * time.Minute)
+			asked := 0
+			f.sources.onAudit = func() {
+				asked++
+				if asked == 3 { // Before the run, and for each of the first two.
+					breaks(f.sources)
+				}
+			}
+			if err := f.gateway.PlaceOrders(t.Context()); !errors.Is(err, executionapp.ErrUnavailable) {
+				t.Errorf("placing: %v, want ErrUnavailable", err)
+			}
+			f.wantBroker(t, 1, 1)
+			if f.sources.auditHangs {
+				if err := f.gateway.PlaceOrders(t.Context()); !errors.Is(err, executionapp.ErrUnavailable) {
+					t.Errorf("placing again: %v, want ErrUnavailable", err)
+				}
+			}
+			f.want(t, "late", "released cancelled 0")
+			f.want(t, "buy-2", "routed")
+			f.sources.down, f.sources.auditHangs = "", false
+			f.run(t)
+			f.wantBroker(t, 2, 2)
+		})
+	}
+}
+
 // ledgerDown are the ways in which the ledger can't say what an intent's order is.
 func ledgerDown() map[string]func(*testing.T, *gatewayFixture) {
 	return map[string]func(*testing.T, *gatewayFixture){

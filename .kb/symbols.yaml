@@ -302268,3 +302268,30 @@ symbols:
         target: REQ-execution-order-placed-once
       - type: implements
         target: REQ-execution-routed-orders-wait
+  - id: SYM-gateway-cmd-core-gateway-held-test-testauditlogbreaksinthemiddleofarun
+    title: TestAuditLogBreaksInTheMiddleOfARun
+    status: active
+    sourceFile: cmd/core/gateway_held_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, after the sixth review, 2026-12-24
+      recorded_at: 2026-12-24T10:47:27.590Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-held-orders
+  - id: SYM-gateway-execution-app-placing-gateway-placeeach
+    title: Gateway.placeEach
+    status: active
+    sourceFile: internal/execution/app/placing.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, after the sixth review, 2026-12-24
+      recorded_at: 2026-12-24T10:47:34.056Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-held-orders
+      - type: implements
+        target: REQ-execution-order-placed-once
+      - type: implements
+        target: REQ-execution-routed-orders-wait
