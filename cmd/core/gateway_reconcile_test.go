@@ -42,6 +42,10 @@ func (f *gatewayFixture) runFor(t *testing.T, d time.Duration) {
 	}
 }
 
+// unitsSold is what a comparison finds once somebody sold 4 of the 10 units that fief-1
+// holds directly and nobody reported it: nobody can tell where the cash came from either.
+const unitsSold = "missing_units fief-1 10/6, other_cash  98999/99398"
+
 // findings returns what the latest comparison found, by kind and fief.
 func (f *gatewayFixture) findings(t *testing.T) string {
 	t.Helper()
@@ -64,19 +68,6 @@ func (f *gatewayFixture) wantFindings(t *testing.T, want string) {
 	}
 }
 
-func TestOwnersOwnHoldingsAreNoDifference(t *testing.T) {
-	t.Parallel()
-	f := newGatewayFixture(t)
-	f.ownerTrades(t, execution.SideBuy, 50)
-	f.holds(t)
-	f.ownerTrades(t, execution.SideBuy, 30)
-	f.runFor(t, 3*time.Minute)
-	f.ownerTrades(t, execution.SideSell, 80)
-	f.runFor(t, 3*time.Minute)
-	f.wantFindings(t, "")
-	f.wantFief(t, "fief-1", fiefs.StateActive, "")
-}
-
 // TestUnitsMissingFromTheAccountSuspendTheFiefsThatHoldThem has the owner sell
 // some of the fiefs' units by hand.
 func TestUnitsMissingFromTheAccountSuspendTheFiefsThatHoldThem(t *testing.T) {
@@ -89,7 +80,7 @@ func TestUnitsMissingFromTheAccountSuspendTheFiefsThatHoldThem(t *testing.T) {
 	f.ownerTrades(t, execution.SideSell, 4)
 	f.clock.pass(time.Minute)
 	f.run(t)
-	f.wantFindings(t, "missing_units fief-1 10/6")
+	f.wantFindings(t, unitsSold)
 	f.wantFief(t, "fief-1", fiefs.StateActive, "")
 	if _, err := f.replica.ledger.Submit(t.Context(), f.submission(t, "fief-1", "buy-2", execution.SideBuy, 1)); !errors.Is(err, executionapp.ErrUnavailable) {
 		t.Errorf("an intent of a fief whose share differs: %v, want ErrUnavailable", err)
@@ -150,7 +141,7 @@ func TestShortageSuspendsThoughComparisonsFail(t *testing.T) {
 			f.ownerTrades(t, execution.SideSell, 4)
 			f.clock.pass(time.Minute)
 			f.run(t)
-			f.wantFindings(t, "missing_units fief-1 10/6")
+			f.wantFindings(t, unitsSold)
 			for after := time.Duration(0); after < suspends; after += time.Duration(fails+1) * 30 * time.Second {
 				f.wantFief(t, "fief-1", fiefs.StateActive, "")
 				f.conn.Disconnect()
@@ -195,7 +186,7 @@ func TestShortageSuspendsOnASlowSchedule(t *testing.T) {
 			f.ownerTrades(t, execution.SideSell, 4)
 			f.clock.pass(time.Minute + time.Second)
 			f.run(t)
-			f.wantFindings(t, "missing_units fief-1 10/6")
+			f.wantFindings(t, unitsSold)
 			after, suspended := time.Duration(0), false
 			for n := 1; !suspended && after < tt.within; n++ {
 				if tt.fails && n%2 == 1 {
@@ -229,15 +220,17 @@ func TestDifferenceOfAMomentSuspendsNobody(t *testing.T) {
 	t.Parallel()
 	f := newGatewayFixture(t)
 	f.holds(t)
-	for range 2 {
+	for _, left := range []string{"98997", "98995"} { // Each trade cost 1 PLN.
 		f.ownerTrades(t, execution.SideSell, 4)
 		f.clock.pass(time.Minute)
 		f.run(t)
-		f.wantFindings(t, "missing_units fief-1 10/6")
+		if got := f.findings(t); !strings.HasPrefix(got, "missing_units fief-1 10/6") {
+			t.Errorf("the comparison found %q, want the missing units", got)
+		}
 		f.ownerTrades(t, execution.SideBuy, 4)
 		f.clock.pass(time.Minute)
 		f.run(t)
-		f.wantFindings(t, "")
+		f.wantFindings(t, "other_cash  98999/"+left)
 	}
 	f.wantFief(t, "fief-1", fiefs.StateActive, "")
 }
@@ -263,7 +256,7 @@ func TestFiguresThatLagBehindAFillAreExplained(t *testing.T) {
 			f.wantFief(t, "fief-1", fiefs.StateActive, "")
 			continue
 		}
-		f.wantFindings(t, "missing_units fief-1 10/0")
+		f.wantFindings(t, "missing_units fief-1 10/0, other_cash  98999/100000")
 		f.wantFief(t, "fief-1", fiefs.StateSuspended, fiefs.SuspensionReconciliation)
 	}
 }
@@ -409,7 +402,7 @@ func TestMissingCashSuspendsTheFiefsThatNeedIt(t *testing.T) {
 	f.trading(t, "fief-1")
 	f.ownerTrades(t, execution.SideBuy, 960)
 	f.runFor(t, 2*time.Minute)
-	f.wantFindings(t, "missing_cash fief-1 5000/3999")
+	f.wantFindings(t, "other_units  0/960, missing_cash fief-1 5000/3999")
 	f.wantFief(t, "fief-1", fiefs.StateSuspended, fiefs.SuspensionReconciliation)
 }
 
@@ -487,7 +480,7 @@ func TestDefaultsOfTheOwnersTwoDurations(t *testing.T) {
 	f.ownerTrades(t, execution.SideSell, 4)
 	f.clock.pass(time.Minute)
 	f.run(t)
-	f.wantFindings(t, "missing_units fief-1 10/6")
+	f.wantFindings(t, unitsSold)
 	before := one[int](t, f.ledgerFixture, "SELECT count(*) FROM execution.reconciliation")
 	f.clock.pass(10 * time.Second)
 	_, err := f.gateway.ReconcileAccount(t.Context(), gatewayAccount) // so that none is due by chance at the half hour

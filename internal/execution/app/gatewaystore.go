@@ -34,7 +34,7 @@ const (
 	PlacementWithdrawn PlacementState = "withdrawn"
 	// PlacementUnknown: the broker's answer never came, and it may have forgotten
 	// the order since. It is never placed again: an event of the order settles it,
-	// or the owner (SettleOrder).
+	// or the owner (SettleOrders).
 	PlacementUnknown PlacementState = "unknown"
 )
 
@@ -62,11 +62,12 @@ func (p *Placement) idle() bool {
 }
 
 // Routed is an intent routed to the broker, with its fief. Unplaced also says when it
-// expires, nil for never.
+// expires, nil for never, and whether an attempt at its order was made.
 type Routed struct {
 	Intent    execution.IntentID
 	Fief      fiefs.ID
 	ExpiresAt *time.Time
+	Tried     bool
 }
 
 // order names the placement's order at the broker.
@@ -139,8 +140,8 @@ const (
 	OutcomeRefused EventOutcome = "refused"
 )
 
-// Unreadable is an event of an order of ours that says nothing that can be
-// booked, or even stored as it is, such as a fill of no units: its kind and a text
+// Unreadable is an event of an order of ours, or a fill of anybody's, that says nothing
+// that can be booked, or even stored as it is, such as a fill of no units: its kind and a text
 // of what it says, both cut to what the database takes, and the hash of all of it.
 type Unreadable struct {
 	Hash string
@@ -230,6 +231,58 @@ type LateFills struct {
 	Value kernel.Decimal
 }
 
+// Traded is what every fill booked on an account changed in it, and how many there are.
+type Traded struct {
+	execution.Amounts
+
+	Fills int64
+}
+
+// OutsideFill is a fill on an account that no fief's order has, as the broker reported
+// it: its ID of the order, and what was traded.
+type OutsideFill struct {
+	Account    ledger.AccountID
+	BrokerID   execution.BrokerOrderID
+	Instrument ledger.Instrument
+	Side       execution.Side
+	Fill       execution.Fill
+	// Answered says that the owner answered that it is no fill of our orders', though it
+	// may name one (BudgetLedger.NotTheFiefs).
+	Answered bool
+}
+
+// whole says whether f can be booked without an order of ours: it says what was traded, on
+// which account, when, and at what price and fee. A fee of no currency is none.
+func (f *OutsideFill) whole() bool {
+	e := &f.Fill
+	return f.Account != "" && f.Instrument.Validate() == nil && sided(f.Side) &&
+		checkIsFill(e) == nil && dated(e.At) && (e.Fee.IsZero() || !e.Fee.Currency().IsZero())
+}
+
+// sided says whether side is one.
+func sided(side execution.Side) bool { return side == execution.SideBuy || side == execution.SideSell }
+
+// OutsideBooking books a fill on its account outside any fief.
+type OutsideBooking interface {
+	// BookOutside books f, and says whether it did: false when the broker's order has
+	// the fill already. It fails with fiefsapp.ErrFillElsewhere when another order has a
+	// fill of that execution ID, or when the broker's order is one of ours and the owner
+	// hasn't answered that the fill isn't of it.
+	BookOutside(ctx context.Context, f *OutsideFill, at time.Time) (bool, error)
+}
+
+// Outside keeps the fills booked on an account outside any fief (D-281).
+type Outside interface {
+	OutsideBooking
+
+	// Traded returns what the account's fills changed in it, those of the fiefs' orders
+	// and those outside them.
+	Traded(ctx context.Context, account ledger.AccountID) (Traded, error)
+	// LateOutside returns what each fill booked outside any fief at since or after
+	// changed.
+	LateOutside(ctx context.Context, account ledger.AccountID, since time.Time) ([]execution.Amounts, error)
+}
+
 // Comparisons keeps the comparisons of the accounts.
 type Comparisons interface {
 	// Compared stores c, unless the account's latest comparison isn't before any
@@ -238,7 +291,7 @@ type Comparisons interface {
 	// Latest returns the account's latest comparisons.
 	Latest(ctx context.Context, account ledger.AccountID) (Latest, error)
 	// FilledSince says whether a fill of the account's was booked at since or
-	// after.
+	// after, also outside any fief.
 	FilledSince(ctx context.Context, account ledger.AccountID, since time.Time) (bool, error)
 	// LateFills returns the fills of the account's orders booked at since or after.
 	LateFills(ctx context.Context, account ledger.AccountID, since time.Time) (map[execution.IntentID]LateFills, error)
@@ -251,6 +304,7 @@ type GatewayStore interface {
 	Inbox
 	Cancels
 	Comparisons
+	Outside
 }
 
 // GatewayFiefs is what the gateway needs of the fiefs' store.

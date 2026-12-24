@@ -140,9 +140,9 @@ func TestFlowRefuses(t *testing.T) {
 		want error
 	}{
 		{"money into a fief worth nothing", valued(t, "5000", "0"), pln(t, "1000"), fiefs.ErrNoValue},
-		{"money out of a fief worth nothing", valued(t, "5000", "0"), pln(t, "-1"), fiefs.ErrInvalidAmount},
-		{"the whole value out", valued(t, "5000", "4000"), pln(t, "-4000"), fiefs.ErrInvalidAmount},
-		{"more than the value out", valued(t, "5000", "4000"), pln(t, "-4000.01"), fiefs.ErrInvalidAmount},
+		{"money out of a fief worth nothing", valued(t, "5000", "0"), pln(t, "-1"), fiefs.ErrAboveValue},
+		{"the whole value out", valued(t, "5000", "4000"), pln(t, "-4000"), fiefs.ErrAboveValue},
+		{"more than the value out", valued(t, "5000", "4000"), pln(t, "-4000.01"), fiefs.ErrAboveValue},
 		{"no peak", valued(t, "0", "4000"), pln(t, "1"), fiefs.ErrInvalidAmount},
 		{"a negative value", valued(t, "5000", "-1"), pln(t, "1"), fiefs.ErrInvalidAmount},
 	}

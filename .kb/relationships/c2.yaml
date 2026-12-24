@@ -1371,3 +1371,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e1da51e445f0
+  - type: covered_by
+    from: SYM-gateway-execution-account-allowance-fortrade
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T12:57:53.803Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c3449a746fb
+  - type: implements
+    from: SYM-gateway-execution-account-allowance-fortrade
+    to: REQ-execution-account-compared-exactly
+    created_at: 2026-12-24T12:57:53.846Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-beea30493b67
+  - type: executable_for
+    from: SYM-gateway-cmd-core-budgetledger-answers-test-answeredfill
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:57:28.838Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3d4f2d42755
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-cash-test-history-cashleaves
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T17:12:20.060Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-002147c9c3c4
+  - type: covered_by
+    from: SYM-approval-fiefs-app-asking-asking-takemodechange
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:41:09.137Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-adc35adec0e5
+  - type: implements
+    from: SYM-approval-fiefs-app-asking-asking-takemodechange
+    to: REQ-fiefs-asked-change-exact
+    created_at: 2026-12-24T14:41:09.183Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58e4ea248ee3
+  - type: executable_for
+    from: SYM-approval-fiefs-app-refusal-test-testrefusalof
+    to: TEST-fiefs-refusal
+    created_at: 2026-12-24T14:42:46.811Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7de2497f5e2d

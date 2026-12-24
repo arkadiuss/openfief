@@ -160,7 +160,12 @@ func (l *BudgetLedger) lacks(ctx context.Context, fief fiefs.ID, u *UnbookedFill
 	if err != nil {
 		return false, fmt.Errorf("reading the kept fills: %w", err)
 	}
-	return slices.Contains(kept, KeptName{Fill: u.Fill.ID, Intent: u.Intent.ID, Order: u.Order.BrokerID, Account: u.Order.Account}), nil
+	return slices.Contains(kept, u.name()), nil
+}
+
+// name returns the name that the fill is kept under.
+func (u *UnbookedFill) name() KeptName {
+	return KeptName{Fill: u.Fill.ID, Intent: u.Intent.ID, Order: u.Order.BrokerID, Account: u.Order.Account}
 }
 
 // stopActive suspends the fief, which the caller holds, if it is active: a fill of
@@ -189,6 +194,17 @@ func (l *BudgetLedger) holdAll(ctx context.Context, u *UnbookedFill, fief fiefs.
 	if fief != "" {
 		ids = append(ids, fief)
 	}
+	if ids, err = l.hold(ctx, ids); err != nil {
+		return nil, err
+	}
+	if fief == "" {
+		return ids, nil
+	}
+	return ids, l.readIntent(ctx, u, fief)
+}
+
+// hold locks the fiefs in the order of their IDs, each once, and returns them so.
+func (l *BudgetLedger) hold(ctx context.Context, ids []fiefs.ID) ([]fiefs.ID, error) {
 	slices.Sort(ids)
 	ids = slices.Compact(ids)
 	for _, id := range ids {
@@ -196,10 +212,7 @@ func (l *BudgetLedger) holdAll(ctx context.Context, u *UnbookedFill, fief fiefs.
 			return nil, fmt.Errorf("locking the fief: %w", err)
 		}
 	}
-	if fief == "" {
-		return ids, nil
-	}
-	return ids, l.readIntent(ctx, u, fief)
+	return ids, nil
 }
 
 // checkOwner fails with errOthersOrder when another fief than the one held has the order
@@ -243,10 +256,16 @@ func unbookable(f *execution.Fill) Why {
 	if f.Fee.Sign() < 0 || !f.Fee.Currency().Equal(f.Price.Currency()) {
 		return WhyFee
 	}
-	if y := f.At.UTC().Year(); f.At.IsZero() || y < 1 || y > lastYear {
+	if !dated(f.At) {
 		return WhyNoTime
 	}
 	return ""
+}
+
+// dated says whether at is a time with a day that can be written.
+func dated(at time.Time) bool {
+	y := at.UTC().Year()
+	return !at.IsZero() && y >= 1 && y <= lastYear
 }
 
 // lastYear is the last one a date is written in and read back: it has four digits.

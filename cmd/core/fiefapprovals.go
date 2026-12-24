@@ -1,0 +1,320 @@
+package main
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"time"
+
+	"github.com/arkadiuss/openfief/internal/execution"
+	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
+	"github.com/arkadiuss/openfief/internal/fiefs"
+	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	"github.com/arkadiuss/openfief/internal/identity"
+	identityapp "github.com/arkadiuss/openfief/internal/identity/app"
+	"github.com/arkadiuss/openfief/internal/kernel"
+	"github.com/arkadiuss/openfief/internal/ledger"
+	"github.com/arkadiuss/openfief/internal/thesis"
+	"github.com/arkadiuss/openfief/internal/views/app/answer/approvals"
+)
+
+// fiefApprovalLifetime is how long a request about a fief waits for the owner (D-276).
+const fiefApprovalLifetime = 7 * 24 * time.Hour
+
+// fiefApprovals is what joins the fiefs' use cases to the approvals: it puts what they
+// ask before the owner, in the format the built-in UI reads, and has them take what the
+// owner approves. The two need each other, so approvals and asking are set once both
+// are there, before anything is served.
+//
+// Nothing in serve makes one yet, so the core serves no approval of a fief
+// (docs/concepts/fiefs.md, "Not built yet").
+type fiefApprovals struct {
+	approvals *identityapp.Approvals
+	asking    *fiefsapp.Asking
+}
+
+var _ fiefsapp.Requests = (*fiefApprovals)(nil)
+
+// RequestNewFief puts a new fief before the owner.
+func (f *fiefApprovals) RequestNewFief(ctx context.Context, owner fiefsapp.OwnerSessionID, c *fiefsapp.NewFief) (fiefsapp.RequestID, error) {
+	return requestFief(ctx, f.approvals, owner, newFiefFormat(), c)
+}
+
+// RequestLeaseChange puts a lease change before the owner.
+func (f *fiefApprovals) RequestLeaseChange(ctx context.Context, owner fiefsapp.OwnerSessionID, c *fiefsapp.LeaseChange) (fiefsapp.RequestID, error) {
+	return requestFief(ctx, f.approvals, owner, leaseChangeFormat(), c)
+}
+
+// RequestModeChange puts a mode change before the owner.
+func (f *fiefApprovals) RequestModeChange(ctx context.Context, owner fiefsapp.OwnerSessionID, c *fiefsapp.ModeChange) (fiefsapp.RequestID, error) {
+	return requestFief(ctx, f.approvals, owner, modeChangeFormat(), c)
+}
+
+// kinds returns the kinds of approval of a fief. identity.approvals calls their takers
+// in the approval's transaction, which the caller joins to the core's pool
+// (identitypg.JoinedKinds).
+//
+// approvals.KindNewFief has to stay out of serve until the fief holds the instruments
+// it may trade and the parameters of its pre-trade rules (D-239, D-242) and its content
+// says them: the owner decides them with the rest, and would sign without them now.
+func (f *fiefApprovals) kinds() identityapp.ApprovalKinds {
+	rules := func(take takerFunc) identityapp.ApprovalRules {
+		return identityapp.ApprovalRules{Lifetime: fiefApprovalLifetime, MaxContent: approvals.MaxContent, RecheckAtApproval: true, Taker: take}
+	}
+	return identityapp.ApprovalKinds{
+		approvals.KindNewFief: rules(func(ctx context.Context, r *identity.ApprovalRequest, approve identityapp.Approve) error {
+			return takeFief(ctx, r, approve, newFiefFormat(), f.asking.TakeNewFief)
+		}),
+		approvals.KindLeaseChange: rules(func(ctx context.Context, r *identity.ApprovalRequest, approve identityapp.Approve) error {
+			return takeFief(ctx, r, approve, leaseChangeFormat(), f.asking.TakeLeaseChange)
+		}),
+		approvals.KindModeChange: rules(func(ctx context.Context, r *identity.ApprovalRequest, approve identityapp.Approve) error {
+			return takeFief(ctx, r, approve, modeChangeFormat(), f.asking.TakeModeChange)
+		}),
+	}
+}
+
+// takerFunc takes an approval of one kind: it returns nil once it is taken.
+type takerFunc func(ctx context.Context, r *identity.ApprovalRequest, approve identityapp.Approve) error
+
+// TakeApproval has the fiefs take the approval, and says which rule kept them from it.
+// What they wrote is rolled back by then (fiefsapp.Asking), so an approval that a rule
+// denies ends and changes nothing.
+func (t takerFunc) TakeApproval(ctx context.Context, r *identity.ApprovalRequest, approve identityapp.Approve) (identity.ApprovalVerdict, error) {
+	err := t(ctx, r, approve)
+	if err == nil {
+		return identity.ApprovalVerdict{Outcome: identity.ApprovalTaken}, nil
+	}
+	rule, ok := fiefsapp.RefusalOf(err)
+	switch {
+	case !ok:
+		return identity.ApprovalVerdict{}, err
+	case rule.Reason == "":
+		return identity.ApprovalVerdict{Outcome: identity.ApprovalRuledOut, Rule: rule.Rule}, nil
+	}
+	return identity.ApprovalVerdict{Outcome: identity.ApprovalNotTaken, Rule: rule.Rule, Reason: rule.Reason}, nil
+}
+
+// fiefFormat is a kind of approval of a fief whose content the fiefs hold as an F and the
+// owner signs as a C.
+type fiefFormat[F any, C approvals.Content] struct {
+	kind, format string
+	fief         func(*F) fiefs.ID
+	to           func(*F) C
+	from         func(*C) (*F, error)
+}
+
+func newFiefFormat() fiefFormat[fiefsapp.NewFief, approvals.NewFief] {
+	return fiefFormat[fiefsapp.NewFief, approvals.NewFief]{
+		kind: approvals.KindNewFief, format: approvals.FormatNewFief,
+		fief: func(f *fiefsapp.NewFief) fiefs.ID { return f.Fief }, to: signedNewFief, from: newFiefOf,
+	}
+}
+
+func leaseChangeFormat() fiefFormat[fiefsapp.LeaseChange, approvals.LeaseChange] {
+	return fiefFormat[fiefsapp.LeaseChange, approvals.LeaseChange]{
+		kind: approvals.KindLeaseChange, format: approvals.FormatLeaseChange,
+		fief: func(c *fiefsapp.LeaseChange) fiefs.ID { return c.Fief }, to: signedLeaseChange, from: leaseChangeOf,
+	}
+}
+
+func modeChangeFormat() fiefFormat[fiefsapp.ModeChange, approvals.ModeChange] {
+	return fiefFormat[fiefsapp.ModeChange, approvals.ModeChange]{
+		kind: approvals.KindModeChange, format: approvals.FormatModeChange,
+		fief: func(c *fiefsapp.ModeChange) fiefs.ID { return c.Fief }, to: signedModeChange, from: modeChangeOf,
+	}
+}
+
+// item is c as the owner signs it.
+func (f *fiefFormat[F, C]) item(c *F) (*identity.ApprovalItem, error) {
+	content, err := approvals.Encode(f.to(c))
+	if err != nil {
+		return nil, fmt.Errorf("writing the content of an approval: %w", err)
+	}
+	return &identity.ApprovalItem{
+		Kind: identity.ApprovalKind(f.kind), Subject: string(f.fief(c)),
+		Content: identity.ApprovalContent{Format: f.format, Bytes: content},
+	}, nil
+}
+
+// requestFief puts c, which the owner asked for in the session owner, before them.
+func requestFief[F any, C approvals.Content](
+	ctx context.Context, to *identityapp.Approvals, owner fiefsapp.OwnerSessionID, f fiefFormat[F, C], c *F,
+) (fiefsapp.RequestID, error) {
+	item, err := f.item(c)
+	if err != nil {
+		return "", err
+	}
+	r, err := to.RequestFor(ctx, identity.SessionID(owner), item, time.Time{})
+	if err != nil {
+		return "", fmt.Errorf("putting it before the owner: %w", err)
+	}
+	return fiefsapp.RequestID(r.ID), nil
+}
+
+// takeFief has take make the change the request r holds, and uses the approval up for
+// what take says it made, encoded anew.
+func takeFief[F any, C approvals.Content](
+	ctx context.Context, r *identity.ApprovalRequest, approve identityapp.Approve, f fiefFormat[F, C],
+	take func(context.Context, fiefs.Approval, *F, func(context.Context, *F) error) error,
+) error {
+	content, err := approvals.Decode[C](r.Item.Content.Bytes)
+	if err != nil {
+		return fmt.Errorf("reading what was signed: %w", err)
+	}
+	signed, err := f.from(&content)
+	if err != nil {
+		return fmt.Errorf("reading what was signed: %w", err)
+	}
+	return take(ctx, fiefs.Approval(r.ID), signed, func(ctx context.Context, made *F) error {
+		item, err := f.item(made)
+		if err != nil {
+			return err
+		}
+		return approve(ctx, item)
+	})
+}
+
+// signedNewFief returns f in the format the owner signs.
+func signedNewFief(f *fiefsapp.NewFief) approvals.NewFief {
+	out := approvals.NewFief{
+		Fief: string(f.Fief), Agent: string(f.Agent), Sleeve: string(f.Sleeve), Thesis: signedThesis(&f.Leased), Account: string(f.Account),
+		Lease: signedAmount(f.Lease), Mode: string(f.Mode), Gains: string(f.Gains), DrawdownLimit: f.DrawdownLimit.String(),
+		Ceiling: signedIfAny(f.Ceiling),
+	}
+	return out
+}
+
+// newFiefOf returns the new fief that c says.
+func newFiefOf(c *approvals.NewFief) (*fiefsapp.NewFief, error) {
+	out := &fiefsapp.NewFief{Leased: leasedOf(c.Fief, c.Agent, c.Sleeve, &c.Thesis, c.Account), Mode: fiefs.Mode(c.Mode), Gains: fiefs.Gains(c.Gains)}
+	var errs [3]error
+	out.Lease, errs[0] = moneyOf(c.Lease)
+	out.Ceiling, errs[1] = moneyIfAny(c.Ceiling)
+	out.DrawdownLimit, errs[2] = kernel.ParseDecimal(c.DrawdownLimit)
+	return out, errors.Join(errs[:]...)
+}
+
+// signedLeaseChange returns c in the format the owner signs.
+func signedLeaseChange(c *fiefsapp.LeaseChange) approvals.LeaseChange {
+	return approvals.LeaseChange{
+		Fief: string(c.Fief), Agent: string(c.Agent), Sleeve: string(c.Sleeve), Thesis: signedThesis(&c.Leased), Account: string(c.Account),
+		From: signedAmount(c.From), To: signedAmount(c.To), Mode: string(c.Mode), Gains: string(c.Gains), Ceiling: signedIfAny(c.Ceiling),
+	}
+}
+
+// leaseChangeOf returns the lease change that c says.
+func leaseChangeOf(c *approvals.LeaseChange) (*fiefsapp.LeaseChange, error) {
+	out := &fiefsapp.LeaseChange{Leased: leasedOf(c.Fief, c.Agent, c.Sleeve, &c.Thesis, c.Account), Mode: fiefs.Mode(c.Mode), Gains: fiefs.Gains(c.Gains)}
+	var errs [3]error
+	out.From, errs[0] = moneyOf(c.From)
+	out.To, errs[1] = moneyOf(c.To)
+	out.Ceiling, errs[2] = moneyIfAny(c.Ceiling)
+	return out, errors.Join(errs[:]...)
+}
+
+// signedModeChange returns c in the format the owner signs.
+func signedModeChange(c *fiefsapp.ModeChange) approvals.ModeChange {
+	return approvals.ModeChange{
+		Fief: string(c.Fief), Agent: string(c.Agent), Sleeve: string(c.Sleeve), Thesis: signedThesis(&c.Leased), Account: string(c.Account),
+		From: string(c.From), To: string(c.To), Gains: string(c.Gains), Lease: signedIfAny(c.Lease), Ceiling: signedIfAny(c.Ceiling),
+	}
+}
+
+// modeChangeOf returns the mode change that c says.
+func modeChangeOf(c *approvals.ModeChange) (*fiefsapp.ModeChange, error) {
+	out := &fiefsapp.ModeChange{
+		Leased: leasedOf(c.Fief, c.Agent, c.Sleeve, &c.Thesis, c.Account), From: fiefs.Mode(c.From), To: fiefs.Mode(c.To), Gains: fiefs.Gains(c.Gains),
+	}
+	var errs [2]error
+	out.Lease, errs[0] = moneyIfAny(c.Lease)
+	out.Ceiling, errs[1] = moneyIfAny(c.Ceiling)
+	return out, errors.Join(errs[:]...)
+}
+
+// signedThesis returns the version of its thesis that l names.
+func signedThesis(l *fiefsapp.Leased) approvals.Thesis {
+	return approvals.Thesis{ID: l.Thesis, Version: l.Version.Number, SHA256: l.Version.SHA256}
+}
+
+// leasedOf returns whose a fief is, from the parts a content says.
+func leasedOf(fief, agent, sleeve string, t *approvals.Thesis, account string) fiefsapp.Leased {
+	return fiefsapp.Leased{
+		Fief: fiefs.ID(fief), Agent: fiefsapp.AgentID(agent), Sleeve: fiefsapp.SleeveID(sleeve), Account: ledger.AccountID(account),
+		Thesis: t.ID, Version: fiefs.ThesisVersion{Number: t.Version, SHA256: t.SHA256},
+	}
+}
+
+// signedIfAny returns m as the owner signs it, nil for none.
+func signedIfAny(m kernel.Money) *approvals.Amount {
+	if m.Currency().IsZero() {
+		return nil
+	}
+	out := signedAmount(m)
+	return &out
+}
+
+// moneyIfAny returns the amount that a says, none for nil.
+func moneyIfAny(a *approvals.Amount) (kernel.Money, error) {
+	if a == nil {
+		return kernel.Money{}, nil
+	}
+	return moneyOf(*a)
+}
+
+// signedAmount returns m as the owner signs it. The format refuses the one of no money.
+func signedAmount(m kernel.Money) approvals.Amount {
+	return approvals.Amount{Amount: m.Amount().String(), Currency: m.Currency().String()}
+}
+
+// moneyOf returns the amount that a says.
+func moneyOf(a approvals.Amount) (kernel.Money, error) {
+	c, err := kernel.ParseCurrency(a.Currency)
+	if err != nil {
+		return kernel.Money{}, fmt.Errorf("the currency of an amount: %w", err)
+	}
+	m, err := kernel.ParseMoney(a.Amount, c)
+	if err != nil {
+		return kernel.Money{}, fmt.Errorf("an amount: %w", err)
+	}
+	return m, nil
+}
+
+// thesisReader reads a draft thesis with its versions: the thesis context's store.
+type thesisReader interface {
+	Get(ctx context.Context, id string) (thesis.Thesis, error)
+}
+
+// thesisVersions tells the fiefs what a version of a thesis says, by its hash.
+type thesisVersions struct{ theses thesisReader }
+
+var _ fiefsapp.ThesisVersions = thesisVersions{}
+
+// ThesisVersion returns the version number of the thesis id, with the hash of its text
+// as it is stored now.
+func (v thesisVersions) ThesisVersion(ctx context.Context, id string, number int) (fiefs.ThesisVersion, error) {
+	t, err := v.theses.Get(ctx, id)
+	if err != nil && !errors.Is(err, thesis.ErrNotFound) {
+		return fiefs.ThesisVersion{}, fmt.Errorf("reading the thesis: %w", err)
+	}
+	for i := range t.Versions {
+		if t.Versions[i].Number == number {
+			return fiefs.ThesisVersion{Number: number, SHA256: t.Versions[i].Draft.SHA256()}, nil
+		}
+	}
+	return fiefs.ThesisVersion{}, fiefsapp.ErrNoThesisVersion
+}
+
+// fiefModes changes a fief's mode through the budget ledger.
+type fiefModes struct{ ledger *executionapp.BudgetLedger }
+
+var _ fiefsapp.ModeChanger = fiefModes{}
+
+// ChangeMode changes the fief's mode, and what waits of its intents with it.
+func (m fiefModes) ChangeMode(ctx context.Context, id fiefs.ID, to fiefs.Mode, by fiefs.Approval) error {
+	_, err := m.ledger.ChangeMode(ctx, id, to, by)
+	if errors.Is(err, execution.ErrIntentWaits) {
+		return fmt.Errorf("%w: %w", fiefsapp.ErrIntentsWait, err)
+	}
+	return err //nolint:wrapcheck // the budget ledger says what failed
+}

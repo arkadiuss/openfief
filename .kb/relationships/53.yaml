@@ -1343,3 +1343,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9fcc20a8aa10
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-thesisreader
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:51:20.903Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8caceea088ad
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-thesisreader
+    to: REQ-fiefs-asked-change-exact
+    created_at: 2026-12-24T14:51:20.944Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-755a0c1b88ca
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-fiefapprovalworld-request
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:53:27.347Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-17aa6ebf5255

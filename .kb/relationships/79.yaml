@@ -1630,3 +1630,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-01b5a3548f15
+  - type: covered_by
+    from: SYM-gateway-execution-account-books-comparecash
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T12:58:39.794Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4d33a99503f
+  - type: implements
+    from: SYM-gateway-execution-account-books-comparecash
+    to: REQ-execution-account-compared-exactly
+    created_at: 2026-12-24T12:58:39.842Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d986acd30bf9
+  - type: covered_by
+    from: SYM-gateway-execution-brokertest-connection-connection-direct
+    to: TEST-core-gateway-direct-trades
+    created_at: 2026-12-24T13:00:58.811Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92809042ddbc
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connection-connection-direct
+    to: REQ-execution-direct-trades
+    created_at: 2026-12-24T13:00:58.865Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3530ee39716c
+  - type: covered_by
+    from: SYM-gateway-execution-app-reconciling-gateway-books
+    to: TEST-core-gateway-direct-trades
+    created_at: 2026-12-24T13:01:55.614Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5da1eef5d27d
+  - type: implements
+    from: SYM-gateway-execution-app-reconciling-gateway-books
+    to: REQ-execution-account-compared-exactly
+    created_at: 2026-12-24T13:01:55.667Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-035f951da62d
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-settling-test-gatewayfixture-approvenaming
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T13:39:49.719Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75df4c0b2251

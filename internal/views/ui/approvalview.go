@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"errors"
 	"fmt"
+	"reflect"
 	"slices"
 	"strconv"
 	"strings"
@@ -33,7 +34,8 @@ type ApprovalView struct {
 }
 
 // ApprovalCodec reads and writes the content of a kind in one format. T holds what
-// the content says in fields of its own, never its bytes or text.
+// the content says in fields of its own, never its bytes or text: a T with bytes, a
+// json.RawMessage or an interface anywhere in it is refused.
 type ApprovalCodec[T any] struct {
 	// Decode reads a content; it keeps nothing of the slice.
 	Decode func(content []byte) (T, error)
@@ -53,7 +55,7 @@ type ApprovalCodec[T any] struct {
 // of it. It fails for a value about another record than subject.
 func NewApprovalView[T any](kind, format, name string, codec ApprovalCodec[T], words func(subject string, value T) (ApprovalWords, error)) ApprovalView {
 	v := ApprovalView{kind: kind, format: format, name: name}
-	if codec.Decode == nil || codec.Encode == nil || words == nil {
+	if codec.Decode == nil || codec.Encode == nil || words == nil || !readWhole(reflect.TypeFor[T](), nil) {
 		return v // approvalViewsOf refuses it
 	}
 	v.read = func(subject string, content []byte) (ApprovalWords, []byte, error) {
@@ -74,6 +76,40 @@ func NewApprovalView[T any](kind, format, name string, codec ApprovalCodec[T], w
 		return out, again, nil
 	}
 	return v
+}
+
+// readWhole reports whether a value of type t holds only what was read of a content:
+// no bytes, such as a json.RawMessage, and nothing that may hold anything, such as an
+// interface, in it, at any depth. What such a field holds would be encoded again as it
+// came, so nobody would notice what the words leave out. seen are the types t is in.
+func readWhole(t reflect.Type, seen []reflect.Type) bool {
+	if slices.Contains(seen, t) {
+		return true // a type in itself: its other parts decide
+	}
+	seen = append(slices.Clone(seen), t)
+	switch t.Kind() { //nolint:exhaustive // the others are plain values
+	case reflect.Interface, reflect.Func, reflect.Chan, reflect.UnsafePointer:
+		return false
+	case reflect.Slice, reflect.Array:
+		return t.Elem().Kind() != reflect.Uint8 && readWhole(t.Elem(), seen)
+	case reflect.Pointer:
+		return readWhole(t.Elem(), seen)
+	case reflect.Map:
+		return readWhole(t.Key(), seen) && readWhole(t.Elem(), seen)
+	case reflect.Struct:
+		return fieldsReadWhole(t, seen)
+	}
+	return true
+}
+
+// fieldsReadWhole is readWhole for every field of the struct t.
+func fieldsReadWhole(t reflect.Type, seen []reflect.Type) bool {
+	for f := range t.Fields() {
+		if !readWhole(f.Type, seen) {
+			return false
+		}
+	}
+	return true
 }
 
 // ApprovalWords is a request in words. Asks, Does and the facts' labels are the
@@ -130,11 +166,26 @@ func (s *server) readApproval(a *identityv1.Approval, content []byte) (ApprovalV
 	if !known || !utf8.Valid(content) || a.GetExpiresAt() == nil {
 		return ApprovalView{}, ApprovalWords{}, errUnreadableApproval
 	}
-	words, again, err := v.read(a.GetSubject(), content)
+	words, again, err := v.readSafely(a.GetSubject(), content)
 	if err != nil || !bytes.Equal(again, content) || !words.complete() {
 		return v, ApprovalWords{}, errUnreadableApproval
 	}
 	return v, words, nil
+}
+
+// readSafely is read, with a panic as an error: a view that breaks on one request
+// makes that one unreadable, and hides no other. What it says may quote the content.
+func (v *ApprovalView) readSafely(subject string, content []byte) (ApprovalWords, []byte, error) {
+	words, again, err := ApprovalWords{}, []byte(nil), errUnreadableApproval
+	func() {
+		defer func() {
+			if recover() != nil {
+				err = errUnreadableApproval
+			}
+		}()
+		words, again, err = v.read(subject, content)
+	}()
+	return words, again, err
 }
 
 // shownDigest returns the digest of what the page shows of the request a, read by

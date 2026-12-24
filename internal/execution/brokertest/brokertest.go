@@ -317,6 +317,18 @@ func (b *Broker) ManualTrade(in ledger.Instrument, side execution.Side, qty kern
 	return t, nil
 }
 
+// MoveCash has cash come to the account, or leave it for an amount below none, without a
+// trade, as a deposit and a withdrawal do. Nothing reports it.
+func (b *Broker) MoveCash(amount kernel.Money) error {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	if !amount.Currency().Equal(b.cash.Currency()) {
+		return ErrInvalidOrder
+	}
+	b.cash = plus(b.cash, amount)
+	return nil
+}
+
 // Cash returns the account's cash, what working buys hold included.
 func (b *Broker) Cash() kernel.Money {
 	b.mu.Lock()
