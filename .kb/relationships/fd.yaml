@@ -1581,20 +1581,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-82c4ac5042f6
-  - type: covered_by
-    from: SYM-gateway-execution-reconcile-books-mayhavefilled
-    to: TEST-execution-compare-with-broker
-    created_at: 2026-12-24T01:33:59.835Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-01e106917379
-  - type: implements
-    from: SYM-gateway-execution-reconcile-books-mayhavefilled
-    to: REQ-execution-settling-needs-proof
-    created_at: 2026-12-24T01:33:59.970Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7ebc7eaa2ea2
   - type: executable_for
     from: SYM-approval-identity-app-approvallist-test-testcontentofakind
     to: TEST-identity-approval-list-app

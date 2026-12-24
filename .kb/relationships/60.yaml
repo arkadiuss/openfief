@@ -1456,13 +1456,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-c3eee807689d
   - type: executable_for
-    from: SYM-gateway-execution-reconcile-test-testmayhavefilled
-    to: TEST-execution-compare-with-broker
-    created_at: 2026-12-24T01:37:49.049Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-74b04c91b7de
-  - type: executable_for
     from: SYM-approval-identity-postgres-approvaltaking-test-testtakerthatwaitedpasttheexpiry
     to: TEST-identity-approval-taking-postgres
     created_at: 2026-12-24T04:43:12.356Z
@@ -1490,17 +1483,3 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4b1a0ddc115d
-  - type: covered_by
-    from: SYM-gateway-execution-app-receiving-brokerevent-bookableoutside
-    to: TEST-core-gateway-direct-trades
-    created_at: 2026-12-24T13:00:28.565Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0f9efdfb22b3
-  - type: implements
-    from: SYM-gateway-execution-app-receiving-brokerevent-bookableoutside
-    to: REQ-execution-direct-trades
-    created_at: 2026-12-24T13:00:28.612Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-46010caefd4e

@@ -1441,3 +1441,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7b641d790251
+  - type: covered_by
+    from: SYM-gateway-execution-app-gatewaystore-sided
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:49:24.228Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ed234f41188
+  - type: covered_by
+    from: SYM-gateway-execution-app-gatewaystore-sided
+    to: TEST-core-gateway-direct-trades
+    created_at: 2026-12-24T14:49:24.349Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea02619cd778
+  - type: implements
+    from: SYM-gateway-execution-app-gatewaystore-sided
+    to: REQ-execution-answered-fill-outside
+    created_at: 2026-12-24T14:49:24.423Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6dd0de9b333d

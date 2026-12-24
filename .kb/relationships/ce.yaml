@@ -1791,3 +1791,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-68f1603bfa3d
+  - type: covered_by
+    from: SYM-gateway-execution-app-byhand-byhand
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T13:40:35.996Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f2e041dbcc9
+  - type: covered_by
+    from: SYM-gateway-execution-app-byhand-byhand
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T13:40:36.052Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ba5c47c1803
+  - type: implements
+    from: SYM-gateway-execution-app-byhand-byhand
+    to: REQ-execution-settled-by-hand-is-named
+    created_at: 2026-12-24T13:40:36.095Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21362031235d

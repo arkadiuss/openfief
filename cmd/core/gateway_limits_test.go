@@ -40,25 +40,31 @@ func (f *gatewayFixture) twoOrders(t *testing.T, n int64) {
 func TestSettlingCountsEveryOrderUnderTheReference(t *testing.T) {
 	t.Parallel()
 	for name, tt := range map[string]struct {
-		filled, owners, says int64
-		refused              bool
-		want                 string
+		filled, direct int64
+		// told says that the broker reported the direct trade.
+		told, refused bool
+		want          string
 	}{
-		"filled in full":              {filled: 40, want: "routed cancelled 0"},
-		"filled in part":              {filled: 15, want: "routed cancelled 0"},
-		"not filled":                  {want: "released cancelled 0"},
-		"the owner's units don't fit": {filled: 40, owners: 3, refused: true, want: "routed working 0"},
-		"the owner's units fit":       {filled: 40, owners: 3, says: 3, want: "routed cancelled 0"},
+		"filled in full":               {filled: 40, want: "routed cancelled 0"},
+		"filled in part":               {filled: 15, want: "routed cancelled 0"},
+		"not filled":                   {want: "released cancelled 0"},
+		"beside a trade nobody booked": {filled: 40, direct: 3, refused: true, want: "routed working 0"},
+		"beside a direct trade":        {filled: 40, direct: 3, told: true, want: "routed cancelled 0"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
 			f := newGatewayFixture(t)
 			f.trading(t, "fief-1")
 			f.twoOrders(t, tt.filled)
-			if tt.owners > 0 {
-				f.ownerTrades(t, execution.SideBuy, tt.owners)
+			if tt.told {
+				f.conn.Lose()
+				f.tradedDirectly(t, execution.SideBuy, tt.direct)
+				noErr(t, "receiving", f.gateway.ReceiveEvents(t.Context()))
+				f.clock.pass(time.Minute)
+			} else if tt.direct > 0 {
+				f.ownerTrades(t, execution.SideBuy, tt.direct)
 			}
-			if err := f.settle(t, "buy-1", tt.says); errors.Is(err, executionapp.ErrFillMayBeMissing) != tt.refused || (err != nil) != tt.refused {
+			if err := f.settle(t, "buy-1"); errors.Is(err, executionapp.ErrFillMayBeMissing) != tt.refused || (err != nil) != tt.refused {
 				t.Errorf("settling: %v, want it refused: %t", err, tt.refused)
 			}
 			f.want(t, "buy-1", tt.want)
@@ -66,7 +72,7 @@ func TestSettlingCountsEveryOrderUnderTheReference(t *testing.T) {
 				t.Errorf("usage is %s with %d units filled at the broker", got, tt.filled)
 			}
 			if tt.filled > 0 {
-				f.wantFillMissing(t, "buy-1", tt.says)
+				f.wantFillMissing(t, "buy-1")
 			}
 		})
 	}
@@ -189,7 +195,7 @@ func TestBrokerThatNeverSaysWhatItRemembersIsInDoubt(t *testing.T) {
 	f.conn.Silence(false)
 	f.tryFor(t, 10*time.Second)
 	f.wantBroker(t, 0, 0)
-	noErr(t, "settling", f.settle(t, id, 0))
+	noErr(t, "settling", f.settle(t, id))
 	f.want(t, "buy-1", "released cancelled 0")
 }
 
@@ -225,7 +231,7 @@ func TestOtherAccountsEventHoldsUpNoSettling(t *testing.T) {
 	if err := f.gateway.ReceiveEvents(t.Context()); err == nil {
 		t.Fatal("the other fief's event is booked, though the fief can't be read")
 	}
-	noErr(t, "settling", f.settle(t, "buy-1", 0))
+	noErr(t, "settling", f.settle(t, "buy-1"))
 	f.want(t, "buy-1", "released cancelled 0")
 }
 

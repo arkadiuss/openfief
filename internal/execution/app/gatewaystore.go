@@ -34,7 +34,7 @@ const (
 	PlacementWithdrawn PlacementState = "withdrawn"
 	// PlacementUnknown: the broker's answer never came, and it may have forgotten
 	// the order since. It is never placed again: an event of the order settles it,
-	// or the owner (SettleOrder).
+	// or the owner (SettleOrders).
 	PlacementUnknown PlacementState = "unknown"
 )
 
@@ -246,14 +246,35 @@ type OutsideFill struct {
 	Instrument ledger.Instrument
 	Side       execution.Side
 	Fill       execution.Fill
+	// Answered says that the owner answered that it is no fill of our orders', though it
+	// may name one (BudgetLedger.NotTheFiefs).
+	Answered bool
+}
+
+// whole says whether f can be booked without an order of ours: it says what was traded, on
+// which account, when, and at what price and fee. A fee of no currency is none.
+func (f *OutsideFill) whole() bool {
+	e := &f.Fill
+	return f.Account != "" && f.Instrument.Validate() == nil && sided(f.Side) &&
+		checkIsFill(e) == nil && dated(e.At) && (e.Fee.IsZero() || !e.Fee.Currency().IsZero())
+}
+
+// sided says whether side is one.
+func sided(side execution.Side) bool { return side == execution.SideBuy || side == execution.SideSell }
+
+// OutsideBooking books a fill on its account outside any fief.
+type OutsideBooking interface {
+	// BookOutside books f, and says whether it did: false when the broker's order has
+	// the fill already. It fails with fiefsapp.ErrFillElsewhere when another order has a
+	// fill of that execution ID, or when the broker's order is one of ours and the owner
+	// hasn't answered that the fill isn't of it.
+	BookOutside(ctx context.Context, f *OutsideFill, at time.Time) (bool, error)
 }
 
 // Outside keeps the fills booked on an account outside any fief (D-281).
 type Outside interface {
-	// BookOutside books f, and says whether it did: false when the broker's order has
-	// the fill already. It fails with fiefsapp.ErrFillElsewhere when another order has a
-	// fill of that execution ID, or the broker's order is one of ours.
-	BookOutside(ctx context.Context, f *OutsideFill, at time.Time) (bool, error)
+	OutsideBooking
+
 	// Traded returns what the account's fills changed in it, those of the fiefs' orders
 	// and those outside them.
 	Traded(ctx context.Context, account ledger.AccountID) (Traded, error)

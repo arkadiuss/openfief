@@ -303,22 +303,36 @@ func (g *Gateway) readUntil(ctx context.Context, account ledger.AccountID, then 
 	return nil
 }
 
-// lose gives up an attempt nobody can say anything of any more, and tells the
-// owner, whose it is to settle (SettleOrder).
+// lose gives up an attempt nobody can say anything of any more, suspends its fief in the
+// same step (D-292) and has its agent's orders cancelled. It tells the owner, whose the
+// order is to settle (SettleOrders).
 func (g *Gateway) lose(ctx context.Context, p *Placement) error {
 	at := g.now().UTC()
 	err := g.inTx(ctx, func(ctx context.Context) error {
+		// The fief first, as an attempt takes the two.
+		if _, err := g.ledger.Suspend(ctx, p.Fief, fiefs.SuspensionReconciliation); err != nil {
+			return fmt.Errorf("suspending the fief: %w", err)
+		}
 		ended, err := g.store.End(ctx, p, PlacementUnknown, at)
-		if err != nil || !ended {
+		if err != nil {
 			return err //nolint:wrapcheck // wrapped below
+		}
+		if !ended {
+			return errAnswered
 		}
 		return g.publish(ctx, &fiefsapp.Event{Kind: "placement.unknown", Fief: p.Fief, Intent: string(p.Intent), At: at})
 	})
+	if errors.Is(err, errAnswered) {
+		return nil
+	}
 	if err != nil {
 		return fmt.Errorf("giving the attempt up: %w", err)
 	}
-	return nil
+	return g.stopFiefs(ctx, []fiefs.ID{p.Fief})
 }
+
+// errAnswered reports an attempt whose answer came while it was given up.
+var errAnswered = errors.New("the attempt was answered")
 
 // giveUp releases a routed intent whose order can't be placed, since another's has
 // its reference: it ends as one the broker rejected.

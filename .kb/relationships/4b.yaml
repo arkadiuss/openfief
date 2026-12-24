@@ -1343,3 +1343,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-83ca16e59da6
+  - type: verified_by
+    from: SCEN-execution-unaccounted-order-suspends
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T13:39:31.038Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f5ea9517260

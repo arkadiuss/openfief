@@ -195,7 +195,8 @@ type SettledAtBooked struct {
 // does: ownerSession is the ID of their session, which the caller authenticated,
 // and it fails with fiefs.ErrOwnerNeeded without, and with
 // execution.ErrNothingMissing for an order that awaits no fill. A missing fill
-// that comes after all is still booked (Fill). One that came and is kept isn't
+// that comes after all is still booked (Fill). The owner's word is kept, for the approval
+// that makes the fief active again to name (ByHand). One that came and is kept isn't
 // missing: it fails with ErrFillKept, as Settle does.
 func (l *BudgetLedger) SettleAtBooked(ctx context.Context, id execution.IntentID, ownerSession fiefsapp.OwnerSessionID) (SettledAtBooked, error) {
 	by, err := ownerSession.Actor()
@@ -213,6 +214,9 @@ func (l *BudgetLedger) SettleAtBooked(ctx context.Context, id execution.IntentID
 		}
 		if bad = l.noneKept(ctx, s.was.Fief.ID, p.names); bad != nil {
 			return fmt.Errorf("settling the order: %w", bad)
+		}
+		if notKept := l.keepWord(ctx, p, ownerSession); notKept != nil {
+			return notKept
 		}
 		out.Settlement = found
 		s.note, s.session = "order.settled_at_booked", ownerSession

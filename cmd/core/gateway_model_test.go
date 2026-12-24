@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"math/rand/v2"
 	"os"
@@ -46,7 +47,7 @@ func modelSize(t *testing.T) historySize {
 
 // TestGatewayUnderRandomFaults makes random histories of two fiefs' intents, the
 // broker's fills and faults, outages, a broker that forgets, crashes, kills, trades
-// made directly, reported or not, and the owner's settling, by two replicas whose clocks differ, one after the other or
+// made directly, reported, reported as ours or not, and the owner's settling and answers, by two replicas whose clocks differ, one after the other or
 // both at once. Whatever happens the broker has at most one order for an intent,
 // none is open whose intent is released, and no fief reserves more than its lease,
 // or spends more, counted at the broker; and once the faults end, the ledger and the broker agree or the fief is
@@ -99,6 +100,9 @@ type history struct {
 	spent map[fiefs.ID]kernel.Decimal
 	// direct are the orders made at the broker directly.
 	direct []execution.BrokerOrderID
+	// misreports are the fills of direct trades that were reported as an order's of ours,
+	// and answered is how many the owner said aren't the fief's.
+	misreports, answered int
 	// settled is how many orders the owner settled.
 	settled int
 	did     []string
@@ -125,6 +129,8 @@ func (h *history) step(t *testing.T) {
 		{8, "reapprove", h.reapprove},
 		{3, "unreported trade", h.tradeUnreported},
 		{5, "direct trade", h.tradeDirectly},
+		{4, "misreported trade", h.tradeMisreported},
+		{6, "answer", h.answerOne},
 		{10, "settle", h.settleOne},
 		{2, "cut", h.cut},
 	}
@@ -334,11 +340,15 @@ func (h *history) settleOne(t *testing.T) {
 	if len(of) == 0 {
 		return
 	}
-	id := of[h.rng.IntN(len(of))]
-	err = h.gateway.SettleOrder(t.Context(), id, &executionapp.OwnersWord{Session: ownerSessionID, OwnUnits: h.ownersUnits(t)})
-	h.notef("settling %s: %v", id, err)
+	ids := []execution.IntentID{of[h.rng.IntN(len(of))]}
+	if h.rng.IntN(2) == 0 {
+		// All of them together, as they have to be when nobody can account for several.
+		ids = of
+	}
+	err = h.settle(t, ids...)
+	h.notef("settling %q: %v", ids, err)
 	if err == nil {
-		h.settled++
+		h.settled += len(ids)
 	}
 }
 
@@ -378,8 +388,11 @@ func (h *history) reapprove(t *testing.T) {
 		if r := h.get(t, id); r.Fief.State != fiefs.StateSuspended {
 			continue
 		}
-		_, err := h.replica.ledger.Reapprove(t.Context(), id, &fiefs.Reactivation{Approval: newApproval()})
+		err := h.approveAgain(t, id)
 		h.notef("%s: %v", id, err)
+		if errors.Is(err, executionapp.ErrByHandNotNamed) {
+			t.Errorf("approving %s again: %v, though all that was settled by hand was named", id, err)
+		}
 	}
 }
 
@@ -445,6 +458,44 @@ func (h *history) killAll(t *testing.T) {
 func (h *history) tradeUnreported(t *testing.T) {
 	t.Helper()
 	h.ownerTrades(t, h.directSide(), 1)
+}
+
+// tradeMisreported has somebody trade at the broker directly, which the broker reports as
+// a fill of an order of ours.
+func (h *history) tradeMisreported(t *testing.T) {
+	t.Helper()
+	if len(h.sent) == 0 {
+		return
+	}
+	p, err := h.gatewayStore.Intent(t.Context(), h.sent[h.rng.IntN(len(h.sent))])
+	noErr(t, "reading the intent", err)
+	h.misreports++
+	id := fiefs.FillID(fmt.Sprintf("misreported-%d", h.misreports))
+	h.misreported(t, ref(p.Intent.Fief, string(p.Intent.ID)), id, h.directSide(), 1)
+	h.notef("%s for %s", id, p.Intent.ID)
+}
+
+// answerOne has the owner say of a kept fill that it isn't the fief's, which only a trade
+// made directly is.
+func (h *history) answerOne(t *testing.T) {
+	t.Helper()
+	fief := []fiefs.ID{"fief-1", "fief-2"}[h.rng.IntN(2)]
+	kept, err := h.gatewayStore.Unresolved(t.Context(), fief)
+	noErr(t, "the kept fills", err)
+	if len(kept) == 0 {
+		return
+	}
+	name := &kept[h.rng.IntN(len(kept))]
+	if !strings.HasPrefix(string(name.Fill), "misreported-") {
+		t.Errorf("%s is kept for %s, though the broker reported it right", name.Fill, fief)
+		return
+	}
+	got := h.answers(t, fief, name)
+	if !got.Booked || got.Repeated || got.Waits {
+		t.Errorf("answering for %s: %+v, want it booked", name.Fill, got)
+	}
+	h.answered++
+	h.notef("%s isn't %s's", name.Fill, fief)
 }
 
 // directSide returns the side of a trade made directly: a buy, or a sale if the account
@@ -521,7 +572,7 @@ func (h *history) wantHeld(t *testing.T) {
 func (h *history) settleDown(t *testing.T) {
 	t.Helper()
 	filled := one[int](t, h.ledgerFixture, "SELECT count(*) FROM execution.fill")
-	h.did = append(h.did, fmt.Sprintf("settling down, with %d orders sent, %d fills booked and %d orders settled by the owner", len(h.sent), filled, h.settled))
+	h.did = append(h.did, fmt.Sprintf("settling down, with %d orders sent, %d fills booked, %d orders settled and %d fills answered for by the owner", len(h.sent), filled, h.settled, h.answered))
 	t.Log(h.did[len(h.did)-1])
 	h.conn.Reconnect()
 	h.conn.Land()

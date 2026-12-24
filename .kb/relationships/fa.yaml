@@ -1329,3 +1329,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6710cf17ae61
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-settling-test-testonlyordersofoneaccountaresettledtogether
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T13:40:24.485Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd630029963d

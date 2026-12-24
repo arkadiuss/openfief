@@ -11,6 +11,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	"github.com/arkadiuss/openfief/internal/kernel"
+	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
 // Approved is what the owner's approval of an intent did, and in Result what came
@@ -442,27 +443,43 @@ func (s *step) bookOrder(p *Placed, o *execution.Order, f *execution.Fill, fees 
 }
 
 // fill books the fill f of the broker's order o to p's order, or starts the
-// order with it (execution.Intent.Fill). An order cancelled before the broker
-// accepted it learns here which one it was.
+// order with it (execution.Intent.Fill).
+//
+// A report that says it traded another instrument, or on the other side, is of another
+// order, whatever it names.
 func (p *Placed) fill(o *execution.Order, f *execution.Fill) (execution.Order, execution.FillBooking, error) {
+	if (o.Side != "" && o.Side != p.Intent.Side) || (o.Instrument != (ledger.Instrument{}) && o.Instrument != p.Intent.Instrument) {
+		return execution.Order{}, execution.FillBooking{}, fmt.Errorf("%w: the fill is of another instrument or side than the intent's", execution.ErrInvalidOrder)
+	}
 	if p.Order == nil {
 		return p.Intent.Fill(p.filledIn(o), f) //nolint:wrapcheck // the caller says what failed
 	}
-	order := *p.Order
-	if order.BrokerID == "" {
-		order.BrokerID, order.Account = o.BrokerID, o.Account
-	}
-	if order.BrokerID != o.BrokerID || order.Account != o.Account {
+	order, ours := p.known(o)
+	if !ours {
 		return execution.Order{}, execution.FillBooking{}, fmt.Errorf("%w: the fill is of another order than the intent's", execution.ErrInvalidOrder)
 	}
 	return order.Fill(f) //nolint:wrapcheck // the caller says what failed
 }
 
+// known returns p's order with its name at the broker, and says whether it is the broker's
+// order o. One cancelled before the broker accepted it learns here which one it was, by its
+// quantity and limit price, as an acceptance does (execution.Intent.Accept).
+func (p *Placed) known(o *execution.Order) (execution.Order, bool) {
+	order := *p.Order
+	if order.BrokerID == "" {
+		order.BrokerID, order.Account = o.BrokerID, o.Account
+		whole := p.filledIn(o)
+		return order, whole.Quantity.Equal(order.Quantity) && whole.Limit.Equal(order.Limit)
+	}
+	return order, order.BrokerID == o.BrokerID && order.Account == o.Account
+}
+
 // filledIn returns the order o that a report names with what it leaves out, its
 // limit or its quantity, taken from the intent: the report may be the first the
-// ledger hears of the order.
+// ledger hears of the order. What it trades is the intent's to say.
 func (p *Placed) filledIn(o *execution.Order) *execution.Order {
 	out := *o
+	out.Side, out.Instrument = "", ledger.Instrument{}
 	if out.Limit.Currency().IsZero() && out.Limit.IsZero() {
 		out.Limit = p.Intent.Limit
 	}

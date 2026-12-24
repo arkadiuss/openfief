@@ -14,8 +14,8 @@ import (
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
-// BookOutside adds f, unless its execution ID is booked on the account or the broker's
-// order it names is one of ours. A fill booked at the same moment to an order of ours
+// BookOutside adds f, unless its execution ID is booked on the account, or the broker's
+// order it names is one of ours and the owner didn't answer that it isn't of it. A fill booked at the same moment to an order of ours
 // fails it (execution.one_booking), and the caller books it again.
 func (s *Store) BookOutside(ctx context.Context, f *app.OutsideFill, at time.Time) (bool, error) {
 	n, err := nums(f.Fill.Quantity.Decimal(), f.Fill.Price.Amount(), f.Fill.Fee.Amount())
@@ -31,10 +31,10 @@ func (s *Store) BookOutside(ctx context.Context, f *app.OutsideFill, at time.Tim
 			account_id, execution_id, broker_order_id, side, isin, symbol, units, price, currency, fee, fee_currency, filled_at, booked_at)
 		SELECT $1, $2, $3, $4, $5, $6, $7::numeric, $8::numeric, $9, $10::numeric, $11, $12::timestamptz, $13::timestamptz
 		WHERE NOT EXISTS (SELECT FROM execution.fill WHERE account_id = $1 AND execution_id = $2)
-			AND NOT EXISTS (SELECT FROM execution.broker_order WHERE account_id = $1 AND broker_order_id = $3 AND broker_order_id <> '')
+			AND NOT EXISTS (SELECT FROM execution.broker_order WHERE account_id = $1 AND broker_order_id = $3 AND broker_order_id <> '' AND NOT $14)
 		ON CONFLICT DO NOTHING`,
 		string(f.Account), string(f.Fill.ID), string(f.BrokerID), string(f.Side), f.Instrument.ISIN.String(), f.Instrument.Symbol,
-		n[0], n[1], f.Fill.Price.Currency().String(), n[2], feeIn.String(), f.Fill.At, at)
+		n[0], n[1], f.Fill.Price.Currency().String(), n[2], feeIn.String(), f.Fill.At, at, f.Answered)
 	if err != nil || booked {
 		return booked, err
 	}

@@ -1267,20 +1267,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-a2578a310e2b
   - type: covered_by
-    from: SYM-gateway-execution-app-settlingorder-ownersword
-    to: TEST-core-gateway-races
-    created_at: 2026-12-24T01:32:36.570Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5706d3b42fe6
-  - type: implements
-    from: SYM-gateway-execution-app-settlingorder-ownersword
-    to: REQ-execution-settling-needs-proof
-    created_at: 2026-12-24T01:32:36.685Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5b736d9e997b
-  - type: covered_by
     from: SYM-m1-execution-app-ports-openorders
     to: TEST-core-gateway-kill-sales
     created_at: 2026-12-24T06:48:27.225Z

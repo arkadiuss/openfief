@@ -1343,3 +1343,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f4f13f517cf6
+  - type: covered_by
+    from: SYM-gateway-execution-app-answering-outsideof
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:49:01.168Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-900c2d193ec6
+  - type: covered_by
+    from: SYM-gateway-execution-app-answering-outsideof
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T14:49:01.296Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-301482eb8ca3
+  - type: implements
+    from: SYM-gateway-execution-app-answering-outsideof
+    to: REQ-execution-answered-fill-outside
+    created_at: 2026-12-24T14:49:01.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc05663fafe0

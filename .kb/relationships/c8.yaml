@@ -1476,3 +1476,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9c21420e0913
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-byhand-store-keepsettled
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T13:42:40.515Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d62d5c15762a
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-byhand-store-keepsettled
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T13:42:40.559Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-047d43a064c9
+  - type: implements
+    from: SYM-gateway-execution-postgres-byhand-store-keepsettled
+    to: REQ-execution-settled-by-hand-is-named
+    created_at: 2026-12-24T13:42:40.590Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abd5d683722c
+  - type: covered_by
+    from: SYM-gateway-execution-settlement-sent-unaccounted
+    to: TEST-execution-settlement
+    created_at: 2026-12-24T13:43:05.362Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0416005c3eed
+  - type: covered_by
+    from: SYM-gateway-execution-settlement-sent-unaccounted
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T13:43:05.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48fb8ad9d371
+  - type: implements
+    from: SYM-gateway-execution-settlement-sent-unaccounted
+    to: REQ-execution-unaccounted-orders-together
+    created_at: 2026-12-24T13:43:05.437Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7548ef73471f

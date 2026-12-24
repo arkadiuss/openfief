@@ -1630,3 +1630,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3dc1a9895910
+  - type: covered_by
+    from: SYM-gateway-execution-app-byhand-budgetledger-byhand
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T13:40:57.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db0810a81b4b
+  - type: covered_by
+    from: SYM-gateway-execution-app-byhand-budgetledger-byhand
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T13:40:57.862Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b80c599d8f7b
+  - type: implements
+    from: SYM-gateway-execution-app-byhand-budgetledger-byhand
+    to: REQ-execution-settled-by-hand-is-named
+    created_at: 2026-12-24T13:40:57.889Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d85d4d21e79

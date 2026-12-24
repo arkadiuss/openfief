@@ -35,12 +35,15 @@ func (f *Fill) Cost() kernel.Money { return f.Price.Mul(f.Quantity.Decimal()) }
 // machine of D-249 and its fills. It is a value: every method
 // returns a new Order and leaves the old one as it was.
 type Order struct {
-	Intent   IntentID
-	Side     Side
-	BrokerID BrokerOrderID
-	Account  ledger.AccountID
-	Quantity kernel.Quantity
-	Limit    kernel.Money
+	Intent IntentID
+	Side   Side
+	// Instrument is set only of an order that a broker's report names, where the report
+	// says what it is for, as Side is. An order's own instrument is its intent's.
+	Instrument ledger.Instrument
+	BrokerID   BrokerOrderID
+	Account    ledger.AccountID
+	Quantity   kernel.Quantity
+	Limit      kernel.Money
 
 	State OrderState
 	Fills []Fill

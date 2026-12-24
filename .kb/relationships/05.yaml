@@ -1280,3 +1280,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-78679b1b8790
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-outside-store-bookoutside
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:51:09.208Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-280aadd5d5fb
+  - type: implements
+    from: SYM-gateway-execution-postgres-outside-store-bookoutside
+    to: REQ-execution-answered-fill-outside
+    created_at: 2026-12-24T14:51:09.318Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca6b7b1dcda9

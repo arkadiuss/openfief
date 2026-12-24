@@ -325,8 +325,9 @@ type Event struct {
 	// "intent." or "order." with the state it is in now, "order.corrected" and
 	// "order.settled_at_booked", "fill.booked", or "fill." with why no fief took
 	// it, "breach." with the breach, "flow.valued", "reconciliation." with the
-	// kind of difference, "broker_event.refused". "kill.stands" and
-	// "kill.cleared" are of a Scope and of no one fief, as is a fill of an unknown
+	// kind of difference, "broker_event.refused", "placement.unknown",
+	// "order.settled_by_owner", "kept_fill.not_the_fiefs", and "direct_trade.booked" and
+	// "kept_fill.booked_outside", both of no fief. "kill.stands" and "kill.cleared" are of a Scope and of no one fief, as is a fill of an unknown
 	// intent.
 	Kind string
 	Fief fiefs.ID
@@ -343,8 +344,9 @@ type Event struct {
 	Fill fiefs.FillID
 	// Approval is the owner's approval of the change, if it had one.
 	Approval fiefs.Approval
-	// Session is the owner's session behind a revoke, a close or an order settled
-	// at what is booked, which need no approval, for the audit entry (D-250).
+	// Session is the owner's session behind a revoke, a close, an order settled at
+	// what is booked or the answer to a kept fill, which need no approval, for the
+	// audit entry (D-250).
 	Session OwnerSessionID
 	// Reconciliation is the ID of the record that says what differed from the
 	// broker, if the change is one. The numbers are in the record alone.

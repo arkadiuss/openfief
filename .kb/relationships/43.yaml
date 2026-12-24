@@ -1196,3 +1196,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dd7c72d79164
+  - type: executable_for
+    from: SYM-gateway-cmd-core-budgetledger-answers-test-testanswerthatisnottaken
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:46:33.831Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-60a5be369883
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-store-keepunbooked
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:51:21.051Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f8339881609
+  - type: implements
+    from: SYM-m1-execution-postgres-store-store-keepunbooked
+    to: REQ-execution-kept-fill-answered
+    created_at: 2026-12-24T14:51:21.091Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8b9d601139e

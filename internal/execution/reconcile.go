@@ -180,37 +180,6 @@ func (d *Difference) key() string {
 	}, "\x00")
 }
 
-// MayHaveFilled says whether a fill of the order of ref that nobody reported could
-// be what is in the account, so that the order can't be settled at what is booked.
-// own are the units of its instrument that the owner says they hold in the account
-// outside any fief, which the broker doesn't tell from a fief's. unbooked are the units
-// of the order that the broker does say are filled though they aren't booked: they are
-// in the account, or out of it for a sale.
-//
-// It is false only for an account whose units add up: those of the fiefs and the
-// owner's are all it holds, and no more. A fill nobody reported shows as units too
-// many, or too few for a sale. Two things could hide it, so it is true with either:
-// units booked so lately that the broker's figures may not have them, and another
-// order of the instrument, on the other side, that may have filled more than is
-// booked.
-func (b *Books) MayHaveFilled(ref ClientRef, f *Figures, own, unbooked kernel.Quantity) bool {
-	at := slices.IndexFunc(b.Sent, func(s Sent) bool { return s.Ref == ref })
-	if at < 0 {
-		return true
-	}
-	order, units := &b.Sent[at], own
-	for i := range b.Shares {
-		units = units.Add(b.Shares[i].Units[order.Instrument])
-	}
-	if slices.ContainsFunc(b.Sent, func(s Sent) bool { return s.mayHide(order) }) {
-		return true
-	}
-	if order.Side == SideSell {
-		return !f.Units[order.Instrument].Add(unbooked).Equal(units)
-	}
-	return !f.Units[order.Instrument].Equal(units.Add(unbooked))
-}
-
 // Matches says whether the ledger and the broker are both done with the order
 // and agree on it, found being what the broker has under its reference. One the
 // broker has none of any more is taken at the ledger's word, unless it awaits
@@ -242,16 +211,6 @@ func (b *Books) StillAbout(findings []Finding, then time.Time, clocks time.Durat
 		}
 	}
 	return out
-}
-
-// mayHide says whether what s, an order sent, did could hide a fill of order that
-// nobody reported (MayHaveFilled).
-func (s *Sent) mayHide(order *Sent) bool {
-	if s.Instrument != order.Instrument {
-		return false
-	}
-	unsure := s.Open || (s.Pending.Sign() > 0 && !s.Settled)
-	return !s.Late.IsZero() || (s.Side != order.Side && unsure)
 }
 
 // compare returns the difference in one order, if there is one.

@@ -271047,6 +271047,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-kept-fill-answers
+      - type: implements
+        target: REQ-execution-answered-fill-outside
       - type: implements
         target: REQ-execution-fill-booked-in-one-transaction
   - id: SYM-m1-execution-app-ports-why
@@ -271091,8 +271095,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-kept-fill-answers
       - type: implements
         target: REQ-execution-fill-booked-in-one-transaction
+      - type: implements
+        target: REQ-execution-kept-fill-answered
   - id: SYM-m1-cmd-core-budgetledger-fills-test-testaccountskeeptheirownexecutionids
     title: TestAccountsKeepTheirOwnExecutionIDs
     status: active
@@ -271854,8 +271862,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-gateway-settling
       - type: implements
         target: REQ-execution-corrections-stored
+      - type: implements
+        target: REQ-execution-settled-by-hand-is-named
   - id: SYM-m1-execution-app-settling-step-close
     title: step.close
     status: active
@@ -277041,8 +277053,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-gateway-outages
+      - type: covered_by
+        target: TEST-core-gateway-settling
       - type: implements
         target: REQ-execution-order-placed-once
+      - type: implements
+        target: REQ-execution-unaccounted-order-suspends
   - id: SYM-gateway-execution-app-placing-gateway-giveup
     title: Gateway.giveUp
     status: active
@@ -277423,38 +277439,6 @@ symbols:
         target: TEST-core-gateway-outages
       - type: implements
         target: REQ-execution-reconciled-with-broker
-  - id: SYM-gateway-execution-app-settlingorder-gateway-settleorder
-    title: Gateway.SettleOrder
-    status: active
-    sourceFile: internal/execution/app/settlingorder.go
-    origin:
-      kind: agent
-      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
-      recorded_at: 2026-12-23T23:38:31.192Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-gateway-races
-      - type: implements
-        target: REQ-execution-owner-settles-unknown-order
-      - type: implements
-        target: REQ-execution-settling-needs-proof
-  - id: SYM-gateway-execution-app-settlingorder-gateway-settleorder-unexported
-    title: Gateway.settleOrder
-    status: active
-    sourceFile: internal/execution/app/settlingorder.go
-    origin:
-      kind: agent
-      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
-      recorded_at: 2026-12-23T23:38:37.604Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-gateway-races
-      - type: implements
-        target: REQ-execution-owner-settles-unknown-order
-      - type: implements
-        target: REQ-execution-settling-needs-proof
   - id: SYM-gateway-execution-app-settlingorder-gateway-endunreported
     title: Gateway.endUnreported
     status: active
@@ -294690,6 +294674,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-kept-fill-answers
+      - type: implements
+        target: REQ-execution-settled-by-hand-is-named
       - type: implements
         target: REQ-fiefs-approval-used-once
   - id: SYM-m1-execution-app-kills-fiefwaits
@@ -296012,49 +296000,6 @@ symbols:
         target: TEST-core-order-gateway
       - type: implements
         target: REQ-execution-halt-stops-orders
-  - id: SYM-gateway-execution-app-settlingorder-ownersword
-    title: OwnersWord
-    status: active
-    sourceFile: internal/execution/app/settlingorder.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
-      recorded_at: 2026-12-24T01:32:31.904Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-gateway-races
-      - type: implements
-        target: REQ-execution-settling-needs-proof
-  - id: SYM-gateway-execution-app-settlingorder-gateway-settleas
-    title: Gateway.settleAs
-    status: active
-    sourceFile: internal/execution/app/settlingorder.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
-      recorded_at: 2026-12-24T01:32:41.711Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-gateway-races
-      - type: implements
-        target: REQ-execution-settling-needs-proof
-  - id: SYM-gateway-execution-app-settlingorder-gateway-heard
-    title: Gateway.heard
-    status: active
-    sourceFile: internal/execution/app/settlingorder.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
-      recorded_at: 2026-12-24T01:32:52.456Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-gateway-races
-      - type: implements
-        target: REQ-execution-settling-needs-proof
   - id: SYM-gateway-execution-app-settlingorder-gateway-checkover
     title: Gateway.checkOver
     status: active
@@ -296085,34 +296030,6 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-gateway-races
-      - type: implements
-        target: REQ-execution-settling-needs-proof
-  - id: SYM-gateway-execution-app-settlingorder-gateway-checkunits
-    title: Gateway.checkUnits
-    status: active
-    sourceFile: internal/execution/app/settlingorder.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
-      recorded_at: 2026-12-24T01:33:23.009Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-gateway-races
-      - type: implements
-        target: REQ-execution-settling-needs-proof
-  - id: SYM-gateway-execution-reconcile-books-mayhavefilled
-    title: Books.MayHaveFilled
-    status: active
-    sourceFile: internal/execution/reconcile.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
-      recorded_at: 2026-12-24T01:33:54.917Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-execution-compare-with-broker
       - type: implements
         target: REQ-execution-settling-needs-proof
   - id: SYM-gateway-execution-app-orders-placed-filledin
@@ -296336,17 +296253,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-gateway-random-faults
-  - id: SYM-gateway-execution-reconcile-test-testmayhavefilled
-    title: TestMayHaveFilled
-    status: active
-    sourceFile: internal/execution/reconcile_test.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
-      recorded_at: 2026-12-24T01:37:42.511Z
-    relationships:
-      - type: executable_for
-        target: TEST-execution-compare-with-broker
   - id: SYM-gateway-cmd-core-gateway-races-test-gatewayfixture-wantmaybeopen
     title: gatewayFixture.wantMaybeOpen
     status: active
@@ -299602,6 +299508,10 @@ symbols:
         target: TEST-core-budget-ledger
       - type: covered_by
         target: TEST-core-gateway-kept-fills
+      - type: covered_by
+        target: TEST-core-kept-fill-answers
+      - type: implements
+        target: REQ-execution-kept-fill-answered
       - type: implements
         target: REQ-execution-kept-fill-holds-back
   - id: SYM-gateway-cmd-core-gateway-keptfills-test-testfillkeptelsewherehasitsordercomparedon
@@ -300294,20 +300204,6 @@ symbols:
         target: TEST-core-gateway-reconciliation
       - type: implements
         target: REQ-execution-fill-not-lost
-  - id: SYM-gateway-execution-reconcile-sent-mayhide
-    title: Sent.mayHide
-    status: active
-    sourceFile: internal/execution/reconcile.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the order gateway after its third review, decisions D-245, D-247 and D-248, docs/DESIGN.md at bef2ffa5, 2026-12-24
-      recorded_at: 2026-12-24T05:06:27.330Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-execution-compare-with-broker
-      - type: implements
-        target: REQ-execution-settling-needs-proof
   - id: SYM-gateway-execution-reconcile-books-stillabout
     title: Books.StillAbout
     status: active
@@ -303678,20 +303574,6 @@ symbols:
         target: TEST-core-gateway-direct-trades
       - type: implements
         target: REQ-execution-direct-trades
-  - id: SYM-gateway-execution-app-receiving-brokerevent-bookableoutside
-    title: BrokerEvent.bookableOutside
-    status: active
-    sourceFile: internal/execution/app/receiving.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
-      recorded_at: 2026-12-24T13:00:25.409Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-gateway-direct-trades
-      - type: implements
-        target: REQ-execution-direct-trades
   - id: SYM-gateway-execution-app-receiving-gateway-bookdirect
     title: Gateway.bookDirect
     status: active
@@ -303774,6 +303656,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-gateway-direct-trades
+      - type: covered_by
+        target: TEST-core-kept-fill-answers
+      - type: implements
+        target: REQ-execution-answered-fill-outside
       - type: implements
         target: REQ-execution-direct-trades
   - id: SYM-gateway-execution-postgres-outside-store-traded
@@ -303889,3 +303775,1178 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-cmd-core-gateway-settling-test-gatewayfixture-approveagain
+    title: gatewayFixture.approveAgain
+    status: active
+    sourceFile: cmd/core/gateway_settling_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:39:41.156Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-settling
+  - id: SYM-gateway-cmd-core-gateway-settling-test-gatewayfixture-approvenaming
+    title: gatewayFixture.approveNaming
+    status: active
+    sourceFile: cmd/core/gateway_settling_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:39:46.719Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-settling
+  - id: SYM-gateway-cmd-core-gateway-settling-test-gatewayfixture-forgotten
+    title: gatewayFixture.forgotten
+    status: active
+    sourceFile: cmd/core/gateway_settling_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:39:52.286Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-settling
+  - id: SYM-gateway-cmd-core-gateway-settling-test-gatewayfixture-buyandsaleforgotten
+    title: gatewayFixture.buyAndSaleForgotten
+    status: active
+    sourceFile: cmd/core/gateway_settling_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:39:57.902Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-settling
+  - id: SYM-gateway-cmd-core-gateway-settling-test-testunaccountedordersuspendsitsfiefatonce
+    title: TestUnaccountedOrderSuspendsItsFiefAtOnce
+    status: active
+    sourceFile: cmd/core/gateway_settling_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:40:04.051Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-settling
+  - id: SYM-gateway-cmd-core-gateway-settling-test-testunaccountedordersaresettledtogether
+    title: TestUnaccountedOrdersAreSettledTogether
+    status: active
+    sourceFile: cmd/core/gateway_settling_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:40:09.832Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-settling
+  - id: SYM-gateway-cmd-core-gateway-settling-test-testordersaresettledallornone
+    title: TestOrdersAreSettledAllOrNone
+    status: active
+    sourceFile: cmd/core/gateway_settling_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:40:15.570Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-settling
+  - id: SYM-gateway-cmd-core-gateway-settling-test-testonlyordersofoneaccountaresettledtogether
+    title: TestOnlyOrdersOfOneAccountAreSettledTogether
+    status: active
+    sourceFile: cmd/core/gateway_settling_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:40:21.394Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-settling
+  - id: SYM-gateway-cmd-core-gateway-settling-test-testsettlingwaitsfortheaccounttomatch
+    title: TestSettlingWaitsForTheAccountToMatch
+    status: active
+    sourceFile: cmd/core/gateway_settling_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:40:27.141Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-settling
+  - id: SYM-gateway-execution-app-byhand-byhand
+    title: ByHand
+    status: active
+    sourceFile: internal/execution/app/byhand.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:40:32.861Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: implements
+        target: REQ-execution-settled-by-hand-is-named
+  - id: SYM-gateway-execution-app-byhand-settledbyhand
+    title: SettledByHand
+    status: active
+    sourceFile: internal/execution/app/byhand.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:40:38.492Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: implements
+        target: REQ-execution-settled-by-hand-is-named
+  - id: SYM-gateway-execution-app-byhand-ownerswords
+    title: OwnersWords
+    status: active
+    sourceFile: internal/execution/app/byhand.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:40:43.884Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: implements
+        target: REQ-execution-settled-by-hand-is-named
+  - id: SYM-gateway-execution-app-byhand-budgetledger-keepword
+    title: BudgetLedger.keepWord
+    status: active
+    sourceFile: internal/execution/app/byhand.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:40:49.450Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: implements
+        target: REQ-execution-settled-by-hand-is-named
+  - id: SYM-gateway-execution-app-byhand-budgetledger-byhand
+    title: BudgetLedger.ByHand
+    status: active
+    sourceFile: internal/execution/app/byhand.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:40:54.937Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: implements
+        target: REQ-execution-settled-by-hand-is-named
+  - id: SYM-gateway-execution-app-byhand-budgetledger-namebyhand
+    title: BudgetLedger.nameByHand
+    status: active
+    sourceFile: internal/execution/app/byhand.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:41:00.453Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: covered_by
+        target: TEST-core-kept-fill-answers
+      - type: implements
+        target: REQ-execution-settled-by-hand-is-named
+  - id: SYM-gateway-execution-app-byhand-namesof
+    title: namesOf
+    status: active
+    sourceFile: internal/execution/app/byhand.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:41:05.999Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: implements
+        target: REQ-execution-settled-by-hand-is-named
+  - id: SYM-gateway-execution-app-byhand-sortednames
+    title: sortedNames
+    status: active
+    sourceFile: internal/execution/app/byhand.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:41:11.530Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: implements
+        target: REQ-execution-settled-by-hand-is-named
+  - id: SYM-gateway-execution-app-settlingorder-settling
+    title: settling
+    status: active
+    sourceFile: internal/execution/app/settlingorder.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:41:17.099Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: implements
+        target: REQ-execution-unaccounted-orders-together
+  - id: SYM-gateway-execution-app-settlingorder-refsof
+    title: refsOf
+    status: active
+    sourceFile: internal/execution/app/settlingorder.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:41:22.853Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: implements
+        target: REQ-execution-unaccounted-orders-together
+  - id: SYM-gateway-execution-app-settlingorder-gateway-settleorders
+    title: Gateway.SettleOrders
+    status: active
+    sourceFile: internal/execution/app/settlingorder.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:43:42.885Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: implements
+        target: REQ-execution-owner-settles-unknown-order
+      - type: implements
+        target: REQ-execution-settling-needs-proof
+      - type: implements
+        target: REQ-execution-unaccounted-orders-together
+  - id: SYM-gateway-execution-app-settlingorder-gateway-hear
+    title: Gateway.hear
+    status: active
+    sourceFile: internal/execution/app/settlingorder.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:41:43.866Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: implements
+        target: REQ-execution-settling-needs-proof
+  - id: SYM-gateway-execution-app-settlingorder-oforder
+    title: ofOrder
+    status: active
+    sourceFile: internal/execution/app/settlingorder.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:41:49.551Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: implements
+        target: REQ-execution-unaccounted-orders-together
+  - id: SYM-gateway-execution-app-settlingorder-gateway-tosettle
+    title: Gateway.toSettle
+    status: active
+    sourceFile: internal/execution/app/settlingorder.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:41:55.749Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: implements
+        target: REQ-execution-unaccounted-orders-together
+  - id: SYM-gateway-execution-app-settlingorder-gateway-endaslisted
+    title: Gateway.endAsListed
+    status: active
+    sourceFile: internal/execution/app/settlingorder.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:42:01.349Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: implements
+        target: REQ-execution-owner-settles-unknown-order
+      - type: implements
+        target: REQ-execution-unaccounted-orders-together
+  - id: SYM-gateway-execution-app-settlingorder-placed-filled
+    title: Placed.filled
+    status: active
+    sourceFile: internal/execution/app/settlingorder.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:42:06.816Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: implements
+        target: REQ-execution-settling-needs-proof
+  - id: SYM-gateway-execution-app-settlingorder-gateway-checkone
+    title: Gateway.checkOne
+    status: active
+    sourceFile: internal/execution/app/settlingorder.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:42:12.337Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-kept-fills
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: implements
+        target: REQ-execution-kept-fill-holds-back
+      - type: implements
+        target: REQ-execution-settling-needs-proof
+  - id: SYM-gateway-execution-app-settlingorder-gateway-checkaccount
+    title: Gateway.checkAccount
+    status: active
+    sourceFile: internal/execution/app/settlingorder.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:42:17.845Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: implements
+        target: REQ-execution-settling-needs-proof
+  - id: SYM-gateway-execution-app-settlingorder-gateway-endunfilled
+    title: Gateway.endUnfilled
+    status: active
+    sourceFile: internal/execution/app/settlingorder.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:42:24.023Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: implements
+        target: REQ-execution-owner-settles-unknown-order
+      - type: implements
+        target: REQ-execution-unaccounted-orders-together
+  - id: SYM-gateway-execution-app-settlingorder-placed-confirmed
+    title: Placed.confirmed
+    status: active
+    sourceFile: internal/execution/app/settlingorder.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:42:30.674Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: implements
+        target: REQ-execution-unaccounted-orders-together
+  - id: SYM-gateway-execution-postgres-byhand-store-keepsettled
+    title: Store.KeepSettled
+    status: active
+    sourceFile: internal/execution/postgres/byhand.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:42:36.756Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: implements
+        target: REQ-execution-settled-by-hand-is-named
+  - id: SYM-gateway-execution-postgres-byhand-store-byhand
+    title: Store.ByHand
+    status: active
+    sourceFile: internal/execution/postgres/byhand.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:42:43.804Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: covered_by
+        target: TEST-core-kept-fill-answers
+      - type: implements
+        target: REQ-execution-settled-by-hand-is-named
+  - id: SYM-gateway-execution-postgres-byhand-store-namebyhand
+    title: Store.NameByHand
+    status: active
+    sourceFile: internal/execution/postgres/byhand.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:42:50.266Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-races
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: covered_by
+        target: TEST-core-kept-fill-answers
+      - type: implements
+        target: REQ-execution-settled-by-hand-is-named
+  - id: SYM-gateway-execution-settlement-books-beside
+    title: Books.Beside
+    status: active
+    sourceFile: internal/execution/settlement.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:42:56.661Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: covered_by
+        target: TEST-execution-settlement
+      - type: implements
+        target: REQ-execution-unaccounted-orders-together
+  - id: SYM-gateway-execution-settlement-sent-unaccounted
+    title: Sent.unaccounted
+    status: active
+    sourceFile: internal/execution/settlement.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:43:02.271Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: covered_by
+        target: TEST-execution-settlement
+      - type: implements
+        target: REQ-execution-unaccounted-orders-together
+  - id: SYM-gateway-execution-settlement-books-others
+    title: Books.others
+    status: active
+    sourceFile: internal/execution/settlement.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:43:08.154Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: covered_by
+        target: TEST-execution-settlement
+      - type: implements
+        target: REQ-execution-settling-needs-proof
+  - id: SYM-gateway-execution-settlement-books-sent
+    title: Books.sent
+    status: active
+    sourceFile: internal/execution/settlement.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:43:14.157Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: covered_by
+        target: TEST-execution-settlement
+      - type: implements
+        target: REQ-execution-settling-needs-proof
+  - id: SYM-gateway-execution-settlement-books-addsup
+    title: Books.AddsUp
+    status: active
+    sourceFile: internal/execution/settlement.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:43:19.899Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: covered_by
+        target: TEST-execution-settlement
+      - type: implements
+        target: REQ-execution-settling-needs-proof
+  - id: SYM-gateway-execution-settlement-books-hidden
+    title: Books.hidden
+    status: active
+    sourceFile: internal/execution/settlement.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:43:25.543Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: covered_by
+        target: TEST-execution-settlement
+      - type: implements
+        target: REQ-execution-settling-needs-proof
+  - id: SYM-gateway-execution-settlement-test-testaddsup
+    title: TestAddsUp
+    status: active
+    sourceFile: internal/execution/settlement_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:43:31.241Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-settlement
+  - id: SYM-gateway-execution-settlement-test-testbeside
+    title: TestBeside
+    status: active
+    sourceFile: internal/execution/settlement_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:43:37.304Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-settlement
+  - id: SYM-gateway-execution-app-settlingorder-gateway-settleall
+    title: Gateway.settleAll
+    status: active
+    sourceFile: internal/execution/app/settlingorder.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:47:51.582Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: implements
+        target: REQ-execution-unaccounted-orders-together
+  - id: SYM-gateway-cmd-core-budgetledger-answers-test-ledgerfixture-answers
+    title: ledgerFixture.answers
+    status: active
+    sourceFile: cmd/core/budgetledger_answers_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:45:22.731Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-kept-fill-answers
+  - id: SYM-gateway-cmd-core-budgetledger-answers-test-ledgerfixture-keptfor
+    title: ledgerFixture.keptFor
+    status: active
+    sourceFile: cmd/core/budgetledger_answers_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:45:32.152Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-kept-fill-answers
+  - id: SYM-gateway-cmd-core-budgetledger-answers-test-ledgerfixture-outside
+    title: ledgerFixture.outside
+    status: active
+    sourceFile: cmd/core/budgetledger_answers_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:45:41.115Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-kept-fill-answers
+  - id: SYM-gateway-cmd-core-budgetledger-answers-test-answeredfills
+    title: answeredFills
+    status: active
+    sourceFile: cmd/core/budgetledger_answers_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:45:59.452Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-kept-fill-answers
+  - id: SYM-gateway-cmd-core-budgetledger-answers-test-answeredfill-wrong
+    title: answeredFill.wrong
+    status: active
+    sourceFile: cmd/core/budgetledger_answers_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:46:08.719Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-kept-fill-answers
+  - id: SYM-gateway-cmd-core-budgetledger-answers-test-testfillthatisnotthefiefs
+    title: TestFillThatIsNotTheFiefs
+    status: active
+    sourceFile: cmd/core/budgetledger_answers_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:46:15.172Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-kept-fill-answers
+  - id: SYM-gateway-cmd-core-budgetledger-answers-test-ledgerfixture-wantapprovednaming
+    title: ledgerFixture.wantApprovedNaming
+    status: active
+    sourceFile: cmd/core/budgetledger_answers_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:46:21.916Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-kept-fill-answers
+  - id: SYM-gateway-cmd-core-budgetledger-answers-test-testanswerthatisnottaken
+    title: TestAnswerThatIsNotTaken
+    status: active
+    sourceFile: cmd/core/budgetledger_answers_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:46:29.678Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-kept-fill-answers
+  - id: SYM-gateway-cmd-core-budgetledger-answers-test-ledgerfixture-oftwo
+    title: ledgerFixture.ofTwo
+    status: active
+    sourceFile: cmd/core/budgetledger_answers_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:46:37.486Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-kept-fill-answers
+  - id: SYM-gateway-cmd-core-budgetledger-answers-test-testanswerwaitsfortheotherfief
+    title: TestAnswerWaitsForTheOtherFief
+    status: active
+    sourceFile: cmd/core/budgetledger_answers_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:46:44.729Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-kept-fill-answers
+  - id: SYM-gateway-cmd-core-budgetledger-answers-test-testanswersthatcometogether
+    title: TestAnswersThatComeTogether
+    status: active
+    sourceFile: cmd/core/budgetledger_answers_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:46:51.385Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-kept-fill-answers
+  - id: SYM-gateway-cmd-core-budgetledger-answers-test-testreportaftertheanswer
+    title: TestReportAfterTheAnswer
+    status: active
+    sourceFile: cmd/core/budgetledger_answers_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:46:58.177Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-kept-fill-answers
+  - id: SYM-gateway-cmd-core-budgetledger-answers-test-testansweredfillholdsnothingback
+    title: TestAnsweredFillHoldsNothingBack
+    status: active
+    sourceFile: cmd/core/budgetledger_answers_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:47:04.908Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-kept-fill-answers
+  - id: SYM-gateway-cmd-core-budgetledger-misreported-test-testfillofanotherorderisnotthewithdrawnones
+    title: TestFillOfAnotherOrderIsNotTheWithdrawnOnes
+    status: active
+    sourceFile: cmd/core/budgetledger_misreported_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:47:13.838Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-gateway-cmd-core-gateway-keptfills-test-gatewayfixture-misreported
+    title: gatewayFixture.misreported
+    status: active
+    sourceFile: cmd/core/gateway_keptfills_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:47:22.355Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-kept-fills
+  - id: SYM-gateway-cmd-core-gateway-keptfills-test-testmisreportedfillistheaccounts
+    title: TestMisreportedFillIsTheAccounts
+    status: active
+    sourceFile: cmd/core/gateway_keptfills_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:47:29.713Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-kept-fills
+  - id: SYM-gateway-cmd-core-gateway-model-test-history-trademisreported
+    title: history.tradeMisreported
+    status: active
+    sourceFile: cmd/core/gateway_model_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:47:38.482Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-cmd-core-gateway-model-test-history-answerone
+    title: history.answerOne
+    status: active
+    sourceFile: cmd/core/gateway_model_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:47:47.225Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-execution-app-answering-keptanswer
+    title: KeptAnswer
+    status: active
+    sourceFile: internal/execution/app/answering.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:47:55.458Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-kept-fill-answers
+      - type: implements
+        target: REQ-execution-kept-fill-answered
+  - id: SYM-gateway-execution-app-answering-answered
+    title: Answered
+    status: active
+    sourceFile: internal/execution/app/answering.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:48:03.160Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-random-faults
+      - type: covered_by
+        target: TEST-core-kept-fill-answers
+      - type: implements
+        target: REQ-execution-answered-fill-outside
+  - id: SYM-gateway-execution-app-answering-budgetledger-notthefiefs
+    title: BudgetLedger.NotTheFiefs
+    status: active
+    sourceFile: internal/execution/app/answering.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:48:10.688Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-kept-fill-answers
+      - type: implements
+        target: REQ-execution-kept-fill-answered
+  - id: SYM-gateway-execution-app-answering-budgetledger-answer
+    title: BudgetLedger.answer
+    status: active
+    sourceFile: internal/execution/app/answering.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:48:19.300Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-kept-fill-answers
+      - type: implements
+        target: REQ-execution-kept-fill-answered
+  - id: SYM-gateway-execution-app-answering-budgetledger-answeredbefore
+    title: BudgetLedger.answeredBefore
+    status: active
+    sourceFile: internal/execution/app/answering.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:48:28.463Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-kept-fill-answers
+      - type: implements
+        target: REQ-execution-kept-fill-answered
+  - id: SYM-gateway-execution-app-answering-budgetledger-holdconcerned
+    title: BudgetLedger.holdConcerned
+    status: active
+    sourceFile: internal/execution/app/answering.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:48:37.348Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-random-faults
+      - type: covered_by
+        target: TEST-core-kept-fill-answers
+      - type: implements
+        target: REQ-execution-answered-fill-outside
+  - id: SYM-gateway-execution-app-answering-budgetledger-bookanswered
+    title: BudgetLedger.bookAnswered
+    status: active
+    sourceFile: internal/execution/app/answering.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:48:47.431Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-random-faults
+      - type: covered_by
+        target: TEST-core-kept-fill-answers
+      - type: implements
+        target: REQ-execution-answered-fill-outside
+  - id: SYM-gateway-execution-app-answering-outsideof
+    title: outsideOf
+    status: active
+    sourceFile: internal/execution/app/answering.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:48:57.177Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-random-faults
+      - type: covered_by
+        target: TEST-core-kept-fill-answers
+      - type: implements
+        target: REQ-execution-answered-fill-outside
+  - id: SYM-gateway-execution-app-answering-outsidefill-same
+    title: OutsideFill.same
+    status: active
+    sourceFile: internal/execution/app/answering.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:49:04.747Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-random-faults
+      - type: covered_by
+        target: TEST-core-kept-fill-answers
+      - type: implements
+        target: REQ-execution-answered-fill-outside
+  - id: SYM-gateway-execution-app-gatewaystore-outsidefill-whole
+    title: OutsideFill.whole
+    status: active
+    sourceFile: internal/execution/app/gatewaystore.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:49:11.027Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-direct-trades
+      - type: covered_by
+        target: TEST-core-kept-fill-answers
+      - type: implements
+        target: REQ-execution-answered-fill-outside
+  - id: SYM-gateway-execution-app-gatewaystore-sided
+    title: sided
+    status: active
+    sourceFile: internal/execution/app/gatewaystore.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:49:19.291Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-direct-trades
+      - type: covered_by
+        target: TEST-core-kept-fill-answers
+      - type: implements
+        target: REQ-execution-answered-fill-outside
+  - id: SYM-gateway-execution-app-gatewaystore-outsidebooking
+    title: OutsideBooking
+    status: active
+    sourceFile: internal/execution/app/gatewaystore.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:49:27.887Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-direct-trades
+      - type: covered_by
+        target: TEST-core-kept-fill-answers
+      - type: implements
+        target: REQ-execution-answered-fill-outside
+  - id: SYM-gateway-execution-app-orders-placed-known
+    title: Placed.known
+    status: active
+    sourceFile: internal/execution/app/orders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:49:36.205Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-gateway-random-faults
+      - type: implements
+        target: REQ-execution-fill-before-order
+  - id: SYM-gateway-execution-app-receiving-brokerevent-outside
+    title: BrokerEvent.outside
+    status: active
+    sourceFile: internal/execution/app/receiving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:49:44.353Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-direct-trades
+      - type: covered_by
+        target: TEST-core-kept-fill-answers
+      - type: implements
+        target: REQ-execution-answered-fill-outside
+  - id: SYM-gateway-execution-app-unreadable-unbookedfill-name
+    title: UnbookedFill.name
+    status: active
+    sourceFile: internal/execution/app/unreadable.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:49:52.836Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-kept-fill-answers
+      - type: implements
+        target: REQ-execution-kept-fill-answered
+  - id: SYM-gateway-execution-app-unreadable-budgetledger-hold
+    title: BudgetLedger.hold
+    status: active
+    sourceFile: internal/execution/app/unreadable.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:50:01.122Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-kept-fill-answers
+      - type: implements
+        target: REQ-execution-kept-fill-answered
+  - id: SYM-gateway-execution-postgres-byhand-store-keptreports
+    title: Store.KeptReports
+    status: active
+    sourceFile: internal/execution/postgres/byhand.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:50:10.241Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: covered_by
+        target: TEST-core-kept-fill-answers
+      - type: implements
+        target: REQ-execution-kept-fill-answered
+  - id: SYM-gateway-execution-postgres-byhand-store-keepanswer
+    title: Store.KeepAnswer
+    status: active
+    sourceFile: internal/execution/postgres/byhand.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:50:18.294Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: covered_by
+        target: TEST-core-kept-fill-answers
+      - type: implements
+        target: REQ-execution-kept-fill-answered
+  - id: SYM-gateway-execution-postgres-byhand-store-hasanswer
+    title: Store.HasAnswer
+    status: active
+    sourceFile: internal/execution/postgres/byhand.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:50:25.473Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: covered_by
+        target: TEST-core-kept-fill-answers
+      - type: implements
+        target: REQ-execution-kept-fill-answered
+  - id: SYM-gateway-execution-postgres-byhand-unnamed
+    title: unnamed
+    status: active
+    sourceFile: internal/execution/postgres/byhand.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:50:31.680Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: covered_by
+        target: TEST-core-kept-fill-answers
+      - type: implements
+        target: REQ-execution-settled-by-hand-is-named
+  - id: SYM-gateway-execution-postgres-gateway-decoder-instrument
+    title: decoder.instrument
+    status: active
+    sourceFile: internal/execution/postgres/gateway.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:50:37.907Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-direct-trades
+      - type: covered_by
+        target: TEST-core-kept-fill-answers
+      - type: implements
+        target: REQ-execution-answered-fill-outside
+  - id: SYM-gateway-execution-postgres-store-said
+    title: said
+    status: active
+    sourceFile: internal/execution/postgres/store.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:50:43.857Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-direct-trades
+      - type: covered_by
+        target: TEST-core-kept-fill-answers
+      - type: implements
+        target: REQ-execution-answered-fill-outside
+  - id: SYM-gateway-cmd-core-budgetledger-answers-test-answeredfill
+    title: answeredFill
+    status: active
+    sourceFile: cmd/core/budgetledger_answers_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T14:57:25.478Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-kept-fill-answers

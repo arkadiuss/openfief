@@ -84,7 +84,7 @@ func (g *Gateway) receive(ctx context.Context, account ledger.AccountID) (bool, 
 	if err != nil {
 		return false, fmt.Errorf("asking the broker: %w", err)
 	}
-	came, traded := sorted(events), false
+	came, traded := sorted(account, events), false
 	err = g.inTx(ctx, func(ctx context.Context) error {
 		traded = false
 		for i := range came.odd {
@@ -111,13 +111,13 @@ func (g *Gateway) receive(ctx context.Context, account ledger.AccountID) (bool, 
 // and booked, odd can only be kept, and direct are the fills of direct trades to book.
 type arrivals struct{ ours, odd, direct []BrokerEvent }
 
-// sorted sorts the events. What is of an order that isn't ours and no fill is left out.
-func sorted(events []BrokerEvent) arrivals {
+// sorted sorts the events of the account. What is of an order that isn't ours and no fill is left out.
+func sorted(account ledger.AccountID, events []BrokerEvent) arrivals {
 	var out arrivals
 	for i := range events {
 		switch e, ours := events[i], events[i].Ref.Ours(); {
 		case !ours && e.Kind != EventFill:
-		case !ours && e.bookableOutside():
+		case !ours && e.wellFormed() && e.outside(account).whole():
 			out.direct = append(out.direct, e)
 		case !ours || !e.wellFormed():
 			out.odd = append(out.odd, e)
@@ -129,13 +129,9 @@ func sorted(events []BrokerEvent) arrivals {
 	return out
 }
 
-// bookableOutside says whether the fill can be booked on its account without an order of
-// ours: it says what was traded, when, and at what price and fee. A fee of no currency is
-// none.
-func (e *BrokerEvent) bookableOutside() bool {
-	f := &e.Fill
-	return e.wellFormed() && e.Instrument.Validate() == nil && (e.Side == execution.SideBuy || e.Side == execution.SideSell) &&
-		storableText(e.Instrument.Symbol) && dated(f.At) && (f.Fee.IsZero() || !f.Fee.Currency().IsZero())
+// outside returns the fill e as it is to be booked on the account without an order of ours.
+func (e *BrokerEvent) outside(account ledger.AccountID) *OutsideFill {
+	return &OutsideFill{Account: account, BrokerID: e.BrokerID, Instrument: e.Instrument, Side: e.Side, Fill: e.Fill}
 }
 
 // bookDirect books the fill e of an order that isn't ours on the account, outside any
@@ -144,9 +140,7 @@ func (e *BrokerEvent) bookableOutside() bool {
 // can't be told.
 func (g *Gateway) bookDirect(ctx context.Context, account ledger.AccountID, e *BrokerEvent) (bool, error) {
 	at := g.now().UTC()
-	booked, err := g.store.BookOutside(ctx, &OutsideFill{
-		Account: account, BrokerID: e.BrokerID, Instrument: e.Instrument, Side: e.Side, Fill: e.Fill,
-	}, at)
+	booked, err := g.store.BookOutside(ctx, e.outside(account), at)
 	if errors.Is(err, fiefsapp.ErrFillElsewhere) {
 		return false, g.keepUnreadable(ctx, account, e)
 	}
@@ -180,8 +174,8 @@ func (g *Gateway) keepUnreadable(ctx context.Context, account ledger.AccountID, 
 
 // unreadable returns e as it is kept when it can't be booked.
 func (e *BrokerEvent) unreadable() *Unreadable {
-	says := fmt.Sprintf("order %q for %s at %s, %s %s, fill %q of %s at %s fee %s on %s, filled %s, reference %q at %s",
-		e.BrokerID, e.Quantity, e.Limit, e.Side, e.Instrument, e.Fill.ID, e.Fill.Quantity, e.Fill.Price, e.Fill.Fee, e.Fill.At, e.Filled, e.Reference, e.At)
+	says := fmt.Sprintf("order %q for %s at %s, %s %q, fill %q of %s at %s fee %s on %s, filled %s, reference %q at %s",
+		e.BrokerID, e.Quantity, e.Limit, e.Side, e.Instrument.String(), e.Fill.ID, e.Fill.Quantity, e.Fill.Price, e.Fill.Fee, e.Fill.At, e.Filled, e.Reference, e.At)
 	hash := sha256.Sum256([]byte(string(e.Ref) + "\x00" + string(e.Kind) + "\x00" + says))
 	return &Unreadable{
 		Hash: hex.EncodeToString(hash[:]), Ref: storedText(string(e.Ref), maxText), Kind: storedText(string(e.Kind), maxText), Says: storedText(says, maxSaid),
@@ -209,7 +203,7 @@ func (e *BrokerEvent) storable() bool {
 	if !numbersFit(e.Quantity.Decimal(), e.Limit.Amount(), e.Filled.Decimal(), e.Fill.Quantity.Decimal(), e.Fill.Price.Amount(), e.Fill.Fee.Amount()) {
 		return false
 	}
-	return !slices.ContainsFunc([]string{string(e.Ref), string(e.BrokerID), string(e.Fill.ID), e.Reference}, func(s string) bool { return !storableText(s) })
+	return !slices.ContainsFunc([]string{string(e.Ref), string(e.BrokerID), string(e.Fill.ID), e.Reference, e.Instrument.Symbol}, func(s string) bool { return !storableText(s) })
 }
 
 // storableText says whether the database takes the text as it is, and an index too.
@@ -249,8 +243,8 @@ func (e *BrokerEvent) Key() string {
 	switch e.Kind {
 	case EventFill:
 		f := &e.Fill
-		return fmt.Sprintf("fill %q %s %s %s %s %q %s %s",
-			f.ID, f.Quantity, f.Price, f.Fee, f.At.UTC().Format(time.RFC3339Nano), e.BrokerID, e.Quantity, e.Limit)
+		return fmt.Sprintf("fill %q %s %s %s %s %q %s %s %q %q",
+			f.ID, f.Quantity, f.Price, f.Fee, f.At.UTC().Format(time.RFC3339Nano), e.BrokerID, e.Quantity, e.Limit, e.Side, e.Instrument.String())
 	case EventCancelled, eventDone:
 		at := ""
 		if !e.At.IsZero() {
@@ -539,7 +533,9 @@ func (g *Gateway) filled(ctx context.Context, r *Received) (EventOutcome, error)
 	if id == "" {
 		id = execution.IntentID(r.Ref)
 	}
-	booked, err := g.ledger.Fill(ctx, id, r.order(), &r.Fill)
+	order := r.order()
+	order.Side, order.Instrument = r.Side, r.Instrument
+	booked, err := g.ledger.Fill(ctx, id, order, &r.Fill)
 	switch {
 	case err != nil:
 		return "", err
