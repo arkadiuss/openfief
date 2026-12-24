@@ -1224,3 +1224,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1cd2202bf4f1
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-gateway-auditlog
+    to: TEST-core-gateway-held-orders
+    created_at: 2026-12-24T09:43:31.505Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-683c8ed64fba
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-auditlog
+    to: REQ-execution-routed-orders-wait
+    created_at: 2026-12-24T09:43:31.566Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00fd1af69e59

@@ -88,6 +88,8 @@ type ledgerSources struct {
 	// down is the source that fails, if any: policy, market, fees,
 	// reconciliation, audit, cash or value.
 	down string
+	// auditHangs has the audit log answer nothing.
+	auditHangs bool
 	// version is the version of the rules.
 	version string
 	// onMarket is called when the market data is read, if set, and onCash when the
@@ -116,7 +118,13 @@ func (s *ledgerSources) Fees(context.Context, fiefs.ID) (fiefs.FeeSchedule, erro
 
 func (s *ledgerSources) Reconciled(context.Context, fiefs.ID) error { return s.check("reconciliation") }
 
-func (s *ledgerSources) AuditLog(context.Context) error { return s.check("audit") }
+func (s *ledgerSources) AuditLog(ctx context.Context) error {
+	if s.auditHangs {
+		<-ctx.Done()
+		return errSourceDown
+	}
+	return s.check("audit")
+}
 
 func (s *ledgerSources) SleeveCash(context.Context, fiefsapp.SleeveID, kernel.Currency) (kernel.Money, error) {
 	if s.onCash != nil {

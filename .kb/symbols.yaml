@@ -287202,3 +287202,42 @@ symbols:
         target: TEST-core-gateway-reconciliation
       - type: implements
         target: REQ-execution-needs-fresh-reconciliation
+  - id: SYM-gateway-cmd-core-gateway-held-test-testhangingauditlogholdsupnoexpiry
+    title: TestHangingAuditLogHoldsUpNoExpiry
+    status: active
+    sourceFile: cmd/core/gateway_held_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, sixth round, after the fifth review and D-293, 2026-12-24
+      recorded_at: 2026-12-24T09:43:14.516Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-held-orders
+  - id: SYM-gateway-execution-app-placing-gateway-placewith
+    title: Gateway.placeWith
+    status: active
+    sourceFile: internal/execution/app/placing.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, sixth round, after the fifth review and D-293, 2026-12-24
+      recorded_at: 2026-12-24T09:43:21.011Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-held-orders
+      - type: implements
+        target: REQ-execution-routed-orders-wait
+  - id: SYM-gateway-execution-app-placing-gateway-auditlog
+    title: Gateway.auditLog
+    status: active
+    sourceFile: internal/execution/app/placing.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, sixth round, after the fifth review and D-293, 2026-12-24
+      recorded_at: 2026-12-24T09:43:27.901Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-held-orders
+      - type: implements
+        target: REQ-execution-routed-orders-wait

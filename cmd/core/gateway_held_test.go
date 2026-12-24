@@ -171,6 +171,35 @@ func (f *gatewayFixture) routedForFiveMinutes(t *testing.T, lost bool) {
 	}
 }
 
+// TestHangingAuditLogHoldsUpNoExpiry has three routed orders wait while the audit log
+// answers nothing, two of them too late by now: one run ends both, whatever is in front.
+func TestHangingAuditLogHoldsUpNoExpiry(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	f.params.CallTimeout = 200 * time.Millisecond
+	f.replica = f.newReplica(t)
+	f.ledgerFixture.ledger = f.replica.ledger
+	f.trading(t, "fief-1")
+	f.routed(t, "fief-1", "in time", execution.SideBuy, 1)
+	for _, id := range []execution.IntentID{"late-1", "late-2"} {
+		s := f.submission(t, "fief-1", string(id), execution.SideBuy, 1)
+		s.ExpiresAt = f.clock.now().Add(time.Minute)
+		_, err := f.replica.ledger.Submit(t.Context(), s)
+		noErr(t, "submitting", err)
+		_, err = f.replica.ledger.Route(t.Context(), id)
+		noErr(t, "routing", err)
+	}
+	f.sources.auditHangs = true
+	f.clock.pass(2 * time.Minute)
+	if err := f.gateway.PlaceOrders(t.Context()); !errors.Is(err, executionapp.ErrUnavailable) {
+		t.Errorf("placing: %v, want ErrUnavailable", err)
+	}
+	f.want(t, "late-1", "released cancelled 0")
+	f.want(t, "late-2", "released cancelled 0")
+	f.want(t, "in time", "routed")
+	f.wantBroker(t, 0, 0)
+}
+
 // ledgerDown are the ways in which the ledger can't say what an intent's order is.
 func ledgerDown() map[string]func(*testing.T, *gatewayFixture) {
 	return map[string]func(*testing.T, *gatewayFixture){
