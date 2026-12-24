@@ -87,6 +87,8 @@ func (c *ApprovalContent) Validate() error {
 		return fmt.Errorf("%w: the content has a control or an invisible character", ErrInvalidApproval)
 	case hasLongGap(c.Bytes):
 		return fmt.Errorf("%w: the content has more than %d blanks or %d line breaks in a row", ErrInvalidApproval, maxBlanks, maxLineBreaks)
+	case hasPiledMarks(c.Bytes):
+		return fmt.Errorf("%w: the content has more than %d combining marks in a row", ErrInvalidApproval, maxMarks)
 	}
 	return nil
 }
@@ -120,6 +122,9 @@ const (
 	// newlines, a content may have in a row. More pushes what follows out of sight.
 	maxBlanks     = 64
 	maxLineBreaks = 3
+	// maxMarks is how many combining marks a content may have in a row. No script
+	// writes more on one letter, and a pile of them covers the lines around it.
+	maxMarks = 4
 )
 
 // isOverlay reports whether r is a mark that strikes through the character before
@@ -161,6 +166,23 @@ func hasLongGap(text []byte) bool {
 			blanks, breaks = 0, 0
 		}
 		if blanks > maxBlanks || breaks > maxLineBreaks {
+			return true
+		}
+	}
+	return false
+}
+
+// hasPiledMarks reports whether text has more combining marks in a row than a
+// content may.
+func hasPiledMarks(text []byte) bool {
+	marks := 0
+	for _, r := range string(text) {
+		if !unicode.In(r, unicode.Mn, unicode.Mc) {
+			marks = 0
+			continue
+		}
+		marks++
+		if marks > maxMarks {
 			return true
 		}
 	}

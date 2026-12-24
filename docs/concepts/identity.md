@@ -317,6 +317,7 @@ The content is text that shows all it holds. In every kind the core refuses:
 
 - control characters but newline and tab, bidirectional overrides, zero-width characters, and private or unassigned ones;
 - blanks that aren't the space, such as a no-break space or an empty braille cell, and more than 64 blanks or 3 line breaks in a row, which push what follows out of sight;
+- more than 4 combining marks in a row, such as accents piled on one letter, which cover the lines around it;
 - marks that strike through or enclose the character before them.
 
 An encoding that writes characters as escapes, as JSON can, has to refuse them itself.

@@ -433,6 +433,31 @@ func TestContentWithALongGap(t *testing.T) {
 	}
 }
 
+// TestContentWithPiledMarks checks that a letter carries the marks a script gives it,
+// and no pile of them that grows over the lines around.
+func TestContentWithPiledMarks(t *testing.T) {
+	t.Parallel()
+	for _, tt := range []struct {
+		name, text string
+		ok         bool
+	}{
+		{"four accents", "e" + strings.Repeat("\u0301", 4), true},
+		{"five accents", "e" + strings.Repeat("\u0301", 5), false},
+		{"200 accents", "e" + strings.Repeat("\u0301", 200), false},
+		{"accents of two kinds", "e" + strings.Repeat("\u0301\u0323", 3), false},
+		{"spacing marks among them", "\u0915" + strings.Repeat("\u093e\u0301", 3), false},
+		{"accents on every letter", strings.Repeat("e\u0323\u0302", 50), true},
+		{"Hindi", "\u0939\u093f\u0928\u094d\u0926\u0940", true},
+		{"Thai", "\u0e17\u0e35\u0e48\u0e19\u0e35\u0e48", true},
+		{"pointed Hebrew", "\u05e9\u05bc\u05c1\u05b8", true},
+	} {
+		c := identity.ApprovalContent{Format: "test.change.v1", Bytes: []byte(tt.text)}
+		if err := c.Validate(); (err == nil) != tt.ok || (err != nil && !errors.Is(err, identity.ErrInvalidApproval)) {
+			t.Errorf("content with %s = %v, want ok %t", tt.name, err, tt.ok)
+		}
+	}
+}
+
 // TestCheckText checks which characters a kind's content may hold.
 func TestCheckText(t *testing.T) {
 	t.Parallel()
