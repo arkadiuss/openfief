@@ -214,7 +214,7 @@ sequenceDiagram
 
 ### Approvals
 
-The core side of D-244 is built: asking, signing, using, and the contract for the built-in UI. No context asks for an approval yet, and no page shows one.
+The core side of D-244 is built: asking, signing, using, and the contract for the built-in UI. The built-in UI shows what waits and has the owner approve or deny it ([Built-in UI](ui.md#approvals)). No context asks for an approval yet.
 
 A part of the core that needs the owner's yes, the consumer, owns what the approval is about. Identity knows none of its kinds. A request holds:
 
@@ -324,7 +324,7 @@ The content is text that shows all it holds. In every kind the core refuses:
 
 An encoding that writes characters as escapes, as JSON can, has to refuse them itself.
 
-A kind's content is printable ASCII, newline and tab, unless its rules say `ApprovalTextUnicode`. ASCII has no letters that look like another alphabet's, and none written from right to left, which turn the digits beside them around. That is right for orders and leases, whose text is codes and numbers. A kind that carries what a person or an agent wrote needs the rest, and there the page has to help: it shows each piece of free text apart from its own words, isolated by direction, and makes blanks visible ([approval.proto](../../proto/openfief/identity/v1/approval.proto)). No page renders approvals yet.
+A kind's content is printable ASCII, newline and tab, unless its rules say `ApprovalTextUnicode`. ASCII has no letters that look like another alphabet's, and none written from right to left, which turn the digits beside them around. That is right for orders and leases, whose text is codes and numbers. A kind that carries what a person or an agent wrote needs the rest, and there the page has to help: it shows each piece of free text apart from its own words, isolated by direction, and makes blanks visible ([approval.proto](../../proto/openfief/identity/v1/approval.proto)). The built-in UI does so for every kind.
 
 **What remains is one deceived tap.** The built-in UI is a plugin, and it serves the page. A UI that is compromised, not merely wrong, can show one thing, send the right hash and have the owner sign another: the device's own prompt names only the host, so the owner can't tell. It can present such a prompt as a sign-in too.
 
@@ -334,7 +334,7 @@ What the core bounds: only something it asked for itself can be signed, the cont
 
 One set of code checks everything the owner signs, a new passkey, a link and an approval: the same check of the assertion ([webauthn/signature.go](../../internal/identity/webauthn/signature.go)), and the same hold on the passkey and the session until the change commits, so a removal or a sign-out at that moment stops an enrollment as it stops an approval. Each has a label of its own in what is signed, and a ceremony of its own kind, so a signature of one is refused for the others.
 
-No kind of approval is configured in the core yet, since no context asks for one and no page shows one. So nothing can be asked for or approved.
+No kind of approval is configured in the core yet, since no context asks for one. So nothing can be asked for or approved. Without a kind the core doesn't serve the `ApprovalService` at all (`Auth.ServesApprovals`): the UI gets the same answer as from a core older than approvals, and shows nothing of them.
 
 **No approval from a link or a notification.** Nothing in the contract approves but `FinishApproval`, which needs the owner's session and a fresh assertion. Notifications aren't built. When they come, the rule binds where a message is composed: it may carry an approval's ID, as a link to its page, and never a session token, a ceremony, or an action that decides, and its page approves nothing on being opened. The type a notification is made from should have no field for an action.
 
@@ -537,7 +537,7 @@ No waiting entry is lost, whether it has waited since before the upgrade or not:
 
 ## Not built yet
 
-- Of D-244's approvals: the contexts that ask for them, the pages that show them, and the kinds with the lifetimes D-276 gives them.
+- Of D-244's approvals: the contexts that ask for them, how the UI words each kind, and the kinds with the lifetimes D-276 gives them.
 - Viewers (D-65), SpiceDB answering the authorizer by default, and the history on the Access page (D-164, D-209, D-210): the second alpha. The Access page's script tokens and view plugins are built, with their grants, expiry and MCP flag. The SpiceDB-backed authorizer, its syncer, the `--authz` flag, SpiceDB's deployment, the grants and the cutover are built; SpiceDB answers by default, in the install bundle and in the demo, and the policy, the opt-out, enforces grants for tokens and plugins as it does for viewers. A grant is made through the `AuthService` calls, the Access page and `core token issue --grant-household`; a new script token has none unless the owner chose some, so it views nothing until the owner grants it something. The end-to-end suite runs under SpiceDB.
 - A passkey check for granting, which D-183 doesn't name; the author decided on 2026-11-13 that revoking a viewer and changing a grant need none.
 - Attention items carry no account, so the read API lists them to every holder of read access as before; per-account filtering of the items about an account, and the owner-only items D-165 names, come with viewers.

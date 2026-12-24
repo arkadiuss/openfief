@@ -937,3 +937,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-95a435bd26ae
+  - type: covered_by
+    from: SYM-approval-views-ui-approvals-approvaldata
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:52:05.716Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db3cb0aa2b46
+  - type: implements
+    from: SYM-approval-views-ui-approvals-approvaldata
+    to: REQ-ui-approval-page-shows-what-is-signed
+    created_at: 2026-12-24T11:52:05.756Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-799f2dbb1306

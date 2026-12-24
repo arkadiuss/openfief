@@ -1315,3 +1315,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1fd90fdd76ec
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-test-testapprovalviewsarewhole
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:57:14.268Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9a11c045cc5

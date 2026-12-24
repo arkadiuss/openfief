@@ -1770,3 +1770,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cd62bf76f6dd
+  - type: specified_by
+    from: REQ-core-no-approval-service-without-kind
+    to: SCEN-core-no-approval-service-without-kind
+    created_at: 2026-12-24T11:50:43.219Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81fe712cdb30

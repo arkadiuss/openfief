@@ -1203,3 +1203,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d02cc6f42299
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-withdrawapproval
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:58:20.415Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5e94e2a40cc

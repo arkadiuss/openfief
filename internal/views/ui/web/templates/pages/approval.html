@@ -1,0 +1,56 @@
+{{define "scripts"}}
+<script src="/static/webauthn.js" defer></script>
+{{end}}
+{{define "content"}}
+{{with .Data}}
+<nav aria-label="Breadcrumb"><p><a href="/inbox/approvals">All approvals</a></p></nav>
+<section class="card" aria-labelledby="request-title">
+  <p class="pills"><span class="pill {{.Status.Pill}}" data-approval-status>{{.Status.Label}}</span></p>
+  <h2 id="request-title">{{.Kind}}</h2>
+  {{if .Known}}<p>{{.Asks}}</p>{{end}}
+  <p class="muted">{{.Status.Says}}</p>
+  {{if not .Known}}<p class="alert alert-warn" role="status">This UI can't show every part of this request in words, so it can't be approved here. Update the UI plugin to approve it.{{if .Status.Open}} You can deny it.{{end}}</p>{{end}}
+  <dl class="facts">
+    <div><dt>About</dt><dd>{{template "shown-text" .About}}</dd></div>
+    {{range .Facts}}<div><dt>{{.Label}}</dt><dd>{{template "shown-text" .Value}}</dd></div>{{end}}
+    <div><dt>Ends</dt><dd class="mono">{{.Expires}}</dd></div>
+  </dl>
+</section>
+<section class="card" aria-labelledby="signed-title">
+  <h2 id="signed-title">{{if .Shown}}Exactly what you sign{{else}}Exactly what was asked{{end}}</h2>
+  <p class="muted">{{if .Known}}The words above are made from this text. {{end}}A signature is good for this text and this request alone. A sign such as <span class="shown-sign">·</span> stands for a blank that would not show.</p>
+  {{if .NotText}}<p class="alert alert-warn">The content is not text, so it isn't shown.</p>{{else}}<div class="shown-content">{{template "shown-text" .Text}}</div>{{end}}
+  <dl class="facts">
+    <div><dt>SHA-256 of the text</dt><dd class="mono ident" data-approval-hash>{{.Hash}}</dd></div>
+    <div><dt>Request</dt><dd class="mono ident">{{.ID}}</dd></div>
+    <div><dt>Kind</dt><dd class="mono ident">{{.KindID}}</dd></div>
+    <div><dt>Record</dt><dd class="mono ident">{{.Subject}}</dd></div>
+    <div><dt>Format</dt><dd class="mono ident">{{.Format}}</dd></div>
+    <div><dt>Asked</dt><dd class="mono ident">{{.Requested}}</dd></div>
+    <div><dt>Ends</dt><dd class="mono ident">{{.ExpiresExact}}</dd></div>
+  </dl>
+</section>
+{{if .Status.Open}}
+<section class="card notice" aria-labelledby="decide-title">
+  <div class="decide-head"><picture><source srcset="/static/design/marks/seal-reversed.svg" media="(prefers-color-scheme: dark)"><img src="/static/design/marks/seal.svg" alt="" width="40" height="40"></picture><h2 id="decide-title">Your decision</h2></div>
+  {{if .Shown}}<p><strong>If you approve:</strong> {{.Does}} It is done once, and only before <span class="mono">{{.Expires}}</span>.</p>{{end}}
+  <p><strong>If you deny:</strong> nothing is done, and this request ends. OpenFief may ask again with a new one.</p>
+  <form method="post" action="{{.Action}}/deny">
+    <div class="actions">
+      {{if .Shown}}<button type="button" class="primary" data-webauthn="approve" data-action="{{.Action}}" data-shown="{{.Shown}}">Approve with your passkey</button>{{end}}
+      <button type="submit">Deny</button>
+    </div>
+    {{if .Shown}}<p class="help decide-help">Your device's prompt names only this site, not the request. Approve only what you read on this page.</p>
+    <noscript><p class="alert alert-warn">Approving takes a passkey, which needs JavaScript. Denying works without it.</p></noscript>{{end}}
+    <p class="alert alert-error" data-webauthn-error role="alert" hidden></p>
+  </form>
+</section>
+{{else if .Status.Unused}}
+<section class="card notice" aria-labelledby="withdraw-title">
+  <h2 id="withdraw-title">Take your approval back</h2>
+  <p>Nothing is done with it from then on, and this request ends. If it is used at this moment, what was done stands.</p>
+  <form method="post" action="{{.Action}}/withdraw"><div class="actions"><button type="submit">Take it back</button></div></form>
+</section>
+{{end}}
+{{end}}
+{{end}}

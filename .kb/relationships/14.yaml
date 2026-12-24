@@ -1483,3 +1483,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7a8b5f8daeed
+  - type: covered_by
+    from: SYM-approval-views-ui-approvals-exactly
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:53:34.493Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0ca91822830
+  - type: implements
+    from: SYM-approval-views-ui-approvals-exactly
+    to: REQ-ui-approval-page-shows-what-is-signed
+    created_at: 2026-12-24T11:53:34.602Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9c20aa02651
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-decisions
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:58:54.824Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31de9b549f81

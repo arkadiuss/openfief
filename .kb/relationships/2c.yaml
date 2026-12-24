@@ -1511,3 +1511,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fa17f2016d50
+  - type: covered_by
+    from: SYM-approval-views-ui-approvals-server-denyapproval
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:54:12.046Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0389ae9c1e5
+  - type: implements
+    from: SYM-approval-views-ui-approvals-server-denyapproval
+    to: REQ-ui-approval-decided-by-the-owner
+    created_at: 2026-12-24T11:54:12.088Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d6d894b023b

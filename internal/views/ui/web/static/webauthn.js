@@ -143,6 +143,18 @@
     form.submit();
   }
 
+  // approve has a passkey sign the request the page shows (D-244). It sends the
+  // digest the page was served with, so the core refuses to begin when something
+  // else waits by now.
+  async function approve(button) {
+    const begin = await postJSON(button.dataset.action + '/sign/begin', { shown: button.dataset.shown });
+    const done = await postJSON(button.dataset.action + '/sign/finish', {
+      ceremonyId: begin.ceremonyId,
+      credential: await assertion(begin.options),
+    });
+    window.location.assign(done.redirect);
+  }
+
   // retry confirms with a passkey, then posts the action the core refused
   // for want of a passkey check again, as it was.
   async function retry(button) {
@@ -160,6 +172,8 @@
         return enroll();
       case 'enroll-confirm':
         return confirmEnrollment();
+      case 'approve':
+        return approve(button);
       case 'sign':
         return sign(button);
       default:

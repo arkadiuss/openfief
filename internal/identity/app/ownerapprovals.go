@@ -33,6 +33,10 @@ type ApprovalPage struct {
 	Next identity.ApprovalCursor
 }
 
+// ServesApprovals reports whether the owner's side serves any kind of approval
+// (WithApprovalKinds).
+func (a *Auth) ServesApprovals() bool { return len(a.kinds) > 0 }
+
 // ListApprovals returns the page of up to size approvals after the cursor after
 // that the owner can still do something about, for an owner session (D-244): the
 // open ones, to decide on, and those approved and not used yet, to withdraw. It

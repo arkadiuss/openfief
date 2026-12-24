@@ -1790,5 +1790,14 @@ relationships:
         created_by: kibi/upsert,
         source: mcp://kibi/upsert,
         id: rel-2a29348f2f3d
+      },
+    {
+        type: executable_for,
+        from: SYM-approval-views-ui-browser-test-browserharness,
+        to: TEST-ui-approvals-browser,
+        created_at: 2026-12-24T11:59:06.218Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-388639d0f5c4
       }
   ]

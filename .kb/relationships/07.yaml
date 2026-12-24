@@ -1175,3 +1175,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-da1f12f778a0
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-fakes-test-testapprovalview
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:57:19.757Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c22a49735c4

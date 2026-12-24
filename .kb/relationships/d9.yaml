@@ -1329,3 +1329,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9063abeb13d3
+  - type: covered_by
+    from: SYM-approval-views-ui-approvals-server-approvalspage
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:52:51.340Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2fd2286c94f1
+  - type: implements
+    from: SYM-approval-views-ui-approvals-server-approvalspage
+    to: REQ-ui-approvals-follow-the-core
+    created_at: 2026-12-24T11:52:51.479Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-22fdae136282
+  - type: implements
+    from: SYM-approval-views-ui-approvals-server-approvalspage
+    to: REQ-ui-approvals-in-inbox
+    created_at: 2026-12-24T11:52:51.579Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa72fccb66b2
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-test-testopeninganapprovaldecidesnothing
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:56:50.438Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a182129fbce5

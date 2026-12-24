@@ -34,6 +34,8 @@
 // does not run the check, while one after it does; an interaction-needed widget gets time;
 // an error, a timeout, a blocked script and an unsupported browser each give one message with the code; a stalled widget becomes a visible
 // one; the page reports each state and the console holds no policy violation; the first UI has no widget.
+// The owner's approvals (D-244), over a test-only kind: what waits is listed and counted, a request's page shows what is signed, one passkey
+// prompt approves it, and one this UI can't read, or a page that shows something else, can't be approved.
 // The owner's switch for the pages' client events (D-227) is in Settings: on by default, off removes the reporting script from every page.
 // Usage: node scripts/ui-browser.mjs <screenshot-dir>
 // The browser is DOCS_CHROMIUM, else a Playwright-managed Chromium, else the installed Google Chrome.
@@ -83,7 +85,7 @@ const pages = {
   'account-reconciliation': '/accounts/acc-synthetic-1?tab=reconciliation', 'account-settings': '/accounts/acc-synthetic-1?tab=settings',
   instrument: '/instruments/XX0000000001?account=acc-synthetic-1', 'instrument-isin-pending': '/instruments/PLCOI1130004', holdings: '/holdings?by=currency&key=EUR', inbox: '/inbox',
   'inbox-acknowledged': '/inbox?view=acknowledged', 'inbox-done': '/inbox?view=done', sleeves: '/sleeves', plugins: '/plugins',
-  settings: '/settings', models: '/settings/models', theses: '/settings/theses', thesis: '/settings/theses/0000000000000001', access: '/access', audit: '/settings/audit', 'audit-filtered': '/settings/audit?outcome=refused&from=2026-03-01&to=2026-03-03', setup: '/setup', model: '/model',
+  settings: '/settings', models: '/settings/models', theses: '/settings/theses', approvals: '/inbox/approvals', approval: '/inbox/approvals/00112233445566aa', 'approval-free-text': '/inbox/approvals/00112233445566dd', 'approval-unknown-kind': '/inbox/approvals/00112233445566cc', thesis: '/settings/theses/0000000000000001', access: '/access', audit: '/settings/audit', 'audit-filtered': '/settings/audit?outcome=refused&from=2026-03-01&to=2026-03-03', setup: '/setup', model: '/model',
 };
 // The check pages D-192 removed; each redirects to the Inbox.
 const removedPages = ['/attention', '/tickers', '/assertions', '/price-checks', '/transfers'];
@@ -1129,6 +1131,49 @@ async function people(browser) {
   await ctx.close();
 }
 
+// approvals checks the owner's approvals (D-244) at 360 px, over a test-only kind: the Inbox counts what waits; opening
+// a request decides nothing; its page says what approving does above the button; one passkey prompt approves it, over the
+// digest the page was served with; it can then be taken back; a request of a kind this UI doesn't know can only be denied;
+// a page with another digest than what waits is refused before the prompt; and a core that asks for none shows no link.
+async function approvals(browser) {
+  const ctx = await context(browser, { viewport: { width: 360, height: 780 }, colorScheme: 'light', isMobile: true, hasTouch: true }, true);
+  const page = await ctx.newPage();
+  const { cdp, authenticatorId } = await ownersAuthenticator(ctx, page);
+  const signatures = async () => (await cdp.send('WebAuthn.getCredentials', { authenticatorId })).credentials[0].signCount;
+  const status = () => page.textContent('[data-approval-status]');
+  await page.goto(base + '/inbox/approvals', { waitUntil: 'networkidle' });
+  const count = await page.textContent('nav[aria-label="Inbox views"] a[aria-current="page"] .count');
+  check(count === '3', `approvals: the Inbox counts ${JSON.stringify(count)} approvals, want 3`);
+  await Promise.all([page.waitForURL('**/inbox/approvals/00112233445566aa'), page.click('a[href="/inbox/approvals/00112233445566aa"]')]);
+  check(await status() === 'Waiting for you', 'approvals: opening a request decided on it');
+  const does = await page.locator('text=Sets the test record').boundingBox();
+  const button = page.locator('[data-webauthn="approve"]');
+  check(does && does.y < (await button.boundingBox()).y, 'approvals: the page does not say what approving does above the button');
+
+  const shown = await button.getAttribute('data-shown');
+  await button.evaluate((el) => { el.dataset.shown = '00'.repeat(32); });
+  await button.click();
+  await page.locator('[data-webauthn-error]').waitFor({ state: 'visible', timeout: 30_000 });
+  check((await page.textContent('[data-webauthn-error]')).includes('Reload it') && await signatures() === 0, 'approvals: a page that shows something else was not refused before the prompt');
+  check(await sideways(page) <= 0, 'approvals: the refusal scrolls the page sideways at 360 px');
+  await button.evaluate((el, digest) => { el.dataset.shown = digest; }, shown);
+  await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle' }), button.click()]);
+  check(await status() === 'Approved, not used yet' && await signatures() > 0, `approvals: after the signature the page says ${JSON.stringify(await status())}`);
+  check(await page.locator('[data-webauthn="approve"]').count() === 0, 'approvals: an approved request can be approved again');
+  await page.screenshot({ path: path.join(out, 'phone360-light-approval-approved.png'), fullPage: true });
+  await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle' }), page.click('form[action$="/withdraw"] button')]);
+  check(await status() === 'Withdrawn', `approvals: after taking it back the page says ${JSON.stringify(await status())}`);
+
+  await page.goto(base + '/inbox/approvals/00112233445566cc', { waitUntil: 'networkidle' });
+  check(await page.locator('[data-webauthn="approve"]').count() === 0, 'approvals: a request this UI cannot read can be approved');
+  await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle' }), page.click('form[action$="/deny"] button[type="submit"]')]);
+  check(await status() === 'Denied', `approvals: after denying the page says ${JSON.stringify(await status())}`);
+  await page.goto(turnstileBase + '/test/sign-in', { waitUntil: 'networkidle' });
+  await page.goto(turnstileBase + '/inbox', { waitUntil: 'networkidle' });
+  check(await page.locator('nav[aria-label="Inbox views"]').count() === 1 && await page.locator('a[href="/inbox/approvals"]').count() === 0, 'approvals: a core that asks for none shows the link');
+  await ctx.close();
+}
+
 // auditLog checks Settings' Audit log (D-211) at phone and desktop width: the filter applies from its form, a viewer's
 // row is named, and the table does not scroll the page sideways.
 async function auditLog(browser) {
@@ -1373,6 +1418,7 @@ try {
   await recordPages(browser);
   await passkeyCheck(browser);
   await addPasskey(browser);
+  await approvals(browser);
   await people(browser);
   await auditLog(browser);
   await viewerEmpty(browser);

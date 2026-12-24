@@ -43,9 +43,9 @@ type session struct {
 	// Settings are the read API's settings: the number format amounts are
 	// written in (D-113) and the tax wrappers an account can have (D-76).
 	Settings *viewsv1.GetSettingsResponse
-	// Attention is how many attention items are open (D-130), for the
-	// navigation and the overview.
-	Attention int
+	// Inbox is what needs the person, for the navigation and the overview; nil
+	// until withSession counted it.
+	Inbox *inboxCount
 	// Described is the session as WhoAmI describes it, with when it ends
 	// (sessionEnd), when the overview kept for offline reading is wiped
 	// (D-151).
@@ -205,7 +205,7 @@ func (s *server) withSession(h sessionHandler) http.HandlerFunc {
 			return
 		}
 		sess.Settings = settings.Msg
-		sess.Attention = s.openAttention(r, sess)
+		sess.Inbox = &inboxCount{Items: s.openAttention(r, sess), Approvals: s.openApprovals(r, sess)}
 		h(w, withFormat(r, formatOf(settings.Msg.GetNumberFormat())), sess)
 	}
 }
