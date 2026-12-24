@@ -223,6 +223,7 @@ const past = 16 * time.Second
 type replica struct {
 	gateway      *executionapp.Gateway
 	ledger       *executionapp.BudgetLedger
+	fiefStore    *clockedStore
 	gatewayStore *flakyStore
 }
 
@@ -275,15 +276,15 @@ func (f *gatewayFixture) newReplica(t *testing.T) replica {
 func (f *gatewayFixture) newReplicaAt(t *testing.T, now func() time.Time) replica {
 	t.Helper()
 	db := joined(f.pool)
-	fiefStore, store := &clockedStore{Store: fiefspg.New(db, fiefspg.WithKillPool(joined(f.kills))), now: now}, &flakyStore{Store: executionpg.New(db)}
+	fiefStore, store := &clockedStore{Store: fiefspg.New(db, fiefspg.WithKillPools(joined(f.kills.recording), joined(f.kills.stopping))), now: now}, &flakyStore{Store: executionpg.New(db)}
 	fresh := executionapp.NewFreshness(f.accounts, store, freshFor, now)
 	sources := reconciledSources{ledgerSources: f.sources, fresh: fresh}
-	l := executionapp.New(fiefStore, store.Store, sources, fiefsapp.New(fiefStore, f.sources, f.sources, f.outbox), f.outbox)
+	l := executionapp.New(fiefStore, store.Store, sources, fiefsapp.New(fiefStore, f.sources, f.sources, store.Store, f.outbox), f.outbox)
 	g, err := executionapp.NewGateway(&executionapp.GatewayDeps{
 		Ledger: l, Fiefs: fiefStore, Intents: store.Store, Store: store, Broker: f.brokers, Accounts: f.accounts, Outbox: f.outbox, Now: now,
 	}, f.params)
 	noErr(t, "the gateway", err)
-	return replica{gateway: g, ledger: l, gatewayStore: store}
+	return replica{gateway: g, ledger: l, fiefStore: fiefStore, gatewayStore: store}
 }
 
 // run runs the gateway once, and fails the test on an error.
@@ -769,7 +770,7 @@ func TestKillGoesOnOnceAStuckFiefIsFree(t *testing.T) {
 	f.placed(t, "buy-1", execution.SideBuy, 1)
 	noErr(t, "placing", f.gateway.Place(t.Context(), f.routed(t, "fief-2", "buy-2", execution.SideBuy, 1)))
 	letGo := f.holdRow(t, "fief-2")
-	if err := f.halts()["kill"](t.Context()); err == nil || errors.Is(err, executionapp.ErrKillNotStored) {
+	if err := f.halts()["kill"](t.Context()); err == nil || errors.Is(err, fiefsapp.ErrKillUnrecorded) {
 		t.Errorf("killing: %v, want that it stands and isn't finished", err)
 	}
 	f.wantBroker(t, 2, 0)
@@ -860,7 +861,7 @@ func wantKillSays(t *testing.T, what string, killed error) {
 	if fine := what == "rules" || what == "ledger that hangs" || what == "unreadable fief"; fine != (killed == nil) {
 		t.Errorf("the kill says %v", killed)
 	}
-	if stored := what != "database"; stored == errors.Is(killed, executionapp.ErrKillNotStored) {
+	if stored := what != "database"; stored == errors.Is(killed, fiefsapp.ErrKillUnrecorded) {
 		t.Errorf("the kill says %v, and that it is stored is %t", killed, stored)
 	}
 }
@@ -886,6 +887,23 @@ func (f *gatewayFixture) cancelledWithin(t *testing.T, left int, d time.Duration
 func (f *gatewayFixture) closePools() {
 	f.pool.Close()
 	f.kills.Close()
+}
+
+// TestKillThatIsNotRecordedIsTriedAgain has the first try to record a kill fail: the
+// kill stands all the same, and says so.
+func TestKillThatIsNotRecordedIsTriedAgain(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	f.trading(t, "fief-1")
+	f.placed(t, "buy-1", execution.SideBuy, 10)
+	f.fiefStore.refusing = errOutboxDown
+	// What a kill does once it was tried to be recorded.
+	f.fiefStore.passing = func(fiefsapp.Scope) { f.fiefStore.refusing = nil }
+	noErr(t, "killing", f.halts()["kill"](t.Context()))
+	f.wantBroker(t, 1, 0)
+	if k := f.newest(t, fiefsapp.Scope{Agent: "agent-1"}); k.ID == 0 || !k.Finished {
+		t.Errorf("the kill is %+v, want it standing and finished", k)
+	}
 }
 
 // TestKillThatCouldNotBeStoredGoesOnCancelling loses both the database and the

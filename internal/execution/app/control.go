@@ -50,8 +50,8 @@ func (l *BudgetLedger) ChangeMode(ctx context.Context, fief fiefs.ID, to fiefs.M
 // ChangeSettings changes a fief's gains setting, ceiling and drawdown limit, on
 // the owner's approval by when it loosens one (fiefs.Fief.ChangeSettings,
 // D-265). A narrowed drawdown limit needs the fief's peak and value, which are
-// read here: a fief already past it is suspended at once, and the check says to
-// raise an attention item. A repeated change has no check.
+// read here (fiefsapp.ErrFlowUnvalued while they can't be): a fief already past it is
+// suspended at once, and the check says to raise an attention item. A repeated change has no check.
 func (l *BudgetLedger) ChangeSettings(ctx context.Context, fief fiefs.ID, to *fiefs.Settings, by fiefs.Approval) (Outcome, fiefs.DrawdownCheck, error) {
 	var check fiefs.DrawdownCheck
 	d := &fiefsapp.Decision{Event: fiefs.EventChangeSettings, Approval: by, Asked: askedSettings(to)}
@@ -66,8 +66,12 @@ func (l *BudgetLedger) ChangeSettings(ctx context.Context, fief fiefs.ID, to *fi
 			now = &v
 		}
 		next, found, err := s.was.Fief.ChangeSettings(to, by, now)
+		if errors.Is(err, fiefs.ErrInvalidAmount) && unvalued != nil {
+			// Nothing is wrong with the settings: the value they need is missing.
+			err = unvalued
+		}
 		if err != nil {
-			return fmt.Errorf("the fief: %w", errors.Join(err, unvalued))
+			return fmt.Errorf("the fief: %w", err)
 		}
 		check = found
 		s.next = next

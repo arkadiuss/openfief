@@ -22,10 +22,6 @@ const (
 	barrierWait = 2 * time.Second
 )
 
-// ErrKillNotStored reports a kill that couldn't be recorded: it doesn't stand, whatever
-// it stopped, and has to be given again. Every other error of a kill leaves it standing.
-var ErrKillNotStored = errors.New("the kill isn't stored")
-
 // fiefWaits returns how long a kill waits for a fief's row each time it tries: the
 // first is short, so that a stuck fief holds up the others for a moment only.
 func fiefWaits() []time.Duration { return []time.Duration{200 * time.Millisecond, 3 * time.Second} }
@@ -97,7 +93,12 @@ func (l *BudgetLedger) Kill(ctx context.Context, scope fiefsapp.Scope) (map[fief
 // The end of ctx stops none of it. Call it outside any transaction: in one, the
 // kill would stand only once that commits. A scope of an agent and a sleeve at once
 // fails with fiefsapp.ErrInvalidScope. A kill that can't be recorded still stops the
-// fiefs it finds, but doesn't stand, and fails with ErrKillNotStored.
+// fiefs it finds, but doesn't stand: it fails with fiefsapp.ErrKillUnrecorded, and has
+// to be repeated.
+//
+// One process works on a scope once at a time. A kill of a scope that is being worked
+// on is recorded at once all the same, then shares the next time with every other one
+// that waits for it, and is told all its fiefs.
 func (l *BudgetLedger) KillEach(ctx context.Context, scope fiefsapp.Scope, tell Told) error {
 	if err := scope.Check(); err != nil {
 		return fmt.Errorf("killing: %w", err)
@@ -106,7 +107,14 @@ func (l *BudgetLedger) KillEach(ctx context.Context, scope fiefsapp.Scope, tell 
 	told := newTelling(tell)
 	defer told.wait()
 	unrecorded := l.recordKill(ctx, scope)
-	if err := errors.Join(unrecorded, l.finishKill(ctx, scope, unrecorded == nil, told)); err != nil {
+	err := l.finishKill(ctx, scope, unrecorded == nil, told)
+	switch {
+	case unrecorded != nil && err != nil:
+		// That it doesn't stand is what the caller has to act on.
+		return fmt.Errorf("killing: %w (and stopping the fiefs: %s)", unrecorded, err.Error())
+	case unrecorded != nil:
+		return fmt.Errorf("killing: %w", unrecorded)
+	case err != nil:
 		return fmt.Errorf("killing: %w", err)
 	}
 	return nil
@@ -188,12 +196,14 @@ func (l *BudgetLedger) within(ctx context.Context, wait time.Duration, fn func(c
 // when the kill is, as its audit entry will (D-250), belongs in it; what may fail or
 // wait, such as the outbox, doesn't.
 func (l *BudgetLedger) recordKill(ctx context.Context, scope fiefsapp.Scope) error {
-	err := l.within(ctx, barrierWait, func(ctx context.Context) error {
+	ctx, cancel := context.WithTimeout(ctx, killStep)
+	defer cancel()
+	err := l.fiefs.InTxToRecord(ctx, barrierWait, killStatement, func(ctx context.Context) error {
 		_, err := l.fiefs.RecordKill(ctx, scope)
 		return err //nolint:wrapcheck // wrapped below
 	})
 	if err != nil {
-		return fmt.Errorf("%w: %w", ErrKillNotStored, err)
+		return fmt.Errorf("%w: %w", fiefsapp.ErrKillUnrecorded, err)
 	}
 	return nil
 }
@@ -212,15 +222,20 @@ func (l *BudgetLedger) standing(ctx context.Context) ([]fiefsapp.StandingKill, e
 	return out, nil
 }
 
-// finishKill does all that recording a kill of the scope leaves to do, and records
-// that the scope's kills are finished if all of it went well. Only the kills listed
-// before the barrier are: a later one has a barrier of its own to pass. recorded
-// says that it is for a kill that was recorded, so it stops nothing once that is
-// cleared.
+// finishKill does all that recording a kill of the scope leaves to do, with whoever
+// else in this process asks for the scope (killRuns).
 func (l *BudgetLedger) finishKill(ctx context.Context, scope fiefsapp.Scope, recorded bool, told *telling) error {
+	return l.runs.join(scope, recorded, told, func(run *killRun) error { return l.finishScope(ctx, scope, run) })
+}
+
+// finishScope does all that recording the kills of the scope leaves to do, and records
+// that the scope's kills are finished if all of it went well. Only the kills listed
+// before the barrier are: a later one has a barrier of its own to pass. A run for
+// kills that were all recorded stops nothing once they are cleared.
+func (l *BudgetLedger) finishScope(ctx context.Context, scope fiefsapp.Scope, run *killRun) error {
 	ids, untold := l.tellKills(ctx, scope)
 	unpassed := l.within(ctx, barrierWait, func(ctx context.Context) error { return l.fiefs.PassBarrier(ctx, scope) })
-	missed := l.stopScope(ctx, scope, recorded, told)
+	missed := l.stopScope(ctx, scope, run)
 	if failed := errors.Join(untold, unpassed, missed); failed != nil || len(ids) == 0 {
 		return failed
 	}
@@ -270,9 +285,8 @@ func (l *BudgetLedger) tellKill(ctx context.Context, k *fiefsapp.StandingKill) e
 }
 
 // stopScope stops every fief in scope that has something to stop, and tells each.
-// Those it can't lock at once are tried again after the others. recorded says that
-// it is for a kill that was recorded.
-func (l *BudgetLedger) stopScope(ctx context.Context, scope fiefsapp.Scope, recorded bool, told *telling) error {
+// Those it can't lock at once are tried again after the others.
+func (l *BudgetLedger) stopScope(ctx context.Context, scope fiefsapp.Scope, run *killRun) error {
 	var ids []fiefs.ID
 	err := l.within(ctx, barrierWait, func(ctx context.Context) error {
 		var err error
@@ -283,12 +297,12 @@ func (l *BudgetLedger) stopScope(ctx context.Context, scope fiefsapp.Scope, reco
 		return fmt.Errorf("listing the fiefs to stop: %w", err)
 	}
 	var stands func(context.Context) error
-	if recorded {
+	if run.recorded {
 		stands = func(ctx context.Context) error { return l.checkStands(ctx, scope) }
 	}
 	var failed []error
 	for _, wait := range fiefWaits() {
-		if ids, failed = l.stopEach(ctx, ids, wait, stands, told); len(ids) == 0 {
+		if ids, failed = l.stopEach(ctx, ids, wait, stands, run.told); len(ids) == 0 {
 			break
 		}
 	}
@@ -298,7 +312,7 @@ func (l *BudgetLedger) stopScope(ctx context.Context, scope fiefsapp.Scope, reco
 // stopEach stops the fiefs, waiting for each no longer than wait, and returns those
 // it couldn't stop, with why. It ends once the kill was cleared.
 func (l *BudgetLedger) stopEach(
-	ctx context.Context, ids []fiefs.ID, wait time.Duration, stands func(context.Context) error, told *telling,
+	ctx context.Context, ids []fiefs.ID, wait time.Duration, stands func(context.Context) error, told []*telling,
 ) ([]fiefs.ID, []error) {
 	var (
 		left   []fiefs.ID
@@ -312,7 +326,9 @@ func (l *BudgetLedger) stopEach(
 		if err != nil {
 			left, failed = append(left, id), append(failed, fmt.Errorf("killing fief %s: %w", id, err))
 		}
-		told.add(id, &out)
+		for _, t := range told {
+			t.add(id, &out)
+		}
 	}
 	return left, failed
 }

@@ -21,6 +21,8 @@ type BudgetLedger struct {
 	sources Sources
 	money   Money
 	outbox  fiefsapp.Outbox
+	// runs are the kills this process is at work on.
+	runs killRuns
 }
 
 // New returns the use cases over the two stores, which must join one

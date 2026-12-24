@@ -140,16 +140,15 @@ func (s *Store) Unmatched(ctx context.Context, account ledger.AccountID) ([]app.
 }
 
 // Match ends the comparing of the intent's order, unless an event of it came
-// since or a fill of it is kept that isn't booked. An event is booked or kept before
-// its outcome is stored, so one statement misses none.
+// since or a fill of it is kept that isn't booked. An event of it is booked or
+// kept before its outcome is stored, so one statement misses none.
 func (s *Store) Match(ctx context.Context, id execution.IntentID, since, at time.Time) error {
 	_, err := s.changed(ctx, "matching the placement", `
 		UPDATE execution.placement p SET matched_at = $3 WHERE p.intent_id = $1 AND NOT EXISTS (
 			SELECT FROM execution.broker_event e
 			WHERE e.account_id = p.account_id AND e.client_ref = p.client_ref AND (e.received_at >= $2 OR e.outcome = ''))
-			AND NOT EXISTS (SELECT FROM execution.unbooked_fill u LEFT JOIN execution.broker_order b ON b.intent_id = p.intent_id
-				WHERE u.fief_id = p.fief_id AND (u.intent_id = p.intent_id OR (u.broker_order_id <> '' AND u.broker_order_id = b.broker_order_id))
-					AND `+unresolved+`)`, string(id), since, at)
+			AND NOT EXISTS (SELECT FROM (`+unresolvedOf("p.fief_id")+`) k LEFT JOIN execution.broker_order b ON b.intent_id = p.intent_id
+				WHERE k.intent_id = p.intent_id OR (k.broker_order_id <> '' AND k.broker_order_id = b.broker_order_id AND k.account_id IN ('', b.account_id)))`, string(id), since, at)
 	return err
 }
 

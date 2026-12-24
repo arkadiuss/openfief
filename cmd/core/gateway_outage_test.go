@@ -492,7 +492,7 @@ func TestKillNeverCancelsASaleConfirmedAfterIt(t *testing.T) {
 			f.trading(t, "fief-2")
 			f.holds(t)
 			repair := tt.damage(t, f)
-			if err := f.halts()["kill"](t.Context()); err == nil || errors.Is(err, executionapp.ErrKillNotStored) == tt.stored {
+			if err := f.halts()["kill"](t.Context()); err == nil || errors.Is(err, fiefsapp.ErrKillUnrecorded) == tt.stored {
 				t.Fatalf("killing: %v, and that it is stored is %t", err, tt.stored)
 			}
 			repair()

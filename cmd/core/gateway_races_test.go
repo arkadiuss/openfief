@@ -558,7 +558,7 @@ func TestKillThatMissedASaleSaysToRepeatIt(t *testing.T) {
 // wantRepeat kills and checks that the kill stands and has to be repeated.
 func (f *gatewayFixture) wantRepeat(t *testing.T) {
 	t.Helper()
-	if err := f.halts()["kill"](t.Context()); !errors.Is(err, executionapp.ErrRepeatKill) || errors.Is(err, executionapp.ErrKillNotStored) {
+	if err := f.halts()["kill"](t.Context()); !errors.Is(err, executionapp.ErrRepeatKill) || errors.Is(err, fiefsapp.ErrKillUnrecorded) {
 		t.Errorf("killing: %v, want ErrRepeatKill alone", err)
 	}
 	if f.newest(t, fiefsapp.Scope{Agent: "agent-1"}).ID == 0 {

@@ -79,6 +79,28 @@ func TestOrderWithAKeptFillIsComparedOn(t *testing.T) {
 	}
 }
 
+// TestFillKeptElsewhereHasItsOrderComparedOn has a fill reported for fief-2's intent
+// that names the order of fief-1's: that order can't be marked as compared.
+func TestFillKeptElsewhereHasItsOrderComparedOn(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	order := f.agreedOn(t, 4, true, "routed reconciled 4")
+	f.trading(t, "fief-2")
+	noErr(t, "placing", f.gateway.Place(t.Context(), f.routed(t, "fief-2", "buy-2", execution.SideBuy, 10)))
+	f.run(t)
+	wrong := f.reported(t, order, &execution.Fill{ID: "exec-odd", Quantity: quantity(1), Price: zloty(t, "100"), Fee: zloty(t, "1"), At: f.at})
+	wrong.Ref = ref("fief-2", "buy-2")
+	f.conn.Report(wrong)
+	f.run(t)
+	f.wantFief(t, "fief-2", fiefs.StateSuspended, fiefs.SuspensionReconciliation)
+	f.sql(t, "UPDATE execution.placement SET matched_at = NULL WHERE intent_id = 'buy-1'")
+	f.clock.pass(time.Second)
+	noErr(t, "matching", f.gatewayStore.Match(t.Context(), "buy-1", f.clock.now(), f.clock.now()))
+	if f.matched(t) {
+		t.Error("the order is compared no more, though a fill that names it is kept")
+	}
+}
+
 // TestOrderWithAKeptFillIsNotSettledByTheOwner has the broker forget an order that a
 // kept fill is of, though the account holds nothing more than the books.
 func TestOrderWithAKeptFillIsNotSettledByTheOwner(t *testing.T) {
@@ -308,7 +330,7 @@ func TestKillStopsOrdersWithThePoolFull(t *testing.T) {
 		t.Error("the kill isn't recorded while the pool is full")
 	}
 	letGo()
-	if err := <-killed; errors.Is(err, executionapp.ErrKillNotStored) || !errors.Is(err, executionapp.ErrRepeatKill) {
+	if err := <-killed; errors.Is(err, fiefsapp.ErrKillUnrecorded) || !errors.Is(err, executionapp.ErrRepeatKill) {
 		t.Errorf("the kill says %v, want ErrRepeatKill, as the owner's sales weren't listed", err)
 	}
 	f.run(t)
@@ -317,14 +339,14 @@ func TestKillStopsOrdersWithThePoolFull(t *testing.T) {
 	f.wantBroker(t, 1, 0)
 }
 
-// recordedWithin says whether a kill is stored within d, asking on the kills' own pool.
+// recordedWithin says whether a kill is stored within d, asking on the connection that records them.
 func (f *gatewayFixture) recordedWithin(t *testing.T, d time.Duration) bool {
 	t.Helper()
 	tick := time.NewTicker(10 * time.Millisecond)
 	defer tick.Stop()
 	for end := time.After(d); ; {
 		var n int
-		noErr(t, "counting the kills", f.kills.QueryRow(t.Context(), "SELECT count(*) FROM fiefs.kill").Scan(&n))
+		noErr(t, "counting the kills", f.kills.recording.QueryRow(t.Context(), "SELECT count(*) FROM fiefs.kill").Scan(&n))
 		if n > 0 {
 			return true
 		}

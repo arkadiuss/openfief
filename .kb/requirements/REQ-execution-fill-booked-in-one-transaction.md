@@ -9,8 +9,8 @@ tags:
   - decision:D-249
 origin:
   kind: agent
-  ref: Author decisions D-233, D-238, D-241, D-242, D-245, D-247 to D-249 and D-275 to D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the budget ledger, 2026-12-24
-  recorded_at: '2026-12-24T01:25:15.655Z'
+  ref: Author decisions D-233, D-238, D-241, D-242, D-245, D-247 to D-249 and D-275 to D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the third review of the budget ledger, 2026-12-24
+  recorded_at: '2026-12-24T02:54:17.967Z'
 semantic_text: A fill is booked to its order, its fief's budget and its lots in one transaction, once, whatever arrives at the same time and whenever it comes; one that no fief can take is kept apart once, with what booking it to its account needs, and its caller is told; one that unreadable rows of its fief, intent or order stand in the way of is kept once and booked once they are repaired, the oldest first; one reported for another account, for an unknown intent or for an order that cannot be its intent's is kept once with that reason; one whose fee is negative or in another currency than its price, or that has no time, is kept once with that reason; a kept fill suspends its active fief unless the fief is over or the intent unknown; one whose execution ID another order of its account has is kept once with that reason, unless it names the broker's order that has it, and is then a repeat.
 rationale: A fill is always booked, keyed by the broker's execution ID, one for a fief that is over belongs to its account and an unexplained difference suspends the fief (D-247), and a cancel's confirmation can cross it (D-249). How a rebate or a foreign fee counts against the lease isn't decided.
 semantic_inventory_version: kibi.semantic-inventory.v1
@@ -99,4 +99,4 @@ A fill is always booked, keyed by the broker's execution ID, one for a fief that
 
 ## Source
 
-Author decisions D-233, D-238, D-241, D-242, D-245, D-247 to D-249 and D-275 to D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the budget ledger, 2026-12-24.
+Author decisions D-233, D-238, D-241, D-242, D-245, D-247 to D-249 and D-275 to D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the third review of the budget ledger, 2026-12-24.

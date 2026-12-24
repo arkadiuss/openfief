@@ -1329,3 +1329,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9d1038d9e995
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-testkillthatisnotrecordedistriedagain
+    to: TEST-core-order-gateway
+    created_at: 2026-12-24T03:35:48.641Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7bab5dbf002

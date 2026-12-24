@@ -48,14 +48,15 @@ func asDamage(err error) error {
 	return fmt.Errorf("%w: %w", ErrCorrupt, err)
 }
 
-// keepAfter keeps a fill that failed to be booked with cause, and returns the
-// cause too when that fails.
+// keepAfter keeps a fill that failed to be booked with cause. When that fails the
+// error is of the keeping alone, with the cause in its text: nothing is stored then,
+// so nobody may take the fill for one that was refused and is done with.
 func (l *BudgetLedger) keepAfter(
 	ctx context.Context, cause error, why Why, fief fiefs.ID, id execution.IntentID, o *execution.Order, f *execution.Fill,
 ) (Booked, error) {
 	booked, err := l.keep(ctx, why, fief, id, o, f)
 	if err != nil {
-		return Booked{}, errors.Join(err, cause)
+		return Booked{}, fmt.Errorf("%w (it wasn't booked: %s)", err, cause.Error())
 	}
 	return booked, nil
 }
@@ -203,8 +204,8 @@ func (l *BudgetLedger) BookKept(ctx context.Context, fief fiefs.ID) ([]KeptFill,
 	return out, nil
 }
 
-// noneKept fails with ErrFillKept while a fill that concerns says matters is kept of
-// the fief's orders and isn't in its books. The caller holds the fief.
+// noneKept fails with ErrFillKept while a fill of the fief's orders is kept that
+// isn't in its books and concerns says matters. The caller holds the fief.
 func (l *BudgetLedger) noneKept(ctx context.Context, fief fiefs.ID, concerns func(*KeptName) bool) error {
 	kept, err := l.store.Unresolved(ctx, fief)
 	if err != nil {
@@ -222,7 +223,9 @@ func (l *BudgetLedger) noneKept(ctx context.Context, fief fiefs.ID, concerns fun
 // isn't known.
 func anyKept(*KeptName) bool { return true }
 
-// names says whether the report of the kept fill k named p's intent or its order.
+// names says whether the report of the kept fill k named p's intent or its order. One
+// that named no account may be of any.
 func (p *Placed) names(k *KeptName) bool {
-	return k.Intent == p.Intent.ID || (k.Order != "" && p.Order != nil && k.Order == p.Order.BrokerID)
+	return k.Intent == p.Intent.ID ||
+		(k.Order != "" && p.Order != nil && k.Order == p.Order.BrokerID && (k.Account == "" || k.Account == p.Order.Account))
 }

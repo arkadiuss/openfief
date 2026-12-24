@@ -4,7 +4,9 @@
 --
 -- A kept fill is done once its execution ID is in fill for its intent or for the broker's order it named, which a taken
 -- one's never is. When any other order gets the ID it may be another fill, so what 0001_execution.sql says of that holds
--- no longer. Until it is done its order isn't settled, and its fief is neither approved again nor handed over.
+-- no longer. Until it is done its order isn't settled, and its fief is neither approved again, handed over nor closed.
+-- That is so wherever it was kept: under the order's own fief, another one or none. One that named no account counts for
+-- the order it named on any.
 ALTER TABLE execution.unbooked_fill
     DROP CONSTRAINT unbooked_fill_why_check,
     DROP CONSTRAINT unbooked_fill_names_time,
@@ -20,3 +22,4 @@ ALTER TABLE execution.unbooked_fill
         OR (account_id <> '' AND broker_order_id <> '' AND order_units IS NOT NULL AND order_limit IS NOT NULL));
 
 CREATE INDEX unbooked_fill_fief ON execution.unbooked_fill (fief_id) WHERE why <> 'outside_fief';
+CREATE INDEX unbooked_fill_order ON execution.unbooked_fill (broker_order_id);

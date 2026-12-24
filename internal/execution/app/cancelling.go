@@ -28,9 +28,14 @@ const (
 // recorded: the kills have connections of their own, and the list has not.
 const salesWait = time.Second
 
+// killTries is how often a kill tries to be recorded, since a connection may just have
+// broken. Nothing tries again once the call is over: the owner is told, and may have
+// killed and cleared the scope through another replica since.
+const killTries = 2
+
 // ErrRepeatKill reports a kill that stands, but may have missed a sale of the
 // owner's that was open or on its way: that it is to be cancelled is stored nowhere.
-// Nothing goes on with that, so the kill has to be given again. Only ErrKillNotStored
+// Nothing goes on with that, so the kill has to be given again. Only fiefsapp.ErrKillUnrecorded
 // says that a kill doesn't stand, and no kill fails with both.
 var ErrRepeatKill = errors.New("the kill stands, but has to be repeated for the owner's sales")
 
@@ -45,7 +50,7 @@ var ErrRepeatKill = errors.New("the kill stands, but has to be repeated for the 
 //
 // An error says what failed, and which of three things the caller has to do:
 //
-//   - ErrKillNotStored: the kill doesn't stand. What it could cancel is cancelled,
+//   - fiefsapp.ErrKillUnrecorded: the kill doesn't stand. What it could cancel is cancelled,
 //     but agents go on. Give it again.
 //   - ErrRepeatKill: it stands and agents are stopped, but a sale of the owner's
 //     may have escaped it. Give it again, which also cancels a sale confirmed since.
@@ -70,13 +75,18 @@ func (g *Gateway) Kill(ctx context.Context, scope fiefsapp.Scope) (map[fiefs.ID]
 		},
 		func() error {
 			<-listed
-			killed = g.stopAsTold(ctx, func(tell Told) error {
-				return g.ledger.KillEach(ctx, scope, func(fief fiefs.ID, o Outcome) {
-					out[fief] = o
-					tell(fief, o)
+			for range killTries {
+				killed = g.stopAsTold(ctx, func(tell Told) error {
+					return g.ledger.KillEach(ctx, scope, func(fief fiefs.ID, o Outcome) {
+						out[fief] = o
+						tell(fief, o)
+					})
 				})
-			})
-			if !errors.Is(killed, ErrKillNotStored) {
+				if !errors.Is(killed, fiefsapp.ErrKillUnrecorded) {
+					break
+				}
+			}
+			if !errors.Is(killed, fiefsapp.ErrKillUnrecorded) {
 				// It stands, so ResumeKills and CancelOrders go on with it.
 				g.forget(scope, since)
 			}
@@ -89,7 +99,7 @@ func (g *Gateway) Kill(ctx context.Context, scope fiefsapp.Scope) (map[fiefs.ID]
 		},
 	)
 	missed := sales.missed
-	if missed != nil && !errors.Is(killed, ErrKillNotStored) {
+	if missed != nil && !errors.Is(killed, fiefsapp.ErrKillUnrecorded) {
 		missed = fmt.Errorf("%w: %w", ErrRepeatKill, missed)
 	}
 	// Once more, for what was placed before the kill stood.

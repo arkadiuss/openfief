@@ -1406,3 +1406,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-74b04c91b7de
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-keptfills-test-testfillkeptelsewhereholdsitsorderback
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T02:56:15.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d0be618e5f4
