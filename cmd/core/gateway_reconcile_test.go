@@ -132,6 +132,33 @@ func TestGrowingShortageSuspends(t *testing.T) {
 	f.wantFief(t, "fief-1", fiefs.StateSuspended, fiefs.SuspensionReconciliation)
 }
 
+// TestShortageSuspendsThoughComparisonsFail has every second run fail to reach the broker
+// while a fief is short: the fief is suspended as soon as without that.
+func TestShortageSuspendsThoughComparisonsFail(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	f.params.Patience.Confirm = 5 * time.Minute
+	f.replica = f.newReplica(t)
+	f.ledgerFixture.ledger = f.replica.ledger
+	f.holds(t)
+	f.ownerTrades(t, execution.SideSell, 4)
+	f.clock.pass(time.Minute)
+	f.run(t)
+	f.wantFindings(t, "missing_units fief-1 10/6")
+	for range 15 {
+		f.wantFief(t, "fief-1", fiefs.StateActive, "")
+		f.conn.Disconnect()
+		f.clock.pass(10 * time.Second)
+		if err := f.gateway.Run(t.Context()); !errors.Is(err, brokertest.ErrDisconnected) {
+			t.Errorf("running while disconnected: %v, want ErrDisconnected", err)
+		}
+		f.conn.Reconnect()
+		f.clock.pass(10 * time.Second)
+		f.run(t)
+	}
+	f.wantFief(t, "fief-1", fiefs.StateSuspended, fiefs.SuspensionReconciliation)
+}
+
 // TestDifferenceOfAMomentSuspendsNobody has units gone in one comparison and
 // back in the next, twice, as a fill between two readings would.
 func TestDifferenceOfAMomentSuspendsNobody(t *testing.T) {

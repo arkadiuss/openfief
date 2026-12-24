@@ -126,11 +126,12 @@ func (g *Gateway) bothSides(ctx context.Context, c *Comparison) (*execution.Book
 }
 
 // unseen returns how much of the time from the latest complete comparison until
-// now nobody could compare the account: nearly all of it when one failed since, or
-// when none was made though one was due.
+// now nobody could compare the account: nearly all of it when that is longer than the
+// schedule leaves between two, whether some failed since or none was made. One that
+// failed in between takes nothing away while the next came in time.
 func (g *Gateway) unseen(latest *Latest, now time.Time) time.Duration {
 	since := now.Sub(latest.Complete.Started)
-	if latest.Last.Failed == "" && since <= g.params.Every+g.params.CallTimeout {
+	if since <= g.params.Every+g.params.CallTimeout {
 		return 0
 	}
 	return max(0, since-g.params.CallTimeout)
