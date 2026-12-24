@@ -1399,6 +1399,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ade73ab8bd0b
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvallist-test-approvalworld-againstause
+    to: TEST-identity-approval-list-postgres
+    created_at: 2026-12-23T20:35:18.428Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b570bbb8b02
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-sessionceremony
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:42:10.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f9b8bfd7634
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-sessionceremony
+    to: REQ-decision-d183-2-enrolling-needs-a-signature
+    created_at: 2026-12-23T20:42:10.950Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f1188843eaa
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-sessionceremony
+    to: REQ-decision-d183-2-a-link-needs-a-signature
+    created_at: 2026-12-23T20:42:10.972Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7efc44edf99c
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-sessionceremony
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:42:10.989Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5858ef6f769f
+  - type: implements
+    from: SYM-people-internal-views-ui-people-server-inviteviewer
+    to: REQ-ui-signature-pages
+    created_at: 2026-12-23T21:12:10.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a60ae63685c7
   - type: implements
     from: SYM-m1-fiefs-pricing-saleprice
     to: REQ-decision-d278-6-owners-sale-prices-from-the-same-quote
@@ -1413,3 +1455,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ea7f2d4cd880
+  - type: specified_by
+    from: REQ-identity-shut-out-waits-for-none
+    to: SCEN-identity-shut-out-waits-for-none
+    created_at: 2026-12-24T03:51:16.370Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d443a9bc7c06
+  - type: covered_by
+    from: SYM-approval-identity-app-approvaltries-callbacks-settle
+    to: TEST-identity-callbacks-app
+    created_at: 2026-12-24T03:56:30.836Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28e6fe746843
+  - type: implements
+    from: SYM-approval-identity-app-approvaltries-callbacks-settle
+    to: REQ-identity-approval-calls-bounded
+    created_at: 2026-12-24T03:56:30.885Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7dc29a1376f6

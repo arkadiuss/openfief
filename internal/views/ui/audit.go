@@ -1,7 +1,9 @@
 package ui
 
 import (
+	"cmp"
 	"fmt"
+	"maps"
 	"net/http"
 	"net/url"
 	"slices"
@@ -114,10 +116,24 @@ func actionWords(a identityv1.AuditAction) string {
 		identityv1.AuditAction_AUDIT_ACTION_THESIS_SAVED:                  "Draft thesis saved",
 		identityv1.AuditAction_AUDIT_ACTION_THESIS_EDITED:                 "Draft thesis edited",
 	}
-	if w, ok := words[a]; ok {
-		return w
+	maps.Copy(words, approvalActionWords())
+	return cmp.Or(words[a], "Unknown action")
+}
+
+// approvalActionWords says what each action of an approval did (D-244), for
+// actionWords.
+func approvalActionWords() map[identityv1.AuditAction]string {
+	return map[identityv1.AuditAction]string{
+		identityv1.AuditAction_AUDIT_ACTION_APPROVAL_REQUESTED:  "Approval requested",
+		identityv1.AuditAction_AUDIT_ACTION_APPROVAL_APPROVED:   "Request approved",
+		identityv1.AuditAction_AUDIT_ACTION_APPROVAL_DENIED:     "Request denied",
+		identityv1.AuditAction_AUDIT_ACTION_APPROVAL_USED:       "Approval used",
+		identityv1.AuditAction_AUDIT_ACTION_APPROVAL_EXPIRED:    "Approval expired",
+		identityv1.AuditAction_AUDIT_ACTION_APPROVAL_SUPERSEDED: "Approval request replaced",
+		identityv1.AuditAction_AUDIT_ACTION_APPROVAL_WITHDRAWN:  "Approval request withdrawn",
+		identityv1.AuditAction_AUDIT_ACTION_APPROVAL_REFUSED:    "Request refused by a rule",
+		identityv1.AuditAction_AUDIT_ACTION_APPROVAL_NOT_TAKEN:  "Approval not taken",
 	}
-	return "Unknown action"
 }
 
 // actorKindWords names a kind of actor in words, for the filter.
@@ -254,7 +270,8 @@ func (n *auditNames) ref(r *identityv1.AuditRef) string {
 		identityv1.AuditRefKind_AUDIT_REF_KIND_PLUGIN, identityv1.AuditRefKind_AUDIT_REF_KIND_PLUGIN_GENERATION,
 		identityv1.AuditRefKind_AUDIT_REF_KIND_SETTING, identityv1.AuditRefKind_AUDIT_REF_KIND_IMPORT_BATCH,
 		identityv1.AuditRefKind_AUDIT_REF_KIND_SYNC_COUNT, identityv1.AuditRefKind_AUDIT_REF_KIND_MCP_TOOL,
-		identityv1.AuditRefKind_AUDIT_REF_KIND_THESIS, identityv1.AuditRefKind_AUDIT_REF_KIND_THESIS_VERSION:
+		identityv1.AuditRefKind_AUDIT_REF_KIND_THESIS, identityv1.AuditRefKind_AUDIT_REF_KIND_THESIS_VERSION,
+		identityv1.AuditRefKind_AUDIT_REF_KIND_APPROVAL:
 		return changeRef(r)
 	case identityv1.AuditRefKind_AUDIT_REF_KIND_UNSPECIFIED:
 	}
@@ -279,8 +296,9 @@ func changeRef(r *identityv1.AuditRef) string {
 		identityv1.AuditRefKind_AUDIT_REF_KIND_MCP_TOOL:          "Tool ",
 		identityv1.AuditRefKind_AUDIT_REF_KIND_THESIS:            "Draft thesis ",
 		identityv1.AuditRefKind_AUDIT_REF_KIND_THESIS_VERSION:    "Version ",
+		identityv1.AuditRefKind_AUDIT_REF_KIND_APPROVAL:          "Approval ",
 	}
-	if r.GetKind() == identityv1.AuditRefKind_AUDIT_REF_KIND_THESIS {
+	if k := r.GetKind(); k == identityv1.AuditRefKind_AUDIT_REF_KIND_THESIS || k == identityv1.AuditRefKind_AUDIT_REF_KIND_APPROVAL {
 		return prefixes[r.GetKind()] + short(r.GetId())
 	}
 	return prefixes[r.GetKind()] + r.GetId()
@@ -334,7 +352,8 @@ func (n *auditNames) holderOrTarget(r *identityv1.AuditRef) string {
 		identityv1.AuditRefKind_AUDIT_REF_KIND_PLUGIN, identityv1.AuditRefKind_AUDIT_REF_KIND_PLUGIN_GENERATION,
 		identityv1.AuditRefKind_AUDIT_REF_KIND_SETTING, identityv1.AuditRefKind_AUDIT_REF_KIND_IMPORT_BATCH,
 		identityv1.AuditRefKind_AUDIT_REF_KIND_SYNC_COUNT, identityv1.AuditRefKind_AUDIT_REF_KIND_MCP_TOOL,
-		identityv1.AuditRefKind_AUDIT_REF_KIND_THESIS, identityv1.AuditRefKind_AUDIT_REF_KIND_THESIS_VERSION:
+		identityv1.AuditRefKind_AUDIT_REF_KIND_THESIS, identityv1.AuditRefKind_AUDIT_REF_KIND_THESIS_VERSION,
+		identityv1.AuditRefKind_AUDIT_REF_KIND_APPROVAL:
 	}
 	return "Record " + short(id)
 }

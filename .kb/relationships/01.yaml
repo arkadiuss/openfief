@@ -1491,6 +1491,55 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-bcdf71ba3af5
   - type: executable_for
+    from: SYM-approval-identity-app-approvalstore-test-memauthstore-holdsession
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:46:45.999Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8de38d7eaf08
+  - type: executable_for
+    from: SYM-approval-identity-connectapi-approvals-test-approvalstore-holdsession
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:37:46.137Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aad0d469794e
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-finishapprovalresponse
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:51:19.839Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b131bd45c980
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-finishapprovalresponse
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:51:19.912Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-245f602b9be0
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-endowing
+    to: TEST-identity-approval-containment-app
+    created_at: 2026-12-23T22:40:06.747Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31d14c51c9ad
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-endowing
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T22:40:06.793Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3f5d04573ad
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-endowing
+    to: REQ-identity-approval-end-stands
+    created_at: 2026-12-23T22:40:06.825Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3bd3aedb5ea
+  - type: executable_for
     from: SYM-m1-execution-correction-test-testcorrectrefuses
     to: TEST-execution-correction
     created_at: 2026-12-23T16:09:36.022Z
@@ -1553,6 +1602,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-031ea11507df
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvals-test-approvalworld-replica
+    to: TEST-identity-approval-ending-postgres
+    created_at: 2026-12-24T03:57:48.828Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a05bd8fc3564
+  - type: specified_by
+    from: REQ-decision-d287-3-owners-sale-waits-for-ledger-and-audit-only
+    to: SCEN-execution-routed-orders-wait
+    created_at: 2026-12-24T10:30:55.802Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9aee67c2ac41
   - type: executable_for
     from: SYM-m1-cmd-core-fiefaccount-test-testnothingmovesafieftoanotheraccount
     to: TEST-core-fief-accounts

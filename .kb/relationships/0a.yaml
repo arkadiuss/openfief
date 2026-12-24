@@ -1518,6 +1518,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0ad3733cfcd0
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalstate-string
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:42:10.038Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-217648973f90
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalstate-string
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:42:10.151Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bdca8f5d17fc
+  - type: executable_for
+    from: SYM-approval-identity-app-approvals-test-approvalfixture-wantlisted
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T20:33:20.901Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7fa7bb8eec06
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalstore-test-memauthstore-countpendingapprovals
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T20:33:35.305Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cea2058a2498
+  - type: specified_by
+    from: REQ-decision-d183-2-a-link-needs-a-signature
+    to: SCEN-identity-link-signed
+    created_at: 2026-12-23T20:33:34.996Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1cde9f15877
+  - type: supersedes
+    from: REQ-decision-d183-2-a-link-needs-a-signature
+    to: REQ-identity-protected-actions-recent-passkey-check
+    created_at: 2026-12-23T20:33:35.102Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0418ff0f0b63
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-signature-test-testpasskeyenrollmentchallenge
+    to: TEST-identity-signature-domain
+    created_at: 2026-12-23T20:48:05.311Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c88924ab76de
   - type: verified_by
     from: SCEN-execution-approval-rechecks-rules
     to: TEST-core-budget-ledger

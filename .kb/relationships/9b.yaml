@@ -685,13 +685,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-42f1f144712e
-  - type: implements
-    from: SYM-identity-session-session-check-recent-passkey
-    to: REQ-identity-protected-actions-recent-passkey-check
-    created_at: 2026-11-03T04:43:31.353Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1f8c3f46739f
   - type: covered_by
     from: SYM-identity-session-session-check-recent-passkey
     to: TEST-identity-passkey-check-domain
@@ -1330,6 +1323,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-e7194c95900e
   - type: executable_for
+    from: SYM-approval-identity-postgres-approvals-test-testapprovalrecordneverchanges
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:51:27.089Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-231f014e4848
+  - type: executable_for
+    from: SYM-approval-identity-app-approvaltakerlimit-test-testslowcommitiswaitedfor
+    to: TEST-identity-approval-taker-limit-app
+    created_at: 2026-12-23T23:42:29.951Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2835ede3255
+  - type: implements
+    from: SYM-identity-session-session-check-recent-passkey
+    to: REQ-decision-d183-1-removal-and-token-need-recent-check
+    created_at: 2026-12-23T21:10:06.975Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b499e1437bec
+  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-refused-test-refusedfill
     to: TEST-core-budget-ledger
     created_at: 2026-12-23T18:22:54.318Z
@@ -1371,3 +1385,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ad90b178d819
+  - type: verified_by
+    from: SCEN-identity-login-with-use
+    to: TEST-identity-unused-links
+    created_at: 2026-12-24T02:06:33.471Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7dc49aa197ee
+  - type: verified_by
+    from: SCEN-identity-login-with-use
+    to: TEST-identity-unused-links-postgres
+    created_at: 2026-12-24T02:06:33.675Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4caac1de3e2e
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-checkstands
+    to: TEST-identity-approval-passkey-app
+    created_at: 2026-12-24T03:54:46.020Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd6790257f3f
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-checkstands
+    to: TEST-identity-approval-force-postgres
+    created_at: 2026-12-24T03:54:46.075Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50ba5a25708c
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-checkstands
+    to: REQ-identity-shut-out-waits-for-none
+    created_at: 2026-12-24T03:54:46.117Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89817f787b88

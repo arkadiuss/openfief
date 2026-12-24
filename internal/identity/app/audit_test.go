@@ -50,10 +50,10 @@ func TestAuditTrail(t *testing.T) {
 	tok, secret, err := f.auth.CreateScriptToken(ctx, local, second.Token, app.NewToken{Name: "nightly"})
 	must(t, "CreateScriptToken", err)
 	must(t, "RevokeScriptToken", f.auth.RevokeScriptToken(ctx, local, second.Token, string(tok.ID)))
-	_, err = f.auth.CreateEnrollmentLink(ctx, local, second.Token, devo, 0)
-	must(t, "CreateEnrollmentLink", err)
+	_, err = f.issue(t, second.Token, app.NewLink{Target: devo})
+	must(t, "issuing a link", err)
 	must(t, "Logout", f.auth.Logout(ctx, local, first.Token))
-	_, err = f.auth.SignOutEverywhere(ctx, local, second.Token)
+	_, err = f.auth.SignOutEverywhere(ctx, local, second.Token, false)
 	must(t, "SignOutEverywhere", err)
 	want := []string{
 		"system enrollment_link_issued ok enrollment_code",
@@ -63,9 +63,9 @@ func TestAuditTrail(t *testing.T) {
 		"owner sign_in ok session",
 		"owner script_token_created ok script_token",
 		"owner script_token_revoked ok script_token",
-		"owner enrollment_link_issued ok enrollment_code",
+		"owner enrollment_link_issued ok enrollment_code passkey",
 		"owner sign_out ok session",
-		"owner sign_out_everywhere ok",
+		"owner sign_out_everywhere ok", "owner enrollment_link_cancelled ok enrollment_code",
 	}
 	if diff := cmp.Diff(want, f.trail()); diff != "" {
 		t.Errorf("audit trail (-want +got):\n%s", diff)
@@ -81,15 +81,16 @@ func TestAuditTrail(t *testing.T) {
 	}
 }
 
-// TestRegistrationBySessionNamesTheSession checks that a passkey added in an
+// TestEnrollmentBySessionNamesTheSession checks that a passkey added in an
 // owner session is recorded under that session, which the ceremony carries
 // from its begin to its finish.
-func TestRegistrationBySessionNamesTheSession(t *testing.T) {
+func TestEnrollmentBySessionNamesTheSession(t *testing.T) {
 	t.Parallel()
 	f := newAuthFixture(t, demoConfig{})
 	_, first := f.enroll(t)
-	if _, r, err := f.register(t, local, app.RegistrationGrant{SessionToken: first.Token}); err != nil || r.Session != nil {
-		t.Fatalf("registering in a session = %+v, %v; want a passkey and no new session", r, err)
+	sessions := len(f.store.sessions)
+	if _, _, err := f.addPasskey(t, first.Token); err != nil || len(f.store.sessions) != sessions {
+		t.Fatalf("adding a passkey in a session: %v, %d sessions; want a passkey and no new session", err, len(f.store.sessions))
 	}
 	entries := f.store.entries()
 	added := entries[len(entries)-1]
@@ -168,7 +169,7 @@ func TestAuditFailsClosed(t *testing.T) {
 	f := newAuthFixture(t, demoConfig{})
 	ctx := t.Context()
 	dev, first := f.enroll(t)
-	_, second, err := f.register(t, local, app.RegistrationGrant{SessionToken: first.Token})
+	_, second, err := f.addPasskey(t, first.Token)
 	if err != nil {
 		t.Fatalf("registering a second passkey: %v", err)
 	}
@@ -182,11 +183,11 @@ func TestAuditFailsClosed(t *testing.T) {
 		},
 		"sign-out": func() error { return f.auth.Logout(ctx, local, first.Token) },
 		"sign-out everywhere": func() error {
-			_, err := f.auth.SignOutEverywhere(ctx, local, first.Token)
+			_, err := f.auth.SignOutEverywhere(ctx, local, first.Token, false)
 			return wrap(err)
 		},
 		"passkey removal": func() error {
-			_, err := f.auth.RemovePasskey(ctx, local, first.Token, second.Passkey.ID())
+			_, err := f.auth.RemovePasskey(ctx, local, first.Token, second.ID())
 			return wrap(err)
 		},
 		"script token creation": func() error {
@@ -194,7 +195,11 @@ func TestAuditFailsClosed(t *testing.T) {
 			return wrap(err)
 		},
 		"enrollment link": func() error {
-			_, err := f.auth.CreateEnrollmentLink(ctx, local, first.Token, devo, 0)
+			_, err := f.issue(t, first.Token, app.NewLink{Target: devo})
+			return wrap(err)
+		},
+		"passkey enrollment": func() error {
+			_, _, err := f.addPasskey(t, first.Token)
 			return wrap(err)
 		},
 	}
@@ -205,6 +210,9 @@ func TestAuditFailsClosed(t *testing.T) {
 	}
 	if got := len(f.store.sessions); got != sessions {
 		t.Errorf("%d sessions after the failed changes, want %d", got, sessions)
+	}
+	if got := len(f.store.added); got != 2 {
+		t.Errorf("%d passkeys announced after the failed changes, want the 2 added", got)
 	}
 	if got := len(f.store.passkeys); got != passkeys {
 		t.Errorf("%d passkeys after the failed changes, want %d", got, passkeys)

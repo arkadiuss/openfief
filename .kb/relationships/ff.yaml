@@ -1469,6 +1469,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aef42e85f2f2
+  - type: covered_by
+    from: SYM-approval-identity-app-approvaltaking-auth-approveanduse
+    to: TEST-identity-approval-taking-app
+    created_at: 2026-12-23T18:20:27.538Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8de3f4f2e14d
+  - type: implements
+    from: SYM-approval-identity-app-approvaltaking-auth-approveanduse
+    to: REQ-identity-approval-rules-checked-again
+    created_at: 2026-12-23T18:20:27.650Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-644a67d1a973
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalresponse-string
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:49:30.941Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12b79c851083
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalresponse-string
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:49:31.071Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b48bddea6f7
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalending-test-testkindthecoredoesnotserve
+    to: TEST-identity-approval-ending-app
+    created_at: 2026-12-23T20:01:55.697Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71e476f6cb2b
+  - type: covered_by
+    from: SYM-enrolsig-cmd-core-attention-passkeywaytext
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:36:41.907Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb2463bf5632
+  - type: implements
+    from: SYM-enrolsig-cmd-core-attention-passkeywaytext
+    to: REQ-attention-new-passkey-notice
+    created_at: 2026-12-23T20:36:41.967Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b355b7431be
+  - type: implements
+    from: SYM-enrolsig-cmd-core-attention-passkeywaytext
+    to: REQ-decision-d183-5-new-passkey-is-an-attention-item
+    created_at: 2026-12-23T20:36:42.018Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d5c24e4078a
   - type: implements
     from: SYM-m1-execution-app-orders-budgetledger-approve
     to: REQ-execution-lifecycle
@@ -1567,3 +1623,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-984b934a797f
+  - type: executable_for
+    from: SYM-approval-views-ui-passkeycheck-test-testopeninglogoutsignsnobodyout
+    to: TEST-ui-passkey-check
+    created_at: 2026-12-24T09:21:14.703Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c02dc3e9262

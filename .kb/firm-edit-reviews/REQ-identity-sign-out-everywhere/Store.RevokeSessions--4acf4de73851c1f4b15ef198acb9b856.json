@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-sign-out-everywhere",
+  "sourceFile": "internal/identity/postgres/auth.go",
+  "symbol": "Store.RevokeSessions",
+  "verdict": "keeps",
+  "note": "It still revokes every session not revoked yet, in one step. It now first waits for the logins and links in use, so it ends their sessions as well, which it missed before. Agent's review, not shown to the author.",
+  "statementHash": "sha256:d59498317ba4ff0303794934cd9ea4f3bfd5ef84c475c4060e5ebd1ed57f92da",
+  "codeHash": "sha256:978c9d638e977e3f713c796d0014a8d3a1b9cbe216a57fea59d62fe5e92c39b0",
+  "startLine": 523,
+  "endLine": 540,
+  "recordedAt": "2026-12-24T05:27:52.025Z"
+}

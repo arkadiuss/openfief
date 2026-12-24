@@ -1238,6 +1238,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-58462ca68b40
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-withdrawapproval
+    to: TEST-identity-approval-list-app
+    created_at: 2026-12-23T20:31:50.726Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6081e09fa6f
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-withdrawapproval
+    to: REQ-identity-approval-owner-withdraws
+    created_at: 2026-12-23T20:31:50.846Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aaf589272b6c
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsrequest-getpagesize
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T20:39:59.752Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a2c6811d625
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsrequest-getpagesize
+    to: REQ-identity-approval-requests-bounded
+    created_at: 2026-12-23T20:39:59.842Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85f9cd77db77
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-withdrawapproval
+    to: TEST-identity-approval-containment-app
+    created_at: 2026-12-23T22:41:04.253Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96efdc9c2748
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-withdrawapproval
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T22:41:04.299Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39e7b0342e64
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-withdrawapproval
+    to: REQ-identity-approval-end-stands
+    created_at: 2026-12-23T22:41:04.327Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72a40a399640
+  - type: covered_by
+    from: SYM-enrolsig-internal-views-ui-enrollment-server-issueenrollmentlink
+    to: TEST-ui-enrollment
+    created_at: 2026-12-23T20:55:41.394Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82e35dd8d233
+  - type: implements
+    from: SYM-enrolsig-internal-views-ui-enrollment-server-issueenrollmentlink
+    to: REQ-ui-signature-pages
+    created_at: 2026-12-23T20:55:41.410Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1342fac9248
   - type: implements
     from: SYM-m1-execution-app-submit-reject
     to: REQ-execution-policy-decision
@@ -1406,3 +1469,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3f48de6fbce4
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalstore-test-memauthstore-stands
+    to: TEST-identity-approval-passkey-app
+    created_at: 2026-12-24T03:55:17.784Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-651276216a0f

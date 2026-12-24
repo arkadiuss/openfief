@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d183-3-no-way-in-without-a-tap",
+  "sourceFile": "internal/identity/app/enrollment.go",
+  "symbol": "Auth.FinishPasskeyEnrollment",
+  "verdict": "keeps",
+  "note": "The database now ends the transaction that stores the passkey after five seconds. The signature by an enabled passkey, tied to the new key, is unchanged, and nothing is stored without it. Agent's review, not shown to the author.",
+  "statementHash": "sha256:b7f6bd19e97367fe0b61e80a6d99881607430699404008841c1f0bf7c033b522",
+  "codeHash": "sha256:e40dc2297f465618e01931f156f901d2a18469fc97faf85a554f0947ff645ccd",
+  "startLine": 159,
+  "endLine": 193,
+  "recordedAt": "2026-12-24T05:27:52.025Z"
+}

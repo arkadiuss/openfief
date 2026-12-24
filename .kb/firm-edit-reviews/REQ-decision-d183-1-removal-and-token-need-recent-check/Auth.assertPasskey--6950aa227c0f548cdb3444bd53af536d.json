@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d183-1-removal-and-token-need-recent-check",
+  "sourceFile": "internal/identity/app/passkeys.go",
+  "symbol": "Auth.assertPasskey",
+  "verdict": "keeps",
+  "note": "It verifies the assertion as before and leaves recording the passkey's use to its two callers, which do it in the transaction that stores what it was for. When a check counts is unchanged. Agent's review, not shown to the author.",
+  "statementHash": "sha256:0ebb7b76904c7f73ac92bbed5d36b3f34466e32688cb40383c0c0754833f8a5f",
+  "codeHash": "sha256:517be07dfe046e12088eb92a2b517823e1407ef35e9aaa238caf23429298d939",
+  "startLine": 242,
+  "endLine": 272,
+  "recordedAt": "2026-12-24T02:43:05.363Z"
+}

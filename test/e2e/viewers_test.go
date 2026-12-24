@@ -29,12 +29,12 @@ const viewerOrigin = "http://" + enrollHost
 
 // TestViewersAndTokensReadOnlyTheirGrants checks D-65, D-209 and D-210 on the core that answers from SpiceDB: a
 // script token the owner creates with one sleeve grant reads that sleeve's accounts alone; the owner invites a viewer
-// with the same one grant through InviteViewer, the viewer enrolls a passkey through the link, signs in with it, and
+// with the same one grant through a link signed by their passkey (D-183), the viewer enrolls a passkey through the link, signs in with it, and
 // sees only that sleeve's accounts through the read API and through the UI's pages, is refused a change, and, once
 // the owner revokes them, their session stops working (SCEN-e2e-viewers-read-only-their-grants).
 //
 // It is not parallel, like TestGrantsLimitWhatAScriptTokenViews: the owner's session must still be within five
-// minutes of its passkey check (D-183) when it creates the token and the link, so Go runs it before the parallel
+// minutes of its passkey check (D-183) when it creates the token, so Go runs it before the parallel
 // tests start. It creates no account.
 //
 //nolint:paralleltest // see above
@@ -50,19 +50,14 @@ func TestViewersAndTokensReadOnlyTheirGrants(t *testing.T) {
 	sleeve := []*identityv1.GrantTarget{{Kind: identityv1.GrantTargetKind_GRANT_TARGET_KIND_SLEEVE, Id: string(demo.DefensiveSleeve)}}
 	bonds := []string{string(demo.BondsAccount)}
 
-	// Both need the owner's recent passkey check, which the session made with its enrollment has.
+	// A token needs the owner's recent passkey check, which the session made with its enrollment has.
 	tokenResp, err := owner.auth.CreateScriptToken(t.Context(), connectrpc.NewRequest(&identityv1.CreateScriptTokenRequest{
 		Origin: viewerOrigin, SessionToken: owner.session, Name: "e2e-sleeve", Ttl: durationpb.New(time.Hour), Grants: sleeve,
 	}))
 	if err != nil {
 		t.Fatalf("CreateScriptToken with one sleeve grant: %v", err)
 	}
-	invite, err := owner.auth.InviteViewer(t.Context(), connectrpc.NewRequest(&identityv1.InviteViewerRequest{
-		Origin: viewerOrigin, SessionToken: owner.session, Name: viewerName, Grants: sleeve, Ttl: durationpb.New(time.Hour),
-	}))
-	if err != nil {
-		t.Fatalf("InviteViewer: %v", err)
-	}
+	link := inviteSigned(t, owner, sleeve)
 
 	// The token reads the sleeve's accounts alone.
 	secret := tokenResp.Msg.GetSecret()
@@ -71,9 +66,39 @@ func TestViewersAndTokensReadOnlyTheirGrants(t *testing.T) {
 	}
 	expectStatus(t, k, secret, accountPath(demo.XTBAccount), http.StatusNotFound, "an account outside the token's sleeve")
 
-	viewer := enrollViewer(t, owner, invite.Msg.GetUrl())
+	viewer := enrollViewer(t, owner, link)
 	checkViewerReads(t, k, owner, viewer, bonds)
 	checkRevokedViewer(t, owner, viewer)
+}
+
+// inviteSigned invites the suite's viewer with grants and returns the link. The session's recent passkey check makes no
+// link: the core refuses the old call, and issues this one once the owner's passkey signs exactly it (D-183).
+func inviteSigned(t *testing.T, o *ownerAPI, grants []*identityv1.GrantTarget) string {
+	t.Helper()
+	_, err := o.auth.InviteViewer(t.Context(), connectrpc.NewRequest(&identityv1.InviteViewerRequest{
+		Origin: viewerOrigin, SessionToken: o.session, Name: viewerName, Grants: grants, Ttl: durationpb.New(time.Hour),
+	}))
+	if connectrpc.CodeOf(err) != connectrpc.CodeFailedPrecondition {
+		t.Errorf("InviteViewer without a signature = %v, want FailedPrecondition", err)
+	}
+	begin, err := o.auth.BeginEnrollmentLink(t.Context(), connectrpc.NewRequest(&identityv1.BeginEnrollmentLinkRequest{
+		Origin: viewerOrigin, SessionToken: o.session, Ttl: durationpb.New(time.Hour),
+		Viewer: &identityv1.InvitedViewer{Name: viewerName, Grants: grants},
+	}))
+	if err != nil {
+		t.Fatalf("BeginEnrollmentLink: %v", err)
+	}
+	signature, err := o.device.Get([]byte(begin.Msg.GetOptionsJson()), viewerOrigin)
+	if err != nil {
+		t.Fatalf("signing the invitation with the owner's passkey: %v", err)
+	}
+	link, err := o.auth.FinishEnrollmentLink(t.Context(), connectrpc.NewRequest(&identityv1.FinishEnrollmentLinkRequest{
+		Origin: viewerOrigin, SessionToken: o.session, CeremonyId: begin.Msg.GetCeremonyId(), CredentialJson: string(signature),
+	}))
+	if err != nil {
+		t.Fatalf("FinishEnrollmentLink: %v", err)
+	}
+	return link.Msg.GetUrl()
 }
 
 // enrollViewer makes a viewer's passkey through the invitation link with a virtual authenticator, as their browser

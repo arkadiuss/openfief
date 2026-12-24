@@ -1280,6 +1280,76 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3e2a70f8d505
+  - type: covered_by
+    from: SYM-approval-identity-approval-approvalrequest-challenge
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T17:12:00.903Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8033d4313c8e
+  - type: implements
+    from: SYM-approval-identity-approval-approvalrequest-challenge
+    to: REQ-identity-approval-binds-content
+    created_at: 2026-12-23T17:12:01.049Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59edcb1067d9
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvals
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:47:04.754Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-715a6fd1f465
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-approvals
+    to: REQ-identity-approval-used-once
+    created_at: 2026-12-23T17:47:04.804Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1441eb34dcd9
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-getid
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:43:32.628Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2949a8105798
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-getid
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:43:32.669Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d72937a42e1b
+  - type: implements
+    from: SYM-approval-identity-approval-approvalrequest-challenge
+    to: REQ-decision-d244-1-signature-bound-to-the-exact-change
+    created_at: 2026-12-23T21:40:02.701Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-115b6c2a7b6f
+  - type: specified_by
+    from: REQ-decision-d183-3-no-way-in-without-a-tap
+    to: SCEN-identity-add-passkey-signed
+    created_at: 2026-12-23T20:33:38.493Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-17479d93543e
+  - type: specified_by
+    from: REQ-decision-d183-3-no-way-in-without-a-tap
+    to: SCEN-identity-link-signed
+    created_at: 2026-12-23T20:33:38.627Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-090d28cbec32
+  - type: specified_by
+    from: REQ-decision-d183-3-no-way-in-without-a-tap
+    to: SCEN-identity-unsigned-calls-refused
+    created_at: 2026-12-23T20:33:38.747Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb486e803faf
   - type: verified_by
     from: SCEN-fiefs-voided-approval
     to: TEST-fiefs-fief
@@ -1308,3 +1378,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d11ee337e0f1
+  - type: executable_for
+    from: SYM-approval-identity-postgres-enrollmentlinks-test-shutouts
+    to: TEST-identity-unused-links-postgres
+    created_at: 2026-12-24T02:11:56.173Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-392a8ef13487

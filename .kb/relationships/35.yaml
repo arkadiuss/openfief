@@ -1343,6 +1343,90 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bebca05da4f3
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsrequest-protomessage
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:45:01.033Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e53fb6facf6e
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsrequest-protomessage
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:45:01.089Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-124df058619a
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-denyapprovalresponse-protomessage
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:54:12.684Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2cf9718bf580
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-denyapprovalresponse-protomessage
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:54:12.727Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61cf2f679079
+  - type: executable_for
+    from: SYM-approval-cmd-core-approvals-test-letgo
+    to: TEST-core-approvals
+    created_at: 2026-12-23T20:04:08.886Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07131947a242
+  - type: executable_for
+    from: SYM-approval-cmd-core-approvals-test-failingexpirer
+    to: TEST-core-approvals
+    created_at: 2026-12-23T20:04:34.124Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4599c834903
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-signature-passkeyenrollment
+    to: TEST-identity-signature-domain
+    created_at: 2026-12-23T20:47:05.385Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ed6744e3187
+  - type: implements
+    from: SYM-enrolsig-internal-identity-signature-passkeyenrollment
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:47:05.501Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-112638142a56
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentrequest-protomessage
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:58:41.564Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bfd3fba3bc4c
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentrequest-protomessage
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:58:41.582Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc66b33cbd84
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkresponse-getoptionsjson
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:04:14.918Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fab75b65216
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkresponse-getoptionsjson
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:04:14.945Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c7092b01964
   - type: implements
     from: SYM-m1-fiefs-app-kills-standing-check
     to: REQ-fiefs-global-kill-stands

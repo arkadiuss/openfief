@@ -1469,6 +1469,83 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e30979f99a89
+  - type: covered_by
+    from: SYM-approval-identity-auditapproval-isapprovalaction
+    to: TEST-identity-approval-audit-domain
+    created_at: 2026-12-23T17:33:13.045Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a1c5583006a
+  - type: implements
+    from: SYM-approval-identity-auditapproval-isapprovalaction
+    to: REQ-identity-approval-audited
+    created_at: 2026-12-23T17:33:13.151Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79c59f2ddadc
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsrequest-protoreflect
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:45:07.779Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b15051d11f8e
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsrequest-protoreflect
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:45:07.823Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24463398f5ac
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalnottaken-string
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:52:22.972Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5937f344eaeb
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalnottaken-string
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:52:23.072Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb51e2b8cb01
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalends-ends-claim
+    to: TEST-identity-approval-containment-app
+    created_at: 2026-12-23T22:39:09.550Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94cf3b49ad20
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalends-ends-claim
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T22:39:09.609Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d981e986515
+  - type: implements
+    from: SYM-approval-identity-app-approvalends-ends-claim
+    to: REQ-identity-approval-end-stands
+    created_at: 2026-12-23T22:39:09.648Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e984e0d3ebac
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-owner-newlinkcode
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:45:23.680Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-296a48e21fc8
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-owner-newlinkcode
+    to: REQ-decision-d183-2-a-link-needs-a-signature
+    created_at: 2026-12-23T20:45:23.699Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c76b557165d8
   - type: specified_by
     from: REQ-fiefs-voided-approval
     to: SCEN-fiefs-voided-approval
@@ -1532,3 +1609,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5fee50720b68
+  - type: covered_by
+    from: SYM-approval-identity-app-approvaltries-callbacks-counthung
+    to: TEST-identity-callbacks-app
+    created_at: 2026-12-24T06:06:41.920Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d2fc2b055b5
+  - type: implements
+    from: SYM-approval-identity-app-approvaltries-callbacks-counthung
+    to: REQ-identity-approval-call-per-kind
+    created_at: 2026-12-24T06:06:41.962Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f0397435aa1
+  - type: implements
+    from: SYM-gateway-execution-app-reconciling-gateway-endorders
+    to: REQ-decision-d293-1-brokers-list-ends-an-order
+    created_at: 2026-12-24T10:31:35.198Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3dc1a9895910

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d183-2-enrolling-needs-a-signature",
+  "sourceFile": "internal/identity/app/enrollment.go",
+  "symbol": "Auth.useSigner",
+  "verdict": "keeps",
+  "note": "Stricter than before: the change is stored only if the signing passkey still works with the counter that was read and the session isn't revoked. Agent's review, not shown to the author.",
+  "statementHash": "sha256:4b0a7f5f6311fb5ed1d5306b5e92f53d064a62818d237430ce9bb811333c31ea",
+  "codeHash": "sha256:09937e8b577f405c83ffcac3e56cf382a45808dfd05ecdf044cd75faa99e8f05",
+  "startLine": 468,
+  "endLine": 477,
+  "recordedAt": "2026-12-24T00:34:20.994Z"
+}

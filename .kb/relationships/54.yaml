@@ -1498,6 +1498,34 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-744f8dfd0785
   - type: executable_for
+    from: SYM-approval-identity-app-approvalstore-test-memauthstore-approval
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:45:45.637Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45c2164e4c4e
+  - type: executable_for
+    from: SYM-approval-identity-webauthn-approval-test-teststoredapprovalverifieswithoutthislibrary
+    to: TEST-identity-approval-webauthn
+    created_at: 2026-12-23T18:24:57.482Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38a0daabd75e
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalstore-test-memauthstore-oweend
+    to: TEST-identity-approval-containment-app
+    created_at: 2026-12-23T22:40:18.132Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29f5daebed11
+  - type: executable_for
+    from: SYM-ui-test-create-enrollment-link
+    to: TEST-ui-enrollment
+    created_at: 2026-12-23T20:56:46.805Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2e8307571447
+  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-fills-test-testaccountskeeptheirownexecutionids
     to: TEST-core-budget-ledger
     created_at: 2026-12-23T15:59:28.379Z
@@ -1539,6 +1567,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e3bda4f2cad5
+  - type: executable_for
+    from: SYM-ui-test-create-enrollment-link
+    to: TEST-ui-unused-links
+    created_at: 2026-12-24T02:14:54.201Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9391a93f9bc
   - type: implements
     from: SYM-m1-fiefs-account-sleeveaccount-allows
     to: REQ-fiefs-account-named-for-good

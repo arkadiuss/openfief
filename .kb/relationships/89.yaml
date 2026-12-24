@@ -1252,6 +1252,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-37bded87ba9d
+  - type: covered_by
+    from: SYM-approval-identity-approval-approvalcontent-equal
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T17:10:10.361Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec6b354cc006
+  - type: implements
+    from: SYM-approval-identity-approval-approvalcontent-equal
+    to: REQ-identity-approval-binds-content
+    created_at: 2026-12-23T17:10:10.442Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f689a81e50b4
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-keptinvite-invite
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:42:49.294Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9bc31417e84a
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-keptinvite-invite
+    to: REQ-decision-d183-2-a-link-needs-a-signature
+    created_at: 2026-12-23T20:42:49.327Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fccd96e9904d
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-keptinvite-invite
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:42:49.375Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3eae2d15602a
+  - type: covered_by
+    from: SYM-enrolsig-internal-views-ui-enrollment-newlinktosign
+    to: TEST-ui-enrollment
+    created_at: 2026-12-23T20:55:14.638Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4c68b48dc4d
+  - type: implements
+    from: SYM-enrolsig-internal-views-ui-enrollment-newlinktosign
+    to: REQ-ui-signature-pages
+    created_at: 2026-12-23T20:55:14.654Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00a417c4bbe3
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-test-newapproval
     to: TEST-core-budget-ledger
@@ -1280,6 +1329,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3bafc4d74d61
+  - type: specified_by
+    from: REQ-decision-d283-3-nothing-released-while-a-call-is-unanswered
+    to: SCEN-execution-agent-withdraws-before-fill
+    created_at: 2026-12-24T10:30:26.340Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcea2af4daab
   - type: verified_by
     from: SCEN-execution-gateway-stored-account
     to: TEST-core-fief-accounts

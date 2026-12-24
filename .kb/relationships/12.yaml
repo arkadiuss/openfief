@@ -1232,6 +1232,34 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-ae6cb9648eb9
   - type: executable_for
+    from: SYM-approval-identity-webauthn-approval-test-newsigner
+    to: TEST-identity-approval-webauthn
+    created_at: 2026-12-23T17:35:11.737Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf3d1b93de2c
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-refuseunsignedlink
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:41:16.489Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86d28c76bfa8
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-refuseunsignedlink
+    to: TEST-identity-enrollment-connectapi
+    created_at: 2026-12-23T20:41:16.508Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e9157f139ac
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-refuseunsignedlink
+    to: REQ-identity-unsigned-enrollment-refused
+    created_at: 2026-12-23T20:41:16.524Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-875cfc7dc833
+  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-approvals-test-testrepeatedreactivationtellsitsrest
     to: TEST-core-budget-ledger
     created_at: 2026-12-23T23:39:36.407Z

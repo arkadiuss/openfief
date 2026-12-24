@@ -972,6 +972,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0d791823da52
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalends-ends-letgo
+    to: TEST-identity-approval-containment-app
+    created_at: 2026-12-23T22:39:15.800Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40437690a22b
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalends-ends-letgo
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T22:39:15.832Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8027a1783333
+  - type: implements
+    from: SYM-approval-identity-app-approvalends-ends-letgo
+    to: REQ-identity-approval-end-stands
+    created_at: 2026-12-23T22:39:15.854Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-821145f5aae4
   - type: implements
     from: SYM-m1-execution-intent-intent-kill
     to: REQ-decision-d275-1-kill-voids-approvals
@@ -979,10 +1000,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d77cb8610aea
-  - type: implements
-    from: SYM-m1-execution-intent-intent-kill
-    to: REQ-decision-d249-9-awaiting-intent-released
-    created_at: 2026-12-23T20:49:09.490Z
+  - type: covered_by
+    from: SYM-approval-identity-approval-approvalrequest-covers
+    to: TEST-identity-approval-list-app
+    created_at: 2026-12-24T04:42:39.693Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-44fc54cc574d
+    id: rel-7cad7f56cc3f
+  - type: implements
+    from: SYM-approval-identity-approval-approvalrequest-covers
+    to: REQ-identity-approval-changed-content
+    created_at: 2026-12-24T04:42:39.724Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24fcbd4b7b3f
+  - type: implements
+    from: SYM-m1-execution-intent-intent-kill
+    to: REQ-decision-d249-9-awaiting-intent-released-or-withdrawn
+    created_at: 2026-12-24T11:12:03.059Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-185695ff56c4

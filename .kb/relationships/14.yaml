@@ -1350,6 +1350,90 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fc565673f3bd
+  - type: specified_by
+    from: REQ-identity-approval-audited
+    to: SCEN-identity-approval-audited
+    created_at: 2026-12-23T17:32:59.273Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63a01c951dd5
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-expiredue
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:37:37.745Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3e044423fcf
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-expiredue
+    to: REQ-identity-approval-expires
+    created_at: 2026-12-23T17:37:37.842Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46753fd9b5eb
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-drop
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:37:52.796Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f82de780a60
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-drop
+    to: REQ-identity-approval-changed-content
+    created_at: 2026-12-23T17:37:52.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e55d99fae19
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvaltaking-test-approvalworld-takes
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-23T18:23:38.776Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-578d7d805901
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvaltaking-test-approvalworld-approveagain
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-23T18:24:12.669Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47ee3d53512a
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsresponse-reset
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:45:38.417Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a35a56cddfd4
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsresponse-reset
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:45:38.461Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0599e82bec22
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-expiredue
+    to: TEST-identity-approval-ending-app
+    created_at: 2026-12-23T20:02:00.779Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d144defce3d
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-expiredue
+    to: TEST-identity-approval-ending-postgres
+    created_at: 2026-12-23T20:02:00.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30c1660c4bae
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-expiredue
+    to: REQ-identity-approval-end-told
+    created_at: 2026-12-23T20:02:00.842Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85b852fb1ec0
   - type: verified_by
     from: SCEN-fiefs-voided-approval-stored
     to: TEST-core-voided-approvals
@@ -1378,6 +1462,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-23b3a1314af9
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-protomessage
+    to: REQ-identity-unused-links-listed
+    created_at: 2026-12-24T02:35:46.429Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ab962ef4d62
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-protomessage
+    to: TEST-identity-links-api
+    created_at: 2026-12-24T03:02:24.778Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c77a2d513f9e
+  - type: executable_for
+    from: SYM-approval-cmd-core-approvals-test-failingexpirer-withdrawvoid
+    to: TEST-identity-approval-ending-app
+    created_at: 2026-12-24T03:54:13.172Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a690d17cf73f
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-misreported-test-misreport
     to: TEST-core-budget-ledger

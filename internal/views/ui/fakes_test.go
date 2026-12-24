@@ -66,21 +66,20 @@ var errLastPasskey = errors.New("the last passkey can't be removed")
 type fakeAuth struct {
 	identityv1connect.UnimplementedAuthServiceHandler
 
-	mu          sync.Mutex
-	demo        bool
-	demoLoading bool
-	down        bool
-	origins     []string
-	bearers     []string
-	enrollCode  string
-	regSession  string
-	credentials []string
-	removed     []string
-	revoked     []string
-	loggedOut   []string
-	tokenTTL    time.Duration
-	linkTarget  string
-	lastPasskey bool
+	mu            sync.Mutex
+	demo          bool
+	demoLoading   bool
+	down          bool
+	origins       []string
+	bearers       []string
+	enrollCode    string
+	registrations int
+	credentials   []string
+	removed       []string
+	revoked       []string
+	loggedOut     []string
+	tokenTTL      time.Duration
+	lastPasskey   bool
 	// stale makes the actions D-183 protects fail for want of a passkey
 	// check until a check finishes (checked).
 	stale   bool
@@ -106,14 +105,24 @@ type fakeAuth struct {
 	pluginsDown bool
 	// enforced is the grants_enforced the lists answer.
 	enforced bool
-	// inviteReq is the last InviteViewer request, and inviteErr makes it fail
-	// as the core does.
-	inviteReq *identityv1.InviteViewerRequest
-	inviteErr error
+	// linkReq is the last BeginEnrollmentLink request, and linkErr makes it
+	// fail as the core does.
+	linkReq *identityv1.BeginEnrollmentLinkRequest
+	linkErr error
+	// signed are the signatures that finished a passkey's enrollment or a
+	// link, newKey the enrolled passkey's name, and signErr makes them fail as
+	// the core does.
+	signed  []string
+	newKey  string
+	signErr error
 	// revokedPeople are the viewers RevokePerson revoked, and revokePersonErr
 	// makes it fail as the core does.
 	revokedPeople   []string
 	revokePersonErr error
+	// links are the unused enrollment links, and noLinks makes the core one from
+	// before their list.
+	links   []*identityv1.PendingLink
+	noLinks bool
 	// cancelledInvites are the invitations CancelInvite cancelled, and
 	// cancelInviteErr makes it fail as the core does.
 	cancelledInvites []string
@@ -146,21 +155,7 @@ func (f *fakeAuth) ListInvites(_ context.Context, r *connect.Request[identityv1.
 	if err := owner(r.Msg.GetSessionToken()); err != nil {
 		return nil, err
 	}
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	if slices.Contains(f.cancelledInvites, pendingInvite) {
-		return connect.NewResponse(&identityv1.ListInvitesResponse{}), nil
-	}
-	return connect.NewResponse(&identityv1.ListInvitesResponse{Invites: []*identityv1.Invite{{
-		Id: pendingInvite, Name: "Dana",
-		Grants: []*identityv1.GrantTarget{
-			{Kind: identityv1.GrantTargetKind_GRANT_TARGET_KIND_SLEEVE, Id: "core"},
-			{Kind: identityv1.GrantTargetKind_GRANT_TARGET_KIND_ACCOUNT, Id: accountID},
-			{Kind: identityv1.GrantTargetKind_GRANT_TARGET_KIND_ACCOUNT, Id: "acc-deleted-1"},
-		},
-		CreatedAt: timestamppb.New(time.Date(2026, 3, 2, 11, 30, 0, 0, time.UTC)),
-		ExpiresAt: timestamppb.New(time.Date(2026, 3, 2, 12, 30, 0, 0, time.UTC)),
-	}}}), nil
+	return connect.NewResponse(&identityv1.ListInvitesResponse{Invites: invitesLeft(f)}), nil
 }
 
 func (f *fakeAuth) CancelInvite(_ context.Context, r *connect.Request[identityv1.CancelInviteRequest]) (*connect.Response[identityv1.CancelInviteResponse], error) {
@@ -221,19 +216,15 @@ func (f *fakeAuth) BeginRegistration(_ context.Context, r *connect.Request[ident
 		return nil, err
 	}
 	f.mu.Lock()
-	f.enrollCode, f.regSession = r.Msg.GetEnrollmentCode(), r.Msg.GetSessionToken()
+	f.enrollCode = r.Msg.GetEnrollmentCode()
+	f.registrations++
 	refused := f.codeRefused
 	f.mu.Unlock()
-	if r.Msg.GetEnrollmentCode() != "" && refused {
+	if refused {
 		return nil, codeErr(connect.CodePermissionDenied, errCodeRefused)
 	}
 	if r.Msg.GetEnrollmentCode() == "" {
-		if err := owner(r.Msg.GetSessionToken()); err != nil {
-			return nil, err
-		}
-		if err := f.needsCheck(); err != nil {
-			return nil, err
-		}
+		return nil, codeErr(connect.CodeFailedPrecondition, nil)
 	}
 	return connect.NewResponse(&identityv1.BeginRegistrationResponse{CeremonyId: "c-reg", OptionsJson: `{"challenge":"BBBB"}`}), nil
 }
@@ -246,9 +237,7 @@ func (f *fakeAuth) FinishRegistration(_ context.Context, r *connect.Request[iden
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	f.credentials = append(f.credentials, r.Msg.GetCredentialJson())
-	if f.enrollCode != "" {
-		resp.SessionToken, resp.Session = newSession, issued(identityv1.SessionScope_SESSION_SCOPE_OWNER)
-	}
+	resp.SessionToken, resp.Session = newSession, issued(identityv1.SessionScope_SESSION_SCOPE_OWNER)
 	return connect.NewResponse(resp), nil
 }
 
@@ -314,27 +303,6 @@ func (f *fakeAuth) ListPeople(_ context.Context, r *connect.Request[identityv1.L
 		{Person: person(bobPerson, "Bob", identityv1.PersonKind_PERSON_KIND_VIEWER), Passkeys: 1, ActiveSessions: 1},
 		{Person: carol},
 	}}), nil
-}
-
-func (f *fakeAuth) InviteViewer(_ context.Context, r *connect.Request[identityv1.InviteViewerRequest]) (*connect.Response[identityv1.InviteViewerResponse], error) {
-	if err := f.record(r.Header(), r.Msg.GetOrigin()); err != nil {
-		return nil, err
-	}
-	if err := owner(r.Msg.GetSessionToken()); err != nil {
-		return nil, err
-	}
-	if err := f.needsCheck(); err != nil {
-		return nil, err
-	}
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	if f.inviteErr != nil {
-		return nil, f.inviteErr
-	}
-	f.inviteReq = r.Msg
-	return connect.NewResponse(&identityv1.InviteViewerResponse{
-		Url: testOrigin + "/enroll#code=synthetic-invite-code", ExpiresAt: timestamppb.New(time.Date(2026, 3, 2, 12, 30, 0, 0, time.UTC)),
-	}), nil
 }
 
 func (f *fakeAuth) RevokePerson(_ context.Context, r *connect.Request[identityv1.RevokePersonRequest]) (*connect.Response[identityv1.RevokePersonResponse], error) {
@@ -499,25 +467,6 @@ func (f *fakeAuth) RevokeScriptToken(_ context.Context, r *connect.Request[ident
 	f.revoked = append(f.revoked, r.Msg.GetTokenId())
 	f.mu.Unlock()
 	return connect.NewResponse(&identityv1.RevokeScriptTokenResponse{}), nil
-}
-
-func (f *fakeAuth) CreateEnrollmentLink(_ context.Context, r *connect.Request[identityv1.CreateEnrollmentLinkRequest]) (*connect.Response[identityv1.CreateEnrollmentLinkResponse], error) {
-	if err := f.record(r.Header(), r.Msg.GetOrigin()); err != nil {
-		return nil, err
-	}
-	if err := owner(r.Msg.GetSessionToken()); err != nil {
-		return nil, err
-	}
-	if err := f.needsCheck(); err != nil {
-		return nil, err
-	}
-	f.mu.Lock()
-	f.linkTarget = r.Msg.GetTargetOrigin()
-	f.mu.Unlock()
-	return connect.NewResponse(&identityv1.CreateEnrollmentLinkResponse{
-		Url:       r.Msg.GetTargetOrigin() + "/enroll#code=synthetic-code",
-		ExpiresAt: timestamppb.New(time.Date(2026, 3, 1, 12, 0, 0, 0, time.UTC)),
-	}), nil
 }
 
 // locked runs fn with the fake's lock held: tests set its switches and read
@@ -1139,4 +1088,23 @@ func mustDate(t *testing.T, s string) kernel.Date {
 		t.Fatal(err)
 	}
 	return d
+}
+
+// invitesLeft is the fake core's pending invitation, unless it was cancelled.
+func invitesLeft(f *fakeAuth) []*identityv1.Invite {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if slices.Contains(f.cancelledInvites, pendingInvite) {
+		return nil
+	}
+	return []*identityv1.Invite{{
+		Id: pendingInvite, Name: "Dana",
+		Grants: []*identityv1.GrantTarget{
+			{Kind: identityv1.GrantTargetKind_GRANT_TARGET_KIND_SLEEVE, Id: "core"},
+			{Kind: identityv1.GrantTargetKind_GRANT_TARGET_KIND_ACCOUNT, Id: accountID},
+			{Kind: identityv1.GrantTargetKind_GRANT_TARGET_KIND_ACCOUNT, Id: "acc-deleted-1"},
+		},
+		CreatedAt: timestamppb.New(time.Date(2026, 3, 2, 11, 30, 0, 0, time.UTC)),
+		ExpiresAt: timestamppb.New(time.Date(2026, 3, 2, 12, 30, 0, 0, time.UTC)),
+	}}
 }

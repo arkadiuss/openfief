@@ -1302,6 +1302,118 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-3d5a3093575d
   - type: executable_for
+    from: SYM-approval-identity-postgres-approvals-test-wrap
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:49:46.830Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85ca45e639c3
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvals-test-testexpiredueinthestore
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:51:38.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-965bcfb92a0f
+  - type: covered_by
+    from: SYM-approval-identity-approvalverdict-approvalsubject-compare
+    to: TEST-identity-approval-verdict-domain
+    created_at: 2026-12-23T18:19:29.519Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de8fc2361ba2
+  - type: implements
+    from: SYM-approval-identity-approvalverdict-approvalsubject-compare
+    to: REQ-identity-approval-kill-voids
+    created_at: 2026-12-23T18:19:29.570Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0842abaa6aef
+  - type: specified_by
+    from: REQ-identity-approval-shown-is-signed
+    to: SCEN-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:36:02.861Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e3407560c38
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsrequest-getsessiontoken
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:45:26.259Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25b637d04b53
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsrequest-getsessiontoken
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:45:26.315Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a206dc296c44
+  - type: executable_for
+    from: SYM-approval-cmd-core-approvals-test-failingexpirer-expiredue
+    to: TEST-core-approvals
+    created_at: 2026-12-23T20:04:39.406Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-839eb069443c
+  - type: covered_by
+    from: SYM-enrolsig-cmd-core-attention-newpasskeys-maydismissnewpasskey
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:36:36.279Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e444100a2e3a
+  - type: implements
+    from: SYM-enrolsig-cmd-core-attention-newpasskeys-maydismissnewpasskey
+    to: REQ-attention-new-passkey-notice
+    created_at: 2026-12-23T20:36:36.334Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55bbd6c2a6c5
+  - type: implements
+    from: SYM-enrolsig-cmd-core-attention-newpasskeys-maydismissnewpasskey
+    to: REQ-decision-d183-5-new-passkey-is-an-attention-item
+    created_at: 2026-12-23T20:36:36.380Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7da75421110
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-signingnonce
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:42:25.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0564d86d659b
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-signingnonce
+    to: REQ-decision-d183-2-enrolling-needs-a-signature
+    created_at: 2026-12-23T20:42:25.407Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99346d496c68
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-signingnonce
+    to: REQ-decision-d183-2-a-link-needs-a-signature
+    created_at: 2026-12-23T20:42:25.455Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-348a2a5e058c
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-signingnonce
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:42:25.484Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-952f237e3fc6
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-signature-test-distinct
+    to: TEST-identity-signature-domain
+    created_at: 2026-12-23T20:48:00.902Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d81f6aece99f
+  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-fills-test-ledgerfixture-checkkept
     to: TEST-core-budget-ledger
     created_at: 2026-12-23T15:45:40.062Z
@@ -1385,3 +1497,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8ac8c6f5d616
+  - type: covered_by
+    from: SYM-approval-cmd-core-approvals-checkapprovalsdatabase
+    to: TEST-core-approvals
+    created_at: 2026-12-24T07:16:36.657Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e00cb16c39a
+  - type: implements
+    from: SYM-approval-cmd-core-approvals-checkapprovalsdatabase
+    to: REQ-core-approvals-database-version
+    created_at: 2026-12-24T07:16:36.704Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8accef55b8a4
+  - type: implements
+    from: SYM-approval-cmd-core-approvals-checkapprovalsdatabase
+    to: REQ-decision-d296-1-approvals-need-postgresql-17
+    created_at: 2026-12-24T10:41:33.389Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f03e4b0fc48

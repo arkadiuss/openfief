@@ -1183,6 +1183,48 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-f75d5e312a0a
   - type: executable_for
+    from: SYM-approval-identity-app-approvals-test-changeitem
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:41:19.004Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69091629a5df
+  - type: covered_by
+    from: SYM-approval-identity-connectapi-approvals-pbapproval
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:37:09.194Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-95c90b78cab4
+  - type: implements
+    from: SYM-approval-identity-connectapi-approvals-pbapproval
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:37:09.294Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7a6e954fb45
+  - type: executable_for
+    from: SYM-approval-identity-connectapi-approvals-test-approvalstore-claimend
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T22:42:11.330Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf11b7f62261
+  - type: executable_for
+    from: SYM-core-newpasskeys-test-besides-own-passkey
+    to: TEST-core-attention
+    created_at: 2026-12-23T22:49:48.533Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69d1466ac832
+  - type: executable_for
+    from: SYM-core-newpasskeys-test-besides-own-passkey
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T22:49:48.578Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-778da52d83b2
+  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-test-clockedstore-standingkills
     to: TEST-core-budget-ledger
     created_at: 2026-12-24T00:15:42.496Z
@@ -1203,6 +1245,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d8558cea7bf1
+  - type: covered_by
+    from: SYM-approval-identity-postgres-auth-store-pendingcodes
+    to: TEST-identity-unused-links-postgres
+    created_at: 2026-12-24T02:11:10.641Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d6c61a3dfd2a
+  - type: implements
+    from: SYM-approval-identity-postgres-auth-store-pendingcodes
+    to: REQ-identity-unused-links-end
+    created_at: 2026-12-24T02:11:10.682Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc3fd18cbdd9
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-misreported-test-testcrossedfillsdontdeadlock
     to: TEST-core-budget-ledger

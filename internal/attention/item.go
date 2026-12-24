@@ -102,13 +102,26 @@ const (
 	// dropped, since River keeps retrying. It clears when no entry is that
 	// stuck. Subject: "audit-log", the one log.
 	KindAuditLogBehind Kind = "audit-log-behind"
+	// KindPasskeyAdded is a passkey the owner got (D-183): the notice, outside
+	// the page that added it, that whoever has it can sign in as the owner. It
+	// stands for good, also after the passkey is removed, until the owner
+	// resolves it from a session another passkey signed in. Subject: the record
+	// of the added passkey, which names neither it nor its credential.
+	KindPasskeyAdded Kind = "passkey-added"
 )
 
 // OwnerResolves reports whether the owner may resolve an item of kind k by
-// hand: a flagged balance assertion the owner has explained, or an import
-// batch's left-out rows. Every other kind resolves when its check clears,
+// hand: a flagged balance assertion the owner has explained, an import
+// batch's left-out rows, or a new passkey they know of. Every other kind resolves when its check clears,
 // such as when the owner maps the broker account or sets the setting.
-func OwnerResolves(k Kind) bool { return k == KindAssertionFlagged || k == KindImportProblems }
+func OwnerResolves(k Kind) bool {
+	return k == KindAssertionFlagged || k == KindImportProblems || k == KindPasskeyAdded
+}
+
+// OwnerOnly reports whether an item of kind k is for the owner's own signed-in
+// sessions alone, not for viewers, demo sessions, tokens or view plugins: a new
+// passkey, whose notice says on which hosts the owner signs in (D-183).
+func OwnerOnly(k Kind) bool { return k == KindPasskeyAdded }
 
 // ReadSubject returns the subject of an item of kind k as read access may
 // see it (D-137): an unmapped broker account's item names only the

@@ -210,11 +210,11 @@ func plain(w http.ResponseWriter, status int, body string) {
 // to the shutdown timeout, and cancels what is left.
 func serve(ctx context.Context, cmd *command, log *slog.Logger, now func() time.Time) error {
 	cfg := &cmd.Serve
-	pool, err := newPool(ctx, cmd.DSN)
+	pool, closePools, err := openPools(ctx, cmd.DSN, &cfg.Auth)
 	if err != nil {
 		return err
 	}
-	defer pool.Close()
+	defer closePools()
 	s := &server{pool: pool}
 	served := make(chan error, portCount)
 	servers, err := listen(ctx, s, cfg, served, log)
@@ -242,6 +242,28 @@ func serve(ctx context.Context, cmd *command, log *slog.Logger, now func() time.
 		serveErr = nil
 	}
 	return errors.Join(startErr, serveErr, stopErr)
+}
+
+// openPools opens the core's pool over dsn, and the owner's side's own, which it sets
+// in auth, and returns the core's and what closes both. It fails when kinds of
+// approval are configured on a database too old for them.
+func openPools(ctx context.Context, dsn string, auth *authConfig) (*pgxpool.Pool, func(), error) {
+	pool, err := newCorePool(ctx, dsn, len(auth.ApprovalKinds))
+	if err != nil {
+		return nil, nil, err
+	}
+	owner, err := newOwnerPool(ctx, dsn)
+	if err != nil {
+		pool.Close()
+		return nil, nil, err
+	}
+	closeBoth := func() { owner.Close(); pool.Close() }
+	if err := checkApprovalsDatabase(ctx, pool, len(auth.ApprovalKinds)); err != nil {
+		closeBoth()
+		return nil, nil, err
+	}
+	auth.Pool = owner
+	return pool, closeBoth, nil
 }
 
 // listen starts serving s's browser port on cfg.Listen and its plugin port

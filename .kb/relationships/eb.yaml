@@ -1316,6 +1316,55 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-af3b577d5ec5
   - type: executable_for
+    from: SYM-approval-identity-postgres-approvals-test-testapprovalwrittenbyhand
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T19:45:23.587Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41d5e7e565b2
+  - type: verified_by
+    from: SCEN-core-approval-kinds-unconfigured
+    to: TEST-core-approvals
+    created_at: 2026-12-23T20:00:14.475Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f3d15187b0c
+  - type: covered_by
+    from: SYM-approval-identity-connectapi-approvals-approvalcursor
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T20:35:40.446Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40d9e26740f9
+  - type: implements
+    from: SYM-approval-identity-connectapi-approvals-approvalcursor
+    to: REQ-identity-approval-requests-bounded
+    created_at: 2026-12-23T20:35:40.525Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a2580758be3
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-connectapi-enrollment-authservice-finishpasskeyenrollment
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:45:42.530Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b00ee0bd7828
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-connectapi-enrollment-authservice-finishpasskeyenrollment
+    to: TEST-identity-enrollment-connectapi
+    created_at: 2026-12-23T20:45:42.552Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5589c410641a
+  - type: implements
+    from: SYM-enrolsig-internal-identity-connectapi-enrollment-authservice-finishpasskeyenrollment
+    to: REQ-decision-d183-2-enrolling-needs-a-signature
+    created_at: 2026-12-23T20:45:42.578Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da7383221115
+  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-test-cancelof
     to: TEST-core-budget-ledger
     created_at: 2026-12-23T18:42:29.640Z

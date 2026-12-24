@@ -8,22 +8,15 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"github.com/arkadiuss/openfief/internal/identity"
+	"github.com/arkadiuss/openfief/internal/identity/app"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	identityv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/identity/v1"
 )
 
-// InviteViewer issues the enrollment link that invites a viewer (D-65).
+// InviteViewer refuses: a viewer's link needs a signature (D-183), which
+// BeginEnrollmentLink asks for.
 func (s *authService) InviteViewer(ctx context.Context, req *connect.Request[identityv1.InviteViewerRequest]) (*connect.Response[identityv1.InviteViewerResponse], error) {
-	m := req.Msg
-	targets, err := grantTargets(m.GetGrants())
-	if err != nil {
-		return nil, s.fail(ctx, err)
-	}
-	link, err := s.auth.InviteViewer(ctx, m.GetOrigin(), m.GetSessionToken(), m.GetName(), targets, m.GetTargetOrigin(), m.GetTtl().AsDuration())
-	if err != nil {
-		return nil, s.fail(ctx, err)
-	}
-	return connect.NewResponse(&identityv1.InviteViewerResponse{Url: link.URL, ExpiresAt: timestamppb.New(link.ExpiresAt)}), nil
+	return nil, s.fail(ctx, s.auth.RefuseUnsignedLink(ctx, req.Msg.GetOrigin(), req.Msg.GetSessionToken()))
 }
 
 // ListInvites returns the viewer invitations still pending.
@@ -32,7 +25,12 @@ func (s *authService) ListInvites(ctx context.Context, req *connect.Request[iden
 	if err != nil {
 		return nil, s.fail(ctx, err)
 	}
-	out := &identityv1.ListInvitesResponse{Invites: make([]*identityv1.Invite, 0, len(invites))}
+	return connect.NewResponse(&identityv1.ListInvitesResponse{Invites: pbInvites(invites)}), nil
+}
+
+// pbInvites returns invites as the contract's, which hold no link and no code.
+func pbInvites(invites []app.Invite) []*identityv1.Invite {
+	out := make([]*identityv1.Invite, 0, len(invites))
 	for i := range invites {
 		inv := &identityv1.Invite{
 			Id: string(invites[i].ID), Name: invites[i].Name,
@@ -41,9 +39,9 @@ func (s *authService) ListInvites(ctx context.Context, req *connect.Request[iden
 		for _, t := range invites[i].Targets {
 			inv.Grants = append(inv.Grants, &identityv1.GrantTarget{Kind: pbTargetKinds()[t.Kind], Id: t.ID})
 		}
-		out.Invites = append(out.Invites, inv)
+		out = append(out, inv)
 	}
-	return connect.NewResponse(out), nil
+	return out
 }
 
 // CancelInvite cancels a pending viewer invitation.

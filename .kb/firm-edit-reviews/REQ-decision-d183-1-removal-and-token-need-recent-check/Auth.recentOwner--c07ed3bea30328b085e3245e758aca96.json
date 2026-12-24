@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d183-1-removal-and-token-need-recent-check",
+  "sourceFile": "internal/identity/app/auth.go",
+  "symbol": "Auth.recentOwner",
+  "verdict": "keeps",
+  "note": "Still refuses a session whose passkey check is older than five minutes; the merge only drops the origin it returned. Agent's review, not shown to the author.",
+  "statementHash": "sha256:0ebb7b76904c7f73ac92bbed5d36b3f34466e32688cb40383c0c0754833f8a5f",
+  "codeHash": "sha256:20baa843a16c113cc708c0ff5cce3cb7dd8556a897ce3a6d79ad6700c09b5e2b",
+  "startLine": 509,
+  "endLine": 518,
+  "recordedAt": "2026-12-24T00:34:20.994Z"
+}

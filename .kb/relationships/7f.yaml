@@ -1035,6 +1035,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2f2830efa0cf
+  - type: covered_by
+    from: SYM-approval-identity-approval-approvalrequest
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T17:11:15.042Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6e39553174c
+  - type: implements
+    from: SYM-approval-identity-approval-approvalrequest
+    to: REQ-identity-approval-binds-content
+    created_at: 2026-12-23T17:11:15.170Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03ada35c76a5
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable-one
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:48:01.934Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df468645a33f
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-approvaltable-one
+    to: REQ-identity-approval-used-once
+    created_at: 2026-12-23T17:48:01.990Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f757f2ecd04
+  - type: executable_for
+    from: SYM-approval-identity-app-approvaltaking-test-testapprovalrefusedbyarule
+    to: TEST-identity-approval-taking-app
+    created_at: 2026-12-23T18:22:09.188Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0dcedf8d37a2
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-killsteps-test-testchangethatmissedthekilliscaught
     to: TEST-core-budget-ledger

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d287-1-held-order-stays-until-recovery",
+  "sourceFile": "internal/execution/app/placing.go",
+  "symbol": "Gateway.held",
+  "verdict": "keeps",
+  "note": "held reads the intent itself now, where its caller did before; what holds an order back is the same, a held one stays as it is and goes when the hold ends, and one whose intent can't be read isn't sent. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:93dd2cc89b86d0e7301191e55ca8423610d29933b1f90efe444b9948db758c3f",
+  "codeHash": "sha256:d3b6aac43226c82852bdbe9d434974ae0cd318c33b1901bb3f87c225a61572ab",
+  "startLine": 489,
+  "endLine": 503,
+  "recordedAt": "2026-12-24T11:04:01.240Z"
+}

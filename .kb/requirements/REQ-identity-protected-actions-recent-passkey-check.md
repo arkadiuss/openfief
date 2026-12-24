@@ -1,6 +1,6 @@
 ---
 title: Enrolling or removing a passkey, issuing an enrollment link and creating a script token must need a passkey check made in the same session within the last five minutes, not only an owner session.
-status: open
+status: closed
 text_ref: design-decisions:D-183#1
 tags:
   - strict-modeling

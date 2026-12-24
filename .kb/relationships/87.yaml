@@ -1266,6 +1266,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f41579adbc41
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalresponse-reset
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T20:41:45.786Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66e24e7370d0
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalresponse-reset
+    to: REQ-identity-approval-owner-withdraws
+    created_at: 2026-12-23T20:41:45.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92cd8f0894d8
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-beginenrollmentlink
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:41:06.757Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a7d65c8ecb5
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-beginenrollmentlink
+    to: REQ-decision-d183-2-a-link-needs-a-signature
+    created_at: 2026-12-23T20:41:06.775Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0289ece87e0e
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-beginenrollmentlink
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:41:06.793Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a539859906c
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-app-enrollment-test-testnopasskeyonthehost
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:45:08.065Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f0af40cabee
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-postgres-enrollment-test-authed-signedpasskey
+    to: TEST-identity-enrollment-postgres
+    created_at: 2026-12-23T20:46:31.082Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73fa47bdde02
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-beginenrollmentlink
+    to: REQ-identity-passkey-new-hostname
+    created_at: 2026-12-23T21:11:45.843Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d05595af5ba1
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-beginenrollmentlink
+    to: REQ-identity-viewer-invite-link
+    created_at: 2026-12-23T21:11:45.929Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-778dd26767b1
   - type: implements
     from: SYM-m1-execution-app-ports-placed
     to: REQ-execution-stop-releases-intents
@@ -1364,6 +1427,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-564402d9340e
+  - type: executable_for
+    from: SYM-approval-identity-app-enrollmentlinks-test-testshuttingoutwithoutitsentries
+    to: TEST-identity-unused-links
+    created_at: 2026-12-24T02:08:33.729Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6568be8e5b3a
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-holdbriefly
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-24T04:42:06.320Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93cbc462f010
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-holdbriefly
+    to: REQ-identity-approval-spent-signature
+    created_at: 2026-12-24T04:42:06.362Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c2087f6a0790
+  - type: specified_by
+    from: REQ-decision-d286-2-unexplained-difference-suspends-after-30-minutes
+    to: SCEN-execution-gateway-durations
+    created_at: 2026-12-24T10:30:38.761Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-739a7492216e
   - type: executable_for
     from: SYM-m1-fiefs-account-test-testaccountneverchanges
     to: TEST-fiefs-account

@@ -279,13 +279,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cc5bf76f931b
-  - type: executable_for
-    from: SYM-identity-app-auth-test-begun
-    to: TEST-identity-auth-app
-    created_at: 2026-10-28T19:34:16.072Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-93e4c3cdff1f
   - type: implements
     from: SYM-identity-connectapi-handler-new
     to: REQ-identity-auth-callers
@@ -1133,6 +1126,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8a11211b132b
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalnottaken-reset
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:52:16.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-790b1f2a7172
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalnottaken-reset
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:52:16.135Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e3420565a84
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalcontainment-test-approvalworld-wantfieffree
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T23:16:49.468Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef5aa43c1580
   - type: implements
     from: SYM-m1-execution-postgres-store-store-keepunbooked
     to: REQ-execution-fill-booked-in-one-transaction
@@ -1175,3 +1189,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d665f0ea424d
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-held-test-testauditlogbreaksinthemiddleofarun
+    to: TEST-core-gateway-held-orders
+    created_at: 2026-12-24T10:47:31.034Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd7c72d79164

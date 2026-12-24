@@ -517,13 +517,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a8f0242b58d9
-  - type: implements
-    from: SYM-identity-postgres-auth-store-passkey-check-session
-    to: REQ-identity-protected-actions-recent-passkey-check
-    created_at: 2026-11-03T04:41:57.429Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2862be318b27
   - type: covered_by
     from: SYM-identity-postgres-auth-store-passkey-check-session
     to: TEST-identity-auth-postgres
@@ -1049,6 +1042,83 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-84383348f013
+  - type: executable_for
+    from: SYM-approval-identity-app-approvals-test-testviewerapprovesnothing
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:44:48.686Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-703fda3a6eb6
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-addedpasskey-passkeyway-validate
+    to: TEST-identity-signature-domain
+    created_at: 2026-12-23T20:39:32.944Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b929601f39c
+  - type: implements
+    from: SYM-enrolsig-internal-identity-addedpasskey-passkeyway-validate
+    to: REQ-attention-new-passkey-notice
+    created_at: 2026-12-23T20:39:32.966Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3013a05f9c89
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-linktosign
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:41:01.781Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06bd2eb8ccd2
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-linktosign
+    to: REQ-decision-d183-2-a-link-needs-a-signature
+    created_at: 2026-12-23T20:41:01.799Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-774940917fb4
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-linktosign
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:41:01.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e268ab8c3acb
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishpasskeyenrollmentrequest-reset
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:00:32.244Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2f094019c98
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishpasskeyenrollmentrequest-reset
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:00:32.257Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0580ffaea13e
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkresponse-string
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:03:49.646Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72e1d111988d
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkresponse-string
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:03:49.664Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b35ab86ac0a
+  - type: implements
+    from: SYM-identity-postgres-auth-store-passkey-check-session
+    to: REQ-decision-d183-1-removal-and-token-need-recent-check
+    created_at: 2026-12-23T21:09:58.911Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4244ce4012ff
   - type: implements
     from: SYM-m1-execution-app-kills-telling-add
     to: REQ-execution-kill-recorded-first

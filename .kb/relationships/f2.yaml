@@ -1077,3 +1077,94 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-41f66c73844c
+  - type: covered_by
+    from: SYM-approval-identity-approval-approvalcontent-validate
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T17:10:19.838Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b8f0726a9adf
+  - type: implements
+    from: SYM-approval-identity-approval-approvalcontent-validate
+    to: REQ-identity-approval-binds-content
+    created_at: 2026-12-23T17:10:19.953Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5338650bc4c2
+  - type: executable_for
+    from: SYM-approval-identity-webauthn-approval-test-testfinishapprovalrefusesaloginsassertion
+    to: TEST-identity-approval-webauthn
+    created_at: 2026-12-23T17:36:06.512Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38e852e91846
+  - type: covered_by
+    from: SYM-approval-identity-app-approvaltaking-approvaltaker
+    to: TEST-identity-approval-taking-app
+    created_at: 2026-12-23T18:20:00.270Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ffc321fdd7a
+  - type: implements
+    from: SYM-approval-identity-app-approvaltaking-approvaltaker
+    to: REQ-identity-approval-rules-checked-again
+    created_at: 2026-12-23T18:20:00.379Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9812eb08899
+  - type: covered_by
+    from: SYM-approval-identity-connectapi-approvals-approvalservice
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:36:19.034Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8bfe9e016d10
+  - type: implements
+    from: SYM-approval-identity-connectapi-approvals-approvalservice
+    to: REQ-identity-approval-built-in-ui-only
+    created_at: 2026-12-23T18:36:19.084Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ee6f7a95678
+  - type: implements
+    from: SYM-approval-identity-approval-approvalcontent-validate
+    to: REQ-identity-approval-readable-content
+    created_at: 2026-12-23T19:43:55.217Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c813c93fe08d
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvallist-test-testsignouteverywhereagainstanapprovalbeingfinished
+    to: TEST-identity-approval-list-postgres
+    created_at: 2026-12-23T20:34:32.206Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75bce41c4982
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalrequest-string
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T20:40:53.043Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51ccec8fb6b8
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalrequest-string
+    to: REQ-identity-approval-owner-withdraws
+    created_at: 2026-12-23T20:40:53.135Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad5241a37c80
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-app-enrollment-test-signed
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:43:03.918Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c92936d5f23
+  - type: specified_by
+    from: REQ-identity-unused-links-listed
+    to: SCEN-identity-unused-links-listed
+    created_at: 2026-12-24T02:06:41.624Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84955aea4866

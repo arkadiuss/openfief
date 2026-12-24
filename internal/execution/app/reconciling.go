@@ -126,13 +126,14 @@ func (g *Gateway) bothSides(ctx context.Context, c *Comparison) (*execution.Book
 	return books, figures, nil
 }
 
-// unseen returns how much of the time from the latest complete comparison until
-// now nobody could compare the account: nearly all of it when that is longer than the
-// schedule leaves between two, whether some failed since or none was made. One that
-// failed in between takes nothing away while the next came in time.
+// unseen returns how much of the time from the latest complete comparison until now
+// counts for no difference, since nobody could compare the account: nearly all of it once
+// that comparison is too old to go by (GatewayParams.Stale, D-286), whether some failed
+// since or none was made. Those that fail take nothing away while one that doesn't comes in
+// time. A schedule as slow as Stale allows leaves a gap a little longer than that.
 func (g *Gateway) unseen(latest *Latest, now time.Time) time.Duration {
 	since := now.Sub(latest.Complete.Started)
-	if since <= g.params.Every+g.params.CallTimeout {
+	if since <= max(g.params.Stale, g.params.Every+g.params.CallTimeout) {
 		return 0
 	}
 	return max(0, since-g.params.CallTimeout)

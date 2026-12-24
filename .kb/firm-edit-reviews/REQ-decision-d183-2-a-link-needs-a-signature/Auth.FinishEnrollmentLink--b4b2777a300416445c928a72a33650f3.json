@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d183-2-a-link-needs-a-signature",
+  "sourceFile": "internal/identity/app/enrollment.go",
+  "symbol": "Auth.FinishEnrollmentLink",
+  "verdict": "keeps",
+  "note": "The database now ends the transaction that issues the link after five seconds. The signature, what it covers and the hosts a link may name are unchanged, and nothing is issued without it. Agent's review, not shown to the author.",
+  "statementHash": "sha256:dace1380c3f6fcdb95a0dbbd190edfa18de7b953535ac7e7a84102edad886c29",
+  "codeHash": "sha256:970f769b8292a59acdd7f639fc02ae396a5c585f5c3012ec891dc010e9786275",
+  "startLine": 257,
+  "endLine": 303,
+  "recordedAt": "2026-12-24T05:27:52.025Z"
+}

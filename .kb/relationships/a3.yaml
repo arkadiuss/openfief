@@ -1630,6 +1630,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-22d84d8157f3
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalending-test-testconsumersownendiswhole
+    to: TEST-identity-approval-ending-postgres
+    created_at: 2026-12-23T22:43:10.947Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd8d7b0aacc7
   - type: implements
     from: SYM-m1-execution-app-settling-step-close
     to: REQ-execution-corrections-stored
@@ -1679,13 +1686,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4d3df7a1e1c5
-  - type: implements
-    from: SYM-m1-execution-intent-intent-deny
-    to: REQ-decision-d249-9-awaiting-intent-released
-    created_at: 2026-12-23T20:48:56.221Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ad3568de570b
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-voided-test-ledgerfixture-authorityleft
     to: TEST-core-voided-approvals
@@ -1721,3 +1721,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-adf2a3716256
+  - type: executable_for
+    from: SYM-approval-identity-postgres-enrollmentlinks-test-approvalworld-secondkey
+    to: TEST-identity-unused-links-postgres
+    created_at: 2026-12-24T02:11:36.287Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9112629d5080
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-cancelenrollmentlinkrequest-getlinkid
+    to: REQ-identity-unused-links-listed
+    created_at: 2026-12-24T02:40:00.303Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20339fbc1936
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-cancelenrollmentlinkrequest-getlinkid
+    to: TEST-identity-links-api
+    created_at: 2026-12-24T03:05:30.923Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df072205b0e2
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvallist-test-testpendingapprovalsofakind
+    to: TEST-identity-approval-list-postgres
+    created_at: 2026-12-24T03:56:58.527Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ae00f660bb2d
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvaltaking-test-testlostcommitanswer
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-24T04:43:17.880Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c387c27c71d8
+  - type: implements
+    from: SYM-m1-execution-intent-intent-deny
+    to: REQ-decision-d249-9-awaiting-intent-released-or-withdrawn
+    created_at: 2026-12-24T11:11:50.374Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5d9373bbf09

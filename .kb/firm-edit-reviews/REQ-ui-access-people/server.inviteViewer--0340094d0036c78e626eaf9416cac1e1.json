@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ui-access-people",
+  "sourceFile": "internal/views/ui/people.go",
+  "symbol": "server.inviteViewer",
+  "verdict": "keeps",
+  "note": "Reads the same form; the invitation is shown for the owner's signature and then its one-time link. Viewers are still invited from this page and enroll their own passkey. Agent's review, not shown to the author.",
+  "statementHash": "sha256:07a9c0e8af5bbd4af13de095c13939e49e5aa0a4e5e4c40c3dc17922ceccd2a7",
+  "codeHash": "sha256:67371ccf3416303bf9b72f40a339aa54527214b48b35611b4c2dd887f371bb48",
+  "startLine": 193,
+  "endLine": 214,
+  "recordedAt": "2026-12-23T21:21:19.385Z"
+}

@@ -1610,6 +1610,62 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-75d021e611ff
   - type: executable_for
+    from: SYM-approval-identity-app-approvals-test-testrequestlifetimes
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:43:57.236Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8aeb7bfaef27
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvals-test-consumerdb-begin
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:49:06.836Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3f174a7edb8
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvals-test-testrequestsforonesubject
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:51:32.849Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61eb20ad6d90
+  - type: specified_by
+    from: REQ-decision-d183-1-removal-and-token-need-recent-check
+    to: SCEN-identity-protected-actions-need-recent-check
+    created_at: 2026-12-23T20:33:27.482Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-305379317287
+  - type: specified_by
+    from: REQ-decision-d183-1-removal-and-token-need-recent-check
+    to: SCEN-identity-passkey-check-ceremony
+    created_at: 2026-12-23T20:33:27.572Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6fae2144593
+  - type: supersedes
+    from: REQ-decision-d183-1-removal-and-token-need-recent-check
+    to: REQ-identity-protected-actions-recent-passkey-check
+    created_at: 2026-12-23T20:33:27.689Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dce3ec5da8c4
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-identityv1connect-auth-connect-unimplementedauthservicehandler-signpasskeyenrollment
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:06:46.105Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9389e998914f
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-identityv1connect-auth-connect-unimplementedauthservicehandler-signpasskeyenrollment
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:06:46.125Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4aa526472c5a
+  - type: executable_for
     from: SYM-m1-cmd-core-fiefaccount-test-testaccountaddedaftertheproposalcanbepicked
     to: TEST-core-fief-accounts
     created_at: 2026-12-24T10:49:55.109Z

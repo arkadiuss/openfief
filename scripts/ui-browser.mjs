@@ -7,6 +7,7 @@
 // installable; the service worker caches only static files, serves the offline page instead of a page when the
 // network is gone, and empties its cache on sign-out; an action the fake core refuses for want of a recent passkey
 // check (D-183) asks to confirm with a passkey, runs the check with Chromium's virtual authenticator, and goes ahead;
+// adding a passkey takes two buttons and two prompts, and an enrollment link is shown only once a passkey signed it (D-183);
 // at 360 px the overview's Ask box (D-194) takes "/", answers a suggestion chip, a typed command and one it doesn't
 // understand, its chart card switches to the performance, and the Inbox shows its side column of Ask suggestions; with a
 // model (D-203) it says where a question goes, shows the model's text with the card it read, a refusal with the box's commands as chips, a clarifying answer with its choices, and refuses a question no model may receive;
@@ -997,14 +998,8 @@ async function recordPages(browser) {
   await ctx.close();
 }
 
-// app checks installability, the worker's cache, the offline page and sign-out, in a profile of its own: an
-// incognito context is never installable.
-// passkeyCheck creates a script token while the fake core wants a recent passkey check (D-183): the Access page asks to
-// confirm with a passkey, the button runs an assertion with Chromium's virtual authenticator, which holds a synthetic
-// passkey for localhost, and the token is then created and its secret shown.
-async function passkeyCheck(browser) {
-  const ctx = await context(browser, { viewport: { width: 1280, height: 800 }, colorScheme: 'light' }, true);
-  const page = await ctx.newPage();
+// ownersAuthenticator gives page a virtual authenticator that holds one synthetic passkey for localhost.
+async function ownersAuthenticator(ctx, page) {
   const cdp = await ctx.newCDPSession(page);
   await cdp.send('WebAuthn.enable');
   const { authenticatorId } = await cdp.send('WebAuthn.addVirtualAuthenticator', {
@@ -1019,6 +1014,54 @@ async function passkeyCheck(browser) {
       userHandle: randomBytes(32).toString('base64'), signCount: 0,
     },
   });
+  return { cdp, authenticatorId };
+}
+
+// addPasskey adds a passkey from the settings page at 360 px (D-183): creating it is one button and one prompt, after
+// which the page names the new passkey and its host and asks for a passkey the owner has, behind a second button; then a
+// link for another host says what it is for, with no link, until the passkey signs it.
+async function addPasskey(browser) {
+  const ctx = await context(browser, { viewport: { width: 360, height: 780 }, colorScheme: 'light', isMobile: true, hasTouch: true }, true);
+  const page = await ctx.newPage();
+  const { cdp, authenticatorId } = await ownersAuthenticator(ctx, page);
+  await page.goto(base + '/settings', { waitUntil: 'networkidle' });
+  const second = page.locator('[data-enroll-step="confirm"]');
+  check(!(await second.isVisible()), 'add a passkey: step 2 shows before step 1');
+  check(await sideways(page) <= 0, 'add a passkey: the settings page scrolls sideways at 360 px');
+  await page.fill('#passkey-name', 'synthetic phone');
+  await page.click('[data-webauthn="enroll"]');
+  await second.waitFor({ state: 'visible', timeout: 30_000 });
+  const asked = await second.textContent();
+  check(asked.includes('synthetic phone') && asked.includes('localhost'), 'add a passkey: step 2 does not name the new passkey and its host');
+  check(new URL(page.url()).pathname === '/settings', 'add a passkey: finished without the second prompt');
+  check(!(await page.locator('[data-webauthn="enroll"]').isVisible()), 'add a passkey: step 1 stays next to step 2');
+  check(await sideways(page) <= 0, 'add a passkey: step 2 scrolls sideways at 360 px');
+  await page.screenshot({ path: path.join(out, 'phone360-light-add-passkey-confirm.png'), fullPage: true });
+  const finished = page.waitForResponse((r) => r.url() === base + '/settings/passkeys/finish', { timeout: 30_000 });
+  await page.click('[data-webauthn="enroll-confirm"]');
+  check((await finished).status() === 200, 'add a passkey: the signature was not taken');
+  await page.waitForLoadState('networkidle');
+  const { credentials } = await cdp.send('WebAuthn.getCredentials', { authenticatorId });
+  check(credentials.length === 2, `add a passkey: the authenticator holds ${credentials.length} passkeys, want 2`);
+
+  await page.goto(base + '/settings', { waitUntil: 'networkidle' });
+  await page.fill('#target-origin', 'https://other.example.com');
+  await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle' }), page.click('form[action="/settings/enrollment-links"] button[type="submit"]')]);
+  const body = await page.textContent('body');
+  check(body.includes('Confirm the enrollment link') && body.includes('other.example.com') && !body.includes('#code='), 'enrollment link: the page does not say what is signed, or shows a link before it is');
+  await page.screenshot({ path: path.join(out, 'phone360-light-link-confirm.png'), fullPage: true });
+  await Promise.all([page.waitForURL('**/settings/enrollment-links/issue'), page.click('[data-webauthn="sign"]')]);
+  check((await page.textContent('body')).includes('https://other.example.com/enroll#code='), 'enrollment link: no link after the signature');
+  await ctx.close();
+}
+
+// passkeyCheck creates a script token while the fake core wants a recent passkey check (D-183): the Access page asks to
+// confirm with a passkey, the button runs an assertion with Chromium's virtual authenticator, which holds a synthetic
+// passkey for localhost, and the token is then created and its secret shown.
+async function passkeyCheck(browser) {
+  const ctx = await context(browser, { viewport: { width: 1280, height: 800 }, colorScheme: 'light' }, true);
+  const page = await ctx.newPage();
+  const { cdp, authenticatorId } = await ownersAuthenticator(ctx, page);
   await page.goto(base + '/access', { waitUntil: 'networkidle' });
   await page.fill('#token-name', 'nightly');
   await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle' }), page.click('form[action="/access/tokens"] button[type="submit"]')]);
@@ -1038,12 +1081,13 @@ async function passkeyCheck(browser) {
   await ctx.close();
 }
 
-// people checks the Access page's People section (D-210): the invitation form asks for the passkey check like a new token
-// (the fake core's check was passed above), shows the one-time link, and Revoke asks for a confirmation first; the section
+// people checks the Access page's People section (D-210): the invitation form first shows who, what and until when, with no
+// link, and shows the one-time link once the owner's passkey signs it (D-183), and Revoke asks for a confirmation first; the section
 // does not scroll sideways at 360 px.
 async function people(browser) {
   const ctx = await context(browser, { viewport: { width: 360, height: 780 }, colorScheme: 'light', isMobile: true, hasTouch: true }, true);
   const page = await ctx.newPage();
+  await ownersAuthenticator(ctx, page);
   await page.goto(base + '/access', { waitUntil: 'networkidle' });
   const section = await page.textContent('#people-title ~ .table');
   check(section.includes('Alice') && section.includes('no access yet') && section.includes('revoked'), 'people: the section lacks Alice, Bob\'s "no access yet" or Carol\'s revoked mark');
@@ -1056,6 +1100,11 @@ async function people(browser) {
   await page.fill('#viewer-name', 'Dana');
   await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle' }), page.click('form[action="/access/people"] button[type="submit"]')]);
   let body = await page.textContent('body');
+  check(body.includes('Confirm the invitation for Dana') && !body.includes('#code='), 'people: the invitation is not shown for signing, or its link shows before');
+  check(await sideways(page) <= 0, 'people: the invitation to sign scrolls the page sideways at 360 px');
+  await page.screenshot({ path: path.join(out, 'phone360-light-people-invite-confirm.png'), fullPage: true });
+  await Promise.all([page.waitForURL('**/access/invites/issue'), page.click('[data-webauthn="sign"]')]);
+  body = await page.textContent('body');
   check(body.includes('Invitation for Dana created') && body.includes('/enroll#code='), 'people: no invitation link after inviting a viewer');
   check(await sideways(page) <= 0, 'people: the invitation link scrolls the page sideways at 360 px');
   await page.screenshot({ path: path.join(out, 'phone360-light-people-invited.png'), fullPage: true });
@@ -1064,6 +1113,19 @@ async function people(browser) {
   body = await page.textContent('body');
   check(body.includes('Revoke Alice?') && body.includes('Yes, revoke Alice'), 'people: Revoke did not ask for a confirmation');
   await page.screenshot({ path: path.join(out, 'phone360-light-people-revoke.png'), fullPage: true });
+  await page.goto(base + '/settings', { waitUntil: 'networkidle' });
+  const signOuts = [];
+  page.on('request', (r) => { if (new URL(r.url()).pathname === '/logout') signOuts.push(r.method()); });
+  await Promise.all([page.waitForURL('**/login'), page.click('form:has(input[name="everywhere"]) button')]);
+  body = await page.textContent('#invites-left-title ~ .table');
+  check(body.includes('Dana') && body.includes('UTC') && !body.includes('#code='), 'people: signing out everywhere does not list the invitation still open, or shows its link');
+  check(await sideways(page) <= 0, 'people: the invitations still open scroll the page sideways at 360 px');
+  await page.screenshot({ path: path.join(out, 'phone360-light-signed-out-everywhere.png'), fullPage: true });
+  await page.reload({ waitUntil: 'networkidle' });
+  check(page.url() === base + '/login' && await page.locator('#invites-left-title').count() === 0, 'people: Reload after signing out everywhere is not the plain login page');
+  await page.goto(base + '/settings', { waitUntil: 'networkidle' });
+  await page.goBack({ waitUntil: 'networkidle' });
+  check(signOuts.join() === 'POST', `people: Reload or Back after signing out everywhere asked for /logout again: ${signOuts.join()}`);
   await ctx.close();
 }
 
@@ -1133,6 +1195,8 @@ function isStatic(url) {
   return url.startsWith('/static/') || url === '/manifest.webmanifest';
 }
 
+// app checks installability, the worker's cache, the offline page and sign-out, in a profile of its own: an
+// incognito context is never installable.
 async function app() {
   const profile = mkdtempSync(path.join(os.tmpdir(), 'openfief-ui-'));
   const ctx = await chromium.launchPersistentContext(profile, { ...browserOptions(), viewport: { width: 1280, height: 800 } });
@@ -1308,6 +1372,7 @@ try {
   await askProgress(browser);
   await recordPages(browser);
   await passkeyCheck(browser);
+  await addPasskey(browser);
   await people(browser);
   await auditLog(browser);
   await viewerEmpty(browser);

@@ -34,6 +34,8 @@ type authFixture struct {
 	store   *memAuthStore
 	clock   *clock
 	origins identity.Origins
+	// dev is the authenticator of the owner's passkey that enroll made.
+	dev *virtual.Authenticator
 }
 
 // demoConfig is whether the demo authenticator is on, and whether the
@@ -139,6 +141,7 @@ func (f *authFixture) enroll(t *testing.T) (*virtual.Authenticator, app.NewSessi
 	if r.Session == nil {
 		t.Fatal("a registration with an enrollment code issued no session")
 	}
+	f.dev = dev
 	return dev, *r.Session
 }
 
@@ -321,9 +324,9 @@ func TestPasskeysPerHost(t *testing.T) {
 		t.Errorf("a localhost session used on another host = %v, want %v", err, app.ErrInvalidSession)
 	}
 	// A localhost owner session issues a link for the new host (D-60).
-	link, err := f.auth.CreateEnrollmentLink(t.Context(), local, ns.Token, devo, 0)
+	link, err := f.issue(t, ns.Token, app.NewLink{Target: devo})
 	if err != nil {
-		t.Fatalf("CreateEnrollmentLink: %v", err)
+		t.Fatalf("issuing a link: %v", err)
 	}
 	code, ok := strings.CutPrefix(link.URL, devo+"/enroll#code=")
 	if !ok || !link.ExpiresAt.Equal(authStart().Add(identity.DefaultEnrollmentTTL)) {
@@ -472,14 +475,14 @@ func ownerActions() []ownerAction {
 			_, err := f.auth.Passkeys(t.Context(), local, token)
 			return wrap(err)
 		}},
-		{name: "CreateEnrollmentLink", do: func(t *testing.T, f *authFixture, token string) error {
+		{name: "BeginEnrollmentLink", do: func(t *testing.T, f *authFixture, token string) error {
 			t.Helper()
-			_, err := f.auth.CreateEnrollmentLink(t.Context(), local, token, "", 0)
+			_, err := f.auth.BeginEnrollmentLink(t.Context(), local, token, app.NewLink{})
 			return wrap(err)
 		}},
-		{name: "BeginRegistration", do: func(t *testing.T, f *authFixture, token string) error {
+		{name: "BeginPasskeyEnrollment", do: func(t *testing.T, f *authFixture, token string) error {
 			t.Helper()
-			_, err := f.auth.BeginRegistration(t.Context(), local, app.RegistrationGrant{SessionToken: token})
+			_, err := f.auth.BeginPasskeyEnrollment(t.Context(), local, token)
 			return wrap(err)
 		}},
 	}
@@ -503,8 +506,7 @@ func TestOwnerActions(t *testing.T) {
 	}
 	unknown := "ofsess_0123456789abcdef_" + strings.Repeat("A", 43)
 	for _, a := range ownerActions() {
-		// With no session at all, BeginRegistration has no grant: forbidden.
-		if err := a.do(t, f, ""); !errors.Is(err, app.ErrInvalidSession) && !errors.Is(err, app.ErrForbidden) {
+		if err := a.do(t, f, ""); !errors.Is(err, app.ErrInvalidSession) {
 			t.Errorf("%s without a session = %v, want %v", a.name, err, app.ErrInvalidSession)
 		}
 		if err := a.do(t, f, unknown); !errors.Is(err, app.ErrInvalidSession) {
@@ -579,7 +581,7 @@ func TestRemovePasskey(t *testing.T) {
 	if _, err := f.auth.RemovePasskey(t.Context(), local, ns.Token, first); !errors.Is(err, app.ErrLastPasskey) {
 		t.Errorf("removing the last passkey = %v, want %v", err, app.ErrLastPasskey)
 	}
-	second, _, regErr := f.register(t, local, app.RegistrationGrant{SessionToken: ns.Token})
+	second, _, regErr := f.addPasskey(t, ns.Token)
 	if regErr != nil {
 		t.Fatalf("adding a passkey with a session: %v", regErr)
 	}
@@ -609,7 +611,7 @@ func TestRemoveOwnPasskey(t *testing.T) {
 	t.Parallel()
 	f := newAuthFixture(t, demoConfig{})
 	_, ns := f.enroll(t)
-	if _, _, err := f.register(t, local, app.RegistrationGrant{SessionToken: ns.Token}); err != nil {
+	if _, _, err := f.addPasskey(t, ns.Token); err != nil {
 		t.Fatalf("adding a second passkey: %v", err)
 	}
 	if signedOut, err := f.auth.RemovePasskey(t.Context(), local, ns.Token, f.store.passkeys[0].ID()); err != nil || !signedOut {

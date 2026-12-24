@@ -18,8 +18,10 @@ import (
 // Every account's are placed on their own, oldest first, and none is begun later
 // than one call may take: the next run goes on with what is left. So a broker
 // that hangs holds up neither the other accounts nor the rest of a run for long. The audit
-// log is asked once, before any is begun, so that one that hangs doesn't keep the orders
-// behind the first from expiring.
+// log is asked before any is begun, and once it can't take an entry then, no more: one that
+// hangs doesn't keep the orders behind the first from expiring. While it can it is asked again
+// before each order, for no longer than the run has left to begin one, so that none is sent
+// after it broke, and one that hangs then costs what is left of this run alone.
 func (g *Gateway) PlaceOrders(ctx context.Context) error {
 	routed, err := g.store.Unplaced(ctx)
 	if err != nil {
@@ -42,17 +44,27 @@ func (g *Gateway) PlaceOrders(ctx context.Context) error {
 	starts, cancel := context.WithTimeout(ctx, g.params.CallTimeout)
 	defer cancel()
 	failed = append(failed, all(slices.Collect(maps.Values(on)), func(ids []execution.IntentID) error {
-		var bad []error
-		for _, id := range ids {
-			if starts.Err() != nil {
-				break
-			}
-			if err := g.placeWith(ctx, id, log); err != nil {
-				bad = append(bad, fmt.Errorf("placing the order of intent %q: %w", id, err))
-			}
-		}
-		return errors.Join(bad...)
+		return g.placeEach(ctx, starts, ids, log)
 	}))
+	return errors.Join(failed...)
+}
+
+// placeEach places the orders of the intents one after another, and begins none once
+// starts is done. log is what the audit log said before the first.
+func (g *Gateway) placeEach(ctx, starts context.Context, ids []execution.IntentID, log error) error {
+	var failed []error
+	for _, id := range ids {
+		if starts.Err() != nil {
+			break
+		}
+		now := log
+		if now == nil {
+			now = g.auditLog(starts)
+		}
+		if err := g.placeWith(ctx, id, now); err != nil {
+			failed = append(failed, fmt.Errorf("placing the order of intent %q: %w", id, err))
+		}
+	}
 	return errors.Join(failed...)
 }
 
@@ -86,7 +98,8 @@ type attempt struct {
 // same, meanwhile or then.
 //
 // An attempt without an answer isn't repeated until the broker has shown that it
-// made no order (settled).
+// made no order (settled). Where the order had to wait after that, the broker is asked once
+// more before it goes (placeWaiting).
 func (g *Gateway) Place(ctx context.Context, id execution.IntentID) error {
 	return g.placeWith(ctx, id, g.auditLog(ctx))
 }
@@ -95,7 +108,7 @@ func (g *Gateway) Place(ctx context.Context, id execution.IntentID) error {
 func (g *Gateway) placeWith(ctx context.Context, id execution.IntentID, log error) error {
 	was, err := g.store.Placement(ctx, id)
 	if errors.Is(err, ErrNoPlacement) {
-		return g.placeAfter(ctx, id, 0, log)
+		return g.placeAfter(ctx, id, 0, g.held(ctx, id, log))
 	}
 	if err != nil {
 		return fmt.Errorf("reading the placement: %w", err)
@@ -103,20 +116,39 @@ func (g *Gateway) placeWith(ctx context.Context, id execution.IntentID, log erro
 	if was.State != PlacementSending {
 		return nil
 	}
-	if !was.idle() {
-		if settled, err := g.settled(ctx, &was); settled || err != nil {
-			return errors.Join(err, g.book(ctx))
-		}
+	if was.idle() {
+		return g.placeWaiting(ctx, &was, g.held(ctx, id, log))
 	}
-	return g.placeAfter(ctx, id, was.Attempt, log)
+	if settled, err := g.settled(ctx, &was); settled || err != nil {
+		return errors.Join(err, g.book(ctx))
+	}
+	return g.placeAfter(ctx, id, was.Attempt, g.held(ctx, id, log))
 }
 
-// placeAfter makes the attempt that follows the one numbered after, zero for none.
-func (g *Gateway) placeAfter(ctx context.Context, id execution.IntentID, after int, log error) error {
+// placeWaiting places the order of a placement that waits, once it isn't held any more. The
+// broker is asked for the order right before it goes: a request taken for lost may have
+// reached the broker since, and the event that says so may be lost. One that is found is
+// stored as the attempt's. The broker isn't asked whether it would remember one: it has
+// shown before that there was none, and may well have forgotten that day (Placement.idle).
+// While it can't be asked for the order, the order is held for that.
+func (g *Gateway) placeWaiting(ctx context.Context, was *Placement, held error) error {
+	if held == nil {
+		found, err := g.lookUp(ctx, was)
+		if found {
+			return errors.Join(err, g.book(ctx))
+		}
+		held = err
+	}
+	return g.placeAfter(ctx, was.Intent, was.Attempt, held)
+}
+
+// placeAfter makes the attempt that follows the one numbered after, zero for none, unless
+// the order is held.
+func (g *Gateway) placeAfter(ctx context.Context, id execution.IntentID, after int, held error) error {
 	ends := g.now().Add(g.params.CallTimeout)
 	call, cancel := context.WithTimeout(ctx, g.params.CallTimeout)
 	defer cancel()
-	a, err := g.claim(ctx, id, after, ends, log)
+	a, err := g.claim(ctx, id, after, ends, held)
 	if errors.Is(err, ErrReferenceTaken) {
 		return g.giveUp(ctx, id)
 	}
@@ -294,13 +326,12 @@ func (g *Gateway) answered(ctx context.Context, p *Placement, state PlacementSta
 // claim stores the next attempt at placing the intent's order, after the one
 // numbered after, zero for none, which ends at ends. It returns nil when there is
 // nothing to place now.
-func (g *Gateway) claim(ctx context.Context, id execution.IntentID, after int, ends time.Time, log error) (*attempt, error) {
+func (g *Gateway) claim(ctx context.Context, id execution.IntentID, after int, ends time.Time, held error) (*attempt, error) {
 	p, err := g.intents.Intent(ctx, id)
 	if err != nil {
 		return nil, fmt.Errorf("reading the intent: %w", err)
 	}
 	fief := p.Intent.Fief
-	held := g.held(ctx, &p.Intent, log)
 	account, err := g.accounts.Account(ctx, fief)
 	if err != nil {
 		return nil, fmt.Errorf("finding the fief's account: %w", err)
@@ -461,18 +492,23 @@ func (g *Gateway) beginFirst(ctx context.Context, a *attempt) (bool, error) {
 	return mine, nil
 }
 
-// held returns why the order has to wait, nil when it doesn't. Every order waits while the
-// audit log can take no entry of it, which log says (auditLog), as it does while the ledger can't store the attempt.
+// held returns why the intent's order has to wait, nil when it doesn't. One the ledger
+// can't read waits. Every order waits while the audit log can take no entry of it, which
+// log says (auditLog), as it does while the ledger can't store the attempt.
 // An agent's waits as well while its fief's account isn't reconciled: the intent was
 // routed, and what it was checked against may not hold any more (D-248). The owner's own
 // sale doesn't: it only sheds risk. A cancel waits for none of this.
-func (g *Gateway) held(ctx context.Context, i *execution.Intent, log error) error {
-	if log != nil || i.Origin == execution.OriginSellAll {
+func (g *Gateway) held(ctx context.Context, id execution.IntentID, log error) error {
+	p, err := g.intents.Intent(ctx, id)
+	if err != nil {
+		return fmt.Errorf("reading the intent: %w", err)
+	}
+	if log != nil || p.Intent.Origin == execution.OriginSellAll {
 		return log
 	}
 	ctx, cancel := context.WithTimeout(ctx, g.params.CallTimeout)
 	defer cancel()
-	if err := g.ledger.sources.Reconciled(ctx, i.Fief); err != nil {
+	if err := g.ledger.sources.Reconciled(ctx, p.Intent.Fief); err != nil {
 		return fmt.Errorf("%w: the reconciliation: %w", ErrUnavailable, err)
 	}
 	return nil

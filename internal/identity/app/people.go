@@ -10,44 +10,6 @@ import (
 	"github.com/arkadiuss/openfief/internal/identity"
 )
 
-// InviteViewer issues, for an owner session on the allowed origin text with
-// a passkey check in the last five minutes (D-183), a one-time link that
-// invites a viewer (D-65, D-210): the viewer is called name, and starts with
-// the grants for targets, which must exist. Whoever opens the link enrolls
-// their own passkey, which creates the person, binds the passkey, makes the
-// grants and signs them in with a read session; the link is then spent. It
-// lasts ttl, or identity.DefaultInviteTTL (an hour) when ttl is zero, and works
-// on target, another allowed origin, or on origin itself when target is empty.
-// Until it is used the owner can cancel it (CancelInvite).
-func (a *Auth) InviteViewer(ctx context.Context, origin, token, name string, targets []identity.GrantTarget, target string, ttl time.Duration) (EnrollmentLink, error) {
-	o, s, err := a.recentOwner(ctx, origin, token)
-	if err != nil {
-		return EnrollmentLink{}, err
-	}
-	invite := identity.ViewerInvite{Name: name, Targets: targets}
-	if validErr := invite.Validate(); validErr != nil {
-		return EnrollmentLink{}, fmt.Errorf("%w: %w", ErrInvalidRequest, validErr)
-	}
-	switch {
-	case len(targets) > 0 && a.grants == nil:
-		return EnrollmentLink{}, errNoGrants
-	case len(targets) > 0:
-		if invite.Targets, err = a.grants.checkTargets(ctx, targets); err != nil {
-			return EnrollmentLink{}, err
-		}
-	}
-	t := o
-	if target != "" {
-		if t, err = a.origin(target); err != nil {
-			return EnrollmentLink{}, err
-		}
-	}
-	if ttl == 0 {
-		ttl = identity.DefaultInviteTTL
-	}
-	return issueLink(ctx, a.store, a.random, a.now(), a.cfg.Origins, t, ttl, ownerActor(&s), &invite)
-}
-
 // Invite is a viewer's invitation that has not been used, cancelled or
 // expired: what the owner chose for the viewer, and until when the link works.
 // The link itself is not here: only a hash of its key is kept.
@@ -69,9 +31,14 @@ func (a *Auth) Invites(ctx context.Context, origin, token string) ([]Invite, err
 	if _, _, err := a.sessionOn(ctx, origin, token, identity.SessionScopeOwner); err != nil {
 		return nil, err
 	}
-	codes, err := a.store.PendingInvites(ctx, a.now().UTC())
+	return a.pendingInvites(ctx)
+}
+
+// pendingInvites returns the invitations that can still be used, oldest first.
+func (a *Auth) pendingInvites(ctx context.Context) ([]Invite, error) {
+	codes, err := a.pendingCodes(ctx, (*identity.EnrollmentCode).Invites)
 	if err != nil {
-		return nil, fmt.Errorf("listing pending invitations: %w", err)
+		return nil, err
 	}
 	out := make([]Invite, 0, len(codes))
 	for i := range codes {
@@ -94,20 +61,7 @@ func (a *Auth) CancelInvite(ctx context.Context, origin, token, id string) error
 	if err != nil {
 		return err
 	}
-	code := identity.EnrollmentCodeID(id)
-	err = within(ctx, a.store, func(ctx context.Context) error {
-		if cancelErr := a.store.CancelEnrollmentCode(ctx, code, a.now().UTC()); cancelErr != nil {
-			return fmt.Errorf("marking the invitation cancelled: %w", cancelErr)
-		}
-		return a.record(ctx, ownerActor(&s), identity.ActionEnrollmentLinkCancelled, identity.OutcomeOK, identity.Ref{Kind: identity.RefEnrollmentCode, ID: id})
-	})
-	if errors.Is(err, ErrUnknownEnrollmentCode) {
-		return fmt.Errorf("%w: no such pending invitation", ErrNotFound)
-	}
-	if err != nil {
-		return fmt.Errorf("cancelling an invitation: %w", err)
-	}
-	return nil
+	return a.cancelPending(ctx, &s, identity.EnrollmentCodeID(id), (*identity.EnrollmentCode).Invites)
 }
 
 // PersonAccess is a person with what they may view and how they sign in
@@ -228,7 +182,9 @@ func (a *Auth) activeViewer(ctx context.Context, id string) (identity.Person, er
 
 // revokeStored revokes person in the store, inside the transaction ctx
 // carries, and records it: the person, each passkey disabled and each grant
-// ended, by actor.
+// ended, by actor. A disabled passkey takes its approvals not used yet with it,
+// as a removed one does; only the owner's sign any today, so what those hold is
+// left to the job to let go of (Approvals.SettleEnds).
 func (a *Auth) revokeStored(ctx context.Context, actor identity.Actor, person *identity.Person, match identity.GrantMatch) (Revocation, error) {
 	keys, sessions, err := a.store.RevokePerson(ctx, person.ID, a.now().UTC())
 	if errors.Is(err, ErrUnknownPerson) {
@@ -276,7 +232,7 @@ func (a *Auth) storeViewerRegistration(ctx context.Context, c *identity.Ceremony
 		out  Registered
 		made []identity.Grant
 	)
-	err := within(ctx, a.store, func(ctx context.Context) error {
+	err := a.briefly(ctx, func(ctx context.Context) error {
 		actor := identity.Actor{Kind: identity.ActorEnrollmentCode, ID: string(c.EnrollmentCode)}
 		if err := a.enrollViewerRows(ctx, c, actor, person, p); err != nil {
 			return err

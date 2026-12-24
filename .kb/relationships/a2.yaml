@@ -1182,6 +1182,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7854e96d3840
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-request
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:37:06.736Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-308c0a315f4e
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-request
+    to: REQ-identity-approval-changed-content
+    created_at: 2026-12-23T17:37:06.803Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-514d8f67688d
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:47:21.380Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d45c5acdb606
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-approvaltable
+    to: REQ-identity-approval-used-once
+    created_at: 2026-12-23T17:47:21.448Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7916279b382
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-request
+    to: REQ-decision-d276-4-any-change-makes-a-new-request
+    created_at: 2026-12-23T21:40:22.804Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-454110f22aaf
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-connectapi-enrollment-test-testfreshsessionissuesnolink
+    to: TEST-identity-enrollment-connectapi
+    created_at: 2026-12-23T20:45:56.202Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23325bd5f273
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishpasskeyenrollmentrequest-protomessage
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:00:42.899Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0cced8eb0885
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishpasskeyenrollmentrequest-protomessage
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:00:42.916Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fdc206f75aeb
   - type: implements
     from: SYM-m1-fiefs-postgres-save-nums
     to: REQ-fiefs-budget-stored-whole

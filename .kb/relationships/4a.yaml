@@ -1001,13 +1001,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-6dd2fa02b7c9
   - type: executable_for
-    from: SYM-people-internal-views-ui-fakes_test-fakeauth-inviteviewer
-    to: TEST-ui-people
-    created_at: 2026-11-13T22:39:42.588Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d13932217500
-  - type: executable_for
     from: SYM-maintainer-portfolio-connectapi-maintainer-test-maintainer-client
     to: TEST-portfolio-connectapi-maintainer
     created_at: 2026-11-13T21:38:14.383Z
@@ -1280,6 +1273,111 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-be9b96e1bf09
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-finishapproval
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:39:23.832Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fbb35b376425
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-finishapproval
+    to: REQ-identity-approval-owner-passkey-only
+    created_at: 2026-12-23T17:39:23.908Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e720a8122f74
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalending-test-enders-approvalended
+    to: TEST-identity-approval-ending-app
+    created_at: 2026-12-23T20:01:21.871Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ac4527ba8f6
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-finishapproval
+    to: REQ-decision-d244-1-signature-bound-to-the-exact-change
+    created_at: 2026-12-23T21:40:09.815Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ec627be5666
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvalends-approvaltable-oweend
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T22:43:39.595Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47742329bf5a
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvalends-approvaltable-oweend
+    to: TEST-identity-approval-ending-postgres
+    created_at: 2026-12-23T22:43:39.641Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-17f7053ec2ca
+  - type: implements
+    from: SYM-approval-identity-postgres-approvalends-approvaltable-oweend
+    to: REQ-identity-approval-end-stands
+    created_at: 2026-12-23T22:43:39.678Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-485936f8bdf8
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-checkedinvite
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:41:36.111Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36cbadfb4bf8
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-checkedinvite
+    to: REQ-decision-d183-2-a-link-needs-a-signature
+    created_at: 2026-12-23T20:41:36.129Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e0920baef2e
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-checkedinvite
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:41:36.151Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-956d36eb7a51
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-app-enrollment-test-newdevice
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:42:56.989Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca3801b9bfa7
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkrequest-getttl
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:03:29.243Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-950ed91590e2
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkrequest-getttl
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:03:29.274Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2215d7ca8a90
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-listenrollmentlinksresponse-reset
+    to: REQ-identity-unused-links-listed
+    created_at: 2026-12-24T02:37:32.392Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55959ccd8bfa
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-listenrollmentlinksresponse-reset
+    to: TEST-identity-links-api
+    created_at: 2026-12-24T03:03:34.093Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-173ffb109989
   - type: executable_for
     from: SYM-m1-cmd-core-fiefaccount-test-testfirstorderisonthefiefsaccount
     to: TEST-core-fief-accounts

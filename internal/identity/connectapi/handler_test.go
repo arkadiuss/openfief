@@ -60,6 +60,9 @@ func (*sessionStore) Atomically(ctx context.Context, fn func(ctx context.Context
 	return fn(ctx)
 }
 
+// LimitTransaction does nothing: there is no transaction to limit.
+func (*sessionStore) LimitTransaction(context.Context, time.Duration) error { return nil }
+
 func (s *sessionStore) AppendAudit(_ context.Context, e *identity.AuditEntry) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()

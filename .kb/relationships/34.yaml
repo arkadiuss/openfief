@@ -1224,6 +1224,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fa600f2aa20d
+  - type: executable_for
+    from: SYM-approval-cmd-core-approvals-test-testapprovalonarealcore
+    to: TEST-core-approvals
+    created_at: 2026-12-23T18:38:56.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5331c4493d63
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-newapprovalservicehandler
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:55:46.668Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-323bb5d907d7
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-newapprovalservicehandler
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:55:46.715Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c3ab6536e63
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalresponse-descriptor
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T20:42:14.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b2d9a3bfa83
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalresponse-descriptor
+    to: REQ-identity-approval-owner-withdraws
+    created_at: 2026-12-23T20:42:14.503Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4825cf2c143a
+  - type: executable_for
+    from: SYM-enrolsig-internal-views-ui-enrollment-test-fakeauth-finishpasskeyenrollment
+    to: TEST-ui-enrollment
+    created_at: 2026-12-23T20:56:22.688Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d0676bd6fd6
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishenrollmentlinkrequest-getsessiontoken
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:05:11.699Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8373d589fb28
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishenrollmentlinkrequest-getsessiontoken
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:05:11.717Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d538be8c6bf
   - type: specified_by
     from: REQ-execution-owner-settles
     to: SCEN-execution-owner-settles
@@ -1259,6 +1315,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9686e60d3ee9
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable-voidapprovals
+    to: TEST-identity-approval-force-postgres
+    created_at: 2026-12-24T03:57:25.419Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61a215136249
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-approvaltable-voidapprovals
+    to: REQ-identity-shut-out-waits-for-none
+    created_at: 2026-12-24T03:57:25.483Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d896380a060b
   - type: implements
     from: SYM-m1-execution-postgres-store-store-unresolved
     to: REQ-execution-kept-fill-holds-back

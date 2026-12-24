@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d287-3-owners-sale-waits-for-ledger-and-audit-only",
+  "sourceFile": "internal/execution/app/placing.go",
+  "symbol": "Gateway.held",
+  "verdict": "keeps",
+  "note": "The owner's sale still returns with what the audit log said, before the reconciliation is asked. Outside held, one whose earlier request was lost also waits while the broker can't be asked whether it has it, when it couldn't be sent either. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:7d06b5e0fbdc86f8c3f5918612936d58d193e1ab6940038a3fee74cdff50f97e",
+  "codeHash": "sha256:d3b6aac43226c82852bdbe9d434974ae0cd318c33b1901bb3f87c225a61572ab",
+  "startLine": 489,
+  "endLine": 503,
+  "recordedAt": "2026-12-24T11:04:01.240Z"
+}

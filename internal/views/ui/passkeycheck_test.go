@@ -81,7 +81,8 @@ func (f *fakeAuth) SignOutEverywhere(_ context.Context, r *connect.Request[ident
 	f.mu.Lock()
 	f.everywhere = append(f.everywhere, r.Msg.GetSessionToken())
 	f.mu.Unlock()
-	return connect.NewResponse(&identityv1.SignOutEverywhereResponse{RevokedSessions: 3}), nil
+	left := invitesLeft(f)
+	return connect.NewResponse(&identityv1.SignOutEverywhereResponse{RevokedSessions: 3, PendingInvites: int64(len(left)), Invites: left}), nil
 }
 
 // TestPasskeyCheckPrompt checks D-183 in the settings: an action the core
@@ -103,10 +104,6 @@ func TestPasskeyCheckPrompt(t *testing.T) {
 				`action="/access/tokens"`, `name="name" value="nightly"`, `name="days" value="7"`, `name="mcp" value="on"`,
 				`name="grant" value="sleeve:core"`, `name="grant" value="account:` + accountID + `"`, "Creating a script token",
 			},
-		},
-		{
-			name: "enrollment link", post: form("/settings/enrollment-links", "target_origin=https%3A%2F%2Fother.example.com"),
-			fields: []string{`action="/settings/enrollment-links"`, `name="target_origin" value="https://other.example.com"`},
 		},
 		{
 			name: "remove passkey", post: form("/settings/passkeys/pk1/remove", ""),
@@ -139,8 +136,7 @@ func TestPasskeyCheckPrompt(t *testing.T) {
 }
 
 // TestPasskeyCheckRefusals checks that a passkey check needs the owner's
-// session, and that adding a passkey from a session tells the page's
-// script to run a check first.
+// session and a ceremony of its own.
 func TestPasskeyCheckRefusals(t *testing.T) {
 	t.Parallel()
 	h := newHarness(t)
@@ -151,14 +147,6 @@ func TestPasskeyCheckRefusals(t *testing.T) {
 	wantStatus(t, rec, http.StatusForbidden)
 	rec = h.serve(t, withSession(request(http.MethodPost, "/passkey-check/finish", `{"ceremonyId":"c-login","credential":"{}"}`), ownerSession))
 	wantStatus(t, rec, http.StatusBadRequest)
-
-	rec = h.serve(t, withSession(request(http.MethodPost, "/enroll/begin", `{}`), ownerSession))
-	wantStatus(t, rec, http.StatusForbidden)
-	wantBody(t, rec, `"passkeyCheck":true`)
-	h.auth.locked(func() { h.auth.checked = true })
-	rec = h.serve(t, withSession(request(http.MethodPost, "/enroll/begin", `{}`), ownerSession))
-	wantStatus(t, rec, http.StatusOK)
-	wantNoBody(t, rec, "passkeyCheck")
 }
 
 // TestRemovePasskeySignsOut checks that removing the passkey that signed in
@@ -184,6 +172,7 @@ func TestRemovePasskeySignsOut(t *testing.T) {
 func TestSignOutEverywhere(t *testing.T) {
 	t.Parallel()
 	h := newHarness(t)
+	h.auth.cancelledInvites = []string{pendingInvite}
 	rec := h.serve(t, withSession(request(http.MethodGet, "/settings", ""), ownerSession))
 	wantBody(t, rec, "Sign out everywhere", `name="everywhere" value="yes"`)
 	rec = h.serve(t, withSession(form("/logout", "everywhere=yes"), ownerSession))
@@ -204,5 +193,46 @@ func TestSignOutEverywhere(t *testing.T) {
 	wantStatus(t, rec, http.StatusForbidden)
 	if c := responseCookie(rec); c != nil {
 		t.Errorf("a refused sign-out everywhere dropped the cookie: %v", c)
+	}
+}
+
+// TestSignOutEverywhereListsWhatIsLeft checks that the page after signing out
+// everywhere lists each viewer's invitation that can still be used, by who it is for
+// and when it ends, with no link and nothing that acts on it, and that it is
+// the plain login page when none is left.
+func TestSignOutEverywhereListsWhatIsLeft(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	rec := h.serve(t, withSession(form("/logout", "everywhere=yes"), ownerSession))
+	wantStatus(t, rec, http.StatusOK)
+	wantBody(t, rec, "You are signed out everywhere", "Invitations still open", "Dana", "2026-03-02 12:30 UTC", "Sign in with passkey", "data-offline-wipe")
+	wantNoBody(t, rec, "#code=", pendingInvite, "Cancel invitation", "Settings")
+	if c := responseCookie(rec); c == nil || c.MaxAge >= 0 {
+		t.Errorf("the session cookie stays: %v", c)
+	}
+	rec = h.serve(t, request(http.MethodGet, "/login", ""))
+	wantNoBody(t, rec, "Invitations still open", "Dana")
+
+	h.auth.cancelledInvites = []string{pendingInvite}
+	rec = h.serve(t, withSession(form("/logout", "everywhere=yes"), ownerSession))
+	wantStatus(t, rec, http.StatusSeeOther)
+	if to := rec.Header().Get("Location"); to != "/login" {
+		t.Errorf("signing out everywhere with no invitation left goes to %q, want /login", to)
+	}
+}
+
+// TestOpeningLogoutSignsNobodyOut checks that asking for /logout, as somebody does who
+// opens the address of the page that lists the invitations left, only leads to the
+// login page: the core is asked for nothing and the cookie stays.
+func TestOpeningLogoutSignsNobodyOut(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	rec := h.serve(t, withSession(request(http.MethodGet, "/logout", ""), ownerSession))
+	wantStatus(t, rec, http.StatusSeeOther)
+	if to := rec.Header().Get("Location"); to != "/login" {
+		t.Errorf("GET /logout goes to %q, want /login", to)
+	}
+	if len(h.auth.everywhere) != 0 || responseCookie(rec) != nil {
+		t.Errorf("GET /logout signed out %v and set the cookie %v, want neither", h.auth.everywhere, responseCookie(rec))
 	}
 }

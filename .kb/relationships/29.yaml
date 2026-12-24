@@ -1336,6 +1336,83 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d19c0d37be59
+  - type: covered_by
+    from: SYM-approval-identity-approval-approvalstate
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T17:12:44.334Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69030dc097ab
+  - type: implements
+    from: SYM-approval-identity-approval-approvalstate
+    to: REQ-identity-approval-used-once
+    created_at: 2026-12-23T17:12:44.537Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b87cb3587f11
+  - type: covered_by
+    from: SYM-approval-identity-connectapi-approvals-pbapprovalstates
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:37:02.562Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68d2abbc28c6
+  - type: implements
+    from: SYM-approval-identity-connectapi-approvals-pbapprovalstates
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:37:02.688Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffa85c8251ee
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-unimplementedapprovalservicehandler-getapproval
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:56:05.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e712e95f2f5b
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-unimplementedapprovalservicehandler-getapproval
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:56:05.843Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36b7e8fcd69c
+  - type: executable_for
+    from: SYM-approval-cmd-core-approvals-test-letgo-approvalended
+    to: TEST-core-approvals
+    created_at: 2026-12-23T20:04:14.038Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26bb2d798753
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalcontainment-test-brokenenders
+    to: TEST-identity-approval-containment-app
+    created_at: 2026-12-23T22:37:45.044Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42eb997e843d
+  - type: verified_by
+    from: SCEN-identity-approval-taker-limit
+    to: TEST-identity-approval-taker-limit-app
+    created_at: 2026-12-23T23:41:44.989Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9e92a12db43
+  - type: verified_by
+    from: SCEN-identity-approval-taker-limit
+    to: TEST-identity-approval-taker-limit-postgres
+    created_at: 2026-12-23T23:41:45.078Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-936c19ca30f0
+  - type: executable_for
+    from: SYM-approval-identity-webauthn-signature-test-signer-challenges
+    to: TEST-identity-signature-separation-webauthn
+    created_at: 2026-12-24T00:08:35.879Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10663e443dfe
   - type: implements
     from: SYM-m1-fiefs-app-fiefs-fiefs-connection
     to: REQ-fiefs-flows-and-decisions-kept

@@ -1441,3 +1441,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2de320d411f9
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalends-askender
+    to: TEST-identity-approval-containment-app
+    created_at: 2026-12-23T22:39:49.991Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4cc4d6faa97
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalends-askender
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T22:39:50.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b0dd5d4d045
+  - type: implements
+    from: SYM-approval-identity-app-approvalends-askender
+    to: REQ-identity-approval-end-stands
+    created_at: 2026-12-23T22:39:50.068Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d0a7cac6784
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentrequest-getceremonyid
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:59:06.874Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85b142c7ee25
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentrequest-getceremonyid
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:59:06.893Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e86cea70874

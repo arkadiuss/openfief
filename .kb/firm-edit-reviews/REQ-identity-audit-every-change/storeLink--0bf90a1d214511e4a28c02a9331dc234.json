@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-audit-every-change",
+  "sourceFile": "internal/identity/app/owner.go",
+  "symbol": "storeLink",
+  "verdict": "keeps",
+  "note": "It still writes the entry in the transaction that stores the link, and names the passkey that signed it as well. Agent's review, not shown to the author.",
+  "statementHash": "sha256:76bda3d68b663230d6c32dc1fc9044d5b5901518976a1dc3b8395be0cced9c11",
+  "codeHash": "sha256:8f1c214d41367ee599379fbab0026ed4313f28993cdf486afc09c4166a24941d",
+  "startLine": 229,
+  "endLine": 247,
+  "recordedAt": "2026-12-24T02:43:05.363Z"
+}

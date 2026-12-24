@@ -1287,6 +1287,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2288a73411ff
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvaltaking-test-approvalworld-killfirst
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-23T18:24:40.042Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c530d00adf0
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-denyapprovalresponse-getapproval
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:54:29.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9a7c08cb4ac
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-denyapprovalresponse-getapproval
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:54:29.632Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14ead359c1fe
+  - type: executable_for
+    from: SYM-approval-identity-approval-test-testcontentthatmisleads
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T19:44:08.981Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b810ba76d730
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalrequest-protomessage
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T20:40:59.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54184950aecc
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalrequest-protomessage
+    to: REQ-identity-approval-owner-withdraws
+    created_at: 2026-12-23T20:40:59.865Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48b09a70fb52
+  - type: covered_by
+    from: SYM-enrolsig-internal-views-ui-enrollment-server-finishlink
+    to: TEST-ui-enrollment
+    created_at: 2026-12-23T20:55:54.548Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe449c89c2a2
+  - type: implements
+    from: SYM-enrolsig-internal-views-ui-enrollment-server-finishlink
+    to: REQ-ui-signature-pages
+    created_at: 2026-12-23T20:55:54.565Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da0bb7529bcf
   - type: implements
     from: SYM-m1-fiefs-pricing-quote
     to: REQ-decision-d278-1-latest-quote-is-the-latest-price

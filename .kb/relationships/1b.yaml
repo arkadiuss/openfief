@@ -1182,3 +1182,94 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4634d0383f2a
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-openapproval
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:38:56.628Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81aaa913ede1
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-openapproval
+    to: REQ-identity-approval-owner-passkey-only
+    created_at: 2026-12-23T17:38:56.748Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8cfca8c71f4a
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvals-test-consumerdb-exec
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:49:12.677Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-202664cb0304
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalresponse-getceremonyid
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:49:58.804Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6aa0b32e09f
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalresponse-getceremonyid
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:49:58.865Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7cbd1f71e3ac
+  - type: executable_for
+    from: SYM-approval-cmd-core-approvals-test-testendsreachthecontextonarealcore
+    to: TEST-core-approvals
+    created_at: 2026-12-23T20:04:24.200Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a71c8fd7c283
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-approvalpage
+    to: TEST-identity-approval-list-app
+    created_at: 2026-12-23T20:31:30.698Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed51ecf4eb90
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-approvalpage
+    to: REQ-identity-approval-requests-bounded
+    created_at: 2026-12-23T20:31:30.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-789e542052d6
+  - type: specified_by
+    from: REQ-identity-audit-chain-verify
+    to: SCEN-e2e-upgrade-audit-chain-verifies
+    created_at: 2026-12-23T22:10:14.365Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f49e9fcb8ef8
+  - type: covered_by
+    from: SYM-approval-identity-app-approvaltries-callbacksof
+    to: TEST-identity-callbacks-app
+    created_at: 2026-12-24T03:55:35.579Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d43e76ff94a0
+  - type: implements
+    from: SYM-approval-identity-app-approvaltries-callbacksof
+    to: REQ-identity-approval-calls-bounded
+    created_at: 2026-12-24T03:55:35.625Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-553070a5d6b6
+  - type: covered_by
+    from: SYM-approval-identity-app-approvaltries-callbacks-await
+    to: TEST-identity-callbacks-app
+    created_at: 2026-12-24T03:56:19.300Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3cbd04f08936
+  - type: implements
+    from: SYM-approval-identity-app-approvaltries-callbacks-await
+    to: REQ-identity-approval-calls-bounded
+    created_at: 2026-12-24T03:56:19.359Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ceee422c5f1

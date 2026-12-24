@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d183-2-enrolling-needs-a-signature",
+  "sourceFile": "internal/identity/app/enrollment.go",
+  "symbol": "Auth.sessionCeremony",
+  "verdict": "keeps",
+  "note": "Still ties the ceremony to its kind, host and session with a five-minute end. Merged as the enrollment branch has it, next to approvals. Agent's review, not shown to the author.",
+  "statementHash": "sha256:4b0a7f5f6311fb5ed1d5306b5e92f53d064a62818d237430ce9bb811333c31ea",
+  "codeHash": "sha256:52351cb10591b82ae4951441550147d9e929beae29812561a90e32a223151f7f",
+  "startLine": 516,
+  "endLine": 524,
+  "recordedAt": "2026-12-24T00:34:20.994Z"
+}

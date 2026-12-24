@@ -105,7 +105,13 @@ func (m *authzMonitor) startProbe() {
 		return
 	}
 	go func() {
-		defer m.probing.Store(false)
+		defer func() {
+			m.probing.Store(false)
+			// An outage that began while this probe was ending found it still running.
+			if m.state.Load() == authzUnavailable && m.probeCtx.Err() == nil {
+				m.startProbe()
+			}
+		}()
 		t := time.NewTicker(m.every)
 		defer t.Stop()
 		for m.state.Load() == authzUnavailable {

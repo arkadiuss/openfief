@@ -140,6 +140,39 @@ jobs:
       - name: task test:pg
         run: task test:pg
 
+  test-pg-18:
+    # The same tests on the PostgreSQL that the install runs (deploy/database). The runner image has only 16, which
+    # knows no transaction_timeout, so approvals' time limits are tested in full only here.
+    name: task test:pg on PostgreSQL 18
+    needs: plan
+    if: needs.plan.outputs.code == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    services:
+      postgres:
+        image: postgres:18.7@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
+        env:
+          POSTGRES_USER: openfief
+          POSTGRES_DB: postgres
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_INITDB_ARGS: --locale=C --encoding=UTF8 -c fsync=off -c synchronous_commit=off -c full_page_writes=off
+        ports:
+          - 127.0.0.1:5432:5432
+        options: --health-cmd "pg_isready -U openfief" --health-interval 2s --health-timeout 5s --health-retries 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          tools: 'false'
+      - name: task test:pg
+        run: task test:pg
+        env:
+          OPENFIEF_PG_DSN: host=127.0.0.1 user=openfief dbname=postgres sslmode=disable
+
   test-race:
     # The Go tests of the packages that run goroutines, under the race detector (task test:race): the egress proxy,
     # the operator, ingest/app, identity, modelrouter, fiefs, execution, and with a throwaway PostgreSQL valuation/postgres and cmd/core.

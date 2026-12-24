@@ -1715,9 +1715,58 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-964321c118f6
   - type: executable_for
+    from: SYM-approval-identity-app-approvals-test-testnewrequestsupersedes
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:44:05.824Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-965c5c23d999
+  - type: executable_for
+    from: SYM-approval-cmd-core-approvals-test-owingexpirer-expiredue
+    to: TEST-core-approvals
+    created_at: 2026-12-23T22:37:10.248Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2fe0a6691182
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentresponse-reset
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:59:28.729Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d97b188a174a
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentresponse-reset
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:59:28.754Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89e52d864c73
+  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-voided-test-testremovedpasskeyvoidsitsapprovals
     to: TEST-core-voided-approvals
     created_at: 2026-12-23T22:08:29.342Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d090fe45d1e7
+  - type: covered_by
+    from: SYM-approval-identity-enrollment-enrollmentcode-ownersown
+    to: TEST-identity-unused-links
+    created_at: 2026-12-24T02:07:08.854Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6bd47e3e70e6
+  - type: implements
+    from: SYM-approval-identity-enrollment-enrollmentcode-ownersown
+    to: REQ-identity-unused-links-end
+    created_at: 2026-12-24T02:07:09.045Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b99bf61e578e
+  - type: executable_for
+    from: SYM-approval-identity-postgres-enrollmentlinks-test-signins
+    to: TEST-identity-unused-links-postgres
+    created_at: 2026-12-24T05:22:27.910Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ae9872cc5ed

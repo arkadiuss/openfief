@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d183-2-a-link-needs-a-signature",
+  "sourceFile": "internal/identity/app/enrollment.go",
+  "symbol": "NewLink",
+  "verdict": "keeps",
+  "note": "What the owner asks for, before anything is signed. Merged as the enrollment branch has it, next to approvals. Agent's review, not shown to the author.",
+  "statementHash": "sha256:dace1380c3f6fcdb95a0dbbd190edfa18de7b953535ac7e7a84102edad886c29",
+  "codeHash": "sha256:3a74bd76376ea6f5e14db87b9b32c59b475a3f4a37a28d1a6aa4bb955d31502d",
+  "startLine": 196,
+  "endLine": 206,
+  "recordedAt": "2026-12-24T00:34:20.994Z"
+}

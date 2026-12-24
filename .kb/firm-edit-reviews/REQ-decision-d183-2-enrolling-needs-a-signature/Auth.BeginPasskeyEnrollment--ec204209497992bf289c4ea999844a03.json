@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d183-2-enrolling-needs-a-signature",
+  "sourceFile": "internal/identity/app/enrollment.go",
+  "symbol": "Auth.BeginPasskeyEnrollment",
+  "verdict": "keeps",
+  "note": "Only has the browser create the key, and needs an owner's passkey on the host first. Merged as the enrollment branch has it, next to approvals. Agent's review, not shown to the author.",
+  "statementHash": "sha256:4b0a7f5f6311fb5ed1d5306b5e92f53d064a62818d237430ce9bb811333c31ea",
+  "codeHash": "sha256:ae435322554fdb91de87ea6de62f33d1c9c50a5bac3f54524f1118d81f3fc806",
+  "startLine": 81,
+  "endLine": 100,
+  "recordedAt": "2026-12-24T00:34:20.994Z"
+}

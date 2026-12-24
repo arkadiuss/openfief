@@ -1162,6 +1162,62 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-9a93d29ff444
   - type: executable_for
+    from: SYM-approval-identity-webauthn-approval-test-approvalrequest
+    to: TEST-identity-approval-webauthn
+    created_at: 2026-12-23T17:34:42.465Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9689d0619f24
+  - type: executable_for
+    from: SYM-approval-identity-app-approvaltaking-test-testtakeractswiththeapproval
+    to: TEST-identity-approval-taking-app
+    created_at: 2026-12-23T18:21:47.604Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3929ecd407f
+  - type: executable_for
+    from: SYM-approval-identity-app-approvallist-test-testpendingrequestsarebounded
+    to: TEST-identity-approval-list-app
+    created_at: 2026-12-23T20:32:35.532Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f87b68985c85
+  - type: specified_by
+    from: REQ-decision-d244-3-approvals-expire
+    to: SCEN-identity-approval-expires
+    created_at: 2026-12-23T21:39:48.264Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e73416ab912
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-finishpasskeyenrollment
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:40:51.702Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96dff1a8f3b9
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-finishpasskeyenrollment
+    to: REQ-decision-d183-2-enrolling-needs-a-signature
+    created_at: 2026-12-23T20:40:51.718Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de959c851eb3
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-finishpasskeyenrollment
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:40:51.736Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4b8418bc2bb
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-finishpasskeyenrollment
+    to: REQ-decision-d183-3-no-way-in-without-a-tap
+    created_at: 2026-12-23T20:40:51.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99a619131996
+  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-unreadable-test-ledgerfixture-wantrepeated
     to: TEST-core-budget-ledger
     created_at: 2026-12-23T16:58:29.272Z
@@ -1176,12 +1232,26 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-1c14dfcb5f44
   - type: executable_for
+    from: SYM-approval-identity-app-callbacks-test-inflight-enter
+    to: TEST-identity-callbacks-app
+    created_at: 2026-12-24T03:58:06.956Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcfdd9fcf2c1
+  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-keptfills-test-testfillunderatakenidiskeptwhateverelseiswrong
     to: TEST-core-budget-ledger
     created_at: 2026-12-24T01:27:27.014Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e06b7feb4b2c
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalforce-test-testlimitcountsfromnow
+    to: TEST-identity-approval-force-postgres
+    created_at: 2026-12-24T08:04:04.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1887adbecf56
   - type: executable_for
     from: SYM-m1-cmd-core-fiefaccount-test-ledgerfixture-lowerstodraftonly
     to: TEST-core-fief-accounts

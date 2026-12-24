@@ -1105,3 +1105,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a348f09eda1a
+  - type: executable_for
+    from: SYM-approval-identity-app-approvals-test-approvalfixture-approvalentries
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:42:25.992Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f811a568e8e
+  - type: covered_by
+    from: SYM-approval-identity-app-approvaltaking-auth-endapproval
+    to: TEST-identity-approval-taking-app
+    created_at: 2026-12-23T18:20:49.721Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c8cd3a3f45b
+  - type: implements
+    from: SYM-approval-identity-app-approvaltaking-auth-endapproval
+    to: REQ-identity-approval-rules-checked-again
+    created_at: 2026-12-23T18:20:49.781Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8be3293fe494
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-reset
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:42:50.609Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2347591a3827
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-reset
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:42:50.665Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af496a077232
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalnottaken-getreason
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:52:55.449Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ec1d14b2712
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalnottaken-getreason
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:52:55.542Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-824e8259d63b

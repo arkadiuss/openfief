@@ -1658,6 +1658,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0e7eb494682b
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalrequest-protomessage
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:48:30.718Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-096358cacd95
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalrequest-protomessage
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:48:30.851Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf41c19ffa2b
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvallist-test-approvalworld-usesunderlock
+    to: TEST-identity-approval-list-postgres
+    created_at: 2026-12-23T20:35:26.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07d42c24ac44
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-unimplementedapprovalservicehandler-withdrawapproval
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T20:43:06.219Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35dd9eaac11b
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-unimplementedapprovalservicehandler-withdrawapproval
+    to: REQ-identity-approval-owner-withdraws
+    created_at: 2026-12-23T20:43:06.379Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51acf9db40ac
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-app-enrollment-test-signatures
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:44:17.357Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edd4cbe8a274
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-identityv1connect-auth-connect-authserviceclient-beginenrollmentlink
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:06:30.441Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-734cd6db546e
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-identityv1connect-auth-connect-authserviceclient-beginenrollmentlink
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:06:30.465Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-163d90bac7aa
   - type: executable_for
     from: SYM-m1-execution-routing-test-testsecondcheckisforapprovedintentsalone
     to: TEST-execution-routing

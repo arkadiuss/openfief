@@ -5,10 +5,8 @@ import (
 	"net/url"
 	"slices"
 	"strconv"
-	"time"
 
 	"connectrpc.com/connect"
-	"google.golang.org/protobuf/types/known/durationpb"
 
 	identityv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/identity/v1"
 	viewsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1"
@@ -79,7 +77,7 @@ type lifetime struct {
 
 // inviteForm is the form that invites a viewer: the name, the grants and the
 // link's lifetime, as the owner filled them when the core refused them, and,
-// once the core issued the link, the link, shown this once.
+// once the owner signed it, the link, shown this once.
 type inviteForm struct {
 	Name    string
 	Minutes string
@@ -87,10 +85,8 @@ type inviteForm struct {
 	// Choices are the grants form's boxes; Lifetimes the link's choices.
 	Choices   grantChoices
 	Lifetimes []lifetime
-	// Link is the enrollment link just issued, and LinkName the viewer it is
-	// for.
-	Link     *identityv1.InviteViewerResponse
-	LinkName string
+	// Link is the enrollment link just issued.
+	Link *identityv1.FinishEnrollmentLinkResponse
 }
 
 // peopleRoutes maps the People section's forms, every one the owner's.
@@ -98,6 +94,7 @@ func (s *server) peopleRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("POST "+accessPath+"/people", s.withOwner(s.inviteViewer))
 	mux.HandleFunc("POST "+accessPath+"/people/{id}/revoke", s.withOwner(s.revokePerson))
 	mux.HandleFunc("POST "+accessPath+"/people/{id}/grants", s.withOwner(s.updatePersonGrants))
+	mux.HandleFunc("POST "+issueInvitePath, s.withOwner(s.issueInvite))
 	mux.HandleFunc("POST "+accessPath+"/invites/{id}/cancel", s.withOwner(s.cancelInvite))
 }
 
@@ -191,10 +188,8 @@ func selectLifetime(choices []lifetime, posted string) []lifetime {
 	return choices
 }
 
-// inviteViewer invites a viewer with the name and the grants chosen on the form
-// (InviteViewer) and shows the one-time enrollment link with its expiry, this
-// once: the core keeps only a hash of its code. The core needs a recent passkey
-// check for it (D-183), which the page then asks for and posts the form again.
+// inviteViewer reads the invitation of a viewer, with the name, the grants and
+// the lifetime chosen on the form, and asks the owner to sign it (beginInvite).
 func (s *server) inviteViewer(w http.ResponseWriter, r *http.Request, sess session) {
 	if err := r.ParseForm(); err != nil {
 		s.errorPage(w, r, http.StatusBadRequest, "The form is malformed.")
@@ -215,35 +210,7 @@ func (s *server) inviteViewer(w http.ResponseWriter, r *http.Request, sess sessi
 		s.errorPage(w, r, http.StatusBadRequest, "The form is malformed.")
 		return
 	}
-	resp, err := s.auth.InviteViewer(r.Context(), connect.NewRequest(&identityv1.InviteViewerRequest{
-		Origin: sess.Origin, SessionToken: sess.Token, Name: posted.Name, Grants: targets,
-		Ttl: durationpb.New(time.Duration(minutes) * time.Minute),
-	}))
-	if err != nil {
-		s.inviteFailed(w, r, sess, err, &posted)
-		return
-	}
-	s.renderAccess(w, r, sess, http.StatusOK, &accessData{Invite: inviteForm{Link: resp.Msg, LinkName: posted.Name}})
-}
-
-// inviteFailed answers an invitation the core did not make: for want of a
-// recent passkey check (D-183), the page with the action to confirm and post
-// again; for any other refusal, the page with the core's reason and the form as
-// the owner filled it.
-func (s *server) inviteFailed(w http.ResponseWriter, r *http.Request, sess session, err error, posted *inviteForm) {
-	switch {
-	case passkeyCheckRequired(err):
-		fields := slices.Concat([]formField{{Name: nameField, Value: posted.Name}, {Name: "minutes", Value: posted.Minutes}}, postedFields(r, grantField))
-		s.renderAccess(w, r, sess, http.StatusForbidden, &accessData{
-			PasskeyCheck: &pendingAction{What: "Inviting a viewer", Action: r.URL.Path, Fields: fields}, Invite: *posted,
-		})
-	default:
-		if status, refused := refusalStatus(connect.CodeOf(err)); refused {
-			s.renderAccess(w, r, sess, status, &accessData{Error: connectMessage(err), Invite: *posted})
-			return
-		}
-		s.coreFailed(w, r, "InviteViewer", err)
-	}
+	s.beginInvite(w, r, sess, &posted, targets, minutes)
 }
 
 // revokePerson revokes a viewer (RevokePerson) after the owner confirmed: the

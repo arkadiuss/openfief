@@ -1280,6 +1280,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-64e23b3de785
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-protomessage
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:43:07.407Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a855dac3bfa
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-protomessage
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:43:07.546Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-493711a06977
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvaltaking-test-approvalworld-holdchain
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-23T19:45:35.925Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ae1fb6c91b8
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-signouteverywhereresponse-getwithdrawnapprovals
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T20:42:44.939Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e6ae629cabf
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-signouteverywhereresponse-getwithdrawnapprovals
+    to: REQ-identity-approval-owner-withdraws
+    created_at: 2026-12-23T20:42:45.101Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9d7c6bd0bdb
+  - type: executable_for
+    from: SYM-enrolsig-cmd-core-newpasskeys-test-readnotices
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:36:52.435Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48176caa76ad
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-kills-test-testoverlappingkillsareindependent
     to: TEST-core-budget-ledger

@@ -15,6 +15,11 @@ import (
 
 func (*sessionStore) SaveCeremony(context.Context, *identity.Ceremony) error { return nil }
 
+// PendingCodes finds none: this store keeps no enrollment codes.
+func (*sessionStore) PendingCodes(context.Context, time.Time) ([]identity.EnrollmentCode, error) {
+	return nil, nil
+}
+
 func (s *sessionStore) RevokeSessions(_ context.Context, at time.Time) (int, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -35,8 +40,21 @@ func (s *sessionStore) RevokeSessions(_ context.Context, at time.Time) (int, err
 // returns its token.
 func staleOwnerSession(t *testing.T, store *sessionStore) string {
 	t.Helper()
-	at := time.Date(2026, 10, 28, 11, 0, 0, 0, time.UTC)
-	s, err := identity.NewSession("0123456789abcdef", identity.AuthenticatorPasskey, identity.SessionScopeOwner, "localhost", at,
+	return plantedOwnerSession(t, store, "0123456789abcdef", time.Date(2026, 10, 28, 11, 0, 0, 0, time.UTC))
+}
+
+// freshOwnerSession is staleOwnerSession for one that signed in a second ago:
+// its passkey check is recent.
+func freshOwnerSession(t *testing.T, store *sessionStore) string {
+	t.Helper()
+	return plantedOwnerSession(t, store, "fedcba9876543210", time.Date(2026, 10, 28, 11, 59, 59, 0, time.UTC))
+}
+
+// plantedOwnerSession plants in store the owner session id that a passkey
+// signed in at at, and returns its token.
+func plantedOwnerSession(t *testing.T, store *sessionStore, id identity.SessionID, at time.Time) string {
+	t.Helper()
+	s, err := identity.NewSession(id, identity.AuthenticatorPasskey, identity.SessionScopeOwner, "localhost", at,
 		identity.DefaultSessionPolicy())
 	if err != nil {
 		t.Fatalf("NewSession: %v", err)
@@ -85,14 +103,8 @@ func TestPasskeyCheckOverConnect(t *testing.T) {
 	token := staleOwnerSession(t, store)
 	_, err := c.CreateScriptToken(ctx, connect.NewRequest(&identityv1.CreateScriptTokenRequest{Origin: local, SessionToken: token, Name: "x"}))
 	wantPasskeyCheck(t, "CreateScriptToken", err)
-	_, err = c.CreateEnrollmentLink(ctx, connect.NewRequest(&identityv1.CreateEnrollmentLinkRequest{Origin: local, SessionToken: token}))
-	wantPasskeyCheck(t, "CreateEnrollmentLink", err)
 	_, err = c.RemovePasskey(ctx, connect.NewRequest(&identityv1.RemovePasskeyRequest{Origin: local, SessionToken: token, PasskeyId: "AQID"}))
 	wantPasskeyCheck(t, "RemovePasskey", err)
-	_, err = c.BeginRegistration(ctx, connect.NewRequest(&identityv1.BeginRegistrationRequest{
-		Origin: local, Authorization: &identityv1.BeginRegistrationRequest_SessionToken{SessionToken: token},
-	}))
-	wantPasskeyCheck(t, "BeginRegistration", err)
 
 	begun, err := c.BeginPasskeyCheck(ctx, connect.NewRequest(&identityv1.BeginPasskeyCheckRequest{Origin: local, SessionToken: token}))
 	if err != nil || begun.Msg.GetCeremonyId() == "" || begun.Msg.GetOptionsJson() == "" {

@@ -2,6 +2,7 @@ package main
 
 import (
 	"errors"
+	"strconv"
 	"strings"
 	"sync"
 	"testing"
@@ -132,31 +133,40 @@ func TestGrowingShortageSuspends(t *testing.T) {
 	f.wantFief(t, "fief-1", fiefs.StateSuspended, fiefs.SuspensionReconciliation)
 }
 
-// TestShortageSuspendsThoughComparisonsFail has every second run fail to reach the broker
-// while a fief is short: the fief is suspended as soon as without that.
+// TestShortageSuspendsThoughComparisonsFail has one run or three fail to reach the broker
+// for each that does while a fief is short: the fief is suspended as soon as without that,
+// since no comparison is older than it may be.
 func TestShortageSuspendsThoughComparisonsFail(t *testing.T) {
 	t.Parallel()
-	f := newGatewayFixture(t)
-	f.params.Patience.Confirm = 5 * time.Minute
-	f.replica = f.newReplica(t)
-	f.ledgerFixture.ledger = f.replica.ledger
-	f.holds(t)
-	f.ownerTrades(t, execution.SideSell, 4)
-	f.clock.pass(time.Minute)
-	f.run(t)
-	f.wantFindings(t, "missing_units fief-1 10/6")
-	for range 15 {
-		f.wantFief(t, "fief-1", fiefs.StateActive, "")
-		f.conn.Disconnect()
-		f.clock.pass(10 * time.Second)
-		if err := f.gateway.Run(t.Context()); !errors.Is(err, brokertest.ErrDisconnected) {
-			t.Errorf("running while disconnected: %v, want ErrDisconnected", err)
-		}
-		f.conn.Reconnect()
-		f.clock.pass(10 * time.Second)
-		f.run(t)
+	for _, fails := range []int{1, 3} {
+		t.Run(strconv.Itoa(fails)+" fail for each good one", func(t *testing.T) {
+			t.Parallel()
+			const suspends = 12 * time.Minute
+			f := newGatewayFixture(t)
+			f.params.Patience.Confirm = suspends
+			f.replica = f.newReplica(t)
+			f.ledgerFixture.ledger = f.replica.ledger
+			f.holds(t)
+			f.ownerTrades(t, execution.SideSell, 4)
+			f.clock.pass(time.Minute)
+			f.run(t)
+			f.wantFindings(t, "missing_units fief-1 10/6")
+			for after := time.Duration(0); after < suspends; after += time.Duration(fails+1) * 30 * time.Second {
+				f.wantFief(t, "fief-1", fiefs.StateActive, "")
+				f.conn.Disconnect()
+				for range fails {
+					f.clock.pass(30 * time.Second)
+					if err := f.gateway.Run(t.Context()); !errors.Is(err, brokertest.ErrDisconnected) {
+						t.Errorf("running while disconnected: %v, want ErrDisconnected", err)
+					}
+				}
+				f.conn.Reconnect()
+				f.clock.pass(30 * time.Second)
+				f.run(t)
+			}
+			f.wantFief(t, "fief-1", fiefs.StateSuspended, fiefs.SuspensionReconciliation)
+		})
 	}
-	f.wantFief(t, "fief-1", fiefs.StateSuspended, fiefs.SuspensionReconciliation)
 }
 
 // TestDifferenceOfAMomentSuspendsNobody has units gone in one comparison and

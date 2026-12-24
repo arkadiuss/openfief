@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-sign-out-everywhere",
+  "sourceFile": "internal/identity/app/auth.go",
+  "symbol": "Auth.SignOutEverywhere",
+  "verdict": "keeps",
+  "note": "It still revokes every session in one step and cancels the owner's unused links. It now returns the viewers' invitations it leaves, not only their number. Agent's review, not shown to the author.",
+  "statementHash": "sha256:d59498317ba4ff0303794934cd9ea4f3bfd5ef84c475c4060e5ebd1ed57f92da",
+  "codeHash": "sha256:b07f409a445176b64f2e5ad75ff76c675049874543cfb139da5e6a769f2bc8b8",
+  "startLine": 287,
+  "endLine": 320,
+  "recordedAt": "2026-12-24T08:30:52.359Z"
+}
