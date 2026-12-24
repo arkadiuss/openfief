@@ -1308,3 +1308,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-995d073f94df
+  - type: covered_by
+    from: SYM-approval-identity-connectapi-people-pbinvites
+    to: TEST-identity-links-api
+    created_at: 2026-12-24T08:21:13.327Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e22bb750205c
+  - type: implements
+    from: SYM-approval-identity-connectapi-people-pbinvites
+    to: REQ-ui-sign-out-says-invites
+    created_at: 2026-12-24T08:21:13.390Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24621c2e6813

@@ -215,7 +215,7 @@ func (s *authService) SignOutEverywhere(ctx context.Context, req *connect.Reques
 		return nil, s.fail(ctx, err)
 	}
 	return connect.NewResponse(&identityv1.SignOutEverywhereResponse{
-		RevokedSessions: int64(done.Sessions), WithdrawnApprovals: int64(done.Approvals), PendingInvites: int64(done.Invites),
+		RevokedSessions: int64(done.Sessions), WithdrawnApprovals: int64(done.Approvals), PendingInvites: int64(len(done.Invites)), Invites: pbInvites(done.Invites),
 	}), nil
 }
 

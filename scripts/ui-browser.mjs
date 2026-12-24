@@ -1113,6 +1113,12 @@ async function people(browser) {
   body = await page.textContent('body');
   check(body.includes('Revoke Alice?') && body.includes('Yes, revoke Alice'), 'people: Revoke did not ask for a confirmation');
   await page.screenshot({ path: path.join(out, 'phone360-light-people-revoke.png'), fullPage: true });
+  await page.goto(base + '/settings', { waitUntil: 'networkidle' });
+  await Promise.all([page.waitForURL('**/logout'), page.click('form:has(input[name="everywhere"]) button')]);
+  body = await page.textContent('#invites-left-title ~ .table');
+  check(body.includes('Dana') && body.includes('UTC') && !body.includes('#code='), 'people: signing out everywhere does not list the invitation still open, or shows its link');
+  check(await sideways(page) <= 0, 'people: the invitations still open scroll the page sideways at 360 px');
+  await page.screenshot({ path: path.join(out, 'phone360-light-signed-out-everywhere.png'), fullPage: true });
   await ctx.close();
 }
 

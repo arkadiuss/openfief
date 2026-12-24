@@ -5,6 +5,7 @@ import (
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 	"time"
 
@@ -203,4 +204,28 @@ func TestListAndCancelInvites(t *testing.T) {
 	if got := s.store.audit[len(s.store.audit)-1]; got.Action != identity.ActionEnrollmentLinkCancelled || got.Outcome != identity.OutcomeOK {
 		t.Errorf("last audit entry = %+v, want the cancellation", got)
 	}
+}
+
+// TestSignOutEverywhereReturnsTheInvitesLeft checks that signing out everywhere
+// answers with exactly what ListInvites did in the session it ended, and nothing in
+// it is a link.
+func TestSignOutEverywhereReturnsTheInvitesLeft(t *testing.T) {
+	t.Parallel()
+	s := newInvitesServed(t)
+	listed, err := s.client.ListInvites(t.Context(), connect.NewRequest(&identityv1.ListInvitesRequest{Origin: local, SessionToken: s.token}))
+	if err != nil || len(listed.Msg.GetInvites()) != 2 {
+		t.Fatalf("ListInvites = %v, %v; want 2", listed, err)
+	}
+	out, err := s.client.SignOutEverywhere(t.Context(), connect.NewRequest(&identityv1.SignOutEverywhereRequest{Origin: local, SessionToken: s.token}))
+	if err != nil {
+		t.Fatalf("SignOutEverywhere: %v", err)
+	}
+	if diff := cmp.Diff(listed.Msg.GetInvites(), out.Msg.GetInvites(), protocmp.Transform()); diff != "" || out.Msg.GetPendingInvites() != 2 {
+		t.Errorf("SignOutEverywhere leaves %d invitations (-listed +left):\n%s", out.Msg.GetPendingInvites(), diff)
+	}
+	if strings.Contains(out.Msg.String(), "/enroll") {
+		t.Error("an invitation left holds its link")
+	}
+	_, err = s.client.ListInvites(t.Context(), connect.NewRequest(&identityv1.ListInvitesRequest{Origin: local, SessionToken: s.token}))
+	wantCode(t, "ListInvites after signing out everywhere", err, connect.CodeUnauthenticated)
 }

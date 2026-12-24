@@ -5,7 +5,6 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
-	"strings"
 	"testing"
 	"time"
 
@@ -82,7 +81,8 @@ func (f *fakeAuth) SignOutEverywhere(_ context.Context, r *connect.Request[ident
 	f.mu.Lock()
 	f.everywhere = append(f.everywhere, r.Msg.GetSessionToken())
 	f.mu.Unlock()
-	return connect.NewResponse(&identityv1.SignOutEverywhereResponse{RevokedSessions: 3, PendingInvites: f.invites}), nil
+	left := invitesLeft(f)
+	return connect.NewResponse(&identityv1.SignOutEverywhereResponse{RevokedSessions: 3, PendingInvites: int64(len(left)), Invites: left}), nil
 }
 
 // TestPasskeyCheckPrompt checks D-183 in the settings: an action the core
@@ -172,6 +172,7 @@ func TestRemovePasskeySignsOut(t *testing.T) {
 func TestSignOutEverywhere(t *testing.T) {
 	t.Parallel()
 	h := newHarness(t)
+	h.auth.cancelledInvites = []string{pendingInvite}
 	rec := h.serve(t, withSession(request(http.MethodGet, "/settings", ""), ownerSession))
 	wantBody(t, rec, "Sign out everywhere", `name="everywhere" value="yes"`)
 	rec = h.serve(t, withSession(form("/logout", "everywhere=yes"), ownerSession))
@@ -195,20 +196,27 @@ func TestSignOutEverywhere(t *testing.T) {
 	}
 }
 
-// TestSignOutEverywhereSaysWhatIsLeft checks that the page after signing out
-// everywhere says that viewers' invitations can still be used, only when some can.
-func TestSignOutEverywhereSaysWhatIsLeft(t *testing.T) {
+// TestSignOutEverywhereListsWhatIsLeft checks that the page after signing out
+// everywhere lists each viewer's invitation that can still be used, by who it is for
+// and when it ends, with no link and nothing that acts on it, and that it is
+// the plain login page when none is left.
+func TestSignOutEverywhereListsWhatIsLeft(t *testing.T) {
 	t.Parallel()
-	const left = "keeps the invitations you sent to viewers"
-	for invites, says := range map[int64]bool{0: false, 2: true} {
-		h := newHarness(t)
-		h.auth.invites = invites
-		rec := h.serve(t, withSession(form("/logout", "everywhere=yes"), ownerSession))
-		wantStatus(t, rec, http.StatusSeeOther)
-		rec = h.serve(t, request(http.MethodGet, rec.Header().Get("Location"), ""))
-		wantStatus(t, rec, http.StatusOK)
-		if got := strings.Contains(rec.Body.String(), left); got != says {
-			t.Errorf("with %d invitations left the login page says so: %t, want %t", invites, got, says)
-		}
+	h := newHarness(t)
+	rec := h.serve(t, withSession(form("/logout", "everywhere=yes"), ownerSession))
+	wantStatus(t, rec, http.StatusOK)
+	wantBody(t, rec, "You are signed out everywhere", "Invitations still open", "Dana", "2026-03-02 12:30 UTC", "Sign in with passkey", "data-offline-wipe")
+	wantNoBody(t, rec, "#code=", pendingInvite, "Cancel invitation", "Settings")
+	if c := responseCookie(rec); c == nil || c.MaxAge >= 0 {
+		t.Errorf("the session cookie stays: %v", c)
+	}
+	rec = h.serve(t, request(http.MethodGet, "/login", ""))
+	wantNoBody(t, rec, "Invitations still open", "Dana")
+
+	h.auth.cancelledInvites = []string{pendingInvite}
+	rec = h.serve(t, withSession(form("/logout", "everywhere=yes"), ownerSession))
+	wantStatus(t, rec, http.StatusSeeOther)
+	if to := rec.Header().Get("Location"); to != "/login" {
+		t.Errorf("signing out everywhere with no invitation left goes to %q, want /login", to)
 	}
 }

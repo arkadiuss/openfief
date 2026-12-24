@@ -88,8 +88,6 @@ type fakeAuth struct {
 	checks []string
 	// everywhere are the sessions that signed out everywhere.
 	everywhere []string
-	// invites is how many invitations signing out everywhere leaves.
-	invites int64
 	// ownPasskey makes RemovePasskey say the caller's own session was
 	// signed out with it.
 	ownPasskey bool
@@ -157,21 +155,7 @@ func (f *fakeAuth) ListInvites(_ context.Context, r *connect.Request[identityv1.
 	if err := owner(r.Msg.GetSessionToken()); err != nil {
 		return nil, err
 	}
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	if slices.Contains(f.cancelledInvites, pendingInvite) {
-		return connect.NewResponse(&identityv1.ListInvitesResponse{}), nil
-	}
-	return connect.NewResponse(&identityv1.ListInvitesResponse{Invites: []*identityv1.Invite{{
-		Id: pendingInvite, Name: "Dana",
-		Grants: []*identityv1.GrantTarget{
-			{Kind: identityv1.GrantTargetKind_GRANT_TARGET_KIND_SLEEVE, Id: "core"},
-			{Kind: identityv1.GrantTargetKind_GRANT_TARGET_KIND_ACCOUNT, Id: accountID},
-			{Kind: identityv1.GrantTargetKind_GRANT_TARGET_KIND_ACCOUNT, Id: "acc-deleted-1"},
-		},
-		CreatedAt: timestamppb.New(time.Date(2026, 3, 2, 11, 30, 0, 0, time.UTC)),
-		ExpiresAt: timestamppb.New(time.Date(2026, 3, 2, 12, 30, 0, 0, time.UTC)),
-	}}}), nil
+	return connect.NewResponse(&identityv1.ListInvitesResponse{Invites: invitesLeft(f)}), nil
 }
 
 func (f *fakeAuth) CancelInvite(_ context.Context, r *connect.Request[identityv1.CancelInviteRequest]) (*connect.Response[identityv1.CancelInviteResponse], error) {
@@ -1104,4 +1088,23 @@ func mustDate(t *testing.T, s string) kernel.Date {
 		t.Fatal(err)
 	}
 	return d
+}
+
+// invitesLeft is the fake core's pending invitation, unless it was cancelled.
+func invitesLeft(f *fakeAuth) []*identityv1.Invite {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if slices.Contains(f.cancelledInvites, pendingInvite) {
+		return nil
+	}
+	return []*identityv1.Invite{{
+		Id: pendingInvite, Name: "Dana",
+		Grants: []*identityv1.GrantTarget{
+			{Kind: identityv1.GrantTargetKind_GRANT_TARGET_KIND_SLEEVE, Id: "core"},
+			{Kind: identityv1.GrantTargetKind_GRANT_TARGET_KIND_ACCOUNT, Id: accountID},
+			{Kind: identityv1.GrantTargetKind_GRANT_TARGET_KIND_ACCOUNT, Id: "acc-deleted-1"},
+		},
+		CreatedAt: timestamppb.New(time.Date(2026, 3, 2, 11, 30, 0, 0, time.UTC)),
+		ExpiresAt: timestamppb.New(time.Date(2026, 3, 2, 12, 30, 0, 0, time.UTC)),
+	}}
 }

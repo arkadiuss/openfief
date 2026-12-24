@@ -1560,3 +1560,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-159489ef5218
+  - type: executable_for
+    from: SYM-approval-views-ui-fakes-test-invitesleft
+    to: TEST-ui-passkey-check
+    created_at: 2026-12-24T08:20:55.902Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-700d5fb65636

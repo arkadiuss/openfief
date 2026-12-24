@@ -1511,3 +1511,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-937440fa734b
+  - type: covered_by
+    from: SYM-approval-views-ui-auth-server-showlogin
+    to: TEST-ui-passkey-check
+    created_at: 2026-12-24T08:21:01.568Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e12ebc132e5
+  - type: implements
+    from: SYM-approval-views-ui-auth-server-showlogin
+    to: REQ-ui-sign-out-says-invites
+    created_at: 2026-12-24T08:21:01.608Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f4069378f91

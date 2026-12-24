@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/connectapi/service.go",
   "symbol": "authService.SignOutEverywhere",
   "verdict": "keeps",
-  "note": "It still has every session revoked. Its answer now also carries how many viewers' invitations are left. Agent's review, not shown to the author.",
+  "note": "It still has every session revoked. Its answer now also lists the viewers' invitations left, without a link. Agent's review, not shown to the author.",
   "statementHash": "sha256:d59498317ba4ff0303794934cd9ea4f3bfd5ef84c475c4060e5ebd1ed57f92da",
-  "codeHash": "sha256:4892b9de743fbb3aeba37c93b8257917d5d04cdcbf046ff0af6a84e576a0aee2",
+  "codeHash": "sha256:a4cbe0e6b5575910e41bb7bc84e2d5bada3b54c4730bf0028ae63a6ee6616897",
   "startLine": 212,
   "endLine": 220,
-  "recordedAt": "2026-12-24T07:00:42.760Z"
+  "recordedAt": "2026-12-24T08:30:52.359Z"
 }

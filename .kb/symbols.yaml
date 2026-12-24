@@ -293697,17 +293697,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-identity-approval-domain
-  - id: SYM-approval-views-ui-passkeycheck-test-testsignouteverywheresayswhatisleft
-    title: TestSignOutEverywhereSaysWhatIsLeft
-    status: active
-    sourceFile: internal/views/ui/passkeycheck_test.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
-      recorded_at: 2026-12-24T06:44:05.379Z
-    relationships:
-      - type: executable_for
-        target: TEST-ui-passkey-check
   - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-signouteverywhereresponse-getpendinginvites
     title: SignOutEverywhereResponse.GetPendingInvites
     status: active
@@ -293841,3 +293830,92 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-approvals
+  - id: SYM-approval-views-ui-passkeycheck-test-testsignouteverywherelistswhatisleft
+    title: TestSignOutEverywhereListsWhatIsLeft
+    status: active
+    sourceFile: internal/views/ui/passkeycheck_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's follow-ups after the approvals landed, decisions D-183, D-244, D-295 and D-296, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T08:20:47.202Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-passkey-check
+  - id: SYM-approval-views-ui-fakes-test-invitesleft
+    title: invitesLeft
+    status: active
+    sourceFile: internal/views/ui/fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's follow-ups after the approvals landed, decisions D-183, D-244, D-295 and D-296, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T08:20:52.919Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-passkey-check
+  - id: SYM-approval-views-ui-auth-server-showlogin
+    title: server.showLogin
+    status: active
+    sourceFile: internal/views/ui/auth.go
+    origin:
+      kind: agent
+      ref: Coordinator session's follow-ups after the approvals landed, decisions D-183, D-244, D-295 and D-296, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T08:20:58.588Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-passkey-check
+      - type: implements
+        target: REQ-ui-sign-out-says-invites
+  - id: SYM-approval-identity-app-people-auth-pendinginvites
+    title: Auth.pendingInvites
+    status: active
+    sourceFile: internal/identity/app/people.go
+    origin:
+      kind: agent
+      ref: Coordinator session's follow-ups after the approvals landed, decisions D-183, D-244, D-295 and D-296, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T08:21:04.219Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-unused-links
+      - type: implements
+        target: REQ-ui-sign-out-says-invites
+  - id: SYM-approval-identity-connectapi-people-pbinvites
+    title: pbInvites
+    status: active
+    sourceFile: internal/identity/connectapi/people.go
+    origin:
+      kind: agent
+      ref: Coordinator session's follow-ups after the approvals landed, decisions D-183, D-244, D-295 and D-296, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T08:21:09.930Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-ui-sign-out-says-invites
+  - id: SYM-approval-identity-connectapi-invites-test-testsignouteverywherereturnstheinvitesleft
+    title: TestSignOutEverywhereReturnsTheInvitesLeft
+    status: active
+    sourceFile: internal/identity/connectapi/invites_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's follow-ups after the approvals landed, decisions D-183, D-244, D-295 and D-296, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T08:21:16.490Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-links-api
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-signouteverywhereresponse-getinvites
+    title: SignOutEverywhereResponse.GetInvites
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's follow-ups after the approvals landed, decisions D-183, D-244, D-295 and D-296, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T08:24:33.185Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-ui-sign-out-says-invites

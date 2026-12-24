@@ -30,21 +30,23 @@ type loginData struct {
 	// NeedsHTTPS is set on plain HTTP away from localhost, where the
 	// session cookie can't be kept.
 	NeedsHTTPS bool
-	// InvitesLeft is set after signing out everywhere while invitations of
-	// viewers can still be used.
-	InvitesLeft bool
+	// InvitesLeft are the invitations of viewers that can still be used, right
+	// after signing out everywhere (signOutEverywhere): who each is for and when it
+	// ends.
+	InvitesLeft []inviteRow
 }
-
-// invitesLeftPath is the login page that says so (signOutEverywhere).
-const invitesLeftPath = "/login?invites=left"
 
 // loginPage shows the ways in the core offers at this origin: the passkey
 // button, and "View demo" only when the core says demo sessions work; on a
 // demo deployment whose data is still loading, a notice to refresh in a
 // minute instead. It still renders when the core can't answer, saying so.
-func (s *server) loginPage(w http.ResponseWriter, r *http.Request) {
+func (s *server) loginPage(w http.ResponseWriter, r *http.Request) { s.showLogin(w, r, nil) }
+
+// showLogin shows the login page, with the invitations left after signing out
+// everywhere, if any.
+func (s *server) showLogin(w http.ResponseWriter, r *http.Request, left []*identityv1.Invite) {
 	origin := requestOrigin(r)
-	data := loginData{NeedsHTTPS: strings.HasPrefix(origin, "http://") && !localHTTP(origin), InvitesLeft: r.URL.Query().Get("invites") == "left"}
+	data := loginData{NeedsHTTPS: strings.HasPrefix(origin, "http://") && !localHTTP(origin), InvitesLeft: inviteRows(left, nil, nil)}
 	methods, err := s.auth.GetLoginMethods(r.Context(), connect.NewRequest(&identityv1.GetLoginMethodsRequest{Origin: origin}))
 	if err != nil {
 		s.log.WarnContext(r.Context(), "call to the core failed", "method", "GetLoginMethods", "code", connect.CodeOf(err).String())
@@ -281,7 +283,9 @@ func (s *server) jsonFailed(w http.ResponseWriter, r *http.Request, method strin
 // the cookie and opens the login page. Unlike a plain sign-out, a failure
 // is shown and the cookie kept, so the owner never believes other sessions
 // ended when they didn't; an invalid session goes to the login page. When viewers'
-// invitations are left, which signing out doesn't cancel, the login page says so.
+// invitations are left, which signing out doesn't cancel, it answers with the login
+// page itself, which lists them this once: no session can ask for them any more, and
+// they are in no address that could be kept.
 func (s *server) signOutEverywhere(w http.ResponseWriter, r *http.Request) {
 	resp, err := s.auth.SignOutEverywhere(r.Context(), connect.NewRequest(&identityv1.SignOutEverywhereRequest{
 		Origin: requestOrigin(r), SessionToken: sessionToken(r),
@@ -291,9 +295,9 @@ func (s *server) signOutEverywhere(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	clearSession(w)
-	to := "/login"
-	if resp.Msg.GetPendingInvites() > 0 {
-		to = invitesLeftPath
+	if left := resp.Msg.GetInvites(); len(left) > 0 {
+		s.showLogin(w, r, left)
+		return
 	}
-	http.Redirect(w, r, to, http.StatusSeeOther)
+	http.Redirect(w, r, "/login", http.StatusSeeOther)
 }

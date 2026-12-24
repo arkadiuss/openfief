@@ -1490,3 +1490,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3e2dc7bce9bb
+  - type: verified_by
+    from: SCEN-ui-sign-out-says-invites
+    to: TEST-identity-links-api
+    created_at: 2026-12-24T08:20:42.513Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd6e40a7180b

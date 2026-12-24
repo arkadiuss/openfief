@@ -31,6 +31,11 @@ func (a *Auth) Invites(ctx context.Context, origin, token string) ([]Invite, err
 	if _, _, err := a.sessionOn(ctx, origin, token, identity.SessionScopeOwner); err != nil {
 		return nil, err
 	}
+	return a.pendingInvites(ctx)
+}
+
+// pendingInvites returns the invitations that can still be used, oldest first.
+func (a *Auth) pendingInvites(ctx context.Context) ([]Invite, error) {
 	codes, err := a.pendingCodes(ctx, (*identity.EnrollmentCode).Invites)
 	if err != nil {
 		return nil, err

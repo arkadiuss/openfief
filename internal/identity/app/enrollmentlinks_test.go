@@ -95,8 +95,8 @@ func TestShuttingOutEndsUnusedLinks(t *testing.T) {
 		"signing out everywhere": {func(t *testing.T, f *grantFixture, token string, _ *identity.Passkey) error {
 			t.Helper()
 			out, err := f.auth.SignOutEverywhere(t.Context(), local, token, false)
-			if out.Invites != 2 {
-				t.Errorf("SignOutEverywhere says %d invitations are left, want 2", out.Invites)
+			if len(out.Invites) != 2 || slices.ContainsFunc(out.Invites, func(i app.Invite) bool { return i.Name == "" || i.ExpiresAt.IsZero() }) {
+				t.Errorf("SignOutEverywhere leaves the invitations %+v, want 2, with who each is for and when it ends", out.Invites)
 			}
 			return wrap(err)
 		}, []string{"owner's by the first", "owner's by the second"}},

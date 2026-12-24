@@ -4,10 +4,10 @@
   "sourceFile": "internal/views/ui/auth.go",
   "symbol": "server.loginPage",
   "verdict": "keeps",
-  "note": "A passkey stays the only way to sign in on the page. After signing out everywhere it can also say that viewers' invitations are left. Agent's review, not shown to the author.",
+  "note": "A passkey stays the only way to sign in on the page. Its body moved to showLogin, which can also list the invitations left after signing out everywhere. Agent's review, not shown to the author.",
   "statementHash": "sha256:52a50688d07699034b52dbab9c252197fb5f44f14b175ec7fb545eacc7dc0a29",
-  "codeHash": "sha256:5348680f1b499f27eb2373250f9ce076f43bc53d22fc5c60ec2f01fd4bca0315",
-  "startLine": 45,
-  "endLine": 58,
-  "recordedAt": "2026-12-24T07:00:42.760Z"
+  "codeHash": "sha256:90852164184fcf381e54a28b64005bb2774afbb1b815f3108c120b8ef560b56b",
+  "startLine": 43,
+  "endLine": 43,
+  "recordedAt": "2026-12-24T08:30:52.359Z"
 }

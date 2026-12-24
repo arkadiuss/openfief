@@ -13,7 +13,14 @@
   <p class="alert alert-warn">The OpenFief core could not say how you can sign in. Try again in a moment.</p>
   {{end}}
   {{if .InvitesLeft}}
-  <p class="alert alert-info" role="status">Signing out everywhere keeps the invitations you sent to viewers, and some can still be used. Sign in to see and cancel them on the Access page.</p>
+  <p class="alert alert-info" role="status"><strong>You are signed out everywhere.</strong> The invitations you sent to viewers can still be used. To cancel one, sign in and open the Access page.</p>
+  <h2 id="invites-left-title">Invitations still open</h2>
+  <div class="table"><table aria-labelledby="invites-left-title">
+    <thead><tr><th scope="col">For</th><th scope="col">Link works until</th></tr></thead>
+    <tbody>
+    {{range .InvitesLeft}}<tr><td>{{.Name}}</td><td class="mono">{{.Expires}}</td></tr>
+    {{end}}</tbody>
+  </table></div>
   {{end}}
   <p class="lede">Sign in with the passkey you made for this host.</p>
   {{if .DemoLoading}}

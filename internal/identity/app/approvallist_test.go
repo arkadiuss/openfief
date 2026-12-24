@@ -129,7 +129,7 @@ func TestSignOutEverywhereWithdraws(t *testing.T) {
 		out, err := f.auth.SignOutEverywhere(t.Context(), local, again.Token, withdraw)
 		return out, wrap(err)
 	}
-	if out, err := signOut(false); err != nil || out != (app.SignedOut{Sessions: 2}) {
+	if out, err := signOut(false); err != nil || out.Sessions != 2 || out.Approvals != 0 || len(out.Invites) != 0 {
 		t.Errorf("SignOutEverywhere = %+v, %v; want 2 sessions", out, err)
 	}
 	f.wantState(t, approved, identity.ApprovalApproved)

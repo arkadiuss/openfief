@@ -1651,3 +1651,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-012b08ea0773
+  - type: executable_for
+    from: SYM-approval-identity-connectapi-invites-test-testsignouteverywherereturnstheinvitesleft
+    to: TEST-identity-links-api
+    created_at: 2026-12-24T08:21:20.054Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a012961ccaa1
