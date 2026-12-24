@@ -138,14 +138,19 @@ func (s *step) correct(p *Placed, c *execution.Confirmation) (execution.Correcte
 // (execution.Intent.ReleaseCancelled); a late fill of it can be settled in turn.
 // A fill reported afterwards is still booked, but as
 // one the order had no room and the fief no reservation for, so it suspends the
-// fief (D-247): when to settle is the caller's to decide.
+// fief (D-247): when to settle is the caller's to decide. While a fill is kept whose
+// report named the order or its intent, it fails with ErrFillKept: the units may be
+// the order's.
 func (l *BudgetLedger) Settle(ctx context.Context, id execution.IntentID) (Outcome, error) {
-	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error {
+	return l.onIntent(ctx, id, l.change, func(ctx context.Context, s *step, p *Placed) error {
 		if p.Order == nil {
 			return ErrNoOrder
 		}
 		next, err := p.settle()
 		if err != nil {
+			return fmt.Errorf("settling the order: %w", err)
+		}
+		if err = l.noneKept(ctx, s.was.Fief.ID, p.names); err != nil {
 			return fmt.Errorf("settling the order: %w", err)
 		}
 		return s.close(&next)
@@ -166,19 +171,23 @@ type SettledAtBooked struct {
 // does: ownerSession is the ID of their session, which the caller authenticated,
 // and it fails with fiefs.ErrOwnerNeeded without, and with
 // execution.ErrNothingMissing for an order that awaits no fill. A missing fill
-// that comes after all is still booked (Fill).
+// that comes after all is still booked (Fill). One that came and is kept isn't
+// missing: it fails with ErrFillKept, as Settle does.
 func (l *BudgetLedger) SettleAtBooked(ctx context.Context, id execution.IntentID, ownerSession fiefsapp.OwnerSessionID) (SettledAtBooked, error) {
 	by, err := ownerSession.Actor()
 	if err != nil {
 		return SettledAtBooked{}, fmt.Errorf("settling an order: %w", err)
 	}
 	var out SettledAtBooked
-	out.Outcome, err = l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error {
+	out.Outcome, err = l.onIntent(ctx, id, l.change, func(ctx context.Context, s *step, p *Placed) error {
 		if p.Order == nil {
 			return ErrNoOrder
 		}
 		order, found, bad := p.Order.SettleAtBooked(by)
 		if bad != nil {
+			return fmt.Errorf("settling the order: %w", bad)
+		}
+		if bad = l.noneKept(ctx, s.was.Fief.ID, p.names); bad != nil {
 			return fmt.Errorf("settling the order: %w", bad)
 		}
 		out.Settlement = found

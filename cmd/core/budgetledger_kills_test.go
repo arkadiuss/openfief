@@ -11,6 +11,7 @@ import (
 
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
+	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 )
@@ -106,9 +107,16 @@ func (f *ledgerFixture) clear(t *testing.T, scope fiefsapp.Scope, by fiefs.Appro
 	return f.ledger.ClearKill(t.Context(), scope, f.newest(t, scope).ID, by) //nolint:wrapcheck // the test reads the ledger's own error
 }
 
-// resume goes on with the kills until none is unfinished, as the gateway will.
+// replica returns the budget ledger as another replica of the core has it, over the
+// same stores.
+func (f *ledgerFixture) replica() *executionapp.BudgetLedger {
+	return executionapp.New(f.store, executionpg.New(joined(f.pool)), f.sources, f.fiefs, f.outbox)
+}
+
+// resume goes on in another replica with the kills that are unfinished, as the gateway
+// will.
 func (f *ledgerFixture) resume(ctx context.Context) error {
-	return f.ledger.ResumeKills(ctx, func(fiefs.ID, executionapp.Outcome) {}) //nolint:wrapcheck // the test reads the ledger's own error
+	return f.replica().ResumeKills(ctx, func(fiefs.ID, executionapp.Outcome) {}) //nolint:wrapcheck // the test reads the ledger's own error
 }
 
 // TestKillAndAuthorityMeet holds a change that gives a fief authority open at its

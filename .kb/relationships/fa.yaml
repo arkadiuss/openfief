@@ -1301,3 +1301,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ab6bfbe7c4d9
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-clockedstore-recordkill
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T02:57:04.567Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6710cf17ae61

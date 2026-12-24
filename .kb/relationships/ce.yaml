@@ -1756,3 +1756,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b02a7e990d46
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-keptfills-test-testfillkeptwithoutanaccountisdone
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T02:56:24.451Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d927f92bddbd

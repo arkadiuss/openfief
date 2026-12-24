@@ -1105,3 +1105,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b0bb1e0086e5
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-pools-test-testkillisrecordedwiththepoolfull
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T01:28:18.713Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-739136ff2b14

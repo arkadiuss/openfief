@@ -1581,3 +1581,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eb4a7666624c
+  - type: implements
+    from: SYM-m1-execution-app-unreadable-anykept
+    to: REQ-execution-kept-fill-holds-back
+    created_at: 2026-12-24T01:29:32.497Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69ae8211b8ed
+  - type: covered_by
+    from: SYM-m1-execution-app-unreadable-anykept
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T01:29:32.533Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-296aba149ad2
