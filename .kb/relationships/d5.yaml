@@ -1056,34 +1056,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-67cfac344e77
-  - type: covered_by
-    from: SYM-approval-identity-app-approvaltries-hungtries-returned
-    to: TEST-identity-approval-taker-limit-app
-    created_at: 2026-12-23T23:43:51.845Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2584261cc91a
-  - type: covered_by
-    from: SYM-approval-identity-app-approvaltries-hungtries-returned
-    to: TEST-identity-approval-containment-app
-    created_at: 2026-12-23T23:43:51.896Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d3ac411c0863
-  - type: implements
-    from: SYM-approval-identity-app-approvaltries-hungtries-returned
-    to: REQ-identity-approval-taker-limit
-    created_at: 2026-12-23T23:43:51.927Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b5dba536bb73
-  - type: implements
-    from: SYM-approval-identity-app-approvaltries-hungtries-returned
-    to: REQ-identity-approval-end-stands
-    created_at: 2026-12-23T23:43:51.948Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1ee19793075f
   - type: executable_for
     from: SYM-approval-identity-postgres-approvaltakerlimit-test-approvalworld-removesoon
     to: TEST-identity-approval-taker-limit-postgres

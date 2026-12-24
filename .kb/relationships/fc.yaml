@@ -1224,3 +1224,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8c914250d826
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalstore-test-memauthstore-endapprovalround
+    to: TEST-identity-approval-passkey-app
+    created_at: 2026-12-24T03:55:11.665Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97dab842ecdc

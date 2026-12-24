@@ -102,13 +102,14 @@ func (w *approvalWorld) holding(t *testing.T, sql string) func() {
 
 // twice runs run on two replicas at once, which both wait for a lock before
 // release is called.
-func (w *approvalWorld) twice(t *testing.T, release func(), run func() (int, error)) int {
+func (w *approvalWorld) twice(t *testing.T, release func(), run func(core *app.Approvals) (int, error)) int {
 	t.Helper()
 	defer release()
 	counts, errs := make(chan int, 2), make(chan error, 2)
 	for range 2 {
+		replica := w.replica()
 		go func() {
-			n, err := run()
+			n, err := run(replica)
 			counts <- n
 			errs <- err
 		}()
@@ -133,16 +134,16 @@ func TestTwoReplicasExpire(t *testing.T) {
 		ids = append(ids, w.request(t, testItem("subject-"+strconv.Itoa(i), "b")))
 	}
 	w.set(issuedAt().Add(time.Hour))
-	if total := w.twice(t, w.holdLog(t), func() (int, error) {
-		ended, err := w.approvals.ExpireDue(t.Context())
+	if total := w.twice(t, w.holdLog(t), func(core *app.Approvals) (int, error) {
+		ended, err := core.ExpireDue(t.Context())
 		return len(ended), wrap(err)
 	}); total != n {
 		t.Errorf("the two sweeps ended %d requests, want %d", total, n)
 	}
 	var asked atomic.Int32
 	w.letGo = func(context.Context, *identity.Approval) error { asked.Add(1); return nil }
-	if left := w.twice(t, w.holdFief(t), func() (int, error) {
-		failed, err := w.approvals.SettleEnds(t.Context())
+	if left := w.twice(t, w.holdFief(t), func(core *app.Approvals) (int, error) {
+		failed, err := core.SettleEnds(t.Context())
 		return len(failed), wrap(err)
 	}); left != 0 || asked.Load() != n {
 		t.Errorf("%d ends left, the consumer asked %d times; want 0 and %d", left, asked.Load(), n)

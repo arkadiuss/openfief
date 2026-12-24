@@ -1448,3 +1448,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-27829b04233b
+  - type: specified_by
+    from: REQ-identity-shut-out-waits-for-none
+    to: SCEN-identity-shut-out-waits-for-none
+    created_at: 2026-12-24T03:51:16.370Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d443a9bc7c06
+  - type: covered_by
+    from: SYM-approval-identity-app-approvaltries-callbacks-settle
+    to: TEST-identity-callbacks-app
+    created_at: 2026-12-24T03:56:30.836Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28e6fe746843
+  - type: implements
+    from: SYM-approval-identity-app-approvaltries-callbacks-settle
+    to: REQ-identity-approval-calls-bounded
+    created_at: 2026-12-24T03:56:30.885Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7dc29a1376f6

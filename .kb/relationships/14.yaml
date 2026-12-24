@@ -1469,3 +1469,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c77a2d513f9e
+  - type: executable_for
+    from: SYM-approval-cmd-core-approvals-test-failingexpirer-withdrawvoid
+    to: TEST-identity-approval-ending-app
+    created_at: 2026-12-24T03:54:13.172Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a690d17cf73f

@@ -287,7 +287,7 @@ func newRevaluation(pool *pgxpool.Pool, vstore *valuationpg.Store, cfg *serveCon
 	if err != nil {
 		return revaluation{}, err
 	}
-	expiries, err := approvalsJob(pool, cfg.Auth.ApprovalKinds, now, log)
+	expiries, err := approvalsJob(pool, cfg.Auth.ApprovalKinds, cfg.Auth.ApprovalCallbacks, now, log)
 	if err != nil {
 		return revaluation{}, err
 	}

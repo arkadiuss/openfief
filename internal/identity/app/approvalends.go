@@ -43,7 +43,7 @@ type ends struct {
 	store ApprovalStore
 	kinds ApprovalKinds
 	now   func() time.Time
-	hung  *hungTries
+	calls *Callbacks
 }
 
 // claim counts one more try of owed and sets the next, and reports whether this
@@ -66,24 +66,25 @@ func (e *ends) claim(ctx context.Context, owed *identity.OwedEnd) (bool, error) 
 // is over nothing else touches it: an ApprovalEnder that ignores its limit is
 // left alone with it, and when it returns after all, what it did is rolled back.
 // Until then the database ends the transaction, and gives back what it locked,
-// and the ApprovalEnder counts as hung (hungTries).
+// and the ApprovalEnder counts as hung (Callbacks).
 func (e *ends) letGoApart(ctx context.Context, id identity.ApprovalID) error {
 	ended, err := e.store.Approval(ctx, id)
 	if err != nil {
 		return fmt.Errorf("reading approval %s: %w", id, err)
 	}
 	kind := ended.Request.Item.Kind
-	if e.hung.has(id, kind) {
-		return fmt.Errorf("%w: it hasn't returned since an earlier try", ErrEnderTimeout)
+	limit := e.kinds.enderTimeout(kind)
+	try, ok := e.calls.start(ctx, id, kind, limit)
+	if !ok {
+		return fmt.Errorf("%w: earlier calls haven't returned", ErrEnderTimeout)
 	}
-	limit, try := e.kinds.enderTimeout(kind), newTry(id, kind)
 	go func() {
 		err := ErrEnderPanicked
 		defer func() {
 			if recover() != nil { // what it says may quote a record (GR-12)
 				err = ErrEnderPanicked
 			}
-			e.hung.returned(try)
+			e.calls.returned(try)
 			try.done <- err
 		}()
 		err = within(ctx, e.store, func(ctx context.Context) error {
@@ -93,7 +94,7 @@ func (e *ends) letGoApart(ctx context.Context, id identity.ApprovalID) error {
 			return e.letGo(ctx, &ended)
 		})
 	}()
-	if ok, err := e.hung.await(ctx, try, limit); ok {
+	if ok, err := e.calls.await(ctx, try, limit); ok {
 		return err
 	}
 	return ErrEnderTimeout
@@ -138,7 +139,7 @@ func oweEnd(ctx context.Context, store ApprovalEnds, kinds ApprovalKinds, next *
 func (a *Auth) letGoSoon(ctx context.Context, ids ...identity.ApprovalID) {
 	ctx, cancel := context.WithTimeout(ctx, ownerPatience)
 	defer cancel()
-	e := ends{store: a.store, kinds: a.kinds, now: a.now, hung: a.hung}
+	e := ends{store: a.store, kinds: a.kinds, now: a.now, calls: a.callbacks}
 	for _, id := range ids {
 		won, err := e.claim(ctx, &identity.OwedEnd{ID: id})
 		if err != nil || (won && e.letGoApart(ctx, id) != nil && ctx.Err() != nil) {
@@ -154,7 +155,7 @@ func (a *Auth) letGoSoon(ctx context.Context, ids ...identity.ApprovalID) {
 // keep the others waiting. Several replicas may run it at once.
 func (a *Approvals) SettleEnds(ctx context.Context) ([]FailedEnd, error) {
 	var (
-		e      = ends{store: a.store, kinds: a.kinds, now: a.now, hung: a.hung}
+		e      = ends{store: a.store, kinds: a.kinds, now: a.now, calls: a.calls}
 		now    = a.now().UTC()
 		failed []FailedEnd
 	)
@@ -203,7 +204,7 @@ func (a *Approvals) settleSubject(ctx context.Context, item *identity.ApprovalIt
 	if err != nil {
 		return fmt.Errorf("looking for owed ends: %w", err)
 	}
-	e := ends{store: a.store, kinds: a.kinds, now: a.now, hung: a.hung}
+	e := ends{store: a.store, kinds: a.kinds, now: a.now, calls: a.calls}
 	for _, id := range owed {
 		ended, err := a.store.Approval(ctx, id)
 		if err != nil {

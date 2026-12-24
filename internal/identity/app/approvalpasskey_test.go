@@ -1,6 +1,7 @@
 package app_test
 
 import (
+	"slices"
 	"testing"
 	"time"
 
@@ -81,6 +82,8 @@ func TestDisabledPasskeyTakesItsUnusedApprovals(t *testing.T) {
 	if _, err := f.auth.RevokePerson(t.Context(), local, f.token, viewer.Passkey.Person()); err != nil {
 		t.Fatalf("RevokePerson: %v", err)
 	}
+	f.wantUse(t, "one of the disabled passkey", id, changeItem("subject-1", "b"), identity.ErrNotApproved)
+	f.withdrawVoid(t, id)
 	f.wantState(t, id, identity.ApprovalWithdrawn)
 	f.wantState(t, others, identity.ApprovalApproved)
 }
@@ -98,4 +101,55 @@ func TestAnotherPasskeyLeavesApprovals(t *testing.T) {
 		t.Errorf("%d passkeys, %v; want both", len(keys), err)
 	}
 	f.wantState(t, id, identity.ApprovalApproved)
+}
+
+// withdrawVoid has the job withdraw what no longer stands, which want are.
+func (f *approvalFixture) withdrawVoid(t *testing.T, want ...identity.ApprovalID) {
+	t.Helper()
+	got, err := f.approvals.WithdrawVoid(t.Context())
+	if err != nil || !slices.Equal(got, want) {
+		t.Errorf("WithdrawVoid = %q, %v; want %q", got, err, want)
+	}
+}
+
+// TestVoidApprovalHeldElsewhere checks that an approval something else holds as
+// the owner takes it back can't be used from then on, isn't counted, and is
+// withdrawn by the job once it is free, with the context that asked letting go.
+func TestVoidApprovalHeldElsewhere(t *testing.T) {
+	t.Parallel()
+	for name, tt := range map[string]func(t *testing.T, f *approvalFixture) error{
+		"its passkey removed": func(t *testing.T, f *approvalFixture) error {
+			t.Helper()
+			_, _, err := f.addPasskey(t, f.token)
+			must(t, "adding a passkey", err)
+			_, err = f.auth.RemovePasskey(t.Context(), local, f.token, (&identity.Passkey{CredentialID: f.dev.CredentialID()}).ID())
+			return wrap(err)
+		},
+		"signed out everywhere": func(t *testing.T, f *approvalFixture) error {
+			t.Helper()
+			out, err := f.auth.SignOutEverywhere(t.Context(), local, f.token, true)
+			if out.Approvals != 0 {
+				t.Errorf("signing out says it withdrew %d approvals, want none yet", out.Approvals)
+			}
+			return wrap(err)
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := newApprovalFixture(t)
+			item := changeItem("subject-1", "b")
+			id := f.request(t, item)
+			f.approve(t, id)
+			f.store.held[id] = true
+			must(t, "ending it", tt(t, f))
+			f.wantState(t, id, identity.ApprovalApproved)
+			f.wantUse(t, "it", id, item, identity.ErrNotApproved)
+			f.withdrawVoid(t)
+			delete(f.store.held, id)
+			f.withdrawVoid(t, id)
+			f.wantState(t, id, identity.ApprovalWithdrawn)
+			f.settle(t)
+			f.wantTold(t, string(id)+" withdrawn")
+		})
+	}
 }

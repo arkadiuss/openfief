@@ -45,16 +45,21 @@ type authConfig struct {
 	// sets them, and serve leaves them empty: no context asks for an approval
 	// and no page shows one yet (docs/concepts/identity.md, "Approvals").
 	ApprovalKinds identityapp.ApprovalKinds
+	// ApprovalCallbacks bounds the calls of their takers and enders, over the
+	// owner's side and the job of expired approvals: newAuthWithOutbox makes it
+	// for its pool.
+	ApprovalCallbacks *identityapp.Callbacks
 }
 
 // newAuthWithOutbox returns the auth use cases over pool, as newAuth makes
 // them, and the audit outbox they and the other contexts' changes enqueue their
-// entries in (D-211).
+// entries in (D-211). It sets the bound of the approvals' calls in cfg.
 func newAuthWithOutbox(pool *pgxpool.Pool, cfg *authConfig, now func() time.Time, grants *identityapp.Grants) (*identityapp.Auth, *outbox, error) {
 	changes, err := newOutbox(pool, now)
 	if err != nil {
 		return nil, nil, err
 	}
+	cfg.ApprovalCallbacks = identityapp.CallbacksOf(int(pool.Config().MaxConns))
 	auth, err := newAuth(pool, cfg, now, grants, changes)
 	if err != nil {
 		return nil, nil, err
@@ -69,7 +74,7 @@ func newAuth(pool *pgxpool.Pool, cfg *authConfig, now func() time.Time, grants *
 	auth, err := identityapp.NewAuth(store, webauthn.New(rpName), identityapp.NewTokens(store, now, nil), demoMarker{pool: pool},
 		identityapp.AuthConfig{Origins: cfg.Origins, Sessions: cfg.Sessions, DemoSessions: cfg.DemoSessions}, now, nil,
 		identityapp.WithGrants(grants), identityapp.WithChangeOutbox(outbox),
-		identityapp.WithApprovalKinds(identitypg.JoinedKinds(joined(pool), cfg.ApprovalKinds)))
+		identityapp.WithApprovalKinds(identitypg.JoinedKinds(joined(pool), cfg.ApprovalKinds), cfg.ApprovalCallbacks))
 	if err != nil {
 		return nil, fmt.Errorf("auth: %w", err)
 	}

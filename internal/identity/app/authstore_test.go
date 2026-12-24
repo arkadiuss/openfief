@@ -49,6 +49,11 @@ type memAuthStore struct {
 	viewers []identity.Person
 	// approvals are the approvals by ID (approvalstore_test.go).
 	approvals map[identity.ApprovalID]identity.Approval
+	// round is the round of approvals, and rounds when each was given.
+	round  int
+	rounds map[identity.ApprovalID]int
+	// held are the approvals another transaction holds.
+	held map[identity.ApprovalID]bool
 	// owed are the owed ends of approvals.
 	owed map[identity.ApprovalID]memOwed
 }
@@ -60,6 +65,8 @@ func newMemAuthStore() *memAuthStore {
 		sessions:   map[identity.SessionID]memSession{},
 		approvals:  map[identity.ApprovalID]identity.Approval{},
 		owed:       map[identity.ApprovalID]memOwed{},
+		rounds:     map[identity.ApprovalID]int{},
+		held:       map[identity.ApprovalID]bool{},
 	}
 }
 

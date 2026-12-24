@@ -418,14 +418,9 @@ func (a *Auth) RemovePasskey(ctx context.Context, origin, token, id string) (boo
 	if err != nil {
 		return false, fmt.Errorf("%w: %w", ErrInvalidRequest, err)
 	}
-	var withdrawn []identity.ApprovalID
 	err = within(ctx, a.store, func(ctx context.Context) error {
 		if deleteErr := a.store.DeletePasskey(ctx, credID, a.now().UTC()); deleteErr != nil {
 			return fmt.Errorf("deleting the passkey: %w", deleteErr)
-		}
-		var withdrawErr error
-		if withdrawn, withdrawErr = a.withdrawSignedWith(ctx, ownerActor(&s), credID); withdrawErr != nil {
-			return withdrawErr
 		}
 		if recordErr := a.record(ctx, ownerActor(&s), identity.ActionPasskeyRemoved, identity.OutcomeOK, identity.Ref{Kind: identity.RefPasskey, ID: id}); recordErr != nil {
 			return recordErr
@@ -438,7 +433,7 @@ func (a *Auth) RemovePasskey(ctx context.Context, origin, token, id string) (boo
 	case err != nil:
 		return false, fmt.Errorf("removing a passkey: %w", err)
 	}
-	a.letGoSoon(ctx, withdrawn...)
+	a.withdrawVoidSoon(ctx, ownerActor(&s))
 	return s.SignedInBy(credID), nil
 }
 

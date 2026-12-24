@@ -1,6 +1,7 @@
 package app_test
 
 import (
+	"bytes"
 	"cmp"
 	"context"
 	"maps"
@@ -57,6 +58,9 @@ func (m *memAuthStore) MoveApproval(_ context.Context, was identity.ApprovalStat
 	if a, ok := m.approvals[next.Request.ID]; !ok || a.State != was {
 		return app.ErrApprovalMoved
 	}
+	if next.State == identity.ApprovalApproved {
+		m.rounds[next.Request.ID] = m.round
+	}
 	m.approvals[next.Request.ID] = *next
 	return nil
 }
@@ -78,10 +82,32 @@ func (m *memAuthStore) CountPendingApprovals(_ context.Context, kind identity.Ap
 	})), nil
 }
 
-func (m *memAuthStore) ApprovedApprovals(_ context.Context, at time.Time) ([]identity.Approval, error) {
-	return m.approvalsWhere(func(a *identity.Approval) bool {
-		return a.State == identity.ApprovalApproved && !a.Request.ExpiredAt(at)
-	}), nil
+func (m *memAuthStore) ApprovalStands(ctx context.Context, id identity.ApprovalID) (bool, error) {
+	a, err := m.Approval(ctx, id)
+	return err == nil && m.stands(&a), err
+}
+
+func (m *memAuthStore) VoidApprovals(context.Context) ([]identity.Approval, error) {
+	approved := m.approvalsWhere(func(a *identity.Approval) bool {
+		return a.State == identity.ApprovalApproved && !m.held[a.Request.ID]
+	})
+	return slices.DeleteFunc(approved, func(a identity.Approval) bool { return m.stands(&a) }), nil
+}
+
+func (m *memAuthStore) EndApprovalRound(context.Context) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	m.round++
+	return nil
+}
+
+// stands reports whether the passkey that signed a works, in a's round.
+func (m *memAuthStore) stands(a *identity.Approval) bool {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	return m.rounds[a.Request.ID] == m.round && slices.ContainsFunc(m.passkeys, func(p identity.Passkey) bool {
+		return bytes.Equal(p.CredentialID, a.Signature.CredentialID) && p.DisabledAt.IsZero()
+	})
 }
 
 func (m *memAuthStore) DueApprovals(_ context.Context, at time.Time, after identity.ApprovalCursor, limit int) ([]identity.Approval, error) {

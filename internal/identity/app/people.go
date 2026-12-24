@@ -197,9 +197,6 @@ func (a *Auth) revokeStored(ctx context.Context, actor identity.Actor, person *i
 		if recordErr := a.record(ctx, actor, identity.ActionPasskeyRemoved, identity.OutcomeOK, passkey, person.Ref()); recordErr != nil {
 			return Revocation{}, recordErr
 		}
-		if _, withdrawErr := a.withdrawSignedWith(ctx, actor, keys[i].CredentialID); withdrawErr != nil {
-			return Revocation{}, withdrawErr
-		}
 	}
 	if a.grants == nil {
 		return out, nil

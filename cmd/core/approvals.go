@@ -37,17 +37,19 @@ const (
 var errApprovalsLeft = errors.New("expired approvals or owed ends are left")
 
 // newApprovals returns the consumers' side of approvals (D-244) in the core's
-// transactions, for kinds, with its audit entries in the core's outbox.
-func newApprovals(pool *pgxpool.Pool, kinds identityapp.ApprovalKinds, now func() time.Time) (*identityapp.Approvals, error) {
+// transactions, for kinds, whose calls callbacks bounds, with its audit entries in
+// the core's outbox.
+func newApprovals(pool *pgxpool.Pool, kinds identityapp.ApprovalKinds, callbacks *identityapp.Callbacks, now func() time.Time) (*identityapp.Approvals, error) {
 	queue, err := newOutbox(pool, now)
 	if err != nil {
 		return nil, err
 	}
-	return identityapp.NewApprovals(identitypg.NewApprovals(joined(pool)), webauthn.New(rpName), queue, kinds, now, nil), nil
+	return identityapp.NewApprovals(identitypg.NewApprovals(joined(pool)), webauthn.New(rpName), queue, kinds, callbacks, now, nil), nil
 }
 
 // expireApprovals is the River job that ends the approvals whose expiry came, and
-// has the contexts that asked let go of what they hold for ended ones.
+// those whose passkey is gone or that the owner took back while something held them,
+// and has the contexts that asked let go of what they hold for ended ones.
 type expireApprovals struct{}
 
 // Kind names the job kind.
@@ -65,6 +67,7 @@ func (expireApprovals) InsertOpts() river.InsertOpts {
 // expirer is what the job calls: *identityapp.Approvals.
 type expirer interface {
 	ExpireDue(ctx context.Context) ([]identity.ApprovalID, error)
+	WithdrawVoid(ctx context.Context) ([]identity.ApprovalID, error)
 	SettleEnds(ctx context.Context) ([]identityapp.FailedEnd, error)
 }
 
@@ -80,7 +83,7 @@ type approvalsWorker struct {
 // Timeout bounds a run.
 func (*approvalsWorker) Timeout(*river.Job[expireApprovals]) time.Duration { return expireTimeout }
 
-// Work ends what expired, then has the contexts that asked let go of what they
+// Work ends what expired and what no longer stands, then has the contexts that asked let go of what they
 // hold for the approvals that ended, whoever ended them. A failure is logged,
 // and handed to River, without what the context that failed said, which may quote
 // its record (GR-12).
@@ -92,6 +95,13 @@ func (w *approvalsWorker) Work(ctx context.Context, _ *river.Job[expireApprovals
 	if err != nil {
 		w.log.LogAttrs(ctx, slog.LevelError, "expired approvals did not end, and are tried again", slog.String("error", safeEnd(err)))
 	}
+	withdrawn, voidErr := w.approvals.WithdrawVoid(ctx)
+	if len(withdrawn) > 0 {
+		w.log.LogAttrs(ctx, slog.LevelInfo, "withdrew approvals whose passkey is gone or that were taken back", slog.Int("approvals", len(withdrawn)))
+	}
+	if voidErr != nil {
+		w.log.LogAttrs(ctx, slog.LevelError, "approvals that can't be used any more were not withdrawn, and are tried again", slog.String("error", safeEnd(voidErr)))
+	}
 	failed, settleErr := w.approvals.SettleEnds(ctx)
 	for i := range failed {
 		w.logOwed(ctx, &failed[i])
@@ -99,7 +109,7 @@ func (w *approvalsWorker) Work(ctx context.Context, _ *river.Job[expireApprovals
 	if settleErr != nil {
 		w.log.LogAttrs(ctx, slog.LevelError, "what is held for approvals that ended was not let go, and is tried again", slog.String("error", safeEnd(settleErr)))
 	}
-	if left := cmp.Or(err, settleErr); left != nil {
+	if left := cmp.Or(err, voidErr, settleErr); left != nil {
 		return fmt.Errorf("%w: %s", errApprovalsLeft, safeEnd(left))
 	}
 	return nil
@@ -125,8 +135,8 @@ func safeEnd(err error) string {
 
 // approvalsJob is the job that ends expired approvals of kinds, to run on the
 // core's River client: at the start and every expireEvery.
-func approvalsJob(pool *pgxpool.Pool, kinds identityapp.ApprovalKinds, now func() time.Time, log *slog.Logger) (valuationpg.Job, error) {
-	approvals, err := newApprovals(pool, kinds, now)
+func approvalsJob(pool *pgxpool.Pool, kinds identityapp.ApprovalKinds, callbacks *identityapp.Callbacks, now func() time.Time, log *slog.Logger) (valuationpg.Job, error) {
+	approvals, err := newApprovals(pool, kinds, callbacks, now)
 	if err != nil {
 		return valuationpg.Job{}, fmt.Errorf("the job of expired approvals: %w", err)
 	}

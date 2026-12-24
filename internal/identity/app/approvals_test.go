@@ -56,8 +56,9 @@ func approvalsOn(t *testing.T, f *authFixture) *approvalFixture {
 
 // serve has both sides serve kinds.
 func (f *approvalFixture) serve(kinds app.ApprovalKinds) {
-	app.WithApprovalKinds(kinds)(f.auth)
-	f.approvals = app.NewApprovals(f.store, webauthn.New("OpenFief"), f.store, kinds, f.clock.now, nil)
+	calls := app.NewCallbacks(4) // two of a kind
+	app.WithApprovalKinds(kinds, calls)(f.auth)
+	f.approvals = app.NewApprovals(f.store, webauthn.New("OpenFief"), f.store, kinds, calls, f.clock.now, nil)
 }
 
 // changeItem returns the item of a change of subject to to.

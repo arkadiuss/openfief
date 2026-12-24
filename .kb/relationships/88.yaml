@@ -1224,3 +1224,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4647692e9109
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalforce-test-testownerwaitsfornotaker
+    to: TEST-identity-approval-force-postgres
+    created_at: 2026-12-24T03:59:23.697Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6824b41bbba2

@@ -80,8 +80,7 @@ type Auth struct {
 	grants     *Grants
 	outbox     ChangeOutbox
 	kinds      ApprovalKinds
-	hung       *hungTries // of enders
-	hungTakers *hungTries
+	callbacks  *Callbacks
 }
 
 // AuthOption configures the auth use cases.
@@ -114,7 +113,7 @@ func NewAuth(store AuthStore, ceremonies Ceremonies, tokens *Tokens, demo DemoMa
 	if random == nil {
 		random = rand.Reader
 	}
-	a := &Auth{store: store, ceremonies: ceremonies, tokens: tokens, demo: demo, cfg: cfg, now: now, random: random, hung: newHungTries(), hungTakers: newHungTries()}
+	a := &Auth{store: store, ceremonies: ceremonies, tokens: tokens, demo: demo, cfg: cfg, now: now, random: random, callbacks: NewCallbacks(0)}
 	for _, o := range opts {
 		o(a)
 	}
@@ -281,19 +280,15 @@ func (a *Auth) SignOutEverywhere(ctx context.Context, origin, token string, with
 	if err != nil {
 		return SignedOut{}, err
 	}
-	var (
-		out       SignedOut
-		withdrawn []identity.ApprovalID
-	)
+	var out SignedOut
 	err = within(ctx, a.store, func(ctx context.Context) error {
 		var revokeErr error
 		if out.Sessions, revokeErr = a.store.RevokeSessions(ctx, a.now().UTC()); revokeErr != nil {
 			return fmt.Errorf("revoking every session: %w", revokeErr)
 		}
 		if withdraw {
-			var dropErr error
-			if withdrawn, dropErr = a.withdrawApproved(ctx, ownerActor(&s), func(*identity.Approval) bool { return true }); dropErr != nil {
-				return dropErr
+			if endErr := a.store.EndApprovalRound(ctx); endErr != nil {
+				return fmt.Errorf("taking every approval back: %w", endErr)
 			}
 		}
 		if recordErr := a.record(ctx, ownerActor(&s), identity.ActionSignOutEverywhere, identity.OutcomeOK); recordErr != nil {
@@ -304,8 +299,9 @@ func (a *Auth) SignOutEverywhere(ctx context.Context, origin, token string, with
 	if err != nil {
 		return SignedOut{}, fmt.Errorf("signing out everywhere: %w", err)
 	}
-	out.Approvals = len(withdrawn)
-	a.letGoSoon(ctx, withdrawn...)
+	if withdraw {
+		out.Approvals = a.withdrawVoidSoon(ctx, ownerActor(&s))
+	}
 	return out, nil
 }
 

@@ -1224,3 +1224,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-272bb666ef26
+  - type: executable_for
+    from: SYM-approval-identity-app-callbacks-test-inflight-enter
+    to: TEST-identity-callbacks-app
+    created_at: 2026-12-24T03:58:06.956Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcfdd9fcf2c1

@@ -49,9 +49,28 @@ func NewApprovals(db DB) *Approvals {
 func (a *Approvals) Atomically(ctx context.Context, fn func(ctx context.Context) error) error {
 	err := pgx.BeginFunc(ctx, a.pool, func(tx pgx.Tx) error { return fn(a.pool.Join(ctx, tx)) })
 	if err != nil {
-		return fmt.Errorf("in a transaction: %w", err)
+		return fmt.Errorf("in a transaction: %w", inForce(err))
 	}
 	return nil
+}
+
+// inForceCheck is the constraint that an approval being given or used is still in
+// force as its transaction commits (migration 0020).
+const inForceCheck = "approvals_in_force"
+
+// inForce returns err, saying what is gone when it is that an approval was no
+// longer in force: identity.ErrNotApproved, with app.ErrUnknownPasskey or
+// app.ErrUnknownSession.
+func inForce(err error) error {
+	refused, ok := errors.AsType[*pgconn.PgError](err)
+	if !ok || refused.ConstraintName != inForceCheck {
+		return err
+	}
+	gone := app.ErrUnknownSession
+	if refused.Detail == "passkey" {
+		gone = app.ErrUnknownPasskey
+	}
+	return fmt.Errorf("%w: %w: %w", identity.ErrNotApproved, gone, err)
 }
 
 // JoinedTaker is a taker for app.WithApprovalKinds over this package's Store: the
@@ -244,10 +263,28 @@ func (t approvalTable) CountPendingApprovals(ctx context.Context, kind identity.
 	return n, nil
 }
 
-// ApprovedApprovals returns every approval approved and not used, and not
-// expired at at, by kind and subject.
-func (t approvalTable) ApprovedApprovals(ctx context.Context, at time.Time) ([]identity.Approval, error) {
-	return t.many(ctx, `SELECT `+approvalColumns+` FROM identity.approvals WHERE state = 'approved' AND expires_at > $1 ORDER BY kind, subject`, at)
+// standing holds for an approved approval a that may still be used: its passkey
+// works, and its round runs.
+const standing = `EXISTS (SELECT FROM identity.passkeys p WHERE p.credential_id = a.credential_id AND p.disabled_at IS NULL)
+	AND a.round = (SELECT round FROM identity.approval_round)`
+
+// ApprovalStands reports whether the passkey that signed the approval id still
+// works, and the round it was given in still runs. It locks nothing.
+func (t approvalTable) ApprovalStands(ctx context.Context, id identity.ApprovalID) (bool, error) {
+	var stands bool
+	err := t.on(ctx).QueryRow(ctx, `SELECT EXISTS (SELECT FROM identity.approvals a WHERE a.id = $1 AND `+standing+`)`, string(id)).Scan(&stands)
+	if err != nil {
+		return false, fmt.Errorf("checking that approval %s stands: %w", id, err)
+	}
+	return stands, nil
+}
+
+// VoidApprovals returns every approval approved and not used that no longer
+// stands, whatever its expiry, and locks it. It passes over one that another
+// transaction holds.
+func (t approvalTable) VoidApprovals(ctx context.Context) ([]identity.Approval, error) {
+	return t.many(ctx, `SELECT `+approvalColumns+` FROM identity.approvals a
+		WHERE state = 'approved' AND NOT (`+standing+`) ORDER BY kind, subject FOR NO KEY UPDATE OF a SKIP LOCKED`)
 }
 
 // DueApprovals returns up to limit pending approvals whose expiry has come by
@@ -397,6 +434,24 @@ func (s *Store) UsePasskey(ctx context.Context, was, used *identity.Passkey) err
 		return fmt.Errorf("%w, or used meanwhile: %s", app.ErrUnknownPasskey, was.ID())
 	}
 	return nil
+}
+
+// EndApprovalRound ends the round of approvals: none given before and not used
+// by then can be used any more.
+func (s *Store) EndApprovalRound(ctx context.Context) error {
+	if _, err := s.db(ctx).Exec(ctx, `UPDATE identity.approval_round SET round = round + 1`); err != nil {
+		return fmt.Errorf("ending the round of approvals: %w", err)
+	}
+	return nil
+}
+
+// MoveApproval is the table's, and has Atomically check an approval given or used
+// before it appends the audit entries.
+func (s *Store) MoveApproval(ctx context.Context, was identity.ApprovalState, next *identity.Approval) error {
+	if c, ok := ctx.Value(txKey{}).(*change); ok && (next.State == identity.ApprovalApproved || next.State == identity.ApprovalUsed) {
+		c.approved = true
+	}
+	return s.approvalTable.MoveApproval(ctx, was, next)
 }
 
 // HoldSession locks the row of the session id against a revocation until the

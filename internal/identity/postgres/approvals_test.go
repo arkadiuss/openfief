@@ -87,6 +87,7 @@ type approvalWorld struct {
 	store     *postgres.Store
 	auth      *app.Auth
 	approvals *app.Approvals
+	kinds     app.ApprovalKinds
 	dev       *virtual.Authenticator
 	session   string
 	// take is the consumer's part in the approvals of test.order.
@@ -141,13 +142,18 @@ func (w *approvalWorld) serve(t *testing.T, kinds app.ApprovalKinds) {
 	if err != nil {
 		t.Fatalf("NewOrigins: %v", err)
 	}
-	ceremonies := webauthn.New("OpenFief")
+	ceremonies, calls := webauthn.New("OpenFief"), app.CallbacksOf(int(w.db.Config().MaxConns))
 	cfg := app.AuthConfig{Origins: origins, Sessions: identity.DefaultSessionPolicy()}
 	if w.auth, err = app.NewAuth(w.store, ceremonies, app.NewTokens(w.store, w.clock, nil), nil, cfg, w.clock, nil,
-		app.WithApprovalKinds(postgres.JoinedKinds(w.db, kinds))); err != nil {
+		app.WithApprovalKinds(postgres.JoinedKinds(w.db, kinds), calls)); err != nil {
 		t.Fatalf("NewAuth: %v", err)
 	}
-	w.approvals = app.NewApprovals(postgres.NewApprovals(w.db), ceremonies, w.db, kinds, w.clock, nil)
+	w.approvals, w.kinds = app.NewApprovals(postgres.NewApprovals(w.db), ceremonies, w.db, kinds, calls, w.clock, nil), kinds
+}
+
+// replica returns the consumers' side of another core on the same database.
+func (w *approvalWorld) replica() *app.Approvals {
+	return app.NewApprovals(postgres.NewApprovals(w.db), webauthn.New("OpenFief"), w.db, w.kinds, nil, w.clock, nil)
 }
 
 func testItem(subject, to string) *identity.ApprovalItem {

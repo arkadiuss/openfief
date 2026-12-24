@@ -83,9 +83,10 @@ type ApprovalEnder interface {
 
 // WithApprovalKinds has the owner's side serve kinds. An approval of a kind that
 // is not among them can't be begun or used. It can be ended, which its context
-// hears of once the core serves the kind again.
-func WithApprovalKinds(kinds ApprovalKinds) AuthOption {
-	return func(a *Auth) { a.kinds = kinds }
+// hears of once the core serves the kind again. callbacks bounds the calls of
+// their takers and enders, and is the process's one.
+func WithApprovalKinds(kinds ApprovalKinds, callbacks *Callbacks) AuthOption {
+	return func(a *Auth) { a.kinds, a.callbacks = kinds, cmp.Or(callbacks, NewCallbacks(0)) }
 }
 
 // lifetimes returns how long a request of each kind lives.

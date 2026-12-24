@@ -1490,3 +1490,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b4cf25c1b40f
+  - type: covered_by
+    from: SYM-approval-identity-app-approvaltries-callbacks-start
+    to: TEST-identity-callbacks-app
+    created_at: 2026-12-24T03:55:53.865Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-443d685cea43
+  - type: implements
+    from: SYM-approval-identity-app-approvaltries-callbacks-start
+    to: REQ-identity-approval-calls-bounded
+    created_at: 2026-12-24T03:55:53.928Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc8dca5a622d
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalforce-test-approvalworld-loginproof
+    to: TEST-identity-approval-force-postgres
+    created_at: 2026-12-24T03:58:57.577Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f2347af203d

@@ -39,6 +39,9 @@ CREATE TABLE identity.approvals (
         ELSE (signature IS NULL) = (decided_at IS NULL) END),
     -- The owner decides, and an approval is used, only before the expiry.
     CONSTRAINT approvals_in_time CHECK (coalesce(decided_at < expires_at, true) AND (state NOT IN ('used', 'refused') OR ended_at < expires_at)),
+    -- The round of approvals it was given in (identity.approval_round), with the signature.
+    round bigint,
+    CONSTRAINT approvals_round CHECK ((round IS NULL) = (signature IS NULL)),
     CONSTRAINT approvals_ended CHECK ((ended_at IS NULL) = (state IN ('open', 'approved', 'denied')))
 );
 
@@ -47,8 +50,17 @@ CREATE UNIQUE INDEX approvals_pending_key ON identity.approvals (kind, subject) 
 -- What waits for the owner, and what is due to expire.
 CREATE INDEX approvals_pending_expiry_idx ON identity.approvals (expires_at, id) WHERE state IN ('open', 'approved');
 
+-- The round of approvals. The owner ends it by signing out everywhere with the approvals taken back: one given in an
+-- earlier round and not used by then never is. It has one row.
+CREATE TABLE identity.approval_round (
+    only_row boolean PRIMARY KEY DEFAULT true CHECK (only_row),
+    round bigint NOT NULL
+);
+INSERT INTO identity.approval_round (round) VALUES (1);
+
 -- Every approval begins as a request that is open and without evidence. What was asked never changes, evidence is
--- written once, and nothing is deleted or leaves a final state.
+-- written once, with the round of that moment, nothing is used that wasn't approved first, and nothing is deleted or
+-- leaves a final state.
 CREATE FUNCTION identity.approvals_guard() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
     IF TG_OP = 'INSERT' THEN
@@ -60,7 +72,7 @@ BEGIN
     IF TG_OP <> 'UPDATE' THEN
         RAISE EXCEPTION 'identity.approvals keeps every approval' USING ERRCODE = 'restrict_violation';
     END IF;
-    IF OLD.state NOT IN ('open', 'approved')
+    IF OLD.state NOT IN ('open', 'approved') OR (OLD.state = 'open' AND NEW.state = 'used') OR OLD.round IS DISTINCT FROM NEW.round
         OR (OLD.id, OLD.kind, OLD.subject, OLD.content_format, OLD.content, OLD.requested_at, OLD.expires_at)
             IS DISTINCT FROM (NEW.id, NEW.kind, NEW.subject, NEW.content_format, NEW.content, NEW.requested_at, NEW.expires_at)
         OR (OLD.state = 'approved' AND (OLD.decided_at, OLD.decided_in, OLD.nonce, OLD.signed_origin, OLD.credential_id, OLD.public_key,
@@ -69,6 +81,9 @@ BEGIN
                 NEW.authenticator_data, NEW.client_data_json, NEW.signature)) THEN
         RAISE EXCEPTION 'an approval''s request, evidence and end never change' USING ERRCODE = 'restrict_violation';
     END IF;
+    IF OLD.state = 'open' AND NEW.state = 'approved' THEN
+        SELECT round INTO STRICT NEW.round FROM identity.approval_round;
+    END IF;
     RETURN NEW;
 END
 $$;
@@ -76,6 +91,40 @@ CREATE TRIGGER approvals_guard BEFORE INSERT OR UPDATE OR DELETE ON identity.app
     FOR EACH ROW EXECUTE FUNCTION identity.approvals_guard();
 CREATE TRIGGER approvals_no_truncate BEFORE TRUNCATE ON identity.approvals
     FOR EACH STATEMENT EXECUTE FUNCTION identity.approvals_guard();
+
+-- An approval is given, and used, only by a passkey that still works, in the round that still runs, and given only in a
+-- session that isn't revoked. That is checked as the transaction commits. So whoever uses an approval locks none of
+-- them while its change runs, and removing a passkey and signing out everywhere wait for nobody: a use that is still
+-- running then doesn't commit. The rows are locked for the moment of the commit, in the order a removal and a sign-out
+-- take them. The error's detail names what is gone.
+CREATE FUNCTION identity.approvals_in_force() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE
+    gone text;
+BEGIN
+    PERFORM FROM identity.passkeys WHERE credential_id = NEW.credential_id AND disabled_at IS NULL FOR SHARE;
+    IF NOT FOUND THEN
+        gone := 'passkey';
+    END IF;
+    IF gone IS NULL AND NEW.state = 'approved' THEN
+        PERFORM FROM identity.sessions WHERE id = NEW.decided_in AND revoked_at IS NULL FOR SHARE;
+        IF NOT FOUND THEN
+            gone := 'session';
+        END IF;
+    END IF;
+    IF gone IS NULL THEN
+        PERFORM FROM identity.approval_round WHERE round = NEW.round FOR SHARE;
+        IF NOT FOUND THEN
+            gone := 'round';
+        END IF;
+    END IF;
+    IF gone IS NOT NULL THEN
+        RAISE EXCEPTION 'the approval is not in force' USING ERRCODE = 'integrity_constraint_violation', CONSTRAINT = 'approvals_in_force', DETAIL = gone;
+    END IF;
+    RETURN NULL;
+END
+$$;
+CREATE CONSTRAINT TRIGGER approvals_in_force AFTER UPDATE ON identity.approvals DEFERRABLE INITIALLY DEFERRED
+    FOR EACH ROW WHEN (NEW.state IN ('approved', 'used')) EXECUTE FUNCTION identity.approvals_in_force();
 
 -- The approvals that ended while the context that asked has not yet let go of what it holds for them. The end stands
 -- without it: an end is noted here in its own transaction, tried again until that context lets go, and then deleted.

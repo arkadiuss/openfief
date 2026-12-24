@@ -63,9 +63,18 @@ type ApprovalLists interface {
 	// CountPendingApprovals returns how many approvals of kind PendingApprovals
 	// has at at.
 	CountPendingApprovals(ctx context.Context, kind identity.ApprovalKind, at time.Time) (int, error)
-	// ApprovedApprovals returns every approval approved and not used, and not
-	// expired at at, by kind and subject.
-	ApprovedApprovals(ctx context.Context, at time.Time) ([]identity.Approval, error)
+	// ApprovalStands reports whether the passkey that signed the approval id
+	// still works, and no EndApprovalRound came since it was given. It has
+	// nothing wait. A transaction that gives or uses an approval that no longer
+	// stands as it commits, or gives one in a session revoked by then, fails with
+	// an error wrapping identity.ErrNotApproved and ErrUnknownPasskey or
+	// ErrUnknownSession.
+	ApprovalStands(ctx context.Context, id identity.ApprovalID) (bool, error)
+	// VoidApprovals returns every approval approved and not used that no longer
+	// stands, expired or not, by kind and subject. Inside a transaction every
+	// other step of them waits until it ends. It passes over one that another
+	// transaction holds.
+	VoidApprovals(ctx context.Context) ([]identity.Approval, error)
 	// DueApprovals returns up to limit pending approvals whose expiry has come
 	// by at, in the order of their cursors, from the one that follows after.
 	DueApprovals(ctx context.Context, at time.Time, after identity.ApprovalCursor, limit int) ([]identity.Approval, error)

@@ -1302,30 +1302,16 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-b2b3a31cab79
   - type: covered_by
-    from: SYM-approval-identity-app-approvaltries-newhungtries
-    to: TEST-identity-approval-taker-limit-app
-    created_at: 2026-12-23T23:43:19.809Z
+    from: SYM-approval-identity-app-ownerapprovals-approvalnotsigned
+    to: TEST-identity-approval-passkey-app
+    created_at: 2026-12-24T03:56:44.698Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-9b134098a010
-  - type: covered_by
-    from: SYM-approval-identity-app-approvaltries-newhungtries
-    to: TEST-identity-approval-containment-app
-    created_at: 2026-12-23T23:43:19.872Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d6de228c1522
+    id: rel-f8c659c822d7
   - type: implements
-    from: SYM-approval-identity-app-approvaltries-newhungtries
-    to: REQ-identity-approval-taker-limit
-    created_at: 2026-12-23T23:43:19.915Z
+    from: SYM-approval-identity-app-ownerapprovals-approvalnotsigned
+    to: REQ-identity-approval-owner-passkey-only
+    created_at: 2026-12-24T03:56:44.768Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-14f5945155c4
-  - type: implements
-    from: SYM-approval-identity-app-approvaltries-newhungtries
-    to: REQ-identity-approval-end-stands
-    created_at: 2026-12-23T23:43:19.937Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6dc9d4196d38
+    id: rel-70ce348b9a75

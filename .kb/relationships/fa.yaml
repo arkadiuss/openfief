@@ -1246,48 +1246,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-fecd19cd69d3
   - type: covered_by
-    from: SYM-approval-identity-app-ownerapprovals-auth-withdrawsignedwith
-    to: TEST-identity-approval-passkey-app
-    created_at: 2026-12-23T21:22:11.727Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9e86d5f2e00f
-  - type: covered_by
-    from: SYM-approval-identity-app-ownerapprovals-auth-withdrawsignedwith
-    to: TEST-identity-approval-passkey-postgres
-    created_at: 2026-12-23T21:22:11.827Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6a4e299c194e
-  - type: implements
-    from: SYM-approval-identity-app-ownerapprovals-auth-withdrawsignedwith
-    to: REQ-decision-d276-6-removed-passkey-voids-unused-approvals
-    created_at: 2026-12-23T21:22:11.875Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-391d22c176ef
-  - type: covered_by
-    from: SYM-approval-identity-app-ownerapprovals-auth-withdrawsignedwith
-    to: TEST-identity-approval-containment-app
-    created_at: 2026-12-23T22:41:22.008Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-41c13757aa37
-  - type: covered_by
-    from: SYM-approval-identity-app-ownerapprovals-auth-withdrawsignedwith
-    to: TEST-identity-approval-containment-postgres
-    created_at: 2026-12-23T22:41:22.049Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-86f66d43fc95
-  - type: implements
-    from: SYM-approval-identity-app-ownerapprovals-auth-withdrawsignedwith
-    to: REQ-identity-approval-end-stands
-    created_at: 2026-12-23T22:41:22.077Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-825518d36ea4
-  - type: covered_by
     from: SYM-enrolsig-internal-identity-app-enrollment-auth-linkcode
     to: TEST-identity-enrollment-app
     created_at: 2026-12-23T20:41:31.418Z
@@ -1329,3 +1287,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e1b51f0dcb02
+  - type: verified_by
+    from: SCEN-identity-shut-out-waits-for-none
+    to: TEST-identity-approval-force-postgres
+    created_at: 2026-12-24T03:51:12.517Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-254cf899ad76
+  - type: verified_by
+    from: SCEN-identity-shut-out-waits-for-none
+    to: TEST-identity-approval-passkey-app
+    created_at: 2026-12-24T03:51:12.609Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab6bfbe7c4d9

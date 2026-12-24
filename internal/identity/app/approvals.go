@@ -25,20 +25,20 @@ type Approvals struct {
 	verifier ApprovalVerifier
 	audit    EntryQueue
 	kinds    ApprovalKinds
-	hung     *hungTries
+	calls    *Callbacks
 	now      func() time.Time
 	random   io.Reader
 }
 
 // NewApprovals returns the use cases over store, for the kinds the core serves,
-// reading the time from now and IDs from random; a nil random is
+// with the process's one bound of their calls (Callbacks), reading the time from now and IDs from random; a nil random is
 // crypto/rand.Reader. Each step's audit entry is enqueued in audit in the
 // step's transaction.
-func NewApprovals(store ApprovalStore, verifier ApprovalVerifier, audit EntryQueue, kinds ApprovalKinds, now func() time.Time, random io.Reader) *Approvals {
+func NewApprovals(store ApprovalStore, verifier ApprovalVerifier, audit EntryQueue, kinds ApprovalKinds, callbacks *Callbacks, now func() time.Time, random io.Reader) *Approvals {
 	if random == nil {
 		random = rand.Reader
 	}
-	return &Approvals{store: store, verifier: verifier, audit: audit, kinds: maps.Clone(kinds), now: now, random: random, hung: newHungTries()}
+	return &Approvals{store: store, verifier: verifier, audit: audit, kinds: maps.Clone(kinds), calls: cmp.Or(callbacks, NewCallbacks(0)), now: now, random: random}
 }
 
 // Request asks the owner to approve item, until its kind's lifetime ends or
@@ -104,6 +104,13 @@ func (a *Approvals) Request(ctx context.Context, item *identity.ApprovalItem, un
 // identity.ErrApprovalExpired or identity.ErrApprovalMismatch, and change is
 // not run.
 //
+// So it does once the passkey that signed is gone, or the owner signed out
+// everywhere and took the approvals back. Neither waits for change: when it
+// comes while change runs, the transaction fails as it commits, with
+// identity.ErrNotApproved when it is Use's own, and otherwise with the violation of
+// approvals_in_force that the caller's own commit returns. So nothing outside the
+// transaction may be done before it committed.
+//
 // A database restored from a backup brings back approvals as they were then:
 // one that was used, withdrawn or voided since is approved and unused again.
 // Nothing here can tell, so whoever restores withdraws every unused approval
@@ -120,6 +127,9 @@ func (a *Approvals) Use(ctx context.Context, id identity.ApprovalID, item *ident
 			return fmt.Errorf("approval %s: %w", id, err)
 		}
 		if err := a.checkEvidence(ctx, &stored); err != nil {
+			return err
+		}
+		if err := a.checkStands(ctx, id); err != nil {
 			return err
 		}
 		if err := a.move(ctx, stored.State, &used, now); err != nil {
@@ -254,6 +264,14 @@ func (a *Approvals) ExpireDue(ctx context.Context) ([]identity.ApprovalID, error
 	return ended, nil
 }
 
+// WithdrawVoid ends as withdrawn every approval not used that can't be any more,
+// since its passkey is gone or the owner took it back by signing out everywhere,
+// and returns those it ended. The owner's call does so itself, and leaves here
+// only what something else held at that moment.
+func (a *Approvals) WithdrawVoid(ctx context.Context) ([]identity.ApprovalID, error) {
+	return withdrawVoid(ctx, a.store, a.now().UTC(), a.endOwing)
+}
+
 // checkEvidence returns nil when stored is of a kind the core serves, its
 // signature verifies and the audit log holds the owner's approval.
 func (a *Approvals) checkEvidence(ctx context.Context, stored *identity.Approval) error {
@@ -271,6 +289,48 @@ func (a *Approvals) checkEvidence(ctx context.Context, stored *identity.Approval
 		return fmt.Errorf("%w: the audit log has no entry of the owner approving %s", identity.ErrNotApproved, stored.Request.ID)
 	}
 	return nil
+}
+
+// checkStands returns nil when the passkey that signed the approval id still
+// works, and the owner has not taken every approval back since.
+func (a *Approvals) checkStands(ctx context.Context, id identity.ApprovalID) error {
+	stands, err := a.store.ApprovalStands(ctx, id)
+	if err != nil {
+		return fmt.Errorf("approval %s: %w", id, err)
+	}
+	if !stands {
+		return fmt.Errorf("%w: the passkey of %s is gone, or the owner took it back", identity.ErrNotApproved, id)
+	}
+	return nil
+}
+
+// withdrawVoid ends, with end, every approval that no longer stands at now
+// (ApprovalLists.VoidApprovals), in one transaction, and returns them.
+func withdrawVoid(ctx context.Context, store ApprovalStore, now time.Time,
+	end func(ctx context.Context, was identity.ApprovalState, next *identity.Approval, now time.Time) error,
+) ([]identity.ApprovalID, error) {
+	var withdrawn []identity.ApprovalID
+	err := within(ctx, store, func(ctx context.Context) error {
+		void, err := store.VoidApprovals(ctx)
+		if err != nil {
+			return fmt.Errorf("listing the approvals to withdraw: %w", err)
+		}
+		for i := range void {
+			next, err := void[i].Drop(identity.ApprovalWithdrawn, now)
+			if err != nil {
+				return fmt.Errorf("approval %s: %w", void[i].Request.ID, err)
+			}
+			if err := end(ctx, void[i].State, &next, now); err != nil {
+				return err
+			}
+			withdrawn = append(withdrawn, next.Request.ID)
+		}
+		return nil
+	})
+	if err != nil {
+		return nil, fmt.Errorf("withdrawing the approvals that no longer stand: %w", err)
+	}
+	return withdrawn, nil
 }
 
 // expire ends stored, whose expiry has come by now, in a transaction of its own,

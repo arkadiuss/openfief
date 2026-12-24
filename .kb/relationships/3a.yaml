@@ -972,34 +972,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8868a9f7dadb
-  - type: covered_by
-    from: SYM-approval-identity-app-approvaltries-newtry
-    to: TEST-identity-approval-taker-limit-app
-    created_at: 2026-12-23T23:43:07.519Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-def28d76ecb8
-  - type: covered_by
-    from: SYM-approval-identity-app-approvaltries-newtry
-    to: TEST-identity-approval-containment-app
-    created_at: 2026-12-23T23:43:07.562Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0dc79579843e
-  - type: implements
-    from: SYM-approval-identity-app-approvaltries-newtry
-    to: REQ-identity-approval-taker-limit
-    created_at: 2026-12-23T23:43:07.599Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-dea191f9728d
-  - type: implements
-    from: SYM-approval-identity-app-approvaltries-newtry
-    to: REQ-identity-approval-end-stands
-    created_at: 2026-12-23T23:43:07.635Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8ff631bf6d3c
   - type: implements
     from: SYM-m1-execution-app-ledger-placed-routes
     to: REQ-fiefs-global-kill-stands

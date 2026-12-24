@@ -1,7 +1,6 @@
 package app
 
 import (
-	"bytes"
 	"cmp"
 	"context"
 	"crypto/subtle"
@@ -235,8 +234,11 @@ func (a *Auth) storeApproval(ctx context.Context, s *identity.Session, stored *i
 		return fmt.Errorf("%w: %w", ErrApprovalNotOpen, err)
 	}
 	signed.approval = next
+	if err = within(ctx, a.store, func(ctx context.Context) error { return a.holdSigner(ctx, s, signed.by) }); err != nil {
+		return approvalNotSigned(err)
+	}
 	if a.kinds[stored.Request.Item.Kind].Taker == nil {
-		err = a.storeSigned(ctx, s, signed, func(ctx context.Context) (identity.Approval, error) {
+		err = a.storeSigned(ctx, signed, func(ctx context.Context) (identity.Approval, error) {
 			decideErr := a.decide(ctx, ownerActor(s), stored.State, &next, identity.Ref{Kind: identity.RefPasskey, ID: signed.by.used.ID()})
 			return next, decideErr
 		})
@@ -246,26 +248,30 @@ func (a *Auth) storeApproval(ctx context.Context, s *identity.Session, stored *i
 			*signed = *taken
 		}
 	}
-	if errors.Is(err, ErrUnknownPasskey) {
-		return fmt.Errorf("%w: %w", ErrAuthenticationFailed, err)
-	}
-	if err != nil {
-		return approvalNotStored(err)
-	}
-	return nil
+	return approvalNotSigned(err)
 }
 
-// storeSigned stores the passkey's use and what store does with the approval of
-// signed, which becomes what store returns, in one transaction. It takes the
-// passkey and the session (holdSigner), then the taker's records and last the
-// approval, the order a kill takes those in, so none waits for another in a
-// circle. The passkey's use is kept even when
-// the approval is not taken: its counter moved.
-func (a *Auth) storeSigned(ctx context.Context, s *identity.Session, signed *signedApproval, store func(ctx context.Context) (identity.Approval, error)) error {
+// approvalNotSigned is approvalNotStored for an approval, which its passkey may
+// be gone for, or nil without an error.
+func approvalNotSigned(err error) error {
+	switch {
+	case err == nil:
+		return nil
+	case errors.Is(err, ErrUnknownPasskey):
+		return fmt.Errorf("%w: %w", ErrAuthenticationFailed, err)
+	}
+	return approvalNotStored(err)
+}
+
+// storeSigned stores what store does with the approval of signed, which becomes
+// what store returns, in one transaction. That holds neither the passkey nor the
+// session, whose use is stored already and stays, whatever becomes of the
+// approval: its counter moved. The store checks as the transaction commits that
+// both are still there (ApprovalLists.ApprovalStands), so removing the passkey or
+// signing out never waits for a taker. store takes the taker's records first and
+// the approval last, as a kill does, so none waits for another in a circle.
+func (a *Auth) storeSigned(ctx context.Context, signed *signedApproval, store func(ctx context.Context) (identity.Approval, error)) error {
 	return within(ctx, a.store, func(ctx context.Context) error {
-		if err := a.holdSigner(ctx, s, signed.by); err != nil {
-			return err
-		}
 		next, err := store(ctx)
 		if err != nil {
 			return err
@@ -350,10 +356,10 @@ func (a *Auth) DenyApproval(ctx context.Context, origin, token string, id identi
 		return identity.Approval{}, fmt.Errorf("%w: %w", ErrApprovalNotOpen, err)
 	}
 	if err := within(ctx, a.store, func(ctx context.Context) error {
-		if holdErr := a.holdSession(ctx, &s); holdErr != nil {
-			return holdErr
+		if endErr := a.endOwing(ctx, ownerActor(&s), stored.State, &next, next.DecidedAt); endErr != nil {
+			return endErr
 		}
-		return a.endOwing(ctx, ownerActor(&s), stored.State, &next, next.DecidedAt)
+		return a.holdSession(ctx, &s) // last: whoever holds the approval then keeps no session
 	}); err != nil {
 		return identity.Approval{}, approvalNotStored(err)
 	}
@@ -381,12 +387,11 @@ func (a *Auth) WithdrawApproval(ctx context.Context, origin, token string, id id
 	}
 	var next identity.Approval
 	if err := within(ctx, a.store, func(ctx context.Context) error {
-		if holdErr := a.holdSession(ctx, &s); holdErr != nil {
-			return holdErr
-		}
 		var dropErr error
-		next, dropErr = a.withdraw(ctx, ownerActor(&s), &stored, now)
-		return dropErr
+		if next, dropErr = a.withdraw(ctx, ownerActor(&s), &stored, now); dropErr != nil {
+			return dropErr
+		}
+		return a.holdSession(ctx, &s) // last, as for a denial
 	}); err != nil {
 		return identity.Approval{}, approvalNotStored(err)
 	}
@@ -418,42 +423,20 @@ func (a *Auth) withdraw(ctx context.Context, by identity.Actor, stored *identity
 	return next, nil
 }
 
-// withdrawApproved has by take back every approval given and not used yet that
-// which picks, and returns them, for letGoSoon once the caller committed. The
-// caller first did, in the transaction ctx carries, what stops another approval
-// from being finished. One that was used or ended meanwhile is left as it is.
-func (a *Auth) withdrawApproved(ctx context.Context, by identity.Actor, which func(*identity.Approval) bool) ([]identity.ApprovalID, error) {
-	now := a.now().UTC()
-	approved, err := a.store.ApprovedApprovals(ctx, now)
-	if err != nil {
-		return nil, fmt.Errorf("listing the approvals to withdraw: %w", err)
-	}
-	var withdrawn []identity.ApprovalID
-	for i := range approved {
-		stored := &approved[i]
-		if !which(stored) {
-			continue
-		}
-		_, err := a.withdraw(ctx, by, stored, now)
-		switch {
-		case errors.Is(err, ErrApprovalMoved): // nothing was written
-		case err != nil:
-			return nil, fmt.Errorf("withdrawing approval %s: %w", stored.Request.ID, err)
-		default:
-			withdrawn = append(withdrawn, stored.Request.ID)
-		}
-	}
-	return withdrawn, nil
-}
-
-// withdrawSignedWith has by take back every approval not used yet that the
-// passkey with credential ID id signed (D-276), and returns them as
-// withdrawApproved does. Whatever ends a passkey calls it, in the same
-// transaction and after the passkey stopped working: an approval that was being
-// finished with it is then either stored, and taken back here, or refused
-// (UsePasskey). One that was used stands, and its evidence still verifies.
-func (a *Auth) withdrawSignedWith(ctx context.Context, by identity.Actor, id []byte) ([]identity.ApprovalID, error) {
-	return a.withdrawApproved(ctx, by, func(approved *identity.Approval) bool {
-		return approved.Signature != nil && bytes.Equal(approved.Signature.CredentialID, id)
+// withdrawVoidSoon has by withdraw every approval not used that no longer stands,
+// after the caller committed what ended them (ApprovalStore.VoidApprovals), and
+// the contexts that asked let go, and returns how many. None of them could be used
+// any more, so what is held elsewhere, or fails here, is only left to the job
+// (Approvals.WithdrawVoid), and is no failure of the caller's.
+func (a *Auth) withdrawVoidSoon(ctx context.Context, by identity.Actor) int {
+	ctx, cancel := context.WithTimeout(ctx, ownerPatience)
+	defer cancel()
+	withdrawn, err := withdrawVoid(ctx, a.store, a.now().UTC(), func(ctx context.Context, was identity.ApprovalState, next *identity.Approval, now time.Time) error {
+		return a.endOwing(ctx, by, was, next, now)
 	})
+	if err != nil {
+		return 0
+	}
+	a.letGoSoon(ctx, withdrawn...)
+	return len(withdrawn)
 }

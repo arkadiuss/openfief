@@ -42,7 +42,7 @@ func TestApprovalOnARealCore(t *testing.T) {
 	dev := passkeyEnroll(t, ac, code)
 	session := passkeyLogin(t, ac, dev)
 
-	approvals, err := newApprovals(pool, kinds, time.Now)
+	approvals, err := newApprovals(pool, kinds, nil, time.Now)
 	if err != nil {
 		t.Fatalf("newApprovals: %v", err)
 	}
@@ -112,7 +112,7 @@ func TestEndsReachTheContextOnARealCore(t *testing.T) {
 	code := enrollCode(t, enrollCmd(t, dsn))
 	c, srv, pool := startCoreForUI(t, dsn, func(cfg *serveConfig) { cfg.Auth.ApprovalKinds = kinds })
 	request := func(now func() time.Time) identity.ApprovalID {
-		approvals, err := newApprovals(pool, kinds, now)
+		approvals, err := newApprovals(pool, kinds, nil, now)
 		if err != nil {
 			t.Fatalf("newApprovals: %v", err)
 		}
@@ -162,14 +162,22 @@ func awaitJobDone(t *testing.T, pool *pgxpool.Pool, kind string) {
 var errReservation = errors.New("reservation of 63.10 USD")
 
 // failingExpirer is an expirer whose consumer failed with a text of its own.
-type failingExpirer struct{ err error }
+type failingExpirer struct{ expire, withdraw error }
 
-func (f failingExpirer) ExpireDue(context.Context) ([]identity.ApprovalID, error) { return nil, f.err }
+func (f failingExpirer) ExpireDue(context.Context) ([]identity.ApprovalID, error) {
+	return nil, f.expire
+}
+
+func (f failingExpirer) WithdrawVoid(context.Context) ([]identity.ApprovalID, error) {
+	return nil, f.withdraw
+}
 
 func (failingExpirer) SettleEnds(context.Context) ([]identityapp.FailedEnd, error) { return nil, nil }
 
 // owingExpirer is an expirer whose contexts did not let go of owed.
 type owingExpirer struct{ owed []identityapp.FailedEnd }
+
+func (owingExpirer) WithdrawVoid(context.Context) ([]identity.ApprovalID, error) { return nil, nil }
 
 func (owingExpirer) ExpireDue(context.Context) ([]identity.ApprovalID, error) { return nil, nil }
 
@@ -206,15 +214,18 @@ func TestOwedEndIsReported(t *testing.T) {
 }
 
 // TestExpiryFailureIsReportedWithoutItsText checks that the job fails when an
-// expired approval did not end, and says so without the consumer's text, which
-// may quote a record (GR-12).
+// expired approval did not end, or one that can't be used any more was not
+// withdrawn, and says so without the consumer's text, which may quote a record
+// (GR-12).
 func TestExpiryFailureIsReportedWithoutItsText(t *testing.T) {
 	t.Parallel()
-	var lines bytes.Buffer
-	w := &approvalsWorker{approvals: failingExpirer{errReservation}, log: slog.New(slog.NewTextHandler(&lines, nil))}
-	err := w.Work(t.Context(), nil)
-	if !errors.Is(err, errApprovalsLeft) || strings.Contains(err.Error()+lines.String(), "63.10") || !strings.Contains(lines.String(), "did not end") {
-		t.Errorf("Work = %v, logging %q", err, lines.String())
+	for said, fails := range map[string]failingExpirer{"did not end": {expire: errReservation}, "were not withdrawn": {withdraw: errReservation}} {
+		var lines bytes.Buffer
+		w := &approvalsWorker{approvals: fails, log: slog.New(slog.NewTextHandler(&lines, nil))}
+		err := w.Work(t.Context(), nil)
+		if !errors.Is(err, errApprovalsLeft) || strings.Contains(err.Error()+lines.String(), "63.10") || !strings.Contains(lines.String(), said) {
+			t.Errorf("Work = %v, logging %q, want %q", err, lines.String(), said)
+		}
 	}
 }
 

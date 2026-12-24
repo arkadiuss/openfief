@@ -12,7 +12,7 @@ import (
 const (
 	// DefaultTakerTimeout is how long an ApprovalTaker may take, unless its
 	// kind's rules say otherwise, and maxTakerTimeout the most they may say: the
-	// removal of the passkey that signs waits for it.
+	// owner waits for it.
 	DefaultTakerTimeout = 10 * time.Second
 	maxTakerTimeout     = 30 * time.Second
 )
@@ -55,8 +55,8 @@ type Approve func(ctx context.Context, item *identity.ApprovalItem) error
 //
 // An error rolls back everything, and the request stays open too. So do a panic
 // and not returning in its time (ApprovalRules.TakerTimeout), whatever it does
-// or says afterwards: the owner must be able to remove the passkey that signs,
-// which waits for this transaction. It heeds ctx. In no case
+// or says afterwards. So does its transaction when the passkey that signed is
+// gone, or the session, as it commits: neither waits for the taker. It heeds ctx. In no case
 // but the first is the signature kept or ever accepted again, and the audit log
 // says that it was spent.
 //
@@ -75,24 +75,25 @@ type taking struct{ over bool }
 // takeApart stores what storeSigned does with the kind's taker, in a transaction
 // that a goroutine owns from its start to its end, and returns what it came to.
 // It waits for the taker no longer than it may take. After that the approval is
-// not taken: the database ends the transaction, which gives back the passkey and
-// the session, and what the taker still says is rolled back.
+// not taken: the database ends the transaction, which gives back what the taker
+// locked, and what the taker still says is rolled back.
 func (a *Auth) takeApart(ctx context.Context, s *identity.Session, stored *identity.Approval, from *signedApproval) (*signedApproval, error) {
 	kind, signed := stored.Request.Item.Kind, *from // the goroutine's own
-	t, asked := newTry(stored.Request.ID, kind), make(chan struct{})
+	t, ok := a.callbacks.start(ctx, stored.Request.ID, kind, a.kinds.takerTimeout(kind))
+	if !ok {
+		return nil, fmt.Errorf("%w: earlier calls haven't returned", ErrTakerTimeout)
+	}
+	asked := make(chan struct{})
 	go func() {
 		err := ErrTakerPanicked
 		defer func() {
 			if recover() != nil { // what it says may quote a record (GR-12)
 				err = ErrTakerPanicked
 			}
-			a.hungTakers.returned(t)
+			a.callbacks.returned(t)
 			t.done <- err
 		}()
-		err = a.storeSigned(ctx, s, &signed, func(ctx context.Context) (identity.Approval, error) {
-			if a.hungTakers.has(t.id, kind) {
-				return identity.Approval{}, fmt.Errorf("%w: it hasn't returned since an earlier approval", ErrTakerTimeout)
-			}
+		err = a.storeSigned(ctx, &signed, func(ctx context.Context) (identity.Approval, error) {
 			if err := a.store.LimitTransaction(ctx, a.kinds.takerTimeout(kind)+tryGrace); err != nil {
 				return identity.Approval{}, fmt.Errorf("limiting the transaction: %w", err)
 			}
@@ -100,12 +101,12 @@ func (a *Auth) takeApart(ctx context.Context, s *identity.Session, stored *ident
 			return a.takeApproval(ctx, t, s, stored, &signed)
 		})
 	}()
-	select { // until then it waits for the passkey, as any use of it does
+	select { // until then it waits for a connection
 	case err := <-t.done:
 		return &signed, err
 	case <-asked:
 	}
-	if ok, err := a.hungTakers.await(ctx, t, a.kinds.takerTimeout(kind)); ok {
+	if ok, err := a.callbacks.await(ctx, t, a.kinds.takerTimeout(kind)); ok {
 		return &signed, err
 	}
 	return nil, ErrTakerTimeout // signed is still the goroutine's
@@ -176,7 +177,7 @@ func (a *Auth) askTaker(ctx context.Context, t *try, s *identity.Session, stored
 		if err != nil {
 			return fmt.Errorf("taking approval %s: %w", id, err)
 		}
-		if !a.hungTakers.settle(t) {
+		if !a.callbacks.settle(t) {
 			return fmt.Errorf("taking approval %s: %w", id, ErrTakerTimeout)
 		}
 		return checkVerdict(id, verdict, called)

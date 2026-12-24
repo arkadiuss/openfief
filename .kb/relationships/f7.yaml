@@ -1147,31 +1147,3 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-824e8259d63b
-  - type: covered_by
-    from: SYM-approval-identity-app-approvaltries-hungtries-settle
-    to: TEST-identity-approval-taker-limit-app
-    created_at: 2026-12-23T23:43:45.619Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5a17e8c46ecd
-  - type: covered_by
-    from: SYM-approval-identity-app-approvaltries-hungtries-settle
-    to: TEST-identity-approval-containment-app
-    created_at: 2026-12-23T23:43:45.660Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-bc3853932efc
-  - type: implements
-    from: SYM-approval-identity-app-approvaltries-hungtries-settle
-    to: REQ-identity-approval-taker-limit
-    created_at: 2026-12-23T23:43:45.703Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-288606903ebf
-  - type: implements
-    from: SYM-approval-identity-app-approvaltries-hungtries-settle
-    to: REQ-identity-approval-end-stands
-    created_at: 2026-12-23T23:43:45.727Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f851cb67d8b3

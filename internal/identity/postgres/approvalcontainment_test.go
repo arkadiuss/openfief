@@ -78,8 +78,12 @@ func TestBrokenConsumerNeverKeepsAPasskey(t *testing.T) {
 			w.settle(t, 0)
 			w.settle(t, 0)
 			w.wantLetGo(t, id, identity.ApprovalWithdrawn, 1)
-			if n := asked.Load(); n != 3 {
-				t.Errorf("the consumer was asked %d times, want 3", n)
+			want := int32(3)
+			if name == "it never returns" {
+				want = 2 // the job doesn't ask it while the removal's call hangs
+			}
+			if n := asked.Load(); n != want {
+				t.Errorf("the consumer was asked %d times, want %d", n, want)
 			}
 		})
 	}
