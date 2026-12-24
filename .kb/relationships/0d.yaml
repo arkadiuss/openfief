@@ -1231,6 +1231,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d3a0d8bcc6c0
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-locked
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:58:26.626Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e7cb01300d9
   - type: implements
     from: SYM-m1-execution-app-accounts-storedaccounts-trading
     to: REQ-execution-gateway-stored-account

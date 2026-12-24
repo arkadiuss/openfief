@@ -1140,6 +1140,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8f9afc2d4fc3
+  - type: covered_by
+    from: SYM-approval-views-ui-approvals-server-withdrawapproval
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:54:17.552Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35ee44d9b5ec
+  - type: implements
+    from: SYM-approval-views-ui-approvals-server-withdrawapproval
+    to: REQ-ui-approval-decided-by-the-owner
+    created_at: 2026-12-24T11:54:17.591Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7e70e2d0db8
   - type: executable_for
     from: SYM-m1-cmd-core-gateway-missing-test-testmissingaccounttakesnointent
     to: TEST-core-gateway-missing-account
@@ -1147,3 +1161,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-899c52378a64
+  - type: executable_for
+    from: SYM-m1-demo-prices-test-testpricesstayplausible
+    to: TEST-demo-prices
+    created_at: 2026-12-24T14:30:18.428Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f5633d767ef
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-market-test-marketat
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T14:31:50.026Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-245a1b8edea9

@@ -1266,3 +1266,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-79ea773b524b
+  - type: executable_for
+    from: SYM-m1-cmd-core-demoprices-test-testcoreaddsthedemosdailyprices
+    to: TEST-core-demo-prices
+    created_at: 2026-12-24T14:26:40.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4eee283d074
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-market-test-testfirstreached
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T14:32:31.590Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18278f95080e

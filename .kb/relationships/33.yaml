@@ -1372,6 +1372,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-acfec61e24c5
   - type: executable_for
+    from: SYM-approval-cmd-core-approvals-test-authserving
+    to: TEST-core-approval-service-mount
+    created_at: 2026-12-24T12:08:09.039Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc9f48dc8fd7
+  - type: executable_for
     from: SYM-gateway-cmd-core-gateway-keptfills-test-gatewayfixture-reportodd
     to: TEST-core-gateway-kept-fills
     created_at: 2026-12-24T02:43:34.281Z

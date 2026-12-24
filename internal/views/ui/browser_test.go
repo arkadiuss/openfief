@@ -120,6 +120,21 @@ func browserTheses(h *harness) {
 	})
 }
 
+// browserHarness is the UI a browser sees, over a core that asks for approvals of the
+// test-only kind (D-244). With OPENFIEF_UI_TURNSTILE it is over one that asks for
+// none, and the Ask box has Turnstile in front of its model (D-208), checked by a fake
+// Cloudflare that takes the tokens a fake widget makes ("ok-...").
+func browserHarness(t *testing.T, clock *browserClock) *harness {
+	t.Helper()
+	if os.Getenv(browserTurnstile) != "" {
+		cloudflare := newFakeSiteverify(t)
+		return newHarnessWith(t, nil, func(c *Config) { c.Turnstile, c.Now = cloudflare.config(), clock.now })
+	}
+	h := newHarnessWith(t, nil, func(c *Config) { c.ApprovalViews = []ApprovalView{testApprovalView()} })
+	browserApprovals(h)
+	return h
+}
+
 // TestServeForBrowser serves the UI over the in-memory fakes on the
 // address in OPENFIEF_UI_SERVE (such as localhost:8099) until the test's
 // deadline, for the browser checks in scripts/ui-browser.mjs (task
@@ -132,18 +147,8 @@ func TestServeForBrowser(t *testing.T) {
 	if addr == "" {
 		t.Skip("set OPENFIEF_UI_SERVE to serve the UI over the fakes for a browser")
 	}
-	// With OPENFIEF_UI_TURNSTILE the Ask box has Turnstile in front of its model (D-208),
-	// checked by a fake Cloudflare that takes the tokens a fake widget makes ("ok-...").
 	clock := &browserClock{}
-	var withTurnstile func(*Config)
-	if os.Getenv(browserTurnstile) != "" {
-		cloudflare := newFakeSiteverify(t)
-		withTurnstile = func(c *Config) {
-			c.Turnstile = cloudflare.config()
-			c.Now = clock.now
-		}
-	}
-	h := newHarnessWith(t, nil, withTurnstile)
+	h := browserHarness(t, clock)
 	h.read.locked(func() { h.read.modelOn = true })
 	// The actions D-183 protects ask for a passkey check first, which the
 	// browser checks run with a virtual authenticator.

@@ -1490,3 +1490,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7a8b5f8daeed
+  - type: executable_for
+    from: SYM-m1-cmd-core-demoprices-test-testloadeddemo
+    to: TEST-core-demo-prices
+    created_at: 2026-12-24T14:26:30.103Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49dd492e8463
+  - type: implements
+    from: SYM-m1-execution-brokertest-market-market-orders
+    to: REQ-execution-simulated-market
+    created_at: 2026-12-24T14:35:08.172Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16e4aca21208
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-market-market-orders
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T14:35:08.226Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05ab2d46c5e0
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-market-market-orders
+    to: TEST-core-demo-market
+    created_at: 2026-12-24T14:35:08.273Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c0151c24e8c
+  - type: covered_by
+    from: SYM-approval-views-ui-approvals-exactly
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:53:34.493Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0ca91822830
+  - type: implements
+    from: SYM-approval-views-ui-approvals-exactly
+    to: REQ-ui-approval-page-shows-what-is-signed
+    created_at: 2026-12-24T11:53:34.602Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9c20aa02651
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-decisions
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:58:54.824Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31de9b549f81
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-test-testsignsmatchthecore
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T13:00:50.330Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98ba0c908342

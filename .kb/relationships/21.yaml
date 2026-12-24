@@ -1399,3 +1399,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7d929754c8d8
+  - type: verified_by
+    from: SCEN-ui-approvals-in-inbox
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:50:11.192Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50a80a4a0639

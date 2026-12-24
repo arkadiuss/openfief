@@ -11,7 +11,8 @@ import (
 	"github.com/arkadiuss/openfief/internal/valuation"
 )
 
-// ErrTooEarly reports a today whose go-live comes before a demo bond's
+// ErrTooEarly reports a today whose history would start before the demo's
+// prices do (firstTradingDay), or whose go-live comes before a demo bond's
 // purchase: the bonds are opening lots, bought before go-live.
 var ErrTooEarly = errors.New("demo date too early")
 

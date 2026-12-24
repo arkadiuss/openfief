@@ -1315,3 +1315,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d4de98644bdb
+  - type: implements
+    from: SYM-m1-execution-brokertest-market-market-cash
+    to: REQ-execution-simulated-market
+    created_at: 2026-12-24T14:36:00.251Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-038442fed8d0
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-market-market-cash
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T14:36:00.308Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-583aca4f49c8
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-market-market-cash
+    to: TEST-core-demo-market
+    created_at: 2026-12-24T14:36:00.372Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b12a951288c
+  - type: implements
+    from: SYM-m1-execution-brokertest-market-dayof
+    to: REQ-execution-simulated-market
+    created_at: 2026-12-24T14:37:49.343Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2db55adf5bf9
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-market-dayof
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T14:37:49.366Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52cc99353757
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-market-dayof
+    to: TEST-core-demo-market
+    created_at: 2026-12-24T14:37:49.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a7d4e3a8642

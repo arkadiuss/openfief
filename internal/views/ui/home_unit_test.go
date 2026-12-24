@@ -1,6 +1,7 @@
 package ui
 
 import (
+	"net/http"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
@@ -18,6 +19,8 @@ func TestStatusSentence(t *testing.T) {
 	}{
 		{name: "nothing valued, nothing open", want: "Nothing is valued yet. Nothing needs you."},
 		{name: "one item", st: statusLine{ValuedThrough: "2026-03-31", Open: 1}, want: "Everything is valued through 2026-03-31. 1 thing needs you."},
+		{name: "more requests than counted", st: statusLine{Open: 203, More: true}, want: "Nothing is valued yet. 203 or more things need you."},
+		{name: "requests that couldn't be counted", st: statusLine{Uncounted: true}, want: "Nothing is valued yet. No check needs you."},
 		{
 			name: "items and failing syncs",
 			st:   statusLine{ValuedThrough: "2026-03-31", Open: 3, Failing: []string{"xtb-main", "nbp-fx"}},
@@ -187,4 +190,20 @@ func TestActivityLine(t *testing.T) {
 			}
 		})
 	}
+}
+
+// TestStatusCountsApprovals checks that the overview's sentence counts the approval
+// requests that wait with the open items (D-244), and doesn't say that nothing needs
+// the owner while the core can't count them.
+func TestStatusCountsApprovals(t *testing.T) {
+	t.Parallel()
+	h := newApprovalsHarness(t, askedFor(waitingID, `{"to":"b"}`))
+	h.attention.items = nil
+	rec := h.serve(t, withSession(request(http.MethodGet, "/", ""), ownerSession))
+	wantBody(t, rec, "1 thing needs you.")
+	wantNoBody(t, rec, "Nothing needs you.")
+	h.approvals.locked(func() { h.approvals.down = true })
+	rec = h.serve(t, withSession(request(http.MethodGet, "/", ""), ownerSession))
+	wantBody(t, rec, "No check needs you.")
+	wantNoBody(t, rec, "Nothing needs you.")
 }
