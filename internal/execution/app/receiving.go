@@ -492,7 +492,8 @@ func (g *Gateway) cancelled(ctx context.Context, r *Received) (EventOutcome, err
 		return "", fmt.Errorf("looking for the cancel asked for: %w", err)
 	}
 	switch {
-	case r.Kind == eventNotSent && event != execution.EventExpire:
+	case event == "" && r.Kind == eventNotSent:
+		// Nobody asked for it: the fief was halted before the call.
 		event = execution.EventKill
 	case event == "":
 		event = execution.EventCancel

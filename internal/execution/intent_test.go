@@ -103,6 +103,7 @@ func intentMethods(t *testing.T, mode fiefs.Mode) map[execution.Event]func(*exec
 		execution.EventDeny:          (*execution.Intent).Deny,
 		execution.EventExpire:        (*execution.Intent).Expire,
 		execution.EventKill:          (*execution.Intent).Kill,
+		execution.EventCancel:        (*execution.Intent).Withdraw,
 		execution.EventBrokerReject:  (*execution.Intent).BrokerReject,
 		execution.EventNothingFilled: func(i *execution.Intent) (execution.Intent, error) {
 			return i.ReleaseCancelled(&execution.Order{Intent: i.ID, State: execution.OrderCancelled})

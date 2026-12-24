@@ -1350,3 +1350,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f0d97014598d
+  - type: verified_by
+    from: SCEN-execution-agent-withdraws-before-fill
+    to: TEST-core-gateway-withdrawals
+    created_at: 2026-12-24T07:13:18.613Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6653598ed6c9
+  - type: verified_by
+    from: SCEN-execution-agent-withdraws-before-fill
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T07:13:18.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-564402d9340e

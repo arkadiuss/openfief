@@ -209,6 +209,12 @@ func (l *BudgetLedger) Expire(ctx context.Context, id execution.IntentID) (Outco
 	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error { return s.release(p, (*execution.Intent).Expire) })
 }
 
+// Withdraw ends an intent its agent withdrew before it was routed and releases its
+// reservation. A routed one's withdrawal cancels its order (Gateway.Cancel).
+func (l *BudgetLedger) Withdraw(ctx context.Context, id execution.IntentID) (Outcome, error) {
+	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error { return s.release(p, (*execution.Intent).Withdraw) })
+}
+
 // BrokerReject ends a routed intent whose order the broker refused and releases
 // its reservation. It is refused once the broker has accepted the order.
 func (l *BudgetLedger) BrokerReject(ctx context.Context, id execution.IntentID) (Outcome, error) {

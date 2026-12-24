@@ -327,6 +327,11 @@ func (i *Intent) Deny() (Intent, error) { return i.move("", EventDeny) }
 // expiry cancels its order: CancelBeforeAccept, or Order.Expire.
 func (i *Intent) Expire() (Intent, error) { return i.move("", EventExpire) }
 
+// Withdraw ends an intent its agent withdrew before it was routed; its
+// reservation is released outright. A routed intent's withdrawal cancels its
+// order: CancelBeforeAccept, or Order.Cancel.
+func (i *Intent) Withdraw() (Intent, error) { return i.move("", EventCancel) }
+
 // Kill ends an intent awaiting approval or not yet routed, as a kill does
 // (D-245); its reservation is released outright. A routed intent's kill
 // cancels its order: CancelBeforeAccept, or Order.Kill.
@@ -382,14 +387,15 @@ func (i *Intent) HandIn(o *Order) (Order, error) {
 	return i.start(EventHandIn, o)
 }
 
-// CancelBeforeAccept returns the cancelled order of a routed intent whose kill
-// or expiry (event) the broker confirmed, as c, before it accepted the order.
+// CancelBeforeAccept returns the cancelled order of a routed intent whose kill,
+// expiry or withdrawal by its agent (event) was confirmed, as c, before the broker
+// accepted the order.
 // Nothing is filled, so the whole reservation is released (ReleaseCancelled). Any
 // other event is refused with a *TransitionError, and a c that confirms units
 // filled with ErrInvalidConfirmation: those prove the broker accepted the order, so
 // the caller takes the acceptance first (Accept) and then the cancel.
 func (i *Intent) CancelBeforeAccept(event Event, c *Confirmation) (Order, error) {
-	if event != EventKill && event != EventExpire {
+	if event != EventKill && event != EventExpire && event != EventCancel {
 		return Order{}, &TransitionError{Route: i.Route, From: i.State, Event: event}
 	}
 	if err := c.check(); err != nil {

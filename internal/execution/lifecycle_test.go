@@ -9,9 +9,10 @@ import (
 	"github.com/arkadiuss/openfief/internal/fiefs"
 )
 
-// d249Intent is every edge of the intent's machine of D-249 under mode, the
-// path the fief's mode gives it (D-235), written out here so the test does
-// not read the table it checks. Under any mode, and one outside the set, an
+// d249Intent is every edge of the intent's machine of D-249, and its agent's
+// withdrawal of it before it is routed, under mode, the path the fief's mode
+// gives it (D-235), written out here so the test does not read the table it
+// checks. Under any mode, and one outside the set, an
 // intent can end; draft_only mode only releases what a higher one left. Only
 // approve_each and manual lead to the owner; under autotrade an approval routes
 // an intent that awaited them before the mode was raised.
@@ -20,11 +21,13 @@ func d249Intent(mode fiefs.Mode) map[execution.State]map[execution.Event]executi
 	reserved := map[execution.Event]execution.State{
 		execution.EventKill:   execution.StateReleased,
 		execution.EventExpire: execution.StateReleased,
+		execution.EventCancel: execution.StateReleased,
 	}
 	awaiting := map[execution.Event]execution.State{
 		execution.EventDeny:   execution.StateReleased,
 		execution.EventExpire: execution.StateReleased,
 		execution.EventKill:   execution.StateReleased,
+		execution.EventCancel: execution.StateReleased,
 	}
 	if slices.Contains([]fiefs.Mode{fiefs.ModeManual, fiefs.ModeApproveEach, fiefs.ModeAutotrade}, mode) {
 		submitted[execution.EventReserve] = execution.StateReserved
@@ -92,12 +95,13 @@ func routes() []execution.Route { return append(execution.Routes(), "pigeon", ""
 
 // d249Start is how a routed intent's order starts, given its route, the edges
 // that link the two machines: working once the broker accepts it, or once the
-// order placed by hand is handed in, and cancelled on a kill or an expiry
-// confirmed before that.
+// order placed by hand is handed in, and cancelled on a kill, an expiry or the
+// agent's withdrawal confirmed before that.
 func d249Start(route execution.Route) map[execution.Event]execution.OrderState {
 	starts := map[execution.Event]execution.OrderState{
 		execution.EventKill:   execution.OrderCancelled,
 		execution.EventExpire: execution.OrderCancelled,
+		execution.EventCancel: execution.OrderCancelled,
 	}
 	switch route {
 	case execution.RouteByHand:
@@ -190,15 +194,16 @@ func checkEdge[S ~string](t *testing.T, got S, err error, want S, allowed bool, 
 }
 
 // TestTransitionCountsD249Edges guards the cross products above: the intent's
-// machine draws D-249's 11 edges in manual, approve_each and autotrade, 8 that end an intent under any mode, one outside the set
-// included, and 2 more in draft_only, which release what a higher mode left;
-// the order's machine draws 17, a late fill in cancelled, filled, committed and
-// reconciled among them; their link 3 for each route; and no edge leads out of a
-// final state.
+// machine draws 13 edges in manual, approve_each and autotrade, D-249's 11 and the
+// agent's withdrawal from reserved and awaiting approval; 10 of them end an intent
+// under any mode, one outside the set included, and 2 more do in draft_only, which
+// release what a higher mode left; the order's machine draws 17, a late fill in
+// cancelled, filled, committed and reconciled among them; their link 4 for each
+// route, the withdrawal among them; and no edge leads out of a final state.
 func TestTransitionCountsD249Edges(t *testing.T) {
 	t.Parallel()
 	want := map[fiefs.Mode]int{
-		fiefs.ModeDraftOnly: 10, fiefs.ModeManual: 11, fiefs.ModeApproveEach: 11, fiefs.ModeAutotrade: 11, "yolo": 8,
+		fiefs.ModeDraftOnly: 12, fiefs.ModeManual: 13, fiefs.ModeApproveEach: 13, fiefs.ModeAutotrade: 13, "yolo": 10,
 	}
 	for _, mode := range modes() {
 		transition := func(from execution.State, event execution.Event) (execution.State, error) {
@@ -215,8 +220,8 @@ func TestTransitionCountsD249Edges(t *testing.T) {
 				starts++
 			}
 		}
-		if starts != 3 {
-			t.Errorf("%s: %d linking edges; want 3", route, starts)
+		if starts != 4 {
+			t.Errorf("%s: %d linking edges; want 4", route, starts)
 		}
 	}
 	if orderEdges := countEdges(t, execution.OrderStates(), execution.OrderTransition); orderEdges != 17 {

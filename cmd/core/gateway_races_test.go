@@ -38,7 +38,7 @@ func TestOrderOnItsWayIsntPlacedAgain(t *testing.T) {
 }
 
 // TestHaltBetweenTheAttemptAndTheCallPlacesNothing halts the fief, or has the
-// order expire, once the attempt is stored and before the broker is called.
+// order expire or its agent withdraw it, once the attempt is stored and before the broker is called.
 func TestHaltBetweenTheAttemptAndTheCallPlacesNothing(t *testing.T) {
 	t.Parallel()
 	for name, halt := range map[string]func(*testing.T, *gatewayFixture){
@@ -50,6 +50,10 @@ func TestHaltBetweenTheAttemptAndTheCallPlacesNothing(t *testing.T) {
 		"expired": func(t *testing.T, f *gatewayFixture) {
 			t.Helper()
 			noErr(t, "expiring", f.newReplica(t).gateway.Cancel(t.Context(), "buy-1", execution.EventExpire))
+		},
+		"withdrawn": func(t *testing.T, f *gatewayFixture) {
+			t.Helper()
+			noErr(t, "withdrawing", f.newReplica(t).gateway.Cancel(t.Context(), "buy-1", execution.EventCancel))
 		},
 	} {
 		t.Run(name, func(t *testing.T) {

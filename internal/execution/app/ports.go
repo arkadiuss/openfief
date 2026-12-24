@@ -33,6 +33,9 @@ var (
 	// that confirms units filled of one: what the broker did is recorded first
 	// (BudgetLedger.Accept, BudgetLedger.Fill).
 	ErrNoOrder = errors.New("the intent has no order")
+	// ErrOwnersSale reports an agent's withdrawal of an intent that isn't an agent's: an
+	// order of the owner's sell-all (OriginSellAll).
+	ErrOwnersSale = errors.New("the intent is the owner's own sale")
 	// ErrCorrupt reports stored rows that make no intent or order, or take no
 	// more of what they should. A fill they refuse is kept (BudgetLedger.Fill).
 	ErrCorrupt = errors.New("corrupt intent rows")

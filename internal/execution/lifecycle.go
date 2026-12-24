@@ -16,7 +16,8 @@ var ErrTransition = errors.New("transition not allowed by the intent or order li
 // its submission until it is routed to the broker or its reservation is
 // released, and the order's, from the broker's answer until its fills are
 // reconciled. A routed intent's order starts working when the broker accepts
-// it, or starts cancelled when a kill or an expiry is confirmed before the
+// it, or starts cancelled when a kill, an expiry or its agent's withdrawal is
+// confirmed before the
 // broker accepted it (OrderStart). A cancelled or filled order still takes a
 // late fill, which the broker made before its cancel took hold or reports
 // after its final fill.
@@ -118,8 +119,8 @@ func OrderStates() []OrderState {
 func (s OrderState) Final() bool { return s == OrderReconciled }
 
 // Event is what moves an intent or its order from one state to another: one
-// label of an edge of D-249's two machines. Kill and expiry release an
-// unrouted intent's reservation outright, and cancel a routed or working
+// label of an edge of D-249's two machines. Kill, expiry and the agent's cancel
+// release an unrouted intent's reservation outright, and cancel a routed or working
 // order, the same event leading to different states.
 type Event string
 
@@ -151,7 +152,8 @@ const (
 	EventFinalFill   Event = "final_fill"
 	// EventLateFill: a fill reported after the order is cancelled or filled, or
 	// committed or reconciled since.
-	EventLateFill  Event = "late_fill"
+	EventLateFill Event = "late_fill"
+	// EventCancel: the agent withdraws its intent, at any point before it is filled.
 	EventCancel    Event = "cancel"
 	EventCommit    Event = "commit"
 	EventReconcile Event = "reconcile"
@@ -214,16 +216,18 @@ type edge struct {
 }
 
 // anyMode is the part of the intent's machine no mode changes: an intent is
-// rejected, denied, expired or killed, and the broker rejects one routed
+// rejected, denied, expired, killed or withdrawn by its agent, and the broker rejects one routed
 // before, or its order is cancelled with nothing filled, whatever the fief's mode is now. None of these edges routes.
 func anyMode() map[edge]State {
 	return map[edge]State{
 		{StateSubmitted, EventReject}:        StateRejected,
 		{StateReserved, EventKill}:           StateReleased,
 		{StateReserved, EventExpire}:         StateReleased,
+		{StateReserved, EventCancel}:         StateReleased,
 		{StateAwaitingApproval, EventDeny}:   StateReleased,
 		{StateAwaitingApproval, EventExpire}: StateReleased,
 		{StateAwaitingApproval, EventKill}:   StateReleased,
+		{StateAwaitingApproval, EventCancel}: StateReleased,
 		{StateRouted, EventBrokerReject}:     StateReleased,
 		{StateRouted, EventNothingFilled}:    StateReleased,
 	}
@@ -291,10 +295,10 @@ func orderLifecycle() map[orderEdge]OrderState {
 
 // orderStarts is how an intent's order starts, given the route the intent
 // took: working when the broker accepts it, or when the order the owner placed
-// by hand is handed in, and cancelled when a kill or an expiry is confirmed
-// before that. The fief's mode plays no part: it may have changed since.
+// by hand is handed in, and cancelled when a kill, an expiry or the agent's
+// withdrawal is confirmed before that. The fief's mode plays no part: it may have changed since.
 func orderStarts(route Route) map[Event]OrderState {
-	starts := map[Event]OrderState{EventKill: OrderCancelled, EventExpire: OrderCancelled}
+	starts := map[Event]OrderState{EventKill: OrderCancelled, EventExpire: OrderCancelled, EventCancel: OrderCancelled}
 	switch route {
 	case RouteBroker:
 		starts[EventBrokerAccept] = OrderWorking

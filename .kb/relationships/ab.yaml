@@ -1364,3 +1364,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d88a226b6f59
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-withdraw-test-testagentwithdrawsanorderthebrokerhas
+    to: TEST-core-gateway-withdrawals
+    created_at: 2026-12-24T07:14:02.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ebb2be5da22a

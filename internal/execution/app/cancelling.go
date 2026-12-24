@@ -239,10 +239,17 @@ func (g *Gateway) Revoke(ctx context.Context, fief fiefs.ID, ownerSession fiefsa
 	return out, errors.Join(g.stopFiefs(ctx, []fiefs.ID{fief}), g.book(ctx))
 }
 
-// Cancel has the order of one intent cancelled, on the agent's request or at its
-// expiry. An order the broker hasn't taken yet can only expire (D-249), so the
-// agent's request fails with ErrNoOrder until it has. An intent that expires
-// before it was routed is released.
+// Cancel ends one intent before it is filled, at its expiry (EventExpire) or since the
+// agent that sent it withdraws it (EventCancel). The caller has checked that it is that
+// agent's, and the owner's own sale is refused with ErrOwnersSale. One that is filled or
+// over already is left as it is, and one the owner placed by hand is refused with
+// ErrNoConnection.
+//
+// An intent not routed yet is released, and so is a routed one whose order was never
+// tried. An order the broker has is cancelled, and what it confirms unfilled is
+// released. While a call to the broker has no answer nothing is: the order is cancelled
+// once it turns up, or the intent released once the broker has shown that it never took
+// it (Place).
 func (g *Gateway) Cancel(ctx context.Context, id execution.IntentID, event execution.Event) error {
 	if event != execution.EventCancel && event != execution.EventExpire {
 		return fmt.Errorf("cancelling an order: %w", &execution.OrderTransitionError{Event: event})
@@ -251,14 +258,20 @@ func (g *Gateway) Cancel(ctx context.Context, id execution.IntentID, event execu
 	switch {
 	case err != nil:
 		return fmt.Errorf("cancelling an order: %w", err)
-	case p.Order == nil && event == execution.EventCancel:
-		return fmt.Errorf("cancelling an order: %w", ErrNoOrder)
-	case p.Order != nil && p.Order.Confirmed():
+	case event == execution.EventCancel && p.Intent.Origin == execution.OriginSellAll:
+		return fmt.Errorf("cancelling an order: %w", ErrOwnersSale)
+	case p.over():
 		return nil
-	case p.Intent.Route == execution.RouteByHand:
-		return fmt.Errorf("cancelling an order: %w", ErrNoConnection)
 	}
 	return errors.Join(g.stopIntent(ctx, id, event), g.book(ctx))
+}
+
+// over says whether there is nothing of the intent left to cancel.
+func (p *Placed) over() bool {
+	if p.Order != nil {
+		return p.Order.Confirmed()
+	}
+	return p.Intent.State == execution.StateReleased || p.Intent.State == execution.StateRejected
 }
 
 // CancelOrders cancels what is to be cancelled and the broker isn't done with:
@@ -381,8 +394,8 @@ func (g *Gateway) stopIntent(ctx context.Context, id execution.IntentID, event e
 // forestall withdraws an intent no order was placed for. Its row is the one an
 // attempt to place it adds first, so only one of the two takes place: with the
 // other's there already it returns that. An intent that isn't routed has nothing
-// to withdraw: its expiry releases it, any other event leaves it as it is, and
-// there is no placement to return.
+// to withdraw: its expiry or its agent's withdrawal releases it, a kill leaves it
+// to the ledger, and there is no placement to return.
 func (g *Gateway) forestall(ctx context.Context, id execution.IntentID, event execution.Event) (Placement, error) {
 	fief, err := g.intents.Fief(ctx, id)
 	if err != nil {
@@ -421,11 +434,26 @@ func (g *Gateway) withdrawLocked(
 	switch {
 	case i.State == execution.StateRouted && i.Route == execution.RouteBroker:
 		return g.withdrawFirst(ctx, i, refOf(&rec, i), account, event)
-	case event == execution.EventExpire && (i.State == execution.StateReserved || i.State == execution.StateAwaitingApproval):
-		_, err = g.ledger.Expire(ctx, id)
-		return Placement{}, err
+	case i.State == execution.StateRouted && event != execution.EventKill:
+		// The owner placed it by hand, maybe just now.
+		return Placement{}, ErrNoConnection
+	case i.State == execution.StateReserved || i.State == execution.StateAwaitingApproval:
+		return Placement{}, g.releaseUnrouted(ctx, id, event)
 	}
 	return Placement{}, nil
+}
+
+// releaseUnrouted releases an intent not routed yet, at its expiry or its agent's
+// withdrawal. For a kill the ledger does it.
+func (g *Gateway) releaseUnrouted(ctx context.Context, id execution.IntentID, event execution.Event) error {
+	var err error
+	switch event { //nolint:exhaustive // the two that end an intent here
+	case execution.EventExpire:
+		_, err = g.ledger.Expire(ctx, id)
+	case execution.EventCancel:
+		_, err = g.ledger.Withdraw(ctx, id)
+	}
+	return err
 }
 
 // withdrawFirst stores that the order of the routed intent i is withdrawn before

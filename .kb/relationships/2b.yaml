@@ -1413,3 +1413,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-10a69178f327
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-withdraw-test-testagentcantwithdrawwhatisntitsown
+    to: TEST-core-gateway-withdrawals
+    created_at: 2026-12-24T07:14:14.166Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e25d20c9919c

@@ -1539,3 +1539,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ce4309aa4a43
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-withdraw-test-testagentwithdrawsanintentthatisnoorderyet
+    to: TEST-core-gateway-withdrawals
+    created_at: 2026-12-24T07:13:44.356Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79942bb90cd0

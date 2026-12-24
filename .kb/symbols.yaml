@@ -276046,7 +276046,11 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-gateway-withdrawals
+      - type: covered_by
         target: TEST-core-order-gateway
+      - type: implements
+        target: REQ-execution-agent-withdraws-before-fill
       - type: implements
         target: REQ-execution-halt-stops-orders
   - id: SYM-gateway-execution-app-cancelling-gateway-cancelorders
@@ -277399,6 +277403,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-gateway-outages
+      - type: covered_by
+        target: TEST-core-gateway-withdrawals
+      - type: implements
+        target: REQ-execution-agent-withdraws-before-fill
       - type: implements
         target: REQ-execution-halt-stops-orders
   - id: SYM-gateway-execution-app-cancelling-gateway-withdrawfirst
@@ -286503,3 +286511,151 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-gateway-kill-sales
+  - id: SYM-gateway-cmd-core-gateway-withdraw-test-gatewayfixture-withdraw
+    title: gatewayFixture.withdraw
+    status: active
+    sourceFile: cmd/core/gateway_withdraw_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, by which a kill spares the owner's open sales, and an agent withdraws its intent before a fill, after decisions D-245, D-249 and D-271, docs/DESIGN.md at 1cd2d440, 2026-12-24
+      recorded_at: 2026-12-24T07:13:28.707Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-withdrawals
+  - id: SYM-gateway-cmd-core-gateway-withdraw-test-gatewayfixture-wantfree
+    title: gatewayFixture.wantFree
+    status: active
+    sourceFile: cmd/core/gateway_withdraw_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, by which a kill spares the owner's open sales, and an agent withdraws its intent before a fill, after decisions D-245, D-249 and D-271, docs/DESIGN.md at 1cd2d440, 2026-12-24
+      recorded_at: 2026-12-24T07:13:34.773Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-withdrawals
+  - id: SYM-gateway-cmd-core-gateway-withdraw-test-testagentwithdrawsanintentthatisnoorderyet
+    title: TestAgentWithdrawsAnIntentThatIsNoOrderYet
+    status: active
+    sourceFile: cmd/core/gateway_withdraw_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, by which a kill spares the owner's open sales, and an agent withdraws its intent before a fill, after decisions D-245, D-249 and D-271, docs/DESIGN.md at 1cd2d440, 2026-12-24
+      recorded_at: 2026-12-24T07:13:41.128Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-withdrawals
+  - id: SYM-gateway-cmd-core-gateway-withdraw-test-testwithdrawalreleasesnothingwhileacallisunanswered
+    title: TestWithdrawalReleasesNothingWhileACallIsUnanswered
+    status: active
+    sourceFile: cmd/core/gateway_withdraw_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, by which a kill spares the owner's open sales, and an agent withdraws its intent before a fill, after decisions D-245, D-249 and D-271, docs/DESIGN.md at 1cd2d440, 2026-12-24
+      recorded_at: 2026-12-24T07:13:47.070Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-withdrawals
+  - id: SYM-gateway-cmd-core-gateway-withdraw-test-testwithdrawalfindsanattemptthatjustbegan
+    title: TestWithdrawalFindsAnAttemptThatJustBegan
+    status: active
+    sourceFile: cmd/core/gateway_withdraw_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, by which a kill spares the owner's open sales, and an agent withdraws its intent before a fill, after decisions D-245, D-249 and D-271, docs/DESIGN.md at 1cd2d440, 2026-12-24
+      recorded_at: 2026-12-24T07:13:53.105Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-withdrawals
+  - id: SYM-gateway-cmd-core-gateway-withdraw-test-testagentwithdrawsanorderthebrokerhas
+    title: TestAgentWithdrawsAnOrderTheBrokerHas
+    status: active
+    sourceFile: cmd/core/gateway_withdraw_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, by which a kill spares the owner's open sales, and an agent withdraws its intent before a fill, after decisions D-245, D-249 and D-271, docs/DESIGN.md at 1cd2d440, 2026-12-24
+      recorded_at: 2026-12-24T07:13:59.041Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-withdrawals
+  - id: SYM-gateway-cmd-core-gateway-withdraw-test-testagentwithdrawswhiletheintentgoeson
+    title: TestAgentWithdrawsWhileTheIntentGoesOn
+    status: active
+    sourceFile: cmd/core/gateway_withdraw_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, by which a kill spares the owner's open sales, and an agent withdraws its intent before a fill, after decisions D-245, D-249 and D-271, docs/DESIGN.md at 1cd2d440, 2026-12-24
+      recorded_at: 2026-12-24T07:14:05.037Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-withdrawals
+  - id: SYM-gateway-cmd-core-gateway-withdraw-test-testagentcantwithdrawwhatisntitsown
+    title: TestAgentCantWithdrawWhatIsntItsOwn
+    status: active
+    sourceFile: cmd/core/gateway_withdraw_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, by which a kill spares the owner's open sales, and an agent withdraws its intent before a fill, after decisions D-245, D-249 and D-271, docs/DESIGN.md at 1cd2d440, 2026-12-24
+      recorded_at: 2026-12-24T07:14:11.041Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-withdrawals
+  - id: SYM-gateway-execution-app-cancelling-placed-over
+    title: Placed.over
+    status: active
+    sourceFile: internal/execution/app/cancelling.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, by which a kill spares the owner's open sales, and an agent withdraws its intent before a fill, after decisions D-245, D-249 and D-271, docs/DESIGN.md at 1cd2d440, 2026-12-24
+      recorded_at: 2026-12-24T07:14:16.839Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-withdrawals
+      - type: implements
+        target: REQ-execution-agent-withdraws-before-fill
+  - id: SYM-gateway-execution-app-cancelling-gateway-releaseunrouted
+    title: Gateway.releaseUnrouted
+    status: active
+    sourceFile: internal/execution/app/cancelling.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, by which a kill spares the owner's open sales, and an agent withdraws its intent before a fill, after decisions D-245, D-249 and D-271, docs/DESIGN.md at 1cd2d440, 2026-12-24
+      recorded_at: 2026-12-24T07:14:22.672Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-withdrawals
+      - type: implements
+        target: REQ-execution-agent-withdraws-before-fill
+  - id: SYM-gateway-execution-app-orders-budgetledger-withdraw
+    title: BudgetLedger.Withdraw
+    status: active
+    sourceFile: internal/execution/app/orders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, by which a kill spares the owner's open sales, and an agent withdraws its intent before a fill, after decisions D-245, D-249 and D-271, docs/DESIGN.md at 1cd2d440, 2026-12-24
+      recorded_at: 2026-12-24T07:14:40.864Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-withdrawals
+      - type: implements
+        target: REQ-execution-agent-withdraws-before-fill
+  - id: SYM-gateway-execution-intent-intent-withdraw
+    title: Intent.Withdraw
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, by which a kill spares the owner's open sales, and an agent withdraws its intent before a fill, after decisions D-245, D-249 and D-271, docs/DESIGN.md at 1cd2d440, 2026-12-24
+      recorded_at: 2026-12-24T07:14:46.995Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-withdrawals
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-agent-withdraws-before-fill
+      - type: implements
+        target: REQ-execution-lifecycle

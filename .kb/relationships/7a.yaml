@@ -1252,3 +1252,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-499943876070
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-withdraw-test-testagentwithdrawswhiletheintentgoeson
+    to: TEST-core-gateway-withdrawals
+    created_at: 2026-12-24T07:14:08.295Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a96c1f1edc7
