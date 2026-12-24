@@ -363,3 +363,16 @@ type refuseAll struct{}
 func (refuseAll) VerifyCaller(context.Context, string) (string, error) {
 	return "", identityconnect.ErrCallerRefused
 }
+
+// TestFullCallbacksAreAnError checks that a kind whose calls hang until it has no
+// room is an error in the core's log, which names the kind.
+func TestFullCallbacksAreAnError(t *testing.T) {
+	t.Parallel()
+	var lines bytes.Buffer
+	logFull(slog.New(slog.NewTextHandler(&lines, nil)))(identityapp.FullCallbacks{Kind: "test.change", Hung: 2, Limit: 3})
+	for _, want := range []string{"level=ERROR", "kind=test.change", "hung=2", "limit=3"} {
+		if !strings.Contains(lines.String(), want) {
+			t.Errorf("the log %q has no %s", lines.String(), want)
+		}
+	}
+}

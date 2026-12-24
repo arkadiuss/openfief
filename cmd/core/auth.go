@@ -58,17 +58,26 @@ type authConfig struct {
 // newAuthWithOutbox returns the auth use cases over pool, as newAuth makes
 // them, and the audit outbox they and the other contexts' changes enqueue their
 // entries in (D-211). It sets the bound of the approvals' calls in cfg.
-func newAuthWithOutbox(pool *pgxpool.Pool, cfg *authConfig, now func() time.Time, grants *identityapp.Grants) (*identityapp.Auth, *outbox, error) {
+func newAuthWithOutbox(pool *pgxpool.Pool, cfg *authConfig, now func() time.Time, grants *identityapp.Grants, log *slog.Logger) (*identityapp.Auth, *outbox, error) {
 	changes, err := newOutbox(pool, now)
 	if err != nil {
 		return nil, nil, err
 	}
-	cfg.ApprovalCallbacks = identityapp.CallbacksOf(int(pool.Config().MaxConns))
+	cfg.ApprovalCallbacks = identityapp.CallbacksOf(int(pool.Config().MaxConns), len(cfg.ApprovalKinds), logFull(log))
 	auth, err := newAuth(pool, cfg, now, grants, changes)
 	if err != nil {
 		return nil, nil, err
 	}
 	return auth, changes, nil
+}
+
+// logFull returns what logs that a kind of approval has no room left, which takes a
+// person: a call that hangs is only over when it returns or the core restarts.
+func logFull(log *slog.Logger) func(identityapp.FullCallbacks) {
+	return func(c identityapp.FullCallbacks) {
+		log.Error("calls of the contexts that asked for approvals hang and leave no room for more of this kind; none is approved and nothing held for one is let go until they return or the core restarts",
+			slog.String("kind", string(c.Kind)), slog.Int("hung", c.Hung), slog.Int("limit", c.Limit))
+	}
 }
 
 // newAuth returns the auth use cases over cfg's own pool, as cfg configures them,

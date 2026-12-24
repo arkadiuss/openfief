@@ -219,7 +219,7 @@ func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func
 		return nil, err
 	}
 	authz := acc.authorizer
-	auth, changes, err := newAuthWithOutbox(pool, &cfg.Auth, now, acc.grants)
+	auth, changes, err := newAuthWithOutbox(pool, &cfg.Auth, now, acc.grants, log)
 	if err != nil {
 		return nil, err
 	}

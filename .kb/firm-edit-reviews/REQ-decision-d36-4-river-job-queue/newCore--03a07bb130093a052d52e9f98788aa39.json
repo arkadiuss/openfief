@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/core.go",
   "symbol": "newCore",
   "verdict": "keeps",
-  "note": "Only mounts one more Connect service, ApprovalService, around the plugin port's handler. No job, queue or store of the core changes. Agent's review, not shown to the author.",
+  "note": "Only the owner's side is now given the core's log, for errors about approvals. The river job queue that runs the revaluations is wired as before. Agent's review, not shown to the author.",
   "statementHash": "sha256:b8e5ef0433c746260fb018057811e951fed3b6d2ccb5aa263052aba628c4e98f",
-  "codeHash": "sha256:7fa05670e83bfce14ac5d8baaec3887856392572614de0418595252b55c21c8c",
+  "codeHash": "sha256:1fbb60d5b30006d2bcd52f4c045b78249c02723e8a2ee76a3008535870bb9352",
   "startLine": 208,
   "endLine": 270,
-  "recordedAt": "2026-12-23T18:41:50.563Z"
+  "recordedAt": "2026-12-24T06:14:09.395Z"
 }

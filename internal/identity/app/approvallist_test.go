@@ -247,7 +247,7 @@ func TestKindThatNeedsATaker(t *testing.T) {
 	start := func(rules app.ApprovalRules) error {
 		_, err := app.NewAuth(f.store, webauthn.New("OpenFief"), app.NewTokens(newMemStore(), f.clock.now, nil), nil,
 			app.AuthConfig{Origins: f.origins, Sessions: identity.DefaultSessionPolicy()}, f.clock.now, nil,
-			app.WithApprovalKinds(app.ApprovalKinds{kindChange: rules}, app.NewCallbacks(1)))
+			app.WithApprovalKinds(app.ApprovalKinds{kindChange: rules}, app.NewCallbacks(1, 1, nil)))
 		return wrap(err)
 	}
 	wantErr(t, "a kind without a taker", start(app.ApprovalRules{RecheckAtApproval: true}), app.ErrKindWithoutTaker)

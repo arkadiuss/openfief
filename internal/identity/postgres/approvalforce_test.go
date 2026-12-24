@@ -258,7 +258,7 @@ func TestCallbacksLeaveThePoolToTheOwner(t *testing.T) {
 	t.Parallel()
 	w := newApprovalWorld(t)
 	w.addPasskey(t)
-	w.onPool(t, func(cfg *pgxpool.Config) { cfg.MaxConns = 4 })
+	w.onPool(t, func(cfg *pgxpool.Config) { cfg.MaxConns = 6 })
 	hang := make(chan struct{})
 	release := sync.OnceFunc(func() { close(hang) })
 	kinds := app.ApprovalKinds{}
@@ -286,10 +286,10 @@ func TestCallbacksLeaveThePoolToTheOwner(t *testing.T) {
 			calls.Go(func() { _, _ = w.auth.DenyApproval(ctx, localUI, w.session, id) }) //nolint:errcheck // so are its denials
 		}
 	}
-	w.awaitHeld(t, 2)
+	w.awaitHeld(t, 3) // one of each kind
 	w.within(t, "removing the passkey", w.removeSigner)
-	if n := w.db.Stat().AcquiredConns(); n > 3 {
-		t.Errorf("%d of 4 connections are held, want 2 by the calls, and one that is moving", n)
+	if n := w.db.Stat().AcquiredConns(); n > 4 {
+		t.Errorf("%d of 6 connections are held, want 3 by the calls, and one that is moving", n)
 	}
 }
 

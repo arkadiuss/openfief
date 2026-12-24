@@ -123,7 +123,7 @@ type ApprovalEnder interface {
 // hears of once the core serves the kind again. callbacks bounds the calls of
 // their takers and enders, and is the process's one.
 func WithApprovalKinds(kinds ApprovalKinds, callbacks *Callbacks) AuthOption {
-	return func(a *Auth) { a.kinds, a.callbacks = kinds, cmp.Or(callbacks, NewCallbacks(0)) }
+	return func(a *Auth) { a.kinds, a.callbacks = kinds, cmp.Or(callbacks, NewCallbacks(0, len(kinds), nil)) }
 }
 
 // WithContextStore has the transactions in which the contexts' takers and enders

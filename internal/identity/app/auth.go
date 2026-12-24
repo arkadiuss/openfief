@@ -115,7 +115,7 @@ func NewAuth(store AuthStore, ceremonies Ceremonies, tokens *Tokens, demo DemoMa
 	if random == nil {
 		random = rand.Reader
 	}
-	a := &Auth{store: store, ceremonies: ceremonies, tokens: tokens, demo: demo, cfg: cfg, now: now, random: random, contexts: store, callbacks: NewCallbacks(0)}
+	a := &Auth{store: store, ceremonies: ceremonies, tokens: tokens, demo: demo, cfg: cfg, now: now, random: random, contexts: store, callbacks: NewCallbacks(0, 0, nil)}
 	for _, o := range opts {
 		o(a)
 	}

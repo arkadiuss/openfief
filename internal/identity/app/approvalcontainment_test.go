@@ -111,10 +111,10 @@ func TestHungEndersAreFew(t *testing.T) {
 		other = *changeItem("subject-9", "b")
 	)
 	other.Kind = "test.other"
-	f.serve(app.ApprovalKinds{
+	f.serveWithin(app.ApprovalKinds{
 		kindChange: {Lifetime: lifetime, Ender: hangs, EnderTimeout: time.Millisecond},
 		other.Kind: {Lifetime: lifetime, Ender: f.ended},
-	})
+	}, app.NewCallbacks(3, 2, nil))
 	for _, subject := range []string{"subject-1", "subject-2", "subject-3"} {
 		f.request(t, changeItem(subject, "b"))
 	}

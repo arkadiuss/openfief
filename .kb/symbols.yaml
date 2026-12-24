@@ -291803,17 +291803,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-identity-callbacks-app
-  - id: SYM-approval-identity-app-callbacks-test-testhungkindleavesroomforanother
-    title: TestHungKindLeavesRoomForAnother
-    status: active
-    sourceFile: internal/identity/app/callbacks_test.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
-      recorded_at: 2026-12-24T03:58:36.341Z
-    relationships:
-      - type: executable_for
-        target: TEST-identity-callbacks-app
   - id: SYM-approval-identity-postgres-approvalforce-test-owneracts
     title: ownerActs
     status: active
@@ -293510,3 +293499,118 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-identity-approval-force-postgres
+  - id: SYM-approval-identity-app-callbacks-test-testhungkindsleaveroomforanother
+    title: TestHungKindsLeaveRoomForAnother
+    status: active
+    sourceFile: internal/identity/app/callbacks_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T06:06:10.094Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-callbacks-app
+  - id: SYM-approval-identity-app-callbacks-test-testcallbacksof
+    title: TestCallbacksOf
+    status: active
+    sourceFile: internal/identity/app/callbacks_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T06:06:15.932Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-callbacks-app
+  - id: SYM-approval-identity-app-approvals-test-approvalfixture-servewithin
+    title: approvalFixture.serveWithin
+    status: active
+    sourceFile: internal/identity/app/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T06:06:21.824Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-callbacks-app
+  - id: SYM-approval-identity-app-approvaltries-fullcallbacks
+    title: FullCallbacks
+    status: active
+    sourceFile: internal/identity/app/approvaltries.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T06:06:27.571Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-callbacks-app
+      - type: implements
+        target: REQ-identity-approval-call-per-kind
+  - id: SYM-approval-identity-app-approvaltries-callbacks-taken
+    title: Callbacks.taken
+    status: active
+    sourceFile: internal/identity/app/approvaltries.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T06:06:33.227Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-callbacks-app
+      - type: implements
+        target: REQ-identity-approval-call-per-kind
+  - id: SYM-approval-identity-app-approvaltries-callbacks-counthung
+    title: Callbacks.countHung
+    status: active
+    sourceFile: internal/identity/app/approvaltries.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T06:06:38.857Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-callbacks-app
+      - type: implements
+        target: REQ-identity-approval-call-per-kind
+  - id: SYM-approval-identity-app-approvaltries-callbacks-limit
+    title: Callbacks.Limit
+    status: active
+    sourceFile: internal/identity/app/approvaltries.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T06:06:44.663Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-callbacks-app
+      - type: implements
+        target: REQ-identity-approval-calls-bounded
+  - id: SYM-approval-cmd-core-auth-logfull
+    title: logFull
+    status: active
+    sourceFile: cmd/core/auth.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T06:06:50.484Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approvals
+      - type: implements
+        target: REQ-identity-approval-call-per-kind
+  - id: SYM-approval-cmd-core-approvals-test-testfullcallbacksareanerror
+    title: TestFullCallbacksAreAnError
+    status: active
+    sourceFile: cmd/core/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T06:06:56.140Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals

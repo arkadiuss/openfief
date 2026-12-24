@@ -14,9 +14,8 @@ const tryGrace = time.Second
 const (
 	// poolShare is which part of a pool the calls may hold: one in so many.
 	poolShare = 4
-	// kindShare is which part of the calls one kind may have, and so the least
-	// calls that leave room for another.
-	kindShare = 2
+	// minCalls is how many calls may run at once at least.
+	minCalls = 2
 )
 
 // Callbacks bounds how many calls of the parts the contexts have in approvals,
@@ -24,13 +23,17 @@ const (
 // and so how many database connections they hold, whatever they do. It counts
 // each from its start until it returned, hung or not, on the owner's side and the
 // job's together: a process has one, given to WithApprovalKinds and to every
-// NewApprovals. No kind gets more than half, so one whose part hangs leaves
-// room for another.
+// NewApprovals.
+//
+// Each kind served has one of the calls to itself, and all share the rest. So
+// however many calls of other kinds hang, one of this kind still runs, as long as
+// there are as many calls as kinds.
 //
 // It doesn't count what a context does in its own transaction, such as the
 // change of Approvals.Use: that connection is the context's.
 type Callbacks struct {
-	limit, perKind int
+	limit, kinds int
+	full         func(FullCallbacks)
 
 	mu    sync.Mutex
 	tries map[identity.ApprovalID]*try
@@ -38,15 +41,30 @@ type Callbacks struct {
 	changed chan struct{}
 }
 
-// NewCallbacks returns a bound of limit calls at once, at least one.
-func NewCallbacks(limit int) *Callbacks {
-	limit = max(limit, 1)
-	return &Callbacks{limit: limit, perKind: max(limit/kindShare, 1), tries: map[identity.ApprovalID]*try{}, changed: make(chan struct{})}
+// FullCallbacks says that calls that hang leave no room for another of Kind.
+type FullCallbacks struct {
+	Kind identity.ApprovalKind
+	// Hung is how many calls hang, of any kind, and Limit how many may run at once.
+	Hung, Limit int
+}
+
+// NewCallbacks returns a bound of limit calls at once, at least one, for so many
+// kinds. full, when it isn't nil, hears of each call that hangs and leaves its kind
+// no room: until one returns, that kind's approvals are refused and its ends stay
+// owed.
+func NewCallbacks(limit, kinds int, full func(FullCallbacks)) *Callbacks {
+	return &Callbacks{limit: max(limit, 1), kinds: kinds, full: full, tries: map[identity.ApprovalID]*try{}, changed: make(chan struct{})}
 }
 
 // CallbacksOf returns the bound for a pool of conns database connections: a
-// quarter of them, and at least two, so that one kind isn't all of it.
-func CallbacksOf(conns int) *Callbacks { return NewCallbacks(max(conns/poolShare, kindShare)) }
+// quarter of them, or as many as there are kinds or two when that is more, but
+// always one less than the pool has.
+func CallbacksOf(conns, kinds int, full func(FullCallbacks)) *Callbacks {
+	return NewCallbacks(min(max(conns/poolShare, kinds, minCalls), conns-1), kinds, full)
+}
+
+// Limit returns how many calls may run at once.
+func (c *Callbacks) Limit() int { return c.limit }
 
 // try is one call of the part a context has in an approval, an ApprovalTaker or
 // an ApprovalEnder, in a transaction of its own that one goroutine owns from its
@@ -108,26 +126,31 @@ func (c *Callbacks) enter(id identity.ApprovalID, kind identity.ApprovalKind) (*
 // roomFor says whether there is room for a call for the approval id, of kind.
 // The caller holds c.mu.
 func (c *Callbacks) roomFor(id identity.ApprovalID, kind identity.ApprovalKind) room {
-	full := func(in func(*try) bool) bool {
-		all, ofKind := 0, 0
-		for _, t := range c.tries {
-			if in(t) {
-				all++
-				if t.kind == kind {
-					ofKind++
-				}
-			}
-		}
-		return all >= c.limit || ofKind >= c.perKind
-	}
 	same := c.tries[id]
 	switch {
-	case full(func(t *try) bool { return t.givenUp }) || (same != nil && same.givenUp):
+	case c.taken(kind, true) || (same != nil && same.givenUp):
 		return roomNone
-	case full(func(*try) bool { return true }) || same != nil:
+	case c.taken(kind, false) || same != nil:
 		return roomLater
 	}
 	return roomFree
+}
+
+// taken reports whether the calls that run, or only those of them that hang, leave
+// no room for one of kind. A kind that has one may have another only if that leaves
+// one for each kind that has none. The caller holds c.mu.
+func (c *Callbacks) taken(kind identity.ApprovalKind, hung bool) bool {
+	all, ofKind := 0, map[identity.ApprovalKind]int{}
+	for _, t := range c.tries {
+		if t.givenUp || !hung {
+			all++
+			ofKind[t.kind]++
+		}
+	}
+	if ofKind[kind] > 0 {
+		all += max(c.kinds-len(ofKind), 0)
+	}
+	return all >= c.limit
 }
 
 // tell wakes every start that waits. The caller holds c.mu.
@@ -158,16 +181,33 @@ func (c *Callbacks) await(ctx context.Context, t *try, limit time.Duration) (boo
 	return true, <-t.done
 }
 
-// giveUp counts t as hung, unless it settled or is over.
+// giveUp counts t as hung, unless it settled or is over, and says so when that
+// leaves its kind no room.
 func (c *Callbacks) giveUp(t *try) bool {
+	hung, full := c.countHung(t)
+	if full && c.full != nil {
+		c.full(FullCallbacks{Kind: t.kind, Hung: hung, Limit: c.limit})
+	}
+	return hung > 0
+}
+
+// countHung counts t as hung, unless it settled or is over, and returns how many
+// calls hang then, none if t doesn't, and whether they leave its kind no room.
+func (c *Callbacks) countHung(t *try) (int, bool) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	if t.settled || t.over {
-		return false
+		return 0, false
 	}
 	t.givenUp = true
 	c.tell()
-	return true
+	hung := 0
+	for _, other := range c.tries {
+		if other.givenUp {
+			hung++
+		}
+	}
+	return hung, c.taken(t.kind, true)
 }
 
 // settle reports whether what t did may be kept: not once it was given up,

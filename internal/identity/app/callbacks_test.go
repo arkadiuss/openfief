@@ -8,6 +8,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/google/go-cmp/cmp"
+
 	"github.com/arkadiuss/openfief/internal/identity"
 	"github.com/arkadiuss/openfief/internal/identity/app"
 )
@@ -64,7 +66,7 @@ func (f *approvalFixture) requestOf(t *testing.T, kind identity.ApprovalKind, su
 // TestCallbacksInFlightAreBounded has the owner deny many requests at once, and
 // approve one, while the job lets go of others that expired, all in contexts that
 // are slow but return in time. Never do more run at once than the process's bound,
-// nor more of one kind than half of it, and all go through.
+// nor so many of one kind that another has none left, and all go through.
 func TestCallbacksInFlightAreBounded(t *testing.T) {
 	t.Parallel()
 	const each = 6
@@ -105,40 +107,71 @@ func TestCallbacksInFlightAreBounded(t *testing.T) {
 	calls.Wait()
 	all.check(t, "all kinds", 4)
 	for kind, n := range byKind {
-		n.check(t, string(kind), 2)
+		n.check(t, string(kind), 2) // of four, one is kept for each of the other two
 	}
 	if left := f.settle(t); len(left) != 0 || len(f.store.allOwed()) != 0 {
 		t.Errorf("SettleEnds left %+v, and %d are owed", left, len(f.store.allOwed()))
 	}
 }
 
-// TestHungKindLeavesRoomForAnother checks that a kind whose taker never returns
-// has its approvals refused, and that another kind's calls still run.
-func TestHungKindLeavesRoomForAnother(t *testing.T) {
+// TestHungKindsLeaveRoomForAnother checks that kinds whose takers never return have
+// their approvals refused, that the core hears of it once they leave no room, and
+// that another kind's calls still run.
+func TestHungKindsLeaveRoomForAnother(t *testing.T) {
 	t.Parallel()
-	var (
-		f    = newApprovalFixture(t)
-		hang = make(chan struct{})
-		k    = &taker{take: func(context.Context, app.Approve) (identity.ApprovalVerdict, error) {
-			<-hang
-			return identity.ApprovalVerdict{}, errChange
-		}}
-	)
-	t.Cleanup(func() { close(hang) })
-	f.serve(app.ApprovalKinds{
-		kindChange: {Lifetime: lifetime, Taker: k, TakerTimeout: 10 * time.Millisecond},
-		kindTold:   {Lifetime: lifetime, Ender: f.ended},
-	})
-	for _, subject := range []string{"subject-1", "subject-2", "subject-3"} {
-		id := f.request(t, changeItem(subject, "b"))
-		_, err := f.finish(t, f.sign(t, id))
-		wantErr(t, "FinishApproval", err, app.ErrTakerTimeout)
-		f.wantNotTaken(t, id)
+	const other = identity.ApprovalKind("test.other")
+	for name, tt := range map[string]struct {
+		hung []identity.ApprovalKind
+		// full is who is heard to have no room left.
+		full []app.FullCallbacks
+	}{
+		"one kind": {[]identity.ApprovalKind{kindChange}, []app.FullCallbacks{{Kind: kindChange, Hung: 2, Limit: 4}}},
+		"two kinds": {[]identity.ApprovalKind{kindChange, other}, []app.FullCallbacks{
+			{Kind: kindChange, Hung: 2, Limit: 4}, {Kind: other, Hung: 3, Limit: 4},
+		}},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			var (
+				f    = newApprovalFixture(t)
+				hang = make(chan struct{})
+				k    = &taker{take: func(context.Context, app.Approve) (identity.ApprovalVerdict, error) {
+					<-hang
+					return identity.ApprovalVerdict{}, errChange
+				}}
+				stuck = app.ApprovalRules{Lifetime: lifetime, Taker: k, TakerTimeout: 10 * time.Millisecond}
+				full  []app.FullCallbacks
+			)
+			t.Cleanup(func() { close(hang) })
+			f.serveWithin(app.ApprovalKinds{kindChange: stuck, other: stuck, kindTold: {Lifetime: lifetime, Ender: f.ended}},
+				app.NewCallbacks(4, 3, func(c app.FullCallbacks) { full = append(full, c) }))
+			for _, kind := range tt.hung {
+				for _, subject := range []string{"subject-1", "subject-2", "subject-3"} {
+					id := f.requestOf(t, kind, subject, time.Time{})
+					_, err := f.finish(t, f.sign(t, id))
+					wantErr(t, "FinishApproval", err, app.ErrTakerTimeout)
+					f.wantNotTaken(t, id)
+				}
+			}
+			id := f.requestOf(t, kindTold, "subject-9", time.Time{})
+			_, err := f.auth.DenyApproval(t.Context(), local, f.token, id)
+			must(t, "DenyApproval", err)
+			f.wantTold(t, string(id)+" denied")
+			if diff := cmp.Diff(tt.full, full); diff != "" {
+				t.Errorf("heard to be full (-want +got):\n%s", diff)
+			}
+		})
 	}
-	told := changeItem("subject-9", "b")
-	told.Kind = kindTold
-	id := f.request(t, told)
-	_, err := f.auth.DenyApproval(t.Context(), local, f.token, id)
-	must(t, "DenyApproval", err)
-	f.wantTold(t, string(id)+" denied")
+}
+
+// TestCallbacksOf checks how many calls hang before there is no room for another
+// kind, over pools of all sizes: each kind has one to itself, as long as that leaves
+// the rest of the core a connection.
+func TestCallbacksOf(t *testing.T) {
+	t.Parallel()
+	for _, tt := range []struct{ conns, kinds, limit int }{{4, 0, 2}, {4, 1, 2}, {4, 3, 3}, {4, 5, 3}, {16, 3, 4}, {16, 6, 6}, {2, 3, 1}, {1, 1, 1}} {
+		if got := app.CallbacksOf(tt.conns, tt.kinds, nil).Limit(); got != tt.limit {
+			t.Errorf("CallbacksOf(%d connections, %d kinds) = %d calls, want %d", tt.conns, tt.kinds, got, tt.limit)
+		}
+	}
 }

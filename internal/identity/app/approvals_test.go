@@ -56,7 +56,11 @@ func approvalsOn(t *testing.T, f *authFixture) *approvalFixture {
 
 // serve has both sides serve kinds.
 func (f *approvalFixture) serve(kinds app.ApprovalKinds) {
-	calls := app.NewCallbacks(4) // two of a kind
+	f.serveWithin(kinds, app.NewCallbacks(4, len(kinds), nil))
+}
+
+// serveWithin has both sides serve kinds, bounded by calls.
+func (f *approvalFixture) serveWithin(kinds app.ApprovalKinds, calls *app.Callbacks) {
 	app.WithApprovalKinds(kinds, calls)(f.auth)
 	f.approvals = app.NewApprovals(f.store, webauthn.New("OpenFief"), f.store, kinds, calls, f.clock.now, nil)
 }

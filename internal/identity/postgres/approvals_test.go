@@ -142,7 +142,7 @@ func (w *approvalWorld) serve(t *testing.T, kinds app.ApprovalKinds) {
 	if err != nil {
 		t.Fatalf("NewOrigins: %v", err)
 	}
-	ceremonies, calls := webauthn.New("OpenFief"), app.CallbacksOf(int(w.db.Config().MaxConns))
+	ceremonies, calls := webauthn.New("OpenFief"), app.CallbacksOf(int(w.db.Config().MaxConns), len(kinds), nil)
 	cfg := app.AuthConfig{Origins: origins, Sessions: identity.DefaultSessionPolicy()}
 	if w.auth, err = app.NewAuth(w.store, ceremonies, app.NewTokens(w.store, w.clock, nil), nil, cfg, w.clock, nil,
 		app.WithApprovalKinds(postgres.JoinedKinds(w.db, kinds), calls), app.WithContextStore(postgres.New(w.db.Pool))); err != nil {
