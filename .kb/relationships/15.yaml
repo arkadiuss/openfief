@@ -1483,3 +1483,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5120349daffe
+  - type: specified_by
+    from: REQ-decision-d238-2-leases-within-the-sleeves-cash
+    to: SCEN-fiefs-sleeve-cash
+    created_at: 2026-12-24T12:24:42.203Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21bc6bbaff9c
+  - type: specified_by
+    from: REQ-decision-d238-2-leases-within-the-sleeves-cash
+    to: SCEN-fiefs-account-cash
+    created_at: 2026-12-24T12:24:42.339Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da28f9a3843d

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d235-6-mode-picked-at-approval",
+  "sourceFile": "internal/fiefs/fief.go",
+  "symbol": "Fief.Approve",
+  "verdict": "keeps",
+  "note": "The owner still names the mode when approving, empty is refused and approve-each is still suggested; the change adds the account beside it. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:56c4a0b97c894ba07ff39104c371b2273a3e449df222d092e15457706871ca2a",
+  "codeHash": "sha256:83ba10c8982f8d36832ea853f9734f2ab7afc354ab2234138513a3f95d11024c",
+  "startLine": 124,
+  "endLine": 146,
+  "recordedAt": "2026-12-24T09:42:06.119Z"
+}

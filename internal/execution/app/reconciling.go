@@ -127,16 +127,13 @@ func (g *Gateway) bothSides(ctx context.Context, c *Comparison) (*execution.Book
 }
 
 // unseen returns how much of the time from the latest complete comparison until now
-// counts for no difference, since nobody could compare the account: nearly all of it once
-// that comparison is too old to go by (GatewayParams.Stale, D-286), whether some failed
-// since or none was made. Those that fail take nothing away while one that doesn't comes in
-// time. A schedule as slow as Stale allows leaves a gap a little longer than that.
+// counts for no difference, since nobody could compare the account: what goes beyond the
+// time that comparison was good for (GatewayParams.Stale, D-286), whether some failed since
+// or none was made. Those that fail take nothing away while one that doesn't comes in time.
+// A schedule as slow as Stale allows leaves a gap longer than that by a call at least.
 func (g *Gateway) unseen(latest *Latest, now time.Time) time.Duration {
 	since := now.Sub(latest.Complete.Started)
-	if since <= max(g.params.Stale, g.params.Every+g.params.CallTimeout) {
-		return 0
-	}
-	return max(0, since-g.params.CallTimeout)
+	return max(0, since-max(g.params.Stale, g.params.Every+g.params.CallTimeout))
 }
 
 // endOrders ends the orders that are open here though the broker's list has shown for

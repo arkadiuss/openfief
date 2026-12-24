@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d270-1-suspended-fief-lowered-or-tightened",
+  "sourceFile": "internal/fiefs/fief.go",
+  "symbol": "Fief.ChangeMode",
+  "verdict": "keeps",
+  "note": "A suspended fief can still be lowered, to draft-only also while the connection isn't known, and raising it here is still refused. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:146116471a355ae6862a65bafa26541c38dbfaffe1076faf2de2c237b274ca47",
+  "codeHash": "sha256:f20ec5c9cfc39ab06f8bc9fd0d6524290f0fad91978b0a888f45fd57c6a13a2f",
+  "startLine": 234,
+  "endLine": 253,
+  "recordedAt": "2026-12-24T11:57:24.581Z"
+}

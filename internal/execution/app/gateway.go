@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 	"sync"
 	"time"
 
@@ -180,8 +181,9 @@ func NewFreshness(accounts Accounts, store Comparisons, params GatewayParams, no
 // fief's that differs without an explanation, or by now with none any more
 // (execution.Patience.Explains). One that failed since changes nothing: it
 // says no more than that none was completed. Another fief's difference is that fief's
-// alone. An account with no trading connection has no broker to be compared with, and
-// passes.
+// alone. A manual fief's account has no broker to be compared with, and passes. Any other
+// fief's that has no trading connection now fails with ErrAccountMissing, however lately
+// it was compared.
 func (f *Freshness) Reconciled(ctx context.Context, fief fiefs.ID) error {
 	account, err := f.accounts.Account(ctx, fief)
 	if errors.Is(err, ErrNoConnection) {
@@ -189,6 +191,9 @@ func (f *Freshness) Reconciled(ctx context.Context, fief fiefs.ID) error {
 	}
 	if err != nil {
 		return fmt.Errorf("finding the fief's account: %w", err)
+	}
+	if !slices.Contains(f.accounts.Trading(), account) {
+		return ErrAccountMissing
 	}
 	latest, err := f.store.Latest(ctx, account)
 	if err != nil {

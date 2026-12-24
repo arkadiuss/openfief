@@ -1392,3 +1392,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7f7518974d8d
+  - type: implements
+    from: SYM-m1-fiefs-account-budget-lefttospend
+    to: REQ-fiefs-account-cash
+    created_at: 2026-12-24T09:06:21.075Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c4b59f070a0
+  - type: covered_by
+    from: SYM-m1-fiefs-account-budget-lefttospend
+    to: TEST-core-fief-accounts
+    created_at: 2026-12-24T09:06:21.093Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1115d39187c
+  - type: covered_by
+    from: SYM-m1-fiefs-account-budget-lefttospend
+    to: TEST-fiefs-account
+    created_at: 2026-12-24T09:06:21.111Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7296283921e5

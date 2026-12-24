@@ -165,6 +165,7 @@ func TestFillKeptWithoutAnAccountIsOfOneOrder(t *testing.T) {
 		t.Run(string(reported), func(t *testing.T) {
 			t.Parallel()
 			f := newLedgerFixture(t)
+			f.on["fief-2"] = "account-2"
 			f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
 			f.open(t, "fief-2", "5000", fiefs.ModeAutotrade)
 			f.place(t, "fief-1", "buy-1", execution.SideBuy, 10)

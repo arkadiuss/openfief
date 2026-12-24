@@ -1553,3 +1553,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a025ba96bbea
+  - type: implements
+    from: SYM-m1-fiefs-postgres-store-store-lefttospend
+    to: REQ-fiefs-account-cash
+    created_at: 2026-12-24T09:07:20.235Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5e5d9b94a55
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-store-store-lefttospend
+    to: TEST-core-fief-accounts
+    created_at: 2026-12-24T09:07:20.254Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e94b8f253a91
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-store-store-lefttospend
+    to: TEST-fiefs-account
+    created_at: 2026-12-24T09:07:20.274Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8449ac6ea41

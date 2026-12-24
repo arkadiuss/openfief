@@ -1336,13 +1336,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d19c0d37be59
-  - type: executable_for
-    from: SYM-gateway-cmd-core-gateway-test-fiefaccounts-account
-    to: TEST-core-order-gateway
-    created_at: 2026-12-23T23:39:42.476Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7d0b1eb7684d
   - type: covered_by
     from: SYM-approval-identity-approval-approvalstate
     to: TEST-identity-approval-domain
@@ -1448,3 +1441,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1679e81526a2
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-connection
+    to: REQ-fiefs-flows-and-decisions-kept
+    created_at: 2026-12-24T10:20:07.942Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fcd8b178a2a6
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-connection
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T10:20:08.066Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0d6577426bf

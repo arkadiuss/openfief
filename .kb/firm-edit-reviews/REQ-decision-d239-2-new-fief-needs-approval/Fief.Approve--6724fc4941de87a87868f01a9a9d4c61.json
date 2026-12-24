@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d239-2-new-fief-needs-approval",
+  "sourceFile": "internal/fiefs/fief.go",
+  "symbol": "Fief.Approve",
+  "verdict": "keeps",
+  "note": "A proposed fief still moves to approved only with the owner's approval, checked first; the change adds a refusal of terms with no account or another one. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:3bb246408ec2b9892c0afa3b0e7938db9a3930cbc648c63ea03d4e63c8d790fb",
+  "codeHash": "sha256:83ba10c8982f8d36832ea853f9734f2ab7afc354ab2234138513a3f95d11024c",
+  "startLine": 124,
+  "endLine": 146,
+  "recordedAt": "2026-12-24T09:42:06.119Z"
+}

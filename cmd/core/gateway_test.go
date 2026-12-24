@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"maps"
 	"slices"
 	"strings"
 	"sync"
@@ -47,27 +48,8 @@ func (c *testClock) pass(d time.Duration) {
 	c.at = c.at.Add(d)
 }
 
-// fiefAccounts are the accounts fiefs trade on: account-1, but for the fiefs it
-// names.
-type fiefAccounts map[fiefs.ID]ledger.AccountID
-
-func (a fiefAccounts) Account(_ context.Context, fief fiefs.ID) (ledger.AccountID, error) {
-	if of, ok := a[fief]; ok {
-		return of, nil
-	}
-	return gatewayAccount, nil
-}
-
-func (a fiefAccounts) Trading() []ledger.AccountID {
-	out := append(make([]ledger.AccountID, 0, 1+len(a)), gatewayAccount)
-	for _, of := range a {
-		out = append(out, of)
-	}
-	slices.Sort(out)
-	return slices.Compact(out)
-}
-
-// reconciledSources are ledgerSources whose reconciliation is the gateway's.
+// reconciledSources are ledgerSources whose reconciliation is the gateway's, but for the
+// fief notReconciled.
 type reconciledSources struct {
 	*ledgerSources
 
@@ -75,6 +57,9 @@ type reconciledSources struct {
 }
 
 func (s reconciledSources) Reconciled(ctx context.Context, fief fiefs.ID) error {
+	if fief == s.notReconciled {
+		return executionapp.ErrNotReconciled
+	}
 	return s.fresh.Reconciled(ctx, fief) //nolint:wrapcheck // the test reads the gateway's own error
 }
 
@@ -238,9 +223,8 @@ type gatewayFixture struct {
 	conn   *brokertest.Connection
 	// brokers has conn for account-1, and another for each account a test adds
 	// (secondAccount), whose fiefs accounts names.
-	brokers  brokertest.Connections
-	accounts fiefAccounts
-	params   executionapp.GatewayParams
+	brokers brokertest.Connections
+	params  executionapp.GatewayParams
 }
 
 func newGatewayFixture(t *testing.T) *gatewayFixture {
@@ -259,7 +243,7 @@ func newGatewayFixtureOn(t *testing.T, lf *ledgerFixture) *gatewayFixture {
 	conn := brokertest.Connect(b)
 	f := &gatewayFixture{
 		ledgerFixture: lf, clock: &testClock{at: lf.at}, broker: b, conn: conn,
-		brokers: brokertest.Connections{gatewayAccount: conn}, accounts: fiefAccounts{}, params: gatewayParams(),
+		brokers: brokertest.Connections{gatewayAccount: conn}, params: gatewayParams(),
 	}
 	f.replica = f.newReplica(t)
 	lf.ledger = f.replica.ledger
@@ -277,15 +261,22 @@ func (f *gatewayFixture) newReplicaAt(t *testing.T, now func() time.Time) replic
 	t.Helper()
 	db := joined(f.pool)
 	fiefStore, store := &clockedStore{Store: fiefspg.New(db, fiefspg.WithKillPools(joined(f.kills.recording), joined(f.kills.stopping))), now: now}, &flakyStore{Store: executionpg.New(db)}
-	fresh, err := executionapp.NewFreshness(f.accounts, store, f.params, now)
+	accounts, err := executionapp.NewStoredAccounts(fiefStore, f.tradingAccounts)
+	noErr(t, "the fiefs' accounts", err)
+	fresh, err := executionapp.NewFreshness(accounts, store, f.params, now)
 	noErr(t, "the check of the comparisons", err)
 	sources := reconciledSources{ledgerSources: f.sources, fresh: fresh}
-	l := executionapp.New(fiefStore, store.Store, sources, fiefsapp.New(fiefStore, f.sources, f.sources, store.Store, f.outbox), f.outbox)
+	l := executionapp.New(fiefStore, store.Store, sources, fiefsapp.New(fiefStore, f.sources, f.sources, f.sources, store.Store, f.outbox), f.outbox)
 	g, err := executionapp.NewGateway(&executionapp.GatewayDeps{
-		Ledger: l, Fiefs: fiefStore, Intents: store.Store, Store: store, Broker: f.brokers, Accounts: f.accounts, Outbox: f.outbox, Now: now,
+		Ledger: l, Fiefs: fiefStore, Intents: store.Store, Store: store, Broker: f.brokers, Accounts: accounts, Outbox: f.outbox, Now: now,
 	}, f.params)
 	noErr(t, "the gateway", err)
 	return replica{gateway: g, ledger: l, fiefStore: fiefStore, gatewayStore: store}
+}
+
+// tradingAccounts are the accounts that have a broker.
+func (f *gatewayFixture) tradingAccounts() []ledger.AccountID {
+	return slices.Sorted(maps.Keys(f.brokers))
 }
 
 // run runs the gateway once, and fails the test on an error.

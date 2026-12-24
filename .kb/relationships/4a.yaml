@@ -1378,3 +1378,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-173ffb109989
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefaccount-test-testfirstorderisonthefiefsaccount
+    to: TEST-core-fief-accounts
+    created_at: 2026-12-24T10:44:25.959Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cbcea6511497

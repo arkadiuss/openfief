@@ -1462,3 +1462,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8b462139cae4
+  - type: implements
+    from: SYM-m1-fiefs-app-ports-commitments
+    to: REQ-fiefs-account-cash
+    created_at: 2026-12-24T09:06:55.685Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38f3c9de9461
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-commitments
+    to: TEST-core-fief-accounts
+    created_at: 2026-12-24T09:06:55.703Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d11b215f5207
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-commitments
+    to: TEST-fiefs-account
+    created_at: 2026-12-24T09:06:55.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25210d4c3df2

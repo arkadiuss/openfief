@@ -264666,6 +264666,8 @@ symbols:
       - type: covered_by
         target: TEST-core-budget-ledger-races
       - type: implements
+        target: REQ-decision-d285-4-account-signed-and-never-changes
+      - type: implements
         target: REQ-fiefs-sleeve-cash
   - id: SYM-m1-fiefs-app-fiefs-fiefs-changelease
     title: Fiefs.ChangeLease
@@ -271128,20 +271130,6 @@ symbols:
         target: TEST-core-budget-ledger
       - type: implements
         target: REQ-fiefs-sleeve-cash
-  - id: SYM-m1-fiefs-app-fiefs-fiefs-checktopup
-    title: Fiefs.CheckTopUp
-    status: active
-    sourceFile: internal/fiefs/app/fiefs.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T16:08:59.365Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: implements
-        target: REQ-fiefs-sleeve-cash
   - id: SYM-m1-fiefs-app-fiefs-fiefs-fits
     title: Fiefs.fits
     status: active
@@ -271154,6 +271142,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-decision-d238-2-leases-within-the-sleeves-cash
       - type: implements
         target: REQ-fiefs-sleeve-cash
   - id: SYM-tooling-test-reusable-signing-guard-pr-writes
@@ -277753,40 +277743,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-execution-compare-with-broker
-  - id: SYM-gateway-cmd-core-gateway-test-fiefaccounts
-    title: fiefAccounts
-    status: active
-    sourceFile: cmd/core/gateway_test.go
-    origin:
-      kind: agent
-      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
-      recorded_at: 2026-12-23T23:39:33.319Z
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: executable_for
-        target: TEST-core-order-gateway
-  - id: SYM-gateway-cmd-core-gateway-test-fiefaccounts-account
-    title: fiefAccounts.Account
-    status: active
-    sourceFile: cmd/core/gateway_test.go
-    origin:
-      kind: agent
-      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
-      recorded_at: 2026-12-23T23:39:39.434Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-order-gateway
-  - id: SYM-gateway-cmd-core-gateway-test-fiefaccounts-trading
-    title: fiefAccounts.Trading
-    status: active
-    sourceFile: cmd/core/gateway_test.go
-    origin:
-      kind: agent
-      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
-      recorded_at: 2026-12-23T23:39:45.057Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-order-gateway
   - id: SYM-gateway-cmd-core-gateway-test-flakystore-begin
     title: flakyStore.Begin
     status: active
@@ -280314,22 +280270,6 @@ symbols:
         target: TEST-core-budget-ledger-races
       - type: implements
         target: REQ-execution-fill-booked-in-one-transaction
-  - id: SYM-m1-execution-app-orders-budgetledger-checkaccount
-    title: BudgetLedger.checkAccount
-    status: active
-    sourceFile: internal/execution/app/orders.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T16:59:16.754Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: covered_by
-        target: TEST-core-budget-ledger-races
-      - type: implements
-        target: REQ-execution-fill-booked-in-one-transaction
   - id: SYM-m1-execution-app-unreadable-unreadable
     title: unreadable
     status: active
@@ -280451,22 +280391,6 @@ symbols:
       kind: agent
       ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
       recorded_at: 2026-12-23T17:00:26.728Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: covered_by
-        target: TEST-core-budget-ledger-races
-      - type: implements
-        target: REQ-execution-fill-booked-in-one-transaction
-  - id: SYM-m1-execution-postgres-store-store-account
-    title: Store.Account
-    status: active
-    sourceFile: internal/execution/postgres/store.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T17:00:34.518Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -295592,22 +295516,6 @@ symbols:
         target: TEST-core-budget-ledger
       - type: implements
         target: REQ-execution-stop-releases-intents
-  - id: SYM-m1-fiefs-app-fiefs-fiefs-leasesandcash
-    title: Fiefs.leasesAndCash
-    status: active
-    sourceFile: internal/fiefs/app/fiefs.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T23:46:21.137Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: covered_by
-        target: TEST-core-budget-ledger-races
-      - type: implements
-        target: REQ-fiefs-sleeve-cash
   - id: SYM-m1-fiefs-app-fiefs-fiefs-kills
     title: Fiefs.kills
     status: active
@@ -303498,22 +303406,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-gateway-held-orders
-  - id: SYM-gateway-execution-app-placing-gateway-placewaiting
-    title: Gateway.placeWaiting
-    status: active
-    sourceFile: internal/execution/app/placing.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the order gateway, after the sixth review, 2026-12-24
-      recorded_at: 2026-12-24T10:38:31.005Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-gateway-held-orders
-      - type: implements
-        target: REQ-execution-order-placed-once
-      - type: implements
-        target: REQ-execution-routed-orders-wait
   - id: SYM-gateway-cmd-core-gateway-held-test-testauditlogbreaksinthemiddleofarun
     title: TestAuditLogBreaksInTheMiddleOfARun
     status: active
@@ -303552,3 +303444,949 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-ui-approvals
+  - id: SYM-m1-cmd-core-budgetledger-test-ledgersources-sleeveaccounts
+    title: ledgerSources.SleeveAccounts
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:04:10.916Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-test-ledgersources-accountcash
+    title: ledgerSources.AccountCash
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:04:15.916Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-fiefaccount-test-ledgerfixture-proposeon
+    title: ledgerFixture.proposeOn
+    status: active
+    sourceFile: cmd/core/fiefaccount_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:04:20.600Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-accounts
+  - id: SYM-m1-cmd-core-fiefaccount-test-ledgerfixture-wantaccount
+    title: ledgerFixture.wantAccount
+    status: active
+    sourceFile: cmd/core/fiefaccount_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:04:24.823Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-accounts
+  - id: SYM-m1-cmd-core-fiefaccount-test-testproposalnamesitsaccount
+    title: TestProposalNamesItsAccount
+    status: active
+    sourceFile: cmd/core/fiefaccount_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:04:28.987Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-accounts
+  - id: SYM-m1-cmd-core-fiefaccount-test-testownerlearnswhichaccounttosign
+    title: TestOwnerLearnsWhichAccountToSign
+    status: active
+    sourceFile: cmd/core/fiefaccount_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:04:33.312Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-accounts
+  - id: SYM-m1-cmd-core-fiefaccount-test-testapprovalnamestheaccount
+    title: TestApprovalNamesTheAccount
+    status: active
+    sourceFile: cmd/core/fiefaccount_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:04:37.646Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-accounts
+  - id: SYM-m1-cmd-core-fiefaccount-test-testnothingmovesafieftoanotheraccount
+    title: TestNothingMovesAFiefToAnotherAccount
+    status: active
+    sourceFile: cmd/core/fiefaccount_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:04:41.790Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-accounts
+  - id: SYM-m1-cmd-core-fiefaccount-test-testaccountsfiefsstaywithinitscash
+    title: TestAccountsFiefsStayWithinItsCash
+    status: active
+    sourceFile: cmd/core/fiefaccount_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:04:46.231Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-accounts
+  - id: SYM-m1-cmd-core-fiefaccount-test-testaccountsleasesandcashareofonemoment
+    title: TestAccountsLeasesAndCashAreOfOneMoment
+    status: active
+    sourceFile: cmd/core/fiefaccount_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:04:50.492Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-accounts
+  - id: SYM-m1-cmd-core-fiefaccount-test-testconcurrentapprovalsneverpasstheaccountscash
+    title: TestConcurrentApprovalsNeverPassTheAccountsCash
+    status: active
+    sourceFile: cmd/core/fiefaccount_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:04:54.692Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-accounts
+  - id: SYM-m1-cmd-core-fiefaccount-test-testlefttospendisaddedupasthedomainsays
+    title: TestLeftToSpendIsAddedUpAsTheDomainSays
+    status: active
+    sourceFile: cmd/core/fiefaccount_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:04:58.884Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-accounts
+  - id: SYM-m1-cmd-core-fiefaccount-test-teststoredaccounts
+    title: TestStoredAccounts
+    status: active
+    sourceFile: cmd/core/fiefaccount_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:05:03.137Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-accounts
+  - id: SYM-m1-cmd-core-fiefaccount-test-testaccountmigration
+    title: TestAccountMigration
+    status: active
+    sourceFile: cmd/core/fiefaccount_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:05:07.766Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-accounts
+  - id: SYM-m1-cmd-core-gateway-test-gatewayfixture-tradingaccounts
+    title: gatewayFixture.tradingAccounts
+    status: active
+    sourceFile: cmd/core/gateway_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:05:12.650Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-gateway
+  - id: SYM-m1-execution-app-accounts-fiefaccounts
+    title: FiefAccounts
+    status: active
+    sourceFile: internal/execution/app/accounts.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:05:18.599Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-accounts
+      - type: implements
+        target: REQ-execution-gateway-stored-account
+  - id: SYM-m1-execution-app-accounts-storedaccounts
+    title: StoredAccounts
+    status: active
+    sourceFile: internal/execution/app/accounts.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:05:23.701Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-accounts
+      - type: implements
+        target: REQ-execution-gateway-stored-account
+  - id: SYM-m1-execution-app-accounts-newstoredaccounts
+    title: NewStoredAccounts
+    status: active
+    sourceFile: internal/execution/app/accounts.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:05:28.335Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-accounts
+      - type: implements
+        target: REQ-execution-gateway-stored-account
+  - id: SYM-m1-execution-app-accounts-storedaccounts-account
+    title: StoredAccounts.Account
+    status: active
+    sourceFile: internal/execution/app/accounts.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:05:33.307Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-accounts
+      - type: implements
+        target: REQ-execution-gateway-stored-account
+  - id: SYM-m1-execution-app-accounts-storedaccounts-trading
+    title: StoredAccounts.Trading
+    status: active
+    sourceFile: internal/execution/app/accounts.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:05:38.359Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-accounts
+      - type: implements
+        target: REQ-execution-gateway-stored-account
+  - id: SYM-m1-fiefs-account-test-testchooseaccount
+    title: TestChooseAccount
+    status: active
+    sourceFile: internal/fiefs/account_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:05:44.657Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-account
+  - id: SYM-m1-fiefs-account-test-testaccountneverchanges
+    title: TestAccountNeverChanges
+    status: active
+    sourceFile: internal/fiefs/account_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:05:50.475Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-account
+  - id: SYM-m1-fiefs-account-test-testlefttospend
+    title: TestLeftToSpend
+    status: active
+    sourceFile: internal/fiefs/account_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:05:55.456Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-account
+  - id: SYM-m1-fiefs-account-test-testcheckaccountcash
+    title: TestCheckAccountCash
+    status: active
+    sourceFile: internal/fiefs/account_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:05:59.775Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-account
+  - id: SYM-m1-fiefs-account-sleeveaccount
+    title: SleeveAccount
+    status: active
+    sourceFile: internal/fiefs/account.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:06:04.508Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-accounts
+      - type: covered_by
+        target: TEST-fiefs-account
+      - type: implements
+        target: REQ-fiefs-account-named-for-good
+  - id: SYM-m1-fiefs-account-chooseaccount
+    title: ChooseAccount
+    status: active
+    sourceFile: internal/fiefs/account.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:06:08.904Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-accounts
+      - type: covered_by
+        target: TEST-fiefs-account
+      - type: implements
+        target: REQ-fiefs-account-named-for-good
+  - id: SYM-m1-fiefs-account-sleeveaccount-allows
+    title: SleeveAccount.allows
+    status: active
+    sourceFile: internal/fiefs/account.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:06:13.354Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-accounts
+      - type: covered_by
+        target: TEST-fiefs-account
+      - type: implements
+        target: REQ-fiefs-account-named-for-good
+  - id: SYM-m1-fiefs-account-budget-lefttospend
+    title: Budget.LeftToSpend
+    status: active
+    sourceFile: internal/fiefs/account.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:06:17.908Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-accounts
+      - type: covered_by
+        target: TEST-fiefs-account
+      - type: implements
+        target: REQ-fiefs-account-cash
+  - id: SYM-m1-fiefs-account-checkaccountcash
+    title: CheckAccountCash
+    status: active
+    sourceFile: internal/fiefs/account.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:06:22.809Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-accounts
+      - type: covered_by
+        target: TEST-fiefs-account
+      - type: implements
+        target: REQ-fiefs-account-cash
+  - id: SYM-m1-fiefs-app-fiefs-fiefs-accountfor
+    title: Fiefs.AccountFor
+    status: active
+    sourceFile: internal/fiefs/app/fiefs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:06:28.429Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-accounts
+      - type: covered_by
+        target: TEST-fiefs-account
+      - type: implements
+        target: REQ-decision-d285-1-fief-names-one-account
+      - type: implements
+        target: REQ-decision-d285-3-only-account-filled-in-else-the-owner-picks
+      - type: implements
+        target: REQ-fiefs-account-named-for-good
+  - id: SYM-m1-fiefs-app-fiefs-fiefs-choose
+    title: Fiefs.choose
+    status: active
+    sourceFile: internal/fiefs/app/fiefs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:06:33.753Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-accounts
+      - type: covered_by
+        target: TEST-fiefs-account
+      - type: implements
+        target: REQ-fiefs-account-named-for-good
+  - id: SYM-m1-fiefs-app-fiefs-fiefs-lockcash
+    title: Fiefs.lockCash
+    status: active
+    sourceFile: internal/fiefs/app/fiefs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T11:03:49.356Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-accounts
+      - type: covered_by
+        target: TEST-fiefs-account
+      - type: implements
+        target: REQ-fiefs-account-cash
+  - id: SYM-m1-fiefs-app-fiefs-fiefs-backed
+    title: Fiefs.backed
+    status: active
+    sourceFile: internal/fiefs/app/fiefs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:06:43.213Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-accounts
+      - type: covered_by
+        target: TEST-fiefs-account
+      - type: implements
+        target: REQ-decision-d285-2-account-holds-any-number-of-fiefs
+      - type: implements
+        target: REQ-decision-d285-5-lease-backed-by-the-accounts-cash
+      - type: implements
+        target: REQ-fiefs-account-cash
+  - id: SYM-m1-fiefs-app-fiefs-onemoment
+    title: oneMoment
+    status: active
+    sourceFile: internal/fiefs/app/fiefs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:06:48.058Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-accounts
+      - type: covered_by
+        target: TEST-fiefs-account
+      - type: implements
+        target: REQ-fiefs-account-cash
+  - id: SYM-m1-fiefs-app-ports-commitments
+    title: Commitments
+    status: active
+    sourceFile: internal/fiefs/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:06:52.656Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-accounts
+      - type: covered_by
+        target: TEST-fiefs-account
+      - type: implements
+        target: REQ-fiefs-account-cash
+  - id: SYM-m1-fiefs-app-ports-accountfiefs
+    title: AccountFiefs
+    status: active
+    sourceFile: internal/fiefs/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:06:57.336Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-accounts
+      - type: covered_by
+        target: TEST-fiefs-account
+      - type: implements
+        target: REQ-fiefs-account-cash
+  - id: SYM-m1-fiefs-app-ports-accounts
+    title: Accounts
+    status: active
+    sourceFile: internal/fiefs/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:07:02.030Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-accounts
+      - type: covered_by
+        target: TEST-fiefs-account
+      - type: implements
+        target: REQ-fiefs-account-named-for-good
+  - id: SYM-m1-fiefs-postgres-store-store-lockaccount
+    title: Store.LockAccount
+    status: active
+    sourceFile: internal/fiefs/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:07:06.854Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-accounts
+      - type: covered_by
+        target: TEST-fiefs-account
+      - type: implements
+        target: REQ-fiefs-account-cash
+  - id: SYM-m1-fiefs-postgres-store-store-account
+    title: Store.Account
+    status: active
+    sourceFile: internal/fiefs/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:07:11.874Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-accounts
+      - type: covered_by
+        target: TEST-fiefs-account
+      - type: implements
+        target: REQ-fiefs-account-named-for-good
+  - id: SYM-m1-fiefs-postgres-store-store-lefttospend
+    title: Store.LeftToSpend
+    status: active
+    sourceFile: internal/fiefs/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:07:16.812Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-accounts
+      - type: covered_by
+        target: TEST-fiefs-account
+      - type: implements
+        target: REQ-fiefs-account-cash
+  - id: SYM-m1-fiefs-postgres-store-store-total
+    title: Store.total
+    status: active
+    sourceFile: internal/fiefs/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T09:07:21.855Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-accounts
+      - type: covered_by
+        target: TEST-fiefs-account
+      - type: implements
+        target: REQ-fiefs-account-cash
+  - id: SYM-m1-cmd-core-fiefaccount-test-testreapprovalstayswithintheaccountscash
+    title: TestReapprovalStaysWithinTheAccountsCash
+    status: active
+    sourceFile: cmd/core/fiefaccount_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T10:03:58.128Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-accounts
+  - id: SYM-m1-cmd-core-fiefaccount-test-testreapprovalwaitsforanapproval
+    title: TestReapprovalWaitsForAnApproval
+    status: active
+    sourceFile: cmd/core/fiefaccount_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T10:04:06.086Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-accounts
+  - id: SYM-m1-fiefs-app-fiefs-fiefs-checkreapproval
+    title: Fiefs.CheckReapproval
+    status: active
+    sourceFile: internal/fiefs/app/fiefs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T10:04:21.693Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-accounts
+      - type: covered_by
+        target: TEST-fiefs-account
+      - type: implements
+        target: REQ-fiefs-account-cash
+  - id: SYM-m1-fiefs-app-fiefs-fiefs-connection
+    title: Fiefs.Connection
+    status: active
+    sourceFile: internal/fiefs/app/fiefs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T10:20:02.407Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-flows-and-decisions-kept
+  - id: SYM-m1-cmd-core-fiefaccount-test-testfirstorderisonthefiefsaccount
+    title: TestFirstOrderIsOnTheFiefsAccount
+    status: active
+    sourceFile: cmd/core/fiefaccount_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T10:44:22.568Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-accounts
+  - id: SYM-m1-execution-app-orders-step-checkaccount
+    title: step.checkAccount
+    status: active
+    sourceFile: internal/execution/app/orders.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T10:44:27.935Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-execution-fill-booked-in-one-transaction
+  - id: SYM-m1-cmd-core-fiefaccount-test-testaccountaddedaftertheproposalcanbepicked
+    title: TestAccountAddedAfterTheProposalCanBePicked
+    status: active
+    sourceFile: cmd/core/fiefaccount_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T10:49:51.974Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-accounts
+  - id: SYM-m1-cmd-core-gateway-missing-test-gatewayfixture-loseaccount
+    title: gatewayFixture.loseAccount
+    status: active
+    sourceFile: cmd/core/gateway_missing_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T11:03:21.291Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-missing-account
+  - id: SYM-m1-cmd-core-gateway-missing-test-testmissingaccounttakesnointent
+    title: TestMissingAccountTakesNoIntent
+    status: active
+    sourceFile: cmd/core/gateway_missing_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T11:03:26.104Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-missing-account
+  - id: SYM-m1-cmd-core-gateway-missing-test-testuntriedorderendswithoutitsaccount
+    title: TestUntriedOrderEndsWithoutItsAccount
+    status: active
+    sourceFile: cmd/core/gateway_missing_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T11:03:30.628Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-missing-account
+  - id: SYM-m1-cmd-core-gateway-missing-test-testuntriedorderwaitsforitsaccount
+    title: TestUntriedOrderWaitsForItsAccount
+    status: active
+    sourceFile: cmd/core/gateway_missing_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T11:03:35.239Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-missing-account
+  - id: SYM-m1-cmd-core-gateway-missing-test-testwithdrawaliskeptwhileitsaccountismissing
+    title: TestWithdrawalIsKeptWhileItsAccountIsMissing
+    status: active
+    sourceFile: cmd/core/gateway_missing_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T11:03:39.911Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-missing-account
+  - id: SYM-m1-cmd-core-gateway-missing-test-testagentwithdrawsfromamanualfief
+    title: TestAgentWithdrawsFromAManualFief
+    status: active
+    sourceFile: cmd/core/gateway_missing_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T11:03:44.729Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-missing-account
+  - id: SYM-m1-cmd-core-fiefaccount-test-testloweringtodraftonlywaitsfornoaccount
+    title: TestLoweringToDraftOnlyWaitsForNoAccount
+    status: active
+    sourceFile: cmd/core/fiefaccount_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T11:40:55.134Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-accounts
+  - id: SYM-m1-cmd-core-fiefaccount-test-ledgerfixture-lowerstodraftonly
+    title: ledgerFixture.lowersToDraftOnly
+    status: active
+    sourceFile: cmd/core/fiefaccount_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T11:41:04.648Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-accounts
+  - id: SYM-m1-cmd-core-gateway-missing-test-testdraftonlyfiefsayssowithoutaconnection
+    title: TestDraftOnlyFiefSaysSoWithoutAConnection
+    status: active
+    sourceFile: cmd/core/gateway_missing_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T11:41:13.212Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-missing-account
+  - id: SYM-m1-execution-app-submit-budgetledger-lasting
+    title: BudgetLedger.lasting
+    status: active
+    sourceFile: internal/execution/app/submit.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T11:41:22.952Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-ledger-fails-closed
+  - id: SYM-gateway-cmd-core-gateway-held-test-gatewayfixture-expiresaway
+    title: gatewayFixture.expiresAway
+    status: active
+    sourceFile: cmd/core/gateway_held_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, after the seventh review, 2026-12-24
+      recorded_at: 2026-12-24T11:19:16.902Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-held-orders
+  - id: SYM-gateway-cmd-core-gateway-held-test-testslowauditlogstarvesnoorder
+    title: TestSlowAuditLogStarvesNoOrder
+    status: active
+    sourceFile: cmd/core/gateway_held_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, after the seventh review, 2026-12-24
+      recorded_at: 2026-12-24T11:19:25.760Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-held-orders
+  - id: SYM-gateway-cmd-core-gateway-held-test-testhangingauditlogholdsupnolookup
+    title: TestHangingAuditLogHoldsUpNoLookUp
+    status: active
+    sourceFile: cmd/core/gateway_held_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, after the seventh review, 2026-12-24
+      recorded_at: 2026-12-24T11:19:34.105Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-held-orders
+  - id: SYM-gateway-cmd-core-gateway-held-test-testexpiryneedsnoauditlog
+    title: TestExpiryNeedsNoAuditLog
+    status: active
+    sourceFile: cmd/core/gateway_held_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, after the seventh review, 2026-12-24
+      recorded_at: 2026-12-24T11:19:42.976Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-held-orders
+  - id: SYM-gateway-execution-app-placing-latefirst
+    title: lateFirst
+    status: active
+    sourceFile: internal/execution/app/placing.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, after the seventh review, 2026-12-24
+      recorded_at: 2026-12-24T11:19:51.508Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-held-orders
+      - type: implements
+        target: REQ-execution-order-placed-once
+      - type: implements
+        target: REQ-execution-routed-orders-wait
+  - id: SYM-gateway-execution-app-placing-turn
+    title: turn
+    status: active
+    sourceFile: internal/execution/app/placing.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, after the seventh review, 2026-12-24
+      recorded_at: 2026-12-24T11:20:00.213Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-held-orders
+      - type: implements
+        target: REQ-execution-order-placed-once
+      - type: implements
+        target: REQ-execution-routed-orders-wait
+  - id: SYM-gateway-execution-app-placing-turn-log
+    title: turn.log
+    status: active
+    sourceFile: internal/execution/app/placing.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, after the seventh review, 2026-12-24
+      recorded_at: 2026-12-24T11:20:09.888Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-held-orders
+      - type: implements
+        target: REQ-execution-order-placed-once
+      - type: implements
+        target: REQ-execution-routed-orders-wait
+  - id: SYM-gateway-execution-app-placing-gateway-placenext
+    title: Gateway.placeNext
+    status: active
+    sourceFile: internal/execution/app/placing.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, after the seventh review, 2026-12-24
+      recorded_at: 2026-12-24T11:20:16.855Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-held-orders
+      - type: implements
+        target: REQ-execution-order-placed-once
+      - type: implements
+        target: REQ-execution-routed-orders-wait
+  - id: SYM-gateway-cmd-core-gateway-reconcile-test-testshortagesuspendsonaslowschedule
+    title: TestShortageSuspendsOnASlowSchedule
+    status: active
+    sourceFile: cmd/core/gateway_reconcile_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, after the seventh review, 2026-12-24
+      recorded_at: 2026-12-24T11:23:37.635Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-reconciliation
+  - id: SYM-gateway-cmd-core-gateway-reconcile-test-gatewayfixture-tryonce
+    title: gatewayFixture.tryOnce
+    status: active
+    sourceFile: cmd/core/gateway_reconcile_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, after the seventh review, 2026-12-24
+      recorded_at: 2026-12-24T11:23:43.699Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-reconciliation
+  - id: SYM-m1-cmd-core-gateway-missing-test-testsalewaitsforitsaccount
+    title: TestSaleWaitsForItsAccount
+    status: active
+    sourceFile: cmd/core/gateway_missing_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T12:15:24.404Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-missing-account
+  - id: SYM-m1-cmd-core-gateway-missing-test-gatewayfixture-wantuntried
+    title: gatewayFixture.wantUntried
+    status: active
+    sourceFile: cmd/core/gateway_missing_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T12:15:29.372Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-missing-account
+  - id: SYM-m1-cmd-core-gateway-missing-test-testroutedorderofafiefmademanualexpires
+    title: TestRoutedOrderOfAFiefMadeManualExpires
+    status: active
+    sourceFile: cmd/core/gateway_missing_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T12:15:34.169Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-missing-account
+  - id: SYM-m1-execution-app-placing-gateway-connected
+    title: Gateway.connected
+    status: active
+    sourceFile: internal/execution/app/placing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T12:15:38.748Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-missing-account
+      - type: implements
+        target: REQ-execution-gateway-stored-account

@@ -1427,13 +1427,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-118399daecf8
-  - type: executable_for
-    from: SYM-gateway-cmd-core-gateway-test-fiefaccounts-trading
-    to: TEST-core-order-gateway
-    created_at: 2026-12-23T23:39:48.083Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5b552447cdcf
   - type: implements
     from: SYM-a1-internal-views-app-answer-links-page-refs-inbox-item
     to: REQ-ui-ask-model-answer-drawn-from-fields
@@ -1539,3 +1532,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-90698114d315
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-checkreapproval
+    to: REQ-fiefs-account-cash
+    created_at: 2026-12-24T10:04:26.693Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7bc16536a85
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-checkreapproval
+    to: TEST-core-fief-accounts
+    created_at: 2026-12-24T10:04:26.760Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-696772e3fbb7
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-checkreapproval
+    to: TEST-fiefs-account
+    created_at: 2026-12-24T10:04:26.786Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-889baeeb4640

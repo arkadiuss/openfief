@@ -1273,3 +1273,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dad328dfe661
+  - type: implements
+    from: SYM-m1-execution-app-accounts-fiefaccounts
+    to: REQ-execution-gateway-stored-account
+    created_at: 2026-12-24T09:05:22.131Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eab1a45f915c
+  - type: covered_by
+    from: SYM-m1-execution-app-accounts-fiefaccounts
+    to: TEST-core-fief-accounts
+    created_at: 2026-12-24T09:05:22.167Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a26843140d8
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-choose
+    to: REQ-fiefs-account-named-for-good
+    created_at: 2026-12-24T09:06:36.929Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6f1867af5cc
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-choose
+    to: TEST-core-fief-accounts
+    created_at: 2026-12-24T09:06:36.943Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d12ce28bf237
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-choose
+    to: TEST-fiefs-account
+    created_at: 2026-12-24T09:06:36.958Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03c7e4ec31a5

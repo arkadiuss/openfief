@@ -747,7 +747,7 @@ func activeFief(t *testing.T) *fiefs.Fief {
 		t.Fatal(err)
 	}
 	approve := func(f *fiefs.Fief) (fiefs.Fief, error) {
-		return f.Approve(&fiefs.Terms{Approval: "passkey-0", Account: fiefs.ConnectionTrading, Mode: fiefs.ModeAutotrade, DrawdownLimit: kernel.NewDecimal(50, 0)})
+		return f.Approve(&fiefs.Terms{Approval: "passkey-0", Account: "account-1", Connection: fiefs.ConnectionTrading, Mode: fiefs.ModeAutotrade, DrawdownLimit: kernel.NewDecimal(50, 0)})
 	}
 	for _, step := range []func(*fiefs.Fief) (fiefs.Fief, error){approve, (*fiefs.Fief).Activate} {
 		if f, err = step(&f); err != nil {

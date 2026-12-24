@@ -1238,3 +1238,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9e7cb01300d9
+  - type: implements
+    from: SYM-m1-execution-app-accounts-storedaccounts-trading
+    to: REQ-execution-gateway-stored-account
+    created_at: 2026-12-24T09:05:42.755Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e6fb6e6a789
+  - type: covered_by
+    from: SYM-m1-execution-app-accounts-storedaccounts-trading
+    to: TEST-core-fief-accounts
+    created_at: 2026-12-24T09:05:42.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fabaa9929af2

@@ -362,7 +362,7 @@ func (h *history) reapprove(t *testing.T) {
 		if r := h.get(t, id); r.Fief.State != fiefs.StateSuspended {
 			continue
 		}
-		_, err := h.replica.ledger.Reapprove(t.Context(), id, &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: newApproval()})
+		_, err := h.replica.ledger.Reapprove(t.Context(), id, &fiefs.Reactivation{Approval: newApproval()})
 		h.notef("%s: %v", id, err)
 	}
 }

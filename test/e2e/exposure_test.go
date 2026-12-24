@@ -791,6 +791,11 @@ func waitHTTPS(t *testing.T, client *http.Client, path string, status int, want 
 		if err != nil {
 			return "", false, fmt.Errorf("%w: GET %s: reading the body: %w", errRetry, url, err)
 		}
+		if resp.StatusCode == http.StatusMisdirectedRequest {
+			// Traefik holds a connection to the TLS options it was opened under, and answers
+			// 421 on it for good once the route has others. A browser asks again on a new one.
+			client.CloseIdleConnections()
+		}
 		state := fmt.Sprintf("status %d", resp.StatusCode)
 		return state, resp.StatusCode == status && bytes.Contains(body, []byte(want)), nil
 	})

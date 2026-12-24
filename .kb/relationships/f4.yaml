@@ -1238,3 +1238,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-da633404ae56
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefaccount-test-testreapprovalwaitsforanapproval
+    to: TEST-core-fief-accounts
+    created_at: 2026-12-24T10:04:11.608Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5070f41a11a
