@@ -1,16 +1,17 @@
 ---
 title: 'A passkey signature is used once, when it is given: it is kept with the approval as evidence and never accepted again.'
 status: open
-firmness: exploratory
+firmness: firm
 tags:
   - approvals
   - decision:D-276
 semantic_text: 'A passkey signature is used once, when it is given: it is kept with the approval as evidence and never accepted again.'
 rationale: Reason not stated beyond the decision's own text.
 origin:
-  kind: agent
-  ref: design-decisions, docs/DESIGN.md at 9c839c5b, with the coordinator session's brief for approvals, 2026-12-23
-  recorded_at: '2026-12-23T21:39:55.585Z'
+  kind: import
+  ref: design-decisions:D-276#5
+  approved_by: author, 2026-12-23
+  recorded_at: '2026-12-24T10:41:05.000Z'
 semantic_inventory:
   - claim_key: CLAIM-C0998EB1368F511B
     claim_text: 'A passkey signature is used once, when it is given: it is kept with the approval as evidence and never accepted again'
@@ -28,6 +29,9 @@ logic_claims:
   - CLAIM-C0998EB1368F511B
 id: REQ-decision-d276-5-signature-used-once-kept-as-evidence
 type: req
+required_evidence: asserted
+text_ref: design-decisions:D-276#5
+approved_by: author, 2026-12-23
 ---
 A passkey signature is used once, when it is given: it is kept with the approval as evidence and never accepted again.
 

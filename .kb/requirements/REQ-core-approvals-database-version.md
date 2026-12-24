@@ -28,6 +28,18 @@ logic_claims:
   - CLAIM-B8C935F43417B473
 id: REQ-core-approvals-database-version
 type: req
+pair_reviews:
+  - with: REQ-decision-d296-1-approvals-need-postgresql-17
+    verdict: no_conflict
+    separated_by: 'what the core does when approvals are configured on an older PostgreSQL, which is not to start, against: the author''s own words that approvals need version 17 and aren''t switched on below it; not starting is how the core refuses'
+    claims:
+      - claim_key: CLAIM-B8C935F43417B473
+      - claim_key: CLAIM-29BFFE25228D6D8A
+      - claim_key: CLAIM-86BB319CA6B438B8
+    origin:
+      kind: agent
+      ref: 'The author''s answer to the coordinator, 2026-12-24: "Yes, don''t start", asked whether refusing to switch approvals on means that a core with approvals configured does not start on PostgreSQL older than 17'
+      approved_by: author, 2026-12-24
 ---
 The core must refuse to start with a kind of approval configured when its PostgreSQL is older than version 17.
 

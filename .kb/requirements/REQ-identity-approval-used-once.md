@@ -38,7 +38,8 @@ pair_reviews:
       - claim_key: CLAIM-C0998EB1368F511B
     origin:
       kind: agent
-      ref: Agent's review of the pair as it was recorded, not shown to the author, 2026-12-23
+      ref: 'The author''s answer to the coordinator, 2026-12-24: "Yes, no conflict" to the four approval pairs'
+      approved_by: author, 2026-12-24
 ---
 The core must make a change with an approval only when the content it is about to apply is the content that was signed, and must use the approval once, in the transaction of the change, so that of two consumers with one approval only one makes its change.
 
