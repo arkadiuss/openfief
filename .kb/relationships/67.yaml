@@ -1518,3 +1518,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-296aba149ad2
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-held-test-testrefusedcancelisforgotten
+    to: TEST-core-gateway-held-orders
+    created_at: 2026-12-24T09:13:22.785Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e0f464cdedc

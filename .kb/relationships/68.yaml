@@ -1364,3 +1364,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5073fba79d6f
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-endwished
+    to: TEST-core-gateway-held-orders
+    created_at: 2026-12-24T09:13:56.588Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0b5ef5ddac4
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-endwished
+    to: REQ-execution-every-cancel-goes-out
+    created_at: 2026-12-24T09:13:56.670Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed3604d3f534
