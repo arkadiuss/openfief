@@ -1427,3 +1427,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cbea675c5a08
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-newfiefformat
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T14:48:45.457Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c3a3302d425
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-newfiefformat
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T14:48:45.562Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0614ea348de

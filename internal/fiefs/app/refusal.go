@@ -1,0 +1,78 @@
+package app
+
+import (
+	"errors"
+
+	"github.com/arkadiuss/openfief/internal/fiefs"
+)
+
+// Refusal is the rule that kept an approval from being taken (D-277).
+type Refusal struct {
+	// Rule names it.
+	Rule string
+	// Reason says why it can't be checked now, so that the request waits, and is empty
+	// for a rule that denies, which ends the request.
+	Reason string
+}
+
+// The rules that more than one failure names, and the reason of several.
+const (
+	ruleFiefState         = "fief_state"
+	ruleFiefValue         = "fief_value"
+	ruleChangedSince      = "changed_since"
+	ruleSleeveCash        = "sleeve_cash"
+	ruleAccount           = "account"
+	ruleAccountCash       = "account_cash"
+	ruleAccountConnection = "account_connection"
+
+	reasonBusy = "busy"
+)
+
+// refused is a failure of a change with the rule it comes from.
+type refused struct {
+	err error
+	by  Refusal
+}
+
+// refusals say which rule each failure of a change comes from. The first that matches
+// counts.
+func refusals() []refused {
+	return []refused{
+		// Not known now: the owner can approve again.
+		{ErrBusy, Refusal{Rule: ruleFiefState, Reason: reasonBusy}},
+		{ErrStale, Refusal{Rule: ruleFiefState, Reason: reasonBusy}},
+		{ErrSleeveBusy, Refusal{Rule: ruleSleeveCash, Reason: reasonBusy}},
+		{ErrAccountBusy, Refusal{Rule: ruleAccountCash, Reason: reasonBusy}},
+		{ErrFlowUnvalued, Refusal{Rule: ruleFiefValue, Reason: "unvalued"}},
+		{fiefs.ErrUnknownConnection, Refusal{Rule: ruleAccountConnection, Reason: "unknown"}},
+		// Denied: the owner has to ask anew.
+		{ErrKilled, Refusal{Rule: "kill"}},
+		{ErrAskedOtherwise, Refusal{Rule: ruleChangedSince}},
+		{ErrNoApprovalNeeded, Refusal{Rule: ruleChangedSince}},
+		{ErrNoThesisVersion, Refusal{Rule: "thesis_version"}},
+		{ErrIntentsWait, Refusal{Rule: "waiting_intents"}},
+		{ErrSleeveCash, Refusal{Rule: ruleSleeveCash}},
+		{fiefs.ErrAccountCash, Refusal{Rule: ruleAccountCash}},
+		{fiefs.ErrNoAccount, Refusal{Rule: ruleAccount}},
+		{fiefs.ErrAccountSleeve, Refusal{Rule: ruleAccount}},
+		{fiefs.ErrAccountFixed, Refusal{Rule: ruleAccount}},
+		{fiefs.ErrModeConnection, Refusal{Rule: ruleAccountConnection}},
+		{fiefs.ErrAboveCeiling, Refusal{Rule: "lease_ceiling"}},
+		{fiefs.ErrNotAvailable, Refusal{Rule: "lease_usage"}},
+		{fiefs.ErrNoValue, Refusal{Rule: ruleFiefValue}},
+		{fiefs.ErrTransition, Refusal{Rule: ruleFiefState}},
+		{fiefs.ErrNotActive, Refusal{Rule: ruleFiefState}},
+	}
+}
+
+// RefusalOf returns the rule that err, a failure to take an approval, comes from. It
+// returns false for any other failure, such as a database that doesn't answer, after
+// which nothing is known of the change.
+func RefusalOf(err error) (Refusal, bool) {
+	for _, r := range refusals() {
+		if errors.Is(err, r.err) {
+			return r.by, true
+		}
+	}
+	return Refusal{}, false
+}

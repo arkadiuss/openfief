@@ -1245,3 +1245,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5ab687e969eb
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-fiefmodes-changemode
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:51:43.958Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2bdf988ff17
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-fiefmodes-changemode
+    to: REQ-fiefs-asked-change-exact
+    created_at: 2026-12-24T14:51:43.993Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c24540d0b49

@@ -92,7 +92,11 @@ type Record struct {
 	Fief   fiefs.Fief
 	Agent  AgentID
 	Sleeve SleeveID
-	Thesis string
+	// Thesis is the ID of the fief's thesis, and ThesisVersion the version it was
+	// approved with (fiefs.Terms.Thesis), zero until then and again once a kill or a
+	// removed passkey voids the approval. It never follows a newer version by itself.
+	Thesis        string
+	ThesisVersion fiefs.ThesisVersion
 	// Lots are the fief's own, each opened by one of its buys' fills. How a
 	// fief appears in the account's ledger is open (OQ-33).
 	Lots []ledger.Lot
@@ -132,6 +136,9 @@ type Decision struct {
 	Event      fiefs.Event
 	Approval   fiefs.Approval
 	Connection fiefs.Connection
+	// Thesis is the version of its thesis a new fief is approved with, zero for any
+	// other decision.
+	Thesis fiefs.ThesisVersion
 	// Asked is what was asked for, as Asked writes it, so that the same change asked
 	// for again on its approval is known from another one.
 	Asked string

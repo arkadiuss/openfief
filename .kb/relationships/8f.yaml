@@ -1280,3 +1280,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-20560a291fd7
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-mapping-test-theleased
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T14:51:49.852Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-165a4b273841

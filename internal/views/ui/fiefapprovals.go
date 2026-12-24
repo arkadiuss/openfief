@@ -1,0 +1,134 @@
+package ui
+
+import (
+	"errors"
+	"fmt"
+	"strconv"
+
+	"github.com/arkadiuss/openfief/internal/views/app/answer/approvals"
+)
+
+// errOtherFief reports a content about another fief than its request is.
+var errOtherFief = errors.New("the content is about another fief")
+
+// FiefApprovalViews returns the views of the approvals of a fief: a new fief, a lease
+// change and a move to a more autonomous mode (D-244). They read what the core writes
+// with the same code.
+//
+// The view of a new fief says every term of it that is signed, and those are not yet
+// all that the owner is to decide: a fief has no list of instruments and no parameters
+// of the pre-trade rules (D-242). So the core serves no request of that kind yet.
+func FiefApprovalViews() []ApprovalView {
+	return []ApprovalView{
+		fiefView(approvals.KindNewFief, approvals.FormatNewFief, "New fief", newFiefWords),
+		fiefView(approvals.KindLeaseChange, approvals.FormatLeaseChange, "Lease change", leaseChangeWords),
+		fiefView(approvals.KindModeChange, approvals.FormatModeChange, "Mode change", modeChangeWords),
+	}
+}
+
+// fiefView returns the view of a kind, which reads and writes its content with the core's
+// own code.
+func fiefView[T approvals.Content](kind, format, name string, words func(subject string, content *T) (ApprovalWords, error)) ApprovalView {
+	return NewApprovalView(kind, format, name, ApprovalCodec[T]{Decode: approvals.Decode[T], Encode: approvals.Encode[T]},
+		func(subject string, content T) (ApprovalWords, error) { return words(subject, &content) })
+}
+
+// newFiefWords puts a new fief in words.
+func newFiefWords(subject string, f *approvals.NewFief) (ApprovalWords, error) {
+	if f.Fief != subject {
+		return ApprovalWords{}, errOtherFief
+	}
+	mode, err := modeWords(f.Mode)
+	if err != nil {
+		return ApprovalWords{}, err
+	}
+	gains, err := gainsWords(f.Gains, f.Ceiling)
+	if err != nil {
+		return ApprovalWords{}, err
+	}
+	return ApprovalWords{
+		Asks: "Approve a new fief: lease part of a sleeve to an agent", About: f.Fief,
+		Facts: append(fiefFacts(f.Agent, f.Sleeve, &f.Thesis, f.Account),
+			ApprovalFact{"Lease", amountWords(f.Lease)},
+			ApprovalFact{"Mode", mode},
+			ApprovalFact{"Gains", gains},
+			ApprovalFact{"Drawdown limit", f.DrawdownLimit + "% below its highest value: the fief is suspended there, and nothing is sold by itself"},
+		),
+		Does: "The fief is approved on these terms and can then be activated. Until then the agent can send no orders.",
+	}, nil
+}
+
+// leaseChangeWords puts a lease change in words.
+func leaseChangeWords(subject string, c *approvals.LeaseChange) (ApprovalWords, error) {
+	if c.Fief != subject {
+		return ApprovalWords{}, errOtherFief
+	}
+	return ApprovalWords{
+		Asks: "Change the lease of a fief", About: c.Fief,
+		Facts: append(fiefFacts(c.Agent, c.Sleeve, &c.Thesis, c.Account),
+			ApprovalFact{"Lease now", amountWords(c.From)},
+			ApprovalFact{"New lease", amountWords(c.To)},
+		),
+		Does: "The new lease holds at once. If the fief's lease is another by then, nothing changes.",
+	}, nil
+}
+
+// modeChangeWords puts a mode change in words.
+func modeChangeWords(subject string, c *approvals.ModeChange) (ApprovalWords, error) {
+	if c.Fief != subject {
+		return ApprovalWords{}, errOtherFief
+	}
+	from, fromErr := modeWords(c.From)
+	to, toErr := modeWords(c.To)
+	if err := errors.Join(fromErr, toErr); err != nil {
+		return ApprovalWords{}, err
+	}
+	return ApprovalWords{
+		Asks: "Let an agent act more on its own", About: c.Fief,
+		Facts: append(fiefFacts(c.Agent, c.Sleeve, &c.Thesis, c.Account),
+			ApprovalFact{"Mode now", from},
+			ApprovalFact{"New mode", to},
+		),
+		Does: "The new mode holds at once for orders the agent sends from then on. Orders that already wait for you keep waiting.",
+	}, nil
+}
+
+// fiefFacts say whose a fief is, for what and where it trades.
+func fiefFacts(agent, sleeve string, t *approvals.Thesis, account string) []ApprovalFact {
+	return []ApprovalFact{
+		{"Agent", agent},
+		{"Sleeve", sleeve},
+		{"Thesis", t.ID + ", version " + strconv.Itoa(t.Version)},
+		{"Thesis text (SHA-256)", t.SHA256},
+		{"Account", account},
+	}
+}
+
+// amountWords says an amount as it is signed, to its last digit.
+func amountWords(a approvals.Amount) string { return a.Amount + " " + a.Currency }
+
+// modeWords says a mode and what the agent can do in it (D-235).
+func modeWords(mode string) (string, error) {
+	switch mode {
+	case "draft_only":
+		return "Draft-only: the agent writes up what it would do, and nothing is placed", nil
+	case "manual":
+		return "Manual: you place every order by hand", nil
+	case "approve_each":
+		return "Approve-each: every order waits for your approval", nil
+	case "autotrade":
+		return "Autotrade: orders within the lease and the rules go straight to the broker, without asking you", nil
+	}
+	return "", fmt.Errorf("%w: an unknown mode", errUnreadableApproval)
+}
+
+// gainsWords says a gains setting with its ceiling (D-237).
+func gainsWords(gains string, ceiling *approvals.Amount) (string, error) {
+	switch {
+	case gains == "sweep" && ceiling == nil:
+		return "Sweep: gains go back to the sleeve, and the lease stays as it is", nil
+	case gains == "compound" && ceiling != nil:
+		return "Compound: gains raise the lease, up to " + amountWords(*ceiling), nil
+	}
+	return "", fmt.Errorf("%w: an unknown gains setting", errUnreadableApproval)
+}

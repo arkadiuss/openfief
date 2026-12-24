@@ -1,0 +1,182 @@
+package approvals
+
+import (
+	"bytes"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"slices"
+
+	"github.com/arkadiuss/openfief/internal/kernel"
+)
+
+// The kinds of approval, and the format of each one's content.
+const (
+	KindNewFief       = "fief.new"
+	FormatNewFief     = "fief.new.v1"
+	KindLeaseChange   = "fief.lease"
+	FormatLeaseChange = "fief.lease.v1"
+	KindModeChange    = "fief.mode"
+	FormatModeChange  = "fief.mode.v1"
+)
+
+// ErrContent reports a content that isn't one of its format. It says nothing of what
+// the content holds (GR-12).
+var ErrContent = errors.New("not a content of its format")
+
+// MaxContent is how many bytes a content has at most: far more than its IDs and numbers
+// take.
+const MaxContent = 4096
+
+// NewFief is a new fief as the owner approves it: whose it is, the text of the thesis it
+// is for, and every term of its lease.
+type NewFief struct {
+	Fief    string `json:"fief"`
+	Agent   string `json:"agent"`
+	Sleeve  string `json:"sleeve"`
+	Thesis  Thesis `json:"thesis"`
+	Account string `json:"account"`
+	Lease   Amount `json:"lease"`
+	Mode    string `json:"mode"`
+	Gains   string `json:"gains"`
+	// Ceiling is the most the lease may grow to, nil for a fief whose gains don't
+	// compound.
+	Ceiling *Amount `json:"ceiling"`
+	// DrawdownLimit is a percentage.
+	DrawdownLimit string `json:"drawdownLimitPercent"`
+}
+
+// LeaseChange is a change of a fief's lease, from what it is to what it becomes.
+type LeaseChange struct {
+	Fief    string `json:"fief"`
+	Agent   string `json:"agent"`
+	Sleeve  string `json:"sleeve"`
+	Thesis  Thesis `json:"thesis"`
+	Account string `json:"account"`
+	From    Amount `json:"from"`
+	To      Amount `json:"to"`
+}
+
+// ModeChange is a move of a fief from one mode to a more autonomous one.
+type ModeChange struct {
+	Fief    string `json:"fief"`
+	Agent   string `json:"agent"`
+	Sleeve  string `json:"sleeve"`
+	Thesis  Thesis `json:"thesis"`
+	Account string `json:"account"`
+	From    string `json:"from"`
+	To      string `json:"to"`
+}
+
+// Thesis is one version of a thesis: its ID, the version's number and the SHA-256 of
+// the version's text in lower-case hexadecimal.
+type Thesis struct {
+	ID      string `json:"id"`
+	Version int    `json:"version"`
+	SHA256  string `json:"textSha256"`
+}
+
+// Amount is an amount of money, written as the kernel writes it, with its currency.
+type Amount struct {
+	Amount   string `json:"amount"`
+	Currency string `json:"currency"`
+}
+
+// Content is one of the contents.
+type Content interface {
+	NewFief | LeaseChange | ModeChange
+}
+
+// Encode returns v in the one form its format has.
+func Encode[T Content](v T) ([]byte, error) {
+	if err := check(any(v)); err != nil {
+		return nil, err
+	}
+	out, err := json.Marshal(v)
+	if err != nil {
+		return nil, fmt.Errorf("%w: it can't be written", ErrContent)
+	}
+	if len(out) > MaxContent {
+		return nil, fmt.Errorf("%w: it is too long", ErrContent)
+	}
+	return out, nil
+}
+
+// Decode reads a content that Encode wrote, and fails with ErrContent for any other: one
+// with a field missing, unknown, said twice or in another spelling.
+func Decode[T Content](content []byte) (T, error) { //nolint:ireturn // T is one of the plain contents
+	var out T
+	if err := json.Unmarshal(content, &out); err != nil {
+		return *new(T), fmt.Errorf("%w: it is no such JSON", ErrContent)
+	}
+	again, err := Encode(out)
+	if err != nil {
+		return *new(T), err
+	}
+	if !bytes.Equal(again, content) {
+		return *new(T), fmt.Errorf("%w: it is not in its one form", ErrContent)
+	}
+	return out, nil
+}
+
+// check fails with ErrContent unless every part of v says something.
+func check(v any) error {
+	var (
+		texts   []string
+		amounts []Amount
+		thesis  Thesis
+	)
+	switch v := v.(type) {
+	case NewFief:
+		texts, thesis = []string{v.Fief, v.Agent, v.Sleeve, v.Account, v.Mode, v.Gains}, v.Thesis
+		amounts = []Amount{v.Lease}
+		if v.Ceiling != nil {
+			amounts = append(amounts, *v.Ceiling)
+		}
+		if err := checkNumber(v.DrawdownLimit); err != nil {
+			return err
+		}
+	case LeaseChange:
+		texts, thesis = []string{v.Fief, v.Agent, v.Sleeve, v.Account}, v.Thesis
+		amounts = []Amount{v.From, v.To}
+	case ModeChange:
+		texts, thesis = []string{v.Fief, v.Agent, v.Sleeve, v.Account, v.From, v.To}, v.Thesis
+	}
+	if thesis.ID == "" || slices.Contains(texts, "") {
+		return fmt.Errorf("%w: a part of it is empty", ErrContent)
+	}
+	for _, a := range amounts {
+		if err := checkAmount(a); err != nil {
+			return err
+		}
+	}
+	return checkThesis(&thesis)
+}
+
+// checkThesis fails with ErrContent unless t names a version and the hash of its text.
+func checkThesis(t *Thesis) error {
+	hash, err := hex.DecodeString(t.SHA256)
+	if t.Version < 1 || err != nil || len(hash) != 32 || hex.EncodeToString(hash) != t.SHA256 {
+		return fmt.Errorf("%w: it names no version of a thesis", ErrContent)
+	}
+	return nil
+}
+
+// checkAmount fails with ErrContent unless a is an amount as the kernel writes it.
+func checkAmount(a Amount) error {
+	if _, err := kernel.ParseCurrency(a.Currency); err != nil {
+		return fmt.Errorf("%w: an amount has no currency", ErrContent)
+	}
+	return checkNumber(a.Amount)
+}
+
+// checkNumber fails with ErrContent unless s is a number as the kernel writes it, so
+// that no number has two spellings.
+func checkNumber(s string) error {
+	d, err := kernel.ParseDecimal(s)
+	if err != nil || d.String() != s {
+		return fmt.Errorf("%w: a number is not written as one", ErrContent)
+	}
+	return nil
+}

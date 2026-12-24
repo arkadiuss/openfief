@@ -1308,3 +1308,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e4a0b39b267e
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-fiefapprovalworld-proposefor
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:53:13.008Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fc4b779a17a

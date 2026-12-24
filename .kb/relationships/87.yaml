@@ -1455,3 +1455,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8b4dd0a26ab8
+  - type: covered_by
+    from: SYM-approval-fiefs-app-asked-modechanger
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:39:56.641Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-191fcce5704a
+  - type: implements
+    from: SYM-approval-fiefs-app-asked-modechanger
+    to: REQ-fiefs-asked-change-exact
+    created_at: 2026-12-24T14:39:56.703Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-869466bf9444

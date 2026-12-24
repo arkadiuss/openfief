@@ -1,0 +1,112 @@
+package approvals
+
+import (
+	"errors"
+	"strings"
+	"testing"
+)
+
+func leaseChange() LeaseChange {
+	return LeaseChange{
+		Fief: "fief-1", Agent: "agent-1", Sleeve: "sleeve-1", Thesis: Thesis{ID: "a1", Version: 3, SHA256: strings.Repeat("0a", 32)}, Account: "account-1",
+		From: Amount{Amount: "5000", Currency: "PLN"}, To: Amount{Amount: "6000.5", Currency: "PLN"},
+	}
+}
+
+func newFief() NewFief {
+	l := leaseChange()
+	return NewFief{
+		Fief: l.Fief, Agent: l.Agent, Sleeve: l.Sleeve, Thesis: l.Thesis, Account: l.Account, Lease: l.From,
+		Mode: "approve_each", Gains: "compound", Ceiling: &Amount{Amount: "9000", Currency: "PLN"}, DrawdownLimit: "20",
+	}
+}
+
+// The bytes of a content in each format. An open request keeps the ones it was made with,
+// so a test that needs another text here needs another format.
+const (
+	newFiefText = `{"fief":"fief-1","agent":"agent-1","sleeve":"sleeve-1","thesis":{"id":"a1","version":3,"textSha256":"0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"},` +
+		`"account":"account-1","lease":{"amount":"5000","currency":"PLN"},"mode":"approve_each","gains":"compound","ceiling":{"amount":"9000","currency":"PLN"},"drawdownLimitPercent":"20"}`
+	leaseText = `{"fief":"fief-1","agent":"agent-1","sleeve":"sleeve-1","thesis":{"id":"a1","version":3,"textSha256":"0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"},` +
+		`"account":"account-1","from":{"amount":"5000","currency":"PLN"},"to":{"amount":"6000.5","currency":"PLN"}}`
+	modeText = `{"fief":"fief-1","agent":"agent-1","sleeve":"sleeve-1","thesis":{"id":"a1","version":3,"textSha256":"0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"},` +
+		`"account":"account-1","from":"approve_each","to":"autotrade"}`
+)
+
+// checkText checks that v is written as text, and that text reads and is written as itself.
+func checkText[T Content](t *testing.T, v T, text string) {
+	t.Helper()
+	if got, err := Encode(v); err != nil || string(got) != text {
+		t.Errorf("Encode = %s, %v\nwant %s", got, err, text)
+	}
+	back, err := Decode[T]([]byte(text))
+	if err != nil {
+		t.Fatalf("Decode: %v", err)
+	}
+	if again, err := Encode(back); err != nil || string(again) != text {
+		t.Errorf("read and written again it is %s, %v", again, err)
+	}
+}
+
+// TestFormatsStay checks the exact text of each format.
+func TestFormatsStay(t *testing.T) {
+	t.Parallel()
+	checkText(t, newFief(), newFiefText)
+	checkText(t, leaseChange(), leaseText)
+	l := leaseChange()
+	checkText(t, ModeChange{Fief: l.Fief, Agent: l.Agent, Sleeve: l.Sleeve, Thesis: l.Thesis, Account: l.Account, From: "approve_each", To: "autotrade"}, modeText)
+	sweeps := newFief()
+	sweeps.Gains, sweeps.Ceiling = "sweep", nil
+	checkText(t, sweeps, strings.Replace(strings.Replace(newFiefText, "compound", "sweep", 1), `{"amount":"9000","currency":"PLN"}`, "null", 1))
+}
+
+// TestDecodeRefusesAnyOtherText checks that a text which isn't the one form of its content is
+// refused, and that the error quotes none of it (GR-12).
+func TestDecodeRefusesAnyOtherText(t *testing.T) {
+	t.Parallel()
+	for name, tt := range map[string]struct{ old, with string }{
+		"a field it doesn't know":   {`"to":{`, `"note":"x","to":{`},
+		"a field said twice":        {`"to":{`, `"to":{"amount":"1","currency":"PLN"},"to":{`},
+		"a field left out":          {`"account":"account-1",`, ``},
+		"another case":              {`"account"`, `"Account"`},
+		"a space":                   {`"account":`, `"account": `},
+		"more after it":             {`"}}`, `"}} `},
+		"an escaped letter":         {`agent-1`, `\u0061gent-1`},
+		"a trailing zero":           {`6000.5`, `6000.50`},
+		"an exponent":               {`"5000"`, `"5E3"`},
+		"a number that isn't text":  {`"5000"`, `5000`},
+		"no number":                 {`"5000"`, `"lots"`},
+		"no currency":               {`"PLN"`, `""`},
+		"a currency in lower case":  {`"PLN"`, `"pln"`},
+		"an empty agent":            {`"agent-1"`, `""`},
+		"no version":                {`"version":3`, `"version":0`},
+		"half a version":            {`"version":3`, `"version":3.5`},
+		"no hash":                   {strings.Repeat("0a", 32), ``},
+		"a short hash":              {strings.Repeat("0a", 32), strings.Repeat("0a", 31)},
+		"a hash in upper case":      {strings.Repeat("0a", 32), strings.Repeat("0A", 32)},
+		"nothing at all":            {leaseText, ``},
+		"null":                      {leaseText, `null`},
+		"text far beyond its limit": {`account-1`, strings.Repeat("a", MaxContent)},
+	} {
+		text := strings.Replace(leaseText, tt.old, tt.with, 1)
+		if text == leaseText {
+			t.Fatalf("%s: the text is unchanged", name)
+		}
+		_, err := Decode[LeaseChange]([]byte(text))
+		if !errors.Is(err, ErrContent) {
+			t.Errorf("with %s: %v, want ErrContent", name, err)
+			continue
+		}
+		if strings.Contains(err.Error(), "5000") || strings.Contains(err.Error(), "agent-1") {
+			t.Errorf("with %s the error quotes the content: %v", name, err)
+		}
+	}
+	if _, err := Decode[ModeChange]([]byte(leaseText)); !errors.Is(err, ErrContent) {
+		t.Errorf("a lease change read as a mode change: %v, want ErrContent", err)
+	}
+	for _, old := range []string{`"mode":"approve_each"`, `"gains":"compound"`, `"drawdownLimitPercent":"20"`} {
+		name, _, _ := strings.Cut(old, ":")
+		if _, err := Decode[NewFief]([]byte(strings.Replace(newFiefText, old, name+`:""`, 1))); !errors.Is(err, ErrContent) {
+			t.Errorf("a new fief with an empty %s: %v, want ErrContent", name, err)
+		}
+	}
+}

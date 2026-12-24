@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strconv"
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
@@ -131,8 +132,9 @@ func (s *Fiefs) AccountFor(ctx context.Context, id fiefs.ID, mode fiefs.Mode) (l
 // ErrApprovalUsed.
 func (s *Fiefs) Approve(ctx context.Context, id fiefs.ID, terms *fiefs.Terms) error {
 	d := &Decision{
-		Event: fiefs.EventApprove, Approval: terms.Approval,
-		Asked: Asked(string(terms.Mode), string(terms.Gains), AskedMoney(terms.Ceiling), terms.DrawdownLimit.String(), string(terms.Account)),
+		Event: fiefs.EventApprove, Approval: terms.Approval, Thesis: terms.Thesis,
+		Asked: Asked(string(terms.Mode), string(terms.Gains), AskedMoney(terms.Ceiling), terms.DrawdownLimit.String(), string(terms.Account),
+			strconv.Itoa(terms.Thesis.Number), terms.Thesis.SHA256),
 	}
 	return s.fund(ctx, id, terms.Account, d, func(ctx context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
 		asked := *terms

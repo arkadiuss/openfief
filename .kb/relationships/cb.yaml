@@ -1329,3 +1329,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-40bc9595a035
+  - type: covered_by
+    from: SYM-approval-fiefs-app-asked-newfief
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:38:07.766Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e87eb667d908
+  - type: implements
+    from: SYM-approval-fiefs-app-asked-newfief
+    to: REQ-fiefs-asked-change-exact
+    created_at: 2026-12-24T14:38:07.937Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d33f8b31cf92

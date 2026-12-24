@@ -1770,3 +1770,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5ae9872cc5ed
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-content-checknumber
+    to: TEST-approval-formats
+    created_at: 2026-12-24T14:45:04.813Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d51bd56fe95
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-content-checknumber
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T14:45:04.871Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63e75e2a39d3

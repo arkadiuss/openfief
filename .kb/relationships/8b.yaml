@@ -1413,3 +1413,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-888774af99e8
+  - type: verified_by
+    from: SCEN-approval-formats-one-text
+    to: TEST-approval-formats
+    created_at: 2026-12-24T14:36:10.619Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-60de1f4a00bb
+  - type: verified_by
+    from: SCEN-approval-formats-one-text
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T14:36:10.916Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a04de663e0f

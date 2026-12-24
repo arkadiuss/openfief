@@ -1455,3 +1455,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d0d6577426bf
+  - type: executable_for
+    from: SYM-approval-views-app-answer-approvals-content-test-testdecoderefusesanyothertext
+    to: TEST-approval-formats
+    created_at: 2026-12-24T14:45:44.785Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58b443ca7bbb

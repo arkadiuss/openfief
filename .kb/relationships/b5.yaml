@@ -1455,3 +1455,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7b641d790251
+  - type: specified_by
+    from: REQ-fiefs-asked-change-exact
+    to: SCEN-fiefs-asked-change-exact
+    created_at: 2026-12-24T14:35:41.526Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f51314fcd77f

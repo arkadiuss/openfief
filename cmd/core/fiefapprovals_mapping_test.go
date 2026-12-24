@@ -1,0 +1,158 @@
+package main
+
+import (
+	"reflect"
+	"slices"
+	"strconv"
+	"strings"
+	"testing"
+
+	"github.com/arkadiuss/openfief/internal/fiefs"
+	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	"github.com/arkadiuss/openfief/internal/kernel"
+	"github.com/arkadiuss/openfief/internal/views/app/answer/approvals"
+)
+
+// theLeased, wholeNewFief, wholeLeaseChange and wholeModeChange have something in every
+// field, and no two fields the same.
+func theLeased() fiefsapp.Leased {
+	return fiefsapp.Leased{Fief: "fief-1", Agent: "agent-1", Sleeve: "sleeve-1", Thesis: "00000000000000a1", Version: thesisText(), Account: "account-1"}
+}
+
+func wholeNewFief(t *testing.T) *fiefsapp.NewFief {
+	t.Helper()
+	return &fiefsapp.NewFief{
+		Leased: theLeased(), Lease: zloty(t, "5000.5"), Mode: fiefs.ModeApproveEach,
+		Gains: fiefs.GainsCompound, Ceiling: zloty(t, "9000"), DrawdownLimit: kernel.NewDecimal(125, -1),
+	}
+}
+
+func wholeLeaseChange(t *testing.T) *fiefsapp.LeaseChange {
+	t.Helper()
+	return &fiefsapp.LeaseChange{Leased: theLeased(), From: zloty(t, "5000"), To: zloty(t, "6000")}
+}
+
+func wholeModeChange() *fiefsapp.ModeChange {
+	return &fiefsapp.ModeChange{Leased: theLeased(), From: fiefs.ModeApproveEach, To: fiefs.ModeAutotrade}
+}
+
+// checkMapping checks that whole goes to its format and back unchanged, and that a
+// change of any one part of either side changes the other.
+func checkMapping[F any, C approvals.Content](t *testing.T, whole *F, f fiefFormat[F, C], same func(a, b *F) bool) {
+	t.Helper()
+	signed := f.to(whole)
+	back, err := f.from(&signed)
+	if err != nil || !same(back, whole) || !same(whole, back) {
+		t.Errorf("%s: back from its format it is %+v, %v; want %+v", f.kind, back, err, whole)
+	}
+	for _, v := range variants(t, *whole) {
+		if again := f.to(&v.value); reflect.DeepEqual(again, signed) {
+			t.Errorf("%s: another %s is signed as the same", f.kind, v.path)
+		}
+		if same(&v.value, whole) {
+			t.Errorf("%s: another %s counts as the same", f.kind, v.path)
+		}
+	}
+	for _, v := range variants(t, signed) {
+		if got, readErr := f.from(&v.value); readErr == nil && same(got, whole) {
+			t.Errorf("%s: another signed %s is read as the same", f.kind, v.path)
+		}
+	}
+}
+
+// TestApprovalFormatsLoseNothing checks for each kind of approval of a fief that what the
+// fiefs hold and what the owner signs say the same, field by field, whichever is changed.
+func TestApprovalFormatsLoseNothing(t *testing.T) {
+	t.Parallel()
+	checkMapping(t, wholeNewFief(t), newFiefFormat(), (*fiefsapp.NewFief).Same)
+	checkMapping(t, wholeLeaseChange(t), leaseChangeFormat(), (*fiefsapp.LeaseChange).Same)
+	checkMapping(t, wholeModeChange(), modeChangeFormat(), (*fiefsapp.ModeChange).Same)
+
+	sweeps := wholeNewFief(t)
+	sweeps.Gains, sweeps.Ceiling = fiefs.GainsSweep, kernel.Money{}
+	signed := signedNewFief(sweeps)
+	if back, err := newFiefOf(&signed); err != nil || signed.Ceiling != nil || !back.Same(sweeps) {
+		t.Errorf("a fief without a ceiling comes back as %+v, %v", back, err)
+	}
+}
+
+// variant is a value with the one part of it at path changed.
+type variant[T any] struct {
+	path  string
+	value T
+}
+
+// variants returns whole once for each part of it, with that part changed. It fails the
+// test when whole leaves a part empty, since such a part could be lost unseen.
+func variants[T any](t *testing.T, whole T) []variant[T] {
+	t.Helper()
+	paths := leaves(reflect.ValueOf(whole), nil)
+	out := make([]variant[T], 0, 2*len(paths))
+	for _, path := range paths {
+		v := reflect.New(reflect.TypeFor[T]())
+		v.Elem().Set(reflect.ValueOf(whole))
+		names := make([]string, 0, len(path))
+		at := v.Elem()
+		for _, i := range path {
+			if at.Kind() == reflect.Pointer {
+				alone := reflect.New(at.Type().Elem())
+				alone.Elem().Set(at.Elem())
+				at.Set(alone)
+				at = alone.Elem()
+			}
+			names = append(names, at.Type().Field(i).Name)
+			at = at.Field(i)
+		}
+		name := strings.Join(names, ".")
+		if at.IsZero() {
+			t.Fatalf("%s is empty: the test wouldn't notice it lost", name)
+		}
+		for n, other := range others(t, at) {
+			at.Set(other)
+			out = append(out, variant[T]{name + " " + strconv.Itoa(n), v.Elem().Interface().(T)}) //nolint:forcetypeassert,errcheck // it was made as a T
+		}
+	}
+	return out
+}
+
+// leaves returns the paths of the parts of v, by field.
+func leaves(v reflect.Value, path []int) [][]int {
+	switch v.Interface().(type) {
+	case kernel.Money, kernel.Decimal:
+		return [][]int{path}
+	}
+	if v.Kind() == reflect.Pointer {
+		v = v.Elem()
+	}
+	if v.Kind() != reflect.Struct {
+		return [][]int{path}
+	}
+	var out [][]int
+	for i := range v.NumField() {
+		out = append(out, leaves(v.Field(i), append(slices.Clone(path), i))...)
+	}
+	return out
+}
+
+// others returns values that v, a part, could have instead.
+func others(t *testing.T, v reflect.Value) []reflect.Value {
+	t.Helper()
+	switch was := v.Interface().(type) {
+	case kernel.Money:
+		usd, err := kernel.ParseCurrency("USD")
+		noErr(t, "the currency", err)
+		return []reflect.Value{reflect.ValueOf(kernel.NewMoney(was.Amount(), usd)), reflect.ValueOf(kernel.NewMoney(was.Amount().Add(kernel.NewDecimal(1, -2)), was.Currency()))}
+	case kernel.Decimal:
+		return []reflect.Value{reflect.ValueOf(was.Add(kernel.NewDecimal(1, -2)))}
+	}
+	other := reflect.New(v.Type()).Elem()
+	switch v.Kind() { //nolint:exhaustive // the kinds that the formats have
+	case reflect.String:
+		other.SetString(v.String() + "9")
+	case reflect.Int:
+		other.SetInt(v.Int() + 1)
+	default:
+		t.Fatalf("a part of kind %s: the test knows no other value of it", v.Kind())
+	}
+	return []reflect.Value{other}
+}

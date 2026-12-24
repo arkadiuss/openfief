@@ -4,10 +4,10 @@
   "sourceFile": "internal/fiefs/settings.go",
   "symbol": "Terms",
   "verdict": "keeps",
-  "note": "The ceiling and what compounding does with it are untouched; the terms only gain the account the fief names. The author allowed checked reviews on 2026-12-24.",
+  "note": "One new field, the thesis version the owner approves the fief with. The gains setting and its ceiling are unchanged. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:29448f46b95ec9f2841c585547357fff19bdce20391fed8ff67db1749f4b4917",
-  "codeHash": "sha256:47c4528fbe3bc13da2bca2e605d2b817a2642962f60c15f5f466dee980b4556f",
+  "codeHash": "sha256:0da54aa76738d680e3306a5302eedec250d1b429b02f56fb8f3f9560b5fe89f9",
   "startLine": 185,
-  "endLine": 208,
-  "recordedAt": "2026-12-24T09:42:06.119Z"
+  "endLine": 211,
+  "recordedAt": "2026-12-24T16:23:01.054Z"
 }

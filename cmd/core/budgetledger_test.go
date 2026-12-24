@@ -366,7 +366,12 @@ func terms(mode fiefs.Mode) *fiefs.Terms {
 	if mode == fiefs.ModeManual {
 		account = manualAccount
 	}
-	return &fiefs.Terms{Approval: newApproval(), Account: account, Mode: mode, DrawdownLimit: kernel.NewDecimal(20, 0)}
+	return &fiefs.Terms{Approval: newApproval(), Account: account, Mode: mode, DrawdownLimit: kernel.NewDecimal(20, 0), Thesis: thesisText()}
+}
+
+// thesisText is the version of a thesis that the tests' fiefs are approved with.
+func thesisText() fiefs.ThesisVersion {
+	return fiefs.ThesisVersion{Number: 1, SHA256: strings.Repeat("0a", 32)}
 }
 
 // open opens the fief id with a lease of amount PLN in mode.

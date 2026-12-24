@@ -1553,3 +1553,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-889baeeb4640
+  - type: executable_for
+    from: SYM-approval-views-ui-fiefapprovals-test-testfiefapprovalonitspage
+    to: TEST-ui-fief-approvals
+    created_at: 2026-12-24T14:48:27.615Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf1846181ded
+  - type: executable_for
+    from: SYM-approval-cmd-core-budgetledger-voided-test-ledgerfixture-wantoldercorekills
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-24T15:10:20.635Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1cc105977621

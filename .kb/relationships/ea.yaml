@@ -1273,3 +1273,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e81d2c38dd9e
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-asknew
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:54:00.178Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a36e7804c5b

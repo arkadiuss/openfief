@@ -1399,3 +1399,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-44b736ba503e
+  - type: covered_by
+    from: SYM-approval-fiefs-thesis-thesisversion
+    to: TEST-fiefs-thesis-version
+    created_at: 2026-12-24T14:36:51.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f04b91617884
+  - type: implements
+    from: SYM-approval-fiefs-thesis-thesisversion
+    to: REQ-fiefs-thesis-version
+    created_at: 2026-12-24T14:36:51.798Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a19f3d11719
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-content-amount
+    to: TEST-approval-formats
+    created_at: 2026-12-24T14:44:04.848Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a9923fde917
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-content-amount
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T14:44:04.951Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a55d8d0a4fa8

@@ -2,6 +2,7 @@ package brokertest_test
 
 import (
 	"errors"
+	"strings"
 	"testing"
 	"time"
 
@@ -475,7 +476,7 @@ func activeFief(t *testing.T) *fiefs.Fief {
 		t.Fatal(err)
 	}
 	approve := func(f *fiefs.Fief) (fiefs.Fief, error) {
-		return f.Approve(&fiefs.Terms{Approval: "passkey-0", Account: "account-1", Connection: fiefs.ConnectionTrading, Mode: fiefs.ModeAutotrade, DrawdownLimit: kernel.NewDecimal(50, 0)})
+		return f.Approve(&fiefs.Terms{Approval: "passkey-0", Thesis: fiefs.ThesisVersion{Number: 1, SHA256: strings.Repeat("0a", 32)}, Account: "account-1", Connection: fiefs.ConnectionTrading, Mode: fiefs.ModeAutotrade, DrawdownLimit: kernel.NewDecimal(50, 0)})
 	}
 	for _, move := range []func(*fiefs.Fief) (fiefs.Fief, error){approve, (*fiefs.Fief).Activate} {
 		if f, err = move(&f); err != nil {

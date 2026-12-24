@@ -238,7 +238,8 @@ func (s *Store) Stop(ctx context.Context, id fiefs.ID, why fiefs.Suspension, at 
 	changed := tag.RowsAffected() == 1
 	if !changed && why == fiefs.SuspensionKill {
 		tag, err = s.db.Exec(ctx, `
-			UPDATE fiefs.fief SET version = version + 1, state = 'proposed', voided = $2, mode = '', gains = '', ceiling = NULL, drawdown_limit = 0, changed_at = $3
+			UPDATE fiefs.fief SET version = version + 1, state = 'proposed', voided = $2, mode = '', gains = '', ceiling = NULL, drawdown_limit = 0,
+				thesis_version = NULL, thesis_sha256 = NULL, changed_at = $3
 			WHERE fief_id = $1 AND state = 'approved'`, string(id), string(fiefs.VoidingKill), at)
 		if err != nil {
 			return "", false, fmt.Errorf("voiding the fief's approval: %w", err)
