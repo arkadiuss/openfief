@@ -1287,3 +1287,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-46b87d1171ef
+  - type: covered_by
+    from: SYM-approval-views-ui-approvalview-approvalview-readsafely
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T14:06:56.049Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92a1ba1fe879
+  - type: implements
+    from: SYM-approval-views-ui-approvalview-approvalview-readsafely
+    to: REQ-ui-approval-only-what-it-reads
+    created_at: 2026-12-24T14:06:56.121Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e81d2c38dd9e
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-asknew
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:54:00.178Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a36e7804c5b

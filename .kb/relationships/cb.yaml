@@ -1322,6 +1322,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-db5c702d97aa
+  - type: executable_for
+    from: SYM-gateway-execution-account-test-testcompareaccounts
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T12:59:18.944Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9429724edf6b
   - type: covered_by
     from: SYM-approval-views-ui-approvals-server-openapprovals
     to: TEST-ui-approvals
@@ -1343,3 +1350,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-40bc9595a035
+  - type: covered_by
+    from: SYM-approval-fiefs-app-asked-newfief
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:38:07.766Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e87eb667d908
+  - type: implements
+    from: SYM-approval-fiefs-app-asked-newfief
+    to: REQ-fiefs-asked-change-exact
+    created_at: 2026-12-24T14:38:07.937Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d33f8b31cf92

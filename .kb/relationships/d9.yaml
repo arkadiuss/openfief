@@ -1385,3 +1385,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a182129fbce5
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-signedamount
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T14:50:14.775Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-873c6052d83d
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-signedamount
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T14:50:14.829Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9606e131dbc

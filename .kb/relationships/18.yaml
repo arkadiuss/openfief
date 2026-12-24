@@ -1525,20 +1525,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8b97ee2045ee
-  - type: covered_by
-    from: SYM-gateway-execution-reconcile-books-compareunits
-    to: TEST-execution-compare-with-broker
-    created_at: 2026-12-23T21:08:58.211Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-eb742a2eb7a3
-  - type: implements
-    from: SYM-gateway-execution-reconcile-books-compareunits
-    to: REQ-execution-reconciled-with-broker
-    created_at: 2026-12-23T21:08:58.297Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-83b5b71f0bba
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-test-gatewayfixture-routed
     to: TEST-core-order-gateway
@@ -1651,3 +1637,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0763d4ef1a59
+  - type: covered_by
+    from: SYM-approval-views-ui-approvalview-fieldsreadwhole
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T14:06:47.954Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a9806048523
+  - type: implements
+    from: SYM-approval-views-ui-approvalview-fieldsreadwhole
+    to: REQ-ui-approval-content-reencoded
+    created_at: 2026-12-24T14:06:48.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9bed624de087
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-testownerasksandapproves
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:54:31.079Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a066a925d2c5

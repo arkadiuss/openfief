@@ -1273,6 +1273,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8889454bcdd9
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-test-history-tradedirectly
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T13:10:56.343Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-742ec918468a
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-settling-test-gatewayfixture-approveagain
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T13:39:44.111Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3600ba6c653f
+  - type: covered_by
+    from: SYM-gateway-execution-app-unreadable-budgetledger-hold
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:50:06.198Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac52de375bc1
+  - type: implements
+    from: SYM-gateway-execution-app-unreadable-budgetledger-hold
+    to: REQ-execution-kept-fill-answered
+    created_at: 2026-12-24T14:50:06.280Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d64ebece1805
+  - type: verified_by
+    from: SCEN-execution-settling-suspends
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T17:07:10.737Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-83ebdb3078a0
+  - type: verified_by
+    from: SCEN-execution-settling-suspends
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T17:07:10.913Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45e6509f7ce2
   - type: implements
     from: SYM-m1-cmd-core-demoprices-adddemoprices-insertopts
     to: REQ-demo-price-each-trading-day

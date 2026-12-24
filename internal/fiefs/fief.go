@@ -304,6 +304,13 @@ type Reactivation struct {
 	// Restore restores every holding's exit-fee reserve from what is
 	// available (Budget.RestoreExitReserve), with or without a top-up.
 	Restore bool
+	// SettledOrders are the intents whose orders the owner settled by hand since the
+	// approval before, all of them: the approval names what rests on their word alone
+	// (D-292). The caller compares them with what was settled.
+	SettledOrders []string
+	// AnsweredFills are the execution IDs of the kept fills that the owner said aren't the
+	// fief's since the approval before, all of them, likewise (D-294).
+	AnsweredFills []FillID
 }
 
 // ToppedUp is what a top-up did, alone or in a reactivation, whose top-up may

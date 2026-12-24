@@ -2,6 +2,7 @@ package brokertest_test
 
 import (
 	"errors"
+	"strings"
 	"testing"
 	"time"
 
@@ -297,6 +298,24 @@ func TestManualTrade(t *testing.T) {
 	}
 }
 
+// TestMoveCash has cash come and leave without a trade.
+func TestMoveCash(t *testing.T) {
+	t.Parallel()
+	b, _ := newBroker(t)
+	before := b.Cash()
+	for _, amount := range []string{"500", "-200.5"} {
+		if err := b.MoveCash(pln(t, amount)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if moved, err := b.Cash().Sub(before); err != nil || !moved.Equal(pln(t, "299.5")) {
+		t.Errorf("cash moved by %s, %v; want 299.5", moved, err)
+	}
+	if err := b.MoveCash(kernel.Money{}); !errors.Is(err, brokertest.ErrInvalidOrder) {
+		t.Errorf("moving another currency: %v, want ErrInvalidOrder", err)
+	}
+}
+
 // TestDrivesAnIntent runs a buy through the simulated broker and a fief's
 // budget, from its reservation to its reconciled order, as the gateway would
 // (D-241, D-249, D-233): every fill is booked to the fief, and the order's
@@ -475,7 +494,7 @@ func activeFief(t *testing.T) *fiefs.Fief {
 		t.Fatal(err)
 	}
 	approve := func(f *fiefs.Fief) (fiefs.Fief, error) {
-		return f.Approve(&fiefs.Terms{Approval: "passkey-0", Account: "account-1", Connection: fiefs.ConnectionTrading, Mode: fiefs.ModeAutotrade, DrawdownLimit: kernel.NewDecimal(50, 0)})
+		return f.Approve(&fiefs.Terms{Approval: "passkey-0", Thesis: fiefs.ThesisVersion{Number: 1, SHA256: strings.Repeat("0a", 32)}, Account: "account-1", Connection: fiefs.ConnectionTrading, Mode: fiefs.ModeAutotrade, DrawdownLimit: kernel.NewDecimal(50, 0)})
 	}
 	for _, move := range []func(*fiefs.Fief) (fiefs.Fief, error){approve, (*fiefs.Fief).Activate} {
 		if f, err = move(&f); err != nil {

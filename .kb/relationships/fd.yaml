@@ -1581,20 +1581,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-82c4ac5042f6
-  - type: covered_by
-    from: SYM-gateway-execution-reconcile-books-mayhavefilled
-    to: TEST-execution-compare-with-broker
-    created_at: 2026-12-24T01:33:59.835Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-01e106917379
-  - type: implements
-    from: SYM-gateway-execution-reconcile-books-mayhavefilled
-    to: REQ-execution-settling-needs-proof
-    created_at: 2026-12-24T01:33:59.970Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7ebc7eaa2ea2
   - type: executable_for
     from: SYM-approval-identity-app-approvallist-test-testcontentofakind
     to: TEST-identity-approval-list-app
@@ -1616,3 +1602,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8b2146365cd9
+  - type: covered_by
+    from: SYM-approval-fiefs-app-asking-newasking
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:40:43.017Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bbaf99891137
+  - type: implements
+    from: SYM-approval-fiefs-app-asking-newasking
+    to: REQ-fiefs-asked-change-exact
+    created_at: 2026-12-24T14:40:43.125Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-598dfd1e0e54
+  - type: covered_by
+    from: SYM-approval-views-ui-fiefapprovals-fieffacts
+    to: TEST-ui-fief-approvals
+    created_at: 2026-12-24T14:46:31.431Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b50b8ecbbb88
+  - type: implements
+    from: SYM-approval-views-ui-fiefapprovals-fieffacts
+    to: REQ-ui-fief-approval-words
+    created_at: 2026-12-24T14:46:31.535Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11f94de78d41
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-thesisversions
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:51:26.622Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcbfb7159809
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-thesisversions
+    to: REQ-fiefs-asked-change-exact
+    created_at: 2026-12-24T14:51:26.671Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8672c1351854

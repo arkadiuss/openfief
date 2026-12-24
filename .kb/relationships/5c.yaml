@@ -1406,3 +1406,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-86eec7f0e32a
+  - type: covered_by
+    from: SYM-gateway-execution-app-settlingorder-gateway-checklisted
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T17:11:10.645Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df3ac754c5d3
+  - type: implements
+    from: SYM-gateway-execution-app-settlingorder-gateway-checklisted
+    to: REQ-execution-listed-order-ends-by-list
+    created_at: 2026-12-24T17:11:10.694Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-664f5a91b363
+  - type: implements
+    from: SYM-gateway-execution-app-settlingorder-gateway-checklisted
+    to: REQ-execution-unaccounted-orders-together
+    created_at: 2026-12-24T17:19:31.205Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-897f9da1a07b
+  - type: implements
+    from: SYM-gateway-execution-app-settlingorder-gateway-checklisted
+    to: REQ-execution-owner-settles-unknown-order
+    created_at: 2026-12-24T17:19:31.252Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-207c8ae7b7e0

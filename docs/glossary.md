@@ -208,7 +208,7 @@ These follow the author's decisions on the control plane cited in each row; thei
 | Policy decision | execution | `execution.PolicyDecision` | The result of checking an intent against the pre-trade rules (`execution.Policy`): allow or deny, with the rules matched (D-242), the policy version, and the reservation once one is made. Every rejection names the rule that made it. An intent the owner approved after it waited has a second one, made at that moment (D-277). | verdict |
 
 | Client reference | execution | `execution.ClientRef` | Our own name of an order, which the gateway gives the broker with it: the same for an intent every time, so an order is found again instead of placed twice. Its mark says whether it is an agent's order or the owner's sale. An order with another, or none, is the owner's own. | order ID (that is the broker's) |
-| Placement | execution | `app.Placement` | The gateway's record of placing the order of one intent, written before the broker is called. It is unknown when the broker never answered and may have forgotten the order since: no order is placed again, and the owner settles it (`Gateway.SettleOrder`). | |
+| Placement | execution | `app.Placement` | The gateway's record of placing the order of one intent, written before the broker is called. It is unknown when the broker never answered and may have forgotten the order since: no order is placed again, and the owner settles it (`Gateway.SettleOrders`). | |
 | Reconciliation | execution | `execution.Compare`, `app.Comparison` | Comparing the ledger with the broker's holdings, cash and open orders of an account, after every fill and on a schedule (D-247). A difference nothing explains suspends the fief. | |
 
 ### Later milestones
@@ -227,7 +227,7 @@ Don't create code for these before their milestone.
 | Agents' account | An account kept for agents, the only kind that gets a trading connection: it holds its fiefs' cash and holdings, its sleeve's unleased cash and what revoked fiefs passed to the owner (D-280). |
 | Direct trade | An order or a fill on an agents' account that doesn't carry OpenFief's reference: the owner's or an intruder's, never an agent's (D-281). |
 | Unaccounted order | An order whose placing call went unanswered and that the broker can no longer be asked about, so nobody can say whether it was ever taken (D-292). |
-| Kept fill | A fill the ledger can't book: it is kept, its fief is suspended, and the owner resolves it (D-294). |
+| Kept fill | A fill the ledger can't book: it is kept, its fief is suspended, and the owner resolves it (D-294), so far by saying that it isn't the fief's (`BudgetLedger.NotTheFiefs`). |
 | External agent, core-routed agent | An agent that brings its own model, or one whose every model call goes through the core (D-254). |
 
 ### Rules

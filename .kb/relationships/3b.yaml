@@ -1420,3 +1420,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-677523d996cd
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-test-history-quieten
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T17:08:04.805Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e46c34524d1

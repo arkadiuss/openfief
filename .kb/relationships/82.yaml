@@ -1427,6 +1427,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9670c251161a
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-store-said
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:50:46.960Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ca64fbe3602
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-store-said
+    to: TEST-core-gateway-direct-trades
+    created_at: 2026-12-24T14:50:47.001Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb8a5ed68f9e
+  - type: implements
+    from: SYM-gateway-execution-postgres-store-said
+    to: REQ-execution-answered-fill-outside
+    created_at: 2026-12-24T14:50:47.031Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c0e5aa9c9f0
   - type: verified_by
     from: SCEN-demo-prices-fixed-by-day
     to: TEST-demo-prices
@@ -1462,3 +1483,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d4fcb153375a
+  - type: covered_by
+    from: SYM-approval-fiefs-app-asking-asking-asknewfief
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:40:03.424Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-990292fcfa8b
+  - type: implements
+    from: SYM-approval-fiefs-app-asking-asking-asknewfief
+    to: REQ-fiefs-asked-change-possible
+    created_at: 2026-12-24T14:40:03.504Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9ed791ea1f1
+  - type: covered_by
+    from: SYM-approval-thesis-hash-draft-sha256
+    to: TEST-thesis-hash
+    created_at: 2026-12-24T14:42:55.039Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-214880647c21
+  - type: implements
+    from: SYM-approval-thesis-hash-draft-sha256
+    to: REQ-thesis-hash-whole
+    created_at: 2026-12-24T14:42:55.096Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a5e4cf024fc

@@ -274,6 +274,19 @@ func (c *Connection) Land() {
 	c.late = nil
 }
 
+// Direct places an order that somebody makes at the broker directly, not through us: it
+// has no reference, and nothing but its fills tells of it (Fill).
+func (c *Connection) Direct(in ledger.Instrument, side execution.Side, qty kernel.Quantity, limit kernel.Money) (execution.BrokerOrderID, error) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	placed, err := c.broker.Place(in, side, qty, limit)
+	if err != nil {
+		return "", err
+	}
+	c.refs[placed.BrokerID] = ""
+	return placed.BrokerID, nil
+}
+
 // Delayed returns how many orders DelayRequest delayed and Land hasn't landed.
 func (c *Connection) Delayed() int {
 	c.mu.Lock()
@@ -510,7 +523,9 @@ func (c *Connection) fill(id execution.BrokerOrderID, qty kernel.Quantity, late 
 // event returns an event of the order.
 func (c *Connection) event(kind app.BrokerEventKind, s *OrderStatus) app.BrokerEvent {
 	id := s.Order.BrokerID
-	return app.BrokerEvent{Kind: kind, Ref: c.refs[id], BrokerID: id, Quantity: s.Order.Quantity, Limit: s.Order.Limit}
+	return app.BrokerEvent{
+		Kind: kind, Ref: c.refs[id], BrokerID: id, Quantity: s.Order.Quantity, Limit: s.Order.Limit, Instrument: s.Instrument, Side: s.Side,
+	}
 }
 
 // report logs the event, or holds it back.

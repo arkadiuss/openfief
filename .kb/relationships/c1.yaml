@@ -1546,3 +1546,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2449694eb79f
+  - type: covered_by
+    from: SYM-gateway-execution-app-gatewaystore-outsidefill-whole
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:49:15.072Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-389b5da75d56
+  - type: covered_by
+    from: SYM-gateway-execution-app-gatewaystore-outsidefill-whole
+    to: TEST-core-gateway-direct-trades
+    created_at: 2026-12-24T14:49:15.190Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8774e0b9525d
+  - type: implements
+    from: SYM-gateway-execution-app-gatewaystore-outsidefill-whole
+    to: REQ-execution-answered-fill-outside
+    created_at: 2026-12-24T14:49:15.254Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7a9ee64cb74
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-brokerevent-outside
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:49:48.699Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-faac1f819542
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-brokerevent-outside
+    to: TEST-core-gateway-direct-trades
+    created_at: 2026-12-24T14:49:48.817Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c2c7b270883
+  - type: implements
+    from: SYM-gateway-execution-app-receiving-brokerevent-outside
+    to: REQ-execution-answered-fill-outside
+    created_at: 2026-12-24T14:49:48.884Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-926c3d27b0bc

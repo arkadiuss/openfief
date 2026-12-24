@@ -31,7 +31,11 @@ func (f *ledgerFixture) approved(t *testing.T, id fiefs.ID, agent fiefsapp.Agent
 // none of what the approval set.
 func (f *ledgerFixture) wantVoided(t *testing.T, id fiefs.ID, why fiefs.Voiding) {
 	t.Helper()
-	got := f.get(t, id).Fief
+	r := f.get(t, id)
+	got := r.Fief
+	if r.ThesisVersion != (fiefs.ThesisVersion{}) {
+		t.Errorf("%s keeps the version %d of its thesis, want none: nothing approves it now", id, r.ThesisVersion.Number)
+	}
 	_, compounds := got.Budget.Ceiling()
 	if got.State != fiefs.StateProposed || got.Voided != why || got.Mode != "" || !got.DrawdownLimit.IsZero() || compounds || got.Budget.Record().Gains != "" {
 		t.Errorf("%s is %s, voided by %q, with mode %q: want it proposed, voided by %s and without terms", id, got.State, got.Voided, got.Mode, why)
@@ -390,19 +394,23 @@ func TestVoidingJoinsTheRemoval(t *testing.T) {
 // TestOlderCoreStillWrites writes a fief in each state, a lot and a decision as a
 // core that doesn't know the newest columns does, while a rolling upgrade has both
 // running (D-161): each is taken, and a fief reads back as it was, not voided. Only a
-// fief approved with no account is refused, since the owner signed none (D-285).
+// fief approved with no account, or with no version of its thesis, is refused, since the
+// owner signed none (D-285). Its kill of an approved fief is taken too.
 func TestOlderCoreStillWrites(t *testing.T) {
 	t.Parallel()
 	f := newLedgerFixture(t)
-	if _, err := f.pool.Exec(t.Context(), `INSERT INTO fiefs.fief (fief_id, agent_id, sleeve_id, thesis_id, version, state, mode, suspension, drawdown_limit, currency, lease, gains,
-			reserved, cost, exit_reserve, shortfall, created_at, changed_at)
-		VALUES ('none', 'agent-1', 'sleeve-1', 'thesis-1', 3, 'approved', 'autotrade', '', 20, 'PLN', 5000, 'sweep', 0, 0, 0, 0, now(), now())`); codeOf(err) != "23514" {
-		t.Errorf("approving a fief with no account: %v, want the check to refuse it", err)
+	for lacks, account := range map[string]string{"account": "", "version of its thesis": "account-1"} {
+		if _, err := f.pool.Exec(t.Context(), `INSERT INTO fiefs.fief (fief_id, agent_id, sleeve_id, thesis_id, version, state, mode, suspension, drawdown_limit, currency, lease,
+				gains, reserved, cost, exit_reserve, shortfall, created_at, changed_at, account_id)
+			VALUES ('none', 'agent-1', 'sleeve-1', 'thesis-1', 3, 'approved', 'autotrade', '', 20, 'PLN', 5000, 'sweep', 0, 0, 0, 0, '2026-03-02', now(), $1)`, account); codeOf(err) != "23514" {
+			t.Errorf("approving a fief with no %s: %v, want the check to refuse it", lacks, err)
+		}
 	}
 	f.exec(t, `INSERT INTO fiefs.fief (fief_id, agent_id, sleeve_id, thesis_id, version, state, mode, suspension, drawdown_limit, currency, lease, gains,
-			reserved, cost, exit_reserve, shortfall, created_at, changed_at, account_id)
+			reserved, cost, exit_reserve, shortfall, created_at, changed_at, account_id, thesis_version, thesis_sha256)
 		SELECT state, 'agent-1', 'sleeve-1', 'thesis-1', 3, state, mode, suspension, CASE mode WHEN '' THEN 0 ELSE 20 END, 'PLN', 5000,
-			CASE mode WHEN '' THEN '' ELSE 'sweep' END, 0, 0, 0, 0, '2026-03-02', now(), CASE mode WHEN '' THEN '' ELSE 'account-1' END
+			CASE mode WHEN '' THEN '' ELSE 'sweep' END, 0, 0, 0, 0, '2026-03-02', now(), CASE mode WHEN '' THEN '' ELSE 'account-1' END,
+			CASE mode WHEN '' THEN NULL ELSE 1 END, CASE mode WHEN '' THEN NULL ELSE repeat('0a', 32) END
 		FROM (VALUES ('proposed', '', ''), ('approved', 'approve_each', ''), ('active', 'autotrade', ''), ('suspended', 'autotrade', 'kill'),
 			('revoked', 'autotrade', ''), ('closed', '', '')) AS f (state, mode, suspension)`,
 		`INSERT INTO fiefs.decision (fief_id, event, approval_ref, trading_connection, mode, gains, drawdown_limit, lease, decided_at)
@@ -412,6 +420,7 @@ func TestOlderCoreStillWrites(t *testing.T) {
 			t.Errorf("the %s fief reads back %s, voided by %q", state, r.Fief.State, r.Fief.Voided)
 		}
 	}
+	f.wantOlderCoreKills(t, "approved")
 	f.exec(t, `INSERT INTO fiefs.holding (fief_id, isin, symbol, units, reserved_units, exit_reserve, lacks) VALUES ('active', '`+f.in.ISIN.String()+`', '', 1, 0, 0, 0)`,
 		`INSERT INTO fiefs.lot (execution_id, fief_id, isin, symbol, opened, units, cost) VALUES ('exec-1', 'active', '`+f.in.ISIN.String()+`', '', '2026-03-02', 1, 100)`)
 	for _, sql := range []string{
@@ -420,6 +429,17 @@ func TestOlderCoreStillWrites(t *testing.T) {
 		if _, err := f.pool.Exec(t.Context(), sql); err == nil {
 			t.Errorf("the database took: %s", sql)
 		}
+	}
+}
+
+// wantOlderCoreKills voids the approval of id as a kill by a core that doesn't know the
+// newest columns does, and checks that the fief doesn't keep the version of its thesis.
+func (f *ledgerFixture) wantOlderCoreKills(t *testing.T, id fiefs.ID) {
+	t.Helper()
+	f.exec(t, `UPDATE fiefs.fief SET version = version + 1, state = 'proposed', voided = 'kill', mode = '', gains = '', ceiling = NULL, drawdown_limit = 0, changed_at = now()
+		WHERE fief_id = '`+string(id)+`' AND state = 'approved'`)
+	if r := f.get(t, id); r.Fief.State != fiefs.StateProposed || r.Fief.Voided != fiefs.VoidingKill || r.ThesisVersion != (fiefs.ThesisVersion{}) {
+		t.Errorf("the approved fief that was killed reads back %s, voided by %q, with version %d of its thesis", r.Fief.State, r.Fief.Voided, r.ThesisVersion.Number)
 	}
 }
 

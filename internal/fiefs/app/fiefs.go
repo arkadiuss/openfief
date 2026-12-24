@@ -1,10 +1,12 @@
 package app
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"fmt"
 	"slices"
+	"strconv"
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
@@ -54,11 +56,15 @@ type Proposal struct {
 //
 // It names the proposal's account, and none yet when the proposal has none, also when
 // the sleeve has only one: the owner names it with their approval, and the sleeve may
-// have others by then (AccountFor). A sleeve with no account fails with
+// have others by then (AccountFor). A proposal whose IDs aren't plain ones
+// (kernel.IsRecordID) fails with ErrInvalidProposal: the owner reads them where they
+// sign, so none may hide or fake a part of it. A sleeve with no account fails with
 // fiefs.ErrNoAccount, and an account of another sleeve with fiefs.ErrAccountSleeve.
 func (s *Fiefs) Propose(ctx context.Context, p *Proposal) error {
-	if p.Agent == "" || p.Sleeve == "" || p.Thesis == "" {
-		return fmt.Errorf("proposing a fief: %w", ErrInvalidProposal)
+	for _, id := range []string{string(p.ID), string(p.Agent), string(p.Sleeve), p.Thesis, cmp.Or(string(p.Account), "none")} {
+		if !kernel.IsRecordID(id) {
+			return fmt.Errorf("proposing a fief: %w", ErrInvalidProposal)
+		}
 	}
 	f, err := fiefs.Propose(p.ID, p.Lease)
 	if err != nil {
@@ -131,8 +137,9 @@ func (s *Fiefs) AccountFor(ctx context.Context, id fiefs.ID, mode fiefs.Mode) (l
 // ErrApprovalUsed.
 func (s *Fiefs) Approve(ctx context.Context, id fiefs.ID, terms *fiefs.Terms) error {
 	d := &Decision{
-		Event: fiefs.EventApprove, Approval: terms.Approval,
-		Asked: Asked(string(terms.Mode), string(terms.Gains), AskedMoney(terms.Ceiling), terms.DrawdownLimit.String(), string(terms.Account)),
+		Event: fiefs.EventApprove, Approval: terms.Approval, Thesis: terms.Thesis,
+		Asked: Asked(string(terms.Mode), string(terms.Gains), AskedMoney(terms.Ceiling), terms.DrawdownLimit.String(), string(terms.Account),
+			strconv.Itoa(terms.Thesis.Number), terms.Thesis.SHA256),
 	}
 	return s.fund(ctx, id, terms.Account, d, func(ctx context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
 		asked := *terms

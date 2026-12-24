@@ -51,7 +51,8 @@ var (
 //     events by GatewayParams.Lag.
 //
 // The connection repeats our reference with everything it says of an order, and
-// leaves it empty for an order that isn't ours. Nothing relies on the broker
+// leaves it empty for an order that isn't ours. It reports the fills of those too, each
+// with its instrument and side: somebody traded on the account directly (D-281). Nothing relies on the broker
 // refusing a reference it has already.
 type Broker interface {
 	// Place asks for a limit order, and returns once the broker took it or
@@ -119,8 +120,10 @@ type BrokerEvent struct {
 	BrokerID execution.BrokerOrderID
 	Quantity kernel.Quantity
 	Limit    kernel.Money
-	// Fill is the execution, of a fill.
-	Fill execution.Fill
+	// Fill is the execution, of a fill, and Instrument and Side say what it traded.
+	Fill       execution.Fill
+	Instrument ledger.Instrument
+	Side       execution.Side
 	// Filled is how many units a cancel's confirmation says were filled in all,
 	// Reference names the confirmation, and At is the broker's own time of it, zero
 	// where it gives none (execution.Confirmation).
@@ -131,6 +134,14 @@ type BrokerEvent struct {
 	// Attempt is the gateway's own: the attempt at placing the order that its
 	// answer is of. The broker names none in its events.
 	Attempt int
+}
+
+// AccountLedger tells what an account's ledger has besides the fills the gateway booked
+// (D-280): the cash it had when it was connected, and since then the transfers, the
+// dividends and the corporate actions.
+type AccountLedger interface {
+	// BesidesFills returns all of it together.
+	BesidesFills(ctx context.Context, account ledger.AccountID) (execution.Amounts, error)
 }
 
 // Accounts tells which accounts the gateway trades on.

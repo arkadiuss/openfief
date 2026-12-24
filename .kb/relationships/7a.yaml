@@ -1399,3 +1399,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d694108d7be9
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-direct-test-gatewayfixture-directfill
+    to: TEST-core-gateway-direct-trades
+    created_at: 2026-12-24T12:55:20.963Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e858f56e281b
+  - type: covered_by
+    from: SYM-gateway-execution-app-settlingorder-placed-confirmed
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T13:42:33.902Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39e0c157b507
+  - type: covered_by
+    from: SYM-gateway-execution-app-settlingorder-placed-confirmed
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T13:42:33.943Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f0fe619e658
+  - type: implements
+    from: SYM-gateway-execution-app-settlingorder-placed-confirmed
+    to: REQ-execution-unaccounted-orders-together
+    created_at: 2026-12-24T13:42:33.973Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b943ca589226
+  - type: specified_by
+    from: REQ-execution-settling-suspends
+    to: SCEN-execution-settling-suspends
+    created_at: 2026-12-24T17:07:39.259Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-08101727aacb
+  - type: covered_by
+    from: SYM-gateway-execution-unbooked-lesser
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T17:16:20.210Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b38db45bf5c
+  - type: implements
+    from: SYM-gateway-execution-unbooked-lesser
+    to: REQ-execution-unbooked-order-explains
+    created_at: 2026-12-24T17:16:20.329Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cdada6668a98
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-mapping-test-variants
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T14:52:30.709Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72f256f995ca

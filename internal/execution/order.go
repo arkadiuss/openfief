@@ -35,12 +35,15 @@ func (f *Fill) Cost() kernel.Money { return f.Price.Mul(f.Quantity.Decimal()) }
 // machine of D-249 and its fills. It is a value: every method
 // returns a new Order and leaves the old one as it was.
 type Order struct {
-	Intent   IntentID
-	Side     Side
-	BrokerID BrokerOrderID
-	Account  ledger.AccountID
-	Quantity kernel.Quantity
-	Limit    kernel.Money
+	Intent IntentID
+	Side   Side
+	// Instrument is set only of an order that a broker's report names, where the report
+	// says what it is for, as Side is. An order's own instrument is its intent's.
+	Instrument ledger.Instrument
+	BrokerID   BrokerOrderID
+	Account    ledger.AccountID
+	Quantity   kernel.Quantity
+	Limit      kernel.Money
 
 	State OrderState
 	Fills []Fill
@@ -74,6 +77,21 @@ type FillBooking struct {
 	// order of it can be at the broker: nothing is booked, and the caller hands
 	// the fill to the reconciler, which has to explain it (Intent.Fill).
 	Unexplained bool
+}
+
+// Value returns what the order's fills cost in all with their fees, or brought after them
+// for a sale, in the currency.
+func (o *Order) Value(in kernel.Currency) kernel.Money {
+	var sum kernel.Decimal
+	for i := range o.Fills {
+		f := &o.Fills[i]
+		if o.Side == SideSell {
+			sum = sum.Add(f.Cost().Amount()).Sub(f.Fee.Amount())
+			continue
+		}
+		sum = sum.Add(f.Cost().Amount()).Add(f.Fee.Amount())
+	}
+	return kernel.NewMoney(sum, in)
 }
 
 // Filled returns how many units the fills have filled.

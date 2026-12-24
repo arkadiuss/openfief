@@ -1497,3 +1497,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7ace3a0f09cd
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvaltakerlimit-test-testtimedoutapprovalendswhiletheauditlogisheld
+    to: TEST-identity-approval-taker-limit-postgres
+    created_at: 2026-12-24T14:07:50.799Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4da94ab68339

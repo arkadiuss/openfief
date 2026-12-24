@@ -1553,3 +1553,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b2590fef6639
+  - type: covered_by
+    from: SYM-gateway-execution-app-byhand-ownerswords
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T13:40:46.862Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70d9f7c23ed1
+  - type: covered_by
+    from: SYM-gateway-execution-app-byhand-ownerswords
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T13:40:46.904Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19f6cba109e9
+  - type: implements
+    from: SYM-gateway-execution-app-byhand-ownerswords
+    to: REQ-execution-settled-by-hand-is-named
+    created_at: 2026-12-24T13:40:46.933Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b268d9f8025
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-modechangeformat
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T14:49:03.136Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf8258069585
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-modechangeformat
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T14:49:03.218Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca4fa4cdd724

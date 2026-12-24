@@ -26,8 +26,8 @@ var (
 	ErrUnknownFief = errors.New("unknown fief")
 	// ErrFiefExists reports a proposal under an ID that is taken.
 	ErrFiefExists = errors.New("the fief already exists")
-	// ErrInvalidProposal reports a proposal that names no agent, sleeve or
-	// thesis.
+	// ErrInvalidProposal reports a proposal that names no fief, agent, sleeve or thesis, or
+	// one or an account by something that is no plain ID (kernel.IsRecordID).
 	ErrInvalidProposal = errors.New("invalid proposal")
 	// ErrSleeveCash reports a new fief or a raised lease that would take the
 	// sleeve's leases above its cash, or a top-up while they are (D-238).
@@ -92,7 +92,11 @@ type Record struct {
 	Fief   fiefs.Fief
 	Agent  AgentID
 	Sleeve SleeveID
-	Thesis string
+	// Thesis is the ID of the fief's thesis, and ThesisVersion the version it was
+	// approved with (fiefs.Terms.Thesis), zero until then and again once a kill or a
+	// removed passkey voids the approval. It never follows a newer version by itself.
+	Thesis        string
+	ThesisVersion fiefs.ThesisVersion
 	// Lots are the fief's own, each opened by one of its buys' fills. How a
 	// fief appears in the account's ledger is open (OQ-33).
 	Lots []ledger.Lot
@@ -132,6 +136,9 @@ type Decision struct {
 	Event      fiefs.Event
 	Approval   fiefs.Approval
 	Connection fiefs.Connection
+	// Thesis is the version of its thesis a new fief is approved with, zero for any
+	// other decision.
+	Thesis fiefs.ThesisVersion
 	// Asked is what was asked for, as Asked writes it, so that the same change asked
 	// for again on its approval is known from another one.
 	Asked string
@@ -196,18 +203,26 @@ type Fill struct {
 	At time.Time
 }
 
+// Transactions runs what belongs together in one database transaction.
+type Transactions interface {
+	// InTx runs fn in one database transaction, committed when fn returns nil
+	// and rolled back otherwise.
+	InTx(ctx context.Context, fn func(ctx context.Context) error) error
+	// InTxWaiting is InTx with no statement waiting longer than wait for a lock: one that
+	// would fails with ErrBusy.
+	InTxWaiting(ctx context.Context, wait time.Duration, fn func(ctx context.Context) error) error
+}
+
 // Store keeps the fiefs. Every method called with the context InTx hands on
 // runs in that one transaction.
 type Store interface {
+	Transactions
 	Kills
 	FlowStore
 	Clock
 	Decisions
 	Commitments
 
-	// InTx runs fn in one database transaction, committed when fn returns nil
-	// and rolled back otherwise.
-	InTx(ctx context.Context, fn func(ctx context.Context) error) error
 	// Insert stores a new fief, or fails with ErrFiefExists.
 	Insert(ctx context.Context, r *Record, at time.Time) error
 	// Read returns the fief as it is, at one moment, without locking it.
@@ -327,8 +342,9 @@ type Event struct {
 	// "intent." or "order." with the state it is in now, "order.corrected" and
 	// "order.settled_at_booked", "fill.booked", or "fill." with why no fief took
 	// it, "breach." with the breach, "flow.valued", "reconciliation." with the
-	// kind of difference, "broker_event.refused". "kill.stands" and
-	// "kill.cleared" are of a Scope and of no one fief, as is a fill of an unknown
+	// kind of difference, "broker_event.refused", "placement.unknown",
+	// "order.settled_by_owner", "order.ended_by_list", "kept_fill.not_the_fiefs", and "direct_trade.booked" and
+	// "kept_fill.booked_outside", both of no fief. "kill.stands" and "kill.cleared" are of a Scope and of no one fief, as is a fill of an unknown
 	// intent.
 	Kind string
 	Fief fiefs.ID
@@ -345,8 +361,9 @@ type Event struct {
 	Fill fiefs.FillID
 	// Approval is the owner's approval of the change, if it had one.
 	Approval fiefs.Approval
-	// Session is the owner's session behind a revoke, a close or an order settled
-	// at what is booked, which need no approval, for the audit entry (D-250).
+	// Session is the owner's session behind a revoke, a close, an order settled at
+	// what is booked or the answer to a kept fill, which need no approval, for the
+	// audit entry (D-250).
 	Session OwnerSessionID
 	// Reconciliation is the ID of the record that says what differed from the
 	// broker, if the change is one. The numbers are in the record alone.

@@ -1021,6 +1021,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-20477c9ac70e
+  - type: executable_for
+    from: SYM-approval-cmd-core-budgetledger-test-thesistext
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:55:40.056Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef8b8f98ea3f
   - type: implements
     from: SYM-demo-seed-top-up
     to: REQ-demo-later-day-continues

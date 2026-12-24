@@ -1560,3 +1560,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ee245a30dba6
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-limits-test-gatewayfixture-wantonword
+    to: TEST-core-gateway-limits
+    created_at: 2026-12-24T17:58:27.010Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ef88a999a1b

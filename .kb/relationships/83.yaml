@@ -1302,6 +1302,34 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-310efcaf6f94
   - type: executable_for
+    from: SYM-gateway-cmd-core-budgetledger-answers-test-ledgerfixture-oftwo
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:46:41.455Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7bf09c0da06
+  - type: verified_by
+    from: SCEN-thesis-hash-whole
+    to: TEST-thesis-hash
+    created_at: 2026-12-24T14:36:20.862Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8360b73caaec
+  - type: covered_by
+    from: SYM-approval-views-ui-fiefapprovals-modechangewords
+    to: TEST-ui-fief-approvals
+    created_at: 2026-12-24T14:46:23.893Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-891cd4972406
+  - type: implements
+    from: SYM-approval-views-ui-fiefapprovals-modechangewords
+    to: REQ-ui-fief-approval-words
+    created_at: 2026-12-24T14:46:23.968Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98413b02aade
+  - type: executable_for
     from: SYM-m1-execution-brokertest-market-test-newweek
     to: TEST-execution-simulated-market
     created_at: 2026-12-24T14:31:32.134Z

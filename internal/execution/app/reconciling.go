@@ -77,7 +77,8 @@ func (g *Gateway) unfinished(ctx context.Context, f *execution.Finding, last tim
 // ReconcileAccount compares the ledger with the broker's figures of the account
 // (D-247, execution.Compare), and keeps what it found. A difference confirmed
 // (execution.Judge) is announced once, by the ID of its record, and suspends its
-// fief for a reconciliation mismatch, whose orders are then cancelled. An order
+// fief for a reconciliation mismatch, whose orders are then cancelled. One that is no
+// fief's, since every fief has what is its own, suspends none (D-281). An order
 // both sides are done with and agree on is reconciled, and one that is open here
 // though the broker has long been done with it is ended by what the broker's list
 // says of it (endOrders).
@@ -287,23 +288,61 @@ func (g *Gateway) matchOne(ctx context.Context, id execution.IntentID, since tim
 	return nil
 }
 
-// books returns what the ledger has of the account: the share of every fief that
-// trades on it, and the orders sent there and not matched yet, those without an
-// answer too.
+// booksTries is how often the books of an account are read when a fill is booked
+// meanwhile.
+const booksTries = 5
+
+// errBooksMove reports books that couldn't be read between two fills.
+var errBooksMove = errors.New("fills keep being booked on the account")
+
+// books returns what the ledger has of the account: all that is in it, the share of every
+// fief that trades on it, and the orders sent there and not matched yet, those without an
+// answer too. A fill booked while they are read would be in one of these and not in
+// another, so they are read again then.
 func (g *Gateway) books(ctx context.Context, account ledger.AccountID, at time.Time) (*execution.Books, error) {
+	before, err := g.store.Traded(ctx, account)
+	for range booksTries {
+		if err != nil {
+			return nil, fmt.Errorf("adding up the fills: %w", err)
+		}
+		b, bad := g.readBooks(ctx, account, at)
+		if bad != nil {
+			return nil, bad
+		}
+		after, bad := g.store.Traded(ctx, account)
+		if bad == nil && after.Fills == before.Fills {
+			b.Holds.Add(&after.Amounts)
+			return b, nil
+		}
+		before, err = after, bad
+	}
+	return nil, errBooksMove
+}
+
+// readBooks reads them once.
+func (g *Gateway) readBooks(ctx context.Context, account ledger.AccountID, at time.Time) (*execution.Books, error) {
 	ids, err := g.fiefs.InScope(ctx, fiefsapp.Scope{})
 	if err != nil {
 		return nil, fmt.Errorf("listing the fiefs: %w", err)
 	}
+	besides, err := g.besides.BesidesFills(ctx, account)
+	if err != nil {
+		return nil, fmt.Errorf("reading the account's ledger: %w", err)
+	}
 	b := &execution.Books{}
+	b.Holds.Add(&besides)
 	for _, id := range ids {
 		if bad := g.addShare(ctx, b, account, id); bad != nil {
 			return nil, fmt.Errorf("reading fief %q: %w", id, bad)
 		}
 	}
-	late, err := g.store.LateFills(ctx, account, at.Add(-g.params.Lag-g.params.Settle))
+	since := at.Add(-g.params.Lag - g.params.Settle)
+	late, err := g.store.LateFills(ctx, account, since)
 	if err != nil {
 		return nil, fmt.Errorf("reading the late fills: %w", err)
+	}
+	if b.Late, err = g.store.LateOutside(ctx, account, since); err != nil {
+		return nil, fmt.Errorf("reading the late direct trades: %w", err)
 	}
 	placed, err := g.store.Unmatched(ctx, account)
 	if err != nil {
@@ -315,7 +354,7 @@ func (g *Gateway) books(ctx context.Context, account ledger.AccountID, at time.T
 			return nil, bad
 		}
 		l := late[s.Intent]
-		s.Late, s.Brought = l.Units, kernel.NewMoney(l.Value, s.Limit.Currency())
+		s.Late, s.Paid = l.Units, kernel.NewMoney(l.Value, s.Limit.Currency())
 		b.Sent = append(b.Sent, s)
 	}
 	return b, nil
@@ -338,7 +377,7 @@ func (g *Gateway) addShare(ctx context.Context, b *execution.Books, account ledg
 	if err != nil {
 		return err //nolint:wrapcheck // the caller says what failed
 	}
-	b.Shares = append(b.Shares, execution.Share{Fief: id, Units: r.Fief.Budget.Holdings(), Unspent: execution.UnspentOf(&r.Fief.Budget)})
+	b.Shares = append(b.Shares, execution.ShareOf(id, &r.Fief.Budget))
 	return nil
 }
 
@@ -355,11 +394,13 @@ func (g *Gateway) sent(ctx context.Context, pl *Placement, at time.Time) (execut
 	}
 	if o := p.Order; o != nil {
 		s.Open, s.Filled, s.Pending, s.Settled = !o.Confirmed(), o.Filled(), o.Pending(), o.Settled
+		s.Value = o.Value(p.Intent.Limit.Currency())
 	}
 	return s, nil
 }
 
-// figures returns what the broker has of the account and of the orders sent. An
+// figures returns what the broker has of the account and of the orders sent, with every
+// open order that isn't ours, which has no reference. An
 // open order with our reference that books lacks, matched before or never
 // recorded, is added to books as one that isn't open.
 func (g *Gateway) figures(ctx context.Context, account ledger.AccountID, books *execution.Books, at time.Time) (*execution.Figures, error) {
@@ -378,7 +419,13 @@ func (g *Gateway) figures(ctx context.Context, account ledger.AccountID, books *
 	}
 	for i := range open {
 		o := &open[i]
-		if !o.Ref.Ours() || known[o.Ref] {
+		if !o.Ref.Ours() {
+			direct := *o
+			direct.Ref = ""
+			out.Orders = append(out.Orders, direct)
+			continue
+		}
+		if known[o.Ref] {
 			continue
 		}
 		if bad := g.addStray(ctx, books, out, o, at); bad != nil {

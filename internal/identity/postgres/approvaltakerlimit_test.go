@@ -3,6 +3,7 @@ package postgres_test
 import (
 	"context"
 	"errors"
+	"strings"
 	"testing"
 	"time"
 
@@ -55,6 +56,38 @@ func TestHungTakerNeverKeepsAPasskey(t *testing.T) {
 			}
 		})
 	}
+}
+
+// TestTimedOutApprovalEndsWhileTheAuditLogIsHeld has a taker run out of its time while
+// something holds the audit log for good: the owner still gets an answer, and it says
+// that the signature that was spent for nothing isn't in the log (app.LongestTaking).
+func TestTimedOutApprovalEndsWhileTheAuditLogIsHeld(t *testing.T) {
+	t.Parallel()
+	w := newApprovalWorld(t)
+	w.serve(t, app.ApprovalKinds{"test.order": {Lifetime: time.Hour, Taker: w, TakerTimeout: 200 * time.Millisecond, Ender: w}})
+	id := w.request(t, orderItem())
+	proof := w.sign(t, id)
+	inside := make(chan struct{})
+	w.take = func(ctx context.Context, _ app.Approve) (identity.ApprovalVerdict, error) {
+		close(inside)
+		<-ctx.Done()
+		return identity.ApprovalVerdict{}, wrap(ctx.Err())
+	}
+	finished := make(chan error, 1)
+	go func() { finished <- w.finish(t.Context(), proof) }()
+	<-inside
+	letGo := w.holdChain(t)
+	defer letGo()
+	select {
+	case err := <-finished:
+		if !errors.Is(err, app.ErrTakerTimeout) || !strings.Contains(err.Error(), "could not be audited") {
+			t.Errorf("FinishApproval: %v, want %v and that it isn't in the audit log", err, app.ErrTakerTimeout)
+		}
+	case <-time.After(app.LongestTaking):
+		letGo()
+		t.Fatalf("no answer in %v: %v came once the audit log was free", app.LongestTaking, <-finished)
+	}
+	w.wantState(t, id, identity.ApprovalOpen)
 }
 
 // removeSoon removes the passkey that signs, one of two, and checks that it is
