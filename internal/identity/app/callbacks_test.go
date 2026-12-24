@@ -2,6 +2,7 @@ package app_test
 
 import (
 	"context"
+	"fmt"
 	"strconv"
 	"sync"
 	"sync/atomic"
@@ -165,13 +166,18 @@ func TestHungKindsLeaveRoomForAnother(t *testing.T) {
 }
 
 // TestCallbacksOf checks how many calls hang before there is no room for another
-// kind, over pools of all sizes: each kind has one to itself, as long as that leaves
-// the rest of the core a connection.
+// kind, over pools of all sizes: each kind has one to itself and the rest of the core
+// a connection, and a pool too small for that is refused.
 func TestCallbacksOf(t *testing.T) {
 	t.Parallel()
-	for _, tt := range []struct{ conns, kinds, limit int }{{4, 0, 2}, {4, 1, 2}, {4, 3, 3}, {4, 5, 3}, {16, 3, 4}, {16, 6, 6}, {2, 3, 1}, {1, 1, 1}} {
-		if got := app.CallbacksOf(tt.conns, tt.kinds, nil).Limit(); got != tt.limit {
-			t.Errorf("CallbacksOf(%d connections, %d kinds) = %d calls, want %d", tt.conns, tt.kinds, got, tt.limit)
+	for _, tt := range []struct{ conns, kinds, limit int }{{1, 0, 1}, {2, 1, 1}, {4, 0, 2}, {4, 1, 2}, {4, 3, 3}, {16, 3, 4}, {16, 6, 6}, {7, 6, 6}, {4, 4, 0}, {2, 3, 0}, {1, 1, 0}} {
+		calls, err := app.CallbacksOf(tt.conns, tt.kinds, nil)
+		if tt.limit == 0 {
+			wantErr(t, fmt.Sprintf("CallbacksOf(%d connections, %d kinds)", tt.conns, tt.kinds), err, app.ErrTooFewConnections)
+			continue
+		}
+		if err != nil || calls.Limit() != tt.limit {
+			t.Errorf("CallbacksOf(%d connections, %d kinds) = %v, %v; want %d calls", tt.conns, tt.kinds, calls, err, tt.limit)
 		}
 	}
 }

@@ -63,7 +63,9 @@ func newAuthWithOutbox(pool *pgxpool.Pool, cfg *authConfig, now func() time.Time
 	if err != nil {
 		return nil, nil, err
 	}
-	cfg.ApprovalCallbacks = identityapp.CallbacksOf(int(pool.Config().MaxConns), len(cfg.ApprovalKinds), logFull(log))
+	if cfg.ApprovalCallbacks, err = identityapp.CallbacksOf(int(pool.Config().MaxConns), len(cfg.ApprovalKinds), logFull(log)); err != nil {
+		return nil, nil, fmt.Errorf("serving approvals: %w", err)
+	}
 	auth, err := newAuth(pool, cfg, now, grants, changes)
 	if err != nil {
 		return nil, nil, err

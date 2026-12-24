@@ -248,7 +248,7 @@ func serve(ctx context.Context, cmd *command, log *slog.Logger, now func() time.
 // in auth, and returns the core's and what closes both. It fails when kinds of
 // approval are configured on a database too old for them.
 func openPools(ctx context.Context, dsn string, auth *authConfig) (*pgxpool.Pool, func(), error) {
-	pool, err := newPool(ctx, dsn)
+	pool, err := newCorePool(ctx, dsn, len(auth.ApprovalKinds))
 	if err != nil {
 		return nil, nil, err
 	}

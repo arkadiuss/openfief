@@ -2,6 +2,8 @@ package app
 
 import (
 	"context"
+	"errors"
+	"fmt"
 	"sync"
 	"time"
 
@@ -26,8 +28,8 @@ const (
 // NewApprovals.
 //
 // Each kind served has one of the calls to itself, and all share the rest. So
-// however many calls of other kinds hang, one of this kind still runs, as long as
-// there are as many calls as kinds.
+// however many calls of other kinds hang, one of this kind still runs. That takes as
+// many calls as kinds, which CallbacksOf sees to.
 //
 // It doesn't count what a context does in its own transaction, such as the
 // change of Approvals.Use: that connection is the context's.
@@ -56,11 +58,19 @@ func NewCallbacks(limit, kinds int, full func(FullCallbacks)) *Callbacks {
 	return &Callbacks{limit: max(limit, 1), kinds: kinds, full: full, tries: map[identity.ApprovalID]*try{}, changed: make(chan struct{})}
 }
 
+// ErrTooFewConnections reports a pool too small to keep each kind of approval a
+// call and the rest of the core a connection.
+var ErrTooFewConnections = errors.New("the core's pool has too few connections for its kinds of approval")
+
 // CallbacksOf returns the bound for a pool of conns database connections: a
 // quarter of them, or as many as there are kinds or two when that is more, but
-// always one less than the pool has.
-func CallbacksOf(conns, kinds int, full func(FullCallbacks)) *Callbacks {
-	return NewCallbacks(min(max(conns/poolShare, kinds, minCalls), conns-1), kinds, full)
+// always one less than the pool has. It fails with an error wrapping
+// ErrTooFewConnections when that leaves a kind without a call of its own.
+func CallbacksOf(conns, kinds int, full func(FullCallbacks)) (*Callbacks, error) {
+	if kinds > 0 && conns <= kinds {
+		return nil, fmt.Errorf("%w: %d for %d kinds", ErrTooFewConnections, conns, kinds)
+	}
+	return NewCallbacks(min(max(conns/poolShare, kinds, minCalls), conns-1), kinds, full), nil
 }
 
 // Limit returns how many calls may run at once.

@@ -437,3 +437,26 @@ func TestDatabaseManifestsPinTheMajor(t *testing.T) {
 		}
 	}
 }
+
+// TestCorePoolGrowsWithTheKinds checks that however many kinds of approval are
+// configured, each has a call of its own, and that they leave the rest of the core
+// connections. No database is asked.
+func TestCorePoolGrowsWithTheKinds(t *testing.T) {
+	t.Parallel()
+	const dsn = "host=127.0.0.1 port=1 user=openfief dbname=openfief sslmode=disable pool_max_conns=4"
+	for kinds := range 12 {
+		pool, err := newCorePool(t.Context(), dsn, kinds)
+		if err != nil {
+			t.Fatalf("newCorePool for %d kinds: %v", kinds, err)
+		}
+		conns := int(pool.Config().MaxConns)
+		pool.Close()
+		calls, err := identityapp.CallbacksOf(conns, kinds, nil)
+		if err != nil {
+			t.Fatalf("CallbacksOf for %d kinds: %v", kinds, err)
+		}
+		if calls.Limit() < kinds || conns-calls.Limit() < 2 {
+			t.Errorf("%d kinds have %d calls over %d connections, want one each and 2 connections left", kinds, calls.Limit(), conns)
+		}
+	}
+}

@@ -48,6 +48,18 @@ func newPool(ctx context.Context, dsn string) (*pgxpool.Pool, error) {
 	return newPoolOf(ctx, dsn, func(*pgxpool.Config) {})
 }
 
+// newCorePool connects to dsn as newPool does, with one connection more for each
+// kind of approval, of which there are kinds: a consumer whose code hangs keeps one,
+// and then neither another kind nor the rest of the core has any less
+// (identityapp.CallbacksOf).
+func newCorePool(ctx context.Context, dsn string, kinds int) (*pgxpool.Pool, error) {
+	return newPoolOf(ctx, dsn, func(cfg *pgxpool.Config) {
+		for range kinds {
+			cfg.MaxConns++
+		}
+	})
+}
+
 // ownerConns is how many connections the owner's side has to itself: one for a
 // sign-in that hangs, one for the removal or the sign-out that waits for it, and one
 // for the session checks meanwhile.

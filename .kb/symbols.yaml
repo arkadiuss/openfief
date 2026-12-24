@@ -293816,3 +293816,28 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-identity-approval-force-postgres
+  - id: SYM-approval-cmd-core-tracing-newcorepool
+    title: newCorePool
+    status: active
+    sourceFile: cmd/core/tracing.go
+    origin:
+      kind: agent
+      ref: Coordinator session's follow-ups after the approvals landed, decisions D-183, D-244, D-295 and D-296, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T08:10:54.103Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approvals
+      - type: implements
+        target: REQ-identity-approval-call-per-kind
+  - id: SYM-approval-cmd-core-approvals-test-testcorepoolgrowswiththekinds
+    title: TestCorePoolGrowsWithTheKinds
+    status: active
+    sourceFile: cmd/core/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's follow-ups after the approvals landed, decisions D-183, D-244, D-295 and D-296, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T08:10:59.773Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals

@@ -1644,3 +1644,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d23a4a70f639
+  - type: covered_by
+    from: SYM-approval-cmd-core-tracing-newcorepool
+    to: TEST-core-approvals
+    created_at: 2026-12-24T08:10:57.084Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-facfb9e323b5
+  - type: implements
+    from: SYM-approval-cmd-core-tracing-newcorepool
+    to: REQ-identity-approval-call-per-kind
+    created_at: 2026-12-24T08:10:57.139Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ee59d86f7f2
