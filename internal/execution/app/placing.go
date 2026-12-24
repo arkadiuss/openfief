@@ -16,7 +16,7 @@ import (
 
 // PlaceOrders places the order of every routed intent that has none, each once.
 // Every account's are placed on their own, oldest first but for those past their expiry,
-// which end before any is sent, and none is begun later than one call may take: the next
+// which end before any is sent (lateFirst), and none is begun later than one call may take: the next
 // run goes on with what is left. So a broker that hangs holds up neither the other accounts
 // nor the rest of a run for long, and neither does the audit log (turn.log).
 func (g *Gateway) PlaceOrders(ctx context.Context) error {
@@ -50,17 +50,22 @@ func (g *Gateway) PlaceOrders(ctx context.Context) error {
 }
 
 // lateFirst returns the intents with those that have expired by at before the others, and
-// both as they were otherwise.
+// of them first those whose order was never tried, which end without a call to the broker:
+// one that hangs, as the others are looked up, holds up none of these. Otherwise they stay
+// as they were.
 func lateFirst(routed []Routed, at time.Time) []Routed {
-	late, others := make([]Routed, 0, len(routed)), make([]Routed, 0, len(routed))
+	var untried, tried, others []Routed
 	for _, r := range routed {
-		if r.ExpiresAt != nil && !at.Before(*r.ExpiresAt) {
-			late = append(late, r)
-			continue
+		switch late := r.ExpiresAt != nil && !at.Before(*r.ExpiresAt); {
+		case !late:
+			others = append(others, r)
+		case r.Tried:
+			tried = append(tried, r)
+		default:
+			untried = append(untried, r)
 		}
-		others = append(others, r)
 	}
-	return append(late, others...)
+	return slices.Concat(untried, tried, others)
 }
 
 // placeEach places the orders of one account's intents one after another, and begins none

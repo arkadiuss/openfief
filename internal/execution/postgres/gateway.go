@@ -117,12 +117,12 @@ func (s *Store) intentIDs(ctx context.Context, sql string, args ...any) ([]execu
 // Unplaced returns the intents whose orders are to be placed or looked up.
 func (s *Store) Unplaced(ctx context.Context) ([]app.Routed, error) {
 	rows, err := s.db.Query(ctx, `
-		SELECT intent_id, fief_id, expires_at FROM (
-			SELECT i.intent_id, i.fief_id, i.expires_at, i.submitted_at AS since FROM execution.intent i
+		SELECT intent_id, fief_id, expires_at, tried FROM (
+			SELECT i.intent_id, i.fief_id, i.expires_at, false AS tried, i.submitted_at AS since FROM execution.intent i
 			WHERE i.state = 'routed' AND i.route = 'broker'
 				AND NOT EXISTS (SELECT FROM execution.placement p WHERE p.intent_id = i.intent_id)
 				AND NOT EXISTS (SELECT FROM execution.broker_order o WHERE o.intent_id = i.intent_id)
-			UNION ALL SELECT p.intent_id, p.fief_id, i.expires_at, p.created_at
+			UNION ALL SELECT p.intent_id, p.fief_id, i.expires_at, true, p.created_at
 			FROM execution.placement p JOIN execution.intent i USING (intent_id) WHERE p.state = 'sending') u
 		ORDER BY since, intent_id`)
 	if err != nil {

@@ -264,6 +264,32 @@ func TestHangingAuditLogHoldsUpNoExpiry(t *testing.T) {
 	f.wantBroker(t, 0, 0)
 }
 
+// TestHangingLookUpHoldsUpNoExpiry has the broker hang while an order without an answer is
+// to be looked up, which is too late by now, and so are two behind it that were never tried:
+// one run ends those two, since that asks nothing of the broker.
+func TestHangingLookUpHoldsUpNoExpiry(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	f.params.CallTimeout = 200 * time.Millisecond
+	f.replica = f.newReplica(t)
+	f.ledgerFixture.ledger = f.replica.ledger
+	f.trading(t, "fief-1")
+	f.routedUntil(t, "lost", time.Minute)
+	f.placingFails(t, "lost", brokertest.LoseRequest)
+	for _, id := range []execution.IntentID{"late-1", "late-2"} {
+		f.routedUntil(t, id, time.Minute)
+	}
+	f.clock.pass(2 * time.Minute)
+	f.conn.Hang()
+	if err := f.gateway.PlaceOrders(t.Context()); err == nil {
+		t.Error("looking an order up while the broker hangs went well")
+	}
+	f.conn.Resume()
+	f.want(t, "lost", "routed")
+	f.want(t, "late-1", "released cancelled 0")
+	f.want(t, "late-2", "released cancelled 0")
+}
+
 // TestAuditLogBreaksInTheMiddleOfARun has the audit log fail, or hang, once a run has
 // placed the first of three orders: neither of the others is sent.
 func TestAuditLogBreaksInTheMiddleOfARun(t *testing.T) {

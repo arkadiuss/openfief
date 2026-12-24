@@ -62,11 +62,12 @@ func (p *Placement) idle() bool {
 }
 
 // Routed is an intent routed to the broker, with its fief. Unplaced also says when it
-// expires, nil for never.
+// expires, nil for never, and whether an attempt at its order was made.
 type Routed struct {
 	Intent    execution.IntentID
 	Fief      fiefs.ID
 	ExpiresAt *time.Time
+	Tried     bool
 }
 
 // order names the placement's order at the broker.

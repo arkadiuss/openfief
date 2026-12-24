@@ -1406,3 +1406,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e7c862972fc2
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-held-test-testhanginglookupholdsupnoexpiry
+    to: TEST-core-gateway-held-orders
+    created_at: 2026-12-24T12:28:32.402Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5431af77339
