@@ -251,7 +251,8 @@ func refusalStatus(code connect.Code) (int, bool) {
 // coreFailed answers a failed call to the core: an unknown, expired or
 // revoked session drops the cookie and goes to the login page (the
 // AuthService contract); a refusal shows the core's reason with its
-// status; anything else is 502, logged by method and code only.
+// status; anything else is 502, logged by method and code only. When the owner came
+// for the outcome of a decision (unsurePath), the 502 says that it isn't known.
 func (s *server) coreFailed(w http.ResponseWriter, r *http.Request, method string, err error) {
 	code := connect.CodeOf(err)
 	if code == connect.CodeUnauthenticated {
@@ -264,7 +265,11 @@ func (s *server) coreFailed(w http.ResponseWriter, r *http.Request, method strin
 		return
 	}
 	s.log.WarnContext(r.Context(), "call to the core failed", "method", method, "code", code.String())
-	s.errorPage(w, r, http.StatusBadGateway, "The OpenFief core could not answer. Try again in a moment.")
+	message := "The OpenFief core could not answer. Try again in a moment."
+	if r.URL.Query().Has(unsureParam) {
+		message = stillUnsure
+	}
+	s.errorPage(w, r, http.StatusBadGateway, message)
 }
 
 // connectMessage is a Connect error's own message, without the code the

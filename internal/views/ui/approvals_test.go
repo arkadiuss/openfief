@@ -465,6 +465,12 @@ func TestLostAnswerIsNoFailure(t *testing.T) {
 	}
 	h := newApprovalsHarness(t, askedFor(waitingID, `{"to":"b"}`))
 	wantNoBody(t, h.serve(t, withSession(request(http.MethodGet, "/inbox/approvals/"+waitingID, ""), ownerSession)), unsure)
+	// The core may still be away when the page opens again.
+	h.approvals.locked(func() { h.approvals.unread = waitingID })
+	rec := h.serve(t, withSession(request(http.MethodGet, "/inbox/approvals/"+waitingID+"?unsure", ""), ownerSession))
+	wantStatus(t, rec, http.StatusBadGateway)
+	wantBody(t, rec, unsure)
+	wantNoBody(t, rec, "Try again")
 }
 
 // TestOneUnreadRequestHidesNoOther checks that the list shows the others, and that

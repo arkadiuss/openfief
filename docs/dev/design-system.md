@@ -118,7 +118,7 @@ The pattern library, as drawn. M0 needs only the first group; the rest belong to
 **Later, agent surfaces (not built):**
 
 - **Fief card.** The canton, the agent's name and thesis, an *Active* or *Revoked* pill, a meter of the lease in use split into holdings and open orders, and the lease's rules as chips.
-- **Approval request of an order.** On the owner's phone: the seal, the proposed order, the agent's "wrong if" condition, and the gateway's checks (within lease, rules pass, separate account). The page every kind of request shares is built ([Built-in UI](../concepts/ui.md#approvals)): the seal beside *Your decision*, with *Approve with your passkey* and *Deny*, plain labels in place of the design's *Seal it* and *Reject*. An order's own words come with the gateway.
+- **Approval request of an order.** On the owner's phone: the seal, the proposed order, the agent's "wrong if" condition, and the gateway's checks (within lease, rules pass, separate account). The page every kind of request shares is built ([Built-in UI](../concepts/ui.md#approvals)): the seal beside *Your decision*, with *Approve with your passkey* and *Deny*, plain labels in place of the design's *Seal it* and *Reject*. Values that come from the request stand in a frame (`--sunken`, `--border-strong`), and signs for characters that don't show in the warning colors, so neither passes for OpenFief's own words. An order's own words come with the gateway.
 - **Kill switch.** A sable panel titled *Raise the drawbridge*, saying what revoking does, with a `--danger` button that names the agent. Hold-to-confirm for two seconds **(P)**.
 
 ## Kasztan, the mascot

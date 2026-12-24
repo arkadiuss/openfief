@@ -148,6 +148,9 @@ func approvalPath(id string) string { return approvalsPath + "/" + url.PathEscap
 // never came (unsurePath).
 const unsureParam = "unsure"
 
+// stillUnsure is said there while the core doesn't answer that page either.
+const stillUnsure = "OpenFief gave no answer to your last decision on an approval request, so nobody can say yet whether it counts, and it doesn't answer now either. Reload this page in a minute to see what became of it."
+
 // unsurePath is where the owner goes when nobody knows what became of their decision on
 // the request id: its page, which asks the core anew.
 func unsurePath(id string) string { return approvalPath(id) + "?" + unsureParam }

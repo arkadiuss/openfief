@@ -267,7 +267,7 @@ The owner approves some changes with their passkey, each over its exact content 
 
 **The digest** of what the page shows is made as the page is rendered and travels in it. *Approve* sends that one, and the UI never makes it anew, so the core refuses a page that shows something else than what waits, before the passkey's prompt.
 
-**When no answer comes** to a signature, a denial or taking back, nobody knows whether it counts: the core may have done it, or still be at it. So the UI doesn't call that a failure. It opens the request's page again, which says that the outcome isn't known yet and shows what the core says now.
+**When no answer comes** to a signature, a denial or taking back, nobody knows whether it counts: the core may have done it, or still be at it. So the UI doesn't call that a failure. It opens the request's page again, which says that the outcome isn't known yet and shows what the core says now. If the core doesn't answer that page either, the error says the same and asks to reload it.
 
 **A kind brings its own words**, as an `ApprovalView` in `Config.ApprovalViews`. Only `NewApprovalView` makes one, from:
 
