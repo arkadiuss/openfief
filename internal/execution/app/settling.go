@@ -196,7 +196,8 @@ type SettledAtBooked struct {
 // and it fails with fiefs.ErrOwnerNeeded without, and with
 // execution.ErrNothingMissing for an order that awaits no fill. A missing fill
 // that comes after all is still booked (Fill). The owner's word is kept, for the approval
-// that makes the fief active again to name (ByHand). One that came and is kept isn't
+// that makes the fief active again to name (ByHand), so a fief that is still active is
+// suspended in the same step: its suspension may have failed. One that came and is kept isn't
 // missing: it fails with ErrFillKept, as Settle does.
 func (l *BudgetLedger) SettleAtBooked(ctx context.Context, id execution.IntentID, ownerSession fiefsapp.OwnerSessionID) (SettledAtBooked, error) {
 	by, err := ownerSession.Actor()
@@ -212,11 +213,8 @@ func (l *BudgetLedger) SettleAtBooked(ctx context.Context, id execution.IntentID
 		if bad != nil {
 			return fmt.Errorf("settling the order: %w", bad)
 		}
-		if bad = l.noneKept(ctx, s.was.Fief.ID, p.names); bad != nil {
-			return fmt.Errorf("settling the order: %w", bad)
-		}
-		if notKept := l.keepWord(ctx, p, ownerSession); notKept != nil {
-			return notKept
+		if refused := l.onWord(ctx, s, p, ownerSession); refused != nil {
+			return refused
 		}
 		out.Settlement = found
 		s.note, s.session = "order.settled_at_booked", ownerSession
@@ -235,6 +233,32 @@ func (l *BudgetLedger) SettleAtBooked(ctx context.Context, id execution.IntentID
 		return SettledAtBooked{}, err
 	}
 	return out, nil
+}
+
+// onWord keeps that the order is settled on the owner's word, and has its fief await their
+// approval. It is refused while a fill of the fief's is kept.
+func (l *BudgetLedger) onWord(ctx context.Context, s *step, p *Placed, session fiefsapp.OwnerSessionID) error {
+	if err := l.noneKept(ctx, s.was.Fief.ID, p.names); err != nil {
+		return fmt.Errorf("settling the order: %w", err)
+	}
+	if err := l.keepWord(ctx, p, session); err != nil {
+		return err
+	}
+	return s.awaitOwner()
+}
+
+// awaitOwner suspends the fief of an order settled on the owner's word if it is active, so
+// that nothing of its goes on before they approve it again and name the order.
+func (s *step) awaitOwner() error {
+	if s.next.State != fiefs.StateActive {
+		return nil
+	}
+	next, err := s.next.Suspend(fiefs.SuspensionReconciliation)
+	if err != nil {
+		return fmt.Errorf("the fief: %w", err)
+	}
+	s.next, s.event = next, string(fiefs.EventSuspend)
+	return nil
 }
 
 // close stores the settled order p and releases what its reservation still

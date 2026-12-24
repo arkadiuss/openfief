@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"slices"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -90,6 +91,9 @@ type ledgerSources struct {
 	accountCash map[ledger.AccountID]kernel.Money
 	// besides is what every account's ledger has besides the fills.
 	besides execution.Amounts
+	// onBesides is called once, after it is read, if set. Two replicas may read at once.
+	onBesides func()
+	reading   sync.Mutex
 	// down is the source that fails, if any: policy, market, fees,
 	// reconciliation, audit, cash, accounts, account cash, account ledger or value.
 	down string
@@ -164,7 +168,14 @@ func (s *ledgerSources) AccountCash(_ context.Context, account ledger.AccountID,
 }
 
 func (s *ledgerSources) BesidesFills(context.Context, ledger.AccountID) (execution.Amounts, error) {
-	return s.besides, s.check("account ledger")
+	s.reading.Lock()
+	out, do := s.besides, s.onBesides
+	s.onBesides = nil
+	s.reading.Unlock()
+	if do != nil {
+		do()
+	}
+	return out, s.check("account ledger")
 }
 
 // Valuation says the fief is worth its lease, and was worth an eighth more at

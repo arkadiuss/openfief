@@ -8,6 +8,7 @@ import (
 	"slices"
 
 	"github.com/arkadiuss/openfief/internal/execution"
+	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	"github.com/arkadiuss/openfief/internal/kernel"
 )
@@ -53,8 +54,9 @@ func refsOf(orders []settling) []execution.ClientRef {
 // (PlacementUnknown), one it no longer knows though it is open here, and one whose cancel is
 // confirmed and that lacks fills. Each ends at what is booked, and what its reservation
 // still holds is released. The word is kept, for the approval that makes the fief active
-// again to name (ByHand). session is the ID of the owner's session, which the caller
-// authenticated.
+// again to name (ByHand), and a fief of theirs that is still active is suspended in the
+// same step, its agent's orders to be cancelled by the next run. session is the ID of the
+// owner's session, which the caller authenticated.
 //
 // Money is released only for orders that can neither be open nor have been filled
 // further. So it first books what the broker reported of the account, and it fails, with
@@ -75,7 +77,9 @@ func refsOf(orders []settling) []execution.ClientRef {
 //
 // The broker is asked to cancel each order all the same before anything is released.
 // One the broker's list shows done after all ends by what the list says of it, not by the
-// owner's word, and nothing that was filled is released.
+// owner's word, and nothing that was filled is released. It ends only once nothing keeps
+// the others from being settled. Where the list has several orders under its reference, it
+// is the owner's word that they count together, and it is kept.
 //
 // It fails with fiefs.ErrOwnerNeeded without the owner's session. A fill that comes
 // after all is still booked.
@@ -114,24 +118,22 @@ func (g *Gateway) settleAll(ctx context.Context, ids []execution.IntentID, sessi
 	if err != nil {
 		return err
 	}
-	unknown := make([]settling, 0, len(all))
+	var unknown, listed []settling
 	for i := range all {
 		o := &all[i]
-		if len(o.found) == 0 || (o.p.Order != nil && o.p.Order.Confirmed()) {
+		if len(o.found) == 0 || o.p.confirmed() {
 			unknown = append(unknown, *o)
-			continue
-		}
-		if err := g.endAsListed(ctx, o, refsOf(all), session); err != nil {
-			return ofOrder(o, err)
+		} else {
+			listed = append(listed, *o)
 		}
 	}
-	if len(unknown) == 0 {
-		return nil
+	if notOver := g.checkOver(ctx, unknown); notOver != nil {
+		return notOver
 	}
-	if err := g.checkOver(ctx, unknown); err != nil {
+	if listed, err = g.checkListed(ctx, listed, refsOf(all)); err != nil {
 		return err
 	}
-	return g.endUnfilled(ctx, unknown, session)
+	return g.endAll(ctx, append(unknown, listed...), session)
 }
 
 // hear books all that the broker reported by now of the account of the intent's order.
@@ -178,23 +180,34 @@ func (g *Gateway) toSettle(ctx context.Context, ids []execution.IntentID) ([]set
 	return out, nil
 }
 
-// endAsListed ends an order that the broker's list has after all by what the list says.
-// More than one order under its reference means that a request landed later than the
-// broker promises: what they filled counts together, and has to add up with what the
-// account holds, all being the references of every order that is settled in this step.
-func (g *Gateway) endAsListed(ctx context.Context, o *settling, all []execution.ClientRef, session fiefsapp.OwnerSessionID) error {
-	if o.pl.State == PlacementUnknown {
-		// The broker's answer, after all.
-		_, err := g.lookUp(ctx, &o.pl)
-		return err
+// checkListed fails unless the orders, which the broker's list has after all, can end by
+// what the list says, and returns those that still have to. One whose placing was never
+// answered has its answer now, and ends by itself. More than one order under a reference
+// means that a request landed later than the broker promises: what they filled counts
+// together, and has to add up with what the account holds, refs being the references of
+// every order that is settled in this step.
+func (g *Gateway) checkListed(ctx context.Context, orders []settling, refs []execution.ClientRef) ([]settling, error) {
+	var left []settling
+	for i := range orders {
+		o := &orders[i]
+		if o.pl.State == PlacementUnknown {
+			continue
+		}
+		if len(o.found) > 1 {
+			if err := g.checkSeveral(ctx, o, o.p.asOne(o.found), refs); err != nil {
+				return nil, ofOrder(o, err)
+			}
+		}
+		left = append(left, *o)
 	}
-	known := o.p.asOne(o.found)
-	if len(o.found) > 1 {
-		if err := g.checkSeveral(ctx, o, known, all); err != nil {
-			return err
+	for i := range orders {
+		if o := &orders[i]; o.pl.State == PlacementUnknown {
+			if _, err := g.lookUp(ctx, &o.pl); err != nil {
+				return nil, ofOrder(o, err)
+			}
 		}
 	}
-	return g.inTx(ctx, func(ctx context.Context) error { return g.endUnreported(ctx, o, known, session) })
+	return left, nil
 }
 
 // asOne returns the orders the broker has under the reference of p's as one, with all
@@ -235,6 +248,9 @@ func (p *Placed) filled() kernel.Quantity {
 // booked (SettleOrders). It asks the broker to cancel each once more, and fails if that
 // does.
 func (g *Gateway) checkOver(ctx context.Context, orders []settling) error {
+	if len(orders) == 0 {
+		return nil
+	}
 	latest, err := g.store.Latest(ctx, orders[0].pl.Account)
 	if err != nil {
 		return fmt.Errorf("reading the latest comparison: %w", err)
@@ -307,40 +323,51 @@ func (g *Gateway) checkAccount(ctx context.Context, pl *Placement, refs []execut
 	return nil
 }
 
-// endUnfilled stores the owner's word for all the orders in one step: each ends at what is
-// booked, or, when nobody ever heard of one, as never placed.
-func (g *Gateway) endUnfilled(ctx context.Context, orders []settling, session fiefsapp.OwnerSessionID) error {
-	// Those that hold their fiefs' rows come first, the fiefs in one order.
+// endAll stores the ends of all the orders in one step, with the owner's word for those
+// that end by it.
+func (g *Gateway) endAll(ctx context.Context, orders []settling, session fiefsapp.OwnerSessionID) error {
 	slices.SortFunc(orders, func(a, b settling) int {
-		return cmp.Or(-cmp.Compare(a.p.confirmed(), b.p.confirmed()), cmp.Compare(a.pl.Fief, b.pl.Fief), cmp.Compare(a.pl.Intent, b.pl.Intent))
+		return cmp.Or(cmp.Compare(a.pl.Fief, b.pl.Fief), cmp.Compare(a.pl.Intent, b.pl.Intent))
 	})
 	return g.inTx(ctx, func(ctx context.Context) error {
+		// The fiefs come first, in one order, as an attempt takes the two (lose).
 		for i := range orders {
-			o := &orders[i]
-			if o.p.confirmed() > 0 {
-				if _, err := g.ledger.SettleAtBooked(ctx, o.pl.Intent, session); err != nil {
-					return ofOrder(o, err)
+			if o := &orders[i]; o.byWord() {
+				if _, err := g.ledger.Suspend(ctx, o.pl.Fief, fiefs.SuspensionReconciliation); err != nil {
+					return ofOrder(o, fmt.Errorf("suspending the fief: %w", err))
 				}
-				continue
 			}
-			if err := g.endUnreported(ctx, o, nil, session); err != nil {
-				return ofOrder(o, err)
-			}
-			if err := g.ledger.keepWord(ctx, &o.p, session); err != nil {
-				return ofOrder(o, err)
+		}
+		for i := range orders {
+			if err := g.endOne(ctx, &orders[i], session); err != nil {
+				return ofOrder(&orders[i], err)
 			}
 		}
 		return nil
 	})
 }
 
-// confirmed returns 1 for an order whose cancel the broker confirmed, and else 0.
-func (p *Placed) confirmed() int {
-	if p.Order != nil && p.Order.Confirmed() {
-		return 1
+// byWord says whether the order ends on the owner's word: the broker's list doesn't have
+// it, its cancel's confirmation lacks fills, or the list has several under its reference.
+func (o *settling) byWord() bool { return len(o.found) != 1 || o.p.confirmed() }
+
+// endOne stores the end of one of the orders, in the transaction ctx carries.
+func (g *Gateway) endOne(ctx context.Context, o *settling, session fiefsapp.OwnerSessionID) error {
+	if o.p.confirmed() {
+		_, err := g.ledger.SettleAtBooked(ctx, o.pl.Intent, session)
+		return err
 	}
-	return 0
+	if err := g.endUnreported(ctx, o, session); err != nil {
+		return err
+	}
+	if !o.byWord() {
+		return nil
+	}
+	return g.ledger.keepWord(ctx, &o.p, session)
 }
+
+// confirmed says whether the broker confirmed the cancel of p's order.
+func (p *Placed) confirmed() bool { return p.Order != nil && p.Order.Confirmed() }
 
 // doneOrders returns every order the broker knows under the placement's reference, and
 // fails with ErrOrderOpen when one is open or still being placed.
@@ -362,27 +389,31 @@ func (g *Gateway) doneOrders(ctx context.Context, pl *Placement) ([]execution.Re
 	return orders, checkOrders(orders)
 }
 
-// endUnreported stores the end of the order the owner settles, in the transaction ctx
-// carries: at what the broker says of it, at what is booked when it knows it no more, or,
-// when nobody ever heard of one, as never placed.
-func (g *Gateway) endUnreported(ctx context.Context, o *settling, known *execution.ReportedOrder, session fiefsapp.OwnerSessionID) error {
-	at, i := g.now().UTC(), &o.p.Intent
+// endUnreported stores the end of an order that the owner settles and that nobody
+// reported: at what the broker's list says of it, at what is booked when the broker knows
+// it no more, or, when nobody ever heard of one, as never placed.
+func (g *Gateway) endUnreported(ctx context.Context, o *settling, session fiefsapp.OwnerSessionID) error {
+	at, i, known := g.now().UTC(), &o.p.Intent, o.p.asOne(o.found)
 	e := notSent(o.pl.Ref, i)
 	if order := o.p.Order; order != nil {
 		if known == nil {
 			known = &execution.ReportedOrder{BrokerID: order.BrokerID}
 		}
 		e = doneWith(&execution.Sent{Ref: o.pl.Ref, Quantity: i.Quantity, Limit: i.Limit, Filled: order.Filled()}, known)
-		e.Reference = "openfief:owner"
+		if o.byWord() {
+			e.Reference = "openfief:owner"
+		}
 	} else if ended, err := g.store.End(ctx, &o.pl, PlacementWithdrawn, at); err != nil || !ended {
 		return errors.Join(err, notEnded(ended))
+	}
+	kind := "order.ended_by_list"
+	if o.byWord() {
+		kind = "order.settled_by_owner"
 	}
 	if err := g.store.Receive(ctx, o.pl.Account, &Reading{Events: []BrokerEvent{*e}}, at); err != nil {
 		return fmt.Errorf("storing the end of the order: %w", err)
 	}
-	return g.publish(ctx, &fiefsapp.Event{
-		Kind: "order.settled_by_owner", Fief: o.pl.Fief, Intent: string(o.pl.Intent), Session: session, At: at,
-	})
+	return g.publish(ctx, &fiefsapp.Event{Kind: kind, Fief: o.pl.Fief, Intent: string(o.pl.Intent), Session: session, At: at})
 }
 
 // notEnded is ErrOrderOpen unless the placement ended.

@@ -56,14 +56,7 @@ func TestSettlingCountsEveryOrderUnderTheReference(t *testing.T) {
 			f := newGatewayFixture(t)
 			f.trading(t, "fief-1")
 			f.twoOrders(t, tt.filled)
-			if tt.told {
-				f.conn.Lose()
-				f.tradedDirectly(t, execution.SideBuy, tt.direct)
-				noErr(t, "receiving", f.gateway.ReceiveEvents(t.Context()))
-				f.clock.pass(time.Minute)
-			} else if tt.direct > 0 {
-				f.ownerTrades(t, execution.SideBuy, tt.direct)
-			}
+			f.boughtBeside(t, tt.direct, tt.told)
 			if err := f.settle(t, "buy-1"); errors.Is(err, executionapp.ErrFillMayBeMissing) != tt.refused || (err != nil) != tt.refused {
 				t.Errorf("settling: %v, want it refused: %t", err, tt.refused)
 			}
@@ -71,11 +64,36 @@ func TestSettlingCountsEveryOrderUnderTheReference(t *testing.T) {
 			if got := f.usage(t, "fief-1"); (got == "0 0 0 0") != (tt.filled == 0) {
 				t.Errorf("usage is %s with %d units filled at the broker", got, tt.filled)
 			}
+			if !tt.refused {
+				f.wantOnWord(t, "buy-1")
+			}
 			if tt.filled > 0 {
 				f.wantFillMissing(t, "buy-1")
 			}
 		})
 	}
+}
+
+// boughtBeside has the owner buy n units directly, if any, and the gateway hear of it or not.
+func (f *gatewayFixture) boughtBeside(t *testing.T, n int64, told bool) {
+	t.Helper()
+	if told {
+		f.conn.Lose()
+		f.tradedDirectly(t, execution.SideBuy, n)
+		noErr(t, "receiving", f.gateway.ReceiveEvents(t.Context()))
+		f.clock.pass(time.Minute)
+	} else if n > 0 {
+		f.ownerTrades(t, execution.SideBuy, n)
+	}
+}
+
+// wantOnWord checks that fief-1's order was settled on the owner's word, as that two orders
+// are all there are is.
+func (f *gatewayFixture) wantOnWord(t *testing.T, id execution.IntentID) {
+	t.Helper()
+	f.wantByHand(t, "fief-1", id)
+	f.wantFief(t, "fief-1", fiefs.StateSuspended, fiefs.SuspensionReconciliation)
+	f.wantEvents(t, "order.settled_by_owner", 1)
 }
 
 // TestOddTimeHoldsUpNoEvent has the broker confirm a cancel at a time of no year there

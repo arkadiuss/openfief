@@ -1336,17 +1336,3 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-671f5c43312b
-  - type: covered_by
-    from: SYM-gateway-execution-account-books-heldfor
-    to: TEST-execution-compare-account
-    created_at: 2026-12-24T12:57:17.191Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-839f8bcc9217
-  - type: implements
-    from: SYM-gateway-execution-account-books-heldfor
-    to: REQ-execution-account-compared-exactly
-    created_at: 2026-12-24T12:57:17.230Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9144f2e49d22

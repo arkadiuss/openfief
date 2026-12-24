@@ -336,7 +336,7 @@ func TestOrderWhoseEventsAreLostIsFinished(t *testing.T) {
 			_, err := f.replica.ledger.SettleAtBooked(t.Context(), "buy-1", ownerSessionID)
 			noErr(t, "the owner settling it", err)
 			f.want(t, "buy-1", "released cancelled 0")
-			f.approveNaming(t, "fief-1", "buy-1")
+			f.approveNaming(t, "buy-1")
 		})
 	}
 }

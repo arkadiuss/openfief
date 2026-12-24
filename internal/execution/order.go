@@ -79,6 +79,21 @@ type FillBooking struct {
 	Unexplained bool
 }
 
+// Value returns what the order's fills cost in all with their fees, or brought after them
+// for a sale, in the currency.
+func (o *Order) Value(in kernel.Currency) kernel.Money {
+	var sum kernel.Decimal
+	for i := range o.Fills {
+		f := &o.Fills[i]
+		if o.Side == SideSell {
+			sum = sum.Add(f.Cost().Amount()).Sub(f.Fee.Amount())
+			continue
+		}
+		sum = sum.Add(f.Cost().Amount()).Add(f.Fee.Amount())
+	}
+	return kernel.NewMoney(sum, in)
+}
+
 // Filled returns how many units the fills have filled.
 func (o *Order) Filled() kernel.Quantity {
 	var q kernel.Quantity

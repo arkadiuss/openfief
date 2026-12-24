@@ -1252,3 +1252,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-337a142b4afe
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-shortage-test-gatewayfixture-imported
+    to: TEST-core-gateway-shortages
+    created_at: 2026-12-24T17:14:38.353Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5b08ab0a07e
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-shortage-test-testdepositimportedwhilethebooksareread
+    to: TEST-core-gateway-shortages
+    created_at: 2026-12-24T17:15:45.673Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81e2396602a7

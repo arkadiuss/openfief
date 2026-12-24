@@ -33,25 +33,36 @@ func (a *Amounts) Add(other *Amounts) {
 }
 
 // Share is what of an account is a fief's by the ledger: the units it holds, the cash
-// it still has to spend (fiefs.Budget.LeftToSpend), and how much of that each of its
-// buys holds, which may be spent by now though nobody said so.
+// it still has to spend (fiefs.Budget.LeftToSpend), and the fee that each of
+// its reservations has for the units still to trade, besides their limit.
 type Share struct {
 	Fief  fiefs.ID
 	Units map[ledger.Instrument]kernel.Quantity
 	Left  kernel.Money
-	Held  map[IntentID]kernel.Money
+	Fees  map[IntentID]kernel.Money
 }
 
 // ShareOf returns the share of the fief whose budget is b.
 func ShareOf(fief fiefs.ID, b *fiefs.Budget) Share {
-	s := Share{Fief: fief, Units: b.Holdings(), Left: b.LeftToSpend(), Held: map[IntentID]kernel.Money{}}
+	s := Share{Fief: fief, Units: b.Holdings(), Left: b.LeftToSpend(), Fees: map[IntentID]kernel.Money{}}
 	reserved := b.Reservations()
 	for i := range reserved {
-		if r := &reserved[i]; !r.Sale {
-			s.Held[IntentID(r.ID)] = r.Notional
-		}
+		s.Fees[IntentID(reserved[i].ID)] = feeIn(&reserved[i])
 	}
 	return s
+}
+
+// feeIn returns the fee that the reservation has for its units. A buy's holds the units at
+// their limit too, and what its fills cost less than that, which can't be told from the fee.
+func feeIn(r *fiefs.Reservation) kernel.Money {
+	fee := r.Notional.Amount().Add(r.Exit.Amount())
+	if !r.Sale {
+		fee = r.Notional.Amount().Sub(r.Units.Decimal().Mul(r.Limit.Amount()))
+	}
+	if fee.Sign() < 0 {
+		fee = kernel.Decimal{}
+	}
+	return kernel.NewMoney(fee, r.Notional.Currency())
 }
 
 // Books are what the ledger says of one account, which is kept for the fiefs (D-280):
@@ -73,7 +84,8 @@ type Books struct {
 // The orders the gateway sent are compared first, one by one, by their references. What
 // differs in one is its fief's, and the units and cash it explains count for nobody else:
 // a buy whose fill nobody booked leaves more units and less cash than the ledger has, and
-// one that nobody can say anything of may have.
+// one that nobody can say anything of may have. It explains the cash only for units that
+// did come (maybeTraded).
 //
 // Then the units and the cash are compared exactly. Where the account has fewer units than
 // its fiefs hold, or less cash than they still have to spend, nobody can tell whose is
@@ -81,7 +93,7 @@ type Books struct {
 // whole, and is nobody's.
 func Compare(b *Books, f *Figures) []Difference {
 	out, reported := f.direct(), f.ours()
-	allow := allowance{units: map[ledger.Instrument]*leeway{}, cash: map[kernel.Currency]*leeway{}}
+	allow := allowance{units: map[ledger.Instrument]*leeway{}, cash: map[kernel.Currency]*leeway{}, maybe: map[ledger.Instrument]*maybes{}}
 	for i := range b.Sent {
 		s := &b.Sent[i]
 		found := reported[s.Ref]
@@ -91,11 +103,12 @@ func Compare(b *Books, f *Figures) []Difference {
 		if d, ended := s.compareEnd(found); ended {
 			out = append(out, d)
 		}
-		allow.forOrder(s, found, b.heldFor(s))
+		allow.forOrder(s, found, b.feeFor(s))
 	}
 	for i := range b.Late {
 		allow.forTrade(&b.Late[i])
 	}
+	allow.explain(b, f)
 	out = append(out, b.compareUnits(f, &allow)...)
 	return append(out, b.compareCash(f, &allow)...)
 }
@@ -124,26 +137,34 @@ func (f *Figures) ours() map[ClientRef][]*ReportedOrder {
 	return out
 }
 
-// heldFor returns what its fief still holds for the order s, none for a sale.
-func (b *Books) heldFor(s *Sent) kernel.Decimal {
+// feeFor returns the fee its fief still has for the order s, none when it holds nothing
+// for it any more.
+func (b *Books) feeFor(s *Sent) kernel.Decimal {
 	for i := range b.Shares {
 		if b.Shares[i].Fief == s.Fief {
-			return b.Shares[i].Held[s.Intent].Amount()
+			return b.Shares[i].Fees[s.Intent].Amount()
 		}
 	}
 	return kernel.Decimal{}
 }
 
 // leeway is by how much the broker's figure may rightly be under the ledger's and over
-// it. anyLess and anyMore say that nobody can tell by how much.
+// it. anyMore says that nobody can tell by how much it may be over, and late is what of
+// the ledger's the figure may not show yet.
 type leeway struct {
-	less, more       kernel.Decimal
-	anyLess, anyMore bool
+	less, more kernel.Decimal
+	anyMore    bool
+	late       kernel.Decimal
 }
 
 // short says whether has is less than need by more than l allows.
 func (l *leeway) short(need, has kernel.Decimal) bool {
-	return !l.anyLess && need.Sub(l.less).Cmp(has) > 0
+	return need.Sub(l.less).Cmp(has) > 0
+}
+
+// covers says whether has is need at least, whatever l allows.
+func (l *leeway) covers(need, has kernel.Decimal) bool {
+	return !l.anyMore && has.Sub(l.more).Cmp(need) >= 0
 }
 
 // differs says whether has isn't want, by more than l allows.
@@ -151,10 +172,12 @@ func (l *leeway) differs(want, has kernel.Decimal) bool {
 	return l.short(want, has) || (!l.anyMore && has.Sub(l.more).Cmp(want) > 0)
 }
 
-// allowance is the leeway in each instrument and currency of an account.
+// allowance is the leeway in each instrument and currency of an account, and the orders
+// that may have traded what nobody booked.
 type allowance struct {
 	units map[ledger.Instrument]*leeway
 	cash  map[kernel.Currency]*leeway
+	maybe map[ledger.Instrument]*maybes
 }
 
 // leewayOf returns the leeway of k in m, and adds one that is missing.
@@ -168,15 +191,16 @@ func leewayOf[K comparable](m map[K]*leeway, k K) *leeway {
 // forTrade allows for a trade that the ledger has and the figures maybe not yet.
 func (a *allowance) forTrade(change *Amounts) {
 	for in, units := range change.Units {
-		leewayOf(a.units, in).undo(units.Decimal())
+		leewayOf(a.units, in).lag(units.Decimal())
 	}
 	for c, cash := range change.Cash {
-		leewayOf(a.cash, c).undo(cash)
+		leewayOf(a.cash, c).lag(cash)
 	}
 }
 
-// undo allows for the figure to be as before the change.
-func (l *leeway) undo(change kernel.Decimal) {
+// lag allows for the figure to be as before the change.
+func (l *leeway) lag(change kernel.Decimal) {
+	l.late = l.late.Add(change)
 	if change.Sign() > 0 {
 		l.less = l.less.Add(change)
 		return
@@ -184,28 +208,37 @@ func (l *leeway) undo(change kernel.Decimal) {
 	l.more = l.more.Sub(change)
 }
 
-// forOrder allows for what the order s did, or may have done, that not both the ledger and
-// the figures have, found being what the broker has under its reference and held what its
-// fief holds for it.
-func (a *allowance) forOrder(s *Sent, found []*ReportedOrder, held kernel.Decimal) {
-	unbooked, denied := s.maybeFilled(found), s.denied(found)
-	units, cash := leewayOf(a.units, s.Instrument), leewayOf(a.cash, s.Limit.Currency())
-	missing := s.Late.Add(denied).Decimal()
+// forOrder allows for what is booked of the order s and the figures don't have, found being
+// what the broker has under its reference, and notes what it may have traded besides. fee
+// is what its fief has for that.
+func (a *allowance) forOrder(s *Sent, found []*ReportedOrder, fee kernel.Decimal) {
+	c, denied := s.Limit.Currency(), s.denied(found).Decimal()
+	units, cash := leewayOf(a.units, s.Instrument), leewayOf(a.cash, c)
+	if a.maybe[s.Instrument] == nil {
+		a.maybe[s.Instrument] = &maybes{}
+	}
+	m := a.maybe[s.Instrument]
+	m.add(&maybeTraded{currency: c, units: s.maybeFilled(found).Decimal(), limit: s.Limit.Amount(), fee: fee}, s.Side)
 	if s.Side == SideSell {
-		units.less, units.more = units.less.Add(unbooked.Decimal()), units.more.Add(missing)
-		cash.less = cash.less.Add(s.Paid.Amount())
-		// It brought its limit at least, and nobody knows how much more.
-		cash.anyMore = cash.anyMore || !unbooked.IsZero()
-		cash.anyLess = cash.anyLess || !denied.IsZero()
+		units.lag(s.Late.Decimal().Neg())
+		cash.lag(s.Paid.Amount())
+		// The units are still there, and what they were booked to bring isn't.
+		m.add(&maybeTraded{currency: c, units: denied, limit: s.Limit.Amount(), fee: s.pastLimit()}, SideBuy)
 		return
 	}
-	units.more, units.less = units.more.Add(unbooked.Decimal()), units.less.Add(missing)
-	cash.more = cash.more.Add(s.Paid.Amount())
-	cash.anyMore = cash.anyMore || !denied.IsZero()
-	if !unbooked.IsZero() {
-		// One whose fief holds nothing for it any more cost nobody knows how much.
-		cash.less, cash.anyLess = cash.less.Add(held), cash.anyLess || held.Sign() <= 0
+	units.lag(s.Late.Decimal())
+	cash.lag(s.Paid.Amount().Neg())
+	units.less = units.less.Add(denied)
+	cash.anyMore = cash.anyMore || denied.Sign() > 0
+}
+
+// pastLimit returns how much more a sale is booked to have brought than its limit.
+func (s *Sent) pastLimit() kernel.Decimal {
+	past := s.Value.Amount().Sub(s.Filled.Decimal().Mul(s.Limit.Amount()))
+	if past.Sign() < 0 {
+		return kernel.Decimal{}
 	}
+	return past
 }
 
 // maybeFilled returns how many units of the order are filled at the most that aren't
@@ -306,25 +339,45 @@ func (b *Books) compareCash(f *Figures, allow *allowance) []Difference {
 type numbers struct{ need, booked, has kernel.Decimal }
 
 // compare returns a difference of the kind short for each of the fiefs when the account has
-// less than they need, by the broker's figure or by the ledger itself, and else other, when
-// the two differ at all.
+// less than they need, and else other, when the ledger and the broker differ at all.
 func (n *numbers) compare(l *leeway, other *Difference, short DifferenceKind, each func(func(fiefs.ID))) []Difference {
-	known := n.need.Cmp(n.booked) > 0
 	d := *other
 	d.Ledger, d.Broker = n.booked, n.has
-	if n.need.Sign() <= 0 || (!known && !l.short(n.need, n.has)) {
+	if !n.lacks(l) {
 		if !l.differs(n.booked, n.has) {
 			return nil
 		}
 		return []Difference{d}
 	}
 	var out []Difference
-	d.Kind, d.Ledger, d.Known = short, n.need, known
+	d.Kind, d.Ledger, d.Known = short, n.need, n.known(l)
 	each(func(fief fiefs.ID) {
 		d.Fief = fief
 		out = append(out, d)
 	})
 	return out
+}
+
+// lacks says whether the account has less than its fiefs need, by the broker's figure or by
+// the ledger. Where the ledger has too little and the broker enough, the ledger lacks
+// something, such as a deposit that isn't imported yet, and no fief is short. What was booked
+// lately may not be in the figure, though, and then it may only look like enough.
+func (n *numbers) lacks(l *leeway) bool {
+	if n.need.Sign() <= 0 {
+		return false
+	}
+	return l.short(n.need, n.has) || (n.need.Cmp(n.booked) > 0 && !l.covers(n.need, n.has))
+}
+
+// known says whether nothing on its way can end what the account lacks, since the ledger has
+// too little as well. When the figure may only look like enough, the ledger is right about it
+// if the figure is just what it says, with all that was booked lately or with none. With any
+// other figure nobody can tell yet.
+func (n *numbers) known(l *leeway) bool {
+	if n.need.Cmp(n.booked) <= 0 {
+		return false
+	}
+	return l.short(n.need, n.has) || n.has.Equal(n.booked) || n.has.Equal(n.booked.Sub(l.late))
 }
 
 // keys returns the keys of the maps, each once and in the order of their names.

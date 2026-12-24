@@ -1518,3 +1518,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f7f6efc3c144
+  - type: covered_by
+    from: SYM-gateway-execution-account-books-feefor
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T17:09:30.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4b75e5603f9
+  - type: implements
+    from: SYM-gateway-execution-account-books-feefor
+    to: REQ-execution-unbooked-order-explains
+    created_at: 2026-12-24T17:09:30.655Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1721ba4234e0

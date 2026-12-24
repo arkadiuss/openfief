@@ -359,7 +359,7 @@ func TestOwnerSettlesAnOrderNobodyKnows(t *testing.T) {
 			}
 			f.settleOnceCancelled(t, id, tt.was)
 			f.want(t, "buy-1", tt.ended)
-			f.approveNaming(t, "fief-1", string(id))
+			f.approveNaming(t, string(id))
 		})
 	}
 }

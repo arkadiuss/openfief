@@ -1442,34 +1442,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-6378b8055f74
   - type: covered_by
-    from: SYM-gateway-execution-app-settlingorder-gateway-endunfilled
-    to: TEST-core-gateway-settling
-    created_at: 2026-12-24T13:42:27.533Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-aa6d4caa2b40
-  - type: covered_by
-    from: SYM-gateway-execution-app-settlingorder-gateway-endunfilled
-    to: TEST-core-gateway-races
-    created_at: 2026-12-24T13:42:27.617Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5a18c9780481
-  - type: implements
-    from: SYM-gateway-execution-app-settlingorder-gateway-endunfilled
-    to: REQ-execution-unaccounted-orders-together
-    created_at: 2026-12-24T13:42:27.664Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-33e4f8268a7b
-  - type: implements
-    from: SYM-gateway-execution-app-settlingorder-gateway-endunfilled
-    to: REQ-execution-owner-settles-unknown-order
-    created_at: 2026-12-24T13:44:02.416Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4f82cf812500
-  - type: covered_by
     from: SYM-gateway-execution-app-orders-placed-known
     to: TEST-core-budget-ledger
     created_at: 2026-12-24T14:49:40.680Z

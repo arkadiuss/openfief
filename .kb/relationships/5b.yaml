@@ -1287,3 +1287,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d64ebece1805
+  - type: verified_by
+    from: SCEN-execution-settling-suspends
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T17:07:10.737Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-83ebdb3078a0
+  - type: verified_by
+    from: SCEN-execution-settling-suspends
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T17:07:10.913Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45e6509f7ce2

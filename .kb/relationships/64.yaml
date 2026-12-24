@@ -1511,3 +1511,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-12764fc9429b
+  - type: verified_by
+    from: SCEN-execution-unbooked-order-explains
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T17:07:07.181Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42db2abfbc9f
+  - type: verified_by
+    from: SCEN-execution-unbooked-order-explains
+    to: TEST-core-gateway-shortages
+    created_at: 2026-12-24T17:07:07.378Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ebe6ecffe3a
+  - type: verified_by
+    from: SCEN-execution-unbooked-order-explains
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T17:07:07.571Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf9181defb70

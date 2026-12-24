@@ -1595,3 +1595,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-510d5ef3b20b
+  - type: executable_for
+    from: SYM-gateway-execution-account-test-testledgerthatlacksadeposit
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T17:10:28.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb7d60597b56

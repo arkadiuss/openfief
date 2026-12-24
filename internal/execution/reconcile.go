@@ -75,6 +75,8 @@ type Sent struct {
 	// them yet, and Paid what they cost in cash with their fees, or brought, for a sale.
 	Late kernel.Quantity
 	Paid kernel.Money
+	// Value is what all the units booked cost or brought, with their fees.
+	Value kernel.Money
 }
 
 // DifferenceKind says what differs between the ledger and the broker.

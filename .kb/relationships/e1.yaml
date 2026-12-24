@@ -1294,3 +1294,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0c555de135ec
+  - type: covered_by
+    from: SYM-gateway-execution-account-numbers-lacks
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T17:10:18.395Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5dba9d39ba9
+  - type: implements
+    from: SYM-gateway-execution-account-numbers-lacks
+    to: REQ-execution-unimported-cash-suspends-none
+    created_at: 2026-12-24T17:10:18.479Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8dbb5830af3f
+  - type: covered_by
+    from: SYM-gateway-execution-unbooked-allowance-explainunits
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T17:17:05.150Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30793e7b8104
+  - type: implements
+    from: SYM-gateway-execution-unbooked-allowance-explainunits
+    to: REQ-execution-unbooked-order-explains
+    created_at: 2026-12-24T17:17:05.256Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07e4c1cfa022

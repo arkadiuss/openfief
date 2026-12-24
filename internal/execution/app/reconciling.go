@@ -394,6 +394,7 @@ func (g *Gateway) sent(ctx context.Context, pl *Placement, at time.Time) (execut
 	}
 	if o := p.Order; o != nil {
 		s.Open, s.Filled, s.Pending, s.Settled = !o.Confirmed(), o.Filled(), o.Pending(), o.Settled
+		s.Value = o.Value(p.Intent.Limit.Currency())
 	}
 	return s, nil
 }

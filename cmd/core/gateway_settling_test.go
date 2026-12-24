@@ -31,12 +31,12 @@ func (f *gatewayFixture) approveAgain(t *testing.T, fief fiefs.ID) error {
 	return err //nolint:wrapcheck // the test reads the ledger's own error
 }
 
-// approveNaming checks that the fief can be approved again only by an approval that names
+// approveNaming checks that fief-1 can be approved again only by an approval that names
 // just these orders, settled by the owner, and that the same one can be used again.
-func (f *gatewayFixture) approveNaming(t *testing.T, fief fiefs.ID, orders ...string) {
+func (f *gatewayFixture) approveNaming(t *testing.T, orders ...string) {
 	t.Helper()
 	approve := func(by fiefs.Approval, named ...string) error {
-		_, err := f.replica.ledger.Reapprove(t.Context(), fief, &fiefs.Reactivation{Approval: by, SettledOrders: named})
+		_, err := f.replica.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Approval: by, SettledOrders: named})
 		return err //nolint:wrapcheck // the test reads the ledger's own error
 	}
 	for _, wrong := range [][]string{nil, orders[1:], append([]string{"another"}, orders...), append([]string{orders[0]}, orders...)} {
@@ -50,7 +50,7 @@ func (f *gatewayFixture) approveNaming(t *testing.T, fief fiefs.ID, orders ...st
 	if err := approve(by); !errors.Is(err, fiefsapp.ErrApprovalUsed) {
 		t.Errorf("approving without the orders by the same approval: %v, want ErrApprovalUsed", err)
 	}
-	f.wantFief(t, fief, fiefs.StateActive, "")
+	f.wantFief(t, "fief-1", fiefs.StateActive, "")
 	if n := one[int](t, f.ledgerFixture, "SELECT count(*) FROM execution.settled_by_owner WHERE approval_id = $1 AND session_id <> ''", string(by)); n != len(orders) {
 		t.Errorf("the approval is stored with %d orders settled by the owner, want %d", n, len(orders))
 	}
@@ -128,7 +128,7 @@ func TestUnaccountedOrdersAreSettledTogether(t *testing.T) {
 			f.want(t, "buy-1", "released cancelled 0")
 			f.want(t, "sell-1", "released cancelled 0")
 			f.wantFief(t, "fief-1", fiefs.StateSuspended, fiefs.SuspensionReconciliation)
-			f.approveNaming(t, "fief-1", "buy-1", "sell-1")
+			f.approveNaming(t, "buy-1", "sell-1")
 		})
 	}
 }
@@ -187,4 +187,90 @@ func TestSettlingWaitsForTheAccountToMatch(t *testing.T) {
 	f.ownerTrades(t, execution.SideSell, 1)
 	// The units are as they were, and the fees are gone.
 	f.wantFillMissing(t, "buy-1")
+}
+
+// wantByHand fails the test unless just these orders of the fief are settled on the owner's
+// word and wait for an approval to name them.
+func (f *gatewayFixture) wantByHand(t *testing.T, fief fiefs.ID, want ...execution.IntentID) {
+	t.Helper()
+	if by, err := f.replica.ledger.ByHand(t.Context(), fief); err != nil || !slices.Equal(by.Orders, want) {
+		t.Errorf("settled by hand of %s are %q, %v, want %q", fief, by.Orders, err, want)
+	}
+}
+
+// cancelUnheard has the broker cancel the fief's order, whose cancel nobody hears of.
+func (f *gatewayFixture) cancelUnheard(t *testing.T, fief fiefs.ID, id string) {
+	t.Helper()
+	f.conn.Lose(executionapp.EventCancelled)
+	noErr(t, "cancelling at the broker", f.conn.Cancel(t.Context(), gatewayAccount, ref(fief, id)))
+	f.conn.Lose()
+}
+
+// TestSettlingSuspendsAFiefThatIsStillActive has the suspension of a fief fail after a
+// comparison found that nobody can account for its order, or that its fills are missing:
+// the order isn't settled without it, and the fief is suspended in the same step.
+func TestSettlingSuspendsAFiefThatIsStillActive(t *testing.T) {
+	t.Parallel()
+	for name, lose := range map[string]func(*testing.T, *gatewayFixture){
+		"forgotten": func(t *testing.T, f *gatewayFixture) {
+			t.Helper()
+			f.cancelUnheard(t, "fief-1", "buy-1")
+			f.conn.Cut(f.clock.now())
+		},
+		"fills missing": func(t *testing.T, f *gatewayFixture) {
+			t.Helper()
+			f.conn.OverReportNext(quantity(1))
+			noErr(t, "cancelling", f.gateway.Cancel(t.Context(), "fief-1", "buy-1", execution.EventCancel))
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := newGatewayFixture(t)
+			f.trading(t, "fief-1")
+			f.placed(t, "buy-1", execution.SideBuy, 5)
+			f.outbox.fails = "fief.suspend"
+			lose(t, f)
+			f.tryFor(t, 5*time.Minute)
+			f.wantFief(t, "fief-1", fiefs.StateActive, "")
+			was := f.state(t, "buy-1")
+			if err := f.settle(t, "buy-1"); err == nil {
+				t.Error("the order is settled though its fief can't be suspended")
+			}
+			f.want(t, "buy-1", was)
+			f.wantByHand(t, "fief-1")
+			f.outbox.fails = ""
+			noErr(t, "settling", f.settle(t, "buy-1"))
+			f.want(t, "buy-1", "released cancelled 0")
+			f.wantFief(t, "fief-1", fiefs.StateSuspended, fiefs.SuspensionReconciliation)
+			f.approveNaming(t, "buy-1")
+		})
+	}
+}
+
+// TestSettlingEndsAListedOrderByTheList has the owner settle an order that the broker's
+// list shows cancelled together with one that nobody can account for: the first stays as it
+// is while the second can't be settled, and then ends without the owner's word.
+func TestSettlingEndsAListedOrderByTheList(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	f.trading(t, "fief-1")
+	f.trading(t, "fief-2")
+	noErr(t, "placing", f.gateway.Place(t.Context(), f.routed(t, "fief-2", "a-listed", execution.SideBuy, 5)))
+	f.unaccounted(t, "lost", execution.SideBuy, 5)
+	f.tryFor(t, 4*time.Minute)
+	f.ownerTrades(t, execution.SideBuy, 1)
+	f.cancelUnheard(t, "fief-2", "a-listed")
+	f.wantFillMissing(t, "lost", "a-listed")
+	f.wantEvents(t, "order.settled_by_owner", 0)
+	f.wantEvents(t, "order.ended_by_list", 0)
+	f.ownerTrades(t, execution.SideSell, 1)
+	f.cashMoves(t, "2") // The fees of the two trades.
+	noErr(t, "settling", f.settle(t, "lost", "a-listed"))
+	f.want(t, "lost", "released cancelled 0")
+	f.want(t, "a-listed", "released cancelled 0")
+	f.wantEvents(t, "order.settled_by_owner", 1)
+	f.wantEvents(t, "order.ended_by_list", 1)
+	f.wantByHand(t, "fief-1", "lost")
+	f.wantByHand(t, "fief-2")
+	f.wantFief(t, "fief-2", fiefs.StateActive, "")
 }

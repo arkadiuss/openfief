@@ -47,11 +47,14 @@ func modelSize(t *testing.T) historySize {
 
 // TestGatewayUnderRandomFaults makes random histories of two fiefs' intents, the
 // broker's fills and faults, outages, a broker that forgets, crashes, kills, trades
-// made directly, reported, reported as ours or not, and the owner's settling and answers, by two replicas whose clocks differ, one after the other or
-// both at once. Whatever happens the broker has at most one order for an intent,
+// made directly, reported, reported as ours or not, cash that comes and goes unreported,
+// suspensions that fail, and the owner's settling and answers, by two replicas whose clocks
+// differ, one after the other or both at once. Whatever happens the broker has at most one order for an intent,
 // none is open whose intent is released, and no fief reserves more than its lease,
-// or spends more, counted at the broker; and once the faults end, the ledger and the broker agree or the fief is
-// suspended.
+// or spends more, counted at the broker; no fief is active whose order was settled on the
+// owner's word that no approval names, and none is suspended for cash that the account has;
+// and once the faults end, the ledger and the broker agree or the fief is suspended, as is
+// each that the account is short for.
 func TestGatewayUnderRandomFaults(t *testing.T) {
 	t.Parallel()
 	size := modelSize(t)
@@ -62,15 +65,19 @@ func TestGatewayUnderRandomFaults(t *testing.T) {
 			h := &history{
 				gatewayFixture: newGatewayFixture(t), spent: map[fiefs.ID]kernel.Decimal{}, rng: rand.New(rand.NewPCG(seed, seed)), //nolint:gosec // a test's history is to be repeated
 			}
+			h.startCash(t)
 			h.trading(t, "fief-1")
 			h.trading(t, "fief-2")
 			h.replicas = []replica{h.replica, h.newReplicaAt(t, func() time.Time { return h.clock.now().Add(skew) })}
 			for range size.steps {
 				h.step(t)
 				h.wantBounds(t)
+				h.wantNoFalseShortage(t)
+				h.wantWordsNamed(t)
 			}
 			h.settleDown(t)
 			h.wantAgreement(t)
+			h.wantShortSuspended(t)
 			if t.Failed() {
 				t.Logf("the history:\n%s", strings.Join(h.did, "\n"))
 			}
@@ -105,7 +112,17 @@ type history struct {
 	misreports, answered int
 	// settled is how many orders the owner settled.
 	settled int
-	did     []string
+	// besides is the cash that the ledger has besides fills, and moved what came to the
+	// account at the broker since, or left it, that the ledger lacks. besidesUnits are the
+	// units that it has besides fills.
+	besides, moved kernel.Decimal
+	besidesUnits   int64
+	// shortAt is when the account last had little more than its fiefs need, or less.
+	shortAt time.Time
+	// unreported are the units bought directly, less those sold, that nobody reported or
+	// imported.
+	unreported int64
+	did        []string
 }
 
 // step does one random thing.
@@ -133,6 +150,12 @@ func (h *history) step(t *testing.T) {
 		{6, "answer", h.answerOne},
 		{10, "settle", h.settleOne},
 		{2, "cut", h.cut},
+		{2, "cash leaves", h.cashLeaves},
+		{2, "cash comes", h.cashComes},
+		{6, "import", h.importAll},
+		{4, "forget", h.forgetOne},
+		{2, "failing suspension", h.settleUnsuspended},
+		{2, "short behind a forgotten order", h.shortBehindOrder},
 	}
 	total := 0
 	for i := range steps {
@@ -345,8 +368,12 @@ func (h *history) settleOne(t *testing.T) {
 		// All of them together, as they have to be when nobody can account for several.
 		ids = of
 	}
+	before := h.ends(t)
 	err = h.settle(t, ids...)
 	h.notef("settling %q: %v", ids, err)
+	if n := h.ends(t); n != before && refusedToSettle(err) {
+		t.Errorf("%d of %q ended, though settling them was refused: %v", n-before, ids, err)
+	}
 	if err == nil {
 		h.settled += len(ids)
 	}
@@ -427,6 +454,8 @@ func (h *history) breakSomething(*testing.T) {
 		h.broker.RejectNext,
 		func() { h.replicas[0].gatewayStore.fail("End") },
 		func() { h.replicas[0].gatewayStore.fail("Booked") },
+		func() { h.outbox.fails = "fief.suspend" },
+		func() { h.outbox.fails = "" },
 		func() { h.sources.down = "audit" },
 		func() { h.sources.down = "" },
 	}
@@ -457,7 +486,7 @@ func (h *history) killAll(t *testing.T) {
 // reports.
 func (h *history) tradeUnreported(t *testing.T) {
 	t.Helper()
-	h.ownerTrades(t, h.directSide(), 1)
+	h.unheardTrade(t, h.directSide(), 1)
 }
 
 // tradeMisreported has somebody trade at the broker directly, which the broker reports as
@@ -568,12 +597,18 @@ func (h *history) wantHeld(t *testing.T) {
 	}
 }
 
-// settleDown ends the faults, and lets everything come through.
+// settleDown notes what the history had, and lets everything come through.
 func (h *history) settleDown(t *testing.T) {
 	t.Helper()
 	filled := one[int](t, h.ledgerFixture, "SELECT count(*) FROM execution.fill")
 	h.did = append(h.did, fmt.Sprintf("settling down, with %d orders sent, %d fills booked, %d orders settled and %d fills answered for by the owner", len(h.sent), filled, h.settled, h.answered))
 	t.Log(h.did[len(h.did)-1])
+	h.quieten(t)
+}
+
+// quieten ends the faults, and has the gateway run until everything has come through.
+func (h *history) quieten(t *testing.T) {
+	t.Helper()
 	h.conn.Reconnect()
 	h.conn.Land()
 	h.conn.Release()
@@ -582,7 +617,7 @@ func (h *history) settleDown(t *testing.T) {
 	h.conn.Deafen(false)
 	h.thaw()
 	h.replicas[0].gatewayStore.fail()
-	h.sources.down = ""
+	h.sources.down, h.outbox.fails = "", ""
 	for range 30 {
 		h.clock.pass(10 * time.Second)
 		if err := h.gateway.Run(t.Context()); err != nil {
@@ -631,19 +666,25 @@ func (h *history) wantExact(t *testing.T, findings []execution.Finding) {
 			return
 		}
 	}
-	cash := decimal(t, one[string](t, h.ledgerFixture, `SELECT sum(change)::text FROM (
+	cash := decimal(t, one[string](t, h.ledgerFixture, `SELECT coalesce(sum(change), 0)::text FROM (
 		SELECT CASE i.side WHEN 'buy' THEN -1 ELSE 1 END * f.units * f.price - f.fee FROM execution.fill f JOIN execution.intent i ON i.intent_id = f.intent_id
 		UNION ALL SELECT CASE side WHEN 'buy' THEN -1 ELSE 1 END * units * price - fee FROM execution.outside_fill
-		UNION ALL SELECT 100000) AS booked (change)`))
-	units := decimal(t, one[string](t, h.ledgerFixture, `SELECT coalesce(sum(change), 0)::text FROM (
-		SELECT CASE i.side WHEN 'buy' THEN 1 ELSE -1 END * f.units FROM execution.fill f JOIN execution.intent i ON i.intent_id = f.intent_id
-		UNION ALL SELECT CASE side WHEN 'buy' THEN 1 ELSE -1 END * units FROM execution.outside_fill) AS booked (change)`))
+		) AS booked (change)`)).Add(h.besides)
+	units := h.ledgersUnits(t)
 	if has := h.broker.Cash().Amount(); !has.Equal(cash) {
 		t.Errorf("the account has %s of cash and its ledger %s, and nothing was found", has, cash)
 	}
 	if has := h.broker.Units(h.in).Decimal(); !has.Equal(units) {
 		t.Errorf("the account has %s units and its ledger %s, and nothing was found", has, units)
 	}
+}
+
+// ledgersUnits returns how many units the account has by its ledger.
+func (h *history) ledgersUnits(t *testing.T) kernel.Decimal {
+	t.Helper()
+	return decimal(t, one[string](t, h.ledgerFixture, `SELECT coalesce(sum(change), 0)::text FROM (
+		SELECT CASE i.side WHEN 'buy' THEN 1 ELSE -1 END * f.units FROM execution.fill f JOIN execution.intent i ON i.intent_id = f.intent_id
+		UNION ALL SELECT CASE side WHEN 'buy' THEN 1 ELSE -1 END * units FROM execution.outside_fill) AS booked (change)`)).Add(kernel.NewDecimal(h.besidesUnits, 0))
 }
 
 // wantSame fails the test unless the intent's order is at the broker what it is in

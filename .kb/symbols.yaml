@@ -304384,20 +304384,6 @@ symbols:
         target: TEST-execution-compare-account
       - type: implements
         target: REQ-execution-account-compared-exactly
-  - id: SYM-gateway-execution-account-books-heldfor
-    title: Books.heldFor
-    status: active
-    sourceFile: internal/execution/account.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
-      recorded_at: 2026-12-24T12:57:13.969Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-execution-compare-account
-      - type: implements
-        target: REQ-execution-account-compared-exactly
   - id: SYM-gateway-execution-account-leeway
     title: leeway
     status: active
@@ -304478,20 +304464,6 @@ symbols:
       kind: agent
       ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
       recorded_at: 2026-12-24T12:57:50.614Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-execution-compare-account
-      - type: implements
-        target: REQ-execution-account-compared-exactly
-  - id: SYM-gateway-execution-account-leeway-undo
-    title: leeway.undo
-    status: active
-    sourceFile: internal/execution/account.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
-      recorded_at: 2026-12-24T12:57:56.595Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -305361,24 +305333,6 @@ symbols:
         target: TEST-core-gateway-settling
       - type: implements
         target: REQ-execution-unaccounted-orders-together
-  - id: SYM-gateway-execution-app-settlingorder-gateway-endaslisted
-    title: Gateway.endAsListed
-    status: active
-    sourceFile: internal/execution/app/settlingorder.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
-      recorded_at: 2026-12-24T13:42:01.349Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-gateway-races
-      - type: covered_by
-        target: TEST-core-gateway-settling
-      - type: implements
-        target: REQ-execution-owner-settles-unknown-order
-      - type: implements
-        target: REQ-execution-unaccounted-orders-together
   - id: SYM-gateway-execution-app-settlingorder-placed-filled
     title: Placed.filled
     status: active
@@ -305431,24 +305385,6 @@ symbols:
         target: TEST-core-gateway-settling
       - type: implements
         target: REQ-execution-settling-needs-proof
-  - id: SYM-gateway-execution-app-settlingorder-gateway-endunfilled
-    title: Gateway.endUnfilled
-    status: active
-    sourceFile: internal/execution/app/settlingorder.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
-      recorded_at: 2026-12-24T13:42:24.023Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-gateway-races
-      - type: covered_by
-        target: TEST-core-gateway-settling
-      - type: implements
-        target: REQ-execution-owner-settles-unknown-order
-      - type: implements
-        target: REQ-execution-unaccounted-orders-together
   - id: SYM-gateway-execution-app-settlingorder-placed-confirmed
     title: Placed.confirmed
     status: active
@@ -306203,3 +306139,807 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-kept-fill-answers
+  - id: SYM-gateway-cmd-core-gateway-model-test-history-quieten
+    title: history.quieten
+    status: active
+    sourceFile: cmd/core/gateway_model_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:07:56.629Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-cmd-core-gateway-model-test-history-ledgersunits
+    title: history.ledgersUnits
+    status: active
+    sourceFile: cmd/core/gateway_model_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:08:11.156Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-cmd-core-gateway-settling-test-gatewayfixture-wantbyhand
+    title: gatewayFixture.wantByHand
+    status: active
+    sourceFile: cmd/core/gateway_settling_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:08:24.435Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-settling
+  - id: SYM-gateway-cmd-core-gateway-settling-test-gatewayfixture-cancelunheard
+    title: gatewayFixture.cancelUnheard
+    status: active
+    sourceFile: cmd/core/gateway_settling_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:08:36.411Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-settling
+  - id: SYM-gateway-cmd-core-gateway-settling-test-testsettlingsuspendsafiefthatisstillactive
+    title: TestSettlingSuspendsAFiefThatIsStillActive
+    status: active
+    sourceFile: cmd/core/gateway_settling_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:08:47.728Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-settling
+  - id: SYM-gateway-cmd-core-gateway-settling-test-testsettlingendsalistedorderbythelist
+    title: TestSettlingEndsAListedOrderByTheList
+    status: active
+    sourceFile: cmd/core/gateway_settling_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:09:00.253Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-settling
+  - id: SYM-gateway-execution-account-feein
+    title: feeIn
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:09:13.694Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-unbooked-order-explains
+  - id: SYM-gateway-execution-account-books-feefor
+    title: Books.feeFor
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:09:24.712Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-unbooked-order-explains
+  - id: SYM-gateway-execution-account-leeway-covers
+    title: leeway.covers
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:09:36.108Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-unimported-cash-suspends-none
+  - id: SYM-gateway-execution-account-leeway-lag
+    title: leeway.lag
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:09:48.632Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-unimported-cash-suspends-none
+  - id: SYM-gateway-execution-account-sent-pastlimit
+    title: Sent.pastLimit
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:10:02.034Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-unbooked-order-explains
+  - id: SYM-gateway-execution-account-numbers-lacks
+    title: numbers.lacks
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:10:12.544Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-unimported-cash-suspends-none
+  - id: SYM-gateway-execution-account-test-testledgerthatlacksadeposit
+    title: TestLedgerThatLacksADeposit
+    status: active
+    sourceFile: internal/execution/account_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:10:23.090Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-account
+  - id: SYM-gateway-execution-account-test-testordervalue
+    title: TestOrderValue
+    status: active
+    sourceFile: internal/execution/account_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:10:32.104Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-account
+  - id: SYM-gateway-execution-account-test-testtwoordersnobodyknowsof
+    title: TestTwoOrdersNobodyKnowsOf
+    status: active
+    sourceFile: internal/execution/account_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:10:43.533Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-account
+  - id: SYM-gateway-execution-app-settling-step-awaitowner
+    title: step.awaitOwner
+    status: active
+    sourceFile: internal/execution/app/settling.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:10:53.205Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: implements
+        target: REQ-execution-settling-suspends
+  - id: SYM-gateway-execution-app-settlingorder-gateway-checklisted
+    title: Gateway.checkListed
+    status: active
+    sourceFile: internal/execution/app/settlingorder.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:11:04.412Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: implements
+        target: REQ-execution-listed-order-ends-by-list
+      - type: implements
+        target: REQ-execution-owner-settles-unknown-order
+      - type: implements
+        target: REQ-execution-unaccounted-orders-together
+  - id: SYM-gateway-execution-app-settlingorder-gateway-endall
+    title: Gateway.endAll
+    status: active
+    sourceFile: internal/execution/app/settlingorder.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:11:14.648Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: implements
+        target: REQ-execution-owner-settles-unknown-order
+      - type: implements
+        target: REQ-execution-settling-suspends
+      - type: implements
+        target: REQ-execution-unaccounted-orders-together
+  - id: SYM-gateway-execution-app-settlingorder-settling-byword
+    title: settling.byWord
+    status: active
+    sourceFile: internal/execution/app/settlingorder.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:11:22.751Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: implements
+        target: REQ-execution-owner-settles-unknown-order
+      - type: implements
+        target: REQ-execution-settling-suspends
+      - type: implements
+        target: REQ-execution-unaccounted-orders-together
+  - id: SYM-gateway-execution-app-settlingorder-gateway-endone
+    title: Gateway.endOne
+    status: active
+    sourceFile: internal/execution/app/settlingorder.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:11:31.455Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: implements
+        target: REQ-execution-owner-settles-unknown-order
+      - type: implements
+        target: REQ-execution-settling-suspends
+      - type: implements
+        target: REQ-execution-unaccounted-orders-together
+  - id: SYM-gateway-execution-brokertest-brokertest-broker-movecash
+    title: Broker.MoveCash
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:11:39.465Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-brokertest
+      - type: implements
+        target: REQ-execution-simulated-broker
+  - id: SYM-gateway-execution-brokertest-brokertest-test-testmovecash
+    title: TestMoveCash
+    status: active
+    sourceFile: internal/execution/brokertest/brokertest_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:11:48.282Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-brokertest
+  - id: SYM-gateway-execution-order-order-value
+    title: Order.Value
+    status: active
+    sourceFile: internal/execution/order.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:11:57.497Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-unbooked-order-explains
+  - id: SYM-gateway-cmd-core-gateway-model-cash-test-history-startcash
+    title: history.startCash
+    status: active
+    sourceFile: cmd/core/gateway_model_cash_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:12:07.225Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-cmd-core-gateway-model-cash-test-history-cashleaves
+    title: history.cashLeaves
+    status: active
+    sourceFile: cmd/core/gateway_model_cash_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:12:15.190Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-cmd-core-gateway-model-cash-test-history-cashcomes
+    title: history.cashComes
+    status: active
+    sourceFile: cmd/core/gateway_model_cash_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:12:24.223Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-cmd-core-gateway-model-cash-test-history-buydirectly
+    title: history.buyDirectly
+    status: active
+    sourceFile: cmd/core/gateway_model_cash_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:12:32.637Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-cmd-core-gateway-model-cash-test-history-move
+    title: history.move
+    status: active
+    sourceFile: cmd/core/gateway_model_cash_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:12:41.442Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-cmd-core-gateway-model-cash-test-history-unheardtrade
+    title: history.unheardTrade
+    status: active
+    sourceFile: cmd/core/gateway_model_cash_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:12:49.594Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-cmd-core-gateway-model-cash-test-history-importall
+    title: history.importAll
+    status: active
+    sourceFile: cmd/core/gateway_model_cash_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:12:57.252Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-cmd-core-gateway-model-cash-test-history-catchup
+    title: history.catchUp
+    status: active
+    sourceFile: cmd/core/gateway_model_cash_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:13:05.074Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-cmd-core-gateway-model-cash-test-history-ledgerhas
+    title: history.ledgerHas
+    status: active
+    sourceFile: cmd/core/gateway_model_cash_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:13:12.629Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-cmd-core-gateway-model-cash-test-history-forgetone
+    title: history.forgetOne
+    status: active
+    sourceFile: cmd/core/gateway_model_cash_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:13:19.586Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-cmd-core-gateway-model-cash-test-history-settleunsuspended
+    title: history.settleUnsuspended
+    status: active
+    sourceFile: cmd/core/gateway_model_cash_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:13:26.729Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-cmd-core-gateway-model-cash-test-history-shortbehindorder
+    title: history.shortBehindOrder
+    status: active
+    sourceFile: cmd/core/gateway_model_cash_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:13:34.225Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-cmd-core-gateway-model-cash-test-history-spare
+    title: history.spare
+    status: active
+    sourceFile: cmd/core/gateway_model_cash_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:13:42.037Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-cmd-core-gateway-model-cash-test-history-wantnofalseshortage
+    title: history.wantNoFalseShortage
+    status: active
+    sourceFile: cmd/core/gateway_model_cash_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:13:49.203Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-cmd-core-gateway-model-cash-test-history-wantshortsuspended
+    title: history.wantShortSuspended
+    status: active
+    sourceFile: cmd/core/gateway_model_cash_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:13:56.843Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-cmd-core-gateway-model-cash-test-history-wantwordsnamed
+    title: history.wantWordsNamed
+    status: active
+    sourceFile: cmd/core/gateway_model_cash_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:14:04.224Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-cmd-core-gateway-model-cash-test-history-ends
+    title: history.ends
+    status: active
+    sourceFile: cmd/core/gateway_model_cash_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:14:11.118Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-cmd-core-gateway-model-cash-test-refusedtosettle
+    title: refusedToSettle
+    status: active
+    sourceFile: cmd/core/gateway_model_cash_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:14:17.984Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-cmd-core-gateway-shortage-test-gatewayfixture-cashmoves
+    title: gatewayFixture.cashMoves
+    status: active
+    sourceFile: cmd/core/gateway_shortage_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:14:24.808Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-shortages
+  - id: SYM-gateway-cmd-core-gateway-shortage-test-gatewayfixture-imported
+    title: gatewayFixture.imported
+    status: active
+    sourceFile: cmd/core/gateway_shortage_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:14:33.100Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-shortages
+  - id: SYM-gateway-cmd-core-gateway-shortage-test-gatewayfixture-knows
+    title: gatewayFixture.knows
+    status: active
+    sourceFile: cmd/core/gateway_shortage_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:14:41.974Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-shortages
+  - id: SYM-gateway-cmd-core-gateway-shortage-test-gatewayfixture-unaccounted
+    title: gatewayFixture.unaccounted
+    status: active
+    sourceFile: cmd/core/gateway_shortage_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:14:55.656Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-shortages
+  - id: SYM-gateway-cmd-core-gateway-shortage-test-testunaccountedorderhidesnoshortage
+    title: TestUnaccountedOrderHidesNoShortage
+    status: active
+    sourceFile: cmd/core/gateway_shortage_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:15:09.414Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-shortages
+  - id: SYM-gateway-cmd-core-gateway-shortage-test-testdepositnobodyimportedshortensnofief
+    title: TestDepositNobodyImportedShortensNoFief
+    status: active
+    sourceFile: cmd/core/gateway_shortage_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:15:24.343Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-shortages
+  - id: SYM-gateway-cmd-core-gateway-shortage-test-testdepositimportedwhilethebooksareread
+    title: TestDepositImportedWhileTheBooksAreRead
+    status: active
+    sourceFile: cmd/core/gateway_shortage_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:15:37.907Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-shortages
+  - id: SYM-gateway-execution-unbooked-maybetraded
+    title: maybeTraded
+    status: active
+    sourceFile: internal/execution/unbooked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:15:50.362Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-unbooked-order-explains
+  - id: SYM-gateway-execution-unbooked-maybetraded-take
+    title: maybeTraded.take
+    status: active
+    sourceFile: internal/execution/unbooked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:16:02.603Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-unbooked-order-explains
+  - id: SYM-gateway-execution-unbooked-lesser
+    title: lesser
+    status: active
+    sourceFile: internal/execution/unbooked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:16:14.411Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-unbooked-order-explains
+  - id: SYM-gateway-execution-unbooked-maybes
+    title: maybes
+    status: active
+    sourceFile: internal/execution/unbooked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:16:25.216Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-unbooked-order-explains
+  - id: SYM-gateway-execution-unbooked-maybes-add
+    title: maybes.add
+    status: active
+    sourceFile: internal/execution/unbooked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:16:36.489Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-unbooked-order-explains
+  - id: SYM-gateway-execution-unbooked-allowance-explain
+    title: allowance.explain
+    status: active
+    sourceFile: internal/execution/unbooked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:16:49.444Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-unbooked-order-explains
+  - id: SYM-gateway-execution-unbooked-allowance-explainunits
+    title: allowance.explainUnits
+    status: active
+    sourceFile: internal/execution/unbooked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:17:00.498Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-unbooked-order-explains
+  - id: SYM-gateway-execution-unbooked-allowance-explainboth
+    title: allowance.explainBoth
+    status: active
+    sourceFile: internal/execution/unbooked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:17:10.012Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-unbooked-order-explains
+  - id: SYM-gateway-execution-unbooked-allowance-spent
+    title: allowance.spent
+    status: active
+    sourceFile: internal/execution/unbooked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:17:20.565Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-unbooked-order-explains
+  - id: SYM-gateway-execution-unbooked-allowance-explainsold
+    title: allowance.explainSold
+    status: active
+    sourceFile: internal/execution/unbooked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:17:30.328Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-unbooked-order-explains
+  - id: SYM-gateway-execution-unbooked-maybetraded-paidfor
+    title: maybeTraded.paidFor
+    status: active
+    sourceFile: internal/execution/unbooked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:17:37.148Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-unbooked-order-explains
+  - id: SYM-gateway-cmd-core-gateway-limits-test-gatewayfixture-wantonword
+    title: gatewayFixture.wantOnWord
+    status: active
+    sourceFile: cmd/core/gateway_limits_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:58:22.745Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-limits
+  - id: SYM-gateway-execution-account-numbers-known
+    title: numbers.known
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:58:31.725Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-unimported-cash-suspends-none
+  - id: SYM-gateway-execution-app-settling-budgetledger-onword
+    title: BudgetLedger.onWord
+    status: active
+    sourceFile: internal/execution/app/settling.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:58:42.126Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-settling
+      - type: implements
+        target: REQ-execution-settling-suspends
+  - id: SYM-gateway-execution-unbooked-taken
+    title: taken
+    status: active
+    sourceFile: internal/execution/unbooked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+      recorded_at: 2026-12-24T17:58:52.649Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-unbooked-order-explains
+  - id: SYM-gateway-cmd-core-gateway-limits-test-gatewayfixture-boughtbeside
+    title: gatewayFixture.boughtBeside
+    status: active
+    sourceFile: cmd/core/gateway_limits_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T18:40:34.291Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-limits

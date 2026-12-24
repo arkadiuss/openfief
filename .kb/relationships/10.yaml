@@ -1539,3 +1539,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d423288ce0b8
+  - type: covered_by
+    from: SYM-gateway-execution-unbooked-maybes
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T17:16:31.197Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0770ed97436e
+  - type: implements
+    from: SYM-gateway-execution-unbooked-maybes
+    to: REQ-execution-unbooked-order-explains
+    created_at: 2026-12-24T17:16:31.319Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35e0e4bc518f

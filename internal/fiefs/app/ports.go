@@ -326,7 +326,7 @@ type Event struct {
 	// "order.settled_at_booked", "fill.booked", or "fill." with why no fief took
 	// it, "breach." with the breach, "flow.valued", "reconciliation." with the
 	// kind of difference, "broker_event.refused", "placement.unknown",
-	// "order.settled_by_owner", "kept_fill.not_the_fiefs", and "direct_trade.booked" and
+	// "order.settled_by_owner", "order.ended_by_list", "kept_fill.not_the_fiefs", and "direct_trade.booked" and
 	// "kept_fill.booked_outside", both of no fief. "kill.stands" and "kill.cleared" are of a Scope and of no one fief, as is a fill of an unknown
 	// intent.
 	Kind string
