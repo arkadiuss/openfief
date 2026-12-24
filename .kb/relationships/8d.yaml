@@ -1511,3 +1511,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a10a94656295
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-market-test-testmarketwithoutprices
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T14:33:09.133Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8b599a24f4c

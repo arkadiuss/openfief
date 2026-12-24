@@ -1259,3 +1259,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f4dea88ba2cc
+  - type: specified_by
+    from: REQ-demo-prices-fixed-by-day
+    to: SCEN-demo-prices-fixed-by-day
+    created_at: 2026-12-24T14:21:50.140Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e96a7282b563

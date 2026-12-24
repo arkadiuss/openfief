@@ -73,9 +73,10 @@ func TestGenerateIsDeterministic(t *testing.T) {
 
 func TestGenerateRefusesADateBeforeTheBonds(t *testing.T) {
 	t.Parallel()
-	_, err := demo.Generate(testSeed, date(t, "2025-12-31"))
-	if !errors.Is(err, demo.ErrTooEarly) {
-		t.Errorf("Generate before the last bond purchase + a year: err = %v, want ErrTooEarly", err)
+	for _, today := range []string{"2025-12-31", "2026-10-27"} {
+		if _, err := demo.Generate(testSeed, date(t, today)); !errors.Is(err, demo.ErrTooEarly) {
+			t.Errorf("Generate of %s, before the last bond purchase + a year or the first price: err = %v, want ErrTooEarly", today, err)
+		}
 	}
 }
 
