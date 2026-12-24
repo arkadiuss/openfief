@@ -1308,3 +1308,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e4a0b39b267e
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-notices
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:40:19.242Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3bd2eafd212f

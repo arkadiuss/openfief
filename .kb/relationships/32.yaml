@@ -1434,3 +1434,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-65d7d9d1d097
+  - type: executable_for
+    from: SYM-tradeatt-internal-attention-app-trading-test-testtradingchecksfailalone
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:45:22.950Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33997a9f1f01

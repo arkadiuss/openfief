@@ -1,0 +1,178 @@
+package app_test
+
+import (
+	"context"
+	"errors"
+	"regexp"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/arkadiuss/openfief/internal/attention"
+	"github.com/arkadiuss/openfief/internal/attention/app"
+)
+
+// fakeTrading is what agent trading needs the owner for, as a test sets it.
+type fakeTrading struct {
+	direct, outside []app.OutsideTrade
+	reports         []app.UnbookedReport
+	suspended       []app.SuspendedFief
+	orders          []app.UnaccountedOrder
+	kept            []app.KeptFill
+	late            []app.LateComparison
+	differences     []app.BrokerDifference
+	kills           []app.StandingKill
+	err             error
+}
+
+func (f *fakeTrading) DirectTrades(context.Context) ([]app.OutsideTrade, error) {
+	return f.direct, f.err
+}
+
+func (f *fakeTrading) OutsideFiefFills(context.Context) ([]app.OutsideTrade, error) {
+	return f.outside, f.err
+}
+
+func (f *fakeTrading) UnbookedReports(context.Context) ([]app.UnbookedReport, error) {
+	return f.reports, f.err
+}
+
+func (f *fakeTrading) SuspendedFiefs(context.Context) ([]app.SuspendedFief, error) {
+	return f.suspended, f.err
+}
+
+func (f *fakeTrading) UnaccountedOrders(context.Context) ([]app.UnaccountedOrder, error) {
+	return f.orders, f.err
+}
+
+func (f *fakeTrading) KeptFills(context.Context) ([]app.KeptFill, error) { return f.kept, f.err }
+
+func (f *fakeTrading) LateComparisons(context.Context) ([]app.LateComparison, error) {
+	return f.late, f.err
+}
+
+func (f *fakeTrading) BrokerDifferences(context.Context) ([]app.BrokerDifference, error) {
+	return f.differences, f.err
+}
+
+func (f *fakeTrading) StandingKills(context.Context) ([]app.StandingKill, error) {
+	return f.kills, f.err
+}
+
+// told returns what the checks find, by kind and subject.
+func told(t *testing.T, f *fakeTrading) map[string]string {
+	t.Helper()
+	out := map[string]string{}
+	for _, c := range app.TradingChecks(f) {
+		found, err := c.Find(t.Context())
+		if err != nil {
+			t.Fatalf("%s: %v", c.Kind, err)
+		}
+		for _, cond := range found {
+			if err := cond.Validate(); err != nil || cond.Kind != c.Kind {
+				t.Errorf("%s about %s: %v", cond.Kind, cond.Subject, err)
+			}
+			out[string(cond.Kind)+" "+cond.Subject] = cond.Detail
+		}
+	}
+	return out
+}
+
+// longest is as long as a name of the broker's, or of a fief, may be.
+func longest() string { return strings.Repeat("ż", 128) }
+
+// everything is one of each thing, with each cause and kind there is, all named name.
+func everything(name string) *fakeTrading {
+	at := time.Date(2026, 3, 2, 10, 4, 5, 0, time.UTC)
+	f := &fakeTrading{
+		direct: []app.OutsideTrade{
+			{Account: "a", Order: name, Symbol: name, Fills: 2, First: at},
+			{Account: "a", Order: name + "1", Symbol: name, Sold: true, Fills: 1, First: at},
+			{Account: "a", Order: name + "2", Symbol: name, First: at},
+		},
+		outside: []app.OutsideTrade{{Account: "a", Order: name, Symbol: name, Fills: 2, First: at}},
+		reports: []app.UnbookedReport{{Account: "a", Name: name, Reports: 1, First: at}, {Account: "a", Name: name + "1", Reports: 12, First: at}},
+		orders:  []app.UnaccountedOrder{{Account: "a", Order: name, Fief: name}, {Account: "a", Order: name + "1", Fief: name, MissingFills: true}},
+		kept:    []app.KeptFill{{Account: "a", Fill: name}, {Account: "a", Fill: name + "1", Damaged: true}},
+		late:    []app.LateComparison{{Account: "a"}, {Account: "b", Last: at, NoBroker: true}, {Account: "c", Last: at, NoBooks: true}},
+		kills:   []app.StandingKill{{Since: at, Finished: true}, {Agent: name, Since: at}, {Sleeve: name, Since: at, Finished: true}},
+	}
+	for _, why := range []string{"kill", "lease_breach", "drawdown_limit", "reconciliation_mismatch", "unheard_of"} {
+		f.suspended = append(f.suspended, app.SuspendedFief{Account: "a", Fief: name + why, Why: why, Reapproved: at})
+	}
+	for _, kind := range []string{
+		"missing_units", "missing_cash", "other_units", "other_cash", "unreported_fill", "unreported_end", "overbooked", "still_open",
+		"other_terms", "duplicate_order", "unheard_of",
+	} {
+		d := app.BrokerDifference{Account: "a", Kind: kind, ISIN: "IE00TEST", Symbol: name + kind}
+		if strings.HasSuffix(kind, "cash") {
+			d.Symbol, d.Currency = "", kind[:3]
+		}
+		f.differences = append(f.differences, d)
+	}
+	return f
+}
+
+// TestTradingItemsFit checks that every item fits what the store takes whatever the names
+// are, whole when they are of an ordinary length, each about something else, and names no
+// amount of money.
+func TestTradingItemsFit(t *testing.T) {
+	t.Parallel()
+	money := regexp.MustCompile(`\d+[.,]\d|\b(PLN|EUR|USD)\b`)
+	for _, name := range []string{"fief-of-tech", longest()} {
+		f := everything(name)
+		items := told(t, f)
+		want := len(f.direct) + len(f.outside) + len(f.reports) + len(f.suspended) + len(f.orders) + len(f.kept) + len(f.late) + len(f.differences) + len(f.kills)
+		if len(items) != want {
+			t.Errorf("%d items, want %d", len(items), want)
+		}
+		for subject, detail := range items {
+			if name != longest() && !strings.HasSuffix(detail, ".") {
+				t.Errorf("%s is cut: %s", subject, detail)
+			}
+			if money.MatchString(detail) {
+				t.Errorf("%s names an amount: %s", subject, detail)
+			}
+		}
+	}
+}
+
+// TestTradingItemsSayWhatToDo checks the words of the ones that matter most.
+func TestTradingItemsSayWhatToDo(t *testing.T) {
+	t.Parallel()
+	at := time.Date(2026, 3, 2, 10, 4, 5, 0, time.FixedZone("CET", 3600))
+	items := told(t, &fakeTrading{
+		direct:    []app.OutsideTrade{{Account: "account-1", Order: "order-7", Sold: true, Symbol: "ETF1", Fills: 2, First: at}},
+		suspended: []app.SuspendedFief{{Account: "account-1", Fief: "fief-1", Why: "drawdown_limit"}},
+		kills:     []app.StandingKill{{Since: at, Finished: true}},
+	})
+	for subject, want := range map[string]string{
+		"direct-trade account-1/order-7": "Somebody traded in this broker account directly, not through OpenFief: sold ETF1, 2 fills, the first 2026-03-02 09:04 UTC. " +
+			"If it wasn't you, act now: sign in at the broker, cancel what you don't know, change the password and call them. " +
+			"It is booked on the account, outside any fief; a fief it leaves short is suspended. If it was you, resolve this.",
+		"fief-suspended account-1/fief-1": `Fief "fief-1" is suspended: its value fell as far below its highest as the limit you set allows. ` +
+			"It sends no new orders and keeps what it holds; nothing is sold by itself. " +
+			"Decide whether to sell what it holds, approve it again with a wider limit, or revoke it.",
+		"kill-stands everything": "A kill of everything stands since 2026-03-02 09:04 UTC. Its fiefs are suspended and keep what they hold; nothing was sold. " +
+			"No agent in it is woken or can trade. To go on, clear the kill, then approve each fief again: clearing starts nothing by itself.",
+	} {
+		if items[subject] != want {
+			t.Errorf("%s says\n%s\nwant\n%s", subject, items[subject], want)
+		}
+	}
+}
+
+// TestTradingChecksFailAlone checks that a check whose records can't be read fails, and
+// finds nothing, which would clear its items.
+func TestTradingChecksFailAlone(t *testing.T) {
+	t.Parallel()
+	checks := app.TradingChecks(&fakeTrading{err: errFake})
+	if len(checks) != len(attention.TradingKinds()) {
+		t.Errorf("%d checks, want one for each of the %d kinds", len(checks), len(attention.TradingKinds()))
+	}
+	for _, c := range checks {
+		if _, err := c.Find(t.Context()); !errors.Is(err, errFake) {
+			t.Errorf("%s: %v, want the records' error", c.Kind, err)
+		}
+	}
+}

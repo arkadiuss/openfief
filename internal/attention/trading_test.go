@@ -1,0 +1,39 @@
+package attention_test
+
+import (
+	"testing"
+
+	"github.com/arkadiuss/openfief/internal/attention"
+)
+
+// TestTradingKinds checks what holds of every kind of agent trading: the owner alone sees
+// it, among the decisions, and it is tied to its account; and that only what happened
+// once and stays so is the owner's to resolve.
+func TestTradingKinds(t *testing.T) {
+	t.Parallel()
+	byHand := map[attention.Kind]bool{attention.KindDirectTrade: true, attention.KindOutsideFiefFill: true, attention.KindBrokerReportUnbooked: true}
+	seen := map[attention.Kind]bool{}
+	for _, k := range attention.TradingKinds() {
+		if seen[k] {
+			t.Errorf("%s is listed twice", k)
+		}
+		seen[k] = true
+		if !attention.OwnerOnly(k) || attention.GroupOf(k) != attention.GroupDecisions {
+			t.Errorf("%s: the owner's alone: %t, in group %v", k, attention.OwnerOnly(k), attention.GroupOf(k))
+		}
+		if attention.OwnerResolves(k) != byHand[k] {
+			t.Errorf("%s: the owner resolves it: %t", k, attention.OwnerResolves(k))
+		}
+		want := "account-1"
+		if k == attention.KindKillStands {
+			want = ""
+		}
+		whole, part := attention.ScopeOf(&attention.Item{Kind: k, Subject: "account-1"}), attention.ScopeOf(&attention.Item{Kind: k, Subject: "account-1/units/PLX/ETF1"})
+		if whole.Account != want || part != whole {
+			t.Errorf("%s is tied to account %q, and part of it to %q, want %q", k, whole.Account, part.Account, want)
+		}
+	}
+	if len(seen) != 9 {
+		t.Errorf("%d kinds are listed, want 9", len(seen))
+	}
+}

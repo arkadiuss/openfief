@@ -1,0 +1,229 @@
+package main
+
+import (
+	"context"
+	"fmt"
+	"slices"
+	"time"
+
+	attentionapp "github.com/arkadiuss/openfief/internal/attention/app"
+	"github.com/arkadiuss/openfief/internal/execution"
+	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
+	"github.com/arkadiuss/openfief/internal/fiefs"
+	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	"github.com/arkadiuss/openfief/internal/ledger"
+)
+
+// fiefRecords is what the attention checks read of the fiefs.
+type fiefRecords interface {
+	fiefsapp.NeedsOwner
+
+	StandingKills(ctx context.Context) ([]fiefsapp.StandingKill, error)
+}
+
+// fiefAttention has the attention checks of agent trading read the fiefs' and the
+// orders' records (attentionapp.Trading), so that none of the three contexts knows
+// another for it.
+type fiefAttention struct {
+	fiefs  fiefRecords
+	orders executionapp.NeedsOwner
+	// trading returns the accounts with a trading connection now.
+	trading func() []ledger.AccountID
+	// stale is how long a completed comparison is good for (GatewayParams.Stale).
+	stale time.Duration
+	now   func() time.Time
+}
+
+var _ attentionapp.Trading = (*fiefAttention)(nil)
+
+// DirectTrades returns what traded, or is open, on the accounts and wasn't sent from here.
+func (f *fiefAttention) DirectTrades(ctx context.Context) ([]attentionapp.OutsideTrade, error) {
+	found, err := f.orders.DirectTrades(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("reading the direct trades: %w", err)
+	}
+	return outsideTrades(found), nil
+}
+
+// OutsideFiefFills returns the orders filled after their fief was over.
+func (f *fiefAttention) OutsideFiefFills(ctx context.Context) ([]attentionapp.OutsideTrade, error) {
+	found, err := f.orders.OutsideFills(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("reading the fills of fiefs that are over: %w", err)
+	}
+	return outsideTrades(found), nil
+}
+
+// outsideTrades returns the trades as the attention context has them.
+func outsideTrades(found []executionapp.Trade) []attentionapp.OutsideTrade {
+	out := make([]attentionapp.OutsideTrade, 0, len(found))
+	for i := range found {
+		t := &found[i]
+		out = append(out, attentionapp.OutsideTrade{
+			Account: t.Account, Order: t.Order, Sold: t.Side == execution.SideSell, Symbol: t.Symbol, Fills: t.Fills, First: t.First,
+		})
+	}
+	return out
+}
+
+// UnbookedReports returns what the broker reported that nobody can book.
+func (f *fiefAttention) UnbookedReports(ctx context.Context) ([]attentionapp.UnbookedReport, error) {
+	found, err := f.orders.LostReports(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("reading the reports that can't be booked: %w", err)
+	}
+	out := make([]attentionapp.UnbookedReport, 0, len(found))
+	for i := range found {
+		r := &found[i]
+		out = append(out, attentionapp.UnbookedReport{Account: r.Account, Name: r.Order, Reports: r.Reports, First: r.First})
+	}
+	return out, nil
+}
+
+// SuspendedFiefs returns the suspended fiefs. One that a kill suspended is left out while
+// a kill over it stands: until the owner clears that, there is nothing to do for the fief.
+func (f *fiefAttention) SuspendedFiefs(ctx context.Context) ([]attentionapp.SuspendedFief, error) {
+	// The fiefs first, so that the kill that suspended one is among those read after it.
+	found, err := f.fiefs.SuspendedFiefs(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("reading the suspended fiefs: %w", err)
+	}
+	kills, err := f.fiefs.StandingKills(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("reading the kills: %w", err)
+	}
+	out := make([]attentionapp.SuspendedFief, 0, len(found))
+	for i := range found {
+		s := &found[i]
+		killed := slices.ContainsFunc(kills, func(k fiefsapp.StandingKill) bool { return k.Scope.Reaches(&s.Owned) })
+		if s.Why == fiefs.SuspensionKill && killed {
+			continue
+		}
+		out = append(out, attentionapp.SuspendedFief{Account: s.Account, Fief: string(s.Fief), Why: string(s.Why), Reapproved: s.Reapproved})
+	}
+	return out, nil
+}
+
+// UnaccountedOrders returns the orders whose end nobody can say.
+func (f *fiefAttention) UnaccountedOrders(ctx context.Context) ([]attentionapp.UnaccountedOrder, error) {
+	accounts, err := f.accounts(ctx, false)
+	if err != nil {
+		return nil, err
+	}
+	found, err := f.orders.UnaccountedOrders(ctx, accounts)
+	if err != nil {
+		return nil, fmt.Errorf("reading the orders nobody can account for: %w", err)
+	}
+	out := make([]attentionapp.UnaccountedOrder, 0, len(found))
+	for i := range found {
+		o := &found[i]
+		out = append(out, attentionapp.UnaccountedOrder{
+			Account: o.Account, Order: string(o.Intent), Fief: string(o.Fief), MissingFills: o.Why == executionapp.UnaccountedFills,
+		})
+	}
+	return out, nil
+}
+
+// KeptFills returns the kept fills that hold a fief back.
+func (f *fiefAttention) KeptFills(ctx context.Context) ([]attentionapp.KeptFill, error) {
+	found, err := f.orders.HeldFills(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("reading the kept fills: %w", err)
+	}
+	out := make([]attentionapp.KeptFill, 0, len(found))
+	for i := range found {
+		h := &found[i]
+		out = append(out, attentionapp.KeptFill{Account: h.Account, Fill: string(h.Fill), Damaged: h.Damaged})
+	}
+	return out, nil
+}
+
+// LateComparisons returns the accounts that need comparing and weren't for longer than a
+// comparison is good for: those with a trading connection, which are kept for agents, and
+// those of a fief that sends orders to the broker, though its connection is gone.
+func (f *fiefAttention) LateComparisons(ctx context.Context) ([]attentionapp.LateComparison, error) {
+	compared, err := f.accounts(ctx, true)
+	if err != nil {
+		return nil, err
+	}
+	found, err := f.orders.LastCompared(ctx, compared)
+	if err != nil {
+		return nil, fmt.Errorf("reading the comparisons: %w", err)
+	}
+	var out []attentionapp.LateComparison
+	for i := range found {
+		c := &found[i]
+		if !c.Complete.IsZero() && f.now().Sub(c.Complete) <= f.stale {
+			continue
+		}
+		out = append(out, attentionapp.LateComparison{
+			Account: c.Account, Last: c.Complete, NoBroker: c.Failed == executionapp.FailedBroker, NoBooks: c.Failed == executionapp.FailedLedger,
+		})
+	}
+	return out, nil
+}
+
+// BrokerDifferences returns what differs from the broker's figures.
+func (f *fiefAttention) BrokerDifferences(ctx context.Context) ([]attentionapp.BrokerDifference, error) {
+	accounts, err := f.accounts(ctx, false)
+	if err != nil {
+		return nil, err
+	}
+	found, err := f.orders.StandingDifferences(ctx, accounts)
+	if err != nil {
+		return nil, fmt.Errorf("reading the differences: %w", err)
+	}
+	out := make([]attentionapp.BrokerDifference, 0, len(found))
+	for i := range found {
+		d := &found[i]
+		out = append(out, attentionapp.BrokerDifference{
+			Account: d.Account, Kind: string(d.Kind), Order: string(d.Ref), ISIN: d.ISIN, Symbol: d.Symbol, Currency: d.Currency,
+		})
+	}
+	return out, nil
+}
+
+// StandingKills returns one kill for each scope that has any, however often the owner
+// asked for it: since the first, and finished once all of them are.
+func (f *fiefAttention) StandingKills(ctx context.Context) ([]attentionapp.StandingKill, error) {
+	kills, err := f.fiefs.StandingKills(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("reading the kills: %w", err)
+	}
+	var (
+		out []attentionapp.StandingKill
+		at  = map[fiefsapp.Scope]int{}
+	)
+	for i := range kills {
+		k := &kills[i]
+		if n, again := at[k.Scope]; again {
+			out[n].Finished = out[n].Finished && k.Finished
+			continue
+		}
+		at[k.Scope] = len(out)
+		out = append(out, attentionapp.StandingKill{Agent: string(k.Scope.Agent), Sleeve: string(k.Scope.Sleeve), Since: k.At, Finished: k.Finished})
+	}
+	return out, nil
+}
+
+// accounts returns the accounts that agents trade on, or only those that have to be
+// compared with the broker now.
+func (f *fiefAttention) accounts(ctx context.Context, compared bool) ([]ledger.AccountID, error) {
+	used, err := f.fiefs.AccountsInUse(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("reading the fiefs' accounts: %w", err)
+	}
+	out := slices.Clone(f.trading())
+	for _, u := range used {
+		if u.Trades || !compared {
+			out = append(out, u.Account)
+		}
+	}
+	return distinct(out), nil
+}
+
+// distinct returns the accounts in order, each once.
+func distinct(accounts []ledger.AccountID) []ledger.AccountID {
+	slices.Sort(accounts)
+	return slices.Compact(accounts)
+}

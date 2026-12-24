@@ -2,6 +2,7 @@ package answer
 
 import (
 	"fmt"
+	"maps"
 	"strings"
 
 	viewsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1"
@@ -75,9 +76,9 @@ func KindLabel(kind string) string {
 }
 
 // fixedTitles are the titles of the kinds whose title names nothing of
-// their item.
+// their item, those of agent trading (tradingTitles) among them.
 func fixedTitles() map[string]string {
-	return map[string]string{ //nolint:gosec // G101: a title that says "passkey", no credential
+	titles := map[string]string{ //nolint:gosec // G101: a title that says "passkey", no credential
 		KindImportProblems:    "An import left rows out",
 		KindTransferBroken:    "A confirmed transfer no longer matches",
 		KindTransferSuggested: "Confirm a transfer between your accounts",
@@ -85,6 +86,8 @@ func fixedTitles() map[string]string {
 		KindMaintainerFailing: "The maintainer's weekly run keeps failing",
 		KindPasskeyAdded:      "A new passkey can sign in as you",
 	}
+	maps.Copy(titles, tradingTitles())
+	return titles
 }
 
 // subjectTitles are the titles of the kinds whose subject says what they are

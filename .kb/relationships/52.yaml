@@ -1518,3 +1518,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a161b75dd088
+  - type: implements
+    from: SYM-tradeatt-internal-execution-postgres-needsowner-store-unaccountedorders
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:38:43.233Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50841803e2a4
+  - type: covered_by
+    from: SYM-tradeatt-internal-execution-postgres-needsowner-store-unaccountedorders
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:38:43.334Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e013fb847c8
+  - type: executable_for
+    from: SYM-tradeatt-internal-attention-app-trading-test-longest
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:44:46.271Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed81a2877793

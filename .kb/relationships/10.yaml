@@ -1553,3 +1553,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-35e0e4bc518f
+  - type: specified_by
+    from: REQ-attention-agent-trading
+    to: SCEN-attention-agent-trading
+    created_at: 2026-12-24T19:31:20.635Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-339d72870a7e

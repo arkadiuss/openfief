@@ -1455,3 +1455,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-49334c49d2ed
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-testowneristoldofareportthatcannotberead
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:42:42.655Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ff3192cd03c

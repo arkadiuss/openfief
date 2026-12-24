@@ -1525,3 +1525,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cd6e40a7180b
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-saykept
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:35:52.488Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb252a1779da
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-saykept
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:35:52.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7182caf525c6
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-saykept
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:35:52.638Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6621b8c17bed

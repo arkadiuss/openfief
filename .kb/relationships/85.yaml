@@ -1000,3 +1000,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e95c58b5b5ac
+  - type: implements
+    from: SYM-tradeatt-internal-fiefs-postgres-needsowner-store-accountsinuse
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:40:03.724Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b58c872a2463
+  - type: covered_by
+    from: SYM-tradeatt-internal-fiefs-postgres-needsowner-store-accountsinuse
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:40:03.760Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25b85a9dc91f

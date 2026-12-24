@@ -1,0 +1,31 @@
+package answer
+
+// The kinds of attention items about what agent trading needs the owner for
+// (attention.TradingKinds, D-281, D-292, D-294). Only the owner's own session is shown
+// them.
+const (
+	KindDirectTrade          = "direct-trade"
+	KindOutsideFiefFill      = "fill-outside-fief"
+	KindFiefSuspended        = "fief-suspended"
+	KindOrderUnaccounted     = "order-unaccounted"
+	KindFillKept             = "fill-kept"
+	KindBrokerReportUnbooked = "broker-report-unbooked"
+	KindComparisonLate       = "broker-comparison-late"
+	KindBrokerDifference     = "broker-difference"
+	KindKillStands           = "kill-stands"
+)
+
+// tradingTitles are the titles of those kinds: each says what happened.
+func tradingTitles() map[string]string {
+	return map[string]string{
+		KindDirectTrade:          "Somebody traded directly at your broker",
+		KindOutsideFiefFill:      "An order filled after its fief had ended",
+		KindFiefSuspended:        "A fief is suspended",
+		KindOrderUnaccounted:     "Nobody can say what became of an order",
+		KindFillKept:             "A fill isn't in the books yet",
+		KindBrokerReportUnbooked: "The broker reported something that can't be booked",
+		KindComparisonLate:       "An account isn't being compared with the broker",
+		KindBrokerDifference:     "The broker and OpenFief's books disagree",
+		KindKillStands:           "A kill stands",
+	}
+}

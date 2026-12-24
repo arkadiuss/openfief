@@ -1875,3 +1875,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4df2687e1b06
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-testowneristoldofeachfillthatiskept
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:42:25.130Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa79a18ebed4

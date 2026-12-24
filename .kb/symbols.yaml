@@ -306943,3 +306943,1549 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-gateway-limits
+  - id: SYM-tradeatt-cmd-core-fiefattention-fiefrecords
+    title: fiefRecords
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:31:24.826Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-cmd-core-fiefattention-fiefattention
+    title: fiefAttention
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:31:30.480Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-cmd-core-fiefattention-fiefattention-directtrades
+    title: fiefAttention.DirectTrades
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:31:36.525Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-cmd-core-fiefattention-fiefattention-outsidefieffills
+    title: fiefAttention.OutsideFiefFills
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:31:44.349Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-cmd-core-fiefattention-outsidetrades
+    title: outsideTrades
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:31:53.061Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-cmd-core-fiefattention-fiefattention-unbookedreports
+    title: fiefAttention.UnbookedReports
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:32:00.882Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-cmd-core-fiefattention-fiefattention-suspendedfiefs
+    title: fiefAttention.SuspendedFiefs
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:32:09.472Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-cmd-core-fiefattention-fiefattention-unaccountedorders
+    title: fiefAttention.UnaccountedOrders
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:32:17.860Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-cmd-core-fiefattention-fiefattention-keptfills
+    title: fiefAttention.KeptFills
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:32:24.214Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-cmd-core-fiefattention-fiefattention-latecomparisons
+    title: fiefAttention.LateComparisons
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:32:30.366Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-cmd-core-fiefattention-fiefattention-brokerdifferences
+    title: fiefAttention.BrokerDifferences
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:32:36.267Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-cmd-core-fiefattention-fiefattention-standingkills
+    title: fiefAttention.StandingKills
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:32:42.382Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-cmd-core-fiefattention-fiefattention-accounts
+    title: fiefAttention.accounts
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:32:48.336Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-cmd-core-fiefattention-distinct
+    title: distinct
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:32:53.993Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-trading
+    title: Trading
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:32:59.659Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-tradingreports
+    title: TradingReports
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:33:06.548Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-outsidetrade
+    title: OutsideTrade
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:33:13.771Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-suspendedfief
+    title: SuspendedFief
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:33:21.108Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-unaccountedorder
+    title: UnaccountedOrder
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:33:28.054Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-keptfill
+    title: KeptFill
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:33:35.103Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-unbookedreport
+    title: UnbookedReport
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:33:43.802Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-latecomparison
+    title: LateComparison
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:33:51.028Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-brokerdifference
+    title: BrokerDifference
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:33:59.064Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-standingkill
+    title: StandingKill
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:34:05.604Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-tradingchecks
+    title: TradingChecks
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:34:13.378Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-tradingcheck
+    title: tradingCheck
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:34:20.755Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-subjectof
+    title: subjectOf
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:34:28.632Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-attext
+    title: atText
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:34:36.399Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-outsidetrade-traded
+    title: OutsideTrade.traded
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:34:44.915Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-saydirect
+    title: sayDirect
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:34:53.094Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-sayoutside
+    title: sayOutside
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:35:00.986Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-sayreport
+    title: sayReport
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:35:09.013Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-saysuspended
+    title: saySuspended
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:35:16.649Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-whysuspended
+    title: whySuspended
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:35:24.022Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-aftersuspension
+    title: afterSuspension
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:35:31.334Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-sayunaccounted
+    title: sayUnaccounted
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:35:39.885Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-saykept
+    title: sayKept
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:35:48.211Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-saylate
+    title: sayLate
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:35:56.010Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-saydifference
+    title: sayDifference
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:36:03.619Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-whatdiffers
+    title: whatDiffers
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:36:10.806Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-saykill
+    title: sayKill
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:36:18.009Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-trading-tradingkinds
+    title: TradingKinds
+    status: active
+    sourceFile: internal/attention/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:36:25.494Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-kinds
+      - type: implements
+        target: REQ-attention-agent-trading
+      - type: implements
+        target: REQ-attention-agent-trading-owner-only
+  - id: SYM-tradeatt-internal-attention-trading-tradingevent
+    title: tradingEvent
+    status: active
+    sourceFile: internal/attention/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:36:35.776Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-kinds
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-trading-tradingaccount
+    title: tradingAccount
+    status: active
+    sourceFile: internal/attention/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:36:45.136Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-trading-kinds
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-execution-app-needsowner-trade
+    title: Trade
+    status: active
+    sourceFile: internal/execution/app/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:36:52.805Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-execution-app-needsowner-unaccounted
+    title: Unaccounted
+    status: active
+    sourceFile: internal/execution/app/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:37:00.426Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-execution-app-needsowner-unaccountedorder
+    title: UnaccountedOrder
+    status: active
+    sourceFile: internal/execution/app/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:37:07.628Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-execution-app-needsowner-heldfill
+    title: HeldFill
+    status: active
+    sourceFile: internal/execution/app/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:37:14.951Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-execution-app-needsowner-lostreport
+    title: LostReport
+    status: active
+    sourceFile: internal/execution/app/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:37:24.627Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-execution-app-needsowner-compared
+    title: Compared
+    status: active
+    sourceFile: internal/execution/app/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:37:34.395Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-execution-app-needsowner-standingdifference
+    title: StandingDifference
+    status: active
+    sourceFile: internal/execution/app/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:37:42.622Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-execution-app-needsowner-needsowner
+    title: NeedsOwner
+    status: active
+    sourceFile: internal/execution/app/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:37:50.709Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-execution-postgres-needsowner-listed
+    title: listed
+    status: active
+    sourceFile: internal/execution/postgres/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:37:59.212Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-execution-postgres-needsowner-texts
+    title: texts
+    status: active
+    sourceFile: internal/execution/postgres/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:38:07.569Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-execution-postgres-needsowner-store-directtrades
+    title: Store.DirectTrades
+    status: active
+    sourceFile: internal/execution/postgres/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:38:15.854Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-execution-postgres-needsowner-store-outsidefills
+    title: Store.OutsideFills
+    status: active
+    sourceFile: internal/execution/postgres/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:38:24.197Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-execution-postgres-needsowner-scantrade
+    title: scanTrade
+    status: active
+    sourceFile: internal/execution/postgres/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:38:31.622Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-execution-postgres-needsowner-store-unaccountedorders
+    title: Store.UnaccountedOrders
+    status: active
+    sourceFile: internal/execution/postgres/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:38:38.815Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-execution-postgres-needsowner-store-heldfills
+    title: Store.HeldFills
+    status: active
+    sourceFile: internal/execution/postgres/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:38:47.062Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-execution-postgres-needsowner-store-lostreports
+    title: Store.LostReports
+    status: active
+    sourceFile: internal/execution/postgres/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:38:55.609Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-execution-postgres-needsowner-store-lastcompared
+    title: Store.LastCompared
+    status: active
+    sourceFile: internal/execution/postgres/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:39:03.934Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-execution-postgres-needsowner-store-standingdifferences
+    title: Store.StandingDifferences
+    status: active
+    sourceFile: internal/execution/postgres/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:39:11.849Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-fiefs-app-needsowner-suspendedfief
+    title: SuspendedFief
+    status: active
+    sourceFile: internal/fiefs/app/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:39:19.673Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-fiefs-app-needsowner-accountinuse
+    title: AccountInUse
+    status: active
+    sourceFile: internal/fiefs/app/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:39:27.219Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-fiefs-app-needsowner-needsowner
+    title: NeedsOwner
+    status: active
+    sourceFile: internal/fiefs/app/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:39:35.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-fiefs-app-needsowner-scope-reaches
+    title: Scope.Reaches
+    status: active
+    sourceFile: internal/fiefs/app/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:39:43.641Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-fiefs-postgres-needsowner-store-suspendedfiefs
+    title: Store.SuspendedFiefs
+    status: active
+    sourceFile: internal/fiefs/postgres/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:39:52.745Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-fiefs-postgres-needsowner-store-accountsinuse
+    title: Store.AccountsInUse
+    status: active
+    sourceFile: internal/fiefs/postgres/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:40:00.501Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-views-app-answer-trading-tradingtitles
+    title: tradingTitles
+    status: active
+    sourceFile: internal/views/app/answer/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:40:06.347Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-app-trading-titles
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-cmd-core-fiefattention-test-notices
+    title: notices
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T20:08:25.495Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-tradeatt-cmd-core-fiefattention-test-noticesof
+    title: noticesOf
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:40:23.452Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-tradeatt-cmd-core-fiefattention-test-told
+    title: told
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T20:08:37.939Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-tradeatt-cmd-core-fiefattention-test-newtold
+    title: newTold
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:40:38.391Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-tradeatt-cmd-core-fiefattention-test-newtoldledger
+    title: newToldLedger
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:40:46.144Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-tradeatt-cmd-core-fiefattention-test-notices-sweep
+    title: notices.sweep
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:40:53.822Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-tradeatt-cmd-core-fiefattention-test-notices-wantopen
+    title: notices.wantOpen
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:41:02.417Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-tradeatt-cmd-core-fiefattention-test-says
+    title: says
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:41:10.861Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-tradeatt-cmd-core-fiefattention-test-testnothingtotell
+    title: TestNothingToTell
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:41:18.696Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-tradeatt-cmd-core-fiefattention-test-testowneristoldofadirecttrade
+    title: TestOwnerIsToldOfADirectTrade
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:41:25.884Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-tradeatt-cmd-core-fiefattention-test-testowneristoldofashortage
+    title: TestOwnerIsToldOfAShortage
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:41:33.387Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-tradeatt-cmd-core-fiefattention-test-testowneristoldofanordernobodycanaccountfor
+    title: TestOwnerIsToldOfAnOrderNobodyCanAccountFor
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:41:40.819Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-tradeatt-cmd-core-fiefattention-test-testowneristoldthatnothingiscompared
+    title: TestOwnerIsToldThatNothingIsCompared
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:41:49.694Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-tradeatt-cmd-core-fiefattention-test-testowneristoldofakill
+    title: TestOwnerIsToldOfAKill
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:41:58.874Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-tradeatt-cmd-core-fiefattention-test-testfiefsuspendedagainistoldofagain
+    title: TestFiefSuspendedAgainIsToldOfAgain
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:42:07.966Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-tradeatt-cmd-core-fiefattention-test-testowneristoldofeachfillthatiskept
+    title: TestOwnerIsToldOfEachFillThatIsKept
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:42:19.067Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-tradeatt-cmd-core-fiefattention-test-testowneristoldofafillafteritsfief
+    title: TestOwnerIsToldOfAFillAfterItsFief
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:42:30.122Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-tradeatt-cmd-core-fiefattention-test-testowneristoldofareportthatcannotberead
+    title: TestOwnerIsToldOfAReportThatCannotBeRead
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:42:39.422Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-tradeatt-cmd-core-fiefattention-test-onecause
+    title: oneCause
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T20:08:31.733Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-tradeatt-cmd-core-fiefattention-test-onecause-suspendedfiefs
+    title: oneCause.SuspendedFiefs
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:42:52.434Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-tradeatt-cmd-core-fiefattention-test-onecause-brokerdifferences
+    title: oneCause.BrokerDifferences
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:43:03.337Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-tradeatt-cmd-core-fiefattention-test-onecause-words
+    title: oneCause.words
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:43:11.920Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-tradeatt-cmd-core-fiefattention-test-testeachcausehasitsownwords
+    title: TestEachCauseHasItsOwnWords
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:43:21.115Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-tradeatt-internal-attention-app-trading-test-faketrading
+    title: fakeTrading
+    status: active
+    sourceFile: internal/attention/app/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T20:08:44.054Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-test-faketrading-directtrades
+    title: fakeTrading.DirectTrades
+    status: active
+    sourceFile: internal/attention/app/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:43:34.782Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-test-faketrading-outsidefieffills
+    title: fakeTrading.OutsideFiefFills
+    status: active
+    sourceFile: internal/attention/app/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:43:41.779Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-test-faketrading-unbookedreports
+    title: fakeTrading.UnbookedReports
+    status: active
+    sourceFile: internal/attention/app/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:43:48.082Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-test-faketrading-suspendedfiefs
+    title: fakeTrading.SuspendedFiefs
+    status: active
+    sourceFile: internal/attention/app/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:43:55.051Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-test-faketrading-unaccountedorders
+    title: fakeTrading.UnaccountedOrders
+    status: active
+    sourceFile: internal/attention/app/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:44:01.969Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-test-faketrading-keptfills
+    title: fakeTrading.KeptFills
+    status: active
+    sourceFile: internal/attention/app/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:44:09.055Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-test-faketrading-latecomparisons
+    title: fakeTrading.LateComparisons
+    status: active
+    sourceFile: internal/attention/app/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:44:15.878Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-test-faketrading-brokerdifferences
+    title: fakeTrading.BrokerDifferences
+    status: active
+    sourceFile: internal/attention/app/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:44:23.112Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-test-faketrading-standingkills
+    title: fakeTrading.StandingKills
+    status: active
+    sourceFile: internal/attention/app/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:44:30.383Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-test-told
+    title: told
+    status: active
+    sourceFile: internal/attention/app/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:44:36.605Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-test-longest
+    title: longest
+    status: active
+    sourceFile: internal/attention/app/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:44:42.666Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-test-everything
+    title: everything
+    status: active
+    sourceFile: internal/attention/app/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:44:50.611Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-test-testtradingitemsfit
+    title: TestTradingItemsFit
+    status: active
+    sourceFile: internal/attention/app/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:45:00.041Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-test-testtradingitemssaywhattodo
+    title: TestTradingItemsSayWhatToDo
+    status: active
+    sourceFile: internal/attention/app/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:45:09.081Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-test-testtradingchecksfailalone
+    title: TestTradingChecksFailAlone
+    status: active
+    sourceFile: internal/attention/app/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:45:18.218Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-trading
+  - id: SYM-tradeatt-internal-attention-trading-test-testtradingkinds
+    title: TestTradingKinds
+    status: active
+    sourceFile: internal/attention/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:45:26.398Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-trading-kinds
+  - id: SYM-tradeatt-internal-views-app-tradingtitles-test-testagenttradingitemshaveatitle
+    title: TestAgentTradingItemsHaveATitle
+    status: active
+    sourceFile: internal/views/app/tradingtitles_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:45:32.413Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-app-trading-titles
+  - id: SYM-tradeatt-internal-views-app-uiv2-test-testagenttradingneedstheowneralone
+    title: TestAgentTradingNeedsTheOwnerAlone
+    status: active
+    sourceFile: internal/views/app/uiv2_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:45:38.188Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-app-uiv2
+  - id: SYM-tradeatt-internal-attention-app-trading-saying
+    title: saying
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:58:21.747Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-whatisoff
+    title: whatIsOff
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-130, D-196, D-239, D-247, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief for the attention items of agent trading, 2026-12-24
+      recorded_at: 2026-12-24T19:58:30.369Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-agent-trading

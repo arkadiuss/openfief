@@ -1378,3 +1378,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3a97eb6d6609
+  - type: implements
+    from: SYM-tradeatt-internal-views-app-answer-trading-tradingtitles
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:40:09.719Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-234bfd7a8c0e
+  - type: covered_by
+    from: SYM-tradeatt-internal-views-app-answer-trading-tradingtitles
+    to: TEST-views-app-trading-titles
+    created_at: 2026-12-24T19:40:09.771Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e966e0cc1bc

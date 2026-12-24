@@ -1294,3 +1294,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-409fc1877344
+  - type: executable_for
+    from: SYM-tradeatt-internal-attention-trading-test-testtradingkinds
+    to: TEST-attention-trading-kinds
+    created_at: 2026-12-24T19:45:29.758Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a650731be28e

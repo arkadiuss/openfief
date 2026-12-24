@@ -1686,3 +1686,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a13b8dbe1403
+  - type: implements
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-brokerdifferences
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:32:39.609Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c45e3cb25f89
+  - type: covered_by
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-brokerdifferences
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:32:39.693Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-190ebc7d20ec

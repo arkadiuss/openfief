@@ -1350,3 +1350,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f0b96833879c
+  - type: implements
+    from: SYM-tradeatt-internal-fiefs-app-needsowner-accountinuse
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:39:31.854Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ce6c9c76e53
+  - type: covered_by
+    from: SYM-tradeatt-internal-fiefs-app-needsowner-accountinuse
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:39:31.954Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de6d75bb1684
+  - type: implements
+    from: SYM-tradeatt-internal-fiefs-app-needsowner-scope-reaches
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:39:48.581Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-380411cc782c
+  - type: covered_by
+    from: SYM-tradeatt-internal-fiefs-app-needsowner-scope-reaches
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:39:48.662Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3042ce9d602

@@ -1,0 +1,366 @@
+package app
+
+import (
+	"context"
+	"crypto/sha256"
+	"encoding/hex"
+	"fmt"
+	"strings"
+	"time"
+
+	"github.com/arkadiuss/openfief/internal/attention"
+	"github.com/arkadiuss/openfief/internal/ledger"
+)
+
+// Trading reads what agent trading stopped, or did, that the owner has to know of.
+// cmd/core implements it over the fiefs' and the orders' own records, so whatever
+// process stored something there, the next sweep finds it.
+type Trading interface {
+	TradingReports
+
+	// SuspendedFiefs returns the suspended fiefs, but for those a kill that stands
+	// suspended: the kill's item says it.
+	SuspendedFiefs(ctx context.Context) ([]SuspendedFief, error)
+	// UnaccountedOrders returns the orders whose end nobody can say (D-292).
+	UnaccountedOrders(ctx context.Context) ([]UnaccountedOrder, error)
+	// KeptFills returns the fills that are kept and hold a fief back (D-294).
+	KeptFills(ctx context.Context) ([]KeptFill, error)
+	// LateComparisons returns the accounts whose last completed comparison with the
+	// broker is older than one is good for (D-286).
+	LateComparisons(ctx context.Context) ([]LateComparison, error)
+	// BrokerDifferences returns what the last completed comparisons confirmed to differ,
+	// but for what the other methods return.
+	BrokerDifferences(ctx context.Context) ([]BrokerDifference, error)
+	// StandingKills returns the kills the owner hasn't cleared, one for each scope.
+	StandingKills(ctx context.Context) ([]StandingKill, error)
+}
+
+// TradingReports reads what the broker reported that is no fief's. All of it stays.
+type TradingReports interface {
+	// DirectTrades returns the trades and the open orders on accounts kept for agents
+	// that OpenFief didn't send (D-281).
+	DirectTrades(ctx context.Context) ([]OutsideTrade, error)
+	// OutsideFiefFills returns the orders filled after their fief was over (D-247).
+	OutsideFiefFills(ctx context.Context) ([]OutsideTrade, error)
+	// UnbookedReports returns what can't be booked and no fief can answer for.
+	UnbookedReports(ctx context.Context) ([]UnbookedReport, error)
+}
+
+// OutsideTrade is an order that traded outside any fief: Fills is how many fills of it
+// are booked, none while it is only open, and First when the first was, or when the
+// order was first seen.
+type OutsideTrade struct {
+	Account ledger.AccountID
+	Order   string
+	Sold    bool
+	Symbol  string
+	Fills   int
+	First   time.Time
+}
+
+// SuspendedFief is a fief that is suspended. Why is the cause as the fiefs' records name
+// it (D-239), and Reapproved when the owner last approved it again, zero for never.
+type SuspendedFief struct {
+	Account    ledger.AccountID
+	Fief       string
+	Why        string
+	Reapproved time.Time
+}
+
+// UnaccountedOrder is an order whose end nobody can say. MissingFills says that the
+// broker says it filled further than what it reported fill by fill.
+type UnaccountedOrder struct {
+	Account      ledger.AccountID
+	Order        string
+	Fief         string
+	MissingFills bool
+}
+
+// KeptFill is a fill the ledger keeps. Damaged says that it only waits for OpenFief's own
+// records to be repaired.
+type KeptFill struct {
+	Account ledger.AccountID
+	Fill    string
+	Damaged bool
+}
+
+// UnbookedReport is what the broker reported under one name.
+type UnbookedReport struct {
+	Account ledger.AccountID
+	Name    string
+	Reports int
+	First   time.Time
+}
+
+// LateComparison is an account that wasn't compared lately. Last is when the last
+// completed comparison began, zero for never; NoBroker and NoBooks say which of the two
+// sides the latest try couldn't read.
+type LateComparison struct {
+	Account  ledger.AccountID
+	Last     time.Time
+	NoBroker bool
+	NoBooks  bool
+}
+
+// BrokerDifference is what differs between the broker and OpenFief's books in an account:
+// Kind as the comparison names it, of one order, or of the units of an instrument, or of
+// the cash in a currency.
+type BrokerDifference struct {
+	Account  ledger.AccountID
+	Kind     string
+	Order    string
+	ISIN     string
+	Symbol   string
+	Currency string
+}
+
+// StandingKill is the kill of one scope: an agent, a sleeve, or with neither everything.
+type StandingKill struct {
+	Agent, Sleeve string
+	Since         time.Time
+	Finished      bool
+}
+
+// TradingChecks are the checks of what agent trading needs the owner for: that nothing
+// of it stops, or trades past the agents, without the owner being told.
+func TradingChecks(t Trading) []Check {
+	return []Check{
+		tradingCheck(attention.KindDirectTrade, t.DirectTrades, sayDirect),
+		tradingCheck(attention.KindOutsideFiefFill, t.OutsideFiefFills, sayOutside),
+		tradingCheck(attention.KindBrokerReportUnbooked, t.UnbookedReports, sayReport),
+		tradingCheck(attention.KindFiefSuspended, t.SuspendedFiefs, saySuspended),
+		tradingCheck(attention.KindOrderUnaccounted, t.UnaccountedOrders, sayUnaccounted),
+		tradingCheck(attention.KindFillKept, t.KeptFills, sayKept),
+		tradingCheck(attention.KindComparisonLate, t.LateComparisons, sayLate),
+		tradingCheck(attention.KindBrokerDifference, t.BrokerDifferences, sayDifference),
+		tradingCheck(attention.KindKillStands, t.StandingKills, sayKill),
+	}
+}
+
+// saying is what an item is about, its subject, and what it says.
+type saying struct{ about, text string }
+
+// tradingCheck is the check of kind that has one condition for each subject say names of
+// what list returns: the first, when several have the same one.
+func tradingCheck[T any](kind attention.Kind, list func(context.Context) ([]T, error), say func(*T) saying) Check {
+	return Check{Kind: kind, Find: func(ctx context.Context) ([]attention.Condition, error) {
+		found, err := list(ctx)
+		if err != nil {
+			return nil, fmt.Errorf("listing %s: %w", kind, err)
+		}
+		out, named := make([]attention.Condition, 0, len(found)), map[string]bool{}
+		for i := range found {
+			said := say(&found[i])
+			if named[said.about] {
+				continue
+			}
+			named[said.about] = true
+			// One detail too long would keep every item of the kind from being raised.
+			detail := cut(said.text, attention.MaxDetailLen-len("...")) // cut adds the mark
+			out = append(out, attention.Condition{Kind: kind, Subject: said.about, Detail: detail})
+		}
+		return out, nil
+	}}
+}
+
+// subjectOf names what an item is about in an account. A name of the broker's may be
+// longer than a subject takes, and one item too many must not keep the others of its kind
+// from being raised, so its hash stands for a long one.
+func subjectOf(account ledger.AccountID, names ...string) string {
+	name := strings.Join(names, "/")
+	if s := string(account) + "/" + name; len(s) <= attention.MaxSubjectLen {
+		return s
+	}
+	sum := sha256.Sum256([]byte(name))
+	return string(account) + "/" + hex.EncodeToString(sum[:])
+}
+
+// maxNameInText is how many bytes of a name a detail shows, so it fits
+// attention.MaxDetailLen.
+const maxNameInText = 40
+
+// atText returns at to the minute in UTC, as the items say it.
+func atText(at time.Time) string { return at.UTC().Format("2006-01-02 15:04") + " UTC" }
+
+// traded says what the order did, such as "bought ETF1, 2 fills, the first 2026-03-02
+// 10:00 UTC".
+func (t *OutsideTrade) traded() string {
+	did := "bought"
+	if t.Sold {
+		did = "sold"
+	}
+	fills := "1 fill"
+	if t.Fills != 1 {
+		fills = fmt.Sprintf("%d fills", t.Fills)
+	}
+	return fmt.Sprintf("%s %s, %s, the first %s", did, cut(t.Symbol, maxNameInText), fills, atText(t.First))
+}
+
+// sayDirect names no amount, and says first what to do if it wasn't the owner: it may be
+// an intruder's.
+func sayDirect(t *OutsideTrade) saying {
+	did, booked := t.traded(), "It is booked on the account, outside any fief; a fief it leaves short is suspended."
+	if t.Fills == 0 {
+		did = fmt.Sprintf("an open order for %s, first seen %s", cut(t.Symbol, maxNameInText), atText(t.First))
+		booked = "OpenFief doesn't cancel it."
+	}
+	return saying{subjectOf(t.Account, t.Order), "Somebody traded in this broker account directly, not through OpenFief: " + did +
+		". If it wasn't you, act now: sign in at the broker, cancel what you don't know, change the password and call them. " +
+		booked + " If it was you, resolve this."}
+}
+
+func sayOutside(t *OutsideTrade) saying {
+	return saying{subjectOf(t.Account, t.Order), "The broker filled an order of a fief that is closed or handed over: " + t.traded() +
+		". It is booked on the account, outside any fief, so no agent looks after it. " +
+		"Check it at the broker, decide what to do with it, then resolve this."}
+}
+
+func sayReport(r *UnbookedReport) saying {
+	reports := "a report"
+	if r.Reports != 1 {
+		reports = fmt.Sprintf("%d reports", r.Reports)
+	}
+	return saying{subjectOf(r.Account, r.Name), fmt.Sprintf(
+		"The broker sent %s that OpenFief can't book, the first %s, so the books may lack a trade. "+
+			"Look in the broker's own history for what happened then. If the account's units or cash differ, another item says so. Then resolve this.",
+		reports, atText(r.First))}
+}
+
+// saySuspended says why the fief stopped. A fief approved again and suspended for the
+// same cause before the next sweep has another detail, so its item opens again.
+func saySuspended(f *SuspendedFief) saying {
+	again := ""
+	if !f.Reapproved.IsZero() {
+		again = " You last approved it again " + atText(f.Reapproved) + "."
+	}
+	return saying{subjectOf(f.Account, f.Fief), fmt.Sprintf(
+		"Fief %q is suspended: %s It sends no new orders and keeps what it holds; nothing is sold by itself.%s %s",
+		cut(f.Fief, maxNameInText), whySuspended(f.Why), again, afterSuspension(f.Why))}
+}
+
+// whySuspended says what a cause of D-239 means.
+func whySuspended(why string) string {
+	switch why {
+	case "kill":
+		return "your kill stopped it, and clearing the kill starts nothing again."
+	case "lease_breach":
+		return "the broker filled an order beyond what the fief's lease or the order allowed."
+	case "drawdown_limit":
+		return "its value fell as far below its highest as the limit you set allows."
+	case "reconciliation_mismatch":
+		return "the broker and OpenFief's books don't agree on its orders, holdings or cash."
+	}
+	return "OpenFief stopped it."
+}
+
+// afterSuspension says what the owner can do.
+func afterSuspension(why string) string {
+	switch why {
+	case "drawdown_limit":
+		return "Decide whether to sell what it holds, approve it again with a wider limit, or revoke it."
+	case "reconciliation_mismatch":
+		return "Settle the other items about this account first, then approve it again or revoke it."
+	}
+	return "Approve it again or revoke it."
+}
+
+func sayUnaccounted(o *UnaccountedOrder) saying {
+	what := "OpenFief sent an order of fief %q and neither it nor the broker's list can say what became of it."
+	if o.MissingFills {
+		what = "The broker says an order of fief %q filled further than the fills it reported."
+	}
+	return saying{subjectOf(o.Account, o.Order), fmt.Sprintf(what, cut(o.Fief, maxNameInText)) +
+		" Its money stays reserved, the order is never sent again, and the fief sends no new ones." +
+		" Look the order up in the broker's own history. If it filled no further, settle it. If it did, import the account: the fill comes with it."}
+}
+
+func sayKept(f *KeptFill) saying {
+	what := "The broker reported a fill that doesn't fit the order or the account it names, so it isn't in the books." +
+		" The fief can't be approved again or closed meanwhile. Look the fill up in the broker's own history and say whether it is the fief's."
+	if f.Damaged {
+		what = "The broker reported a fill that OpenFief can't book, since it can't read its own records of the fief." +
+			" The fill is kept, and booked once the records are repaired. The fief can't be approved again or closed meanwhile. Check the database's health."
+	}
+	return saying{subjectOf(f.Account, f.Fill), what}
+}
+
+func sayLate(c *LateComparison) saying {
+	since := "has never compared this account with the broker"
+	if !c.Last.IsZero() {
+		since = "last compared this account with the broker " + atText(c.Last)
+	}
+	why := "Check that OpenFief is running and the trading connection is up."
+	switch {
+	case c.NoBroker:
+		why = "The broker's figures can't be read: check that the trading connection is up and signed in."
+	case c.NoBooks:
+		why = "OpenFief can't read its own books: check the database's health."
+	}
+	return saying{string(c.Account), "OpenFief " + since + ". Until it can, no agent's order is sent from it, and a trade somebody else makes there may go unseen." +
+		" Orders already at the broker stay there. " + why}
+}
+
+func sayDifference(d *BrokerDifference) saying {
+	var subject string
+	switch {
+	case d.Currency != "":
+		subject = subjectOf(d.Account, "cash", d.Currency)
+	case d.Order != "":
+		subject = subjectOf(d.Account, "order", d.Order)
+	default:
+		subject = subjectOf(d.Account, "units", d.ISIN, d.Symbol)
+	}
+	return saying{subject, whatDiffers(d) + " Compare the broker's own history with the account here, and import what is missing. This closes once both agree."}
+}
+
+// whatDiffers says what a kind of difference is and what it means for the money.
+func whatDiffers(d *BrokerDifference) string {
+	symbol := cut(d.Symbol, maxNameInText)
+	const suspended = " Its fief is suspended."
+	switch d.Kind {
+	case "still_open":
+		return "An order for " + symbol + " is open at the broker that OpenFief has ended or never sent, so it may still trade. Look at it at the broker now."
+	case "unreported_fill":
+		return "The broker's list shows more filled of an order for " + symbol + " than it reported fill by fill." + suspended
+	case "unreported_end":
+		return "The broker is done with an order for " + symbol + " that is still open in OpenFief." + suspended
+	case "overbooked":
+		return "OpenFief booked more fills of an order for " + symbol + " than the broker says there were." + suspended
+	case "other_terms":
+		return "An order for " + symbol + " has other terms at the broker than OpenFief sent." + suspended
+	case "duplicate_order":
+		return "The broker has two orders for " + symbol + " where OpenFief sent one, so it may trade twice. Look at them at the broker now." + suspended
+	}
+	return whatIsOff(d.Kind, symbol, d.Currency)
+}
+
+// whatIsOff says the same of the units or the cash.
+func whatIsOff(kind, symbol, currency string) string {
+	switch kind {
+	case "missing_units":
+		return "The broker holds fewer units of " + symbol + " than this account's fiefs do. Every fief that holds it is suspended."
+	case "missing_cash":
+		return "This account has less " + currency + " at the broker than its fiefs may still spend. Every fief with some left to spend is suspended."
+	case "other_units":
+		return "The broker holds another number of units of " + symbol + " than OpenFief's books, and no order explains it. The fiefs still have all of theirs, so none is suspended."
+	case "other_cash":
+		return "This account has another amount of " + currency + " at the broker than in OpenFief's books, and no order explains it. The fiefs' money is covered, so none is suspended."
+	}
+	return "The broker's figures of this account and OpenFief's books differ."
+}
+
+func sayKill(k *StandingKill) saying {
+	subject, of := "everything", "everything"
+	switch {
+	case k.Agent != "":
+		subject, of = subjectOf("agent", k.Agent), fmt.Sprintf("agent %q", cut(k.Agent, maxNameInText))
+	case k.Sleeve != "":
+		subject, of = subjectOf("sleeve", k.Sleeve), fmt.Sprintf("sleeve %q", cut(k.Sleeve, maxNameInText))
+	}
+	how := "Its fiefs are suspended and keep what they hold; nothing was sold. No agent in it is woken or can trade." +
+		" To go on, clear the kill, then approve each fief again: clearing starts nothing by itself."
+	if !k.Finished {
+		how = "It isn't finished: OpenFief is still stopping fiefs, so an order may still trade. If this stays, cancel the open orders at the broker yourself."
+	}
+	return saying{subject, fmt.Sprintf("A kill of %s stands since %s. %s", of, atText(k.Since), how)}
+}

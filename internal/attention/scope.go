@@ -117,6 +117,8 @@ type Scope struct {
 //   - import-problems: the instance its detail names;
 //   - setting-missing "earlier-payments/<account>", an IKE's missing
 //     earlier payments (D-149): the account;
+//   - what agent trading needs the owner for (TradingKinds) "<account>" or
+//     "<account>/...": the account, but for a kill, which is of no account;
 //   - any other setting-missing, transfer-broken and transfer-suggested (a
 //     pair of transaction keys), model-route-broken (a role, a provider
 //     instance and a model, tied to no account), view-plugin-ungranted (a
@@ -145,7 +147,7 @@ func ScopeOf(it *Item) Scope {
 	case KindTransferBroken, KindTransferSuggested, kindModelRouteBroken, kindModelTargetProposal, kindMaintainerFailing, KindViewPluginUngranted,
 		KindAuditLogBehind, KindPasskeyAdded:
 	}
-	return Scope{}
+	return Scope{Account: tradingAccount(it.Kind, it.Subject)}
 }
 
 // earlierPaymentsSetting starts the subject of an IKE's missing earlier

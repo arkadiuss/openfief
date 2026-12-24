@@ -1336,3 +1336,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-40bc9595a035
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-notices-wantopen
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:41:06.849Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70fa47ce9cfb

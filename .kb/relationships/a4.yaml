@@ -1539,3 +1539,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-064d90cc295f
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-saydifference
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:36:07.414Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78d81ab0410d
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-saydifference
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:36:07.527Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ee79563260c
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-saydifference
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:36:07.586Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73fa25800eb5
+  - type: implements
+    from: SYM-tradeatt-internal-execution-postgres-needsowner-store-standingdifferences
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:39:16.492Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b09b1f3c4d4
+  - type: covered_by
+    from: SYM-tradeatt-internal-execution-postgres-needsowner-store-standingdifferences
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:39:16.609Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74922c0deec7
