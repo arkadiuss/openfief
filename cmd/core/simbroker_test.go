@@ -290,7 +290,7 @@ func (s *simulated) restart(t *testing.T) {
 	accounts, err := executionapp.NewStoredAccounts(r.fiefStore, s.tradingAccounts)
 	noErr(t, "the fiefs' accounts", err)
 	r.gateway, err = executionapp.NewGateway(&executionapp.GatewayDeps{
-		Ledger: r.ledger, Fiefs: r.fiefStore, Intents: r.gatewayStore.Store, Store: r.gatewayStore, Broker: s.lossy, Accounts: accounts,
+		Ledger: r.ledger, Fiefs: r.fiefStore, Intents: r.gatewayStore.Store, Store: r.gatewayStore, Broker: s.lossy, Accounts: accounts, Books: s.sources,
 		Outbox: s.outbox, Now: s.clock.now,
 	}, s.params)
 	noErr(t, "the gateway", err)
@@ -400,4 +400,22 @@ func TestKillCancelsAtTheSimulatedBroker(t *testing.T) {
 			})
 		})
 	}
+}
+
+// TestDirectTradeAtTheSimulatedBrokerIsBookedOutside has somebody buy directly at the
+// broker: the gateway books the fill outside any fief, and nothing differs.
+func TestDirectTradeAtTheSimulatedBrokerIsBookedOutside(t *testing.T) {
+	t.Parallel()
+	overStores(t, func(t *testing.T, s *simulated) {
+		t.Helper()
+		_, err := s.broker.Direct(t.Context(), gatewayAccount, s.in, execution.SideBuy, quantity(30), zloty(t, "101"))
+		noErr(t, "the direct trade", err)
+		for range 3 {
+			s.run(t)
+			s.clock.pass(time.Minute)
+		}
+		s.wantOutside(t, 1)
+		s.wantFindings(t, "")
+		s.wantFief(t, "fief-1", fiefs.StateActive, "")
+	})
 }

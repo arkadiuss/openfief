@@ -1245,3 +1245,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-de6431f56aa0
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-direct-test-testdirecttradesuspendsthefiefsitleavesshort
+    to: TEST-core-gateway-direct-trades
+    created_at: 2026-12-24T12:55:50.553Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14841b0bf61e
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-keptfills-test-testmisreportedfillistheaccounts
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T14:47:34.345Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b4f4b005abd
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-content-thesis
+    to: TEST-approval-formats
+    created_at: 2026-12-24T14:43:54.878Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a24d15e3b9d9
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-content-thesis
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T14:43:54.960Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c68d83e9c5b

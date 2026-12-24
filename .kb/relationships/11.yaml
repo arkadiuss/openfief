@@ -1357,3 +1357,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-788e7251e09d
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-takerfunc
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:50:57.857Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a11d749ea9b
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-takerfunc
+    to: REQ-fiefs-asked-change-exact
+    created_at: 2026-12-24T14:50:57.895Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10e7ba9f4d96
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-content-given
+    to: TEST-approval-formats
+    created_at: 2026-12-24T17:08:58.407Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-95459a9dbb41
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-content-given
+    to: REQ-fiefs-mode-change-money
+    created_at: 2026-12-24T17:08:58.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-773c30090790

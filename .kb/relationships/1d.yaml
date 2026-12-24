@@ -1868,3 +1868,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9dc6870aa005
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-shortage-test-gatewayfixture-knows
+    to: TEST-core-gateway-shortages
+    created_at: 2026-12-24T17:14:47.977Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4df2687e1b06

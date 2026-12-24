@@ -141,7 +141,7 @@ func (r *rig) events(t *testing.T, after string) []said {
 		s := said{Kind: e.Kind, Ref: e.Ref, At: e.At}
 		if e.Kind == executionapp.EventFill {
 			s.Price = e.Fill.Price.String()
-			if !e.Fill.Quantity.Equal(e.Quantity) || !e.Fill.Fee.Equal(wholePLN(1)) || e.Fill.ID == "" || !e.Fill.At.Equal(e.At) || e.BrokerID == "" {
+			if e.Instrument != r.in || e.Side == "" || !e.Fill.Quantity.Equal(e.Quantity) || !e.Fill.Fee.Equal(wholePLN(1)) || e.Fill.ID == "" || !e.Fill.At.Equal(e.At) || e.BrokerID == "" {
 				t.Errorf("order %s has the fill %+v; want it whole, with the fee, an ID and its time", e.Ref, e.Fill)
 			}
 		}

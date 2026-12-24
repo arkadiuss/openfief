@@ -1133,3 +1133,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3b8b3ff3b32e
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-fakes-test-instate
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:57:39.545Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c39a9af6c043
+  - type: executable_for
+    from: SYM-approval-thesis-hash-test-testhashofadraftstays
+    to: TEST-thesis-hash
+    created_at: 2026-12-24T14:43:11.073Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4e9924bcd2f

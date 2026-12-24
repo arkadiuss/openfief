@@ -1413,6 +1413,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5b11f0ed9d74
+  - type: specified_by
+    from: REQ-ui-lost-answer
+    to: SCEN-ui-lost-answer
+    created_at: 2026-12-24T12:59:05.412Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a653cefd3f9
   - type: implements
     from: SYM-m1-execution-intent-intent-approve
     to: REQ-decision-d249-9-awaiting-intent-released-or-withdrawn
@@ -1427,3 +1434,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b36f70dba002
+  - type: executable_for
+    from: SYM-gateway-execution-settlement-test-testbeside
+    to: TEST-execution-settlement
+    created_at: 2026-12-24T13:43:40.233Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a8b464975370
+  - type: covered_by
+    from: SYM-gateway-execution-app-answering-budgetledger-notthefiefs
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:48:15.345Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73a388881f14
+  - type: implements
+    from: SYM-gateway-execution-app-answering-budgetledger-notthefiefs
+    to: REQ-execution-kept-fill-answered
+    created_at: 2026-12-24T14:48:15.436Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4940cc86f24a
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-byhand-store-keptreports
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:50:14.662Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41106ebc60d1
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-byhand-store-keptreports
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T14:50:14.720Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e0ab213da9db
+  - type: implements
+    from: SYM-gateway-execution-postgres-byhand-store-keptreports
+    to: REQ-execution-kept-fill-answered
+    created_at: 2026-12-24T14:50:14.752Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05b59832e121
+  - type: implements
+    from: SYM-gateway-execution-app-answering-budgetledger-notthefiefs
+    to: REQ-decision-d294-1-not-this-fiefs-ends-the-keeping
+    created_at: 2026-12-24T19:57:00.103Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-171e986c0611
+  - type: implements
+    from: SYM-gateway-execution-app-answering-budgetledger-notthefiefs
+    to: REQ-decision-d294-2-answered-fill-booked-only-as-it-stands
+    created_at: 2026-12-24T19:57:00.197Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c89f2a72bad

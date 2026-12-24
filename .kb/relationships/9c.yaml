@@ -1428,9 +1428,37 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-64e927407921
   - type: executable_for
+    from: SYM-approval-views-ui-approvals-test-testoneunreadrequesthidesnoother
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T13:00:38.706Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4408c537272d
+  - type: executable_for
     from: SYM-m1-cmd-core-fiefaccount-test-testproposalnamesitsaccount
     to: TEST-core-fief-accounts
     created_at: 2026-12-24T08:59:49.170Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5f8ecb8d15a4
+  - type: covered_by
+    from: SYM-gateway-execution-account-leeway-covers
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T17:09:42.059Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43f3ff9f19a8
+  - type: implements
+    from: SYM-gateway-execution-account-leeway-covers
+    to: REQ-execution-unimported-cash-suspends-none
+    created_at: 2026-12-24T17:09:42.224Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b5816aaa198
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-cash-test-refusedtosettle
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T17:14:21.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dad550caf9fc

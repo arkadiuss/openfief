@@ -6,12 +6,12 @@ tags:
   - control-plane
   - decision:D-233
   - decision:D-247
-semantic_text: The orders, holdings and cash of an account are compared with the broker's after every fill and on a schedule; a difference that stays suspends the fief it is of and is kept with both numbers; what the account has above the fiefs' share is the owner's and no difference.
-rationale: D-247 asks for the comparison and the suspension. The owner's own holdings are in the same account and the broker doesn't tell them apart, and the two sides can't be read at one moment, so only a shortage that stays can count.
+semantic_text: The orders, holdings and cash of an account are compared with the broker's after every fill and on a schedule; a difference that stays suspends the fief it is of and is kept with both numbers.
+rationale: D-247 asks for the comparison and the suspension. The two sides can't be read at one moment, so only a difference that stays can count. What a difference of the account itself does is a requirement of its own since D-280 keeps the account for agents.
 origin:
   kind: agent
-  ref: Coordinator session's brief for the order gateway, sixth round, after the fifth review and D-293, 2026-12-24
-  recorded_at: '2026-12-24T09:52:43.801Z'
+  ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+  recorded_at: '2026-12-24T12:54:52.939Z'
 semantic_inventory:
   - claim_key: CLAIM-678B799153FD314F
     claim_text: The orders, holdings and cash of an account are compared with the broker's after every fill and on a schedule
@@ -31,30 +31,20 @@ semantic_inventory:
       end: 191
     subjects:
       - execution.reconciliation
-  - claim_key: CLAIM-6740268797CC05D3
-    claim_text: what the account has above the fiefs' share is the owner's and no difference
-    role: descriptive
-    status: missing
-    span:
-      start: 193
-      end: 269
-    subjects:
-      - execution.reconciliation
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 37cf1b4b293dccd57d245525b7e060822b927691df7ccc39a9cce39cc8a4cbb7
+semantic_source_hash: ec33a1c7178afcb953468f255c9a12df71c632d7b6ad7f7f92ca508851c45566
 logic_claims:
   - CLAIM-678B799153FD314F
   - CLAIM-D3ABD2E9F83386A5
-  - CLAIM-6740268797CC05D3
 id: REQ-execution-reconciled-with-broker
 type: req
 ---
-The orders, holdings and cash of an account are compared with the broker's after every fill and on a schedule; a difference that stays suspends the fief it is of and is kept with both numbers; what the account has above the fiefs' share is the owner's and no difference.
+The orders, holdings and cash of an account are compared with the broker's after every fill and on a schedule; a difference that stays suspends the fief it is of and is kept with both numbers.
 
 ## Context
 
-D-247 asks for the comparison and the suspension. The owner's own holdings are in the same account and the broker doesn't tell them apart, and the two sides can't be read at one moment, so only a shortage that stays can count.
+D-247 asks for the comparison and the suspension. The two sides can't be read at one moment, so only a difference that stays can count. What a difference of the account itself does is a requirement of its own since D-280 keeps the account for agents.
 
 ## Source
 

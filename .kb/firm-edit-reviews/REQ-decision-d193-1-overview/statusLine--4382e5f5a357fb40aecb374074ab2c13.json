@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d193-1-overview",
+  "sourceFile": "internal/views/ui/home.go",
+  "symbol": "statusLine",
+  "verdict": "keeps",
+  "note": "Two new fields say that requests couldn't be counted, or that more wait than counted. The type still holds the overview's one status line. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:602b9e577444e65400a609e94feb617b33a15456c5590fcf07ad6e68abaaad8e",
+  "codeHash": "sha256:a21109751fe49b3159bc07ba6bb8e7df03a3443550b5f8fc06bebb96670b64b8",
+  "startLine": 84,
+  "endLine": 93,
+  "recordedAt": "2026-12-24T13:43:17.785Z"
+}

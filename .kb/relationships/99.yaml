@@ -1371,3 +1371,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-646eb1a89203
+  - type: specified_by
+    from: REQ-decision-d281-5-shortage-suspends-every-fief-it-may-be-of
+    to: SCEN-execution-account-compared-exactly
+    created_at: 2026-12-24T19:55:05.997Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b3e00079c5c
+  - type: specified_by
+    from: REQ-decision-d281-5-shortage-suspends-every-fief-it-may-be-of
+    to: SCEN-execution-direct-trades
+    created_at: 2026-12-24T19:55:06.166Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36902ca83ea3
+  - type: specified_by
+    from: REQ-decision-d292-4-re-approval-names-the-settled-orders
+    to: SCEN-execution-settled-by-hand-is-named
+    created_at: 2026-12-24T19:55:44.827Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-718801432fca

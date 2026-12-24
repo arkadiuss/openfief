@@ -1392,3 +1392,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f4940a1ad23d
+  - type: verified_by
+    from: SCEN-ui-approvals-in-inbox
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:50:11.192Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50a80a4a0639
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-content-content
+    to: TEST-approval-formats
+    created_at: 2026-12-24T14:44:13.570Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-019644ad60ff
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-content-content
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T14:44:13.667Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-37b561b76a72

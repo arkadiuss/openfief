@@ -190,3 +190,33 @@ func TestFillKeptWithoutAnAccountIsOfOneOrder(t *testing.T) {
 		})
 	}
 }
+
+// TestFillOfAnotherOrderIsNotTheWithdrawnOnes reports a fill for an order that was cancelled
+// before the broker accepted it, so that nobody knows which one it was: one of another
+// quantity or limit price is kept, and one that fits is booked.
+func TestFillOfAnotherOrderIsNotTheWithdrawnOnes(t *testing.T) {
+	t.Parallel()
+	for name, tt := range map[string]struct {
+		change func(*execution.Order)
+		why    executionapp.Why
+	}{
+		"another quantity": {func(o *execution.Order) { o.Quantity = quantity(100) }, executionapp.WhyInvalidOrder},
+		"another limit":    {func(o *execution.Order) { o.Limit = zloty(t, "99") }, executionapp.WhyInvalidOrder},
+		"its own":          {func(*execution.Order) {}, ""},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := newLedgerFixture(t)
+			f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+			i := f.route(t, "fief-1", "buy-1", execution.SideBuy, 10)
+			f.confirm(t, i.ID, 0)
+			order := orderOf(&i)
+			tt.change(order)
+			got, err := f.ledger.Fill(t.Context(), i.ID, order, f.fillOf(t, "exec-1", 1))
+			noErr(t, "filling", err)
+			if got.Unbooked != tt.why {
+				t.Errorf("the fill is kept as %q, want %q", got.Unbooked, tt.why)
+			}
+		})
+	}
+}

@@ -1259,3 +1259,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a1c217e4cc2e
+  - type: verified_by
+    from: SCEN-execution-unaccounted-orders-together
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T13:39:31.729Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91ba0dde4529
+  - type: verified_by
+    from: SCEN-execution-unaccounted-orders-together
+    to: TEST-execution-settlement
+    created_at: 2026-12-24T13:39:31.784Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be2b5da6f3e0
+  - type: covered_by
+    from: SYM-gateway-execution-app-answering-answered
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:48:07.013Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b9c38e15190
+  - type: covered_by
+    from: SYM-gateway-execution-app-answering-answered
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T14:48:07.056Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e9991235e14
+  - type: implements
+    from: SYM-gateway-execution-app-answering-answered
+    to: REQ-execution-answered-fill-outside
+    created_at: 2026-12-24T14:48:07.105Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3cacad2d613
+  - type: specified_by
+    from: REQ-ui-approvals-in-inbox
+    to: SCEN-ui-approvals-in-inbox
+    created_at: 2026-12-24T11:50:14.709Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dec709033aaf

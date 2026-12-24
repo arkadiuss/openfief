@@ -185,7 +185,7 @@ func (s *State) done(o *Order) {
 // report adds an event of the order to the news and returns it. Nothing but its fills
 // tells of an order that didn't come through the gateway.
 func (s *State) report(kind app.BrokerEventKind, o *Order, at time.Time) *app.BrokerEvent {
-	e := app.BrokerEvent{Kind: kind, Ref: o.Ref, BrokerID: o.ID, Quantity: o.Quantity, Limit: o.Limit, At: at.UTC()}
+	e := app.BrokerEvent{Kind: kind, Ref: o.Ref, BrokerID: o.ID, Quantity: o.Quantity, Limit: o.Limit, Instrument: o.Instrument, Side: o.Side, At: at.UTC()}
 	if o.Ref == "" && kind != app.EventFill {
 		return &e
 	}

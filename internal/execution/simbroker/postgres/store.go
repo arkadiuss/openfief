@@ -90,8 +90,9 @@ func (s *Store) Events(ctx context.Context, account ledger.AccountID, n int64) (
 	err := s.do(ctx, func(tx pgx.Tx) error {
 		rows, err := tx.Query(ctx, `
 			SELECT e.kind, coalesce(e.order_id, ''), e.client_ref, e.units::text, e.limit_price::text, e.currency, e.filled::text, e.reference, e.at,
-				f.fill_id, f.units::text, f.price::text, f.fee::text, f.filled_at
-			FROM simbroker.event e LEFT JOIN simbroker.fill f ON f.order_id = e.order_id AND e.kind = 'fill'
+				f.fill_id, f.units::text, f.price::text, f.fee::text, f.filled_at,
+				o.isin, o.symbol, o.side
+			FROM simbroker.event e LEFT JOIN simbroker.broker_order o ON o.order_id = e.order_id LEFT JOIN simbroker.fill f ON f.order_id = e.order_id AND e.kind = 'fill'
 			WHERE e.account_id = $1 AND e.seq > $2 ORDER BY e.seq`, string(account), n)
 		if err != nil {
 			return fmt.Errorf("reading events: %w", err)
@@ -221,13 +222,17 @@ func scanEvent(row pgx.CollectableRow) (app.BrokerEvent, error) {
 		e                              app.BrokerEvent
 		units, limit, currency, filled string
 		id, filledUnits, price, fee    *string
+		isin, symbol, side             *string
 		at                             *time.Time
 	)
-	if err := row.Scan(&e.Kind, &e.BrokerID, &e.Ref, &units, &limit, &currency, &filled, &e.Reference, &e.At, &id, &filledUnits, &price, &fee, &at); err != nil {
+	if err := row.Scan(&e.Kind, &e.BrokerID, &e.Ref, &units, &limit, &currency, &filled, &e.Reference, &e.At, &id, &filledUnits, &price, &fee, &at, &isin, &symbol, &side); err != nil {
 		return app.BrokerEvent{}, fmt.Errorf("scanning an event: %w", err)
 	}
 	d := &decoder{}
 	e.Quantity, e.Limit, e.Filled, e.At = decode(d, units, kernel.ParseQuantity), d.money(limit, currency), decode(d, filled, kernel.ParseQuantity), e.At.UTC()
+	if isin != nil {
+		e.Instrument, e.Side = ledger.Instrument{ISIN: decode(d, *isin, ledger.ParseISIN), Symbol: *symbol}, execution.Side(*side)
+	}
 	if id != nil {
 		e.Fill = execution.Fill{
 			ID: fiefs.FillID(*id), Quantity: decode(d, *filledUnits, kernel.ParseQuantity), Price: d.money(*price, currency), Fee: d.money(*fee, currency), At: at.UTC(),

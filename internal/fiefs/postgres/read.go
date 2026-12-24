@@ -17,7 +17,9 @@ import (
 // readFief reads a fief with all its parts in one statement, so they are all
 // of one moment. Numbers are read as text: they are exact, and JSON's aren't.
 const readFief = `
-	SELECT f.account_id, f.agent_id, f.sleeve_id, f.thesis_id, f.version, f.state, f.mode, f.suspension, f.voided, f.drawdown_limit::text, f.currency, f.lease::text,
+	SELECT f.account_id, f.agent_id, f.sleeve_id, f.thesis_id, 
+		CASE WHEN f.state = 'proposed' THEN 0 ELSE COALESCE(f.thesis_version, 0) END, CASE WHEN f.state = 'proposed' THEN '' ELSE COALESCE(f.thesis_sha256, '') END,
+		f.version, f.state, f.mode, f.suspension, f.voided, f.drawdown_limit::text, f.currency, f.lease::text,
 		f.gains, COALESCE(f.ceiling, 0)::text, f.reserved::text, f.cost::text, f.exit_reserve::text, f.shortfall::text,
 		f.handed_over_at, COALESCE(f.handed_over_cost, 0)::text, COALESCE(f.handed_over_exit, 0)::text,
 		(SELECT COALESCE(json_agg(json_build_object('id', r.reservation_id, 'sale', r.side = 'sell', 'isin', r.isin, 'symbol', r.symbol,
@@ -44,6 +46,8 @@ const readFief = `
 // fiefRow is a fief as readFief returns it.
 type fiefRow struct {
 	account, agent, sleeve, thesis    string
+	thesisVersion                     int
+	thesisSHA256                      string
 	version                           int64
 	state, mode, suspension, drawdown string
 	voided                            string
@@ -102,7 +106,7 @@ type breachRow struct {
 func (s *Store) Read(ctx context.Context, id fiefs.ID) (app.Record, error) {
 	var r fiefRow
 	err := s.db.QueryRow(ctx, readFief, string(id)).Scan(
-		&r.account, &r.agent, &r.sleeve, &r.thesis, &r.version, &r.state, &r.mode, &r.suspension, &r.voided, &r.drawdown, &r.currency, &r.lease,
+		&r.account, &r.agent, &r.sleeve, &r.thesis, &r.thesisVersion, &r.thesisSHA256, &r.version, &r.state, &r.mode, &r.suspension, &r.voided, &r.drawdown, &r.currency, &r.lease,
 		&r.gains, &r.ceiling, &r.reserved, &r.cost, &r.exit, &r.shortfall, &r.handedOverAt, &r.handedCost, &r.handedExit,
 		&r.reservations, &r.holdings, &r.lots, &r.breaches, &r.handedOver, &r.booked, &r.peak, &r.unvalued,
 	)
@@ -148,7 +152,10 @@ func (r *fiefRow) record(d *decoder, id fiefs.ID) app.Record {
 		f.Breaches = append(f.Breaches, fiefs.BreachRecord{Kind: fiefs.Breach(x.Kind), Cause: fiefs.StoredCause(x.Kind), Fill: fiefs.FillID(x.Fill)})
 	}
 	r.handOver(d, &f)
-	out := app.Record{Fief: f, Agent: app.AgentID(r.agent), Sleeve: app.SleeveID(r.sleeve), Thesis: r.thesis, Version: r.version, Peak: d.money(r.peak), Unvalued: r.unvalued}
+	out := app.Record{
+		Fief: f, Agent: app.AgentID(r.agent), Sleeve: app.SleeveID(r.sleeve), Thesis: r.thesis, Version: r.version, Peak: d.money(r.peak), Unvalued: r.unvalued,
+		ThesisVersion: fiefs.ThesisVersion{Number: r.thesisVersion, SHA256: r.thesisSHA256},
+	}
 	for i := range r.lots {
 		l := &r.lots[i]
 		out.Lots = append(out.Lots, ledger.Lot{

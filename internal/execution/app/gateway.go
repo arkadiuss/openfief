@@ -82,6 +82,7 @@ type Gateway struct {
 	store    GatewayStore
 	broker   Broker
 	accounts Accounts
+	besides  AccountLedger
 	outbox   fiefsapp.Outbox
 	params   GatewayParams
 	now      func() time.Time
@@ -103,6 +104,7 @@ type GatewayDeps struct {
 	Store    GatewayStore
 	Broker   Broker
 	Accounts Accounts
+	Books    AccountLedger
 	Outbox   fiefsapp.Outbox
 	Now      func() time.Time
 }
@@ -113,8 +115,8 @@ func NewGateway(d *GatewayDeps, params GatewayParams) (*Gateway, error) {
 		return nil, err
 	}
 	return &Gateway{
-		ledger: d.Ledger, fiefs: d.Fiefs, intents: d.Intents, store: d.Store, broker: d.Broker, accounts: d.Accounts, outbox: d.Outbox,
-		params: params, now: d.Now, stops: map[fiefsapp.Scope]time.Time{}, wishes: map[ending]bool{},
+		ledger: d.Ledger, fiefs: d.Fiefs, intents: d.Intents, store: d.Store, broker: d.Broker, accounts: d.Accounts, besides: d.Books,
+		outbox: d.Outbox, params: params, now: d.Now, stops: map[fiefsapp.Scope]time.Time{}, wishes: map[ending]bool{},
 	}, nil
 }
 

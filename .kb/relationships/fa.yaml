@@ -1350,3 +1350,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-28b80f8417fb
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-settling-test-testonlyordersofoneaccountaresettledtogether
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T13:40:24.485Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd630029963d
+  - type: covered_by
+    from: SYM-approval-views-ui-approvals-server-describeapproval
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:53:25.188Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2a16d2497bb
+  - type: implements
+    from: SYM-approval-views-ui-approvals-server-describeapproval
+    to: REQ-ui-approval-page-shows-what-is-signed
+    created_at: 2026-12-24T11:53:25.283Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48dc01dd6760
+  - type: implements
+    from: SYM-approval-views-ui-approvals-server-describeapproval
+    to: REQ-ui-approval-only-what-it-reads
+    created_at: 2026-12-24T11:53:25.428Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-721d2dfcfef4
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-fakes-test-askedfor
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:57:32.153Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd1a3a6886a4

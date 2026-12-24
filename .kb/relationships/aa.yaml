@@ -1343,3 +1343,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8ec45855329c
+  - type: executable_for
+    from: SYM-gateway-cmd-core-budgetledger-answers-test-answeredfills
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:46:04.224Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92a58af6d391
+  - type: covered_by
+    from: SYM-approval-fiefs-app-asked-leasechange-same
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:39:01.321Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8291d9f17574
+  - type: implements
+    from: SYM-approval-fiefs-app-asked-leasechange-same
+    to: REQ-fiefs-asked-change-exact
+    created_at: 2026-12-24T14:39:01.395Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1532cb8e1a16
+  - type: verified_by
+    from: SCEN-fiefs-plain-ids
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T17:03:20.069Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff4e98480421
+  - type: verified_by
+    from: SCEN-fiefs-plain-ids
+    to: TEST-approval-formats
+    created_at: 2026-12-24T17:03:20.257Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a3bac3a3c63
+  - type: verified_by
+    from: SCEN-fiefs-plain-ids
+    to: TEST-kernel-record-id
+    created_at: 2026-12-24T17:03:20.399Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a645e147f6ef
+  - type: verified_by
+    from: SCEN-fiefs-plain-ids
+    to: TEST-identity-record-id
+    created_at: 2026-12-24T17:03:20.466Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63bcd719bcc2

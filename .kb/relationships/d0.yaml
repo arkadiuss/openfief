@@ -1315,3 +1315,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-59157a1505d6
+  - type: verified_by
+    from: SCEN-core-no-approval-service-without-kind
+    to: TEST-core-approval-service-mount
+    created_at: 2026-12-24T11:50:40.671Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd9ba5f09a20
+  - type: covered_by
+    from: SYM-approval-views-ui-fiefapprovals-fiefview
+    to: TEST-ui-fief-approvals
+    created_at: 2026-12-24T14:46:02.199Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ae306fd11b31
+  - type: implements
+    from: SYM-approval-views-ui-fiefapprovals-fiefview
+    to: REQ-ui-fief-approval-words
+    created_at: 2026-12-24T14:46:02.289Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e8ecdf5b062

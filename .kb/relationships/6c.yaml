@@ -1518,3 +1518,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7f03e4b0fc48
+  - type: covered_by
+    from: SYM-approval-fiefs-app-asking-asking-takeleasechange
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:41:02.735Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec5eb2932bb7
+  - type: implements
+    from: SYM-approval-fiefs-app-asking-asking-takeleasechange
+    to: REQ-fiefs-asked-change-exact
+    created_at: 2026-12-24T14:41:02.805Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82f2e26508a3
+  - type: executable_for
+    from: SYM-approval-views-app-answer-approvals-content-test-testmodechangenamestheleaseoritsceiling
+    to: TEST-approval-formats
+    created_at: 2026-12-24T17:10:02.405Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-362a36854ebf

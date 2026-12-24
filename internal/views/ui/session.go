@@ -43,9 +43,9 @@ type session struct {
 	// Settings are the read API's settings: the number format amounts are
 	// written in (D-113) and the tax wrappers an account can have (D-76).
 	Settings *viewsv1.GetSettingsResponse
-	// Attention is how many attention items are open (D-130), for the
-	// navigation and the overview.
-	Attention int
+	// Inbox is what needs the person, for the navigation and the overview; nil
+	// until withSession counted it.
+	Inbox *inboxCount
 	// Described is the session as WhoAmI describes it, with when it ends
 	// (sessionEnd), when the overview kept for offline reading is wiped
 	// (D-151).
@@ -205,7 +205,7 @@ func (s *server) withSession(h sessionHandler) http.HandlerFunc {
 			return
 		}
 		sess.Settings = settings.Msg
-		sess.Attention = s.openAttention(r, sess)
+		sess.Inbox = &inboxCount{Items: s.openAttention(r, sess), Approvals: s.openApprovals(r, sess)}
 		h(w, withFormat(r, formatOf(settings.Msg.GetNumberFormat())), sess)
 	}
 }
@@ -251,7 +251,8 @@ func refusalStatus(code connect.Code) (int, bool) {
 // coreFailed answers a failed call to the core: an unknown, expired or
 // revoked session drops the cookie and goes to the login page (the
 // AuthService contract); a refusal shows the core's reason with its
-// status; anything else is 502, logged by method and code only.
+// status; anything else is 502, logged by method and code only. When the owner came
+// for the outcome of a decision (unsurePath), the 502 says that it isn't known.
 func (s *server) coreFailed(w http.ResponseWriter, r *http.Request, method string, err error) {
 	code := connect.CodeOf(err)
 	if code == connect.CodeUnauthenticated {
@@ -264,7 +265,11 @@ func (s *server) coreFailed(w http.ResponseWriter, r *http.Request, method strin
 		return
 	}
 	s.log.WarnContext(r.Context(), "call to the core failed", "method", method, "code", code.String())
-	s.errorPage(w, r, http.StatusBadGateway, "The OpenFief core could not answer. Try again in a moment.")
+	message := "The OpenFief core could not answer. Try again in a moment."
+	if r.URL.Query().Has(unsureParam) {
+		message = stillUnsure
+	}
+	s.errorPage(w, r, http.StatusBadGateway, message)
 }
 
 // connectMessage is a Connect error's own message, without the code the

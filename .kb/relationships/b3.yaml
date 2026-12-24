@@ -1336,3 +1336,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-404b6010187a
+  - type: specified_by
+    from: REQ-fiefs-asked-change-possible
+    to: SCEN-fiefs-asked-change-possible
+    created_at: 2026-12-24T14:35:51.925Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c760890cc86

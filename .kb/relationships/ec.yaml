@@ -1735,6 +1735,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-44160fe2f79c
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-fakes-test-wordtestchange
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T13:01:13.837Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58c4a26af566
   - type: implements
     from: SYM-m1-fiefs-account-chooseaccount
     to: REQ-fiefs-account-named-for-good
@@ -1777,3 +1784,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8c866919ffc1
+  - type: verified_by
+    from: SCEN-execution-listed-order-ends-by-list
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T17:07:12.484Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84ee3116601c
+  - type: verified_by
+    from: SCEN-execution-listed-order-ends-by-list
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T17:07:12.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1586f84fdf5
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-mapping-test-leaves
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T14:52:36.268Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3181463cd134

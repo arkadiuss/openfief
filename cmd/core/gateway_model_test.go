@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"math/rand/v2"
 	"os"
@@ -45,12 +46,15 @@ func modelSize(t *testing.T) historySize {
 }
 
 // TestGatewayUnderRandomFaults makes random histories of two fiefs' intents, the
-// broker's fills and faults, outages, a broker that forgets, crashes, kills and the
-// owner's own trades and settling, by two replicas whose clocks differ, one after the other or
-// both at once. Whatever happens the broker has at most one order for an intent,
+// broker's fills and faults, outages, a broker that forgets, crashes, kills, trades
+// made directly, reported, reported as ours or not, cash that comes and goes unreported,
+// suspensions that fail, and the owner's settling and answers, by two replicas whose clocks
+// differ, one after the other or both at once. Whatever happens the broker has at most one order for an intent,
 // none is open whose intent is released, and no fief reserves more than its lease,
-// or spends more, counted at the broker; and once the faults end, the ledger and the broker agree or the fief is
-// suspended.
+// or spends more, counted at the broker; no fief is active whose order was settled on the
+// owner's word that no approval names, and none is suspended for cash that the account has;
+// and once the faults end, the ledger and the broker agree or the fief is suspended, as is
+// each that the account is short for.
 func TestGatewayUnderRandomFaults(t *testing.T) {
 	t.Parallel()
 	size := modelSize(t)
@@ -61,15 +65,19 @@ func TestGatewayUnderRandomFaults(t *testing.T) {
 			h := &history{
 				gatewayFixture: newGatewayFixture(t), spent: map[fiefs.ID]kernel.Decimal{}, rng: rand.New(rand.NewPCG(seed, seed)), //nolint:gosec // a test's history is to be repeated
 			}
+			h.startCash(t)
 			h.trading(t, "fief-1")
 			h.trading(t, "fief-2")
 			h.replicas = []replica{h.replica, h.newReplicaAt(t, func() time.Time { return h.clock.now().Add(skew) })}
 			for range size.steps {
 				h.step(t)
 				h.wantBounds(t)
+				h.wantNoFalseShortage(t)
+				h.wantWordsNamed(t)
 			}
 			h.settleDown(t)
 			h.wantAgreement(t)
+			h.wantShortSuspended(t)
 			if t.Failed() {
 				t.Logf("the history:\n%s", strings.Join(h.did, "\n"))
 			}
@@ -97,9 +105,24 @@ type history struct {
 	// spent is what each fief's orders really cost at the broker, fees too, less what
 	// its sales brought.
 	spent map[fiefs.ID]kernel.Decimal
+	// direct are the orders made at the broker directly.
+	direct []execution.BrokerOrderID
+	// misreports are the fills of direct trades that were reported as an order's of ours,
+	// and answered is how many the owner said aren't the fief's.
+	misreports, answered int
 	// settled is how many orders the owner settled.
 	settled int
-	did     []string
+	// besides is the cash that the ledger has besides fills, and moved what came to the
+	// account at the broker since, or left it, that the ledger lacks. besidesUnits are the
+	// units that it has besides fills.
+	besides, moved kernel.Decimal
+	besidesUnits   int64
+	// shortAt is when the account last had little more than its fiefs need, or less.
+	shortAt time.Time
+	// unreported are the units bought directly, less those sold, that nobody reported or
+	// imported.
+	unreported int64
+	did        []string
 }
 
 // step does one random thing.
@@ -121,9 +144,18 @@ func (h *history) step(t *testing.T) {
 		{5, "cancel", h.cancelOne},
 		{2, "kill", h.killAll},
 		{8, "reapprove", h.reapprove},
-		{4, "owner buys", h.ownerBuys},
+		{3, "unreported trade", h.tradeUnreported},
+		{5, "direct trade", h.tradeDirectly},
+		{4, "misreported trade", h.tradeMisreported},
+		{6, "answer", h.answerOne},
 		{10, "settle", h.settleOne},
 		{2, "cut", h.cut},
+		{2, "cash leaves", h.cashLeaves},
+		{2, "cash comes", h.cashComes},
+		{6, "import", h.importAll},
+		{4, "forget", h.forgetOne},
+		{2, "failing suspension", h.settleUnsuspended},
+		{2, "short behind a forgotten order", h.shortBehindOrder},
 	}
 	total := 0
 	for i := range steps {
@@ -190,6 +222,9 @@ func (h *history) fillOne(t *testing.T) {
 // pay adds to its fief's what the fill of the broker's order really cost or brought.
 func (h *history) pay(t *testing.T, o *brokertest.OrderStatus, f *execution.Fill) {
 	t.Helper()
+	if slices.Contains(h.direct, o.Order.BrokerID) {
+		return
+	}
 	for _, id := range h.sent {
 		for _, fief := range []fiefs.ID{"fief-1", "fief-2"} {
 			if !slices.Contains(h.conn.IDs(ref(fief, string(id))), o.Order.BrokerID) {
@@ -328,23 +363,41 @@ func (h *history) settleOne(t *testing.T) {
 	if len(of) == 0 {
 		return
 	}
-	id := of[h.rng.IntN(len(of))]
-	err = h.settle(t, id, h.ownersUnits(t))
-	h.notef("settling %s: %v", id, err)
+	ids := []execution.IntentID{of[h.rng.IntN(len(of))]}
+	if h.rng.IntN(2) == 0 {
+		// All of them together, as they have to be when nobody can account for several.
+		ids = of
+	}
+	before := h.ends(t)
+	err = h.settle(t, ids...)
+	h.notef("settling %q: %v", ids, err)
+	if n := h.ends(t); n != before && refusedToSettle(err) {
+		t.Errorf("%d of %q ended, though settling them was refused: %v", n-before, ids, err)
+	}
 	if err == nil {
-		h.settled++
+		h.settled += len(ids)
 	}
 }
 
-// ownersUnits is how many units the owner bought by hand.
-func (h *history) ownersUnits(t *testing.T) int64 {
+// ownersUnits is how many units the trades made directly brought, reported or not.
+func (h *history) ownersUnits(t *testing.T) kernel.Quantity {
 	t.Helper()
-	var own int64
+	var own kernel.Quantity
+	add := func(side execution.Side, n kernel.Quantity) {
+		if side == execution.SideSell {
+			own = own.Sub(n)
+			return
+		}
+		own = own.Add(n)
+	}
 	trades := h.broker.ManualTrades()
 	for i := range trades {
-		n, err := strconv.ParseInt(trades[i].Quantity.String(), 10, 64)
-		noErr(t, "the owner's units", err)
-		own += n
+		add(trades[i].Side, trades[i].Quantity)
+	}
+	for _, id := range h.direct {
+		o, err := h.broker.Status(id)
+		noErr(t, "the direct order", err)
+		add(o.Side, o.Filled)
 	}
 	return own
 }
@@ -362,8 +415,11 @@ func (h *history) reapprove(t *testing.T) {
 		if r := h.get(t, id); r.Fief.State != fiefs.StateSuspended {
 			continue
 		}
-		_, err := h.replica.ledger.Reapprove(t.Context(), id, &fiefs.Reactivation{Approval: newApproval()})
+		err := h.approveAgain(t, id)
 		h.notef("%s: %v", id, err)
+		if errors.Is(err, executionapp.ErrByHandNotNamed) {
+			t.Errorf("approving %s again: %v, though all that was settled by hand was named", id, err)
+		}
 	}
 }
 
@@ -398,6 +454,8 @@ func (h *history) breakSomething(*testing.T) {
 		h.broker.RejectNext,
 		func() { h.replicas[0].gatewayStore.fail("End") },
 		func() { h.replicas[0].gatewayStore.fail("Booked") },
+		func() { h.outbox.fails = "fief.suspend" },
+		func() { h.outbox.fails = "" },
 		func() { h.sources.down = "audit" },
 		func() { h.sources.down = "" },
 	}
@@ -424,9 +482,74 @@ func (h *history) killAll(t *testing.T) {
 	h.notef("%v", h.halts()["kill"](t.Context()))
 }
 
-func (h *history) ownerBuys(t *testing.T) {
+// tradeUnreported has somebody trade at the broker directly, which the broker never
+// reports.
+func (h *history) tradeUnreported(t *testing.T) {
 	t.Helper()
-	h.ownerTrades(t, execution.SideBuy, 1+h.rng.Int64N(5))
+	h.unheardTrade(t, h.directSide(), 1)
+}
+
+// tradeMisreported has somebody trade at the broker directly, which the broker reports as
+// a fill of an order of ours.
+func (h *history) tradeMisreported(t *testing.T) {
+	t.Helper()
+	if len(h.sent) == 0 {
+		return
+	}
+	p, err := h.gatewayStore.Intent(t.Context(), h.sent[h.rng.IntN(len(h.sent))])
+	noErr(t, "reading the intent", err)
+	h.misreports++
+	id := fiefs.FillID(fmt.Sprintf("misreported-%d", h.misreports))
+	h.misreported(t, ref(p.Intent.Fief, string(p.Intent.ID)), id, h.directSide(), 1)
+	h.notef("%s for %s", id, p.Intent.ID)
+}
+
+// answerOne has the owner say of a kept fill that it isn't the fief's, which only a trade
+// made directly is.
+func (h *history) answerOne(t *testing.T) {
+	t.Helper()
+	fief := []fiefs.ID{"fief-1", "fief-2"}[h.rng.IntN(2)]
+	kept, err := h.gatewayStore.Unresolved(t.Context(), fief)
+	noErr(t, "the kept fills", err)
+	if len(kept) == 0 {
+		return
+	}
+	name := &kept[h.rng.IntN(len(kept))]
+	if !strings.HasPrefix(string(name.Fill), "misreported-") {
+		t.Errorf("%s is kept for %s, though the broker reported it right", name.Fill, fief)
+		return
+	}
+	got := h.answers(t, fief, name)
+	if !got.Booked || got.Repeated || got.Waits {
+		t.Errorf("answering for %s: %+v, want it booked", name.Fill, got)
+	}
+	h.answered++
+	h.notef("%s isn't %s's", name.Fill, fief)
+}
+
+// directSide returns the side of a trade made directly: a buy, or a sale if the account
+// has units to sell.
+func (h *history) directSide() execution.Side {
+	if h.broker.Units(h.in).Sign() > 0 && h.rng.IntN(3) == 0 {
+		return execution.SideSell
+	}
+	return execution.SideBuy
+}
+
+// tradeDirectly has somebody make an order at the broker directly, which fills at once or
+// stays open for fillOne.
+func (h *history) tradeDirectly(t *testing.T) {
+	t.Helper()
+	side, n := h.directSide(), 1+h.rng.Int64N(5)
+	id, err := h.conn.Direct(h.in, side, quantity(n), zloty(t, "100"))
+	h.notef("%s of %d directly: %s, %v", side, n, id, err)
+	if err != nil {
+		return
+	}
+	h.direct = append(h.direct, id)
+	if h.rng.IntN(3) > 0 {
+		h.brokerFills(t, id, n)
+	}
 }
 
 // wantBounds fails the test if the broker has two orders for one intent or one
@@ -474,12 +597,18 @@ func (h *history) wantHeld(t *testing.T) {
 	}
 }
 
-// settleDown ends the faults, and lets everything come through.
+// settleDown notes what the history had, and lets everything come through.
 func (h *history) settleDown(t *testing.T) {
 	t.Helper()
 	filled := one[int](t, h.ledgerFixture, "SELECT count(*) FROM execution.fill")
-	h.did = append(h.did, fmt.Sprintf("settling down, with %d orders sent, %d fills booked and %d orders settled by the owner", len(h.sent), filled, h.settled))
+	h.did = append(h.did, fmt.Sprintf("settling down, with %d orders sent, %d fills booked, %d orders settled and %d fills answered for by the owner", len(h.sent), filled, h.settled, h.answered))
 	t.Log(h.did[len(h.did)-1])
+	h.quieten(t)
+}
+
+// quieten ends the faults, and has the gateway run until everything has come through.
+func (h *history) quieten(t *testing.T) {
+	t.Helper()
 	h.conn.Reconnect()
 	h.conn.Land()
 	h.conn.Release()
@@ -488,7 +617,7 @@ func (h *history) settleDown(t *testing.T) {
 	h.conn.Deafen(false)
 	h.thaw()
 	h.replicas[0].gatewayStore.fail()
-	h.sources.down = ""
+	h.sources.down, h.outbox.fails = "", ""
 	for range 30 {
 		h.clock.pass(10 * time.Second)
 		if err := h.gateway.Run(t.Context()); err != nil {
@@ -522,13 +651,40 @@ func (h *history) wantAgreement(t *testing.T) {
 	for _, id := range h.sent {
 		held = held.Add(h.wantSame(t, id, suspended))
 	}
-	bought := h.broker.ManualTrades()
-	for i := range bought {
-		held = held.Add(bought[i].Quantity)
+	if has := h.broker.Units(h.in); !has.Equal(held.Add(h.ownersUnits(t))) {
+		t.Errorf("the account holds %s units, the fiefs %s, and %s were traded directly", has, held, h.ownersUnits(t))
 	}
-	if has := h.broker.Units(h.in); !has.Equal(held) {
-		t.Errorf("the account holds %s units, and the fiefs and the owner %s", has, held)
+	h.wantExact(t, latest.Last.Findings)
+}
+
+// wantExact fails the test if the account has other units or cash than its ledger and the
+// comparison that found the findings says nothing of the account or of an order.
+func (h *history) wantExact(t *testing.T, findings []execution.Finding) {
+	t.Helper()
+	for i := range findings {
+		if findings[i].Kind != execution.DiffDirectOrder {
+			return
+		}
 	}
+	cash := decimal(t, one[string](t, h.ledgerFixture, `SELECT coalesce(sum(change), 0)::text FROM (
+		SELECT CASE i.side WHEN 'buy' THEN -1 ELSE 1 END * f.units * f.price - f.fee FROM execution.fill f JOIN execution.intent i ON i.intent_id = f.intent_id
+		UNION ALL SELECT CASE side WHEN 'buy' THEN -1 ELSE 1 END * units * price - fee FROM execution.outside_fill
+		) AS booked (change)`)).Add(h.besides)
+	units := h.ledgersUnits(t)
+	if has := h.broker.Cash().Amount(); !has.Equal(cash) {
+		t.Errorf("the account has %s of cash and its ledger %s, and nothing was found", has, cash)
+	}
+	if has := h.broker.Units(h.in).Decimal(); !has.Equal(units) {
+		t.Errorf("the account has %s units and its ledger %s, and nothing was found", has, units)
+	}
+}
+
+// ledgersUnits returns how many units the account has by its ledger.
+func (h *history) ledgersUnits(t *testing.T) kernel.Decimal {
+	t.Helper()
+	return decimal(t, one[string](t, h.ledgerFixture, `SELECT coalesce(sum(change), 0)::text FROM (
+		SELECT CASE i.side WHEN 'buy' THEN 1 ELSE -1 END * f.units FROM execution.fill f JOIN execution.intent i ON i.intent_id = f.intent_id
+		UNION ALL SELECT CASE side WHEN 'buy' THEN 1 ELSE -1 END * units FROM execution.outside_fill) AS booked (change)`)).Add(kernel.NewDecimal(h.besidesUnits, 0))
 }
 
 // wantSame fails the test unless the intent's order is at the broker what it is in

@@ -217,7 +217,8 @@ func (cm *Commands) needs(ctx context.Context, c Caller) (Card, error) {
 		Link:  &Link{Href: cm.links.Inbox(), Text: "Open the Inbox (" + strconv.Itoa(n) + ")"},
 	}
 	if n == 0 {
-		card.Title, card.Text = "Nothing needs you", "No check has found anything new for you to look at."
+		// The read API doesn't tell of approval requests that wait (D-244), so this speaks of the checks alone.
+		card.Title, card.Text = "No check needs you", "The checks have found nothing new for you to look at."
 	}
 	for i, it := range resp.Msg.GetItems() {
 		if i == answerRows {

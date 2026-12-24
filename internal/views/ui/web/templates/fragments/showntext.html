@@ -1,0 +1,2 @@
+{{define "shown-text"}}<span class="shown-text">{{range .}}<span class="shown-line" dir="auto">{{range .}}{{if .Mark}}<span class="shown-sign" title="{{.Mark}}">{{.Text}}</span>{{else}}{{.Text}}{{end}}{{end}}</span>{{end}}</span>{{end}}
+{{define "shown-id"}}<span class="shown-text mono ident">{{.}}</span>{{end}}

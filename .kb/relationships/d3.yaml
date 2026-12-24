@@ -1721,3 +1721,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b138986f9520
+  - type: covered_by
+    from: SYM-approval-views-ui-showntext-showntext
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:55:30.999Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-071806d8b7dc
+  - type: implements
+    from: SYM-approval-views-ui-showntext-showntext
+    to: REQ-ui-approval-foreign-text-marked
+    created_at: 2026-12-24T11:55:31.050Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3fce89c55a9a
+  - type: covered_by
+    from: SYM-approval-fiefs-app-asking-asking-leasechange
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:41:36.839Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ecbb63908eed
+  - type: implements
+    from: SYM-approval-fiefs-app-asking-asking-leasechange
+    to: REQ-fiefs-asked-change-exact
+    created_at: 2026-12-24T14:41:37.007Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ed612ba97b0

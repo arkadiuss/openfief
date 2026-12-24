@@ -106,6 +106,17 @@ func (s *Store) InTx(ctx context.Context, fn func(ctx context.Context) error) er
 	})
 }
 
+// InTxWaiting is InTx with no statement waiting longer than wait for a lock, whatever the
+// connection or the transaction around it says.
+func (s *Store) InTxWaiting(ctx context.Context, wait time.Duration, fn func(ctx context.Context) error) error {
+	return s.inTx(ctx, s.db, func(ctx context.Context) error {
+		if _, err := s.db.Exec(ctx, "SELECT set_config('lock_timeout', $1, true)", milliseconds(wait)); err != nil {
+			return fmt.Errorf("setting the timeout: %w", err)
+		}
+		return fn(ctx)
+	})
+}
+
 // milliseconds returns d as PostgreSQL's timeouts take it.
 func milliseconds(d time.Duration) string { return strconv.FormatInt(d.Milliseconds(), 10) }
 
@@ -238,7 +249,8 @@ func (s *Store) Stop(ctx context.Context, id fiefs.ID, why fiefs.Suspension, at 
 	changed := tag.RowsAffected() == 1
 	if !changed && why == fiefs.SuspensionKill {
 		tag, err = s.db.Exec(ctx, `
-			UPDATE fiefs.fief SET version = version + 1, state = 'proposed', voided = $2, mode = '', gains = '', ceiling = NULL, drawdown_limit = 0, changed_at = $3
+			UPDATE fiefs.fief SET version = version + 1, state = 'proposed', voided = $2, mode = '', gains = '', ceiling = NULL, drawdown_limit = 0,
+				thesis_version = NULL, thesis_sha256 = NULL, changed_at = $3
 			WHERE fief_id = $1 AND state = 'approved'`, string(id), string(fiefs.VoidingKill), at)
 		if err != nil {
 			return "", false, fmt.Errorf("voiding the fief's approval: %w", err)

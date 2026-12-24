@@ -33,6 +33,10 @@ type ApprovalPage struct {
 	Next identity.ApprovalCursor
 }
 
+// ServesApprovals reports whether the owner's side serves any kind of approval
+// (WithApprovalKinds).
+func (a *Auth) ServesApprovals() bool { return len(a.kinds) > 0 }
+
 // ListApprovals returns the page of up to size approvals after the cursor after
 // that the owner can still do something about, for an owner session (D-244): the
 // open ones, to decide on, and those approved and not used yet, to withdraw. It
@@ -331,7 +335,8 @@ func (a *Auth) approvalRefused(ctx context.Context, s *identity.Session, id iden
 // approvalSpent returns what became of the approval id after err, for which its
 // good signature signed was dropped: err, after entering in the audit log that the
 // signature was spent and changed nothing. The entry is written even when the
-// owner's browser gave up.
+// owner's browser gave up. It waits for no longer than ownerPatience on any path, also
+// for whoever writes to the audit log at that moment (LongestTaking).
 //
 // But err may be that the database's answer to the commit got lost, and the
 // approval stands. So the approval is read back first, once whatever is still
@@ -340,9 +345,9 @@ func (a *Auth) approvalRefused(ctx context.Context, s *identity.Session, id iden
 func (a *Auth) approvalSpent(ctx context.Context, s *identity.Session, id identity.ApprovalID, signed *signedApproval, err error) (FinishedApproval, error) {
 	ctx = context.WithoutCancel(ctx)
 	var given *identity.Approval
-	auditErr := within(ctx, a.store, func(ctx context.Context) error {
+	auditErr := a.briefly(ctx, func(ctx context.Context) error {
 		if !errors.Is(err, ErrTakerTimeout) { // that one is never kept, and its transaction may hold the approval still
-			stored, readErr := a.holdBriefly(ctx, id)
+			stored, readErr := a.hold(ctx, id)
 			if readErr != nil {
 				return readErr
 			}
@@ -362,12 +367,8 @@ func (a *Auth) approvalSpent(ctx context.Context, s *identity.Session, id identi
 	return FinishedApproval{}, err
 }
 
-// holdBriefly returns the approval id, held until the transaction ctx carries
-// ends, waiting for no longer than the owner does for a context.
-func (a *Auth) holdBriefly(ctx context.Context, id identity.ApprovalID) (identity.Approval, error) {
-	if err := a.store.LimitTransaction(ctx, ownerPatience); err != nil {
-		return identity.Approval{}, fmt.Errorf("limiting the transaction: %w", err)
-	}
+// hold returns the approval id, held until the transaction ctx carries ends.
+func (a *Auth) hold(ctx context.Context, id identity.ApprovalID) (identity.Approval, error) {
 	stored, err := a.store.HoldApproval(ctx, id)
 	if err != nil {
 		return identity.Approval{}, fmt.Errorf("reading approval %s back: %w", id, err)
@@ -385,7 +386,9 @@ func (a *Auth) recordNotTaken(ctx context.Context, s *identity.Session, id ident
 // DenyApproval denies the open request id in the owner session of token on the
 // allowed origin text, and then has the context that asked let go of what it
 // held for it. The denial stands whether it does or not (ApprovalEnder), also for
-// a kind the core doesn't serve. It needs no passkey: a denial only keeps things
+// a kind that was removed from the configuration: what that one's context holds stays
+// held, and the end owed, until the core serves the kind again. The UI reaches this only
+// while the core serves some kind (ServesApprovals). It needs no passkey: a denial only keeps things
 // as they are.
 func (a *Auth) DenyApproval(ctx context.Context, origin, token string, id identity.ApprovalID) (identity.Approval, error) {
 	_, s, err := a.sessionOn(ctx, origin, token, identity.SessionScopeOwner)
