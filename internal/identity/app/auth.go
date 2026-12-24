@@ -480,7 +480,7 @@ func (a *Auth) issueSession(ctx context.Context, got *Authenticated, o identity.
 	if s, err = signedIn(&s, got); err != nil {
 		return NewSession{}, fmt.Errorf("issuing a session: %w", err)
 	}
-	err = within(ctx, a.store, func(ctx context.Context) error {
+	err = a.briefly(ctx, func(ctx context.Context) error {
 		if got.by != nil {
 			if useErr := a.usePasskey(ctx, got.by); useErr != nil {
 				return useErr

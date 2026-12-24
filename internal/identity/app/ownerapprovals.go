@@ -235,7 +235,7 @@ func (a *Auth) storeApproval(ctx context.Context, s *identity.Session, stored *i
 		return fmt.Errorf("%w: %w", ErrApprovalNotOpen, err)
 	}
 	signed.approval = next
-	if err = within(ctx, a.store, func(ctx context.Context) error { return a.holdSigner(ctx, s, signed.by) }); err != nil {
+	if err = a.briefly(ctx, func(ctx context.Context) error { return a.holdSigner(ctx, s, signed.by) }); err != nil {
 		return approvalNotSigned(err)
 	}
 	if a.kinds[stored.Request.Item.Kind].Taker == nil {

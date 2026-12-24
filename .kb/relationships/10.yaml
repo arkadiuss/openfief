@@ -1448,3 +1448,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-317183fbf52b
+  - type: covered_by
+    from: SYM-identity-postgres-auth-store-revoke-sessions
+    to: TEST-identity-unused-links-postgres
+    created_at: 2026-12-24T05:23:04.671Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7db9068423d
+  - type: implements
+    from: SYM-identity-postgres-auth-store-revoke-sessions
+    to: REQ-identity-sign-out-ends-sign-ins
+    created_at: 2026-12-24T05:23:04.731Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d423288ce0b8

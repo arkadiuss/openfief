@@ -180,7 +180,7 @@ func (a *Auth) FinishPasskeyEnrollment(ctx context.Context, origin, token, cerem
 		return identity.Passkey{}, err
 	}
 	p.CreatedAt = a.nowSecond()
-	err = within(ctx, a.store, func(ctx context.Context) error {
+	err = a.briefly(ctx, func(ctx context.Context) error {
 		if useErr := a.useSigner(ctx, &s, by); useErr != nil {
 			return useErr
 		}
@@ -288,7 +288,7 @@ func (a *Auth) FinishEnrollmentLink(ctx context.Context, origin, token, ceremony
 	}
 	code.SignedBy = by.used.CredentialID
 	var out EnrollmentLink
-	err = within(ctx, a.store, func(ctx context.Context) error {
+	err = a.briefly(ctx, func(ctx context.Context) error {
 		if useErr := a.useSigner(ctx, &s, by); useErr != nil {
 			return useErr
 		}

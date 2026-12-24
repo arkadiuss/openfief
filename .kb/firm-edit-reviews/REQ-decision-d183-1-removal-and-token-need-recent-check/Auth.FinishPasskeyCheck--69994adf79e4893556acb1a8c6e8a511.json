@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/app/passkeys.go",
   "symbol": "Auth.FinishPasskeyCheck",
   "verdict": "keeps",
-  "note": "The check is recorded on the session as before; the passkey's use is now stored in the same transaction, and a passkey removed meanwhile gives no check. Agent's review, not shown to the author.",
+  "note": "The database now ends the transaction that records the check after five seconds. What a check needs, how long it counts and which actions ask for it are unchanged. Agent's review, not shown to the author.",
   "statementHash": "sha256:0ebb7b76904c7f73ac92bbed5d36b3f34466e32688cb40383c0c0754833f8a5f",
-  "codeHash": "sha256:638b139e40476e9fe1193dc7ee25d73189cbbb3726bbacc96aca5fb9535fc041",
+  "codeHash": "sha256:8260d57d55720fe3184f5cb477e3108f068c4bfd22b0c9683080b53fd14f9d91",
   "startLine": 343,
   "endLine": 369,
-  "recordedAt": "2026-12-24T02:43:05.363Z"
+  "recordedAt": "2026-12-24T05:27:52.025Z"
 }

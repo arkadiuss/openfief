@@ -1294,3 +1294,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e85d534ac82a
+  - type: executable_for
+    from: SYM-approval-identity-postgres-enrollmentlinks-test-testsigninasitisshutout
+    to: TEST-identity-unused-links-postgres
+    created_at: 2026-12-24T05:22:33.911Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-908f8c80c238

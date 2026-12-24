@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/app/enrollment.go",
   "symbol": "Auth.FinishEnrollmentLink",
   "verdict": "keeps",
-  "note": "The link is still issued only after the signature was verified; the only change keeps the signing passkey's ID on it. Agent's review, not shown to the author.",
+  "note": "The database now ends the transaction that issues the link after five seconds. The signature, what it covers and the hosts a link may name are unchanged, and nothing is issued without it. Agent's review, not shown to the author.",
   "statementHash": "sha256:b7f6bd19e97367fe0b61e80a6d99881607430699404008841c1f0bf7c033b522",
-  "codeHash": "sha256:d8f826bd1e446f4202bb71431f0010acc3f7e34d172b8f44f5f7bb6e42b5291d",
+  "codeHash": "sha256:970f769b8292a59acdd7f639fc02ae396a5c585f5c3012ec891dc010e9786275",
   "startLine": 257,
   "endLine": 303,
-  "recordedAt": "2026-12-24T02:43:05.363Z"
+  "recordedAt": "2026-12-24T05:27:52.025Z"
 }

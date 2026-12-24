@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"errors"
+	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -81,77 +82,160 @@ func TestLinkIssuedAsItsPasskeyGoes(t *testing.T) {
 	}
 }
 
-// TestLoginAsItsPasskeyGoes has the second passkey sign in at the moment the
-// owner removes it: the session is stored just before, so the removal, which
-// waited for it, ends it (review finding 11).
-func TestLoginAsItsPasskeyGoes(t *testing.T) {
-	t.Parallel()
-	w := newApprovalWorld(t)
-	dev, p := w.secondKey(t)
-	st, err := w.auth.BeginLogin(t.Context(), localUI)
-	must(t, "BeginLogin", err)
+// signIns are the ways in the owner has, each prepared to its last step: with the
+// second passkey dev, and with a link that enrolls a third.
+func signIns(t *testing.T, w *approvalWorld, dev *virtual.Authenticator) map[string]func(ctx context.Context) (string, error) {
+	t.Helper()
 	by := w.owner()
 	by.dev = dev
+	st, err := w.auth.BeginLogin(t.Context(), localUI)
+	must(t, "BeginLogin", err)
 	proof := by.sign(t, &st)
-	release := w.holdChain(t)
-	defer release()
-	var ns app.NewSession
-	in, out := make(chan error, 1), make(chan error, 1)
-	go func() {
-		var loginErr error
-		ns, loginErr = w.auth.Login(t.Context(), w.auth.Passkey(), localUI, proof)
-		in <- loginErr
-	}()
-	w.awaitBlocked(t)
-	go func() { out <- shutOuts(w, &p)["removing the passkey"](t.Context()) }()
-	w.awaitWaiting(t, 2)
-	release()
-	if err := errors.Join(<-in, <-out); err != nil {
-		t.Fatalf("signing in and removing the passkey: %v", err)
+	link := w.owner().signedLink(t, app.NewLink{})
+	issued, err := w.auth.FinishEnrollmentLink(t.Context(), localUI, w.session, link.CeremonyID, link.Credential)
+	must(t, "FinishEnrollmentLink", err)
+	_, code, _ := strings.Cut(issued.URL, "#code=")
+	if st, err = w.auth.BeginRegistration(t.Context(), localUI, app.RegistrationGrant{EnrollmentCode: code}); err != nil {
+		t.Fatalf("BeginRegistration: %v", err)
 	}
-	if _, _, err := w.auth.WhoAmI(t.Context(), localUI, ns.Token); !errors.Is(err, identity.ErrSessionRevoked) {
-		t.Errorf("a session of the removed passkey = %v, want %v", err, identity.ErrSessionRevoked)
+	made, err := newVirtual(t).Create(st.Options, localUI)
+	must(t, "Create", err)
+	return map[string]func(ctx context.Context) (string, error){
+		"a login": func(ctx context.Context) (string, error) {
+			ns, err := w.auth.Login(ctx, w.auth.Passkey(), localUI, proof)
+			return ns.Token, wrap(err)
+		},
+		"a link": func(ctx context.Context) (string, error) {
+			r, err := w.auth.FinishRegistration(ctx, localUI, st.CeremonyID, made, "third")
+			if err != nil {
+				return "", wrap(err)
+			}
+			return r.Session.Token, nil
+		},
 	}
 }
 
-// TestLinkUsedAsAPasskeyGoes has a link used up while the owner removes a
-// passkey. The removal waits for it, and neither waits for the other in a circle:
-// using a code comes before storing the passkey it makes, and a removal holds the
-// passkeys as it cancels codes.
-func TestLinkUsedAsAPasskeyGoes(t *testing.T) {
+// TestSignInAsItIsShutOut has somebody sign in at the moment the owner shuts them
+// out: the session is stored but not committed, so what the owner did can't see
+// it. It waits for it, and then ends it.
+func TestSignInAsItIsShutOut(t *testing.T) {
 	t.Parallel()
-	w := newApprovalWorld(t)
-	_, p := w.secondKey(t)
-	proof := w.owner().signedLink(t, app.NewLink{})
-	_, err := w.auth.FinishEnrollmentLink(t.Context(), localUI, w.session, proof.CeremonyID, proof.Credential)
-	must(t, "FinishEnrollmentLink", err)
-	code := w.pending(t)[0]
+	for _, tt := range []struct{ in, out string }{
+		{"a login", "removing the passkey"},
+		{"a login", "signing out everywhere"},
+		{"a link", "signing out everywhere"},
+	} {
+		t.Run(tt.in+", "+tt.out, func(t *testing.T) {
+			t.Parallel()
+			w := newApprovalWorld(t)
+			dev, p := w.secondKey(t)
+			signIn := signIns(t, w, dev)[tt.in]
+			release := w.holdChain(t)
+			defer release()
+			var token string
+			in, out := make(chan error, 1), make(chan error, 1)
+			go func() {
+				var err error
+				token, err = signIn(t.Context())
+				in <- err
+			}()
+			w.awaitBlocked(t)
+			go func() { out <- shutOuts(w, &p)[tt.out](t.Context()) }()
+			w.awaitWaiting(t, 2)
+			release()
+			if err := errors.Join(<-in, <-out); err != nil {
+				t.Fatalf("%s and %s: %v", tt.in, tt.out, err)
+			}
+			if _, _, err := w.auth.WhoAmI(t.Context(), localUI, token); !errors.Is(err, identity.ErrSessionRevoked) {
+				t.Errorf("the session of %s after %s = %v, want %v", tt.in, tt.out, err, identity.ErrSessionRevoked)
+			}
+		})
+	}
+}
+
+// errSignedIn reports a sign-in that went through where it can't.
+var errSignedIn = errors.New("it signed in with the audit log held")
+
+// TestSignInThatHangs has a sign-in that can't commit: it gives up by itself, and
+// with it the locks that whoever shuts it out waits for.
+func TestSignInThatHangs(t *testing.T) {
+	t.Parallel()
+	for _, name := range []string{"a login", "a link"} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			w := newApprovalWorld(t)
+			dev, _ := w.secondKey(t)
+			signIn := signIns(t, w, dev)[name]
+			defer w.holdChain(t)()
+			w.within(t, name+" that can't commit", func(ctx context.Context) error {
+				if _, err := signIn(ctx); err == nil {
+					return errSignedIn
+				}
+				return wrap(ctx.Err())
+			})
+		})
+	}
+}
+
+// TestLinkUsedAsItsOwnerShutsOut has a link used up while the owner removes a
+// passkey or signs out everywhere. The owner waits for it, and neither waits for
+// the other in a circle: using a code comes before storing the passkey and the
+// session it makes, and the owner holds both tables as it cancels codes.
+func TestLinkUsedAsItsOwnerShutsOut(t *testing.T) {
+	t.Parallel()
+	for _, name := range []string{"removing the passkey", "signing out everywhere"} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			w := newApprovalWorld(t)
+			_, p := w.secondKey(t)
+			proof := w.owner().signedLink(t, app.NewLink{})
+			_, err := w.auth.FinishEnrollmentLink(t.Context(), localUI, w.session, proof.CeremonyID, proof.Credential)
+			must(t, "FinishEnrollmentLink", err)
+			code := w.pending(t)[0]
+			used, out := make(chan error, 1), make(chan error, 1)
+			inside, held := make(chan struct{}), make(chan struct{})
+			release := sync.OnceFunc(func() { close(held) })
+			defer release()
+			go func() {
+				used <- w.store.Atomically(t.Context(), func(ctx context.Context) error {
+					useErr := w.store.UseEnrollmentCode(ctx, code.ID, w.clock())
+					close(inside)
+					<-held
+					return errors.Join(useErr, w.enrollThird(ctx))
+				})
+			}()
+			<-inside
+			go func() { out <- shutOuts(w, &p)[name](t.Context()) }()
+			w.awaitBlocked(t)
+			release()
+			if err := errors.Join(<-used, <-out); err != nil {
+				t.Errorf("using a link while %s: %v", name, err)
+			}
+			if got, _, err := w.store.EnrollmentCode(t.Context(), code.ID); err != nil || got.UsedAt.IsZero() || !got.CancelledAt.IsZero() {
+				t.Errorf("the link = %+v, %v; want it used", got, err)
+			}
+		})
+	}
+}
+
+// enrollThird stores the passkey a used link makes and the session it signs in.
+func (w *approvalWorld) enrollThird(ctx context.Context) error {
 	third := identity.Passkey{
 		CredentialID: []byte("third"), RPID: "localhost", Name: "third", PublicKey: []byte{1}, AttestationType: "none",
 		AttestationFormat: "none", AAGUID: make([]byte, 16), CreatedAt: w.clock(),
 	}
-	used, out := make(chan error, 1), make(chan error, 1)
-	inside, held := make(chan struct{}), make(chan struct{})
-	release := sync.OnceFunc(func() { close(held) })
-	defer release()
-	go func() {
-		used <- w.store.Atomically(t.Context(), func(ctx context.Context) error {
-			useErr := w.store.UseEnrollmentCode(ctx, code.ID, w.clock())
-			close(inside)
-			<-held
-			return errors.Join(useErr, w.store.SavePasskey(ctx, &third))
-		})
-	}()
-	<-inside
-	go func() { out <- shutOuts(w, &p)["removing the passkey"](t.Context()) }()
-	w.awaitBlocked(t)
-	release()
-	if err := errors.Join(<-used, <-out); err != nil {
-		t.Errorf("using a link as a passkey is removed: %v", err)
+	if err := w.store.SavePasskey(ctx, &third); err != nil {
+		return wrap(err)
 	}
-	if got, _, err := w.store.EnrollmentCode(t.Context(), code.ID); err != nil || got.UsedAt.IsZero() || !got.CancelledAt.IsZero() {
-		t.Errorf("the link = %+v, %v; want it used", got, err)
+	s, err := identity.NewSession("0123456789abcdef", identity.AuthenticatorPasskey, identity.SessionScopeOwner, "localhost",
+		w.clock(), identity.DefaultSessionPolicy())
+	if err != nil {
+		return wrap(err)
 	}
+	if s, err = s.SignedInWithPasskey(third.CredentialID); err != nil {
+		return wrap(err)
+	}
+	return wrap(w.store.SaveSession(ctx, &s, identity.HashKey([]byte("key"))))
 }
 
 // TestLinkStoredWithItsSigner checks that a link comes back with the passkey that

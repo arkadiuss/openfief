@@ -128604,6 +128604,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-identity-auth-postgres
+      - type: covered_by
+        target: TEST-identity-unused-links-postgres
+      - type: implements
+        target: REQ-identity-sign-out-ends-sign-ins
       - type: implements
         target: REQ-identity-sign-out-everywhere
   - id: SYM-identity-postgres-auth-store-passkey-check-session
@@ -290475,28 +290479,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-identity-unused-links-postgres
-  - id: SYM-approval-identity-postgres-enrollmentlinks-test-testloginasitspasskeygoes
-    title: TestLoginAsItsPasskeyGoes
-    status: active
-    sourceFile: internal/identity/postgres/enrollmentlinks_test.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
-      recorded_at: 2026-12-24T02:12:10.104Z
-    relationships:
-      - type: executable_for
-        target: TEST-identity-unused-links-postgres
-  - id: SYM-approval-identity-postgres-enrollmentlinks-test-testlinkusedasapasskeygoes
-    title: TestLinkUsedAsAPasskeyGoes
-    status: active
-    sourceFile: internal/identity/postgres/enrollmentlinks_test.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
-      recorded_at: 2026-12-24T02:12:22.169Z
-    relationships:
-      - type: executable_for
-        target: TEST-identity-unused-links-postgres
   - id: SYM-approval-identity-postgres-enrollmentlinks-test-testlinkstoredwithitssigner
     title: TestLinkStoredWithItsSigner
     status: active
@@ -293321,3 +293303,83 @@ symbols:
         target: TEST-core-budget-ledger
       - type: implements
         target: REQ-execution-kept-fill-holds-back
+  - id: SYM-approval-identity-postgres-enrollmentlinks-test-signins
+    title: signIns
+    status: active
+    sourceFile: internal/identity/postgres/enrollmentlinks_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T05:22:24.820Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-unused-links-postgres
+  - id: SYM-approval-identity-postgres-enrollmentlinks-test-testsigninasitisshutout
+    title: TestSignInAsItIsShutOut
+    status: active
+    sourceFile: internal/identity/postgres/enrollmentlinks_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T05:22:30.804Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-unused-links-postgres
+  - id: SYM-approval-identity-postgres-enrollmentlinks-test-testsigninthathangs
+    title: TestSignInThatHangs
+    status: active
+    sourceFile: internal/identity/postgres/enrollmentlinks_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T05:22:36.488Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-unused-links-postgres
+  - id: SYM-approval-identity-postgres-enrollmentlinks-test-testlinkusedasitsownershutsout
+    title: TestLinkUsedAsItsOwnerShutsOut
+    status: active
+    sourceFile: internal/identity/postgres/enrollmentlinks_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T05:22:42.405Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-unused-links-postgres
+  - id: SYM-approval-identity-postgres-enrollmentlinks-test-approvalworld-enrollthird
+    title: approvalWorld.enrollThird
+    status: active
+    sourceFile: internal/identity/postgres/enrollmentlinks_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T05:22:48.386Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-unused-links-postgres
+  - id: SYM-approval-identity-app-audit-auth-briefly
+    title: Auth.briefly
+    status: active
+    sourceFile: internal/identity/app/audit.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T05:22:54.434Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-unused-links-postgres
+      - type: implements
+        target: REQ-identity-sign-out-ends-sign-ins
+  - id: SYM-approval-identity-connectapi-handler-test-sessionstore-limittransaction
+    title: sessionStore.LimitTransaction
+    status: active
+    sourceFile: internal/identity/connectapi/handler_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T05:23:08.051Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-connectapi

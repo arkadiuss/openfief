@@ -1203,13 +1203,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e0072389e6cd
-  - type: executable_for
-    from: SYM-approval-identity-postgres-enrollmentlinks-test-testloginasitspasskeygoes
-    to: TEST-identity-unused-links-postgres
-    created_at: 2026-12-24T02:12:17.064Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5844cfbf3b45
   - type: covered_by
     from: SYM-approval-identity-app-approvaltries-callbacks-giveup
     to: TEST-identity-callbacks-app

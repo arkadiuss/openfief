@@ -1469,3 +1469,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-463e2022cb4c
+  - type: executable_for
+    from: SYM-approval-identity-postgres-enrollmentlinks-test-approvalworld-enrollthird
+    to: TEST-identity-unused-links-postgres
+    created_at: 2026-12-24T05:22:51.656Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3383789f29d0

@@ -1525,3 +1525,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-45859697bb94
+  - type: covered_by
+    from: SYM-approval-identity-app-audit-auth-briefly
+    to: TEST-identity-unused-links-postgres
+    created_at: 2026-12-24T05:22:57.754Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b685c55a8279
+  - type: implements
+    from: SYM-approval-identity-app-audit-auth-briefly
+    to: REQ-identity-sign-out-ends-sign-ins
+    created_at: 2026-12-24T05:22:57.807Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b7e9241147e

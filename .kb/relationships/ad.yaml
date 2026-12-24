@@ -1763,3 +1763,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b99bf61e578e
+  - type: executable_for
+    from: SYM-approval-identity-postgres-enrollmentlinks-test-signins
+    to: TEST-identity-unused-links-postgres
+    created_at: 2026-12-24T05:22:27.910Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ae9872cc5ed

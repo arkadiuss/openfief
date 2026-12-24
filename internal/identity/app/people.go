@@ -227,7 +227,7 @@ func (a *Auth) storeViewerRegistration(ctx context.Context, c *identity.Ceremony
 		out  Registered
 		made []identity.Grant
 	)
-	err := within(ctx, a.store, func(ctx context.Context) error {
+	err := a.briefly(ctx, func(ctx context.Context) error {
 		actor := identity.Actor{Kind: identity.ActorEnrollmentCode, ID: string(c.EnrollmentCode)}
 		if err := a.enrollViewerRows(ctx, c, actor, person, p); err != nil {
 			return err

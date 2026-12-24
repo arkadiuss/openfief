@@ -514,12 +514,29 @@ func (s *Store) RevokeSession(ctx context.Context, id identity.SessionID, at tim
 
 // RevokeSessions revokes, as of at, every session not revoked yet, and
 // returns how many it revoked.
+//
+// A session that a login or a link stored and has not committed can't be seen, so
+// this waits for whoever is changing sessions first, and nobody new gets in before
+// it ends. It locks the passkeys before the sessions, the order every sign-in and
+// DeletePasskey take them in: a link in use holds its code by then, which signing
+// out everywhere goes on to cancel, and stores its session last.
 func (s *Store) RevokeSessions(ctx context.Context, at time.Time) (int, error) {
-	tag, err := s.db(ctx).Exec(ctx, `UPDATE identity.sessions SET revoked_at = GREATEST($1, created_at) WHERE revoked_at IS NULL`, at)
+	var revoked int
+	err := s.Atomically(ctx, func(ctx context.Context) error {
+		if _, err := s.db(ctx).Exec(ctx, `LOCK TABLE identity.passkeys, identity.sessions IN SHARE ROW EXCLUSIVE MODE`); err != nil {
+			return fmt.Errorf("waiting for the sessions being stored: %w", err)
+		}
+		tag, err := s.db(ctx).Exec(ctx, `UPDATE identity.sessions SET revoked_at = GREATEST($1, created_at) WHERE revoked_at IS NULL`, at)
+		if err != nil {
+			return fmt.Errorf("ending them: %w", err)
+		}
+		revoked = int(tag.RowsAffected())
+		return nil
+	})
 	if err != nil {
 		return 0, fmt.Errorf("revoking every session: %w", err)
 	}
-	return int(tag.RowsAffected()), nil
+	return revoked, nil
 }
 
 // PasskeyCheckSession stores at as the session's last passkey check, never

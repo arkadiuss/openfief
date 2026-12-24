@@ -356,7 +356,7 @@ func (a *Auth) FinishPasskeyCheck(ctx context.Context, origin, token, ceremonyID
 	if err != nil {
 		return identity.Session{}, fmt.Errorf("%w: %w", ErrForbidden, err)
 	}
-	err = within(ctx, a.store, func(ctx context.Context) error {
+	err = a.briefly(ctx, func(ctx context.Context) error {
 		if useErr := a.usePasskey(ctx, by); useErr != nil {
 			return useErr
 		}
@@ -500,7 +500,7 @@ func (a *Auth) storeRegistration(ctx context.Context, c *identity.Ceremony, owne
 		return Registered{}, fmt.Errorf("loading the enrollment code: %w", err)
 	}
 	var out Registered
-	err = within(ctx, a.store, func(ctx context.Context) error {
+	err = a.briefly(ctx, func(ctx context.Context) error {
 		actor := identity.Actor{Kind: identity.ActorEnrollmentCode, ID: string(c.EnrollmentCode)}
 		if useErr := a.useCode(ctx, c, p, actor); useErr != nil {
 			return useErr

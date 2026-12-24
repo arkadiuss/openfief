@@ -1252,3 +1252,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e54a173fadf7
+  - type: verified_by
+    from: SCEN-identity-sign-out-ends-sign-ins
+    to: TEST-identity-unused-links-postgres
+    created_at: 2026-12-24T05:22:20.988Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-01cc4ce5d9a5
