@@ -1007,3 +1007,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fa348313a47d
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-keptfills-test-ledgerfixture-wantbusyalone
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T02:56:00.160Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-698b2865acfa

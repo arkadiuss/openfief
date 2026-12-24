@@ -45,6 +45,47 @@ func withTracing(ctx context.Context, fn func() error) error {
 // session timeouts of dbTimeouts, from the environment, on every connection
 // (D-211).
 func newPool(ctx context.Context, dsn string) (*pgxpool.Pool, error) {
+	return newPoolOf(ctx, dsn, func(*pgxpool.Config) {})
+}
+
+// stoppingConns is how many connections the kills share to stop fiefs: one goes on
+// while another waits for a stuck fief.
+const stoppingConns = 2
+
+// killPools are the connections of the kills alone (fiefspg.WithKillPools): the
+// changes that wait can hold every connection of the core's pool, and a kill has to be
+// recorded all the same (D-275).
+type killPools struct {
+	// recording has one connection, to record kills and nothing else, so no kill waits
+	// for the work of another to be recorded.
+	recording *pgxpool.Pool
+	stopping  *pgxpool.Pool
+}
+
+// newKillPools connects to dsn as newPool does. The connections are opened at the
+// start, so a database that takes no more later doesn't matter, except when one is
+// due to be replaced (pgxpool.Config.MaxConnLifetime).
+func newKillPools(ctx context.Context, dsn string) (*killPools, error) {
+	recording, err := newPoolOf(ctx, dsn, func(cfg *pgxpool.Config) { cfg.MinConns, cfg.MaxConns = 1, 1 })
+	if err != nil {
+		return nil, err
+	}
+	stopping, err := newPoolOf(ctx, dsn, func(cfg *pgxpool.Config) { cfg.MinConns, cfg.MaxConns = stoppingConns, stoppingConns })
+	if err != nil {
+		recording.Close()
+		return nil, err
+	}
+	return &killPools{recording: recording, stopping: stopping}, nil
+}
+
+// Close closes both.
+func (p *killPools) Close() {
+	p.recording.Close()
+	p.stopping.Close()
+}
+
+// newPoolOf is newPool with the configuration as set leaves it.
+func newPoolOf(ctx context.Context, dsn string, set func(*pgxpool.Config)) (*pgxpool.Pool, error) {
 	timeouts, err := dbTimeoutsFromEnv(os.Getenv)
 	if err != nil {
 		return nil, fmt.Errorf("connecting: %w", err)
@@ -53,6 +94,7 @@ func newPool(ctx context.Context, dsn string) (*pgxpool.Pool, error) {
 	if err != nil {
 		return nil, err
 	}
+	set(cfg)
 	pool, err := pgxpool.NewWithConfig(ctx, cfg)
 	if err != nil {
 		return nil, fmt.Errorf("connecting: %w", err)

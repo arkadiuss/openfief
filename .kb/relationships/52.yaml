@@ -1441,3 +1441,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b45f28f91a64
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-pools-test-testchangewaitsforalockonlysolong
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T01:28:23.257Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a4e06ec3193
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-kills-test-ledgerfixture-replica
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T02:56:29.808Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a46371ed7bad

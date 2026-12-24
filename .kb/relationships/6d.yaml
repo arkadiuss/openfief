@@ -1651,3 +1651,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4dfba8e43f87
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-keptfills-test-wrongintents
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T02:56:10.086Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-911964cfe7a1
+  - type: implements
+    from: SYM-m1-execution-postgres-store-store-keptfills
+    to: REQ-execution-kept-fill-holds-back
+    created_at: 2026-12-24T02:58:04.287Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5dbdd5574dd
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-store-keptfills
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T02:58:04.307Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74bf636a08ca

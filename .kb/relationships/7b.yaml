@@ -1245,3 +1245,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-00e14b0064c4
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-nonekept
+    to: REQ-execution-kept-fill-holds-back
+    created_at: 2026-12-24T02:58:09.177Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c1094ff8c38
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-nonekept
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T02:58:09.194Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc6df16c47d2

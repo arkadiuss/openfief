@@ -1273,3 +1273,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-683e4b02ca00
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-misreported-test-testmisreportedfillstopsnootherfief
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T03:54:09.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70dc3988609f

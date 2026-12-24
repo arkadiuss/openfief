@@ -306,13 +306,22 @@ func queueDecision(b *pgx.Batch, c *app.Change) error {
 	return nil
 }
 
-// Decided reads the decision whose approval is by.
+// Decided reads the decision whose approval is by, and whether a later one of its
+// fief replaced it.
 func (s *Store) Decided(ctx context.Context, by fiefs.Approval) (*app.StoredDecision, error) {
 	out := &app.StoredDecision{Decision: app.Decision{Approval: by}}
 	var rest, currency string
+	// An approval of the fief is replaced by the next one, a lease by the next, and a
+	// mode or settings by any decision that left others.
 	err := s.db.QueryRow(ctx, `
-		SELECT d.fief_id, d.event, d.asked, COALESCE(d.top_up_rest, 0)::text, f.currency FROM fiefs.decision d JOIN fiefs.fief f USING (fief_id)
-		WHERE d.approval_ref = $1 AND d.approval_ref <> ''`, string(by)).Scan(&out.Fief, &out.Event, &out.Asked, &rest, &currency)
+		SELECT d.fief_id, d.event, d.asked, COALESCE(d.top_up_rest, 0)::text, f.currency,
+			EXISTS (SELECT FROM fiefs.decision x WHERE x.fief_id = d.fief_id AND x.decision_id > d.decision_id AND CASE
+				WHEN d.event IN ('approve', 'reapprove') THEN x.event IN ('approve', 'reapprove')
+				WHEN d.event = 'change_mode' THEN x.mode <> d.mode
+				WHEN d.event = 'change_settings' THEN (x.gains, x.ceiling, x.drawdown_limit) IS DISTINCT FROM (d.gains, d.ceiling, d.drawdown_limit)
+				ELSE x.event = d.event END)
+		FROM fiefs.decision d JOIN fiefs.fief f USING (fief_id)
+		WHERE d.approval_ref = $1 AND d.approval_ref <> ''`, string(by)).Scan(&out.Fief, &out.Event, &out.Asked, &rest, &currency, &out.Replaced)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return nil, nil //nolint:nilnil // the port says nil for none
 	}

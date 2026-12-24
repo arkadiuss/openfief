@@ -38,9 +38,17 @@ var (
 	// ErrApprovalUsed reports an approval of the owner's that was used for something
 	// else already: each is used once (D-276).
 	ErrApprovalUsed = errors.New("the approval was used already")
+	// ErrApprovalSpent reports an approval used again for what it was used for, when
+	// that no longer holds: the fief was stopped or its approval voided since, a later
+	// decision set something else, or another kill stands. Nothing changed, and the
+	// owner has to approve anew. While it holds, a repeat is no error.
+	ErrApprovalSpent = errors.New("the approval was used already and what it decided no longer holds: nothing changed")
 	// ErrSleeveBusy reports a lease that couldn't be compared with the sleeve's cash,
 	// since the sleeve's fiefs kept changing. It may be tried again.
 	ErrSleeveBusy = errors.New("the sleeve's fiefs keep changing")
+	// ErrBusy reports a change that waited too long for one that holds what it needs,
+	// such as the same fief. Nothing of it is stored, and it may be tried again.
+	ErrBusy = errors.New("another change holds what this one needs")
 	// ErrCorrupt reports stored rows that make no fief, a value out of range or
 	// parts that don't add up to the fief's totals, or that take no more of what
 	// they should. Such a fief reserves nothing.
@@ -48,6 +56,10 @@ var (
 	// ErrFillElsewhere reports a fill whose execution ID is already booked to
 	// another order of its account, or of its fief. It is no repeat, so it fails instead of being ignored.
 	ErrFillElsewhere = errors.New("the execution ID is booked to another order")
+	// ErrFillKept reports a step that needs the fief's books whole, such as its close,
+	// while a fill of its orders is kept that they lack (KeptFills): what the fief holds
+	// and has spent isn't known until it is booked.
+	ErrFillKept = errors.New("a fill is kept that isn't in the fief's books")
 )
 
 // AgentID identifies the agent a fief is leased to: one instance, never the
@@ -141,18 +153,34 @@ type StoredDecision struct {
 	Decision
 
 	Fief fiefs.ID
+	// Replaced says that a later decision of the fief set what this one did.
+	Replaced bool
 }
 
-// Repeats says whether d, of the fief, is the decision stored on its approval, nil
-// when there is none, and fails with ErrApprovalUsed when that is another one.
-func (d *Decision) Repeats(fief fiefs.ID, stored *StoredDecision) (bool, error) {
+// Repeats says whether d, of the fief as it is now, is the decision stored on its
+// approval, nil when there is none. It fails with ErrApprovalUsed when that is
+// another one, and with ErrApprovalSpent when it is d and no longer holds.
+func (d *Decision) Repeats(f *fiefs.Fief, stored *StoredDecision) (bool, error) {
 	if stored == nil {
 		return false, nil
 	}
-	if stored.Fief != fief || stored.Event != d.Event || stored.Asked != d.Asked {
+	if stored.Fief != f.ID || stored.Event != d.Event || stored.Asked != d.Asked {
 		return false, ErrApprovalUsed
 	}
+	if stored.Replaced || !d.holds(f.State) {
+		return false, ErrApprovalSpent
+	}
 	return true, nil
+}
+
+// holds says whether what d decided still can in the state the fief is in now: an
+// approval of the fief gives it authority, and the others set what a fief has until
+// it is over.
+func (d *Decision) holds(now fiefs.State) bool {
+	if d.Event == fiefs.EventApprove || d.Event == fiefs.EventReapprove {
+		return now == fiefs.StateApproved || now == fiefs.StateActive
+	}
+	return now == fiefs.StateActive || now == fiefs.StateSuspended
 }
 
 // Fill is what booking one fill did, kept under its account and execution ID:
@@ -209,7 +237,8 @@ type Clock interface {
 
 // Decisions finds the owner's decisions.
 type Decisions interface {
-	// Decided returns the decision stored on the approval, nil when there is none.
+	// Decided returns the decision stored on the approval, nil when there is none, and
+	// says whether another has replaced it.
 	Decided(ctx context.Context, by fiefs.Approval) (*StoredDecision, error)
 }
 
@@ -242,6 +271,13 @@ type SleeveCash interface {
 	// approval's transaction, so it makes no network call; an error refuses the
 	// approval.
 	SleeveCash(ctx context.Context, sleeve SleeveID, c kernel.Currency) (kernel.Money, error)
+}
+
+// KeptFills tells which fills a fief's books lack. The execution context keeps them.
+type KeptFills interface {
+	// KeptFills returns the execution IDs of the fills kept of the fief's orders that
+	// aren't booked. It is asked inside the closing's transaction, with the fief held.
+	KeptFills(ctx context.Context, fief fiefs.ID) ([]fiefs.FillID, error)
 }
 
 // Event says that something of a fief changed, naming records by ID and never
