@@ -1497,3 +1497,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-72984d72c438
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-moneyifany
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T17:04:17.019Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74ce30863a4c
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-moneyifany
+    to: REQ-fiefs-mode-change-money
+    created_at: 2026-12-24T17:04:17.185Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d29ded1c67f8
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-moneyifany
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T17:04:17.345Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14f45c63695f

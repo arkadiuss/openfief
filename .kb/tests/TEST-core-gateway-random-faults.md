@@ -5,9 +5,9 @@ sourceFile: cmd/core/gateway_model_test.go
 verification_scope: integration
 origin:
   kind: agent
-  ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
-  recorded_at: '2026-12-23T23:34:50.464Z'
+  ref: Coordinator session's brief to fix four findings of a review of the order gateway on accounts kept for agents (F1 to F4), under decisions D-279, D-281 and D-292, docs/DESIGN.md at f398d0ac, 2026-12-24
+  recorded_at: '2026-12-24T17:07:05.428Z'
 id: TEST-core-gateway-random-faults
 type: test
 ---
-Seeded histories of two fiefs' intents, fills, faults, outages longer than the broker's memory, kills, reapprovals and the owner's trades, by two replicas whose clocks differ, one at a time or both at once: never two orders for an intent, never one open whose intent is released, never usage past a lease, and at the end the ledger and the broker agree or the fief is suspended. OPENFIEF_GATEWAY_RUNS and OPENFIEF_GATEWAY_STEPS make it longer.
+Seeded histories of two fiefs' intents, fills, faults, outages longer than the broker's memory, kills, reapprovals, the owner's trades, settling and answers, cash that comes and leaves unreported and is imported later, and suspensions that fail, by two replicas whose clocks differ, one at a time or both at once: never two orders for an intent, never one open whose intent is released, never usage past a lease, never a fief suspended for cash the account has nor active with an order settled on the owner's word unnamed, and at the end the ledger and the broker agree or the fief is suspended, as is each that the account is short for. OPENFIEF_GATEWAY_RUNS and OPENFIEF_GATEWAY_STEPS make it longer.

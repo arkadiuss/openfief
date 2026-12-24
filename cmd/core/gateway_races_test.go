@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"errors"
+	"slices"
 	"testing"
 	"time"
 
@@ -243,7 +244,7 @@ func TestCashOfALateSaleIsExplained(t *testing.T) {
 	f := newGatewayFixture(t)
 	f.holds(t)
 	// The fief's 3,998 PLN unspent and little more are left.
-	f.ownerTrades(t, execution.SideBuy, 949)
+	f.tradedDirectly(t, execution.SideBuy, 949)
 	f.runFor(t, time.Minute)
 	f.wantFindings(t, "")
 	order := f.placed(t, "sell-1", execution.SideSell, 5)
@@ -353,13 +354,12 @@ func TestOwnerSettlesAnOrderNobodyKnows(t *testing.T) {
 			f.want(t, "buy-1", tt.was)
 			f.wantFindings(t, "unknown_order fief-1 "+map[bool]string{true: "4", false: "0"}[tt.fault == ""]+"/0")
 			f.wantFief(t, "fief-1", fiefs.StateSuspended, fiefs.SuspensionReconciliation)
-			if err := f.gateway.SettleOrder(t.Context(), id, &executionapp.OwnersWord{}); !errors.Is(err, fiefs.ErrOwnerNeeded) {
+			if err := f.gateway.SettleOrders(t.Context(), []execution.IntentID{id}, ""); !errors.Is(err, fiefs.ErrOwnerNeeded) {
 				t.Errorf("settling without the owner: %v, want ErrOwnerNeeded", err)
 			}
 			f.settleOnceCancelled(t, id, tt.was)
 			f.want(t, "buy-1", tt.ended)
-			_, err := f.replica.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Approval: newApproval()})
-			noErr(t, "approving the fief again", err)
+			f.approveNaming(t, string(id))
 		})
 	}
 }
@@ -369,27 +369,26 @@ func TestOwnerSettlesAnOrderNobodyKnows(t *testing.T) {
 func (f *gatewayFixture) settleOnceCancelled(t *testing.T, id execution.IntentID, was string) {
 	t.Helper()
 	f.conn.FaultNextCancel(brokertest.LoseRequest)
-	if err := f.settle(t, id, 0); !errors.Is(err, brokertest.ErrLost) {
+	if err := f.settle(t, id); !errors.Is(err, brokertest.ErrLost) {
 		t.Errorf("settling while the broker can't be asked to cancel: %v, want ErrLost", err)
 	}
 	f.want(t, string(id), was)
-	noErr(t, "settling", f.settle(t, id, 0))
+	noErr(t, "settling", f.settle(t, id))
 }
 
 // wantMaybeOpen checks that the owner can't settle the intent's order, since it may
 // be open.
 func (f *gatewayFixture) wantMaybeOpen(t *testing.T, id execution.IntentID) {
 	t.Helper()
-	if err := f.settle(t, id, 0); !errors.Is(err, executionapp.ErrOrderOpen) {
+	if err := f.settle(t, id); !errors.Is(err, executionapp.ErrOrderOpen) {
 		t.Errorf("settling: %v, want ErrOrderOpen", err)
 	}
 }
 
-// settle has the owner settle the intent's order, saying that own units of the
-// instrument in the account are theirs.
-func (f *gatewayFixture) settle(t *testing.T, id execution.IntentID, own int64) error {
+// settle has the owner settle the intents' orders in one step.
+func (f *gatewayFixture) settle(t *testing.T, ids ...execution.IntentID) error {
 	t.Helper()
-	return f.gateway.SettleOrder(t.Context(), id, &executionapp.OwnersWord{Session: ownerSessionID, OwnUnits: quantity(own)}) //nolint:wrapcheck // the test reads the gateway's own error
+	return f.gateway.SettleOrders(t.Context(), ids, ownerSessionID) //nolint:wrapcheck // the test reads the gateway's own error
 }
 
 // TestOpenOrderIsNeverSettled has the owner settle an order while the broker's list
@@ -444,7 +443,7 @@ func TestUnreportedFillKeepsAnOrderFromBeingSettled(t *testing.T) {
 			f := newGatewayFixture(t)
 			f.holds(t)
 			if tt.owners > 0 {
-				f.ownerTrades(t, execution.SideBuy, tt.owners)
+				f.tradedDirectly(t, execution.SideBuy, tt.owners)
 			}
 			order := f.placed(t, "odd", tt.side, 10)
 			lost := []executionapp.BrokerEventKind{executionapp.EventFill, executionapp.EventCancelled}
@@ -459,22 +458,28 @@ func TestUnreportedFillKeepsAnOrderFromBeingSettled(t *testing.T) {
 				f.conn.Cut(f.clock.now())
 			}
 			f.tryFor(t, 5*time.Minute)
-			f.wantFillMissing(t, "odd", tt.owners)
+			f.wantFillMissing(t, "odd")
 		})
 	}
 }
 
-// wantFillMissing checks that the owner can't settle the intent's order, since a fill
-// of it may be missing, and that trying changes nothing.
-func (f *gatewayFixture) wantFillMissing(t *testing.T, id execution.IntentID, own int64) {
+// wantFillMissing checks that the owner can't settle the intents' orders, since a fill
+// of them may be missing, and that trying changes nothing.
+func (f *gatewayFixture) wantFillMissing(t *testing.T, ids ...execution.IntentID) {
 	t.Helper()
-	was, held := f.state(t, string(id)), f.usage(t, "fief-1")
-	if err := f.settle(t, id, own); !errors.Is(err, executionapp.ErrFillMayBeMissing) {
+	states := func() []string {
+		all := make([]string, 0, len(ids)+1)
+		for _, id := range ids {
+			all = append(all, f.state(t, string(id)))
+		}
+		return append(all, f.usage(t, "fief-1"))
+	}
+	was := states()
+	if err := f.settle(t, ids...); !errors.Is(err, executionapp.ErrFillMayBeMissing) {
 		t.Errorf("settling: %v, want ErrFillMayBeMissing", err)
 	}
-	f.want(t, string(id), was)
-	if got := f.usage(t, "fief-1"); got != held {
-		t.Errorf("usage is %s, want %s as before", got, held)
+	if got := states(); !slices.Equal(got, was) {
+		t.Errorf("the orders and the usage are %q, want %q as before", got, was)
 	}
 }
 
@@ -490,7 +495,7 @@ func TestSettlingBooksWhatWasReportedFirst(t *testing.T) {
 	f.conn.Cut(f.clock.now())
 	f.tryFor(t, 5*time.Minute)
 	f.conn.Release()
-	if err := f.settle(t, "buy-1", 0); err == nil {
+	if err := f.settle(t, "buy-1"); err == nil {
 		t.Error("an order filled in full is settled by the owner")
 	}
 	f.want(t, "buy-1", "routed committed 10")

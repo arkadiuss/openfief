@@ -147,7 +147,8 @@
 
   // approve has a passkey sign the request the page shows (D-244). It sends the
   // digest the page was served with, so the core refuses to begin when something
-  // else waits by now. When no answer comes to the signature, it may count all the
+  // else waits by now. When no answer comes to the signature, or one that
+  // says nothing, it may count all the
   // same: the request's page opens again and says so.
   async function approve(button) {
     const begin = await postJSON(button.dataset.action + '/sign/begin', { shown: button.dataset.shown });
@@ -159,6 +160,9 @@
       if (err.answered) {
         throw err;
       }
+      done = {};
+    }
+    if (!done || typeof done.redirect !== 'string' || !done.redirect) {
       done = { redirect: button.dataset.action + '?unsure' };
     }
     window.location.assign(done.redirect);

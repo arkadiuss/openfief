@@ -1,11 +1,13 @@
 package ui
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"net/http"
 	"strings"
 	"testing"
+	"time"
 	"unicode"
 	"unicode/utf8"
 
@@ -194,6 +196,9 @@ func TestDecidedApprovalsOfferNothing(t *testing.T) {
 		wantBody(t, rec, `action="/inbox/approvals/`+approvedID+`/withdraw"`, "You approved it at")
 		wantNoBody(t, rec, "/deny", "data-shown")
 		wantBody(t, h.serve(t, withSession(request(http.MethodGet, "/inbox/approvals", ""), ownerSession)), approvedID)
+		if says := strings.Contains(rec.Body.String(), "Its time has probably run out"); says != r.GetApproval().GetExpiresAt().AsTime().Equal(approvalsNow()) {
+			t.Errorf("a request that ends at %v says that its time has run out: %v", r.GetApproval().GetExpiresAt().AsTime(), says)
+		}
 	}
 }
 
@@ -270,10 +275,11 @@ func TestDenyAndWithdraw(t *testing.T) {
 	t.Parallel()
 	h := newApprovalsHarness(t, askedFor(waitingID, `{"to":"b"}`),
 		inState(askedFor(approvedID, `{"to":"b"}`), identityv1.ApprovalState_APPROVAL_STATE_APPROVED))
-	for _, action := range []string{waitingID + "/deny", waitingID + "/deny", waitingID + "/withdraw", approvedID + "/withdraw"} {
+	for _, tt := range []struct{ action, late string }{{waitingID + "/deny", ""}, {waitingID + "/deny", ""}, {waitingID + "/withdraw", "?not-withdrawn"}, {approvedID + "/withdraw", ""}} {
+		action := tt.action
 		rec := h.serve(t, withSession(form("/inbox/approvals/"+action, ""), ownerSession))
 		wantStatus(t, rec, http.StatusSeeOther)
-		if to, want := rec.Header().Get("Location"), "/inbox/approvals/"+action[:len(waitingID)]; to != want {
+		if to, want := rec.Header().Get("Location"), "/inbox/approvals/"+action[:len(waitingID)]+tt.late; to != want {
 			t.Errorf("%s leads to %q, want %q", action, to, want)
 		}
 	}
@@ -423,19 +429,124 @@ func TestApprovalViewsAreWhole(t *testing.T) {
 	}
 }
 
-// TestViewThatKeepsTheContent checks that a view whose value is the content itself, and
-// so vouches for no part of it, has nothing approved.
-func TestViewThatKeepsTheContent(t *testing.T) {
+// testTree is a value of a type in itself.
+type testTree struct {
+	Name string
+	Kids []*testTree
+}
+
+// rawTree is a testTree with bytes further in.
+type rawTree struct {
+	Kids  []*rawTree
+	Extra map[string]json.RawMessage
+}
+
+// refusedAsValue reports whether a view that reads contents as a T is refused.
+func refusedAsValue[T any]() bool {
+	_, err := approvalViewsOf([]ApprovalView{NewApprovalView(testKind, testFormat, "Test", ApprovalCodec[T]{
+		Decode: func([]byte) (T, error) { return *new(T), nil }, Encode: func(T) ([]byte, error) { return nil, nil },
+	}, func(string, T) (ApprovalWords, error) { return ApprovalWords{}, nil })})
+	return errors.Is(err, errBadApprovalView)
+}
+
+// TestViewThatKeepsBytesIsRefused checks that a view whose value may hold a part of the
+// content as it came, and so vouch for no more of it than that it is there, is refused
+// when the UI starts, however deep that part is.
+func TestViewThatKeepsBytesIsRefused(t *testing.T) {
 	t.Parallel()
-	same := func(b []byte) ([]byte, error) { return b, nil }
-	v := NewApprovalView(testKind, testFormat, "Test", ApprovalCodec[[]byte]{Decode: same, Encode: same}, func(subject string, _ []byte) (ApprovalWords, error) {
-		return wordTestChange(subject, testChange{To: "b"})
+	for name, tt := range map[string]struct{ refused, want bool }{
+		"plain fields":       {refusedAsValue[testChange](), false},
+		"a type in itself":   {refusedAsValue[testTree](), false},
+		"a map of texts":     {refusedAsValue[map[string]string](), false},
+		"the content":        {refusedAsValue[[]byte](), true},
+		"raw JSON":           {refusedAsValue[struct{ Order json.RawMessage }](), true},
+		"bytes in an array":  {refusedAsValue[struct{ Hash [4]byte }](), true},
+		"anything":           {refusedAsValue[any](), true},
+		"a map of anything":  {refusedAsValue[struct{ Rest map[string]any }](), true},
+		"raw JSON in itself": {refusedAsValue[rawTree](), true},
+		"behind a pointer": {refusedAsValue[struct {
+			to *struct{ raw []json.RawMessage }
+		}](), true},
+	} {
+		if tt.refused != tt.want {
+			t.Errorf("a view that reads %s: refused %v, want %v", name, tt.refused, tt.want)
+		}
+	}
+}
+
+// TestRefusedTakeBackIsNotOfferedAgain checks that an approval the core no longer takes
+// back, and hasn't noted the end of, doesn't lead to the page that offers it.
+func TestRefusedTakeBackIsNotOfferedAgain(t *testing.T) {
+	t.Parallel()
+	h := newApprovalsHarness(t, inState(askedFor(approvedID, `{"to":"b"}`), identityv1.ApprovalState_APPROVAL_STATE_APPROVED))
+	h.approvals.locked(func() { h.approvals.late = true })
+	rec := h.serve(t, withSession(form("/inbox/approvals/"+approvedID+"/withdraw", ""), ownerSession))
+	to := rec.Header().Get("Location")
+	if rec.Code != http.StatusSeeOther || to != "/inbox/approvals/"+approvedID+"?not-withdrawn" {
+		t.Fatalf("a refused take-back answers %d and leads to %q", rec.Code, to)
+	}
+	page := h.serve(t, withSession(request(http.MethodGet, to, ""), ownerSession))
+	wantBody(t, page, "didn&#39;t take your approval back", "Reload this page")
+	wantNoBody(t, page, "/withdraw", "You can still")
+	h.approvals.locked(func() { inState(h.approvals.requests[0], identityv1.ApprovalState_APPROVAL_STATE_EXPIRED) })
+	wantBody(t, h.serve(t, withSession(request(http.MethodGet, to, ""), ownerSession)), "Its time ran out")
+}
+
+// TestViewThatPanicsHidesNoOther checks that a request whose view panics is unreadable,
+// and the list shows the others.
+func TestViewThatPanicsHidesNoOther(t *testing.T) {
+	t.Parallel()
+	v := NewApprovalView(testKind, testFormat, "Test change", ApprovalCodec[testChange]{Decode: decodeTestChange, Encode: encodeTestChange}, func(subject string, c testChange) (ApprovalWords, error) {
+		if c.To == "panic" {
+			return ApprovalWords{Asks: []string{}[len(c.Note)]}, nil
+		}
+		return wordTestChange(subject, c)
 	})
 	h := newHarnessWith(t, nil, func(c *Config) { c.ApprovalViews, c.Now = []ApprovalView{v}, approvalsNow })
-	h.approvals.served, h.approvals.requests = true, []*identityv1.GetApprovalResponse{askedFor(waitingID, `{"to":"b"}`)}
+	h.approvals.served, h.approvals.requests = true, []*identityv1.GetApprovalResponse{askedFor(waitingID, `{"to":"panic"}`), askedFor(freeTextID, `{"to":"b"}`)}
+	wantBody(t, h.serve(t, withSession(request(http.MethodGet, "/inbox/approvals", ""), ownerSession)), "can't show this request in words", "Change the setting of a test record.")
 	rec := h.serve(t, withSession(request(http.MethodGet, "/inbox/approvals/"+waitingID, ""), ownerSession))
 	wantBody(t, rec, "it can't be approved here")
 	wantNoBody(t, rec, "data-shown")
+}
+
+// TestListWaitsOnceForTheCore checks that the reads of a page of requests share one
+// time limit: with a core that answers none of them the page still comes, with a row
+// for each.
+func TestListWaitsOnceForTheCore(t *testing.T) {
+	t.Parallel()
+	h := newHarnessWith(t, nil, func(c *Config) {
+		c.ApprovalViews, c.Now, c.approvalsTime = []ApprovalView{testApprovalView()}, approvalsNow, 300*time.Millisecond
+	})
+	h.approvals.served, h.approvals.stuck = true, true
+	for i := range approvalsPageSize {
+		h.approvals.requests = append(h.approvals.requests, askedFor(fmt.Sprintf("%016x", i+1), `{"to":"b"}`))
+	}
+	rec := h.serve(t, withSession(request(http.MethodGet, "/inbox/approvals", ""), ownerSession))
+	wantStatus(t, rec, http.StatusOK)
+	if n := strings.Count(rec.Body.String(), "didn't give this request just now"); n != approvalsPageSize {
+		t.Errorf("%d rows say that they aren't read, want %d", n, approvalsPageSize)
+	}
+	if n := h.approvals.reads(); n > 1 {
+		t.Errorf("the core was asked for %d requests, want the first alone: its time was everyone's", n)
+	}
+}
+
+// TestListAsksNoMoreAfterADeadline checks that the first read whose time ended is the last,
+// also while the page's own clock still runs: the two end at the same moment, and either
+// may be first.
+func TestListAsksNoMoreAfterADeadline(t *testing.T) {
+	t.Parallel()
+	h := newApprovalsHarness(t, askedFor("0000000000000001", `{"to":"b"}`), askedFor("0000000000000002", `{"to":"b"}`), askedFor("0000000000000003", `{"to":"b"}`))
+	h.approvals.locked(func() { h.approvals.tired = true })
+	rec := h.serve(t, withSession(request(http.MethodGet, "/inbox/approvals", ""), ownerSession))
+	wantStatus(t, rec, http.StatusOK)
+	if n := strings.Count(rec.Body.String(), "didn't give this request just now"); n != 3 {
+		t.Errorf("%d rows say that they aren't read, want 3", n)
+	}
+	if n := h.approvals.reads(); n != 1 {
+		t.Errorf("the core was asked for %d requests, want the first alone", n)
+	}
 }
 
 // TestLostAnswerIsNoFailure checks that a decision the core gave no answer to is never
@@ -444,7 +555,7 @@ func TestViewThatKeepsTheContent(t *testing.T) {
 func TestLostAnswerIsNoFailure(t *testing.T) {
 	t.Parallel()
 	const unsure = "nobody can say yet whether it counts"
-	for action, want := range map[string]string{"sign/finish": "Approved, not used yet", "deny": "You denied it", "withdraw": "Withdrawn"} {
+	for action, want := range map[string]string{"sign/finish": "Approved, not used yet", "deny": "You denied it", "withdraw": "Withdrawn"} { // the last two are known by then
 		r := askedFor(waitingID, `{"to":"b"}`)
 		if action == "withdraw" {
 			r = inState(r, identityv1.ApprovalState_APPROVAL_STATE_APPROVED)
@@ -461,7 +572,11 @@ func TestLostAnswerIsNoFailure(t *testing.T) {
 			t.Errorf("%s leads to %q with %s, want %q", action, got, rec.Body, to)
 		}
 		wantNoBody(t, rec, "Try again")
-		wantBody(t, h.serve(t, withSession(request(http.MethodGet, to, ""), ownerSession)), unsure, want)
+		page := h.serve(t, withSession(request(http.MethodGet, to, ""), ownerSession))
+		wantBody(t, page, want)
+		if said := strings.Contains(page.Body.String(), unsure); said != (action == "sign/finish") {
+			t.Errorf("%s: the page says that nobody knows: %v", action, said)
+		}
 	}
 	h := newApprovalsHarness(t, askedFor(waitingID, `{"to":"b"}`))
 	wantNoBody(t, h.serve(t, withSession(request(http.MethodGet, "/inbox/approvals/"+waitingID, ""), ownerSession)), unsure)

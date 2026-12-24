@@ -1399,6 +1399,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bf83d7f2e324
+  - type: implements
+    from: SYM-m1-cmd-core-demoprices-adddemoprices
+    to: REQ-demo-price-each-trading-day
+    created_at: 2026-12-24T14:26:52.203Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e38d2f29b8b6
+  - type: covered_by
+    from: SYM-m1-cmd-core-demoprices-adddemoprices
+    to: TEST-core-demo-prices
+    created_at: 2026-12-24T14:26:52.229Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16fd41f6b5e7
+  - type: executable_for
+    from: SYM-m1-cmd-demo-seed-load-test-checkotherdatasetsrefused
+    to: TEST-demo-seed-top-up
+    created_at: 2026-12-24T14:28:46.425Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-efeb266cf3ec
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-market-test-marketat-order
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T14:32:08.815Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c925933b2a1
   - type: executable_for
     from: SYM-approval-views-ui-approvals-fakes-test-newapprovalsharness
     to: TEST-ui-approvals
@@ -1413,3 +1441,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5ede12e8602d
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-content-newfief
+    to: TEST-approval-formats
+    created_at: 2026-12-24T14:43:28.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-852c4be7e590
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-content-newfief
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T14:43:28.658Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-168b6cada1f3

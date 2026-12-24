@@ -1182,3 +1182,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2975e2908779
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-test-history-answerone
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T14:47:51.788Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9c834877a08
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-takefief
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:51:15.164Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61e61525de59
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-takefief
+    to: REQ-fiefs-asked-change-exact
+    created_at: 2026-12-24T14:51:15.207Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14d224bb7b61
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-market-test-week
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T14:31:05.488Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9deff4bc688a

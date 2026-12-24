@@ -1693,3 +1693,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0cdaa87e4115
+  - type: specified_by
+    from: REQ-execution-kept-fill-answered
+    to: SCEN-execution-kept-fill-answered
+    created_at: 2026-12-24T14:45:09.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1375d95b322
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-signedleasechange
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T14:49:25.419Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc92f7d218ca
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-signedleasechange
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T14:49:25.550Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71795a7a6f9c

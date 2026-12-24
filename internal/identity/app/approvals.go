@@ -62,36 +62,14 @@ func NewApprovals(store ApprovalStore, verifier ApprovalVerifier, audit EntryQue
 // Requests made at the same moment don't see each other, so there may be a few more
 // than that.
 func (a *Approvals) Request(ctx context.Context, item *identity.ApprovalItem, until time.Time) (identity.ApprovalRequest, error) {
-	now := a.now().UTC()
-	r, err := a.newRequest(item, now, until)
-	if err != nil {
-		return identity.ApprovalRequest{}, fmt.Errorf("requesting an approval: %w", err)
-	}
-	err = within(ctx, a.store, func(ctx context.Context) error {
-		same, dropErr := a.supersede(ctx, &r, now)
-		if dropErr != nil {
-			return dropErr
-		}
-		if same != nil {
-			r = *same
-			return nil
-		}
-		if owedErr := a.settleSubject(ctx, item); owedErr != nil {
-			return owedErr
-		}
-		if fullErr := a.checkRoom(ctx, item.Kind, now); fullErr != nil {
-			return fullErr
-		}
-		open := identity.OpenApproval(&r)
-		if addErr := a.store.AddApproval(ctx, &open); addErr != nil {
-			return fmt.Errorf("storing the request: %w", addErr)
-		}
-		return a.record(ctx, &open, now)
-	})
-	if err != nil {
-		return identity.ApprovalRequest{}, fmt.Errorf("requesting an approval: %w", err)
-	}
-	return r, nil
+	return a.requestBy(ctx, systemActor(), item, until)
+}
+
+// RequestFor is Request for something the owner asked for themself, in session: the audit
+// entry of the request names it, by its ID as every entry does and never by its token.
+// The caller authenticated the session as the owner's, since nothing here can tell.
+func (a *Approvals) RequestFor(ctx context.Context, session identity.SessionID, item *identity.ApprovalItem, until time.Time) (identity.ApprovalRequest, error) {
+	return a.requestBy(ctx, ownerOf(session), item, until)
 }
 
 // Use makes change, which item describes, with the owner's approval id, and
@@ -369,6 +347,40 @@ func (a *Approvals) expire(ctx context.Context, stored *identity.Approval, now t
 	return true, nil
 }
 
+// requestBy is Request, asked by by.
+func (a *Approvals) requestBy(ctx context.Context, by identity.Actor, item *identity.ApprovalItem, until time.Time) (identity.ApprovalRequest, error) {
+	now := a.now().UTC()
+	r, err := a.newRequest(item, now, until)
+	if err != nil {
+		return identity.ApprovalRequest{}, fmt.Errorf("requesting an approval: %w", err)
+	}
+	err = within(ctx, a.store, func(ctx context.Context) error {
+		same, dropErr := a.supersede(ctx, &r, now)
+		if dropErr != nil {
+			return dropErr
+		}
+		if same != nil {
+			r = *same
+			return nil
+		}
+		if owedErr := a.settleSubject(ctx, item); owedErr != nil {
+			return owedErr
+		}
+		if fullErr := a.checkRoom(ctx, item.Kind, now); fullErr != nil {
+			return fullErr
+		}
+		open := identity.OpenApproval(&r)
+		if addErr := a.store.AddApproval(ctx, &open); addErr != nil {
+			return fmt.Errorf("storing the request: %w", addErr)
+		}
+		return a.record(ctx, by, &open, now)
+	})
+	if err != nil {
+		return identity.ApprovalRequest{}, fmt.Errorf("requesting an approval: %w", err)
+	}
+	return r, nil
+}
+
 // newRequest returns the request for item, made at now, that expires when its
 // kind's lifetime ends or at until.
 func (a *Approvals) newRequest(item *identity.ApprovalItem, now, until time.Time) (identity.ApprovalRequest, error) {
@@ -471,17 +483,17 @@ func (a *Approvals) move(ctx context.Context, was identity.ApprovalState, next *
 	if err := a.store.MoveApproval(ctx, was, next); err != nil {
 		return fmt.Errorf("approval %s: %w", next.Request.ID, err)
 	}
-	return a.record(ctx, next, now)
+	return a.record(ctx, systemActor(), next, now)
 }
 
-// record enqueues the audit entry of the state the approval came to at now, as
-// the system's: the change it is for has the owner's.
-func (a *Approvals) record(ctx context.Context, approval *identity.Approval, now time.Time) error {
+// record enqueues the audit entry of the state the approval came to at now, by: the
+// system, or the owner who asked for it. The change it is for has the owner's.
+func (a *Approvals) record(ctx context.Context, by identity.Actor, approval *identity.Approval, now time.Time) error {
 	action, err := identity.ApprovalAction(approval.State)
 	if err != nil {
 		return fmt.Errorf("the audit entry of an approval: %w", err)
 	}
-	e, err := identity.NewAuditEntry(now, systemActor(), action, identity.OutcomeOK, approvalRef(approval.Request.ID))
+	e, err := identity.NewAuditEntry(now, by, action, identity.OutcomeOK, approvalRef(approval.Request.ID))
 	if err != nil {
 		return fmt.Errorf("the audit entry of an approval: %w", err)
 	}

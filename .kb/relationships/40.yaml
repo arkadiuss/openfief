@@ -1182,3 +1182,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a431f26ac551
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-modechangeof
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T14:49:50.640Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2fe260880cd0
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-modechangeof
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T14:49:50.720Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74b7eb6f1e76
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-modechangeof
+    to: REQ-fiefs-mode-change-money
+    created_at: 2026-12-24T17:04:46.267Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2dd89e9a4d2
+  - type: specified_by
+    from: REQ-execution-simulated-market
+    to: SCEN-execution-simulated-market
+    created_at: 2026-12-24T14:21:55.008Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3a3058ec162

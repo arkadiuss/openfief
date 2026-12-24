@@ -117,12 +117,12 @@ func (s *Store) intentIDs(ctx context.Context, sql string, args ...any) ([]execu
 // Unplaced returns the intents whose orders are to be placed or looked up.
 func (s *Store) Unplaced(ctx context.Context) ([]app.Routed, error) {
 	rows, err := s.db.Query(ctx, `
-		SELECT intent_id, fief_id, expires_at FROM (
-			SELECT i.intent_id, i.fief_id, i.expires_at, i.submitted_at AS since FROM execution.intent i
+		SELECT intent_id, fief_id, expires_at, tried FROM (
+			SELECT i.intent_id, i.fief_id, i.expires_at, false AS tried, i.submitted_at AS since FROM execution.intent i
 			WHERE i.state = 'routed' AND i.route = 'broker'
 				AND NOT EXISTS (SELECT FROM execution.placement p WHERE p.intent_id = i.intent_id)
 				AND NOT EXISTS (SELECT FROM execution.broker_order o WHERE o.intent_id = i.intent_id)
-			UNION ALL SELECT p.intent_id, p.fief_id, i.expires_at, p.created_at
+			UNION ALL SELECT p.intent_id, p.fief_id, i.expires_at, true, p.created_at
 			FROM execution.placement p JOIN execution.intent i USING (intent_id) WHERE p.state = 'sending') u
 		ORDER BY since, intent_id`)
 	if err != nil {
@@ -283,9 +283,11 @@ func insertEvent(ctx context.Context, tx pgx.Tx, account ledger.AccountID, e *ap
 	}
 	var (
 		execID, units, price, fee, feeIn, paidIn, filled, reference *string
+		trade                                                       [3]*string
 		brokerAt                                                    *time.Time
 	)
 	if e.Kind == app.EventFill {
+		trade = said(e.Side, e.Instrument)
 		id, currency, feeCurrency := string(e.Fill.ID), e.Fill.Price.Currency().String(), e.Fill.Fee.Currency().String()
 		execID, units, price, fee, feeIn, paidIn = &id, &n[2], &n[3], &n[4], &feeCurrency, &currency
 		brokerAt = storable(e.Fill.At)
@@ -296,13 +298,15 @@ func insertEvent(ctx context.Context, tx pgx.Tx, account ledger.AccountID, e *ap
 	_, err = tx.Exec(ctx, `
 		INSERT INTO execution.broker_event (
 			account_id, client_ref, received, event_key, kind, intent_id, broker_order_id, order_units, order_limit, currency,
-			execution_id, units, price, fee, fill_currency, filled, reference, broker_at, received_at, fee_currency)
+			execution_id, units, price, fee, fill_currency, filled, reference, broker_at, received_at, fee_currency,
+			said_side, said_isin, said_symbol)
 		SELECT $1, $2, COALESCE((SELECT max(received) FROM execution.broker_event WHERE account_id = $1 AND client_ref = $2), 0) + 1, $3, $4,
 			(SELECT intent_id FROM execution.placement WHERE account_id = $1 AND client_ref = $2), $5, $6::numeric, $7::numeric, $8,
-			$9, $10::numeric, $11::numeric, $12::numeric, $13, $14::numeric, $15, $16::timestamptz, $17::timestamptz, $18
+			$9, $10::numeric, $11::numeric, $12::numeric, $13, $14::numeric, $15, $16::timestamptz, $17::timestamptz, $18, $19, $20, $21
 		ON CONFLICT (account_id, client_ref, event_key) DO NOTHING`,
 		string(account), string(e.Ref), e.Key(), string(e.Kind), string(e.BrokerID), n[0], n[1], e.Limit.Currency().String(),
-		execID, units, price, fee, paidIn, filled, reference, brokerAt, at, feeIn)
+		execID, units, price, fee, paidIn, filled, reference, brokerAt, at, feeIn,
+		trade[0], trade[1], trade[2])
 	if err != nil {
 		return fmt.Errorf("adding an event: %w", err)
 	}
@@ -314,7 +318,8 @@ func (s *Store) ToBook(ctx context.Context) ([]app.Received, error) {
 	rows, err := s.db.Query(ctx, `
 		SELECT account_id, client_ref, received, kind, COALESCE(intent_id, ''), broker_order_id, order_units::text, order_limit::text, currency,
 			COALESCE(execution_id, ''), COALESCE(units::text, '0'), COALESCE(price::text, '0'), COALESCE(fee::text, '0'), COALESCE(fill_currency, ''),
-			COALESCE(filled::text, '0'), COALESCE(reference, ''), broker_at, COALESCE(fee_currency, '')
+			COALESCE(filled::text, '0'), COALESCE(reference, ''), broker_at, COALESCE(fee_currency, ''),
+			COALESCE(said_side, ''), COALESCE(said_isin, ''), COALESCE(said_symbol, '')
 		FROM execution.broker_event WHERE outcome = '' ORDER BY received_at, client_ref, received`)
 	if err != nil {
 		return nil, fmt.Errorf("listing the waiting events: %w", err)
@@ -331,11 +336,12 @@ func scanReceived(row pgx.CollectableRow) (app.Received, error) {
 	var (
 		r                                             app.Received
 		units, limit, currency, paidIn, feeIn, filled string
+		isin, symbol                                  string
 		f                                             fillRow
 		brokerAt                                      *time.Time
 	)
 	err := row.Scan(&r.Account, &r.Ref, &r.Received, &r.Kind, &r.Intent, &r.BrokerID, &units, &limit, &currency,
-		&f.ID, &f.Units, &f.Price, &f.Fee, &paidIn, &filled, &r.Reference, &brokerAt, &feeIn)
+		&f.ID, &f.Units, &f.Price, &f.Fee, &paidIn, &filled, &r.Reference, &brokerAt, &feeIn, &r.Side, &isin, &symbol)
 	if err != nil {
 		return app.Received{}, fmt.Errorf("scanning an event: %w", err)
 	}
@@ -352,12 +358,20 @@ func scanReceived(row pgx.CollectableRow) (app.Received, error) {
 		f.At = r.At
 		d.currency = decode(d, paidIn, kernel.ParseCurrency)
 		r.Fill, r.At = f.fill(d), time.Time{}
-		r.Fill.Fee = d.moneyIn(f.Fee, feeIn)
+		r.Fill.Fee, r.Instrument = d.moneyIn(f.Fee, feeIn), d.instrument(isin, symbol)
 	}
 	if d.err != nil {
 		return app.Received{}, fmt.Errorf("%w: %w", app.ErrCorrupt, d.err)
 	}
 	return r, nil
+}
+
+// instrument is the instrument a report names, which is none when the row has none.
+func (d *decoder) instrument(isin, symbol string) ledger.Instrument {
+	if isin == "" {
+		return ledger.Instrument{}
+	}
+	return ledger.Instrument{ISIN: decode(d, isin, ledger.ParseISIN), Symbol: symbol}
 }
 
 // moneyIn is money in the currency, which is none when the row names none.

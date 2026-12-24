@@ -1231,3 +1231,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-115f6272df9a
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-leasedof
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T14:50:07.142Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c2c6fbb9d10
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-leasedof
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T14:50:07.223Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9567cdaf6b8f

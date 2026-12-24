@@ -1532,3 +1532,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-48b327e602da
+  - type: specified_by
+    from: REQ-decision-d281-6-direct-trade-leaving-all-whole-suspends-none
+    to: SCEN-execution-direct-trades
+    created_at: 2026-12-24T19:55:13.546Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4bffa68e8da8
+  - type: specified_by
+    from: REQ-decision-d281-6-direct-trade-leaving-all-whole-suspends-none
+    to: SCEN-execution-account-compared-exactly
+    created_at: 2026-12-24T19:55:13.698Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-159a0686798e
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-fiefformat-item
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T15:23:07.572Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0113902ebc9
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-fiefformat-item
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T15:23:07.619Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9bc6e6f2236

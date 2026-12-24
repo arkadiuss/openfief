@@ -66,6 +66,7 @@ func TestConnectionReportsAnOrdersLife(t *testing.T) {
 	}
 	want := app.BrokerEvent{
 		Kind: app.EventCancelled, Ref: o.Ref, BrokerID: id, Quantity: o.Quantity, Limit: o.Limit, Filled: units(4), Reference: "sim-cancel-1",
+		Instrument: o.Instrument, Side: o.Side,
 	}
 	if diff := cmp.Diff(want, got[2]); diff != "" {
 		t.Errorf("the confirmation (-want +got):\n%s", diff)

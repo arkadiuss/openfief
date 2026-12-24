@@ -1539,3 +1539,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5d2addc2702b
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-direct-test-testdirecttradethatleavesenoughsuspendsnobody
+    to: TEST-core-gateway-direct-trades
+    created_at: 2026-12-24T12:55:44.616Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd92808de4d9
+  - type: covered_by
+    from: SYM-gateway-execution-account-amounts-add
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T12:56:33.848Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36a879a01957
+  - type: implements
+    from: SYM-gateway-execution-account-amounts-add
+    to: REQ-execution-account-compared-exactly
+    created_at: 2026-12-24T12:56:33.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62d5b4196d9e
+  - type: specified_by
+    from: REQ-execution-listed-order-ends-by-list
+    to: SCEN-execution-listed-order-ends-by-list
+    created_at: 2026-12-24T17:07:45.644Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6d37bedbc94
+  - type: covered_by
+    from: SYM-gateway-execution-app-settling-budgetledger-onword
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T17:58:46.975Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80fbeb1cd7be
+  - type: implements
+    from: SYM-gateway-execution-app-settling-budgetledger-onword
+    to: REQ-execution-settling-suspends
+    created_at: 2026-12-24T17:58:47.129Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-afa41abd621c

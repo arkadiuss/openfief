@@ -1399,3 +1399,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-013153ddc00e
+  - type: specified_by
+    from: REQ-fiefs-thesis-version
+    to: SCEN-fiefs-thesis-version
+    created_at: 2026-12-24T14:35:32.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e76836f96d8a

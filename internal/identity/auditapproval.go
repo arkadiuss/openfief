@@ -7,7 +7,8 @@ import "fmt"
 // approval's record, never in the log.
 const (
 	// ActionApprovalRequested is a context of the core asking the owner to
-	// approve something. The actor is the system.
+	// approve something. The actor is the system, or the owner when they asked for
+	// the change themself.
 	ActionApprovalRequested AuditAction = "approval_requested"
 	// ActionApprovalApproved is the owner approving a request with a passkey,
 	// which the entry names, or, refused, an assertion that didn't verify.

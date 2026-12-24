@@ -1469,13 +1469,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fde5632153e3
-  - type: executable_for
-    from: SYM-gateway-execution-reconcile-test-account
-    to: TEST-execution-compare-with-broker
-    created_at: 2026-12-23T21:06:22.168Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3170b74a5148
   - type: covered_by
     from: SYM-gateway-execution-app-gatewaystore-unreadable
     to: TEST-core-gateway-outages
@@ -1588,3 +1581,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ccca20d1257c
+  - type: covered_by
+    from: SYM-gateway-execution-unbooked-allowance-spent
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T17:17:26.777Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-620af45b2e5c
+  - type: implements
+    from: SYM-gateway-execution-unbooked-allowance-spent
+    to: REQ-execution-unbooked-order-explains
+    created_at: 2026-12-24T17:17:26.906Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42cef55f093c
+  - type: covered_by
+    from: SYM-approval-fiefs-app-asked-modechange
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:38:34.402Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41bde4ed0fab
+  - type: implements
+    from: SYM-approval-fiefs-app-asked-modechange
+    to: REQ-fiefs-asked-change-exact
+    created_at: 2026-12-24T14:38:34.599Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a61a51ead3fd

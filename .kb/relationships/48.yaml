@@ -1511,3 +1511,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4b8986353607
+  - type: specified_by
+    from: REQ-execution-account-compared-exactly
+    to: SCEN-execution-account-compared-exactly
+    created_at: 2026-12-24T12:54:59.952Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bece2aa68b81
+  - type: executable_for
+    from: SYM-m1-demo-prices-test-testadaysmarketdataneverchanges
+    to: TEST-demo-prices
+    created_at: 2026-12-24T14:29:38.562Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-adaf7667a0fc
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-market-test-testmarketrejects
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T14:33:17.115Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-76705dc7dbf5
