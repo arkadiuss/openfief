@@ -1427,6 +1427,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-42fbef4d47c2
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-servesapprovals
+    to: TEST-core-approval-service-mount
+    created_at: 2026-12-24T11:59:17.862Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-256e7bc440d9
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-servesapprovals
+    to: REQ-core-no-approval-service-without-kind
+    created_at: 2026-12-24T11:59:17.903Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99232d4fa9b5
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-held-test-testdelayedorderisadoptednotsenttwice
     to: TEST-core-gateway-held-orders

@@ -330,7 +330,7 @@ func approveInUI(t *testing.T, srv *httptest.Server, dev *virtual.Authenticator,
 func TestApprovalServiceIsTheBuiltInUIsAlone(t *testing.T) {
 	t.Parallel()
 	refuse := refuseAll{}
-	srv := httptest.NewServer(withApprovalService(http.NotFoundHandler(), nil, refuse, quiet()))
+	srv := httptest.NewServer(withApprovalService(http.NotFoundHandler(), authServing(t, identityapp.ApprovalKinds{"test.change": {Lifetime: time.Hour}}), refuse, quiet()))
 	t.Cleanup(srv.Close)
 	c := identityv1connect.NewApprovalServiceClient(srv.Client(), srv.URL, connect.WithInterceptors(viewBearer(uiCaller)))
 	calls := map[string]func() error{
@@ -357,6 +357,34 @@ func TestApprovalServiceIsTheBuiltInUIsAlone(t *testing.T) {
 		if err := call(); connect.CodeOf(err) != connect.CodePermissionDenied {
 			t.Errorf("%s of a plugin that serves no browser = %v, want %s", name, err, connect.CodePermissionDenied)
 		}
+	}
+}
+
+// authServing is the owner's side of approvals of kinds, over nothing.
+func authServing(t *testing.T, kinds identityapp.ApprovalKinds) *identityapp.Auth {
+	t.Helper()
+	origins, err := identity.NewOrigins([]string{localUI})
+	if err != nil {
+		t.Fatalf("NewOrigins: %v", err)
+	}
+	auth, err := identityapp.NewAuth(nil, nil, nil, nil, identityapp.AuthConfig{Origins: origins, Sessions: identity.DefaultSessionPolicy()},
+		time.Now, nil, identityapp.WithApprovalKinds(kinds, nil))
+	if err != nil {
+		t.Fatalf("NewAuth: %v", err)
+	}
+	return auth
+}
+
+// TestNoApprovalServiceWithoutAKind checks that a core that asks for no approval
+// answers the UI as one that has no such service, so the UI shows nothing of
+// approvals.
+func TestNoApprovalServiceWithoutAKind(t *testing.T) {
+	t.Parallel()
+	_, srv, _ := startCoreForUI(t, emptyDatabase(t), func(*serveConfig) {})
+	c := identityv1connect.NewApprovalServiceClient(srv.Client(), srv.URL, connect.WithInterceptors(viewBearer(uiCaller)))
+	_, err := c.ListApprovals(t.Context(), connect.NewRequest(&identityv1.ListApprovalsRequest{}))
+	if connect.CodeOf(err) != connect.CodeUnimplemented {
+		t.Errorf("ListApprovals = %v, want %s", err, connect.CodeUnimplemented)
 	}
 }
 

@@ -7,11 +7,11 @@ tags:
   - decision:D-244
   - decision:D-276
 semantic_text: The core must give the context that asked a limited time to act on an approval as the owner gives it, and once that is over must take the approval as not given, keep nothing that context wrote and let the passkey that signed it be removed.
-rationale: Code that hangs there keeps the owner waiting, and holds the records it locked and a database connection. It doesn't hold the passkey or the session, which are checked only as the transaction commits. The coordinator session asked for the limit; the ten seconds, the half minute and how it is cut off are the agent's design.
+rationale: Code that hangs there keeps the owner waiting, and holds the records it locked and a database connection. It doesn't hold the passkey or the session, which are checked only as the transaction commits. The coordinator session asked for the limit, and later that it stays clearly below the half minute after which the built-in UI stops waiting; the ten seconds, which a kind can only shorten, and how it is cut off are the agent's design.
 origin:
   kind: agent
   ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
-  recorded_at: '2026-12-24T07:12:22.703Z'
+  recorded_at: '2026-12-24T13:01:24.445Z'
 semantic_inventory:
   - claim_key: CLAIM-1B1EBEFB9CFEDF09
     claim_text: The core must give the context that asked a limited time to act on an approval as the owner gives it
@@ -44,7 +44,7 @@ The core must give the context that asked a limited time to act on an approval a
 
 ## Context
 
-Code that hangs there keeps the owner waiting, and holds the records it locked and a database connection. It doesn't hold the passkey or the session, which are checked only as the transaction commits. The coordinator session asked for the limit; the ten seconds, the half minute and how it is cut off are the agent's design.
+Code that hangs there keeps the owner waiting, and holds the records it locked and a database connection. It doesn't hold the passkey or the session, which are checked only as the transaction commits. The coordinator session asked for the limit, and later that it stays clearly below the half minute after which the built-in UI stops waiting; the ten seconds, which a kind can only shorten, and how it is cut off are the agent's design.
 
 ## Source
 

@@ -142,7 +142,9 @@
 {{if .Notice}}<p class="alert alert-info" role="status">{{.Notice}}{{with .NoticeLink}} <a href="{{.Href}}">{{.Text}}</a>{{end}}</p>{{end}}
 <nav class="segmented" aria-label="Inbox views">
   {{range .Filters}}<a href="/inbox?view={{.Key}}"{{if .Current}} aria-current="page"{{end}}>{{.Label}} <span class="count">{{.Count}}</span></a>{{end}}
+  {{with $.Session.Inbox.Approvals}}{{if .Served}}<a href="/inbox/approvals">Approvals{{if not .Unknown}} <span class="count">{{.Open}}{{if .More}}+{{end}}</span>{{end}}</a>{{end}}{{end}}
 </nav>
+{{with $.Session.Inbox.Approvals}}{{if .Open}}<p class="alert alert-warn" role="status">{{.Open}}{{if .More}} or more{{end}} approval request(s) wait for you. <a href="/inbox/approvals">Open the approvals</a></p>{{else if .Unknown}}<p class="alert alert-warn" role="status">The approval requests that wait for you couldn't be counted. <a href="/inbox/approvals">Open the approvals</a></p>{{end}}{{end}}
 <div class="inbox-layout">
 <div>
 {{range .Groups}}
@@ -175,7 +177,7 @@
   {{end}}
 </section>
 {{end}}
-{{if .Calm}}
+{{if and .Calm (not $.Session.Inbox.Approvals.Waiting)}}
 <div class="card state">{{template "kasztan" "asleep"}}<div>
   <p class="state-title">Nothing needs you.</p>
   <p class="muted">No check has found anything new to look at.</p>

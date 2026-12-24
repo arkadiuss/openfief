@@ -47,6 +47,28 @@ func TestTakerThatFailsItsTime(t *testing.T) {
 	}
 }
 
+// TestTakerLeavesTheUITime checks that no kind gives its taker more than the default,
+// and that the longest an approval keeps the owner waiting for one leaves the built-in
+// UI, whose calls end after half a minute (plugins/ui), time for the answer.
+func TestTakerLeavesTheUITime(t *testing.T) {
+	t.Parallel()
+	const uiPatience = 30 * time.Second
+	if app.LongestTaking > uiPatience-3*time.Second {
+		t.Errorf("an approval may take %v of the UI's %v", app.LongestTaking, uiPatience)
+	}
+	f, k := newTakenFixture(t)
+	f.limitTaker(k, time.Hour)
+	id := f.request(t, changeItem("subject-1", "b"))
+	k.take = func(ctx context.Context, _ app.Approve) (identity.ApprovalVerdict, error) {
+		if by, ok := ctx.Deadline(); !ok || time.Until(by) > app.DefaultTakerTimeout {
+			t.Errorf("a taker that asks for an hour has until %v", by)
+		}
+		return identity.ApprovalVerdict{}, errChange
+	}
+	_, err := f.finish(t, f.sign(t, id))
+	wantErr(t, "FinishApproval", err, errChange)
+}
+
 // limitTaker gives k limit.
 func (f *approvalFixture) limitTaker(k *taker, limit time.Duration) {
 	f.serve(app.ApprovalKinds{kindChange: {Lifetime: lifetime, Taker: k, TakerTimeout: limit, Ender: f.ended}})

@@ -1,0 +1,40 @@
+{{define "approval-rows"}}
+<ul class="plain approvals">
+  {{range .}}
+  <li>
+    <h3><a href="{{.Href}}">{{with .Kind}}{{.}}{{else}}A kind this UI doesn't know{{end}}</a></h3>
+    {{if .Known}}<p>{{.Asks}}</p>{{else if .Unread}}<p class="muted">The core didn't give this request just now. Open it to read it.</p>{{else}}<p class="muted">This UI can't show this request in words. Open it to see its text, or to deny it.</p>{{end}}
+    <dl class="facts">
+      {{if not .Kind}}<div><dt>Kind</dt><dd>{{template "shown-id" .KindID}}</dd></div>{{end}}
+      <div><dt>About</dt><dd>{{template "shown-text" .About}}</dd></div>
+      <div><dt>Ends</dt><dd class="mono">{{.Expires}}</dd></div>
+    </dl>
+  </li>
+  {{end}}
+</ul>
+{{end}}
+{{define "content"}}
+{{with .Data}}
+<nav class="segmented" aria-label="Inbox views">
+  <a href="/inbox">Checks <span class="count">{{$.Session.Inbox.Items}}</span></a>
+  <a href="/inbox/approvals" aria-current="page">Approvals{{if not $.Session.Inbox.Approvals.Unknown}} <span class="count">{{$.Session.Inbox.Approvals.Open}}{{if $.Session.Inbox.Approvals.More}}+{{end}}</span>{{end}}</a>
+</nav>
+<p class="lede">What OpenFief does only when you say yes to exactly that. Open a request to read all of it; you approve it there, with your passkey.</p>
+{{if .Waiting}}
+<section class="card" aria-labelledby="waiting-title">
+  <h2 id="waiting-title" class="eyebrow">Waiting for you</h2>
+  {{template "approval-rows" .Waiting}}
+</section>
+{{else}}
+<div class="card state">{{template "kasztan" "asleep"}}<div><p class="state-title">Nothing waits for your approval.</p><p class="muted">A request appears here, and in the count beside Inbox, as soon as OpenFief asks.</p></div></div>
+{{end}}
+{{if .Unused}}
+<section class="card" aria-labelledby="unused-title">
+  <h2 id="unused-title" class="eyebrow">Approved, not used yet</h2>
+  <p class="muted">You said yes, and it is not done yet. Open one to take your approval back.</p>
+  {{template "approval-rows" .Unused}}
+</section>
+{{end}}
+{{if .Next}}<p><a href="{{.Next}}" rel="next">Later ones</a></p>{{end}}
+{{end}}
+{{end}}

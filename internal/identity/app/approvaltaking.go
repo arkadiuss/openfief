@@ -11,10 +11,14 @@ import (
 
 const (
 	// DefaultTakerTimeout is how long an ApprovalTaker may take, unless its
-	// kind's rules say otherwise, and maxTakerTimeout the most they may say: the
-	// owner waits for it.
+	// kind's rules say less: the owner waits for it.
 	DefaultTakerTimeout = 10 * time.Second
-	maxTakerTimeout     = 30 * time.Second
+	// LongestTaking is the most that a taker's call keeps the owner who approves
+	// waiting: checking that the signer is still there, room for the call, the call
+	// with its grace, and the entry in the audit log each run into their limit. The
+	// built-in UI's calls to the core give up after half a minute, so it stays well
+	// below that, or the owner would often not hear what became of the approval.
+	LongestTaking = 3*ownerPatience + DefaultTakerTimeout + tryGrace
 )
 
 // Errors of an ApprovalTaker, whose approval is then not taken: nothing it did
@@ -80,7 +84,7 @@ type taking struct{ over bool }
 // locked, and what the taker still says is rolled back.
 func (a *Auth) takeApart(ctx context.Context, s *identity.Session, stored *identity.Approval, from *signedApproval) (*signedApproval, error) {
 	kind, signed := stored.Request.Item.Kind, *from // the goroutine's own
-	t, ok := a.callbacks.start(ctx, stored.Request.ID, kind, a.kinds.takerTimeout(kind))
+	t, ok := a.callbacks.start(ctx, stored.Request.ID, kind, min(a.kinds.takerTimeout(kind), ownerPatience))
 	if !ok {
 		return nil, fmt.Errorf("%w: earlier calls haven't returned", ErrTakerTimeout)
 	}

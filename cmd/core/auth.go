@@ -44,7 +44,7 @@ type authConfig struct {
 	DemoSessions bool
 	// ApprovalKinds are the kinds of approval the core serves (D-244). No flag
 	// sets them, and serve leaves them empty: no context asks for an approval
-	// and no page shows one yet (docs/concepts/identity.md, "Approvals").
+	// yet (docs/concepts/identity.md, "Approvals").
 	ApprovalKinds identityapp.ApprovalKinds
 	// ApprovalCallbacks bounds the calls of their takers and enders, over the
 	// owner's side and the job of expired approvals: newAuthWithOutbox makes it
@@ -116,8 +116,13 @@ func withAuthService(api http.Handler, auth *identityapp.Auth, callers identityc
 // withApprovalService returns h with the ApprovalService mounted next to it
 // (D-244), admitted for the plugin that serves browsers alone
 // (newBrowserCallers): the built-in UI. Nothing may store its responses, which
-// carry what the owner is asked to approve.
+// carry what the owner is asked to approve. With no kind of approval nothing can
+// wait, so there is no service, which is how the UI knows to show nothing of
+// approvals.
 func withApprovalService(h http.Handler, auth *identityapp.Auth, browser identityconnect.Callers, log *slog.Logger) http.Handler {
+	if !auth.ServesApprovals() {
+		return h
+	}
 	path, handler := identityconnect.NewApprovals(auth, browser, log)
 	mux := http.NewServeMux()
 	mux.Handle(path, noStore(handler))

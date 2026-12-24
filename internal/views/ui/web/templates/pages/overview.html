@@ -8,7 +8,7 @@
 <div hidden data-offline-overview="{{.Offline}}"></div>
 <section class="card ask" id="ask" aria-labelledby="status-title">
   <h2 id="status-title" class="status">{{.Status.Sentence}}</h2>
-  {{if or $.Session.Attention .Flagged .FlaggedPrices}}<p class="muted status-links">{{with $.Session.Attention}}<a href="/inbox">{{.}} attention item(s)</a> wait for you in the Inbox.{{end}}
+  {{if or $.Session.Inbox.Items $.Session.Inbox.Approvals.Waiting .Flagged .FlaggedPrices}}<p class="muted status-links">{{with $.Session.Inbox.Items}}<a href="/inbox">{{.}} attention item(s)</a> wait for you in the Inbox.{{end}}{{with $.Session.Inbox.Approvals}}{{if .Waiting}} <a href="/inbox/approvals">{{if .Unknown}}Approval requests{{else}}{{.Open}}{{if .More}} or more{{end}} approval request(s){{end}}</a>{{if .Unknown}} may{{end}} wait for you.{{end}}{{end}}
     {{if .Flagged}}<a href="/inbox">{{.Flagged}} flagged balance assertion(s)</a> need attention.{{end}}
     {{if .FlaggedPrices}}<a href="/inbox">{{.FlaggedPrices}} flagged price check(s)</a>: an institution's own price differs from the valuation price.{{end}}</p>{{end}}
   {{template "ask-box" .Ask}}
@@ -40,6 +40,8 @@
     {{with needsAction .Item}}<a class="button" href="{{.Href}}">{{.Text}}</a>{{end}}
   </li>{{end}}
   </ul>
+  {{else if $.Session.Inbox.Approvals.Waiting}}
+  <p class="muted">No check needs you. <a href="/inbox/approvals">Open the approvals</a> to see what waits for your approval.</p>
   {{else if .Accounts}}
   <div class="state">{{template "kasztan" "asleep"}}<div><p class="state-title">Nothing needs you.</p><p class="muted">No check has found anything new to look at.</p></div></div>
   {{else}}

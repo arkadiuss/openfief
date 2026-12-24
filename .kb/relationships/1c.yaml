@@ -1441,3 +1441,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3a1a247caa51
+  - type: covered_by
+    from: SYM-approval-views-ui-approvals-approvalstatuses
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:53:43.393Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e999b6266c41
+  - type: implements
+    from: SYM-approval-views-ui-approvals-approvalstatuses
+    to: REQ-ui-approval-page-shows-what-is-signed
+    created_at: 2026-12-24T11:53:43.441Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71f39f14d5f1

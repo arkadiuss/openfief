@@ -1540,6 +1540,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-f1bf1891fc23
   - type: covered_by
+    from: SYM-approval-views-ui-showntext-textpart
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:55:25.564Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72c4f91f46eb
+  - type: implements
+    from: SYM-approval-views-ui-showntext-textpart
+    to: REQ-ui-approval-foreign-text-marked
+    created_at: 2026-12-24T11:55:25.605Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a363872853c
+  - type: covered_by
     from: SYM-gateway-execution-app-gateway-gatewayparams-late
     to: TEST-execution-gateway-durations
     created_at: 2026-12-24T08:06:17.445Z

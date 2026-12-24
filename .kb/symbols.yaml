@@ -285109,6 +285109,8 @@ symbols:
       recorded_at: 2026-12-23T18:39:05.418Z
     relationships:
       - type: executable_for
+        target: TEST-core-approval-service-mount
+      - type: executable_for
         target: TEST-core-approvals
   - id: SYM-approval-cmd-core-approvals-test-refuseall
     title: refuseAll
@@ -285144,7 +285146,11 @@ symbols:
       recorded_at: 2026-12-23T18:39:22.439Z
     relationships:
       - type: covered_by
+        target: TEST-core-approval-service-mount
+      - type: covered_by
         target: TEST-core-approvals
+      - type: implements
+        target: REQ-core-no-approval-service-without-kind
       - type: implements
         target: REQ-identity-approval-built-in-ui-only
   - id: SYM-approval-identity-connectapi-handler-newapprovals
@@ -302142,6 +302148,1242 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-ui-passkey-check
+  - id: SYM-approval-views-ui-approvals-inboxcount
+    title: inboxCount
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:50:45.297Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approvals-in-inbox
+  - id: SYM-approval-views-ui-approvals-inboxcount-total
+    title: inboxCount.Total
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:50:53.017Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approvals-in-inbox
+  - id: SYM-approval-views-ui-approvals-approvalscount
+    title: approvalsCount
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:51:00.379Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approvals-in-inbox
+  - id: SYM-approval-views-ui-approvals-approvalscount-waiting
+    title: approvalsCount.Waiting
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:51:07.816Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approvals-in-inbox
+  - id: SYM-approval-views-ui-approvals-approvalstatus
+    title: approvalStatus
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:51:14.941Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-page-shows-what-is-signed
+  - id: SYM-approval-views-ui-approvals-approvalstatus-pill
+    title: approvalStatus.Pill
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:51:23.142Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-page-shows-what-is-signed
+  - id: SYM-approval-views-ui-approvals-approvalrow
+    title: approvalRow
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:51:33.560Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-page-shows-what-is-signed
+  - id: SYM-approval-views-ui-approvals-approvalsdata
+    title: approvalsData
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:51:41.392Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-page-shows-what-is-signed
+  - id: SYM-approval-views-ui-approvals-approvalfact
+    title: approvalFact
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:51:51.239Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-page-shows-what-is-signed
+  - id: SYM-approval-views-ui-approvals-approvaldata
+    title: approvalData
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:52:00.618Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-page-shows-what-is-signed
+  - id: SYM-approval-views-ui-approvals-server-approvalroutes
+    title: server.approvalRoutes
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:52:09.776Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-decided-by-the-owner
+  - id: SYM-approval-views-ui-approvals-approvalpath
+    title: approvalPath
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:52:18.501Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-page-shows-what-is-signed
+  - id: SYM-approval-views-ui-approvals-server-openapprovals
+    title: server.openApprovals
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:52:31.619Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approvals-follow-the-core
+      - type: implements
+        target: REQ-ui-approvals-in-inbox
+  - id: SYM-approval-views-ui-approvals-server-approvalspage
+    title: server.approvalsPage
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:52:44.566Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approvals-follow-the-core
+      - type: implements
+        target: REQ-ui-approvals-in-inbox
+  - id: SYM-approval-views-ui-approvals-server-approvalpage
+    title: server.approvalPage
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:52:56.149Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-decided-by-the-owner
+  - id: SYM-approval-views-ui-approvals-server-getapproval
+    title: server.getApproval
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:53:07.888Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-decided-by-the-owner
+  - id: SYM-approval-views-ui-approvals-server-describeapproval
+    title: server.describeApproval
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:53:18.824Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-only-what-it-reads
+      - type: implements
+        target: REQ-ui-approval-page-shows-what-is-signed
+  - id: SYM-approval-views-ui-approvals-exactly
+    title: exactly
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:53:29.319Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-page-shows-what-is-signed
+  - id: SYM-approval-views-ui-approvals-approvalstatuses
+    title: approvalStatuses
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:53:38.592Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-page-shows-what-is-signed
+  - id: SYM-approval-views-ui-approvals-statusof
+    title: statusOf
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:53:46.141Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-page-shows-what-is-signed
+  - id: SYM-approval-views-ui-approvals-approvalstart
+    title: approvalStart
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:53:51.836Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-page-shows-what-is-signed
+  - id: SYM-approval-views-ui-approvals-server-approvalbegin
+    title: server.approvalBegin
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:53:57.624Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-decided-by-the-owner
+      - type: implements
+        target: REQ-ui-approval-page-shows-what-is-signed
+  - id: SYM-approval-views-ui-approvals-server-approvalfinish
+    title: server.approvalFinish
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:54:03.374Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-decided-by-the-owner
+      - type: implements
+        target: REQ-ui-lost-answer
+  - id: SYM-approval-views-ui-approvals-server-denyapproval
+    title: server.denyApproval
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:54:08.947Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-decided-by-the-owner
+  - id: SYM-approval-views-ui-approvals-server-withdrawapproval
+    title: server.withdrawApproval
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:54:14.544Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-decided-by-the-owner
+  - id: SYM-approval-views-ui-approvals-server-decideapproval
+    title: server.decideApproval
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:54:20.440Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-decided-by-the-owner
+      - type: implements
+        target: REQ-ui-lost-answer
+  - id: SYM-approval-views-ui-approvals-server-approvalfailed
+    title: server.approvalFailed
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:54:26.236Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-decided-by-the-owner
+  - id: SYM-approval-views-ui-approvalview-approvalview
+    title: ApprovalView
+    status: active
+    sourceFile: internal/views/ui/approvalview.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:54:32.171Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-only-what-it-reads
+  - id: SYM-approval-views-ui-approvalview-approvalwords
+    title: ApprovalWords
+    status: active
+    sourceFile: internal/views/ui/approvalview.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:54:38.207Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-only-what-it-reads
+  - id: SYM-approval-views-ui-approvalview-approvalfact
+    title: ApprovalFact
+    status: active
+    sourceFile: internal/views/ui/approvalview.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:54:43.779Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-only-what-it-reads
+  - id: SYM-approval-views-ui-approvalview-approvalformat
+    title: approvalFormat
+    status: active
+    sourceFile: internal/views/ui/approvalview.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:54:49.303Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-only-what-it-reads
+  - id: SYM-approval-views-ui-approvalview-approvalviewsof
+    title: approvalViewsOf
+    status: active
+    sourceFile: internal/views/ui/approvalview.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:54:55.090Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-only-what-it-reads
+  - id: SYM-approval-views-ui-approvalview-ownwords
+    title: ownWords
+    status: active
+    sourceFile: internal/views/ui/approvalview.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:55:00.278Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-only-what-it-reads
+  - id: SYM-approval-views-ui-approvalview-approvalwords-complete
+    title: ApprovalWords.complete
+    status: active
+    sourceFile: internal/views/ui/approvalview.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:55:05.619Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-only-what-it-reads
+  - id: SYM-approval-views-ui-approvalview-server-readapproval
+    title: server.readApproval
+    status: active
+    sourceFile: internal/views/ui/approvalview.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:55:11.293Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-content-reencoded
+      - type: implements
+        target: REQ-ui-approval-only-what-it-reads
+  - id: SYM-approval-views-ui-approvalview-showndigest
+    title: shownDigest
+    status: active
+    sourceFile: internal/views/ui/approvalview.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:55:17.148Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-page-shows-what-is-signed
+  - id: SYM-approval-views-ui-showntext-textpart
+    title: textPart
+    status: active
+    sourceFile: internal/views/ui/showntext.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:55:22.522Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-foreign-text-marked
+  - id: SYM-approval-views-ui-showntext-showntext
+    title: shownText
+    status: active
+    sourceFile: internal/views/ui/showntext.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:55:28.046Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-foreign-text-marked
+  - id: SYM-approval-views-ui-showntext-shownline
+    title: shownLine
+    status: active
+    sourceFile: internal/views/ui/showntext.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:55:33.506Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-foreign-text-marked
+  - id: SYM-approval-views-ui-showntext-signof
+    title: signOf
+    status: active
+    sourceFile: internal/views/ui/showntext.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:55:39.037Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-foreign-text-marked
+  - id: SYM-approval-views-ui-showntext-unseen
+    title: unseen
+    status: active
+    sourceFile: internal/views/ui/showntext.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:55:44.564Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-foreign-text-marked
+  - id: SYM-approval-views-ui-approvals-test-testapprovalsneedacorethatasks
+    title: TestApprovalsNeedACoreThatAsks
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:55:50.080Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testapprovalslinkoutlivesafailure
+    title: TestApprovalsLinkOutlivesAFailure
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:55:55.750Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testinboxgathersapprovals
+    title: TestInboxGathersApprovals
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:56:01.517Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testapprovalspagelistswhatwaits
+    title: TestApprovalsPageListsWhatWaits
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:56:07.149Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testapprovalspagehaspages
+    title: TestApprovalsPageHasPages
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:56:12.564Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testapprovalpageshowswhatissigned
+    title: TestApprovalPageShowsWhatIsSigned
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:56:18.005Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testdecidedapprovalsoffernothing
+    title: TestDecidedApprovalsOfferNothing
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:56:23.908Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testunreadableapprovalscantbeapproved
+    title: TestUnreadableApprovalsCantBeApproved
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:56:29.656Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testapprovalsignature
+    title: TestApprovalSignature
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:56:35.407Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testdenyandwithdraw
+    title: TestDenyAndWithdraw
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:56:41.369Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testopeninganapprovaldecidesnothing
+    title: TestOpeningAnApprovalDecidesNothing
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:56:47.241Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testapprovalsaretheownersalone
+    title: TestApprovalsAreTheOwnersAlone
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:56:53.083Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testapprovaltextissetapart
+    title: TestApprovalTextIsSetApart
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:56:59.496Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testshowntext
+    title: TestShownText
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:57:05.354Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testapprovalviewsarewhole
+    title: TestApprovalViewsAreWhole
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:57:11.386Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-testapprovalview
+    title: testApprovalView
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:57:16.753Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-approvalsnow
+    title: approvalsNow
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:57:22.371Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-askedfor
+    title: askedFor
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:57:28.629Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-instate
+    title: inState
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:57:35.196Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals
+    title: fakeApprovals
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:57:42.435Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-listapprovals
+    title: fakeApprovals.ListApprovals
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:57:48.984Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-getapproval
+    title: fakeApprovals.GetApproval
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:57:54.848Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-beginapproval
+    title: fakeApprovals.BeginApproval
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:58:00.490Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-finishapproval
+    title: fakeApprovals.FinishApproval
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:58:06.071Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-denyapproval
+    title: fakeApprovals.DenyApproval
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:58:11.691Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-withdrawapproval
+    title: fakeApprovals.WithdrawApproval
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:58:17.275Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-locked
+    title: fakeApprovals.locked
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:58:23.507Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-enter
+    title: fakeApprovals.enter
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:58:29.147Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-find
+    title: fakeApprovals.find
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:58:34.776Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-move
+    title: fakeApprovals.move
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:58:40.431Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-newapprovalsharness
+    title: newApprovalsHarness
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:58:46.073Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-decisions
+    title: fakeApprovals.decisions
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:58:51.709Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-browserapprovals
+    title: browserApprovals
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:58:57.436Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-browser-test-browserharness
+    title: browserHarness
+    status: active
+    sourceFile: internal/views/ui/browser_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:59:03.153Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals-browser
+  - id: SYM-approval-views-ui-inbox-toneclass
+    title: toneClass
+    status: active
+    sourceFile: internal/views/ui/inbox.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:59:08.913Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approvals-in-inbox
+  - id: SYM-approval-identity-app-ownerapprovals-auth-servesapprovals
+    title: Auth.ServesApprovals
+    status: active
+    sourceFile: internal/identity/app/ownerapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:59:14.737Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approval-service-mount
+      - type: implements
+        target: REQ-core-no-approval-service-without-kind
+  - id: SYM-approval-cmd-core-approvals-test-authserving
+    title: authServing
+    status: active
+    sourceFile: cmd/core/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T12:08:05.931Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approval-service-mount
+  - id: SYM-approval-cmd-core-approvals-test-testnoapprovalservicewithoutakind
+    title: TestNoApprovalServiceWithoutAKind
+    status: active
+    sourceFile: cmd/core/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T12:08:11.719Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approval-service-mount
+  - id: SYM-approval-views-ui-approvalview-approvalcodec
+    title: ApprovalCodec
+    status: active
+    sourceFile: internal/views/ui/approvalview.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T12:59:23.996Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-content-reencoded
+  - id: SYM-approval-views-ui-approvalview-newapprovalview
+    title: NewApprovalView
+    status: active
+    sourceFile: internal/views/ui/approvalview.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T12:59:29.836Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-content-reencoded
+  - id: SYM-approval-views-ui-approvals-unsurepath
+    title: unsurePath
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T12:59:41.674Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-lost-answer
+  - id: SYM-approval-views-ui-approvals-clearlyrefused
+    title: clearlyRefused
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T12:59:47.615Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-lost-answer
+  - id: SYM-approval-views-ui-approvals-server-listedapproval
+    title: server.listedApproval
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T13:00:05.436Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approvals-in-inbox
+  - id: SYM-approval-views-ui-showntext-codesign
+    title: codeSign
+    status: active
+    sourceFile: internal/views/ui/showntext.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T13:00:11.473Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-foreign-text-marked
+  - id: SYM-approval-views-ui-showntext-isoverlay
+    title: isOverlay
+    status: active
+    sourceFile: internal/views/ui/showntext.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T13:00:17.376Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-foreign-text-marked
+  - id: SYM-approval-views-ui-approvals-test-testviewthatkeepsthecontent
+    title: TestViewThatKeepsTheContent
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T13:00:23.928Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testlostanswerisnofailure
+    title: TestLostAnswerIsNoFailure
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T13:00:29.753Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testoneunreadrequesthidesnoother
+    title: TestOneUnreadRequestHidesNoOther
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T13:00:35.606Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testwhatissignedisnamedalone
+    title: TestWhatIsSignedIsNamedAlone
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T13:00:41.352Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testsignsmatchthecore
+    title: TestSignsMatchTheCore
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T13:00:47.129Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-testchange
+    title: testChange
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T13:00:52.929Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-encodetestchange
+    title: encodeTestChange
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T13:00:58.666Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-decodetestchange
+    title: decodeTestChange
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T13:01:04.529Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-wordtestchange
+    title: wordTestChange
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T13:01:10.460Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-identity-app-approvaltakerlimit-test-testtakerleavestheuitime
+    title: TestTakerLeavesTheUITime
+    status: active
+    sourceFile: internal/identity/app/approvaltakerlimit_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T13:01:16.747Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taker-limit-app
   - id: SYM-gateway-cmd-core-gateway-held-test-testdelayedorderisadoptednotsenttwice
     title: TestDelayedOrderIsAdoptedNotSentTwice
     status: active
@@ -302191,6 +303433,17 @@ symbols:
         target: REQ-execution-order-placed-once
       - type: implements
         target: REQ-execution-routed-orders-wait
+  - id: SYM-approval-views-ui-home-unit-test-teststatuscountsapprovals
+    title: TestStatusCountsApprovals
+    status: active
+    sourceFile: internal/views/ui/home_unit_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T13:14:44.796Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
   - id: SYM-m1-cmd-core-budgetledger-test-ledgersources-sleeveaccounts
     title: ledgerSources.SleeveAccounts
     status: active

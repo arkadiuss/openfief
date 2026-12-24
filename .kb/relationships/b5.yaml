@@ -1434,6 +1434,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8439e7e176ba
+  - type: covered_by
+    from: SYM-approval-views-ui-approvals-inboxcount
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:50:49.499Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de300f8112b5
+  - type: implements
+    from: SYM-approval-views-ui-approvals-inboxcount
+    to: REQ-ui-approvals-in-inbox
+    created_at: 2026-12-24T11:50:49.555Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b8d712c5197
   - type: specified_by
     from: REQ-decision-d245-3-kill-cancels-agents-orders-and-suspends
     to: SCEN-execution-kill-spares-sales

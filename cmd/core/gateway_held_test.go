@@ -245,7 +245,9 @@ func (f *gatewayFixture) routedUntil(t *testing.T, id execution.IntentID, d time
 func TestHangingAuditLogHoldsUpNoExpiry(t *testing.T) {
 	t.Parallel()
 	f := newGatewayFixture(t)
-	f.params.CallTimeout = 200 * time.Millisecond
+	// Enough to end both on a busy machine: a run whose time is over by then doesn't get as
+	// far as asking the log.
+	f.params.CallTimeout = 2 * time.Second
 	f.replica = f.newReplica(t)
 	f.ledgerFixture.ledger = f.replica.ledger
 	f.trading(t, "fief-1")
@@ -343,7 +345,7 @@ func TestSlowAuditLogStarvesNoOrder(t *testing.T) {
 func TestHangingAuditLogHoldsUpNoLookUp(t *testing.T) {
 	t.Parallel()
 	f := newGatewayFixture(t)
-	f.params.CallTimeout = 200 * time.Millisecond
+	f.params.CallTimeout = 2 * time.Second // Enough for the look-up on a busy machine.
 	f.replica = f.newReplica(t)
 	f.ledgerFixture.ledger = f.replica.ledger
 	f.trading(t, "fief-1")

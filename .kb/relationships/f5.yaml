@@ -1497,6 +1497,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d6ce8e5ca4ae
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-fakes-test-encodetestchange
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T13:01:01.815Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5699123cfe87
   - type: specified_by
     from: REQ-decision-d283-1-agent-withdraws-before-a-fill
     to: SCEN-execution-agent-withdraws-before-fill
