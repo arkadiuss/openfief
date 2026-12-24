@@ -1637,3 +1637,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-301b5578aef7
+  - type: executable_for
+    from: SYM-rights-cmd-core-authzenforced-test-testwrapperspassonthatgrantsareenforced
+    to: TEST-core-mcp
+    created_at: 2026-12-24T16:30:21.333Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4eb8142b9c8d
