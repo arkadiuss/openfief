@@ -1189,6 +1189,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-efe6165a2765
+  - type: executable_for
+    from: SYM-approval-identity-webauthn-approval-test-testverifyapprovalfromtherecordalone
+    to: TEST-identity-approval-webauthn
+    created_at: 2026-12-23T17:36:18.736Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f196c5520484
+  - type: executable_for
+    from: SYM-approval-identity-connectapi-approvals-test-approvalstore-takeceremony
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:38:23.804Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df3b141cce3e
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsresponse-string
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:45:44.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b00f12eb237
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsresponse-string
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:45:44.823Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4a22ddb9ffd
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-joinedkinds
+    to: TEST-identity-approval-ending-postgres
+    created_at: 2026-12-23T20:02:22.423Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e24b068d0213
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-joinedkinds
+    to: REQ-identity-approval-end-told
+    created_at: 2026-12-23T20:02:22.470Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b68a62b0130c
   - type: implements
     from: SYM-m1-execution-app-orders-budgetledger-waiting
     to: REQ-execution-approval-rechecks-rules

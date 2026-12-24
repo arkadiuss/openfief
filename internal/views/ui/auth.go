@@ -67,7 +67,7 @@ type ceremonyEnd struct {
 }
 
 // registerStart is the JSON a registration starts with: the enrollment
-// code from the link's fragment, or nothing for an owner's session.
+// code from the link's fragment.
 type registerStart struct {
 	Code string `json:"code"`
 }
@@ -119,34 +119,22 @@ func (s *server) enrollPage(w http.ResponseWriter, r *http.Request) {
 	s.show(w, r, http.StatusOK, "enroll", page{Title: "Create a passkey"})
 }
 
-// registerBegin starts creating a passkey on this host (BeginRegistration):
-// with the enrollment code when the browser sends one, otherwise with the
-// owner's session.
+// registerBegin starts creating a passkey on this host with the enrollment code
+// the browser sends (BeginRegistration). A session adds one in the settings
+// (passkeyEnrollmentBegin).
 func (s *server) registerBegin(w http.ResponseWriter, r *http.Request) {
 	var in registerStart
 	if !s.readJSON(w, r, &in) {
 		return
 	}
-	req := &identityv1.BeginRegistrationRequest{Origin: requestOrigin(r)}
-	switch {
-	case in.Code != "":
-		req.Authorization = &identityv1.BeginRegistrationRequest_EnrollmentCode{EnrollmentCode: in.Code}
-	case sessionToken(r) != "":
-		req.Authorization = &identityv1.BeginRegistrationRequest_SessionToken{SessionToken: sessionToken(r)}
-	default:
+	if in.Code == "" {
 		s.jsonError(w, r, http.StatusBadRequest, "Open the enrollment link again: it has no code.")
 		return
 	}
-	resp, err := s.auth.BeginRegistration(r.Context(), connect.NewRequest(req))
-	if passkeyCheckRequired(err) {
-		// Adding a passkey with a session needs a recent passkey check
-		// (D-183): the page's script runs one and begins again.
-		s.writeJSON(w, r, http.StatusForbidden, passkeyCheckAnswer{
-			Error: "Confirm with your passkey first.", PasskeyCheck: true,
-		})
-		return
-	}
-	if err != nil && in.Code != "" && connect.CodeOf(err) == connect.CodePermissionDenied {
+	resp, err := s.auth.BeginRegistration(r.Context(), connect.NewRequest(&identityv1.BeginRegistrationRequest{
+		Origin: requestOrigin(r), Authorization: &identityv1.BeginRegistrationRequest_EnrollmentCode{EnrollmentCode: in.Code},
+	}))
+	if err != nil && connect.CodeOf(err) == connect.CodePermissionDenied {
 		// A link that expired, was cancelled, was used or never existed: one plain answer that says
 		// nothing about the household or why.
 		s.jsonError(w, r, http.StatusForbidden, inviteGone)
@@ -159,10 +147,9 @@ func (s *server) registerBegin(w http.ResponseWriter, r *http.Request) {
 	s.writeJSON(w, r, http.StatusOK, ceremonyStart{CeremonyID: resp.Msg.GetCeremonyId(), Options: resp.Msg.GetOptionsJson()})
 }
 
-// registerFinish stores the new passkey (FinishRegistration). A
-// registration from an enrollment code also logs the owner in, so its
-// session goes in the cookie and the browser opens the overview; one from
-// a session goes back to the settings.
+// registerFinish stores the new passkey (FinishRegistration), which also signs
+// the person in: the session goes in the cookie and the browser opens the
+// overview.
 func (s *server) registerFinish(w http.ResponseWriter, r *http.Request) {
 	var in ceremonyEnd
 	if !s.readJSON(w, r, &in) {
@@ -171,8 +158,8 @@ func (s *server) registerFinish(w http.ResponseWriter, r *http.Request) {
 	resp, err := s.auth.FinishRegistration(r.Context(), connect.NewRequest(&identityv1.FinishRegistrationRequest{
 		Origin: requestOrigin(r), CeremonyId: in.CeremonyID, CredentialJson: in.Credential, Name: in.Name,
 	}))
-	if err != nil && sessionToken(r) == "" && connect.CodeOf(err) == connect.CodePermissionDenied {
-		// A registration from a link, which no session signs in: the link was spent or cancelled meanwhile.
+	if err != nil && connect.CodeOf(err) == connect.CodePermissionDenied {
+		// The link was spent or cancelled meanwhile.
 		s.jsonError(w, r, http.StatusForbidden, inviteGone)
 		return
 	}
@@ -180,19 +167,8 @@ func (s *server) registerFinish(w http.ResponseWriter, r *http.Request) {
 		s.jsonFailed(w, r, "FinishRegistration", err)
 		return
 	}
-	if token := resp.Msg.GetSessionToken(); token != "" {
-		setSession(w, token, resp.Msg.GetSession())
-		s.jsonRedirect(w, r, "/")
-		return
-	}
-	s.jsonRedirect(w, r, "/settings")
-}
-
-// passkeyCheckAnswer tells the page's script that the core wants a passkey
-// check before the action it asked for (D-183).
-type passkeyCheckAnswer struct {
-	Error        string `json:"error"`
-	PasskeyCheck bool   `json:"passkeyCheck"`
+	setSession(w, resp.Msg.GetSessionToken(), resp.Msg.GetSession())
+	s.jsonRedirect(w, r, "/")
 }
 
 // passkeyCheckBegin starts a passkey check in the owner's session

@@ -48,6 +48,20 @@ func newPool(ctx context.Context, dsn string) (*pgxpool.Pool, error) {
 	return newPoolOf(ctx, dsn, func(*pgxpool.Config) {})
 }
 
+// ownerConns is how many connections the owner's side has to itself: one for a
+// sign-in that hangs, one for the removal or the sign-out that waits for it, and one
+// for the session checks meanwhile.
+const ownerConns = 3
+
+// newOwnerPool connects to dsn as newPool does, for the owner's side alone: its
+// sessions, sign-ins, passkeys and decisions. A context that hangs in its
+// transactions can hold every connection of the core's pool, and the owner has to be
+// able to shut a passkey out all the same (D-276). As with newKillPools, the
+// connections are opened at the start.
+func newOwnerPool(ctx context.Context, dsn string) (*pgxpool.Pool, error) {
+	return newPoolOf(ctx, dsn, func(cfg *pgxpool.Config) { cfg.MinConns, cfg.MaxConns = ownerConns, ownerConns })
+}
+
 // stoppingConns is how many connections the kills share to stop fiefs: one goes on
 // while another waits for a stuck fief.
 const stoppingConns = 2

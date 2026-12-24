@@ -1490,6 +1490,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-333df840f878
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalpasskey-test-testremovedpasskeyagainstanapprovalbeingfinished
+    to: TEST-identity-approval-passkey-postgres
+    created_at: 2026-12-23T21:22:56.734Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b97a41555a00
   - type: specified_by
     from: REQ-execution-approval-rechecks-rules
     to: SCEN-execution-approval-rechecks-rules
@@ -1532,3 +1539,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c47301aed685
+  - type: executable_for
+    from: SYM-approval-identity-app-enrollmentlinks-test-testissuedlinknamesitssigner
+    to: TEST-identity-unused-links
+    created_at: 2026-12-24T02:09:05.146Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-068dc2004dac
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-listenrollmentlinksresponse-string
+    to: REQ-identity-unused-links-listed
+    created_at: 2026-12-24T02:37:45.620Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-132d08cf0a64
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-listenrollmentlinksresponse-string
+    to: TEST-identity-links-api
+    created_at: 2026-12-24T03:03:43.110Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be4a98278a0f
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-newrequest
+    to: TEST-identity-approval-list-app
+    created_at: 2026-12-24T04:41:49.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-580c4d8dab09
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-newrequest
+    to: REQ-identity-approval-expires
+    created_at: 2026-12-24T04:41:49.475Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6857d40de984

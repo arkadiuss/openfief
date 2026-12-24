@@ -1315,6 +1315,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7d3c1b88baba
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-getapprovalresponse-descriptor
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:47:47.372Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f166232bc93
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-getapprovalresponse-descriptor
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:47:47.424Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4dc18a5d28d
+  - type: specified_by
+    from: REQ-identity-approval-withdrawal-final
+    to: SCEN-identity-approval-withdrawal-final
+    created_at: 2026-12-23T19:43:50.447Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec57c8dbaba8
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-invitedviewer-protomessage
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:02:12.758Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54c5bed22f2c
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-invitedviewer-protomessage
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:02:12.776Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d14a7ec42644
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-identityv1connect-auth-connect-unimplementedauthservicehandler-finishenrollmentlink
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:07:01.431Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da29c5ca9a27
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-identityv1connect-auth-connect-unimplementedauthservicehandler-finishenrollmentlink
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:07:01.457Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d70674c38602
   - type: implements
     from: SYM-m1-execution-app-ledger-unbookedfill-event
     to: REQ-execution-fill-booked-in-one-transaction

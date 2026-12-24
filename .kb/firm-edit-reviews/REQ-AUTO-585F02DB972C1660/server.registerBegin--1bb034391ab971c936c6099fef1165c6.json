@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-585F02DB972C1660",
+  "sourceFile": "internal/views/ui/auth.go",
+  "symbol": "server.registerBegin",
+  "verdict": "keeps",
+  "note": "Relays the WebAuthn registration of an enrollment code as before; it no longer takes a session, whose passkeys the settings now add with a signature. Login is untouched. Agent's review, not shown to the author.",
+  "statementHash": "sha256:52a50688d07699034b52dbab9c252197fb5f44f14b175ec7fb545eacc7dc0a29",
+  "codeHash": "sha256:dd51f4addf517f5c862460e0bc137e67e89f16240cad1236e684eb1895aac41e",
+  "startLine": 125,
+  "endLine": 148,
+  "recordedAt": "2026-12-23T21:21:19.385Z"
+}

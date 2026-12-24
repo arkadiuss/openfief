@@ -32,13 +32,20 @@
 //   UNAUTHENTICATED: the view plugin drops its cookie and shows the login.
 //   A read-scoped session calling an owner-only method fails with
 //   PERMISSION_DENIED.
-// - Enrolling or removing a passkey, issuing an enrollment link and
-//   creating a script token also need a passkey check made in the same
-//   session within the last five minutes (D-183): logging in with a passkey
-//   counts, and so does BeginPasskeyCheck then FinishPasskeyCheck. Without
-//   one they fail with FAILED_PRECONDITION and a PasskeyCheckRequired error
-//   detail: the view plugin asks the owner to confirm with their passkey,
-//   runs the check and asks again.
+// - Removing a passkey and creating a script token also need a passkey check
+//   made in the same session within the last five minutes (D-183): logging in
+//   with a passkey counts, and so does BeginPasskeyCheck then
+//   FinishPasskeyCheck. Without one they fail with FAILED_PRECONDITION and a
+//   PasskeyCheckRequired error detail: the view plugin asks the owner to
+//   confirm with their passkey, runs the check and asks again.
+// - Adding a passkey of the owner's and issuing an enrollment link, a viewer's
+//   included, need more (D-183): a signature by a passkey the owner already
+//   has on origin's host, the user verified, over a challenge made from exactly
+//   that new passkey or link, the session and a random nonce. The core keeps
+//   what is signed between the steps, so the finishing call carries the
+//   signature alone. A signature is good once, for five minutes, in the session
+//   that began it, and is no passkey check. Without one, a passkey or a link is
+//   never made; only the command line's one-time link needs none.
 // - WebAuthn options and credentials travel as JSON text in the WebAuthn
 //   Level 3 JSON forms, so the browser uses
 //   PublicKeyCredential.parseCreationOptionsFromJSON,
@@ -57,15 +64,15 @@ service AuthService {
   // It needs no session.
   rpc GetLoginMethods(GetLoginMethodsRequest) returns (GetLoginMethodsResponse);
 
-  // BeginRegistration starts creating a passkey on origin's host. It needs
-  // either a valid one-time enrollment code issued for origin (D-60) or an
-  // owner-scoped session issued on origin's host with a recent passkey
-  // check (D-183).
+  // BeginRegistration starts creating a passkey on origin's host with a valid
+  // one-time enrollment code issued for origin (D-60). With a session it always
+  // fails with FAILED_PRECONDITION: a session adds a passkey with
+  // BeginPasskeyEnrollment (D-183).
   rpc BeginRegistration(BeginRegistrationRequest) returns (BeginRegistrationResponse);
 
   // FinishRegistration verifies the new credential and stores the passkey.
-  // A registration begun with an enrollment code uses the code up and also
-  // logs the owner in: the response carries a new owner-scoped session.
+  // It uses the enrollment code up and also logs the person in: the response
+  // carries a new session.
   rpc FinishRegistration(FinishRegistrationRequest) returns (FinishRegistrationResponse);
 
   // BeginLogin starts a passkey login on origin's host. It needs no session.
@@ -90,7 +97,10 @@ service AuthService {
   // ListPasskeys returns every passkey, on every host. Owner scope.
   rpc ListPasskeys(ListPasskeysRequest) returns (ListPasskeysResponse);
 
-  // RemovePasskey removes a passkey and revokes every session it signed in.
+  // RemovePasskey removes a passkey, revokes every session it signed in and
+  // takes back every approval it signed that wasn't used yet (D-276). It cancels
+  // the owner's unused enrollment links that a session issued, and the viewers'
+  // invitations it signed.
   // The last passkey can't be removed (FAILED_PRECONDITION). Owner scope,
   // with a recent passkey check (D-183).
   rpc RemovePasskey(RemovePasskeyRequest) returns (RemovePasskeyResponse);
@@ -112,9 +122,10 @@ service AuthService {
   // RevokeScriptToken revokes a script token. Owner scope.
   rpc RevokeScriptToken(RevokeScriptTokenRequest) returns (RevokeScriptTokenResponse);
 
-  // CreateEnrollmentLink issues a one-time link for creating a passkey on
-  // another allowed origin, such as the owner's own Ingress host (D-60).
-  // Owner scope, with a recent passkey check (D-183).
+  // CreateEnrollmentLink issued a link with a session and a passkey check
+  // alone. It now always fails with FAILED_PRECONDITION, with a message for the
+  // owner, so a view plugin from before D-183's signature issues none: use
+  // BeginEnrollmentLink and FinishEnrollmentLink.
   rpc CreateEnrollmentLink(CreateEnrollmentLinkRequest) returns (CreateEnrollmentLinkResponse);
 
   // BeginPasskeyCheck starts a passkey check in the session: an assertion
@@ -123,12 +134,14 @@ service AuthService {
   rpc BeginPasskeyCheck(BeginPasskeyCheckRequest) returns (BeginPasskeyCheckResponse);
 
   // FinishPasskeyCheck verifies the assertion and records the check on the
-  // session, which may then enroll or remove a passkey, issue an enrollment
-  // link and create a script token for five minutes. Owner scope.
+  // session, which may then remove a passkey and create a script token for
+  // five minutes. Owner scope.
   rpc FinishPasskeyCheck(FinishPasskeyCheckRequest) returns (FinishPasskeyCheckResponse);
 
   // SignOutEverywhere revokes every session, on every host and of either
-  // scope, the caller's own included (D-183). Owner scope.
+  // scope, the caller's own included (D-183), and takes back the approvals the
+  // owner gave that weren't used yet, if asked to. It cancels the owner's unused
+  // enrollment links that a session issued. Owner scope.
   rpc SignOutEverywhere(SignOutEverywhereRequest) returns (SignOutEverywhereResponse);
 
   // ListAuditEntries returns a page of the audit log (D-211), newest first,
@@ -178,15 +191,9 @@ service AuthService {
   // can't read the installed plugins now. Owner scope only.
   rpc ListViewPlugins(ListViewPluginsRequest) returns (ListViewPluginsResponse);
 
-  // InviteViewer issues a one-time, expiring link for a new viewer (D-65,
-  // D-210): the name the owner calls them and the grants they start with are
-  // chosen here and kept with the link. Whoever opens it enrolls their own
-  // passkey through BeginRegistration and FinishRegistration, which creates
-  // the person, binds the passkey, makes the grants and signs them in with a
-  // read session; the link is then spent. Every grant target must exist
-  // (NOT_FOUND). The link is audited when issued, when used (with the person
-  // and the passkey created) and when an expired or spent one is refused.
-  // Owner scope, with a recent passkey check (D-183).
+  // InviteViewer issued a viewer's link with a session and a passkey check
+  // alone. Like CreateEnrollmentLink it now always fails with
+  // FAILED_PRECONDITION: use BeginEnrollmentLink with a viewer.
   rpc InviteViewer(InviteViewerRequest) returns (InviteViewerResponse);
 
   // ListInvites returns the viewer invitations still pending, oldest first:
@@ -213,6 +220,52 @@ service AuthService {
   // already revoked is NOT_FOUND; the owner can't be revoked (INVALID_ARGUMENT).
   // Owner scope only; it only takes access away, so it needs no passkey check.
   rpc RevokePerson(RevokePersonRequest) returns (RevokePersonResponse);
+
+  // BeginPasskeyEnrollment starts adding another passkey of the owner's on
+  // origin's host: the options create it in the browser, and
+  // SignPasskeyEnrollment takes it. FAILED_PRECONDITION when the owner has no
+  // passkey on that host to sign with. Owner scope.
+  rpc BeginPasskeyEnrollment(BeginPasskeyEnrollmentRequest) returns (BeginPasskeyEnrollmentResponse);
+
+  // SignPasskeyEnrollment verifies the new passkey, keeps it aside, unable to
+  // sign anything in, and starts its signature by a passkey the owner already
+  // has: the options ask for one over exactly its credential ID, public key,
+  // host and name, in this session (D-183). Owner scope.
+  rpc SignPasskeyEnrollment(SignPasskeyEnrollmentRequest) returns (SignPasskeyEnrollmentResponse);
+
+  // FinishPasskeyEnrollment verifies the signature and stores the passkey kept
+  // aside, with an audit entry and an attention item that announces it (D-130).
+  // A signature that doesn't verify stores nothing: begin again. Owner scope.
+  rpc FinishPasskeyEnrollment(FinishPasskeyEnrollmentRequest) returns (FinishPasskeyEnrollmentResponse);
+
+  // BeginEnrollmentLink starts issuing a one-time, expiring link for creating a
+  // passkey: one of the owner's on another allowed origin, such as their own
+  // Ingress host (D-60), or with viewer a new viewer's (D-65, D-210), whose
+  // name and grants are chosen here and kept with the link; every grant target
+  // must exist (NOT_FOUND). The options ask for a signature by a passkey the
+  // owner has on origin's host over exactly that link (D-183). Owner scope.
+  rpc BeginEnrollmentLink(BeginEnrollmentLinkRequest) returns (BeginEnrollmentLinkResponse);
+
+  // FinishEnrollmentLink verifies the signature and issues the link, shown only
+  // here. Whoever opens it creates a passkey through BeginRegistration and
+  // FinishRegistration; a viewer's creates the person, makes the grants and
+  // signs them in with a read session. The link is then spent. It is audited
+  // when issued, when used and when an expired or spent one is refused. Owner
+  // scope.
+  rpc FinishEnrollmentLink(FinishEnrollmentLinkRequest) returns (FinishEnrollmentLinkResponse);
+
+  // ListEnrollmentLinks returns the links that can still be used to add a
+  // passkey of the owner's and that a session issued, oldest first (D-183):
+  // where each works, until when, and the passkey that signed it. Never the
+  // link: only a hash of its key is kept. A viewer's are ListInvites's; the
+  // command line's one-time links are not listed. Owner scope only.
+  rpc ListEnrollmentLinks(ListEnrollmentLinksRequest) returns (ListEnrollmentLinksResponse);
+
+  // CancelEnrollmentLink cancels one of those before it is used, as CancelInvite
+  // does an invitation: with an audit entry, without a passkey check, and with
+  // NOT_FOUND for one unknown, used, cancelled or expired already. Removing a
+  // passkey and signing out everywhere cancel them all. Owner scope only.
+  rpc CancelEnrollmentLink(CancelEnrollmentLinkRequest) returns (CancelEnrollmentLinkResponse);
 }
 
 // SessionScope is what a session may do.
@@ -260,8 +313,7 @@ message Session {
 
 // PasskeyCheckRequired is the error detail of a FAILED_PRECONDITION from an
 // action that needs a passkey check made in the same session within the
-// last five minutes (D-183): enrolling or removing a passkey, issuing an
-// enrollment link or creating a script token.
+// last five minutes (D-183): removing a passkey or creating a script token.
 message PasskeyCheckRequired {
   // How recent the check must be: five minutes.
   google.protobuf.Duration window = 1;
@@ -361,7 +413,7 @@ message BeginRegistrationRequest {
   oneof authorization {
     // The one-time code from an enrollment link's fragment (#code=...).
     string enrollment_code = 2;
-    // An owner-scoped session issued on origin's host.
+    // An owner-scoped session: always refused (D-183).
     string session_token = 3;
   }
 }
@@ -391,8 +443,7 @@ message FinishRegistrationRequest {
 
 message FinishRegistrationResponse {
   Passkey passkey = 1;
-  // Set only when the registration used an enrollment code: a new
-  // owner-scoped session, shown only here.
+  // A new session, shown only here.
   string session_token = 2;
   Session session = 3;
 }
@@ -568,11 +619,17 @@ message FinishPasskeyCheckResponse {
 message SignOutEverywhereRequest {
   string origin = 1;
   string session_token = 2;
+  // Also takes back every approval the owner gave that wasn't used yet, in the
+  // same step (ApprovalService.WithdrawApproval, D-244): the end of a session
+  // leaves what was approved in it.
+  bool withdraw_approvals = 3;
 }
 
 message SignOutEverywhereResponse {
   // How many sessions were revoked, the caller's own included.
   int64 revoked_sessions = 1;
+  // How many approvals were taken back; zero unless withdraw_approvals.
+  int64 withdrawn_approvals = 2;
 }
 
 // AuditActorKind is what kind of party made a change an audit entry records.
@@ -736,6 +793,27 @@ enum AuditAction {
   // The owner editing a draft thesis, which keeps the earlier versions
   // (D-229): names the thesis and the new version, never its text.
   AUDIT_ACTION_THESIS_EDITED = 67;
+  // The core asked the owner to approve something (D-244). This and the other
+  // actions of an approval name it by its ID.
+  AUDIT_ACTION_APPROVAL_REQUESTED = 68;
+  // The owner approved a request with the passkey named, or, refused, a
+  // signature that didn't verify.
+  AUDIT_ACTION_APPROVAL_APPROVED = 69;
+  // The owner denied a request.
+  AUDIT_ACTION_APPROVAL_DENIED = 70;
+  // What an approval was for was done with it.
+  AUDIT_ACTION_APPROVAL_USED = 71;
+  // A request, or an approval not used yet, expired.
+  AUDIT_ACTION_APPROVAL_EXPIRED = 72;
+  // A later request for the same subject took its place.
+  AUDIT_ACTION_APPROVAL_SUPERSEDED = 73;
+  // The core no longer asks.
+  AUDIT_ACTION_APPROVAL_WITHDRAWN = 74;
+  // A rule denied a request when the owner approved it.
+  AUDIT_ACTION_APPROVAL_REFUSED = 75;
+  // The owner approved a request with the passkey named, and it was not taken,
+  // because a rule could not be checked. The request stays open.
+  AUDIT_ACTION_APPROVAL_NOT_TAKEN = 76;
 }
 
 // AuditOutcome is how the recorded change ended.
@@ -811,6 +889,8 @@ enum AuditRefKind {
   AUDIT_REF_KIND_THESIS = 42;
   // The version of a draft thesis, a decimal number from 1.
   AUDIT_REF_KIND_THESIS_VERSION = 43;
+  // An approval request, and the approval it becomes (D-244).
+  AUDIT_REF_KIND_APPROVAL = 44;
 }
 
 // AuditActor is who made the change.
@@ -1090,3 +1170,145 @@ message RevokePersonResponse {
   // How many of their grants it ended.
   int32 grants_ended = 3;
 }
+
+message BeginPasskeyEnrollmentRequest {
+  string origin = 1;
+  string session_token = 2;
+}
+
+message BeginPasskeyEnrollmentResponse {
+  // Names the ceremony in SignPasskeyEnrollment; single use.
+  string ceremony_id = 1;
+  // PublicKeyCredentialCreationOptionsJSON, for
+  // PublicKeyCredential.parseCreationOptionsFromJSON.
+  string options_json = 2;
+  google.protobuf.Timestamp expires_at = 3;
+}
+
+message SignPasskeyEnrollmentRequest {
+  string origin = 1;
+  string session_token = 2;
+  // BeginPasskeyEnrollmentResponse.ceremony_id.
+  string ceremony_id = 3;
+  // RegistrationResponseJSON: the new credential's toJSON().
+  string credential_json = 4;
+  // A label for the passkey, such as "laptop"; 1 to 64 printable characters.
+  // Empty names it after the host.
+  string name = 5;
+}
+
+message SignPasskeyEnrollmentResponse {
+  // Names the ceremony in FinishPasskeyEnrollment; single use.
+  string ceremony_id = 1;
+  // PublicKeyCredentialRequestOptionsJSON, for
+  // PublicKeyCredential.parseRequestOptionsFromJSON. It names the passkeys the
+  // owner has on this host, and its challenge is made from the new one.
+  string options_json = 2;
+  google.protobuf.Timestamp expires_at = 3;
+  // The name and the host that are signed.
+  string name = 4;
+  string rp_id = 5;
+}
+
+message FinishPasskeyEnrollmentRequest {
+  string origin = 1;
+  string session_token = 2;
+  // SignPasskeyEnrollmentResponse.ceremony_id.
+  string ceremony_id = 3;
+  // AuthenticationResponseJSON: the assertion's toJSON().
+  string credential_json = 4;
+}
+
+message FinishPasskeyEnrollmentResponse {
+  Passkey passkey = 1;
+}
+
+// InvitedViewer is who an enrollment link invites.
+message InvitedViewer {
+  // What the owner calls the viewer: 1 to 64 printable characters.
+  string name = 1;
+  // The grants the viewer starts with, made when they enroll: accounts,
+  // sleeves or the household. None leaves a viewer who sees nothing until the
+  // owner grants them something.
+  repeated GrantTarget grants = 2;
+}
+
+message BeginEnrollmentLinkRequest {
+  string origin = 1;
+  string session_token = 2;
+  // The origin the new passkey is for, such as "https://dev.openfief.dev"; it
+  // must be on the allow-list. Empty is origin itself.
+  string target_origin = 3;
+  // How long the link is valid, at most 24 hours; unset is 15 minutes, and one
+  // hour for a viewer's.
+  google.protobuf.Duration ttl = 4;
+  // Set for a link that invites a viewer; unset for a passkey of the owner's.
+  InvitedViewer viewer = 5;
+}
+
+message BeginEnrollmentLinkResponse {
+  // Names the ceremony in FinishEnrollmentLink; single use.
+  string ceremony_id = 1;
+  // PublicKeyCredentialRequestOptionsJSON, for
+  // PublicKeyCredential.parseRequestOptionsFromJSON. Its challenge is made from
+  // the link.
+  string options_json = 2;
+  // When the ceremony expires.
+  google.protobuf.Timestamp expires_at = 3;
+  // The origin the link works on, and until when, as they are signed.
+  string target_origin = 4;
+  google.protobuf.Timestamp link_expires_at = 5;
+}
+
+message FinishEnrollmentLinkRequest {
+  string origin = 1;
+  string session_token = 2;
+  // BeginEnrollmentLinkResponse.ceremony_id.
+  string ceremony_id = 3;
+  // AuthenticationResponseJSON: the assertion's toJSON().
+  string credential_json = 4;
+}
+
+message FinishEnrollmentLinkResponse {
+  // <target_origin>/enroll#code=<code>, shown once. The code is in the
+  // fragment, so the browser never sends it in a request line or a Referer: the
+  // enrollment page reads it and passes it to BeginRegistration.
+  string url = 1;
+  google.protobuf.Timestamp expires_at = 2;
+  // The name of the viewer it invites; empty for the owner's.
+  string viewer_name = 3;
+}
+
+message ListEnrollmentLinksRequest {
+  string origin = 1;
+  string session_token = 2;
+}
+
+// PendingLink is an enrollment link for a passkey of the owner's that nobody
+// used yet.
+message PendingLink {
+  // The enrollment code's ID, which the audit log names the link by and
+  // CancelEnrollmentLink takes; it is not secret and cannot open the link.
+  string id = 1;
+  // The origin it works on.
+  string target_origin = 2;
+  google.protobuf.Timestamp created_at = 3;
+  // When it stops working.
+  google.protobuf.Timestamp expires_at = 4;
+  // The Passkey.id of the owner's passkey that signed it, which may be removed
+  // since; empty on a link from before the core kept it.
+  string signed_by = 5;
+}
+
+message ListEnrollmentLinksResponse {
+  repeated PendingLink links = 1;
+}
+
+message CancelEnrollmentLinkRequest {
+  string origin = 1;
+  string session_token = 2;
+  // A PendingLink.id.
+  string link_id = 3;
+}
+
+message CancelEnrollmentLinkResponse {}

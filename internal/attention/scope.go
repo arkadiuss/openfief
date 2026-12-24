@@ -55,8 +55,8 @@ const (
 	// GroupNumbersToCheck: balance mismatches and price differences.
 	GroupNumbersToCheck
 	// GroupDecisions: transfers to confirm, missing settings, instruments to
-	// classify, assumed bond fees to confirm, and any kind the core doesn't
-	// know.
+	// classify, assumed bond fees to confirm, new passkeys, and any kind the
+	// core doesn't know.
 	GroupDecisions
 )
 
@@ -84,7 +84,8 @@ func GroupOf(k Kind) Group {
 	case KindAssertionFlagged, KindCashCheckpointMismatch, KindPriceCheckFlagged:
 		return GroupNumbersToCheck
 	case KindTransferBroken, KindTransferSuggested, KindSettingMissing, KindInstrumentUnclassified, KindBondFeeAssumed,
-		KindBondSeriesIncomplete, kindModelRouteBroken, kindModelTargetProposal, kindMaintainerFailing, KindViewPluginUngranted:
+		KindBondSeriesIncomplete, kindModelRouteBroken, kindModelTargetProposal, kindMaintainerFailing, KindViewPluginUngranted,
+		KindPasskeyAdded:
 	}
 	return GroupDecisions
 }
@@ -121,8 +122,8 @@ type Scope struct {
 //     instance and a model, tied to no account), view-plugin-ungranted (a
 //     view plugin instance, which no account or connector is),
 //     model-target-proposal (a proposal's ID) and maintainer-failing, which
-//     are about the whole portfolio, audit-log-behind (the one log) and any
-//     other kind: nothing.
+//     are about the whole portfolio, audit-log-behind (the one log),
+//     passkey-added (the owner's way in) and any other kind: nothing.
 func ScopeOf(it *Item) Scope {
 	parts := strings.Split(it.Subject, "/")
 	switch it.Kind {
@@ -142,7 +143,7 @@ func ScopeOf(it *Item) Scope {
 			return Scope{Account: parts[1]}
 		}
 	case KindTransferBroken, KindTransferSuggested, kindModelRouteBroken, kindModelTargetProposal, kindMaintainerFailing, KindViewPluginUngranted,
-		KindAuditLogBehind:
+		KindAuditLogBehind, KindPasskeyAdded:
 	}
 	return Scope{}
 }

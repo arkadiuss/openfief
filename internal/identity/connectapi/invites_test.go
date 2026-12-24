@@ -29,7 +29,21 @@ type inviteStore struct {
 	codes []identity.EnrollmentCode
 }
 
-func (s *inviteStore) PendingInvites(_ context.Context, now time.Time) ([]identity.EnrollmentCode, error) {
+func (s *inviteStore) SaveEnrollmentCode(_ context.Context, c *identity.EnrollmentCode, _ []byte) error {
+	s.codes = append(s.codes, *c)
+	return nil
+}
+
+func (s *inviteStore) EnrollmentCode(_ context.Context, id identity.EnrollmentCodeID) (identity.EnrollmentCode, []byte, error) {
+	for i := range s.codes {
+		if s.codes[i].ID == id {
+			return s.codes[i], nil, nil
+		}
+	}
+	return identity.EnrollmentCode{}, nil, app.ErrUnknownEnrollmentCode
+}
+
+func (s *inviteStore) PendingCodes(_ context.Context, now time.Time) ([]identity.EnrollmentCode, error) {
 	var out []identity.EnrollmentCode
 	for i := range s.codes {
 		if s.codes[i].Pending(now) {

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d183-5-new-passkey-is-an-attention-item",
+  "sourceFile": "internal/identity/app/passkeys.go",
+  "symbol": "Auth.addOwnerPasskey",
+  "verdict": "keeps",
+  "note": "Stores the record the attention item is raised from with the passkey, in one transaction; removing the passkey and its approvals leaves it. Merged as the enrollment branch has it, next to approvals. Agent's review, not shown to the author.",
+  "statementHash": "sha256:09023f4f217dcb43ef016a55e303e1f434c899cc4961ccb64fb22c6fce6b8ac0",
+  "codeHash": "sha256:da9e026542bca8f5474cce18b5777f24f7d946f7d4876760e4d1cd4aaf33841b",
+  "startLine": 512,
+  "endLine": 528,
+  "recordedAt": "2026-12-24T00:34:20.994Z"
+}

@@ -1315,3 +1315,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b87b9775c492
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalending-test-end
+    to: TEST-identity-approval-ending-app
+    created_at: 2026-12-23T20:01:27.079Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a07b3a56b621
+  - type: covered_by
+    from: SYM-enrolsig-internal-attention-app-newpasskeys-newpasskeys
+    to: TEST-attention-new-passkeys
+    created_at: 2026-12-23T20:38:27.965Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7cc1948d644
+  - type: implements
+    from: SYM-enrolsig-internal-attention-app-newpasskeys-newpasskeys
+    to: REQ-attention-new-passkey-notice
+    created_at: 2026-12-23T20:38:28.101Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db86c7d5d171
+  - type: implements
+    from: SYM-enrolsig-internal-attention-app-newpasskeys-newpasskeys
+    to: REQ-decision-d183-5-new-passkey-is-an-attention-item
+    created_at: 2026-12-23T20:38:28.213Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-646eb1a89203

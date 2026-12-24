@@ -74,6 +74,8 @@ func (s *attentionService) fail(ctx context.Context, err error) *connect.Error {
 		return connect.NewError(connect.CodePermissionDenied, app.ErrNotOwner)
 	case errors.Is(err, kernel.ErrAuditUnavailable):
 		return connect.NewError(connect.CodeUnavailable, kernel.ErrAuditUnavailable)
+	case errors.Is(err, app.ErrNewPasskeysNotice):
+		return connect.NewError(connect.CodeFailedPrecondition, app.ErrNewPasskeysNotice)
 	case errors.Is(err, app.ErrUnknownItem):
 		return connect.NewError(connect.CodeNotFound, app.ErrUnknownItem)
 	case errors.Is(err, attention.ErrInvalidTransition), errors.Is(err, attention.ErrNotOwnerResolvable):

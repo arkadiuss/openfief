@@ -1022,6 +1022,62 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-10154b406238
   - type: executable_for
+    from: SYM-approval-identity-app-approvalpasskey-test-testanotherpasskeyleavesapprovals
+    to: TEST-identity-approval-passkey-app
+    created_at: 2026-12-23T21:22:31.546Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e549724b7e2
+  - type: verified_by
+    from: SCEN-identity-approval-end-stands
+    to: TEST-identity-approval-containment-app
+    created_at: 2026-12-23T22:34:31.124Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ed562a8eeea
+  - type: verified_by
+    from: SCEN-identity-approval-end-stands
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T22:34:31.175Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81558f6eaf89
+  - type: verified_by
+    from: SCEN-identity-approval-end-stands
+    to: TEST-identity-approval-owed-end-domain
+    created_at: 2026-12-23T22:34:31.217Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b363d695888a
+  - type: verified_by
+    from: SCEN-identity-approval-end-stands
+    to: TEST-core-approvals
+    created_at: 2026-12-23T22:34:31.241Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67cfac344e77
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvaltakerlimit-test-approvalworld-removesoon
+    to: TEST-identity-approval-taker-limit-postgres
+    created_at: 2026-12-23T23:44:22.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b513790801a
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentresponse-getoptionsjson
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:00:04.832Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15702a8b44bc
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentresponse-getoptionsjson
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:00:04.855Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-22225de84a83
+  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-kills-test-authority-wantrefusedbytherecord
     to: TEST-core-budget-ledger
     created_at: 2026-12-23T23:40:08.438Z

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d183-2-a-link-needs-a-signature",
+  "sourceFile": "internal/identity/app/enrollment.go",
+  "symbol": "pendingLink",
+  "verdict": "keeps",
+  "note": "Keeps the link and its nonce, so the finish step signs over the same link. Merged as the enrollment branch has it, next to approvals. Agent's review, not shown to the author.",
+  "statementHash": "sha256:dace1380c3f6fcdb95a0dbbd190edfa18de7b953535ac7e7a84102edad886c29",
+  "codeHash": "sha256:dac7c1096dd40f726a593a190188aed2992295283fbe7fd12e36dc496d87b9c2",
+  "startLine": 55,
+  "endLine": 63,
+  "recordedAt": "2026-12-24T00:34:20.994Z"
+}

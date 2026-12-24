@@ -1357,6 +1357,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a6fcc6c7abf3
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-denyapprovalrequest-reset
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:53:07.934Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3300216b407
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-denyapprovalrequest-reset
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:53:08.026Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-390ace644508
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-joinedender-approvalended
+    to: TEST-identity-approval-ending-postgres
+    created_at: 2026-12-23T20:02:33.003Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52cdeca2cf97
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-joinedender-approvalended
+    to: REQ-identity-approval-end-told
+    created_at: 2026-12-23T20:02:33.042Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61ec9c33a261
+  - type: specified_by
+    from: REQ-decision-d276-6-removed-passkey-voids-unused-approvals
+    to: SCEN-identity-approval-passkey-gone
+    created_at: 2026-12-23T21:21:59.043Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fdf17db0b9e8
+  - type: covered_by
+    from: SYM-viewers-internal-identity-app-people-auth-revokestored
+    to: TEST-identity-approval-passkey-app
+    created_at: 2026-12-23T21:23:10.571Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59ce94116a2e
+  - type: implements
+    from: SYM-viewers-internal-identity-app-people-auth-revokestored
+    to: REQ-decision-d276-6-removed-passkey-voids-unused-approvals
+    created_at: 2026-12-23T21:23:10.664Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a8574ce2bccb
   - type: implements
     from: SYM-m1-execution-app-orders-budgetledger-bookintent
     to: REQ-execution-fill-booked-in-one-transaction

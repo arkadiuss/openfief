@@ -17,6 +17,8 @@ import (
 // Store is the identity context's app.Store in PostgreSQL, in the identity
 // schema that Migrate creates.
 type Store struct {
+	approvalTable
+
 	pool *pgxpool.Pool
 }
 
@@ -24,7 +26,9 @@ var _ app.Store = (*Store)(nil)
 
 // New returns the store over pool. Run Migrate first.
 func New(pool *pgxpool.Pool) *Store {
-	return &Store{pool: pool}
+	s := &Store{pool: pool}
+	s.approvalTable = approvalTable{on: s.db}
+	return s
 }
 
 // querier is what a pool and a transaction share.
@@ -49,6 +53,8 @@ type change struct {
 	pgx.Tx
 
 	entries []pendingAudit
+	// approved is whether an approval was given or used in it.
+	approved bool
 }
 
 // Atomically runs fn in one database transaction, committed when fn returns
@@ -76,13 +82,20 @@ func (s *Store) Atomically(ctx context.Context, fn func(ctx context.Context) err
 		if err := fn(context.WithValue(ctx, txKey{}, c)); err != nil || nested {
 			return err
 		}
+		if c.approved {
+			// The check of the commit, before the chain's lock: it may wait for a
+			// removal of the passkey, which takes that lock last too.
+			if _, err := tx.Exec(ctx, `SET CONSTRAINTS identity.`+inForceCheck+` IMMEDIATE`); err != nil {
+				return fmt.Errorf("checking the approval: %w", err)
+			}
+		}
 		return appendChained(ctx, tx, c.entries)
 	})
 	if err != nil {
-		return fmt.Errorf("in a transaction: %w", err)
+		return fmt.Errorf("in a transaction: %w", inForce(err))
 	}
 	if nested {
-		outer.entries = append(outer.entries, c.entries...)
+		outer.entries, outer.approved = append(outer.entries, c.entries...), outer.approved || c.approved
 	}
 	return nil
 }

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ui-access-people",
+  "sourceFile": "internal/views/ui/people.go",
+  "symbol": "inviteForm",
+  "verdict": "keeps",
+  "note": "Only the type of the link shown changed; the viewer's name now comes with it. Agent's review, not shown to the author.",
+  "statementHash": "sha256:07a9c0e8af5bbd4af13de095c13939e49e5aa0a4e5e4c40c3dc17922ceccd2a7",
+  "codeHash": "sha256:ef94731d896700c26efb2d9e3561d4f630818218ec86ef034c0ade2f53c4d5c6",
+  "startLine": 81,
+  "endLine": 90,
+  "recordedAt": "2026-12-23T21:21:19.385Z"
+}

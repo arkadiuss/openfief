@@ -1050,6 +1050,62 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-3827aba315dc
   - type: executable_for
+    from: SYM-approval-identity-postgres-approvals-test-testapprovalusedoncebytwoconsumers
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:51:15.765Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d997d26b1871
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-void
+    to: TEST-identity-approval-taking-app
+    created_at: 2026-12-23T18:22:30.066Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-787cd6b3e6b3
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-void
+    to: REQ-identity-approval-kill-voids
+    created_at: 2026-12-23T18:22:30.162Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a956c48b41f
+  - type: specified_by
+    from: REQ-decision-d276-4-any-change-makes-a-new-request
+    to: SCEN-identity-approval-changed-content
+    created_at: 2026-12-23T21:39:51.584Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bff3458f27c1
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentresponse-string
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:59:34.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30886213c02d
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentresponse-string
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:59:34.078Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fdb2adbc6ab2
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-auth.connect-authserviceclient-cancelenrollmentlink
+    to: REQ-identity-unused-links-listed
+    created_at: 2026-12-24T02:41:37.188Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a1413b7def6
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-auth.connect-authserviceclient-cancelenrollmentlink
+    to: TEST-identity-links-api
+    created_at: 2026-12-24T03:06:30.794Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0bb1e0086e5
+  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-pools-test-testkillisrecordedwiththepoolfull
     to: TEST-core-budget-ledger
     created_at: 2026-12-24T01:28:18.713Z

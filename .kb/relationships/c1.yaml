@@ -629,13 +629,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f20da5101a97
-  - type: implements
-    from: SYM-identity-app-passkeys-auth-finish-passkey-check
-    to: REQ-identity-protected-actions-recent-passkey-check
-    created_at: 2026-11-03T04:39:30.674Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c413b6450c75
   - type: covered_by
     from: SYM-identity-app-passkeys-auth-finish-passkey-check
     to: TEST-identity-passkey-check-app
@@ -1371,6 +1364,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c425c7bf46db
+  - type: covered_by
+    from: SYM-approval-identity-approval-approvalsignature-validate
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T17:12:31.541Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48dcee1db9c1
+  - type: implements
+    from: SYM-approval-identity-approval-approvalsignature-validate
+    to: REQ-identity-approval-binds-content
+    created_at: 2026-12-23T17:12:31.699Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a4bc9da0dc8
+  - type: executable_for
+    from: SYM-approval-identity-app-approvals-test-approvalfixture-wantentries
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:42:34.513Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57a2e5ddd0b1
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-unimplementedapprovalservicehandler-listapprovals
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:55:59.194Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c038c16e8fd2
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-unimplementedapprovalservicehandler-listapprovals
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:55:59.283Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fea647b9281b
+  - type: implements
+    from: SYM-identity-app-passkeys-auth-finish-passkey-check
+    to: REQ-decision-d183-1-removal-and-token-need-recent-check
+    created_at: 2026-12-23T21:09:34.485Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2b2a298dbc0
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-fills-test-testcommittedordertakesafillitscancelconfirmed
     to: TEST-core-budget-ledger
@@ -1413,3 +1448,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d462b6e19e04
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalforce-test-testonlyanapprovedrequestisused
+    to: TEST-identity-approval-force-postgres
+    created_at: 2026-12-24T04:00:11.462Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f19042f4dc95

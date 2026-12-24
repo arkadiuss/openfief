@@ -1329,6 +1329,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f18e2e8a2276
+  - type: covered_by
+    from: SYM-approval-cmd-core-approvals-approvalsjob
+    to: TEST-core-approvals
+    created_at: 2026-12-23T20:04:03.793Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65b0a8141db6
+  - type: implements
+    from: SYM-approval-cmd-core-approvals-approvalsjob
+    to: REQ-identity-approval-end-told
+    created_at: 2026-12-23T20:04:03.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a96d9b28508
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-approvable
+    to: TEST-identity-approval-containment-app
+    created_at: 2026-12-23T22:40:52.615Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-987d0efd8975
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-approvable
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T22:40:52.666Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-650eaff84f40
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-approvable
+    to: REQ-identity-approval-end-stands
+    created_at: 2026-12-23T22:40:52.699Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a3508e1eedb
+  - type: specified_by
+    from: REQ-identity-unsigned-enrollment-refused
+    to: SCEN-identity-unsigned-calls-refused
+    created_at: 2026-12-23T20:33:57.757Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-863eb723c9a9
+  - type: depends_on
+    from: REQ-identity-unsigned-enrollment-refused
+    to: REQ-decision-d183-3-no-way-in-without-a-tap
+    created_at: 2026-12-23T20:33:57.853Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32fc466d9d26
   - type: implements
     from: SYM-m1-fiefs-lifecycle-voidings
     to: REQ-fiefs-voided-approval
@@ -1343,3 +1392,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f1346f00b9e7
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalstore-test-memauthstore-holdpasskey
+    to: TEST-identity-approval-taking-app
+    created_at: 2026-12-24T06:31:01.234Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d6e594e02779

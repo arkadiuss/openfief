@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d183-2-enrolling-needs-a-signature",
+  "sourceFile": "internal/identity/app/enrollment.go",
+  "symbol": "Auth.startSignature",
+  "verdict": "keeps",
+  "note": "Still asks the owner's passkeys to sign exactly the challenge it is given. Merged as the enrollment branch has it, next to approvals. Agent's review, not shown to the author.",
+  "statementHash": "sha256:4b0a7f5f6311fb5ed1d5306b5e92f53d064a62818d237430ce9bb811333c31ea",
+  "codeHash": "sha256:d913e0f8f7b73bb4c5d8d018ce0a568d7397210c87c093db4dd5aab2024993c5",
+  "startLine": 494,
+  "endLine": 503,
+  "recordedAt": "2026-12-24T00:34:20.994Z"
+}

@@ -1308,6 +1308,111 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4993ad448db8
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-approvalserviceclient-beginapproval-unexported
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:55:23.152Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-239997d9a3b9
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-approvalserviceclient-beginapproval-unexported
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:55:23.217Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-412f00324ebb
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-addedpasskey-newaddedpasskey
+    to: TEST-identity-signature-domain
+    created_at: 2026-12-23T20:39:41.531Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a232a35d8ce
+  - type: implements
+    from: SYM-enrolsig-internal-identity-addedpasskey-newaddedpasskey
+    to: REQ-attention-new-passkey-notice
+    created_at: 2026-12-23T20:39:41.546Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fbfd971f7745
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-createdpasskey
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:41:40.917Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bad41709e938
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-createdpasskey
+    to: REQ-decision-d183-2-enrolling-needs-a-signature
+    created_at: 2026-12-23T20:41:40.934Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2df40b3a66b
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-createdpasskey
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:41:40.950Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e440ba29851
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-usesigner
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:41:55.357Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d6cbe78d69e3
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-usesigner
+    to: REQ-decision-d183-2-enrolling-needs-a-signature
+    created_at: 2026-12-23T20:41:55.377Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-348341e5b942
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-usesigner
+    to: REQ-decision-d183-2-a-link-needs-a-signature
+    created_at: 2026-12-23T20:41:55.415Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20c190fa66c1
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-usesigner
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:41:55.465Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e618f0086944
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-signature-signedtime
+    to: TEST-identity-signature-domain
+    created_at: 2026-12-23T20:47:36.226Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-717e8a28be59
+  - type: implements
+    from: SYM-enrolsig-internal-identity-signature-signedtime
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:47:36.244Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-95ce079796ca
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-usesigner
+    to: TEST-identity-approval-enrollment-postgres
+    created_at: 2026-12-24T00:07:03.290Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e4bd1f1c4f5
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-usesigner
+    to: REQ-identity-signer-held
+    created_at: 2026-12-24T00:07:03.344Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ed8889b4b86
   - type: specified_by
     from: REQ-execution-corrections
     to: SCEN-execution-corrections

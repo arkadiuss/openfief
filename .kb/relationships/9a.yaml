@@ -335,20 +335,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2c9cb17c9859
-  - type: implements
-    from: SYM-identity-app-owner-auth-create-enrollment-link
-    to: REQ-identity-enrollment-code
-    created_at: 2026-10-28T19:37:27.362Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-90f9c936b341
-  - type: covered_by
-    from: SYM-identity-app-owner-auth-create-enrollment-link
-    to: TEST-identity-auth-app
-    created_at: 2026-10-28T19:37:27.388Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f4e5acb5be42
   - type: executable_for
     from: SYM-views-test-helper-rng
     to: TEST-views-performance-properties
@@ -1371,6 +1357,83 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3b8c29ad0798
+  - type: covered_by
+    from: SYM-approval-identity-approval-approval-drop
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T17:14:16.982Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1dbdcf31b189
+  - type: implements
+    from: SYM-approval-identity-approval-approval-drop
+    to: REQ-identity-approval-expires
+    created_at: 2026-12-23T17:14:17.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8d3ce810766
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalstate-type
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:42:23.531Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d85b1be88ad5
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalstate-type
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:42:23.626Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-633c7f583a50
+  - type: specified_by
+    from: REQ-identity-approval-entered-before-use
+    to: SCEN-identity-approval-entered-before-use
+    created_at: 2026-12-23T19:43:47.164Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0cd7a5ee2192
+  - type: executable_for
+    from: SYM-approval-identity-app-approvallist-test-testlistapprovalsinpages
+    to: TEST-identity-approval-list-app
+    created_at: 2026-12-23T20:32:27.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9c567d79509
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable-countpendingapprovals
+    to: TEST-identity-approval-list-postgres
+    created_at: 2026-12-23T20:34:00.403Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-071e144c4b11
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-approvaltable-countpendingapprovals
+    to: REQ-identity-approval-requests-bounded
+    created_at: 2026-12-23T20:34:00.511Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-453d4940a09f
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalrequest-getsessiontoken
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T20:41:27.149Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd6887ad076a
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalrequest-getsessiontoken
+    to: REQ-identity-approval-owner-withdraws
+    created_at: 2026-12-23T20:41:27.200Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e05b83a8545
+  - type: specified_by
+    from: REQ-decision-d183-4-first-passkey-and-recovery-by-cli
+    to: SCEN-e2e-first-passkey-localhost
+    created_at: 2026-12-23T20:33:42.263Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38e3171c2e6e
   - type: implements
     from: SYM-m1-execution-correction-confirmation
     to: REQ-execution-corrections
@@ -1399,6 +1462,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5fd87ec3ab7e
+  - type: covered_by
+    from: SYM-approval-identity-enrollment-enrollmentcode-endswith
+    to: TEST-identity-unused-links
+    created_at: 2026-12-24T02:07:24.163Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c8056447a3b
+  - type: implements
+    from: SYM-approval-identity-enrollment-enrollmentcode-endswith
+    to: REQ-identity-unused-links-end
+    created_at: 2026-12-24T02:07:24.317Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77bc0c8fd1d1
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-killsteps-test-testslowcallerholdsupnofief
     to: TEST-core-budget-ledger
@@ -1427,3 +1504,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8e7431e0eea6
+  - type: executable_for
+    from: SYM-approval-identity-connectapi-handler-test-sessionstore-limittransaction
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-24T05:23:11.494Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af1dd7f34489
+  - type: covered_by
+    from: SYM-approval-cmd-core-tracing-newownerpool
+    to: TEST-core-approvals
+    created_at: 2026-12-24T05:40:15.301Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d38c637a9cfe
+  - type: implements
+    from: SYM-approval-cmd-core-tracing-newownerpool
+    to: REQ-identity-owner-side-connections
+    created_at: 2026-12-24T05:40:15.392Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26afd9d362b3

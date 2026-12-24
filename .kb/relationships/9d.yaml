@@ -1245,6 +1245,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9ce7ae17eeb0
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalrequest-getapprovalid
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:49:05.221Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a4499733e42
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalrequest-getapprovalid
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:49:05.297Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c11c7ad0b8c
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable-pendingapprovals
+    to: TEST-identity-approval-list-postgres
+    created_at: 2026-12-23T20:33:53.233Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6bc70218c85
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-approvaltable-pendingapprovals
+    to: REQ-identity-approval-requests-bounded
+    created_at: 2026-12-23T20:33:53.339Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1465dde2c3e
+  - type: specified_by
+    from: REQ-decision-d244-1-signature-bound-to-the-exact-change
+    to: SCEN-identity-approval-binds-content
+    created_at: 2026-12-23T21:39:44.609Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62548d653518
+  - type: specified_by
+    from: REQ-decision-d244-1-signature-bound-to-the-exact-change
+    to: SCEN-identity-approval-owner-passkey-only
+    created_at: 2026-12-23T21:39:44.771Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a421a00f52e
+  - type: specified_by
+    from: REQ-decision-d244-1-signature-bound-to-the-exact-change
+    to: SCEN-identity-approval-built-in-ui-only
+    created_at: 2026-12-23T21:39:44.907Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8680b69e341a
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalending-test-approvalfixture-wantleft
+    to: TEST-identity-approval-ending-app
+    created_at: 2026-12-23T22:38:49.279Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fa6d92b2bfe
   - type: implements
     from: SYM-m1-fiefs-postgres-store-store-now
     to: REQ-execution-ledger-fails-closed

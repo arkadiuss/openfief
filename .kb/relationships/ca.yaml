@@ -1441,6 +1441,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ae4b5afe848c
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-signedapproval
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:39:41.004Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11b323462797
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-signedapproval
+    to: REQ-identity-approval-owner-passkey-only
+    created_at: 2026-12-23T17:39:41.091Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cfc34df59cdd
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentrequest
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:57:00.445Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a7592a04d65
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentrequest
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:57:00.462Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3511c16f9b80
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentrequest-protomessage
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:57:14.271Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5ef5d9b59b3
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentrequest-protomessage
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:57:14.289Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-000fc6b9fcf0
   - type: implements
     from: SYM-m1-execution-app-orders-budgetledger-notkilled
     to: REQ-execution-lifecycle
@@ -1455,3 +1497,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a613cccc703e
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-store-moveapproval
+    to: TEST-identity-approval-force-postgres
+    created_at: 2026-12-24T03:57:38.200Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28bbd9c51738
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-store-moveapproval
+    to: REQ-identity-shut-out-waits-for-none
+    created_at: 2026-12-24T03:57:38.270Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-937440fa734b

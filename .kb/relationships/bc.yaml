@@ -1574,6 +1574,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-70e737f9c9e5
+  - type: covered_by
+    from: SYM-approval-identity-approval-approvalitem
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T17:10:28.462Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7d6ac3f1b7e
+  - type: implements
+    from: SYM-approval-identity-approval-approvalitem
+    to: REQ-identity-approval-binds-content
+    created_at: 2026-12-23T17:10:28.601Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1e868c5963b
+  - type: covered_by
+    from: SYM-approval-identity-approval-approvalstate-pending
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T17:13:09.829Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a17da788e1e3
+  - type: implements
+    from: SYM-approval-identity-approval-approvalstate-pending
+    to: REQ-identity-approval-used-once
+    created_at: 2026-12-23T17:13:09.948Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0540d16efd7
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalstore-test-memauthstore-settleend
+    to: TEST-identity-approval-containment-app
+    created_at: 2026-12-23T22:40:41.203Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06d7588d4eec
+  - type: specified_by
+    from: REQ-decision-d183-2-enrolling-needs-a-signature
+    to: SCEN-identity-add-passkey-signed
+    created_at: 2026-12-23T20:33:31.289Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71be3c1011bd
+  - type: supersedes
+    from: REQ-decision-d183-2-enrolling-needs-a-signature
+    to: REQ-identity-protected-actions-recent-passkey-check
+    created_at: 2026-12-23T20:33:31.447Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4b84d569b46
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-refused-test-refusedfill-report
     to: TEST-core-budget-ledger
@@ -1581,6 +1630,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e0243da6eb35
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-descriptor
+    to: REQ-identity-unused-links-listed
+    created_at: 2026-12-24T02:36:10.187Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf3b5ca92f7d
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-descriptor
+    to: TEST-identity-links-api
+    created_at: 2026-12-24T03:02:37.237Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-206415ad26c8
   - type: verified_by
     from: SCEN-execution-kept-fill-holds-back
     to: TEST-core-budget-ledger

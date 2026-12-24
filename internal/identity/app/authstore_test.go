@@ -35,12 +35,27 @@ type memAuthStore struct {
 	codes      map[identity.EnrollmentCodeID]memCode
 	sessions   map[identity.SessionID]memSession
 	audit      []identity.AuditEntry
+	added      []identity.AddedPasskey
+	// forgetOnUse makes UsePasskey find no passkey, as when it was removed
+	// after its signature was checked.
+	forgetOnUse bool
 	// auditFail, when set, is what AppendAudit returns instead of writing.
 	auditFail error
-	grants    []identity.Grant
-	cutover   bool
+	// beforeCommit, when set, runs before each transaction commits.
+	beforeCommit func()
+	grants       []identity.Grant
+	cutover      bool
 	// viewers are the people besides the owner.
 	viewers []identity.Person
+	// approvals are the approvals by ID (approvalstore_test.go).
+	approvals map[identity.ApprovalID]identity.Approval
+	// round is the round of approvals, and rounds when each was given.
+	round  int
+	rounds map[identity.ApprovalID]int
+	// held are the approvals another transaction holds.
+	held map[identity.ApprovalID]bool
+	// owed are the owed ends of approvals.
+	owed map[identity.ApprovalID]memOwed
 }
 
 func newMemAuthStore() *memAuthStore {
@@ -48,6 +63,10 @@ func newMemAuthStore() *memAuthStore {
 		ceremonies: map[string]identity.Ceremony{},
 		codes:      map[identity.EnrollmentCodeID]memCode{},
 		sessions:   map[identity.SessionID]memSession{},
+		approvals:  map[identity.ApprovalID]identity.Approval{},
+		owed:       map[identity.ApprovalID]memOwed{},
+		rounds:     map[identity.ApprovalID]int{},
+		held:       map[identity.ApprovalID]bool{},
 	}
 }
 
@@ -81,22 +100,23 @@ func (m *memAuthStore) SavePasskey(_ context.Context, p *identity.Passkey) error
 	return nil
 }
 
+func (m *memAuthStore) SaveAddedPasskey(_ context.Context, a *identity.AddedPasskey) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	m.added = append(m.added, *a)
+	return nil
+}
+
+func (m *memAuthStore) AddedPasskeys(context.Context) ([]identity.AddedPasskey, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	return slices.Clone(m.added), nil
+}
+
 func (m *memAuthStore) Passkeys(context.Context) ([]identity.Passkey, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	return slices.DeleteFunc(slices.Clone(m.passkeys), func(p identity.Passkey) bool { return !p.DisabledAt.IsZero() }), nil
-}
-
-func (m *memAuthStore) UpdatePasskeyUse(_ context.Context, p *identity.Passkey) error {
-	m.mu.Lock()
-	defer m.mu.Unlock()
-	for i := range m.passkeys {
-		if m.passkeys[i].SameCredential(p) {
-			m.passkeys[i].SignCount, m.passkeys[i].BackupState, m.passkeys[i].LastUsedAt = p.SignCount, p.BackupState, p.LastUsedAt
-			return nil
-		}
-	}
-	return app.ErrUnknownPasskey
 }
 
 func (m *memAuthStore) DeletePasskey(_ context.Context, id []byte, at time.Time) error {
@@ -172,7 +192,7 @@ func (m *memAuthStore) UseEnrollmentCode(_ context.Context, id identity.Enrollme
 	return nil
 }
 
-func (m *memAuthStore) PendingInvites(_ context.Context, now time.Time) ([]identity.EnrollmentCode, error) {
+func (m *memAuthStore) PendingCodes(_ context.Context, now time.Time) ([]identity.EnrollmentCode, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	var out []identity.EnrollmentCode
@@ -286,6 +306,9 @@ type snapshot struct {
 	grants     []identity.Grant
 	cutover    bool
 	viewers    []identity.Person
+	approvals  map[identity.ApprovalID]identity.Approval
+	owed       map[identity.ApprovalID]memOwed
+	added      []identity.AddedPasskey
 }
 
 // Atomically runs fn and, when it fails, puts every table back as it was
@@ -295,15 +318,19 @@ func (m *memAuthStore) Atomically(ctx context.Context, fn func(ctx context.Conte
 	before := snapshot{
 		owner: m.owner, passkeys: slices.Clone(m.passkeys), ceremonies: maps.Clone(m.ceremonies),
 		codes: maps.Clone(m.codes), sessions: maps.Clone(m.sessions), audit: slices.Clone(m.audit),
-		grants: slices.Clone(m.grants), cutover: m.cutover, viewers: slices.Clone(m.viewers),
+		grants: slices.Clone(m.grants), cutover: m.cutover, viewers: slices.Clone(m.viewers), added: slices.Clone(m.added),
+		approvals: maps.Clone(m.approvals), owed: maps.Clone(m.owed),
 	}
 	m.mu.Unlock()
 	err := fn(ctx)
+	if err == nil && m.beforeCommit != nil {
+		m.beforeCommit()
+	}
 	if err != nil {
 		m.mu.Lock()
 		m.owner, m.passkeys, m.ceremonies, m.codes, m.sessions, m.audit =
 			before.owner, before.passkeys, before.ceremonies, before.codes, before.sessions, before.audit
-		m.grants, m.cutover, m.viewers = before.grants, before.cutover, before.viewers
+		m.grants, m.cutover, m.viewers, m.approvals, m.owed, m.added = before.grants, before.cutover, before.viewers, before.approvals, before.owed, before.added
 		m.mu.Unlock()
 	}
 	return err
@@ -339,6 +366,19 @@ func (m *memAuthStore) AuditEntries(_ context.Context, f *identity.AuditFilter) 
 		page.Entries = append(page.Entries, m.audit[i])
 	}
 	return page, nil
+}
+
+// storeUse stores p's use, as UsePasskey does.
+func (m *memAuthStore) storeUse(p *identity.Passkey) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	for i := range m.passkeys {
+		if m.passkeys[i].SameCredential(p) && !m.forgetOnUse {
+			m.passkeys[i].SignCount, m.passkeys[i].BackupState, m.passkeys[i].LastUsedAt = p.SignCount, p.BackupState, p.LastUsedAt
+			return nil
+		}
+	}
+	return app.ErrUnknownPasskey
 }
 
 // entries returns the audit log, oldest first.

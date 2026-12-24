@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d183-2-a-link-needs-a-signature",
+  "sourceFile": "internal/identity/app/enrollment.go",
+  "symbol": "Auth.takeOwn",
+  "verdict": "keeps",
+  "note": "Still takes a ceremony once, of its own kind, and only in the session that began it. Merged as the enrollment branch has it, next to approvals. Agent's review, not shown to the author.",
+  "statementHash": "sha256:dace1380c3f6fcdb95a0dbbd190edfa18de7b953535ac7e7a84102edad886c29",
+  "codeHash": "sha256:50bd6f5e284f77f37a6bc48a0b220a8b3420274f2d9dde57738baf8f6e920b98",
+  "startLine": 527,
+  "endLine": 536,
+  "recordedAt": "2026-12-24T00:34:20.994Z"
+}

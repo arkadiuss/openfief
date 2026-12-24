@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-passkey-new-hostname",
+  "sourceFile": "internal/identity/app/enrollment.go",
+  "symbol": "Auth.linkCode",
+  "verdict": "keeps",
+  "note": "Takes any allowed origin as the link's target, or the session's own, as before. Agent's review, not shown to the author.",
+  "statementHash": "sha256:0b021fe24d31725881c4f926d0dcbe7942ae62a2a2ef7626188ff8facfa7636e",
+  "codeHash": "sha256:b5cb265b7d31d508728e0e08fa1358354f4fd4f33ba3d9396ce0c2504357fd15",
+  "startLine": 351,
+  "endLine": 380,
+  "recordedAt": "2026-12-23T21:21:19.385Z"
+}

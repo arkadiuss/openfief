@@ -1,6 +1,7 @@
 package main
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"fmt"
@@ -41,16 +42,28 @@ type authConfig struct {
 	// DemoSessions turns the demo authenticator on; it also needs the demo
 	// marker in the database.
 	DemoSessions bool
+	// ApprovalKinds are the kinds of approval the core serves (D-244). No flag
+	// sets them, and serve leaves them empty: no context asks for an approval
+	// and no page shows one yet (docs/concepts/identity.md, "Approvals").
+	ApprovalKinds identityapp.ApprovalKinds
+	// ApprovalCallbacks bounds the calls of their takers and enders, over the
+	// owner's side and the job of expired approvals: newAuthWithOutbox makes it
+	// for its pool.
+	ApprovalCallbacks *identityapp.Callbacks
+	// Pool holds the connections of the owner's side alone (newOwnerPool), which
+	// serve sets; nil shares the core's.
+	Pool *pgxpool.Pool
 }
 
 // newAuthWithOutbox returns the auth use cases over pool, as newAuth makes
 // them, and the audit outbox they and the other contexts' changes enqueue their
-// entries in (D-211).
-func newAuthWithOutbox(pool *pgxpool.Pool, cfg *authConfig, now func() time.Time, grants *identityapp.Grants) (*identityapp.Auth, *outbox, error) {
+// entries in (D-211). It sets the bound of the approvals' calls in cfg.
+func newAuthWithOutbox(pool *pgxpool.Pool, cfg *authConfig, now func() time.Time, grants *identityapp.Grants, log *slog.Logger) (*identityapp.Auth, *outbox, error) {
 	changes, err := newOutbox(pool, now)
 	if err != nil {
 		return nil, nil, err
 	}
+	cfg.ApprovalCallbacks = identityapp.CallbacksOf(int(pool.Config().MaxConns), len(cfg.ApprovalKinds), logFull(log))
 	auth, err := newAuth(pool, cfg, now, grants, changes)
 	if err != nil {
 		return nil, nil, err
@@ -58,13 +71,25 @@ func newAuthWithOutbox(pool *pgxpool.Pool, cfg *authConfig, now func() time.Time
 	return auth, changes, nil
 }
 
-// newAuth returns the auth use cases over pool, as cfg configures them, with
-// the owner's grants (D-209).
+// logFull returns what logs that a kind of approval has no room left, which takes a
+// person: a call that hangs is only over when it returns or the core restarts.
+func logFull(log *slog.Logger) func(identityapp.FullCallbacks) {
+	return func(c identityapp.FullCallbacks) {
+		log.Error("calls of the contexts that asked for approvals hang and leave no room for more of this kind; none is approved and nothing held for one is let go until they return or the core restarts",
+			slog.String("kind", string(c.Kind)), slog.Int("hung", c.Hung), slog.Int("limit", c.Limit))
+	}
+}
+
+// newAuth returns the auth use cases over cfg's own pool, as cfg configures them,
+// with the owner's grants (D-209). What the contexts do in approvals runs on pool,
+// the core's.
 func newAuth(pool *pgxpool.Pool, cfg *authConfig, now func() time.Time, grants *identityapp.Grants, outbox *outbox) (*identityapp.Auth, error) {
-	store := identitypg.New(pool)
+	store := identitypg.New(cmp.Or(cfg.Pool, pool))
 	auth, err := identityapp.NewAuth(store, webauthn.New(rpName), identityapp.NewTokens(store, now, nil), demoMarker{pool: pool},
 		identityapp.AuthConfig{Origins: cfg.Origins, Sessions: cfg.Sessions, DemoSessions: cfg.DemoSessions}, now, nil,
-		identityapp.WithGrants(grants), identityapp.WithChangeOutbox(outbox))
+		identityapp.WithGrants(grants), identityapp.WithChangeOutbox(outbox),
+		identityapp.WithApprovalKinds(identitypg.JoinedKinds(joined(pool), cfg.ApprovalKinds), cfg.ApprovalCallbacks),
+		identityapp.WithContextStore(identitypg.New(pool)))
 	if err != nil {
 		return nil, fmt.Errorf("auth: %w", err)
 	}
@@ -83,6 +108,18 @@ func withAuthService(api http.Handler, auth *identityapp.Auth, callers identityc
 		handler.ServeHTTP(w, r)
 	}))
 	mux.Handle("/", api)
+	return mux
+}
+
+// withApprovalService returns h with the ApprovalService mounted next to it
+// (D-244), admitted for the plugin that serves browsers alone
+// (newBrowserCallers): the built-in UI. Nothing may store its responses, which
+// carry what the owner is asked to approve.
+func withApprovalService(h http.Handler, auth *identityapp.Auth, browser identityconnect.Callers, log *slog.Logger) http.Handler {
+	path, handler := identityconnect.NewApprovals(auth, browser, log)
+	mux := http.NewServeMux()
+	mux.Handle(path, noStore(handler))
+	mux.Handle("/", h)
 	return mux
 }
 
@@ -124,7 +161,7 @@ func newCallers(cl *cluster, now func() time.Time, log *slog.Logger) (callers, e
 
 // pluginCallers are who may call the core's plugin port: views, newCallers'
 // callers, for the services served to view plugins, and browser,
-// newBrowserCallers', for the Ask box's door.
+// newBrowserCallers', for the Ask box's door and the owner's approvals (D-244).
 type pluginCallers struct {
 	views, browser callers
 }

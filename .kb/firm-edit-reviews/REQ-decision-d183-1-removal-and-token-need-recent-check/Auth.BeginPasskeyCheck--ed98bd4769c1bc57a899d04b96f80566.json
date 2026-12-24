@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d183-1-removal-and-token-need-recent-check",
+  "sourceFile": "internal/identity/app/passkeys.go",
+  "symbol": "Auth.BeginPasskeyCheck",
+  "verdict": "keeps",
+  "note": "Still begins a check of its own kind in the owner's session; only an argument no longer needed is gone. Agent's review, not shown to the author.",
+  "statementHash": "sha256:0ebb7b76904c7f73ac92bbed5d36b3f34466e32688cb40383c0c0754833f8a5f",
+  "codeHash": "sha256:f1b657f1771d408b2abbb912ae1aa6c93b35b8797d89a9d57627d2e444e037cf",
+  "startLine": 308,
+  "endLine": 322,
+  "recordedAt": "2026-12-24T00:34:20.994Z"
+}

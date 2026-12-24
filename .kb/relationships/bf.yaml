@@ -1540,12 +1540,47 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-8d4e67394b4a
   - type: executable_for
+    from: SYM-approval-identity-postgres-approvalending-test-approvalworld-approvalended
+    to: TEST-identity-approval-ending-postgres
+    created_at: 2026-12-23T20:02:43.674Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15c2cd7eb462
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalkinds-approvalkinds-maxpending
+    to: TEST-identity-approval-list-app
+    created_at: 2026-12-23T20:31:03.880Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d0fab82fcb0
+  - type: implements
+    from: SYM-approval-identity-app-approvalkinds-approvalkinds-maxpending
+    to: REQ-identity-approval-requests-bounded
+    created_at: 2026-12-23T20:31:03.974Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-393094c99b5b
+  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-kills-test-testkillstandsuntiltheownerclearsit
     to: TEST-core-budget-ledger
     created_at: 2026-12-23T17:26:53.447Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0e7754b6a14b
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-getexpiresat
+    to: REQ-identity-unused-links-listed
+    created_at: 2026-12-24T02:36:55.533Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee691e9ba0c3
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-getexpiresat
+    to: TEST-identity-links-api
+    created_at: 2026-12-24T03:03:09.939Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8ab81cd0930
   - type: implements
     from: SYM-m1-fiefs-postgres-store-store-intxwithin-begun-on
     to: REQ-execution-kill-recorded-first

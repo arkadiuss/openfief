@@ -1253,6 +1253,34 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-891085b69572
   - type: executable_for
+    from: SYM-approval-identity-postgres-approvals-test-testholdsession
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:51:50.596Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e52a15b34fc5
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-postgres-enrollment-test-authed-signedlink
+    to: TEST-identity-enrollment-postgres
+    created_at: 2026-12-23T20:46:40.334Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9db9dad2d3b8
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentrequest-protoreflect
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:58:46.535Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd666ad15930
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentrequest-protoreflect
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:58:46.554Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b94cc96f19c9
+  - type: executable_for
     from: SYM-m1-execution-correction-test-testsettleatbooked
     to: TEST-execution-correction
     created_at: 2026-12-23T16:09:47.355Z
@@ -1266,3 +1294,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-665fc3584da3
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-withdrawvoid
+    to: TEST-identity-approval-passkey-app
+    created_at: 2026-12-24T03:54:39.519Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f93f301c8858
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-withdrawvoid
+    to: TEST-identity-approval-force-postgres
+    created_at: 2026-12-24T03:54:39.587Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff52f5a21151
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-withdrawvoid
+    to: REQ-identity-shut-out-waits-for-none
+    created_at: 2026-12-24T03:54:39.635Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38ea29c313b5

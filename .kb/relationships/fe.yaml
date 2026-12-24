@@ -706,20 +706,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5cfe26b4e389
-  - type: implements
-    from: SYM-viewers-internal-identity-app-people-auth-inviteviewer
-    to: REQ-identity-viewer-invite-link
-    created_at: 2026-11-13T20:10:29.739Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9cae98954800
-  - type: covered_by
-    from: SYM-viewers-internal-identity-app-people-auth-inviteviewer
-    to: TEST-identity-people-app
-    created_at: 2026-11-13T20:10:29.763Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-442998990c2e
   - type: executable_for
     from: SYM-maintainer-views-ui-maintainer-test-new-fake-maintainer
     to: TEST-ui-maintainer
@@ -727,13 +713,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7531b5241c6d
-  - type: implements
-    from: SYM-viewers-internal-identity-app-people-auth-inviteviewer
-    to: REQ-identity-invite-lifetime
-    created_at: 2026-11-13T23:39:24.397Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-039df9c6421d
   - type: implements
     from: SYM-audit-sdk-go-gen-openfief-identity-v1-auth-pb-listauditentriesrequest-getoutcome
     to: REQ-identity-audit-filter-outcome-actions
@@ -916,6 +895,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a2f8aa5851af
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-storeapproval
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:39:51.429Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2fa612a421ce
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-storeapproval
+    to: REQ-identity-approval-owner-passkey-only
+    created_at: 2026-12-23T17:39:51.500Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9283a27752c
+  - type: covered_by
+    from: SYM-approval-identity-approval-approval-summary
+    to: TEST-identity-approval-list-app
+    created_at: 2026-12-23T20:30:50.944Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dfdf2bae08cb
+  - type: implements
+    from: SYM-approval-identity-approval-approval-summary
+    to: REQ-identity-approval-requests-bounded
+    created_at: 2026-12-23T20:30:51.013Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce31559a28ba
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-storeapproval
+    to: REQ-decision-d276-5-signature-used-once-kept-as-evidence
+    created_at: 2026-12-23T21:40:36.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-594c1c8c541d
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-storeapproval
+    to: TEST-identity-approval-taker-limit-app
+    created_at: 2026-12-23T23:43:58.041Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5492fc5eebbe
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-storeapproval
+    to: TEST-identity-approval-taker-limit-postgres
+    created_at: 2026-12-23T23:43:58.084Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f58a3ff4a22c
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-storeapproval
+    to: REQ-identity-approval-taker-limit
+    created_at: 2026-12-23T23:43:58.121Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13d49d215a6a
   - type: specified_by
     from: REQ-execution-approval-not-taken
     to: SCEN-execution-approval-not-taken

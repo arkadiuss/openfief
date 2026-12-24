@@ -1014,6 +1014,90 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bb6904afc2f9
+  - type: specified_by
+    from: REQ-identity-approval-changed-content
+    to: SCEN-identity-approval-changed-content
+    created_at: 2026-12-23T17:32:55.459Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec105dc353bb
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvalref
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:38:20.133Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0629a98a5bef
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvalref
+    to: REQ-identity-approval-audited
+    created_at: 2026-12-23T17:38:20.260Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc9b79f4b7f0
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-unimplementedapprovalservicehandler
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:55:52.846Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a75b26cd405
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-unimplementedapprovalservicehandler
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:55:52.901Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2131a96b56be
+  - type: covered_by
+    from: SYM-approval-identity-approval-misleads
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T19:44:02.432Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ec3581e33b1
+  - type: implements
+    from: SYM-approval-identity-approval-misleads
+    to: REQ-identity-approval-readable-content
+    created_at: 2026-12-23T19:44:02.481Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd4ae804403e
+  - type: relates_to
+    from: REQ-identity-approval-changed-content
+    to: REQ-decision-d276-4-any-change-makes-a-new-request
+    created_at: 2026-12-23T21:45:57.340Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fbfa287e11b3
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-ownerspasskeys
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:42:32.573Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2ae6f0d2c86
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-ownerspasskeys
+    to: REQ-decision-d183-2-enrolling-needs-a-signature
+    created_at: 2026-12-23T20:42:32.607Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51850b275694
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-ownerspasskeys
+    to: REQ-decision-d183-2-a-link-needs-a-signature
+    created_at: 2026-12-23T20:42:32.643Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f738d2b9d936
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-ownerspasskeys
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:42:32.664Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02b9cbd0f57a
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-test-testreservationupdatecheckseachguard
     to: TEST-core-budget-ledger

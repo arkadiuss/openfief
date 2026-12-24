@@ -1154,6 +1154,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1e0aef514b93
+  - type: executable_for
+    from: SYM-approval-identity-webauthn-approval-test-approvalnonce
+    to: TEST-identity-approval-webauthn
+    created_at: 2026-12-23T17:34:52.680Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd1852b0a56c
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalstore-test-memauthstore-moveapproval
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:45:58.721Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65b143f77fcc
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-signature-signingchallenge
+    to: TEST-identity-signature-domain
+    created_at: 2026-12-23T20:47:26.512Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21991537491c
+  - type: implements
+    from: SYM-enrolsig-internal-identity-signature-signingchallenge
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:47:26.533Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d6a4a81ef80
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-signature-signingchallenge
+    to: TEST-identity-signature-separation-webauthn
+    created_at: 2026-12-24T00:07:54.117Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97f78f1740d9
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-signature-signingchallenge
+    to: TEST-identity-signature-separation-app
+    created_at: 2026-12-24T00:07:54.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62d4c900d3f5
+  - type: implements
+    from: SYM-enrolsig-internal-identity-signature-signingchallenge
+    to: REQ-identity-signature-separation
+    created_at: 2026-12-24T00:07:54.178Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f3093d2f282
   - type: implements
     from: SYM-m1-execution-correction-order-kept
     to: REQ-execution-corrections
@@ -1168,3 +1217,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-86f96be4700c
+  - type: executable_for
+    from: SYM-approval-identity-app-enrollmentlinks-test-linksof
+    to: TEST-identity-unused-links
+    created_at: 2026-12-24T02:07:56.808Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-511eb9b27caf
+  - type: covered_by
+    from: SYM-approval-identity-approval-approvalcontent-checktext
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-24T04:42:23.151Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-727024a4ec46
+  - type: implements
+    from: SYM-approval-identity-approval-approvalcontent-checktext
+    to: REQ-identity-approval-content-ascii
+    created_at: 2026-12-24T04:42:23.187Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a60ca9a8325e
+  - type: covered_by
+    from: SYM-approval-cmd-core-serve-openpools
+    to: TEST-core-approvals
+    created_at: 2026-12-24T05:48:03.590Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70bcf30e86f8
+  - type: implements
+    from: SYM-approval-cmd-core-serve-openpools
+    to: REQ-identity-owner-side-connections
+    created_at: 2026-12-24T05:48:03.627Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68bb24ac9a3f

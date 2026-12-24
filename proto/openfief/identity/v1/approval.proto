@@ -1,0 +1,227 @@
+// The owner's approvals (docs/DESIGN.md D-244): what the core asks the owner
+// to approve, and the passkey signature that approves it.
+//
+// The core serves ApprovalService to the built-in UI only, the view plugin
+// that serves browsers, never to another view plugin, an agent or a script
+// token, and it is not part of the public read API. The calling conventions of
+// AuthService (auth.proto) hold: the plugin's ServiceAccount token, origin and
+// session_token. Every call needs the owner's own session: a viewer's, or a
+// demo session, fails with PERMISSION_DENIED.
+//
+// How an approval is signed:
+// 1. GetApproval returns the request with its content, the exact bytes that
+//    are signed and later applied. The page shows those bytes, and nothing it
+//    got elsewhere, in a form it derives from them.
+// 2. BeginApproval, with the digest of what the page shows (shown_sha256),
+//    returns WebAuthn request options. Their challenge is the hash of the
+//    request's ID, kind, subject, content, times and a nonce, so the signature
+//    is good for this request in this ceremony alone.
+// 3. FinishApproval verifies the assertion and approves the request, once.
+//
+// A page approves only what it can render. For a pair of kind and content_format
+// it doesn't know it may show the content as text, to deny it, and must offer no
+// way to approve it: it never makes a shown_sha256 for a request it did not
+// render as the format it names there. A form that can't show every part of a
+// content it reads, such as a field it doesn't know, counts as unable to render
+// it.
+//
+// Most kinds hold printable ASCII alone. The core refuses the characters that hide
+// or command others in every kind, but one that carries free text may hold any
+// script. So a page shows every piece of free text apart from its own words, in an
+// element of its own isolated by direction (dir="auto" or <bdi>), so that letters
+// written from right to left don't turn the digits beside it around; it makes
+// leading, trailing and repeated blanks and empty lines visible; and it never cuts
+// text short without saying so.
+//
+// No other call approves anything. A notification or a link may carry an
+// approval's ID, to open its page; it never carries a ceremony, a credential
+// or anything else that decides.
+syntax = "proto3";
+
+package openfief.identity.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// ApprovalService shows the owner what waits for their approval, and takes
+// their decision.
+service ApprovalService {
+  // ListApprovals returns a page of the approvals the owner can still do
+  // something about, the one that expires first first: the open ones, to
+  // approve or deny, and those approved and not used yet, to withdraw. It
+  // leaves out the content, which GetApproval returns.
+  rpc ListApprovals(ListApprovalsRequest) returns (ListApprovalsResponse);
+
+  // GetApproval returns one request with its content, whatever became of it.
+  // An unknown ID fails with NOT_FOUND.
+  rpc GetApproval(GetApprovalRequest) returns (GetApprovalResponse);
+
+  // BeginApproval starts signing a request with one of the owner's passkeys on
+  // origin's host. It fails with FAILED_PRECONDITION when the request is no
+  // longer open or the owner has no passkey on the host, and with
+  // INVALID_ARGUMENT when shown_sha256 is not the request's: the page shows
+  // something else than what would be signed, and reads it again.
+  rpc BeginApproval(BeginApprovalRequest) returns (BeginApprovalResponse);
+
+  // FinishApproval verifies the passkey's signature and approves the request.
+  // It must be called in the session that began the ceremony. A signature that
+  // doesn't verify fails with UNAUTHENTICATED, a ceremony that was used or
+  // expired, or a request that is no longer open, with FAILED_PRECONDITION.
+  // A good signature may still leave the request open or refused: the rules
+  // are checked once more at that moment, and the response says which.
+  rpc FinishApproval(FinishApprovalRequest) returns (FinishApprovalResponse);
+
+  // DenyApproval denies an open request. It needs no passkey. A request that
+  // is no longer open fails with FAILED_PRECONDITION.
+  rpc DenyApproval(DenyApprovalRequest) returns (DenyApprovalResponse);
+
+  // WithdrawApproval takes back an approval the owner gave that wasn't used
+  // yet. It needs no passkey. One that is open, used or ended fails with
+  // FAILED_PRECONDITION: an open request is denied instead, and what was done
+  // with an approval stands.
+  rpc WithdrawApproval(WithdrawApprovalRequest) returns (WithdrawApprovalResponse);
+}
+
+// ApprovalState is what became of a request.
+enum ApprovalState {
+  APPROVAL_STATE_UNSPECIFIED = 0;
+  // It waits for the owner, if expires_at is still to come.
+  APPROVAL_STATE_OPEN = 1;
+  // The owner approved it; what it asks for is not done yet.
+  APPROVAL_STATE_APPROVED = 2;
+  APPROVAL_STATE_DENIED = 3;
+  // What it asks for was done with it.
+  APPROVAL_STATE_USED = 4;
+  APPROVAL_STATE_EXPIRED = 5;
+  // A later request for the same subject took its place.
+  APPROVAL_STATE_SUPERSEDED = 6;
+  // The core no longer asks, or the owner took the approval back.
+  APPROVAL_STATE_WITHDRAWN = 7;
+  // The owner approved it, and a rule then denied it: refused_by_rule. It
+  // counts neither as approved nor as denied by the owner.
+  APPROVAL_STATE_REFUSED = 8;
+}
+
+// Approval is a request for the owner's approval, without its content.
+message Approval {
+  // 16 hex digits; not secret.
+  string id = 1;
+  // What sort of thing it is, such as an order or a lease change: an open set,
+  // named by the part of the core that asks.
+  string kind = 2;
+  // The ID of the record it is about.
+  string subject = 3;
+  // The versioned name of the content's encoding.
+  string content_format = 4;
+  google.protobuf.Timestamp requested_at = 5;
+  // From this moment on it can be neither approved nor used.
+  google.protobuf.Timestamp expires_at = 6;
+  ApprovalState state = 7;
+  // When the owner approved or denied it; unset before.
+  google.protobuf.Timestamp decided_at = 8;
+  // The ID of the rule that refused it; empty unless state is REFUSED.
+  string refused_by_rule = 9;
+}
+
+message ListApprovalsRequest {
+  string origin = 1;
+  string session_token = 2;
+  // The page size: 50 when zero, at most 200.
+  int32 page_size = 3;
+  // The next_page_token of the previous page; empty starts from the one that
+  // expires first.
+  string page_token = 4;
+}
+
+message ListApprovalsResponse {
+  repeated Approval approvals = 1;
+  // Empty on the last page.
+  string next_page_token = 2;
+}
+
+message GetApprovalRequest {
+  string origin = 1;
+  string session_token = 2;
+  string approval_id = 3;
+}
+
+message GetApprovalResponse {
+  Approval approval = 1;
+  // What the owner approves: UTF-8 text, exactly as signed and applied. How a page
+  // shows free text in it is at the top of this file.
+  bytes content = 2;
+}
+
+message BeginApprovalRequest {
+  string origin = 1;
+  string session_token = 2;
+  string approval_id = 3;
+  // The digest the page made of what it shows the owner: the SHA-256 of these
+  // seven parts, each written as its length in bytes in decimal, a colon and
+  // its bytes, one after the other:
+  // 1. the text "openfief.approval.shown.v1";
+  // 2. the request's ID;
+  // 3. the kind;
+  // 4. the subject;
+  // 5. the content format the page rendered, by the name it knows it by and not
+  //    copied from the response;
+  // 6. the SHA-256, as 32 bytes, of the content the page rendered;
+  // 7. the expiry shown, as the decimal microseconds since 1970 of expires_at.
+  bytes shown_sha256 = 4;
+}
+
+message BeginApprovalResponse {
+  // Names the ceremony in FinishApproval; single use.
+  string ceremony_id = 1;
+  // PublicKeyCredentialRequestOptionsJSON, for
+  // PublicKeyCredential.parseRequestOptionsFromJSON.
+  string options_json = 2;
+  google.protobuf.Timestamp expires_at = 3;
+}
+
+message FinishApprovalRequest {
+  string origin = 1;
+  string session_token = 2;
+  string ceremony_id = 3;
+  // AuthenticationResponseJSON: the assertion's toJSON().
+  string credential_json = 4;
+}
+
+message FinishApprovalResponse {
+  // The request after the signature: approved, used when what it asks for was
+  // done at once, refused when a rule denies it, or, with not_taken, open.
+  Approval approval = 1;
+  // Set when the signature was good but the approval could not be taken just
+  // now. The signature is dropped; the owner approves again later, from
+  // BeginApproval on.
+  ApprovalNotTaken not_taken = 2;
+}
+
+// ApprovalNotTaken says why an approval could not be taken.
+message ApprovalNotTaken {
+  // The ID of the rule that can't be checked.
+  string rule = 1;
+  // What it lacks, as a short name such as "no_quote", for the page to put in
+  // words.
+  string reason = 2;
+}
+
+message DenyApprovalRequest {
+  string origin = 1;
+  string session_token = 2;
+  string approval_id = 3;
+}
+
+message DenyApprovalResponse {
+  Approval approval = 1;
+}
+
+message WithdrawApprovalRequest {
+  string origin = 1;
+  string session_token = 2;
+  string approval_id = 3;
+}
+
+message WithdrawApprovalResponse {
+  // The approval, withdrawn.
+  Approval approval = 1;
+}

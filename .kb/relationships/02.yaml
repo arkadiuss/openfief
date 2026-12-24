@@ -1427,6 +1427,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c0a8c2d12cea
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalkinds-withapprovalkinds
+    to: TEST-identity-approval-ending-app
+    created_at: 2026-12-23T20:00:55.401Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6abda429f05
+  - type: implements
+    from: SYM-approval-identity-app-approvalkinds-withapprovalkinds
+    to: REQ-identity-approval-end-told
+    created_at: 2026-12-23T20:00:55.448Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82fd65257bb1
+  - type: covered_by
+    from: SYM-enrolsig-internal-attention-app-items-items-withnewpasskeynotices
+    to: TEST-attention-new-passkeys
+    created_at: 2026-12-23T20:37:43.298Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee2cad982021
+  - type: implements
+    from: SYM-enrolsig-internal-attention-app-items-items-withnewpasskeynotices
+    to: REQ-attention-new-passkey-notice
+    created_at: 2026-12-23T20:37:43.424Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba3531d0a68e
+  - type: executable_for
+    from: SYM-e2e-upgrade-test-check-audit-chain
+    to: TEST-e2e-upgrade-keeps-stored-data
+    created_at: 2026-12-23T22:10:36.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30dc57bf629d
   - type: implements
     from: SYM-m1-execution-policy-missingdataerror-error
     to: REQ-execution-approval-not-taken
@@ -1448,3 +1483,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b74839dfb316
+  - type: executable_for
+    from: SYM-approval-identity-postgres-enrollmentlinks-test-testlinkstoredwithitssigner
+    to: TEST-identity-unused-links-postgres
+    created_at: 2026-12-24T02:12:40.073Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4480c0da45e5
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalkinds-approvalkinds-checkcontent
+    to: TEST-identity-approval-list-app
+    created_at: 2026-12-24T04:41:21.567Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f02bf967d2eb
+  - type: implements
+    from: SYM-approval-identity-app-approvalkinds-approvalkinds-checkcontent
+    to: REQ-identity-approval-content-ascii
+    created_at: 2026-12-24T04:41:21.609Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1930f5ef0686

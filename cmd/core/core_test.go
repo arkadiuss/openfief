@@ -155,6 +155,10 @@ func startCorePorts(t *testing.T, dsn string, cl *cluster, edit func(cfg *serveC
 	t.Cleanup(pool.Close)
 	cfg := defaultServe(t)
 	cfg.Workers = 3
+	if cfg.Auth.Pool, err = newOwnerPool(ctx, dsn); err != nil {
+		t.Fatalf("connecting for the owner's side: %v", err)
+	}
+	t.Cleanup(cfg.Auth.Pool.Close)
 	edit(&cfg)
 	c, err := start(ctx, pool, &cfg, coreNow, quiet(), cl)
 	if err != nil {

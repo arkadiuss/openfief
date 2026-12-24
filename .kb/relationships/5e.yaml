@@ -1420,6 +1420,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-19ab8df80631
+  - type: covered_by
+    from: SYM-approval-identity-approval-openapproval
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T17:13:27.021Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18776978afac
+  - type: implements
+    from: SYM-approval-identity-approval-openapproval
+    to: REQ-identity-approval-used-once
+    created_at: 2026-12-23T17:13:27.142Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12f8cd5cc74a
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable-moveapproval
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:47:45.431Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f031419fc40
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-approvaltable-moveapproval
+    to: REQ-identity-approval-used-once
+    created_at: 2026-12-23T17:47:45.473Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-658f0c09f00b
+  - type: covered_by
+    from: SYM-approval-identity-approvalend-owedend-pause
+    to: TEST-identity-approval-owed-end-domain
+    created_at: 2026-12-23T22:41:42.370Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c31c187f99f9
+  - type: covered_by
+    from: SYM-approval-identity-approvalend-owedend-pause
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T22:41:42.452Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0b8c08c1b6a
+  - type: implements
+    from: SYM-approval-identity-approvalend-owedend-pause
+    to: REQ-identity-approval-end-stands
+    created_at: 2026-12-23T22:41:42.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3fd5444b1b4d
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkrequest-reset
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:02:43.816Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abf8080e8bd3
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkrequest-reset
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:02:43.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-559cc6701d5d
   - type: implements
     from: SYM-m1-fiefs-postgres-flows-store-saveflowvalue
     to: REQ-fiefs-flows-and-decisions-kept
@@ -1483,3 +1546,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-51cc1de55003
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvaltaking-test-testrulerefusalafteritssignerisgone
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-24T06:30:35.868Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74cce41acbdb

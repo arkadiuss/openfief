@@ -727,20 +727,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7aefa8749c3c
-  - type: implements
-    from: SYM-ui-auth-passkey-check-answer
-    to: REQ-ui-passkey-check-prompt
-    created_at: 2026-11-03T04:43:51.500Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5aa90ae6400a
-  - type: covered_by
-    from: SYM-ui-auth-passkey-check-answer
-    to: TEST-ui-passkey-check
-    created_at: 2026-11-03T04:43:51.547Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-52d1d60f2810
   - type: constrains
     from: REQ-ledger-app-accounts
     to: FACT-SUBJECT-98A45BA643B7CFB3
@@ -1448,6 +1434,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ddcc93028606
+  - type: verified_by
+    from: SCEN-identity-approval-expires
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T17:09:03.946Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d08825605fe
+  - type: verified_by
+    from: SCEN-identity-approval-expires
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:32:37.991Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-037d68ea3aad
+  - type: verified_by
+    from: SCEN-identity-approval-expires
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:32:38.131Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-37a3ca745d18
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-getapprovalrequest-reset
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:46:20.825Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b47905dc8d3
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-getapprovalrequest-reset
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:46:20.871Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31ff972e84f7
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-refused-test-ledgerfixture-wantrefused
     to: TEST-core-budget-ledger

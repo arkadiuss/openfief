@@ -1364,3 +1364,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4c7b59c1d042
+  - type: specified_by
+    from: REQ-identity-approval-expires
+    to: SCEN-identity-approval-expires
+    created_at: 2026-12-23T17:09:18.600Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f6aaef054b7
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-getapprovalrequest-getorigin
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:46:53.016Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9aafd6184df7
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-getapprovalrequest-getorigin
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:46:53.106Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7885cb4268b3
+  - type: verified_by
+    from: SCEN-identity-approval-passkey-gone
+    to: TEST-identity-approval-passkey-app
+    created_at: 2026-12-23T21:21:56.213Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3ff4488a2bd
+  - type: verified_by
+    from: SCEN-identity-approval-passkey-gone
+    to: TEST-identity-approval-passkey-postgres
+    created_at: 2026-12-23T21:21:56.309Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61ad6e667e37
+  - type: relates_to
+    from: REQ-identity-approval-expires
+    to: REQ-decision-d244-3-approvals-expire
+    created_at: 2026-12-23T21:45:54.847Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e12ed165f14f
+  - type: covered_by
+    from: SYM-enrolsig-internal-views-ui-enrollment-linktosign
+    to: TEST-ui-enrollment
+    created_at: 2026-12-23T20:55:10.033Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-843b7b64dd3c
+  - type: implements
+    from: SYM-enrolsig-internal-views-ui-enrollment-linktosign
+    to: REQ-ui-signature-pages
+    created_at: 2026-12-23T20:55:10.053Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-094a43d4f444

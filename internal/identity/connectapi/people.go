@@ -12,18 +12,10 @@ import (
 	identityv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/identity/v1"
 )
 
-// InviteViewer issues the enrollment link that invites a viewer (D-65).
+// InviteViewer refuses: a viewer's link needs a signature (D-183), which
+// BeginEnrollmentLink asks for.
 func (s *authService) InviteViewer(ctx context.Context, req *connect.Request[identityv1.InviteViewerRequest]) (*connect.Response[identityv1.InviteViewerResponse], error) {
-	m := req.Msg
-	targets, err := grantTargets(m.GetGrants())
-	if err != nil {
-		return nil, s.fail(ctx, err)
-	}
-	link, err := s.auth.InviteViewer(ctx, m.GetOrigin(), m.GetSessionToken(), m.GetName(), targets, m.GetTargetOrigin(), m.GetTtl().AsDuration())
-	if err != nil {
-		return nil, s.fail(ctx, err)
-	}
-	return connect.NewResponse(&identityv1.InviteViewerResponse{Url: link.URL, ExpiresAt: timestamppb.New(link.ExpiresAt)}), nil
+	return nil, s.fail(ctx, s.auth.RefuseUnsignedLink(ctx, req.Msg.GetOrigin(), req.Msg.GetSessionToken()))
 }
 
 // ListInvites returns the viewer invitations still pending.

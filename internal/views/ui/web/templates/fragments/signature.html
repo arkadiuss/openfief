@@ -1,0 +1,19 @@
+{{define "link-to-sign"}}
+<section class="card notice" aria-labelledby="sign-title">
+  <h2 id="sign-title">{{if .Viewer}}Confirm the invitation for {{.Viewer}}{{else}}Confirm the enrollment link{{end}}</h2>
+  <p>There is no link yet. Confirm with a passkey you already have, and this one is made:</p>
+  <dl class="facts">
+    <div><dt>For</dt><dd>{{if .Viewer}}the viewer {{.Viewer}}{{else}}another passkey of yours: whoever opens it can sign in as you{{end}}</dd></div>
+    {{if .Viewer}}<div><dt>May view</dt><dd>{{if .Holds}}{{range $i, $h := .Holds}}{{if $i}}, {{end}}{{$h}}{{end}}{{else}}nothing yet{{end}}</dd></div>{{end}}
+    <div><dt>Works on</dt><dd class="mono">{{.Host}}</dd></div>
+    <div><dt>Until</dt><dd class="mono">{{.Expires}}</dd></div>
+  </dl>
+  <form method="post" action="{{.Action}}" id="link-to-sign" data-options="{{.Options}}">
+    <input type="hidden" name="ceremony" value="{{.CeremonyID}}">
+    <input type="hidden" name="credential" value="">
+    <div class="actions"><button type="button" class="primary" data-webauthn="sign" data-form="link-to-sign">Confirm with your passkey</button></div>
+    <p class="help">Your device's prompt names only this site, not the link. Confirm only what you asked for yourself.</p>
+    <p class="alert alert-error" data-webauthn-error role="alert" hidden></p>
+  </form>
+</section>
+{{end}}

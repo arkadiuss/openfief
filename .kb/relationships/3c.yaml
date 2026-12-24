@@ -1210,3 +1210,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-008bd3da291a
+  - type: verified_by
+    from: SCEN-identity-approval-call-per-kind
+    to: TEST-identity-callbacks-app
+    created_at: 2026-12-24T06:06:03.684Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36aa77be89ea
+  - type: verified_by
+    from: SCEN-identity-approval-call-per-kind
+    to: TEST-core-approvals
+    created_at: 2026-12-24T06:06:03.736Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7be7fe7c41b9

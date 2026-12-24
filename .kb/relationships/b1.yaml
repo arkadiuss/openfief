@@ -1106,6 +1106,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-a396544c27e3
   - type: executable_for
+    from: SYM-approval-identity-postgres-approvaltaking-test-approvalworld-wantapplied
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-23T18:24:19.650Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9443e93b67fb
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalending-test-ends
+    to: TEST-identity-approval-ending-app
+    created_at: 2026-12-23T20:01:32.555Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1dd3116ac711
+  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-race-test-testconcurrentintentsneverreservemorethanthelease
     to: TEST-core-budget-ledger-races
     created_at: 2026-12-23T11:08:29.180Z
@@ -1147,6 +1161,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a1c67293a44a
+  - type: executable_for
+    from: SYM-approval-identity-app-callbacks-test-approvalfixture-requestof
+    to: TEST-identity-callbacks-app
+    created_at: 2026-12-24T04:05:04.415Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2cb7d78d708a
   - type: specified_by
     from: REQ-execution-kept-fill-holds-back
     to: SCEN-execution-kept-fill-holds-back

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d183-2-a-link-needs-a-signature",
+  "sourceFile": "internal/identity/app/enrollment.go",
+  "symbol": "Auth.linkCode",
+  "verdict": "keeps",
+  "note": "Only makes the link that is then signed; it stores nothing. Merged as the enrollment branch has it, next to approvals. Agent's review, not shown to the author.",
+  "statementHash": "sha256:dace1380c3f6fcdb95a0dbbd190edfa18de7b953535ac7e7a84102edad886c29",
+  "codeHash": "sha256:b5cb265b7d31d508728e0e08fa1358354f4fd4f33ba3d9396ce0c2504357fd15",
+  "startLine": 351,
+  "endLine": 380,
+  "recordedAt": "2026-12-24T00:34:20.994Z"
+}

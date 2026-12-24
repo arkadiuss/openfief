@@ -1119,6 +1119,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-59bedd60db86
+  - type: covered_by
+    from: SYM-approval-identity-approval-approval-end
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T17:14:46.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b3e6604adc2
+  - type: implements
+    from: SYM-approval-identity-approval-approval-end
+    to: REQ-identity-approval-used-once
+    created_at: 2026-12-23T17:14:46.936Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48dcfb20276b
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvals-test-approvalworld-clock
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:49:57.970Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52ae5b1bc0b3
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-getstate
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:44:22.582Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e07e170a1f77
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-getstate
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:44:22.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8175609c1cc
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalnottaken
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:52:09.720Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74dde5614576
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalnottaken
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:52:09.816Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9dcb5ecb6e4
   - type: implements
     from: SYM-m1-execution-postgres-store-timeof
     to: REQ-execution-ledger-fails-closed

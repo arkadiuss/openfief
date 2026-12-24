@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"log/slog"
+	"maps"
 	"strconv"
 	"time"
 
@@ -180,14 +181,10 @@ func (s *authService) RevokeScriptToken(ctx context.Context, req *connect.Reques
 	return connect.NewResponse(&identityv1.RevokeScriptTokenResponse{}), nil
 }
 
-// CreateEnrollmentLink issues a one-time enrollment link.
+// CreateEnrollmentLink refuses: a link needs a signature (D-183), which
+// BeginEnrollmentLink asks for.
 func (s *authService) CreateEnrollmentLink(ctx context.Context, req *connect.Request[identityv1.CreateEnrollmentLinkRequest]) (*connect.Response[identityv1.CreateEnrollmentLinkResponse], error) {
-	m := req.Msg
-	link, err := s.auth.CreateEnrollmentLink(ctx, m.GetOrigin(), m.GetSessionToken(), m.GetTargetOrigin(), m.GetTtl().AsDuration())
-	if err != nil {
-		return nil, s.fail(ctx, err)
-	}
-	return connect.NewResponse(&identityv1.CreateEnrollmentLinkResponse{Url: link.URL, ExpiresAt: timestamppb.New(link.ExpiresAt)}), nil
+	return nil, s.fail(ctx, s.auth.RefuseUnsignedLink(ctx, req.Msg.GetOrigin(), req.Msg.GetSessionToken()))
 }
 
 // BeginPasskeyCheck starts a passkey check in the session (D-183).
@@ -213,11 +210,13 @@ func (s *authService) FinishPasskeyCheck(ctx context.Context, req *connect.Reque
 
 // SignOutEverywhere revokes every session (D-183).
 func (s *authService) SignOutEverywhere(ctx context.Context, req *connect.Request[identityv1.SignOutEverywhereRequest]) (*connect.Response[identityv1.SignOutEverywhereResponse], error) {
-	n, err := s.auth.SignOutEverywhere(ctx, req.Msg.GetOrigin(), req.Msg.GetSessionToken())
+	done, err := s.auth.SignOutEverywhere(ctx, req.Msg.GetOrigin(), req.Msg.GetSessionToken(), req.Msg.GetWithdrawApprovals())
 	if err != nil {
 		return nil, s.fail(ctx, err)
 	}
-	return connect.NewResponse(&identityv1.SignOutEverywhereResponse{RevokedSessions: int64(n)}), nil
+	return connect.NewResponse(&identityv1.SignOutEverywhereResponse{
+		RevokedSessions: int64(done.Sessions), WithdrawnApprovals: int64(done.Approvals),
+	}), nil
 }
 
 // ListAuditEntries returns a page of the audit log (D-211) for an owner
@@ -327,7 +326,7 @@ func pbActorKinds() map[identity.ActorKind]identityv1.AuditActorKind {
 
 // pbActions is the contract value of each domain value.
 func pbActions() map[identity.AuditAction]identityv1.AuditAction {
-	return map[identity.AuditAction]identityv1.AuditAction{
+	out := map[identity.AuditAction]identityv1.AuditAction{
 		identity.ActionSignIn:                  identityv1.AuditAction_AUDIT_ACTION_SIGN_IN,
 		identity.ActionSignOut:                 identityv1.AuditAction_AUDIT_ACTION_SIGN_OUT,
 		identity.ActionSignOutEverywhere:       identityv1.AuditAction_AUDIT_ACTION_SIGN_OUT_EVERYWHERE,
@@ -385,6 +384,24 @@ func pbActions() map[identity.AuditAction]identityv1.AuditAction {
 		identity.ActionThesisSaved:            identityv1.AuditAction_AUDIT_ACTION_THESIS_SAVED,
 		identity.ActionThesisEdited:           identityv1.AuditAction_AUDIT_ACTION_THESIS_EDITED,
 	}
+	maps.Copy(out, pbApprovalActions())
+	return out
+}
+
+// pbApprovalActions is the contract value of each audit action of an approval,
+// for pbActions.
+func pbApprovalActions() map[identity.AuditAction]identityv1.AuditAction {
+	return map[identity.AuditAction]identityv1.AuditAction{
+		identity.ActionApprovalRequested:  identityv1.AuditAction_AUDIT_ACTION_APPROVAL_REQUESTED,
+		identity.ActionApprovalApproved:   identityv1.AuditAction_AUDIT_ACTION_APPROVAL_APPROVED,
+		identity.ActionApprovalDenied:     identityv1.AuditAction_AUDIT_ACTION_APPROVAL_DENIED,
+		identity.ActionApprovalUsed:       identityv1.AuditAction_AUDIT_ACTION_APPROVAL_USED,
+		identity.ActionApprovalExpired:    identityv1.AuditAction_AUDIT_ACTION_APPROVAL_EXPIRED,
+		identity.ActionApprovalSuperseded: identityv1.AuditAction_AUDIT_ACTION_APPROVAL_SUPERSEDED,
+		identity.ActionApprovalWithdrawn:  identityv1.AuditAction_AUDIT_ACTION_APPROVAL_WITHDRAWN,
+		identity.ActionApprovalRefused:    identityv1.AuditAction_AUDIT_ACTION_APPROVAL_REFUSED,
+		identity.ActionApprovalNotTaken:   identityv1.AuditAction_AUDIT_ACTION_APPROVAL_NOT_TAKEN,
+	}
 }
 
 // pbOutcomes is the contract value of each domain value.
@@ -427,6 +444,7 @@ func pbRefKinds() map[identity.RefKind]identityv1.AuditRefKind {
 		identity.RefMCPTool:          identityv1.AuditRefKind_AUDIT_REF_KIND_MCP_TOOL,
 		identity.RefThesis:           identityv1.AuditRefKind_AUDIT_REF_KIND_THESIS,
 		identity.RefThesisVersion:    identityv1.AuditRefKind_AUDIT_REF_KIND_THESIS_VERSION,
+		identity.RefApproval:         identityv1.AuditRefKind_AUDIT_REF_KIND_APPROVAL,
 	}
 }
 

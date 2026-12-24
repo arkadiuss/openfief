@@ -1533,6 +1533,69 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-422deea48371
   - type: executable_for
+    from: SYM-approval-identity-app-approvaltaking-test-taker-takeapproval
+    to: TEST-identity-approval-taking-app
+    created_at: 2026-12-23T18:21:10.226Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18b0706f6c95
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-unimplementedapprovalservicehandler-finishapproval
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:56:20.392Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d9418c1063c
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-unimplementedapprovalservicehandler-finishapproval
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:56:20.451Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6e3e4702bc8
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalrequest-getshownsha256
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T20:40:30.275Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-391dd1e122e3
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalrequest-getshownsha256
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T20:40:30.384Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c81e208ee124
+  - type: verified_by
+    from: SCEN-identity-unsigned-calls-refused
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:33:23.577Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce34b7f4fa88
+  - type: verified_by
+    from: SCEN-identity-unsigned-calls-refused
+    to: TEST-identity-enrollment-connectapi
+    created_at: 2026-12-23T20:33:23.727Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ef624f7f8fb
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentrequest-getorigin
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:57:29.219Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db210fd9c6f7
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentrequest-getorigin
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:57:29.258Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c222def5180
+  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-race-test-testretriedfillracingthebookingcallisbookedonce
     to: TEST-core-budget-ledger-races
     created_at: 2026-12-23T16:56:43.586Z

@@ -1175,3 +1175,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1337955377bd
+  - type: executable_for
+    from: SYM-approval-identity-app-approvals-test-testfinishapprovalrefuses
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:45:01.761Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68eafb1ff0cb
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvals-test-consumerdb-on
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:49:41.274Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13d1407bc7fe
+  - type: executable_for
+    from: SYM-approval-identity-app-approvaltakerlimit-test-approvalfixture-limittaker
+    to: TEST-identity-approval-taker-limit-app
+    created_at: 2026-12-23T23:42:11.215Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3159bdcd2275
+  - type: verified_by
+    from: SCEN-identity-signer-held
+    to: TEST-identity-approval-enrollment-postgres
+    created_at: 2026-12-24T00:06:27.048Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3a0d8bcc6c0

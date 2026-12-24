@@ -1434,6 +1434,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-afa8c63fb931
+  - type: specified_by
+    from: REQ-identity-approval-kill-voids
+    to: SCEN-identity-approval-kill-voids
+    created_at: 2026-12-23T18:18:50.682Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0818e3c35335
+  - type: covered_by
+    from: SYM-approval-identity-connectapi-approvals-approvalservice-withdrawapproval
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T20:35:46.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f2396ea1d07
+  - type: implements
+    from: SYM-approval-identity-connectapi-approvals-approvalservice-withdrawapproval
+    to: REQ-identity-approval-owner-withdraws
+    created_at: 2026-12-23T20:35:46.484Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d91116e60944
+  - type: executable_for
+    from: SYM-enrolsig-cmd-core-newpasskeys-test-addpasskey
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:36:47.363Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c4b15a94bf7
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-app-enrollment-test-authfixture-wantunchanged
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:43:37.646Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d45afa4183d
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-refused-test-testrefusedfilliskeptwhileitsfiefisdamaged
     to: TEST-core-budget-ledger
@@ -1441,3 +1476,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-75088de20016
+  - type: executable_for
+    from: SYM-approval-identity-enrollmentlinks-test-testlinksthatendwithapasskey
+    to: TEST-identity-unused-links
+    created_at: 2026-12-24T02:07:36.978Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fe737571c9d
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-listenrollmentlinksresponse-protomessage
+    to: REQ-identity-unused-links-listed
+    created_at: 2026-12-24T02:37:57.387Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c1908f96ce5
+  - type: executable_for
+    from: SYM-approval-identity-connectapi-passkeycheck-test-sessionstore-pendingcodes
+    to: TEST-identity-links-api
+    created_at: 2026-12-24T02:42:51.812Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-016553d3f1a5
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-listenrollmentlinksresponse-protomessage
+    to: TEST-identity-links-api
+    created_at: 2026-12-24T03:03:51.857Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1885e8cc57cb
+  - type: verified_by
+    from: SCEN-identity-approval-refusal-stands
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-24T06:30:26.379Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ed780126b8f

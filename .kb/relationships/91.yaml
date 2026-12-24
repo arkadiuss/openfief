@@ -1427,3 +1427,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6f07fe8e3efd
+  - type: covered_by
+    from: SYM-approval-identity-connectapi-approvals-pbtimeornone
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:37:16.098Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc809b1c9ed7
+  - type: implements
+    from: SYM-approval-identity-connectapi-approvals-pbtimeornone
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:37:16.210Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-661da98b39d2
+  - type: covered_by
+    from: SYM-approval-identity-approval-approvalcursor
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T20:00:23.966Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-212eb511ea45
+  - type: implements
+    from: SYM-approval-identity-approval-approvalcursor
+    to: REQ-identity-approval-end-told
+    created_at: 2026-12-23T20:00:24.009Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ddfdeb3f4c9
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalstore-test-memauthstore-limittransaction
+    to: TEST-identity-approval-containment-app
+    created_at: 2026-12-23T23:41:58.894Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cec82375827d
+  - type: executable_for
+    from: SYM-enrolsig-internal-attention-app-newpasskeys-test-testsettlinganewpasskeysnotice
+    to: TEST-attention-new-passkeys
+    created_at: 2026-12-23T20:39:12.251Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f0d256886fe
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-app-enrollment-test-testsignatureofanotherpasskey
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:44:07.370Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26e1a0150ccf
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-identityv1connect-auth-connect-authserviceclient-beginpasskeyenrollment
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:06:15.093Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6abc4a6101cc
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-identityv1connect-auth-connect-authserviceclient-beginpasskeyenrollment
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:06:15.112Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4672ad4d1916
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalforce-test-owneracts
+    to: TEST-identity-approval-force-postgres
+    created_at: 2026-12-24T03:58:51.474Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dfb16255cf5a

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-BC327C2200FC820F",
+  "sourceFile": "sdk/go/gen/openfief/identity/v1/identityv1connect/auth.connect.go",
+  "symbol": "authServiceClient",
+  "verdict": "keeps",
+  "note": "Generated from the proto, which gained two calls and a message; no call or field was removed or changed. Agent's review, not shown to the author.",
+  "statementHash": "sha256:2f2b0c8cde618cc68530c24b25a4c6187b030163f811b8c48b2c0d11db1f010e",
+  "codeHash": "sha256:4a7aaf16c4b13f753ab39316eb3cc9db617e7a060ae080e83e6c9c9d74e27d32",
+  "startLine": 588,
+  "endLine": 624,
+  "recordedAt": "2026-12-24T02:43:05.363Z"
+}

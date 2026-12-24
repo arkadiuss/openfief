@@ -29,6 +29,7 @@ func TestGroupOf(t *testing.T) {
 		{attention.KindCashCheckpointMismatch, attention.GroupNumbersToCheck},
 		{attention.KindPriceCheckFlagged, attention.GroupNumbersToCheck},
 		{attention.KindTransferBroken, attention.GroupDecisions},
+		{attention.KindPasskeyAdded, attention.GroupDecisions},
 		{attention.KindTransferSuggested, attention.GroupDecisions},
 		{attention.KindSettingMissing, attention.GroupDecisions},
 		{attention.KindInstrumentUnclassified, attention.GroupDecisions},
@@ -109,6 +110,7 @@ func TestScopeOf(t *testing.T) {
 		},
 		{name: "an ungranted view plugin is tied to no account or connector", kind: attention.KindViewPluginUngranted, subject: "ghostfolio"},
 		{name: "an audit log that is behind is about the whole core", kind: attention.KindAuditLogBehind, subject: "audit-log"},
+		{name: "a new passkey is tied to no account or connector", kind: attention.KindPasskeyAdded, subject: "00112233445566aa"},
 		{name: "a maintainer's proposal is about the whole portfolio", kind: "model-target-proposal", subject: "00112233445566aa"},
 		{name: "a failing maintainer is about the whole portfolio", kind: "maintainer-failing", subject: "maintainer"},
 		{

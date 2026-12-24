@@ -64,6 +64,24 @@ func within(ctx context.Context, store Atomic, fn func(ctx context.Context) erro
 	return nil
 }
 
+// briefly is within for what signs somebody in, uses the owner's passkey or waits
+// for a context's transaction: the database ends it after ownerPatience. So one that
+// hangs keeps no removal of a passkey and no signing out everywhere waiting for
+// longer, nor one of the owner's few connections.
+func (a *Auth) briefly(ctx context.Context, fn func(ctx context.Context) error) error {
+	return within(ctx, a.store, func(ctx context.Context) error {
+		if err := a.store.LimitTransaction(ctx, ownerPatience); err != nil {
+			return fmt.Errorf("limiting the transaction: %w", err)
+		}
+		return fn(ctx)
+	})
+}
+
+// systemActor is the core acting by itself, in an audit entry.
+func systemActor() identity.Actor {
+	return identity.Actor{Kind: identity.ActorSystem, ID: identity.SystemActorID}
+}
+
 // ownerActor is whoever session s is of: the owner, or a viewer.
 func ownerActor(s *identity.Session) identity.Actor {
 	if s.OfViewer() {

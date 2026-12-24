@@ -61,17 +61,17 @@ func TestInviteLifetimeDefaultsToAnHour(t *testing.T) {
 		{"24 hours", 24 * time.Hour, 24 * time.Hour},
 	}
 	for _, tt := range tests {
-		l, err := f.auth.InviteViewer(t.Context(), local, owner.Token, "Alice", nil, "", tt.ttl)
+		l, err := f.issue(t, owner.Token, app.NewLink{Viewer: &identity.ViewerInvite{Name: "Alice"}, TTL: tt.ttl})
 		must(t, tt.name, err)
 		if got := l.ExpiresAt.Sub(f.clock.now()); got != tt.want {
 			t.Errorf("%s: the link lasts %s, want %s", tt.name, got, tt.want)
 		}
 	}
-	if _, err := f.auth.InviteViewer(t.Context(), local, owner.Token, "Alice", nil, "", 25*time.Hour); !errors.Is(err, app.ErrInvalidRequest) {
+	if _, err := f.issue(t, owner.Token, app.NewLink{Viewer: &identity.ViewerInvite{Name: "Alice"}, TTL: 25 * time.Hour}); !errors.Is(err, app.ErrInvalidRequest) {
 		t.Errorf("a link for 25 hours = %v, want %v", err, app.ErrInvalidRequest)
 	}
-	l, err := f.auth.CreateEnrollmentLink(t.Context(), local, owner.Token, "", 0)
-	must(t, "CreateEnrollmentLink", err)
+	l, err := f.issue(t, owner.Token, app.NewLink{})
+	must(t, "issuing the owner's link", err)
 	if got := l.ExpiresAt.Sub(f.clock.now()); got != identity.DefaultEnrollmentTTL {
 		t.Errorf("the owner's own link lasts %s, want %s", got, identity.DefaultEnrollmentTTL)
 	}
@@ -108,9 +108,6 @@ func TestPendingInvitesAndCancel(t *testing.T) {
 	}
 	if got[0].ID != identity.EnrollmentCodeID(inviteID(t, alice)) || len(got[0].Targets) != 1 || got[0].ExpiresAt.Sub(got[0].CreatedAt) != time.Hour {
 		t.Errorf("Alice's invitation = %+v, want her code's ID, her sleeve and an hour", got[0])
-	}
-	if _, inviteErr := f.auth.InviteViewer(t.Context(), local, owner.Token, "Dave", nil, "", 0); !errors.Is(inviteErr, app.ErrPasskeyCheckRequired) {
-		t.Fatalf("InviteViewer with a stale check = %v, want %v", inviteErr, app.ErrPasskeyCheckRequired)
 	}
 
 	skip := len(f.store.entries())

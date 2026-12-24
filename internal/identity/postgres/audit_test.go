@@ -500,21 +500,14 @@ func (a *authed) ownerActions(t *testing.T) []string {
 	t.Helper()
 	ctx := t.Context()
 	loginOver(t, a.auth, a.dev)
-	// A second passkey, created and removed in the owner session.
-	dev2, err := virtual.New(nil)
-	must(t, "virtual.New", err)
-	st, err := a.auth.BeginRegistration(ctx, localUI, app.RegistrationGrant{SessionToken: a.session})
-	must(t, "BeginRegistration", err)
-	cred, err := dev2.Create(st.Options, localUI)
-	must(t, "Create", err)
-	added, err := a.auth.FinishRegistration(ctx, localUI, st.CeremonyID, cred, "phone")
-	must(t, "FinishRegistration", err)
-	_, err = a.auth.RemovePasskey(ctx, localUI, a.session, added.Passkey.ID())
+	// A second passkey, created, signed by the first and removed in the owner session.
+	added := a.addPasskey(t, "phone")
+	_, err := a.auth.RemovePasskey(ctx, localUI, a.session, added.ID())
 	must(t, "RemovePasskey", err)
 	tok, secret, err := a.auth.CreateScriptToken(ctx, localUI, a.session, app.NewToken{Name: "nightly"})
 	must(t, "CreateScriptToken", err)
 	must(t, "RevokeScriptToken", a.auth.RevokeScriptToken(ctx, localUI, a.session, string(tok.ID)))
-	_, err = a.auth.SignOutEverywhere(ctx, localUI, a.session)
+	_, err = a.auth.SignOutEverywhere(ctx, localUI, a.session, false)
 	must(t, "SignOutEverywhere", err)
 	// A refused sign-in is recorded on its own.
 	_, err = a.auth.Login(ctx, a.auth.Passkey(), localUI, app.Proof{CeremonyID: "nope", Credential: []byte("{}")})
@@ -591,9 +584,10 @@ func TestAuditFailsClosedOnCreate(t *testing.T) {
 	if !errors.Is(err, errTest) {
 		t.Errorf("CreateScriptToken = %v, want %v", err, errTest)
 	}
-	_, err = a.down.CreateEnrollmentLink(ctx, localUI, a.session, "", 0)
+	signed := a.signedLink(t, app.NewLink{})
+	_, err = a.down.FinishEnrollmentLink(ctx, localUI, a.session, signed.CeremonyID, signed.Credential)
 	if !errors.Is(err, errTest) {
-		t.Errorf("CreateEnrollmentLink = %v, want %v", err, errTest)
+		t.Errorf("FinishEnrollmentLink = %v, want %v", err, errTest)
 	}
 	st, err := a.auth.BeginLogin(ctx, localUI)
 	must(t, "BeginLogin", err)
@@ -627,7 +621,7 @@ func TestAuditFailsClosedOnRevoke(t *testing.T) {
 	if err != nil || !got.RevokedAt.IsZero() {
 		t.Errorf("token after the failed revoke = %+v, %v; want it not revoked", got, err)
 	}
-	_, err = a.down.SignOutEverywhere(ctx, localUI, a.session)
+	_, err = a.down.SignOutEverywhere(ctx, localUI, a.session, false)
 	if !errors.Is(err, errTest) {
 		t.Errorf("SignOutEverywhere = %v, want %v", err, errTest)
 	}

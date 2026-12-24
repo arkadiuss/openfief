@@ -636,13 +636,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-120f04dd332b
-  - type: implements
-    from: SYM-identity-app-passkeys-auth-begin-passkey-check
-    to: REQ-identity-protected-actions-recent-passkey-check
-    created_at: 2026-11-03T04:39:21.101Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b1dc33aa948c
   - type: covered_by
     from: SYM-identity-app-passkeys-auth-begin-passkey-check
     to: TEST-identity-passkey-check-app
@@ -1455,6 +1448,90 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0da50ab29d29
+  - type: covered_by
+    from: SYM-approval-identity-approval-approval-use
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T17:14:07.164Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-944faebdd9ea
+  - type: implements
+    from: SYM-approval-identity-approval-approval-use
+    to: REQ-identity-approval-used-once
+    created_at: 2026-12-23T17:14:07.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e237fc70325
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvals-test-approvalworld
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:49:52.464Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9e2248a0ff5
+  - type: executable_for
+    from: SYM-approval-identity-approvalverdict-test-testapprovalrefusedbyarule
+    to: TEST-identity-approval-verdict-domain
+    created_at: 2026-12-23T18:19:44.200Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32ed9ea7893e
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvaltaking-test-testkillagainstanapprovalbeingtaken
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-23T18:24:33.867Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00c42e0e7661
+  - type: covered_by
+    from: SYM-approval-cmd-core-approvals-approvalsworker-timeout
+    to: TEST-core-approvals
+    created_at: 2026-12-23T20:03:53.076Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e650f5009db9
+  - type: implements
+    from: SYM-approval-cmd-core-approvals-approvalsworker-timeout
+    to: REQ-identity-approval-end-told
+    created_at: 2026-12-23T20:03:53.118Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50f59a65318c
+  - type: implements
+    from: SYM-approval-identity-approval-approval-use
+    to: REQ-decision-d276-5-signature-used-once-kept-as-evidence
+    created_at: 2026-12-23T21:40:29.193Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4cd961656a3a
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalkinds-approvalkinds-takertimeout
+    to: TEST-identity-approval-taker-limit-app
+    created_at: 2026-12-23T23:41:52.655Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5a2ca92e45b
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalkinds-approvalkinds-takertimeout
+    to: TEST-identity-approval-taker-limit-postgres
+    created_at: 2026-12-23T23:41:52.702Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fe95da2481b
+  - type: implements
+    from: SYM-approval-identity-app-approvalkinds-approvalkinds-takertimeout
+    to: REQ-identity-approval-taker-limit
+    created_at: 2026-12-23T23:41:52.759Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4477f0271a8a
+  - type: implements
+    from: SYM-identity-app-passkeys-auth-begin-passkey-check
+    to: REQ-decision-d183-1-removal-and-token-need-recent-check
+    created_at: 2026-12-23T21:09:26.757Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7cc5dbb80508
   - type: implements
     from: SYM-m1-fiefs-app-ports-ownersessionid
     to: REQ-fiefs-lifecycle
@@ -1546,3 +1623,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ae907b213740
+  - type: verified_by
+    from: SCEN-identity-owner-side-connections
+    to: TEST-identity-approval-force-postgres
+    created_at: 2026-12-24T05:39:33.314Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-95122c14782a
+  - type: verified_by
+    from: SCEN-identity-owner-side-connections
+    to: TEST-core-approvals
+    created_at: 2026-12-24T05:39:33.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-851ea00940e4

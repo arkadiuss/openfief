@@ -1427,6 +1427,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-65c2b0638348
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-getcontentformat
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:43:50.796Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1c412ef9466
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-getcontentformat
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:43:50.855Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c5232943c96
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkrequest-getsessiontoken
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:03:16.528Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63368bbc993c
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkrequest-getsessiontoken
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:03:16.550Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7615ad03b53b
+  - type: executable_for
+    from: SYM-e2e-upgrade-test-audit-log-report
+    to: TEST-e2e-upgrade-keeps-stored-data
+    created_at: 2026-12-23T22:10:44.466Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e47998267e7e
   - type: executable_for
     from: SYM-m1-execution-routing-test-testapprovefailsclosed
     to: TEST-execution-routing
@@ -1448,6 +1483,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0b410ad36e35
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-cancelenrollmentlinkresponse-descriptor
+    to: REQ-identity-unused-links-listed
+    created_at: 2026-12-24T02:41:17.027Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-418efc4d641a
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-cancelenrollmentlinkresponse-descriptor
+    to: TEST-identity-links-api
+    created_at: 2026-12-24T03:06:16.533Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0267d77828cf
   - type: implements
     from: SYM-m1-execution-app-unreadable-budgetledger-checkowner
     to: REQ-execution-kept-fill-holds-back

@@ -1343,6 +1343,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-58945f79f71a
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable-many
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:48:07.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af888fdfd973
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-approvaltable-many
+    to: REQ-identity-approval-used-once
+    created_at: 2026-12-23T17:48:07.795Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3d27d7ac1fd
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-startsignature
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:42:00.468Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e30ec54fca1
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-startsignature
+    to: REQ-decision-d183-2-enrolling-needs-a-signature
+    created_at: 2026-12-23T20:42:00.492Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78bb65bcdee0
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-startsignature
+    to: REQ-decision-d183-2-a-link-needs-a-signature
+    created_at: 2026-12-23T20:42:00.520Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40d368788601
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-startsignature
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:42:00.542Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3bc9c79a5a8
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentresponse-protomessage
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:59:39.510Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c158285d458
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentresponse-protomessage
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:59:39.538Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78442efcb2da
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-kills-test-ledgerfixture-wantkilled
     to: TEST-core-budget-ledger

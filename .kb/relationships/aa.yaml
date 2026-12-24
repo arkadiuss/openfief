@@ -1252,3 +1252,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f01c83064d9d
+  - type: executable_for
+    from: SYM-enrolsig-internal-attention-app-newpasskeys-test-fakepasskeys-newpasskeys
+    to: TEST-attention-new-passkeys
+    created_at: 2026-12-23T20:38:52.401Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d0f611f083d

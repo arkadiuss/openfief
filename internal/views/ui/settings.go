@@ -25,10 +25,14 @@ const (
 // market-data sources, the installed plugins, and once, right after it was
 // made, a new enrollment link. Script tokens are on the Access page.
 type settingsData struct {
-	Origin     string
-	Passkeys   []*identityv1.Passkey
-	Enrollment *identityv1.CreateEnrollmentLinkResponse
-	Error      string
+	Origin   string
+	Passkeys []*identityv1.Passkey
+	// Links are the owner's enrollment links nobody used yet.
+	Links      []linkRow
+	Enrollment *identityv1.FinishEnrollmentLinkResponse
+	// ToSign is an enrollment link waiting for the owner's signature (D-183).
+	ToSign *linkToSign
+	Error  string
 	// PasskeyCheck is an action the core refused for want of a recent
 	// passkey check (D-183), to post again once the owner confirms.
 	PasskeyCheck *pendingAction
@@ -57,12 +61,11 @@ func (s *server) settingsPage(w http.ResponseWriter, r *http.Request, sess sessi
 	s.renderSettings(w, r, sess, http.StatusOK, &settingsData{})
 }
 
-// renderSettings loads the passkeys and the rest of the settings and shows
+// renderSettings loads the passkeys, the unused links and the rest of the settings and shows
 // them with whatever the last action left in data.
 func (s *server) renderSettings(w http.ResponseWriter, r *http.Request, sess session, status int, data *settingsData) {
-	keys, err := s.auth.ListPasskeys(r.Context(), connect.NewRequest(&identityv1.ListPasskeysRequest{Origin: sess.Origin, SessionToken: sess.Token}))
-	if err != nil {
-		s.coreFailed(w, r, "ListPasskeys", err)
+	if method, err := s.loadSignIns(r, sess, data); err != nil {
+		s.coreFailed(w, r, method, err)
 		return
 	}
 	plugins, err := s.loadPlugins(r, sess)
@@ -96,7 +99,7 @@ func (s *server) renderSettings(w http.ResponseWriter, r *http.Request, sess ses
 		}
 		data.Model = form.withBlankRows()
 	}
-	data.Origin, data.Passkeys = sess.Origin, keys.Msg.GetPasskeys()
+	data.Origin = sess.Origin
 	s.show(w, r, status, "settings", page{Title: "Settings", Session: &sess, Data: data})
 }
 
@@ -192,21 +195,4 @@ func tokenDays(raw string) (int, bool) {
 		return 0, false
 	}
 	return days, true
-}
-
-// createEnrollmentLink issues a one-time link for creating a passkey on
-// another allowed origin, or on this one when the form names none (D-60),
-// and shows it this once.
-func (s *server) createEnrollmentLink(w http.ResponseWriter, r *http.Request, sess session) {
-	resp, err := s.auth.CreateEnrollmentLink(r.Context(), connect.NewRequest(&identityv1.CreateEnrollmentLinkRequest{
-		Origin: sess.Origin, SessionToken: sess.Token, TargetOrigin: r.PostFormValue("target_origin"),
-	}))
-	if err != nil {
-		s.protectedFailed(w, r, sess, "CreateEnrollmentLink", err, &pendingAction{
-			What: "Creating an enrollment link", Action: r.URL.Path,
-			Fields: []formField{{Name: "target_origin", Value: r.PostFormValue("target_origin")}},
-		})
-		return
-	}
-	s.renderSettings(w, r, sess, http.StatusOK, &settingsData{Enrollment: resp.Msg})
 }

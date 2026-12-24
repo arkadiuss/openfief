@@ -1448,6 +1448,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-444d5909cbe6
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-approval
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:37:29.683Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-08cb8a4801d4
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-approval
+    to: REQ-identity-approval-used-once
+    created_at: 2026-12-23T17:37:29.798Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f99b14734b01
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-getapprovalrequest-getapprovalid
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:47:05.794Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7801559f8efd
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-getapprovalrequest-getapprovalid
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:47:05.849Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59f5278e1788
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-approvalserviceclient-listapprovals-unexported
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:55:11.126Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6076bfe2b0a1
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-approvalserviceclient-listapprovals-unexported
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:55:11.194Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89057f382c87
+  - type: executable_for
+    from: SYM-enrolsig-internal-attention-app-newpasskeys-test-newphone
+    to: TEST-attention-new-passkeys
+    created_at: 2026-12-23T20:39:02.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b27934cbbaca
+  - type: specified_by
+    from: REQ-identity-signature-separation
+    to: SCEN-identity-signature-separation
+    created_at: 2026-12-24T00:06:29.062Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82ed4fd6c12e
   - type: implements
     from: SYM-m1-fiefs-postgres-kills-store-killsover
     to: REQ-fiefs-global-kill-stands
@@ -1483,6 +1539,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5947533cde07
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-string
+    to: REQ-identity-unused-links-listed
+    created_at: 2026-12-24T02:35:37.822Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-143e7fff1b14
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-string
+    to: TEST-identity-links-api
+    created_at: 2026-12-24T03:02:18.227Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-829199459baf
   - type: implements
     from: SYM-m1-execution-postgres-store-store-owners
     to: REQ-execution-kept-fill-holds-back

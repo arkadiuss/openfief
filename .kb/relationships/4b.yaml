@@ -1252,6 +1252,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5dbeedf6e0e0
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-scanapproval
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:48:26.357Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-551d27ff957b
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-scanapproval
+    to: REQ-identity-approval-verifiable-later
+    created_at: 2026-12-23T17:48:26.417Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb513e08d446
+  - type: executable_for
+    from: SYM-approval-identity-approvalend-test-testowedendpause
+    to: TEST-identity-approval-owed-end-domain
+    created_at: 2026-12-23T22:41:56.913Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7cdec30a2ced
   - type: implements
     from: SYM-m1-fiefs-postgres-save-queuereservations
     to: REQ-fiefs-reservation-atomic
@@ -1280,6 +1301,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1d997ea3e8ff
+  - type: executable_for
+    from: SYM-approval-identity-app-enrollmentlinks-test-testremovedpasskeyopensnothing
+    to: TEST-identity-unused-links
+    created_at: 2026-12-24T02:09:17.091Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-984d7427f50b
   - type: implements
     from: SYM-m1-execution-app-killruns-killruns-do
     to: REQ-execution-kill-recorded-first

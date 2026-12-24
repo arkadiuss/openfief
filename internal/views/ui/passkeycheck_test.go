@@ -105,10 +105,6 @@ func TestPasskeyCheckPrompt(t *testing.T) {
 			},
 		},
 		{
-			name: "enrollment link", post: form("/settings/enrollment-links", "target_origin=https%3A%2F%2Fother.example.com"),
-			fields: []string{`action="/settings/enrollment-links"`, `name="target_origin" value="https://other.example.com"`},
-		},
-		{
 			name: "remove passkey", post: form("/settings/passkeys/pk1/remove", ""),
 			fields: []string{`action="/settings/passkeys/pk1/remove"`, "Removing a passkey"},
 		},
@@ -139,8 +135,7 @@ func TestPasskeyCheckPrompt(t *testing.T) {
 }
 
 // TestPasskeyCheckRefusals checks that a passkey check needs the owner's
-// session, and that adding a passkey from a session tells the page's
-// script to run a check first.
+// session and a ceremony of its own.
 func TestPasskeyCheckRefusals(t *testing.T) {
 	t.Parallel()
 	h := newHarness(t)
@@ -151,14 +146,6 @@ func TestPasskeyCheckRefusals(t *testing.T) {
 	wantStatus(t, rec, http.StatusForbidden)
 	rec = h.serve(t, withSession(request(http.MethodPost, "/passkey-check/finish", `{"ceremonyId":"c-login","credential":"{}"}`), ownerSession))
 	wantStatus(t, rec, http.StatusBadRequest)
-
-	rec = h.serve(t, withSession(request(http.MethodPost, "/enroll/begin", `{}`), ownerSession))
-	wantStatus(t, rec, http.StatusForbidden)
-	wantBody(t, rec, `"passkeyCheck":true`)
-	h.auth.locked(func() { h.auth.checked = true })
-	rec = h.serve(t, withSession(request(http.MethodPost, "/enroll/begin", `{}`), ownerSession))
-	wantStatus(t, rec, http.StatusOK)
-	wantNoBody(t, rec, "passkeyCheck")
 }
 
 // TestRemovePasskeySignsOut checks that removing the passkey that signed in

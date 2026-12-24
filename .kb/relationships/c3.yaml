@@ -1301,6 +1301,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c0573a630735
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-denyapprovalresponse
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:53:55.165Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-becf84e5959c
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-denyapprovalresponse
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:53:55.250Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0262755e1981
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvalends-approvaltable-owedendsof
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T22:43:51.815Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51c44f1c3b09
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvalends-approvaltable-owedendsof
+    to: TEST-identity-approval-ending-postgres
+    created_at: 2026-12-23T22:43:51.861Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11efc3ea21cd
+  - type: implements
+    from: SYM-approval-identity-postgres-approvalends-approvaltable-owedendsof
+    to: REQ-identity-approval-end-stands
+    created_at: 2026-12-23T22:43:51.896Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82bc6bc113dd
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvalends-approvaltable-limittransaction
+    to: TEST-identity-approval-taker-limit-postgres
+    created_at: 2026-12-23T23:44:10.256Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a205286ad3d6
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvalends-approvaltable-limittransaction
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T23:44:10.299Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36754f0f6b6c
+  - type: implements
+    from: SYM-approval-identity-postgres-approvalends-approvaltable-limittransaction
+    to: REQ-identity-approval-taker-limit
+    created_at: 2026-12-23T23:44:10.341Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af72381aa441
+  - type: implements
+    from: SYM-approval-identity-postgres-approvalends-approvaltable-limittransaction
+    to: REQ-identity-approval-end-stands
+    created_at: 2026-12-23T23:44:10.362Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32742a352b51
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-recheck-test-testleasesandcashareofonemoment
     to: TEST-core-budget-ledger
@@ -1343,3 +1406,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9630a84ec3c5
+  - type: executable_for
+    from: SYM-approval-identity-app-enrollmentlinks-test-testfailedloginusesnopasskey
+    to: TEST-identity-unused-links
+    created_at: 2026-12-24T02:09:27.366Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d8bdfe739ba

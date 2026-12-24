@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d183-2-a-link-needs-a-signature",
+  "sourceFile": "internal/identity/app/enrollment.go",
+  "symbol": "keptTarget",
+  "verdict": "keeps",
+  "note": "Keeps a grant's target as signed. Merged as the enrollment branch has it, next to approvals. Agent's review, not shown to the author.",
+  "statementHash": "sha256:dace1380c3f6fcdb95a0dbbd190edfa18de7b953535ac7e7a84102edad886c29",
+  "codeHash": "sha256:535e32ecb717a4b8b86c1190e5934923583a1279eefca481fafb7ff942fe6535",
+  "startLine": 72,
+  "endLine": 75,
+  "recordedAt": "2026-12-24T00:34:20.994Z"
+}

@@ -1196,3 +1196,122 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-be5617be44b4
+  - type: covered_by
+    from: SYM-approval-identity-webauthn-approval-ceremonies-beginapproval
+    to: TEST-identity-approval-webauthn
+    created_at: 2026-12-23T17:34:04.581Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e93cb5197889
+  - type: implements
+    from: SYM-approval-identity-webauthn-approval-ceremonies-beginapproval
+    to: REQ-identity-approval-binds-content
+    created_at: 2026-12-23T17:34:04.681Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f483e75b4c9
+  - type: executable_for
+    from: SYM-approval-identity-app-approvaltaking-test-testvoid
+    to: TEST-identity-approval-taking-app
+    created_at: 2026-12-23T18:22:23.698Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-350747b26d83
+  - type: verified_by
+    from: SCEN-identity-approval-built-in-ui-only
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:35:58.843Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5979b0700cd
+  - type: verified_by
+    from: SCEN-identity-approval-built-in-ui-only
+    to: TEST-core-approvals
+    created_at: 2026-12-23T18:35:59.020Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-667cf70a21ed
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsrequest-descriptor
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:45:14.003Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-529774c13d9b
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsrequest-descriptor
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:45:14.094Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5e0e2447a60
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalnottaken-protoreflect
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:52:35.803Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8bee9ac50f6
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalnottaken-protoreflect
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:52:35.853Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d00fb8f1cf58
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalrequest-reset
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T20:40:46.181Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb3be3717b5e
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalrequest-reset
+    to: REQ-identity-approval-owner-withdraws
+    created_at: 2026-12-23T20:40:46.268Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12857ba72fd0
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalpasskey-test-approvalworld-addpasskey
+    to: TEST-identity-approval-passkey-postgres
+    created_at: 2026-12-23T21:22:44.078Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef0321449521
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-keptinvite
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:40:23.314Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29ff4f372813
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-keptinvite
+    to: REQ-decision-d183-2-a-link-needs-a-signature
+    created_at: 2026-12-23T20:40:23.335Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-624f808c63a6
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-keptinvite
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:40:23.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7666f9e2a381
+  - type: covered_by
+    from: SYM-approval-identity-app-enrollment-signer
+    to: TEST-identity-approval-enrollment-postgres
+    created_at: 2026-12-24T00:06:45.666Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-961966c5dd0c
+  - type: implements
+    from: SYM-approval-identity-app-enrollment-signer
+    to: REQ-identity-signer-held
+    created_at: 2026-12-24T00:06:45.705Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0115d66c095

@@ -1295,6 +1295,55 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-f087a83bcd11
   - type: executable_for
+    from: SYM-approval-identity-approval-test-testnewapprovalrequest
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T17:15:47.051Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e8a6e9bdfb3
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-db
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:46:59.668Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a147e8fb80b4
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-db
+    to: REQ-identity-approval-used-once
+    created_at: 2026-12-23T17:46:59.707Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e1e245ce118
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalnottaken-getrule
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:52:48.959Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-104490f97a4e
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approvalnottaken-getrule
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:52:49.027Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-01f356c64409
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentrequest
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:58:25.722Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0092f069612a
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentrequest
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:58:25.741Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3992a7f89254
+  - type: executable_for
     from: SYM-m1-execution-correction-test-confirms
     to: TEST-execution-correction
     created_at: 2026-12-23T16:06:41.960Z
@@ -1308,3 +1357,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3140e013b906
+  - type: covered_by
+    from: SYM-approval-cmd-core-auth-logfull
+    to: TEST-core-approvals
+    created_at: 2026-12-24T06:06:53.476Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cfb311b998d7
+  - type: implements
+    from: SYM-approval-cmd-core-auth-logfull
+    to: REQ-identity-approval-call-per-kind
+    created_at: 2026-12-24T06:06:53.517Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ed60856c12a

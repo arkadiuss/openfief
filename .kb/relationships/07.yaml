@@ -1106,6 +1106,41 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-a717bc974e0e
   - type: executable_for
+    from: SYM-approval-identity-connectapi-approvals-test-testapprovalserviceshowswhatissigned
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:38:37.206Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff731c034dd6
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-protoreflect
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:43:16.228Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58f60a9029b5
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-protoreflect
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:43:16.333Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c616335dc07
+  - type: implements
+    from: SYM-identity-connectapi-service-auth-service-create-enrollment-link
+    to: REQ-identity-unsigned-enrollment-refused
+    created_at: 2026-12-23T21:11:26.775Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb79ca6c9956
+  - type: covered_by
+    from: SYM-identity-connectapi-service-auth-service-create-enrollment-link
+    to: TEST-identity-enrollment-connectapi
+    created_at: 2026-12-23T21:11:26.832Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb1e60191a1e
+  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-corrections-test-ledgerfixture-quoteat
     to: TEST-core-budget-ledger
     created_at: 2026-12-23T18:42:03.978Z
@@ -1133,3 +1168,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3193b17333e3
+  - type: verified_by
+    from: SCEN-identity-approval-recheck-taker
+    to: TEST-identity-approval-list-app
+    created_at: 2026-12-24T04:41:00.301Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da1f12f778a0

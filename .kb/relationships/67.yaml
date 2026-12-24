@@ -273,20 +273,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-fb9ab4d2108d
   - type: implements
-    from: SYM-identity-postgres-auth-store-update-passkey-use
-    to: REQ-identity-passkey-ceremonies
-    created_at: 2026-10-28T19:47:31.126Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7f3459609776
-  - type: covered_by
-    from: SYM-identity-postgres-auth-store-update-passkey-use
-    to: TEST-identity-auth-postgres
-    created_at: 2026-10-28T19:47:31.150Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-126a1f83976e
-  - type: implements
     from: SYM-identity-secret-secret-parts
     to: REQ-identity-session-opaque
     created_at: 2026-10-28T19:49:41.980Z
@@ -1442,6 +1428,104 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-72aacf00a5ab
   - type: executable_for
+    from: SYM-approval-identity-app-approvals-test-testuseverifiesthesignatureagain
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:43:32.409Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-311475c7381c
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalstore-test-memauthstore-enqueue
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:46:53.677Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aef63d9832cf
+  - type: covered_by
+    from: SYM-approval-cmd-core-approvals-expireapprovals-insertopts
+    to: TEST-core-approvals
+    created_at: 2026-12-23T20:03:37.956Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-635338d8e1da
+  - type: implements
+    from: SYM-approval-cmd-core-approvals-expireapprovals-insertopts
+    to: REQ-identity-approval-end-told
+    created_at: 2026-12-23T20:03:37.998Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72d5f271bcb8
+  - type: covered_by
+    from: SYM-identity-app-passkeys-auth-remove-passkey
+    to: TEST-identity-approval-passkey-app
+    created_at: 2026-12-23T21:23:03.823Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b0bfb6bd988
+  - type: covered_by
+    from: SYM-identity-app-passkeys-auth-remove-passkey
+    to: TEST-identity-approval-passkey-postgres
+    created_at: 2026-12-23T21:23:03.919Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ab4cf714bde
+  - type: implements
+    from: SYM-identity-app-passkeys-auth-remove-passkey
+    to: REQ-decision-d276-6-removed-passkey-voids-unused-approvals
+    created_at: 2026-12-23T21:23:03.974Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-867106352b81
+  - type: covered_by
+    from: SYM-identity-app-passkeys-auth-remove-passkey
+    to: TEST-identity-approval-containment-app
+    created_at: 2026-12-23T22:41:28.558Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dec09762c1d2
+  - type: covered_by
+    from: SYM-identity-app-passkeys-auth-remove-passkey
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T22:41:28.606Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a89dc708f68e
+  - type: implements
+    from: SYM-identity-app-passkeys-auth-remove-passkey
+    to: REQ-identity-approval-end-stands
+    created_at: 2026-12-23T22:41:28.640Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-800763400a19
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentresponse-getexpiresat
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:58:20.547Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-767246ff6bd1
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentresponse-getexpiresat
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:58:20.566Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-609c8a5dcc13
+  - type: covered_by
+    from: SYM-approval-identity-app-enrollment-auth-holdsigner
+    to: TEST-identity-approval-enrollment-postgres
+    created_at: 2026-12-24T00:07:09.992Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-171f5fa25573
+  - type: implements
+    from: SYM-approval-identity-app-enrollment-auth-holdsigner
+    to: REQ-identity-signer-held
+    created_at: 2026-12-24T00:07:10.056Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59bd83a7537b
+  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-test-testflowisvaluedonceinorder
     to: TEST-core-budget-ledger
     created_at: 2026-12-23T13:18:50.638Z
@@ -1484,6 +1568,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-604715883697
   - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-getcreatedat
+    to: REQ-identity-unused-links-listed
+    created_at: 2026-12-24T02:36:48.285Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-397eb1c14563
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-getcreatedat
+    to: TEST-identity-links-api
+    created_at: 2026-12-24T03:03:01.052Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb4a7666624c
+  - type: implements
     from: SYM-m1-execution-app-unreadable-anykept
     to: REQ-execution-kept-fill-holds-back
     created_at: 2026-12-24T01:29:32.497Z
@@ -1497,3 +1595,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-296aba149ad2
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-holdforuse
+    to: TEST-identity-approval-force-postgres
+    created_at: 2026-12-24T05:48:09.342Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-485323daea3d
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-holdforuse
+    to: REQ-identity-approval-use-limited
+    created_at: 2026-12-24T05:48:09.388Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b2aecfb80de

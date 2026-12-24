@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d183-2-enrolling-needs-a-signature",
+  "sourceFile": "internal/identity/app/enrollment.go",
+  "symbol": "Auth.signingNonce",
+  "verdict": "keeps",
+  "note": "Still 32 random bytes for each signature; the length's constant is now the one approvals use. Agent's review, not shown to the author.",
+  "statementHash": "sha256:4b0a7f5f6311fb5ed1d5306b5e92f53d064a62818d237430ce9bb811333c31ea",
+  "codeHash": "sha256:b69d9be65819b50beed2b123bfbfeeea2ba190c31fe65984315cd6c51f48738e",
+  "startLine": 539,
+  "endLine": 545,
+  "recordedAt": "2026-12-24T00:34:20.994Z"
+}

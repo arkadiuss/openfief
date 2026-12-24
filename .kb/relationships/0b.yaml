@@ -1238,6 +1238,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9264ea2adc65
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-postgres-enrollment-test-testsigningceremonyneedsasession
+    to: TEST-identity-enrollment-postgres
+    created_at: 2026-12-23T20:47:00.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-461941db5a6d
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-signature-linkissue-challenge
+    to: TEST-identity-signature-domain
+    created_at: 2026-12-23T20:47:21.711Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07489a173b0f
+  - type: implements
+    from: SYM-enrolsig-internal-identity-signature-linkissue-challenge
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:47:21.737Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc71c703a0ea
   - type: depends_on
     from: REQ-fiefs-lifecycle
     to: REQ-decision-d239-13-approved-back-to-proposed
@@ -1252,3 +1273,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-94d3be4126a4
+  - type: executable_for
+    from: SYM-approval-identity-app-enrollmentlinks-test-authfixture-issued
+    to: TEST-identity-unused-links
+    created_at: 2026-12-24T02:08:05.865Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cef52178cea5
+  - type: executable_for
+    from: SYM-approval-identity-connectapi-invites-test-invitestore-pendingcodes
+    to: TEST-identity-links-api
+    created_at: 2026-12-24T02:42:39.499Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69e604f702a8
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalforce-test-testwaitingdecisionholdsnosession
+    to: TEST-identity-approval-force-postgres
+    created_at: 2026-12-24T03:59:41.657Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4a0b39b267e

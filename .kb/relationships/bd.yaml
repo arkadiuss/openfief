@@ -1266,6 +1266,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0c6775d2a3f4
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalkinds-approvalkinds-owes
+    to: TEST-identity-approval-containment-app
+    created_at: 2026-12-23T22:39:55.564Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-972f8723db38
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalkinds-approvalkinds-owes
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T22:39:55.602Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-321d1b482475
+  - type: implements
+    from: SYM-approval-identity-app-approvalkinds-approvalkinds-owes
+    to: REQ-identity-approval-end-stands
+    created_at: 2026-12-23T22:39:55.632Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ae68f7946146
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-kepttarget
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:40:29.234Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30b3dca0b66e
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-kepttarget
+    to: REQ-decision-d183-2-a-link-needs-a-signature
+    created_at: 2026-12-23T20:40:29.279Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1eb58fe11e5c
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-kepttarget
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:40:29.301Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57a34f48e561
   - type: executable_for
     from: SYM-m1-execution-postgres-migrations-test-testembeddedmigrationsload
     to: TEST-execution-migrations

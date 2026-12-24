@@ -1224,3 +1224,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8fc9f0cf56b8
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvals-test-consumerdb-query
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:49:18.500Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e60f1da22455
+  - type: covered_by
+    from: SYM-approval-identity-approvalverdict-approval-refuse
+    to: TEST-identity-approval-verdict-domain
+    created_at: 2026-12-23T18:19:17.004Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9555a225e741
+  - type: implements
+    from: SYM-approval-identity-approvalverdict-approval-refuse
+    to: REQ-identity-approval-rules-checked-again
+    created_at: 2026-12-23T18:19:17.044Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70172e237b7d
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalrequest-descriptor
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:48:44.934Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4ba6320c446
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalrequest-descriptor
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:48:44.987Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa10d5827b74
+  - type: covered_by
+    from: SYM-approval-identity-approval-haslonggap
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-24T04:42:34.113Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d123d6b058ea
+  - type: implements
+    from: SYM-approval-identity-approval-haslonggap
+    to: REQ-identity-approval-readable-content
+    created_at: 2026-12-24T04:42:34.149Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6efa54a33a71
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalkinds-withcontextstore
+    to: TEST-identity-approval-force-postgres
+    created_at: 2026-12-24T05:40:24.414Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d42476bfbf75
+  - type: implements
+    from: SYM-approval-identity-app-approvalkinds-withcontextstore
+    to: REQ-identity-owner-side-connections
+    created_at: 2026-12-24T05:40:24.466Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1409a4a06d76
