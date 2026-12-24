@@ -1189,3 +1189,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-74b7eb6f1e76
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-modechangeof
+    to: REQ-fiefs-mode-change-money
+    created_at: 2026-12-24T17:04:46.267Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2dd89e9a4d2

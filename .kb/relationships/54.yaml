@@ -1602,3 +1602,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-724d53fca83a
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-requestby
+    to: TEST-identity-approval-app
+    created_at: 2026-12-24T17:54:52.762Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eec597fb1cb3
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-requestby
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T17:54:52.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee21ac0a4669
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-requestby
+    to: REQ-identity-approval-asker
+    created_at: 2026-12-24T17:54:52.957Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79d80e664ac2
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-requestby
+    to: REQ-identity-approval-changed-content
+    created_at: 2026-12-24T17:54:52.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6446ead730f9
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-requestby
+    to: REQ-decision-d276-4-any-change-makes-a-new-request
+    created_at: 2026-12-24T17:54:53.029Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf099ac4cb9e

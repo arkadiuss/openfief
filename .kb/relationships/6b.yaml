@@ -1609,3 +1609,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b424cbed1f12
+  - type: covered_by
+    from: SYM-approval-kernel-id-isalnum
+    to: TEST-kernel-record-id
+    created_at: 2026-12-24T17:08:34.890Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa80cc87ac15
+  - type: implements
+    from: SYM-approval-kernel-id-isalnum
+    to: REQ-fiefs-plain-ids
+    created_at: 2026-12-24T17:08:35.027Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c3715690257e

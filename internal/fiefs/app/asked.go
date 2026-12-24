@@ -39,19 +39,28 @@ type NewFief struct {
 }
 
 // LeaseChange is a change of a fief's lease as the owner is asked to approve it, with
-// the lease it has now.
+// the lease it has now, and with what the agent may do with the new one on its own.
 type LeaseChange struct {
 	Leased
 
 	From, To kernel.Money
+	Mode     fiefs.Mode
+	Gains    fiefs.Gains
+	// Ceiling is zero for a fief whose gains don't compound.
+	Ceiling kernel.Money
 }
 
 // ModeChange is a move of a fief to a more autonomous mode as the owner is asked to
-// approve it, with the mode it has now.
+// approve it, with the mode it has now and the most money it is about: the lease, or
+// for a fief whose gains compound the ceiling they may raise it to. Such a lease moves
+// with every gain, so it isn't named: a request would end with each.
 type ModeChange struct {
 	Leased
 
 	From, To fiefs.Mode
+	Gains    fiefs.Gains
+	// Lease is zero for a fief whose gains compound, and Ceiling for any other.
+	Lease, Ceiling kernel.Money
 }
 
 // Same reports whether f and g say the same, whatever way their numbers are held.
@@ -62,11 +71,15 @@ func (f *NewFief) Same(g *NewFief) bool {
 
 // Same reports whether c and d say the same.
 func (c *LeaseChange) Same(d *LeaseChange) bool {
-	return c.Leased == d.Leased && sameMoney(c.From, d.From) && sameMoney(c.To, d.To)
+	return c.Leased == d.Leased && c.Mode == d.Mode && c.Gains == d.Gains &&
+		sameMoney(c.From, d.From) && sameMoney(c.To, d.To) && sameMoney(c.Ceiling, d.Ceiling)
 }
 
 // Same reports whether c and d say the same.
-func (c *ModeChange) Same(d *ModeChange) bool { return *c == *d }
+func (c *ModeChange) Same(d *ModeChange) bool {
+	return c.Leased == d.Leased && c.From == d.From && c.To == d.To && c.Gains == d.Gains &&
+		sameMoney(c.Lease, d.Lease) && sameMoney(c.Ceiling, d.Ceiling)
+}
 
 // sameMoney reports whether a and b are the same amount of the same currency, or both
 // none.
@@ -78,14 +91,14 @@ func sameMoney(a, b kernel.Money) bool {
 // has the same (fiefs.Approval).
 type RequestID string
 
-// Requests puts a change before the owner for their approval, in the transaction ctx
-// carries: exactly what is asked, for as long as D-276 has it wait. The same change
+// Requests puts a change that the owner asked for in the session owner before them for
+// their approval, in the transaction ctx carries, and has the audit log name the session: exactly what is asked, for as long as D-276 has it wait. The same change
 // asked for again while it waits is the same request, and another change of the kind for
 // the fief replaces it.
 type Requests interface {
-	RequestNewFief(ctx context.Context, f *NewFief) (RequestID, error)
-	RequestLeaseChange(ctx context.Context, c *LeaseChange) (RequestID, error)
-	RequestModeChange(ctx context.Context, c *ModeChange) (RequestID, error)
+	RequestNewFief(ctx context.Context, owner OwnerSessionID, f *NewFief) (RequestID, error)
+	RequestLeaseChange(ctx context.Context, owner OwnerSessionID, c *LeaseChange) (RequestID, error)
+	RequestModeChange(ctx context.Context, owner OwnerSessionID, c *ModeChange) (RequestID, error)
 }
 
 // ThesisVersions reads the versions of theses, which the thesis context keeps.

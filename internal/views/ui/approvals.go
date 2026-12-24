@@ -226,29 +226,53 @@ func (s *server) approvalsPage(w http.ResponseWriter, r *http.Request, sess sess
 	if next := got.Msg.GetNextPageToken(); next != "" {
 		data.Next = approvalsPath + "?after=" + url.QueryEscape(next)
 	}
-	for _, a := range got.Msg.GetApprovals() {
-		row := s.listedApproval(ctx, sess, a)
+	rows := s.listedApprovals(ctx, sess, got.Msg.GetApprovals())
+	for i := range rows {
+		row := &rows[i]
 		switch { // it may have ended since the core listed it
 		case row.Status.Open:
-			data.Waiting = append(data.Waiting, row)
+			data.Waiting = append(data.Waiting, *row)
 		case row.Status.Unused:
-			data.Unused = append(data.Unused, row)
+			data.Unused = append(data.Unused, *row)
 		}
 	}
 	s.show(w, r, http.StatusOK, "approvals", page{Title: "Approvals", Session: &sess, Data: data})
 }
 
+// listedApprovals returns the rows of what the core listed. Their reads share the time
+// of ctx, so once one of them got no answer in it, none is asked for any more, whichever
+// of the two clocks ended it: the core's call or ctx.
+func (s *server) listedApprovals(ctx context.Context, sess session, listed []*identityv1.Approval) []approvalRow {
+	out := make([]approvalRow, 0, len(listed))
+	late := false
+	for _, a := range listed {
+		if late = late || ctx.Err() != nil; late {
+			out = append(out, s.unreadApproval(a))
+			continue
+		}
+		row, err := s.listedApproval(ctx, sess, a)
+		late = connect.CodeOf(err) == connect.CodeDeadlineExceeded
+		out = append(out, row)
+	}
+	return out
+}
+
+// unreadApproval returns the row of a that the core listed and didn't give.
+func (s *server) unreadApproval(a *identityv1.Approval) approvalRow {
+	row := s.describeApproval(&identityv1.GetApprovalResponse{Approval: a}).approvalRow
+	row.Unread = true
+	return row
+}
+
 // listedApproval returns the row of a, which the core listed, with what it asks. When
 // the core doesn't give the request now, the row says so: it hides no other one.
-func (s *server) listedApproval(ctx context.Context, sess session, a *identityv1.Approval) approvalRow {
+func (s *server) listedApproval(ctx context.Context, sess session, a *identityv1.Approval) (approvalRow, error) {
 	full, err := s.getApproval(ctx, sess, a.GetId())
 	if err != nil {
 		s.log.WarnContext(ctx, "reading a listed approval", "code", connect.CodeOf(err).String())
-		full = &identityv1.GetApprovalResponse{Approval: a}
+		return s.unreadApproval(a), err
 	}
-	row := s.describeApproval(full).approvalRow
-	row.Unread = err != nil
-	return row
+	return s.describeApproval(full).approvalRow, nil
 }
 
 // approvalPage shows one request with everything that is signed, and what became of

@@ -1784,3 +1784,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-63e75e2a39d3
+  - type: specified_by
+    from: REQ-fiefs-plain-ids
+    to: SCEN-fiefs-plain-ids
+    created_at: 2026-12-24T17:03:24.471Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d85a6cad5e3

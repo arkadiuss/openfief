@@ -106,6 +106,17 @@ func (s *Store) InTx(ctx context.Context, fn func(ctx context.Context) error) er
 	})
 }
 
+// InTxWaiting is InTx with no statement waiting longer than wait for a lock, whatever the
+// connection or the transaction around it says.
+func (s *Store) InTxWaiting(ctx context.Context, wait time.Duration, fn func(ctx context.Context) error) error {
+	return s.inTx(ctx, s.db, func(ctx context.Context) error {
+		if _, err := s.db.Exec(ctx, "SELECT set_config('lock_timeout', $1, true)", milliseconds(wait)); err != nil {
+			return fmt.Errorf("setting the timeout: %w", err)
+		}
+		return fn(ctx)
+	})
+}
+
 // milliseconds returns d as PostgreSQL's timeouts take it.
 func milliseconds(d time.Duration) string { return strconv.FormatInt(d.Milliseconds(), 10) }
 

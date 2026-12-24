@@ -45,12 +45,13 @@ func refusals() []refused {
 		{ErrAccountBusy, Refusal{Rule: ruleAccountCash, Reason: reasonBusy}},
 		{ErrFlowUnvalued, Refusal{Rule: ruleFiefValue, Reason: "unvalued"}},
 		{fiefs.ErrUnknownConnection, Refusal{Rule: ruleAccountConnection, Reason: "unknown"}},
+		// The owner can clear it: they decide on each intent that waits.
+		{ErrIntentsWait, Refusal{Rule: "waiting_intents", Reason: "undecided"}},
 		// Denied: the owner has to ask anew.
 		{ErrKilled, Refusal{Rule: "kill"}},
 		{ErrAskedOtherwise, Refusal{Rule: ruleChangedSince}},
 		{ErrNoApprovalNeeded, Refusal{Rule: ruleChangedSince}},
 		{ErrNoThesisVersion, Refusal{Rule: "thesis_version"}},
-		{ErrIntentsWait, Refusal{Rule: "waiting_intents"}},
 		{ErrSleeveCash, Refusal{Rule: ruleSleeveCash}},
 		{fiefs.ErrAccountCash, Refusal{Rule: ruleAccountCash}},
 		{fiefs.ErrNoAccount, Refusal{Rule: ruleAccount}},
@@ -60,6 +61,7 @@ func refusals() []refused {
 		{fiefs.ErrAboveCeiling, Refusal{Rule: "lease_ceiling"}},
 		{fiefs.ErrNotAvailable, Refusal{Rule: "lease_usage"}},
 		{fiefs.ErrNoValue, Refusal{Rule: ruleFiefValue}},
+		{fiefs.ErrAboveValue, Refusal{Rule: ruleFiefValue}},
 		{fiefs.ErrTransition, Refusal{Rule: ruleFiefState}},
 		{fiefs.ErrNotActive, Refusal{Rule: ruleFiefState}},
 	}

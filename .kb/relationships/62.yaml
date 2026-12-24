@@ -1798,3 +1798,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-af6a4863594e
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-fiefapprovalworld-wanttaken
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T17:05:02.162Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a94fe1e4ac2

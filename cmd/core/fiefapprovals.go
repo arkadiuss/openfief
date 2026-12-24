@@ -36,18 +36,18 @@ type fiefApprovals struct {
 var _ fiefsapp.Requests = (*fiefApprovals)(nil)
 
 // RequestNewFief puts a new fief before the owner.
-func (f *fiefApprovals) RequestNewFief(ctx context.Context, c *fiefsapp.NewFief) (fiefsapp.RequestID, error) {
-	return requestFief(ctx, f.approvals, newFiefFormat(), c)
+func (f *fiefApprovals) RequestNewFief(ctx context.Context, owner fiefsapp.OwnerSessionID, c *fiefsapp.NewFief) (fiefsapp.RequestID, error) {
+	return requestFief(ctx, f.approvals, owner, newFiefFormat(), c)
 }
 
 // RequestLeaseChange puts a lease change before the owner.
-func (f *fiefApprovals) RequestLeaseChange(ctx context.Context, c *fiefsapp.LeaseChange) (fiefsapp.RequestID, error) {
-	return requestFief(ctx, f.approvals, leaseChangeFormat(), c)
+func (f *fiefApprovals) RequestLeaseChange(ctx context.Context, owner fiefsapp.OwnerSessionID, c *fiefsapp.LeaseChange) (fiefsapp.RequestID, error) {
+	return requestFief(ctx, f.approvals, owner, leaseChangeFormat(), c)
 }
 
 // RequestModeChange puts a mode change before the owner.
-func (f *fiefApprovals) RequestModeChange(ctx context.Context, c *fiefsapp.ModeChange) (fiefsapp.RequestID, error) {
-	return requestFief(ctx, f.approvals, modeChangeFormat(), c)
+func (f *fiefApprovals) RequestModeChange(ctx context.Context, owner fiefsapp.OwnerSessionID, c *fiefsapp.ModeChange) (fiefsapp.RequestID, error) {
+	return requestFief(ctx, f.approvals, owner, modeChangeFormat(), c)
 }
 
 // kinds returns the kinds of approval of a fief. identity.approvals calls their takers
@@ -137,13 +137,15 @@ func (f *fiefFormat[F, C]) item(c *F) (*identity.ApprovalItem, error) {
 	}, nil
 }
 
-// requestFief puts c before the owner.
-func requestFief[F any, C approvals.Content](ctx context.Context, to *identityapp.Approvals, f fiefFormat[F, C], c *F) (fiefsapp.RequestID, error) {
+// requestFief puts c, which the owner asked for in the session owner, before them.
+func requestFief[F any, C approvals.Content](
+	ctx context.Context, to *identityapp.Approvals, owner fiefsapp.OwnerSessionID, f fiefFormat[F, C], c *F,
+) (fiefsapp.RequestID, error) {
 	item, err := f.item(c)
 	if err != nil {
 		return "", err
 	}
-	r, err := to.Request(ctx, item, time.Time{})
+	r, err := to.RequestFor(ctx, identity.SessionID(owner), item, time.Time{})
 	if err != nil {
 		return "", fmt.Errorf("putting it before the owner: %w", err)
 	}
@@ -178,9 +180,7 @@ func signedNewFief(f *fiefsapp.NewFief) approvals.NewFief {
 	out := approvals.NewFief{
 		Fief: string(f.Fief), Agent: string(f.Agent), Sleeve: string(f.Sleeve), Thesis: signedThesis(&f.Leased), Account: string(f.Account),
 		Lease: signedAmount(f.Lease), Mode: string(f.Mode), Gains: string(f.Gains), DrawdownLimit: f.DrawdownLimit.String(),
-	}
-	if ceiling := signedAmount(f.Ceiling); ceiling.Currency != "" {
-		out.Ceiling = &ceiling
+		Ceiling: signedIfAny(f.Ceiling),
 	}
 	return out
 }
@@ -190,9 +190,7 @@ func newFiefOf(c *approvals.NewFief) (*fiefsapp.NewFief, error) {
 	out := &fiefsapp.NewFief{Leased: leasedOf(c.Fief, c.Agent, c.Sleeve, &c.Thesis, c.Account), Mode: fiefs.Mode(c.Mode), Gains: fiefs.Gains(c.Gains)}
 	var errs [3]error
 	out.Lease, errs[0] = moneyOf(c.Lease)
-	if c.Ceiling != nil {
-		out.Ceiling, errs[1] = moneyOf(*c.Ceiling)
-	}
+	out.Ceiling, errs[1] = moneyIfAny(c.Ceiling)
 	out.DrawdownLimit, errs[2] = kernel.ParseDecimal(c.DrawdownLimit)
 	return out, errors.Join(errs[:]...)
 }
@@ -201,30 +199,37 @@ func newFiefOf(c *approvals.NewFief) (*fiefsapp.NewFief, error) {
 func signedLeaseChange(c *fiefsapp.LeaseChange) approvals.LeaseChange {
 	return approvals.LeaseChange{
 		Fief: string(c.Fief), Agent: string(c.Agent), Sleeve: string(c.Sleeve), Thesis: signedThesis(&c.Leased), Account: string(c.Account),
-		From: signedAmount(c.From), To: signedAmount(c.To),
+		From: signedAmount(c.From), To: signedAmount(c.To), Mode: string(c.Mode), Gains: string(c.Gains), Ceiling: signedIfAny(c.Ceiling),
 	}
 }
 
 // leaseChangeOf returns the lease change that c says.
 func leaseChangeOf(c *approvals.LeaseChange) (*fiefsapp.LeaseChange, error) {
-	from, fromErr := moneyOf(c.From)
-	to, toErr := moneyOf(c.To)
-	return &fiefsapp.LeaseChange{Leased: leasedOf(c.Fief, c.Agent, c.Sleeve, &c.Thesis, c.Account), From: from, To: to}, errors.Join(fromErr, toErr)
+	out := &fiefsapp.LeaseChange{Leased: leasedOf(c.Fief, c.Agent, c.Sleeve, &c.Thesis, c.Account), Mode: fiefs.Mode(c.Mode), Gains: fiefs.Gains(c.Gains)}
+	var errs [3]error
+	out.From, errs[0] = moneyOf(c.From)
+	out.To, errs[1] = moneyOf(c.To)
+	out.Ceiling, errs[2] = moneyIfAny(c.Ceiling)
+	return out, errors.Join(errs[:]...)
 }
 
 // signedModeChange returns c in the format the owner signs.
 func signedModeChange(c *fiefsapp.ModeChange) approvals.ModeChange {
 	return approvals.ModeChange{
 		Fief: string(c.Fief), Agent: string(c.Agent), Sleeve: string(c.Sleeve), Thesis: signedThesis(&c.Leased), Account: string(c.Account),
-		From: string(c.From), To: string(c.To),
+		From: string(c.From), To: string(c.To), Gains: string(c.Gains), Lease: signedIfAny(c.Lease), Ceiling: signedIfAny(c.Ceiling),
 	}
 }
 
 // modeChangeOf returns the mode change that c says.
 func modeChangeOf(c *approvals.ModeChange) (*fiefsapp.ModeChange, error) {
-	return &fiefsapp.ModeChange{
-		Leased: leasedOf(c.Fief, c.Agent, c.Sleeve, &c.Thesis, c.Account), From: fiefs.Mode(c.From), To: fiefs.Mode(c.To),
-	}, nil
+	out := &fiefsapp.ModeChange{
+		Leased: leasedOf(c.Fief, c.Agent, c.Sleeve, &c.Thesis, c.Account), From: fiefs.Mode(c.From), To: fiefs.Mode(c.To), Gains: fiefs.Gains(c.Gains),
+	}
+	var errs [2]error
+	out.Lease, errs[0] = moneyIfAny(c.Lease)
+	out.Ceiling, errs[1] = moneyIfAny(c.Ceiling)
+	return out, errors.Join(errs[:]...)
 }
 
 // signedThesis returns the version of its thesis that l names.
@@ -240,11 +245,25 @@ func leasedOf(fief, agent, sleeve string, t *approvals.Thesis, account string) f
 	}
 }
 
-// signedAmount returns m as the owner signs it, empty for none.
-func signedAmount(m kernel.Money) approvals.Amount {
+// signedIfAny returns m as the owner signs it, nil for none.
+func signedIfAny(m kernel.Money) *approvals.Amount {
 	if m.Currency().IsZero() {
-		return approvals.Amount{}
+		return nil
 	}
+	out := signedAmount(m)
+	return &out
+}
+
+// moneyIfAny returns the amount that a says, none for nil.
+func moneyIfAny(a *approvals.Amount) (kernel.Money, error) {
+	if a == nil {
+		return kernel.Money{}, nil
+	}
+	return moneyOf(*a)
+}
+
+// signedAmount returns m as the owner signs it. The format refuses the one of no money.
+func signedAmount(m kernel.Money) approvals.Amount {
 	return approvals.Amount{Amount: m.Amount().String(), Currency: m.Currency().String()}
 }
 

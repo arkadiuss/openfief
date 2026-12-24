@@ -29,11 +29,15 @@ func wholeNewFief(t *testing.T) *fiefsapp.NewFief {
 
 func wholeLeaseChange(t *testing.T) *fiefsapp.LeaseChange {
 	t.Helper()
-	return &fiefsapp.LeaseChange{Leased: theLeased(), From: zloty(t, "5000"), To: zloty(t, "6000")}
+	return &fiefsapp.LeaseChange{Leased: theLeased(), From: zloty(t, "5000"), To: zloty(t, "6000"), Mode: fiefs.ModeApproveEach, Gains: fiefs.GainsCompound, Ceiling: zloty(t, "9000")}
 }
 
-func wholeModeChange() *fiefsapp.ModeChange {
-	return &fiefsapp.ModeChange{Leased: theLeased(), From: fiefs.ModeApproveEach, To: fiefs.ModeAutotrade}
+// wholeModeChange has a lease and a ceiling, which no fief's has: the mapping keeps both.
+func wholeModeChange(t *testing.T) *fiefsapp.ModeChange {
+	t.Helper()
+	return &fiefsapp.ModeChange{
+		Leased: theLeased(), From: fiefs.ModeApproveEach, To: fiefs.ModeAutotrade, Gains: fiefs.GainsCompound, Lease: zloty(t, "5000"), Ceiling: zloty(t, "9000"),
+	}
 }
 
 // checkMapping checks that whole goes to its format and back unchanged, and that a
@@ -66,7 +70,7 @@ func TestApprovalFormatsLoseNothing(t *testing.T) {
 	t.Parallel()
 	checkMapping(t, wholeNewFief(t), newFiefFormat(), (*fiefsapp.NewFief).Same)
 	checkMapping(t, wholeLeaseChange(t), leaseChangeFormat(), (*fiefsapp.LeaseChange).Same)
-	checkMapping(t, wholeModeChange(), modeChangeFormat(), (*fiefsapp.ModeChange).Same)
+	checkMapping(t, wholeModeChange(t), modeChangeFormat(), (*fiefsapp.ModeChange).Same)
 
 	sweeps := wholeNewFief(t)
 	sweeps.Gains, sweeps.Ceiling = fiefs.GainsSweep, kernel.Money{}

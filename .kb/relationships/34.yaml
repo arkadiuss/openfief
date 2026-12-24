@@ -1357,3 +1357,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9f9650f314ac
+  - type: verified_by
+    from: SCEN-fiefs-mode-change-money
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T17:03:12.770Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fc7554887b6
+  - type: verified_by
+    from: SCEN-fiefs-mode-change-money
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T17:03:13.026Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9da9c144cdba
+  - type: verified_by
+    from: SCEN-fiefs-mode-change-money
+    to: TEST-approval-formats
+    created_at: 2026-12-24T17:03:13.218Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35653ba0dbdb
+  - type: verified_by
+    from: SCEN-fiefs-mode-change-money
+    to: TEST-ui-fief-approvals
+    created_at: 2026-12-24T17:03:13.321Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13d109af63be

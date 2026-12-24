@@ -1427,3 +1427,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4a04de663e0f
+  - type: executable_for
+    from: SYM-approval-views-app-answer-approvals-content-test-refusein
+    to: TEST-approval-formats
+    created_at: 2026-12-24T17:09:48.478Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb2d4ef60e1a

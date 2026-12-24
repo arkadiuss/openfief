@@ -214,7 +214,7 @@ sequenceDiagram
 
 ### Approvals
 
-The core side of D-244 is built: asking, signing, using, and the contract for the built-in UI. The built-in UI shows what waits and has the owner approve or deny it ([Built-in UI](ui.md#approvals)). No context asks for an approval yet.
+The core side of D-244 is built: asking, signing, using, and the contract for the built-in UI. The built-in UI shows what waits and has the owner approve or deny it ([Built-in UI](ui.md#approvals)). No context asks for an approval yet. A context asks with `Approvals.Request`, and with `Approvals.RequestFor` for a change the owner asked for themself: the audit log's entry of the request then names the owner's session, by its ID, instead of the system.
 
 A part of the core that needs the owner's yes, the consumer, owns what the approval is about. Identity knows none of its kinds. A request holds:
 

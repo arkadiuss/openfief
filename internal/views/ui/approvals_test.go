@@ -532,6 +532,23 @@ func TestListWaitsOnceForTheCore(t *testing.T) {
 	}
 }
 
+// TestListAsksNoMoreAfterADeadline checks that the first read whose time ended is the last,
+// also while the page's own clock still runs: the two end at the same moment, and either
+// may be first.
+func TestListAsksNoMoreAfterADeadline(t *testing.T) {
+	t.Parallel()
+	h := newApprovalsHarness(t, askedFor("0000000000000001", `{"to":"b"}`), askedFor("0000000000000002", `{"to":"b"}`), askedFor("0000000000000003", `{"to":"b"}`))
+	h.approvals.locked(func() { h.approvals.tired = true })
+	rec := h.serve(t, withSession(request(http.MethodGet, "/inbox/approvals", ""), ownerSession))
+	wantStatus(t, rec, http.StatusOK)
+	if n := strings.Count(rec.Body.String(), "didn't give this request just now"); n != 3 {
+		t.Errorf("%d rows say that they aren't read, want 3", n)
+	}
+	if n := h.approvals.reads(); n != 1 {
+		t.Errorf("the core was asked for %d requests, want the first alone", n)
+	}
+}
+
 // TestLostAnswerIsNoFailure checks that a decision the core gave no answer to is never
 // called failed: the owner lands on the request's page, which says that nobody knows
 // and shows what the core says now.

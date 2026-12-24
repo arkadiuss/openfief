@@ -1623,3 +1623,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-62ef99482841
+  - type: executable_for
+    from: SYM-approval-kernel-id-test-testisrecordid
+    to: TEST-kernel-record-id
+    created_at: 2026-12-24T17:08:45.652Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f9c5d61c69b

@@ -33,6 +33,9 @@ func fiefView[T approvals.Content](kind, format, name string, words func(subject
 		func(subject string, content T) (ApprovalWords, error) { return words(subject, &content) })
 }
 
+// gainsLabel names what becomes of a fief's gains.
+const gainsLabel = "Gains"
+
 // newFiefWords puts a new fief in words.
 func newFiefWords(subject string, f *approvals.NewFief) (ApprovalWords, error) {
 	if f.Fief != subject {
@@ -51,7 +54,7 @@ func newFiefWords(subject string, f *approvals.NewFief) (ApprovalWords, error) {
 		Facts: append(fiefFacts(f.Agent, f.Sleeve, &f.Thesis, f.Account),
 			ApprovalFact{"Lease", amountWords(f.Lease)},
 			ApprovalFact{"Mode", mode},
-			ApprovalFact{"Gains", gains},
+			ApprovalFact{gainsLabel, gains},
 			ApprovalFact{"Drawdown limit", f.DrawdownLimit + "% below its highest value: the fief is suspended there, and nothing is sold by itself"},
 		),
 		Does: "The fief is approved on these terms and can then be activated. Until then the agent can send no orders.",
@@ -63,13 +66,20 @@ func leaseChangeWords(subject string, c *approvals.LeaseChange) (ApprovalWords, 
 	if c.Fief != subject {
 		return ApprovalWords{}, errOtherFief
 	}
+	mode, modeErr := modeWords(c.Mode)
+	gains, gainsErr := gainsWords(c.Gains, c.Ceiling)
+	if err := errors.Join(modeErr, gainsErr); err != nil {
+		return ApprovalWords{}, err
+	}
 	return ApprovalWords{
 		Asks: "Change the lease of a fief", About: c.Fief,
 		Facts: append(fiefFacts(c.Agent, c.Sleeve, &c.Thesis, c.Account),
 			ApprovalFact{"Lease now", amountWords(c.From)},
 			ApprovalFact{"New lease", amountWords(c.To)},
+			ApprovalFact{"Mode", mode},
+			ApprovalFact{gainsLabel, gains},
 		),
-		Does: "The new lease holds at once. If the fief's lease is another by then, nothing changes.",
+		Does: "The new lease holds at once. If the fief's lease, its mode or what becomes of its gains is another by then, nothing changes.",
 	}, nil
 }
 
@@ -80,7 +90,9 @@ func modeChangeWords(subject string, c *approvals.ModeChange) (ApprovalWords, er
 	}
 	from, fromErr := modeWords(c.From)
 	to, toErr := modeWords(c.To)
-	if err := errors.Join(fromErr, toErr); err != nil {
+	gains, gainsErr := gainsWords(c.Gains, c.Ceiling)
+	money, moneyErr := atStakeWords(c.Lease, c.Ceiling)
+	if err := errors.Join(fromErr, toErr, gainsErr, moneyErr); err != nil {
 		return ApprovalWords{}, err
 	}
 	return ApprovalWords{
@@ -88,9 +100,24 @@ func modeChangeWords(subject string, c *approvals.ModeChange) (ApprovalWords, er
 		Facts: append(fiefFacts(c.Agent, c.Sleeve, &c.Thesis, c.Account),
 			ApprovalFact{"Mode now", from},
 			ApprovalFact{"New mode", to},
+			ApprovalFact{"Money it is about", money},
+			ApprovalFact{gainsLabel, gains},
 		),
-		Does: "The new mode holds at once for orders the agent sends from then on. Orders that already wait for you keep waiting.",
+		Does: "The new mode holds at once for orders the agent sends from then on. Orders that already wait for you keep waiting. " +
+			"If the money it is about, or what becomes of the gains, is another by then, nothing changes.",
 	}, nil
+}
+
+// atStakeWords says the most money a fief's agent has: its lease, or, when gains raise it,
+// the ceiling they may raise it to.
+func atStakeWords(lease, ceiling *approvals.Amount) (string, error) {
+	switch {
+	case lease != nil && ceiling == nil:
+		return "The lease of " + amountWords(*lease), nil
+	case lease == nil && ceiling != nil:
+		return "Up to " + amountWords(*ceiling) + ": the lease grows with its gains and may be anything up to that when you sign", nil
+	}
+	return "", fmt.Errorf("%w: neither a lease nor a ceiling alone", errUnreadableApproval)
 }
 
 // fiefFacts say whose a fief is, for what and where it trades.

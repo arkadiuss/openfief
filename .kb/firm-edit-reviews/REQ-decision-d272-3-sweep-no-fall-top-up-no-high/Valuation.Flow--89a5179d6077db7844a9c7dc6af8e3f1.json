@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d272-3-sweep-no-fall-top-up-no-high",
+  "sourceFile": "internal/fiefs/valuation.go",
+  "symbol": "Valuation.Flow",
+  "verdict": "keeps",
+  "note": "Only the name of the refusal changed: as much money out as the fief is worth, or more, fails with ErrAboveValue, which wraps the error it had. Money in or out still leaves the fall in percent as it was. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:572e78b34eb3e86b2efd271db8e024d4c7bd8e575b017d61035c88f65a09ef0b",
+  "codeHash": "sha256:650874f2a9151a7ed7a9f30ed52b81a480c5d4de1f44076ace7e23f890c93a42",
+  "startLine": 69,
+  "endLine": 89,
+  "recordedAt": "2026-12-24T17:59:49.894Z"
+}

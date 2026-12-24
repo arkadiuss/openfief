@@ -1532,3 +1532,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-82f2e26508a3
+  - type: executable_for
+    from: SYM-approval-views-app-answer-approvals-content-test-testmodechangenamestheleaseoritsceiling
+    to: TEST-approval-formats
+    created_at: 2026-12-24T17:10:02.405Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-362a36854ebf

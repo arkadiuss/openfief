@@ -5,6 +5,7 @@ import (
 	"maps"
 	"net/http"
 	"reflect"
+	"slices"
 	"strings"
 	"testing"
 
@@ -29,13 +30,22 @@ func signedLeaseChange() approvals.LeaseChange {
 	return approvals.LeaseChange{
 		Fief: "fief-1", Agent: "agent-1", Sleeve: "sleeve-1", Thesis: signedThesis(), Account: "account-1",
 		From: approvals.Amount{Amount: "5000", Currency: "PLN"}, To: approvals.Amount{Amount: "6000", Currency: "PLN"},
+		Mode: "approve_each", Gains: "compound", Ceiling: &approvals.Amount{Amount: "9000", Currency: "PLN"},
 	}
 }
 
 func signedModeChange() approvals.ModeChange {
 	return approvals.ModeChange{
 		Fief: "fief-1", Agent: "agent-1", Sleeve: "sleeve-1", Thesis: signedThesis(), Account: "account-1", From: "approve_each", To: "autotrade",
+		Gains: "sweep", Lease: &approvals.Amount{Amount: "5000", Currency: "PLN"},
 	}
+}
+
+// signedCompounding is signedModeChange of a fief whose gains raise its lease.
+func signedCompounding() approvals.ModeChange {
+	c := signedModeChange()
+	c.Gains, c.Lease, c.Ceiling = "compound", nil, &approvals.Amount{Amount: "9000", Currency: "PLN"}
+	return c
 }
 
 // viewsOfFiefs are the views by kind.
@@ -67,15 +77,16 @@ func wordsOf[T approvals.Content](t *testing.T, kind string, content T) (Approva
 }
 
 // checkEveryPartSaid checks that the view of the kind says something else for each part of
-// whole that is changed, one at a time: nothing the owner signs is left out.
-func checkEveryPartSaid[T approvals.Content](t *testing.T, kind string, whole T, others map[string]any) {
+// whole that is changed, one at a time: nothing the owner signs is left out. whole has
+// nothing at the paths of absent.
+func checkEveryPartSaid[T approvals.Content](t *testing.T, kind string, whole T, others map[string]any, absent ...string) {
 	t.Helper()
 	said, ok := wordsOf(t, kind, whole)
 	if !ok {
 		t.Fatalf("%s: the view can't read %+v", kind, whole)
 	}
 	seen := map[string]bool{}
-	for _, path := range partsOf(reflect.TypeFor[T](), "") {
+	for _, path := range slices.DeleteFunc(partsOf(reflect.TypeFor[T](), ""), func(p string) bool { return slices.Contains(absent, p) }) {
 		other, known := others[path]
 		if !known {
 			t.Errorf("%s: the test has no other value of %s: add one, and say it in the view", kind, path)
@@ -146,8 +157,14 @@ func TestFiefViewsSayAllThatIsSigned(t *testing.T) {
 	}
 	checkEveryPartSaid(t, approvals.KindLeaseChange, signedLeaseChange(), with(map[string]any{
 		"From.Amount": "5000.01", "From.Currency": "EUR", "To.Amount": "6000.01", "To.Currency": "EUR",
+		"Mode": "autotrade", "Gains": "sweep", "Ceiling.Amount": "9000.01", "Ceiling.Currency": "EUR",
 	}))
-	checkEveryPartSaid(t, approvals.KindModeChange, signedModeChange(), with(map[string]any{"From": "manual", "To": "draft_only"}))
+	checkEveryPartSaid(t, approvals.KindModeChange, signedModeChange(), with(map[string]any{
+		"From": "manual", "To": "draft_only", "Gains": "compound", "Lease.Amount": "900000", "Lease.Currency": "EUR",
+	}), "Ceiling.Amount", "Ceiling.Currency")
+	checkEveryPartSaid(t, approvals.KindModeChange, signedCompounding(), with(map[string]any{
+		"From": "manual", "To": "draft_only", "Gains": "sweep", "Ceiling.Amount": "900000", "Ceiling.Currency": "EUR",
+	}), "Lease.Amount", "Lease.Currency")
 	whole := signedNewFief()
 	said, _ := wordsOf(t, approvals.KindNewFief, whole)
 	checkEveryPartSaid(t, approvals.KindNewFief, whole, with(map[string]any{
@@ -199,5 +216,17 @@ func TestFiefApprovalOnItsPage(t *testing.T) {
 	h.approvals.served, h.approvals.requests = true, []*identityv1.GetApprovalResponse{r}
 	rec := h.serve(t, withSession(request(http.MethodGet, "/inbox/approvals/"+waitingID, ""), ownerSession))
 	wantStatus(t, rec, http.StatusOK)
-	wantBody(t, rec, "Change the lease of a fief", "fief-1", "agent-1", "sleeve-1", "00000000000000a1, version 3", strings.Repeat("0a", 32), "account-1", "5000 PLN", "6000 PLN", "Approve with your passkey")
+	wantBody(t, rec, "Change the lease of a fief", "fief-1", "agent-1", "sleeve-1", "00000000000000a1, version 3", strings.Repeat("0a", 32), "account-1", "5000 PLN", "6000 PLN", "Approve-each", "up to 9000 PLN", "Approve with your passkey")
+}
+
+// TestModeChangeSaysTheMoney checks that a move to a more autonomous mode says how much
+// money the agent then has: its lease, or how far its gains may raise it.
+func TestModeChangeSaysTheMoney(t *testing.T) {
+	t.Parallel()
+	for want, c := range map[string]approvals.ModeChange{"The lease of 5000 PLN": signedModeChange(), "Up to 9000 PLN": signedCompounding()} {
+		words, ok := wordsOf(t, approvals.KindModeChange, c)
+		if !ok || !slices.ContainsFunc(words.Facts, func(f ApprovalFact) bool { return f.Label == "Money it is about" && strings.HasPrefix(f.Value, want) }) {
+			t.Errorf("the view says %+v, want %q", words.Facts, want)
+		}
+	}
 }

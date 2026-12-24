@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d272-4-worthless-fief-takes-no-money",
+  "sourceFile": "internal/fiefs/valuation.go",
+  "symbol": "Valuation.Flow",
+  "verdict": "keeps",
+  "note": "Only the name of the refusal changed: as much money out as the fief is worth, or more, fails with ErrAboveValue, which wraps the error it had. A worthless fief still takes no money, and the whole value still can't be taken out. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:64af96e2efd8cfcf6578b9ec17fe1b4c8cea0ff28c8aee34ef4dae5e170bf917",
+  "codeHash": "sha256:650874f2a9151a7ed7a9f30ed52b81a480c5d4de1f44076ace7e23f890c93a42",
+  "startLine": 69,
+  "endLine": 89,
+  "recordedAt": "2026-12-24T17:59:49.894Z"
+}

@@ -91,6 +91,8 @@ type ledgerSources struct {
 	// down is the source that fails, if any: policy, market, fees,
 	// reconciliation, audit, cash, accounts, account cash or value.
 	down string
+	// worth is what a fief is worth now, when it isn't its lease.
+	worth map[fiefs.ID]kernel.Money
 	// notReconciled is a fief whose account the gateway takes for not reconciled.
 	notReconciled fiefs.ID
 	// auditHangs has the audit log answer nothing.
@@ -165,7 +167,11 @@ func (s *ledgerSources) AccountCash(_ context.Context, account ledger.AccountID,
 // its peak, so it has fallen by a ninth.
 func (s *ledgerSources) Valuation(_ context.Context, r *fiefsapp.Record) (fiefs.Valuation, error) {
 	lease := r.Fief.Budget.Lease().Amount()
-	return fiefs.Valuation{Peak: lease.Mul(kernel.NewDecimal(1125, -3)), Value: lease}, s.check("value")
+	out := fiefs.Valuation{Peak: lease.Mul(kernel.NewDecimal(1125, -3)), Value: lease}
+	if worth, ok := s.worth[r.Fief.ID]; ok {
+		out.Value = worth
+	}
+	return out, s.check("value")
 }
 
 func (s *ledgerSources) BeforeFlow(ctx context.Context, r *fiefsapp.Record, _ *fiefsapp.StoredFlow) (fiefs.Valuation, error) {

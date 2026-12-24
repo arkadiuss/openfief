@@ -1210,3 +1210,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a2f1dc24b097
+  - type: executable_for
+    from: SYM-approval-identity-recordid-test-testrecordidisthekernels
+    to: TEST-identity-record-id
+    created_at: 2026-12-24T17:08:08.643Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5e9515bcf1d

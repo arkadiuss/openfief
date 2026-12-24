@@ -106,6 +106,8 @@ type fakeApprovals struct {
 	unread string
 	// stuck has GetApproval answer nothing, and late a take-back come too late.
 	stuck, late bool
+	// tired has GetApproval say at once that its time is over.
+	tired bool
 	// notTaken has a good signature leave the request open.
 	notTaken *identityv1.ApprovalNotTaken
 	// calls are the methods called with their request's ID.
@@ -147,6 +149,9 @@ func (f *fakeApprovals) GetApproval(ctx context.Context, r *connect.Request[iden
 		f.mu.Unlock()
 		<-ctx.Done()
 		f.mu.Lock()
+		return nil, codeErr(connect.CodeDeadlineExceeded, nil)
+	}
+	if f.tired {
 		return nil, codeErr(connect.CodeDeadlineExceeded, nil)
 	}
 	if f.unread == r.Msg.GetApprovalId() {

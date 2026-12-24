@@ -19,7 +19,8 @@ END
 $$;
 
 -- A core from before this column, running beside this one in a rolling upgrade, may kill an approved fief and leaves its
--- version behind. No check refuses that, since a kill always has to work: a proposed fief's version is never read.
+-- version behind. No check refuses that, since a kill always has to work: a proposed fief's version is never read, and
+-- the next approval replaces it. Only an approval by such an older core would leave it, and no release can approve a fief.
 ALTER TABLE fiefs.fief
     ADD COLUMN thesis_version integer CHECK (thesis_version >= 1),
     ADD COLUMN thesis_sha256  text CHECK (thesis_sha256 ~ '^[0-9a-f]{64}$'),

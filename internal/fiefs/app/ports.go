@@ -26,8 +26,8 @@ var (
 	ErrUnknownFief = errors.New("unknown fief")
 	// ErrFiefExists reports a proposal under an ID that is taken.
 	ErrFiefExists = errors.New("the fief already exists")
-	// ErrInvalidProposal reports a proposal that names no agent, sleeve or
-	// thesis.
+	// ErrInvalidProposal reports a proposal that names no fief, agent, sleeve or thesis, or
+	// one or an account by something that is no plain ID (kernel.IsRecordID).
 	ErrInvalidProposal = errors.New("invalid proposal")
 	// ErrSleeveCash reports a new fief or a raised lease that would take the
 	// sleeve's leases above its cash, or a top-up while they are (D-238).
@@ -203,18 +203,26 @@ type Fill struct {
 	At time.Time
 }
 
+// Transactions runs what belongs together in one database transaction.
+type Transactions interface {
+	// InTx runs fn in one database transaction, committed when fn returns nil
+	// and rolled back otherwise.
+	InTx(ctx context.Context, fn func(ctx context.Context) error) error
+	// InTxWaiting is InTx with no statement waiting longer than wait for a lock: one that
+	// would fails with ErrBusy.
+	InTxWaiting(ctx context.Context, wait time.Duration, fn func(ctx context.Context) error) error
+}
+
 // Store keeps the fiefs. Every method called with the context InTx hands on
 // runs in that one transaction.
 type Store interface {
+	Transactions
 	Kills
 	FlowStore
 	Clock
 	Decisions
 	Commitments
 
-	// InTx runs fn in one database transaction, committed when fn returns nil
-	// and rolled back otherwise.
-	InTx(ctx context.Context, fn func(ctx context.Context) error) error
 	// Insert stores a new fief, or fails with ErrFiefExists.
 	Insert(ctx context.Context, r *Record, at time.Time) error
 	// Read returns the fief as it is, at one moment, without locking it.

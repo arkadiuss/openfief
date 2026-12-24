@@ -1,7 +1,9 @@
 package approvals
 
 import (
+	"encoding/json"
 	"errors"
+	"reflect"
 	"strings"
 	"testing"
 )
@@ -10,7 +12,13 @@ func leaseChange() LeaseChange {
 	return LeaseChange{
 		Fief: "fief-1", Agent: "agent-1", Sleeve: "sleeve-1", Thesis: Thesis{ID: "a1", Version: 3, SHA256: strings.Repeat("0a", 32)}, Account: "account-1",
 		From: Amount{Amount: "5000", Currency: "PLN"}, To: Amount{Amount: "6000.5", Currency: "PLN"},
+		Mode: "autotrade", Gains: "compound", Ceiling: &Amount{Amount: "9000", Currency: "PLN"},
 	}
+}
+
+func modeChange() ModeChange {
+	l := leaseChange()
+	return ModeChange{Fief: l.Fief, Agent: l.Agent, Sleeve: l.Sleeve, Thesis: l.Thesis, Account: l.Account, From: "approve_each", To: "autotrade", Gains: "sweep", Lease: &l.From}
 }
 
 func newFief() NewFief {
@@ -27,9 +35,9 @@ const (
 	newFiefText = `{"fief":"fief-1","agent":"agent-1","sleeve":"sleeve-1","thesis":{"id":"a1","version":3,"textSha256":"0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"},` +
 		`"account":"account-1","lease":{"amount":"5000","currency":"PLN"},"mode":"approve_each","gains":"compound","ceiling":{"amount":"9000","currency":"PLN"},"drawdownLimitPercent":"20"}`
 	leaseText = `{"fief":"fief-1","agent":"agent-1","sleeve":"sleeve-1","thesis":{"id":"a1","version":3,"textSha256":"0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"},` +
-		`"account":"account-1","from":{"amount":"5000","currency":"PLN"},"to":{"amount":"6000.5","currency":"PLN"}}`
+		`"account":"account-1","from":{"amount":"5000","currency":"PLN"},"to":{"amount":"6000.5","currency":"PLN"},"mode":"autotrade","gains":"compound","ceiling":{"amount":"9000","currency":"PLN"}}`
 	modeText = `{"fief":"fief-1","agent":"agent-1","sleeve":"sleeve-1","thesis":{"id":"a1","version":3,"textSha256":"0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"},` +
-		`"account":"account-1","from":"approve_each","to":"autotrade"}`
+		`"account":"account-1","from":"approve_each","to":"autotrade","gains":"sweep","lease":{"amount":"5000","currency":"PLN"},"ceiling":null}`
 )
 
 // checkText checks that v is written as text, and that text reads and is written as itself.
@@ -52,11 +60,65 @@ func TestFormatsStay(t *testing.T) {
 	t.Parallel()
 	checkText(t, newFief(), newFiefText)
 	checkText(t, leaseChange(), leaseText)
-	l := leaseChange()
-	checkText(t, ModeChange{Fief: l.Fief, Agent: l.Agent, Sleeve: l.Sleeve, Thesis: l.Thesis, Account: l.Account, From: "approve_each", To: "autotrade"}, modeText)
+	checkText(t, modeChange(), modeText)
 	sweeps := newFief()
 	sweeps.Gains, sweeps.Ceiling = "sweep", nil
 	checkText(t, sweeps, strings.Replace(strings.Replace(newFiefText, "compound", "sweep", 1), `{"amount":"9000","currency":"PLN"}`, "null", 1))
+}
+
+// TestNoPartHidesOrFakesAnother puts into each ID and word of each content what a page
+// would show as a line of its own, or not at all: neither side takes it.
+func TestNoPartHidesOrFakesAnother(t *testing.T) {
+	t.Parallel()
+	for _, bad := range []string{"", " ", "x\nNew lease: 1 PLN", "x\ty", "x\x00", "x\u200b", "x\u202ey", "\u0430gent", "x y", "x\u2028y", "-x"} {
+		refuseIn(t, newFief(), bad)
+		refuseIn(t, leaseChange(), bad)
+		refuseIn(t, modeChange(), bad)
+	}
+}
+
+// refuseIn checks that whole isn't written with bad in any one of its texts, nor read.
+func refuseIn[T Content](t *testing.T, whole T, bad string) {
+	t.Helper()
+	texts := 0
+	for f, v := range reflect.ValueOf(whole).Fields() {
+		path := []int{f.Index[0]}
+		if f.Name == "Thesis" {
+			path = append(path, 0) // its ID
+		} else if v.Kind() != reflect.String {
+			continue
+		}
+		texts++
+		changed := reflect.New(reflect.TypeFor[T]()).Elem()
+		changed.Set(reflect.ValueOf(whole))
+		changed.FieldByIndex(path).SetString(bad)
+		if _, err := Encode(changed.Interface().(T)); !errors.Is(err, ErrContent) { //nolint:forcetypeassert,errcheck // it was made as a T
+			t.Errorf("%T with %q as its %s: %v, want ErrContent", whole, bad, f.Name, err)
+		}
+		raw, err := json.Marshal(changed.Interface())
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := Decode[T](raw); !errors.Is(err, ErrContent) {
+			t.Errorf("reading %T with %q as its %s: %v, want ErrContent", whole, bad, f.Name, err)
+		}
+	}
+	if texts < 6 {
+		t.Errorf("%T: only %d texts were tried", whole, texts)
+	}
+}
+
+// TestModeChangeNamesTheLeaseOrItsCeiling checks that a mode change names one of the two,
+// so that the owner reads one most money it is about.
+func TestModeChangeNamesTheLeaseOrItsCeiling(t *testing.T) {
+	t.Parallel()
+	both, none := modeChange(), modeChange()
+	both.Ceiling, none.Lease = both.Lease, nil
+	for name, c := range map[string]ModeChange{"both": both, "neither": none} {
+		if _, err := Encode(c); !errors.Is(err, ErrContent) {
+			t.Errorf("with %s: %v, want ErrContent", name, err)
+		}
+	}
 }
 
 // TestDecodeRefusesAnyOtherText checks that a text which isn't the one form of its content is

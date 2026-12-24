@@ -1714,3 +1714,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-39f55c355920
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-propose
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T17:07:25.947Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edd5355e8b10
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-propose
+    to: REQ-fiefs-plain-ids
+    created_at: 2026-12-24T17:07:26.159Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c3378d8cc6b

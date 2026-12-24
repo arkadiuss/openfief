@@ -5,6 +5,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"time"
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	"github.com/arkadiuss/openfief/internal/kernel"
@@ -36,8 +37,10 @@ const rehearsal fiefs.Approval = "rehearsal"
 // new fief, a lease change and a move to a more autonomous mode (D-244), and how the
 // approval, once they give it, changes the fief.
 //
-// Only the owner asks: each needs the ID of the session they act in (OwnerSessionID),
-// and nothing an agent reaches may call these. Asking tries the change and takes it
+// Only the owner asks: each needs the ID of the session they act in, and nothing an agent
+// reaches may call these. Nothing here can tell whose session an ID is, so the caller has
+// to hand over the ID of a session it authenticated as the owner's (OwnerSessionID). It
+// is what the audit log then says asked. Asking tries the change and takes it
 // back, so what is put before the owner is something that could be done then. Taking the
 // approval checks it all again, by the same rules and with the fief held, and does it
 // once: the change, the approval used up and the events are one transaction.
@@ -141,7 +144,7 @@ type asked[T any] struct {
 }
 
 // ask puts the change c before the owner through request, once it was tried.
-func ask[T any](ctx context.Context, a *Asking, owner OwnerSessionID, c *asked[T], request func(context.Context, *T) (RequestID, error)) (RequestID, error) {
+func ask[T any](ctx context.Context, a *Asking, owner OwnerSessionID, c *asked[T], request func(context.Context, OwnerSessionID, *T) (RequestID, error)) (RequestID, error) {
 	if _, err := owner.Actor(); err != nil {
 		return "", err
 	}
@@ -158,7 +161,7 @@ func ask[T any](ctx context.Context, a *Asking, owner OwnerSessionID, c *asked[T
 		if denied := a.try(ctx, func(ctx context.Context) error { return c.apply(ctx, content, rehearsal) }); denied != nil {
 			return denied
 		}
-		out, err = request(ctx, content)
+		out, err = request(ctx, owner, content)
 		return err
 	})
 	if err != nil {
@@ -177,9 +180,15 @@ func (a *Asking) try(ctx context.Context, change func(context.Context) error) er
 	return err //nolint:wrapcheck // the caller says which change failed
 }
 
+// takeLockWait is how long taking an approval waits for a lock. It is well below what the
+// approvals give a taker (identity's DefaultTakerTimeout), so that a fief held by another
+// change is known to be busy, and the request waits, before the taker is cut off, which
+// says nothing.
+const takeLockWait = 3 * time.Second
+
 // take makes the change c on the approval by, when it is still the one signed.
 func take[T any](ctx context.Context, a *Asking, by fiefs.Approval, signed *T, c *asked[T], approve func(context.Context, *T) error) error {
-	return a.fiefs.store.InTx(ctx, func(ctx context.Context) error { //nolint:wrapcheck // the caller says which change failed
+	return a.fiefs.store.InTxWaiting(ctx, takeLockWait, func(ctx context.Context) error { //nolint:wrapcheck // the caller says which change failed
 		r, err := c.hold(ctx)
 		if err != nil {
 			return err
@@ -254,7 +263,8 @@ func (a *Asking) leaseChange(id fiefs.ID, to kernel.Money) *asked[LeaseChange] {
 			if sameMoney(from, to) {
 				return nil, fmt.Errorf("%w: the fief has that lease", ErrNoApprovalNeeded)
 			}
-			return &LeaseChange{Leased: leased(r), From: from, To: to}, nil
+			gains, ceiling := gainsOf(r)
+			return &LeaseChange{Leased: leased(r), From: from, To: to, Mode: r.Fief.Mode, Gains: gains, Ceiling: ceiling}, nil
 		},
 		apply: func(ctx context.Context, c *LeaseChange, by fiefs.Approval) error {
 			lease, err := fiefs.NewLease(c.To)
@@ -276,7 +286,11 @@ func (a *Asking) modeChange(id fiefs.ID, to fiefs.Mode) *asked[ModeChange] {
 			if !r.Fief.Mode.Raises(to) {
 				return nil, fmt.Errorf("%w: the mode is no more autonomous", ErrNoApprovalNeeded)
 			}
-			return &ModeChange{Leased: leased(r), From: r.Fief.Mode, To: to}, nil
+			out := &ModeChange{Leased: leased(r), From: r.Fief.Mode, To: to}
+			if out.Gains, out.Ceiling = gainsOf(r); out.Gains != fiefs.GainsCompound {
+				out.Lease = r.Fief.Budget.Lease().Amount()
+			}
+			return out, nil
 		},
 		apply: func(ctx context.Context, c *ModeChange, by fiefs.Approval) error {
 			return a.modes.ChangeMode(ctx, id, c.To, by)
@@ -299,6 +313,16 @@ func (a *Asking) hold(ctx context.Context, id fiefs.ID, sleeve SleeveID, account
 		return Record{}, fmt.Errorf("locking the fief: %w", err)
 	}
 	return r, nil
+}
+
+// gainsOf returns what becomes of the gains of the fief of r, with the ceiling they may
+// raise its lease to, zero when they don't.
+func gainsOf(r *Record) (fiefs.Gains, kernel.Money) {
+	ceiling, compounds := r.Fief.Budget.Ceiling()
+	if !compounds {
+		ceiling = kernel.Money{}
+	}
+	return r.Fief.Budget.Gains(), ceiling
 }
 
 // leased says whose the fief of r is.

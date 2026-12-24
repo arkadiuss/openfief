@@ -47,7 +47,8 @@ type NewFief struct {
 	DrawdownLimit string `json:"drawdownLimitPercent"`
 }
 
-// LeaseChange is a change of a fief's lease, from what it is to what it becomes.
+// LeaseChange is a change of a fief's lease, from what it is to what it becomes, with
+// what the agent may do with it on its own and how far its gains may raise it.
 type LeaseChange struct {
 	Fief    string `json:"fief"`
 	Agent   string `json:"agent"`
@@ -56,9 +57,14 @@ type LeaseChange struct {
 	Account string `json:"account"`
 	From    Amount `json:"from"`
 	To      Amount `json:"to"`
+	Mode    string `json:"mode"`
+	Gains   string `json:"gains"`
+	// Ceiling is nil for a fief whose gains don't compound.
+	Ceiling *Amount `json:"ceiling"`
 }
 
-// ModeChange is a move of a fief from one mode to a more autonomous one.
+// ModeChange is a move of a fief from one mode to a more autonomous one, with the most
+// money it is about.
 type ModeChange struct {
 	Fief    string `json:"fief"`
 	Agent   string `json:"agent"`
@@ -67,6 +73,12 @@ type ModeChange struct {
 	Account string `json:"account"`
 	From    string `json:"from"`
 	To      string `json:"to"`
+	Gains   string `json:"gains"`
+	// Lease is the lease of a fief whose gains don't compound, and nil for one whose do:
+	// that one moves with each gain, so Ceiling, the most it may grow to, is there
+	// instead. Exactly one of the two is.
+	Lease   *Amount `json:"lease"`
+	Ceiling *Amount `json:"ceiling"`
 }
 
 // Thesis is one version of a thesis: its ID, the version's number and the SHA-256 of
@@ -120,7 +132,9 @@ func Decode[T Content](content []byte) (T, error) { //nolint:ireturn // T is one
 	return out, nil
 }
 
-// check fails with ErrContent unless every part of v says something.
+// check fails with ErrContent unless every part of v says something, and each ID and
+// word of it is plain (kernel.IsRecordID): the owner reads them on the page they sign on,
+// so none may break a line there or hide a character.
 func check(v any) error {
 	var (
 		texts   []string
@@ -130,21 +144,21 @@ func check(v any) error {
 	switch v := v.(type) {
 	case NewFief:
 		texts, thesis = []string{v.Fief, v.Agent, v.Sleeve, v.Account, v.Mode, v.Gains}, v.Thesis
-		amounts = []Amount{v.Lease}
-		if v.Ceiling != nil {
-			amounts = append(amounts, *v.Ceiling)
-		}
+		amounts = given(&v.Lease, v.Ceiling)
 		if err := checkNumber(v.DrawdownLimit); err != nil {
 			return err
 		}
 	case LeaseChange:
-		texts, thesis = []string{v.Fief, v.Agent, v.Sleeve, v.Account}, v.Thesis
-		amounts = []Amount{v.From, v.To}
+		texts, thesis = []string{v.Fief, v.Agent, v.Sleeve, v.Account, v.Mode, v.Gains}, v.Thesis
+		amounts = given(&v.From, &v.To, v.Ceiling)
 	case ModeChange:
-		texts, thesis = []string{v.Fief, v.Agent, v.Sleeve, v.Account, v.From, v.To}, v.Thesis
+		texts, thesis = []string{v.Fief, v.Agent, v.Sleeve, v.Account, v.From, v.To, v.Gains}, v.Thesis
+		if amounts = given(v.Lease, v.Ceiling); len(amounts) != 1 {
+			return fmt.Errorf("%w: it names either the lease or its ceiling", ErrContent)
+		}
 	}
-	if thesis.ID == "" || slices.Contains(texts, "") {
-		return fmt.Errorf("%w: a part of it is empty", ErrContent)
+	if !kernel.IsRecordID(thesis.ID) || slices.ContainsFunc(texts, func(s string) bool { return !kernel.IsRecordID(s) }) {
+		return fmt.Errorf("%w: a part of it is no plain ID or word", ErrContent)
 	}
 	for _, a := range amounts {
 		if err := checkAmount(a); err != nil {
@@ -152,6 +166,17 @@ func check(v any) error {
 		}
 	}
 	return checkThesis(&thesis)
+}
+
+// given returns those of amounts that are there.
+func given(amounts ...*Amount) []Amount {
+	out := make([]Amount, 0, len(amounts))
+	for _, a := range amounts {
+		if a != nil {
+			out = append(out, *a)
+		}
+	}
+	return out
 }
 
 // checkThesis fails with ErrContent unless t names a version and the hash of its text.

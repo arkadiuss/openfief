@@ -301,6 +301,9 @@ func refusedChanges() map[string]refusedChange {
 		_, err := w.ledger.Suspend(t.Context(), "fief-1", fiefs.SuspensionReconciliation)
 		noErr(t, "suspending", err)
 	}
+	compounds := func(ceiling string) func(*testing.T, *fiefApprovalWorld) {
+		return func(t *testing.T, w *fiefApprovalWorld) { t.Helper(); w.compoundsTo(t, ceiling) }
+	}
 	accounts := func(as ...fiefs.SleeveAccount) func(*testing.T, *fiefApprovalWorld) {
 		return func(_ *testing.T, w *fiefApprovalWorld) { w.sources.accounts = as }
 	}
@@ -342,7 +345,14 @@ func refusedChanges() map[string]refusedChange {
 		"lease: the account's cash":       {"lease change", accountEmpty, "account_cash", ""},
 		"lease: suspended":                {"lease change", suspend, "fief_state", ""},
 		"lease: no value now":             {"lease change", down("value"), "fief_value", "unvalued"},
-		"mode: suspended":                 {"mode change", suspend, "fief_state", ""},
+		"lease: another mode by now": {"lease change", func(t *testing.T, w *fiefApprovalWorld) {
+			t.Helper()
+			noErr(t, "changing the mode", modeTo(fiefs.ModeAutotrade)(t.Context(), t, w.ledgerFixture, "fief-1", newApproval()))
+		}, "changed_since", ""},
+		"lease: its gains compound by now": {"lease change", compounds("9000"), "changed_since", ""},
+		"mode: a much larger lease by now": {"mode change", leaseNow("900000"), "changed_since", ""},
+		"mode: its gains compound by now":  {"mode change", compounds("9000"), "changed_since", ""},
+		"mode: suspended":                  {"mode change", suspend, "fief_state", ""},
 		"mode: another mode by now": {"mode change", func(t *testing.T, w *fiefApprovalWorld) {
 			t.Helper()
 			noErr(t, "changing the mode", modeTo(fiefs.ModeAutotrade)(t.Context(), t, w.ledgerFixture, "fief-1", newApproval()))
@@ -426,11 +436,127 @@ func TestLeavingManualWaitsForItsIntents(t *testing.T) {
 	id, err := askMode(fiefs.ModeApproveEach)(t, w)
 	noErr(t, "asking", err)
 	w.submit(t, "fief-1", "buy-1", execution.SideBuy, 1)
-	if _, err = w.approve(t, id); err != nil {
-		t.Errorf("approving: %v", err)
+	(&refusedChange{rule: "waiting_intents", reason: "undecided"}).want(t, w, id)
+	if mode := w.get(t, "fief-1").Fief.Mode; mode != fiefs.ModeManual {
+		t.Errorf("the fief is in %s, want manual", mode)
 	}
-	if got := w.request(t, id); got.RefusedBy != "waiting_intents" || w.get(t, "fief-1").Fief.Mode != fiefs.ModeManual {
-		t.Errorf("the request was refused by %q, want waiting_intents and the fief in manual", got.RefusedBy)
+	_, err = w.ledger.Deny(t.Context(), "buy-1")
+	noErr(t, "denying the intent", err)
+	w.wantTaken(t, id)
+}
+
+// wantTaken has the owner approve the request and checks that it is done.
+func (w *fiefApprovalWorld) wantTaken(t *testing.T, id fiefsapp.RequestID) {
+	t.Helper()
+	if done, err := w.approve(t, id); err != nil || done.Approval.State != identity.ApprovalUsed {
+		t.Errorf("approving: %s, %v; want it used", done.Approval.State, err)
+	}
+}
+
+// compoundsTo has the gains of fief-1 raise its lease up to the ceiling.
+func (w *fiefApprovalWorld) compoundsTo(t *testing.T, ceiling string) {
+	t.Helper()
+	_, _, err := w.ledger.ChangeSettings(t.Context(), "fief-1", &fiefs.Settings{Gains: fiefs.GainsCompound, Ceiling: zloty(t, ceiling), DrawdownLimit: kernel.NewDecimal(20, 0)}, newApproval())
+	noErr(t, "changing the settings", err)
+}
+
+// TestModeOfACompoundingFiefIsForItsCeiling checks that a request for a more autonomous
+// mode of a fief whose gains raise its lease outlives such a raise, and ends when the
+// ceiling is another.
+func TestModeOfACompoundingFiefIsForItsCeiling(t *testing.T) {
+	t.Parallel()
+	for name, tt := range map[string]struct {
+		breaks func(*testing.T, *fiefApprovalWorld)
+		denied bool
+	}{
+		"a larger lease": {func(t *testing.T, w *fiefApprovalWorld) {
+			t.Helper()
+			noErr(t, "changing the lease", leaseTo("7000")(t.Context(), t, w.ledgerFixture, "fief-1", newApproval()))
+		}, false},
+		"a higher ceiling": {func(t *testing.T, w *fiefApprovalWorld) { t.Helper(); w.compoundsTo(t, "900000") }, true},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			w := newFiefApprovalWorld(t)
+			w.open(t, "fief-1", "5000", fiefs.ModeApproveEach)
+			w.compoundsTo(t, "9000")
+			id, err := askMode(fiefs.ModeAutotrade)(t, w)
+			noErr(t, "asking", err)
+			tt.breaks(t, w)
+			if tt.denied {
+				(&refusedChange{rule: "changed_since"}).want(t, w, id)
+				return
+			}
+			w.wantTaken(t, id)
+		})
+	}
+}
+
+// TestLeaseBelowTheValueLost checks that a lease lowered by as much as the fief is worth by
+// then, or more, ends its request by the rule of the fief's value.
+func TestLeaseBelowTheValueLost(t *testing.T) {
+	t.Parallel()
+	w := newFiefApprovalWorld(t)
+	w.open(t, "fief-1", "5000", fiefs.ModeApproveEach)
+	id, err := askLease("1000")(t, w)
+	noErr(t, "asking", err)
+	w.sources.worth = map[fiefs.ID]kernel.Money{"fief-1": zloty(t, "4000")}
+	(&refusedChange{rule: "fief_value"}).want(t, w, id)
+}
+
+// TestFiefHeldByAnotherChangeIsBusy approves a change while another transaction holds the
+// fief: the request waits, said to be busy, well before the taker would be cut off, and
+// is taken once the fief is free.
+func TestFiefHeldByAnotherChangeIsBusy(t *testing.T) {
+	t.Parallel()
+	w := newFiefApprovalWorld(t)
+	w.open(t, "fief-1", "5000", fiefs.ModeApproveEach)
+	id, err := askMode(fiefs.ModeAutotrade)(t, w)
+	noErr(t, "asking", err)
+	tx, err := w.pool.Begin(t.Context())
+	noErr(t, "beginning", err)
+	defer tx.Rollback(t.Context()) //nolint:errcheck // it was rolled back below, or the test failed
+	_, err = tx.Exec(t.Context(), "SELECT 1 FROM fiefs.fief WHERE fief_id = 'fief-1' FOR UPDATE")
+	noErr(t, "holding the fief", err)
+	(&refusedChange{rule: "fief_state", reason: "busy"}).want(t, w, id)
+	noErr(t, "letting go", tx.Rollback(t.Context()))
+	w.wantTaken(t, id)
+}
+
+// TestAuditLogSaysWhoAsked checks that the entry of a request names the owner's session by
+// its ID (D-211, D-250), and that what is no session's ID asks for nothing.
+func TestAuditLogSaysWhoAsked(t *testing.T) {
+	t.Parallel()
+	w := newFiefApprovalWorld(t)
+	w.open(t, "fief-1", "5000", fiefs.ModeApproveEach)
+	id, err := askMode(fiefs.ModeAutotrade)(t, w)
+	noErr(t, "asking", err)
+	const by = `SELECT count(*) FROM river.river_job WHERE args::text LIKE '%approval_requested%' AND args::text LIKE '%' || $1 || '%' AND args::text LIKE '%' || $2 || '%'`
+	if n := one[int](t, w.ledgerFixture, by, string(id), string(ownerSessionID)); n != 1 {
+		t.Errorf("%d entries name the request and the session, want 1", n)
+	}
+	if _, err := w.served.asking.AskModeChange(t.Context(), fiefsapp.OwnerSessionID(w.session), "fief-1", fiefs.ModeAutotrade); err == nil {
+		t.Error("a session's token was taken for its ID")
+	}
+}
+
+// TestProposalNamesPlainIDs checks that nothing is proposed under an ID, or for anybody
+// named by one, that would show as something else where the owner signs.
+func TestProposalNamesPlainIDs(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	l, err := fiefs.NewLease(zloty(t, "5000"))
+	noErr(t, "the lease", err)
+	const bad = "agent-1\nNew lease: 1 PLN"
+	for name, edit := range map[string]func(*fiefsapp.Proposal){
+		"fief": func(p *fiefsapp.Proposal) { p.ID = bad }, "agent": func(p *fiefsapp.Proposal) { p.Agent = bad }, "sleeve": func(p *fiefsapp.Proposal) { p.Sleeve = bad },
+		"thesis": func(p *fiefsapp.Proposal) { p.Thesis = bad }, "account": func(p *fiefsapp.Proposal) { p.Account = bad },
+	} {
+		p := &fiefsapp.Proposal{ID: "fief-1", Agent: "agent-1", Sleeve: "sleeve-1", Thesis: testThesis, Lease: l}
+		edit(p)
+		if err := f.fiefs.Propose(t.Context(), p); !errors.Is(err, fiefsapp.ErrInvalidProposal) {
+			t.Errorf("proposing with a line break in the ID of its %s: %v, want ErrInvalidProposal", name, err)
+		}
 	}
 }
 
