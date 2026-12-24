@@ -278362,6 +278362,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-identity-approval-taking-app
+      - type: covered_by
+        target: TEST-identity-approval-taking-postgres
+      - type: implements
+        target: REQ-identity-approval-refusal-stands
       - type: implements
         target: REQ-identity-approval-rules-checked-again
   - id: SYM-approval-identity-app-approvaltaking-auth-endapproval
@@ -293614,3 +293618,39 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-approvals
+  - id: SYM-approval-identity-postgres-approvaltaking-test-testrulerefusalafteritssignerisgone
+    title: TestRuleRefusalAfterItsSignerIsGone
+    status: active
+    sourceFile: internal/identity/postgres/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T06:30:31.596Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-postgres
+  - id: SYM-approval-identity-postgres-approvals-store-holdpasskey
+    title: Store.HoldPasskey
+    status: active
+    sourceFile: internal/identity/postgres/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T06:30:39.501Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-taking-postgres
+      - type: implements
+        target: REQ-identity-approval-refusal-stands
+  - id: SYM-approval-identity-app-approvalstore-test-memauthstore-holdpasskey
+    title: memAuthStore.HoldPasskey
+    status: active
+    sourceFile: internal/identity/app/approvalstore_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T06:30:56.593Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-app

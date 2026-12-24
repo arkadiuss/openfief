@@ -1392,3 +1392,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f1346f00b9e7
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalstore-test-memauthstore-holdpasskey
+    to: TEST-identity-approval-taking-app
+    created_at: 2026-12-24T06:31:01.234Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d6e594e02779

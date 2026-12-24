@@ -1308,3 +1308,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-09bae0307aca
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-store-holdpasskey
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-24T06:30:43.935Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41b1786df72c
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-store-holdpasskey
+    to: REQ-identity-approval-refusal-stands
+    created_at: 2026-12-24T06:30:44.031Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f432f8363787

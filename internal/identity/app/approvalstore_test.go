@@ -218,6 +218,17 @@ func (m *memAuthStore) UsePasskey(ctx context.Context, was, used *identity.Passk
 	return m.storeUse(used)
 }
 
+func (m *memAuthStore) HoldPasskey(ctx context.Context, id []byte) error {
+	keys, err := m.Passkeys(ctx)
+	if err != nil {
+		return err
+	}
+	if !slices.ContainsFunc(keys, func(k identity.Passkey) bool { return bytes.Equal(k.CredentialID, id) }) {
+		return app.ErrUnknownPasskey
+	}
+	return nil
+}
+
 func (m *memAuthStore) HoldSession(ctx context.Context, id identity.SessionID) error {
 	s, _, err := m.Session(ctx, id)
 	if err != nil {

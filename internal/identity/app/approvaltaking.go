@@ -55,8 +55,8 @@ type Approve func(ctx context.Context, item *identity.ApprovalItem) error
 //
 // An error rolls back everything, and the request stays open too. So do a panic
 // and not returning in its time (ApprovalRules.TakerTimeout), whatever it does
-// or says afterwards. So does its transaction when the passkey that signed is
-// gone, or the session, as it commits: neither waits for the taker. It heeds ctx. In no case
+// or says afterwards. So does its transaction, whatever it says, when the passkey that
+// signed is gone, or the session, as it commits: neither waits for the taker. It heeds ctx. In no case
 // but the first is the signature kept or ever accepted again, and the audit log
 // says that it was spent.
 //
@@ -219,7 +219,9 @@ func (a *Auth) approveAndUse(ctx context.Context, s *identity.Session, stored *i
 }
 
 // refuseByRule ends the open request stored, which rule denies, and enters that
-// the owner's signature was spent on it.
+// the owner's signature was spent on it. Like an approval, it fails when the passkey
+// that signed is gone or the session s ended, which it has wait only until the
+// transaction commits, right after.
 func (a *Auth) refuseByRule(ctx context.Context, s *identity.Session, stored *identity.Approval, signed *signedApproval, rule string) (identity.Approval, error) {
 	refused, err := stored.Refuse(a.now().UTC(), rule)
 	if err != nil {
@@ -229,6 +231,12 @@ func (a *Auth) refuseByRule(ctx context.Context, s *identity.Session, stored *id
 		return identity.Approval{}, err
 	}
 	if err := a.endApproval(ctx, stored.State, &refused); err != nil {
+		return identity.Approval{}, err
+	}
+	if err := a.store.HoldPasskey(ctx, signed.by.used.CredentialID); err != nil {
+		return identity.Approval{}, fmt.Errorf("holding the passkey that signed: %w", err)
+	}
+	if err := a.holdSession(ctx, s); err != nil {
 		return identity.Approval{}, err
 	}
 	return refused, nil

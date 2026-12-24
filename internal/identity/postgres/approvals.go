@@ -465,6 +465,20 @@ func (s *Store) MoveApproval(ctx context.Context, was identity.ApprovalState, ne
 	return s.approvalTable.MoveApproval(ctx, was, next)
 }
 
+// HoldPasskey locks the row of the passkey id against its removal until the
+// transaction ends, or fails with an error wrapping app.ErrUnknownPasskey when it is
+// gone or disabled.
+func (s *Store) HoldPasskey(ctx context.Context, id []byte) error {
+	tag, err := s.db(ctx).Exec(ctx, `SELECT FROM identity.passkeys WHERE credential_id = $1 AND disabled_at IS NULL FOR SHARE`, id)
+	if err != nil {
+		return fmt.Errorf("holding a passkey: %w", err)
+	}
+	if tag.RowsAffected() == 0 {
+		return app.ErrUnknownPasskey
+	}
+	return nil
+}
+
 // HoldSession locks the row of the session id against a revocation until the
 // transaction ends, or fails with an error wrapping app.ErrUnknownSession when
 // it is revoked.

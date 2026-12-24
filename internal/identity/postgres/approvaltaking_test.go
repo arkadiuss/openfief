@@ -170,6 +170,33 @@ func TestRuleRefusalStored(t *testing.T) {
 	}
 }
 
+// TestRuleRefusalAfterItsSignerIsGone has a rule refuse an approval whose passkey was
+// removed, or whose session was signed out, while the taker looked: nothing the taker
+// wrote is kept, and the request stays open.
+func TestRuleRefusalAfterItsSignerIsGone(t *testing.T) {
+	t.Parallel()
+	for name, wantErr := range map[string]error{"removing the passkey": app.ErrAuthenticationFailed, "signing out": app.ErrInvalidSession} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			w := newApprovalWorld(t)
+			w.addPasskey(t)
+			id := w.request(t, orderItem())
+			beside := func() error { return ownerActs(w)[name].do(t.Context()) } // not in the taker's transaction
+			w.take = func(ctx context.Context, _ app.Approve) (identity.ApprovalVerdict, error) {
+				_, err := w.db.Exec(ctx, `INSERT INTO consumer_log (line) VALUES ('released')`)
+				return identity.ApprovalVerdict{Outcome: identity.ApprovalRuledOut, Rule: "price.band"}, errors.Join(err, beside())
+			}
+			if err := w.finish(t.Context(), w.sign(t, id)); !errors.Is(err, wantErr) {
+				t.Errorf("FinishApproval = %v, want %v", err, wantErr)
+			}
+			w.wantState(t, id, identity.ApprovalOpen)
+			if n := w.lines(t, "released"); n != 0 {
+				t.Errorf("the consumer's release is there %d times, want 0", n)
+			}
+		})
+	}
+}
+
 // TestKillAgainstAnApprovalBeingTaken has a kill and an approval of one
 // subject meet, each coming first once: either the change is made and the kill
 // finds nothing to void, or the kill voids the request and no change is made.

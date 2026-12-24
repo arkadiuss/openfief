@@ -99,6 +99,10 @@ type PasskeyStore interface {
 	// an error wrapping ErrUnknownPasskey, or ErrLastPasskey when it is the
 	// only one, atomically.
 	DeletePasskey(ctx context.Context, id []byte, at time.Time) error
+	// HoldPasskey has a removal of the passkey id wait until the transaction ctx
+	// carries ends, or fails with an error wrapping ErrUnknownPasskey when it is
+	// removed or disabled already.
+	HoldPasskey(ctx context.Context, id []byte) error
 	// SaveAddedPasskey stores the record that the owner got a new passkey.
 	SaveAddedPasskey(ctx context.Context, a *identity.AddedPasskey) error
 	// AddedPasskeys returns every such record, oldest first, also of passkeys
