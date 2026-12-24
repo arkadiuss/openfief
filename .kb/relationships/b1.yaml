@@ -1238,3 +1238,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f92bb663f962
+  - type: executable_for
+    from: SYM-rights-internal-identity-fief-test-everything
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:07:27.149Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4b8fef04462

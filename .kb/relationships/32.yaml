@@ -1413,3 +1413,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4919aa7a40c1
+  - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-thesisgrants-thesissyncer
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:13:16.606Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26b8e1438baa
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-thesisgrants-thesissyncer
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T19:13:16.637Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9aa258724a17

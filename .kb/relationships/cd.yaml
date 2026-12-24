@@ -1665,3 +1665,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3773195c61b3
+  - type: covered_by
+    from: SYM-rights-internal-identity-postgres-thesisgrants-store-revokethesisgrants
+    to: TEST-identity-thesis-grants-postgres
+    created_at: 2026-12-24T19:09:52.847Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3de7fdd06974
+  - type: implements
+    from: SYM-rights-internal-identity-postgres-thesisgrants-store-revokethesisgrants
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T19:09:52.889Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ebdb65fd7bfa

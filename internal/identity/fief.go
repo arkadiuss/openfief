@@ -64,6 +64,9 @@ type FiefLinks struct {
 	Agent AgentID
 	// Thesis is the ID of the thesis the fief is for.
 	Thesis string
+	// Account is the ID of the account the fief is in, whose grants let others
+	// than the owner see it; empty while it is in none.
+	Account string
 }
 
 // Validate returns nil when l names a fief, its thesis and, if it has one, an
@@ -106,19 +109,64 @@ type FiefAction int
 const (
 	// FiefActionChange is what the owner decides of a fief or its thesis.
 	FiefActionChange FiefAction = iota + 1
+	// FiefActionView is reading a fief's numbers: its lease, usage, mode and
+	// state, its intents with each policy decision, its orders and fills. They
+	// follow its account's grant. Of a thesis, which has no numbers, it is
+	// FiefActionViewThesis.
+	FiefActionView
+	// FiefActionViewThesis is reading the thesis, and of a fief its thesis, its
+	// reviews and the owner's feedback. That follows a grant of its own, which
+	// nobody holds until the owner gives it.
+	FiefActionViewThesis
 )
 
-// String returns the action's name, the permission of the fief and thesis
-// definitions in authz/schema.zed.
+// NeedsThesisGrant reports whether doing a on r follows the grant of the theses
+// rather than the account's.
+func (a FiefAction) NeedsThesisGrant(r FiefRecord) bool {
+	return a == FiefActionViewThesis || a == FiefActionView && r.Kind == FiefRecordThesis
+}
+
+// String returns the action's name, the permission of the fief definition in
+// authz/schema.zed.
 func (a FiefAction) String() string {
-	if a == FiefActionChange {
+	switch a {
+	case FiefActionChange:
 		return "change"
+	case FiefActionView:
+		return "view"
+	case FiefActionViewThesis:
+		return "view_thesis"
 	}
 	return fmt.Sprintf("FiefAction(%d)", int(a))
 }
 
-// MayOnFief reports whether c may do a on r as far as l goes: the owner changes
-// every fief and its thesis (D-163), and nobody else changes any.
-func (l FiefLinks) MayOnFief(c Caller, a FiefAction, r FiefRecord) bool {
-	return l.Holds(r) && a == FiefActionChange && c.Holder == HolderOwner
+// FiefSight is the accounts of which a caller other than the owner sees
+// something, by what lets them.
+type FiefSight struct {
+	// Accounts are those its account grants cover (D-209).
+	Accounts map[string]struct{}
+	// Theses are those its thesis grants cover.
+	Theses map[string]struct{}
+}
+
+// MayOnFief reports whether c, who sees sight, may do a on r as far as l goes:
+// the owner sees and changes every fief and its thesis (D-163), nobody else
+// changes any, and what others see follows from the fief's account. A fief in no
+// account is the owner's alone.
+func (l FiefLinks) MayOnFief(c Caller, sight FiefSight, a FiefAction, r FiefRecord) bool {
+	if !l.Holds(r) || a < FiefActionChange || a > FiefActionViewThesis {
+		return false
+	}
+	if c.Holder == HolderOwner {
+		return true
+	}
+	if a == FiefActionChange || c.Holder == 0 || l.Account == "" {
+		return false
+	}
+	covered := sight.Accounts
+	if a.NeedsThesisGrant(r) {
+		covered = sight.Theses
+	}
+	_, ok := covered[l.Account]
+	return ok
 }

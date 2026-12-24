@@ -18,8 +18,9 @@ const (
 	typeFief   = "fief"
 	typeThesis = "thesis"
 
-	relAgent = "agent"
-	relFief  = "fief"
+	relAgent   = "agent"
+	relFief    = "fief"
+	relAccount = "account"
 
 	// permAct is what the agent a fief is leased to may do on it and its thesis.
 	permAct = "act"
@@ -30,8 +31,8 @@ const (
 const probeID = "ping"
 
 // fiefRelations is how many relationships a fief has at most: its household, its
-// agent, and its thesis's.
-const fiefRelations = 3
+// agent, its account, and its thesis's.
+const fiefRelations = 4
 
 var (
 	_ identityapp.FiefAuthorizer = (*Authorizer)(nil)
@@ -64,7 +65,7 @@ func (z *Authorizer) AgentMayAct(ctx context.Context, agent identity.AgentID, r 
 // MayOnFief implements identityapp.FiefAuthorizer. A caller that is no holder,
 // or an action that is none, may do nothing, with no call to SpiceDB.
 func (z *Authorizer) MayOnFief(ctx context.Context, c identity.Caller, a identity.FiefAction, r identity.FiefRecord) (bool, error) {
-	if a != identity.FiefActionChange {
+	if a < identity.FiefActionChange || a > identity.FiefActionViewThesis {
 		return false, nil
 	}
 	on, err := recordObject(r)
@@ -78,7 +79,16 @@ func (z *Authorizer) MayOnFief(ctx context.Context, c identity.Caller, a identit
 	if err != nil {
 		return false, fmt.Errorf("authorizing %s of a fief: %w", a, err)
 	}
-	return z.check(ctx, on, a.String(), subj.GetObject())
+	return z.check(ctx, on, fiefPermission(a, r), subj.GetObject())
+}
+
+// fiefPermission returns the permission of r's definition that is a: a thesis has
+// one of reading it.
+func fiefPermission(a identity.FiefAction, r identity.FiefRecord) string {
+	if r.Kind == identity.FiefRecordThesis && a == identity.FiefActionViewThesis {
+		a = identity.FiefActionView
+	}
+	return a.String()
 }
 
 // check asks SpiceDB whether who has permission on on. Any error is a refusal.
@@ -112,7 +122,8 @@ func recordObject(r identity.FiefRecord) (*v1.ObjectReference, error) {
 }
 
 // fiefTuples returns the relationships of l's fief: its household, whose owner
-// changes it, the agent it is leased to while it is, and the thesis it is for.
+// changes it, the agent it is leased to while it is, the thesis it is for, and
+// the account it is in, if any.
 func fiefTuples(l identity.FiefLinks) ([]Tuple, error) {
 	if err := l.Validate(); err != nil {
 		return nil, err //nolint:wrapcheck // the caller says which fief's
@@ -133,7 +144,14 @@ func fiefTuples(l identity.FiefLinks) ([]Tuple, error) {
 	if l.Agent != "" {
 		out = append(out, Tuple{Resource: fief, Relation: relAgent, Subject: ref(typeAgent, string(l.Agent))})
 	}
-	return out, nil
+	if l.Account == "" {
+		return out, nil
+	}
+	account, err := ObjectID(l.Account)
+	if err != nil {
+		return nil, err
+	}
+	return append(out, Tuple{Resource: fief, Relation: relAccount, Subject: ref(typeAccount, account)}), nil
 }
 
 // PlaceFief implements identityapp.FiefProjector, in one atomic write: the agent

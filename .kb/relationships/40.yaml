@@ -1175,3 +1175,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ae36d24250c9
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-fiefs-test-fakefiefs-fiefsholding
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:08:28.556Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a431f26ac551

@@ -17,9 +17,9 @@ import (
 // the thesis it still has f1 for, and f4 for one it has no fief for any more.
 func contractFiefs() []identity.FiefLinks {
 	return []identity.FiefLinks{
-		{ID: "f1", Agent: "agent-one", Thesis: "t1"},
+		{ID: "f1", Agent: "agent-one", Thesis: "t1", Account: "brokerage"},
 		{ID: "f2", Agent: "agent-two", Thesis: "t2"},
-		{ID: "f3", Thesis: "t1"},
+		{ID: "f3", Thesis: "t1", Account: "brokerage"},
 		{ID: "f4", Thesis: "t4"},
 	}
 }
@@ -150,7 +150,9 @@ func TestContractNobodyElseActsAsAnAgent(t *testing.T) {
 			if err != nil {
 				t.Fatalf("MayOnFief: %v", err)
 			}
-			want := slices.ContainsFunc(contractFiefs(), func(l identity.FiefLinks) bool { return l.MayOnFief(who, identity.FiefActionChange, r) })
+			want := slices.ContainsFunc(contractFiefs(), func(l identity.FiefLinks) bool {
+				return l.MayOnFief(who, identity.FiefSight{}, identity.FiefActionChange, r)
+			})
 			if got != want {
 				t.Errorf("SpiceDB: %s may change %v = %v, the rule says %v", who.Holder, r, got, want)
 			}
@@ -216,4 +218,152 @@ func TestContractAFiefChangesHands(t *testing.T) {
 // every kind of reader, and demo sessions.
 func accountsOfFiefs() spicedb.Desired {
 	return spicedb.Desired{Accounts: []string{"brokerage"}, Sleeves: map[string]string{"brokerage": "offensive"}, DemoSessions: true, Grants: householdGrants()}
+}
+
+// sightAccounts is the accounts of the sight tests: brokerage in the sleeve
+// offensive, bonds in none.
+func sightAccounts() []string { return []string{"brokerage", "bonds"} }
+
+// sightFiefs is a fief in each of sightAccounts and one in none.
+func sightFiefs() []identity.FiefLinks {
+	return []identity.FiefLinks{
+		{ID: "f1", Agent: "agent-one", Thesis: "t1", Account: "brokerage"},
+		{ID: "f2", Agent: "agent-two", Thesis: "t2", Account: "bonds"},
+		{ID: "f3", Thesis: "t3"},
+	}
+}
+
+// sightTargets is every kind of target a grant names, and none, with the accounts
+// each covers.
+func sightTargets() map[identity.GrantTarget][]string {
+	return map[identity.GrantTarget][]string{
+		{}:                        nil,
+		accountTarget("bonds"):    {"bonds"},
+		sleeveTarget("offensive"): {"brokerage"},
+		identity.Household():      sightAccounts(),
+	}
+}
+
+// sightReaders is a holder of every kind that grants name.
+func sightReaders() map[identity.Caller]identity.GrantHolderKind {
+	return map[identity.Caller]identity.GrantHolderKind{
+		{Holder: identity.HolderViewer, ID: "00000000000000cc"}:      identity.GrantHolderPerson,
+		{Holder: identity.HolderScriptToken, ID: "0123456789abcdef"}: identity.GrantHolderScriptToken,
+		{Holder: identity.HolderViewPlugin, ID: "ui"}:                identity.GrantHolderViewPlugin,
+	}
+}
+
+// toEveryReader is a grant of target to each of sightReaders, none for no target.
+func toEveryReader(target identity.GrantTarget) []identity.Grant {
+	var out []identity.Grant
+	if target == (identity.GrantTarget{}) {
+		return out
+	}
+	for who, kind := range sightReaders() {
+		out = append(out, viewerGrant(kind, who.ID, target))
+	}
+	return out
+}
+
+// setOf is ids as a set.
+func setOf(ids []string) map[string]struct{} {
+	out := map[string]struct{}{}
+	for _, id := range ids {
+		out[id] = struct{}{}
+	}
+	return out
+}
+
+// TestContractWhoSeesWhatOfAFief checks the two grants of a fief against the real
+// SpiceDB, for every kind of reader and every target: its numbers follow the
+// account's grant, and its thesis, reviews and feedback the theses' own, which
+// nobody but the owner and a demo's sessions has until it is given. Neither gives
+// the other, and the theses' gives nothing of the account.
+func TestContractWhoSeesWhatOfAFief(t *testing.T) {
+	t.Parallel()
+	c := newContract(t)
+	for accountGrant, numbers := range sightTargets() {
+		for thesisGrant, theses := range sightTargets() {
+			c.reconcile(spicedb.Desired{Accounts: sightAccounts(), Sleeves: map[string]string{"brokerage": "offensive"}, DemoSessions: true, Grants: toEveryReader(accountGrant)})
+			c.reconcileFiefs(sightFiefs())
+			c.reconcileTheses(true, toEveryReader(thesisGrant)...)
+			c.checkSights(setOf(numbers), setOf(theses))
+		}
+	}
+}
+
+// checkSights checks what every caller sees while each of sightReaders holds
+// grants that cover numbers and theses.
+func (c *contract) checkSights(numbers, theses map[string]struct{}) {
+	c.t.Helper()
+	for who := range sightReaders() {
+		c.checkSight(who, identity.FiefSight{Accounts: numbers, Theses: theses})
+		_, want := numbers["bonds"]
+		if got := c.may(who, identity.ActionView, "bonds"); got != want {
+			c.t.Errorf("SpiceDB: %s, given the theses of %v, views the account bonds = %v, want %v", who.Holder, theses, got, want)
+		}
+	}
+	all := setOf(sightAccounts())
+	c.checkSight(identity.Caller{Holder: identity.HolderOwner, ID: "s"}, identity.FiefSight{})
+	c.checkSight(identity.Caller{Holder: identity.HolderDemoSession, ID: "d"}, identity.FiefSight{Accounts: all, Theses: all})
+	c.checkSight(identity.Caller{}, identity.FiefSight{})
+}
+
+// TestContractAThesisGrantEnds checks that a thesis is seen from the write of its
+// grant until the write that ends it, each of them idempotent, and that a core
+// with no demo gives its sessions no thesis.
+func TestContractAThesisGrantEnds(t *testing.T) {
+	t.Parallel()
+	c := newContract(t)
+	c.reconcile(spicedb.Desired{Accounts: sightAccounts(), DemoSessions: true})
+	c.reconcileFiefs(sightFiefs())
+	c.reconcileTheses(false)
+	c.checkSight(identity.Caller{Holder: identity.HolderDemoSession, ID: "d"}, identity.FiefSight{Accounts: setOf(sightAccounts())})
+	who := identity.Caller{Holder: identity.HolderScriptToken, ID: "0123456789abcdef"}
+	grant := []identity.Grant{viewerGrant(identity.GrantHolderScriptToken, who.ID, accountTarget("bonds"))}
+	thesis := identity.FiefRecord{Kind: identity.FiefRecordThesis, ID: "t2"}
+	for i, write := range []func(context.Context, []identity.Grant) error{c.syncer.Theses().ProjectGrants, c.syncer.Theses().UnprojectGrants} {
+		for range 2 {
+			if err := write(t.Context(), grant); err != nil {
+				t.Fatalf("writing the thesis grant: %v", err)
+			}
+		}
+		if got := c.sees(who, identity.FiefActionView, thesis); got != (i == 0) {
+			t.Errorf("the thesis is seen = %v, want %v", got, i == 0)
+		}
+	}
+}
+
+// reconcileTheses has the syncer write the thesis grants.
+func (c *contract) reconcileTheses(demo bool, grants ...identity.Grant) {
+	c.t.Helper()
+	err := c.syncer.ReconcileThesisGrants(c.t.Context(), demo, func(context.Context) ([]identity.Grant, error) { return grants, nil })
+	if err != nil {
+		c.t.Fatalf("ReconcileThesisGrants: %v", err)
+	}
+}
+
+// sees asks the authorizer whether who may do a on r.
+func (c *contract) sees(who identity.Caller, a identity.FiefAction, r identity.FiefRecord) bool {
+	c.t.Helper()
+	ok, err := c.authz.MayOnFief(c.t.Context(), who, a, r)
+	if err != nil {
+		c.t.Fatalf("MayOnFief: %v", err)
+	}
+	return ok
+}
+
+// checkSight checks what who, holding grants that cover sight, sees and changes of
+// every record of sightFiefs against the rule.
+func (c *contract) checkSight(who identity.Caller, sight identity.FiefSight) {
+	c.t.Helper()
+	for _, l := range sightFiefs() {
+		for _, r := range []identity.FiefRecord{{Kind: identity.FiefRecordFief, ID: l.ID}, {Kind: identity.FiefRecordThesis, ID: l.Thesis}} {
+			for _, a := range []identity.FiefAction{identity.FiefActionChange, identity.FiefActionView, identity.FiefActionViewThesis} {
+				if got, want := c.sees(who, a, r), l.MayOnFief(who, sight, a, r); got != want {
+					c.t.Errorf("SpiceDB: %s seeing %v may %s %v = %v, the rule says %v", who.Holder, sight, a, r, got, want)
+				}
+			}
+		}
+	}
 }

@@ -1182,3 +1182,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a31bcfc6d52f
+  - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-fiefs-authorizer-mayonfief
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:13:45.295Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5e323fe7a2a
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-fiefs-authorizer-mayonfief
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T19:13:45.340Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d41a860ecf2

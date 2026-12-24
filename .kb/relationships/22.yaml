@@ -1357,3 +1357,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-67508195595a
+  - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-thesisgrants-thesissyncer-unprojectgrants
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:12:56.146Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9316f5170ed1
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-thesisgrants-thesissyncer-unprojectgrants
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T19:12:56.175Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-418e7ec60aa4

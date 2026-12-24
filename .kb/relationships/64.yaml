@@ -1455,3 +1455,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-12764fc9429b
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-fiefs-fiefreader
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:08:18.266Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8b7b5b01ec5
+  - type: implements
+    from: SYM-rights-internal-identity-app-fiefs-fiefreader
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T19:08:18.313Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f79d91f33fe

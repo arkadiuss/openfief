@@ -1476,3 +1476,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fe7dc022db42
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fiefs-contract-test-contract-sees
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:12:28.710Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0bb3e8e9ad2

@@ -1294,3 +1294,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d985a5ce0e53
+  - type: covered_by
+    from: SYM-rights-internal-identity-postgres-thesisgrants-store-querytheses
+    to: TEST-identity-thesis-grants-postgres
+    created_at: 2026-12-24T19:33:31.223Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e042fdf43c4
+  - type: implements
+    from: SYM-rights-internal-identity-postgres-thesisgrants-store-querytheses
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T19:33:31.250Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f502d354d6b

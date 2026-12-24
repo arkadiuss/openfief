@@ -114,13 +114,13 @@ func TestFiefsAreProjected(t *testing.T) {
 		t.Errorf("ReconcileFiefs = %v, want ErrInvalidFief", err)
 	}
 	held("nothing changed", "account:a#household@household:home", "fief:gone#agent@agent:agent-one")
-	fiefs := loadFiefs(nil, identity.FiefLinks{ID: "f1", Agent: "agent-one", Thesis: "t1"}, identity.FiefLinks{ID: "f 2", Thesis: "t1"})
+	fiefs := loadFiefs(nil, identity.FiefLinks{ID: "f1", Agent: "agent-one", Thesis: "t1", Account: "a"}, identity.FiefLinks{ID: "f 2", Thesis: "t1"})
 	for range 2 {
 		if err := s.ReconcileFiefs(t.Context(), fiefs); err != nil {
 			t.Fatal(err)
 		}
 	}
-	held("reconciled", "account:a#household@household:home", "fief:f1#agent@agent:agent-one", "fief:f1#household@household:home",
+	held("reconciled", "account:a#household@household:home", "fief:f1#account@account:a", "fief:f1#agent@agent:agent-one", "fief:f1#household@household:home",
 		"fief:f=202#household@household:home", "thesis:t1#fief@fief:f1", "thesis:t1#fief@fief:f=202")
 	if len(spice.writes) != 1 {
 		t.Errorf("%d writes, want one: the second time nothing is left to do", len(spice.writes))
@@ -131,5 +131,53 @@ func TestFiefsAreProjected(t *testing.T) {
 	spice.err = errSpiceDB
 	if err := s.PlaceFief(t.Context(), identity.FiefLinks{ID: "f1", Thesis: "t1"}); err == nil {
 		t.Error("PlaceFief = nil with SpiceDB down")
+	}
+}
+
+// TestThesisGrantsAreProjected checks the relationships of the thesis grants: of
+// their own relations, with the demo's sessions' one only when they exist, and that
+// neither they nor their reconcile touch an account's grant.
+func TestThesisGrantsAreProjected(t *testing.T) {
+	t.Parallel()
+	viewer := spicedb.Tuple{Resource: "account:a", Relation: "viewer", Subject: "view_plugin:ui"}
+	spice := &fake{tuples: []spicedb.Tuple{viewer, {Resource: "sleeve:s", Relation: "thesis_viewer", Subject: "view_plugin:gone"}}}
+	s := spicedb.NewSyncer(spice)
+	ui := identity.GrantHolder{Kind: identity.GrantHolderViewPlugin, ID: "ui"}
+	grants := []identity.Grant{
+		{Holder: ui, Target: identity.GrantTarget{Kind: identity.GrantTargetAccount, ID: "a"}},
+		{Holder: ui, Target: identity.GrantTarget{Kind: identity.GrantTargetSleeve, ID: "s"}},
+		{Holder: ui, Target: identity.Household()},
+	}
+	load := func(err error) func(context.Context) ([]identity.Grant, error) {
+		return func(context.Context) ([]identity.Grant, error) { return grants, err }
+	}
+	held := func(step string, want ...string) {
+		t.Helper()
+		if diff := cmp.Diff(want, spice.held()); diff != "" {
+			t.Errorf("%s (-want +got):\n%s", step, diff)
+		}
+	}
+	if err := s.ReconcileThesisGrants(t.Context(), true, load(errSpiceDB)); !errors.Is(err, errSpiceDB) {
+		t.Errorf("ReconcileThesisGrants = %v, want the load's error", err)
+	}
+	if err := s.ReconcileThesisGrants(t.Context(), true, load(nil)); err != nil {
+		t.Fatal(err)
+	}
+	held("reconciled", "account:a#thesis_viewer@view_plugin:ui", "account:a#viewer@view_plugin:ui",
+		"household:home#thesis_reader@demo_session:*", "household:home#thesis_reader@view_plugin:ui", "sleeve:s#thesis_viewer@view_plugin:ui")
+	if err := s.Theses().UnprojectGrants(t.Context(), grants); err != nil {
+		t.Fatal(err)
+	}
+	held("ended", "account:a#viewer@view_plugin:ui", "household:home#thesis_reader@demo_session:*")
+	if err := s.Theses().ProjectGrants(t.Context(), grants[:1]); err != nil {
+		t.Fatal(err)
+	}
+	grants = nil
+	if err := s.ReconcileThesisGrants(t.Context(), false, load(nil)); err != nil {
+		t.Fatal(err)
+	}
+	held("nothing given, no demo", "account:a#viewer@view_plugin:ui")
+	if err := s.Theses().ProjectGrants(t.Context(), []identity.Grant{{}}); err == nil {
+		t.Error("ProjectGrants wrote a grant of nothing")
 	}
 }

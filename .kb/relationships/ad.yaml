@@ -1784,3 +1784,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-23d74a0e7335
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-fiefs-test-testpolicyshowsfiefsbytheirtwogrants
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:08:39.624Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85a659b44860
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-fiefs-grantpolicy-mayonfief
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:13:34.531Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fdab1e6d373
+  - type: implements
+    from: SYM-rights-internal-identity-app-fiefs-grantpolicy-mayonfief
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T19:13:34.575Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e0d16a98437

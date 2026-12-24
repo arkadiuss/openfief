@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 
 	"github.com/arkadiuss/openfief/internal/identity"
 )
@@ -53,6 +54,13 @@ func FiefRights(a Authorizer) FiefAuthorizer { //nolint:ireturn // the authorize
 	return noFiefs{}
 }
 
+// FiefReader reads what the fiefs context holds of the fiefs, for the policy.
+type FiefReader interface {
+	// FiefsHolding returns the fiefs that r is, or is the thesis of; none when
+	// there is no such record.
+	FiefsHolding(ctx context.Context, r identity.FiefRecord) ([]identity.FiefLinks, error)
+}
+
 // noFiefs is the FiefAuthorizer that refuses everything.
 type noFiefs struct{}
 
@@ -77,11 +85,50 @@ func (*GrantPolicy) AgentMayAct(context.Context, identity.AgentID, identity.Fief
 	return false, ErrAgentsNeedSpiceDB
 }
 
-// MayOnFief implements FiefAuthorizer: the owner changes every fief and thesis,
-// as under SpiceDB, and nobody else changes one.
-func (*GrantPolicy) MayOnFief(_ context.Context, c identity.Caller, a identity.FiefAction, r identity.FiefRecord) (bool, error) {
+// WithFiefs returns p saying who sees and changes the fiefs that fiefs reads,
+// with the thesis grants read from theses. Without it nobody does either.
+func (p *GrantPolicy) WithFiefs(fiefs FiefReader, theses GrantReader) *GrantPolicy {
+	out := *p
+	out.fiefs, out.theses = fiefs, theses
+	return &out
+}
+
+// MayOnFief implements FiefAuthorizer, as identity.FiefLinks.MayOnFief says and
+// SpiceDB answers.
+func (p *GrantPolicy) MayOnFief(ctx context.Context, c identity.Caller, a identity.FiefAction, r identity.FiefRecord) (bool, error) {
 	if err := r.Validate(); err != nil {
 		return false, fmt.Errorf("authorizing %s of a fief: %w", a, err)
 	}
-	return c.Holder == identity.HolderOwner && a == identity.FiefActionChange, nil
+	if p.fiefs == nil || p.theses == nil {
+		return false, ErrNoFiefRights
+	}
+	sight, err := p.sight(ctx, c, a, r)
+	if err != nil {
+		return false, err
+	}
+	links, err := p.fiefs.FiefsHolding(ctx, r)
+	if err != nil {
+		return false, fmt.Errorf("reading the fief to authorize: %w", err)
+	}
+	return slices.ContainsFunc(links, func(l identity.FiefLinks) bool { return l.MayOnFief(c, sight, a, r) }), nil
+}
+
+// sight returns the accounts the grants that a on r follows cover for c. The
+// owner needs none, and a demo's sessions see every account and thesis.
+func (p *GrantPolicy) sight(ctx context.Context, c identity.Caller, a identity.FiefAction, r identity.FiefRecord) (identity.FiefSight, error) {
+	if a == identity.FiefActionChange || c.Holder == identity.HolderOwner {
+		return identity.FiefSight{}, nil
+	}
+	grants := p.grants
+	if a.NeedsThesisGrant(r) {
+		grants = p.theses
+	}
+	accounts, err := NewGrantPolicy(grants, p.cover).ActableAccounts(ctx, c, identity.ActionView)
+	if err != nil {
+		return identity.FiefSight{}, err
+	}
+	if a.NeedsThesisGrant(r) {
+		return identity.FiefSight{Theses: accounts}, nil
+	}
+	return identity.FiefSight{Accounts: accounts}, nil
 }

@@ -2,6 +2,7 @@ package identity_test
 
 import (
 	"errors"
+	"slices"
 	"strings"
 	"testing"
 
@@ -57,10 +58,10 @@ func TestMayOnFiefChange(t *testing.T) {
 	for _, h := range []identity.Holder{0, identity.HolderOwner, identity.HolderScriptToken, identity.HolderViewPlugin, identity.HolderDemoSession, identity.HolderViewer} {
 		for _, r := range []identity.FiefRecord{fiefRecord("f1"), thesisRecord("t1"), fiefRecord("f2"), thesisRecord("t2")} {
 			want := h == identity.HolderOwner && ownFief().Holds(r)
-			if got := ownFief().MayOnFief(identity.Caller{Holder: h, ID: "x"}, identity.FiefActionChange, r); got != want {
+			if got := ownFief().MayOnFief(identity.Caller{Holder: h, ID: "x"}, everything(), identity.FiefActionChange, r); got != want {
 				t.Errorf("%s may change %v = %v, want %v", h, r, got, want)
 			}
-			if ownFief().MayOnFief(identity.Caller{Holder: h, ID: "x"}, 0, r) {
+			if ownFief().MayOnFief(identity.Caller{Holder: h, ID: "x"}, everything(), 0, r) {
 				t.Errorf("%s may do no action on %v", h, r)
 			}
 		}
@@ -93,7 +94,58 @@ func TestFiefValidate(t *testing.T) {
 			t.Errorf("Validate(%+v) = %v, want ErrInvalidFief", bad, err)
 		}
 	}
-	if got := identity.FiefActionChange.String() + " " + identity.FiefAction(9).String(); got != "change FiefAction(9)" {
+	if got := identity.FiefActionChange.String() + " " + identity.FiefActionView.String() + " " + identity.FiefActionViewThesis.String() + " " + identity.FiefAction(9).String(); got != "change view view_thesis FiefAction(9)" {
 		t.Errorf("String = %q", got)
+	}
+}
+
+// everything is what a holder of both grants of ownFief's account sees.
+func everything() identity.FiefSight {
+	in := map[string]struct{}{"brokerage": {}}
+	return identity.FiefSight{Accounts: in, Theses: in}
+}
+
+// TestWhoSeesWhatOfAFief checks the two grants of a fief's account: its numbers
+// follow the account's, its thesis, reviews and feedback the theses' own, neither
+// gives the other, and a fief in no account is the owner's alone whatever is held.
+func TestWhoSeesWhatOfAFief(t *testing.T) {
+	t.Parallel()
+	in := map[string]struct{}{"brokerage": {}}
+	other := map[string]struct{}{"bonds": {}}
+	numbers := []bool{true, false, false}
+	theses := []bool{false, true, true}
+	all := []bool{true, true, true}
+	none := []bool{false, false, false}
+	reader := identity.Caller{Holder: identity.HolderViewer, ID: "x"}
+	fief, noAccount := ownFief(), ownFief()
+	fief.Account = "brokerage"
+	for name, tt := range map[string]struct {
+		links identity.FiefLinks
+		who   identity.Caller
+		sight identity.FiefSight
+		// want is the fief's numbers, its thesis, and the thesis itself.
+		want []bool
+	}{
+		"the owner":                     {fief, identity.Caller{Holder: identity.HolderOwner}, identity.FiefSight{}, all},
+		"the owner, no account":         {noAccount, identity.Caller{Holder: identity.HolderOwner}, identity.FiefSight{}, all},
+		"no grant":                      {fief, reader, identity.FiefSight{}, none},
+		"the account's grant":           {fief, reader, identity.FiefSight{Accounts: in}, numbers},
+		"the theses' grant":             {fief, reader, identity.FiefSight{Theses: in}, theses},
+		"both":                          {fief, reader, everything(), all},
+		"both, of another account":      {fief, reader, identity.FiefSight{Accounts: other, Theses: other}, none},
+		"both, and the fief has none":   {noAccount, reader, identity.FiefSight{Accounts: map[string]struct{}{"": {}}, Theses: map[string]struct{}{"": {}}}, none},
+		"nobody, whatever is said held": {fief, identity.Caller{}, everything(), none},
+	} {
+		got := []bool{
+			tt.links.MayOnFief(tt.who, tt.sight, identity.FiefActionView, identity.FiefRecord{Kind: identity.FiefRecordFief, ID: fief.ID}),
+			tt.links.MayOnFief(tt.who, tt.sight, identity.FiefActionViewThesis, identity.FiefRecord{Kind: identity.FiefRecordFief, ID: fief.ID}),
+			tt.links.MayOnFief(tt.who, tt.sight, identity.FiefActionView, identity.FiefRecord{Kind: identity.FiefRecordThesis, ID: fief.Thesis}),
+		}
+		if !slices.Equal(got, tt.want) {
+			t.Errorf("%s: sees the numbers, the thesis by the fief, the thesis = %v, want %v", name, got, tt.want)
+		}
+		if tt.links.MayOnFief(tt.who, tt.sight, identity.FiefActionView, identity.FiefRecord{Kind: identity.FiefRecordFief, ID: "another"}) {
+			t.Errorf("%s: sees another fief", name)
+		}
 	}
 }
