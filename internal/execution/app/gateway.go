@@ -162,6 +162,7 @@ type Freshness struct {
 	accounts Accounts
 	store    Comparisons
 	limit    time.Duration
+	patience execution.Patience
 	now      func() time.Time
 }
 
@@ -171,12 +172,13 @@ func NewFreshness(accounts Accounts, store Comparisons, params GatewayParams, no
 	if err := params.check(); err != nil {
 		return nil, err
 	}
-	return &Freshness{accounts: accounts, store: store, limit: params.Stale, now: now}, nil
+	return &Freshness{accounts: accounts, store: store, limit: params.Stale, patience: params.Patience, now: now}, nil
 }
 
 // Reconciled fails with ErrNotReconciled unless the last completed comparison of the
 // fief's account began no longer than GatewayParams.Stale ago, and found nothing of the
-// fief's that differs without an explanation. One that failed since changes nothing: it
+// fief's that differs without an explanation, or by now with none any more
+// (execution.Patience.Explains). One that failed since changes nothing: it
 // says no more than that none was completed. Another fief's difference is that fief's
 // alone. An account with no trading connection has no broker to be compared with, and
 // passes.
@@ -206,7 +208,7 @@ func (f *Freshness) check(last *Comparison, fief fiefs.ID) error {
 	}
 	for i := range last.Findings {
 		d := &last.Findings[i]
-		if d.Fief == fief && (d.Confirmed || !d.Kind.Explained()) {
+		if d.Fief == fief && (d.Confirmed || !f.patience.Explains(d, f.now())) {
 			return fmt.Errorf("%w: the fief's share differs", ErrNotReconciled)
 		}
 	}

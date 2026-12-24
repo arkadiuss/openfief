@@ -5,20 +5,20 @@ firmness: exploratory
 tags:
   - control-plane
   - decision:D-248
-semantic_text: A new intent is refused while the last completed reconciliation of its fief's account is older than a limit, or found a difference of the fief's that nothing explains; one that failed since doesn't count as completed; a cancel is never refused for it.
+semantic_text: A new intent is refused while the last completed reconciliation of its fief's account is older than a limit, or found a difference of the fief's that nothing explains, or one that has been there for longer than something on its way may take; one that failed since doesn't count as completed; a cancel is never refused for it.
 rationale: The gateway rejects every new intent while the reconciliation state is unavailable or stale (D-248), and it is stale once the last completed comparison is too old.
 origin:
   kind: agent
-  ref: Coordinator session's brief for the order gateway, fifth round, after the author approved the wording of D-282, D-286 and D-287, 2026-12-24
-  recorded_at: '2026-12-24T08:06:01.625Z'
+  ref: Coordinator session's brief for the order gateway, sixth round, after the fifth review and D-293, 2026-12-24
+  recorded_at: '2026-12-24T09:28:46.408Z'
 semantic_inventory:
-  - claim_key: CLAIM-5A77BAAF3D7248CB
-    claim_text: A new intent is refused while the last completed reconciliation of its fief's account is older than a limit, or found a difference of the fief's that nothing explains
+  - claim_key: CLAIM-C309A01FEA35BA58
+    claim_text: A new intent is refused while the last completed reconciliation of its fief's account is older than a limit, or found a difference of the fief's that nothing explains, or one that has been there for longer than something on its way may take
     role: descriptive
     status: missing
     span:
       start: 0
-      end: 166
+      end: 240
     subjects:
       - execution.fresh_reconciliation
   - claim_key: CLAIM-1174B10F1BEE03F3
@@ -26,8 +26,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 168
-      end: 216
+      start: 242
+      end: 290
     subjects:
       - execution.fresh_reconciliation
   - claim_key: CLAIM-F0F17009BD118540
@@ -35,21 +35,21 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 218
-      end: 250
+      start: 292
+      end: 324
     subjects:
       - execution.fresh_reconciliation
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 3bc80999a3756dc26120d58f50365c512cef2a97be35c5ee9ccc968caf908de8
+semantic_source_hash: 43d7d5a56dfb978c4d2e87b7b46833b2902eca81266078b9fde756d207aec4e4
 logic_claims:
-  - CLAIM-5A77BAAF3D7248CB
+  - CLAIM-C309A01FEA35BA58
   - CLAIM-1174B10F1BEE03F3
   - CLAIM-F0F17009BD118540
 id: REQ-execution-needs-fresh-reconciliation
 type: req
 ---
-A new intent is refused while the last completed reconciliation of its fief's account is older than a limit, or found a difference of the fief's that nothing explains; one that failed since doesn't count as completed; a cancel is never refused for it.
+A new intent is refused while the last completed reconciliation of its fief's account is older than a limit, or found a difference of the fief's that nothing explains, or one that has been there for longer than something on its way may take; one that failed since doesn't count as completed; a cancel is never refused for it.
 
 ## Context
 

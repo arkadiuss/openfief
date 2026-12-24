@@ -233,6 +233,34 @@ func TestLateFillIsExplainedForAWhile(t *testing.T) {
 	}
 }
 
+// TestLateFillIsUnexplainedInTheEnd holds a fill back for longer than one may take, while
+// the owner has set that a difference suspends much later: new intents are refused by then,
+// and the fief is still active.
+func TestLateFillIsUnexplainedInTheEnd(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	f.params.Patience.Confirm = 10 * time.Minute
+	f.replica = f.newReplica(t)
+	f.ledgerFixture.ledger = f.replica.ledger
+	f.trading(t, "fief-1")
+	_, err := f.conn.FillLate(f.placed(t, "buy-1", execution.SideBuy, 10), quantity(4))
+	noErr(t, "filling late", err)
+	f.clock.pass(time.Minute)
+	f.run(t)
+	f.wantFindings(t, "unreported_fill fief-1 0/4")
+	f.clock.pass(2*time.Minute - time.Second)
+	f.submit(t, "fief-1", "in time", execution.SideBuy, 1)
+	f.clock.pass(time.Second)
+	if _, err := f.replica.ledger.Submit(t.Context(), f.submission(t, "fief-1", "too late", execution.SideBuy, 1)); !errors.Is(err, executionapp.ErrUnavailable) {
+		t.Errorf("an intent once nothing on its way explains the difference: %v, want ErrUnavailable", err)
+	}
+	f.run(t)
+	f.wantFief(t, "fief-1", fiefs.StateActive, "")
+	f.conn.Release()
+	f.runFor(t, time.Minute)
+	f.submit(t, "fief-1", "after it came", execution.SideBuy, 1)
+}
+
 // TestOverReportedCancelWaitsForTheCorrection has a cancel confirmed with more
 // filled than was, which suspends the fief unless it is corrected in time, and
 // releases nothing on its own.

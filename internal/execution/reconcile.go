@@ -432,6 +432,13 @@ func (p Patience) Counts(f *Finding, at time.Time) bool {
 	return at.Sub(f.Since) >= wait
 }
 
+// Explains says whether something on its way may still explain the finding at the time at:
+// it is of such a kind and hasn't been there for InFlight. After that it is a difference
+// like any other.
+func (p Patience) Explains(f *Finding, at time.Time) bool {
+	return f.Kind.Explained() && at.Sub(f.Since) < p.InFlight
+}
+
 // Finding is a difference a comparison found: since when it has been there (key), and whether it is confirmed, which suspends its fief.
 type Finding struct {
 	Difference
