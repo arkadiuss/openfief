@@ -21,7 +21,18 @@ var _ app.Store = (*Store)(nil)
 // Store keeps the fiefs in the fiefs schema. It implements app.Store.
 type Store struct {
 	db DB
+	// kills is what the transactions of a kill begin on, db unless WithKillPool.
+	kills DB
 }
+
+// Option sets up a Store.
+type Option func(*Store)
+
+// WithKillPool has the transactions of a kill (InTxWithin) begin on kills, a pool
+// that nothing else uses: changes that wait and hold every connection of the
+// others' then keep no kill from being recorded. Its statements join them as they
+// join db's.
+func WithKillPool(kills DB) Option { return func(s *Store) { s.kills = kills } }
 
 // DB is what Store runs its statements on: a pool that joins the transaction a
 // context carries, as the core's does. A bare *pgxpool.Pool isn't one, since a
@@ -36,7 +47,20 @@ type DB interface {
 }
 
 // New returns the store over db. Run Migrate first.
-func New(db DB) *Store { return &Store{db: db} }
+func New(db DB, opts ...Option) *Store {
+	s := &Store{db: db, kills: db}
+	for _, set := range opts {
+		set(s)
+	}
+	return s
+}
+
+// lockWait is how long a change waits for a lock before it fails with
+// app.ErrBusy: until then it holds a connection of the pool, and any lock it has.
+const lockWait = 10 * time.Second
+
+// lockNotAvailable is the SQLSTATE of a statement that waited for a lock too long.
+const lockNotAvailable = "55P03"
 
 // uniqueViolation is the SQLSTATE of a key that is taken.
 const uniqueViolation = "23505"
@@ -64,21 +88,29 @@ func asCorrupt(err error) error {
 }
 
 // InTx runs fn in one transaction, which every store on the same DB joins
-// through the context it hands on. Inside another one it is a savepoint.
+// through the context it hands on. Inside another one it is a savepoint. No
+// statement waits longer than lockWait for a lock, unless the connection or the
+// transaction around it says how long already.
 func (s *Store) InTx(ctx context.Context, fn func(ctx context.Context) error) error {
-	err := pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error { return fn(s.db.Join(ctx, tx)) })
-	if err != nil {
-		return fmt.Errorf("in one transaction: %w", err)
-	}
-	return nil
+	return s.inTx(ctx, s.db, func(ctx context.Context) error {
+		_, err := s.db.Exec(ctx, "SELECT set_config('lock_timeout', $1, true) WHERE current_setting('lock_timeout') = '0'", milliseconds(lockWait))
+		if err != nil {
+			return fmt.Errorf("setting the timeout: %w", err)
+		}
+		return fn(ctx)
+	})
 }
 
+// milliseconds returns d as PostgreSQL's timeouts take it.
+func milliseconds(d time.Duration) string { return strconv.FormatInt(d.Milliseconds(), 10) }
+
 // InTxWithin is InTx with no statement waiting longer than wait for a lock, and
-// none taking longer than all, whatever the connection's own timeouts say.
+// none taking longer than all, whatever the connection's own timeouts say. It
+// begins on the kills' own pool (WithKillPool).
 func (s *Store) InTxWithin(ctx context.Context, wait, all time.Duration, fn func(ctx context.Context) error) error {
-	return s.InTx(ctx, func(ctx context.Context) error {
+	return s.inTx(ctx, s.kills, func(ctx context.Context) error {
 		_, err := s.db.Exec(ctx, "SELECT set_config('lock_timeout', $1, true), set_config('statement_timeout', $2, true)",
-			strconv.FormatInt(wait.Milliseconds(), 10), strconv.FormatInt(all.Milliseconds(), 10))
+			milliseconds(wait), milliseconds(all))
 		if err != nil {
 			return fmt.Errorf("setting the timeouts: %w", err)
 		}
@@ -213,4 +245,17 @@ func (s *Store) InScope(ctx context.Context, scope app.Scope) ([]fiefs.ID, error
 		return nil, fmt.Errorf("listing the fiefs in scope: %w", err)
 	}
 	return ids, nil
+}
+
+// inTx runs fn in one transaction begun on db, or a savepoint of the one ctx
+// carries.
+func (s *Store) inTx(ctx context.Context, db DB, fn func(ctx context.Context) error) error {
+	err := pgx.BeginFunc(ctx, db, func(tx pgx.Tx) error { return fn(db.Join(ctx, tx)) })
+	if pgErr, ok := errors.AsType[*pgconn.PgError](err); ok && pgErr.Code == lockNotAvailable && !errors.Is(err, app.ErrBusy) {
+		err = fmt.Errorf("%w: %w", app.ErrBusy, err)
+	}
+	if err != nil {
+		return fmt.Errorf("in one transaction: %w", err)
+	}
+	return nil
 }

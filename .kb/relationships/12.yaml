@@ -1231,3 +1231,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-58afd367cd6b
+  - type: implements
+    from: SYM-m1-fiefs-postgres-store-milliseconds
+    to: REQ-execution-kill-recorded-first
+    created_at: 2026-12-24T01:30:10.423Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4592464d934
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-store-milliseconds
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T01:30:10.450Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b20ff02a93a

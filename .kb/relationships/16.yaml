@@ -1336,3 +1336,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-337d2720017c
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-killsteps-test-go-ledgerfixture-until
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T01:44:00.729Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4d9ebd256e6

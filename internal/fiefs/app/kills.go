@@ -156,7 +156,8 @@ type Kills interface {
 	// or approved.
 	FinishKills(ctx context.Context, scope Scope, ids []KillID) error
 	// ClearKill ends the kill c.Seen and those that stood when it was recorded, and
-	// says whether it did: false for a c stored before. It fails with ErrKillChanged
+	// says whether it did: false for a c stored before, which fails with
+	// ErrApprovalSpent while another kill of the scope stands. It fails with ErrKillChanged
 	// when c.Seen isn't the newest kill standing, with ErrKillUnfinished when it
 	// isn't finished, and with ErrApprovalUsed when the approval cleared another.
 	ClearKill(ctx context.Context, c *KillClear) (bool, error)

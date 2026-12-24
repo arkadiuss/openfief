@@ -245,9 +245,6 @@ func TestBookedFillIsNotKeptAgain(t *testing.T) {
 	if !again.Repeated || again.Unbooked != "" {
 		t.Errorf("a booked fill reported again left %+v (repeated: %t), want it repeated", again.Outcome, again.Repeated)
 	}
-	if _, err = f.ledger.Fill(t.Context(), "buy-1", order, f.fillOf(t, "exec-held", 1)); !errors.Is(err, fiefsapp.ErrFillElsewhere) {
-		t.Errorf("a fill another order has: %v, want ErrFillElsewhere", err)
-	}
 	unfit := f.fillOf(t, "exec-2", 1)
 	unfit.Quantity = quantity(0)
 	if _, err = f.ledger.Fill(t.Context(), "buy-1", order, unfit); !errors.Is(err, execution.ErrInvalidFill) {
@@ -324,8 +321,8 @@ func TestKeptFillOnAnotherAccountIsKeptForThat(t *testing.T) {
 	}
 }
 
-// TestKeptFillAnotherOrderHasHoldsUpNoOther checks that a kept fill that was
-// booked to another order since is told each time, while the others are booked.
+// TestKeptFillAnotherOrderHasHoldsUpNoOther checks that a kept fill whose ID was
+// booked to another order since is kept for that, once, while the others are booked.
 func TestKeptFillAnotherOrderHasHoldsUpNoOther(t *testing.T) {
 	t.Parallel()
 	f := newLedgerFixture(t)
@@ -342,11 +339,13 @@ func TestKeptFillAnotherOrderHasHoldsUpNoOther(t *testing.T) {
 	_, err := f.fill(t, other, early)
 	noErr(t, "filling the other order", err)
 	f.exec(t, "UPDATE fiefs.fief SET reserved = reserved - 1 WHERE fief_id = 'fief-1'")
-	for n := range 2 {
-		got, err := f.ledger.BookKept(t.Context(), "fief-1")
-		if !errors.Is(err, fiefsapp.ErrFillElsewhere) || len(got) != 1-n {
-			t.Errorf("call %d booked %d fills: %v, want the other one booked once and ErrFillElsewhere each time", n, len(got), err)
-		}
+	got, err := f.ledger.BookKept(t.Context(), "fief-1")
+	noErr(t, "booking the kept fills", err)
+	if len(got) != 2 || got[0].Unbooked != executionapp.WhyTaken || got[1].Unbooked != "" || got[1].Repeated {
+		t.Errorf("the kept fills ended as %+v, want the first kept as taken and the second booked", got)
+	}
+	if again, err := f.ledger.BookKept(t.Context(), "fief-1"); len(again) != 0 || err != nil {
+		t.Errorf("booking again booked %d fills: %v, want none", len(again), err)
 	}
 }
 

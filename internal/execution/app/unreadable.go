@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"time"
 
 	"github.com/arkadiuss/openfief/internal/execution"
 	"github.com/arkadiuss/openfief/internal/fiefs"
@@ -23,6 +24,8 @@ func unreadable(err error) bool {
 // none of the order it was reported for, or empty when err is something else.
 func refusal(err error) Why {
 	switch {
+	case errors.Is(err, fiefsapp.ErrFillElsewhere):
+		return WhyTaken
 	case errors.Is(err, ErrOtherAccount):
 		return WhyOtherAccount
 	case errors.Is(err, execution.ErrInvalidOrder), errors.Is(err, execution.ErrInvalidFill), errors.Is(err, fiefs.ErrInvalidFill):
@@ -33,9 +36,7 @@ func refusal(err error) Why {
 
 // misreported says whether err is the report's own fault: no repair of the rows
 // makes it a fill of the order it names.
-func misreported(err error) bool {
-	return refusal(err) != "" || errors.Is(err, fiefsapp.ErrFillElsewhere)
-}
+func misreported(err error) bool { return refusal(err) != "" }
 
 // asDamage returns err, of booking a fill to rows that were read, as ErrCorrupt
 // unless the report is at fault: a fill is always booked (D-247), so rows that
@@ -60,8 +61,9 @@ func (l *BudgetLedger) keepAfter(
 }
 
 // keep keeps a fill of the intent id that wasn't booked, with its event, unless
-// it is booked or kept already (Store.KeepUnbooked). It holds the fief, unless the
-// intent is unknown, so that it never crosses a booking of the same fill.
+// it is booked or kept already (Store.KeepUnbooked). One whose execution ID another
+// order has is kept for that, whatever else is wrong with it. It holds the fief, unless
+// the intent is unknown, so that it never crosses a booking of the same fill.
 func (l *BudgetLedger) keep(ctx context.Context, why Why, fief fiefs.ID, id execution.IntentID, o *execution.Order, f *execution.Fill) (Booked, error) {
 	u := &UnbookedFill{Why: why, Order: *o, Fill: *f}
 	u.Intent.ID = id
@@ -79,8 +81,8 @@ func (l *BudgetLedger) keep(ctx context.Context, why Why, fief fiefs.ID, id exec
 		if err != nil {
 			return err
 		}
-		if kept, err = l.store.KeepUnbooked(ctx, u, at); err != nil || !kept {
-			return err //nolint:wrapcheck // wrapped below
+		if kept, err = l.storeKept(ctx, u, at); err != nil || !kept {
+			return err
 		}
 		e := u.event()
 		e.Fief, e.At = fief, at
@@ -96,8 +98,19 @@ func (l *BudgetLedger) keep(ctx context.Context, why Why, fief fiefs.ID, id exec
 	if !kept {
 		return Booked{Repeated: true}, nil
 	}
-	out.Unbooked = why
+	out.Unbooked = u.Why
 	return Booked{Outcome: out}, nil
+}
+
+// storeKept stores the kept fill u, as WhyTaken when another order has its execution
+// ID, and says whether it did (Store.KeepUnbooked).
+func (l *BudgetLedger) storeKept(ctx context.Context, u *UnbookedFill, at time.Time) (bool, error) {
+	kept, err := l.store.KeepUnbooked(ctx, u, at)
+	if errors.Is(err, fiefsapp.ErrFillElsewhere) {
+		u.Why = WhyTaken
+		kept, err = l.store.KeepUnbooked(ctx, u, at)
+	}
+	return kept, err //nolint:wrapcheck // the caller says what failed
 }
 
 // stopActive suspends the fief, which the caller holds, if it is active: a fill of
@@ -170,30 +183,46 @@ type KeptFill struct {
 //
 // It stops at the first fill whose rows still can't be read (ErrCorrupt or
 // fiefsapp.ErrCorrupt) or whose storage fails, so that no later fill overtakes
-// it, and may be called again. One that another order has by now stays kept: the
-// others are booked, and the error says so for each. The caller calls it as soon
-// as the rows are repaired, before the fief's orders are settled or it is handed
-// over.
+// it, and may be called again. The caller calls it as soon as the rows are repaired:
+// until then the fief's orders aren't settled, nor is it approved again or handed
+// over (ErrFillKept).
 func (l *BudgetLedger) BookKept(ctx context.Context, fief fiefs.ID) ([]KeptFill, error) {
 	kept, err := l.store.Unreadable(ctx, fief)
 	if err != nil {
 		return nil, fmt.Errorf("reading the kept fills: %w", err)
 	}
-	var (
-		out    []KeptFill
-		failed []error
-	)
+	var out []KeptFill
 	for i := range kept {
 		u := &kept[i]
 		booked, err := l.bookOrRefuse(ctx, fief, u.Intent.ID, &u.Order, &u.Fill)
-		if err == nil {
-			out = append(out, KeptFill{Booked: booked, Intent: u.Intent.ID, Fill: u.Fill.ID})
-			continue
+		if err != nil {
+			return out, fmt.Errorf("booking the kept fill %s: %w", u.Fill.ID, err)
 		}
-		failed = append(failed, fmt.Errorf("booking the kept fill %s: %w", u.Fill.ID, err))
-		if !misreported(err) {
-			break
+		out = append(out, KeptFill{Booked: booked, Intent: u.Intent.ID, Fill: u.Fill.ID})
+	}
+	return out, nil
+}
+
+// noneKept fails with ErrFillKept while a fill that concerns says matters is kept of
+// the fief's orders and isn't in its books. The caller holds the fief.
+func (l *BudgetLedger) noneKept(ctx context.Context, fief fiefs.ID, concerns func(*KeptName) bool) error {
+	kept, err := l.store.Unresolved(ctx, fief)
+	if err != nil {
+		return fmt.Errorf("reading the kept fills: %w", err)
+	}
+	for i := range kept {
+		if concerns(&kept[i]) {
+			return fmt.Errorf("%w: %s", ErrFillKept, kept[i].Fill)
 		}
 	}
-	return out, errors.Join(failed...)
+	return nil
+}
+
+// anyKept has every kept fill matter: which holding or cost of the fief is wrong
+// isn't known.
+func anyKept(*KeptName) bool { return true }
+
+// names says whether the report of the kept fill k named p's intent or its order.
+func (p *Placed) names(k *KeptName) bool {
+	return k.Intent == p.Intent.ID || (k.Order != "" && k.Order == p.Order.BrokerID)
 }

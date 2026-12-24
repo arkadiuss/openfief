@@ -86,9 +86,10 @@ func (s *Fiefs) Get(ctx context.Context, id fiefs.ID) (Record, error) {
 // kill stands over the fief it fails with ErrKilled, also for an approval that
 // was under way when the kill began (D-275).
 //
-// An approval is used once (D-276): the same terms on it again change nothing,
-// also once the fief is closed or its approval voided, and anything else on it
-// fails with ErrApprovalUsed.
+// An approval is used once (D-276): the same terms on it again change nothing, and
+// fail with ErrApprovalSpent once they no longer hold, as when a kill voided the
+// approval or the fief is stopped or closed. Anything else on it fails with
+// ErrApprovalUsed.
 func (s *Fiefs) Approve(ctx context.Context, id fiefs.ID, terms *fiefs.Terms) error {
 	d := &Decision{
 		Event: fiefs.EventApprove, Approval: terms.Approval, Connection: terms.Account,
@@ -338,9 +339,9 @@ func (s *Fiefs) kills(ctx context.Context, id fiefs.ID, event string) (Standing,
 	return kills, nil
 }
 
-// repeated says whether the decision d on the fief, which the caller holds, is
+// repeated says whether the decision d on the fief f, which the caller holds, is
 // stored already (Decision.Repeats).
-func (s *Fiefs) repeated(ctx context.Context, id fiefs.ID, d *Decision) (bool, error) {
+func (s *Fiefs) repeated(ctx context.Context, f *fiefs.Fief, d *Decision) (bool, error) {
 	if d == nil || d.Approval == "" {
 		return false, nil
 	}
@@ -348,7 +349,7 @@ func (s *Fiefs) repeated(ctx context.Context, id fiefs.ID, d *Decision) (bool, e
 	if err != nil {
 		return false, fmt.Errorf("reading what the approval decided: %w", err)
 	}
-	return d.Repeats(id, stored)
+	return d.Repeats(f, stored)
 }
 
 // now returns the database's time.
@@ -371,7 +372,7 @@ func (s *Fiefs) apply(ctx context.Context, id fiefs.ID, e *Event, d *Decision, c
 	if err != nil {
 		return fmt.Errorf("locking the fief: %w", err)
 	}
-	if done, bad := s.repeated(ctx, id, d); done || bad != nil {
+	if done, bad := s.repeated(ctx, &r.Fief, d); done || bad != nil {
 		return bad
 	}
 	next, value, err := change(ctx, &r)

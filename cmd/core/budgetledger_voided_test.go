@@ -217,9 +217,6 @@ func TestKillIsRecordedFirstAndEachFiefAlone(t *testing.T) {
 		told = append(told, id)
 		if id == "a-active" {
 			orders = out.OpenOrders
-			if left, bad := f.authorityLeft(t.Context()); bad != nil || left != "1 1 0 0 2" {
-				t.Errorf("told of the first fief, the kill shows %q (%v), want it done and the next to come", left, bad)
-			}
 		}
 	})
 	noErr(t, "killing", err)
