@@ -335,7 +335,8 @@ func (a *Auth) approvalRefused(ctx context.Context, s *identity.Session, id iden
 // approvalSpent returns what became of the approval id after err, for which its
 // good signature signed was dropped: err, after entering in the audit log that the
 // signature was spent and changed nothing. The entry is written even when the
-// owner's browser gave up.
+// owner's browser gave up. It waits for no longer than ownerPatience on any path, also
+// for whoever writes to the audit log at that moment (LongestTaking).
 //
 // But err may be that the database's answer to the commit got lost, and the
 // approval stands. So the approval is read back first, once whatever is still
@@ -344,9 +345,9 @@ func (a *Auth) approvalRefused(ctx context.Context, s *identity.Session, id iden
 func (a *Auth) approvalSpent(ctx context.Context, s *identity.Session, id identity.ApprovalID, signed *signedApproval, err error) (FinishedApproval, error) {
 	ctx = context.WithoutCancel(ctx)
 	var given *identity.Approval
-	auditErr := within(ctx, a.store, func(ctx context.Context) error {
+	auditErr := a.briefly(ctx, func(ctx context.Context) error {
 		if !errors.Is(err, ErrTakerTimeout) { // that one is never kept, and its transaction may hold the approval still
-			stored, readErr := a.holdBriefly(ctx, id)
+			stored, readErr := a.hold(ctx, id)
 			if readErr != nil {
 				return readErr
 			}
@@ -366,12 +367,8 @@ func (a *Auth) approvalSpent(ctx context.Context, s *identity.Session, id identi
 	return FinishedApproval{}, err
 }
 
-// holdBriefly returns the approval id, held until the transaction ctx carries
-// ends, waiting for no longer than the owner does for a context.
-func (a *Auth) holdBriefly(ctx context.Context, id identity.ApprovalID) (identity.Approval, error) {
-	if err := a.store.LimitTransaction(ctx, ownerPatience); err != nil {
-		return identity.Approval{}, fmt.Errorf("limiting the transaction: %w", err)
-	}
+// hold returns the approval id, held until the transaction ctx carries ends.
+func (a *Auth) hold(ctx context.Context, id identity.ApprovalID) (identity.Approval, error) {
 	stored, err := a.store.HoldApproval(ctx, id)
 	if err != nil {
 		return identity.Approval{}, fmt.Errorf("reading approval %s back: %w", id, err)

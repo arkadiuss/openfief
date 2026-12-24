@@ -104,6 +104,8 @@ type fakeApprovals struct {
 	// of a request GetApproval fails for.
 	silent bool
 	unread string
+	// stuck has GetApproval answer nothing, and late a take-back come too late.
+	stuck, late bool
 	// notTaken has a good signature leave the request open.
 	notTaken *identityv1.ApprovalNotTaken
 	// calls are the methods called with their request's ID.
@@ -131,7 +133,7 @@ func (f *fakeApprovals) ListApprovals(_ context.Context, r *connect.Request[iden
 	return connect.NewResponse(out), nil
 }
 
-func (f *fakeApprovals) GetApproval(_ context.Context, r *connect.Request[identityv1.GetApprovalRequest]) (*connect.Response[identityv1.GetApprovalResponse], error) {
+func (f *fakeApprovals) GetApproval(ctx context.Context, r *connect.Request[identityv1.GetApprovalRequest]) (*connect.Response[identityv1.GetApprovalResponse], error) {
 	if err := f.enter(r.Header().Get("Authorization"), r.Msg.GetSessionToken(), "get", r.Msg.GetApprovalId()); err != nil {
 		return nil, err
 	}
@@ -141,6 +143,12 @@ func (f *fakeApprovals) GetApproval(_ context.Context, r *connect.Request[identi
 	}
 	f.mu.Lock()
 	defer f.mu.Unlock()
+	if f.stuck {
+		f.mu.Unlock()
+		<-ctx.Done()
+		f.mu.Lock()
+		return nil, codeErr(connect.CodeDeadlineExceeded, nil)
+	}
 	if f.unread == r.Msg.GetApprovalId() {
 		return nil, codeErr(connect.CodeInternal, nil)
 	}
@@ -203,6 +211,9 @@ func (f *fakeApprovals) DenyApproval(_ context.Context, r *connect.Request[ident
 func (f *fakeApprovals) WithdrawApproval(_ context.Context, r *connect.Request[identityv1.WithdrawApprovalRequest]) (*connect.Response[identityv1.WithdrawApprovalResponse], error) {
 	if err := f.enter(r.Header().Get("Authorization"), r.Msg.GetSessionToken(), "withdraw", r.Msg.GetApprovalId()); err != nil {
 		return nil, err
+	}
+	if f.late {
+		return nil, codeErr(connect.CodeFailedPrecondition, errNotOpen)
 	}
 	a, err := f.move(r.Msg.GetApprovalId(), identityv1.ApprovalState_APPROVAL_STATE_APPROVED, identityv1.ApprovalState_APPROVAL_STATE_WITHDRAWN)
 	if err != nil {
@@ -271,6 +282,13 @@ func newApprovalsHarness(t *testing.T, requests ...*identityv1.GetApprovalRespon
 	})
 	h.approvals.served, h.approvals.requests = true, requests
 	return h
+}
+
+// reads returns how many requests were read.
+func (f *fakeApprovals) reads() int {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	return len(slices.DeleteFunc(slices.Clone(f.calls), func(c string) bool { return c[:4] != "get " }))
 }
 
 // decisions returns the calls that decide something, or start to.

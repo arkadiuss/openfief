@@ -1413,3 +1413,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4919aa7a40c1
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-reads
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T14:08:35.084Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b1ce36f797a

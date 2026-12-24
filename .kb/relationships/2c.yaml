@@ -1588,3 +1588,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e6c5493ecf35
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-hold
+    to: TEST-identity-approval-taker-limit-postgres
+    created_at: 2026-12-24T14:07:58.900Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-040dbf4e990f
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-hold
+    to: REQ-identity-approval-taker-limit
+    created_at: 2026-12-24T14:07:58.987Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c03ce1d555f

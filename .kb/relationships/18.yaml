@@ -1630,3 +1630,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-90e63e5ffc9b
+  - type: covered_by
+    from: SYM-approval-views-ui-approvalview-fieldsreadwhole
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T14:06:47.954Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a9806048523
+  - type: implements
+    from: SYM-approval-views-ui-approvalview-fieldsreadwhole
+    to: REQ-ui-approval-content-reencoded
+    created_at: 2026-12-24T14:06:48.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9bed624de087

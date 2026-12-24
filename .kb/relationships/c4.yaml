@@ -1518,3 +1518,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f7f6efc3c144
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-test-refusedasvalue
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T14:07:15.146Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f33a36f4111f
