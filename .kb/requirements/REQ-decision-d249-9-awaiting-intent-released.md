@@ -1,6 +1,6 @@
 ---
 title: An intent awaiting the owner is released when it is denied by the owner or by a rule, expired or killed.
-status: open
+status: closed
 firmness: firm
 required_evidence: asserted
 text_ref: design-decisions:D-249#9
