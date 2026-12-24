@@ -1364,3 +1364,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b321cc58a869
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-fits
+    to: REQ-decision-d238-2-leases-within-the-sleeves-cash
+    created_at: 2026-12-24T12:25:14.734Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89a06364cced

@@ -1343,3 +1343,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-28bd37a0afa7
+  - type: specified_by
+    from: REQ-decision-d285-2-account-holds-any-number-of-fiefs
+    to: SCEN-fiefs-account-cash
+    created_at: 2026-12-24T12:24:17.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-552d2a4fe5b2
