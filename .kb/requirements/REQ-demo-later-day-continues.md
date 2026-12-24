@@ -56,6 +56,10 @@ Loading the same seed and day's dataset into a demo database again must change n
 
 A deploy runs the loader again on a later day with nothing changed. That is no error now that a later day has the same past prices and only adds some. This requirement is exploratory: it records how the implementation reads the decisions its tags name, for the author to confirm or change.
 
+## Why this changed
+
+On 2026-12-24 a deploy ran the demo's loader again on a later day with an unchanged image, and the Job logged six errors and failed though nothing was wrong. The two requirements this replaces refused any other day because a dataset of another day had other prices for the same past days, and another go-live. The prices now depend on the seed and the day alone, so a later day of the same seed and build only adds prices, and the ledger keeps the go-live it was loaded with. What they refused for another seed stays refused.
+
 ## Source
 
 Author decisions D-18, D-36, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's market, 2026-12-24.
