@@ -273826,6 +273826,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-compare-with-broker
       - type: implements
+        target: REQ-execution-lost-end
+      - type: implements
         target: REQ-execution-reconciled-with-broker
       - type: implements
         target: REQ-execution-shortage-lasts
@@ -277675,6 +277677,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-gateway-outages
+      - type: implements
+        target: REQ-execution-lost-end
       - type: implements
         target: REQ-execution-reconciled-with-broker
   - id: SYM-gateway-execution-app-reconciling-donein
@@ -287241,3 +287245,64 @@ symbols:
         target: TEST-core-gateway-held-orders
       - type: implements
         target: REQ-execution-routed-orders-wait
+  - id: SYM-gateway-cmd-core-gateway-outage-test-testwithdrawnorderisfreethoughnobodysaidso
+    title: TestWithdrawnOrderIsFreeThoughNobodySaidSo
+    status: active
+    sourceFile: cmd/core/gateway_outage_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, sixth round, after the fifth review and D-293, 2026-12-24
+      recorded_at: 2026-12-24T09:52:59.049Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-outages
+  - id: SYM-gateway-cmd-core-gateway-outage-test-gatewayfixture-wantreservedfor
+    title: gatewayFixture.wantReservedFor
+    status: active
+    sourceFile: cmd/core/gateway_outage_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, sixth round, after the fifth review and D-293, 2026-12-24
+      recorded_at: 2026-12-24T09:53:04.996Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-outages
+  - id: SYM-gateway-execution-reconcile-sent-compareend
+    title: Sent.compareEnd
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, sixth round, after the fifth review and D-293, 2026-12-24
+      recorded_at: 2026-12-24T09:53:10.894Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-lost-end
+  - id: SYM-gateway-execution-reconcile-patience-ends
+    title: Patience.Ends
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, sixth round, after the fifth review and D-293, 2026-12-24
+      recorded_at: 2026-12-24T09:53:16.714Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-lost-end
+  - id: SYM-gateway-execution-reconcile-test-testorderendsonitsownclock
+    title: TestOrderEndsOnItsOwnClock
+    status: active
+    sourceFile: internal/execution/reconcile_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, sixth round, after the fifth review and D-293, 2026-12-24
+      recorded_at: 2026-12-24T09:53:22.643Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-with-broker

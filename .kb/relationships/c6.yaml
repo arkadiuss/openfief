@@ -1343,3 +1343,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-26c4f39bf925
+  - type: implements
+    from: SYM-gateway-execution-reconcile-difference-key
+    to: REQ-execution-lost-end
+    created_at: 2026-12-24T09:52:55.808Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fec98b3f9954

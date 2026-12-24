@@ -2,6 +2,7 @@ package execution_test
 
 import (
 	"slices"
+	"strings"
 	"testing"
 	"time"
 
@@ -50,7 +51,6 @@ func TestCompareOrders(t *testing.T) {
 		"agree, filled":                  {booked: 10, change: done, state: filled, has: 10},
 		"agree, forgotten once done":     {booked: 10, change: done},
 		"filled more than booked":        {booked: 4, state: open, has: 6, want: execution.DiffUnreportedFill},
-		"filled whole and not booked":    {state: filled, has: 10, want: execution.DiffUnreportedFill},
 		"filled after the end":           {booked: 4, change: done, state: cancelled, has: 5, want: execution.DiffUnreportedFill},
 		"booked more than filled":        {booked: 6, state: open, has: 4, want: execution.DiffOverbooked},
 		"booked lately":                  {booked: 6, change: func(s *execution.Sent) { s.Late = units(2) }, state: open, has: 4},
@@ -102,6 +102,54 @@ func checkOrder(t *testing.T, s *execution.Sent, o *execution.ReportedOrder, wan
 	}
 	if match := s.Matches(f.Orders); match != (want == "" && !s.Open && !s.Recent && s.Late.IsZero()) {
 		t.Errorf("the order matches: %t", match)
+	}
+}
+
+// TestOrderEndsOnItsOwnClock follows an order whose fill never comes, which the broker is
+// done with ten minutes later, and one of whose fills is booked after that: its end is
+// found besides the fill, and starts the time of its own then, which nothing booked
+// starts anew. The fill keeps its time too, though the order is ended meanwhile.
+func TestOrderEndsOnItsOwnClock(t *testing.T) {
+	t.Parallel()
+	at, patience := time.Date(2026, 12, 1, 12, 0, 0, 0, time.UTC), execution.Patience{Confirm: 30 * time.Minute, InFlight: 2 * time.Minute}
+	var before []execution.Finding
+	compare := func(after time.Duration, booked, pending int64, state execution.ReportedState) string {
+		s := sentOrder(t, booked)
+		s.Open, s.Pending, s.Changed = pending == 0, units(pending), at.Add(after)
+		b := &execution.Books{Sent: []execution.Sent{s}}
+		f := &execution.Figures{}
+		if state != "" {
+			f.Orders = append(f.Orders, atBroker(&s, state, 6))
+		}
+		found := execution.Compare(b, f)
+		now := at.Add(after)
+		before = execution.Judge(found, b.StillAbout(before, now, time.Second), 0, now, patience)
+		out := make([]string, 0, len(before))
+		for i := range before {
+			says := string(before[i].Kind) + " " + now.Sub(before[i].Since).String()
+			if patience.Ends(&before[i], now) {
+				says += " ends"
+			}
+			out = append(out, says)
+		}
+		return strings.Join(out, ", ")
+	}
+	for _, step := range []struct {
+		after           time.Duration
+		booked, pending int64
+		state           execution.ReportedState
+		want            string
+	}{
+		{0, 0, 0, execution.ReportedOpen, "unreported_fill 0s"},
+		{10 * time.Minute, 0, 0, execution.ReportedCancelled, "unreported_fill 10m0s, unreported_end 0s"},
+		{11 * time.Minute, 2, 0, execution.ReportedCancelled, "unreported_fill 0s, unreported_end 1m0s"},
+		{12 * time.Minute, 2, 0, execution.ReportedCancelled, "unreported_fill 1m0s, unreported_end 2m0s ends"},
+		{13 * time.Minute, 2, 4, execution.ReportedCancelled, "unreported_fill 2m0s"},
+		{14 * time.Minute, 2, 4, "", "missing_fill 3m0s"}, // The broker has forgotten the order.
+	} {
+		if got := compare(step.after, step.booked, step.pending, step.state); got != step.want {
+			t.Errorf("after %s: %q, want %q", step.after, got, step.want)
+		}
 	}
 }
 
@@ -238,11 +286,15 @@ func TestNothingSuspendsSoonerThanTheOwnerSet(t *testing.T) {
 	for _, kind := range execution.DifferenceKinds() {
 		found := []execution.Difference{{Kind: kind, Fief: "fief-1", Intent: "i"}}
 		first := execution.Judge(found, nil, 0, at, patience)
-		if execution.Judge(found, first, 0, at.Add(30*time.Minute-time.Second), patience)[0].Confirmed {
-			t.Errorf("%s counts before the 30 minutes are over", kind)
+		counts := 30 * time.Minute
+		if kind == execution.DiffUnreportedEnd { // The gateway ends that order by itself after InFlight.
+			counts = 32 * time.Minute
 		}
-		if !execution.Judge(found, first, 0, at.Add(30*time.Minute), patience)[0].Confirmed {
-			t.Errorf("%s doesn't count after 30 minutes", kind)
+		if execution.Judge(found, first, 0, at.Add(counts-time.Second), patience)[0].Confirmed {
+			t.Errorf("%s counts before %s are over", kind, counts)
+		}
+		if !execution.Judge(found, first, 0, at.Add(counts), patience)[0].Confirmed {
+			t.Errorf("%s doesn't count after %s", kind, counts)
 		}
 	}
 }
@@ -362,23 +414,24 @@ func TestStillAbout(t *testing.T) {
 	found := []execution.Finding{
 		{Difference: execution.Difference{Kind: execution.DiffUnknownOrder, Ref: "one"}},
 		{Difference: execution.Difference{Kind: execution.DiffStillOpen, Ref: "stray"}},
+		{Difference: execution.Difference{Kind: execution.DiffUnreportedEnd, Ref: "one"}},
 		{Difference: execution.Difference{Kind: execution.DiffMissingUnits}},
 	}
 	for name, tt := range map[string]struct {
 		changed time.Duration
 		want    int
 	}{
-		"long before":             {changed: -time.Hour, want: 3},
-		"before, on any clock":    {changed: -10 * time.Second, want: 3},
-		"since, on another clock": {changed: -9 * time.Second, want: 2},
-		"at the same time":        {want: 2},
-		"since":                   {changed: time.Second, want: 2},
+		"long before":             {changed: -time.Hour, want: 4},
+		"before, on any clock":    {changed: -10 * time.Second, want: 4},
+		"since, on another clock": {changed: -9 * time.Second, want: 3},
+		"at the same time":        {want: 3},
+		"since":                   {changed: time.Second, want: 3},
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
 			b := &execution.Books{Sent: []execution.Sent{{Ref: "one", Changed: then.Add(tt.changed)}}}
 			got := b.StillAbout(found, then, 10*time.Second)
-			if len(got) != tt.want || got[len(got)-1].Kind != execution.DiffMissingUnits || (got[0].Ref == "one") != (tt.want == 3) {
+			if len(got) != tt.want || got[len(got)-1].Kind != execution.DiffMissingUnits || (got[0].Ref == "one") != (tt.want == 4) {
 				t.Errorf("still about the orders: %+v, want %d", got, tt.want)
 			}
 		})

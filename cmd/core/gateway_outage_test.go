@@ -310,7 +310,7 @@ func TestOrderWhoseEventsAreLostIsFinished(t *testing.T) {
 		cancel bool
 		want   string
 	}{
-		"the end of a cancelled order": {lost: executionapp.EventCancelled, cancel: true, want: "routed cancelled 4"},
+		"the end of a cancelled order": {lost: executionapp.EventCancelled, cancel: true, want: "routed reconciled 4"},
 		"the fills of a filled order":  {lost: executionapp.EventFill, want: "routed cancelled 0"},
 	} {
 		t.Run(name, func(t *testing.T) {
@@ -329,17 +329,88 @@ func TestOrderWhoseEventsAreLostIsFinished(t *testing.T) {
 				f.brokerFills(t, order, 10)
 			}
 			f.tryFor(t, 5*time.Minute)
+			f.want(t, "buy-1", tt.want)
 			if tt.cancel {
-				f.want(t, "buy-1", "routed reconciled 4")
-			} else {
-				f.want(t, "buy-1", tt.want)
-				_, err := f.replica.ledger.SettleAtBooked(t.Context(), "buy-1", ownerSessionID)
-				noErr(t, "the owner settling it", err)
-				f.want(t, "buy-1", "released cancelled 0")
+				f.wantFief(t, "fief-1", fiefs.StateActive, "")
+				return
 			}
-			_, err := f.replica.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: newApproval()})
+			_, err := f.replica.ledger.SettleAtBooked(t.Context(), "buy-1", ownerSessionID)
+			noErr(t, "the owner settling it", err)
+			f.want(t, "buy-1", "released cancelled 0")
+			_, err = f.replica.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: newApproval()})
 			noErr(t, "approving the fief again", err)
 		})
+	}
+}
+
+// TestWithdrawnOrderIsFreeThoughNobodySaidSo has an agent withdraw an order that the broker
+// cancels, and the event lost, for good: the broker's list ends it once an event can't be
+// on its way any more, however long a difference takes to suspend. The money is free then,
+// and the fief isn't suspended. Fills that the list counts and that never came stay
+// reserved, and suspend it when the owner's time is over, counted from when they were first
+// seen missing.
+func TestWithdrawnOrderIsFreeThoughNobodySaidSo(t *testing.T) {
+	t.Parallel()
+	for name, tt := range map[string]struct {
+		confirm time.Duration
+		filled  int64
+		before  time.Duration // How long the fills are missing when it is withdrawn.
+		ends    string
+	}{
+		"a long time to suspend":  {confirm: 30 * time.Minute, ends: "released cancelled 0"},
+		"a short one":             {confirm: 30 * time.Second, ends: "released cancelled 0"},
+		"with fills nobody told":  {confirm: 30 * time.Minute, filled: 4, ends: "routed cancelled 0"},
+		"with fills missing long": {confirm: 30 * time.Minute, filled: 4, before: 10 * time.Minute, ends: "routed cancelled 0"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := newGatewayFixture(t)
+			f.params.Patience.Confirm = tt.confirm
+			f.replica = f.newReplica(t)
+			f.ledgerFixture.ledger = f.replica.ledger
+			f.trading(t, "fief-1")
+			order := f.placed(t, "buy-1", execution.SideBuy, 10)
+			f.run(t)
+			f.conn.Lose(executionapp.EventCancelled, executionapp.EventFill)
+			if tt.filled > 0 {
+				f.brokerFills(t, order, tt.filled)
+			}
+			f.clock.pass(time.Minute)
+			f.run(t)
+			f.runFor(t, tt.before)
+			noErr(t, "withdrawing", f.gateway.Cancel(t.Context(), "fief-1", "buy-1", execution.EventCancel))
+			f.wantBroker(t, 1, 0)
+			f.clock.pass(time.Minute)
+			f.run(t)
+			f.runFor(t, 110*time.Second)
+			f.want(t, "buy-1", "routed working 0")
+			f.runFor(t, 10*time.Second)
+			f.want(t, "buy-1", tt.ends)
+			f.wantReservedFor(t, tt.filled)
+			f.runFor(t, 30*time.Minute-tt.before-5*time.Minute)
+			f.wantFief(t, "fief-1", fiefs.StateActive, "")
+			f.runFor(t, 5*time.Minute)
+			f.want(t, "buy-1", tt.ends)
+			f.wantReservedFor(t, tt.filled)
+			if tt.filled == 0 {
+				f.wantFief(t, "fief-1", fiefs.StateActive, "")
+				f.wantFindings(t, "")
+				return
+			}
+			f.wantFief(t, "fief-1", fiefs.StateSuspended, fiefs.SuspensionReconciliation)
+			f.wantAnnouncedOnce(t, "unreported_fill")
+		})
+	}
+}
+
+// wantReservedFor fails the test unless fief-1 has money reserved for this many units.
+func (f *gatewayFixture) wantReservedFor(t *testing.T, n int64) {
+	t.Helper()
+	r := f.get(t, "fief-1")
+	used := r.Fief.Budget.Usage().Reserved.Amount()
+	low, high := kernel.NewDecimal(n*100, 0), kernel.NewDecimal(n*101, 0)
+	if used.Cmp(low) < 0 || used.Cmp(high) > 0 {
+		t.Errorf("%s is reserved, want what %d units cost", used, n)
 	}
 }
 

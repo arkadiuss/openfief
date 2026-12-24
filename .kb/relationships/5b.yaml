@@ -1231,3 +1231,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c6d708b8c314
+  - type: specified_by
+    from: REQ-execution-lost-end
+    to: SCEN-execution-lost-end
+    created_at: 2026-12-24T09:52:40.989Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1c9d480e853

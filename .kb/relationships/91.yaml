@@ -1455,3 +1455,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4f20bac2a777
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-outage-test-gatewayfixture-wantreservedfor
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-24T09:53:08.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c19954d5ef71
