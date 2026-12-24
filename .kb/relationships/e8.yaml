@@ -1266,3 +1266,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4ea5555615c9
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-held
+    to: REQ-decision-d287-1-held-order-stays-until-recovery
+    created_at: 2026-12-24T10:31:29.313Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f239eada0128
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-held
+    to: REQ-decision-d287-3-owners-sale-waits-for-ledger-and-audit-only
+    created_at: 2026-12-24T10:31:29.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-258d3ceb0c64

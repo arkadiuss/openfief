@@ -1448,3 +1448,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c2087f6a0790
+  - type: specified_by
+    from: REQ-decision-d286-2-unexplained-difference-suspends-after-30-minutes
+    to: SCEN-execution-gateway-durations
+    created_at: 2026-12-24T10:30:38.761Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-739a7492216e

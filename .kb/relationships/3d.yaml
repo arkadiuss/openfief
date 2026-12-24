@@ -1322,3 +1322,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1275f9e40498
+  - type: specified_by
+    from: REQ-decision-d293-2-fills-only-counted-stay-reserved-and-suspend
+    to: SCEN-execution-lost-end
+    created_at: 2026-12-24T10:31:07.461Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-862a9ed78919

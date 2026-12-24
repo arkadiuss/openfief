@@ -1336,3 +1336,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a74beb5807d4
+  - type: specified_by
+    from: REQ-decision-d287-1-held-order-stays-until-recovery
+    to: SCEN-execution-routed-orders-wait
+    created_at: 2026-12-24T10:30:44.524Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f08e05143505

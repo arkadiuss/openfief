@@ -275453,6 +275453,10 @@ symbols:
       - type: covered_by
         target: TEST-core-gateway-reconciliation
       - type: implements
+        target: REQ-decision-d287-1-held-order-stays-until-recovery
+      - type: implements
+        target: REQ-decision-d287-3-owners-sale-waits-for-ledger-and-audit-only
+      - type: implements
         target: REQ-execution-needs-fresh-reconciliation
       - type: implements
         target: REQ-execution-routed-orders-wait
@@ -275915,6 +275919,10 @@ symbols:
       - type: covered_by
         target: TEST-core-order-gateway
       - type: implements
+        target: REQ-decision-d245-3-kill-cancels-agents-orders-and-suspends
+      - type: implements
+        target: REQ-decision-d282-1-kill-leaves-the-owners-sale-working
+      - type: implements
         target: REQ-execution-cancel-without-ledger
       - type: implements
         target: REQ-execution-kill-spares-sales
@@ -275964,6 +275972,10 @@ symbols:
         target: TEST-core-gateway-withdrawals
       - type: covered_by
         target: TEST-core-order-gateway
+      - type: implements
+        target: REQ-decision-d283-1-agent-withdraws-before-a-fill
+      - type: implements
+        target: REQ-decision-d287-2-every-cancellation-is-still-sent
       - type: implements
         target: REQ-execution-agent-withdraws-before-fill
       - type: implements
@@ -277566,6 +277578,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-gateway-outages
+      - type: implements
+        target: REQ-decision-d293-1-brokers-list-ends-an-order
       - type: implements
         target: REQ-execution-lost-end
       - type: implements

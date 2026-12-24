@@ -1609,3 +1609,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a05bd8fc3564
+  - type: specified_by
+    from: REQ-decision-d287-3-owners-sale-waits-for-ledger-and-audit-only
+    to: SCEN-execution-routed-orders-wait
+    created_at: 2026-12-24T10:30:55.802Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9aee67c2ac41

@@ -1434,3 +1434,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-efc9cb44dabe
+  - type: specified_by
+    from: REQ-decision-d293-1-brokers-list-ends-an-order
+    to: SCEN-execution-lost-end
+    created_at: 2026-12-24T10:31:01.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26b9cec74c04
