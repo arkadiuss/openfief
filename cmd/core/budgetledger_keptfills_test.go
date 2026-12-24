@@ -2,13 +2,19 @@ package main
 
 import (
 	"errors"
+	"fmt"
 	"testing"
 	"time"
 
+	"github.com/jackc/pgx/v5/pgxpool"
+
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
+	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
 	"github.com/arkadiuss/openfief/internal/fiefs"
+	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	"github.com/arkadiuss/openfief/internal/kernel"
+	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
 // wantTaken reports the fill of i's order twice, whose execution ID another order
@@ -257,6 +263,197 @@ func TestReportThatNamedTheWrongOrderIsDone(t *testing.T) {
 	}
 	_, err = f.ledger.ConfirmCancel(t.Context(), "buy-1", f.confirms(2, 5))
 	noErr(t, "correcting the cancel", err)
+	_, err = f.ledger.Fill(t.Context(), "buy-1", order, f.fillOf(t, "exec-rest", 4))
+	noErr(t, "filling for the right one", err)
+	for _, id := range []execution.IntentID{other, "buy-1"} {
+		_, err = f.ledger.Settle(t.Context(), id)
+		noErr(t, "settling "+string(id), err)
+	}
+	noErr(t, "approving again", reapproveIn(fiefs.ModeAutotrade)(t.Context(), t, f, "fief-1", newApproval()))
+}
+
+// TestFillThatIsNotKeptIsNotRefused holds a fief once a fill was found to be none of
+// its order's, or its rows unreadable, and before it is kept: the error says that the
+// ledger was busy and nothing else a caller could act on, so the fill is reported
+// again and kept then.
+func TestFillThatIsNotKeptIsNotRefused(t *testing.T) {
+	t.Parallel()
+	for name, tt := range map[string]struct {
+		change func(*testing.T, *ledgerFixture, *execution.Order, *execution.Fill)
+		why    executionapp.Why
+	}{
+		"a taken execution ID": {func(_ *testing.T, _ *ledgerFixture, _ *execution.Order, x *execution.Fill) { x.ID = "exec-held" }, executionapp.WhyTaken},
+		"another order": {func(_ *testing.T, _ *ledgerFixture, o *execution.Order, _ *execution.Fill) {
+			o.BrokerID = "order-other"
+		}, executionapp.WhyInvalidOrder},
+		"unreadable rows": {func(t *testing.T, f *ledgerFixture, _ *execution.Order, _ *execution.Fill) {
+			t.Helper()
+			f.exec(t, damages()["the fief's totals"].do...)
+		}, executionapp.WhyUnreadable},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := newLedgerFixtureOf(t, func(cfg *pgxpool.Config) { cfg.ConnConfig.RuntimeParams["lock_timeout"] = "100ms" })
+			order := f.openWithOrder(t)
+			fill := f.fillOf(t, "exec-late", 1)
+			tt.change(t, f, order, fill)
+			var (
+				locks int
+				letGo func()
+			)
+			f.store.locking = func(id fiefs.ID) {
+				locks++
+				if locks == 2 {
+					letGo = f.holdRow(t, id)
+				}
+			}
+			_, err := f.ledger.Fill(t.Context(), "buy-1", order, fill)
+			f.store.locking = nil
+			letGo()
+			f.wantBusyAlone(t, err)
+			got, err := f.ledger.Fill(t.Context(), "buy-1", order, fill)
+			noErr(t, "filling again", err)
+			if got.Unbooked != tt.why {
+				t.Errorf("reported again it is kept as %q, want %s", got.Unbooked, tt.why)
+			}
+		})
+	}
+}
+
+// wantBusyAlone checks that err, of a fill of which nothing is stored, is ErrBusy and
+// matches nothing that says the fill is refused.
+func (f *ledgerFixture) wantBusyAlone(t *testing.T, err error) {
+	t.Helper()
+	if !errors.Is(err, fiefsapp.ErrBusy) {
+		t.Errorf("filling: %v, want ErrBusy", err)
+	}
+	for _, other := range []error{
+		fiefsapp.ErrFillElsewhere, fiefsapp.ErrCorrupt, executionapp.ErrCorrupt, executionapp.ErrOtherAccount,
+		execution.ErrInvalidOrder, execution.ErrInvalidFill, fiefs.ErrInvalidFill,
+	} {
+		if errors.Is(err, other) {
+			t.Errorf("the error matches %q as well: %v", other, err)
+		}
+	}
+	if n := one[int](t, f, "SELECT count(*) FROM execution.unbooked_fill"); n != 0 {
+		t.Errorf("%d fills are kept, want none", n)
+	}
+}
+
+// TestFiefIsNotClosedOverAKeptFill keeps a late fill of a fief that holds and reserves
+// nothing by its books: the owner can't close it until the fill is booked.
+func TestFiefIsNotClosedOverAKeptFill(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	i := settled(t, f)
+	late := f.fillOf(t, "exec-late", 10)
+	late.Fee = zloty(t, "-1")
+	_, err := f.fill(t, i, late)
+	noErr(t, "filling", err)
+	before := f.everything(t)
+	if err = f.fiefs.Close(t.Context(), "fief-1", ownerSessionID); !errors.Is(err, executionapp.ErrFillKept) {
+		t.Errorf("closing over the kept fill: %v, want ErrFillKept", err)
+	}
+	if after := f.everything(t); after != before {
+		t.Error("a refused close changed something")
+	}
+	_, err = f.fill(t, i, f.fillOf(t, "exec-late", 10))
+	noErr(t, "filling in order", err)
+	if err = f.fiefs.Close(t.Context(), "fief-1", ownerSessionID); err == nil || errors.Is(err, executionapp.ErrFillKept) {
+		t.Errorf("closing once it is booked: %v, want it refused for what the fief holds", err)
+	}
+}
+
+// wrongIntents are the intents a fill of fief-1's order buy-1 is reported for by
+// mistake: one of another fief, and one there is none of.
+func wrongIntents() []execution.IntentID { return []execution.IntentID{"buy-2", "buy-9"} }
+
+// TestFillKeptElsewhereHoldsItsOrderBack reports a fill of fief-1's order for a wrong
+// intent, with its account and without: wherever it is kept, neither that order is
+// settled nor fief-1 closed until the fill is reported in order.
+func TestFillKeptElsewhereHoldsItsOrderBack(t *testing.T) {
+	t.Parallel()
+	for _, wrong := range wrongIntents() {
+		for _, account := range []ledger.AccountID{"account-1", ""} {
+			t.Run(fmt.Sprintf("%s on %q", wrong, account), func(t *testing.T) {
+				t.Parallel()
+				f := newLedgerFixture(t)
+				f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+				f.open(t, "fief-2", "5000", fiefs.ModeAutotrade)
+				i := f.route(t, "fief-1", "buy-1", execution.SideBuy, 10)
+				order := orderOf(&i)
+				_, err := f.ledger.Accept(t.Context(), i.ID, order)
+				noErr(t, "accepting", err)
+				f.place(t, "fief-2", "buy-2", execution.SideBuy, 1)
+				named := *order
+				named.Account = account
+				_, err = f.ledger.Fill(t.Context(), wrong, &named, f.fillOf(t, "exec-1", 10))
+				noErr(t, "filling for the wrong intent", err)
+				f.confirm(t, i.ID, 10)
+				f.wantNotSettled(t, i.ID)
+				_, err = f.ledger.Fill(t.Context(), i.ID, order, f.fillOf(t, "exec-1", 10))
+				noErr(t, "filling for the right one", err)
+				_, err = f.ledger.Settle(t.Context(), i.ID)
+				noErr(t, "settling", err)
+			})
+		}
+	}
+}
+
+// TestFillKeptElsewhereHoldsItsFiefBack is TestFillKeptElsewhereHoldsItsOrderBack for
+// an order that is settled already: fief-1 is neither closed nor revoked and handed
+// over. Another account's order of the same ID holds nothing back.
+func TestFillKeptElsewhereHoldsItsFiefBack(t *testing.T) {
+	t.Parallel()
+	for _, wrong := range wrongIntents() {
+		t.Run(string(wrong), func(t *testing.T) {
+			t.Parallel()
+			f := newLedgerFixture(t)
+			f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+			f.open(t, "fief-2", "5000", fiefs.ModeAutotrade)
+			i := settled(t, f)
+			f.place(t, "fief-2", "buy-2", execution.SideBuy, 1)
+			placed, err := executionpg.New(joined(f.pool)).Intent(t.Context(), i)
+			noErr(t, "reading the intent", err)
+			order := orderOf(&placed.Intent)
+			elsewhere := *order
+			elsewhere.Account = "account-2"
+			_, err = f.ledger.Fill(t.Context(), wrong, &elsewhere, f.fillOf(t, "exec-other", 10))
+			noErr(t, "filling on another account", err)
+			_, err = f.ledger.Revoke(t.Context(), "fief-1", ownerSessionID)
+			noErr(t, "revoking", err)
+			_, err = f.ledger.Fill(t.Context(), wrong, order, f.fillOf(t, "exec-1", 10))
+			noErr(t, "filling for the wrong intent", err)
+			if _, err = f.ledger.HandOver(t.Context(), "fief-1"); !errors.Is(err, executionapp.ErrFillKept) {
+				t.Errorf("handing over: %v, want ErrFillKept", err)
+			}
+			_, err = f.ledger.Fill(t.Context(), i, order, f.fillOf(t, "exec-1", 10))
+			noErr(t, "filling for the right one", err)
+			_, err = f.ledger.Settle(t.Context(), i)
+			noErr(t, "settling", err)
+			_, err = f.ledger.HandOver(t.Context(), "fief-1")
+			noErr(t, "handing over once it is booked", err)
+		})
+	}
+}
+
+// TestFillKeptWithoutAnAccountIsDone reports a fill with no account, for the wrong
+// intent of its fief: once it is booked to the order it named, on whatever account
+// that is, it holds nothing back (D-247).
+func TestFillKeptWithoutAnAccountIsDone(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	order := f.openWithOrder(t)
+	other := f.place(t, "fief-1", "buy-2", execution.SideBuy, 1)
+	named := *order
+	named.Account = ""
+	_, err := f.ledger.Fill(t.Context(), other, &named, f.fillOf(t, "exec-rest", 4))
+	noErr(t, "filling for the wrong intent", err)
+	f.confirm(t, other, 0)
+	if _, err = f.ledger.Settle(t.Context(), other); !errors.Is(err, executionapp.ErrFillKept) {
+		t.Errorf("settling over the kept fill: %v, want ErrFillKept", err)
+	}
 	_, err = f.ledger.Fill(t.Context(), "buy-1", order, f.fillOf(t, "exec-rest", 4))
 	noErr(t, "filling for the right one", err)
 	for _, id := range []execution.IntentID{other, "buy-1"} {

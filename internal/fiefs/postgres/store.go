@@ -21,18 +21,22 @@ var _ app.Store = (*Store)(nil)
 // Store keeps the fiefs in the fiefs schema. It implements app.Store.
 type Store struct {
 	db DB
-	// kills is what the transactions of a kill begin on, db unless WithKillPool.
-	kills DB
+	// recording is what the transaction that records a kill begins on, and stopping
+	// what a kill's others do, db unless WithKillPools.
+	recording, stopping DB
 }
 
 // Option sets up a Store.
 type Option func(*Store)
 
-// WithKillPool has the transactions of a kill (InTxWithin) begin on kills, a pool
-// that nothing else uses: changes that wait and hold every connection of the
-// others' then keep no kill from being recorded. Its statements join them as they
-// join db's.
-func WithKillPool(kills DB) Option { return func(s *Store) { s.kills = kills } }
+// WithKillPools has the transactions of a kill begin on two pools that nothing else
+// uses, the one that records it (InTxToRecord) on recording and the others
+// (InTxWithin) on stopping. Then neither changes that wait and hold every connection
+// of the others', nor other kills that wait for stuck fiefs, keep a kill from being
+// recorded. Its statements join them as they join db's.
+func WithKillPools(recording, stopping DB) Option {
+	return func(s *Store) { s.recording, s.stopping = recording, stopping }
+}
 
 // DB is what Store runs its statements on: a pool that joins the transaction a
 // context carries, as the core's does. A bare *pgxpool.Pool isn't one, since a
@@ -48,7 +52,7 @@ type DB interface {
 
 // New returns the store over db. Run Migrate first.
 func New(db DB, opts ...Option) *Store {
-	s := &Store{db: db, kills: db}
+	s := &Store{db: db, recording: db, stopping: db}
 	for _, set := range opts {
 		set(s)
 	}
@@ -106,16 +110,14 @@ func milliseconds(d time.Duration) string { return strconv.FormatInt(d.Milliseco
 
 // InTxWithin is InTx with no statement waiting longer than wait for a lock, and
 // none taking longer than all, whatever the connection's own timeouts say. It
-// begins on the kills' own pool (WithKillPool).
+// begins on the pool that kills stop fiefs on (WithKillPools).
 func (s *Store) InTxWithin(ctx context.Context, wait, all time.Duration, fn func(ctx context.Context) error) error {
-	return s.inTx(ctx, s.kills, func(ctx context.Context) error {
-		_, err := s.db.Exec(ctx, "SELECT set_config('lock_timeout', $1, true), set_config('statement_timeout', $2, true)",
-			milliseconds(wait), milliseconds(all))
-		if err != nil {
-			return fmt.Errorf("setting the timeouts: %w", err)
-		}
-		return fn(ctx)
-	})
+	return s.inTxWithin(ctx, s.stopping, wait, all, fn)
+}
+
+// InTxToRecord is InTxWithin on the pool that kills are recorded on.
+func (s *Store) InTxToRecord(ctx context.Context, wait, all time.Duration, fn func(ctx context.Context) error) error {
+	return s.inTxWithin(ctx, s.recording, wait, all, fn)
 }
 
 // Now returns the database's clock, which goes on within a transaction.
@@ -258,4 +260,17 @@ func (s *Store) inTx(ctx context.Context, db DB, fn func(ctx context.Context) er
 		return fmt.Errorf("in one transaction: %w", err)
 	}
 	return nil
+}
+
+// inTxWithin is inTx with no statement waiting longer than wait for a lock, and none
+// taking longer than all.
+func (s *Store) inTxWithin(ctx context.Context, db DB, wait, all time.Duration, fn func(ctx context.Context) error) error {
+	return s.inTx(ctx, db, func(ctx context.Context) error {
+		_, err := s.db.Exec(ctx, "SELECT set_config('lock_timeout', $1, true), set_config('statement_timeout', $2, true)",
+			milliseconds(wait), milliseconds(all))
+		if err != nil {
+			return fmt.Errorf("setting the timeouts: %w", err)
+		}
+		return fn(ctx)
+	})
 }

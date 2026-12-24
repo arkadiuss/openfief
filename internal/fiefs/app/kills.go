@@ -15,6 +15,9 @@ var (
 	// an activation, a reservation or an order, or an agent woken, while a kill
 	// stands over it (D-245, D-275).
 	ErrKilled = errors.New("a kill stands")
+	// ErrKillUnrecorded reports a kill that couldn't be recorded. It doesn't stand, so
+	// what it didn't stop at once goes on, and it has to be repeated.
+	ErrKillUnrecorded = errors.New("the kill isn't recorded and doesn't stand")
 	// ErrKillUnfinished reports a kill that can't be cleared yet: it hasn't stopped
 	// every fief in its scope, or can't tell yet whether it has, and is to be
 	// resumed.

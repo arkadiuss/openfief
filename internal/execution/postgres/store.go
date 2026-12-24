@@ -22,7 +22,10 @@ import (
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
-var _ app.Store = (*Store)(nil)
+var (
+	_ app.Store          = (*Store)(nil)
+	_ fiefsapp.KeptFills = (*Store)(nil)
+)
 
 // errTooLong reports a number longer than the kernel reads back.
 var errTooLong = errors.New("a number too long to store")
@@ -372,23 +375,43 @@ func (s *Store) Unreadable(ctx context.Context, fief fiefs.ID) ([]app.UnbookedFi
 	return out, nil
 }
 
-// Unresolved reads the names of the fief's kept fills. A report is done once its
-// execution ID is booked for its intent or to the broker's order it named, whatever
-// else of it was wrong; one booked to any other order may be another fill.
+// Unresolved reads the names of the kept fills that may be the fief's: those kept
+// under it, and those kept elsewhere whose report named an order of its, on its account
+// or on none. A report is done once its execution ID is booked for its intent or to the
+// broker's order it named, whatever else of it was wrong; one booked to any other order
+// may be another fill.
 func (s *Store) Unresolved(ctx context.Context, fief fiefs.ID) ([]app.KeptName, error) {
 	rows, err := s.db.Query(ctx, `
-		SELECT DISTINCT u.execution_id, u.intent_id, u.broker_order_id
-		FROM execution.unbooked_fill u
-		WHERE u.fief_id = $1 AND u.why <> 'outside_fief'
-			AND NOT EXISTS (SELECT FROM execution.fill f JOIN execution.broker_order o USING (intent_id) WHERE f.execution_id = u.execution_id
-				AND (f.intent_id = u.intent_id OR (o.broker_order_id = u.broker_order_id AND f.account_id = u.account_id AND o.broker_order_id <> '')))
-		ORDER BY u.execution_id, u.intent_id, u.broker_order_id`, string(fief))
+		SELECT u.execution_id, u.intent_id, u.broker_order_id, u.account_id
+		FROM (
+			SELECT execution_id, intent_id, broker_order_id, account_id FROM execution.unbooked_fill WHERE fief_id = $1 AND why <> 'outside_fief'
+			UNION
+			SELECT k.execution_id, k.intent_id, k.broker_order_id, k.account_id
+			FROM execution.intent i JOIN execution.broker_order o USING (intent_id) JOIN execution.unbooked_fill k USING (broker_order_id)
+			WHERE i.fief_id = $1 AND o.broker_order_id <> '' AND k.account_id IN ('', o.account_id) AND k.fief_id IS DISTINCT FROM $1) u
+		WHERE NOT EXISTS (SELECT FROM execution.fill f JOIN execution.broker_order o USING (intent_id) WHERE f.execution_id = u.execution_id
+			AND (f.intent_id = u.intent_id
+				OR (o.broker_order_id = u.broker_order_id AND o.broker_order_id <> '' AND u.account_id IN ('', f.account_id))))
+		ORDER BY u.execution_id, u.intent_id, u.broker_order_id, u.account_id`, string(fief))
 	if err != nil {
 		return nil, fmt.Errorf("listing the kept fills: %w", err)
 	}
 	out, err := pgx.CollectRows(rows, pgx.RowToStructByPos[app.KeptName])
 	if err != nil {
 		return nil, fmt.Errorf("listing the kept fills: %w", err)
+	}
+	return out, nil
+}
+
+// KeptFills returns the execution IDs of the fief's fills that Unresolved finds.
+func (s *Store) KeptFills(ctx context.Context, fief fiefs.ID) ([]fiefs.FillID, error) {
+	kept, err := s.Unresolved(ctx, fief)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]fiefs.FillID, 0, len(kept))
+	for i := range kept {
+		out = append(out, kept[i].Fill)
 	}
 	return out, nil
 }

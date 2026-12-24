@@ -1112,3 +1112,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-70b69e02947b
+  - type: implements
+    from: SYM-m1-cmd-core-tracing-newkillpools
+    to: REQ-execution-kill-recorded-first
+    created_at: 2026-12-24T02:57:18.864Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-836aeba1faac
+  - type: covered_by
+    from: SYM-m1-cmd-core-tracing-newkillpools
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T02:57:18.880Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ae5ba737189

@@ -1336,3 +1336,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-73752f5374cd
+  - type: implements
+    from: SYM-m1-fiefs-app-ports-keptfills
+    to: REQ-execution-kept-fill-holds-back
+    created_at: 2026-12-24T02:58:14.072Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e87cb8be6ba
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-keptfills
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T02:58:14.097Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d88a226b6f59

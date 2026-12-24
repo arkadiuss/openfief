@@ -148,6 +148,26 @@ type clockedStore struct {
 	listed func()
 	// locking, when it is set, is called before a fief is locked.
 	locking func(id fiefs.ID)
+	// passing, when it is set, is called before a kill waits for the changes under way.
+	passing func(scope fiefsapp.Scope)
+	// refusing, when it is set, is what recording a kill fails with.
+	refusing error
+}
+
+// PassBarrier waits for the changes under way, and lets the test act before.
+func (s *clockedStore) PassBarrier(ctx context.Context, scope fiefsapp.Scope) error {
+	if s.passing != nil {
+		s.passing(scope)
+	}
+	return s.Store.PassBarrier(ctx, scope) //nolint:wrapcheck // the store's own error
+}
+
+// RecordKill records a kill, unless the test has it fail.
+func (s *clockedStore) RecordKill(ctx context.Context, scope fiefsapp.Scope) (fiefsapp.KillID, error) {
+	if s.refusing != nil {
+		return 0, s.refusing
+	}
+	return s.Store.RecordKill(ctx, scope) //nolint:wrapcheck // the store's own error
 }
 
 // Lock locks a fief, and lets the test act before.
@@ -175,6 +195,7 @@ func (s *clockedStore) Now(context.Context) (time.Time, error) { return s.now(),
 // instrument is quoted at 100 PLN.
 type ledgerFixture struct {
 	pool    *pgxpool.Pool
+	kills   *killPools
 	store   *clockedStore
 	fiefs   *fiefsapp.Fiefs
 	ledger  *executionapp.BudgetLedger
@@ -200,7 +221,7 @@ func newLedgerFixtureOf(t *testing.T, set func(*pgxpool.Config)) *ledgerFixture 
 	pool, err := newPoolOf(t.Context(), dsn, set)
 	noErr(t, "connecting", err)
 	t.Cleanup(pool.Close)
-	kills, err := newKillPool(t.Context(), dsn)
+	kills, err := newKillPools(t.Context(), dsn)
 	noErr(t, "connecting for the kills", err)
 	t.Cleanup(kills.Close)
 	if err = errors.Join(migrate(t.Context(), pool), fiefspg.Migrate(t.Context(), pool), executionpg.Migrate(t.Context(), pool)); err != nil {
@@ -214,7 +235,7 @@ func newLedgerFixtureOf(t *testing.T, set func(*pgxpool.Config)) *ledgerFixture 
 	if err != nil {
 		t.Fatalf("instruments: %v", err)
 	}
-	f := &ledgerFixture{pool: pool, outbox: &fiefOutbox{insert: client}, in: ins[0], at: time.Date(2026, time.March, 2, 10, 0, 0, 0, time.UTC)}
+	f := &ledgerFixture{pool: pool, kills: kills, outbox: &fiefOutbox{insert: client}, in: ins[0], at: time.Date(2026, time.March, 2, 10, 0, 0, 0, time.UTC)}
 	f.sources = &ledgerSources{
 		version: "test-1",
 		fee:     zloty(t, "1"), cash: zloty(t, "1000000"),
@@ -231,10 +252,11 @@ func newLedgerFixtureOf(t *testing.T, set func(*pgxpool.Config)) *ledgerFixture 
 			execution.RuleMinimumLiquidity: {execution.ParamMinTurnover: "1000", execution.ParamCurrency: "PLN"},
 		},
 	}
-	store := &clockedStore{Store: fiefspg.New(joined(pool), fiefspg.WithKillPool(joined(kills))), now: func() time.Time { return f.at }}
+	store := &clockedStore{Store: fiefspg.New(joined(pool), fiefspg.WithKillPools(joined(kills.recording), joined(kills.stopping))), now: func() time.Time { return f.at }}
 	f.store = store
-	f.fiefs = fiefsapp.New(store, f.sources, f.sources, f.outbox)
-	f.ledger = executionapp.New(store, executionpg.New(joined(pool)), f.sources, f.fiefs, f.outbox)
+	intents := executionpg.New(joined(pool))
+	f.fiefs = fiefsapp.New(store, f.sources, f.sources, intents, f.outbox)
+	f.ledger = executionapp.New(store, intents, f.sources, f.fiefs, f.outbox)
 	return f
 }
 

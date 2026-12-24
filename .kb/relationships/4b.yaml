@@ -1280,3 +1280,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1d997ea3e8ff
+  - type: implements
+    from: SYM-m1-execution-app-killruns-killruns-do
+    to: REQ-execution-kill-recorded-first
+    created_at: 2026-12-24T02:57:53.482Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-423e13c9f186
+  - type: covered_by
+    from: SYM-m1-execution-app-killruns-killruns-do
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T02:57:53.520Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e2390aff86b

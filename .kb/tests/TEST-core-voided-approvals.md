@@ -5,8 +5,8 @@ sourceFile: cmd/core/budgetledger_voided_test.go
 verification_scope: integration
 origin:
   kind: agent
-  ref: Author decisions D-233, D-238, D-241, D-242, D-245, D-247 to D-249 and D-275 to D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the budget ledger, 2026-12-24
-  recorded_at: '2026-12-24T01:25:09.869Z'
+  ref: Author decisions D-233, D-238, D-241, D-242, D-245, D-247 to D-249 and D-275 to D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the third review of the budget ledger, 2026-12-24
+  recorded_at: '2026-12-24T02:54:14.405Z'
 id: TEST-core-voided-approvals
 type: test
 ---

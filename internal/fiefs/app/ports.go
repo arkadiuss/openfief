@@ -56,6 +56,10 @@ var (
 	// ErrFillElsewhere reports a fill whose execution ID is already booked to
 	// another order of its account, or of its fief. It is no repeat, so it fails instead of being ignored.
 	ErrFillElsewhere = errors.New("the execution ID is booked to another order")
+	// ErrFillKept reports a step that needs the fief's books whole, such as its close,
+	// while a fill of its orders is kept that they lack (KeptFills): what the fief holds
+	// and has spent isn't known until it is booked.
+	ErrFillKept = errors.New("a fill is kept that isn't in the fief's books")
 )
 
 // AgentID identifies the agent a fief is leased to: one instance, never the
@@ -267,6 +271,13 @@ type SleeveCash interface {
 	// approval's transaction, so it makes no network call; an error refuses the
 	// approval.
 	SleeveCash(ctx context.Context, sleeve SleeveID, c kernel.Currency) (kernel.Money, error)
+}
+
+// KeptFills tells which fills a fief's books lack. The execution context keeps them.
+type KeptFills interface {
+	// KeptFills returns the execution IDs of the fills kept of the fief's orders that
+	// aren't booked. It is asked inside the closing's transaction, with the fief held.
+	KeptFills(ctx context.Context, fief fiefs.ID) ([]fiefs.FillID, error)
 }
 
 // Event says that something of a fief changed, naming records by ID and never

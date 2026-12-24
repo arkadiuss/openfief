@@ -39,10 +39,9 @@ var (
 	// ErrOtherAccount reports an order on another account than the fief's other
 	// orders are on. A fill on one is kept (WhyOtherAccount).
 	ErrOtherAccount = errors.New("the fief trades on another account")
-	// ErrFillKept reports a settling, a hand-over or a reactivation while a fill of the
-	// fief's orders is kept that isn't in its books (Why): what the fief holds and has
-	// spent isn't known until it is.
-	ErrFillKept = errors.New("a fill is kept that isn't in the fief's books")
+	// ErrFillKept is fiefsapp.ErrFillKept, which a settling, a hand-over and a
+	// reactivation fail with as well as a close.
+	ErrFillKept = fiefsapp.ErrFillKept
 	// ErrUnavailable reports an intent refused because what it is checked
 	// against, the rules, the market data or the fees, can't be read now
 	// (D-248). Nothing is stored, and it may be sent again.
@@ -182,18 +181,21 @@ type Listings interface {
 	Unrouted(ctx context.Context, fief fiefs.ID) ([]execution.IntentID, error)
 	// OpenOrders returns the fief's orders that may still be filled.
 	OpenOrders(ctx context.Context, fief fiefs.ID) (OpenOrders, error)
-	// Unresolved returns the fills kept of the fief's orders that its books lack: all
-	// but those the account took (WhyOutsideFief), and those booked since, on another
-	// report, for the intent or to the order they named.
+	// Unresolved returns the kept fills that may be the fief's and that its books lack:
+	// those kept under it, but for those the account took (WhyOutsideFief), and those
+	// kept elsewhere whose report named one of its orders, by the broker's ID and
+	// account. One is done once it is booked, on another report, for the intent or to
+	// the order it named.
 	Unresolved(ctx context.Context, fief fiefs.ID) ([]KeptName, error)
 }
 
 // KeptName names a kept fill, with the intent and the broker's order its report
-// named, each of which may be the wrong one.
+// named, each of which may be the wrong one. Account is empty when it named none.
 type KeptName struct {
-	Fill   fiefs.FillID
-	Intent execution.IntentID
-	Order  execution.BrokerOrderID
+	Fill    fiefs.FillID
+	Intent  execution.IntentID
+	Order   execution.BrokerOrderID
+	Account ledger.AccountID
 }
 
 // Fiefs is what the use cases need of the fiefs' store
@@ -219,6 +221,9 @@ type Stopping interface {
 	// InTxWithin is InTx with no statement waiting longer than wait for a lock, and
 	// none taking longer than all.
 	InTxWithin(ctx context.Context, wait, all time.Duration, fn func(ctx context.Context) error) error
+	// InTxToRecord is InTxWithin for recording a kill, and never waits for what goes on
+	// in one of those.
+	InTxToRecord(ctx context.Context, wait, all time.Duration, fn func(ctx context.Context) error) error
 	// InScope returns the fiefs a kill of scope has to stop, always in one order.
 	InScope(ctx context.Context, scope fiefsapp.Scope) ([]fiefs.ID, error)
 	// Active says whether the fief is active, by its state alone, and false for one

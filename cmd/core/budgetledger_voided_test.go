@@ -414,3 +414,23 @@ func TestOlderCoreStillWrites(t *testing.T) {
 		}
 	}
 }
+
+// TestVoidingThatIsUndoneSaysOnlyWhy has the caller's time run out after one fief
+// couldn't be read: nothing is voided, and the error is of that alone.
+func TestVoidingThatIsUndoneSaysOnlyWhy(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.approved(t, "a-corrupt", "agent-1", "sleeve-1")
+	f.approved(t, "b", "agent-1", "sleeve-1")
+	f.exec(t, "UPDATE fiefs.fief SET shortfall = repeat('9', 500)::numeric WHERE fief_id = 'a-corrupt'")
+	ctx, cancel := context.WithCancel(t.Context())
+	defer cancel()
+	f.outbox.before = func(string) { cancel() }
+	voided, err := f.fiefs.VoidApprovals(ctx, []fiefs.ID{"a-corrupt", "b"})
+	if len(voided) > 0 || !errors.Is(err, context.Canceled) || errors.Is(err, fiefsapp.ErrCorrupt) {
+		t.Errorf("voiding left %v and %v, want nothing voided and context.Canceled alone", voided, err)
+	}
+	if got := f.get(t, "b").Fief.State; got != fiefs.StateApproved {
+		t.Errorf("the fief is %s, want it approved still", got)
+	}
+}
