@@ -412,6 +412,87 @@ func TestShorterLimitStays(t *testing.T) {
 	must(t, "Atomically", err)
 }
 
+// newerLimits reports whether the server ends a transaction that goes on too long,
+// as PostgreSQL does from 17 on.
+func newerLimits(t *testing.T, w *approvalWorld) bool {
+	t.Helper()
+	var yes bool
+	err := w.db.QueryRow(t.Context(), `SELECT EXISTS (SELECT FROM pg_settings WHERE name = 'transaction_timeout')`).Scan(&yes)
+	must(t, "asking for transaction_timeout", err)
+	return yes
+}
+
+// TestShorterLimitEndsTheTransaction checks that the last of several limits that is
+// sooner counts, though the server's timer already runs for an earlier one: a
+// transaction busy with short statements ends by it, and not by the first, nor
+// later for a longer one that follows. Before PostgreSQL 17 only one long statement
+// is ended so.
+func TestShorterLimitEndsTheTransaction(t *testing.T) {
+	t.Parallel()
+	w := newApprovalWorld(t)
+	statement := `SELECT pg_sleep(0.05)`
+	if !newerLimits(t, w) {
+		statement = `SELECT pg_sleep(120)`
+	}
+	approvals := postgres.NewApprovals(w.db)
+	ctx, cancel := context.WithTimeout(t.Context(), time.Minute)
+	defer cancel()
+	began := time.Now()
+	err := approvals.Atomically(ctx, func(ctx context.Context) error {
+		for _, limit := range []time.Duration{5 * time.Minute, 2 * time.Second, 4 * time.Minute} {
+			if err := approvals.LimitTransaction(ctx, limit); err != nil {
+				return wrap(err)
+			}
+		}
+		for {
+			if _, err := w.db.Exec(ctx, statement); err != nil {
+				return wrap(err)
+			}
+		}
+	})
+	if took := time.Since(began); err == nil || ctx.Err() != nil || took < time.Second {
+		t.Errorf("the transaction ended with %v after %s, want the server to end it after 2s", err, took)
+	}
+}
+
+// TestLimitCountsFromNow checks that a limit is measured from when it is set: one
+// that is a smaller number but would end the transaction later than the limit it
+// has already changes nothing. Before PostgreSQL 17 there is none to change.
+func TestLimitCountsFromNow(t *testing.T) {
+	t.Parallel()
+	w := newApprovalWorld(t)
+	want := ""
+	if newerLimits(t, w) {
+		want = "1min"
+	}
+	approvals := postgres.NewApprovals(w.db)
+	for name, first := range map[string]func(ctx context.Context) error{
+		"an earlier call's": func(ctx context.Context) error { return wrap(approvals.LimitTransaction(ctx, time.Minute)) },
+		"the connection's": func(ctx context.Context) error {
+			_, err := w.db.Exec(ctx, `SELECT set_config(name, '1min', true) FROM pg_settings WHERE name = 'transaction_timeout'`)
+			return wrap(err)
+		},
+	} {
+		must(t, "Atomically", approvals.Atomically(t.Context(), func(ctx context.Context) error {
+			if err := first(ctx); err != nil {
+				return err
+			}
+			if _, err := w.db.Exec(ctx, `SELECT pg_sleep(0.6)`); err != nil {
+				return wrap(err)
+			}
+			if err := approvals.LimitTransaction(ctx, 59900*time.Millisecond); err != nil {
+				return wrap(err)
+			}
+			var got string
+			err := w.db.QueryRow(ctx, `SELECT coalesce(current_setting('transaction_timeout', true), '')`).Scan(&got)
+			if got != want {
+				t.Errorf("after %s limit of 1min, one of 59.9s that ends later leaves %q, want %q", name, got, want)
+			}
+			return wrap(err)
+		}))
+	}
+}
+
 // awaitHeld returns once n connections of w's pool are held.
 func (w *approvalWorld) awaitHeld(t *testing.T, n int32) {
 	t.Helper()

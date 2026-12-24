@@ -1448,3 +1448,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b4d9ebd256e6
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalforce-test-newerlimits
+    to: TEST-identity-approval-force-postgres
+    created_at: 2026-12-24T08:03:53.005Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5996c3a2303

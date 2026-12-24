@@ -69,18 +69,35 @@ func (t approvalTable) ClaimEnd(ctx context.Context, owed *identity.OwedEnd, nex
 
 // LimitTransaction has PostgreSQL end the session, and with it the transaction
 // ctx carries, once it sat idle in it for limit, and end a statement that runs
-// that long. From version 17 on it also ends the session once limit is over,
-// whatever it does. It holds until the transaction ends. A shorter limit that is set
-// already, by the connection or by an earlier call, stays.
+// that long. From version 17 on it also ends the session limit from now, whatever
+// it does. It holds until the transaction ends. A limit that is set already, by the
+// connection or by an earlier call, and that ends it sooner, stays.
 func (t approvalTable) LimitTransaction(ctx context.Context, limit time.Duration) error {
+	ms := strconv.FormatInt(limit.Milliseconds(), 10)
 	if _, err := t.on(ctx).Exec(ctx, `SELECT set_config(name, $1, true) FROM pg_settings
-		WHERE CASE WHEN name IN ('idle_in_transaction_session_timeout', 'statement_timeout', 'transaction_timeout')
-			THEN setting::bigint = 0 OR setting::bigint > $1::text::bigint ELSE false END`,
-		strconv.FormatInt(limit.Milliseconds(), 10)); err != nil {
+		WHERE CASE WHEN name IN ('idle_in_transaction_session_timeout', 'statement_timeout')
+			THEN setting::bigint = 0 OR setting::bigint > $1::text::bigint ELSE false END`, ms); err != nil {
 		return fmt.Errorf("limiting a transaction: %w", err)
+	}
+	if _, err := t.on(ctx).Exec(ctx, endTransactionSQL, ms); err != nil {
+		return fmt.Errorf("limiting how long a transaction goes on: %w", err)
 	}
 	return nil
 }
+
+// endTransactionSQL has the server end the transaction $1 milliseconds from now,
+// unless it ends it sooner already; before PostgreSQL 17 it changes nothing. The
+// server's timer runs from when it is first set, and a new value doesn't move it:
+// only 0 stops it, after which the new value starts it anew. So the time the
+// transaction ends is kept in a setting of our own, for the next call to compare.
+// Without one the timer is the connection's, which runs from the transaction's start.
+const endTransactionSQL = `SELECT set_config('openfief.transaction_ends', (at + $1::text::bigint)::text, true),
+		set_config('transaction_timeout', CASE WHEN set_config('transaction_timeout', '0', true) = '0' THEN $1 END, true)
+	FROM (SELECT setting::bigint AS timeout, (extract(epoch FROM clock_timestamp()) * 1000)::bigint AS at,
+			(extract(epoch FROM transaction_timestamp()) * 1000)::bigint AS began,
+			nullif(current_setting('openfief.transaction_ends', true), '')::bigint AS ends
+		FROM pg_settings WHERE name = 'transaction_timeout') AS s
+	WHERE timeout = 0 OR at + $1::text::bigint < coalesce(ends, began + timeout)`
 
 // SettleEnd notes that the end of the approval id is no longer owed, or fails
 // with an error wrapping app.ErrEndSettled.

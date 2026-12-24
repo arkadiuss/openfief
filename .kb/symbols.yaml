@@ -293783,3 +293783,36 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-approvals
+  - id: SYM-approval-identity-postgres-approvalforce-test-newerlimits
+    title: newerLimits
+    status: active
+    sourceFile: internal/identity/postgres/approvalforce_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's follow-ups after the approvals landed, decisions D-183, D-244, D-295 and D-296, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T08:03:49.868Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-force-postgres
+  - id: SYM-approval-identity-postgres-approvalforce-test-testshorterlimitendsthetransaction
+    title: TestShorterLimitEndsTheTransaction
+    status: active
+    sourceFile: internal/identity/postgres/approvalforce_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's follow-ups after the approvals landed, decisions D-183, D-244, D-295 and D-296, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T08:03:55.771Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-force-postgres
+  - id: SYM-approval-identity-postgres-approvalforce-test-testlimitcountsfromnow
+    title: TestLimitCountsFromNow
+    status: active
+    sourceFile: internal/identity/postgres/approvalforce_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's follow-ups after the approvals landed, decisions D-183, D-244, D-295 and D-296, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T08:04:01.778Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-force-postgres
