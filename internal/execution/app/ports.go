@@ -36,6 +36,9 @@ var (
 	// ErrOwnersSale reports an agent's withdrawal of an intent that isn't an agent's: an
 	// order of the owner's sell-all (OriginSellAll).
 	ErrOwnersSale = errors.New("the intent is the owner's own sale")
+	// ErrNotOwnersSale reports a cancel of a sale of the owner's that names an agent's
+	// order (Gateway.CancelSale).
+	ErrNotOwnersSale = errors.New("the order is no sale of the owner's")
 	// ErrCorrupt reports stored rows that make no intent or order, or take no
 	// more of what they should. A fill they refuse is kept (BudgetLedger.Fill).
 	ErrCorrupt = errors.New("corrupt intent rows")

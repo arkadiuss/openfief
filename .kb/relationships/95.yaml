@@ -1182,3 +1182,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cd6479494f52
+  - type: specified_by
+    from: REQ-execution-owner-cancels-sale
+    to: SCEN-execution-owner-cancels-sale
+    created_at: 2026-12-24T07:49:40.337Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b144e42f826

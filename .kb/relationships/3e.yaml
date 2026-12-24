@@ -1161,3 +1161,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e54a173fadf7
+  - type: verified_by
+    from: SCEN-execution-owner-cancels-sale
+    to: TEST-core-gateway-cancel-sale
+    created_at: 2026-12-24T07:49:36.072Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-086180c74808

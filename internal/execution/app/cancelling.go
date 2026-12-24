@@ -239,9 +239,37 @@ func (g *Gateway) Revoke(ctx context.Context, fief fiefs.ID, ownerSession fiefsa
 	return out, errors.Join(g.stopFiefs(ctx, []fiefs.ID{fief}), g.book(ctx))
 }
 
+// CancelSale cancels one of the owner's own sales, as the owner asks: an action apart
+// from the kill that left it open, which it works under as well. The gateway doesn't check
+// who asks: that it is the owner, in a session of theirs, is the caller's to check, as
+// the agent is with BudgetLedger.Submit. It needs no passkey. An agent's order is refused
+// with ErrNotOwnersSale.
+//
+// It takes a sale as a kill lists it (Killed.Sales): by its intent, which ends as with
+// Cancel, or by its account and reference when only the broker listed it. What the broker
+// confirms unfilled goes back to the fief as units it may sell.
+func (g *Gateway) CancelSale(ctx context.Context, s *OpenSale) error {
+	if s.Intent == "" {
+		if !s.Ref.OwnersSale() {
+			return fmt.Errorf("cancelling a sale: %w", ErrNotOwnersSale)
+		}
+		return errors.Join(g.stopAll(ctx, []OrderKey{{Account: s.Account, Ref: s.Ref}}, execution.EventCancel), g.book(ctx))
+	}
+	p, err := g.intents.Intent(ctx, s.Intent)
+	switch {
+	case err != nil:
+		return fmt.Errorf("cancelling a sale: %w", err)
+	case p.Intent.Origin != execution.OriginSellAll:
+		return fmt.Errorf("cancelling a sale: %w", ErrNotOwnersSale)
+	case p.over():
+		return nil
+	}
+	return errors.Join(g.stopIntent(ctx, s.Intent, execution.EventCancel), g.book(ctx))
+}
+
 // Cancel ends one intent before it is filled, at its expiry (EventExpire) or since the
 // agent that sent it withdraws it (EventCancel). The caller has checked that it is that
-// agent's, and the owner's own sale is refused with ErrOwnersSale. One that is filled or
+// agent's, and the owner's own sale is refused with ErrOwnersSale (CancelSale). One that is filled or
 // over already is left as it is, and one the owner placed by hand is refused with
 // ErrNoConnection.
 //

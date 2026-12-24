@@ -286659,3 +286659,72 @@ symbols:
         target: REQ-execution-agent-withdraws-before-fill
       - type: implements
         target: REQ-execution-lifecycle
+  - id: SYM-gateway-execution-app-cancelling-gateway-cancelsale
+    title: Gateway.CancelSale
+    status: active
+    sourceFile: internal/execution/app/cancelling.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, fifth round, after the author approved the wording of D-282, D-286 and D-287, 2026-12-24
+      recorded_at: 2026-12-24T07:49:44.500Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-cancel-sale
+      - type: implements
+        target: REQ-execution-owner-cancels-sale
+  - id: SYM-gateway-cmd-core-gateway-cancelsale-test-gatewayfixture-wantsaleended
+    title: gatewayFixture.wantSaleEnded
+    status: active
+    sourceFile: cmd/core/gateway_cancelsale_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, fifth round, after the author approved the wording of D-282, D-286 and D-287, 2026-12-24
+      recorded_at: 2026-12-24T07:49:52.150Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-cancel-sale
+  - id: SYM-gateway-cmd-core-gateway-cancelsale-test-gatewayfixture-saleid
+    title: gatewayFixture.saleID
+    status: active
+    sourceFile: cmd/core/gateway_cancelsale_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, fifth round, after the author approved the wording of D-282, D-286 and D-287, 2026-12-24
+      recorded_at: 2026-12-24T07:49:59.204Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-cancel-sale
+  - id: SYM-gateway-cmd-core-gateway-cancelsale-test-testownercancelsasaleunderakill
+    title: TestOwnerCancelsASaleUnderAKill
+    status: active
+    sourceFile: cmd/core/gateway_cancelsale_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, fifth round, after the author approved the wording of D-282, D-286 and D-287, 2026-12-24
+      recorded_at: 2026-12-24T07:50:06.474Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-cancel-sale
+  - id: SYM-gateway-cmd-core-gateway-cancelsale-test-testownercancelsasaleonlythebrokerlists
+    title: TestOwnerCancelsASaleOnlyTheBrokerLists
+    status: active
+    sourceFile: cmd/core/gateway_cancelsale_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, fifth round, after the author approved the wording of D-282, D-286 and D-287, 2026-12-24
+      recorded_at: 2026-12-24T07:50:13.830Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-cancel-sale
+  - id: SYM-gateway-cmd-core-gateway-cancelsale-test-testownercancelsnoagentsorderasasale
+    title: TestOwnerCancelsNoAgentsOrderAsASale
+    status: active
+    sourceFile: cmd/core/gateway_cancelsale_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, fifth round, after the author approved the wording of D-282, D-286 and D-287, 2026-12-24
+      recorded_at: 2026-12-24T07:50:20.895Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-cancel-sale

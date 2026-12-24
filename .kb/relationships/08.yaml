@@ -1469,3 +1469,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-959b8c608a61
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-cancelsale-test-testownercancelsasaleonlythebrokerlists
+    to: TEST-core-gateway-cancel-sale
+    created_at: 2026-12-24T07:50:17.600Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2576972dff0

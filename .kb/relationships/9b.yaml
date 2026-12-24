@@ -1357,3 +1357,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-492b19f7c804
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-cancelsale
+    to: TEST-core-gateway-cancel-sale
+    created_at: 2026-12-24T07:49:48.737Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ae9bd8f5b3b
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-cancelsale
+    to: REQ-execution-owner-cancels-sale
+    created_at: 2026-12-24T07:49:48.795Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad90b178d819
