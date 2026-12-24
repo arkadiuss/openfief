@@ -78,12 +78,18 @@ type askBox struct {
 }
 
 // statusLine is the overview's sentence of status (D-193): the day
-// everything is valued through, how many items are open, and the
+// everything is valued through, how many items are open, approval requests
+// that wait among them, and the
 // connector instances whose sync keeps failing.
 type statusLine struct {
 	ValuedThrough string
 	Open          int
-	Failing       []string
+	// More reports that more approval requests wait than Open counts.
+	More bool
+	// Uncounted reports that something else may need the owner: the core couldn't
+	// say how many approval requests wait (D-244).
+	Uncounted bool
+	Failing   []string
 }
 
 // Sentence writes the status as one sentence.
@@ -94,9 +100,13 @@ func (st statusLine) Sentence() string {
 	} else {
 		b.WriteString("Everything is valued through " + st.ValuedThrough + ".")
 	}
-	switch st.Open {
-	case 0:
+	switch {
+	case st.Open == 0 && st.Uncounted:
+		b.WriteString(" No check needs you.")
+	case st.Open == 0:
 		b.WriteString(" Nothing needs you.")
+	case st.More:
+		b.WriteString(" " + strconv.Itoa(st.Open) + " or more things need you.")
 	default:
 		b.WriteString(" " + answer.Plural(st.Open, "thing needs you.", "things need you."))
 	}

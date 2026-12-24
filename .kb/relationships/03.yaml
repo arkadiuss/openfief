@@ -1420,3 +1420,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4804e8c65d78
+  - type: covered_by
+    from: SYM-approval-views-ui-approvalview-approvalview
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:54:35.156Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ddb5ca9c8922
+  - type: implements
+    from: SYM-approval-views-ui-approvalview-approvalview
+    to: REQ-ui-approval-only-what-it-reads
+    created_at: 2026-12-24T11:54:35.204Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d1ad76c665d
+  - type: executable_for
+    from: SYM-approval-views-ui-home-unit-test-teststatuscountsapprovals
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T13:14:48.027Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e35353c0458a

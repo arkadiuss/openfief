@@ -1,0 +1,449 @@
+package ui
+
+import (
+	"crypto/sha256"
+	"encoding/hex"
+	"fmt"
+	"net/http"
+	"net/url"
+	"strings"
+	"time"
+	"unicode/utf8"
+
+	"connectrpc.com/connect"
+
+	"github.com/arkadiuss/openfief/internal/views/app/answer"
+	identityv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/identity/v1"
+)
+
+// approvalsPath is the owner's page of what waits for their approval (D-244), in the
+// Inbox, where what needs the owner gathers (D-192). A
+// notification may link to a request's page under it: opening one decides nothing.
+const approvalsPath = "/inbox/approvals"
+
+const (
+	// approvalsPageSize is how many requests a page lists. Each row reads its
+	// request's content, for what it asks.
+	approvalsPageSize = 20
+	// approvalsCounted is how many the navigation counts at most, the core's largest
+	// page.
+	approvalsCounted = 200
+)
+
+// noApprovals is what the pages say with a core that asks for no approval.
+const noApprovals = "This core asks for no approvals."
+
+// inboxCount is what needs the person whose session it is.
+type inboxCount struct {
+	// Items is how many attention items are open (D-130).
+	Items     int
+	Approvals approvalsCount
+}
+
+// Total is how many things in the Inbox are open: the items, and the requests that
+// wait for an approval.
+func (n *inboxCount) Total() int { return n.Items + n.Approvals.Open }
+
+// approvalsCount is what waits for the owner's approval (D-244).
+type approvalsCount struct {
+	// Served reports that the core asks for approvals: without it nothing links to
+	// them.
+	Served bool
+	// Open is how many requests wait for the owner; More that there are more.
+	Open int
+	More bool
+	// Unknown reports that the core couldn't say how many wait.
+	Unknown bool
+}
+
+// Waiting reports whether a request waits for the owner, or may.
+func (n approvalsCount) Waiting() bool { return n.Open > 0 || n.Unknown }
+
+// approvalStatus is what became of a request, as the pages show it.
+type approvalStatus struct {
+	// Tone is how the status pill looks and Label its word.
+	Tone  answer.Tone
+	Label string
+	// Says is what it means for the owner.
+	Says string
+	// Open and Unused say what the owner can still do: approve or deny it, or take
+	// their approval back.
+	Open, Unused bool
+}
+
+// Pill is the class of the status pill.
+func (st approvalStatus) Pill() string { return toneClass(st.Tone) }
+
+// approvalRow is a request as the list shows it.
+type approvalRow struct {
+	Href string
+	// Kind is what the owner calls the kind; empty for one this UI doesn't know,
+	// whose ID is KindID.
+	Kind, KindID string
+	// Unread reports that the core didn't give the request when the list asked.
+	Unread bool
+	// Known reports whether this UI can put the request in words: Asks and About
+	// are then the view's, and otherwise empty and the record's ID.
+	Known   bool
+	Asks    string
+	About   [][]textPart
+	Expires string
+	Status  approvalStatus
+}
+
+// approvalsData is what the list shows.
+type approvalsData struct {
+	Waiting, Unused []approvalRow
+	// Next links to the next page; empty on the last.
+	Next string
+}
+
+// approvalFact is a part of a request in words.
+type approvalFact struct {
+	Label string
+	Value [][]textPart
+}
+
+// approvalData is what a request's page shows.
+type approvalData struct {
+	approvalRow
+
+	Facts []approvalFact
+	Does  string
+	// Text is the exact content that is signed; NotText reports one that is no text,
+	// which isn't shown.
+	Text    [][]textPart
+	NotText bool
+	// Hash is the SHA-256 of the content.
+	Hash string
+	// ID, Subject, Format and ExpiresExact are, with KindID, what is signed with it.
+	ID, Subject, Format, ExpiresExact string
+	// Requested is when it was asked for, and Rule the ID of the rule that refused
+	// it, if one did.
+	Requested, Rule string
+	// Unsure reports that the core's answer to the owner's decision never came.
+	Unsure bool
+	// Shown is the digest of what the page shows, which the core checks before the
+	// owner signs; empty when the request can't be approved here.
+	Shown string
+	// Action is the path the page's forms and its script post under.
+	Action string
+}
+
+// approvalRoutes maps the approvals' pages and what the owner decides there, every
+// one the owner's. A GET decides nothing.
+func (s *server) approvalRoutes(mux *http.ServeMux) {
+	mux.HandleFunc("GET "+approvalsPath, s.withOwner(s.approvalsPage))
+	mux.HandleFunc("GET "+approvalsPath+"/{id}", s.withOwner(s.approvalPage))
+	mux.HandleFunc("POST /inbox/approvals/{id}/sign/begin", s.withOwner(s.approvalBegin))
+	mux.HandleFunc("POST /inbox/approvals/{id}/sign/finish", s.withOwner(s.approvalFinish))
+	mux.HandleFunc("POST /inbox/approvals/{id}/deny", s.withOwner(s.denyApproval))
+	mux.HandleFunc("POST /inbox/approvals/{id}/withdraw", s.withOwner(s.withdrawApproval))
+}
+
+// approvalPath is the path of the page of the request id.
+func approvalPath(id string) string { return approvalsPath + "/" + url.PathEscape(id) }
+
+// unsureParam has a request's page say that the core's answer to the owner's decision
+// never came (unsurePath).
+const unsureParam = "unsure"
+
+// stillUnsure is said there while the core doesn't answer that page either.
+const stillUnsure = "OpenFief gave no answer to your last decision on an approval request, so nobody can say yet whether it counts, and it doesn't answer now either. Reload this page in a minute to see what became of it."
+
+// unsurePath is where the owner goes when nobody knows what became of their decision on
+// the request id: its page, which asks the core anew.
+func unsurePath(id string) string { return approvalPath(id) + "?" + unsureParam }
+
+// clearlyRefused reports whether err is the core's answer that it did not do what was
+// asked. After any other failure it may have.
+func clearlyRefused(err error) bool {
+	code := connect.CodeOf(err)
+	_, refused := refusalStatus(code)
+	return refused || code == connect.CodeUnauthenticated
+}
+
+// openApprovals returns what the navigation shows of the approvals to the owner. A
+// core that serves no kind of approval, or is older than them, has none; one that
+// fails to answer now may, so the link stays, without a count.
+func (s *server) openApprovals(r *http.Request, sess session) approvalsCount {
+	if s.approvals == nil || !sess.Owner() {
+		return approvalsCount{}
+	}
+	got, err := s.approvals.ListApprovals(r.Context(), connect.NewRequest(&identityv1.ListApprovalsRequest{
+		Origin: sess.Origin, SessionToken: sess.Token, PageSize: approvalsCounted,
+	}))
+	if connect.CodeOf(err) == connect.CodeUnimplemented {
+		return approvalsCount{}
+	}
+	if err != nil {
+		s.log.WarnContext(r.Context(), "counting approvals", "code", connect.CodeOf(err).String())
+		return approvalsCount{Served: true, Unknown: true}
+	}
+	nav := approvalsCount{Served: true, More: got.Msg.GetNextPageToken() != ""}
+	for _, a := range got.Msg.GetApprovals() {
+		if statusOf(a, s.now()).Open {
+			nav.Open++
+		}
+	}
+	return nav
+}
+
+// approvalsPage lists what the owner can still do something about, the one that
+// expires first first.
+func (s *server) approvalsPage(w http.ResponseWriter, r *http.Request, sess session) {
+	if !sess.Inbox.Approvals.Served {
+		s.errorPage(w, r, http.StatusNotFound, noApprovals)
+		return
+	}
+	got, err := s.approvals.ListApprovals(r.Context(), connect.NewRequest(&identityv1.ListApprovalsRequest{
+		Origin: sess.Origin, SessionToken: sess.Token, PageSize: approvalsPageSize, PageToken: r.URL.Query().Get("after"),
+	}))
+	if err != nil {
+		s.approvalFailed(w, r, "ListApprovals", err)
+		return
+	}
+	data := &approvalsData{}
+	if next := got.Msg.GetNextPageToken(); next != "" {
+		data.Next = approvalsPath + "?after=" + url.QueryEscape(next)
+	}
+	for _, a := range got.Msg.GetApprovals() {
+		row := s.listedApproval(r, sess, a)
+		switch { // it may have ended since the core listed it
+		case row.Status.Open:
+			data.Waiting = append(data.Waiting, row)
+		case row.Status.Unused:
+			data.Unused = append(data.Unused, row)
+		}
+	}
+	s.show(w, r, http.StatusOK, "approvals", page{Title: "Approvals", Session: &sess, Data: data})
+}
+
+// listedApproval returns the row of a, which the core listed, with what it asks. When
+// the core doesn't give the request now, the row says so: it hides no other one.
+func (s *server) listedApproval(r *http.Request, sess session, a *identityv1.Approval) approvalRow {
+	full, err := s.getApproval(r, sess, a.GetId())
+	if err != nil {
+		s.log.WarnContext(r.Context(), "reading a listed approval", "code", connect.CodeOf(err).String())
+		full = &identityv1.GetApprovalResponse{Approval: a}
+	}
+	row := s.describeApproval(full).approvalRow
+	row.Unread = err != nil
+	return row
+}
+
+// approvalPage shows one request with everything that is signed, and what became of
+// it. Only an open one can be approved or denied there.
+func (s *server) approvalPage(w http.ResponseWriter, r *http.Request, sess session) {
+	if !sess.Inbox.Approvals.Served {
+		s.errorPage(w, r, http.StatusNotFound, noApprovals)
+		return
+	}
+	got, err := s.getApproval(r, sess, r.PathValue("id"))
+	if err != nil {
+		s.approvalFailed(w, r, "GetApproval", err)
+		return
+	}
+	data := s.describeApproval(got)
+	data.Unsure = r.URL.Query().Has(unsureParam)
+	s.show(w, r, http.StatusOK, "approval", page{Title: "Approval request", Session: &sess, Data: data})
+}
+
+// getApproval reads the request id with its content.
+func (s *server) getApproval(r *http.Request, sess session, id string) (*identityv1.GetApprovalResponse, error) {
+	got, err := s.approvals.GetApproval(r.Context(), connect.NewRequest(&identityv1.GetApprovalRequest{
+		Origin: sess.Origin, SessionToken: sess.Token, ApprovalId: id,
+	}))
+	if err != nil {
+		return nil, fmt.Errorf("GetApproval: %w", err)
+	}
+	return got.Msg, nil
+}
+
+// describeApproval returns a request as its page shows it. It has a digest to
+// approve it with only when it is open and every part of it is in words.
+func (s *server) describeApproval(got *identityv1.GetApprovalResponse) *approvalData {
+	a, content := got.GetApproval(), got.GetContent()
+	hash := sha256.Sum256(content)
+	d := &approvalData{
+		approvalRow: approvalRow{
+			Href: approvalPath(a.GetId()), KindID: a.GetKind(), About: shownText(a.GetSubject()),
+			Expires: when(a.GetExpiresAt().AsTime()), Status: statusOf(a, s.now()),
+		},
+		Hash: hex.EncodeToString(hash[:]), ID: a.GetId(), Subject: a.GetSubject(), Format: a.GetContentFormat(),
+		Requested: exactly(a.GetRequestedAt().AsTime()), Rule: a.GetRefusedByRule(), ExpiresExact: exactly(a.GetExpiresAt().AsTime()),
+		Action: approvalPath(a.GetId()), NotText: !utf8.Valid(content),
+	}
+	if !d.NotText {
+		d.Text = shownText(string(content))
+	}
+	v, words, err := s.readApproval(a, content)
+	d.Kind = v.name
+	if err != nil {
+		return d
+	}
+	d.Known, d.Asks, d.About, d.Does = true, words.Asks, shownText(words.About), words.Does
+	for _, f := range words.Facts {
+		d.Facts = append(d.Facts, approvalFact{Label: f.Label, Value: shownText(f.Value)})
+	}
+	if d.Status.Open {
+		shown := shownDigest(&v, a, content)
+		d.Shown = hex.EncodeToString(shown[:])
+	}
+	return d
+}
+
+// exactly writes a time as it is signed, to the microsecond, in UTC.
+func exactly(t time.Time) string { return t.UTC().Format("2006-01-02 15:04:05.999999") + " UTC" }
+
+// approvalStatuses are what the pages say of each state; {decided} and {expires} stand
+// for the request's own times.
+func approvalStatuses() map[identityv1.ApprovalState]approvalStatus {
+	return map[identityv1.ApprovalState]approvalStatus{
+		identityv1.ApprovalState_APPROVAL_STATE_UNSPECIFIED: {Tone: answer.ToneNeutral, Label: "Unknown", Says: "The core is newer than this UI, which doesn't know what became of this request. Update the UI plugin to see it."},
+		identityv1.ApprovalState_APPROVAL_STATE_OPEN:        {Tone: answer.ToneWarn, Label: "Waiting for you", Says: "It waits for you until {expires}. Until you approve it, nothing is done.", Open: true},
+		identityv1.ApprovalState_APPROVAL_STATE_APPROVED:    {Tone: answer.ToneOK, Label: "Approved, not used yet", Says: "You approved it at {decided}. What it asks for is not done yet, and can be until {expires}. You can still take your approval back.", Unused: true},
+		identityv1.ApprovalState_APPROVAL_STATE_DENIED:      {Tone: answer.ToneNeutral, Label: "Denied", Says: "You denied it at {decided}. Nothing was done."},
+		identityv1.ApprovalState_APPROVAL_STATE_USED:        {Tone: answer.ToneOK, Label: "Done", Says: "What it asks for was done with your approval, once. The approval can't be used again."},
+		identityv1.ApprovalState_APPROVAL_STATE_EXPIRED:     {Tone: answer.ToneNeutral, Label: "Expired", Says: "Its time ran out at {expires} before it was done. Nothing was done, and it can't be approved any more."},
+		identityv1.ApprovalState_APPROVAL_STATE_SUPERSEDED:  {Tone: answer.ToneNeutral, Label: "Replaced", Says: "A newer request about the same record took its place. Nothing was done with this one, and it can't be approved any more."},
+		identityv1.ApprovalState_APPROVAL_STATE_WITHDRAWN:   {Tone: answer.ToneNeutral, Label: "Withdrawn", Says: "Either OpenFief no longer asks, or the approval was taken back: by you, by signing out everywhere, or by removing the passkey that signed it. Nothing was done, and it can't be approved any more."},
+		identityv1.ApprovalState_APPROVAL_STATE_REFUSED:     {Tone: answer.ToneDanger, Label: "Refused by a rule", Says: "You approved it, and a rule then refused it. Nothing was done, and it can't be approved any more."},
+	}
+}
+
+// statusOf says what became of the request a at now. An open one whose expiry has come
+// has expired, whether the core has noted it yet or not. One the owner approved can be
+// taken back until the core says that it ended: this clock may be ahead of the core's,
+// which could still use the approval. A state this UI doesn't know
+// leaves the owner nothing to do.
+func statusOf(a *identityv1.Approval, now time.Time) approvalStatus {
+	statuses := approvalStatuses()
+	st, known := statuses[a.GetState()]
+	if !known {
+		st = statuses[identityv1.ApprovalState_APPROVAL_STATE_UNSPECIFIED]
+	}
+	expires := a.GetExpiresAt().AsTime()
+	if st.Open && !now.Before(expires) {
+		st = statuses[identityv1.ApprovalState_APPROVAL_STATE_EXPIRED]
+	}
+	st.Says = strings.NewReplacer("{decided}", when(a.GetDecidedAt().AsTime()), "{expires}", when(expires)).Replace(st.Says)
+	return st
+}
+
+// approvalStart is the JSON a signature starts with: the digest of what the page
+// shows, in hex.
+type approvalStart struct {
+	Shown string `json:"shown"`
+}
+
+// approvalBegin starts signing the request with the digest the page was served with
+// (BeginApproval). It is never made anew here: the core refuses it when the page
+// shows something else than what waits now.
+func (s *server) approvalBegin(w http.ResponseWriter, r *http.Request, sess session) {
+	var in approvalStart
+	if !s.readJSON(w, r, &in) {
+		return
+	}
+	shown, err := hex.DecodeString(in.Shown)
+	if err != nil || len(shown) != sha256.Size || !sess.Inbox.Approvals.Served {
+		s.jsonError(w, r, http.StatusBadRequest, "malformed request")
+		return
+	}
+	got, err := s.approvals.BeginApproval(r.Context(), connect.NewRequest(&identityv1.BeginApprovalRequest{
+		Origin: sess.Origin, SessionToken: sess.Token, ApprovalId: r.PathValue("id"), ShownSha256: shown,
+	}))
+	if connect.CodeOf(err) == connect.CodeInvalidArgument {
+		s.jsonError(w, r, http.StatusConflict, "This page doesn't show what waits now. Reload it and read it again before you approve.")
+		return
+	}
+	if err != nil {
+		s.jsonFailed(w, r, "BeginApproval", err)
+		return
+	}
+	s.writeJSON(w, r, http.StatusOK, ceremonyStart{CeremonyID: got.Msg.GetCeremonyId(), Options: got.Msg.GetOptionsJson()})
+}
+
+// approvalFinish hands the passkey's signature to the core (FinishApproval) and
+// opens the request's page again, which says what became of it, also when the core
+// didn't answer and may have taken the approval or still be at it. When the core
+// couldn't take the approval just now it says why instead: the request still waits.
+func (s *server) approvalFinish(w http.ResponseWriter, r *http.Request, sess session) {
+	var in ceremonyEnd
+	if !s.readJSON(w, r, &in) {
+		return
+	}
+	if !sess.Inbox.Approvals.Served {
+		s.jsonError(w, r, http.StatusNotFound, noApprovals)
+		return
+	}
+	got, err := s.approvals.FinishApproval(r.Context(), connect.NewRequest(&identityv1.FinishApprovalRequest{
+		Origin: sess.Origin, SessionToken: sess.Token, CeremonyId: in.CeremonyID, CredentialJson: in.Credential,
+	}))
+	if err != nil && !clearlyRefused(err) {
+		s.log.WarnContext(r.Context(), "call to the core failed", "method", "FinishApproval", "code", connect.CodeOf(err).String())
+		s.jsonRedirect(w, r, unsurePath(r.PathValue("id")))
+		return
+	}
+	if err != nil {
+		s.jsonFailed(w, r, "FinishApproval", err)
+		return
+	}
+	if why := got.Msg.GetNotTaken(); why != nil {
+		s.jsonError(w, r, http.StatusConflict, "Not approved: the rule “"+why.GetRule()+"” can't be checked now (“"+why.GetReason()+
+			"”). Nothing was done and your signature was dropped. The request still waits, so you can try again later.")
+		return
+	}
+	s.jsonRedirect(w, r, approvalPath(got.Msg.GetApproval().GetId()))
+}
+
+// denyApproval denies an open request (DenyApproval). It takes no passkey, since a
+// denial leaves everything as it is.
+func (s *server) denyApproval(w http.ResponseWriter, r *http.Request, sess session) {
+	id := r.PathValue("id")
+	s.decideApproval(w, r, sess, "DenyApproval", func() error {
+		_, err := s.approvals.DenyApproval(r.Context(), connect.NewRequest(&identityv1.DenyApprovalRequest{Origin: sess.Origin, SessionToken: sess.Token, ApprovalId: id}))
+		return err //nolint:wrapcheck // decideApproval answers by its code
+	})
+}
+
+// withdrawApproval takes back an approval that wasn't used yet (WithdrawApproval).
+func (s *server) withdrawApproval(w http.ResponseWriter, r *http.Request, sess session) {
+	id := r.PathValue("id")
+	s.decideApproval(w, r, sess, "WithdrawApproval", func() error {
+		_, err := s.approvals.WithdrawApproval(r.Context(), connect.NewRequest(&identityv1.WithdrawApprovalRequest{Origin: sess.Origin, SessionToken: sess.Token, ApprovalId: id}))
+		return err //nolint:wrapcheck // decideApproval answers by its code
+	})
+}
+
+// decideApproval runs decide, the owner's call named method, and opens the request's
+// page again. When the request can't be decided on any more, that page says what
+// became of it, so it is the answer too, as it is when the core didn't answer.
+func (s *server) decideApproval(w http.ResponseWriter, r *http.Request, sess session, method string, decide func() error) {
+	if !sess.Inbox.Approvals.Served {
+		s.errorPage(w, r, http.StatusNotFound, noApprovals)
+		return
+	}
+	// Both paths stay under approvalsPath whatever the ID is: approvalPath escapes it.
+	to := approvalPath(r.PathValue("id"))
+	switch err := decide(); {
+	case err == nil, connect.CodeOf(err) == connect.CodeFailedPrecondition:
+	case clearlyRefused(err):
+		s.approvalFailed(w, r, method, err)
+		return
+	default:
+		s.log.WarnContext(r.Context(), "call to the core failed", "method", method, "code", connect.CodeOf(err).String())
+		to = unsurePath(r.PathValue("id"))
+	}
+	http.Redirect(w, r, to, http.StatusSeeOther) //nolint:gosec // G710: the target is this site's own path
+}
+
+// approvalFailed answers a failed call about approvals: a request that doesn't
+// exist is a 404, anything else as every failed call is answered.
+func (s *server) approvalFailed(w http.ResponseWriter, r *http.Request, method string, err error) {
+	if connect.CodeOf(err) == connect.CodeNotFound {
+		s.errorPage(w, r, http.StatusNotFound, "There is no such approval request.")
+		return
+	}
+	s.coreFailed(w, r, method, err)
+}

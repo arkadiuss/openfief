@@ -1420,6 +1420,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d88a226b6f59
+  - type: covered_by
+    from: SYM-approval-views-ui-approvals-server-decideapproval
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:54:23.568Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b720a65969e
+  - type: implements
+    from: SYM-approval-views-ui-approvals-server-decideapproval
+    to: REQ-ui-approval-decided-by-the-owner
+    created_at: 2026-12-24T11:54:23.612Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-083a79522d2f
+  - type: implements
+    from: SYM-approval-views-ui-approvals-server-decideapproval
+    to: REQ-ui-lost-answer
+    created_at: 2026-12-24T13:00:02.709Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4317f013aac3
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-withdraw-test-testagentwithdrawsanorderthebrokerhas
     to: TEST-core-gateway-withdrawals

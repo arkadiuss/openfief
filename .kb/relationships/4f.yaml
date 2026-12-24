@@ -1343,6 +1343,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-68ae13b447ca
+  - type: executable_for
+    from: SYM-approval-identity-app-approvaltakerlimit-test-testtakerleavestheuitime
+    to: TEST-identity-approval-taker-limit-app
+    created_at: 2026-12-24T13:01:20.053Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03b5cb231bc3
   - type: covered_by
     from: SYM-gateway-execution-app-reconciling-gateway-reconcileaccount
     to: TEST-core-gateway-reconciliation

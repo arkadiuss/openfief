@@ -700,10 +700,14 @@ type statusPill struct {
 // answer names it by, drawn in the page's classes.
 func itemPill(it *viewsv1.AttentionItem) statusPill {
 	word, tone := answer.ItemStatus(it)
-	classes := map[answer.Tone]string{
+	return statusPill{word, toneClass(tone)}
+}
+
+// toneClass returns the class of a pill in tone.
+func toneClass(tone answer.Tone) string {
+	return map[answer.Tone]string{
 		answer.ToneNeutral: "pill-neutral", answer.ToneOK: pillOK, answer.ToneWarn: "pill-warn", answer.ToneDanger: pillDanger,
-	}
-	return statusPill{word, classes[tone]}
+	}[tone]
 }
 
 // retrySync hands the owner's "Retry now" on a failing sync to the core

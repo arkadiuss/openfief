@@ -1155,6 +1155,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-739136ff2b14
   - type: covered_by
+    from: SYM-approval-views-ui-approvals-server-approvalpage
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:53:01.987Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61804c0b8a39
+  - type: implements
+    from: SYM-approval-views-ui-approvals-server-approvalpage
+    to: REQ-ui-approval-decided-by-the-owner
+    created_at: 2026-12-24T11:53:02.102Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ed78f4dbac1
+  - type: covered_by
     from: SYM-gateway-execution-app-gateway-gatewayparams-check
     to: TEST-execution-gateway-durations
     created_at: 2026-12-24T08:06:11.986Z

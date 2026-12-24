@@ -1329,3 +1329,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c752df6ae00a
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-test-testlostanswerisnofailure
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T13:00:32.942Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7742df0d5cd9
