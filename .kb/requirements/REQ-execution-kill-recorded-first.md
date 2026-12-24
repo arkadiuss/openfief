@@ -60,3 +60,7 @@ A kill that waited for every fief could be undone by one stuck row or its caller
 ## Source
 
 Author decisions D-233, D-238, D-241, D-242, D-245, D-247 to D-249 and D-275 to D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the budget ledger, 2026-12-23.
+
+## Why this changed
+
+A review showed that one transaction for the whole scope could lose the kill: a fief's row that stayed locked, the caller's deadline or a failing outbox rolled all of it back, and fills waited behind it. The old rule meant that no approval survives half a kill. The kill's own record now ensures that: every change that gives authority reads it and is refused, whatever state the fiefs are still in.
