@@ -30,7 +30,13 @@ type loginData struct {
 	// NeedsHTTPS is set on plain HTTP away from localhost, where the
 	// session cookie can't be kept.
 	NeedsHTTPS bool
+	// InvitesLeft is set after signing out everywhere while invitations of
+	// viewers can still be used.
+	InvitesLeft bool
 }
+
+// invitesLeftPath is the login page that says so (signOutEverywhere).
+const invitesLeftPath = "/login?invites=left"
 
 // loginPage shows the ways in the core offers at this origin: the passkey
 // button, and "View demo" only when the core says demo sessions work; on a
@@ -38,7 +44,7 @@ type loginData struct {
 // minute instead. It still renders when the core can't answer, saying so.
 func (s *server) loginPage(w http.ResponseWriter, r *http.Request) {
 	origin := requestOrigin(r)
-	data := loginData{NeedsHTTPS: strings.HasPrefix(origin, "http://") && !localHTTP(origin)}
+	data := loginData{NeedsHTTPS: strings.HasPrefix(origin, "http://") && !localHTTP(origin), InvitesLeft: r.URL.Query().Get("invites") == "left"}
 	methods, err := s.auth.GetLoginMethods(r.Context(), connect.NewRequest(&identityv1.GetLoginMethodsRequest{Origin: origin}))
 	if err != nil {
 		s.log.WarnContext(r.Context(), "call to the core failed", "method", "GetLoginMethods", "code", connect.CodeOf(err).String())
@@ -274,9 +280,10 @@ func (s *server) jsonFailed(w http.ResponseWriter, r *http.Request, method strin
 // D-183), on every host and of either scope, this one included, then drops
 // the cookie and opens the login page. Unlike a plain sign-out, a failure
 // is shown and the cookie kept, so the owner never believes other sessions
-// ended when they didn't; an invalid session goes to the login page.
+// ended when they didn't; an invalid session goes to the login page. When viewers'
+// invitations are left, which signing out doesn't cancel, the login page says so.
 func (s *server) signOutEverywhere(w http.ResponseWriter, r *http.Request) {
-	_, err := s.auth.SignOutEverywhere(r.Context(), connect.NewRequest(&identityv1.SignOutEverywhereRequest{
+	resp, err := s.auth.SignOutEverywhere(r.Context(), connect.NewRequest(&identityv1.SignOutEverywhereRequest{
 		Origin: requestOrigin(r), SessionToken: sessionToken(r),
 	}))
 	if err != nil {
@@ -284,5 +291,9 @@ func (s *server) signOutEverywhere(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	clearSession(w)
-	http.Redirect(w, r, "/login", http.StatusSeeOther)
+	to := "/login"
+	if resp.Msg.GetPendingInvites() > 0 {
+		to = invitesLeftPath
+	}
+	http.Redirect(w, r, to, http.StatusSeeOther)
 }

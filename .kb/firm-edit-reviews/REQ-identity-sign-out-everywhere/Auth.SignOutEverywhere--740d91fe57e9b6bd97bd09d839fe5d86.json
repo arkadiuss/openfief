@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/app/auth.go",
   "symbol": "Auth.SignOutEverywhere",
   "verdict": "keeps",
-  "note": "It still revokes every session at once in one transaction. Taking the approvals back no longer waits for whoever holds one; they are withdrawn after the commit. Agent's review, not shown to the author.",
+  "note": "It still revokes every session in one step and cancels the owner's unused links. It now also counts the viewers' invitations it leaves, and returns that number. Agent's review, not shown to the author.",
   "statementHash": "sha256:d59498317ba4ff0303794934cd9ea4f3bfd5ef84c475c4060e5ebd1ed57f92da",
-  "codeHash": "sha256:8018ed739e6066a849f2191947635ea9cfe89461e1d96b903d480a0e589ec836",
-  "startLine": 278,
-  "endLine": 306,
-  "recordedAt": "2026-12-24T04:03:51.418Z"
+  "codeHash": "sha256:409d952d0ff1b126c3acd85b8c90f044b22e7c3ba76d99ea7a5040e43691b5b5",
+  "startLine": 286,
+  "endLine": 319,
+  "recordedAt": "2026-12-24T07:00:42.760Z"
 }

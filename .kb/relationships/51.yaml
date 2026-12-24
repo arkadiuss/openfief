@@ -1280,3 +1280,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-70dc3988609f
+  - type: executable_for
+    from: SYM-approval-cmd-core-approvals-test-testapprovalsneedanewdatabase
+    to: TEST-core-approvals
+    created_at: 2026-12-24T07:16:55.640Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea0dc36042b5

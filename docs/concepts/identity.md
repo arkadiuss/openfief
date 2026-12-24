@@ -40,7 +40,7 @@ Each signature has a ceremony of its own kind, works once, in the session that b
 
 **Unused links end too.** A thief with an owner's session and one tap could issue an enrollment link, keep it, and come back through it after the owner shut them out. So removing any passkey, and signing out everywhere, cancel every unused link of the owner's own that a session issued, whichever passkey signed it, in the same transaction and each with its audit entry. The core keeps the passkey that signed each link (`signed_by`). Two kinds differ:
 
-- *A viewer's invitation* is cancelled when the passkey that signed it is removed, and stays otherwise. It lets nobody act as the owner, and most are already sent to someone who has nothing to do with the passkey. Signing out everywhere leaves them all, on the Access page.
+- *A viewer's invitation* is cancelled when the passkey that signed it is removed, and stays otherwise. It lets nobody act as the owner, and most are already sent to someone who has nothing to do with the passkey. Signing out everywhere leaves them all, on the Access page, and the page it ends on says so while some can still be used (`pending_invites`).
 - *The command line's one-time link* stays: whoever can issue one is outside any session, and it is the way back in.
 
 The settings page lists the owner's unused links with who signed them, and cancels one (`ListEnrollmentLinks`, `CancelEnrollmentLink`), as the Access page does invitations.
@@ -284,6 +284,8 @@ The core's owner side and its consumers are given the same `ApprovalKinds`, a ki
 
 **A passkey that goes takes its unused approvals with it (D-276).** From the moment a passkey is removed, nothing can use an approval it signed. So it is with a passkey that is disabled because its person's access was revoked, though only the owner's sign anything, and with every approval once the owner signs out everywhere and takes them back. An approval used before stands, and its evidence still verifies. Recovering with a one-time link adds a passkey and ends none: the lost one's approvals end when it is removed.
 
+One gap is accepted. The core tells a passkey by its credential ID, and marks the approvals of a removed one as withdrawn right after, or within a minute when a consumer holds them. If a passkey with the same ID were stored before that, those approvals would count again until they are withdrawn or expire. Devices draw a new random ID for every passkey, so this takes someone who can already enroll a passkey of their own, who could sign a new approval just as well.
+
 **Shutting out waits for no consumer.** Whoever removes a passkey may be racing a thief, so a removal and a sign-out touch no approval and wait for nobody who holds one. They delete the passkey, or count up the *round* of approvals (`identity.approval_round`), and commit. An approval stands only while its passkey works and its round runs, and that is checked twice:
 
 1. `Use` checks before it runs the change, without a lock.
@@ -305,7 +307,7 @@ A request that replaces the pending one doesn't count there, and every request i
 
 **Changed content is a new request.** A pending request never changes: a trigger refuses it. A new request for the same kind and subject supersedes the pending one, whether it was open or approved, and a partial unique index allows only one pending at a time.
 
-**Lifetimes.** An approval is refused from the moment of its expiry on, to approve and to use. Each kind's lifetime is a parameter the core is started with (`ApprovalRules`), and the consumer may give an earlier end, or, for a kind without a lifetime, must give one. D-276 sets the values: a request to approve an order lives until the close of the session it would trade in or the intent's own expiry, which only the consumer can compute, so its kind has no lifetime here; a request for a new fief, a lease change, a mode change or a looser setting lives seven days. No kind is configured yet, so no code holds them. No refusal waits for anything to mark an approval as expired.
+**Lifetimes.** An approval is refused from the moment of its expiry on, to approve and to use. Each kind's lifetime is a parameter the core is started with (`ApprovalRules`), and the consumer may give an earlier end, or, for a kind without a lifetime, must give one. D-276 sets the values: a request to approve an order lives until the close of the session it would trade in or the intent's own expiry, which only the consumer can compute, so its kind has no lifetime here; a request for a new fief, a lease change, a mode change or a looser setting lives seven days. No kind is configured yet, so no code holds them. `core serve` refuses to start with a kind configured on a PostgreSQL older than 17: only from 17 on can the database end a transaction that goes on too long however busy its code is (`transaction_timeout`). No refusal waits for anything to mark an approval as expired.
 
 **Evidence.** An approved request keeps the nonce, the origin, the credential ID, the public key as it was then, the authenticator data, the client data and the signature. `VerifyApproval` in [webauthn/approval.go](../../internal/identity/webauthn/approval.go) is a pure function over the request and that evidence: it needs no browser, session or passkey, and still verifies after the passkey is removed. It shows that the holder of that public key's passkey signed this content. That the key was the owner's rests on the check made when it was approved and on the audit entry, which names the passkey.
 
@@ -317,6 +319,7 @@ The content is text that shows all it holds. In every kind the core refuses:
 
 - control characters but newline and tab, bidirectional overrides, zero-width characters, and private or unassigned ones;
 - blanks that aren't the space, such as a no-break space or an empty braille cell, and more than 64 blanks or 3 line breaks in a row, which push what follows out of sight;
+- more than 4 combining marks in a row, such as accents piled on one letter, which cover the lines around it;
 - marks that strike through or enclose the character before them.
 
 An encoding that writes characters as escapes, as JSON can, has to refuse them itself.

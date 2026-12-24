@@ -6,9 +6,12 @@ import (
 	"crypto/sha256"
 	"errors"
 	"fmt"
+	"io/fs"
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -373,6 +376,64 @@ func TestFullCallbacksAreAnError(t *testing.T) {
 	for _, want := range []string{"level=ERROR", "kind=test.change", "hung=2", "limit=3"} {
 		if !strings.Contains(lines.String(), want) {
 			t.Errorf("the log %q has no %s", lines.String(), want)
+		}
+	}
+}
+
+// TestApprovalsNeedANewDatabase checks that a kind of approval is refused below
+// PostgreSQL 17, and nothing is when none is configured.
+func TestApprovalsNeedANewDatabase(t *testing.T) {
+	t.Parallel()
+	for _, tt := range []struct {
+		version, kinds int
+		want           error
+	}{
+		{160015, 0, nil}, {160015, 1, errOldDatabase}, {169999, 2, errOldDatabase}, {170000, 1, nil}, {180007, 3, nil},
+	} {
+		if err := approvalsOn(tt.version, tt.kinds); !errors.Is(err, tt.want) {
+			t.Errorf("%d kinds on %d = %v, want %v", tt.kinds, tt.version, err, tt.want)
+		}
+	}
+}
+
+// TestServeRefusesApprovalsOnAnOldDatabase checks that what serve connects with
+// asks the real server, which is 16 or 18 in CI.
+func TestServeRefusesApprovalsOnAnOldDatabase(t *testing.T) {
+	t.Parallel()
+	dsn := emptyDatabase(t)
+	open := func(auth *authConfig) (*pgxpool.Pool, error) {
+		pool, closePools, err := openPools(t.Context(), dsn, auth)
+		if err == nil {
+			t.Cleanup(closePools)
+		}
+		return pool, err
+	}
+	pool, err := open(&authConfig{})
+	if err != nil {
+		t.Fatalf("openPools with no kind of approval: %v", err)
+	}
+	var modern bool
+	if scanErr := pool.QueryRow(t.Context(), `SELECT EXISTS (SELECT FROM pg_settings WHERE name = 'transaction_timeout')`).Scan(&modern); scanErr != nil {
+		t.Fatalf("asking for transaction_timeout: %v", scanErr)
+	}
+	_, err = open(&authConfig{ApprovalKinds: identityapp.ApprovalKinds{"test.change": {Lifetime: time.Hour}}})
+	if refused := errors.Is(err, errOldDatabase); refused == modern || (err != nil && !refused) {
+		t.Errorf("openPools with a kind of approval = %v, on a server that limits transactions: %t", err, modern)
+	}
+}
+
+// TestDatabaseManifestsPinTheMajor checks that every database cluster we ship or
+// test pins the same major version, one that approvals run on.
+func TestDatabaseManifestsPinTheMajor(t *testing.T) {
+	t.Parallel()
+	pin := regexp.MustCompile(`(?m)^  imageName: ghcr\.io/cloudnative-pg/postgresql:(\d+)-system-trixie$`)
+	for _, path := range []string{"deploy/database/openfief-db.yaml", "deploy/demo/database/cluster.yaml", "test/e2e/testdata/ghostfolio.yaml"} {
+		manifest, err := fs.ReadFile(os.DirFS("../.."), path)
+		if err != nil {
+			t.Fatalf("reading: %v", err)
+		}
+		if m := pin.FindAllStringSubmatch(string(manifest), -1); len(m) != 1 || m[0][1] != "18" {
+			t.Errorf("%s pins %v, want one cluster on 18", path, m)
 		}
 	}
 }

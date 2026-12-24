@@ -52059,12 +52059,16 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-ui-auth
+      - type: covered_by
+        target: TEST-ui-passkey-check
       - type: implements
         target: REQ-AUTO-585F02DB972C1660
       - type: implements
         target: REQ-ui-demo-no-wizard
       - type: implements
         target: REQ-ui-login-flows
+      - type: implements
+        target: REQ-ui-sign-out-says-invites
   - id: SYM-ui-ceremony-start
     title: ceremonyStart
     sourceFile: internal/views/ui/auth.go
@@ -128774,6 +128778,8 @@ symbols:
         target: TEST-ui-passkey-check
       - type: implements
         target: REQ-identity-sign-out-everywhere
+      - type: implements
+        target: REQ-ui-sign-out-says-invites
   - id: SYM-ui-passkeycheck-test-fake-auth-needs-check
     title: fakeAuth.needsCheck
     sourceFile: internal/views/ui/passkeycheck_test.go
@@ -293487,6 +293493,8 @@ symbols:
       - type: covered_by
         target: TEST-core-approvals
       - type: implements
+        target: REQ-core-approvals-database-version
+      - type: implements
         target: REQ-identity-owner-side-connections
   - id: SYM-approval-identity-app-approvals-approvals-holdforuse
     title: Approvals.holdForUse
@@ -293664,3 +293672,114 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-identity-approval-taking-app
+  - id: SYM-approval-identity-approval-haspiledmarks
+    title: hasPiledMarks
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T06:36:31.282Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-readable-content
+  - id: SYM-approval-identity-approval-test-testcontentwithpiledmarks
+    title: TestContentWithPiledMarks
+    status: active
+    sourceFile: internal/identity/approval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T06:36:36.936Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-domain
+  - id: SYM-approval-views-ui-passkeycheck-test-testsignouteverywheresayswhatisleft
+    title: TestSignOutEverywhereSaysWhatIsLeft
+    status: active
+    sourceFile: internal/views/ui/passkeycheck_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T06:44:05.379Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-passkey-check
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-signouteverywhereresponse-getpendinginvites
+    title: SignOutEverywhereResponse.GetPendingInvites
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T07:00:30.364Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-passkey-check
+      - type: implements
+        target: REQ-ui-sign-out-says-invites
+  - id: SYM-approval-cmd-core-approvals-checkapprovalsdatabase
+    title: checkApprovalsDatabase
+    status: active
+    sourceFile: cmd/core/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T07:16:32.677Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approvals
+      - type: implements
+        target: REQ-core-approvals-database-version
+  - id: SYM-approval-cmd-core-approvals-approvalson
+    title: approvalsOn
+    status: active
+    sourceFile: cmd/core/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T07:16:39.583Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approvals
+      - type: implements
+        target: REQ-core-approvals-database-version
+  - id: SYM-approval-cmd-core-approvals-test-testapprovalsneedanewdatabase
+    title: TestApprovalsNeedANewDatabase
+    status: active
+    sourceFile: cmd/core/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T07:16:52.275Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals
+  - id: SYM-approval-cmd-core-approvals-test-testserverefusesapprovalsonanolddatabase
+    title: TestServeRefusesApprovalsOnAnOldDatabase
+    status: active
+    sourceFile: cmd/core/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T07:16:58.294Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals
+  - id: SYM-approval-cmd-core-approvals-test-testdatabasemanifestspinthemajor
+    title: TestDatabaseManifestsPinTheMajor
+    status: active
+    sourceFile: cmd/core/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T07:17:04.165Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals

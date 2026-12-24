@@ -1301,3 +1301,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e8fdb33ee337
+  - type: covered_by
+    from: SYM-approval-cmd-core-approvals-approvalson
+    to: TEST-core-approvals
+    created_at: 2026-12-24T07:16:43.222Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec4565bdda55
+  - type: implements
+    from: SYM-approval-cmd-core-approvals-approvalson
+    to: REQ-core-approvals-database-version
+    created_at: 2026-12-24T07:16:43.266Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1ab66fd46a7

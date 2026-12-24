@@ -94,7 +94,10 @@ func TestShuttingOutEndsUnusedLinks(t *testing.T) {
 		}, []string{"owner's by the first", "owner's by the second", "invitation by the second"}},
 		"signing out everywhere": {func(t *testing.T, f *grantFixture, token string, _ *identity.Passkey) error {
 			t.Helper()
-			_, err := f.auth.SignOutEverywhere(t.Context(), local, token, false)
+			out, err := f.auth.SignOutEverywhere(t.Context(), local, token, false)
+			if out.Invites != 2 {
+				t.Errorf("SignOutEverywhere says %d invitations are left, want 2", out.Invites)
+			}
 			return wrap(err)
 		}, []string{"owner's by the first", "owner's by the second"}},
 	} {
