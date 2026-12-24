@@ -99,7 +99,9 @@ External facts the design and proposals draw on, as found on the date shown. Thi
 - **[R-40]** (2026-12-24) What IBKR's TWS API still reports about finished orders, read from the TWS API documentation (marked deprecated in favour of IBKR Campus).
   - Executions: the request returns the "current day's (since midnight) executions". Up to seven days can be shown only by changing TWS's Trade Log setting, and "IB Gateway would be unable to change the Trade Log's settings, thus limited to only executions since midnight". https://interactivebrokers.github.io/tws-api/executions_commissions.html https://interactivebrokers.github.io/tws-api/classIBApi_1_1EClient.html
   - Completed orders have a request of their own, documented as "Requests completed orders" with no period given.
+  - A Flex statement's Trades section has an "IB Execution ID" and an "Order Reference", described as "the order reference number as defined by the user on the order ticket" and "available on daily (single-day) activity flex queries only". https://www.ibkrguides.com/reportingreference/reportguide/tradesfq.htm
   - Not stated: which time zone's midnight, and how long completed orders stay available.
+  - Not confirmed: that the statement's order reference and execution ID equal the API's, which one paper order exported with a reference would show. A search extract, not found on the page above, says the reference appears only with the query's "Audit Trail Fields" switched on.
 - **[R-5]** (2026-10-25) Polish treasury bonds have no API from obligacjeskarbowe.pl or PKO BP. Valuation is deterministic from series terms plus GUS CPI data. Open-source valuers: https://github.com/maciekmm/obligacje (MIT) and https://github.com/krbob/edo-calculator
 
 - **[R-16]** (2026-10-28) End-of-day market data for Warsaw, LSE, Xetra and Euronext holdings, bring-your-own-key:
