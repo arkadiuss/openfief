@@ -1378,3 +1378,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3710045a7e4b
+  - type: executable_for
+    from: SYM-m1-cmd-demo-seed-guard-test-testmarkercontinuedby
+    to: TEST-demo-seed-continued
+    created_at: 2026-12-24T14:28:18.893Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b460459a82e0

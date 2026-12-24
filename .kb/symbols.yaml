@@ -26339,17 +26339,18 @@ symbols:
         target: REQ-demo-real-pipelines
   - id: SYM-demo-seed-load
     title: load
-    sourceFile: cmd/demo-seed/load.go
     status: active
+    sourceFile: cmd/demo-seed/load.go
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-10-28T09:50:48.777Z
+      ref: Author decisions D-18, D-36, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's market, 2026-12-24
+      recorded_at: 2026-12-24T14:22:58.832Z
     relationships:
       - type: covered_by
         target: TEST-demo-seed-load
       - type: implements
-        target: REQ-demo-idempotent-per-day
+        target: REQ-demo-later-day-continues
       - type: implements
         target: REQ-demo-real-pipelines
   - id: SYM-demo-seed-new-loader
@@ -103562,30 +103563,32 @@ symbols:
         target: REQ-demo-fx-rates-cover-lot-tax-dates
   - id: SYM-demo-seed-top-up
     title: topUp
-    sourceFile: cmd/demo-seed/load.go
     status: active
+    sourceFile: cmd/demo-seed/load.go
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-10-31T12:17:59.910Z
+      ref: Author decisions D-18, D-36, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's market, 2026-12-24
+      recorded_at: 2026-12-24T14:23:05.201Z
     relationships:
       - type: covered_by
         target: TEST-demo-seed-top-up
       - type: implements
-        target: REQ-demo-top-up-loaded-inputs
+        target: REQ-demo-later-day-continues
   - id: SYM-demo-seed-loaded-dataset
     title: loadedDataset
-    sourceFile: cmd/demo-seed/guard.go
     status: active
+    sourceFile: cmd/demo-seed/guard.go
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-10-31T12:18:15.438Z
+      ref: Author decisions D-18, D-36, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's market, 2026-12-24
+      recorded_at: 2026-12-24T14:23:11.187Z
     relationships:
       - type: covered_by
         target: TEST-demo-seed-top-up
       - type: implements
-        target: REQ-demo-top-up-loaded-inputs
+        target: REQ-demo-later-day-continues
   - id: SYM-demo-test-fx-from-covers-every-foreign-lot
     title: TestFXFromCoversEveryForeignLot
     sourceFile: internal/demo/demo_test.go
@@ -103631,17 +103634,1088 @@ symbols:
         target: REQ-demo-real-pipelines
   - id: SYM-demo-seed-top-up-another-dataset
     title: topUpAnotherDataset
-    sourceFile: cmd/demo-seed/load.go
     status: active
+    sourceFile: cmd/demo-seed/load.go
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-10-31T12:31:47.520Z
+      ref: Author decisions D-18, D-36, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's market, 2026-12-24
+      recorded_at: 2026-12-24T14:23:16.739Z
     relationships:
       - type: covered_by
         target: TEST-demo-seed-top-up
       - type: implements
-        target: REQ-demo-top-up-loaded-inputs
+        target: REQ-demo-later-day-continues
+  - id: SYM-m1-cmd-core-demomarket-test-democloses
+    title: demoCloses
+    status: active
+    sourceFile: cmd/core/demomarket_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:25:23.228Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-market
+  - id: SYM-m1-cmd-core-demomarket-test-democloses-closes
+    title: demoCloses.Closes
+    status: active
+    sourceFile: cmd/core/demomarket_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:25:30.194Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-market
+  - id: SYM-m1-cmd-core-demomarket-test-testthesimulatedbrokertradesthedemosprices
+    title: TestTheSimulatedBrokerTradesTheDemosPrices
+    status: active
+    sourceFile: cmd/core/demomarket_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:25:37.984Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-market
+  - id: SYM-m1-cmd-core-demomarket-test-firstfill
+    title: firstFill
+    status: active
+    sourceFile: cmd/core/demomarket_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:25:44.129Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-market
+  - id: SYM-m1-cmd-core-demomarket-test-checkfirstlowenough
+    title: checkFirstLowEnough
+    status: active
+    sourceFile: cmd/core/demomarket_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:25:50.146Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-market
+  - id: SYM-m1-cmd-core-demoprices-test-recordedprices
+    title: recordedPrices
+    status: active
+    sourceFile: cmd/core/demoprices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:25:55.428Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-prices
+  - id: SYM-m1-cmd-core-demoprices-test-recordedprices-recordpriceschanged
+    title: recordedPrices.RecordPricesChanged
+    status: active
+    sourceFile: cmd/core/demoprices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:26:00.605Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-prices
+  - id: SYM-m1-cmd-core-demoprices-test-demodate
+    title: demoDate
+    status: active
+    sourceFile: cmd/core/demoprices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:26:05.542Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-prices
+  - id: SYM-m1-cmd-core-demoprices-test-testdemopricesworker
+    title: TestDemoPricesWorker
+    status: active
+    sourceFile: cmd/core/demoprices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:26:10.607Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-prices
+  - id: SYM-m1-cmd-core-demoprices-test-testdemopricesjobsareademosalone
+    title: TestDemoPricesJobsAreADemosAlone
+    status: active
+    sourceFile: cmd/core/demoprices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:26:15.726Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-prices
+  - id: SYM-m1-cmd-core-demoprices-test-markdemo
+    title: markDemo
+    status: active
+    sourceFile: cmd/core/demoprices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:26:20.910Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-prices
+  - id: SYM-m1-cmd-core-demoprices-test-testloadeddemo
+    title: TestLoadedDemo
+    status: active
+    sourceFile: cmd/core/demoprices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:26:26.641Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-prices
+  - id: SYM-m1-cmd-core-demoprices-test-checkloadeddemo
+    title: checkLoadedDemo
+    status: active
+    sourceFile: cmd/core/demoprices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:26:31.790Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-prices
+  - id: SYM-m1-cmd-core-demoprices-test-testcoreaddsthedemosdailyprices
+    title: TestCoreAddsTheDemosDailyPrices
+    status: active
+    sourceFile: cmd/core/demoprices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:26:36.979Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-prices
+  - id: SYM-m1-cmd-core-demoprices-test-storedprices
+    title: storedPrices
+    status: active
+    sourceFile: cmd/core/demoprices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:26:42.655Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-prices
+  - id: SYM-m1-cmd-core-demoprices-adddemoprices
+    title: addDemoPrices
+    status: active
+    sourceFile: cmd/core/demoprices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:26:48.086Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-prices
+      - type: implements
+        target: REQ-demo-price-each-trading-day
+  - id: SYM-m1-cmd-core-demoprices-adddemoprices-kind
+    title: addDemoPrices.Kind
+    status: active
+    sourceFile: cmd/core/demoprices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:26:54.227Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-prices
+      - type: implements
+        target: REQ-demo-price-each-trading-day
+  - id: SYM-m1-cmd-core-demoprices-adddemoprices-insertopts
+    title: addDemoPrices.InsertOpts
+    status: active
+    sourceFile: cmd/core/demoprices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:27:00.072Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-prices
+      - type: implements
+        target: REQ-demo-price-each-trading-day
+  - id: SYM-m1-cmd-core-demoprices-demopricerecorder
+    title: demoPriceRecorder
+    status: active
+    sourceFile: cmd/core/demoprices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:27:06.353Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-prices
+      - type: implements
+        target: REQ-demo-price-each-trading-day
+  - id: SYM-m1-cmd-core-demoprices-demoload
+    title: demoLoad
+    status: active
+    sourceFile: cmd/core/demoprices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:27:12.985Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-prices
+      - type: implements
+        target: REQ-demo-price-each-trading-day
+  - id: SYM-m1-cmd-core-demoprices-demopricesworker
+    title: demoPricesWorker
+    status: active
+    sourceFile: cmd/core/demoprices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:27:22.762Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-prices
+      - type: implements
+        target: REQ-demo-price-each-trading-day
+  - id: SYM-m1-cmd-core-demoprices-demopricesworker-timeout
+    title: demoPricesWorker.Timeout
+    status: active
+    sourceFile: cmd/core/demoprices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:27:33.058Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-prices
+      - type: implements
+        target: REQ-demo-price-each-trading-day
+  - id: SYM-m1-cmd-core-demoprices-demopricesworker-work
+    title: demoPricesWorker.Work
+    status: active
+    sourceFile: cmd/core/demoprices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:27:42.018Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-prices
+      - type: implements
+        target: REQ-demo-price-each-trading-day
+  - id: SYM-m1-cmd-core-demoprices-loadeddemo
+    title: loadedDemo
+    status: active
+    sourceFile: cmd/core/demoprices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:27:51.157Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-prices
+      - type: implements
+        target: REQ-demo-price-each-trading-day
+  - id: SYM-m1-cmd-core-demoprices-parsedemoload
+    title: parseDemoLoad
+    status: active
+    sourceFile: cmd/core/demoprices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:27:59.149Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-prices
+      - type: implements
+        target: REQ-demo-price-each-trading-day
+  - id: SYM-m1-cmd-core-demoprices-demopricesjobs
+    title: demoPricesJobs
+    status: active
+    sourceFile: cmd/core/demoprices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:28:06.820Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-prices
+      - type: implements
+        target: REQ-demo-price-each-trading-day
+  - id: SYM-m1-cmd-demo-seed-guard-test-testmarkercontinuedby
+    title: TestMarkerContinuedBy
+    status: active
+    sourceFile: cmd/demo-seed/guard_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:28:14.192Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-seed-continued
+  - id: SYM-m1-cmd-demo-seed-guard-marker
+    title: marker
+    status: active
+    sourceFile: cmd/demo-seed/guard.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:28:21.167Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-demo-seed-continued
+      - type: covered_by
+        target: TEST-demo-seed-top-up
+      - type: implements
+        target: REQ-demo-later-day-continues
+  - id: SYM-m1-cmd-demo-seed-guard-marker-continuedby
+    title: marker.continuedBy
+    status: active
+    sourceFile: cmd/demo-seed/guard.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:28:29.015Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-seed-continued
+      - type: covered_by
+        target: TEST-demo-seed-top-up
+      - type: implements
+        target: REQ-demo-later-day-continues
+  - id: SYM-m1-cmd-demo-seed-load-test-checkotherdatasetsrefused
+    title: checkOtherDatasetsRefused
+    status: active
+    sourceFile: cmd/demo-seed/load_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:28:38.246Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-seed-top-up
+  - id: SYM-m1-demo-crosscheck-test-flaggedmarks
+    title: flaggedMarks
+    status: active
+    sourceFile: internal/demo/crosscheck_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:28:49.944Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-cross-checks
+  - id: SYM-m1-demo-crosscheck-flaggedday
+    title: flaggedDay
+    status: active
+    sourceFile: internal/demo/crosscheck.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:29:00.529Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-cross-checks
+      - type: implements
+        target: REQ-demo-dataset-flagged-price-check
+  - id: SYM-m1-demo-prices-test-seriesday
+    title: seriesDay
+    status: active
+    sourceFile: internal/demo/prices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:29:09.887Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-demo-prices
+  - id: SYM-m1-demo-prices-test-marketdata
+    title: marketData
+    status: active
+    sourceFile: internal/demo/prices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:29:20.013Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-prices
+  - id: SYM-m1-demo-prices-test-testadaysmarketdataneverchanges
+    title: TestADaysMarketDataNeverChanges
+    status: active
+    sourceFile: internal/demo/prices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:29:31.191Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-prices
+  - id: SYM-m1-demo-prices-test-testpricesgolden
+    title: TestPricesGolden
+    status: active
+    sourceFile: internal/demo/prices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:29:41.015Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-prices
+  - id: SYM-m1-demo-prices-test-pricesof
+    title: pricesOf
+    status: active
+    sourceFile: internal/demo/prices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:29:48.484Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-prices
+  - id: SYM-m1-demo-prices-test-testpricesarethedatasets
+    title: TestPricesAreTheDatasets
+    status: active
+    sourceFile: internal/demo/prices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:29:59.263Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-prices
+  - id: SYM-m1-demo-prices-test-testpricesstayplausible
+    title: TestPricesStayPlausible
+    status: active
+    sourceFile: internal/demo/prices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:30:10.472Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-prices
+  - id: SYM-m1-demo-prices-firsttradingday
+    title: firstTradingDay
+    status: active
+    sourceFile: internal/demo/prices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:30:22.010Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-prices
+      - type: implements
+        target: REQ-demo-prices-fixed-by-day
+  - id: SYM-m1-demo-prices-walkof
+    title: walkOf
+    status: active
+    sourceFile: internal/demo/prices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:30:32.051Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-prices
+      - type: implements
+        target: REQ-demo-prices-fixed-by-day
+  - id: SYM-m1-demo-prices-cut
+    title: cut
+    status: active
+    sourceFile: internal/demo/prices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:30:42.644Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-prices
+      - type: implements
+        target: REQ-demo-prices-fixed-by-day
+  - id: SYM-m1-demo-prices-prices
+    title: Prices
+    status: active
+    sourceFile: internal/demo/prices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:30:51.571Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-prices
+      - type: implements
+        target: REQ-demo-prices-fixed-by-day
+  - id: SYM-m1-execution-brokertest-market-test-week
+    title: week
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:30:59.588Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-week-closes
+    title: week.Closes
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:31:08.473Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-day
+    title: day
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:31:17.202Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-newweek
+    title: newWeek
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:31:26.513Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-at
+    title: at
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:31:34.510Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-marketat
+    title: marketAt
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:31:43.430Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-newmarket
+    title: newMarket
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:31:52.654Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-marketat-order
+    title: marketAt.order
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:32:01.920Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-fill
+    title: fill
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:32:11.603Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-marketat-fills
+    title: marketAt.fills
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:32:18.906Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-testfirstreached
+    title: TestFirstReached
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:32:26.601Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-testmarketfillsbythedaysprices
+    title: TestMarketFillsByTheDaysPrices
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:32:33.705Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-marketat-checkleft
+    title: marketAt.checkLeft
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:32:41.003Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-testmarketdatesafillofitsplacementday
+    title: TestMarketDatesAFillOfItsPlacementDay
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:32:48.697Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-testmarketcancelcomesafterthedaysfills
+    title: TestMarketCancelComesAfterTheDaysFills
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:32:56.380Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-testmarketwithoutprices
+    title: TestMarketWithoutPrices
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:33:03.979Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-testmarketrejects
+    title: TestMarketRejects
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:33:11.228Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-testnewmarketrefusespricesitcantuse
+    title: TestNewMarketRefusesPricesItCantUse
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:33:20.697Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-close
+    title: Close
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:33:34.637Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-closes
+    title: Closes
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:33:45.056Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-firstreached
+    title: FirstReached
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:33:57.717Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-market
+    title: Market
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:34:09.482Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-newmarket
+    title: NewMarket
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:34:19.761Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-market-place
+    title: Market.Place
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:34:29.707Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-market-cancel
+    title: Market.Cancel
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:34:43.985Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-market-orders
+    title: Market.Orders
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:34:58.103Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-market-remembers
+    title: Market.Remembers
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:35:12.747Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-market-openorders
+    title: Market.OpenOrders
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:35:28.205Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-market-holdings
+    title: Market.Holdings
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:35:37.893Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-market-cash
+    title: Market.Cash
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:35:49.893Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-market-events
+    title: Market.Events
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:36:04.560Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-settled
+    title: settled
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:36:17.731Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-due
+    title: due
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:36:32.580Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-market-settle
+    title: Market.settle
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:36:46.708Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-market-fill
+    title: Market.fill
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:37:00.335Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-market-closes
+    title: Market.closes
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:37:15.515Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-broker-setnext
+    title: Broker.setNext
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:37:28.137Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-dayof
+    title: dayOf
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:37:40.583Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
   - id: SYM-demo-seed-test-helper-check-three-values
     title: checkThreeValues
     sourceFile: cmd/demo-seed/load_test.go
@@ -277060,6 +278134,8 @@ symbols:
       - type: covered_by
         target: TEST-core-gateway-settling
       - type: implements
+        target: REQ-decision-d292-1-unaccounted-order-kept-and-suspends
+      - type: implements
         target: REQ-execution-order-placed-once
       - type: implements
         target: REQ-execution-unaccounted-order-suspends
@@ -304332,6 +305408,16 @@ symbols:
       - type: covered_by
         target: TEST-execution-compare-with-broker
       - type: implements
+        target: REQ-decision-d280-1-account-compared-exactly
+      - type: implements
+        target: REQ-decision-d281-2-difference-in-an-order-suspends-its-fief
+      - type: implements
+        target: REQ-decision-d281-3-orders-explain-first
+      - type: implements
+        target: REQ-decision-d281-5-shortage-suspends-every-fief-it-may-be-of
+      - type: implements
+        target: REQ-decision-d281-6-direct-trade-leaving-all-whole-suspends-none
+      - type: implements
         target: REQ-execution-account-compared-exactly
       - type: implements
         target: REQ-execution-reconciled-with-broker
@@ -304791,6 +305877,10 @@ symbols:
       - type: covered_by
         target: TEST-core-gateway-direct-trades
       - type: implements
+        target: REQ-decision-d281-1-trade-without-reference-is-direct
+      - type: implements
+        target: REQ-decision-d281-4-direct-trade-booked-outside-any-fief
+      - type: implements
         target: REQ-execution-direct-trades
   - id: SYM-gateway-execution-app-receiving-storabletext
     title: storableText
@@ -305178,6 +306268,8 @@ symbols:
       - type: covered_by
         target: TEST-core-kept-fill-answers
       - type: implements
+        target: REQ-decision-d292-4-re-approval-names-the-settled-orders
+      - type: implements
         target: REQ-execution-settled-by-hand-is-named
   - id: SYM-gateway-execution-app-byhand-namesof
     title: namesOf
@@ -305258,6 +306350,10 @@ symbols:
         target: TEST-core-gateway-races
       - type: covered_by
         target: TEST-core-gateway-settling
+      - type: implements
+        target: REQ-decision-d292-2-unaccounted-orders-settled-together
+      - type: implements
+        target: REQ-decision-d292-3-settling-needs-a-matching-account
       - type: implements
         target: REQ-execution-owner-settles-unknown-order
       - type: implements
@@ -305806,6 +306902,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-kept-fill-answers
+      - type: implements
+        target: REQ-decision-d294-1-not-this-fiefs-ends-the-keeping
+      - type: implements
+        target: REQ-decision-d294-2-answered-fill-booked-only-as-it-stands
       - type: implements
         target: REQ-execution-kept-fill-answered
   - id: SYM-gateway-execution-app-answering-budgetledger-answer

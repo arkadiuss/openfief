@@ -1630,3 +1630,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c3715690257e
+  - type: executable_for
+    from: SYM-m1-demo-crosscheck-test-flaggedmarks
+    to: TEST-demo-cross-checks
+    created_at: 2026-12-24T14:28:57.492Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-301b5578aef7

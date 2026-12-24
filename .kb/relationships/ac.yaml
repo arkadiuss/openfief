@@ -1336,3 +1336,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4a25f7bfd9cb
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-market-test-fill
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T14:32:16.784Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0aadd5594c34

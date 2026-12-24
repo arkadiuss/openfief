@@ -1175,3 +1175,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-399be9ee457b
+  - type: executable_for
+    from: SYM-m1-demo-prices-test-testpricesstayplausible
+    to: TEST-demo-prices
+    created_at: 2026-12-24T14:30:18.428Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f5633d767ef
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-market-test-marketat
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T14:31:50.026Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-245a1b8edea9

@@ -1679,6 +1679,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d9b05484c348
+  - type: specified_by
+    from: REQ-decision-d281-3-orders-explain-first
+    to: SCEN-execution-account-compared-exactly
+    created_at: 2026-12-24T19:54:52.244Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3215e0562a5
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-lose
+    to: REQ-decision-d292-1-unaccounted-order-kept-and-suspends
+    created_at: 2026-12-24T19:56:29.122Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b097eb7ccbce
   - type: covered_by
     from: SYM-approval-fiefs-app-refusal-refusalof
     to: TEST-fiefs-refusal

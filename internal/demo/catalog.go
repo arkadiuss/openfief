@@ -63,7 +63,7 @@ type Instrument struct {
 	Instrument ledger.Instrument
 	Name       string
 	Currency   kernel.Currency
-	// startCents is the first close, in hundredths of Currency.
+	// startCents is the close on firstTradingDay, in hundredths of Currency.
 	startCents int64
 	// driftPPM and volPPM are the mean and the half-range of the daily
 	// return, in millionths.
