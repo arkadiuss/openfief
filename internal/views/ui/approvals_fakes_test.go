@@ -7,7 +7,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"io"
 	"slices"
 	"sync"
 	"testing"
@@ -33,36 +32,41 @@ const (
 
 var (
 	errOtherRecord = errors.New("about another record")
-	errTrailing    = errors.New("something after the content")
 	errNotOpen     = errors.New("the approval request is not open")
 )
+
+// testChange is the content of the test-only kind.
+type testChange struct {
+	To    string `json:"to"`
+	Note  string `json:"note,omitempty"`
+	About string `json:"about,omitempty"`
+}
 
 // testApprovalView reads the test-only kind: where to change something to, and a
 // note in anybody's words.
 func testApprovalView() ApprovalView {
-	return ApprovalView{Kind: testKind, Format: testFormat, Name: "Test change", Read: func(subject string, content []byte) (ApprovalWords, error) {
-		var c struct {
-			To    string `json:"to"`
-			Note  string `json:"note"`
-			About string `json:"about"`
-		}
-		dec := json.NewDecoder(bytes.NewReader(content))
-		dec.DisallowUnknownFields()
-		if err := dec.Decode(&c); err != nil {
-			return ApprovalWords{}, fmt.Errorf("a test change: %w", err)
-		}
-		if _, err := dec.Token(); !errors.Is(err, io.EOF) {
-			return ApprovalWords{}, errTrailing
-		}
-		if c.About != "" && c.About != subject {
-			return ApprovalWords{}, errOtherRecord
-		}
-		w := ApprovalWords{Asks: "Change the setting of a test record.", About: "Test record " + subject, Does: "Sets the test record's setting.", Facts: []ApprovalFact{{"To", c.To}}}
-		if c.Note != "" {
-			w.Facts = append(w.Facts, ApprovalFact{"Note", c.Note})
-		}
-		return w, nil
-	}}
+	return NewApprovalView(testKind, testFormat, "Test change", ApprovalCodec[testChange]{Decode: decodeTestChange, Encode: encodeTestChange}, wordTestChange)
+}
+
+func encodeTestChange(c testChange) ([]byte, error) { return json.Marshal(c) } //nolint:wrapcheck // the page drops it
+
+func decodeTestChange(content []byte) (testChange, error) {
+	var c testChange
+	if err := json.Unmarshal(content, &c); err != nil {
+		return testChange{}, fmt.Errorf("a test change: %w", err)
+	}
+	return c, nil
+}
+
+func wordTestChange(subject string, c testChange) (ApprovalWords, error) {
+	if c.About != "" && c.About != subject {
+		return ApprovalWords{}, errOtherRecord
+	}
+	w := ApprovalWords{Asks: "Change the setting of a test record.", About: "Test record " + subject, Does: "Sets the test record's setting.", Facts: []ApprovalFact{{"To", c.To}}}
+	if c.Note != "" {
+		w.Facts = append(w.Facts, ApprovalFact{"Note", c.Note})
+	}
+	return w, nil
 }
 
 // approvalsNow is the clock of the approvals' tests: half an hour after the
@@ -96,6 +100,10 @@ type fakeApprovals struct {
 	served   bool
 	down     bool
 	requests []*identityv1.GetApprovalResponse
+	// silent has the core do what it is asked and its answer get lost; unread is the ID
+	// of a request GetApproval fails for.
+	silent bool
+	unread string
 	// notTaken has a good signature leave the request open.
 	notTaken *identityv1.ApprovalNotTaken
 	// calls are the methods called with their request's ID.
@@ -133,6 +141,9 @@ func (f *fakeApprovals) GetApproval(_ context.Context, r *connect.Request[identi
 	}
 	f.mu.Lock()
 	defer f.mu.Unlock()
+	if f.unread == r.Msg.GetApprovalId() {
+		return nil, codeErr(connect.CodeInternal, nil)
+	}
 	return connect.NewResponse(proto.CloneOf(got)), nil
 }
 
@@ -245,6 +256,9 @@ func (f *fakeApprovals) move(id string, from, to identityv1.ApprovalState) (*ide
 		return nil, codeErr(connect.CodeFailedPrecondition, errNotOpen)
 	}
 	inState(r, to)
+	if f.silent {
+		return nil, codeErr(connect.CodeDeadlineExceeded, nil)
+	}
 	return r.GetApproval(), nil
 }
 
@@ -277,7 +291,7 @@ func browserApprovals(h *harness) {
 		askedFor(waitingID, `{"to":"1000.00 PLN"}`),
 		inState(askedFor(approvedID, `{"to":"b"}`), identityv1.ApprovalState_APPROVAL_STATE_APPROVED),
 		unknown,
-		askedFor(freeTextID, `{"to":"c","note":"  two blanks first \u05d0\u05d1 12\n\nand a line without a space `+hex.EncodeToString(bytes.Repeat([]byte{0xab}, 60))+`"}`),
+		askedFor(freeTextID, `{"to":"c","note":"  two blanks first אב 12\n\nand a line without a space `+hex.EncodeToString(bytes.Repeat([]byte{0xab}, 60))+`"}`),
 	}
 	for _, r := range h.approvals.requests {
 		r.Approval.ExpiresAt = timestamppb.New(time.Date(2099, 1, 1, 0, 0, 0, 0, time.UTC))

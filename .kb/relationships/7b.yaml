@@ -1259,3 +1259,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bc6df16c47d2
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-fakes-test-testchange
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T13:00:56.088Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31feaab814bc

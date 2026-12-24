@@ -1336,3 +1336,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c8370693624e
+  - type: covered_by
+    from: SYM-approval-views-ui-approvalview-newapprovalview
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T12:59:32.981Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90ad63110827
+  - type: implements
+    from: SYM-approval-views-ui-approvalview-newapprovalview
+    to: REQ-ui-approval-content-reencoded
+    created_at: 2026-12-24T12:59:33.022Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-382de1678eed

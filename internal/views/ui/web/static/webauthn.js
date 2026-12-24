@@ -38,7 +38,7 @@
     if (response.redirected) {
       // The session ended: the server sent us to sign in.
       window.location.assign(response.url);
-      throw new Error('Your session ended. Sign in again.');
+      throw Object.assign(new Error('Your session ended. Sign in again.'), { answered: true });
     }
     let data = {};
     try {
@@ -47,7 +47,7 @@
       data = {};
     }
     if (!response.ok) {
-      throw new Error(data.error || 'The request failed (' + response.status + ').');
+      throw Object.assign(new Error(data.error || 'The request failed (' + response.status + ').'), { answered: Boolean(data.error) });
     }
     return data;
   }
@@ -145,13 +145,20 @@
 
   // approve has a passkey sign the request the page shows (D-244). It sends the
   // digest the page was served with, so the core refuses to begin when something
-  // else waits by now.
+  // else waits by now. When no answer comes to the signature, it may count all the
+  // same: the request's page opens again and says so.
   async function approve(button) {
     const begin = await postJSON(button.dataset.action + '/sign/begin', { shown: button.dataset.shown });
-    const done = await postJSON(button.dataset.action + '/sign/finish', {
-      ceremonyId: begin.ceremonyId,
-      credential: await assertion(begin.options),
-    });
+    const credential = await assertion(begin.options);
+    let done;
+    try {
+      done = await postJSON(button.dataset.action + '/sign/finish', { ceremonyId: begin.ceremonyId, credential: credential });
+    } catch (err) {
+      if (err.answered) {
+        throw err;
+      }
+      done = { redirect: button.dataset.action + '?unsure' };
+    }
     window.location.assign(done.redirect);
   }
 

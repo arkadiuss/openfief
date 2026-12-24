@@ -2,9 +2,10 @@
 <ul class="plain approvals">
   {{range .}}
   <li>
-    <h3><a href="{{.Href}}">{{.Kind}}</a></h3>
-    {{if .Known}}<p>{{.Asks}}</p>{{else}}<p class="muted">This UI can't show this request in words. Open it to see its text, or to deny it.</p>{{end}}
+    <h3><a href="{{.Href}}">{{with .Kind}}{{.}}{{else}}A kind this UI doesn't know{{end}}</a></h3>
+    {{if .Known}}<p>{{.Asks}}</p>{{else if .Unread}}<p class="muted">The core didn't give this request just now. Open it to read it.</p>{{else}}<p class="muted">This UI can't show this request in words. Open it to see its text, or to deny it.</p>{{end}}
     <dl class="facts">
+      {{if not .Kind}}<div><dt>Kind</dt><dd>{{template "shown-id" .KindID}}</dd></div>{{end}}
       <div><dt>About</dt><dd>{{template "shown-text" .About}}</dd></div>
       <div><dt>Ends</dt><dd class="mono">{{.Expires}}</dd></div>
     </dl>

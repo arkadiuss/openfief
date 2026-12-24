@@ -389,7 +389,9 @@ func (a *Auth) recordNotTaken(ctx context.Context, s *identity.Session, id ident
 // DenyApproval denies the open request id in the owner session of token on the
 // allowed origin text, and then has the context that asked let go of what it
 // held for it. The denial stands whether it does or not (ApprovalEnder), also for
-// a kind the core doesn't serve. It needs no passkey: a denial only keeps things
+// a kind that was removed from the configuration: what that one's context holds stays
+// held, and the end owed, until the core serves the kind again. The UI reaches this only
+// while the core serves some kind (ServesApprovals). It needs no passkey: a denial only keeps things
 // as they are.
 func (a *Auth) DenyApproval(ctx context.Context, origin, token string, id identity.ApprovalID) (identity.Approval, error) {
 	_, s, err := a.sessionOn(ctx, origin, token, identity.SessionScopeOwner)

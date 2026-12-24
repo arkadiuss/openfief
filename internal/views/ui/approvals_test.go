@@ -6,9 +6,12 @@ import (
 	"net/http"
 	"strings"
 	"testing"
+	"unicode"
+	"unicode/utf8"
 
 	"github.com/google/go-cmp/cmp"
 
+	"github.com/arkadiuss/openfief/internal/identity"
 	identityv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/identity/v1"
 )
 
@@ -99,7 +102,7 @@ func TestApprovalsPageListsWhatWaits(t *testing.T) {
 	rec := h.serve(t, withSession(request(http.MethodGet, "/inbox/approvals", ""), ownerSession))
 	wantStatus(t, rec, http.StatusOK)
 	wantBody(t, rec, `href="/inbox/approvals/`+waitingID+`">Test change</a>`, "Change the setting of a test record.", "Test record subject-1", "2026-11-02 10:00 UTC",
-		`href="/inbox/approvals/`+unknownKindID+`">test.later</a>`, "can't show this request in words", `title="2 open"`)
+		`href="/inbox/approvals/`+unknownKindID+`">A kind this UI doesn't know</a>`, `<span class="shown-text mono ident">test.later</span>`, "can't show this request in words", `title="2 open"`)
 	waiting, unused, _ := strings.Cut(rec.Body.String(), `id="unused-title"`)
 	if strings.Contains(waiting, approvedID) || !strings.Contains(unused, approvedID) {
 		t.Error("an approval not used yet is not listed apart from what waits")
@@ -164,10 +167,9 @@ func TestDecidedApprovalsOfferNothing(t *testing.T) {
 		"used":                    {identityv1.ApprovalState_APPROVAL_STATE_USED, false, "used again"},
 		"expired":                 {identityv1.ApprovalState_APPROVAL_STATE_EXPIRED, false, "Its time ran out"},
 		"expired, not noted yet":  {identityv1.ApprovalState_APPROVAL_STATE_OPEN, true, "Its time ran out"},
-		"approved, then expired":  {identityv1.ApprovalState_APPROVAL_STATE_APPROVED, true, "Its time ran out"},
 		"superseded":              {identityv1.ApprovalState_APPROVAL_STATE_SUPERSEDED, false, "A newer request about the same record"},
 		"voided":                  {identityv1.ApprovalState_APPROVAL_STATE_WITHDRAWN, false, "removing the passkey that signed it"},
-		"refused":                 {identityv1.ApprovalState_APPROVAL_STATE_REFUSED, false, "the rule test.rule then refused it"},
+		"refused":                 {identityv1.ApprovalState_APPROVAL_STATE_REFUSED, false, `<dt>Rule</dt><dd><span class="shown-text mono ident">test.rule</span></dd>`},
 		"a state of a newer core": {99, false, "The core is newer than this UI"},
 	} {
 		r := inState(askedFor(waitingID, `{"to":"b"}`), tt.state)
@@ -185,10 +187,14 @@ func TestDecidedApprovalsOfferNothing(t *testing.T) {
 			t.Errorf("%s: the page offers to decide", name)
 		}
 	}
-	h := newApprovalsHarness(t, inState(askedFor(approvedID, `{"to":"b"}`), identityv1.ApprovalState_APPROVAL_STATE_APPROVED))
-	rec := h.serve(t, withSession(request(http.MethodGet, "/inbox/approvals/"+approvedID, ""), ownerSession))
-	wantBody(t, rec, `action="/inbox/approvals/`+approvedID+`/withdraw"`, "You approved it at")
-	wantNoBody(t, rec, "/deny", "data-shown")
+	// It can be taken back also past its expiry by this clock: the core's may be behind.
+	for _, r := range []*identityv1.GetApprovalResponse{askedFor(approvedID, `{"to":"b"}`), expired(askedFor(approvedID, `{"to":"b"}`))} {
+		h := newApprovalsHarness(t, inState(r, identityv1.ApprovalState_APPROVAL_STATE_APPROVED))
+		rec := h.serve(t, withSession(request(http.MethodGet, "/inbox/approvals/"+approvedID, ""), ownerSession))
+		wantBody(t, rec, `action="/inbox/approvals/`+approvedID+`/withdraw"`, "You approved it at")
+		wantNoBody(t, rec, "/deny", "data-shown")
+		wantBody(t, h.serve(t, withSession(request(http.MethodGet, "/inbox/approvals", ""), ownerSession)), approvedID)
+	}
 }
 
 // TestUnreadableApprovalsCantBeApproved checks that a request this UI can't put in
@@ -197,12 +203,16 @@ func TestDecidedApprovalsOfferNothing(t *testing.T) {
 func TestUnreadableApprovalsCantBeApproved(t *testing.T) {
 	t.Parallel()
 	for name, edit := range map[string]func(*identityv1.GetApprovalResponse){
-		"a kind it doesn't know":   func(r *identityv1.GetApprovalResponse) { r.Approval.Kind = "test.later" },
-		"a format it doesn't know": func(r *identityv1.GetApprovalResponse) { r.Approval.ContentFormat = "test.change.v2" },
-		"a field it doesn't know":  func(r *identityv1.GetApprovalResponse) { r.Content = []byte(`{"to":"b","more":"c"}`) },
-		"something after it":       func(r *identityv1.GetApprovalResponse) { r.Content = []byte(`{"to":"b"}{}`) },
-		"another record":           func(r *identityv1.GetApprovalResponse) { r.Content = []byte(`{"to":"b","about":"subject-2"}`) },
-		"no text":                  func(r *identityv1.GetApprovalResponse) { r.Content = []byte("{\"to\":\"\xff\"}") },
+		"a kind it doesn't know":       func(r *identityv1.GetApprovalResponse) { r.Approval.Kind = "test.later" },
+		"a format it doesn't know":     func(r *identityv1.GetApprovalResponse) { r.Approval.ContentFormat = "test.change.v2" },
+		"a field it doesn't know":      func(r *identityv1.GetApprovalResponse) { r.Content = []byte(`{"to":"b","more":"c"}`) },
+		"something after it":           func(r *identityv1.GetApprovalResponse) { r.Content = []byte(`{"to":"b"}{}`) },
+		"another record":               func(r *identityv1.GetApprovalResponse) { r.Content = []byte(`{"to":"b","about":"subject-2"}`) },
+		"a value said twice":           func(r *identityv1.GetApprovalResponse) { r.Content = []byte(`{"to":"1000000","to":"b"}`) },
+		"a value said in another case": func(r *identityv1.GetApprovalResponse) { r.Content = []byte(`{"to":"1000000","TO":"b"}`) },
+		"a blank between":              func(r *identityv1.GetApprovalResponse) { r.Content = []byte(`{"to": "b"}`) },
+		"an escaped letter":            func(r *identityv1.GetApprovalResponse) { r.Content = []byte(`{"to":"\u0062"}`) },
+		"no text":                      func(r *identityv1.GetApprovalResponse) { r.Content = []byte("{\"to\":\"\xff\"}") },
 	} {
 		r := askedFor(waitingID, `{"to":"b"}`)
 		edit(r)
@@ -325,11 +335,11 @@ func TestApprovalsAreTheOwnersAlone(t *testing.T) {
 // has a sign.
 func TestApprovalTextIsSetApart(t *testing.T) {
 	t.Parallel()
-	h := newApprovalsHarness(t, askedFor(waitingID, `{"to":"b","note":"<b>x</b> \u05d0 12\n\n a\u202eb"}`))
+	h := newApprovalsHarness(t, askedFor(waitingID, `{"to":"b","note":"\u003cb\u003ex\u003c/b\u003e א 12\n\n a\u2028b"}`))
 	rec := h.serve(t, withSession(request(http.MethodGet, "/inbox/approvals/"+waitingID, ""), ownerSession))
 	wantBody(t, rec, `<span class="shown-line" dir="auto">&lt;b&gt;x&lt;/b&gt; א 12</span>`,
-		`title="empty line">(empty line)</span></span>`, `title="space">·</span>a<span class="shown-sign" title="character U&#43;202E">U&#43;202E</span>b`)
-	wantNoBody(t, rec, "<b>x</b>", "\u202e")
+		`title="empty line">(empty line)</span></span>`, `title="space">·</span>a<span class="shown-sign" title="character U&#43;2028">U&#43;2028</span>b`)
+	wantNoBody(t, rec, "<b>x</b>", "\u2028")
 }
 
 // TestShownText checks which characters of a text get a sign.
@@ -337,20 +347,23 @@ func TestShownText(t *testing.T) {
 	t.Parallel()
 	const sign = "\x01" // stands before a sign in the wanted texts
 	for text, want := range map[string]string{
-		"":              sign + "(empty line)",
-		"a b":           "a b",
-		" a":            sign + "·a",
-		"a ":            "a" + sign + "·",
-		"a  b":          "a" + sign + "·" + sign + "·b",
-		"a\tb":          "a" + sign + "→b",
-		"a\n\nb":        "a\n" + sign + "(empty line)\nb",
-		"a\n":           "a\n" + sign + "(empty line)",
-		"a\u00a0b":      "a" + sign + "U+00A0b",
-		"a\u200bb":      "a" + sign + "U+200Bb",
-		"a\ufe0f":       "a" + sign + "U+FE0F",
-		"a\u2800":       "a" + sign + "U+2800",
-		"a\r":           "a" + sign + "U+000D",
-		"zażółć · 1 → ": "zażółć · 1 →" + sign + "·",
+		"":         sign + "(empty line)",
+		"a b":      "a b",
+		" a":       sign + "·a",
+		"a ":       "a" + sign + "·",
+		"a  b":     "a" + sign + "·" + sign + "·b",
+		"a\tb":     "a" + sign + "→b",
+		"a\n\nb":   "a\n" + sign + "(empty line)\nb",
+		"a\n":      "a\n" + sign + "(empty line)",
+		"a\u00a0b": "a" + sign + "U+00A0b",
+		"a\u200bb": "a" + sign + "U+200Bb",
+		"a\ufe0f":  "a" + sign + "U+FE0F",
+		"a\u2800":  "a" + sign + "U+2800",
+		"a\r":      "a" + sign + "U+000D",
+		"a\u0301":  "a\u0301",
+		"0\u0336":  "0" + sign + "U+0336",
+		"a\u0301\u0302\u0303\u0304\u0305\u0306b\u0301": "a\u0301\u0302\u0303\u0304" + sign + "U+0305" + sign + "U+0306b\u0301",
+		"zażółć · 1 → ":                                "zażółć · 1 →" + sign + "·",
 	} {
 		lines := make([]string, 0, 1)
 		for _, l := range shownText(text) {
@@ -375,10 +388,18 @@ func TestShownText(t *testing.T) {
 // approve.
 func TestApprovalViewsAreWhole(t *testing.T) {
 	t.Parallel()
+	codec := ApprovalCodec[testChange]{Decode: decodeTestChange, Encode: encodeTestChange}
 	good := testApprovalView()
-	noRead, noName, noKind, noFormat := good, good, good, good
-	noRead.Read, noName.Name, noKind.Kind, noFormat.Format = nil, "", "", ""
-	for name, views := range map[string][]ApprovalView{"no Read": {noRead}, "no name": {noName}, "no kind": {noKind}, "no format": {noFormat}, "twice": {good, good}} {
+	for name, views := range map[string][]ApprovalView{
+		"no decoder": {NewApprovalView(testKind, testFormat, "Test", ApprovalCodec[testChange]{Encode: encodeTestChange}, wordTestChange)},
+		"no encoder": {NewApprovalView(testKind, testFormat, "Test", ApprovalCodec[testChange]{Decode: decodeTestChange}, wordTestChange)},
+		"no words":   {NewApprovalView(testKind, testFormat, "Test", codec, nil)},
+		"no name":    {NewApprovalView(testKind, testFormat, "", codec, wordTestChange)},
+		"no kind":    {NewApprovalView("", testFormat, "Test", codec, wordTestChange)},
+		"no format":  {NewApprovalView(testKind, "", "Test", codec, wordTestChange)},
+		"none":       {{}},
+		"twice":      {good, good},
+	} {
 		if _, err := approvalViewsOf(views); !errors.Is(err, errBadApprovalView) {
 			t.Errorf("%s: %v, want %v", name, err, errBadApprovalView)
 		}
@@ -398,6 +419,90 @@ func TestApprovalViewsAreWhole(t *testing.T) {
 		edit(&w)
 		if w.complete() {
 			t.Errorf("%s: the words count as complete", name)
+		}
+	}
+}
+
+// TestViewThatKeepsTheContent checks that a view whose value is the content itself, and
+// so vouches for no part of it, has nothing approved.
+func TestViewThatKeepsTheContent(t *testing.T) {
+	t.Parallel()
+	same := func(b []byte) ([]byte, error) { return b, nil }
+	v := NewApprovalView(testKind, testFormat, "Test", ApprovalCodec[[]byte]{Decode: same, Encode: same}, func(subject string, _ []byte) (ApprovalWords, error) {
+		return wordTestChange(subject, testChange{To: "b"})
+	})
+	h := newHarnessWith(t, nil, func(c *Config) { c.ApprovalViews, c.Now = []ApprovalView{v}, approvalsNow })
+	h.approvals.served, h.approvals.requests = true, []*identityv1.GetApprovalResponse{askedFor(waitingID, `{"to":"b"}`)}
+	rec := h.serve(t, withSession(request(http.MethodGet, "/inbox/approvals/"+waitingID, ""), ownerSession))
+	wantBody(t, rec, "it can't be approved here")
+	wantNoBody(t, rec, "data-shown")
+}
+
+// TestLostAnswerIsNoFailure checks that a decision the core gave no answer to is never
+// called failed: the owner lands on the request's page, which says that nobody knows
+// and shows what the core says now.
+func TestLostAnswerIsNoFailure(t *testing.T) {
+	t.Parallel()
+	const unsure = "nobody can say yet whether it counts"
+	for action, want := range map[string]string{"sign/finish": "Approved, not used yet", "deny": "You denied it", "withdraw": "Withdrawn"} {
+		r := askedFor(waitingID, `{"to":"b"}`)
+		if action == "withdraw" {
+			r = inState(r, identityv1.ApprovalState_APPROVAL_STATE_APPROVED)
+		}
+		h := newApprovalsHarness(t, r)
+		h.approvals.locked(func() { h.approvals.silent = true })
+		req := form("/inbox/approvals/"+waitingID+"/"+action, "")
+		if action == "sign/finish" {
+			req = request(http.MethodPost, "/inbox/approvals/"+waitingID+"/"+action, `{"ceremonyId":"c-approve-`+waitingID+`","credential":"{}"}`)
+		}
+		rec := h.serve(t, withSession(req, ownerSession))
+		to := "/inbox/approvals/" + waitingID + "?unsure"
+		if got := rec.Header().Get("Location"); got != to && !strings.Contains(rec.Body.String(), `"redirect":"`+to+`"`) {
+			t.Errorf("%s leads to %q with %s, want %q", action, got, rec.Body, to)
+		}
+		wantNoBody(t, rec, "Try again")
+		wantBody(t, h.serve(t, withSession(request(http.MethodGet, to, ""), ownerSession)), unsure, want)
+	}
+	h := newApprovalsHarness(t, askedFor(waitingID, `{"to":"b"}`))
+	wantNoBody(t, h.serve(t, withSession(request(http.MethodGet, "/inbox/approvals/"+waitingID, ""), ownerSession)), unsure)
+}
+
+// TestOneUnreadRequestHidesNoOther checks that the list shows the others, and that
+// one, when the core doesn't give one of them.
+func TestOneUnreadRequestHidesNoOther(t *testing.T) {
+	t.Parallel()
+	h := newApprovalsHarness(t, askedFor(waitingID, `{"to":"b"}`), askedFor(freeTextID, `{"to":"b"}`))
+	h.approvals.locked(func() { h.approvals.unread = waitingID })
+	rec := h.serve(t, withSession(request(http.MethodGet, "/inbox/approvals", ""), ownerSession))
+	wantStatus(t, rec, http.StatusOK)
+	wantBody(t, rec, "/inbox/approvals/"+waitingID, "didn't give this request just now", "/inbox/approvals/"+freeTextID, "Change the setting of a test record.")
+}
+
+// TestWhatIsSignedIsNamedAlone checks that only what the signature covers stands under
+// the exact text: when it was asked for isn't in the digest.
+func TestWhatIsSignedIsNamedAlone(t *testing.T) {
+	t.Parallel()
+	h := newApprovalsHarness(t, askedFor(waitingID, `{"to":"b"}`))
+	body := h.serve(t, withSession(request(http.MethodGet, "/inbox/approvals/"+waitingID, ""), ownerSession)).Body.String()
+	above, signed, _ := strings.Cut(body, "Exactly what you sign")
+	if !strings.Contains(above, "<dt>Asked</dt>") || strings.Contains(signed, "<dt>Asked</dt>") {
+		t.Error("when it was asked for stands with what is signed")
+	}
+}
+
+// TestSignsMatchTheCore checks that every character the core refuses in a content gets
+// a sign, so one that came in as an escape doesn't slip by.
+func TestSignsMatchTheCore(t *testing.T) {
+	t.Parallel()
+	for r := rune(1); r <= unicode.MaxRune; r++ {
+		if r == '\n' || !utf8.ValidRune(r) {
+			continue
+		}
+		c := identity.ApprovalContent{Format: testFormat, Bytes: []byte("a" + string(r) + "b")}
+		parts := shownLine([]rune("a" + string(r) + "b"))
+		signed := len(parts) > 1
+		if refused := c.Validate() != nil; refused && !signed {
+			t.Errorf("%U has no sign, and the core refuses it", r)
 		}
 	}
 }

@@ -1238,3 +1238,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e6a9e9aaa8de
+  - type: verified_by
+    from: SCEN-ui-approval-content-reencoded
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T12:59:00.065Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-60610e543ae6

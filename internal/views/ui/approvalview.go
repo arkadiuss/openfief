@@ -1,6 +1,7 @@
 package ui
 
 import (
+	"bytes"
 	"crypto/sha256"
 	"errors"
 	"fmt"
@@ -23,17 +24,56 @@ var (
 
 // ApprovalView puts the requests of one kind of approval, in one format of its
 // content, in words (D-244). Each kind the core asks for registers one in
-// Config.ApprovalViews. A request without one can be denied and not approved.
+// Config.ApprovalViews; only NewApprovalView makes one. A request without a view can
+// be denied and not approved.
 type ApprovalView struct {
-	// Kind and Format are the kind and the content format it reads, spelled here and
-	// not taken from a response: the core refuses a signature for another.
-	Kind, Format string
-	// Name is what the owner calls the kind, such as "Lease change".
-	Name string
-	// Read puts the content of a request about the record subject in words. It fails
-	// for a content that has any part the words leave out, such as a field it doesn't
-	// know, and for one about another record than subject.
-	Read func(subject string, content []byte) (ApprovalWords, error)
+	kind, format, name string
+	// read puts a content in words, and encodes what it read of it anew.
+	read func(subject string, content []byte) (ApprovalWords, []byte, error)
+}
+
+// ApprovalCodec reads and writes the content of a kind in one format. T holds what
+// the content says in fields of its own, never its bytes or text.
+type ApprovalCodec[T any] struct {
+	// Decode reads a content; it keeps nothing of the slice.
+	Decode func(content []byte) (T, error)
+	// Encode writes a value in the one form the core accepts, as the context that
+	// asks does (identity.ApprovalContent): with the same code where both can reach it.
+	Encode func(value T) ([]byte, error)
+}
+
+// NewApprovalView returns the view of the kind in the content format, spelled here
+// and not taken from a response: the core refuses a signature for another. name is
+// what the owner calls the kind, such as "Lease change".
+//
+// words puts a decoded value about the record subject in words. It sees the value
+// alone, and the page encodes that value anew: a content that is not those very bytes,
+// because it says something twice, in another spelling or that T has no field for,
+// can't be approved. So words can leave out only what T holds, and names every field
+// of it. It fails for a value about another record than subject.
+func NewApprovalView[T any](kind, format, name string, codec ApprovalCodec[T], words func(subject string, value T) (ApprovalWords, error)) ApprovalView {
+	v := ApprovalView{kind: kind, format: format, name: name}
+	if codec.Decode == nil || codec.Encode == nil || words == nil {
+		return v // approvalViewsOf refuses it
+	}
+	v.read = func(subject string, content []byte) (ApprovalWords, []byte, error) {
+		buf := slices.Clone(content)
+		value, err := codec.Decode(buf)
+		if err != nil {
+			return ApprovalWords{}, nil, fmt.Errorf("decoding the content: %w", err)
+		}
+		clear(buf) // a value that kept the bytes instead of reading them doesn't match
+		again, err := codec.Encode(value)
+		if err != nil {
+			return ApprovalWords{}, nil, fmt.Errorf("encoding the content again: %w", err)
+		}
+		out, err := words(subject, value)
+		if err != nil {
+			return ApprovalWords{}, nil, fmt.Errorf("putting the content in words: %w", err)
+		}
+		return out, again, nil
+	}
+	return v
 }
 
 // ApprovalWords is a request in words. Asks, Does and the facts' labels are the
@@ -61,9 +101,9 @@ type approvalFormat struct{ kind, format string }
 func approvalViewsOf(views []ApprovalView) (map[approvalFormat]ApprovalView, error) {
 	out := make(map[approvalFormat]ApprovalView, len(views))
 	for _, v := range views {
-		key := approvalFormat{v.Kind, v.Format}
-		if _, twice := out[key]; twice || v.Kind == "" || v.Format == "" || v.Read == nil || !ownWords(v.Name) {
-			return nil, fmt.Errorf("%w: kind %q, format %q", errBadApprovalView, v.Kind, v.Format)
+		key := approvalFormat{v.kind, v.format}
+		if _, twice := out[key]; twice || v.kind == "" || v.format == "" || v.read == nil || !ownWords(v.name) {
+			return nil, fmt.Errorf("%w: kind %q, format %q", errBadApprovalView, v.kind, v.format)
 		}
 		out[key] = v
 	}
@@ -83,14 +123,15 @@ func (w *ApprovalWords) complete() bool {
 }
 
 // readApproval returns the view of a request and its content in words, or an error
-// wrapping errUnreadableApproval, which says nothing of the content.
+// wrapping errUnreadableApproval, which says nothing of the content. A content that is
+// not what its view reads of it, encoded anew, is unreadable.
 func (s *server) readApproval(a *identityv1.Approval, content []byte) (ApprovalView, ApprovalWords, error) {
 	v, known := s.approvalViews[approvalFormat{a.GetKind(), a.GetContentFormat()}]
 	if !known || !utf8.Valid(content) || a.GetExpiresAt() == nil {
 		return ApprovalView{}, ApprovalWords{}, errUnreadableApproval
 	}
-	words, err := v.Read(a.GetSubject(), slices.Clone(content))
-	if err != nil || !words.complete() {
+	words, again, err := v.read(a.GetSubject(), content)
+	if err != nil || !bytes.Equal(again, content) || !words.complete() {
 		return v, ApprovalWords{}, errUnreadableApproval
 	}
 	return v, words, nil
@@ -103,7 +144,7 @@ func shownDigest(v *ApprovalView, a *identityv1.Approval, content []byte) [sha25
 	hash := sha256.Sum256(content)
 	h := sha256.New()
 	for _, part := range []string{
-		"openfief.approval.shown.v1", a.GetId(), v.Kind, a.GetSubject(), v.Format, string(hash[:]),
+		"openfief.approval.shown.v1", a.GetId(), v.kind, a.GetSubject(), v.format, string(hash[:]),
 		strconv.FormatInt(a.GetExpiresAt().AsTime().UnixMicro(), 10),
 	} {
 		h.Write([]byte(strconv.Itoa(len(part)) + ":" + part)) // a hash never fails

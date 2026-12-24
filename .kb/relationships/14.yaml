@@ -1504,3 +1504,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-31de9b549f81
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-test-testsignsmatchthecore
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T13:00:50.330Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98ba0c908342

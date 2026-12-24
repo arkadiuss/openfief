@@ -76,7 +76,12 @@ func (st approvalStatus) Pill() string { return toneClass(st.Tone) }
 
 // approvalRow is a request as the list shows it.
 type approvalRow struct {
-	Href, Kind string
+	Href string
+	// Kind is what the owner calls the kind; empty for one this UI doesn't know,
+	// whose ID is KindID.
+	Kind, KindID string
+	// Unread reports that the core didn't give the request when the list asked.
+	Unread bool
 	// Known reports whether this UI can put the request in words: Asks and About
 	// are then the view's, and otherwise empty and the record's ID.
 	Known   bool
@@ -111,9 +116,13 @@ type approvalData struct {
 	NotText bool
 	// Hash is the SHA-256 of the content.
 	Hash string
-	// ID, KindID, Subject, Format, Requested and ExpiresExact are what is signed with
-	// it.
-	ID, KindID, Subject, Format, Requested, ExpiresExact string
+	// ID, Subject, Format and ExpiresExact are, with KindID, what is signed with it.
+	ID, Subject, Format, ExpiresExact string
+	// Requested is when it was asked for, and Rule the ID of the rule that refused
+	// it, if one did.
+	Requested, Rule string
+	// Unsure reports that the core's answer to the owner's decision never came.
+	Unsure bool
 	// Shown is the digest of what the page shows, which the core checks before the
 	// owner signs; empty when the request can't be approved here.
 	Shown string
@@ -134,6 +143,22 @@ func (s *server) approvalRoutes(mux *http.ServeMux) {
 
 // approvalPath is the path of the page of the request id.
 func approvalPath(id string) string { return approvalsPath + "/" + url.PathEscape(id) }
+
+// unsureParam has a request's page say that the core's answer to the owner's decision
+// never came (unsurePath).
+const unsureParam = "unsure"
+
+// unsurePath is where the owner goes when nobody knows what became of their decision on
+// the request id: its page, which asks the core anew.
+func unsurePath(id string) string { return approvalPath(id) + "?" + unsureParam }
+
+// clearlyRefused reports whether err is the core's answer that it did not do what was
+// asked. After any other failure it may have.
+func clearlyRefused(err error) bool {
+	code := connect.CodeOf(err)
+	_, refused := refusalStatus(code)
+	return refused || code == connect.CodeUnauthenticated
+}
 
 // openApprovals returns what the navigation shows of the approvals to the owner. A
 // core that serves no kind of approval, or is older than them, has none; one that
@@ -180,12 +205,7 @@ func (s *server) approvalsPage(w http.ResponseWriter, r *http.Request, sess sess
 		data.Next = approvalsPath + "?after=" + url.QueryEscape(next)
 	}
 	for _, a := range got.Msg.GetApprovals() {
-		full, err := s.getApproval(r, sess, a.GetId())
-		if err != nil {
-			s.approvalFailed(w, r, "GetApproval", err)
-			return
-		}
-		row := s.describeApproval(full).approvalRow
+		row := s.listedApproval(r, sess, a)
 		switch { // it may have ended since the core listed it
 		case row.Status.Open:
 			data.Waiting = append(data.Waiting, row)
@@ -194,6 +214,19 @@ func (s *server) approvalsPage(w http.ResponseWriter, r *http.Request, sess sess
 		}
 	}
 	s.show(w, r, http.StatusOK, "approvals", page{Title: "Approvals", Session: &sess, Data: data})
+}
+
+// listedApproval returns the row of a, which the core listed, with what it asks. When
+// the core doesn't give the request now, the row says so: it hides no other one.
+func (s *server) listedApproval(r *http.Request, sess session, a *identityv1.Approval) approvalRow {
+	full, err := s.getApproval(r, sess, a.GetId())
+	if err != nil {
+		s.log.WarnContext(r.Context(), "reading a listed approval", "code", connect.CodeOf(err).String())
+		full = &identityv1.GetApprovalResponse{Approval: a}
+	}
+	row := s.describeApproval(full).approvalRow
+	row.Unread = err != nil
+	return row
 }
 
 // approvalPage shows one request with everything that is signed, and what became of
@@ -208,7 +241,9 @@ func (s *server) approvalPage(w http.ResponseWriter, r *http.Request, sess sessi
 		s.approvalFailed(w, r, "GetApproval", err)
 		return
 	}
-	s.show(w, r, http.StatusOK, "approval", page{Title: "Approval request", Session: &sess, Data: s.describeApproval(got)})
+	data := s.describeApproval(got)
+	data.Unsure = r.URL.Query().Has(unsureParam)
+	s.show(w, r, http.StatusOK, "approval", page{Title: "Approval request", Session: &sess, Data: data})
 }
 
 // getApproval reads the request id with its content.
@@ -229,20 +264,18 @@ func (s *server) describeApproval(got *identityv1.GetApprovalResponse) *approval
 	hash := sha256.Sum256(content)
 	d := &approvalData{
 		approvalRow: approvalRow{
-			Href: approvalPath(a.GetId()), Kind: a.GetKind(), About: shownText(a.GetSubject()),
+			Href: approvalPath(a.GetId()), KindID: a.GetKind(), About: shownText(a.GetSubject()),
 			Expires: when(a.GetExpiresAt().AsTime()), Status: statusOf(a, s.now()),
 		},
-		Hash: hex.EncodeToString(hash[:]), ID: a.GetId(), KindID: a.GetKind(), Subject: a.GetSubject(), Format: a.GetContentFormat(),
-		Requested: exactly(a.GetRequestedAt().AsTime()), ExpiresExact: exactly(a.GetExpiresAt().AsTime()),
+		Hash: hex.EncodeToString(hash[:]), ID: a.GetId(), Subject: a.GetSubject(), Format: a.GetContentFormat(),
+		Requested: exactly(a.GetRequestedAt().AsTime()), Rule: a.GetRefusedByRule(), ExpiresExact: exactly(a.GetExpiresAt().AsTime()),
 		Action: approvalPath(a.GetId()), NotText: !utf8.Valid(content),
 	}
 	if !d.NotText {
 		d.Text = shownText(string(content))
 	}
 	v, words, err := s.readApproval(a, content)
-	if v.Name != "" {
-		d.Kind = v.Name
-	}
+	d.Kind = v.name
 	if err != nil {
 		return d
 	}
@@ -260,8 +293,8 @@ func (s *server) describeApproval(got *identityv1.GetApprovalResponse) *approval
 // exactly writes a time as it is signed, to the microsecond, in UTC.
 func exactly(t time.Time) string { return t.UTC().Format("2006-01-02 15:04:05.999999") + " UTC" }
 
-// approvalStatuses are what the pages say of each state; {decided}, {expires} and
-// {rule} stand for the request's own.
+// approvalStatuses are what the pages say of each state; {decided} and {expires} stand
+// for the request's own times.
 func approvalStatuses() map[identityv1.ApprovalState]approvalStatus {
 	return map[identityv1.ApprovalState]approvalStatus{
 		identityv1.ApprovalState_APPROVAL_STATE_UNSPECIFIED: {Tone: answer.ToneNeutral, Label: "Unknown", Says: "The core is newer than this UI, which doesn't know what became of this request. Update the UI plugin to see it."},
@@ -272,12 +305,14 @@ func approvalStatuses() map[identityv1.ApprovalState]approvalStatus {
 		identityv1.ApprovalState_APPROVAL_STATE_EXPIRED:     {Tone: answer.ToneNeutral, Label: "Expired", Says: "Its time ran out at {expires} before it was done. Nothing was done, and it can't be approved any more."},
 		identityv1.ApprovalState_APPROVAL_STATE_SUPERSEDED:  {Tone: answer.ToneNeutral, Label: "Replaced", Says: "A newer request about the same record took its place. Nothing was done with this one, and it can't be approved any more."},
 		identityv1.ApprovalState_APPROVAL_STATE_WITHDRAWN:   {Tone: answer.ToneNeutral, Label: "Withdrawn", Says: "Either OpenFief no longer asks, or the approval was taken back: by you, by signing out everywhere, or by removing the passkey that signed it. Nothing was done, and it can't be approved any more."},
-		identityv1.ApprovalState_APPROVAL_STATE_REFUSED:     {Tone: answer.ToneDanger, Label: "Refused by a rule", Says: "You approved it, and the rule {rule} then refused it. Nothing was done, and it can't be approved any more."},
+		identityv1.ApprovalState_APPROVAL_STATE_REFUSED:     {Tone: answer.ToneDanger, Label: "Refused by a rule", Says: "You approved it, and a rule then refused it. Nothing was done, and it can't be approved any more."},
 	}
 }
 
-// statusOf says what became of the request a at now. One whose expiry has come has
-// expired, whether the core has noted it yet or not. A state this UI doesn't know
+// statusOf says what became of the request a at now. An open one whose expiry has come
+// has expired, whether the core has noted it yet or not. One the owner approved can be
+// taken back until the core says that it ended: this clock may be ahead of the core's,
+// which could still use the approval. A state this UI doesn't know
 // leaves the owner nothing to do.
 func statusOf(a *identityv1.Approval, now time.Time) approvalStatus {
 	statuses := approvalStatuses()
@@ -286,10 +321,10 @@ func statusOf(a *identityv1.Approval, now time.Time) approvalStatus {
 		st = statuses[identityv1.ApprovalState_APPROVAL_STATE_UNSPECIFIED]
 	}
 	expires := a.GetExpiresAt().AsTime()
-	if (st.Open || st.Unused) && !now.Before(expires) {
+	if st.Open && !now.Before(expires) {
 		st = statuses[identityv1.ApprovalState_APPROVAL_STATE_EXPIRED]
 	}
-	st.Says = strings.NewReplacer("{decided}", when(a.GetDecidedAt().AsTime()), "{expires}", when(expires), "{rule}", a.GetRefusedByRule()).Replace(st.Says)
+	st.Says = strings.NewReplacer("{decided}", when(a.GetDecidedAt().AsTime()), "{expires}", when(expires)).Replace(st.Says)
 	return st
 }
 
@@ -327,7 +362,8 @@ func (s *server) approvalBegin(w http.ResponseWriter, r *http.Request, sess sess
 }
 
 // approvalFinish hands the passkey's signature to the core (FinishApproval) and
-// opens the request's page again, which says what became of it. When the core
+// opens the request's page again, which says what became of it, also when the core
+// didn't answer and may have taken the approval or still be at it. When the core
 // couldn't take the approval just now it says why instead: the request still waits.
 func (s *server) approvalFinish(w http.ResponseWriter, r *http.Request, sess session) {
 	var in ceremonyEnd
@@ -341,13 +377,18 @@ func (s *server) approvalFinish(w http.ResponseWriter, r *http.Request, sess ses
 	got, err := s.approvals.FinishApproval(r.Context(), connect.NewRequest(&identityv1.FinishApprovalRequest{
 		Origin: sess.Origin, SessionToken: sess.Token, CeremonyId: in.CeremonyID, CredentialJson: in.Credential,
 	}))
+	if err != nil && !clearlyRefused(err) {
+		s.log.WarnContext(r.Context(), "call to the core failed", "method", "FinishApproval", "code", connect.CodeOf(err).String())
+		s.jsonRedirect(w, r, unsurePath(r.PathValue("id")))
+		return
+	}
 	if err != nil {
 		s.jsonFailed(w, r, "FinishApproval", err)
 		return
 	}
 	if why := got.Msg.GetNotTaken(); why != nil {
-		s.jsonError(w, r, http.StatusConflict, "Not approved: the rule "+why.GetRule()+" can't be checked now ("+why.GetReason()+
-			"). Nothing was done and your signature was dropped. The request still waits, so you can try again later.")
+		s.jsonError(w, r, http.StatusConflict, "Not approved: the rule “"+why.GetRule()+"” can't be checked now (“"+why.GetReason()+
+			"”). Nothing was done and your signature was dropped. The request still waits, so you can try again later.")
 		return
 	}
 	s.jsonRedirect(w, r, approvalPath(got.Msg.GetApproval().GetId()))
@@ -374,18 +415,24 @@ func (s *server) withdrawApproval(w http.ResponseWriter, r *http.Request, sess s
 
 // decideApproval runs decide, the owner's call named method, and opens the request's
 // page again. When the request can't be decided on any more, that page says what
-// became of it, so it is the answer too.
+// became of it, so it is the answer too, as it is when the core didn't answer.
 func (s *server) decideApproval(w http.ResponseWriter, r *http.Request, sess session, method string, decide func() error) {
 	if !sess.Inbox.Approvals.Served {
 		s.errorPage(w, r, http.StatusNotFound, noApprovals)
 		return
 	}
-	if err := decide(); err != nil && connect.CodeOf(err) != connect.CodeFailedPrecondition {
+	// Both paths stay under approvalsPath whatever the ID is: approvalPath escapes it.
+	to := approvalPath(r.PathValue("id"))
+	switch err := decide(); {
+	case err == nil, connect.CodeOf(err) == connect.CodeFailedPrecondition:
+	case clearlyRefused(err):
 		s.approvalFailed(w, r, method, err)
 		return
+	default:
+		s.log.WarnContext(r.Context(), "call to the core failed", "method", method, "code", connect.CodeOf(err).String())
+		to = unsurePath(r.PathValue("id"))
 	}
-	// The path stays under approvalsPath whatever the ID is: approvalPath escapes it.
-	http.Redirect(w, r, approvalPath(r.PathValue("id")), http.StatusSeeOther) //nolint:gosec // G710: the target is this site's own path
+	http.Redirect(w, r, to, http.StatusSeeOther) //nolint:gosec // G710: the target is this site's own path
 }
 
 // approvalFailed answers a failed call about approvals: a request that doesn't

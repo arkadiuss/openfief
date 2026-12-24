@@ -263,23 +263,28 @@ The owner approves some changes with their passkey, each over its exact content 
 
 **Whether they show** follows the core. A core that serves no kind, or is older than approvals, answers `ListApprovals` with *unimplemented*: then nothing links to them and the pages answer 404. When the core fails otherwise, the links stay, without a count, since something may wait. The count is one more core call for each page of an owner's session; a viewer's or a demo's makes none, and gets a 403 on every one of these paths.
 
-**A request's page** says, in this order: what became of it; what is asked, in words; the exact text that is signed, with its SHA-256 and the request, kind, record, format and times signed with it; and above the buttons, what approving does and what denying does. *Approve with your passkey* starts the signature. *Deny* needs no passkey, and works without JavaScript. A request that is denied, used, expired, replaced, withdrawn or refused by a rule says so and offers nothing. One approved and not used yet can be taken back.
+**A request's page** says, in this order: what became of it; what is asked, in words; the exact text that is signed, with its SHA-256 and the request, kind, record, format and expiry signed with it; and above the buttons, what approving does and what denying does. *Approve with your passkey* starts the signature. *Deny* needs no passkey, and works without JavaScript. A request that is denied, used, expired, replaced, withdrawn or refused by a rule says so and offers nothing. One approved and not used yet can be taken back, until the core says that it ended: the UI's clock doesn't decide that.
 
 **The digest** of what the page shows is made as the page is rendered and travels in it. *Approve* sends that one, and the UI never makes it anew, so the core refuses a page that shows something else than what waits, before the passkey's prompt.
 
-**A kind brings its own words**, as an `ApprovalView` in `Config.ApprovalViews`:
+**When no answer comes** to a signature, a denial or taking back, nobody knows whether it counts: the core may have done it, or still be at it. So the UI doesn't call that a failure. It opens the request's page again, which says that the outcome isn't known yet and shows what the core says now.
 
-| Field | What it holds |
+**A kind brings its own words**, as an `ApprovalView` in `Config.ApprovalViews`. Only `NewApprovalView` makes one, from:
+
+| Part | What it is |
 |---|---|
-| `Kind`, `Format` | What it reads. The digest takes them from here, never from the response |
-| `Name` | What the owner calls the kind |
-| `Read` | Turns the subject and the content into `ApprovalWords`: what is asked, the record it is about, every part of the content as a label and a value, and what approving does |
+| Kind, format | What it reads. The digest takes them from here, never from the response |
+| Name | What the owner calls the kind |
+| Codec | `Decode` reads the content into a value with a field for each thing it says; `Encode` writes that value in the one form the core accepts |
+| Words | Turns the record and the value into `ApprovalWords`: what is asked, the record it is about, every part as a label and a value, and what approving does |
 
-`Read` has to fail for any part it doesn't know, and for a content about another record than the subject. The page can check only that no words are missing: that a view leaves nothing out is up to the view and its tests.
+The words are made from the value alone, and the page encodes that value again. If the result isn't the content byte for byte, the request can't be approved. So a content that says something twice, in another spelling or in a field the kind doesn't know is refused, for every kind and without its help. What the page can't check is that the words name every field of the value: the kind's tests have to. They also have to fail for a value about another record than the request's.
+
+`Encode` has to write what the context that asks writes, so they should share the code. A context's package is closed to the UI (D-6), so the shared part belongs where both can reach it.
 
 A request without a view, or that its view can't read, shows its text, can be denied, and can't be approved: that is what an older UI does with a newer core's kinds.
 
-**Text somebody else wrote** never passes for the page's own. What is asked, what approving does and the labels are printable ASCII from the view. Every value stands apart, each line isolated by its own direction. Blanks at an end or in a row, tabs, empty lines and characters that show as nothing get a sign, such as `·` or `U+202E`. Nothing is cut.
+**Text somebody else wrote** never passes for the page's own. What is asked, what approving does and the labels are printable ASCII from the view. Every value stands apart in a frame, each line isolated by its own direction, and the exact text stands in stored order, whatever its letters. Blanks at an end or in a row, tabs, empty lines, characters that show as nothing, marks that strike a character through and combining marks after the fourth in a row get a sign, such as `·` or `U+202E`. Nothing is cut.
 
 ### The demo
 
@@ -384,7 +389,7 @@ In the end-to-end suite the operator deploys the demo's `ui` instance from the U
 
 ## Not built yet
 
-- Approvals: no kind has its words yet. The Ask box's *What needs me?* answers from the attention items alone, so it doesn't name a request that waits. A link to a request opened while signed out leads to the sign-in and then to the overview, not to the request.
+- Approvals: no kind has its words yet. The Ask box's *What needs me?* answers from the attention items alone, so it can say "Nothing needs you" while a request waits. A link to a request opened while signed out leads to the sign-in and then to the overview, not to the request.
 - Safari and Firefox are not driven by the browser checks: the kept overview and its wipe are verified in Chromium only. A browser that honors `Clear-Site-Data` only in part still has the copy wiped by offline.js and the worker.
 - A way to change the reporting currency from the UI.
 - OKI's yearly tax (D-76): the read API lists it, but the UI doesn't show it while no act is in force.

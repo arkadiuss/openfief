@@ -1134,7 +1134,8 @@ async function people(browser) {
 // approvals checks the owner's approvals (D-244) at 360 px, over a test-only kind: the Inbox counts what waits; opening
 // a request decides nothing; its page says what approving does above the button; one passkey prompt approves it, over the
 // digest the page was served with; it can then be taken back; a request of a kind this UI doesn't know can only be denied;
-// a page with another digest than what waits is refused before the prompt; and a core that asks for none shows no link.
+// a page with another digest than what waits is refused before the prompt; a signature whose answer is lost opens the page
+// again, which says that nobody knows; the signed text stands in stored order, also with letters read from right to left; and a core that asks for none shows no link.
 async function approvals(browser) {
   const ctx = await context(browser, { viewport: { width: 360, height: 780 }, colorScheme: 'light', isMobile: true, hasTouch: true }, true);
   const page = await ctx.newPage();
@@ -1157,12 +1158,37 @@ async function approvals(browser) {
   check((await page.textContent('[data-webauthn-error]')).includes('Reload it') && await signatures() === 0, 'approvals: a page that shows something else was not refused before the prompt');
   check(await sideways(page) <= 0, 'approvals: the refusal scrolls the page sideways at 360 px');
   await button.evaluate((el, digest) => { el.dataset.shown = digest; }, shown);
+  await page.route('**/sign/finish', (route) => route.abort());
+  await Promise.all([page.waitForURL('**/approvals/00112233445566aa?unsure'), button.click()]);
+  check(await page.locator('[data-approval-unsure]').isVisible() && await status() === 'Waiting for you', 'approvals: a signature nobody answered does not say that its outcome is unknown');
+  check(await sideways(page) <= 0, 'approvals: the page of a lost answer scrolls sideways at 360 px');
+  await page.unroute('**/sign/finish');
+  await page.goto(base + '/inbox/approvals/00112233445566aa', { waitUntil: 'networkidle' });
   await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle' }), button.click()]);
   check(await status() === 'Approved, not used yet' && await signatures() > 0, `approvals: after the signature the page says ${JSON.stringify(await status())}`);
   check(await page.locator('[data-webauthn="approve"]').count() === 0, 'approvals: an approved request can be approved again');
   await page.screenshot({ path: path.join(out, 'phone360-light-approval-approved.png'), fullPage: true });
   await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle' }), page.click('form[action$="/withdraw"] button')]);
   check(await status() === 'Withdrawn', `approvals: after taking it back the page says ${JSON.stringify(await status())}`);
+
+  await page.goto(base + '/inbox/approvals/00112233445566dd', { waitUntil: 'networkidle' });
+  const stored = await page.evaluate(() => {
+    const walk = document.createTreeWalker(document.querySelector('.shown-content'), NodeFilter.SHOW_TEXT);
+    for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+      const at = node.data.indexOf('\u05d0\u05d1 12');
+      if (at >= 0) {
+        return [0, 1, 3, 4].map((i) => {
+          const range = document.createRange();
+          range.setStart(node, at + i);
+          range.setEnd(node, at + i + 1);
+          const box = range.getBoundingClientRect();
+          return box.top * 10000 + box.left; // reading order over lines
+        });
+      }
+    }
+    return [];
+  });
+  check(stored.length === 4 && stored.every((x, i) => i === 0 || x > stored[i - 1]), `approvals: the signed text does not stand in stored order: ${JSON.stringify(stored)}`);
 
   await page.goto(base + '/inbox/approvals/00112233445566cc', { waitUntil: 'networkidle' });
   check(await page.locator('[data-webauthn="approve"]').count() === 0, 'approvals: a request this UI cannot read can be approved');

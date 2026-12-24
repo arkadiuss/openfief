@@ -1777,3 +1777,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-81fe712cdb30
+  - type: covered_by
+    from: SYM-approval-views-ui-approvals-clearlyrefused
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T12:59:50.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c59a7b9bdaee
+  - type: implements
+    from: SYM-approval-views-ui-approvals-clearlyrefused
+    to: REQ-ui-lost-answer
+    created_at: 2026-12-24T12:59:50.888Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1d08c8b406a

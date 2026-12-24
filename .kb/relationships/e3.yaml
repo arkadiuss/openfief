@@ -1336,3 +1336,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-88d8bf35a096
+  - type: implements
+    from: SYM-approval-views-ui-approvalview-server-readapproval
+    to: REQ-ui-approval-content-reencoded
+    created_at: 2026-12-24T12:59:38.897Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd37172e6e90

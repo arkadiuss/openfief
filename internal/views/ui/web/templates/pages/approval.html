@@ -4,29 +4,31 @@
 {{define "content"}}
 {{with .Data}}
 <nav aria-label="Breadcrumb"><p><a href="/inbox/approvals">All approvals</a></p></nav>
+{{if .Unsure}}<p class="alert alert-warn" role="status" data-approval-unsure>OpenFief gave no answer to your last decision here, so nobody can say yet whether it counts. Below is what the core says now, and that can still change. Reload the page in a minute, before you decide again.</p>{{end}}
 <section class="card" aria-labelledby="request-title">
   <p class="pills"><span class="pill {{.Status.Pill}}" data-approval-status>{{.Status.Label}}</span></p>
-  <h2 id="request-title">{{.Kind}}</h2>
+  <h2 id="request-title">{{with .Kind}}{{.}}{{else}}A kind this UI doesn't know{{end}}</h2>
   {{if .Known}}<p>{{.Asks}}</p>{{end}}
   <p class="muted">{{.Status.Says}}</p>
   {{if not .Known}}<p class="alert alert-warn" role="status">This UI can't show every part of this request in words, so it can't be approved here. Update the UI plugin to approve it.{{if .Status.Open}} You can deny it.{{end}}</p>{{end}}
   <dl class="facts">
     <div><dt>About</dt><dd>{{template "shown-text" .About}}</dd></div>
     {{range .Facts}}<div><dt>{{.Label}}</dt><dd>{{template "shown-text" .Value}}</dd></div>{{end}}
+    {{with .Rule}}<div><dt>Rule</dt><dd>{{template "shown-id" .}}</dd></div>{{end}}
+    <div><dt>Asked</dt><dd class="mono">{{.Requested}}</dd></div>
     <div><dt>Ends</dt><dd class="mono">{{.Expires}}</dd></div>
   </dl>
 </section>
 <section class="card" aria-labelledby="signed-title">
   <h2 id="signed-title">{{if .Shown}}Exactly what you sign{{else}}Exactly what was asked{{end}}</h2>
-  <p class="muted">{{if .Known}}The words above are made from this text. {{end}}A signature is good for this text and this request alone. A sign such as <span class="shown-sign">·</span> stands for a blank that would not show.</p>
+  <p class="muted">{{if .Known}}The words above are made from this text. {{end}}A signature is good for this text and this request alone. What stands in a frame comes from the request, not from OpenFief's own words. A sign such as <span class="shown-sign">·</span> stands for a blank that would not show.</p>
   {{if .NotText}}<p class="alert alert-warn">The content is not text, so it isn't shown.</p>{{else}}<div class="shown-content">{{template "shown-text" .Text}}</div>{{end}}
   <dl class="facts">
     <div><dt>SHA-256 of the text</dt><dd class="mono ident" data-approval-hash>{{.Hash}}</dd></div>
-    <div><dt>Request</dt><dd class="mono ident">{{.ID}}</dd></div>
-    <div><dt>Kind</dt><dd class="mono ident">{{.KindID}}</dd></div>
-    <div><dt>Record</dt><dd class="mono ident">{{.Subject}}</dd></div>
-    <div><dt>Format</dt><dd class="mono ident">{{.Format}}</dd></div>
-    <div><dt>Asked</dt><dd class="mono ident">{{.Requested}}</dd></div>
+    <div><dt>Request</dt><dd>{{template "shown-id" .ID}}</dd></div>
+    <div><dt>Kind</dt><dd>{{template "shown-id" .KindID}}</dd></div>
+    <div><dt>Record</dt><dd>{{template "shown-id" .Subject}}</dd></div>
+    <div><dt>Format</dt><dd>{{template "shown-id" .Format}}</dd></div>
     <div><dt>Ends</dt><dd class="mono ident">{{.ExpiresExact}}</dd></div>
   </dl>
 </section>

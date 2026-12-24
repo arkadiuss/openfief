@@ -31,15 +31,26 @@ func shownText(text string) [][]textPart {
 	return out
 }
 
+// maxMarks is how many combining marks in a row show by themselves, as many as the
+// core lets a content have. Those after them would pile up over the lines around.
+const maxMarks = 4
+
 // shownLine returns one line of a text in parts.
 func shownLine(line []rune) []textPart {
 	if len(line) == 0 {
 		return []textPart{{Text: "(empty line)", Mark: "empty line"}}
 	}
 	var parts []textPart
-	plain := 0
+	plain, marks := 0, 0
 	for i, r := range line {
+		marks++
+		if !unicode.In(r, unicode.Mn, unicode.Mc) {
+			marks = 0
+		}
 		sign := signOf(line, i, r)
+		if sign.Mark == "" && marks > maxMarks {
+			sign = codeSign(r)
+		}
 		if sign.Mark == "" {
 			continue
 		}
@@ -63,15 +74,28 @@ func signOf(line []rune, i int, r rune) textPart {
 	case r == '\t':
 		return textPart{Text: "→", Mark: "tab"}
 	case r != ' ' && unseen(r):
-		code := fmt.Sprintf("U+%04X", r)
-		return textPart{Text: code, Mark: "character " + code}
+		return codeSign(r)
 	}
 	return textPart{}
+}
+
+// codeSign is the sign that names r by its code.
+func codeSign(r rune) textPart {
+	code := fmt.Sprintf("U+%04X", r)
+	return textPart{Text: code, Mark: "character " + code}
+}
+
+// isOverlay reports whether r is a mark that strikes through the character before
+// it, as the core's own isOverlay does (internal/identity/approval.go), which a test
+// compares.
+func isOverlay(r rune) bool {
+	return r >= '\u0334' && r <= '\u0338' || r >= '\u20d2' && r <= '\u20d3' || r >= '\u20d8' && r <= '\u20da' ||
+		r >= '\u20e5' && r <= '\u20e6' || r >= '\u20ea' && r <= '\u20eb'
 }
 
 // unseen reports whether r shows as nothing, as a blank, or turns or covers what is
 // around it.
 func unseen(r rune) bool {
-	return !unicode.IsGraphic(r) || r == brailleBlank || r == unicode.ReplacementChar ||
+	return !unicode.IsGraphic(r) || isOverlay(r) || r == brailleBlank || r == unicode.ReplacementChar ||
 		unicode.In(r, unicode.Zs, unicode.Me, unicode.Other_Default_Ignorable_Code_Point, unicode.Variation_Selector)
 }
