@@ -284,6 +284,8 @@ The core's owner side and its consumers are given the same `ApprovalKinds`, a ki
 
 **A passkey that goes takes its unused approvals with it (D-276).** From the moment a passkey is removed, nothing can use an approval it signed. So it is with a passkey that is disabled because its person's access was revoked, though only the owner's sign anything, and with every approval once the owner signs out everywhere and takes them back. An approval used before stands, and its evidence still verifies. Recovering with a one-time link adds a passkey and ends none: the lost one's approvals end when it is removed.
 
+One gap is accepted. The core tells a passkey by its credential ID, and marks the approvals of a removed one as withdrawn right after, or within a minute when a consumer holds them. If a passkey with the same ID were stored before that, those approvals would count again until they are withdrawn or expire. Devices draw a new random ID for every passkey, so this takes someone who can already enroll a passkey of their own, who could sign a new approval just as well.
+
 **Shutting out waits for no consumer.** Whoever removes a passkey may be racing a thief, so a removal and a sign-out touch no approval and wait for nobody who holds one. They delete the passkey, or count up the *round* of approvals (`identity.approval_round`), and commit. An approval stands only while its passkey works and its round runs, and that is checked twice:
 
 1. `Use` checks before it runs the change, without a lock.
