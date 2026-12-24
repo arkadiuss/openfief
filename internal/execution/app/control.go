@@ -16,7 +16,9 @@ import (
 // raised, and moves or releases the intents not yet routed in the same
 // transaction (execution.ChangeMode, D-268). Whether the fief's account has
 // a trading connection now decides the modes it can have (D-269); one it doesn't allow
-// fails with fiefs.ErrModeConnection, and any while that can't be read.
+// fails with fiefs.ErrModeConnection, and any other one fails while that can't be read.
+// Only for draft_only it isn't asked for, since every account allows that: lowering a
+// fief to it waits for no account.
 // Moving out of manual fails with execution.ErrIntentWaits while an intent
 // awaits the owner; the fief's lock keeps one from being reserved meanwhile.
 //
@@ -34,8 +36,10 @@ func (l *BudgetLedger) ChangeMode(ctx context.Context, fief fiefs.ID, to fiefs.M
 		if err != nil {
 			return fmt.Errorf("reading the fief's open intents: %w", err)
 		}
-		if d.Connection, err = l.money.Connection(ctx, s.was); err != nil {
-			return fmt.Errorf("asking for the account's connection: %w", err)
+		if to != fiefs.ModeDraftOnly {
+			if d.Connection, err = l.money.Connection(ctx, s.was); err != nil {
+				return fmt.Errorf("asking for the account's connection: %w", err)
+			}
 		}
 		next, moved, err := execution.ChangeMode(&s.was.Fief, to, d.Connection, by, intentsOf(open))
 		if err != nil {

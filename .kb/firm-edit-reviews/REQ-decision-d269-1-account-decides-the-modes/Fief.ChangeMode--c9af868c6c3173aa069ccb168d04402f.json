@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d269-1-account-decides-the-modes",
+  "sourceFile": "internal/fiefs/fief.go",
+  "symbol": "Fief.ChangeMode",
+  "verdict": "keeps",
+  "note": "Manual, approve-each and autotrade are checked against the account's connection as before; draft-only is allowed on either kind, so it is no longer asked which one it is. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:2da3fc400383bed127290ec433deab99f744d4ce2f35775190e9a8a21ac85428",
+  "codeHash": "sha256:f20ec5c9cfc39ab06f8bc9fd0d6524290f0fad91978b0a888f45fd57c6a13a2f",
+  "startLine": 234,
+  "endLine": 253,
+  "recordedAt": "2026-12-24T11:57:24.581Z"
+}

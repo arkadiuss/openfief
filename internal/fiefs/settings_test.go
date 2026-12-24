@@ -145,6 +145,7 @@ func TestModesOfAnAccount(t *testing.T) {
 		{"", trading, fiefs.ErrInvalidFief},
 		{"", none, fiefs.ErrInvalidFief},
 		{fiefs.ModeDraftOnly, "", fiefs.ErrUnknownConnection},
+		{fiefs.ModeApproveEach, "", fiefs.ErrUnknownConnection},
 	}
 	for _, tt := range tests {
 		t.Run(string(tt.mode)+" "+string(tt.account), func(t *testing.T) {
@@ -153,8 +154,13 @@ func TestModesOfAnAccount(t *testing.T) {
 			if _, err := fiefIn(t, fiefs.StateProposed).Approve(&terms); !errors.Is(err, tt.want) {
 				t.Errorf("Approve: err = %v; want %v", err, tt.want)
 			}
-			if _, _, err := fiefIn(t, fiefs.StateActive).ChangeMode(tt.mode, tt.account, "passkey-1"); !errors.Is(err, tt.want) {
-				t.Errorf("ChangeMode: err = %v; want %v", err, tt.want)
+			want := tt.want
+			if tt.mode == fiefs.ModeDraftOnly {
+				// Every account allows it, so the change doesn't ask which one it is.
+				want = nil
+			}
+			if _, _, err := fiefIn(t, fiefs.StateActive).ChangeMode(tt.mode, tt.account, "passkey-1"); !errors.Is(err, want) {
+				t.Errorf("ChangeMode: err = %v; want %v", err, want)
 			}
 		})
 	}

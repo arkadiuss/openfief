@@ -1121,7 +1121,7 @@ func TestModeFollowsTheAccountsConnection(t *testing.T) {
 		mode    fiefs.Mode
 		want    error
 	}{
-		{account: "", mode: fiefs.ModeDraftOnly, want: fiefs.ErrUnknownConnection},
+		{account: "", mode: fiefs.ModeAutotrade, want: fiefs.ErrUnknownConnection},
 		{account: fiefs.ConnectionNone, mode: fiefs.ModeAutotrade, want: fiefs.ErrModeConnection},
 		{account: fiefs.ConnectionTrading, mode: fiefs.ModeManual, want: fiefs.ErrModeConnection},
 	} {

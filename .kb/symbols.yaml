@@ -287923,3 +287923,50 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-gateway-missing-account
+  - id: SYM-m1-cmd-core-fiefaccount-test-testloweringtodraftonlywaitsfornoaccount
+    title: TestLoweringToDraftOnlyWaitsForNoAccount
+    status: active
+    sourceFile: cmd/core/fiefaccount_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T11:40:55.134Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-accounts
+  - id: SYM-m1-cmd-core-fiefaccount-test-ledgerfixture-lowerstodraftonly
+    title: ledgerFixture.lowersToDraftOnly
+    status: active
+    sourceFile: cmd/core/fiefaccount_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T11:41:04.648Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-accounts
+  - id: SYM-m1-cmd-core-gateway-missing-test-testdraftonlyfiefsayssowithoutaconnection
+    title: TestDraftOnlyFiefSaysSoWithoutAConnection
+    status: active
+    sourceFile: cmd/core/gateway_missing_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T11:41:13.212Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-missing-account
+  - id: SYM-m1-execution-app-submit-budgetledger-lasting
+    title: BudgetLedger.lasting
+    status: active
+    sourceFile: internal/execution/app/submit.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T11:41:22.952Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-ledger-fails-closed

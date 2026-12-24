@@ -435,7 +435,7 @@ func TestAccountMigration(t *testing.T) {
 	ctx := t.Context()
 	// The schema as it was before the migration.
 	f.exec(t, "DROP TRIGGER fief_account_stays ON fiefs.fief", "ALTER TABLE fiefs.fief DROP COLUMN account_id CASCADE",
-		"DELETE FROM fiefs.schema_migrations WHERE version = 2",
+		"DELETE FROM fiefs.schema_migrations WHERE version >= 2",
 		`INSERT INTO fiefs.fief (fief_id, agent_id, sleeve_id, thesis_id, version, state, mode, suspension, drawdown_limit, currency, lease, gains,
 				reserved, cost, exit_reserve, shortfall, created_at, changed_at)
 			SELECT state, 'agent-1', 'sleeve-1', 'thesis-1', 1, state, mode, '', CASE mode WHEN '' THEN 0 ELSE 20 END, 'PLN', 5000,
@@ -455,4 +455,52 @@ func TestAccountMigration(t *testing.T) {
 	}
 	noErr(t, "approving the proposed fief", f.fiefs.Approve(ctx, "proposed", terms(fiefs.ModeAutotrade)))
 	f.wantAccount(t, "proposed", "account-1")
+}
+
+// TestLoweringToDraftOnlyWaitsForNoAccount lowers a fief to draft_only while its account's
+// connection can't be read, isn't known, or the account has left the sleeve (D-269), on an
+// approval and without one: its waiting intent is released, and the approval is used.
+func TestLoweringToDraftOnlyWaitsForNoAccount(t *testing.T) {
+	t.Parallel()
+	for name, breaks := range map[string]func(*ledgerSources){
+		"can't be read": func(s *ledgerSources) { s.down = "accounts" },
+		"isn't known":   func(s *ledgerSources) { s.accounts = []fiefs.SleeveAccount{{ID: "account-1"}} },
+		"has left":      func(s *ledgerSources) { s.accounts = nil },
+	} {
+		for _, by := range []fiefs.Approval{"", newApproval()} {
+			t.Run(fmt.Sprintf("%s, approved %t", name, by != ""), func(t *testing.T) {
+				t.Parallel()
+				f := newLedgerFixture(t)
+				f.open(t, "fief-1", "5000", fiefs.ModeApproveEach)
+				f.submit(t, "fief-1", "buy-1", execution.SideBuy, 1)
+				breaks(f.sources)
+				f.lowersToDraftOnly(t, by)
+				if by == "" {
+					return
+				}
+				if _, err := f.ledger.ChangeMode(t.Context(), "fief-1", fiefs.ModeApproveEach, by); !errors.Is(err, fiefsapp.ErrApprovalUsed) {
+					t.Errorf("another change on the approval: %v, want ErrApprovalUsed", err)
+				}
+			})
+		}
+	}
+}
+
+// lowersToDraftOnly lowers fief-1, whose account isn't known, twice on the approval by, and
+// checks that its intent is released and that it can't be raised.
+func (f *ledgerFixture) lowersToDraftOnly(t *testing.T, by fiefs.Approval) {
+	t.Helper()
+	if _, err := f.ledger.ChangeMode(t.Context(), "fief-1", fiefs.ModeAutotrade, newApproval()); err == nil {
+		t.Error("the mode is raised with the connection unknown")
+	}
+	for range 2 {
+		_, err := f.ledger.ChangeMode(t.Context(), "fief-1", fiefs.ModeDraftOnly, by)
+		noErr(t, "lowering", err)
+	}
+	if got := f.get(t, "fief-1").Fief.Mode; got != fiefs.ModeDraftOnly {
+		t.Errorf("the mode is %s, want draft_only", got)
+	}
+	if got := one[string](t, f, "SELECT state FROM execution.intent"); got != "released" {
+		t.Errorf("the intent is %s, want it released", got)
+	}
 }

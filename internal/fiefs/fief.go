@@ -228,14 +228,18 @@ func (f *Fief) ChangeLease(l Lease, by Approval, now *Valuation) (Fief, Valuatio
 //
 // account says whether the fief's account has a trading connection now, which
 // decides the modes it can have: one it doesn't allow fails with
-// ErrModeConnection (Mode.AllowedOn, D-269).
+// ErrModeConnection (Mode.AllowedOn, D-269). For draft_only, which is allowed on
+// either kind, it isn't looked at, so a fief can be lowered to it while the
+// connection isn't known.
 func (f *Fief) ChangeMode(to Mode, account Connection, by Approval) (Fief, PendingEffect, error) {
 	next, err := f.move(EventChangeMode)
 	if err != nil {
 		return Fief{}, "", err
 	}
-	if err := to.AllowedOn(account); err != nil {
-		return Fief{}, "", err
+	if to != ModeDraftOnly {
+		if err := to.AllowedOn(account); err != nil {
+			return Fief{}, "", err
+		}
 	}
 	raises := f.Mode.Raises(to)
 	switch {

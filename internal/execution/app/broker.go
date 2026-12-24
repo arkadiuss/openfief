@@ -21,7 +21,9 @@ var (
 	// a Broker returns neither.
 	ErrNoConnection = errors.New("the account has no trading connection")
 	// ErrAccountMissing reports a fief that isn't manual, whose account isn't among those
-	// with a trading connection (Accounts.Trading). It may be there again later.
+	// with a trading connection (Accounts.Trading). One in approve_each or autotrade had
+	// a connection, which may be there again later. A draft_only one may never have had
+	// any (D-269): what refuses its intents is its mode (BudgetLedger.Submit).
 	ErrAccountMissing = errors.New("the account is missing from the trading connections")
 	// ErrOddFigures reports what the broker says of an account with a number no account
 	// has, too long to be stored.

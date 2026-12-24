@@ -4,10 +4,10 @@
   "sourceFile": "internal/fiefs/fief.go",
   "symbol": "Fief.ChangeMode",
   "verdict": "keeps",
-  "note": "The mode set is unchanged; a change now also checks that the account's connection allows the new mode.",
+  "note": "The mode is still one of the four, since any other but draft-only goes through AllowedOn, which refuses an unknown one, and only the owner's call sets it. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:34d61cf16da0854f482046249798e4f731585674cfad3b74c69356fa96899183",
-  "codeHash": "sha256:8a94ff31125d8f8810c3d5046458da30779a112ec7e9fb9ca50c9c1f7d12b01b",
-  "startLine": 191,
-  "endLine": 208,
-  "recordedAt": "2026-12-23T11:56:50.313Z"
+  "codeHash": "sha256:f20ec5c9cfc39ab06f8bc9fd0d6524290f0fad91978b0a888f45fd57c6a13a2f",
+  "startLine": 234,
+  "endLine": 253,
+  "recordedAt": "2026-12-24T11:57:24.581Z"
 }

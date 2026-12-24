@@ -162,3 +162,20 @@ func TestAgentWithdrawsFromAManualFief(t *testing.T) {
 	f.want(t, "buy-1", "released")
 	f.wantFree(t)
 }
+
+// TestDraftOnlyFiefSaysSoWithoutAConnection submits an intent to a draft_only fief whose
+// account never had a trading connection, and while nothing else can be asked either: the
+// answer is the mode, which waiting doesn't change, and no outage (D-269).
+func TestDraftOnlyFiefSaysSoWithoutAConnection(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	f.on["fief-1"] = manualAccount
+	f.open(t, "fief-1", "5000", fiefs.ModeDraftOnly)
+	for _, down := range []string{"", "audit"} {
+		f.sources.down = down
+		_, err := f.replica.ledger.Submit(t.Context(), f.submission(t, "fief-1", "buy-1", execution.SideBuy, 1))
+		if !errors.Is(err, fiefs.ErrDraftOnly) || errors.Is(err, executionapp.ErrUnavailable) {
+			t.Errorf("submitting with %q down: %v, want ErrDraftOnly alone", down, err)
+		}
+	}
+}
