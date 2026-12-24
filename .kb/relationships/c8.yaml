@@ -1532,3 +1532,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b71e69db5151
+  - type: covered_by
+    from: SYM-approval-fiefs-app-asking-ask
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:40:22.909Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d43b1ea5957
+  - type: implements
+    from: SYM-approval-fiefs-app-asking-ask
+    to: REQ-fiefs-asked-change-possible
+    created_at: 2026-12-24T14:40:22.975Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cdccd5403d59

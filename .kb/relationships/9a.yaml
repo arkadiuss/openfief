@@ -1588,3 +1588,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d9f11542faf5
+  - type: covered_by
+    from: SYM-approval-fiefs-thesis-thesisversion-check
+    to: TEST-fiefs-thesis-version
+    created_at: 2026-12-24T14:37:10.850Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58da6090d331
+  - type: implements
+    from: SYM-approval-fiefs-thesis-thesisversion-check
+    to: REQ-fiefs-thesis-version
+    created_at: 2026-12-24T14:37:11.123Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52f68d23412c
+  - type: implements
+    from: SYM-m1-cmd-demo-seed-guard-marker
+    to: REQ-demo-later-day-continues
+    created_at: 2026-12-24T14:28:26.377Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-401271734c74
+  - type: covered_by
+    from: SYM-m1-cmd-demo-seed-guard-marker
+    to: TEST-demo-seed-continued
+    created_at: 2026-12-24T14:28:26.406Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b85af4debdb6
+  - type: covered_by
+    from: SYM-m1-cmd-demo-seed-guard-marker
+    to: TEST-demo-seed-top-up
+    created_at: 2026-12-24T14:28:26.430Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c775e4ce958

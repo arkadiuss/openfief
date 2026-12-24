@@ -1301,3 +1301,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6b1d82726133
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-askmode
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:53:54.140Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f51c817dc066
+  - type: executable_for
+    from: SYM-m1-demo-prices-test-testpricesgolden
+    to: TEST-demo-prices
+    created_at: 2026-12-24T14:29:46.051Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69cc53bbce62

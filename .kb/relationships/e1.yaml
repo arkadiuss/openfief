@@ -1322,3 +1322,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-07e4c1cfa022
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-mapping-test-wholemodechange
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T14:52:06.785Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-220b2868e97b
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-refusedchange
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:54:49.771Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-995b09861db1
+  - type: executable_for
+    from: SYM-m1-cmd-core-demoprices-test-markdemo
+    to: TEST-core-demo-prices
+    created_at: 2026-12-24T14:26:24.674Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a48c490e1347

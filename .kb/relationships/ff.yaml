@@ -1672,10 +1672,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-997ec31c7f60
-  - type: executable_for
-    from: SYM-approval-views-ui-approvals-test-testviewthatkeepsthecontent
-    to: TEST-ui-approvals
-    created_at: 2026-12-24T13:00:27.087Z
+  - type: specified_by
+    from: REQ-approval-formats-one-text
+    to: SCEN-approval-formats-one-text
+    created_at: 2026-12-24T14:36:16.487Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-fcc87b1af98b
+    id: rel-f73488a7068a
+  - type: executable_for
+    from: SYM-approval-fiefs-thesis-test-testapprovalnamesthethesisversion
+    to: TEST-fiefs-thesis-version
+    created_at: 2026-12-24T14:37:41.721Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4478d1b846d1

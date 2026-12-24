@@ -1693,3 +1693,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b097eb7ccbce
+  - type: covered_by
+    from: SYM-approval-fiefs-app-refusal-refusalof
+    to: TEST-fiefs-refusal
+    created_at: 2026-12-24T14:42:38.545Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a306d78bb0f
+  - type: covered_by
+    from: SYM-approval-fiefs-app-refusal-refusalof
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:42:38.640Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab0e2534b914
+  - type: implements
+    from: SYM-approval-fiefs-app-refusal-refusalof
+    to: REQ-fiefs-asked-change-refused
+    created_at: 2026-12-24T14:42:38.702Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ec20c104e2a
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-test-testlistasksnomoreafteradeadline
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T17:10:33.246Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0336694c90ac

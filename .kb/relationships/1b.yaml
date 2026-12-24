@@ -1315,3 +1315,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a8c41f96a4a8
+  - type: covered_by
+    from: SYM-approval-fiefs-app-refusal-refusals
+    to: TEST-fiefs-refusal
+    created_at: 2026-12-24T14:42:31.263Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2e4facbf16c
+  - type: covered_by
+    from: SYM-approval-fiefs-app-refusal-refusals
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:42:31.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6dbbb7a81054
+  - type: implements
+    from: SYM-approval-fiefs-app-refusal-refusals
+    to: REQ-fiefs-asked-change-refused
+    created_at: 2026-12-24T14:42:31.349Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1dacebaa8d23

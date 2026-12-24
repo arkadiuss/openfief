@@ -4,10 +4,10 @@
   "sourceFile": "internal/fiefs/settings.go",
   "symbol": "Terms",
   "verdict": "keeps",
-  "note": "The drawdown limit is still a percentage the owner sets in the terms and is checked as before; the terms only gain the account. The author allowed checked reviews on 2026-12-24.",
+  "note": "One new field, the thesis version the owner approves the fief with. The drawdown limit is unchanged and still required. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:07895ea9886d61188740802fe4ddaae7f4fef95f22f795cad352f4b84c626924",
-  "codeHash": "sha256:47c4528fbe3bc13da2bca2e605d2b817a2642962f60c15f5f466dee980b4556f",
+  "codeHash": "sha256:0da54aa76738d680e3306a5302eedec250d1b429b02f56fb8f3f9560b5fe89f9",
   "startLine": 185,
-  "endLine": 208,
-  "recordedAt": "2026-12-24T09:42:06.119Z"
+  "endLine": 211,
+  "recordedAt": "2026-12-24T16:23:01.054Z"
 }

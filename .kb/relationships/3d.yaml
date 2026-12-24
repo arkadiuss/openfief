@@ -1329,3 +1329,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-862a9ed78919
+  - type: covered_by
+    from: SYM-approval-fiefs-app-asked-thesisversions
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:39:50.091Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00ac4ae6dfa2
+  - type: implements
+    from: SYM-approval-fiefs-app-asked-thesisversions
+    to: REQ-fiefs-asked-change-exact
+    created_at: 2026-12-24T14:39:50.199Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68ce0796e5da
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-content-encode
+    to: TEST-approval-formats
+    created_at: 2026-12-24T14:44:21.479Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dab053216c97
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-content-encode
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T14:44:21.608Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14aea32fa3a8
+  - type: implements
+    from: SYM-m1-cmd-core-demoprices-loadeddemo
+    to: REQ-demo-price-each-trading-day
+    created_at: 2026-12-24T14:27:56.620Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e28277a2507d
+  - type: covered_by
+    from: SYM-m1-cmd-core-demoprices-loadeddemo
+    to: TEST-core-demo-prices
+    created_at: 2026-12-24T14:27:56.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48bbb5b01fd3

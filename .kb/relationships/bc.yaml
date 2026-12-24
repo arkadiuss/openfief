@@ -538,20 +538,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-47057997ab92
-  - type: implements
-    from: SYM-demo-seed-loaded-dataset
-    to: REQ-demo-top-up-loaded-inputs
-    created_at: 2026-10-31T12:18:17.526Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-cf15aff4fc66
   - type: covered_by
     from: SYM-demo-seed-loaded-dataset
     to: TEST-demo-seed-top-up
-    created_at: 2026-10-31T12:18:17.574Z
+    created_at: 2026-12-24T14:23:15.010Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d939351d8a57
+  - type: implements
+    from: SYM-m1-execution-brokertest-market-market-events
+    to: REQ-execution-simulated-market
+    created_at: 2026-12-24T14:36:13.407Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4094ea054443
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-market-market-events
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T14:36:13.483Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9489d44e84fc
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-market-market-events
+    to: TEST-core-demo-market
+    created_at: 2026-12-24T14:36:13.530Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39d780656dd0
   - type: executable_for
     from: SYM-core-test-helper-coupon-connector
     to: TEST-core-bond-coupons
@@ -1714,3 +1728,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-739c310fb71f
+  - type: verified_by
+    from: SCEN-fiefs-asked-change-possible
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:35:45.467Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-083ee725d732
+  - type: implements
+    from: SYM-demo-seed-loaded-dataset
+    to: REQ-demo-later-day-continues
+    created_at: 2026-12-24T14:23:14.987Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-824b85320d23
