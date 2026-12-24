@@ -1770,3 +1770,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5ae9872cc5ed
+  - type: verified_by
+    from: SCEN-execution-direct-trades
+    to: TEST-core-gateway-direct-trades
+    created_at: 2026-12-24T12:54:57.943Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62abe77ef09a

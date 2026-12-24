@@ -45,8 +45,8 @@ func modelSize(t *testing.T) historySize {
 }
 
 // TestGatewayUnderRandomFaults makes random histories of two fiefs' intents, the
-// broker's fills and faults, outages, a broker that forgets, crashes, kills and the
-// owner's own trades and settling, by two replicas whose clocks differ, one after the other or
+// broker's fills and faults, outages, a broker that forgets, crashes, kills, trades
+// made directly, reported or not, and the owner's settling, by two replicas whose clocks differ, one after the other or
 // both at once. Whatever happens the broker has at most one order for an intent,
 // none is open whose intent is released, and no fief reserves more than its lease,
 // or spends more, counted at the broker; and once the faults end, the ledger and the broker agree or the fief is
@@ -97,6 +97,8 @@ type history struct {
 	// spent is what each fief's orders really cost at the broker, fees too, less what
 	// its sales brought.
 	spent map[fiefs.ID]kernel.Decimal
+	// direct are the orders made at the broker directly.
+	direct []execution.BrokerOrderID
 	// settled is how many orders the owner settled.
 	settled int
 	did     []string
@@ -121,7 +123,8 @@ func (h *history) step(t *testing.T) {
 		{5, "cancel", h.cancelOne},
 		{2, "kill", h.killAll},
 		{8, "reapprove", h.reapprove},
-		{4, "owner buys", h.ownerBuys},
+		{3, "unreported trade", h.tradeUnreported},
+		{5, "direct trade", h.tradeDirectly},
 		{10, "settle", h.settleOne},
 		{2, "cut", h.cut},
 	}
@@ -190,6 +193,9 @@ func (h *history) fillOne(t *testing.T) {
 // pay adds to its fief's what the fill of the broker's order really cost or brought.
 func (h *history) pay(t *testing.T, o *brokertest.OrderStatus, f *execution.Fill) {
 	t.Helper()
+	if slices.Contains(h.direct, o.Order.BrokerID) {
+		return
+	}
 	for _, id := range h.sent {
 		for _, fief := range []fiefs.ID{"fief-1", "fief-2"} {
 			if !slices.Contains(h.conn.IDs(ref(fief, string(id))), o.Order.BrokerID) {
@@ -329,22 +335,32 @@ func (h *history) settleOne(t *testing.T) {
 		return
 	}
 	id := of[h.rng.IntN(len(of))]
-	err = h.settle(t, id, h.ownersUnits(t))
+	err = h.gateway.SettleOrder(t.Context(), id, &executionapp.OwnersWord{Session: ownerSessionID, OwnUnits: h.ownersUnits(t)})
 	h.notef("settling %s: %v", id, err)
 	if err == nil {
 		h.settled++
 	}
 }
 
-// ownersUnits is how many units the owner bought by hand.
-func (h *history) ownersUnits(t *testing.T) int64 {
+// ownersUnits is how many units the trades made directly brought, reported or not.
+func (h *history) ownersUnits(t *testing.T) kernel.Quantity {
 	t.Helper()
-	var own int64
+	var own kernel.Quantity
+	add := func(side execution.Side, n kernel.Quantity) {
+		if side == execution.SideSell {
+			own = own.Sub(n)
+			return
+		}
+		own = own.Add(n)
+	}
 	trades := h.broker.ManualTrades()
 	for i := range trades {
-		n, err := strconv.ParseInt(trades[i].Quantity.String(), 10, 64)
-		noErr(t, "the owner's units", err)
-		own += n
+		add(trades[i].Side, trades[i].Quantity)
+	}
+	for _, id := range h.direct {
+		o, err := h.broker.Status(id)
+		noErr(t, "the direct order", err)
+		add(o.Side, o.Filled)
 	}
 	return own
 }
@@ -424,9 +440,36 @@ func (h *history) killAll(t *testing.T) {
 	h.notef("%v", h.halts()["kill"](t.Context()))
 }
 
-func (h *history) ownerBuys(t *testing.T) {
+// tradeUnreported has somebody trade at the broker directly, which the broker never
+// reports.
+func (h *history) tradeUnreported(t *testing.T) {
 	t.Helper()
-	h.ownerTrades(t, execution.SideBuy, 1+h.rng.Int64N(5))
+	h.ownerTrades(t, h.directSide(), 1)
+}
+
+// directSide returns the side of a trade made directly: a buy, or a sale if the account
+// has units to sell.
+func (h *history) directSide() execution.Side {
+	if h.broker.Units(h.in).Sign() > 0 && h.rng.IntN(3) == 0 {
+		return execution.SideSell
+	}
+	return execution.SideBuy
+}
+
+// tradeDirectly has somebody make an order at the broker directly, which fills at once or
+// stays open for fillOne.
+func (h *history) tradeDirectly(t *testing.T) {
+	t.Helper()
+	side, n := h.directSide(), 1+h.rng.Int64N(5)
+	id, err := h.conn.Direct(h.in, side, quantity(n), zloty(t, "100"))
+	h.notef("%s of %d directly: %s, %v", side, n, id, err)
+	if err != nil {
+		return
+	}
+	h.direct = append(h.direct, id)
+	if h.rng.IntN(3) > 0 {
+		h.brokerFills(t, id, n)
+	}
 }
 
 // wantBounds fails the test if the broker has two orders for one intent or one
@@ -522,12 +565,33 @@ func (h *history) wantAgreement(t *testing.T) {
 	for _, id := range h.sent {
 		held = held.Add(h.wantSame(t, id, suspended))
 	}
-	bought := h.broker.ManualTrades()
-	for i := range bought {
-		held = held.Add(bought[i].Quantity)
+	if has := h.broker.Units(h.in); !has.Equal(held.Add(h.ownersUnits(t))) {
+		t.Errorf("the account holds %s units, the fiefs %s, and %s were traded directly", has, held, h.ownersUnits(t))
 	}
-	if has := h.broker.Units(h.in); !has.Equal(held) {
-		t.Errorf("the account holds %s units, and the fiefs and the owner %s", has, held)
+	h.wantExact(t, latest.Last.Findings)
+}
+
+// wantExact fails the test if the account has other units or cash than its ledger and the
+// comparison that found the findings says nothing of the account or of an order.
+func (h *history) wantExact(t *testing.T, findings []execution.Finding) {
+	t.Helper()
+	for i := range findings {
+		if findings[i].Kind != execution.DiffDirectOrder {
+			return
+		}
+	}
+	cash := decimal(t, one[string](t, h.ledgerFixture, `SELECT sum(change)::text FROM (
+		SELECT CASE i.side WHEN 'buy' THEN -1 ELSE 1 END * f.units * f.price - f.fee FROM execution.fill f JOIN execution.intent i ON i.intent_id = f.intent_id
+		UNION ALL SELECT CASE side WHEN 'buy' THEN -1 ELSE 1 END * units * price - fee FROM execution.outside_fill
+		UNION ALL SELECT 100000) AS booked (change)`))
+	units := decimal(t, one[string](t, h.ledgerFixture, `SELECT coalesce(sum(change), 0)::text FROM (
+		SELECT CASE i.side WHEN 'buy' THEN 1 ELSE -1 END * f.units FROM execution.fill f JOIN execution.intent i ON i.intent_id = f.intent_id
+		UNION ALL SELECT CASE side WHEN 'buy' THEN 1 ELSE -1 END * units FROM execution.outside_fill) AS booked (change)`))
+	if has := h.broker.Cash().Amount(); !has.Equal(cash) {
+		t.Errorf("the account has %s of cash and its ledger %s, and nothing was found", has, cash)
+	}
+	if has := h.broker.Units(h.in).Decimal(); !has.Equal(units) {
+		t.Errorf("the account has %s units and its ledger %s, and nothing was found", has, units)
 	}
 }
 

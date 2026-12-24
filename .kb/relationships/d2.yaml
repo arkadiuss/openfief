@@ -1336,13 +1336,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-01c33623cb04
-  - type: executable_for
-    from: SYM-gateway-cmd-core-gateway-model-test-history-ownerbuys
-    to: TEST-core-gateway-random-faults
-    created_at: 2026-12-23T21:22:56.625Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-96f4e7da0b19
   - type: covered_by
     from: SYM-gateway-execution-postgres-gateway-store-end
     to: TEST-core-order-gateway

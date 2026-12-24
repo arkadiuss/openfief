@@ -7,8 +7,6 @@ import (
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/execution"
-	"github.com/arkadiuss/openfief/internal/fiefs"
-	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
@@ -163,70 +161,19 @@ func TestTwoOrdersUnderOneReferenceDiffer(t *testing.T) {
 	}
 }
 
-// account is what the broker has: units of the test instrument and cash.
-func account(t *testing.T, held int64, cash string, orders ...execution.ReportedOrder) *execution.Figures {
-	t.Helper()
-	m := pln(t, cash)
-	return &execution.Figures{
-		Orders: orders, Units: map[ledger.Instrument]kernel.Quantity{instrument(t): units(held)}, Cash: map[kernel.Currency]kernel.Money{m.Currency(): m},
-	}
-}
-
-// share is a fief's units of the test instrument and unspent cash.
-func share(t *testing.T, fief fiefs.ID, held int64, unspent string) execution.Share {
-	t.Helper()
-	return execution.Share{Fief: fief, Units: map[ledger.Instrument]kernel.Quantity{instrument(t): units(held)}, Unspent: pln(t, unspent)}
-}
-
-// TestCompareAccounts checks that only what the account lacks is a difference,
-// and what is on its way isn't.
-func TestCompareAccounts(t *testing.T) {
+// TestJudgeConfirmsWhatIsKnownAtOnce checks that a difference that nothing on its way can
+// end counts when it is first seen, and is the same one afterwards.
+func TestJudgeConfirmsWhatIsKnownAtOnce(t *testing.T) {
 	t.Parallel()
-	two := []execution.Share{share(t, "fief-1", 6, "500"), share(t, "fief-2", 4, "300")}
-	sale := sentOrder(t, 1)
-	sale.Side = execution.SideSell
-	soldMore := atBroker(&sale, execution.ReportedOpen, 3)
-	lateBuy := sentOrder(t, 5)
-	lateBuy.Late = units(5)
-	lateSale := sentOrder(t, 5)
-	lateSale.Side, lateSale.Late, lateSale.Brought = execution.SideSell, units(5), pln(t, "499")
-	units2 := []execution.DifferenceKind{execution.DiffMissingUnits, execution.DiffMissingUnits}
-	cash2 := []execution.DifferenceKind{execution.DiffMissingCash, execution.DiffMissingCash}
-	for name, tt := range map[string]struct {
-		sent    []execution.Sent
-		figures *execution.Figures
-		want    []execution.DifferenceKind
-	}{
-		"exactly the fiefs'":           {figures: account(t, 10, "800")},
-		"the owner's own above":        {figures: account(t, 90, "70000")},
-		"units missing":                {figures: account(t, 9, "800"), want: units2},
-		"cash missing":                 {figures: account(t, 10, "799.99"), want: cash2},
-		"no cash at all":               {figures: &execution.Figures{Units: account(t, 10, "0").Units}, want: cash2},
-		"a sale not reported yet":      {sent: []execution.Sent{sale}, figures: account(t, 8, "800", soldMore), want: []execution.DifferenceKind{execution.DiffUnreportedFill}},
-		"more gone than the sale sold": {sent: []execution.Sent{sale}, figures: account(t, 7, "800", soldMore), want: append([]execution.DifferenceKind{execution.DiffUnreportedFill}, units2...)},
-		"a buy not in the figures yet": {sent: []execution.Sent{lateBuy}, figures: account(t, 5, "800", atBroker(&lateBuy, execution.ReportedOpen, 5))},
-		"a sale's cash not there yet":  {sent: []execution.Sent{lateSale}, figures: account(t, 10, "301", atBroker(&lateSale, execution.ReportedOpen, 5))},
-		"less than without it":         {sent: []execution.Sent{lateSale}, figures: account(t, 10, "300", atBroker(&lateSale, execution.ReportedOpen, 5)), want: cash2},
-	} {
-		t.Run(name, func(t *testing.T) {
-			t.Parallel()
-			found := execution.Compare(&execution.Books{Shares: two, Sent: tt.sent}, tt.figures)
-			if got := kinds(found); !slices.Equal(got, tt.want) {
-				t.Errorf("found %v, want %v", got, tt.want)
-			}
-		})
+	at := time.Date(2026, 12, 1, 12, 0, 0, 0, time.UTC)
+	order := func(id execution.BrokerOrderID) execution.Difference {
+		return execution.Difference{Kind: execution.DiffDirectOrder, Order: id, Known: true}
 	}
-}
-
-// TestFiefWithNothingInTheAccountLacksNothing checks that a shortage is only of
-// the fiefs that have what is short.
-func TestFiefWithNothingInTheAccountLacksNothing(t *testing.T) {
-	t.Parallel()
-	b := &execution.Books{Shares: []execution.Share{share(t, "fief-1", 6, "0"), {Fief: "fief-2", Unspent: pln(t, "300")}}}
-	for _, d := range execution.Compare(b, account(t, 0, "0")) {
-		if want := map[execution.DifferenceKind]fiefs.ID{execution.DiffMissingUnits: "fief-1", execution.DiffMissingCash: "fief-2"}[d.Kind]; d.Fief != want {
-			t.Errorf("%s is %s's, want %s's", d.Kind, d.Fief, want)
-		}
+	patience := execution.Patience{Confirm: time.Hour, InFlight: time.Hour}
+	first := execution.Judge([]execution.Difference{order("one")}, nil, 0, at, patience)
+	then := execution.Judge([]execution.Difference{order("one"), order("two")}, first, 0, at.Add(time.Minute), patience)
+	if !first[0].Confirmed || !then[0].ConfirmedIn(first) || !then[0].Since.Equal(at) || then[1].ConfirmedIn(first) || !then[1].Confirmed {
+		t.Errorf("found %+v and then %+v", first, then)
 	}
 }
 
@@ -321,18 +268,6 @@ func TestTimeNobodyComparedDoesntConfirm(t *testing.T) {
 	}
 	if again := execution.Judge(found, confirmed, outage, at.Add(outage), patience); !again[0].Confirmed {
 		t.Error("an outage made a confirmed one unconfirmed")
-	}
-}
-
-// TestUnspentNeedsWhatReservationsMaySpend checks that what open orders hold
-// isn't expected in the account.
-func TestUnspentNeedsWhatReservationsMaySpend(t *testing.T) {
-	t.Parallel()
-	f := activeFief(t)
-	lease, used := f.Budget.Lease().Amount(), f.Budget.Usage()
-	want := lease.Amount().Sub(used.Reserved.Amount()).Sub(used.Cost.Amount()).Sub(used.Shortfall.Amount())
-	if got := execution.UnspentOf(&f.Budget); got.Amount().Cmp(want) != 0 || !got.Currency().Equal(lease.Currency()) {
-		t.Errorf("unspent is %s, want %s", got.Amount(), want)
 	}
 }
 

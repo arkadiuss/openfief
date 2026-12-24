@@ -1350,3 +1350,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-908f8c80c238
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-direct-test-testdirecttradethatcannotbebookediskept
+    to: TEST-core-gateway-direct-trades
+    created_at: 2026-12-24T12:56:02.904Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1856d15a70a

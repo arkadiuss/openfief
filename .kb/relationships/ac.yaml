@@ -1308,3 +1308,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-03c7e4ec31a5
+  - type: executable_for
+    from: SYM-gateway-execution-reconcile-test-testjudgeconfirmswhatisknownatonce
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-24T13:01:37.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de8f8bb2fbd7

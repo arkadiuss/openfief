@@ -293,7 +293,11 @@ func (g *Gateway) readUntil(ctx context.Context, account ledger.AccountID, then 
 	if !last.Read.Before(then) {
 		return nil
 	}
-	if err := g.receive(ctx, account); err != nil {
+	traded, err := g.receive(ctx, account)
+	if err == nil && traded {
+		_, err = g.ReconcileAccount(ctx, account)
+	}
+	if err != nil {
 		return fmt.Errorf("reading the events: %w", err)
 	}
 	return nil

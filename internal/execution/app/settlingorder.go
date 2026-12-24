@@ -166,7 +166,7 @@ func (g *Gateway) heard(ctx context.Context, id execution.IntentID) (Placement, 
 	if err != nil {
 		return Placement{}, fmt.Errorf("reading the placement: %w", err)
 	}
-	if err = g.receive(ctx, pl.Account); err != nil {
+	if _, err = g.receive(ctx, pl.Account); err != nil {
 		return Placement{}, fmt.Errorf("reading the events: %w", err)
 	}
 	if bad := g.bookAccount(ctx, id); bad != nil {

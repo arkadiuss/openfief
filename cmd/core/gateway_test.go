@@ -268,7 +268,8 @@ func (f *gatewayFixture) newReplicaAt(t *testing.T, now func() time.Time) replic
 	sources := reconciledSources{ledgerSources: f.sources, fresh: fresh}
 	l := executionapp.New(fiefStore, store.Store, sources, fiefsapp.New(fiefStore, f.sources, f.sources, f.sources, store.Store, f.outbox), f.outbox)
 	g, err := executionapp.NewGateway(&executionapp.GatewayDeps{
-		Ledger: l, Fiefs: fiefStore, Intents: store.Store, Store: store, Broker: f.brokers, Accounts: accounts, Outbox: f.outbox, Now: now,
+		Ledger: l, Fiefs: fiefStore, Intents: store.Store, Store: store, Broker: f.brokers, Accounts: accounts, Books: f.sources,
+		Outbox: f.outbox, Now: now,
 	}, f.params)
 	noErr(t, "the gateway", err)
 	return replica{gateway: g, ledger: l, fiefStore: fiefStore, gatewayStore: store}

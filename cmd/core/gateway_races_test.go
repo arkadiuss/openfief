@@ -243,7 +243,7 @@ func TestCashOfALateSaleIsExplained(t *testing.T) {
 	f := newGatewayFixture(t)
 	f.holds(t)
 	// The fief's 3,998 PLN unspent and little more are left.
-	f.ownerTrades(t, execution.SideBuy, 949)
+	f.tradedDirectly(t, execution.SideBuy, 949)
 	f.runFor(t, time.Minute)
 	f.wantFindings(t, "")
 	order := f.placed(t, "sell-1", execution.SideSell, 5)

@@ -1021,3 +1021,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-185695ff56c4
+  - type: covered_by
+    from: SYM-gateway-execution-account-figures-ours
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T12:57:11.231Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4ce61de8cb1
+  - type: implements
+    from: SYM-gateway-execution-account-figures-ours
+    to: REQ-execution-account-compared-exactly
+    created_at: 2026-12-24T12:57:11.264Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-136baf70d00f
+  - type: covered_by
+    from: SYM-gateway-execution-account-allowance-fororder
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T12:58:05.934Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e5ee716b589
+  - type: implements
+    from: SYM-gateway-execution-account-allowance-fororder
+    to: REQ-execution-account-compared-exactly
+    created_at: 2026-12-24T12:58:05.968Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f5a05082c08

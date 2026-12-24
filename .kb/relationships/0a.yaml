@@ -1644,3 +1644,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-275e02a91219
+  - type: covered_by
+    from: SYM-gateway-execution-account-allowance
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T12:57:41.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f34c284fdf41
+  - type: implements
+    from: SYM-gateway-execution-account-allowance
+    to: REQ-execution-account-compared-exactly
+    created_at: 2026-12-24T12:57:41.613Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-180929c84e89

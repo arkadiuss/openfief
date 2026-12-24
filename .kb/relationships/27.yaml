@@ -1217,3 +1217,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5e07b2172405
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-storabletext
+    to: TEST-core-gateway-direct-trades
+    created_at: 2026-12-24T13:00:40.676Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f83da4e84f1f
+  - type: implements
+    from: SYM-gateway-execution-app-receiving-storabletext
+    to: REQ-execution-direct-trades
+    created_at: 2026-12-24T13:00:40.717Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36200bd1c06f

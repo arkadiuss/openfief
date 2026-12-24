@@ -140,8 +140,8 @@ const (
 	OutcomeRefused EventOutcome = "refused"
 )
 
-// Unreadable is an event of an order of ours that says nothing that can be
-// booked, or even stored as it is, such as a fill of no units: its kind and a text
+// Unreadable is an event of an order of ours, or a fill of anybody's, that says nothing
+// that can be booked, or even stored as it is, such as a fill of no units: its kind and a text
 // of what it says, both cut to what the database takes, and the hash of all of it.
 type Unreadable struct {
 	Hash string
@@ -231,6 +231,37 @@ type LateFills struct {
 	Value kernel.Decimal
 }
 
+// Traded is what every fill booked on an account changed in it, and how many there are.
+type Traded struct {
+	execution.Amounts
+
+	Fills int64
+}
+
+// OutsideFill is a fill on an account that no fief's order has, as the broker reported
+// it: its ID of the order, and what was traded.
+type OutsideFill struct {
+	Account    ledger.AccountID
+	BrokerID   execution.BrokerOrderID
+	Instrument ledger.Instrument
+	Side       execution.Side
+	Fill       execution.Fill
+}
+
+// Outside keeps the fills booked on an account outside any fief (D-281).
+type Outside interface {
+	// BookOutside books f, and says whether it did: false when the broker's order has
+	// the fill already. It fails with fiefsapp.ErrFillElsewhere when another order has a
+	// fill of that execution ID, or the broker's order is one of ours.
+	BookOutside(ctx context.Context, f *OutsideFill, at time.Time) (bool, error)
+	// Traded returns what the account's fills changed in it, those of the fiefs' orders
+	// and those outside them.
+	Traded(ctx context.Context, account ledger.AccountID) (Traded, error)
+	// LateOutside returns what each fill booked outside any fief at since or after
+	// changed.
+	LateOutside(ctx context.Context, account ledger.AccountID, since time.Time) ([]execution.Amounts, error)
+}
+
 // Comparisons keeps the comparisons of the accounts.
 type Comparisons interface {
 	// Compared stores c, unless the account's latest comparison isn't before any
@@ -239,7 +270,7 @@ type Comparisons interface {
 	// Latest returns the account's latest comparisons.
 	Latest(ctx context.Context, account ledger.AccountID) (Latest, error)
 	// FilledSince says whether a fill of the account's was booked at since or
-	// after.
+	// after, also outside any fief.
 	FilledSince(ctx context.Context, account ledger.AccountID, since time.Time) (bool, error)
 	// LateFills returns the fills of the account's orders booked at since or after.
 	LateFills(ctx context.Context, account ledger.AccountID, since time.Time) (map[execution.IntentID]LateFills, error)
@@ -252,6 +283,7 @@ type GatewayStore interface {
 	Inbox
 	Cancels
 	Comparisons
+	Outside
 }
 
 // GatewayFiefs is what the gateway needs of the fiefs' store.

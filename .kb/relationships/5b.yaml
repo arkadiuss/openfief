@@ -1259,3 +1259,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b1c9d480e853
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-test-history-tradedirectly
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T13:10:56.343Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-742ec918468a

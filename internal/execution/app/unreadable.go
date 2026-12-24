@@ -243,10 +243,16 @@ func unbookable(f *execution.Fill) Why {
 	if f.Fee.Sign() < 0 || !f.Fee.Currency().Equal(f.Price.Currency()) {
 		return WhyFee
 	}
-	if y := f.At.UTC().Year(); f.At.IsZero() || y < 1 || y > lastYear {
+	if !dated(f.At) {
 		return WhyNoTime
 	}
 	return ""
+}
+
+// dated says whether at is a time with a day that can be written.
+func dated(at time.Time) bool {
+	y := at.UTC().Year()
+	return !at.IsZero() && y >= 1 && y <= lastYear
 }
 
 // lastYear is the last one a date is written in and read back: it has four digits.

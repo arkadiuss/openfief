@@ -1476,3 +1476,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9e86cea70874
+  - type: executable_for
+    from: SYM-gateway-execution-account-test-share
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T12:59:13.247Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b39aa365456

@@ -1371,13 +1371,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-73a3640e786e
-  - type: executable_for
-    from: SYM-gateway-execution-reconcile-test-testcompareaccounts
-    to: TEST-execution-compare-with-broker
-    created_at: 2026-12-23T21:06:35.307Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-88ebc1c76061
   - type: covered_by
     from: SYM-gateway-execution-app-reconciling-gateway-bothsides
     to: TEST-core-gateway-outages

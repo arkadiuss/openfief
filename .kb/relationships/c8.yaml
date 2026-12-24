@@ -1399,13 +1399,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-559ba0ad308e
-  - type: executable_for
-    from: SYM-gateway-execution-reconcile-test-testfiefwithnothingintheaccountlacksnothing
-    to: TEST-execution-compare-with-broker
-    created_at: 2026-12-23T21:06:41.854Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a8db8b3bf1f9
   - type: covered_by
     from: SYM-gateway-execution-app-receiving-gateway-book
     to: TEST-core-order-gateway

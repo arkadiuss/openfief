@@ -273447,50 +273447,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-execution-compare-with-broker
-  - id: SYM-gateway-execution-reconcile-test-account
-    title: account
-    status: active
-    sourceFile: internal/execution/reconcile_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
-      recorded_at: 2026-12-23T21:06:18.719Z
-    relationships:
-      - type: executable_for
-        target: TEST-execution-compare-with-broker
-  - id: SYM-gateway-execution-reconcile-test-share
-    title: share
-    status: active
-    sourceFile: internal/execution/reconcile_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
-      recorded_at: 2026-12-23T21:06:25.239Z
-    relationships:
-      - type: executable_for
-        target: TEST-execution-compare-with-broker
-  - id: SYM-gateway-execution-reconcile-test-testcompareaccounts
-    title: TestCompareAccounts
-    status: active
-    sourceFile: internal/execution/reconcile_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
-      recorded_at: 2026-12-23T21:06:31.863Z
-    relationships:
-      - type: executable_for
-        target: TEST-execution-compare-with-broker
-  - id: SYM-gateway-execution-reconcile-test-testfiefwithnothingintheaccountlacksnothing
-    title: TestFiefWithNothingInTheAccountLacksNothing
-    status: active
-    sourceFile: internal/execution/reconcile_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
-      recorded_at: 2026-12-23T21:06:38.400Z
-    relationships:
-      - type: executable_for
-        target: TEST-execution-compare-with-broker
   - id: SYM-gateway-execution-reconcile-test-testjudgeconfirmswhatstays
     title: TestJudgeConfirmsWhatStays
     status: active
@@ -273499,17 +273455,6 @@ symbols:
       kind: agent
       ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
       recorded_at: 2026-12-23T21:06:45.156Z
-    relationships:
-      - type: executable_for
-        target: TEST-execution-compare-with-broker
-  - id: SYM-gateway-execution-reconcile-test-testunspentneedswhatreservationsmayspend
-    title: TestUnspentNeedsWhatReservationsMaySpend
-    status: active
-    sourceFile: internal/execution/reconcile_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
-      recorded_at: 2026-12-23T21:06:51.763Z
     relationships:
       - type: executable_for
         target: TEST-execution-compare-with-broker
@@ -273569,21 +273514,6 @@ symbols:
         target: TEST-execution-compare-with-broker
       - type: implements
         target: REQ-execution-reconciled-with-broker
-  - id: SYM-gateway-execution-reconcile-share
-    title: Share
-    status: active
-    sourceFile: internal/execution/reconcile.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
-      recorded_at: 2026-12-23T21:07:23.376Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-execution-compare-with-broker
-      - type: implements
-        target: REQ-execution-reconciled-with-broker
   - id: SYM-gateway-execution-reconcile-sent
     title: Sent
     status: active
@@ -273594,35 +273524,6 @@ symbols:
       recorded_at: 2026-12-23T21:07:29.115Z
     symbol_role: type-shape
     granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-execution-compare-with-broker
-      - type: implements
-        target: REQ-execution-reconciled-with-broker
-  - id: SYM-gateway-execution-reconcile-books
-    title: Books
-    status: active
-    sourceFile: internal/execution/reconcile.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
-      recorded_at: 2026-12-23T21:07:34.955Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-execution-compare-with-broker
-      - type: implements
-        target: REQ-execution-reconciled-with-broker
-  - id: SYM-gateway-execution-reconcile-unspentof
-    title: UnspentOf
-    status: active
-    sourceFile: internal/execution/reconcile.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
-      recorded_at: 2026-12-23T21:07:40.461Z
-    symbol_role: behavioral
     relationships:
       - type: covered_by
         target: TEST-execution-compare-with-broker
@@ -273706,20 +273607,6 @@ symbols:
         target: REQ-execution-reconciled-with-broker
       - type: implements
         target: REQ-execution-shortage-lasts
-  - id: SYM-gateway-execution-reconcile-compare
-    title: Compare
-    status: active
-    sourceFile: internal/execution/reconcile.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
-      recorded_at: 2026-12-23T21:08:18.900Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-execution-compare-with-broker
-      - type: implements
-        target: REQ-execution-reconciled-with-broker
   - id: SYM-gateway-execution-reconcile-sent-matches
     title: Sent.Matches
     status: active
@@ -273770,62 +273657,6 @@ symbols:
       kind: agent
       ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
       recorded_at: 2026-12-23T21:08:42.941Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-execution-compare-with-broker
-      - type: implements
-        target: REQ-execution-reconciled-with-broker
-  - id: SYM-gateway-execution-reconcile-sent-unsure
-    title: Sent.unsure
-    status: active
-    sourceFile: internal/execution/reconcile.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
-      recorded_at: 2026-12-23T21:08:48.943Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-execution-compare-with-broker
-      - type: implements
-        target: REQ-execution-reconciled-with-broker
-  - id: SYM-gateway-execution-reconcile-books-compareunits
-    title: Books.compareUnits
-    status: active
-    sourceFile: internal/execution/reconcile.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
-      recorded_at: 2026-12-23T21:08:54.749Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-execution-compare-with-broker
-      - type: implements
-        target: REQ-execution-reconciled-with-broker
-  - id: SYM-gateway-execution-reconcile-books-comparecash
-    title: Books.compareCash
-    status: active
-    sourceFile: internal/execution/reconcile.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
-      recorded_at: 2026-12-23T21:09:00.965Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-execution-compare-with-broker
-      - type: implements
-        target: REQ-execution-reconciled-with-broker
-  - id: SYM-gateway-execution-reconcile-instruments
-    title: instruments
-    status: active
-    sourceFile: internal/execution/reconcile.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
-      recorded_at: 2026-12-23T21:09:07.508Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -274511,17 +274342,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-gateway-reconciliation
-  - id: SYM-gateway-cmd-core-gateway-reconcile-test-testownersownholdingsarenodifference
-    title: TestOwnersOwnHoldingsAreNoDifference
-    status: active
-    sourceFile: cmd/core/gateway_reconcile_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
-      recorded_at: 2026-12-23T21:19:51.542Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-gateway-reconciliation
   - id: SYM-gateway-cmd-core-gateway-reconcile-test-testunitsmissingfromtheaccountsuspendthefiefsthatholdthem
     title: TestUnitsMissingFromTheAccountSuspendTheFiefsThatHoldThem
     status: active
@@ -274818,17 +274638,6 @@ symbols:
       kind: agent
       ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
       recorded_at: 2026-12-23T21:22:47.237Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-gateway-random-faults
-  - id: SYM-gateway-cmd-core-gateway-model-test-history-ownerbuys
-    title: history.ownerBuys
-    status: active
-    sourceFile: cmd/core/gateway_model_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
-      recorded_at: 2026-12-23T21:22:53.447Z
     relationships:
       - type: executable_for
         target: TEST-core-gateway-random-faults
@@ -275569,9 +275378,13 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-gateway-direct-trades
+      - type: covered_by
         target: TEST-core-order-gateway
       - type: implements
         target: REQ-execution-broker-events-once
+      - type: implements
+        target: REQ-execution-direct-trades
   - id: SYM-gateway-execution-app-receiving-gateway-receive
     title: Gateway.receive
     status: active
@@ -275583,9 +275396,13 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-gateway-direct-trades
+      - type: covered_by
         target: TEST-core-order-gateway
       - type: implements
         target: REQ-execution-broker-events-once
+      - type: implements
+        target: REQ-execution-direct-trades
   - id: SYM-gateway-execution-app-receiving-brokerevent-storable
     title: BrokerEvent.storable
     status: active
@@ -276303,7 +276120,11 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-gateway-direct-trades
+      - type: covered_by
         target: TEST-core-gateway-reconciliation
+      - type: implements
+        target: REQ-execution-account-compared-exactly
       - type: implements
         target: REQ-execution-reconciled-with-broker
   - id: SYM-gateway-execution-app-reconciling-gateway-addshare
@@ -303136,3 +302957,923 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-gateway-held-orders
+  - id: SYM-gateway-cmd-core-budgetledger-test-ledgersources-besidesfills
+    title: ledgerSources.BesidesFills
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:55:05.375Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-direct-trades
+  - id: SYM-gateway-cmd-core-gateway-direct-test-gatewayfixture-tradeddirectly
+    title: gatewayFixture.tradedDirectly
+    status: active
+    sourceFile: cmd/core/gateway_direct_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:55:11.869Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-direct-trades
+  - id: SYM-gateway-cmd-core-gateway-direct-test-gatewayfixture-directfill
+    title: gatewayFixture.directFill
+    status: active
+    sourceFile: cmd/core/gateway_direct_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:55:17.808Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-direct-trades
+  - id: SYM-gateway-cmd-core-gateway-direct-test-gatewayfixture-wantevents
+    title: gatewayFixture.wantEvents
+    status: active
+    sourceFile: cmd/core/gateway_direct_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:55:23.664Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-direct-trades
+  - id: SYM-gateway-cmd-core-gateway-direct-test-gatewayfixture-wantoutside
+    title: gatewayFixture.wantOutside
+    status: active
+    sourceFile: cmd/core/gateway_direct_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:55:29.693Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-direct-trades
+  - id: SYM-gateway-cmd-core-gateway-direct-test-testaccountiscomparedexactly
+    title: TestAccountIsComparedExactly
+    status: active
+    sourceFile: cmd/core/gateway_direct_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:55:35.758Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-direct-trades
+  - id: SYM-gateway-cmd-core-gateway-direct-test-testdirecttradethatleavesenoughsuspendsnobody
+    title: TestDirectTradeThatLeavesEnoughSuspendsNobody
+    status: active
+    sourceFile: cmd/core/gateway_direct_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:55:41.551Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-direct-trades
+  - id: SYM-gateway-cmd-core-gateway-direct-test-testdirecttradesuspendsthefiefsitleavesshort
+    title: TestDirectTradeSuspendsTheFiefsItLeavesShort
+    status: active
+    sourceFile: cmd/core/gateway_direct_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:55:47.253Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-direct-trades
+  - id: SYM-gateway-cmd-core-gateway-direct-test-testdirectorderisannounced
+    title: TestDirectOrderIsAnnounced
+    status: active
+    sourceFile: cmd/core/gateway_direct_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:55:53.536Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-direct-trades
+  - id: SYM-gateway-cmd-core-gateway-direct-test-testdirecttradethatcannotbebookediskept
+    title: TestDirectTradeThatCannotBeBookedIsKept
+    status: active
+    sourceFile: cmd/core/gateway_direct_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:55:59.614Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-direct-trades
+  - id: SYM-gateway-cmd-core-gateway-direct-test-testdirecttradewithanoddfeeisbooked
+    title: TestDirectTradeWithAnOddFeeIsBooked
+    status: active
+    sourceFile: cmd/core/gateway_direct_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:56:05.711Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-direct-trades
+  - id: SYM-gateway-cmd-core-gateway-direct-test-testfillisbookedonce
+    title: TestFillIsBookedOnce
+    status: active
+    sourceFile: cmd/core/gateway_direct_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:56:11.857Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-direct-trades
+  - id: SYM-gateway-cmd-core-gateway-direct-test-testfillbookedwhilethebooksareread
+    title: TestFillBookedWhileTheBooksAreRead
+    status: active
+    sourceFile: cmd/core/gateway_direct_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:56:18.309Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-direct-trades
+  - id: SYM-gateway-execution-account-amounts
+    title: Amounts
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:56:24.349Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+  - id: SYM-gateway-execution-account-amounts-add
+    title: Amounts.Add
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:56:30.556Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+  - id: SYM-gateway-execution-account-share
+    title: Share
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:56:36.486Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+  - id: SYM-gateway-execution-account-shareof
+    title: ShareOf
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:56:42.924Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+  - id: SYM-gateway-execution-account-books
+    title: Books
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:56:48.965Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+      - type: implements
+        target: REQ-execution-reconciled-with-broker
+  - id: SYM-gateway-execution-account-compare
+    title: Compare
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:56:55.215Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+      - type: implements
+        target: REQ-execution-reconciled-with-broker
+  - id: SYM-gateway-execution-account-figures-direct
+    title: Figures.direct
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:57:01.830Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+  - id: SYM-gateway-execution-account-figures-ours
+    title: Figures.ours
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:57:07.965Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+  - id: SYM-gateway-execution-account-books-heldfor
+    title: Books.heldFor
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:57:13.969Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+  - id: SYM-gateway-execution-account-leeway
+    title: leeway
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:57:19.838Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+  - id: SYM-gateway-execution-account-leeway-short
+    title: leeway.short
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:57:25.952Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+  - id: SYM-gateway-execution-account-leeway-differs
+    title: leeway.differs
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:57:31.932Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+  - id: SYM-gateway-execution-account-allowance
+    title: allowance
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:57:38.035Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+  - id: SYM-gateway-execution-account-leewayof
+    title: leewayOf
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:57:44.418Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+  - id: SYM-gateway-execution-account-allowance-fortrade
+    title: allowance.forTrade
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:57:50.614Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+  - id: SYM-gateway-execution-account-leeway-undo
+    title: leeway.undo
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:57:56.595Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+  - id: SYM-gateway-execution-account-allowance-fororder
+    title: allowance.forOrder
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:58:02.635Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+  - id: SYM-gateway-execution-account-sent-maybefilled
+    title: Sent.maybeFilled
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:58:08.712Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+  - id: SYM-gateway-execution-account-sent-denied
+    title: Sent.denied
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:58:14.373Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+  - id: SYM-gateway-execution-account-filledof
+    title: filledOf
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:58:20.064Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+  - id: SYM-gateway-execution-account-atleastnone
+    title: atLeastNone
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:58:25.758Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+  - id: SYM-gateway-execution-account-books-compareunits
+    title: Books.compareUnits
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:58:31.259Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+  - id: SYM-gateway-execution-account-books-comparecash
+    title: Books.compareCash
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:58:36.782Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+  - id: SYM-gateway-execution-account-numbers
+    title: numbers
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:58:42.248Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+  - id: SYM-gateway-execution-account-numbers-compare
+    title: numbers.compare
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:58:47.951Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+  - id: SYM-gateway-execution-account-keys
+    title: keys
+    status: active
+    sourceFile: internal/execution/account.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:58:53.820Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+  - id: SYM-gateway-execution-account-test-account
+    title: account
+    status: active
+    sourceFile: internal/execution/account_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:58:59.626Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-account
+  - id: SYM-gateway-execution-account-test-amounts
+    title: amounts
+    status: active
+    sourceFile: internal/execution/account_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:59:05.073Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-account
+  - id: SYM-gateway-execution-account-test-share
+    title: share
+    status: active
+    sourceFile: internal/execution/account_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:59:10.308Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-account
+  - id: SYM-gateway-execution-account-test-testcompareaccounts
+    title: TestCompareAccounts
+    status: active
+    sourceFile: internal/execution/account_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:59:15.602Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-account
+  - id: SYM-gateway-execution-account-test-checkaccount
+    title: checkAccount
+    status: active
+    sourceFile: internal/execution/account_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:59:21.352Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-account
+  - id: SYM-gateway-execution-account-test-testledgershortofitsfiefs
+    title: TestLedgerShortOfItsFiefs
+    status: active
+    sourceFile: internal/execution/account_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:59:27.025Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-account
+  - id: SYM-gateway-execution-account-test-testfiefwithnothingintheaccountlacksnothing
+    title: TestFiefWithNothingInTheAccountLacksNothing
+    status: active
+    sourceFile: internal/execution/account_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:59:32.585Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-account
+  - id: SYM-gateway-execution-account-test-testdirectorderdiffers
+    title: TestDirectOrderDiffers
+    status: active
+    sourceFile: internal/execution/account_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:59:38.276Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-account
+  - id: SYM-gateway-execution-account-test-testshareof
+    title: TestShareOf
+    status: active
+    sourceFile: internal/execution/account_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:59:43.905Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-account
+  - id: SYM-gateway-execution-app-broker-accountledger
+    title: AccountLedger
+    status: active
+    sourceFile: internal/execution/app/broker.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:59:49.460Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-direct-trades
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+  - id: SYM-gateway-execution-app-gatewaystore-traded
+    title: Traded
+    status: active
+    sourceFile: internal/execution/app/gatewaystore.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T12:59:55.442Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-direct-trades
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+  - id: SYM-gateway-execution-app-gatewaystore-outsidefill
+    title: OutsideFill
+    status: active
+    sourceFile: internal/execution/app/gatewaystore.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:00:01.308Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-direct-trades
+      - type: implements
+        target: REQ-execution-direct-trades
+  - id: SYM-gateway-execution-app-gatewaystore-outside
+    title: Outside
+    status: active
+    sourceFile: internal/execution/app/gatewaystore.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:00:07.151Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-direct-trades
+      - type: implements
+        target: REQ-execution-direct-trades
+  - id: SYM-gateway-execution-app-receiving-arrivals
+    title: arrivals
+    status: active
+    sourceFile: internal/execution/app/receiving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:00:13.139Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-direct-trades
+      - type: implements
+        target: REQ-execution-direct-trades
+  - id: SYM-gateway-execution-app-receiving-sorted
+    title: sorted
+    status: active
+    sourceFile: internal/execution/app/receiving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:00:19.378Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-direct-trades
+      - type: implements
+        target: REQ-execution-direct-trades
+  - id: SYM-gateway-execution-app-receiving-brokerevent-bookableoutside
+    title: BrokerEvent.bookableOutside
+    status: active
+    sourceFile: internal/execution/app/receiving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:00:25.409Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-direct-trades
+      - type: implements
+        target: REQ-execution-direct-trades
+  - id: SYM-gateway-execution-app-receiving-gateway-bookdirect
+    title: Gateway.bookDirect
+    status: active
+    sourceFile: internal/execution/app/receiving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:00:31.388Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-direct-trades
+      - type: implements
+        target: REQ-execution-direct-trades
+  - id: SYM-gateway-execution-app-receiving-storabletext
+    title: storableText
+    status: active
+    sourceFile: internal/execution/app/receiving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:00:37.451Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-direct-trades
+      - type: implements
+        target: REQ-execution-direct-trades
+  - id: SYM-gateway-execution-app-reconciling-gateway-readbooks
+    title: Gateway.readBooks
+    status: active
+    sourceFile: internal/execution/app/reconciling.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:00:43.523Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-direct-trades
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+  - id: SYM-gateway-execution-app-unreadable-dated
+    title: dated
+    status: active
+    sourceFile: internal/execution/app/unreadable.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:00:49.494Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-direct-trades
+      - type: implements
+        target: REQ-execution-direct-trades
+  - id: SYM-gateway-execution-brokertest-connection-connection-direct
+    title: Connection.Direct
+    status: active
+    sourceFile: internal/execution/brokertest/connection.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:00:55.611Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-direct-trades
+      - type: implements
+        target: REQ-execution-direct-trades
+  - id: SYM-gateway-execution-postgres-outside-store-bookoutside
+    title: Store.BookOutside
+    status: active
+    sourceFile: internal/execution/postgres/outside.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:01:01.610Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-direct-trades
+      - type: implements
+        target: REQ-execution-direct-trades
+  - id: SYM-gateway-execution-postgres-outside-store-traded
+    title: Store.Traded
+    status: active
+    sourceFile: internal/execution/postgres/outside.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:01:07.880Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-direct-trades
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+  - id: SYM-gateway-execution-postgres-outside-store-lateoutside
+    title: Store.LateOutside
+    status: active
+    sourceFile: internal/execution/postgres/outside.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:01:14.213Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-direct-trades
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+  - id: SYM-gateway-execution-postgres-outside-wholenumber
+    title: wholeNumber
+    status: active
+    sourceFile: internal/execution/postgres/outside.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:01:20.570Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-direct-trades
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+  - id: SYM-gateway-execution-reconcile-differencekind-ofaccount
+    title: DifferenceKind.ofAccount
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:01:26.857Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-account
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-account-compared-exactly
+  - id: SYM-gateway-execution-reconcile-test-testjudgeconfirmswhatisknownatonce
+    title: TestJudgeConfirmsWhatIsKnownAtOnce
+    status: active
+    sourceFile: internal/execution/reconcile_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:01:33.145Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-with-broker
+  - id: SYM-gateway-cmd-core-gateway-model-test-history-tradeunreported
+    title: history.tradeUnreported
+    status: active
+    sourceFile: cmd/core/gateway_model_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:10:40.328Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-cmd-core-gateway-model-test-history-directside
+    title: history.directSide
+    status: active
+    sourceFile: cmd/core/gateway_model_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:10:46.654Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-cmd-core-gateway-model-test-history-tradedirectly
+    title: history.tradeDirectly
+    status: active
+    sourceFile: cmd/core/gateway_model_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:10:52.863Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
+  - id: SYM-gateway-cmd-core-gateway-model-test-history-wantexact
+    title: history.wantExact
+    status: active
+    sourceFile: cmd/core/gateway_model_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway on accounts kept for agents, after decisions D-280, D-281, D-287, D-292 and D-294, docs/DESIGN.md at 760f1322, 2026-12-24
+      recorded_at: 2026-12-24T13:10:59.207Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-random-faults
