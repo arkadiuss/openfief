@@ -302230,3 +302230,41 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-ui-passkey-check
+  - id: SYM-gateway-cmd-core-gateway-held-test-testdelayedorderisadoptednotsenttwice
+    title: TestDelayedOrderIsAdoptedNotSentTwice
+    status: active
+    sourceFile: cmd/core/gateway_held_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, after the sixth review, 2026-12-24
+      recorded_at: 2026-12-24T10:38:20.219Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-held-orders
+  - id: SYM-gateway-cmd-core-gateway-held-test-gatewayfixture-routeduntil
+    title: gatewayFixture.routedUntil
+    status: active
+    sourceFile: cmd/core/gateway_held_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, after the sixth review, 2026-12-24
+      recorded_at: 2026-12-24T10:38:25.706Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-held-orders
+  - id: SYM-gateway-execution-app-placing-gateway-placewaiting
+    title: Gateway.placeWaiting
+    status: active
+    sourceFile: internal/execution/app/placing.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, after the sixth review, 2026-12-24
+      recorded_at: 2026-12-24T10:38:31.005Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-held-orders
+      - type: implements
+        target: REQ-execution-order-placed-once
+      - type: implements
+        target: REQ-execution-routed-orders-wait

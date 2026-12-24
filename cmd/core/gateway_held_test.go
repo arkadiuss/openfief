@@ -117,6 +117,55 @@ func TestLostOrderWaitsForTheAuditLog(t *testing.T) {
 	f.wantFief(t, "fief-1", fiefs.StateActive, "")
 }
 
+// TestDelayedOrderIsAdoptedNotSentTwice has the request for an order reach the broker only
+// after it was clear that there is none, while the order waits, and the event that says so
+// lost: the broker is asked once more before the order goes, and the one it has is adopted.
+// While it can't be asked the order waits on, and still expires.
+func TestDelayedOrderIsAdoptedNotSentTwice(t *testing.T) {
+	t.Parallel()
+	for name, tt := range map[string]struct {
+		lands, away bool
+		want        string
+		took, open  int
+	}{
+		"it lands":                       {lands: true, want: "routed working 0", took: 1, open: 1},
+		"it lands, and expires too late": {lands: true, away: true, want: "released cancelled 0", took: 1},
+		"it never lands, and expires":    {away: true, want: "released cancelled 0"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := newGatewayFixture(t)
+			f.trading(t, "fief-1")
+			f.routedUntil(t, "buy-1", 3*time.Minute)
+			f.placingFails(t, "buy-1", brokertest.DelayRequest)
+			f.sources.down = "audit"
+			f.tryFor(t, time.Minute)
+			f.wantBroker(t, 0, 0)
+			f.conn.Lose(executionapp.EventAccepted)
+			if tt.lands {
+				f.conn.Land()
+			}
+			f.tryFor(t, 10*time.Second)
+			f.sources.down = ""
+			if tt.away {
+				f.conn.Disconnect()
+				f.tryFor(t, 10*time.Second)
+				if n := one[int](t, f.ledgerFixture, "SELECT attempt FROM execution.placement"); n != 2 {
+					t.Errorf("the placement is at attempt %d, want 2, which waits", n)
+				}
+				f.clock.pass(2 * time.Minute)
+				f.tryFor(t, 2*time.Second)
+				f.want(t, "buy-1", "released cancelled 0")
+				f.conn.Reconnect()
+			}
+			f.tryFor(t, time.Minute)
+			f.want(t, "buy-1", tt.want)
+			f.wantBroker(t, tt.took, tt.open)
+			f.wantFief(t, "fief-1", fiefs.StateActive, "")
+		})
+	}
+}
+
 // TestHeldOrderEndsWithoutBeingSent has the intent of an order that waits for the audit log
 // expire, be withdrawn, or be killed, while the log is down or just as it is back, with no
 // attempt at the order and with one that was lost: it is released and never sent.
@@ -160,15 +209,21 @@ func TestHeldOrderEndsWithoutBeingSent(t *testing.T) {
 // request for its order lost, or makes none.
 func (f *gatewayFixture) routedForFiveMinutes(t *testing.T, lost bool) {
 	t.Helper()
-	s := f.submission(t, "fief-1", "buy-1", execution.SideBuy, 1)
-	s.ExpiresAt = f.clock.now().Add(5 * time.Minute)
-	_, err := f.replica.ledger.Submit(t.Context(), s)
-	noErr(t, "submitting", err)
-	_, err = f.replica.ledger.Route(t.Context(), "buy-1")
-	noErr(t, "routing", err)
+	f.routedUntil(t, "buy-1", 5*time.Minute)
 	if lost {
 		f.placingFails(t, "buy-1", brokertest.LoseRequest)
 	}
+}
+
+// routedUntil routes an intent of fief-1 that expires after d.
+func (f *gatewayFixture) routedUntil(t *testing.T, id execution.IntentID, d time.Duration) {
+	t.Helper()
+	s := f.submission(t, "fief-1", string(id), execution.SideBuy, 1)
+	s.ExpiresAt = f.clock.now().Add(d)
+	_, err := f.replica.ledger.Submit(t.Context(), s)
+	noErr(t, "submitting", err)
+	_, err = f.replica.ledger.Route(t.Context(), id)
+	noErr(t, "routing", err)
 }
 
 // TestHangingAuditLogHoldsUpNoExpiry has three routed orders wait while the audit log
@@ -182,12 +237,7 @@ func TestHangingAuditLogHoldsUpNoExpiry(t *testing.T) {
 	f.trading(t, "fief-1")
 	f.routed(t, "fief-1", "in time", execution.SideBuy, 1)
 	for _, id := range []execution.IntentID{"late-1", "late-2"} {
-		s := f.submission(t, "fief-1", string(id), execution.SideBuy, 1)
-		s.ExpiresAt = f.clock.now().Add(time.Minute)
-		_, err := f.replica.ledger.Submit(t.Context(), s)
-		noErr(t, "submitting", err)
-		_, err = f.replica.ledger.Route(t.Context(), id)
-		noErr(t, "routing", err)
+		f.routedUntil(t, id, time.Minute)
 	}
 	f.sources.auditHangs = true
 	f.clock.pass(2 * time.Minute)

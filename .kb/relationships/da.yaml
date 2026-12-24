@@ -1707,3 +1707,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ecf7c82ed2c9
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-held-test-gatewayfixture-routeduntil
+    to: TEST-core-gateway-held-orders
+    created_at: 2026-12-24T10:38:28.517Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39f55c355920
