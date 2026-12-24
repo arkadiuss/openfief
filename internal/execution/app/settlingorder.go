@@ -48,7 +48,8 @@ type OwnersWord struct {
 //     know it or that its fills are missing. That it isn't on the list now says
 //     nothing, since the list lags;
 //   - with ErrFillMayBeMissing while a fill nobody reported would explain what the
-//     account holds, or what the broker's list says is filled.
+//     account holds, or what the broker's list says is filled;
+//   - with ErrFillKept while a fill reported for the order is kept.
 //
 // The broker is asked to cancel the order all the same before anything is released.
 // One the broker's list shows done after all ends by what the list says of it, and
@@ -134,6 +135,9 @@ func (g *Gateway) heard(ctx context.Context, id execution.IntentID) (Placement, 
 // what is booked (SettleOrder), known being what the broker's list has of it, if
 // anything. Then it asks the broker to cancel it once more, and fails if that does.
 func (g *Gateway) checkOver(ctx context.Context, pl *Placement, p *Placed, known *execution.ReportedOrder, own kernel.Quantity) error {
+	if err := g.ledger.noneKept(ctx, pl.Fief, p.names); err != nil {
+		return err
+	}
 	var filled kernel.Quantity
 	if p.Order != nil {
 		filled = p.Order.Filled()

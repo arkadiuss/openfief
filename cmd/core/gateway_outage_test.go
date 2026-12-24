@@ -208,7 +208,7 @@ func TestSlowAccountHoldsUpNoOthersCancels(t *testing.T) {
 	f.placed(t, "buy-1", execution.SideBuy, 1)
 	noErr(t, "placing", f.gateway.Place(t.Context(), f.routed(t, "fief-0", "buy-0", execution.SideBuy, 1)))
 	slow.Hang()
-	f.pool.Close()
+	f.closePools()
 	ctx, cancel := context.WithCancel(t.Context())
 	defer cancel()
 	killed := make(chan struct{})
@@ -382,8 +382,9 @@ func TestFillThatCannotBeBookedIsKept(t *testing.T) {
 			f.tryFor(t, 4*time.Second)
 			kept := "SELECT count(*) FROM execution.unreadable_event"
 			if tt.why != "" {
-				// The fief's books miss it, so the fief is suspended and the order cancelled.
-				f.want(t, "buy-1", "routed committed 2")
+				// The fief's books miss it, so the fief is suspended and the order cancelled,
+				// but it isn't settled.
+				f.want(t, "buy-1", "routed cancelled 2")
 				f.wantFief(t, "fief-1", fiefs.StateSuspended, fiefs.SuspensionReconciliation)
 				kept = "SELECT count(*) FROM execution.unbooked_fill WHERE why = '" + string(tt.why) + "'"
 			} else {

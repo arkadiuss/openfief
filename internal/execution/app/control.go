@@ -21,7 +21,8 @@ import (
 //
 // An approval is used once (D-276), here and in ChangeSettings and Reapprove: the
 // same change on it again changes nothing, whatever became of the fief since, and
-// another one fails with fiefsapp.ErrApprovalUsed.
+// fails with fiefsapp.ErrApprovalSpent when it no longer holds. Another one fails with
+// fiefsapp.ErrApprovalUsed.
 func (l *BudgetLedger) ChangeMode(ctx context.Context, fief fiefs.ID, to fiefs.Mode, account fiefs.Connection, by fiefs.Approval) (Outcome, error) {
 	d := &fiefsapp.Decision{Event: fiefs.EventChangeMode, Approval: by, Connection: account, Asked: fiefsapp.Asked(string(to))}
 	return l.change(ctx, fief, func(ctx context.Context, s *step) error {
@@ -179,7 +180,8 @@ func (l *BudgetLedger) Revoke(ctx context.Context, fief fiefs.ID, ownerSession f
 
 // HandOver passes a revoked fief's holdings to the owner and returns them
 // (fiefs.Fief.HandOver). It fails with fiefs.ErrNotSettled while an order isn't
-// confirmed done or a reservation is open. Handing over again returns the same.
+// confirmed done or a reservation is open, and with ErrFillKept while a fill of its
+// orders is kept, since its holdings lack it. Handing over again returns the same.
 func (l *BudgetLedger) HandOver(ctx context.Context, fief fiefs.ID) (fiefs.Holdings, error) {
 	var held fiefs.Holdings
 	_, err := l.change(ctx, fief, func(ctx context.Context, s *step) error {
@@ -196,7 +198,10 @@ func (l *BudgetLedger) HandOver(ctx context.Context, fief fiefs.ID) (fiefs.Holdi
 			return fmt.Errorf("the fief: %w", err)
 		}
 		s.lots, s.event = nil, "hand_over"
-		return nil
+		if s.same {
+			return nil
+		}
+		return l.noneKept(ctx, fief, anyKept)
 	})
 	if err != nil {
 		return fiefs.Holdings{}, err
@@ -213,8 +218,9 @@ func (l *BudgetLedger) HandOver(ctx context.Context, fief fiefs.ID) (fiefs.Holdi
 // wide enough for them fails with fiefs.ErrLimitNotWider.
 //
 // No intent waits then: what suspended the fief released its agent's, and a
-// sell-all's still open fails it with fiefs.ErrNotSettled. While a kill stands over
-// the fief it fails with fiefsapp.ErrKilled (D-275).
+// sell-all's still open fails it with fiefs.ErrNotSettled. While a fill of its orders
+// is kept that isn't in its books it fails with ErrFillKept, and while a kill stands
+// over the fief with fiefsapp.ErrKilled (D-275).
 func (l *BudgetLedger) Reapprove(ctx context.Context, fief fiefs.ID, r *fiefs.Reactivation) (kernel.Money, error) {
 	var rest kernel.Money
 	d := &fiefsapp.Decision{Event: fiefs.EventReapprove, Approval: r.Approval, Connection: r.Account, Asked: askedReactivation(r)}
@@ -253,6 +259,9 @@ func (l *BudgetLedger) reactivate(ctx context.Context, s *step, r *fiefs.Reactiv
 	if err != nil {
 		return fmt.Errorf("the fief: %w", err)
 	}
+	if kept := l.noneKept(ctx, s.was.Fief.ID, anyKept); kept != nil {
+		return kept
+	}
 	if r.TopUp.Sign() > 0 {
 		if err = l.money.CheckTopUp(ctx, s.was); err != nil {
 			return fmt.Errorf("topping up: %w", err)
@@ -274,7 +283,7 @@ func (l *BudgetLedger) decided(ctx context.Context, s *step, d *fiefsapp.Decisio
 	if err != nil {
 		return nil, fmt.Errorf("reading what the approval decided: %w", err)
 	}
-	if done, err := d.Repeats(s.was.Fief.ID, stored); !done || err != nil {
+	if done, err := d.Repeats(&s.was.Fief, stored); !done || err != nil {
 		return nil, err //nolint:wrapcheck // it says what is wrong with the approval
 	}
 	s.same = true

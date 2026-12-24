@@ -1455,3 +1455,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-97e158679b09
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-gateway-settle
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T02:40:39.348Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb22644e2e93
+  - type: implements
+    from: SYM-gateway-execution-app-receiving-gateway-settle
+    to: REQ-execution-kept-fill-holds-back
+    created_at: 2026-12-24T02:40:39.491Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-959b8c608a61

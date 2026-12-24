@@ -1476,3 +1476,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-231a430a8072
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-keptfills-test-testfillsofabusyfiefarebookedlater
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T02:44:22.044Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6644fd1d1cc

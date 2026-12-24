@@ -24,6 +24,10 @@ const (
 	dbPatience = 2 * time.Second
 )
 
+// salesWait is how long a kill waits for the owner's sales to be listed before it is
+// recorded: the kills have connections of their own, and the list has not.
+const salesWait = time.Second
+
 // ErrRepeatKill reports a kill that stands, but may have missed a sale of the
 // owner's that was open or on its way: that it is to be cancelled is stored nowhere.
 // Nothing goes on with that, so the kill has to be given again. Only ErrKillNotStored
@@ -105,10 +109,12 @@ type unkilledSales struct {
 //
 // A sale the owner confirms after the kill isn't cancelled by it. So the sales are
 // listed before the kill is stored, which waits for listed, and only those are
-// cancelled, or, when they can't be listed, those the broker had by then, which come
-// on shown.
+// cancelled, or, when they can't be listed within salesWait, those the broker had by
+// then, which come on shown.
 func (g *Gateway) killSales(ctx context.Context, scope fiefsapp.Scope, listed func(), shown <-chan []OrderKey) unkilledSales {
-	sales, missed := g.salesIn(ctx, scope)
+	soon, cancel := context.WithTimeout(ctx, salesWait)
+	sales, missed := g.salesIn(soon, scope)
+	cancel()
 	listed()
 	if missed != nil {
 		sales.sent = <-shown

@@ -251,7 +251,8 @@ func (g *Gateway) match(ctx context.Context, books *execution.Books, figures *ex
 }
 
 // matchOne reconciles the intent's order, if it was committed, and compares it no
-// more.
+// more. One with a fill that is kept is compared on, though both sides agree: which
+// of its fills is wrong isn't known.
 func (g *Gateway) matchOne(ctx context.Context, id execution.IntentID, since time.Time) error {
 	if err := g.settle(ctx, id); err != nil {
 		return err
@@ -261,7 +262,11 @@ func (g *Gateway) matchOne(ctx context.Context, id execution.IntentID, since tim
 		return fmt.Errorf("reading the intent: %w", err)
 	}
 	if p.Order != nil && p.Order.State == execution.OrderCommitted {
-		if _, err := g.ledger.Reconcile(ctx, id); err != nil {
+		_, err := g.ledger.Reconcile(ctx, id)
+		if errors.Is(err, ErrFillKept) {
+			return nil
+		}
+		if err != nil {
 			return err
 		}
 	}
@@ -315,7 +320,7 @@ func (g *Gateway) addShare(ctx context.Context, b *execution.Books, account ledg
 	if err != nil {
 		return fmt.Errorf("finding its account: %w", err)
 	}
-	if _, bad := g.ledger.BookKept(ctx, id); bad != nil && !misreported(bad) {
+	if _, bad := g.ledger.BookKept(ctx, id); bad != nil {
 		return bad
 	}
 	r, err := g.fiefs.Read(ctx, id)

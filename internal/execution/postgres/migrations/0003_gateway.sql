@@ -43,7 +43,7 @@ CREATE TABLE execution.broker_event (
     account_id      text NOT NULL,
     client_ref      text NOT NULL CHECK (client_ref <> ''),
     received        bigint NOT NULL CHECK (received >= 1),
-    -- What makes it this event: a fill's execution ID, or what a confirmation says.
+    -- What makes it this event: all that a fill or a confirmation says, so a report repeated with a change is another one.
     event_key       text NOT NULL,
     kind            text NOT NULL CHECK (kind IN ('accepted', 'rejected', 'fill', 'cancelled', 'not_sent', 'done')),
     -- The intent whose order it is, missing when we have no record of having sent it.

@@ -244,7 +244,12 @@ type gatewayFixture struct {
 
 func newGatewayFixture(t *testing.T) *gatewayFixture {
 	t.Helper()
-	lf := newLedgerFixture(t)
+	return newGatewayFixtureOn(t, newLedgerFixture(t))
+}
+
+// newGatewayFixtureOn is newGatewayFixture on the database of lf.
+func newGatewayFixtureOn(t *testing.T, lf *ledgerFixture) *gatewayFixture {
+	t.Helper()
 	b, err := brokertest.New(&brokertest.Config{
 		Account: gatewayAccount, Cash: zloty(t, "100000"), Fee: zloty(t, "1"), Instruments: []ledger.Instrument{lf.in}, Start: lf.at,
 	})
@@ -270,7 +275,7 @@ func (f *gatewayFixture) newReplica(t *testing.T) replica {
 func (f *gatewayFixture) newReplicaAt(t *testing.T, now func() time.Time) replica {
 	t.Helper()
 	db := joined(f.pool)
-	fiefStore, store := &clockedStore{Store: fiefspg.New(db), now: now}, &flakyStore{Store: executionpg.New(db)}
+	fiefStore, store := &clockedStore{Store: fiefspg.New(db, fiefspg.WithKillPool(joined(f.kills))), now: now}, &flakyStore{Store: executionpg.New(db)}
 	fresh := executionapp.NewFreshness(f.accounts, store, freshFor, now)
 	sources := reconciledSources{ledgerSources: f.sources, fresh: fresh}
 	l := executionapp.New(fiefStore, store.Store, sources, fiefsapp.New(fiefStore, f.sources, f.sources, f.outbox), f.outbox)
@@ -814,7 +819,7 @@ func TestCancelsGoOutWithoutTheLedger(t *testing.T) {
 		"ledger that hangs": func(t *testing.T, f *gatewayFixture) {
 			t.Helper()
 			f.outbox.before = func(string) {
-				if !f.cancelledWithin(t, 5*time.Second) {
+				if !f.cancelledWithin(t, 1, 5*time.Second) {
 					t.Error("the cancel waited for the ledger")
 				}
 			}
@@ -826,7 +831,8 @@ func TestCancelsGoOutWithoutTheLedger(t *testing.T) {
 			noErr(t, "breaking the intent", err)
 		},
 		"gateway's tables": func(_ *testing.T, f *gatewayFixture) { f.gatewayStore.fail("Working", "Request") },
-		"database":         func(_ *testing.T, f *gatewayFixture) { f.pool.Close() },
+		"core's pool":      func(_ *testing.T, f *gatewayFixture) { f.pool.Close() },
+		"database":         func(_ *testing.T, f *gatewayFixture) { f.closePools() },
 	}
 	for what, damage := range breaks {
 		t.Run(what, func(t *testing.T) {
@@ -859,14 +865,14 @@ func wantKillSays(t *testing.T, what string, killed error) {
 	}
 }
 
-// cancelledWithin says whether only the owner's own order is open at the broker
+// cancelledWithin says whether no more than left orders are open at the broker
 // before d is over.
-func (f *gatewayFixture) cancelledWithin(t *testing.T, d time.Duration) bool {
+func (f *gatewayFixture) cancelledWithin(t *testing.T, left int, d time.Duration) bool {
 	t.Helper()
 	tick, over := time.NewTicker(time.Millisecond), time.NewTimer(d)
 	defer tick.Stop()
 	defer over.Stop()
-	for len(f.broker.OpenOrders()) > 1 {
+	for len(f.broker.OpenOrders()) > left {
 		select {
 		case <-tick.C:
 		case <-over.C:
@@ -876,6 +882,12 @@ func (f *gatewayFixture) cancelledWithin(t *testing.T, d time.Duration) bool {
 	return true
 }
 
+// closePools takes the database from the core.
+func (f *gatewayFixture) closePools() {
+	f.pool.Close()
+	f.kills.Close()
+}
+
 // TestKillThatCouldNotBeStoredGoesOnCancelling loses both the database and the
 // broker at the kill, and gets the broker back.
 func TestKillThatCouldNotBeStoredGoesOnCancelling(t *testing.T) {
@@ -883,7 +895,7 @@ func TestKillThatCouldNotBeStoredGoesOnCancelling(t *testing.T) {
 	f := newGatewayFixture(t)
 	f.trading(t, "fief-1")
 	f.placed(t, "buy-1", execution.SideBuy, 10)
-	f.pool.Close()
+	f.closePools()
 	f.conn.Disconnect()
 	if err := f.halts()["kill"](t.Context()); err == nil {
 		t.Fatal("the kill says nothing of what failed")

@@ -1168,3 +1168,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c7d2de63476e
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-finishedkill-test-testcrashafterafinishedkilllosesnoorder
+    to: TEST-core-gateway-finished-kill
+    created_at: 2026-12-24T02:44:42.925Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f67e99e519d

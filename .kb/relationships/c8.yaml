@@ -1385,3 +1385,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d73ede96b6af
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-gateway-book
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T02:39:33.123Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8181dcd797b3

@@ -78,7 +78,8 @@ func approvedChanges() map[string]approvedChange {
 }
 
 // TestApprovalOfAChangeIsUsedOnce makes each change the owner approves, undoes it
-// and makes it again on the same approval: nothing changes. Another change, or the
+// and makes it again on the same approval: nothing changes, and once it is undone the
+// repeat says so. Another change, or the
 // same of another fief, on that approval is refused (D-276).
 func TestApprovalOfAChangeIsUsedOnce(t *testing.T) {
 	t.Parallel()
@@ -104,9 +105,12 @@ func (c *approvedChange) wantUsedOnce(t *testing.T, f *ledgerFixture) {
 	t.Helper()
 	by := newApproval()
 	noErr(t, "changing", c.do(t.Context(), t, f, "fief-1", by))
+	noErr(t, "changing again while it holds", c.do(t.Context(), t, f, "fief-1", by))
 	c.undo(t, f)
 	before := f.everything(t)
-	noErr(t, "changing again", c.do(t.Context(), t, f, "fief-1", by))
+	if err := c.do(t.Context(), t, f, "fief-1", by); !errors.Is(err, fiefsapp.ErrApprovalSpent) {
+		t.Errorf("the same change on the approval once it is undone: %v, want ErrApprovalSpent", err)
+	}
 	if err := c.other(t.Context(), t, f, "fief-1", by); !errors.Is(err, fiefsapp.ErrApprovalUsed) {
 		t.Errorf("another change on the approval: %v, want ErrApprovalUsed", err)
 	}
@@ -119,18 +123,30 @@ func (c *approvedChange) wantUsedOnce(t *testing.T, f *ledgerFixture) {
 }
 
 // TestVoidedApprovalIsNotUsedAgain approves a fief on the approval that a kill
-// voided: the fief stays proposed, and other terms on it are refused.
+// voided: the fief stays proposed, which the repeat says, also once it is approved on
+// another one, and other terms on it are refused.
 func TestVoidedApprovalIsNotUsedAgain(t *testing.T) {
 	t.Parallel()
 	f := newLedgerFixture(t)
 	f.propose(t, "fief-1", "5000")
 	old := terms(fiefs.ModeAutotrade)
-	noErr(t, "approving", f.fiefs.Approve(t.Context(), "fief-1", old))
+	for range 2 {
+		noErr(t, "approving", f.fiefs.Approve(t.Context(), "fief-1", old))
+	}
 	_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{})
 	noErr(t, "killing", err)
 	noErr(t, "clearing", f.clear(t, fiefsapp.Scope{}, newApproval()))
-	noErr(t, "approving again on it", f.fiefs.Approve(t.Context(), "fief-1", old))
+	if err = f.fiefs.Approve(t.Context(), "fief-1", old); !errors.Is(err, fiefsapp.ErrApprovalSpent) {
+		t.Errorf("approving again on the voided approval: %v, want ErrApprovalSpent", err)
+	}
 	f.wantVoided(t, "fief-1", fiefs.VoidingKill)
+	noErr(t, "approving anew", f.fiefs.Approve(t.Context(), "fief-1", terms(fiefs.ModeManual)))
+	if err = f.fiefs.Approve(t.Context(), "fief-1", old); !errors.Is(err, fiefsapp.ErrApprovalSpent) {
+		t.Errorf("approving again on the voided approval after another: %v, want ErrApprovalSpent", err)
+	}
+	if got := f.get(t, "fief-1").Fief.Mode; got != fiefs.ModeManual {
+		t.Errorf("the voided approval left the mode %s, want that of the newer one", got)
+	}
 	old.DrawdownLimit = kernel.NewDecimal(50, 0)
 	if err = f.fiefs.Approve(t.Context(), "fief-1", old); !errors.Is(err, fiefsapp.ErrApprovalUsed) {
 		t.Errorf("approving other terms on it: %v, want ErrApprovalUsed", err)

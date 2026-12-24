@@ -6,6 +6,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/google/go-cmp/cmp"
 	"github.com/jackc/pgx/v5"
 
 	"github.com/arkadiuss/openfief/internal/execution"
@@ -162,13 +163,14 @@ func TestSlowReplicaLeavesAFiefApprovedAgain(t *testing.T) {
 	}
 	f.outbox.fails = ""
 	overtaken := false
-	noErr(t, "resuming", f.ledger.ResumeKills(t.Context(), func(fiefs.ID, executionapp.Outcome) {
-		if overtaken {
+	f.store.locking = func(id fiefs.ID) {
+		if id != "fief-1" || overtaken {
 			return
 		}
 		overtaken = true
 		f.resumeAndReapprove(t, fiefsapp.Scope{})
-	}))
+	}
+	noErr(t, "resuming", f.resume(t.Context()))
 	if got := f.get(t, "fief-1").Fief.State; got != fiefs.StateActive || !overtaken {
 		t.Errorf("the slow replica left the fief %s, want it active as the owner approved it", got)
 	}
@@ -200,12 +202,14 @@ func TestClearEndsOnlyTheKillTheOwnerSaw(t *testing.T) {
 			noErr(t, "clearing the second", clearSeen(second, by))
 			noErr(t, "waking after it", f.fiefs.CheckWake(t.Context(), "agent-1"))
 			third := kill()
-			noErr(t, "the clear repeated", clearSeen(second, by))
-			if err := clearSeen(second, newApproval()); !errors.Is(err, fiefsapp.ErrKillChanged) {
-				t.Errorf("clearing a cleared kill on another approval: %v, want ErrKillChanged", err)
-			}
-			if err := clearSeen(third, by); !errors.Is(err, fiefsapp.ErrApprovalUsed) {
-				t.Errorf("clearing the third on the second's approval: %v, want ErrApprovalUsed", err)
+			for what, tt := range map[string]struct{ got, want error }{
+				"repeating the clear under the third kill":    {clearSeen(second, by), fiefsapp.ErrApprovalSpent},
+				"clearing a cleared kill on another approval": {clearSeen(second, newApproval()), fiefsapp.ErrKillChanged},
+				"clearing the third on the second's approval": {clearSeen(third, by), fiefsapp.ErrApprovalUsed},
+			} {
+				if !errors.Is(tt.got, tt.want) {
+					t.Errorf("%s: %v, want %v", what, tt.got, tt.want)
+				}
 			}
 			if err := f.fiefs.CheckWake(t.Context(), "agent-1"); !errors.Is(err, fiefsapp.ErrKilled) {
 				t.Errorf("waking under the third kill: %v, want ErrKilled", err)
@@ -261,4 +265,54 @@ func TestClearLeavesAKillThatCameLate(t *testing.T) {
 	}
 	noErr(t, "clearing the late kill", f.clear(t, fiefsapp.Scope{}, newApproval()))
 	noErr(t, "waking after both", f.fiefs.CheckWake(t.Context(), "agent-1"))
+}
+
+// until waits until the condition, a query of one boolean, holds in the database.
+func (f *ledgerFixture) until(t *testing.T, condition string) {
+	t.Helper()
+	ctx, stop := context.WithTimeout(t.Context(), 10*time.Second)
+	defer stop()
+	for holds := false; !holds; {
+		if err := f.pool.QueryRow(ctx, condition).Scan(&holds); err != nil {
+			t.Errorf("waiting until %s: %v", condition, err)
+			return
+		}
+	}
+}
+
+// TestSlowCallerHoldsUpNoFief has the caller take its time over the first fief a kill
+// stopped: the second is stopped meanwhile. The kill returns once both were told, one
+// after the other, though it is finished before.
+func TestSlowCallerHoldsUpNoFief(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "a", "5000", fiefs.ModeAutotrade)
+	f.open(t, "b", "5000", fiefs.ModeAutotrade)
+	var (
+		told     []fiefs.ID
+		returned = make(chan error, 1)
+		done     = make(chan struct{})
+	)
+	go func() {
+		returned <- f.ledger.KillEach(t.Context(), fiefsapp.Scope{}, func(id fiefs.ID, _ executionapp.Outcome) {
+			told = append(told, id)
+			if id == "a" {
+				f.until(t, "SELECT state = 'suspended' FROM fiefs.fief WHERE fief_id = 'b'")
+				return
+			}
+			defer close(done)
+			f.until(t, "SELECT EXISTS (SELECT FROM fiefs.kill_step WHERE step = 'finished')")
+			select {
+			case err := <-returned:
+				t.Errorf("the kill returned with a fief still being told: %v", err)
+				returned <- err
+			case <-time.After(100 * time.Millisecond):
+			}
+		})
+	}()
+	<-done
+	noErr(t, "killing", <-returned)
+	if diff := cmp.Diff([]fiefs.ID{"a", "b"}, told); diff != "" {
+		t.Errorf("the fiefs told (-want +got):\n%s", diff)
+	}
 }

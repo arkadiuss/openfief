@@ -207,20 +207,24 @@ func (s *Store) ClearKill(ctx context.Context, c *app.KillClear) (bool, error) {
 	return true, nil
 }
 
-// clearable says whether c is stored already, or fails when it can't be stored.
+// clearable says whether c is stored already and its scope clear since, or fails when
+// it can't be stored.
 func (s *Store) clearable(ctx context.Context, c *app.KillClear) (bool, error) {
-	var repeated, newest, finished bool
+	var repeated, stands, newest, finished bool
 	err := s.db.QueryRow(ctx, `
 		WITH standing AS (
 			SELECT k.kill_id FROM fiefs.kill k
 			WHERE k.scope = $2 AND k.scope_id = $3 AND NOT EXISTS (SELECT FROM fiefs.kill_clear c WHERE c.kill_id = k.kill_id))
 		SELECT EXISTS (SELECT FROM fiefs.kill_clear WHERE kill_id = $1 AND seen_kill_id = $1 AND approval_ref = $4),
+			EXISTS (SELECT FROM standing),
 			COALESCE((SELECT max(kill_id) FROM standing) = $1, false),
 			NOT EXISTS (SELECT FROM standing s WHERE NOT EXISTS (SELECT FROM fiefs.kill_step p WHERE p.kill_id = s.kill_id AND p.step = 'finished'))`,
-		int64(c.Seen), string(c.Scope.Kind()), c.Scope.ID(), string(c.Approval)).Scan(&repeated, &newest, &finished)
+		int64(c.Seen), string(c.Scope.Kind()), c.Scope.ID(), string(c.Approval)).Scan(&repeated, &stands, &newest, &finished)
 	switch {
 	case err != nil:
 		return false, fmt.Errorf("reading the kill: %w", err)
+	case repeated && stands:
+		return false, app.ErrApprovalSpent
 	case repeated:
 		return true, nil
 	case !newest:

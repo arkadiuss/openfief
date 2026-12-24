@@ -1553,3 +1553,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-43c126fbb3dd
+  - type: implements
+    from: SYM-m1-fiefs-app-ports-decision-holds
+    to: REQ-fiefs-approval-used-once
+    created_at: 2026-12-24T01:29:52.747Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7babd8cfc8c0
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-decision-holds
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T01:29:52.782Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f10f3f0d929a

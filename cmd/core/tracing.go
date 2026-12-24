@@ -45,6 +45,23 @@ func withTracing(ctx context.Context, fn func() error) error {
 // session timeouts of dbTimeouts, from the environment, on every connection
 // (D-211).
 func newPool(ctx context.Context, dsn string) (*pgxpool.Pool, error) {
+	return newPoolOf(ctx, dsn, func(*pgxpool.Config) {})
+}
+
+// killConns is how many connections the kills' own pool keeps open: one to record
+// a kill while another one is waiting for a fief.
+const killConns = 2
+
+// newKillPool connects to dsn as newPool does, for the kills alone
+// (fiefspg.WithKillPool): the changes that wait can hold every connection of the
+// core's pool, and a kill has to be recorded all the same (D-275). Its connections
+// are opened at the start and kept, so a database that takes no more doesn't matter.
+func newKillPool(ctx context.Context, dsn string) (*pgxpool.Pool, error) {
+	return newPoolOf(ctx, dsn, func(cfg *pgxpool.Config) { cfg.MinConns, cfg.MaxConns = killConns, killConns })
+}
+
+// newPoolOf is newPool with the configuration as set leaves it.
+func newPoolOf(ctx context.Context, dsn string, set func(*pgxpool.Config)) (*pgxpool.Pool, error) {
 	timeouts, err := dbTimeoutsFromEnv(os.Getenv)
 	if err != nil {
 		return nil, fmt.Errorf("connecting: %w", err)
@@ -53,6 +70,7 @@ func newPool(ctx context.Context, dsn string) (*pgxpool.Pool, error) {
 	if err != nil {
 		return nil, err
 	}
+	set(cfg)
 	pool, err := pgxpool.NewWithConfig(ctx, cfg)
 	if err != nil {
 		return nil, fmt.Errorf("connecting: %w", err)

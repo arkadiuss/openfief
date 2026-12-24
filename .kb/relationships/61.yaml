@@ -1357,3 +1357,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-504c2e709449
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-brokerevent-key
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T02:39:20.578Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba2c9dfacb72
+  - type: implements
+    from: SYM-gateway-execution-app-receiving-brokerevent-key
+    to: REQ-execution-fill-not-lost
+    created_at: 2026-12-24T02:39:20.663Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5aa253365230

@@ -1371,13 +1371,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9f3154c92f3a
-  - type: executable_for
-    from: SYM-m1-cmd-core-budgetledger-test-testfillbookedtoanotherorderisrefused
-    to: TEST-core-budget-ledger
-    created_at: 2026-12-23T11:12:08.482Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ae9808d8b2fe
   - type: implements
     from: SYM-m1-fiefs-app-fiefs-fiefs-intx
     to: REQ-execution-ledger-fails-closed

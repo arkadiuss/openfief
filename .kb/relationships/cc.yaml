@@ -1098,3 +1098,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b88873f47302
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-keptfills-test-testfillthatcouldnotbekeptistriedagain
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T02:43:47.732Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb475da2c33c

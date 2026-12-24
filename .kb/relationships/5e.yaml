@@ -1518,3 +1518,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-51cc1de55003
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-keptfills-test-gatewayfixture-agreedon
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T02:42:10.215Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dedded4b9249

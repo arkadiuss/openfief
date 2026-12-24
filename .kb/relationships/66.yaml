@@ -1210,3 +1210,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-33af69331c64
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-keptfills-test-testkeptfillstayswhenanotherordergetsitsid
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T01:27:59.386Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71676c58e545
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-gatewayfixture-closepools
+    to: TEST-core-order-gateway
+    created_at: 2026-12-24T02:45:00.538Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1cd2202bf4f1

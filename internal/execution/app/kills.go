@@ -31,8 +31,39 @@ var ErrKillNotStored = errors.New("the kill isn't stored")
 func fiefWaits() []time.Duration { return []time.Duration{200 * time.Millisecond, 3 * time.Second} }
 
 // Told is given a fief a kill stopped, or couldn't, with its orders to cancel, as
-// soon as that is so. A fief it couldn't stop at first may be told again.
+// soon as that is so. A fief it couldn't stop at first may be told again. It is
+// called for one fief after the other and never twice at once, on a goroutine of its
+// own: however long it takes, the kill goes on stopping the next fief meanwhile, and
+// only returns once every call has.
 type Told func(fief fiefs.ID, out Outcome)
+
+// telling calls a Told for each outcome in turn, without holding up who adds them.
+type telling struct {
+	tell Told
+	// last is closed once the last outcome added is told.
+	last chan struct{}
+}
+
+// newTelling returns the telling of tell.
+func newTelling(tell Told) *telling {
+	last := make(chan struct{})
+	close(last)
+	return &telling{tell: tell, last: last}
+}
+
+// add has the outcome told after those before it. One goroutine alone adds them.
+func (t *telling) add(fief fiefs.ID, out *Outcome) {
+	before, done := t.last, make(chan struct{})
+	t.last = done
+	go func() {
+		defer close(done)
+		<-before
+		t.tell(fief, *out)
+	}()
+}
+
+// wait returns once every outcome added is told.
+func (t *telling) wait() { <-t.last }
 
 // Kill takes the authority of every fief in scope and says, for each, which orders
 // to cancel (D-245, D-275): an active fief is suspended, its agent's intents not
@@ -48,7 +79,7 @@ func (l *BudgetLedger) Kill(ctx context.Context, scope fiefsapp.Scope) (map[fief
 	return out, err
 }
 
-// KillEach is Kill, telling each fief's outcome as soon as the fief is done.
+// KillEach is Kill, telling each fief's outcome as soon as the fief is done (Told).
 //
 // The kill is recorded first, in a transaction of its own that waits for no other
 // and needs no outbox. From its commit it stands until ClearKill: every change that
@@ -72,8 +103,10 @@ func (l *BudgetLedger) KillEach(ctx context.Context, scope fiefsapp.Scope, tell 
 		return fmt.Errorf("killing: %w", err)
 	}
 	ctx = context.WithoutCancel(ctx)
+	told := newTelling(tell)
+	defer told.wait()
 	unrecorded := l.recordKill(ctx, scope)
-	if err := errors.Join(unrecorded, l.finishKill(ctx, scope, unrecorded == nil, tell)); err != nil {
+	if err := errors.Join(unrecorded, l.finishKill(ctx, scope, unrecorded == nil, told)); err != nil {
 		return fmt.Errorf("killing: %w", err)
 	}
 	return nil
@@ -93,11 +126,13 @@ func (l *BudgetLedger) ResumeKills(ctx context.Context, tell Told) error {
 	var (
 		scopes []fiefsapp.Scope
 		failed []error
+		told   = newTelling(tell)
 	)
+	defer told.wait()
 	for i := range kills {
 		if k := &kills[i]; !k.Finished && !slices.Contains(scopes, k.Scope) {
 			scopes = append(scopes, k.Scope)
-			failed = append(failed, l.finishKill(context.WithoutCancel(ctx), k.Scope, true, tell))
+			failed = append(failed, l.finishKill(context.WithoutCancel(ctx), k.Scope, true, told))
 		}
 	}
 	if err := errors.Join(failed...); err != nil {
@@ -115,8 +150,9 @@ func (l *BudgetLedger) ResumeKills(ctx context.Context, tell Told) error {
 // It activates no fief: each stays suspended until the owner approves it again
 // (Reapprove), which is another approval. It fails with fiefsapp.ErrKillUnfinished
 // until the kill is finished (ResumeKills). An approval is used once (D-276): the same
-// clear on it again changes nothing, and another fails with
-// fiefsapp.ErrApprovalUsed.
+// clear on it again changes nothing, and fails with fiefsapp.ErrApprovalSpent while
+// the scope is killed all the same, by a later kill or one the owner hadn't seen.
+// Another clear on it fails with fiefsapp.ErrApprovalUsed.
 func (l *BudgetLedger) ClearKill(ctx context.Context, scope fiefsapp.Scope, seen fiefsapp.KillID, by fiefs.Approval) error {
 	if by == "" {
 		return fmt.Errorf("clearing a kill: %w", fiefs.ErrApprovalNeeded)
@@ -181,10 +217,10 @@ func (l *BudgetLedger) standing(ctx context.Context) ([]fiefsapp.StandingKill, e
 // before the barrier are: a later one has a barrier of its own to pass. recorded
 // says that it is for a kill that was recorded, so it stops nothing once that is
 // cleared.
-func (l *BudgetLedger) finishKill(ctx context.Context, scope fiefsapp.Scope, recorded bool, tell Told) error {
+func (l *BudgetLedger) finishKill(ctx context.Context, scope fiefsapp.Scope, recorded bool, told *telling) error {
 	ids, untold := l.tellKills(ctx, scope)
 	unpassed := l.within(ctx, barrierWait, func(ctx context.Context) error { return l.fiefs.PassBarrier(ctx, scope) })
-	missed := l.stopScope(ctx, scope, recorded, tell)
+	missed := l.stopScope(ctx, scope, recorded, told)
 	if failed := errors.Join(untold, unpassed, missed); failed != nil || len(ids) == 0 {
 		return failed
 	}
@@ -236,7 +272,7 @@ func (l *BudgetLedger) tellKill(ctx context.Context, k *fiefsapp.StandingKill) e
 // stopScope stops every fief in scope that has something to stop, and tells each.
 // Those it can't lock at once are tried again after the others. recorded says that
 // it is for a kill that was recorded.
-func (l *BudgetLedger) stopScope(ctx context.Context, scope fiefsapp.Scope, recorded bool, tell Told) error {
+func (l *BudgetLedger) stopScope(ctx context.Context, scope fiefsapp.Scope, recorded bool, told *telling) error {
 	var ids []fiefs.ID
 	err := l.within(ctx, barrierWait, func(ctx context.Context) error {
 		var err error
@@ -252,7 +288,7 @@ func (l *BudgetLedger) stopScope(ctx context.Context, scope fiefsapp.Scope, reco
 	}
 	var failed []error
 	for _, wait := range fiefWaits() {
-		if ids, failed = l.stopEach(ctx, ids, wait, stands, tell); len(ids) == 0 {
+		if ids, failed = l.stopEach(ctx, ids, wait, stands, told); len(ids) == 0 {
 			break
 		}
 	}
@@ -262,7 +298,7 @@ func (l *BudgetLedger) stopScope(ctx context.Context, scope fiefsapp.Scope, reco
 // stopEach stops the fiefs, waiting for each no longer than wait, and returns those
 // it couldn't stop, with why. It ends once the kill was cleared.
 func (l *BudgetLedger) stopEach(
-	ctx context.Context, ids []fiefs.ID, wait time.Duration, stands func(context.Context) error, tell Told,
+	ctx context.Context, ids []fiefs.ID, wait time.Duration, stands func(context.Context) error, told *telling,
 ) ([]fiefs.ID, []error) {
 	var (
 		left   []fiefs.ID
@@ -276,7 +312,7 @@ func (l *BudgetLedger) stopEach(
 		if err != nil {
 			left, failed = append(left, id), append(failed, fmt.Errorf("killing fief %s: %w", id, err))
 		}
-		tell(id, out)
+		told.add(id, &out)
 	}
 	return left, failed
 }

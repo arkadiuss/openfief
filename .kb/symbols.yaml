@@ -263257,17 +263257,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-budget-ledger
-  - id: SYM-m1-cmd-core-budgetledger-test-testfillbookedtoanotherorderisrefused
-    title: TestFillBookedToAnotherOrderIsRefused
-    status: active
-    sourceFile: cmd/core/budgetledger_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T11:12:05.154Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-budget-ledger
   - id: SYM-m1-cmd-core-budgetledger-test-testrejectedintentisstoredwiththeruleandreservesnothing
     title: TestRejectedIntentIsStoredWithTheRuleAndReservesNothing
     status: active
@@ -265805,11 +265794,13 @@ symbols:
     origin:
       kind: agent
       ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T11:31:15.097Z
+      recorded_at: 2026-12-24T01:33:11.884Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
         target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-kill-recorded-first
       - type: implements
         target: REQ-execution-ledger-fails-closed
   - id: SYM-m1-fiefs-postgres-store-store-insert
@@ -272617,6 +272608,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-gateway-kept-fills
+      - type: implements
+        target: REQ-execution-kept-fill-holds-back
       - type: implements
         target: REQ-execution-lifecycle
   - id: SYM-gateway-fiefs-app-kills-owned
@@ -275756,9 +275751,13 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-gateway-kept-fills
+      - type: covered_by
         target: TEST-core-order-gateway
       - type: implements
         target: REQ-execution-broker-events-once
+      - type: implements
+        target: REQ-execution-fill-not-lost
   - id: SYM-gateway-execution-app-receiving-gateway-book
     title: Gateway.book
     status: active
@@ -275769,6 +275768,8 @@ symbols:
       recorded_at: 2026-12-23T21:28:55.295Z
     symbol_role: behavioral
     relationships:
+      - type: covered_by
+        target: TEST-core-gateway-kept-fills
       - type: covered_by
         target: TEST-core-order-gateway
       - type: implements
@@ -275784,9 +275785,13 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-gateway-kept-fills
+      - type: covered_by
         target: TEST-core-order-gateway
       - type: implements
         target: REQ-execution-broker-events-once
+      - type: implements
+        target: REQ-execution-fill-not-lost
   - id: SYM-gateway-execution-app-receiving-gateway-finish
     title: Gateway.finish
     status: active
@@ -275826,9 +275831,13 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-gateway-kept-fills
+      - type: covered_by
         target: TEST-core-order-gateway
       - type: implements
         target: REQ-execution-broker-events-once
+      - type: implements
+        target: REQ-execution-fill-not-lost
   - id: SYM-gateway-execution-app-receiving-gateway-toledger
     title: Gateway.toLedger
     status: active
@@ -275882,9 +275891,13 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-gateway-kept-fills
+      - type: covered_by
         target: TEST-core-order-gateway
       - type: implements
         target: REQ-execution-broker-events-once
+      - type: implements
+        target: REQ-execution-fill-not-lost
   - id: SYM-gateway-execution-app-receiving-gateway-rejected
     title: Gateway.rejected
     status: active
@@ -275966,9 +275979,13 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-gateway-kept-fills
+      - type: covered_by
         target: TEST-core-order-gateway
       - type: implements
         target: REQ-execution-broker-events-once
+      - type: implements
+        target: REQ-execution-kept-fill-holds-back
   - id: SYM-gateway-execution-app-receiving-placed-settles
     title: Placed.settles
     status: active
@@ -276372,7 +276389,11 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-gateway-kept-fills
+      - type: covered_by
         target: TEST-core-gateway-reconciliation
+      - type: implements
+        target: REQ-execution-kept-fill-holds-back
       - type: implements
         target: REQ-execution-reconciled-with-broker
   - id: SYM-gateway-execution-app-reconciling-gateway-books
@@ -276624,7 +276645,11 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-gateway-kept-fills
+      - type: covered_by
         target: TEST-core-gateway-reconciliation
+      - type: implements
+        target: REQ-execution-kept-fill-holds-back
       - type: implements
         target: REQ-execution-reconciled-with-broker
   - id: SYM-gateway-execution-postgres-gateway-store-working
@@ -277388,6 +277413,8 @@ symbols:
       recorded_at: 2026-12-23T23:36:15.372Z
     symbol_role: behavioral
     relationships:
+      - type: covered_by
+        target: TEST-core-gateway-finished-kill
       - type: covered_by
         target: TEST-core-gateway-outages
       - type: implements
@@ -284189,6 +284216,8 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-gateway-kept-fills
+      - type: covered_by
         target: TEST-core-gateway-races
       - type: implements
         target: REQ-execution-halt-stops-orders
@@ -284276,7 +284305,11 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-gateway-kept-fills
+      - type: covered_by
         target: TEST-core-gateway-races
+      - type: implements
+        target: REQ-execution-kept-fill-holds-back
       - type: implements
         target: REQ-execution-settling-needs-proof
   - id: SYM-gateway-execution-app-settlingorder-foundover
@@ -284597,3 +284630,701 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-gateway-races
+  - id: SYM-m1-cmd-core-budgetledger-keptfills-test-ledgerfixture-wanttaken
+    title: ledgerFixture.wantTaken
+    status: active
+    sourceFile: cmd/core/budgetledger_keptfills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:27:14.766Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-keptfills-test-testfillunderatakenidiskept
+    title: TestFillUnderATakenIDIsKept
+    status: active
+    sourceFile: cmd/core/budgetledger_keptfills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:27:19.401Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-keptfills-test-testfillunderatakenidiskeptwhateverelseiswrong
+    title: TestFillUnderATakenIDIsKeptWhateverElseIsWrong
+    status: active
+    sourceFile: cmd/core/budgetledger_keptfills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:27:23.978Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-keptfills-test-testbookedfillreportedforanotherintentisarepeat
+    title: TestBookedFillReportedForAnotherIntentIsARepeat
+    status: active
+    sourceFile: cmd/core/budgetledger_keptfills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:27:28.508Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-keptfills-test-keptfills
+    title: keptFills
+    status: active
+    sourceFile: cmd/core/budgetledger_keptfills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:27:33.041Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-keptfills-test-testnothingsettlesoverakeptfill
+    title: TestNothingSettlesOverAKeptFill
+    status: active
+    sourceFile: cmd/core/budgetledger_keptfills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:27:37.565Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-keptfills-test-ledgerfixture-wantnotsettled
+    title: ledgerFixture.wantNotSettled
+    status: active
+    sourceFile: cmd/core/budgetledger_keptfills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:27:42.045Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-keptfills-test-ledgerfixture-wantheldback
+    title: ledgerFixture.wantHeldBack
+    status: active
+    sourceFile: cmd/core/budgetledger_keptfills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:27:46.593Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-keptfills-test-testfillkeptaftertheendholdsbackthefief
+    title: TestFillKeptAfterTheEndHoldsBackTheFief
+    status: active
+    sourceFile: cmd/core/budgetledger_keptfills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:27:51.125Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-keptfills-test-testkeptfillstayswhenanotherordergetsitsid
+    title: TestKeptFillStaysWhenAnotherOrderGetsItsID
+    status: active
+    sourceFile: cmd/core/budgetledger_keptfills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:27:56.010Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-keptfills-test-testreportthatnamedthewrongorderisdone
+    title: TestReportThatNamedTheWrongOrderIsDone
+    status: active
+    sourceFile: cmd/core/budgetledger_keptfills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:28:01.112Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-killsteps-test-testslowcallerholdsupnofief
+    title: TestSlowCallerHoldsUpNoFief
+    status: active
+    sourceFile: cmd/core/budgetledger_killsteps_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:28:06.558Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-pools-test-ledgerfixture-takeeveryconnection
+    title: ledgerFixture.takeEveryConnection
+    status: active
+    sourceFile: cmd/core/budgetledger_pools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:28:11.196Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-pools-test-testkillisrecordedwiththepoolfull
+    title: TestKillIsRecordedWithThePoolFull
+    status: active
+    sourceFile: cmd/core/budgetledger_pools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:28:15.640Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-pools-test-testchangewaitsforalockonlysolong
+    title: TestChangeWaitsForALockOnlySoLong
+    status: active
+    sourceFile: cmd/core/budgetledger_pools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:28:20.312Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-pools-test-testchangesetsitsownlocktimeout
+    title: TestChangeSetsItsOwnLockTimeout
+    status: active
+    sourceFile: cmd/core/budgetledger_pools_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:28:24.780Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-test-clockedstore-lock
+    title: clockedStore.Lock
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:28:29.397Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-test-newledgerfixtureof
+    title: newLedgerFixtureOf
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:28:33.904Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-tracing-newkillpool
+    title: newKillPool
+    status: active
+    sourceFile: cmd/core/tracing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:28:38.526Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-cmd-core-tracing-newpoolof
+    title: newPoolOf
+    status: active
+    sourceFile: cmd/core/tracing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:28:43.679Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-execution-app-kills-telling
+    title: telling
+    status: active
+    sourceFile: internal/execution/app/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:28:49.054Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-execution-app-kills-newtelling
+    title: newTelling
+    status: active
+    sourceFile: internal/execution/app/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:28:53.942Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-execution-app-kills-telling-add
+    title: telling.add
+    status: active
+    sourceFile: internal/execution/app/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:28:59.257Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-execution-app-kills-telling-wait
+    title: telling.wait
+    status: active
+    sourceFile: internal/execution/app/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:29:04.856Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-execution-app-ports-keptname
+    title: KeptName
+    status: active
+    sourceFile: internal/execution/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:29:10.429Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-kept-fill-holds-back
+  - id: SYM-m1-execution-app-unreadable-budgetledger-storekept
+    title: BudgetLedger.storeKept
+    status: active
+    sourceFile: internal/execution/app/unreadable.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:29:15.595Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-fill-booked-in-one-transaction
+  - id: SYM-m1-execution-app-unreadable-budgetledger-nonekept
+    title: BudgetLedger.noneKept
+    status: active
+    sourceFile: internal/execution/app/unreadable.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:29:21.243Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-kept-fill-holds-back
+  - id: SYM-m1-execution-app-unreadable-anykept
+    title: anyKept
+    status: active
+    sourceFile: internal/execution/app/unreadable.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:29:28.006Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-kept-fill-holds-back
+  - id: SYM-m1-execution-app-unreadable-placed-names
+    title: Placed.names
+    status: active
+    sourceFile: internal/execution/app/unreadable.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:29:34.682Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-kept-fill-holds-back
+  - id: SYM-m1-execution-postgres-store-store-unresolved
+    title: Store.Unresolved
+    status: active
+    sourceFile: internal/execution/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:29:41.308Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-kept-fill-holds-back
+  - id: SYM-m1-fiefs-app-ports-decision-holds
+    title: Decision.holds
+    status: active
+    sourceFile: internal/fiefs/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:29:48.215Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-approval-used-once
+  - id: SYM-m1-fiefs-postgres-store-option
+    title: Option
+    status: active
+    sourceFile: internal/fiefs/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:29:54.865Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-fiefs-postgres-store-withkillpool
+    title: WithKillPool
+    status: active
+    sourceFile: internal/fiefs/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:30:01.365Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-fiefs-postgres-store-milliseconds
+    title: milliseconds
+    status: active
+    sourceFile: internal/fiefs/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:30:06.363Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-fiefs-postgres-store-store-intx-begun-on
+    title: Store.inTx
+    status: active
+    sourceFile: internal/fiefs/postgres/store.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:33:34.227Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-cmd-core-budgetledger-killsteps-test-go-ledgerfixture-until
+    title: ledgerFixture.until
+    status: active
+    sourceFile: cmd/core/budgetledger_killsteps_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T01:43:56.201Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-gateway-execution-app-receiving-gateway-bookunless
+    title: Gateway.bookUnless
+    status: active
+    sourceFile: internal/execution/app/receiving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to merge the budget ledger's follow-ups into the order gateway, under decisions D-245, D-247, D-249 and D-275, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T02:39:37.547Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-kept-fills
+      - type: implements
+        target: REQ-execution-broker-events-once
+  - id: SYM-gateway-execution-app-receiving-gateway-fiefof
+    title: Gateway.fiefOf
+    status: active
+    sourceFile: internal/execution/app/receiving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to merge the budget ledger's follow-ups into the order gateway, under decisions D-245, D-247, D-249 and D-275, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T02:39:44.939Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-kept-fills
+      - type: implements
+        target: REQ-execution-broker-events-once
+  - id: SYM-gateway-cmd-core-gateway-keptfills-test-gatewayfixture-reported
+    title: gatewayFixture.reported
+    status: active
+    sourceFile: cmd/core/gateway_keptfills_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to merge the budget ledger's follow-ups into the order gateway, under decisions D-245, D-247, D-249 and D-275, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T02:41:49.991Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-kept-fills
+  - id: SYM-gateway-cmd-core-gateway-keptfills-test-gatewayfixture-agreedon
+    title: gatewayFixture.agreedOn
+    status: active
+    sourceFile: cmd/core/gateway_keptfills_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to merge the budget ledger's follow-ups into the order gateway, under decisions D-245, D-247, D-249 and D-275, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T02:42:03.557Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-kept-fills
+  - id: SYM-gateway-cmd-core-gateway-keptfills-test-testorderwithakeptfilliscomparedon
+    title: TestOrderWithAKeptFillIsComparedOn
+    status: active
+    sourceFile: cmd/core/gateway_keptfills_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to merge the budget ledger's follow-ups into the order gateway, under decisions D-245, D-247, D-249 and D-275, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T02:42:16.005Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-kept-fills
+  - id: SYM-gateway-cmd-core-gateway-keptfills-test-testorderwithakeptfillisnotsettledbytheowner
+    title: TestOrderWithAKeptFillIsNotSettledByTheOwner
+    status: active
+    sourceFile: cmd/core/gateway_keptfills_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to merge the budget ledger's follow-ups into the order gateway, under decisions D-245, D-247, D-249 and D-275, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T02:42:28.297Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-kept-fills
+  - id: SYM-gateway-cmd-core-gateway-keptfills-test-testkeptfillholdsupnootherevent
+    title: TestKeptFillHoldsUpNoOtherEvent
+    status: active
+    sourceFile: cmd/core/gateway_keptfills_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to merge the budget ledger's follow-ups into the order gateway, under decisions D-245, D-247, D-249 and D-275, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T02:42:40.085Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-kept-fills
+  - id: SYM-gateway-cmd-core-gateway-keptfills-test-gatewayfixture-wantwaiting
+    title: gatewayFixture.wantWaiting
+    status: active
+    sourceFile: cmd/core/gateway_keptfills_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to merge the budget ledger's follow-ups into the order gateway, under decisions D-245, D-247, D-249 and D-275, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T02:42:52.082Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-kept-fills
+  - id: SYM-gateway-cmd-core-gateway-keptfills-test-newimpatientfixture
+    title: newImpatientFixture
+    status: active
+    sourceFile: cmd/core/gateway_keptfills_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to merge the budget ledger's follow-ups into the order gateway, under decisions D-245, D-247, D-249 and D-275, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T02:43:01.063Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-kept-fills
+  - id: SYM-gateway-cmd-core-gateway-keptfills-test-gatewayfixture-keepsnothing
+    title: gatewayFixture.keepsNothing
+    status: active
+    sourceFile: cmd/core/gateway_keptfills_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to merge the budget ledger's follow-ups into the order gateway, under decisions D-245, D-247, D-249 and D-275, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T02:43:11.790Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-kept-fills
+  - id: SYM-gateway-cmd-core-gateway-keptfills-test-gatewayfixture-reportodd
+    title: gatewayFixture.reportOdd
+    status: active
+    sourceFile: cmd/core/gateway_keptfills_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to merge the budget ledger's follow-ups into the order gateway, under decisions D-245, D-247, D-249 and D-275, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T02:43:25.902Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-kept-fills
+  - id: SYM-gateway-cmd-core-gateway-keptfills-test-testfillthatcouldnotbekeptistriedagain
+    title: TestFillThatCouldNotBeKeptIsTriedAgain
+    status: active
+    sourceFile: cmd/core/gateway_keptfills_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to merge the budget ledger's follow-ups into the order gateway, under decisions D-245, D-247, D-249 and D-275, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T02:43:39.900Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-kept-fills
+  - id: SYM-gateway-cmd-core-gateway-keptfills-test-testeventwaitsforafillthatcouldnotbekept
+    title: TestEventWaitsForAFillThatCouldNotBeKept
+    status: active
+    sourceFile: cmd/core/gateway_keptfills_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to merge the budget ledger's follow-ups into the order gateway, under decisions D-245, D-247, D-249 and D-275, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T02:43:51.528Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-kept-fills
+  - id: SYM-gateway-cmd-core-gateway-keptfills-test-testcorrectedreportofakeptfillisbooked
+    title: TestCorrectedReportOfAKeptFillIsBooked
+    status: active
+    sourceFile: cmd/core/gateway_keptfills_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to merge the budget ledger's follow-ups into the order gateway, under decisions D-245, D-247, D-249 and D-275, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T02:43:59.708Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-kept-fills
+  - id: SYM-gateway-cmd-core-gateway-keptfills-test-testreportunderatakenidstopsitsfief
+    title: TestReportUnderATakenIDStopsItsFief
+    status: active
+    sourceFile: cmd/core/gateway_keptfills_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to merge the budget ledger's follow-ups into the order gateway, under decisions D-245, D-247, D-249 and D-275, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T02:44:08.048Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-kept-fills
+  - id: SYM-gateway-cmd-core-gateway-keptfills-test-testfillsofabusyfiefarebookedlater
+    title: TestFillsOfABusyFiefAreBookedLater
+    status: active
+    sourceFile: cmd/core/gateway_keptfills_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to merge the budget ledger's follow-ups into the order gateway, under decisions D-245, D-247, D-249 and D-275, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T02:44:17.039Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-kept-fills
+  - id: SYM-gateway-cmd-core-gateway-keptfills-test-testkillstopsorderswiththepoolfull
+    title: TestKillStopsOrdersWithThePoolFull
+    status: active
+    sourceFile: cmd/core/gateway_keptfills_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to merge the budget ledger's follow-ups into the order gateway, under decisions D-245, D-247, D-249 and D-275, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T02:44:26.504Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-kept-fills
+  - id: SYM-gateway-cmd-core-gateway-keptfills-test-gatewayfixture-recordedwithin
+    title: gatewayFixture.recordedWithin
+    status: active
+    sourceFile: cmd/core/gateway_keptfills_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to merge the budget ledger's follow-ups into the order gateway, under decisions D-245, D-247, D-249 and D-275, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T02:44:32.485Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-kept-fills
+  - id: SYM-gateway-cmd-core-gateway-finishedkill-test-testcrashafterafinishedkilllosesnoorder
+    title: TestCrashAfterAFinishedKillLosesNoOrder
+    status: active
+    sourceFile: cmd/core/gateway_finishedkill_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to merge the budget ledger's follow-ups into the order gateway, under decisions D-245, D-247, D-249 and D-275, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T02:44:38.331Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-finished-kill
+  - id: SYM-gateway-cmd-core-gateway-test-newgatewayfixtureon
+    title: newGatewayFixtureOn
+    status: active
+    sourceFile: cmd/core/gateway_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to merge the budget ledger's follow-ups into the order gateway, under decisions D-245, D-247, D-249 and D-275, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T02:44:48.230Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-gateway
+  - id: SYM-gateway-cmd-core-gateway-test-gatewayfixture-closepools
+    title: gatewayFixture.closePools
+    status: active
+    sourceFile: cmd/core/gateway_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to merge the budget ledger's follow-ups into the order gateway, under decisions D-245, D-247, D-249 and D-275, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T02:44:56.012Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-gateway
+  - id: SYM-gateway-cmd-core-budgetledger-keptfills-test-testorderisnotreconciledoverakeptfill
+    title: TestOrderIsNotReconciledOverAKeptFill
+    status: active
+    sourceFile: cmd/core/budgetledger_keptfills_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
+      recorded_at: 2026-12-24T02:45:14.395Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger

@@ -1147,3 +1147,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ebd3a71aabb5
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-gateway-bookone
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T02:40:03.961Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-044937c9eccc
+  - type: implements
+    from: SYM-gateway-execution-app-receiving-gateway-bookone
+    to: REQ-execution-fill-not-lost
+    created_at: 2026-12-24T02:40:04.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c13bb089dbe
+  - type: covered_by
+    from: SYM-gateway-execution-app-settling-budgetledger-reconcile
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T02:41:01.966Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4de5ebc114eb
+  - type: implements
+    from: SYM-gateway-execution-app-settling-budgetledger-reconcile
+    to: REQ-execution-kept-fill-holds-back
+    created_at: 2026-12-24T02:41:02.053Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1eb458a6badf

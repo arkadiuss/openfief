@@ -1203,3 +1203,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-48a5cf39444a
+  - type: covered_by
+    from: SYM-gateway-execution-app-settlingorder-gateway-checkover
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T02:41:14.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54ca51ffeb56
+  - type: implements
+    from: SYM-gateway-execution-app-settlingorder-gateway-checkover
+    to: REQ-execution-kept-fill-holds-back
+    created_at: 2026-12-24T02:41:14.886Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e1617bcac68

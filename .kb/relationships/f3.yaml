@@ -1238,3 +1238,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-89b1c3ab34d5
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-keptfills-test-ledgerfixture-wanttaken
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T01:27:17.710Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90d4a51eda49

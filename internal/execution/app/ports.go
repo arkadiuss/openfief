@@ -39,6 +39,10 @@ var (
 	// ErrOtherAccount reports an order on another account than the fief's other
 	// orders are on. A fill on one is kept (WhyOtherAccount).
 	ErrOtherAccount = errors.New("the fief trades on another account")
+	// ErrFillKept reports a settling, a hand-over or a reactivation while a fill of the
+	// fief's orders is kept that isn't in its books (Why): what the fief holds and has
+	// spent isn't known until it is.
+	ErrFillKept = errors.New("a fill is kept that isn't in the fief's books")
 	// ErrUnavailable reports an intent refused because what it is checked
 	// against, the rules, the market data or the fees, can't be read now, or
 	// because the ledger wasn't compared with the broker lately (D-248). Nothing
@@ -108,6 +112,8 @@ const (
 	WhyFee Why = "fee_not_bookable"
 	// WhyNoTime: it has no time, or one of no year from 1 to 9999, so its lot has no day.
 	WhyNoTime Why = "no_time"
+	// WhyTaken: another order of its account has a fill with its execution ID.
+	WhyTaken Why = "execution_id_taken"
 )
 
 // UnbookedFill is a fill no fief took, kept with all that booking it to the
@@ -152,9 +158,10 @@ type Store interface {
 	// intent.
 	Save(ctx context.Context, p *Placed, at time.Time) error
 	// KeepUnbooked stores a fill no fief took, and says whether it did: false
-	// for one it has for the same intent already, booked or kept, though one kept
-	// as WhyUnreadable is kept again for the reason found since. It fails with
-	// fiefsapp.ErrFillElsewhere for one another intent has.
+	// for one it has for the same intent already, booked or kept, or booked to the
+	// broker's order it names, though one kept as WhyUnreadable is kept again for the
+	// reason found since. It fails with fiefsapp.ErrFillElsewhere for one another order
+	// has, unless it is kept as WhyTaken or WhyUnknownIntent.
 	KeepUnbooked(ctx context.Context, u *UnbookedFill, at time.Time) (bool, error)
 	// Unreadable returns the fief's fills kept as WhyUnreadable that aren't
 	// booked or kept as another kind since, oldest first. Their intents have
@@ -176,6 +183,18 @@ type Listings interface {
 	Unrouted(ctx context.Context, fief fiefs.ID) ([]execution.IntentID, error)
 	// OpenOrders returns the fief's orders that may still be filled.
 	OpenOrders(ctx context.Context, fief fiefs.ID) (OpenOrders, error)
+	// Unresolved returns the fills kept of the fief's orders that its books lack: all
+	// but those the account took (WhyOutsideFief), and those booked since, on another
+	// report, for the intent or to the order they named.
+	Unresolved(ctx context.Context, fief fiefs.ID) ([]KeptName, error)
+}
+
+// KeptName names a kept fill, with the intent and the broker's order its report
+// named, each of which may be the wrong one.
+type KeptName struct {
+	Fill   fiefs.FillID
+	Intent execution.IntentID
+	Order  execution.BrokerOrderID
 }
 
 // Fiefs is what the use cases need of the fiefs' store

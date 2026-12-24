@@ -9,6 +9,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"time"
 	"unicode/utf8"
 
 	"github.com/arkadiuss/openfief/internal/execution"
@@ -167,11 +168,15 @@ func (e *BrokerEvent) whole() bool {
 }
 
 // Key returns what makes e the event it is among those of its order: the broker
-// may report it again.
+// may report it again. A fill's is all the ledger books of it, so that a report the
+// broker repeats changed gets there: the ledger, which books each execution ID once,
+// may have kept the first.
 func (e *BrokerEvent) Key() string {
 	switch e.Kind {
 	case EventFill:
-		return "fill " + string(e.Fill.ID)
+		f := &e.Fill
+		return fmt.Sprintf("fill %q %s %s %s %s %q %s %s",
+			f.ID, f.Quantity, f.Price, f.Fee, f.At.UTC().Format(time.RFC3339Nano), e.BrokerID, e.Quantity, e.Limit)
 	case EventCancelled, eventDone:
 		at := ""
 		if !e.At.IsZero() {
@@ -190,48 +195,74 @@ func (e *BrokerEvent) Key() string {
 }
 
 // book books every event that waits. One that can't be booked now, as while the
-// database fails, waits on and keeps none of the others.
+// database fails, waits on and keeps none of the others, but for those of the same
+// fief when another change holds that (fiefsapp.ErrBusy): each would wait as long.
+// The next run books them.
 func (g *Gateway) book(ctx context.Context) error {
 	waiting, err := g.store.ToBook(ctx)
 	if err != nil {
 		return fmt.Errorf("listing the events to book: %w", err)
 	}
 	var (
-		failed  []error
-		touched []fiefs.ID
+		failed        []error
+		touched, busy []fiefs.ID
 	)
 	for i := range waiting {
-		fief, err := g.bookOne(ctx, &waiting[i])
+		r := &waiting[i]
+		fief, err := g.bookUnless(ctx, r, busy)
 		if err != nil {
-			failed = append(failed, fmt.Errorf("booking an event of intent %q: %w", waiting[i].Intent, err))
+			failed = append(failed, fmt.Errorf("booking an event of intent %q: %w", r.Intent, err))
 		}
-		if fief != "" && !slices.Contains(touched, fief) {
+		switch {
+		case fief == "":
+		case errors.Is(err, fiefsapp.ErrBusy):
+			busy = append(busy, fief)
+		case err == nil && r.Kind != eventNotSent && !slices.Contains(touched, fief):
 			touched = append(touched, fief)
 		}
 	}
 	return errors.Join(append(failed, g.haltedBy(ctx, touched))...)
 }
 
+// bookUnless books the event unless its fief is one of the busy, and returns the
+// fief, or none when it left the event alone or it has none.
+func (g *Gateway) bookUnless(ctx context.Context, r *Received, busy []fiefs.ID) (fiefs.ID, error) {
+	fief, err := g.fiefOf(ctx, r)
+	if err != nil || slices.Contains(busy, fief) {
+		return "", err
+	}
+	return fief, g.bookOne(ctx, r)
+}
+
 // bookOne books one event, records what became of it, and does what follows: the
 // order is settled once it can be. Each step finds what is done already, so all of
-// it can be repeated. It returns the fief the event may have halted.
-func (g *Gateway) bookOne(ctx context.Context, r *Received) (fiefs.ID, error) {
+// it can be repeated.
+//
+// A fill is never refused: receive lets none through that is no fill, and the ledger
+// keeps what it can't book. So whatever error a fill meets, it isn't stored yet, also
+// when the error says too why it wasn't booked.
+func (g *Gateway) bookOne(ctx context.Context, r *Received) error {
+	if err := g.bookKept(ctx, r); err != nil {
+		return err
+	}
 	outcome, err := g.toLedger(ctx, r)
 	switch {
 	case errors.Is(err, execution.ErrStaleConfirmation):
 		outcome = OutcomeStale
-	case refused(err):
+	case r.Kind != EventFill && refused(err):
 		outcome = OutcomeRefused
 	case err != nil:
-		return "", err
+		return err
 	}
 	if bad := g.follow(ctx, r, outcome); bad != nil {
-		return "", bad
+		return bad
 	}
-	if bad := g.finish(ctx, r, outcome); bad != nil {
-		return "", bad
-	}
-	if r.Intent == "" || r.Kind == eventNotSent {
+	return g.finish(ctx, r, outcome)
+}
+
+// fiefOf returns the fief of the event's intent, empty when it has none.
+func (g *Gateway) fiefOf(ctx context.Context, r *Received) (fiefs.ID, error) {
+	if r.Intent == "" {
 		return "", nil
 	}
 	fief, err := g.intents.Fief(ctx, r.Intent)
@@ -263,9 +294,6 @@ func (g *Gateway) finish(ctx context.Context, r *Received, outcome EventOutcome)
 			return err //nolint:wrapcheck // wrapped below
 		}
 		e := &fiefsapp.Event{Kind: "broker_event.refused", Intent: string(r.Intent), At: at}
-		if r.Kind == EventFill {
-			e.Fill = r.Fill.ID
-		}
 		if r.Intent != "" {
 			if e.Fief, err = g.intents.Fief(ctx, r.Intent); err != nil {
 				return fmt.Errorf("finding the intent: %w", err)
@@ -301,9 +329,12 @@ func (g *Gateway) haltedBy(ctx context.Context, touched []fiefs.ID) error {
 // refused says whether err means that the event can't be true of the order as the
 // ledger has it, and never will be, rather than that something failed.
 func refused(err error) bool {
+	if errors.Is(err, fiefsapp.ErrBusy) {
+		return false
+	}
 	for _, is := range []error{
 		execution.ErrTransition, execution.ErrInvalidOrder, execution.ErrInvalidFill, execution.ErrInvalidConfirmation,
-		execution.ErrCorrectionBounds, execution.ErrNoConfirmation, fiefs.ErrInvalidFill, fiefsapp.ErrFillElsewhere,
+		execution.ErrCorrectionBounds, execution.ErrNoConfirmation, fiefs.ErrInvalidFill,
 		ErrOtherAccount, ErrNoOrder, ErrNoPlacement,
 	} {
 		if errors.Is(err, is) {
@@ -317,9 +348,6 @@ func refused(err error) bool {
 func (g *Gateway) toLedger(ctx context.Context, r *Received) (EventOutcome, error) {
 	if r.Intent == "" && r.Kind != EventFill {
 		return "", ErrNoPlacement
-	}
-	if err := g.bookKept(ctx, r); err != nil {
-		return "", err
 	}
 	switch r.Kind {
 	case EventAccepted:
@@ -363,7 +391,7 @@ func (g *Gateway) bookKept(ctx context.Context, r *Received) error {
 	if err != nil {
 		return fmt.Errorf("finding the intent: %w", err)
 	}
-	if _, err := g.ledger.BookKept(ctx, fief); err != nil && !misreported(err) && r.Kind != EventFill {
+	if _, err := g.ledger.BookKept(ctx, fief); err != nil && r.Kind != EventFill {
 		return err
 	}
 	return nil
@@ -477,7 +505,8 @@ const settleTries = 3
 
 // settle ends the intent's order once the broker is done with it and every fill
 // it confirmed is booked, unless another replica did. What waits for fills that
-// never come waits for the broker's correction or the owner (D-279).
+// never come waits for the broker's correction or the owner (D-279), and an order
+// with a fill that came and is kept waits until that is in the books (ErrFillKept).
 func (g *Gateway) settle(ctx context.Context, id execution.IntentID) error {
 	var last error
 	for range settleTries {
@@ -489,7 +518,11 @@ func (g *Gateway) settle(ctx context.Context, id execution.IntentID) error {
 			return nil
 		}
 		// One that isn't in the state it was read in is read again.
-		if _, last = g.ledger.Settle(ctx, id); !errors.Is(last, execution.ErrTransition) {
+		_, last = g.ledger.Settle(ctx, id)
+		if errors.Is(last, ErrFillKept) {
+			return nil
+		}
+		if !errors.Is(last, execution.ErrTransition) {
 			return last
 		}
 	}

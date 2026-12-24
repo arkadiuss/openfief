@@ -34,8 +34,8 @@ type Approved struct {
 // expiry fails with ErrExpired.
 //
 // An approval is used once, when it is taken (D-276): the same one of the same intent
-// again changes nothing and returns what came of it, and one of another intent fails
-// with fiefsapp.ErrApprovalUsed.
+// again changes nothing and returns what came of it, with the intent as it is now in
+// Result, and one of another intent fails with fiefsapp.ErrApprovalUsed.
 func (l *BudgetLedger) Approve(ctx context.Context, id execution.IntentID, by fiefs.Approval) (Approved, error) {
 	if by == "" {
 		return Approved{}, fmt.Errorf("%w: an intent", fiefs.ErrApprovalNeeded)
@@ -269,11 +269,11 @@ type Booked struct {
 // take no fill is booked once they are repaired (BookKept). A fee that is a rebate
 // or in another currency is such a reason (WhyFee), as is a missing time.
 //
-// One whose execution ID is booked to this order already changes nothing; one
-// another order of the account has fails with fiefsapp.ErrFillElsewhere, as it is
-// stored there. Otherwise only a report that is no fill fails, one with no
-// execution ID, units or price, with execution.ErrInvalidFill, and one the database
-// can't store.
+// One whose execution ID is booked to this order already changes nothing, and one
+// another order of the account has is kept (WhyTaken): it may be another fill. Only a
+// report that is no fill fails, one with no execution ID, units or price, with
+// execution.ErrInvalidFill, and one the database can't store. A fief that another
+// change holds for long fails it with fiefsapp.ErrBusy, and the caller reports it again.
 //
 // What the fill swept moves the fief's peak (D-272), but a fill never waits for a
 // valuation: the sweep is given its value once the fill is stored, and

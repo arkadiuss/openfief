@@ -263,8 +263,9 @@ func (b *band) quote(d *decoder) fiefs.Quote {
 
 // KeepUnbooked adds u, unless its intent has a row of that fill. One that isn't
 // of a fief that is over or of an intent never routed isn't added either when the
-// fill is booked already, to whatever order, or kept for its intent with another
-// reason, but for one kept as unreadable that has a better reason now.
+// fill is kept for its intent with another reason, but for one kept as unreadable that
+// has a better reason now, or booked already: to whatever order, but for one whose ID
+// is taken or whose intent is unknown, to the order it names or its intent's.
 func (s *Store) KeepUnbooked(ctx context.Context, u *app.UnbookedFill, at time.Time) (bool, error) {
 	i, f := &u.Intent, &u.Fill
 	n, err := nums(f.Quantity.Decimal(), f.Price.Amount(), f.Fee.Amount())
@@ -288,7 +289,8 @@ func (s *Store) KeepUnbooked(ctx context.Context, u *app.UnbookedFill, at time.T
 		SELECT $1, $2, $3, $4, NULLIF($5, ''), $6, NULLIF($7, ''), $8, $9,
 			$10::numeric, $11::numeric, $12::numeric, $13::numeric, $14::numeric, $15, $16::timestamptz, $17::timestamptz, NULLIF($18, '')
 		WHERE $4 IN ('outside_fief', 'unexplained') OR NOT EXISTS (
-			SELECT FROM execution.fill WHERE account_id = $1 AND execution_id = $2
+			SELECT FROM execution.fill f JOIN execution.broker_order o USING (intent_id) WHERE f.account_id = $1 AND f.execution_id = $2
+				AND ($4 NOT IN ('execution_id_taken', 'unknown_intent') OR f.intent_id = $3 OR o.broker_order_id = $6)
 			UNION ALL SELECT FROM execution.unbooked_fill
 				WHERE account_id = $1 AND execution_id = $2 AND intent_id = $3 AND ($4 = 'unreadable' OR why <> 'unreadable'))
 		ON CONFLICT DO NOTHING`,
@@ -303,9 +305,10 @@ func (s *Store) KeepUnbooked(ctx context.Context, u *app.UnbookedFill, at time.T
 	var same bool
 	err = s.db.QueryRow(ctx, `
 		SELECT EXISTS (
-			SELECT FROM execution.fill WHERE account_id = $1 AND execution_id = $2 AND intent_id = $3
+			SELECT FROM execution.fill f JOIN execution.broker_order o USING (intent_id)
+				WHERE f.account_id = $1 AND f.execution_id = $2 AND (f.intent_id = $3 OR o.broker_order_id = $4)
 			UNION ALL SELECT FROM execution.unbooked_fill WHERE account_id = $1 AND execution_id = $2 AND intent_id = $3)`,
-		string(u.Order.Account), string(f.ID), string(i.ID)).Scan(&same)
+		string(u.Order.Account), string(f.ID), string(i.ID), string(u.Order.BrokerID)).Scan(&same)
 	if err != nil {
 		return false, fmt.Errorf("finding the fill: %w", err)
 	}
@@ -365,6 +368,30 @@ func (s *Store) Unreadable(ctx context.Context, fief fiefs.ID) ([]app.UnbookedFi
 	}
 	for i := range out {
 		out[i].Intent.Fief = fief
+	}
+	return out, nil
+}
+
+// unresolved is what makes a row u of unbooked_fill a fill that its fief's books lack.
+const unresolved = `u.why <> 'outside_fief'
+			AND NOT EXISTS (SELECT FROM execution.fill f JOIN execution.broker_order o USING (intent_id) WHERE f.execution_id = u.execution_id
+				AND (f.intent_id = u.intent_id OR (o.broker_order_id = u.broker_order_id AND f.account_id = u.account_id AND o.broker_order_id <> '')))`
+
+// Unresolved reads the names of the fief's kept fills. A report is done once its
+// execution ID is booked for its intent or to the broker's order it named, whatever
+// else of it was wrong; one booked to any other order may be another fill.
+func (s *Store) Unresolved(ctx context.Context, fief fiefs.ID) ([]app.KeptName, error) {
+	rows, err := s.db.Query(ctx, `
+		SELECT DISTINCT u.execution_id, u.intent_id, u.broker_order_id
+		FROM execution.unbooked_fill u
+		WHERE u.fief_id = $1 AND `+unresolved+`
+		ORDER BY u.execution_id, u.intent_id, u.broker_order_id`, string(fief))
+	if err != nil {
+		return nil, fmt.Errorf("listing the kept fills: %w", err)
+	}
+	out, err := pgx.CollectRows(rows, pgx.RowToStructByPos[app.KeptName])
+	if err != nil {
+		return nil, fmt.Errorf("listing the kept fills: %w", err)
 	}
 	return out, nil
 }

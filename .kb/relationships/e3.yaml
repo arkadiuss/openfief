@@ -1357,3 +1357,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-556e056e1bf3
+  - type: covered_by
+    from: SYM-gateway-execution-app-reconciling-gateway-matchone
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T02:40:50.494Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6bdf1bf17e7a
+  - type: implements
+    from: SYM-gateway-execution-app-reconciling-gateway-matchone
+    to: REQ-execution-kept-fill-holds-back
+    created_at: 2026-12-24T02:40:50.621Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ecbfc9b7c586
