@@ -30,7 +30,7 @@
 
 <section class="card" aria-labelledby="passkeys-title">
   <h2 id="passkeys-title">Passkeys</h2>
-  <p class="muted">A passkey works only on the host it was created on. Adding one takes two prompts: your device creates it, then a passkey you already have confirms it. Removing one may ask you to confirm with a passkey, and signs out every session it signed in. Every new passkey also shows up in your <a href="/inbox">Inbox</a>.</p>
+  <p class="muted">A passkey works only on the host it was created on. Adding one takes two prompts: your device creates it, then a passkey you already have confirms it. Removing one may ask you to confirm with a passkey. It signs out every session it signed in, and cancels your unused enrollment links and the invitations it confirmed. Every new passkey also shows up in your <a href="/inbox">Inbox</a>.</p>
   <div class="table"><table>
     <thead><tr><th scope="col">Name</th><th scope="col">Host</th><th scope="col">Created</th><th scope="col">Last used</th><th scope="col">Synced</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
     <tbody>
@@ -73,11 +73,27 @@
     </div>
     <div class="actions"><button type="submit">Create enrollment link</button></div>
   </form>
+  {{if .Links}}
+  <h3 id="links-title">Links nobody used yet</h3>
+  <div class="table"><table aria-labelledby="links-title">
+    <thead><tr><th scope="col">Works on</th><th scope="col">Works until</th><th scope="col">Confirmed with</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
+    <tbody>
+    {{range .Links}}
+    <tr>
+      <td class="mono">{{.Host}}</td><td class="mono">{{.Expires}}</td>
+      <td>{{with .SignedBy}}{{.}}{{else}}not known{{end}}</td>
+      <td><form method="post" action="{{.Cancel}}" class="inline"><button type="submit" class="danger">Cancel link</button></form></td>
+    </tr>
+    {{end}}
+    </tbody>
+  </table></div>
+  <p class="help">Whoever opens one of these can sign in as you. Cancel any you don't recognize.</p>
+  {{end}}
 </section>
 
 <section class="card" aria-labelledby="sessions-title">
   <h2 id="sessions-title">Sessions</h2>
-  <p class="muted">Signs out every browser and device, on every host, this one included. Script tokens keep working: revoke them on the <a href="/access#tokens-title">Access page</a>.</p>
+  <p class="muted">Signs out every browser and device, on every host, this one included, and cancels your unused enrollment links. Viewers' invitations stay. Script tokens keep working: revoke them on the <a href="/access#tokens-title">Access page</a>.</p>
   <form method="post" action="/logout">
     <input type="hidden" name="everywhere" value="yes">
     <div class="actions"><button type="submit" class="danger">Sign out everywhere</button></div>

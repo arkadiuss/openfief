@@ -12,7 +12,14 @@ ALTER TABLE identity.ceremonies ADD CONSTRAINT ceremonies_session_bound
 -- Who issued a code: the command line's one-time link, or the owner in a session. Null on codes from before this
 -- migration, which last a day at most.
 ALTER TABLE identity.enrollment_codes
-    ADD COLUMN issued_by text CHECK (issued_by <> '' AND char_length(issued_by) <= 32);
+    ADD COLUMN issued_by text CHECK (issued_by <> '' AND char_length(issued_by) <= 32),
+    -- The credential of the owner's passkey that signed it, so what it signed ends with it. No foreign key: the code
+    -- outlives the passkey. Null on the command line's.
+    ADD COLUMN signed_by bytea CHECK (octet_length(signed_by) BETWEEN 1 AND 1023);
+
+-- Any unused link can be cancelled now, not only a viewer's invitation (0012).
+ALTER TABLE identity.enrollment_codes DROP CONSTRAINT enrollment_codes_cancel_invite;
+ALTER TABLE identity.enrollment_codes ADD CONSTRAINT enrollment_codes_cancel_unused CHECK (cancelled_at IS NULL OR used_at IS NULL);
 
 -- One row for each passkey the owner gets, written with the passkey, which the attention item that announces it is
 -- raised from. It has no foreign key and outlives the passkey: adding one and removing it again stays visible. The

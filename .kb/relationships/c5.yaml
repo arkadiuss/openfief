@@ -1350,3 +1350,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-39e63aae2600
+  - type: executable_for
+    from: SYM-approval-identity-app-enrollmentlinks-test-testlinkbegunthencancelled
+    to: TEST-identity-unused-links
+    created_at: 2026-12-24T02:08:43.994Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc48373e5737
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-getid
+    to: REQ-identity-unused-links-listed
+    created_at: 2026-12-24T02:36:24.865Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-88d6ec62c52d
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-getid
+    to: TEST-identity-links-api
+    created_at: 2026-12-24T03:02:43.967Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2da06efa6a92

@@ -1651,3 +1651,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ad2f2ea75245
+  - type: covered_by
+    from: SYM-approval-identity-app-passkeys-auth-usepasskey
+    to: TEST-identity-unused-links
+    created_at: 2026-12-24T02:10:42.470Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49cd11bb0824
+  - type: covered_by
+    from: SYM-approval-identity-app-passkeys-auth-usepasskey
+    to: TEST-identity-unused-links-postgres
+    created_at: 2026-12-24T02:10:42.549Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a2a57098a45
+  - type: implements
+    from: SYM-approval-identity-app-passkeys-auth-usepasskey
+    to: REQ-identity-login-with-use
+    created_at: 2026-12-24T02:10:42.615Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86d2b5a280ac

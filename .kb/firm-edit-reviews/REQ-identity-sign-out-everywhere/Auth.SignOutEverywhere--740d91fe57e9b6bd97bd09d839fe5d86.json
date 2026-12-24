@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/app/auth.go",
   "symbol": "Auth.SignOutEverywhere",
   "verdict": "keeps",
-  "note": "Every session is still revoked at once in the first statement of the transaction; now no context that asked for an approval can roll that back, since they are asked only after it committed. Agent's review, not shown to the author.",
+  "note": "It still revokes every session at once, and now also cancels the owner's unused links in the same transaction. Agent's review, not shown to the author.",
   "statementHash": "sha256:d59498317ba4ff0303794934cd9ea4f3bfd5ef84c475c4060e5ebd1ed57f92da",
-  "codeHash": "sha256:b18746440f3656e63924424952e5e6f077f4d4f7a5ecc9c0a253ec0673880006",
-  "startLine": 259,
-  "endLine": 287,
-  "recordedAt": "2026-12-23T22:52:26.252Z"
+  "codeHash": "sha256:b64a47bd6acdc80c1987c945d1896d4663b72f947b534f0298a6cb1a0136f2a6",
+  "startLine": 279,
+  "endLine": 310,
+  "recordedAt": "2026-12-24T02:43:05.363Z"
 }

@@ -195,6 +195,7 @@ func TestReadScopeHidesOwnerActions(t *testing.T) {
 		form("/access/plugins/ghostfolio/grants", "grant=household%3Ahome"),
 		form("/settings/enrollment-links", ""),
 		form("/settings/enrollment-links/issue", ""),
+		form("/settings/enrollment-links/00000000000000a1/cancel", ""),
 		form("/access/invites/issue", ""),
 		request(http.MethodPost, "/settings/passkeys/begin", `{}`),
 	} {

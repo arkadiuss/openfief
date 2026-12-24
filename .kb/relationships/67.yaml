@@ -273,20 +273,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-fb9ab4d2108d
   - type: implements
-    from: SYM-identity-postgres-auth-store-update-passkey-use
-    to: REQ-identity-passkey-ceremonies
-    created_at: 2026-10-28T19:47:31.126Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7f3459609776
-  - type: covered_by
-    from: SYM-identity-postgres-auth-store-update-passkey-use
-    to: TEST-identity-auth-postgres
-    created_at: 2026-10-28T19:47:31.150Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-126a1f83976e
-  - type: implements
     from: SYM-identity-secret-secret-parts
     to: REQ-identity-session-opaque
     created_at: 2026-10-28T19:49:41.980Z
@@ -1581,3 +1567,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-604715883697
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-getcreatedat
+    to: REQ-identity-unused-links-listed
+    created_at: 2026-12-24T02:36:48.285Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-397eb1c14563
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-getcreatedat
+    to: TEST-identity-links-api
+    created_at: 2026-12-24T03:03:01.052Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb4a7666624c

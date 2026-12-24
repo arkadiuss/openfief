@@ -36,7 +36,7 @@ type memAuthStore struct {
 	sessions   map[identity.SessionID]memSession
 	audit      []identity.AuditEntry
 	added      []identity.AddedPasskey
-	// forgetOnUse makes UpdatePasskeyUse find no passkey, as when it was removed
+	// forgetOnUse makes UsePasskey find no passkey, as when it was removed
 	// after its signature was checked.
 	forgetOnUse bool
 	// auditFail, when set, is what AppendAudit returns instead of writing.
@@ -112,18 +112,6 @@ func (m *memAuthStore) Passkeys(context.Context) ([]identity.Passkey, error) {
 	return slices.DeleteFunc(slices.Clone(m.passkeys), func(p identity.Passkey) bool { return !p.DisabledAt.IsZero() }), nil
 }
 
-func (m *memAuthStore) UpdatePasskeyUse(_ context.Context, p *identity.Passkey) error {
-	m.mu.Lock()
-	defer m.mu.Unlock()
-	for i := range m.passkeys {
-		if m.passkeys[i].SameCredential(p) && !m.forgetOnUse {
-			m.passkeys[i].SignCount, m.passkeys[i].BackupState, m.passkeys[i].LastUsedAt = p.SignCount, p.BackupState, p.LastUsedAt
-			return nil
-		}
-	}
-	return app.ErrUnknownPasskey
-}
-
 func (m *memAuthStore) DeletePasskey(_ context.Context, id []byte, at time.Time) error {
 	m.mu.Lock()
 	defer m.mu.Unlock()
@@ -197,7 +185,7 @@ func (m *memAuthStore) UseEnrollmentCode(_ context.Context, id identity.Enrollme
 	return nil
 }
 
-func (m *memAuthStore) PendingInvites(_ context.Context, now time.Time) ([]identity.EnrollmentCode, error) {
+func (m *memAuthStore) PendingCodes(_ context.Context, now time.Time) ([]identity.EnrollmentCode, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	var out []identity.EnrollmentCode
@@ -371,6 +359,19 @@ func (m *memAuthStore) AuditEntries(_ context.Context, f *identity.AuditFilter) 
 		page.Entries = append(page.Entries, m.audit[i])
 	}
 	return page, nil
+}
+
+// storeUse stores p's use, as UsePasskey does.
+func (m *memAuthStore) storeUse(p *identity.Passkey) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	for i := range m.passkeys {
+		if m.passkeys[i].SameCredential(p) && !m.forgetOnUse {
+			m.passkeys[i].SignCount, m.passkeys[i].BackupState, m.passkeys[i].LastUsedAt = p.SignCount, p.BackupState, p.LastUsedAt
+			return nil
+		}
+	}
+	return app.ErrUnknownPasskey
 }
 
 // entries returns the audit log, oldest first.

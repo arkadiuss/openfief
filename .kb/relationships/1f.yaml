@@ -1546,3 +1546,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f9860f2510a9
+  - type: executable_for
+    from: SYM-approval-identity-postgres-invites-test-testpendingcodes
+    to: TEST-identity-unused-links-postgres
+    created_at: 2026-12-24T02:43:00.828Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f44e337c4ba2

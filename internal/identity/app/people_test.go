@@ -85,7 +85,7 @@ func TestViewerEnrolls(t *testing.T) {
 	}
 	f.checkAlice(t, r.Session.Token, pid)
 	want := []string{
-		"owner enrollment_link_issued ok enrollment_code",
+		"owner enrollment_link_issued ok enrollment_code passkey",
 		"enrollment_code enrollment_link_used ok enrollment_code passkey person:" + pid,
 		"enrollment_code person_created ok person:" + pid + " enrollment_code",
 		"enrollment_code passkey_added ok passkey person:" + pid,

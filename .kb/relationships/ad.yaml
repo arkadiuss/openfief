@@ -1749,3 +1749,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d090fe45d1e7
+  - type: covered_by
+    from: SYM-approval-identity-enrollment-enrollmentcode-ownersown
+    to: TEST-identity-unused-links
+    created_at: 2026-12-24T02:07:08.854Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6bd47e3e70e6
+  - type: implements
+    from: SYM-approval-identity-enrollment-enrollmentcode-ownersown
+    to: REQ-identity-unused-links-end
+    created_at: 2026-12-24T02:07:09.045Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b99bf61e578e

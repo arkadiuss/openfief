@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/app/enrollment.go",
   "symbol": "Auth.FinishEnrollmentLink",
   "verdict": "keeps",
-  "note": "A session still issues a one-time link for another allowed host, once it is signed; passkeys stay per host. Agent's review, not shown to the author.",
+  "note": "A session still issues the one-time link for the new host; the code only keeps who signed it. Agent's review, not shown to the author.",
   "statementHash": "sha256:0b021fe24d31725881c4f926d0dcbe7942ae62a2a2ef7626188ff8facfa7636e",
-  "codeHash": "sha256:b0a05d0e4423a78a16ba722f2094d8537337417a7bc862451b66362a9f1191d6",
+  "codeHash": "sha256:d8f826bd1e446f4202bb71431f0010acc3f7e34d172b8f44f5f7bb6e42b5291d",
   "startLine": 257,
-  "endLine": 302,
-  "recordedAt": "2026-12-24T00:34:20.994Z"
+  "endLine": 303,
+  "recordedAt": "2026-12-24T02:43:05.363Z"
 }

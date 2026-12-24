@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/audit.go",
   "symbol": "actionKinds",
   "verdict": "keeps",
-  "note": "The new actions are fixed words, and their entries name the approval and the passkey by ID alone (validateApprovalEntry). Agent's review, not shown to the author.",
+  "note": "What was added is a reference to a passkey by its ID, which is no amount, secret or text. Agent's review, not shown to the author.",
   "statementHash": "sha256:39c118a32c41e7232a23f8070b847ccf1c5cdfa4dbaa78796663a1efa79c133e",
-  "codeHash": "sha256:f02720b6794d2a00f25c8b50af0eea888c3cd25395a6102bd4d60eba61a5c26a",
+  "codeHash": "sha256:60aef7ec45bdf4e35f5dc389449911a15513098515270c5f06c48833a4f5ab81",
   "startLine": 206,
   "endLine": 235,
-  "recordedAt": "2026-12-23T17:59:55.201Z"
+  "recordedAt": "2026-12-24T02:43:05.363Z"
 }

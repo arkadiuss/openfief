@@ -1455,3 +1455,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-337d2720017c
+  - type: covered_by
+    from: SYM-approval-identity-app-enrollmentlinks-auth-pendingcodes
+    to: TEST-identity-unused-links
+    created_at: 2026-12-24T02:10:00.153Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9db7b6e4a00e
+  - type: implements
+    from: SYM-approval-identity-app-enrollmentlinks-auth-pendingcodes
+    to: REQ-identity-unused-links-listed
+    created_at: 2026-12-24T02:10:00.210Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4753cfb52a65

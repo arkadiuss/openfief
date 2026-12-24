@@ -4,10 +4,10 @@
   "sourceFile": "sdk/go/gen/openfief/identity/v1/auth.pb.go",
   "symbol": "file_openfief_identity_v1_auth_proto_init",
   "verdict": "keeps",
-  "note": "auth.proto gains five calls and their messages, additively; the rest of the change is comments. Still a protobuf contract over Connect RPC. Agent's review, not shown to the author.",
+  "note": "Generated from the proto, which gained two calls and a message; no call or field was removed or changed. Agent's review, not shown to the author.",
   "statementHash": "sha256:2f2b0c8cde618cc68530c24b25a4c6187b030163f811b8c48b2c0d11db1f010e",
-  "codeHash": "sha256:65702b9c2d6d042570236fc90c3e9d1a0a5a4a8296ab1638e12e3377910c7e90",
-  "startLine": 6936,
-  "endLine": 6962,
-  "recordedAt": "2026-12-23T21:21:19.385Z"
+  "codeHash": "sha256:f6eb793b4839f3c3c56838865dbec5a8679156a5c3190a5d47f0c35fe3ecb587",
+  "startLine": 7320,
+  "endLine": 7346,
+  "recordedAt": "2026-12-24T02:43:05.363Z"
 }

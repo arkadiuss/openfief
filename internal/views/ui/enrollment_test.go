@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"net/http"
+	"slices"
 	"testing"
 	"time"
 
@@ -16,6 +17,9 @@ import (
 
 // errNotSigned is the fake core's refusal of a signature.
 var errNotSigned = errors.New("your passkey did not confirm this: nothing was issued")
+
+// errNoSuchLink is the fake core's refusal of cancelling a link that is gone.
+var errNoSuchLink = errors.New("no such unused link")
 
 // creationOptions are creation options a browser's virtual authenticator can
 // answer on localhost.
@@ -112,6 +116,32 @@ func (f *fakeAuth) FinishEnrollmentLink(_ context.Context, r *connect.Request[id
 	return connect.NewResponse(resp), nil
 }
 
+func (f *fakeAuth) ListEnrollmentLinks(_ context.Context, r *connect.Request[identityv1.ListEnrollmentLinksRequest]) (*connect.Response[identityv1.ListEnrollmentLinksResponse], error) {
+	if err := f.ownerCall(r.Header(), r.Msg.GetOrigin(), r.Msg.GetSessionToken()); err != nil {
+		return nil, err
+	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if f.noLinks {
+		return nil, codeErr(connect.CodeUnimplemented, nil)
+	}
+	return connect.NewResponse(&identityv1.ListEnrollmentLinksResponse{Links: slices.Clone(f.links)}), nil
+}
+
+func (f *fakeAuth) CancelEnrollmentLink(_ context.Context, r *connect.Request[identityv1.CancelEnrollmentLinkRequest]) (*connect.Response[identityv1.CancelEnrollmentLinkResponse], error) {
+	if err := f.ownerCall(r.Header(), r.Msg.GetOrigin(), r.Msg.GetSessionToken()); err != nil {
+		return nil, err
+	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	left := slices.DeleteFunc(slices.Clone(f.links), func(l *identityv1.PendingLink) bool { return l.GetId() == r.Msg.GetLinkId() })
+	if len(left) == len(f.links) {
+		return nil, codeErr(connect.CodeNotFound, errNoSuchLink)
+	}
+	f.links = left
+	return connect.NewResponse(&identityv1.CancelEnrollmentLinkResponse{}), nil
+}
+
 // linkExpiry is when the fake core's links expire.
 func linkExpiry() *timestamppb.Timestamp {
 	return timestamppb.New(time.Date(2026, 3, 2, 12, 30, 0, 0, time.UTC))
@@ -183,4 +213,47 @@ func TestCreateEnrollmentLink(t *testing.T) {
 	wantStatus(t, rec, http.StatusBadRequest)
 	wantBody(t, rec, "your passkey did not confirm this", "Passkeys")
 	wantNoBody(t, rec, "synthetic-code")
+}
+
+// TestUnusedLinksAreShownAndCancelled checks that the settings list each unused
+// enrollment link with its host, its expiry and the name of the passkey that
+// signed it, that one is cancelled without a passkey check, the core's refusal of
+// one that is gone, and that a core without the list still has its settings.
+func TestUnusedLinksAreShownAndCancelled(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	settings := func() *http.Request { return withSession(request(http.MethodGet, "/settings", ""), ownerSession) }
+	wantNoBody(t, h.serve(t, settings()), "Links nobody used yet")
+	h.auth.locked(func() {
+		h.auth.stale = true
+		h.auth.links = []*identityv1.PendingLink{
+			{Id: "00000000000000a1", TargetOrigin: "https://other.example.com", ExpiresAt: linkExpiry(), SignedBy: "pk1"},
+			{Id: "00000000000000b2", TargetOrigin: "https://third.example.com", ExpiresAt: linkExpiry()},
+		}
+	})
+	rec := h.serve(t, settings())
+	wantStatus(t, rec, http.StatusOK)
+	wantBody(t, rec, "Links nobody used yet", "other.example.com", "third.example.com", "2026-03-02 12:30 UTC", "<td>laptop</td>", "not known",
+		`action="/settings/enrollment-links/00000000000000a1/cancel"`)
+
+	cancel := func() *http.Request {
+		return withSession(form("/settings/enrollment-links/00000000000000a1/cancel", ""), ownerSession)
+	}
+	rec = h.serve(t, cancel())
+	wantStatus(t, rec, http.StatusSeeOther)
+	if got := rec.Header().Get("Location"); got != "/settings#enroll-title" {
+		t.Errorf("Location = %q, want /settings#enroll-title", got)
+	}
+	rec = h.serve(t, settings())
+	wantNoBody(t, rec, "other.example.com")
+	wantBody(t, rec, "third.example.com")
+	rec = h.serve(t, cancel())
+	wantStatus(t, rec, http.StatusNotFound)
+	wantBody(t, rec, "no such unused link")
+
+	h.auth.locked(func() { h.auth.noLinks = true })
+	rec = h.serve(t, settings())
+	wantStatus(t, rec, http.StatusOK)
+	wantBody(t, rec, "laptop")
+	wantNoBody(t, rec, "Links nobody used yet")
 }

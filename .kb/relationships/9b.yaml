@@ -1364,3 +1364,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5349a42f3b43
+  - type: verified_by
+    from: SCEN-identity-login-with-use
+    to: TEST-identity-unused-links
+    created_at: 2026-12-24T02:06:33.471Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7dc49aa197ee
+  - type: verified_by
+    from: SCEN-identity-login-with-use
+    to: TEST-identity-unused-links-postgres
+    created_at: 2026-12-24T02:06:33.675Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4caac1de3e2e

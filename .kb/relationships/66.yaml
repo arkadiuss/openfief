@@ -1231,3 +1231,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-066ede62c94c
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-cancelenrollmentlinkrequest-getorigin
+    to: REQ-identity-unused-links-listed
+    created_at: 2026-12-24T02:39:38.361Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57a935346e4d
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-cancelenrollmentlinkrequest-getorigin
+    to: TEST-identity-links-api
+    created_at: 2026-12-24T03:05:14.217Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86d6658e4b54

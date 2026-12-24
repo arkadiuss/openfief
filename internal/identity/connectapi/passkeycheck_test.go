@@ -15,6 +15,11 @@ import (
 
 func (*sessionStore) SaveCeremony(context.Context, *identity.Ceremony) error { return nil }
 
+// PendingCodes finds none: this store keeps no enrollment codes.
+func (*sessionStore) PendingCodes(context.Context, time.Time) ([]identity.EnrollmentCode, error) {
+	return nil, nil
+}
+
 func (s *sessionStore) RevokeSessions(_ context.Context, at time.Time) (int, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()

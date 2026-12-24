@@ -227,8 +227,11 @@ func issueLink(ctx context.Context, store AuthStore, random io.Reader, c *identi
 // storeLink stores the enrollment code c with its key's hash and the audit
 // entry that actor issued it at now, in one transaction.
 func storeLink(ctx context.Context, store AuthStore, c *identity.EnrollmentCode, keyHash []byte, actor identity.Actor, now time.Time) error {
-	entry, err := identity.NewAuditEntry(now, actor, identity.ActionEnrollmentLinkIssued, identity.OutcomeOK,
-		identity.Ref{Kind: identity.RefEnrollmentCode, ID: string(c.ID)})
+	refs := []identity.Ref{{Kind: identity.RefEnrollmentCode, ID: string(c.ID)}}
+	if by := (&identity.Passkey{CredentialID: c.SignedBy}).ID(); by != "" {
+		refs = append(refs, identity.Ref{Kind: identity.RefPasskey, ID: by})
+	}
+	entry, err := identity.NewAuditEntry(now, actor, identity.ActionEnrollmentLinkIssued, identity.OutcomeOK, refs...)
 	if err != nil {
 		return fmt.Errorf("building an audit entry: %w", err)
 	}

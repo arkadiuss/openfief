@@ -56,19 +56,19 @@ func seedInvites(t *testing.T, store *postgres.Store) seededInvites {
 	return s
 }
 
-// TestPendingInvites checks the query behind the Access page's pending
-// invitations: only a viewer's code not used, not cancelled and not expired is
-// listed, oldest first and without a key hash.
-func TestPendingInvites(t *testing.T) {
+// TestPendingCodes checks the query behind the lists of invitations and links:
+// only a code not used, not cancelled and not expired is listed, a viewer's or
+// not, oldest first.
+func TestPendingCodes(t *testing.T) {
 	t.Parallel()
 	store := postgres.New(newPool(t))
 	s := seedInvites(t, store)
-	got, err := store.PendingInvites(t.Context(), s.now)
+	got, err := store.PendingCodes(t.Context(), s.now)
 	if err != nil {
-		t.Fatalf("PendingInvites: %v", err)
+		t.Fatalf("PendingCodes: %v", err)
 	}
-	if diff := cmp.Diff([]identity.EnrollmentCode{s.alice, s.bob}, got); diff != "" {
-		t.Errorf("PendingInvites (-want +got):\n%s", diff)
+	if diff := cmp.Diff([]identity.EnrollmentCode{s.alice, s.owner, s.bob}, got); diff != "" {
+		t.Errorf("PendingCodes (-want +got):\n%s", diff)
 	}
 }
 
@@ -99,11 +99,11 @@ func TestUseEnrollmentCodeRefusesAnExpiredCode(t *testing.T) {
 }
 
 // wantCancelRefused checks that cancelling a code already cancelled, expired,
-// an owner's link, used or unknown fails as an unknown enrollment code.
+// used or unknown fails as an unknown enrollment code.
 func (s *seededInvites) wantCancelRefused(t *testing.T, store *postgres.Store) {
 	t.Helper()
 	for name, id := range map[string]identity.EnrollmentCodeID{
-		"cancelled already": s.alice.ID, "expired": s.expired.ID, "an owner link": s.owner.ID, "used": s.used.ID, "unknown": "fedcba9876543210",
+		"cancelled already": s.alice.ID, "expired": s.expired.ID, "used": s.used.ID, "unknown": "fedcba9876543210",
 	} {
 		if err := store.CancelEnrollmentCode(t.Context(), id, s.now); !errors.Is(err, app.ErrUnknownEnrollmentCode) {
 			t.Errorf("CancelEnrollmentCode of one %s = %v, want %v", name, err, app.ErrUnknownEnrollmentCode)
@@ -111,8 +111,8 @@ func (s *seededInvites) wantCancelRefused(t *testing.T, store *postgres.Store) {
 	}
 }
 
-// TestCancelEnrollmentCode checks that cancelling cancels only a pending
-// viewer's invitation, once, and that a cancelled code is no longer listed, can
+// TestCancelEnrollmentCode checks that cancelling cancels only a pending code,
+// once, and that a cancelled code is no longer listed, can
 // no longer be used and checks as cancelled.
 func TestCancelEnrollmentCode(t *testing.T) {
 	t.Parallel()
@@ -130,8 +130,8 @@ func TestCancelEnrollmentCode(t *testing.T) {
 	if err != nil || !code.CancelledAt.Equal(s.now) || !errors.Is(code.Check(s.now, localOrigin(t)), identity.ErrEnrollmentCodeCancelled) {
 		t.Errorf("EnrollmentCode after cancelling = %+v, %v, want CancelledAt set and ErrEnrollmentCodeCancelled", code, err)
 	}
-	left, err := store.PendingInvites(ctx, s.now)
-	if err != nil || len(left) != 1 || left[0].ID != s.bob.ID {
-		t.Errorf("PendingInvites after cancelling Alice = %v, %v, want Bob's alone", left, err)
+	left, err := store.PendingCodes(ctx, s.now)
+	if err != nil || len(left) != 2 || left[1].ID != s.bob.ID {
+		t.Errorf("PendingCodes after cancelling Alice = %v, %v, want the owner's and Bob's", left, err)
 	}
 }

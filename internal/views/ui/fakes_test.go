@@ -119,6 +119,10 @@ type fakeAuth struct {
 	// makes it fail as the core does.
 	revokedPeople   []string
 	revokePersonErr error
+	// links are the unused enrollment links, and noLinks makes the core one from
+	// before their list.
+	links   []*identityv1.PendingLink
+	noLinks bool
 	// cancelledInvites are the invitations CancelInvite cancelled, and
 	// cancelInviteErr makes it fail as the core does.
 	cancelledInvites []string

@@ -77,3 +77,27 @@ func (s *authService) FinishEnrollmentLink(ctx context.Context, req *connect.Req
 		Url: link.URL, ExpiresAt: timestamppb.New(link.ExpiresAt), ViewerName: link.ViewerName,
 	}), nil
 }
+
+// ListEnrollmentLinks returns the owner's own links nobody used yet.
+func (s *authService) ListEnrollmentLinks(ctx context.Context, req *connect.Request[identityv1.ListEnrollmentLinksRequest]) (*connect.Response[identityv1.ListEnrollmentLinksResponse], error) {
+	links, err := s.auth.EnrollmentLinks(ctx, req.Msg.GetOrigin(), req.Msg.GetSessionToken())
+	if err != nil {
+		return nil, s.fail(ctx, err)
+	}
+	out := &identityv1.ListEnrollmentLinksResponse{Links: make([]*identityv1.PendingLink, 0, len(links))}
+	for i := range links {
+		out.Links = append(out.Links, &identityv1.PendingLink{
+			Id: string(links[i].ID), TargetOrigin: links[i].Origin.String(), SignedBy: (&identity.Passkey{CredentialID: links[i].SignedBy}).ID(),
+			CreatedAt: timestamppb.New(links[i].CreatedAt), ExpiresAt: timestamppb.New(links[i].ExpiresAt),
+		})
+	}
+	return connect.NewResponse(out), nil
+}
+
+// CancelEnrollmentLink cancels one of them.
+func (s *authService) CancelEnrollmentLink(ctx context.Context, req *connect.Request[identityv1.CancelEnrollmentLinkRequest]) (*connect.Response[identityv1.CancelEnrollmentLinkResponse], error) {
+	if err := s.auth.CancelEnrollmentLink(ctx, req.Msg.GetOrigin(), req.Msg.GetSessionToken(), req.Msg.GetLinkId()); err != nil {
+		return nil, s.fail(ctx, err)
+	}
+	return connect.NewResponse(&identityv1.CancelEnrollmentLinkResponse{}), nil
+}

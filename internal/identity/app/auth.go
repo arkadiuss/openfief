@@ -133,6 +133,9 @@ type Authenticated struct {
 	// Passkey is the credential ID of the passkey that proved it; nil for
 	// another authenticator.
 	Passkey []byte
+	// by is that passkey before and after this use, which is recorded with the
+	// session (issueSession); nil when the use needs no record.
+	by *signer
 }
 
 // Proof is what the browser sends to finish an authentication: the
@@ -167,7 +170,11 @@ func (a *Auth) Login(ctx context.Context, authenticator Authenticator, origin st
 	if err != nil {
 		return NewSession{}, a.refused(ctx, fmt.Errorf("authenticating: %w", err))
 	}
-	return a.issueSession(ctx, &got, o)
+	ns, err := a.issueSession(ctx, &got, o)
+	if err != nil {
+		return NewSession{}, a.refused(ctx, err)
+	}
+	return ns, nil
 }
 
 // Session returns the session of token when it may be used now on origin's
@@ -266,8 +273,9 @@ type SignedOut struct {
 // scope, the owner session of token among them (D-183), and returns how
 // many it revoked. With withdraw it also takes back every approval the owner
 // gave that wasn't used yet (WithdrawApproval), which a session that ends does
-// not. It needs an owner session but no recent passkey check: it only takes
-// ways in away.
+// not. The owner's own unused links that a session issued are cancelled with them
+// (endLinks): each is a way back in. It needs an owner session but no recent
+// passkey check: it only takes ways in away.
 func (a *Auth) SignOutEverywhere(ctx context.Context, origin, token string, withdraw bool) (SignedOut, error) {
 	_, s, err := a.sessionOn(ctx, origin, token, identity.SessionScopeOwner)
 	if err != nil {
@@ -288,7 +296,10 @@ func (a *Auth) SignOutEverywhere(ctx context.Context, origin, token string, with
 				return dropErr
 			}
 		}
-		return a.record(ctx, ownerActor(&s), identity.ActionSignOutEverywhere, identity.OutcomeOK)
+		if recordErr := a.record(ctx, ownerActor(&s), identity.ActionSignOutEverywhere, identity.OutcomeOK); recordErr != nil {
+			return recordErr
+		}
+		return a.endLinks(ctx, &s, nil)
 	})
 	if err != nil {
 		return SignedOut{}, fmt.Errorf("signing out everywhere: %w", err)
@@ -450,7 +461,10 @@ func (d DemoAuthenticator) Authenticate(ctx context.Context, _ identity.Origin, 
 	return Authenticated{Owner: owner, Scope: identity.SessionScopeRead, Authenticator: identity.AuthenticatorDemo}, nil
 }
 
-// issueSession stores a new session for got on o's host.
+// issueSession stores a new session for got on o's host, in one transaction with
+// its audit entry and the use of the passkey that signed it in. So a passkey that
+// was removed since it was checked signs nothing in, and one removed after ends
+// this session too (RemovePasskey).
 func (a *Auth) issueSession(ctx context.Context, got *Authenticated, o identity.Origin) (NewSession, error) {
 	id, err := a.randomHex(identity.IDBytes)
 	if err != nil {
@@ -468,6 +482,11 @@ func (a *Auth) issueSession(ctx context.Context, got *Authenticated, o identity.
 		return NewSession{}, fmt.Errorf("issuing a session: %w", err)
 	}
 	err = within(ctx, a.store, func(ctx context.Context) error {
+		if got.by != nil {
+			if useErr := a.usePasskey(ctx, got.by); useErr != nil {
+				return useErr
+			}
+		}
 		if saveErr := a.store.SaveSession(ctx, &s, identity.HashKey(key)); saveErr != nil {
 			return fmt.Errorf("saving the session: %w", saveErr)
 		}

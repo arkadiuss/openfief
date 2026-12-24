@@ -31,9 +31,9 @@ func (a *Auth) Invites(ctx context.Context, origin, token string) ([]Invite, err
 	if _, _, err := a.sessionOn(ctx, origin, token, identity.SessionScopeOwner); err != nil {
 		return nil, err
 	}
-	codes, err := a.store.PendingInvites(ctx, a.now().UTC())
+	codes, err := a.pendingCodes(ctx, (*identity.EnrollmentCode).Invites)
 	if err != nil {
-		return nil, fmt.Errorf("listing pending invitations: %w", err)
+		return nil, err
 	}
 	out := make([]Invite, 0, len(codes))
 	for i := range codes {
@@ -56,20 +56,7 @@ func (a *Auth) CancelInvite(ctx context.Context, origin, token, id string) error
 	if err != nil {
 		return err
 	}
-	code := identity.EnrollmentCodeID(id)
-	err = within(ctx, a.store, func(ctx context.Context) error {
-		if cancelErr := a.store.CancelEnrollmentCode(ctx, code, a.now().UTC()); cancelErr != nil {
-			return fmt.Errorf("marking the invitation cancelled: %w", cancelErr)
-		}
-		return a.record(ctx, ownerActor(&s), identity.ActionEnrollmentLinkCancelled, identity.OutcomeOK, identity.Ref{Kind: identity.RefEnrollmentCode, ID: id})
-	})
-	if errors.Is(err, ErrUnknownEnrollmentCode) {
-		return fmt.Errorf("%w: no such pending invitation", ErrNotFound)
-	}
-	if err != nil {
-		return fmt.Errorf("cancelling an invitation: %w", err)
-	}
-	return nil
+	return a.cancelPending(ctx, &s, identity.EnrollmentCodeID(id), (*identity.EnrollmentCode).Invites)
 }
 
 // PersonAccess is a person with what they may view and how they sign in

@@ -215,10 +215,11 @@ type PasskeyAuthenticator struct {
 }
 
 // Authenticate implements Authenticator: it verifies the login assertion
-// against the passkeys of origin's host only (D-60), refuses a signature
-// counter that went backwards, and records the passkey's use.
+// against the passkeys of origin's host only (D-60) and refuses a signature
+// counter that went backwards. The passkey's use is recorded with the session it
+// signs in (issueSession), or not at all.
 func (p PasskeyAuthenticator) Authenticate(ctx context.Context, origin identity.Origin, proof Proof) (Authenticated, error) {
-	owner, person, used, err := p.auth.assertPasskey(ctx, origin, identity.CeremonyLogin, proof)
+	owner, person, by, err := p.auth.assertPasskey(ctx, origin, identity.CeremonyLogin, proof)
 	if err != nil {
 		return Authenticated{}, err
 	}
@@ -228,49 +229,62 @@ func (p PasskeyAuthenticator) Authenticate(ctx context.Context, origin identity.
 		scope = identity.SessionScopeRead
 	}
 	return Authenticated{
-		Owner: owner, Person: person.ID, Scope: scope, Authenticator: identity.AuthenticatorPasskey, Passkey: used.CredentialID,
+		Owner: owner, Person: person.ID, Scope: scope, Authenticator: identity.AuthenticatorPasskey, Passkey: by.used.CredentialID, by: by,
 	}, nil
 }
 
 // assertPasskey finishes the ceremony of proof, of kind, on origin: it
-// verifies the assertion against the passkeys of origin's host only (D-60),
-// refuses a signature counter that went backwards, and records the
-// passkey's use. It returns the owner, the person the passkey belongs to and
-// the passkey used. A viewer who was revoked can't sign in: their passkeys are
-// disabled, and are refused here too.
-func (a *Auth) assertPasskey(ctx context.Context, origin identity.Origin, kind identity.CeremonyKind, proof Proof) (identity.Owner, identity.Person, identity.Passkey, error) {
+// verifies the assertion against the passkeys of origin's host only (D-60) and
+// refuses a signature counter that went backwards. It returns the owner, the
+// person the passkey belongs to and the passkey, whose use the caller records in
+// the transaction that stores what it was used for (usePasskey). A viewer who was
+// revoked can't sign in: their passkeys are disabled, and are refused here too.
+func (a *Auth) assertPasskey(ctx context.Context, origin identity.Origin, kind identity.CeremonyKind, proof Proof) (identity.Owner, identity.Person, *signer, error) {
 	c, err := a.takeCeremony(ctx, proof.CeremonyID, kind, origin)
 	if err != nil {
-		return identity.Owner{}, identity.Person{}, identity.Passkey{}, err
+		return identity.Owner{}, identity.Person{}, nil, err
 	}
 	owner, err := a.loginOwner(ctx)
 	if err != nil {
-		return identity.Owner{}, identity.Person{}, identity.Passkey{}, err
+		return identity.Owner{}, identity.Person{}, nil, err
 	}
 	people, err := a.loginPeople(ctx, &owner)
 	if err != nil {
-		return identity.Owner{}, identity.Person{}, identity.Passkey{}, err
+		return identity.Owner{}, identity.Person{}, nil, err
 	}
 	keys, err := a.hostPasskeys(ctx, origin)
 	if err != nil {
-		return identity.Owner{}, identity.Person{}, identity.Passkey{}, err
+		return identity.Owner{}, identity.Person{}, nil, err
 	}
 	got, err := a.ceremonies.FinishLogin(origin, people, keys, c.State, proof.Credential)
 	if err != nil {
-		return identity.Owner{}, identity.Person{}, identity.Passkey{}, fmt.Errorf("%w: %w", ErrAuthenticationFailed, err)
+		return identity.Owner{}, identity.Person{}, nil, fmt.Errorf("%w: %w", ErrAuthenticationFailed, err)
 	}
-	used, err := usedPasskey(keys, origin, &got, a.nowSecond())
+	by, err := a.signedBy(origin, keys, &got)
 	if err != nil {
-		return identity.Owner{}, identity.Person{}, identity.Passkey{}, err
+		return identity.Owner{}, identity.Person{}, nil, err
 	}
-	i := slices.IndexFunc(people, func(p identity.Person) bool { return p.ID == used.Person() && p.Active() })
+	i := slices.IndexFunc(people, func(p identity.Person) bool { return p.ID == by.used.Person() && p.Active() })
 	if i < 0 {
-		return identity.Owner{}, identity.Person{}, identity.Passkey{}, fmt.Errorf("%w: the passkey's person is revoked", ErrAuthenticationFailed)
+		return identity.Owner{}, identity.Person{}, nil, fmt.Errorf("%w: the passkey's person is revoked", ErrAuthenticationFailed)
 	}
-	if err := a.store.UpdatePasskeyUse(ctx, &used); err != nil {
-		return identity.Owner{}, identity.Person{}, identity.Passkey{}, fmt.Errorf("recording a passkey's use: %w", err)
+	return owner, people[i], by, nil
+}
+
+// usePasskey records the use of the passkey by in the transaction ctx carries,
+// and has a removal of it wait for that transaction. One removed, disabled or
+// used since it was read is refused with ErrAuthenticationFailed: so a passkey
+// that is gone opens nothing, and what it opened just before is there for its
+// removal to end.
+func (a *Auth) usePasskey(ctx context.Context, by *signer) error {
+	err := a.store.UsePasskey(ctx, &by.was, &by.used)
+	if errors.Is(err, ErrUnknownPasskey) {
+		return fmt.Errorf("%w: %w", ErrAuthenticationFailed, err)
 	}
-	return owner, people[i], used, nil
+	if err != nil {
+		return fmt.Errorf("recording a passkey's use: %w", err)
+	}
+	return nil
 }
 
 // loginOwner returns the owner a login is for; with no passkey made yet it
@@ -331,7 +345,7 @@ func (a *Auth) FinishPasskeyCheck(ctx context.Context, origin, token, ceremonyID
 	if err != nil {
 		return identity.Session{}, err
 	}
-	_, person, _, assertErr := a.assertPasskey(ctx, o, identity.CeremonyPasskeyCheck, Proof{CeremonyID: ceremonyID, Credential: credential})
+	_, person, by, assertErr := a.assertPasskey(ctx, o, identity.CeremonyPasskeyCheck, Proof{CeremonyID: ceremonyID, Credential: credential})
 	if assertErr != nil {
 		return identity.Session{}, assertErr
 	}
@@ -342,7 +356,13 @@ func (a *Auth) FinishPasskeyCheck(ctx context.Context, origin, token, ceremonyID
 	if err != nil {
 		return identity.Session{}, fmt.Errorf("%w: %w", ErrForbidden, err)
 	}
-	if err := a.store.PasskeyCheckSession(ctx, s.ID, checked.PasskeyCheckedAt); err != nil {
+	err = within(ctx, a.store, func(ctx context.Context) error {
+		if useErr := a.usePasskey(ctx, by); useErr != nil {
+			return useErr
+		}
+		return a.store.PasskeyCheckSession(ctx, s.ID, checked.PasskeyCheckedAt)
+	})
+	if err != nil {
 		return identity.Session{}, fmt.Errorf("recording a passkey check: %w", err)
 	}
 	return checked, nil
@@ -383,8 +403,9 @@ func (a *Auth) Passkeys(ctx context.Context, origin, token string) ([]identity.P
 // RemovePasskey removes the passkey id (Passkey.ID) for an owner session
 // with a passkey check in the last five minutes (D-183), and revokes every
 // session that passkey signed in, so a session opened with a lost or stolen
-// passkey ends with it. It takes back every approval that passkey signed and
-// nothing used yet too (D-276), all in one transaction. The contexts that asked
+// passkey ends with it. It cancels the unused links that passkey, or whoever held
+// it, could have issued to come back in (endLinks), and takes back every approval
+// it signed and nothing used yet (D-276), all in one transaction. The contexts that asked
 // for those let go of what they hold afterwards, and whatever they do, the
 // passkey is gone. The last passkey can't be
 // removed. It reports whether the session of token was among those revoked.
@@ -406,7 +427,10 @@ func (a *Auth) RemovePasskey(ctx context.Context, origin, token, id string) (boo
 		if withdrawn, withdrawErr = a.withdrawSignedWith(ctx, ownerActor(&s), credID); withdrawErr != nil {
 			return withdrawErr
 		}
-		return a.record(ctx, ownerActor(&s), identity.ActionPasskeyRemoved, identity.OutcomeOK, identity.Ref{Kind: identity.RefPasskey, ID: id})
+		if recordErr := a.record(ctx, ownerActor(&s), identity.ActionPasskeyRemoved, identity.OutcomeOK, identity.Ref{Kind: identity.RefPasskey, ID: id}); recordErr != nil {
+			return recordErr
+		}
+		return a.endLinks(ctx, &s, credID)
 	})
 	switch {
 	case errors.Is(err, ErrUnknownPasskey):

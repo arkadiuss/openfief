@@ -4,10 +4,10 @@
   "sourceFile": "sdk/go/gen/openfief/identity/v1/identityv1connect/auth.connect.go",
   "symbol": "AuthServiceClient",
   "verdict": "keeps",
-  "note": "Generated from the merged proto by task proto:gen: protobuf over Connect. Agent's review, not shown to the author.",
+  "note": "Generated from the proto, which gained two calls and a message; no call or field was removed or changed. Agent's review, not shown to the author.",
   "statementHash": "sha256:2f2b0c8cde618cc68530c24b25a4c6187b030163f811b8c48b2c0d11db1f010e",
-  "codeHash": "sha256:e8cc3bf8163a334b5ea8e18ac6a544c0e2639c757fbe7e4184143c917986ef1a",
-  "startLine": 182,
-  "endLine": 341,
-  "recordedAt": "2026-12-24T00:34:20.994Z"
+  "codeHash": "sha256:ec57289f3c2af5d860292fbc11db906f7389c6e8a87c9cdfbe5a1e75aeace676",
+  "startLine": 188,
+  "endLine": 361,
+  "recordedAt": "2026-12-24T02:43:05.363Z"
 }

@@ -1322,3 +1322,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-499943876070
+  - type: covered_by
+    from: SYM-approval-identity-postgres-auth-scancode
+    to: TEST-identity-unused-links-postgres
+    created_at: 2026-12-24T02:11:03.712Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8cea95159626
+  - type: implements
+    from: SYM-approval-identity-postgres-auth-scancode
+    to: REQ-identity-unused-links-end
+    created_at: 2026-12-24T02:11:03.833Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8370693624e

@@ -916,3 +916,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2157eae47b79
+  - type: covered_by
+    from: SYM-approval-identity-connectapi-enrollment-authservice-cancelenrollmentlink
+    to: TEST-identity-unused-links
+    created_at: 2026-12-24T02:13:11.748Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-461373a28472
+  - type: implements
+    from: SYM-approval-identity-connectapi-enrollment-authservice-cancelenrollmentlink
+    to: REQ-identity-unused-links-listed
+    created_at: 2026-12-24T02:13:11.790Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b448e9a2e0e6

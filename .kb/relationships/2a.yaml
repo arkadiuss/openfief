@@ -1434,3 +1434,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1cc52f45083d
+  - type: verified_by
+    from: SCEN-identity-unused-links-end
+    to: TEST-identity-unused-links
+    created_at: 2026-12-24T02:06:30.977Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3872db6c67db
+  - type: verified_by
+    from: SCEN-identity-unused-links-end
+    to: TEST-identity-unused-links-postgres
+    created_at: 2026-12-24T02:06:31.107Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8c2032350f7
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-cancelenrollmentlinkrequest-string
+    to: REQ-identity-unused-links-listed
+    created_at: 2026-12-24T02:38:53.779Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-365969ebb0d9
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-cancelenrollmentlinkrequest-string
+    to: TEST-identity-links-api
+    created_at: 2026-12-24T03:04:40.107Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4aab963790e

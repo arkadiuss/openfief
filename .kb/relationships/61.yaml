@@ -1028,13 +1028,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4dc3bd682221
-  - type: executable_for
-    from: SYM-invites-internal-identity-connectapi-invites_test-invitestore-pendinginvites
-    to: TEST-identity-invites-connectapi
-    created_at: 2026-11-13T23:32:31.481Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8745dddd50ba
   - type: implements
     from: SYM-audit-internal-views-ui-audit-auditrow
     to: REQ-ui-audit-log-page
@@ -1385,3 +1378,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a3a003d635e2
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-gettargetorigin
+    to: REQ-identity-unused-links-listed
+    created_at: 2026-12-24T02:36:35.949Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-422a42ac6af8
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-gettargetorigin
+    to: TEST-identity-links-api
+    created_at: 2026-12-24T03:02:51.442Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36b379c408d5

@@ -1245,3 +1245,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a2578a310e2b
+  - type: covered_by
+    from: SYM-approval-views-ui-enrollment-linkrow
+    to: TEST-ui-unused-links
+    created_at: 2026-12-24T02:13:41.267Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c5bf49efb11
+  - type: implements
+    from: SYM-approval-views-ui-enrollment-linkrow
+    to: REQ-identity-unused-links-listed
+    created_at: 2026-12-24T02:13:41.364Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c555de135ec

@@ -286,6 +286,7 @@ func (a *Auth) FinishEnrollmentLink(ctx context.Context, origin, token, ceremony
 	if err != nil {
 		return EnrollmentLink{}, err
 	}
+	code.SignedBy = by.used.CredentialID
 	var out EnrollmentLink
 	err = within(ctx, a.store, func(ctx context.Context) error {
 		if useErr := a.useSigner(ctx, &s, by); useErr != nil {

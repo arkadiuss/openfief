@@ -63,9 +63,9 @@ func TestAuditTrail(t *testing.T) {
 		"owner sign_in ok session",
 		"owner script_token_created ok script_token",
 		"owner script_token_revoked ok script_token",
-		"owner enrollment_link_issued ok enrollment_code",
+		"owner enrollment_link_issued ok enrollment_code passkey",
 		"owner sign_out ok session",
-		"owner sign_out_everywhere ok",
+		"owner sign_out_everywhere ok", "owner enrollment_link_cancelled ok enrollment_code",
 	}
 	if diff := cmp.Diff(want, f.trail()); diff != "" {
 		t.Errorf("audit trail (-want +got):\n%s", diff)

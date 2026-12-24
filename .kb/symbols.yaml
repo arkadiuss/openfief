@@ -48893,16 +48893,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-identity-auth-app
-  - id: SYM-identity-app-authstore-test-mem-auth-store-update-passkey-use
-    title: memAuthStore.UpdatePasskeyUse
-    sourceFile: internal/identity/app/authstore_test.go
-    status: active
-    origin:
-      kind: agent
-      recorded_at: 2026-10-28T19:36:09.424Z
-    relationships:
-      - type: executable_for
-        target: TEST-identity-auth-app
   - id: SYM-identity-app-authstore-test-mem-auth-store-delete-passkey
     title: memAuthStore.DeletePasskey
     sourceFile: internal/identity/app/authstore_test.go
@@ -50819,19 +50809,6 @@ symbols:
     origin:
       kind: agent
       recorded_at: 2026-10-28T19:47:25.745Z
-    relationships:
-      - type: covered_by
-        target: TEST-identity-auth-postgres
-      - type: implements
-        target: REQ-identity-passkey-ceremonies
-  - id: SYM-identity-postgres-auth-store-update-passkey-use
-    title: Store.UpdatePasskeyUse
-    sourceFile: internal/identity/postgres/auth.go
-    status: active
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      recorded_at: 2026-10-28T19:47:30.005Z
     relationships:
       - type: covered_by
         target: TEST-identity-auth-postgres
@@ -53750,6 +53727,8 @@ symbols:
         target: TEST-ui-enrollment
       - type: executable_for
         target: TEST-ui-settings
+      - type: executable_for
+        target: TEST-ui-unused-links
   - id: SYM-uiplugin-test-manifest
     title: TestManifest
     sourceFile: plugins/ui/main_test.go
@@ -174368,8 +174347,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-identity-audit-app
+      - type: covered_by
+        target: TEST-identity-unused-links-postgres
       - type: implements
         target: REQ-identity-audit-every-change
+      - type: implements
+        target: REQ-identity-unused-links-end
   - id: SYM-audit-identity-postgres-audit-test-authed-owner-actions
     title: authed.ownerActions
     status: active
@@ -205801,17 +205784,6 @@ symbols:
         target: REQ-maintainer-apply-dismiss-owner-audited
       - type: implements
         target: REQ-maintainer-note-readers
-  - id: SYM-invites-internal-identity-app-authstore_test-memauthstore-pendinginvites
-    title: memAuthStore.PendingInvites
-    status: active
-    sourceFile: internal/identity/app/authstore_test.go
-    origin:
-      kind: agent
-      ref: 'author answers of 2026-11-13 recorded in the S7 task brief (S6c): invitations, Inbox and Plugins pages of a viewer'
-      recorded_at: 2026-11-13T23:30:00.000Z
-    relationships:
-      - type: executable_for
-        target: TEST-identity-invites-app
   - id: SYM-invites-internal-identity-app-authstore_test-memauthstore-cancelenrollmentcode
     title: memAuthStore.CancelEnrollmentCode
     status: active
@@ -205944,17 +205916,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-identity-invites-connectapi
-  - id: SYM-invites-internal-identity-connectapi-invites_test-invitestore-pendinginvites
-    title: inviteStore.PendingInvites
-    status: active
-    sourceFile: internal/identity/connectapi/invites_test.go
-    origin:
-      kind: agent
-      ref: 'author answers of 2026-11-13 recorded in the S7 task brief (S6c): invitations, Inbox and Plugins pages of a viewer'
-      recorded_at: 2026-11-13T23:30:00.000Z
-    relationships:
-      - type: executable_for
-        target: TEST-identity-invites-connectapi
   - id: SYM-invites-internal-identity-connectapi-invites_test-invitestore-cancelenrollmentcode
     title: inviteStore.CancelEnrollmentCode
     status: active
@@ -206065,20 +206026,6 @@ symbols:
         target: REQ-identity-invite-cancel
   - id: SYM-invites-internal-identity-postgres-auth-viewerinvite
     title: viewerInvite
-    status: active
-    sourceFile: internal/identity/postgres/auth.go
-    origin:
-      kind: agent
-      ref: 'author answers of 2026-11-13 recorded in the S7 task brief (S6c): invitations, Inbox and Plugins pages of a viewer'
-      recorded_at: 2026-11-13T23:30:00.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-identity-invites-postgres
-      - type: implements
-        target: REQ-identity-invite-cancel
-  - id: SYM-invites-internal-identity-postgres-auth-store-pendinginvites
-    title: Store.PendingInvites
     status: active
     sourceFile: internal/identity/postgres/auth.go
     origin:
@@ -206899,17 +206846,6 @@ symbols:
         target: TEST-identity-invites-postgres
   - id: SYM-invites-internal-identity-postgres-invites_test-seedinvites
     title: seedInvites
-    status: active
-    sourceFile: internal/identity/postgres/invites_test.go
-    origin:
-      kind: agent
-      ref: 'author answers of 2026-11-13 recorded in the S7 task brief (S6c): invitations, Inbox and Plugins pages of a viewer'
-      recorded_at: 2026-11-13T23:30:00.000Z
-    relationships:
-      - type: executable_for
-        target: TEST-identity-invites-postgres
-  - id: SYM-invites-internal-identity-postgres-invites_test-testpendinginvites
-    title: TestPendingInvites
     status: active
     sourceFile: internal/identity/postgres/invites_test.go
     origin:
@@ -286339,6 +286275,8 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-ui-enrollment
+      - type: executable_for
+        target: TEST-ui-unused-links
   - id: SYM-enrolsig-internal-views-ui-enrollment-test-fakeauth-finishenrollmentlink
     title: fakeAuth.FinishEnrollmentLink
     status: active
@@ -286350,6 +286288,8 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-ui-enrollment
+      - type: executable_for
+        target: TEST-ui-unused-links
   - id: SYM-enrolsig-internal-views-ui-enrollment-test-linkexpiry
     title: linkExpiry
     status: active
@@ -290438,3 +290378,1227 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-budget-ledger
+  - id: SYM-approval-identity-enrollment-enrollmentcode-invites
+    title: EnrollmentCode.Invites
+    status: active
+    sourceFile: internal/identity/enrollment.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:06:49.429Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-unused-links
+      - type: implements
+        target: REQ-identity-unused-links-end
+  - id: SYM-approval-identity-enrollment-enrollmentcode-ownersown
+    title: EnrollmentCode.OwnersOwn
+    status: active
+    sourceFile: internal/identity/enrollment.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:07:00.354Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-unused-links
+      - type: implements
+        target: REQ-identity-unused-links-end
+  - id: SYM-approval-identity-enrollment-enrollmentcode-endswith
+    title: EnrollmentCode.EndsWith
+    status: active
+    sourceFile: internal/identity/enrollment.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:07:16.316Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-unused-links
+      - type: implements
+        target: REQ-identity-unused-links-end
+  - id: SYM-approval-identity-enrollmentlinks-test-testlinksthatendwithapasskey
+    title: TestLinksThatEndWithAPasskey
+    status: active
+    sourceFile: internal/identity/enrollmentlinks_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:07:30.369Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-unused-links
+  - id: SYM-approval-identity-app-enrollmentlinks-test-issuedlinks
+    title: issuedLinks
+    status: active
+    sourceFile: internal/identity/app/enrollmentlinks_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:07:39.641Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-unused-links
+  - id: SYM-approval-identity-app-enrollmentlinks-test-linksof
+    title: linksOf
+    status: active
+    sourceFile: internal/identity/app/enrollmentlinks_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:07:51.651Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-unused-links
+  - id: SYM-approval-identity-app-enrollmentlinks-test-authfixture-issued
+    title: authFixture.issued
+    status: active
+    sourceFile: internal/identity/app/enrollmentlinks_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:08:00.960Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-unused-links
+  - id: SYM-approval-identity-app-enrollmentlinks-test-authfixture-wantcancelled
+    title: authFixture.wantCancelled
+    status: active
+    sourceFile: internal/identity/app/enrollmentlinks_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:08:10.152Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-unused-links
+  - id: SYM-approval-identity-app-enrollmentlinks-test-testshuttingoutendsunusedlinks
+    title: TestShuttingOutEndsUnusedLinks
+    status: active
+    sourceFile: internal/identity/app/enrollmentlinks_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:08:20.158Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-unused-links
+  - id: SYM-approval-identity-app-enrollmentlinks-test-testshuttingoutwithoutitsentries
+    title: TestShuttingOutWithoutItsEntries
+    status: active
+    sourceFile: internal/identity/app/enrollmentlinks_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:08:28.203Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-unused-links
+  - id: SYM-approval-identity-app-enrollmentlinks-test-testlinkbegunthencancelled
+    title: TestLinkBegunThenCancelled
+    status: active
+    sourceFile: internal/identity/app/enrollmentlinks_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:08:38.214Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-unused-links
+  - id: SYM-approval-identity-app-enrollmentlinks-test-testlistandcancellinks
+    title: TestListAndCancelLinks
+    status: active
+    sourceFile: internal/identity/app/enrollmentlinks_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:08:48.479Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-unused-links
+  - id: SYM-approval-identity-app-enrollmentlinks-test-testissuedlinknamesitssigner
+    title: TestIssuedLinkNamesItsSigner
+    status: active
+    sourceFile: internal/identity/app/enrollmentlinks_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:08:59.565Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-unused-links
+  - id: SYM-approval-identity-app-enrollmentlinks-test-testremovedpasskeyopensnothing
+    title: TestRemovedPasskeyOpensNothing
+    status: active
+    sourceFile: internal/identity/app/enrollmentlinks_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:09:10.645Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-unused-links
+  - id: SYM-approval-identity-app-enrollmentlinks-test-testfailedloginusesnopasskey
+    title: TestFailedLoginUsesNoPasskey
+    status: active
+    sourceFile: internal/identity/app/enrollmentlinks_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:09:21.543Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-unused-links
+  - id: SYM-approval-identity-app-enrollmentlinks-auth-enrollmentlinks
+    title: Auth.EnrollmentLinks
+    status: active
+    sourceFile: internal/identity/app/enrollmentlinks.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:09:33.555Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-unused-links
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-identity-app-enrollmentlinks-auth-cancelenrollmentlink
+    title: Auth.CancelEnrollmentLink
+    status: active
+    sourceFile: internal/identity/app/enrollmentlinks.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:09:47.305Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-unused-links
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-identity-app-enrollmentlinks-auth-pendingcodes
+    title: Auth.pendingCodes
+    status: active
+    sourceFile: internal/identity/app/enrollmentlinks.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:09:55.932Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-unused-links
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-identity-app-enrollmentlinks-auth-cancelpending
+    title: Auth.cancelPending
+    status: active
+    sourceFile: internal/identity/app/enrollmentlinks.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:10:03.663Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-unused-links
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-identity-app-enrollmentlinks-auth-cancelcode
+    title: Auth.cancelCode
+    status: active
+    sourceFile: internal/identity/app/enrollmentlinks.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:10:13.035Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-unused-links
+      - type: implements
+        target: REQ-identity-unused-links-end
+  - id: SYM-approval-identity-app-enrollmentlinks-auth-endlinks
+    title: Auth.endLinks
+    status: active
+    sourceFile: internal/identity/app/enrollmentlinks.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:10:23.569Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-unused-links
+      - type: implements
+        target: REQ-identity-unused-links-end
+  - id: SYM-approval-identity-app-passkeys-auth-usepasskey
+    title: Auth.usePasskey
+    status: active
+    sourceFile: internal/identity/app/passkeys.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:10:36.695Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-unused-links
+      - type: covered_by
+        target: TEST-identity-unused-links-postgres
+      - type: implements
+        target: REQ-identity-login-with-use
+  - id: SYM-approval-identity-postgres-auth-scancode
+    title: scanCode
+    status: active
+    sourceFile: internal/identity/postgres/auth.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:10:57.843Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-unused-links-postgres
+      - type: implements
+        target: REQ-identity-unused-links-end
+  - id: SYM-approval-identity-postgres-auth-store-pendingcodes
+    title: Store.PendingCodes
+    status: active
+    sourceFile: internal/identity/postgres/auth.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:11:06.883Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-unused-links-postgres
+      - type: implements
+        target: REQ-identity-unused-links-end
+  - id: SYM-approval-identity-postgres-auth-store-usecode
+    title: Store.useCode
+    status: active
+    sourceFile: internal/identity/postgres/auth.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:11:13.913Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-unused-links-postgres
+      - type: implements
+        target: REQ-identity-unused-links-end
+  - id: SYM-approval-identity-postgres-enrollmentlinks-test-approvalworld-secondkey
+    title: approvalWorld.secondKey
+    status: active
+    sourceFile: internal/identity/postgres/enrollmentlinks_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:11:27.038Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-unused-links-postgres
+  - id: SYM-approval-identity-postgres-enrollmentlinks-test-approvalworld-pending
+    title: approvalWorld.pending
+    status: active
+    sourceFile: internal/identity/postgres/enrollmentlinks_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:11:42.888Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-unused-links-postgres
+  - id: SYM-approval-identity-postgres-enrollmentlinks-test-shutouts
+    title: shutOuts
+    status: active
+    sourceFile: internal/identity/postgres/enrollmentlinks_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:11:51.141Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-unused-links-postgres
+  - id: SYM-approval-identity-postgres-enrollmentlinks-test-testlinkissuedasitspasskeygoes
+    title: TestLinkIssuedAsItsPasskeyGoes
+    status: active
+    sourceFile: internal/identity/postgres/enrollmentlinks_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:12:00.302Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-unused-links-postgres
+  - id: SYM-approval-identity-postgres-enrollmentlinks-test-testloginasitspasskeygoes
+    title: TestLoginAsItsPasskeyGoes
+    status: active
+    sourceFile: internal/identity/postgres/enrollmentlinks_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:12:10.104Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-unused-links-postgres
+  - id: SYM-approval-identity-postgres-enrollmentlinks-test-testlinkusedasapasskeygoes
+    title: TestLinkUsedAsAPasskeyGoes
+    status: active
+    sourceFile: internal/identity/postgres/enrollmentlinks_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:12:22.169Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-unused-links-postgres
+  - id: SYM-approval-identity-postgres-enrollmentlinks-test-testlinkstoredwithitssigner
+    title: TestLinkStoredWithItsSigner
+    status: active
+    sourceFile: internal/identity/postgres/enrollmentlinks_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:12:33.297Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-unused-links-postgres
+  - id: SYM-approval-identity-app-authstore-test-memauthstore-pendingcodes
+    title: memAuthStore.PendingCodes
+    status: active
+    sourceFile: internal/identity/app/authstore_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:12:45.298Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-unused-links-postgres
+  - id: SYM-approval-identity-connectapi-enrollment-authservice-listenrollmentlinks
+    title: authService.ListEnrollmentLinks
+    status: active
+    sourceFile: internal/identity/connectapi/enrollment.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:12:56.328Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-identity-connectapi-enrollment-authservice-cancelenrollmentlink
+    title: authService.CancelEnrollmentLink
+    status: active
+    sourceFile: internal/identity/connectapi/enrollment.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:13:07.408Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-unused-links
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-identity-connectapi-enrollment-test-testlistandcancellinksoverconnect
+    title: TestListAndCancelLinksOverConnect
+    status: active
+    sourceFile: internal/identity/connectapi/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:13:15.266Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-links-api
+  - id: SYM-approval-views-ui-enrollment-hostof
+    title: hostOf
+    status: active
+    sourceFile: internal/views/ui/enrollment.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:13:23.440Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-unused-links
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-views-ui-enrollment-linkrow
+    title: linkRow
+    status: active
+    sourceFile: internal/views/ui/enrollment.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:13:35.156Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-unused-links
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-views-ui-enrollment-server-loadsignins
+    title: server.loadSignIns
+    status: active
+    sourceFile: internal/views/ui/enrollment.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:13:46.424Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-unused-links
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-views-ui-enrollment-server-cancelenrollmentlink
+    title: server.cancelEnrollmentLink
+    status: active
+    sourceFile: internal/views/ui/enrollment.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:13:58.935Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-unused-links
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-views-ui-enrollment-test-fakeauth-listenrollmentlinks
+    title: fakeAuth.ListEnrollmentLinks
+    status: active
+    sourceFile: internal/views/ui/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:14:28.494Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-unused-links
+  - id: SYM-approval-views-ui-enrollment-test-fakeauth-cancelenrollmentlink
+    title: fakeAuth.CancelEnrollmentLink
+    status: active
+    sourceFile: internal/views/ui/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:14:37.234Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-unused-links
+  - id: SYM-approval-views-ui-enrollment-test-testunusedlinksareshownandcancelled
+    title: TestUnusedLinksAreShownAndCancelled
+    status: active
+    sourceFile: internal/views/ui/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:14:58.927Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-unused-links
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-listenrollmentlinksrequest
+    title: ListEnrollmentLinksRequest
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:33:38.615Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-listenrollmentlinksrequest-reset
+    title: ListEnrollmentLinksRequest.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:33:50.399Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-listenrollmentlinksrequest-string
+    title: ListEnrollmentLinksRequest.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:34:02.523Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-listenrollmentlinksrequest-protomessage
+    title: ListEnrollmentLinksRequest.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:34:15.097Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-listenrollmentlinksrequest-protoreflect
+    title: ListEnrollmentLinksRequest.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:34:26.841Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-listenrollmentlinksrequest-descriptor
+    title: ListEnrollmentLinksRequest.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:34:38.353Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-listenrollmentlinksrequest-getorigin
+    title: ListEnrollmentLinksRequest.GetOrigin
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:34:45.794Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-listenrollmentlinksrequest-getsessiontoken
+    title: ListEnrollmentLinksRequest.GetSessionToken
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:34:54.024Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink
+    title: PendingLink
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:35:05.357Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-reset
+    title: PendingLink.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:35:18.132Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-string
+    title: PendingLink.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:35:32.170Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-protomessage
+    title: PendingLink.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:35:42.764Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-protoreflect
+    title: PendingLink.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:35:51.602Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-descriptor
+    title: PendingLink.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:36:04.351Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-getid
+    title: PendingLink.GetId
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:36:17.098Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-gettargetorigin
+    title: PendingLink.GetTargetOrigin
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:36:29.995Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-getcreatedat
+    title: PendingLink.GetCreatedAt
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:36:41.726Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-getexpiresat
+    title: PendingLink.GetExpiresAt
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:36:52.076Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-getsignedby
+    title: PendingLink.GetSignedBy
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:36:58.543Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-listenrollmentlinksresponse
+    title: ListEnrollmentLinksResponse
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:37:10.902Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-listenrollmentlinksresponse-reset
+    title: ListEnrollmentLinksResponse.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:37:25.065Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-listenrollmentlinksresponse-string
+    title: ListEnrollmentLinksResponse.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:37:39.554Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-listenrollmentlinksresponse-protomessage
+    title: ListEnrollmentLinksResponse.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:37:52.487Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-listenrollmentlinksresponse-protoreflect
+    title: ListEnrollmentLinksResponse.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:38:02.332Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-listenrollmentlinksresponse-descriptor
+    title: ListEnrollmentLinksResponse.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:38:10.136Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-listenrollmentlinksresponse-getlinks
+    title: ListEnrollmentLinksResponse.GetLinks
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:38:17.983Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-cancelenrollmentlinkrequest
+    title: CancelEnrollmentLinkRequest
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:38:26.805Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-cancelenrollmentlinkrequest-reset
+    title: CancelEnrollmentLinkRequest.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:38:39.238Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-cancelenrollmentlinkrequest-string
+    title: CancelEnrollmentLinkRequest.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:38:49.079Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-cancelenrollmentlinkrequest-protomessage
+    title: CancelEnrollmentLinkRequest.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:38:57.855Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-cancelenrollmentlinkrequest-protoreflect
+    title: CancelEnrollmentLinkRequest.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:39:06.587Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-cancelenrollmentlinkrequest-descriptor
+    title: CancelEnrollmentLinkRequest.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:39:18.134Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-cancelenrollmentlinkrequest-getorigin
+    title: CancelEnrollmentLinkRequest.GetOrigin
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:39:32.186Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-cancelenrollmentlinkrequest-getsessiontoken
+    title: CancelEnrollmentLinkRequest.GetSessionToken
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:39:41.949Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-cancelenrollmentlinkrequest-getlinkid
+    title: CancelEnrollmentLinkRequest.GetLinkId
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:39:51.254Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-cancelenrollmentlinkresponse
+    title: CancelEnrollmentLinkResponse
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:40:04.728Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-cancelenrollmentlinkresponse-reset
+    title: CancelEnrollmentLinkResponse.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:40:15.648Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-cancelenrollmentlinkresponse-string
+    title: CancelEnrollmentLinkResponse.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:40:29.192Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-cancelenrollmentlinkresponse-protomessage
+    title: CancelEnrollmentLinkResponse.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:40:43.615Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-cancelenrollmentlinkresponse-protoreflect
+    title: CancelEnrollmentLinkResponse.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:40:54.747Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-cancelenrollmentlinkresponse-descriptor
+    title: CancelEnrollmentLinkResponse.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:41:09.267Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-auth.connect-authserviceclient-listenrollmentlinks
+    title: authServiceClient.ListEnrollmentLinks
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/auth.connect.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:41:23.366Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-auth.connect-authserviceclient-cancelenrollmentlink
+    title: authServiceClient.CancelEnrollmentLink
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/auth.connect.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:41:33.039Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-auth.connect-unimplementedauthservicehandler-listenrollmentlinks
+    title: UnimplementedAuthServiceHandler.ListEnrollmentLinks
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/auth.connect.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:41:41.196Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-auth.connect-unimplementedauthservicehandler-cancelenrollmentlink
+    title: UnimplementedAuthServiceHandler.CancelEnrollmentLink
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/auth.connect.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:41:55.147Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-links-api
+      - type: implements
+        target: REQ-identity-unused-links-listed
+  - id: SYM-approval-identity-app-authstore-test-memauthstore-storeuse
+    title: memAuthStore.storeUse
+    status: active
+    sourceFile: internal/identity/app/authstore_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:42:08.625Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-unused-links
+  - id: SYM-approval-identity-connectapi-invites-test-invitestore-enrollmentcode
+    title: inviteStore.EnrollmentCode
+    status: active
+    sourceFile: internal/identity/connectapi/invites_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:42:20.915Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-links-api
+  - id: SYM-approval-identity-connectapi-invites-test-invitestore-pendingcodes
+    title: inviteStore.PendingCodes
+    status: active
+    sourceFile: internal/identity/connectapi/invites_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:42:33.253Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-links-api
+  - id: SYM-approval-identity-connectapi-passkeycheck-test-sessionstore-pendingcodes
+    title: sessionStore.PendingCodes
+    status: active
+    sourceFile: internal/identity/connectapi/passkeycheck_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:42:45.574Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-links-api
+  - id: SYM-approval-identity-postgres-invites-test-testpendingcodes
+    title: TestPendingCodes
+    status: active
+    sourceFile: internal/identity/postgres/invites_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T02:42:55.720Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-unused-links-postgres

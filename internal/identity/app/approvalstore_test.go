@@ -183,7 +183,7 @@ func (m *memAuthStore) UsePasskey(ctx context.Context, was, used *identity.Passk
 	if !slices.ContainsFunc(keys, func(k identity.Passkey) bool { return k.SameCredential(was) && k.SignCount == was.SignCount }) {
 		return app.ErrUnknownPasskey
 	}
-	return m.UpdatePasskeyUse(ctx, used)
+	return m.storeUse(used)
 }
 
 func (m *memAuthStore) HoldSession(ctx context.Context, id identity.SessionID) error {

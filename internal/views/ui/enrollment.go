@@ -17,6 +17,8 @@ import (
 const (
 	issueLinkPath   = "/settings/enrollment-links/issue"
 	issueInvitePath = accessPath + "/invites/issue"
+	// linkTime is how the pages write when a link stops working.
+	linkTime = "2006-01-02 15:04 MST"
 )
 
 // The fields of the form that issues a signed link.
@@ -43,8 +45,7 @@ type linkToSign struct {
 	Options    string
 	// Action is the path the signature is posted to.
 	Action string
-	// Host is where the link works, and Expires until when, as
-	// "2006-01-02 15:04 MST".
+	// Host is where the link works, and Expires until when, as linkTime.
 	Host    string
 	Expires string
 	// Viewer is who it invites, and Holds what they start with, in words; both
@@ -56,14 +57,73 @@ type linkToSign struct {
 // newLinkToSign returns what the page shows of the link of resp, to post to
 // action once it is signed.
 func newLinkToSign(resp *identityv1.BeginEnrollmentLinkResponse, action string) *linkToSign {
-	host := resp.GetTargetOrigin()
-	if u, err := url.Parse(host); err == nil && u.Host != "" {
-		host = u.Host
-	}
 	return &linkToSign{
 		CeremonyID: resp.GetCeremonyId(), Options: resp.GetOptionsJson(), Action: action,
-		Host: host, Expires: resp.GetLinkExpiresAt().AsTime().UTC().Format("2006-01-02 15:04 MST"),
+		Host: hostOf(resp.GetTargetOrigin()), Expires: resp.GetLinkExpiresAt().AsTime().UTC().Format(linkTime),
 	}
+}
+
+// hostOf returns the host of origin, or origin when it has none.
+func hostOf(origin string) string {
+	if u, err := url.Parse(origin); err == nil && u.Host != "" {
+		return u.Host
+	}
+	return origin
+}
+
+// linkRow is an enrollment link nobody used yet, as the settings list it.
+type linkRow struct {
+	// Host is where it works, and Expires until when, as linkTime.
+	Host    string
+	Expires string
+	// SignedBy is the name of the passkey that signed it; empty when the core
+	// doesn't know it or it is gone.
+	SignedBy string
+	// Cancel is the path the cancel form posts to.
+	Cancel string
+}
+
+// loadSignIns loads the owner's passkeys and unused enrollment links into data,
+// or returns which call failed. A core from before the links' list has none to
+// show.
+func (s *server) loadSignIns(r *http.Request, sess session, data *settingsData) (string, error) {
+	keys, err := s.auth.ListPasskeys(r.Context(), connect.NewRequest(&identityv1.ListPasskeysRequest{Origin: sess.Origin, SessionToken: sess.Token}))
+	if err != nil {
+		return "ListPasskeys", err //nolint:wrapcheck // the caller reads the core's code
+	}
+	data.Passkeys = keys.Msg.GetPasskeys()
+	links, err := s.auth.ListEnrollmentLinks(r.Context(), connect.NewRequest(&identityv1.ListEnrollmentLinksRequest{Origin: sess.Origin, SessionToken: sess.Token}))
+	if connect.CodeOf(err) == connect.CodeUnimplemented {
+		return "", nil
+	}
+	if err != nil {
+		return "ListEnrollmentLinks", err //nolint:wrapcheck // the caller reads the core's code
+	}
+	names := map[string]string{}
+	for _, k := range data.Passkeys {
+		names[k.GetId()] = k.GetName()
+	}
+	for _, l := range links.Msg.GetLinks() {
+		data.Links = append(data.Links, linkRow{
+			Host: hostOf(l.GetTargetOrigin()), Expires: l.GetExpiresAt().AsTime().UTC().Format(linkTime), SignedBy: names[l.GetSignedBy()],
+			Cancel: "/settings/enrollment-links/" + url.PathEscape(l.GetId()) + "/cancel",
+		})
+	}
+	return "", nil
+}
+
+// cancelEnrollmentLink cancels an unused enrollment link (CancelEnrollmentLink).
+// Like a removal it goes back to the settings, but it needs no passkey check,
+// since it only takes a way in away.
+func (s *server) cancelEnrollmentLink(w http.ResponseWriter, r *http.Request, sess session) {
+	_, err := s.auth.CancelEnrollmentLink(r.Context(), connect.NewRequest(&identityv1.CancelEnrollmentLinkRequest{
+		Origin: sess.Origin, SessionToken: sess.Token, LinkId: r.PathValue("id"),
+	}))
+	if err != nil {
+		s.actionFailed(w, r, sess, "CancelEnrollmentLink", err)
+		return
+	}
+	http.Redirect(w, r, "/settings#enroll-title", http.StatusSeeOther)
 }
 
 // passkeyEnrollmentRoutes maps the three steps that add a passkey in the

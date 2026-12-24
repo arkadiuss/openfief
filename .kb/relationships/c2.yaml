@@ -1259,3 +1259,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-60078286e1d5
+  - type: verified_by
+    from: SCEN-identity-unused-links-listed
+    to: TEST-identity-unused-links
+    created_at: 2026-12-24T02:06:32.370Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d71ace56c16
+  - type: verified_by
+    from: SCEN-identity-unused-links-listed
+    to: TEST-identity-links-api
+    created_at: 2026-12-24T02:06:32.449Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1aa8caa9424
+  - type: verified_by
+    from: SCEN-identity-unused-links-listed
+    to: TEST-ui-unused-links
+    created_at: 2026-12-24T02:06:32.534Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-738aa2c01fd7
+  - type: covered_by
+    from: SYM-approval-identity-postgres-auth-store-usecode
+    to: TEST-identity-unused-links-postgres
+    created_at: 2026-12-24T02:11:19.774Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1995b8eba201
+  - type: implements
+    from: SYM-approval-identity-postgres-auth-store-usecode
+    to: REQ-identity-unused-links-end
+    created_at: 2026-12-24T02:11:19.935Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-816ef423e5dd

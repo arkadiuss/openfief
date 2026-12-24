@@ -132,7 +132,7 @@ const (
 	ActionPasskeyAdded AuditAction = "passkey_added"
 	// ActionPasskeyRemoved is a passkey removed.
 	ActionPasskeyRemoved AuditAction = "passkey_removed"
-	// ActionEnrollmentLinkIssued is a one-time enrollment link issued.
+	// ActionEnrollmentLinkIssued is a one-time enrollment link issued, naming the passkey that signed it if one did.
 	ActionEnrollmentLinkIssued AuditAction = "enrollment_link_issued"
 	// ActionEnrollmentLinkUsed is an enrollment link used up to create a
 	// passkey.
@@ -210,7 +210,7 @@ func actionKinds() map[AuditAction][]RefKind {
 		ActionSignOutEverywhere:       nil,
 		ActionPasskeyAdded:            {RefPasskey, RefPerson},
 		ActionPasskeyRemoved:          {RefPasskey, RefPerson},
-		ActionEnrollmentLinkIssued:    {RefEnrollmentCode},
+		ActionEnrollmentLinkIssued:    {RefEnrollmentCode, RefPasskey},
 		ActionEnrollmentLinkUsed:      {RefEnrollmentCode, RefPasskey, RefPerson},
 		ActionEnrollmentLinkCancelled: {RefEnrollmentCode},
 		ActionPersonCreated:           {RefPerson, RefEnrollmentCode},

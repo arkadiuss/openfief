@@ -98,7 +98,9 @@ service AuthService {
   rpc ListPasskeys(ListPasskeysRequest) returns (ListPasskeysResponse);
 
   // RemovePasskey removes a passkey, revokes every session it signed in and
-  // takes back every approval it signed that wasn't used yet (D-276).
+  // takes back every approval it signed that wasn't used yet (D-276). It cancels
+  // the owner's unused enrollment links that a session issued, and the viewers'
+  // invitations it signed.
   // The last passkey can't be removed (FAILED_PRECONDITION). Owner scope,
   // with a recent passkey check (D-183).
   rpc RemovePasskey(RemovePasskeyRequest) returns (RemovePasskeyResponse);
@@ -138,7 +140,8 @@ service AuthService {
 
   // SignOutEverywhere revokes every session, on every host and of either
   // scope, the caller's own included (D-183), and takes back the approvals the
-  // owner gave that weren't used yet, if asked to. Owner scope.
+  // owner gave that weren't used yet, if asked to. It cancels the owner's unused
+  // enrollment links that a session issued. Owner scope.
   rpc SignOutEverywhere(SignOutEverywhereRequest) returns (SignOutEverywhereResponse);
 
   // ListAuditEntries returns a page of the audit log (D-211), newest first,
@@ -250,6 +253,19 @@ service AuthService {
   // when issued, when used and when an expired or spent one is refused. Owner
   // scope.
   rpc FinishEnrollmentLink(FinishEnrollmentLinkRequest) returns (FinishEnrollmentLinkResponse);
+
+  // ListEnrollmentLinks returns the links that can still be used to add a
+  // passkey of the owner's and that a session issued, oldest first (D-183):
+  // where each works, until when, and the passkey that signed it. Never the
+  // link: only a hash of its key is kept. A viewer's are ListInvites's; the
+  // command line's one-time links are not listed. Owner scope only.
+  rpc ListEnrollmentLinks(ListEnrollmentLinksRequest) returns (ListEnrollmentLinksResponse);
+
+  // CancelEnrollmentLink cancels one of those before it is used, as CancelInvite
+  // does an invitation: with an audit entry, without a passkey check, and with
+  // NOT_FOUND for one unknown, used, cancelled or expired already. Removing a
+  // passkey and signing out everywhere cancel them all. Owner scope only.
+  rpc CancelEnrollmentLink(CancelEnrollmentLinkRequest) returns (CancelEnrollmentLinkResponse);
 }
 
 // SessionScope is what a session may do.
@@ -1262,3 +1278,37 @@ message FinishEnrollmentLinkResponse {
   // The name of the viewer it invites; empty for the owner's.
   string viewer_name = 3;
 }
+
+message ListEnrollmentLinksRequest {
+  string origin = 1;
+  string session_token = 2;
+}
+
+// PendingLink is an enrollment link for a passkey of the owner's that nobody
+// used yet.
+message PendingLink {
+  // The enrollment code's ID, which the audit log names the link by and
+  // CancelEnrollmentLink takes; it is not secret and cannot open the link.
+  string id = 1;
+  // The origin it works on.
+  string target_origin = 2;
+  google.protobuf.Timestamp created_at = 3;
+  // When it stops working.
+  google.protobuf.Timestamp expires_at = 4;
+  // The Passkey.id of the owner's passkey that signed it, which may be removed
+  // since; empty on a link from before the core kept it.
+  string signed_by = 5;
+}
+
+message ListEnrollmentLinksResponse {
+  repeated PendingLink links = 1;
+}
+
+message CancelEnrollmentLinkRequest {
+  string origin = 1;
+  string session_token = 2;
+  // A PendingLink.id.
+  string link_id = 3;
+}
+
+message CancelEnrollmentLinkResponse {}

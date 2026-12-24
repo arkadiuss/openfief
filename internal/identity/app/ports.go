@@ -89,8 +89,6 @@ type PasskeyStore interface {
 	// Passkeys returns every passkey that works, of every person, in creation
 	// then ID order; one disabled by its person's revocation is not listed.
 	Passkeys(ctx context.Context) ([]identity.Passkey, error)
-	// UpdatePasskeyUse stores p's sign count, backup state and last use.
-	UpdatePasskeyUse(ctx context.Context, p *identity.Passkey) error
 	// UsePasskey stores used, the passkey was after one use, in one
 	// conditional write: it fails with an error wrapping ErrUnknownPasskey
 	// unless the passkey still works and its counter is still was's, so of two
@@ -130,14 +128,13 @@ type EnrollmentStore interface {
 	// atomically, so a code is used once even under concurrent calls and
 	// never after its expiry, even by a ceremony begun before it.
 	UseEnrollmentCode(ctx context.Context, id identity.EnrollmentCodeID, at time.Time) error
-	// PendingInvites returns the codes that invite a viewer and can still be
-	// used at now (EnrollmentCode.Pending), oldest first. It never returns
-	// a key's hash.
-	PendingInvites(ctx context.Context, now time.Time) ([]identity.EnrollmentCode, error)
-	// CancelEnrollmentCode marks the pending viewer invitation id cancelled
-	// at at, atomically, failing with an error wrapping
-	// ErrUnknownEnrollmentCode when id is no invitation, or one already
-	// used, cancelled or expired at at.
+	// PendingCodes returns the codes that can still be used at now
+	// (EnrollmentCode.Pending), whoever issued them and for whom, oldest first. It
+	// never returns a key's hash.
+	PendingCodes(ctx context.Context, now time.Time) ([]identity.EnrollmentCode, error)
+	// CancelEnrollmentCode marks the pending code id cancelled at at,
+	// atomically, failing with an error wrapping ErrUnknownEnrollmentCode when
+	// there is none, or one already used, cancelled or expired at at.
 	CancelEnrollmentCode(ctx context.Context, id identity.EnrollmentCodeID, at time.Time) error
 }
 

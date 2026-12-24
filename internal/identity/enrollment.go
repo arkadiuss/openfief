@@ -1,6 +1,7 @@
 package identity
 
 import (
+	"bytes"
 	"errors"
 	"fmt"
 	"time"
@@ -66,9 +67,9 @@ type EnrollmentCode struct {
 	ExpiresAt time.Time
 	// UsedAt is when a passkey was created with it; zero while unused.
 	UsedAt time.Time
-	// CancelledAt is when the owner cancelled a viewer's invitation before
-	// it was used; zero otherwise. A cancelled code is refused like an
-	// expired one.
+	// CancelledAt is when it was cancelled before it was used, by the owner or
+	// with the passkey that signed it (EndsWith); zero otherwise. A cancelled
+	// code is refused like an expired one.
 	CancelledAt time.Time
 	// Viewer is set on a link that invites a viewer: using it creates that
 	// viewer with those grants and their first passkey, and signs them in
@@ -77,6 +78,10 @@ type EnrollmentCode struct {
 	// IssuedBy is who issued it: ActorAdmin for the command line's one-time link, ActorOwner for one the owner issued in a session. Empty on a code
 	// from before the core kept it.
 	IssuedBy ActorKind
+	// SignedBy is the credential ID of the owner's passkey that signed it
+	// (D-183); nil on the command line's and on a code from before the core kept
+	// it.
+	SignedBy []byte
 }
 
 // NewEnrollmentCode returns a code with id for origin, created at now and
@@ -117,10 +122,32 @@ func (c *EnrollmentCode) WithViewer(invite *ViewerInvite) error {
 	return nil
 }
 
-// Pending reports whether c is a viewer's invitation that can still be used
-// at now: not used, not cancelled and not expired.
+// Pending reports whether c can still be used at now: not used, not cancelled
+// and not expired.
 func (c *EnrollmentCode) Pending(now time.Time) bool {
-	return c.Viewer != nil && c.UsedAt.IsZero() && c.CancelledAt.IsZero() && now.Before(c.ExpiresAt)
+	return c.UsedAt.IsZero() && c.CancelledAt.IsZero() && now.Before(c.ExpiresAt)
+}
+
+// Invites reports whether c is a viewer's invitation.
+func (c *EnrollmentCode) Invites() bool { return c.Viewer != nil }
+
+// OwnersOwn reports whether c lets whoever opens it add a passkey of the
+// owner's and was issued in a session. One from before the core kept who issued
+// it counts as such: a link it can't place is one to show and to end. The
+// command line's is not: it is the way back in, from outside any session.
+func (c *EnrollmentCode) OwnersOwn() bool { return !c.Invites() && c.Way() != WayCommandLine }
+
+// EndsWith reports whether c, unused, ends when the owner removes the passkey
+// signer, or, with a nil signer, signs out everywhere. Each of the owner's own
+// links issued in a session does: it stands for the owner, and whoever they shut
+// out may have issued it. A viewer's invitation ends only with the passkey that
+// signed it: it lets nobody act as the owner, and most were sent to someone who
+// has nothing to do with it.
+func (c *EnrollmentCode) EndsWith(signer []byte) bool {
+	if c.Invites() {
+		return len(signer) > 0 && bytes.Equal(c.SignedBy, signer)
+	}
+	return c.OwnersOwn()
 }
 
 // Check returns nil when c may be used at now on origin. Otherwise, in this

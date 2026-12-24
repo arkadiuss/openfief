@@ -121,19 +121,6 @@ func scanPasskey(row pgx.CollectableRow) (identity.Passkey, error) {
 	return p, nil
 }
 
-// UpdatePasskeyUse stores p's sign count, backup state and last use.
-func (s *Store) UpdatePasskeyUse(ctx context.Context, p *identity.Passkey) error {
-	tag, err := s.db(ctx).Exec(ctx, `UPDATE identity.passkeys SET sign_count = $2, backup_state = $3, last_used_at = $4
-		WHERE credential_id = $1`, p.CredentialID, int64(p.SignCount), p.BackupState, p.LastUsedAt)
-	if err != nil {
-		return fmt.Errorf("recording the use of passkey %s: %w", p.ID(), err)
-	}
-	if tag.RowsAffected() == 0 {
-		return fmt.Errorf("%w: %s", app.ErrUnknownPasskey, p.ID())
-	}
-	return nil
-}
-
 // DeletePasskey deletes the owner's passkey id unless it is their last one
 // (a viewer's passkeys end with the viewer's revocation, never here), under a
 // lock on the table so two removals can't both pass the check, and revokes,
@@ -292,8 +279,8 @@ func (s *Store) SaveEnrollmentCode(ctx context.Context, c *identity.EnrollmentCo
 	if c.IssuedBy != "" {
 		issuedBy = (*string)(&c.IssuedBy)
 	}
-	_, err := s.db(ctx).Exec(ctx, `INSERT INTO identity.enrollment_codes (id, origin, key_sha256, created_at, expires_at, viewer_name, viewer_grants, issued_by)
-		VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`, string(c.ID), c.Origin.String(), keyHash, c.CreatedAt, c.ExpiresAt, name, grants, issuedBy)
+	_, err := s.db(ctx).Exec(ctx, `INSERT INTO identity.enrollment_codes (id, origin, key_sha256, created_at, expires_at, viewer_name, viewer_grants, issued_by, signed_by)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`, string(c.ID), c.Origin.String(), keyHash, c.CreatedAt, c.ExpiresAt, name, grants, issuedBy, c.SignedBy)
 	if err != nil {
 		return fmt.Errorf("storing enrollment code %s: %w", c.ID, err)
 	}
@@ -303,26 +290,36 @@ func (s *Store) SaveEnrollmentCode(ctx context.Context, c *identity.EnrollmentCo
 // EnrollmentCode returns the code id and its key's hash, or an error
 // wrapping app.ErrUnknownEnrollmentCode.
 func (s *Store) EnrollmentCode(ctx context.Context, id identity.EnrollmentCodeID) (identity.EnrollmentCode, []byte, error) {
-	var (
-		c         identity.EnrollmentCode
-		origin    string
-		hash      []byte
-		used      *time.Time
-		cancelled *time.Time
-		name      *string
-		grants    []inviteTarget
-		issuedBy  *string
-	)
-	err := s.db(ctx).QueryRow(ctx, `SELECT id, origin, key_sha256, created_at, expires_at, used_at, cancelled_at, viewer_name, viewer_grants, issued_by
-		FROM identity.enrollment_codes WHERE id = $1`, string(id)).Scan(&c.ID, &origin, &hash, &c.CreatedAt, &c.ExpiresAt, &used, &cancelled, &name, &grants, &issuedBy)
+	var hash []byte
+	c, err := scanCode(s.db(ctx).QueryRow(ctx, `SELECT `+codeColumns+`, key_sha256 FROM identity.enrollment_codes WHERE id = $1`, string(id)), &hash)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return identity.EnrollmentCode{}, nil, fmt.Errorf("%w: %s", app.ErrUnknownEnrollmentCode, id)
 	}
 	if err != nil {
 		return identity.EnrollmentCode{}, nil, fmt.Errorf("loading enrollment code %s: %w", id, err)
 	}
+	return c, hash, nil
+}
+
+// codeColumns are the columns scanCode reads, in its order.
+const codeColumns = `id, origin, created_at, expires_at, used_at, cancelled_at, viewer_name, viewer_grants, issued_by, signed_by`
+
+// scanCode reads a row of codeColumns, then into extra any further columns.
+func scanCode(row pgx.Row, extra ...any) (identity.EnrollmentCode, error) {
+	var (
+		c               identity.EnrollmentCode
+		origin          string
+		used, cancelled *time.Time
+		name, issuedBy  *string
+		grants          []inviteTarget
+	)
+	dest := append([]any{&c.ID, &origin, &c.CreatedAt, &c.ExpiresAt, &used, &cancelled, &name, &grants, &issuedBy, &c.SignedBy}, extra...)
+	if err := row.Scan(dest...); err != nil {
+		return identity.EnrollmentCode{}, fmt.Errorf("scanning an enrollment code: %w", err)
+	}
+	var err error
 	if c.Origin, err = identity.ParseOrigin(origin); err != nil {
-		return identity.EnrollmentCode{}, nil, fmt.Errorf("enrollment code %s: %w", id, err)
+		return identity.EnrollmentCode{}, fmt.Errorf("enrollment code %s: %w", c.ID, err)
 	}
 	c.CreatedAt, c.ExpiresAt = c.CreatedAt.UTC(), c.ExpiresAt.UTC()
 	if used != nil {
@@ -337,7 +334,7 @@ func (s *Store) EnrollmentCode(ctx context.Context, id identity.EnrollmentCodeID
 	if issuedBy != nil {
 		c.IssuedBy = identity.ActorKind(*issuedBy)
 	}
-	return c, hash, nil
+	return c, nil
 }
 
 // viewerInvite returns the invitation a code stores: the viewer's name and
@@ -350,47 +347,27 @@ func viewerInvite(name string, grants []inviteTarget) *identity.ViewerInvite {
 	return v
 }
 
-// PendingInvites returns the codes that invite a viewer and can still be used
-// at now, oldest first, without their keys' hashes.
-func (s *Store) PendingInvites(ctx context.Context, now time.Time) ([]identity.EnrollmentCode, error) {
-	rows, err := s.db(ctx).Query(ctx, `SELECT id, origin, created_at, expires_at, viewer_name, viewer_grants
-		FROM identity.enrollment_codes
-		WHERE viewer_name IS NOT NULL AND used_at IS NULL AND cancelled_at IS NULL AND expires_at > $1
-		ORDER BY created_at, id`, now)
+// PendingCodes returns the codes that can still be used at now, oldest first,
+// without their keys' hashes.
+func (s *Store) PendingCodes(ctx context.Context, now time.Time) ([]identity.EnrollmentCode, error) {
+	rows, err := s.db(ctx).Query(ctx, `SELECT `+codeColumns+` FROM identity.enrollment_codes
+		WHERE used_at IS NULL AND cancelled_at IS NULL AND expires_at > $1 ORDER BY created_at, id`, now)
 	if err != nil {
-		return nil, fmt.Errorf("listing pending invitations: %w", err)
+		return nil, fmt.Errorf("listing pending enrollment codes: %w", err)
 	}
-	defer rows.Close()
-	var out []identity.EnrollmentCode
-	for rows.Next() {
-		var (
-			c      identity.EnrollmentCode
-			origin string
-			name   string
-			grants []inviteTarget
-		)
-		if err = rows.Scan(&c.ID, &origin, &c.CreatedAt, &c.ExpiresAt, &name, &grants); err != nil {
-			return nil, fmt.Errorf("scanning an invitation: %w", err)
-		}
-		if c.Origin, err = identity.ParseOrigin(origin); err != nil {
-			return nil, fmt.Errorf("enrollment code %s: %w", c.ID, err)
-		}
-		c.CreatedAt, c.ExpiresAt = c.CreatedAt.UTC(), c.ExpiresAt.UTC()
-		c.Viewer = viewerInvite(name, grants)
-		out = append(out, c)
-	}
-	if err = rows.Err(); err != nil {
-		return nil, fmt.Errorf("listing pending invitations: %w", err)
+	out, err := pgx.CollectRows(rows, func(row pgx.CollectableRow) (identity.EnrollmentCode, error) { return scanCode(row) })
+	if err != nil {
+		return nil, fmt.Errorf("listing pending enrollment codes: %w", err)
 	}
 	return out, nil
 }
 
-// CancelEnrollmentCode marks the pending viewer invitation id cancelled at at,
-// failing with an error wrapping app.ErrUnknownEnrollmentCode when id is no
-// invitation or one that was used, cancelled or has expired.
+// CancelEnrollmentCode marks the pending code id cancelled at at, failing with an
+// error wrapping app.ErrUnknownEnrollmentCode when there is none, or one that was
+// used, cancelled or has expired.
 func (s *Store) CancelEnrollmentCode(ctx context.Context, id identity.EnrollmentCodeID, at time.Time) error {
 	tag, err := s.db(ctx).Exec(ctx, `UPDATE identity.enrollment_codes SET cancelled_at = GREATEST($2, created_at)
-		WHERE id = $1 AND viewer_name IS NOT NULL AND used_at IS NULL AND cancelled_at IS NULL AND expires_at > $2`, string(id), at)
+		WHERE id = $1 AND used_at IS NULL AND cancelled_at IS NULL AND expires_at > $2`, string(id), at)
 	if err != nil {
 		return fmt.Errorf("cancelling enrollment code %s: %w", id, err)
 	}
@@ -405,7 +382,21 @@ func (s *Store) CancelEnrollmentCode(ctx context.Context, id identity.Enrollment
 // identity.ErrEnrollmentCodeExpired when it expired before it was used, and
 // identity.ErrEnrollmentCodeUsed when it already was, or was cancelled
 // meanwhile.
+//
+// Whoever uses a code then stores a passkey, which waits for a removal of one
+// (DeletePasskey), and a removal goes on to cancel codes: so this waits for that
+// removal before it takes the code, or each would wait for the other.
 func (s *Store) UseEnrollmentCode(ctx context.Context, id identity.EnrollmentCodeID, at time.Time) error {
+	return s.Atomically(ctx, func(ctx context.Context) error {
+		if _, err := s.db(ctx).Exec(ctx, `LOCK TABLE identity.passkeys IN ROW EXCLUSIVE MODE`); err != nil {
+			return fmt.Errorf("using enrollment code %s: %w", id, err)
+		}
+		return s.useCode(ctx, id, at)
+	})
+}
+
+// useCode is UseEnrollmentCode's statement, and why it changed nothing.
+func (s *Store) useCode(ctx context.Context, id identity.EnrollmentCodeID, at time.Time) error {
 	tag, err := s.db(ctx).Exec(ctx, `UPDATE identity.enrollment_codes SET used_at = GREATEST($2, created_at)
 		WHERE id = $1 AND used_at IS NULL AND cancelled_at IS NULL AND expires_at > $2`, string(id), at)
 	if err != nil {

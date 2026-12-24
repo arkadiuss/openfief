@@ -1630,3 +1630,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2cae1578f513
+  - type: executable_for
+    from: SYM-approval-identity-connectapi-invites-test-invitestore-enrollmentcode
+    to: TEST-identity-links-api
+    created_at: 2026-12-24T02:42:27.860Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-daba77ebd53d

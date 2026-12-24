@@ -176,6 +176,12 @@ const (
 	// AuthServiceFinishEnrollmentLinkProcedure is the fully-qualified name of the AuthService's
 	// FinishEnrollmentLink RPC.
 	AuthServiceFinishEnrollmentLinkProcedure = "/openfief.identity.v1.AuthService/FinishEnrollmentLink"
+	// AuthServiceListEnrollmentLinksProcedure is the fully-qualified name of the AuthService's
+	// ListEnrollmentLinks RPC.
+	AuthServiceListEnrollmentLinksProcedure = "/openfief.identity.v1.AuthService/ListEnrollmentLinks"
+	// AuthServiceCancelEnrollmentLinkProcedure is the fully-qualified name of the AuthService's
+	// CancelEnrollmentLink RPC.
+	AuthServiceCancelEnrollmentLinkProcedure = "/openfief.identity.v1.AuthService/CancelEnrollmentLink"
 )
 
 // AuthServiceClient is a client for the openfief.identity.v1.AuthService service.
@@ -209,7 +215,9 @@ type AuthServiceClient interface {
 	// ListPasskeys returns every passkey, on every host. Owner scope.
 	ListPasskeys(context.Context, *connect.Request[v1.ListPasskeysRequest]) (*connect.Response[v1.ListPasskeysResponse], error)
 	// RemovePasskey removes a passkey, revokes every session it signed in and
-	// takes back every approval it signed that wasn't used yet (D-276).
+	// takes back every approval it signed that wasn't used yet (D-276). It cancels
+	// the owner's unused enrollment links that a session issued, and the viewers'
+	// invitations it signed.
 	// The last passkey can't be removed (FAILED_PRECONDITION). Owner scope,
 	// with a recent passkey check (D-183).
 	RemovePasskey(context.Context, *connect.Request[v1.RemovePasskeyRequest]) (*connect.Response[v1.RemovePasskeyResponse], error)
@@ -242,7 +250,8 @@ type AuthServiceClient interface {
 	FinishPasskeyCheck(context.Context, *connect.Request[v1.FinishPasskeyCheckRequest]) (*connect.Response[v1.FinishPasskeyCheckResponse], error)
 	// SignOutEverywhere revokes every session, on every host and of either
 	// scope, the caller's own included (D-183), and takes back the approvals the
-	// owner gave that weren't used yet, if asked to. Owner scope.
+	// owner gave that weren't used yet, if asked to. It cancels the owner's unused
+	// enrollment links that a session issued. Owner scope.
 	SignOutEverywhere(context.Context, *connect.Request[v1.SignOutEverywhereRequest]) (*connect.Response[v1.SignOutEverywhereResponse], error)
 	// ListAuditEntries returns a page of the audit log (D-211), newest first,
 	// filtered by actor, action and time. Owner scope only: a read-scoped
@@ -338,6 +347,17 @@ type AuthServiceClient interface {
 	// when issued, when used and when an expired or spent one is refused. Owner
 	// scope.
 	FinishEnrollmentLink(context.Context, *connect.Request[v1.FinishEnrollmentLinkRequest]) (*connect.Response[v1.FinishEnrollmentLinkResponse], error)
+	// ListEnrollmentLinks returns the links that can still be used to add a
+	// passkey of the owner's and that a session issued, oldest first (D-183):
+	// where each works, until when, and the passkey that signed it. Never the
+	// link: only a hash of its key is kept. A viewer's are ListInvites's; the
+	// command line's one-time links are not listed. Owner scope only.
+	ListEnrollmentLinks(context.Context, *connect.Request[v1.ListEnrollmentLinksRequest]) (*connect.Response[v1.ListEnrollmentLinksResponse], error)
+	// CancelEnrollmentLink cancels one of those before it is used, as CancelInvite
+	// does an invitation: with an audit entry, without a passkey check, and with
+	// NOT_FOUND for one unknown, used, cancelled or expired already. Removing a
+	// passkey and signing out everywhere cancel them all. Owner scope only.
+	CancelEnrollmentLink(context.Context, *connect.Request[v1.CancelEnrollmentLinkRequest]) (*connect.Response[v1.CancelEnrollmentLinkResponse], error)
 }
 
 // NewAuthServiceClient constructs a client for the openfief.identity.v1.AuthService service. By
@@ -549,6 +569,18 @@ func NewAuthServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 			connect.WithSchema(authServiceMethods.ByName("FinishEnrollmentLink")),
 			connect.WithClientOptions(opts...),
 		),
+		listEnrollmentLinks: connect.NewClient[v1.ListEnrollmentLinksRequest, v1.ListEnrollmentLinksResponse](
+			httpClient,
+			baseURL+AuthServiceListEnrollmentLinksProcedure,
+			connect.WithSchema(authServiceMethods.ByName("ListEnrollmentLinks")),
+			connect.WithClientOptions(opts...),
+		),
+		cancelEnrollmentLink: connect.NewClient[v1.CancelEnrollmentLinkRequest, v1.CancelEnrollmentLinkResponse](
+			httpClient,
+			baseURL+AuthServiceCancelEnrollmentLinkProcedure,
+			connect.WithSchema(authServiceMethods.ByName("CancelEnrollmentLink")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -587,6 +619,8 @@ type authServiceClient struct {
 	finishPasskeyEnrollment *connect.Client[v1.FinishPasskeyEnrollmentRequest, v1.FinishPasskeyEnrollmentResponse]
 	beginEnrollmentLink     *connect.Client[v1.BeginEnrollmentLinkRequest, v1.BeginEnrollmentLinkResponse]
 	finishEnrollmentLink    *connect.Client[v1.FinishEnrollmentLinkRequest, v1.FinishEnrollmentLinkResponse]
+	listEnrollmentLinks     *connect.Client[v1.ListEnrollmentLinksRequest, v1.ListEnrollmentLinksResponse]
+	cancelEnrollmentLink    *connect.Client[v1.CancelEnrollmentLinkRequest, v1.CancelEnrollmentLinkResponse]
 }
 
 // GetLoginMethods calls openfief.identity.v1.AuthService.GetLoginMethods.
@@ -754,6 +788,16 @@ func (c *authServiceClient) FinishEnrollmentLink(ctx context.Context, req *conne
 	return c.finishEnrollmentLink.CallUnary(ctx, req)
 }
 
+// ListEnrollmentLinks calls openfief.identity.v1.AuthService.ListEnrollmentLinks.
+func (c *authServiceClient) ListEnrollmentLinks(ctx context.Context, req *connect.Request[v1.ListEnrollmentLinksRequest]) (*connect.Response[v1.ListEnrollmentLinksResponse], error) {
+	return c.listEnrollmentLinks.CallUnary(ctx, req)
+}
+
+// CancelEnrollmentLink calls openfief.identity.v1.AuthService.CancelEnrollmentLink.
+func (c *authServiceClient) CancelEnrollmentLink(ctx context.Context, req *connect.Request[v1.CancelEnrollmentLinkRequest]) (*connect.Response[v1.CancelEnrollmentLinkResponse], error) {
+	return c.cancelEnrollmentLink.CallUnary(ctx, req)
+}
+
 // AuthServiceHandler is an implementation of the openfief.identity.v1.AuthService service.
 type AuthServiceHandler interface {
 	// GetLoginMethods says which ways in the login page can offer at origin.
@@ -785,7 +829,9 @@ type AuthServiceHandler interface {
 	// ListPasskeys returns every passkey, on every host. Owner scope.
 	ListPasskeys(context.Context, *connect.Request[v1.ListPasskeysRequest]) (*connect.Response[v1.ListPasskeysResponse], error)
 	// RemovePasskey removes a passkey, revokes every session it signed in and
-	// takes back every approval it signed that wasn't used yet (D-276).
+	// takes back every approval it signed that wasn't used yet (D-276). It cancels
+	// the owner's unused enrollment links that a session issued, and the viewers'
+	// invitations it signed.
 	// The last passkey can't be removed (FAILED_PRECONDITION). Owner scope,
 	// with a recent passkey check (D-183).
 	RemovePasskey(context.Context, *connect.Request[v1.RemovePasskeyRequest]) (*connect.Response[v1.RemovePasskeyResponse], error)
@@ -818,7 +864,8 @@ type AuthServiceHandler interface {
 	FinishPasskeyCheck(context.Context, *connect.Request[v1.FinishPasskeyCheckRequest]) (*connect.Response[v1.FinishPasskeyCheckResponse], error)
 	// SignOutEverywhere revokes every session, on every host and of either
 	// scope, the caller's own included (D-183), and takes back the approvals the
-	// owner gave that weren't used yet, if asked to. Owner scope.
+	// owner gave that weren't used yet, if asked to. It cancels the owner's unused
+	// enrollment links that a session issued. Owner scope.
 	SignOutEverywhere(context.Context, *connect.Request[v1.SignOutEverywhereRequest]) (*connect.Response[v1.SignOutEverywhereResponse], error)
 	// ListAuditEntries returns a page of the audit log (D-211), newest first,
 	// filtered by actor, action and time. Owner scope only: a read-scoped
@@ -914,6 +961,17 @@ type AuthServiceHandler interface {
 	// when issued, when used and when an expired or spent one is refused. Owner
 	// scope.
 	FinishEnrollmentLink(context.Context, *connect.Request[v1.FinishEnrollmentLinkRequest]) (*connect.Response[v1.FinishEnrollmentLinkResponse], error)
+	// ListEnrollmentLinks returns the links that can still be used to add a
+	// passkey of the owner's and that a session issued, oldest first (D-183):
+	// where each works, until when, and the passkey that signed it. Never the
+	// link: only a hash of its key is kept. A viewer's are ListInvites's; the
+	// command line's one-time links are not listed. Owner scope only.
+	ListEnrollmentLinks(context.Context, *connect.Request[v1.ListEnrollmentLinksRequest]) (*connect.Response[v1.ListEnrollmentLinksResponse], error)
+	// CancelEnrollmentLink cancels one of those before it is used, as CancelInvite
+	// does an invitation: with an audit entry, without a passkey check, and with
+	// NOT_FOUND for one unknown, used, cancelled or expired already. Removing a
+	// passkey and signing out everywhere cancel them all. Owner scope only.
+	CancelEnrollmentLink(context.Context, *connect.Request[v1.CancelEnrollmentLinkRequest]) (*connect.Response[v1.CancelEnrollmentLinkResponse], error)
 }
 
 // NewAuthServiceHandler builds an HTTP handler from the service implementation. It returns the path
@@ -1121,6 +1179,18 @@ func NewAuthServiceHandler(svc AuthServiceHandler, opts ...connect.HandlerOption
 		connect.WithSchema(authServiceMethods.ByName("FinishEnrollmentLink")),
 		connect.WithHandlerOptions(opts...),
 	)
+	authServiceListEnrollmentLinksHandler := connect.NewUnaryHandler(
+		AuthServiceListEnrollmentLinksProcedure,
+		svc.ListEnrollmentLinks,
+		connect.WithSchema(authServiceMethods.ByName("ListEnrollmentLinks")),
+		connect.WithHandlerOptions(opts...),
+	)
+	authServiceCancelEnrollmentLinkHandler := connect.NewUnaryHandler(
+		AuthServiceCancelEnrollmentLinkProcedure,
+		svc.CancelEnrollmentLink,
+		connect.WithSchema(authServiceMethods.ByName("CancelEnrollmentLink")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/openfief.identity.v1.AuthService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case AuthServiceGetLoginMethodsProcedure:
@@ -1189,6 +1259,10 @@ func NewAuthServiceHandler(svc AuthServiceHandler, opts ...connect.HandlerOption
 			authServiceBeginEnrollmentLinkHandler.ServeHTTP(w, r)
 		case AuthServiceFinishEnrollmentLinkProcedure:
 			authServiceFinishEnrollmentLinkHandler.ServeHTTP(w, r)
+		case AuthServiceListEnrollmentLinksProcedure:
+			authServiceListEnrollmentLinksHandler.ServeHTTP(w, r)
+		case AuthServiceCancelEnrollmentLinkProcedure:
+			authServiceCancelEnrollmentLinkHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -1328,4 +1402,12 @@ func (UnimplementedAuthServiceHandler) BeginEnrollmentLink(context.Context, *con
 
 func (UnimplementedAuthServiceHandler) FinishEnrollmentLink(context.Context, *connect.Request[v1.FinishEnrollmentLinkRequest]) (*connect.Response[v1.FinishEnrollmentLinkResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("openfief.identity.v1.AuthService.FinishEnrollmentLink is not implemented"))
+}
+
+func (UnimplementedAuthServiceHandler) ListEnrollmentLinks(context.Context, *connect.Request[v1.ListEnrollmentLinksRequest]) (*connect.Response[v1.ListEnrollmentLinksResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("openfief.identity.v1.AuthService.ListEnrollmentLinks is not implemented"))
+}
+
+func (UnimplementedAuthServiceHandler) CancelEnrollmentLink(context.Context, *connect.Request[v1.CancelEnrollmentLinkRequest]) (*connect.Response[v1.CancelEnrollmentLinkResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("openfief.identity.v1.AuthService.CancelEnrollmentLink is not implemented"))
 }
