@@ -8,7 +8,7 @@ origin:
   kind: import
   ref: design-decisions:D-295#1
   approved_by: author, 2026-12-24
-  recorded_at: '2026-12-24T09:07:39.000Z'
+  recorded_at: '2026-12-24T09:33:27.000Z'
 approved_by: author, 2026-12-24
 semantic_text: After signing out every session, the owner is shown the invitations still open.
 semantic_inventory:
@@ -20,7 +20,7 @@ semantic_inventory:
       start: 0
       end: 78
     subjects:
-      - identity.invites_shown_after_sign_out
+      - identity.open_invites_shown
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
 semantic_source_hash: 6ff7f980d0adec83aef0825d29cab2c0cfadc4620c80403703cc109e5c45b7a6
