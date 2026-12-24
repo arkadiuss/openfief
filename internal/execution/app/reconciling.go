@@ -351,7 +351,7 @@ func (g *Gateway) sent(ctx context.Context, pl *Placement, at time.Time) (execut
 	s := execution.Sent{
 		Ref: pl.Ref, Intent: pl.Intent, Fief: pl.Fief, Instrument: p.Intent.Instrument, Side: p.Intent.Side,
 		Quantity: p.Intent.Quantity, Limit: p.Intent.Limit, Open: p.Order == nil && p.Intent.State == execution.StateRouted,
-		Sending: pl.State == PlacementSending && at.Before(g.givesUp(pl)), Changed: pl.Changed, Recent: at.Before(pl.Changed.Add(g.params.Lag)),
+		Sending: pl.idle() || (pl.State == PlacementSending && at.Before(g.givesUp(pl))), Changed: pl.Changed, Recent: at.Before(pl.Changed.Add(g.params.Lag)),
 	}
 	if o := p.Order; o != nil {
 		s.Open, s.Filled, s.Pending, s.Settled = !o.Confirmed(), o.Filled(), o.Pending(), o.Settled

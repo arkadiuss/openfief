@@ -92,8 +92,10 @@ func (g *Gateway) Place(ctx context.Context, id execution.IntentID) error {
 	if was.State != PlacementSending {
 		return nil
 	}
-	if settled, err := g.settled(ctx, &was); settled || err != nil {
-		return errors.Join(err, g.book(ctx))
+	if !was.idle() {
+		if settled, err := g.settled(ctx, &was); settled || err != nil {
+			return errors.Join(err, g.book(ctx))
+		}
 	}
 	return g.placeAfter(ctx, id, was.Attempt)
 }
@@ -221,7 +223,7 @@ func (g *Gateway) giveUp(ctx context.Context, id execution.IntentID) error {
 }
 
 // goes says whether to call the broker, as things are just before. An order that
-// was stopped is withdrawn, and one held waits for the next attempt.
+// was stopped is withdrawn.
 func (g *Gateway) goes(ctx context.Context, a *attempt) (bool, error) {
 	stopped, err := g.stoppedNow(ctx, a)
 	if err != nil {
@@ -229,9 +231,6 @@ func (g *Gateway) goes(ctx context.Context, a *attempt) (bool, error) {
 	}
 	if stopped {
 		return false, g.withdraw(ctx, a)
-	}
-	if a.held != nil {
-		return false, reported(a.held)
 	}
 	return g.stillMine(ctx, a)
 }
@@ -386,7 +385,9 @@ func (g *Gateway) expire(ctx context.Context, a *attempt) error {
 }
 
 // beginNext stores an attempt after the first, if the placement is still at the
-// one before it.
+// one before it. While the order is held it makes none, and stores only that the one before
+// made no order: the broker may have forgotten by the time the order can go out, and would
+// then no longer say so (Placement.idle).
 func (g *Gateway) beginNext(ctx context.Context, a *attempt) (bool, error) {
 	was, err := g.store.Placement(ctx, a.Intent)
 	if err != nil {
@@ -395,12 +396,34 @@ func (g *Gateway) beginNext(ctx context.Context, a *attempt) (bool, error) {
 	if was.Attempt != a.Attempt-1 {
 		return false, nil
 	}
-	mine, err := g.store.Retry(ctx, &was, a.Deadline, a.Began)
+	a.stopped, a.Account = a.stopped || a.intent.State != execution.StateRouted, was.Account
+	waits, err := g.waits(ctx, a, &was)
+	if err != nil || (waits && was.idle()) {
+		return false, err
+	}
+	ends := a.Deadline
+	if waits {
+		ends = a.Began
+	}
+	mine, err := g.store.Retry(ctx, &was, ends, a.Began)
 	if err != nil {
 		return false, fmt.Errorf("taking the attempt over: %w", err)
 	}
-	a.stopped, a.Account = a.stopped || a.intent.State != execution.StateRouted, was.Account
-	return mine, nil
+	return mine && !waits, nil
+}
+
+// waits says whether the attempt a after was has to wait: it is held, and nothing ends the
+// order meanwhile, as a cancel asked for does.
+func (g *Gateway) waits(ctx context.Context, a *attempt, was *Placement) (bool, error) {
+	if a.held == nil || a.stopped {
+		return false, nil
+	}
+	event, err := g.store.Requested(ctx, was.order())
+	if err != nil {
+		return false, fmt.Errorf("looking for a cancel: %w", err)
+	}
+	a.stopped = event != ""
+	return !a.stopped, nil
 }
 
 // refOf is the client reference of the order of the intent i, of the fief of rec.

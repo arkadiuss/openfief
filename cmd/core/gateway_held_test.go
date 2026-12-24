@@ -88,7 +88,8 @@ func TestRoutedOrdersWaitWhileSomethingIsUnavailable(t *testing.T) {
 
 // TestLostOrderWaitsForTheAuditLog has the request for an order lost, and the audit log
 // down once it is clear that the broker never had it: it isn't placed again until the log
-// is back.
+// is back, and then at once, though the broker has forgotten what was before. No attempt is
+// made meanwhile, and the order isn't taken for one nobody knows of.
 func TestLostOrderWaitsForTheAuditLog(t *testing.T) {
 	t.Parallel()
 	f := newGatewayFixture(t)
@@ -103,10 +104,17 @@ func TestLostOrderWaitsForTheAuditLog(t *testing.T) {
 		}
 	}
 	f.wantBroker(t, 0, 0)
+	if n := one[int](t, f.ledgerFixture, "SELECT attempt FROM execution.placement"); n != 2 {
+		t.Errorf("the placement is at attempt %d, want 2, which waits", n)
+	}
+	f.clock.pass(10 * time.Minute)
+	f.conn.Cut(f.clock.now())
+	f.tryFor(t, time.Minute)
+	f.wantFindings(t, "")
 	f.sources.down = ""
-	f.clock.pass(past)
 	f.run(t)
 	f.wantBroker(t, 1, 1)
+	f.wantFief(t, "fief-1", fiefs.StateActive, "")
 }
 
 // TestHeldOrderEndsWithoutBeingSent has the intent of an order that waits for the audit log

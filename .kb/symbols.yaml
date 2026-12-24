@@ -287149,3 +287149,31 @@ symbols:
         target: TEST-core-gateway-held-orders
       - type: implements
         target: REQ-execution-every-cancel-goes-out
+  - id: SYM-gateway-execution-app-gatewaystore-placement-idle
+    title: Placement.idle
+    status: active
+    sourceFile: internal/execution/app/gatewaystore.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, sixth round, after the fifth review and D-293, 2026-12-24
+      recorded_at: 2026-12-24T09:22:39.796Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-held-orders
+      - type: implements
+        target: REQ-execution-routed-orders-wait
+  - id: SYM-gateway-execution-app-placing-gateway-waits
+    title: Gateway.waits
+    status: active
+    sourceFile: internal/execution/app/placing.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, sixth round, after the fifth review and D-293, 2026-12-24
+      recorded_at: 2026-12-24T09:22:48.881Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-held-orders
+      - type: implements
+        target: REQ-execution-routed-orders-wait
