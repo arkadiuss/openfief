@@ -1114,11 +1114,18 @@ async function people(browser) {
   check(body.includes('Revoke Alice?') && body.includes('Yes, revoke Alice'), 'people: Revoke did not ask for a confirmation');
   await page.screenshot({ path: path.join(out, 'phone360-light-people-revoke.png'), fullPage: true });
   await page.goto(base + '/settings', { waitUntil: 'networkidle' });
-  await Promise.all([page.waitForURL('**/logout'), page.click('form:has(input[name="everywhere"]) button')]);
+  const signOuts = [];
+  page.on('request', (r) => { if (new URL(r.url()).pathname === '/logout') signOuts.push(r.method()); });
+  await Promise.all([page.waitForURL('**/login'), page.click('form:has(input[name="everywhere"]) button')]);
   body = await page.textContent('#invites-left-title ~ .table');
   check(body.includes('Dana') && body.includes('UTC') && !body.includes('#code='), 'people: signing out everywhere does not list the invitation still open, or shows its link');
   check(await sideways(page) <= 0, 'people: the invitations still open scroll the page sideways at 360 px');
   await page.screenshot({ path: path.join(out, 'phone360-light-signed-out-everywhere.png'), fullPage: true });
+  await page.reload({ waitUntil: 'networkidle' });
+  check(page.url() === base + '/login' && await page.locator('#invites-left-title').count() === 0, 'people: Reload after signing out everywhere is not the plain login page');
+  await page.goto(base + '/settings', { waitUntil: 'networkidle' });
+  await page.goBack({ waitUntil: 'networkidle' });
+  check(signOuts.join() === 'POST', `people: Reload or Back after signing out everywhere asked for /logout again: ${signOuts.join()}`);
   await ctx.close();
 }
 

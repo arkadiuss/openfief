@@ -293925,3 +293925,25 @@ symbols:
         target: TEST-identity-links-api
       - type: implements
         target: REQ-ui-sign-out-says-invites
+  - id: SYM-approval-identity-postgres-approvalforce-test-testlimitoutlivesitssavepoint
+    title: TestLimitOutlivesItsSavepoint
+    status: active
+    sourceFile: internal/identity/postgres/approvalforce_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals follow-ups, 2026-12-24
+      recorded_at: 2026-12-24T09:20:56.694Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-force-postgres
+  - id: SYM-approval-views-ui-passkeycheck-test-testopeninglogoutsignsnobodyout
+    title: TestOpeningLogoutSignsNobodyOut
+    status: active
+    sourceFile: internal/views/ui/passkeycheck_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals follow-ups, 2026-12-24
+      recorded_at: 2026-12-24T09:21:08.141Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-passkey-check

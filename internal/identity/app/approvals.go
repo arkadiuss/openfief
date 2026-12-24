@@ -126,6 +126,9 @@ func (a *Approvals) Request(ctx context.Context, item *identity.ApprovalItem, un
 // and the round, so from then on a removal of the passkey and signing out
 // everywhere wait for the context, for as long as that limit.
 //
+// Nor may a context set transaction_timeout, or any setting of openfief.*, in such a
+// transaction: the core counts from them when the database is to end it.
+//
 // A database restored from a backup brings back approvals as they were then:
 // one that was used, withdrawn or voided since is approved and unused again.
 // Nothing here can tell, so whoever restores withdraws every unused approval

@@ -14,6 +14,14 @@
     history.replaceState(null, '', window.location.pathname);
   }
 
+  // The page that lists the invitations left is the answer to the sign-out form.
+  // Under the login page's address, Back and Reload ask for that page instead of
+  // sending the form, and signing out everywhere, again.
+  const answered = document.querySelector('[data-address]');
+  if (answered) {
+    history.replaceState(null, '', answered.dataset.address);
+  }
+
   function supported() {
     return typeof window.PublicKeyCredential === 'function' &&
       typeof PublicKeyCredential.parseRequestOptionsFromJSON === 'function' &&

@@ -493,6 +493,44 @@ func TestLimitCountsFromNow(t *testing.T) {
 	}
 }
 
+// TestLimitOutlivesItsSavepoint pins what rolling back to a savepoint does to a limit
+// set after it: the settings are the earlier ones again, and from PostgreSQL 17 on the
+// server still ends the transaction by the later limit. Before 17 nothing does.
+func TestLimitOutlivesItsSavepoint(t *testing.T) {
+	t.Parallel()
+	w := newApprovalWorld(t)
+	newer := newerLimits(t, w)
+	approvals := postgres.NewApprovals(w.db)
+	began := time.Now()
+	err := approvals.Atomically(t.Context(), func(ctx context.Context) error {
+		if err := approvals.LimitTransaction(ctx, 5*time.Minute); err != nil {
+			return wrap(err)
+		}
+		err := approvals.Atomically(ctx, func(ctx context.Context) error {
+			return errors.Join(approvals.LimitTransaction(ctx, 2*time.Second), errConsumer)
+		})
+		if !errors.Is(err, errConsumer) {
+			return wrap(err)
+		}
+		var statement, transaction string
+		if err := w.db.QueryRow(ctx, `SELECT current_setting('statement_timeout'), coalesce(current_setting('transaction_timeout', true), '5min')`).Scan(&statement, &transaction); err != nil {
+			return wrap(err)
+		}
+		if statement != "5min" || transaction != "5min" {
+			t.Errorf("after the rollback the limits are %s a statement and %s the transaction, want 5min", statement, transaction)
+		}
+		for time.Since(began) < 6*time.Second {
+			if _, err := w.db.Exec(ctx, `SELECT pg_sleep(0.05)`); err != nil {
+				return wrap(err)
+			}
+		}
+		return nil
+	})
+	if ended := err != nil; ended != newer {
+		t.Errorf("the transaction ended with %v after %s, want the server to end it: %t", err, time.Since(began), newer)
+	}
+}
+
 // awaitHeld returns once n connections of w's pool are held.
 func (w *approvalWorld) awaitHeld(t *testing.T, n int32) {
 	t.Helper()

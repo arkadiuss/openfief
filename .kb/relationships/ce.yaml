@@ -1763,3 +1763,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d927f92bddbd
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalforce-test-testlimitoutlivesitssavepoint
+    to: TEST-identity-approval-force-postgres
+    created_at: 2026-12-24T09:21:03.492Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd62bf76f6dd

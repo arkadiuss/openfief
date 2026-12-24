@@ -220,3 +220,19 @@ func TestSignOutEverywhereListsWhatIsLeft(t *testing.T) {
 		t.Errorf("signing out everywhere with no invitation left goes to %q, want /login", to)
 	}
 }
+
+// TestOpeningLogoutSignsNobodyOut checks that asking for /logout, as somebody does who
+// opens the address of the page that lists the invitations left, only leads to the
+// login page: the core is asked for nothing and the cookie stays.
+func TestOpeningLogoutSignsNobodyOut(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	rec := h.serve(t, withSession(request(http.MethodGet, "/logout", ""), ownerSession))
+	wantStatus(t, rec, http.StatusSeeOther)
+	if to := rec.Header().Get("Location"); to != "/login" {
+		t.Errorf("GET /logout goes to %q, want /login", to)
+	}
+	if len(h.auth.everywhere) != 0 || responseCookie(rec) != nil {
+		t.Errorf("GET /logout signed out %v and set the cookie %v, want neither", h.auth.everywhere, responseCookie(rec))
+	}
+}

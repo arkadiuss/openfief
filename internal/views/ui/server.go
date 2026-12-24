@@ -342,6 +342,9 @@ func (s *server) routes(static fs.FS) *http.ServeMux {
 	mux.HandleFunc("POST /enroll/begin", s.registerBegin)
 	mux.HandleFunc("POST /enroll/finish", s.registerFinish)
 	mux.HandleFunc("POST /logout", s.logout)
+	// The address of the page that lists the invitations left, without a script.
+	// Opening it signs nobody out.
+	mux.Handle("GET /logout", http.RedirectHandler("/login", http.StatusSeeOther))
 	mux.HandleFunc("POST /passkey-check/begin", s.passkeyCheckBegin)
 	mux.HandleFunc("POST /passkey-check/finish", s.passkeyCheckFinish)
 	mux.HandleFunc("GET /{$}", s.withSession(s.overview))

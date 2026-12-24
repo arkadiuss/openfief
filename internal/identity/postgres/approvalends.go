@@ -91,6 +91,11 @@ func (t approvalTable) LimitTransaction(ctx context.Context, limit time.Duration
 // only 0 stops it, after which the new value starts it anew. So the time the
 // transaction ends is kept in a setting of our own, for the next call to compare.
 // Without one the timer is the connection's, which runs from the transaction's start.
+//
+// Rolling back to a savepoint restores both settings and leaves the timer: a limit set
+// after the savepoint still ends the transaction, sooner than the settings then say.
+// That errs on the safe side. A consumer that set either itself would mislead this, and
+// its contract forbids that (identityapp.Approvals.Use).
 const endTransactionSQL = `SELECT set_config('openfief.transaction_ends', (at + $1::text::bigint)::text, true),
 		set_config('transaction_timeout', CASE WHEN set_config('transaction_timeout', '0', true) = '0' THEN $1 END, true)
 	FROM (SELECT setting::bigint AS timeout, (extract(epoch FROM clock_timestamp()) * 1000)::bigint AS at,
