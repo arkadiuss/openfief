@@ -1,16 +1,17 @@
 ---
 title: Removing a passkey voids every approval it signed that hasn't been applied yet; approvals already applied stand.
 status: open
-firmness: exploratory
+firmness: firm
 tags:
   - approvals
   - decision:D-276
 semantic_text: Removing a passkey voids every approval it signed that hasn't been applied yet; approvals already applied stand.
 rationale: The author decided it on 2026-12-23. A lost or stolen passkey may have signed what the owner never saw, and an approval that waits would outlive it.
 origin:
-  kind: agent
-  ref: design-decisions:D-276, docs/DESIGN.md at 9c839c5b, with the coordinator session's brief, 2026-12-23
-  recorded_at: '2026-12-23T21:21:59.026Z'
+  kind: import
+  ref: design-decisions:D-276#6
+  approved_by: author, 2026-12-23
+  recorded_at: '2026-12-24T09:07:39.000Z'
 semantic_inventory:
   - claim_key: CLAIM-5A26D1CCF845D0D1
     claim_text: Removing a passkey voids every approval it signed that hasn't been applied yet
@@ -38,6 +39,9 @@ logic_claims:
   - CLAIM-56722997722C86EC
 id: REQ-decision-d276-6-removed-passkey-voids-unused-approvals
 type: req
+required_evidence: asserted
+text_ref: design-decisions:D-276#6
+approved_by: author, 2026-12-23
 ---
 Removing a passkey voids every approval it signed that hasn't been applied yet; approvals already applied stand.
 

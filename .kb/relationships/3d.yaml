@@ -1294,3 +1294,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a076492470ab
+  - type: specified_by
+    from: REQ-decision-d295-1-open-invitations-shown
+    to: SCEN-ui-sign-out-says-invites
+    created_at: 2026-12-24T09:07:49.409Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1275f9e40498

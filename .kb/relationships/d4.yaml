@@ -1287,3 +1287,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a34fe35ac10c
+  - type: specified_by
+    from: REQ-decision-d295-1-invitation-outlives-sign-out
+    to: SCEN-identity-unused-links-end
+    created_at: 2026-12-24T09:07:46.843Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7455e4afb771

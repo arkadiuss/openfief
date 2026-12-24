@@ -1266,3 +1266,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fadf1f869bdc
+  - type: implements
+    from: SYM-ui-auth-server-sign-out-everywhere
+    to: REQ-decision-d295-1-open-invitations-shown
+    created_at: 2026-12-24T09:08:09.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1fe29f5d0bb0

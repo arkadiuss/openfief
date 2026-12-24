@@ -1245,3 +1245,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5a6d676ce74f
+  - type: specified_by
+    from: REQ-decision-d296-2-manifests-pin-postgresql-18
+    to: SCEN-deploy-database-major-pinned
+    created_at: 2026-12-24T09:07:55.442Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dad328dfe661

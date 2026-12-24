@@ -1315,3 +1315,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b1ab66fd46a7
+  - type: verified_by
+    from: SCEN-deploy-database-major-pinned
+    to: TEST-core-approvals
+    created_at: 2026-12-24T09:07:53.657Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef794588a7fa

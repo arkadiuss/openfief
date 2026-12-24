@@ -128777,6 +128777,8 @@ symbols:
       - type: covered_by
         target: TEST-ui-passkey-check
       - type: implements
+        target: REQ-decision-d295-1-open-invitations-shown
+      - type: implements
         target: REQ-identity-sign-out-everywhere
       - type: implements
         target: REQ-ui-sign-out-says-invites
@@ -290373,6 +290375,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-identity-unused-links
+      - type: implements
+        target: REQ-decision-d295-1-invitation-outlives-sign-out
+      - type: implements
+        target: REQ-decision-d295-2-invitation-ends-with-its-passkey
       - type: implements
         target: REQ-identity-unused-links-end
   - id: SYM-approval-identity-app-passkeys-auth-usepasskey

@@ -1781,5 +1781,14 @@ relationships:
         created_by: kibi/upsert,
         source: mcp://kibi/upsert,
         id: rel-6aa8ff14092b
+      },
+    {
+        type: specified_by,
+        from: REQ-decision-d295-2-invitation-ends-with-its-passkey,
+        to: SCEN-identity-unused-links-end,
+        created_at: 2026-12-24T09:07:52.019Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-2a29348f2f3d
       }
   ]
