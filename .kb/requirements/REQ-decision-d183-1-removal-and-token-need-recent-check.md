@@ -28,12 +28,17 @@ logic_claims:
   - CLAIM-3553FA538A03A093
 id: REQ-decision-d183-1-removal-and-token-need-recent-check
 type: req
+approval_ref: the author's answer in the session of 2026-12-24, agreeing to this reason word for word
 ---
 Removing a passkey and creating a script token need a passkey check made in the same session within the last five minutes, not only an owner session.
 
 ## Context
 
 Reason not stated beyond the decision's own text.
+
+## Why this changed
+
+The old rule, REQ-identity-protected-actions-recent-passkey-check, let every one of these actions go ahead within five minutes of a passkey check, to keep a stolen session from acting for long. Signing in counts as such a check, which a review showed is too little for adding a way in, so enrolling a passkey and issuing a link now need a signature of their own. For removing a passkey and creating a script token the author kept the five-minute check, so this requirement carries on that part alone.
 
 ## Source
 
