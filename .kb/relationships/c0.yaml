@@ -1329,3 +1329,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c752df6ae00a
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-market-state-done
+    to: REQ-execution-simulated-market
+    created_at: 2026-12-24T17:10:47.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4263fa0b88e1
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-market-state-done
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T17:10:47.915Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-308c1b3d1f51
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-market-state-done
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:10:47.947Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b495e55901e8

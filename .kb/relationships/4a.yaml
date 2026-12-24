@@ -1386,23 +1386,23 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-cbcea6511497
   - type: implements
-    from: SYM-m1-execution-brokertest-market-settled
-    to: REQ-execution-simulated-market
-    created_at: 2026-12-24T14:36:28.116Z
+    from: SYM-m1-execution-app-simbroker-broker-broker-place-any
+    to: REQ-execution-simulated-broker-connection
+    created_at: 2026-12-24T17:48:14.547Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-5239524e13d0
+    id: rel-97e33e3327e5
   - type: covered_by
-    from: SYM-m1-execution-brokertest-market-settled
-    to: TEST-execution-simulated-market
-    created_at: 2026-12-24T14:36:28.215Z
+    from: SYM-m1-execution-app-simbroker-broker-broker-place-any
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:48:14.631Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-908d08c5ec3f
+    id: rel-4133b7294e53
   - type: covered_by
-    from: SYM-m1-execution-brokertest-market-settled
-    to: TEST-core-demo-market
-    created_at: 2026-12-24T14:36:28.311Z
+    from: SYM-m1-execution-app-simbroker-broker-broker-place-any
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:48:14.705Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-0595853386b4
+    id: rel-f2b7a9a4df52

@@ -1232,9 +1232,9 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-c8dfc5c77c05
   - type: executable_for
-    from: SYM-m1-cmd-core-demomarket-test-democloses-closes
-    to: TEST-core-demo-market
-    created_at: 2026-12-24T14:25:36.123Z
+    from: SYM-m1-cmd-core-simbrokercontract-test-rig-place
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T16:58:39.337Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-39e010baeace
+    id: rel-5664f037920e

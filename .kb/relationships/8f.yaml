@@ -1280,3 +1280,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-20560a291fd7
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-broker-broker-holdings
+    to: REQ-execution-simulated-broker-connection
+    created_at: 2026-12-24T17:05:41.347Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2105cb4cdf4e
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-holdings
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:05:41.370Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-27f9c0ea20ff
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-holdings
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:05:41.401Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f63f56825ff

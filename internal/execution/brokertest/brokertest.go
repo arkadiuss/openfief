@@ -1,6 +1,9 @@
 // Package brokertest is a deterministic, in-process simulated broker for
-// tests of the execution context, the one D-233 asks for next to the paper
-// account. It holds one cash balance in one currency, the
+// tests of the execution context, whose fills and faults the test scripts. The
+// simulated broker of the product, which fills orders by itself, is
+// internal/execution/app/simbroker: this one keeps its account by the same rules
+// (simbroker.Book), Memory keeps that one's accounts in memory, and Lossy loses calls
+// to any broker. Broker holds one cash balance in one currency, the
 // units of made-up instruments, and limit orders that the test fills, in part
 // or in full, at prices it scripts; it accepts or rejects each order as a
 // cash account without margin would. Every fill carries an execution ID. A
@@ -26,6 +29,7 @@ import (
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/execution"
+	"github.com/arkadiuss/openfief/internal/execution/app/simbroker"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
@@ -35,11 +39,11 @@ import (
 // and one of the reasons after it.
 var (
 	ErrRejected          = errors.New("order rejected")
-	ErrUnknownInstrument = errors.New("unknown instrument")
-	ErrNotLimit          = errors.New("only limit orders are accepted")
-	ErrInvalidOrder      = errors.New("invalid order")
-	ErrInsufficientCash  = errors.New("not enough cash")
-	ErrInsufficientUnits = errors.New("not enough units held")
+	ErrUnknownInstrument = simbroker.ErrUnknownInstrument
+	ErrNotLimit          = simbroker.ErrNotLimit
+	ErrInvalidOrder      = simbroker.ErrInvalidOrder
+	ErrInsufficientCash  = simbroker.ErrInsufficientCash
+	ErrInsufficientUnits = simbroker.ErrInsufficientUnits
 	ErrScripted          = errors.New("rejected as the test scripted")
 	ErrNoOrder           = errors.New("no such order")
 	ErrNotOpen           = errors.New("the order is not open")
@@ -409,8 +413,7 @@ func (b *Broker) fillable(id execution.BrokerOrderID, qty kernel.Quantity) (*Ord
 	if !ok {
 		return nil, kernel.Money{}, ErrNoPrice
 	}
-	beyond := price.Amount().Cmp(o.Order.Limit.Amount())
-	if (o.Side == execution.SideBuy && beyond > 0) || (o.Side == execution.SideSell && beyond < 0) {
+	if _, reached := simbroker.FirstReached(o.Side, o.Order.Limit, []simbroker.Close{{Price: price}}); !reached {
 		return nil, kernel.Money{}, ErrNotMarketable
 	}
 	return o, price, nil
@@ -418,69 +421,32 @@ func (b *Broker) fillable(id execution.BrokerOrderID, qty kernel.Quantity) (*Ord
 
 // check says why an order is rejected, or nil. The caller holds the lock.
 func (b *Broker) check(in ledger.Instrument, side execution.Side, qty kernel.Quantity, limit kernel.Money) error {
-	switch {
-	case !b.known[in]:
+	if !b.known[in] {
 		return ErrUnknownInstrument
-	case limit.Currency().IsZero() || limit.Sign() <= 0:
-		return ErrNotLimit
-	case !limit.Currency().Equal(b.cash.Currency()) || qty.Sign() <= 0 || (side != execution.SideBuy && side != execution.SideSell):
-		return ErrInvalidOrder
-	case side == execution.SideBuy:
-		return b.checkCash(qty, limit)
-	case qty.Cmp(b.freeUnits(in)) > 0:
-		return ErrInsufficientUnits
 	}
-	return nil
+	return b.rules().Check(in, side, qty, limit) //nolint:wrapcheck // the reason itself, which Place wraps
 }
 
-// checkCash says whether the free cash covers a buy of qty units at limit
-// with its fee. The caller holds the lock.
-func (b *Broker) checkCash(qty kernel.Quantity, limit kernel.Money) error {
-	need := plus(limit.Mul(qty.Decimal()), b.fee)
-	if need.Amount().Cmp(b.freeCash().Amount()) > 0 {
-		return ErrInsufficientCash
-	}
-	return nil
-}
-
-// freeCash returns the cash that working buys do not hold: each its
-// remaining units at its limit price, and the fee until its first fill. The caller holds the lock.
-func (b *Broker) freeCash() kernel.Money {
-	free := b.cash
-	for _, o := range b.orders {
-		if o.State == OrderWorking && o.Side == execution.SideBuy {
-			free = minus(free, o.Order.Limit.Mul(o.Remaining().Decimal()))
-			if o.Filled.IsZero() {
-				free = minus(free, b.fee)
-			}
+// rules returns the account by the simulated broker's own rules, with its working
+// orders. The caller holds the lock.
+func (b *Broker) rules() *simbroker.Book {
+	book := &simbroker.Book{Cash: b.cash, Fee: b.fee, Units: b.units}
+	for _, id := range b.ids {
+		if o := b.orders[id]; o.State == OrderWorking {
+			book.Working = append(book.Working, simbroker.Order{
+				ID: id, Instrument: o.Instrument, Side: o.Side, Quantity: o.Order.Quantity, Limit: o.Order.Limit, Filled: o.Filled,
+			})
 		}
 	}
-	return free
-}
-
-// freeUnits returns the units of in that working sales do not offer. The
-// caller holds the lock.
-func (b *Broker) freeUnits(in ledger.Instrument) kernel.Quantity {
-	free := b.units[in]
-	for _, o := range b.orders {
-		if o.State == OrderWorking && o.Side == execution.SideSell && o.Instrument == in {
-			free = free.Sub(o.Remaining())
-		}
-	}
-	return free
+	return book
 }
 
 // book moves the cash and units of a trade of qty units of in at price, less
 // fee. The caller holds the lock.
 func (b *Broker) book(in ledger.Instrument, side execution.Side, qty kernel.Quantity, price, fee kernel.Money) {
-	cost := price.Mul(qty.Decimal())
-	if side == execution.SideBuy {
-		b.cash = minus(b.cash, cost, fee)
-		b.units[in] = b.units[in].Add(qty)
-		return
-	}
-	b.cash = minus(plus(b.cash, cost), fee)
-	b.units[in] = b.units[in].Sub(qty)
+	book := b.rules()
+	book.Trade(in, side, qty, price, fee)
+	b.cash = book.Cash
 }
 
 // tick returns the time of the next fill or manual trade. The caller holds
@@ -489,22 +455,4 @@ func (b *Broker) tick() time.Time {
 	at := b.next
 	b.next = b.next.Add(fillStep)
 	return at
-}
-
-// plus adds amounts of the account's one currency.
-func plus(a kernel.Money, rest ...kernel.Money) kernel.Money {
-	total := a.Amount()
-	for _, m := range rest {
-		total = total.Add(m.Amount())
-	}
-	return kernel.NewMoney(total, a.Currency())
-}
-
-// minus subtracts amounts of the account's one currency from a.
-func minus(a kernel.Money, rest ...kernel.Money) kernel.Money {
-	total := a.Amount()
-	for _, m := range rest {
-		total = total.Sub(m.Amount())
-	}
-	return kernel.NewMoney(total, a.Currency())
 }

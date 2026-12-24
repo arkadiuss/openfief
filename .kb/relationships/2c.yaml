@@ -1574,3 +1574,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e6c5493ecf35
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbroker-test-testgatewaytradesatthesimulatedbroker
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T16:57:08.503Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-318eefb026e8
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-december
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:01:56.279Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef263aeb9a75

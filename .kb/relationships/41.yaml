@@ -1357,3 +1357,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e3bfb720750b
+  - type: implements
+    from: SYM-m1-execution-brokertest-lossy-lossy-place
+    to: REQ-execution-simulated-broker-connection
+    created_at: 2026-12-24T17:11:44.243Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe9186bf335c
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-lossy-lossy-place
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:11:44.262Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-254256150a57

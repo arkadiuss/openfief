@@ -1512,9 +1512,9 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-adaf7667a0fc
   - type: executable_for
-    from: SYM-m1-execution-brokertest-market-test-testmarketrejects
-    to: TEST-execution-simulated-market
-    created_at: 2026-12-24T14:33:17.115Z
+    from: SYM-m1-cmd-core-simbrokercontract-test-testsimulatedbrokerinmemory
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T16:57:40.575Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-76705dc7dbf5
+    id: rel-af6501456d99

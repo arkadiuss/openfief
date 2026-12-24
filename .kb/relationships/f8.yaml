@@ -1469,3 +1469,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-595e1f636c61
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbroker-test-stoppingcloses-closes
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T16:56:16.654Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c65efbbbd6ce
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbroker-test-testgatewaylosesanswersofthesimulatedbroker
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T16:57:17.473Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4424aa9dd29

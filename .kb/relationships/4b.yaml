@@ -1329,10 +1329,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9e2390aff86b
-  - type: executable_for
-    from: SYM-m1-execution-brokertest-market-test-marketat-checkleft
-    to: TEST-execution-simulated-market
-    created_at: 2026-12-24T14:32:46.171Z
+  - type: implements
+    from: SYM-m1-execution-simbroker-postgres-store-store-orders
+    to: REQ-execution-simulated-broker-stored
+    created_at: 2026-12-24T17:13:54.407Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-626d21598c6c
+    id: rel-ca310a678eb4
+  - type: covered_by
+    from: SYM-m1-execution-simbroker-postgres-store-store-orders
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:13:54.431Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-205c00e7a792
