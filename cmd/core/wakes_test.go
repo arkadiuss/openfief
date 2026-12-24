@@ -36,7 +36,7 @@ var errAgent = errors.New("the agent failed")
 // wakeLimits are the tests' limits, over the fixture's clock but for Run, which is real
 // time.
 func wakeLimits() orchestration.Limits {
-	return orchestration.Limits{Start: 10 * time.Minute, Run: 30 * time.Minute, Stop: time.Minute}
+	return orchestration.Limits{Start: 10 * time.Minute, Run: 30 * time.Minute, Stop: time.Minute, Prices: 2 * time.Hour, Failures: 3}
 }
 
 // wakeSources are what orchestration reads: real fiefs and kills, and switches, a horizon,
@@ -49,6 +49,11 @@ type wakeSources struct {
 	// noCalendar has the calendar unknown, and closed are the days the market is.
 	noCalendar bool
 	closed     map[string]bool
+	// noPrices has the day's prices not arrive, and pricesDown their source unreachable.
+	noPrices, pricesDown bool
+	// other is another active fief beside fief-1, and over says that fief-1 is over.
+	other fiefs.ID
+	over  bool
 	// onSwitch and onCalendar, if set, run once, when the switch or the calendar is next read: what
 	// another replica does between that and what follows from it.
 	onSwitch, onCalendar func()
@@ -85,7 +90,22 @@ func (s *wakeSources) View(ctx context.Context, id fiefs.ID) (orchestrationapp.F
 	return orchestrationapp.FiefView{Agent: r.Agent, State: r.Fief.State, Horizon: s.horizon}, nil
 }
 
-func (*wakeSources) Followable(context.Context) ([]fiefs.ID, error) { return []fiefs.ID{"fief-1"}, nil }
+func (s *wakeSources) Followable(context.Context) ([]fiefs.ID, error) {
+	if s.over {
+		return nil, nil
+	}
+	if s.other != "" {
+		return []fiefs.ID{"fief-1", s.other}, nil
+	}
+	return []fiefs.ID{"fief-1"}, nil
+}
+
+func (s *wakeSources) Arrived(context.Context, fiefs.ID, time.Time) (bool, error) {
+	if s.pricesDown {
+		return true, errSourceDown
+	}
+	return !s.noPrices, nil
+}
 
 // Sessions has a session on every day from Monday to Friday that isn't closed, until 17:00
 // UTC.
@@ -146,7 +166,7 @@ func newWakesFixture(t *testing.T) *wakesFixture {
 func (f *wakesFixture) service(t *testing.T, queue orchestrationapp.Queue) *orchestrationapp.Wakes {
 	t.Helper()
 	s, err := orchestrationapp.New(&orchestrationapp.Setup{
-		Store: orchestrationpg.New(joined(f.pool)), Fiefs: f.sources, Kills: f.fiefs, Switches: f.sources, Calendar: f.sources,
+		Store: orchestrationpg.New(joined(f.pool)), Fiefs: f.sources, Kills: f.fiefs, Switches: f.sources, Calendar: f.sources, Prices: f.sources,
 		Runner: f.runner, Queue: queue, Auditor: f.sources, Limits: wakeLimits(), Location: time.UTC, Now: func() time.Time { return f.at },
 	})
 	noErr(t, "building orchestration", err)

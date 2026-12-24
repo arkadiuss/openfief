@@ -44,8 +44,11 @@ type Wake struct {
 	Agent fiefsapp.AgentID
 	Cause orchestration.Cause
 	// Due is when a scheduled wake was due, zero for another.
-	Due   time.Time
-	State orchestration.WakeState
+	Due time.Time
+	// NoPrices says that a scheduled wake started though the prices of the day it was due
+	// on hadn't arrived. The agent is told so.
+	NoPrices bool
+	State    orchestration.WakeState
 	// Failure is why a failed wake failed, and Block what was in the way of one that
 	// never started, or was stopped, for it.
 	Failure orchestration.Failure
@@ -100,6 +103,7 @@ type Store interface {
 	FiefStore
 	EventStore
 	WakeStore
+	FailureStore
 	// InTx runs fn in one transaction, which every store and port on the same database
 	// joins through the context it hands on.
 	InTx(ctx context.Context, fn func(ctx context.Context) error) error
@@ -164,6 +168,13 @@ type WakeStore interface {
 	Wakes(ctx context.Context, fief fiefs.ID, limit int) ([]Wake, error)
 }
 
+// FailureStore finds what of the wakes the owner has to know.
+type FailureStore interface {
+	// FailingFiefs returns the fiefs with that many failed wakes
+	// (orchestration.BlamesEvents) since the last one that was done.
+	FailingFiefs(ctx context.Context, inARow int) ([]Failing, error)
+}
+
 // FiefView is what orchestration reads of a fief.
 type FiefView struct {
 	Agent fiefsapp.AgentID
@@ -201,6 +212,13 @@ type TradingCalendar interface {
 	// Sessions returns the last session that closed at or before from and every later
 	// one that closes until `until`, as far as it knows them.
 	Sessions(ctx context.Context, fief fiefs.ID, from, until time.Time) (orchestration.Calendar, error)
+}
+
+// Prices knows whether the market data a fief's agent decides on is there.
+type Prices interface {
+	// Arrived says whether the prices of the trading day that closed then have arrived, for
+	// everything the fief holds or may trade.
+	Arrived(ctx context.Context, fief fiefs.ID, closed time.Time) (bool, error)
 }
 
 // Runner really wakes agents. That a fief never has two agents awake, and that one stops

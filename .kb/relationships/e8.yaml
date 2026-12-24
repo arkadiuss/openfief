@@ -1315,3 +1315,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-46e6a3947860
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-kill-test-testcallsarerefused
+    to: TEST-core-wakes-kill
+    created_at: 2026-12-24T21:20:32.807Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1953e6636851

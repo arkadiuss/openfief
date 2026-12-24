@@ -3,6 +3,7 @@ package orchestration
 import (
 	"errors"
 	"fmt"
+	"slices"
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
@@ -73,14 +74,14 @@ const (
 )
 
 // StopsRunning says whether an agent that already runs is stopped once the block is
-// known: nothing calls a model while agents are off (D-212) or their permissions aren't
-// enforced (D-261). Neither a kill nor a suspension stops one: whether they should isn't
-// decided, and moving their constant to the first case is all it takes.
+// known, and its calls are refused from then on: nothing calls a model while agents are
+// off (D-212) or their permissions aren't enforced (D-261), and a kill ends what it
+// covers. A suspension stops nobody: the agent is told of it, and its intents are refused.
 func (b Block) StopsRunning() bool {
 	switch b {
-	case BlockAgentsOff, BlockNoPermissions:
+	case BlockAgentsOff, BlockNoPermissions, BlockKill:
 		return true
-	case BlockNone, BlockUnknown, BlockKill, BlockFiefNotActive:
+	case BlockNone, BlockUnknown, BlockFiefNotActive:
 	}
 	return false
 }
@@ -125,6 +126,10 @@ type Situation struct {
 	// Due is when a scheduled wake was due that none was started for, zero when none
 	// is.
 	Due time.Time
+	// Prices is whether the prices of the day Due is on have arrived, and WaitedEnough
+	// that the wake waits for them no longer (Limits.Prices).
+	Prices       Answer
+	WaitedEnough bool
 	// Waiting are the kinds of the events no wake has taken yet and that aren't held.
 	Waiting []EventKind
 	// EventWakes is how many wakes of the day count against Cap.
@@ -142,6 +147,8 @@ type Decision struct {
 	// PassDue says that every scheduled wake due until now is dealt with: by the wake
 	// that starts, or because it is skipped.
 	PassDue bool
+	// NoPrices says that a scheduled wake starts though the day's prices haven't arrived.
+	NoPrices bool
 	// Stop is why the wake that runs is stopped, BlockNone when it goes on.
 	Stop Block
 }
@@ -151,10 +158,13 @@ type Decision struct {
 //   - While the agent can't be woken, nothing starts: scheduled wakes are skipped and
 //     the events are held, so what piled up starts no agent once a kill is cleared. An
 //     agent that runs is stopped when the block does that (Block.StopsRunning).
+//   - A kill that came while the agent ran stops it also when the owner has cleared it
+//     by now: its event tells of it.
 //   - While that isn't known, or while a wake runs, everything waits as it is.
 //   - Otherwise one wake starts for everything there is: on the schedule if it is due,
 //     else for the owner's feedback, else for events, within the day's cap. Events over
-//     the cap are held.
+//     the cap are held. A scheduled wake waits for the day's prices, up to a limit, and
+//     events still wake the agent meanwhile.
 func Decide(s *Situation) (Decision, error) {
 	if err := CheckCap(s.Cap); err != nil {
 		return Decision{}, fmt.Errorf("deciding on a wake: %w", err)
@@ -167,16 +177,21 @@ func Decide(s *Situation) (Decision, error) {
 		return s.blocked(block), nil
 	}
 	if s.Running {
-		return Decision{}, nil
+		return Decision{Stop: s.killedMeanwhile()}, nil
 	}
-	if !s.Due.IsZero() {
-		return Decision{Wake: CauseSchedule, PassDue: true}, nil
+	return s.wake(), nil
+}
+
+// wake returns what an agent that may be woken, and doesn't run, is woken for.
+func (s *Situation) wake() Decision {
+	if !s.Due.IsZero() && (s.Prices == Yes || s.WaitedEnough) {
+		return Decision{Wake: CauseSchedule, PassDue: true, NoPrices: s.Prices != Yes}
 	}
 	cause := causeOf(s.Waiting)
 	if cause.Capped() && s.EventWakes >= s.Cap {
 		cause = ""
 	}
-	return Decision{Wake: cause, Hold: cause == "" && len(s.Waiting) > 0}, nil
+	return Decision{Wake: cause, Hold: cause == "" && len(s.Waiting) > 0}
 }
 
 // blocked returns what the situation calls for while the block is known to be in the way.
@@ -184,8 +199,19 @@ func (s *Situation) blocked(block Block) Decision {
 	d := Decision{Hold: len(s.Waiting) > 0, PassDue: true}
 	if s.Running && block.StopsRunning() {
 		d.Stop = block
+	} else {
+		d.Stop = s.killedMeanwhile()
 	}
 	return d
+}
+
+// killedMeanwhile returns BlockKill for an agent that runs and wasn't told of a kill yet,
+// so one that came after its wake began.
+func (s *Situation) killedMeanwhile() Block {
+	if s.Running && slices.Contains(s.Waiting, EventKill) {
+		return BlockKill
+	}
+	return BlockNone
 }
 
 // causeOf returns the cause of a wake for the events, empty when none wakes.

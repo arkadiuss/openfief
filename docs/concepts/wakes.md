@@ -11,7 +11,9 @@ An [agent](../glossary.md) doesn't run all the time. It is woken, works through 
 
 ## Concepts
 
-**The schedule.** Every fief has a [wake schedule](../glossary.md), and each scheduled wake is due at the close of a trading day. A long-term thesis wakes its agent once a week and a short-term one after every trading day, until the owner sets something else. A weekly schedule has a weekday: by default the one on which the agent could first be woken. When the market is closed on that day, the wake is due at the next close. Wakes missed while the core was down become one.
+**The schedule.** Every fief has a [wake schedule](../glossary.md), and each scheduled wake is due at the close of a trading day. A long-term thesis wakes its agent once a week and a short-term one after every trading day, until the owner sets something else. A weekly schedule has a weekday: by default the one on which the agent could first be woken. When the market is closed on that day, the wake is due at the next close. Wakes missed while the core was down become one. On an account that trades in several markets, a trading day closes with the last of them.
+
+**The day's prices.** A scheduled wake that is due starts once that day's prices have arrived, so the agent doesn't decide on yesterday's. It waits four hours after the close at most: a source that is down makes a wake late and never cancels it. After that the agent wakes without the prices and is told so (`Wake.NoPrices`). Events wake it as ever meanwhile.
 
 **Events.** A fill, a decided approval, a denied intent, a price the agent registered, a note of the reader's and the owner's feedback wake the agent. A lease breach and a kill don't, since both suspend the fief: the agent learns of them at its next wake. An event is known by its fief, its kind and the ID of what happened, so one delivered again is no new one. It carries that ID and nothing else, never an amount or a text (GR-12). The ID is plain ASCII of at most 256 bytes; `orchestration.RefOf` gives one from outside, such as a broker's, a reference that always is.
 
@@ -19,7 +21,15 @@ An [agent](../glossary.md) doesn't run all the time. It is woken, works through 
 
 **What keeps an agent asleep.** No agent is woken while agents are switched off (D-212), the core doesn't enforce agents' permissions with SpiceDB (D-261), a kill stands over it (D-275) or its fief isn't active (D-239). While any of these can't be read, no agent is woken either.
 
-**What stops an agent that runs.** Switching agents off does, and so does a core that no longer enforces permissions with SpiceDB, since nothing may call a model then. The next look sees it, within a minute, and the wake ends as failed with that as the reason. A switch that can't be read stops nobody. A kill and a suspension don't stop a running agent: whether they should isn't decided, and `Block.StopsRunning` is the one line that says so.
+**What stops an agent that runs.** A kill over it does, and only over it: another agent's wake goes on. So does switching agents off, and a core that no longer enforces permissions with SpiceDB, since nothing may call a model then. The next look sees it, within a minute, or at once when the kill's event comes with it, and the wake ends as failed with that as the reason. A kill the owner has cleared by then still ends the wake it met. A switch that can't be read stops nobody.
+
+A suspension stops nobody either: the agent is told of the breach at its next wake, and the gateway refuses its intents meanwhile.
+
+**Calls are refused first.** Stopping an agent takes a moment and may fail. So every call it makes, to a model, to a tool or with an intent, goes through `Wakes.Call`, which refuses it from the moment the kill stands or the switch is off, once the wake's time is up, and while it is being stopped. It asks before the call and again after, so one that was on its way when the kill came brings the agent nothing. The gateway checks an intent against the kills once more in its own transaction. While the switches or the kills can't be read, a call fails.
+
+**A time limit.** An agent works 30 minutes in one wake at most, and is stopped then.
+
+**An agent that keeps failing.** A failed wake isn't tried again. After three failures in a row `Wakes.Failing` names the fief, with when they began, for the owner to be told once. A wake that is done ends them. One that was stopped or cut short by the core doesn't count.
 
 ## How it works
 
@@ -63,23 +73,39 @@ stateDiagram-v2
 
 **Changes.** Each state of a wake and each setting of the owner's is written to the audit log in the transaction that stores it (D-211), and a change whose entry can't be written isn't made. The owner sets the schedule and the cap in their own session.
 
+## Settings
+
+These are settings of the install, `orchestration.Limits`. `Limits.Check` refuses values that make no sense before anything starts. **`serve` doesn't read them yet**, since it doesn't run this context: they have no environment variables, and `orchestration.DefaultLimits` has the defaults.
+
+| Setting | Default | What it is | Allowed |
+|---|---|---|---|
+| `Prices` | 4 hours | How long after the close a scheduled wake waits for the day's prices at most | Above zero, 12 hours at most, so the wait is over before the next close |
+| `Failures` | 3 | After how many failed wakes in a row the owner is told | 1 or more |
+| `Run` | 30 minutes | How long an agent may work in one wake | Above zero |
+| `Start` | 10 minutes | How long a recorded wake waits to be started before it is asked for again | Above zero |
+| `Stop` | 1 minute | How long stopping an agent may take before it is asked for again | Above zero |
+
 ## Decisions
 
 D-260 (schedule, events, cap), D-212 (the Agents toggle), D-275 (kills), D-261 (permissions) and D-239 (a fief's states) in [DESIGN.md](../DESIGN.md).
 
-Where they leave a point open, the code takes what lets less happen, for the author to confirm: scheduled wakes skipped while an agent can't be woken are not made up for, an event over the cap wakes nobody the next day either, a failed wake isn't repeated, and a fief that becomes active waits for its first close.
+Some of this is how the design reads D-260 and D-212, and not the author's words: a scheduled wake waits for the day's prices, up to a limit; a kill and the switch stop a running agent and refuse its calls, while a suspension doesn't; a wake lasts 30 minutes; the weekday of a weekly wake; wakes skipped while an agent can't be woken aren't made up for; an event over the cap goes with the next wake; the last close of several markets counts; and a failed wake isn't repeated.
+
+Whether a fief that becomes active wakes at once is open. Until the author decides, it waits for its first close.
 
 ## Verification
 
 - The rules are table tests: [schedule_test.go](../../internal/orchestration/schedule_test.go) and [decide_test.go](../../internal/orchestration/decide_test.go).
 - [wakes_test.go](../../cmd/core/wakes_test.go) runs the whole flow over PostgreSQL and the job queue, with real fiefs and kills and a scripted runner: repeated events, several replicas at once, a crash mid-wake, a lost job, and a kill between a wake's record and its start.
+- [wakes_kill_test.go](../../cmd/core/wakes_kill_test.go) has a kill come just as an agent is started, while the core restarts, and during a call; [wakes_prices_test.go](../../cmd/core/wakes_prices_test.go) has prices come late or never, and an agent fail wake after wake.
 - [wakes_stop_test.go](../../cmd/core/wakes_stop_test.go) covers what goes wrong beside that: agents switched off while one runs, a paused core, a stop that fails, a flood of events, an event that breaks the agent, a schedule changed while a wake waits, and each promise of the runner's, kept and broken.
 
 ## Not built yet
 
 - What really wakes an agent: the pods, the API an agent calls, and its model access and spend.
-- Telling the owner that an agent can't be stopped or that an event was set aside. Both are stored.
+- Telling the owner that an agent keeps failing or can't be stopped, or that an event was set aside. All of it is stored.
+- What serves an agent's calls, and so passes them through `Wakes.Call`. Only the gateway's own check of intents exists.
 - A limit on how long events and wakes are kept. Proposed: an event 90 days after a wake took it, a wake for a year; the audit log keeps the states of each. What was set aside stays until the owner has seen it.
-- The sources of the events. The gateway, the approvals and the rules don't send any yet, and there are no price triggers, reader or feedback.
-- A trading calendar, which nothing in the core has yet.
+- The sources of the events. The gateway, the kills, the approvals and the rules don't send any yet, so a kill is only seen by the next look, and there are no price triggers, reader or feedback.
+- A trading calendar, and whether a day's prices have arrived (`app.Prices`), which nothing in the core answers yet.
 - The wiring into the core, and the pages where the owner sees and sets a schedule.

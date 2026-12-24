@@ -63,7 +63,8 @@ func CheckTransition(from, to WakeState) error {
 	return fmt.Errorf("%w: from %q to %q", ErrWakeTransition, from, to)
 }
 
-// Limits are how long the parts of a wake may take.
+// Limits are the settings of the install about wakes: how long the parts of one may take,
+// and how many may fail. DefaultLimits has each one's default.
 type Limits struct {
 	// Start is how long a recorded wake waits to be started before it is asked for
 	// again.
@@ -73,14 +74,34 @@ type Limits struct {
 	// Stop is how long stopping it may take. A wake still running that long after its
 	// time is one whose core crashed, and any other replica ends it.
 	Stop time.Duration
+	// Prices is how long after the close a scheduled wake waits at most for the day's
+	// prices. Then the agent wakes without them, and is told so.
+	Prices time.Duration
+	// Failures is after how many failed wakes in a row the owner is told.
+	Failures int
 }
 
-// ErrInvalidLimits reports limits that leave no time.
-var ErrInvalidLimits = errors.New("a wake's limits are above zero")
+// maxPrices is the longest a scheduled wake may wait for prices: one that waited until
+// the next close would wait again for that one's, and never start.
+const maxPrices = 12 * time.Hour
 
-// Check fails with ErrInvalidLimits unless every limit is above zero.
+// DefaultLimits returns the limits of an install that sets none.
+func DefaultLimits() Limits {
+	const (
+		start, run, stop = 10 * time.Minute, 30 * time.Minute, time.Minute
+		prices           = 4 * time.Hour
+		failures         = 3
+	)
+	return Limits{Start: start, Run: run, Stop: stop, Prices: prices, Failures: failures}
+}
+
+// ErrInvalidLimits reports limits that no wake can keep to.
+var ErrInvalidLimits = errors.New("a wake's limits are above zero, and prices are waited for 12 hours at most")
+
+// Check fails with ErrInvalidLimits unless every limit is above zero, and the time for the
+// prices is over well before the next close.
 func (l Limits) Check() error {
-	if l.Start <= 0 || l.Run <= 0 || l.Stop <= 0 {
+	if l.Start <= 0 || l.Run <= 0 || l.Stop <= 0 || l.Prices <= 0 || l.Prices > maxPrices || l.Failures <= 0 {
 		return ErrInvalidLimits
 	}
 	return nil

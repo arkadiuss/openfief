@@ -1749,3 +1749,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0fe65054a24a
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-scheduled
+    to: REQ-orchestration-wake-prices
+    created_at: 2026-12-24T21:19:00.031Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea4d0c906c7a
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-scheduled
+    to: TEST-core-wakes-prices
+    created_at: 2026-12-24T21:19:00.136Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53b90685a4ac

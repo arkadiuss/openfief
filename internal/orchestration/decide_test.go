@@ -64,6 +64,8 @@ func TestDecide(t *testing.T) {
 	killed, unknown, off, grants := ready(), ready(), ready(), ready()
 	off.AgentsOn, grants.Permitted = orchestration.No, orchestration.No
 	killed.Killed, unknown.AgentsOn = orchestration.Yes, orchestration.Unknown
+	suspended, kill := ready(), orchestration.EventKill
+	suspended.State = fiefs.StateSuspended
 	due := time.Date(2026, 11, 9, 16, 0, 0, 0, time.UTC)
 	fill, feedback, breach := orchestration.EventFill, orchestration.EventOwnerFeedback, orchestration.EventLeaseBreach
 	type (
@@ -77,8 +79,12 @@ func TestDecide(t *testing.T) {
 		want decision
 	}{
 		{"nothing happened", situation{Authority: ready(), Cap: 3}, decision{}},
-		{"the schedule is due", situation{Authority: ready(), Cap: 3, Due: due}, decision{Wake: orchestration.CauseSchedule, PassDue: true}},
-		{"the schedule takes the events, whatever the cap", situation{Authority: ready(), Cap: 3, EventWakes: 3, Due: due, Waiting: kinds{fill}}, decision{Wake: orchestration.CauseSchedule, PassDue: true}},
+		{"the schedule is due", situation{Authority: ready(), Cap: 3, Due: due, Prices: orchestration.Yes}, decision{Wake: orchestration.CauseSchedule, PassDue: true}},
+		{"the schedule is due without prices", situation{Authority: ready(), Cap: 3, Due: due, Prices: orchestration.No}, decision{}},
+		{"an event while the prices are waited for", situation{Authority: ready(), Cap: 3, Due: due, Waiting: kinds{fill}}, decision{Wake: orchestration.CauseEvent}},
+		{"the prices were waited for long enough", situation{Authority: ready(), Cap: 3, Due: due, Prices: orchestration.No, WaitedEnough: true}, decision{Wake: orchestration.CauseSchedule, PassDue: true, NoPrices: true}},
+		{"the prices came late", situation{Authority: ready(), Cap: 3, Due: due, Prices: orchestration.Yes, WaitedEnough: true}, decision{Wake: orchestration.CauseSchedule, PassDue: true}},
+		{"the schedule takes the events, whatever the cap", situation{Authority: ready(), Cap: 3, EventWakes: 3, Due: due, Prices: orchestration.Yes, Waiting: kinds{fill}}, decision{Wake: orchestration.CauseSchedule, PassDue: true}},
 		{"an event", situation{Authority: ready(), Cap: 3, EventWakes: 2, Waiting: kinds{fill}}, decision{Wake: orchestration.CauseEvent}},
 		{"several events are one wake", situation{Authority: ready(), Cap: 1, Waiting: kinds{fill, fill, breach}}, decision{Wake: orchestration.CauseEvent}},
 		{"an event over the cap", situation{Authority: ready(), Cap: 3, EventWakes: 3, Waiting: kinds{fill}}, decision{Hold: true}},
@@ -87,7 +93,11 @@ func TestDecide(t *testing.T) {
 		{"an event that wakes nobody", situation{Authority: ready(), Cap: 3, Waiting: kinds{breach}}, decision{Hold: true}},
 		{"while the agent runs", situation{Authority: ready(), Cap: 3, Running: true, Due: due, Waiting: kinds{fill, feedback}}, decision{}},
 		{"under a kill", situation{Authority: killed, Cap: 3, Waiting: kinds{fill, feedback}}, decision{Hold: true, PassDue: true}},
-		{"under a kill while the agent runs", situation{Authority: killed, Cap: 3, Running: true, Waiting: kinds{fill}}, decision{Hold: true, PassDue: true}},
+		{"under a kill while the agent runs", situation{Authority: killed, Cap: 3, Running: true, Waiting: kinds{fill}}, decision{Hold: true, PassDue: true, Stop: orchestration.BlockKill}},
+		{"suspended while the agent runs", situation{Authority: suspended, Cap: 3, Running: true, Waiting: kinds{breach}}, decision{Hold: true, PassDue: true}},
+		{"killed and cleared while the agent runs", situation{Authority: suspended, Cap: 3, Running: true, Waiting: kinds{kill}}, decision{Hold: true, PassDue: true, Stop: orchestration.BlockKill}},
+		{"killed, cleared and approved again while the agent runs", situation{Authority: ready(), Cap: 3, Running: true, Waiting: kinds{kill}}, decision{Stop: orchestration.BlockKill}},
+		{"a kill long over", situation{Authority: ready(), Cap: 3, Waiting: kinds{kill}}, decision{Hold: true}},
 		{"switched off while the agent runs", situation{Authority: off, Cap: 3, Running: true, Waiting: kinds{fill}}, decision{Hold: true, PassDue: true, Stop: orchestration.BlockAgentsOff}},
 		{"without SpiceDB while the agent runs", situation{Authority: grants, Cap: 3, Running: true}, decision{PassDue: true, Stop: orchestration.BlockNoPermissions}},
 		{"switched off while no agent runs", situation{Authority: off, Cap: 3}, decision{PassDue: true}},
@@ -203,9 +213,21 @@ func TestLimits(t *testing.T) {
 	if got := l.Overdue(orchestration.WakeRunning, now); !got.Equal(now.Add(time.Hour + 2*time.Minute)) {
 		t.Errorf("a running wake is overdue at %s, want its time and the time to stop it", got)
 	}
-	for _, bad := range []orchestration.Limits{{}, {Start: 1, Run: 1}, {Run: 1, Stop: 1}, {Start: 1, Stop: 1}} {
+	if err := orchestration.DefaultLimits().Check(); err != nil {
+		t.Errorf("the defaults: %v", err)
+	}
+	for name, spoil := range map[string]func(*orchestration.Limits){
+		"no time to start":                  func(l *orchestration.Limits) { l.Start = 0 },
+		"no time to run":                    func(l *orchestration.Limits) { l.Run = 0 },
+		"no time to stop":                   func(l *orchestration.Limits) { l.Stop = -1 },
+		"no time for the prices":            func(l *orchestration.Limits) { l.Prices = 0 },
+		"prices waited for until the close": func(l *orchestration.Limits) { l.Prices = 24 * time.Hour },
+		"no number of failures":             func(l *orchestration.Limits) { l.Failures = 0 },
+	} {
+		bad := orchestration.DefaultLimits()
+		spoil(&bad)
 		if err := bad.Check(); !errors.Is(err, orchestration.ErrInvalidLimits) {
-			t.Errorf("%+v: %v, want ErrInvalidLimits", bad, err)
+			t.Errorf("%s: %v, want ErrInvalidLimits", name, err)
 		}
 	}
 }

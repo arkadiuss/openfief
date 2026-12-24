@@ -26,7 +26,7 @@ func (noWakes) Run(context.Context, app.WakeID) (app.Wake, error) { return app.W
 func (noWakes) Stop(context.Context, app.WakeID) error { return nil }
 
 func limits() orchestration.Limits {
-	return orchestration.Limits{Start: time.Minute, Run: time.Hour, Stop: time.Minute}
+	return orchestration.Limits{Start: time.Minute, Run: time.Hour, Stop: time.Minute, Prices: time.Hour, Failures: 1}
 }
 
 func TestRegisterNeedsEverything(t *testing.T) {

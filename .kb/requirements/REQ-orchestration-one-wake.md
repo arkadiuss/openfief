@@ -108,3 +108,7 @@ Two wakes of one agent at once would act twice on the same picture, and a crash 
 ## Source
 
 Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24.
+
+## Notes
+
+What it says beyond the decisions' own words is a reading of D-260 and D-212 by the design session, not the author's words.

@@ -53,15 +53,15 @@ func (s *Store) Record(ctx context.Context, w *app.Wake, events []app.EventID) (
 	var id app.WakeID
 	err := s.db.QueryRow(ctx, `
 		WITH wake AS (
-			INSERT INTO orchestration.wake (fief_id, agent_id, cause, due_at, state, recorded_at, overdue_at)
-			VALUES ($1, $2, $3, $4, 'recorded', $5, $6) RETURNING wake_id
+			INSERT INTO orchestration.wake (fief_id, agent_id, cause, due_at, no_prices, state, recorded_at, overdue_at)
+			VALUES ($1, $2, $3, $4, $8, 'recorded', $5, $6) RETURNING wake_id
 		), taken AS (
 			UPDATE orchestration.event SET state = 'taken' WHERE event_id = ANY($7) RETURNING event_id
 		), told AS (
 			INSERT INTO orchestration.wake_event (wake_id, event_id) SELECT wake_id, event_id FROM wake, taken
 		)
 		SELECT wake_id FROM wake`,
-		string(w.Fief), string(w.Agent), string(w.Cause), due, w.Recorded, w.Overdue, events).Scan(&id)
+		string(w.Fief), string(w.Agent), string(w.Cause), due, w.Recorded, w.Overdue, events, w.NoPrices).Scan(&id)
 	if err != nil {
 		return 0, fmt.Errorf("storing a wake: %w", err)
 	}
@@ -107,7 +107,7 @@ func (s *Store) EndWake(ctx context.Context, id app.WakeID, was orchestration.Wa
 }
 
 // wakeColumns are what scanWake reads.
-const wakeColumns = `SELECT wake_id, fief_id, agent_id, cause, due_at, state, failure, block, overdue_at, recorded_at, started_at, ended_at, stop_since, stop_block,
+const wakeColumns = `SELECT wake_id, fief_id, agent_id, cause, due_at, no_prices, state, failure, block, overdue_at, recorded_at, started_at, ended_at, stop_since, stop_block,
 	(SELECT coalesce(array_agg(e.kind ORDER BY e.event_id), '{}') FROM orchestration.wake_event t JOIN orchestration.event e USING (event_id) WHERE t.wake_id = w.wake_id),
 	(SELECT coalesce(array_agg(e.ref ORDER BY e.event_id), '{}') FROM orchestration.wake_event t JOIN orchestration.event e USING (event_id) WHERE t.wake_id = w.wake_id)
 	FROM orchestration.wake w `
@@ -119,7 +119,7 @@ func scanWake(row pgx.Row) (app.Wake, error) {
 		due, started, ended, stopping *time.Time
 		kinds, refs                   []string
 	)
-	err := row.Scan(&w.ID, &fief, &agent, &w.Cause, &due, &w.State, &w.Failure, &w.Block, &w.Overdue, &w.Recorded, &started, &ended, &stopping, &w.StopFor, &kinds, &refs)
+	err := row.Scan(&w.ID, &fief, &agent, &w.Cause, &due, &w.NoPrices, &w.State, &w.Failure, &w.Block, &w.Overdue, &w.Recorded, &started, &ended, &stopping, &w.StopFor, &kinds, &refs)
 	if err != nil {
 		return app.Wake{}, err //nolint:wrapcheck // the callers say what they were reading
 	}

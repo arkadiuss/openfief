@@ -7,6 +7,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	"github.com/arkadiuss/openfief/internal/orchestration"
 	orchestrationapp "github.com/arkadiuss/openfief/internal/orchestration/app"
@@ -38,7 +39,8 @@ func (f *wakesFixture) recorded(t *testing.T, ref string) orchestrationapp.Wake 
 }
 
 // TestRunningWakeIsStopped has something get in the way while the agent runs: the switch
-// and the permissions stop it (D-212, D-261), a kill doesn't.
+// and the permissions stop it (D-212, D-261), and so does a kill (D-275), a suspension
+// doesn't.
 func TestRunningWakeIsStopped(t *testing.T) {
 	t.Parallel()
 	for name, tt := range map[string]struct {
@@ -50,6 +52,16 @@ func TestRunningWakeIsStopped(t *testing.T) {
 		"no SpiceDB": {func(_ context.Context, f *wakesFixture) error { f.sources.noSpiceDB = true; return nil }, true, "event failed blockedno_permissions exec-1"},
 		"a kill": {func(ctx context.Context, f *wakesFixture) error {
 			_, err := f.ledger.Kill(ctx, fiefsapp.Scope{Agent: "agent-1"})
+			return err //nolint:wrapcheck // the test reads it
+		}, true, "event failed blockedkill exec-1"},
+		"a kill cleared at once": {func(ctx context.Context, f *wakesFixture) error {
+			// The kill's event comes with it, whoever sends it.
+			_, err := f.ledger.Kill(ctx, fiefsapp.Scope{Agent: "agent-1"})
+			err = errors.Join(err, f.wakes.Receive(ctx, orchestration.Event{Fief: "fief-1", Kind: orchestration.EventKill, Ref: "kill-1"}))
+			return errors.Join(err, f.ledger.ClearKill(ctx, fiefsapp.Scope{Agent: "agent-1"}, one[fiefsapp.KillID](t, f.ledgerFixture, "SELECT max(kill_id) FROM fiefs.kill"), newApproval()))
+		}, true, "event failed blockedkill exec-1"},
+		"a suspension": {func(ctx context.Context, f *wakesFixture) error {
+			_, err := f.ledger.Suspend(ctx, "fief-1", fiefs.SuspensionReconciliation)
 			return err //nolint:wrapcheck // the test reads it
 		}, false, "event done exec-1"},
 	} {

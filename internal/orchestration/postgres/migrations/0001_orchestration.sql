@@ -44,6 +44,8 @@ CREATE TABLE orchestration.wake (
     cause    text NOT NULL CHECK (cause IN ('schedule', 'event', 'owner_feedback')),
     -- When a scheduled wake was due.
     due_at   timestamptz,
+    -- Whether a scheduled one started without the prices of the day it was due on.
+    no_prices boolean NOT NULL DEFAULT false,
     state    text NOT NULL CHECK (state IN ('recorded', 'running', 'done', 'failed', 'timed_out')),
     -- Why it failed, and what was in the way of one that never started, or was stopped, for it.
     failure  text NOT NULL DEFAULT '' CHECK (failure IN ('', 'blocked', 'agent', 'core_stopped')),
@@ -59,6 +61,7 @@ CREATE TABLE orchestration.wake (
     stop_block    text NOT NULL DEFAULT '' CHECK (stop_block IN ('', 'agents_off', 'no_permissions', 'kill', 'fief_not_active')),
     CONSTRAINT wake_stop_whole CHECK ((stop_since IS NULL) = (stop_asked_at IS NULL) AND (stop_since IS NOT NULL OR stop_block = '')
         AND (stop_since IS NULL OR started_at IS NOT NULL)),
+    CONSTRAINT wake_only_scheduled_waits CHECK (cause = 'schedule' OR NOT no_prices),
     CONSTRAINT wake_scheduled_was_due CHECK ((cause = 'schedule') = (due_at IS NOT NULL)),
     CONSTRAINT wake_failed_has_reason CHECK ((state = 'failed') = (failure <> '')),
     CONSTRAINT wake_blocked_has_block CHECK ((failure = 'blocked') = (block <> '')),

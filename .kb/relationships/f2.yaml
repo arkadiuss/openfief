@@ -1168,3 +1168,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-84955aea4866
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-kill-test-testkilledagentsintentisrefused
+    to: TEST-core-wakes-kill
+    created_at: 2026-12-24T21:20:41.849Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35653207a13e

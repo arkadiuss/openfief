@@ -20,6 +20,7 @@ type Setup struct {
 	Kills    Kills
 	Switches Switches
 	Calendar TradingCalendar
+	Prices   Prices
 	Runner   Runner
 	Queue    Queue
 	Auditor  Auditor
@@ -37,7 +38,7 @@ type Wakes struct {
 // New returns the use cases, or fails with ErrInvalidSetup.
 func New(s *Setup) (*Wakes, error) {
 	missing := []bool{
-		s.Store == nil, s.Fiefs == nil, s.Kills == nil, s.Switches == nil, s.Calendar == nil,
+		s.Store == nil, s.Fiefs == nil, s.Kills == nil, s.Switches == nil, s.Calendar == nil, s.Prices == nil,
 		s.Runner == nil, s.Queue == nil, s.Auditor == nil, s.Location == nil, s.Now == nil,
 	}
 	if slices.Contains(missing, true) {
@@ -119,15 +120,15 @@ func (s *Wakes) Consider(ctx context.Context, fief fiefs.ID) error {
 		return fmt.Errorf("considering a fief: %w", err)
 	}
 	situation := orchestration.Situation{Authority: authority, Cap: capOf(&seen)}
-	var calendarErr error
+	var scheduleErr error
 	if authority.Readiness() == orchestration.BlockNone && !seen.Began.IsZero() {
-		// Events still wake the agent while the calendar can't be read.
-		situation.Due, calendarErr = s.due(ctx, &seen, view, now)
+		// Events still wake the agent while the calendar or the prices can't be read.
+		scheduleErr = s.scheduled(ctx, &seen, view, now, &situation)
 	}
 	err = s.inTx(ctx, "considering a fief", func(ctx context.Context) error {
 		return s.decide(ctx, &look{seen: &seen, before: before, agent: view.Agent, situation: &situation, now: now})
 	})
-	return errors.Join(err, calendarErr)
+	return errors.Join(err, scheduleErr)
 }
 
 // Run runs a recorded wake to its end, and returns it as it ended. A wake that
@@ -179,6 +180,26 @@ func (s *Wakes) Stop(ctx context.Context, id WakeID) error {
 		return nil
 	}
 	return s.halt(ctx, &w, howStopped(&w, End{State: orchestration.WakeTimedOut}))
+}
+
+// scheduled adds to the situation the scheduled wake that is due and whether its day's
+// prices are there. Prices that can't be asked for haven't arrived: the wake starts without
+// them once it has waited long enough.
+func (s *Wakes) scheduled(ctx context.Context, f *Followed, view FiefView, now time.Time, situation *orchestration.Situation) error {
+	due, err := s.due(ctx, f, view, now)
+	if err != nil || due.IsZero() {
+		return err
+	}
+	situation.Due, situation.Prices = due, orchestration.No
+	situation.WaitedEnough = !now.Before(due.Add(s.Limits.Prices))
+	arrived, err := s.Prices.Arrived(ctx, f.Fief, due)
+	if err != nil {
+		return fmt.Errorf("whether the day's prices have arrived: %w", err)
+	}
+	if arrived {
+		situation.Prices = orchestration.Yes
+	}
+	return nil
 }
 
 // refuse ends a wake that is running and whose agent wasn't woken yet, for the block, or
@@ -241,18 +262,18 @@ func (s *Wakes) act(ctx context.Context, l *look, d orchestration.Decision, even
 	case d.Hold:
 		return s.Store.Hold(ctx, l.toHold(events)) //nolint:wrapcheck // the caller's inTx says what was being done
 	case d.Wake != "":
-		return s.wake(ctx, l, d.Wake, events)
+		return s.wake(ctx, l, d, events)
 	}
 	return nil
 }
 
-// wake records a wake of the cause with the events it takes, and holds the others.
-func (s *Wakes) wake(ctx context.Context, l *look, cause orchestration.Cause, events []StoredEvent) error {
+// wake records the wake that was decided on with the events it takes, and holds the others.
+func (s *Wakes) wake(ctx context.Context, l *look, d orchestration.Decision, events []StoredEvent) error {
 	w := &Wake{
-		Fief: l.seen.Fief, Agent: l.agent, Cause: cause, State: orchestration.WakeRecorded,
+		Fief: l.seen.Fief, Agent: l.agent, Cause: d.Wake, NoPrices: d.NoPrices, State: orchestration.WakeRecorded,
 		Recorded: l.now, Overdue: s.Limits.Overdue(orchestration.WakeRecorded, l.now),
 	}
-	if cause == orchestration.CauseSchedule {
+	if d.Wake == orchestration.CauseSchedule {
 		w.Due = l.situation.Due
 	}
 	told, rest := takenBy(events)
