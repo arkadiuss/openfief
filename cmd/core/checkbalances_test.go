@@ -103,7 +103,7 @@ func TestCheckBalances(t *testing.T) {
 	if r.Failed != 1 || len(r.Unsupported) != 1 || r.Unsupported[0].Instance != "xtb-main" || r.Unsupported[0].Rows != 1 {
 		t.Errorf("report = %+v, want 1 failed and xtb-main's 1 unsupported row", r)
 	}
-	checkCountsOnly(t, logs.String())
+	checkCountsOnly(t, withoutTime(t, logs.String()))
 }
 
 // checkCountsOnly checks that logged says the balance check ran with its
