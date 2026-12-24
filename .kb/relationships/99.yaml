@@ -1371,3 +1371,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-646eb1a89203
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-thesisgrants-thesisstore-revokegrants
+    to: TEST-identity-thesis-grants
+    created_at: 2026-12-24T20:15:48.010Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a17199dd70cf
+  - type: implements
+    from: SYM-rights-internal-identity-app-thesisgrants-thesisstore-revokegrants
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T20:15:48.027Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2ca9da1011d

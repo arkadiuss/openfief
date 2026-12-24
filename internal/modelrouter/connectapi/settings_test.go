@@ -159,7 +159,7 @@ func TestGetModelSettingsDefaultsToOff(t *testing.T) {
 		t.Fatal(err)
 	}
 	want := &modelsv1.GetModelSettingsResponse{
-		Features: []*modelsv1.FeatureToggle{{Feature: "ask"}, {Feature: "maintainer"}, {Feature: "mcp"}},
+		Features: []*modelsv1.FeatureToggle{{Feature: "ask"}, {Feature: "maintainer"}, {Feature: "mcp"}, {Feature: "agents"}},
 		Routes:   []*modelsv1.Route{{Role: "ask"}, {Role: "maintainer"}},
 		Tiers:    []*modelsv1.TierModels{{Tier: "T0"}, {Tier: "TF"}, {Tier: "T1"}, {Tier: "T2"}},
 	}

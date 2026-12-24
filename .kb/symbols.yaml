@@ -306303,3 +306303,388 @@ symbols:
         target: TEST-identity-thesis-grants-postgres
       - type: implements
         target: REQ-identity-fief-two-grants
+  - id: SYM-rights-internal-identity-app-thesisgrants-newthesisgrants
+    title: NewThesisGrants
+    status: active
+    sourceFile: internal/identity/app/thesisgrants.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on who sees what of a fief, 2026-12-24
+      recorded_at: 2026-12-24T20:15:05.674Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-thesis-grants
+      - type: implements
+        target: REQ-identity-fief-two-grants
+  - id: SYM-rights-internal-identity-app-thesisgrants-thesisgrants-create
+    title: ThesisGrants.Create
+    status: active
+    sourceFile: internal/identity/app/thesisgrants.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on who sees what of a fief, 2026-12-24
+      recorded_at: 2026-12-24T20:15:11.063Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-thesis-grants
+      - type: implements
+        target: REQ-identity-fief-two-grants
+  - id: SYM-rights-internal-identity-app-thesisgrants-thesisgrants-revoke
+    title: ThesisGrants.Revoke
+    status: active
+    sourceFile: internal/identity/app/thesisgrants.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on who sees what of a fief, 2026-12-24
+      recorded_at: 2026-12-24T20:15:16.017Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-thesis-grants
+      - type: implements
+        target: REQ-identity-fief-two-grants
+  - id: SYM-rights-internal-identity-app-thesisgrants-thesisgrants-revokeholder
+    title: ThesisGrants.RevokeHolder
+    status: active
+    sourceFile: internal/identity/app/thesisgrants.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on who sees what of a fief, 2026-12-24
+      recorded_at: 2026-12-24T20:15:21.129Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-thesis-grants
+      - type: implements
+        target: REQ-identity-fief-two-grants
+  - id: SYM-rights-internal-identity-app-thesisgrants-thesisgrants-revoketarget
+    title: ThesisGrants.RevokeTarget
+    status: active
+    sourceFile: internal/identity/app/thesisgrants.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on who sees what of a fief, 2026-12-24
+      recorded_at: 2026-12-24T20:15:25.938Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-thesis-grants
+      - type: implements
+        target: REQ-identity-fief-two-grants
+  - id: SYM-rights-internal-identity-app-thesisgrants-thesisgrants-list
+    title: ThesisGrants.List
+    status: active
+    sourceFile: internal/identity/app/thesisgrants.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on who sees what of a fief, 2026-12-24
+      recorded_at: 2026-12-24T20:15:30.564Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-thesis-grants
+      - type: implements
+        target: REQ-identity-fief-two-grants
+  - id: SYM-rights-internal-identity-app-thesisgrants-thesisgrants-sweep
+    title: ThesisGrants.Sweep
+    status: active
+    sourceFile: internal/identity/app/thesisgrants.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on who sees what of a fief, 2026-12-24
+      recorded_at: 2026-12-24T20:15:35.409Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-thesis-grants
+      - type: implements
+        target: REQ-identity-fief-two-grants
+  - id: SYM-rights-internal-identity-app-thesisgrants-thesisstore-savegrant
+    title: thesisStore.SaveGrant
+    status: active
+    sourceFile: internal/identity/app/thesisgrants.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on who sees what of a fief, 2026-12-24
+      recorded_at: 2026-12-24T20:15:40.158Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-thesis-grants
+      - type: implements
+        target: REQ-identity-fief-two-grants
+  - id: SYM-rights-internal-identity-app-thesisgrants-thesisstore-revokegrants
+    title: thesisStore.RevokeGrants
+    status: active
+    sourceFile: internal/identity/app/thesisgrants.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on who sees what of a fief, 2026-12-24
+      recorded_at: 2026-12-24T20:15:44.943Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-thesis-grants
+      - type: implements
+        target: REQ-identity-fief-two-grants
+  - id: SYM-rights-internal-identity-app-thesisgrants-thesisstore-grants
+    title: thesisStore.Grants
+    status: active
+    sourceFile: internal/identity/app/thesisgrants.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on who sees what of a fief, 2026-12-24
+      recorded_at: 2026-12-24T20:15:49.657Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-thesis-grants
+      - type: implements
+        target: REQ-identity-fief-two-grants
+  - id: SYM-rights-internal-identity-app-thesisgrants-thesisstore-appendaudit
+    title: thesisStore.AppendAudit
+    status: active
+    sourceFile: internal/identity/app/thesisgrants.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on who sees what of a fief, 2026-12-24
+      recorded_at: 2026-12-24T20:15:54.892Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-thesis-grants
+      - type: implements
+        target: REQ-identity-fief-two-grants
+  - id: SYM-rights-internal-identity-app-thesisgrants-thesisstore-grantcutoverdone
+    title: thesisStore.GrantCutoverDone
+    status: active
+    sourceFile: internal/identity/app/thesisgrants.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on who sees what of a fief, 2026-12-24
+      recorded_at: 2026-12-24T20:16:00.379Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-thesis-grants
+      - type: implements
+        target: REQ-identity-fief-two-grants
+  - id: SYM-rights-internal-identity-app-thesisgrants-thesisstore-markgrantcutover
+    title: thesisStore.MarkGrantCutover
+    status: active
+    sourceFile: internal/identity/app/thesisgrants.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on who sees what of a fief, 2026-12-24
+      recorded_at: 2026-12-24T20:16:05.882Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-thesis-grants
+      - type: implements
+        target: REQ-identity-fief-two-grants
+  - id: SYM-rights-internal-identity-app-thesisgrants-thesisgrants
+    title: ThesisGrants
+    status: active
+    sourceFile: internal/identity/app/thesisgrants.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on who sees what of a fief, 2026-12-24
+      recorded_at: 2026-12-24T20:16:11.290Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-identity-thesis-grants
+      - type: implements
+        target: REQ-identity-fief-two-grants
+  - id: SYM-rights-internal-identity-app-thesisgrants-thesisstore
+    title: thesisStore
+    status: active
+    sourceFile: internal/identity/app/thesisgrants.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on who sees what of a fief, 2026-12-24
+      recorded_at: 2026-12-24T20:16:17.180Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-identity-thesis-grants
+      - type: implements
+        target: REQ-identity-fief-two-grants
+  - id: SYM-rights-internal-identity-app-thesisgrants-test-memthesisstore-savethesisgrant
+    title: memThesisStore.SaveThesisGrant
+    status: active
+    sourceFile: internal/identity/app/thesisgrants_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on who sees what of a fief, 2026-12-24
+      recorded_at: 2026-12-24T20:16:22.441Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-thesis-grants
+  - id: SYM-rights-internal-identity-app-thesisgrants-test-memthesisstore-revokethesisgrants
+    title: memThesisStore.RevokeThesisGrants
+    status: active
+    sourceFile: internal/identity/app/thesisgrants_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on who sees what of a fief, 2026-12-24
+      recorded_at: 2026-12-24T20:16:27.723Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-thesis-grants
+  - id: SYM-rights-internal-identity-app-thesisgrants-test-memthesisstore-thesisgrants
+    title: memThesisStore.ThesisGrants
+    status: active
+    sourceFile: internal/identity/app/thesisgrants_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on who sees what of a fief, 2026-12-24
+      recorded_at: 2026-12-24T20:16:33.318Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-thesis-grants
+  - id: SYM-rights-internal-identity-app-thesisgrants-test-newthesisfixture
+    title: newThesisFixture
+    status: active
+    sourceFile: internal/identity/app/thesisgrants_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on who sees what of a fief, 2026-12-24
+      recorded_at: 2026-12-24T20:16:38.649Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-thesis-grants
+  - id: SYM-rights-internal-identity-app-thesisgrants-test-thesisfixture-give
+    title: thesisFixture.give
+    status: active
+    sourceFile: internal/identity/app/thesisgrants_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on who sees what of a fief, 2026-12-24
+      recorded_at: 2026-12-24T20:16:43.551Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-thesis-grants
+  - id: SYM-rights-internal-identity-app-thesisgrants-test-thesisfixture-inforce
+    title: thesisFixture.inForce
+    status: active
+    sourceFile: internal/identity/app/thesisgrants_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on who sees what of a fief, 2026-12-24
+      recorded_at: 2026-12-24T20:16:48.223Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-thesis-grants
+  - id: SYM-rights-internal-identity-app-thesisgrants-test-thesystem
+    title: theSystem
+    status: active
+    sourceFile: internal/identity/app/thesisgrants_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on who sees what of a fief, 2026-12-24
+      recorded_at: 2026-12-24T20:16:53.137Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-thesis-grants
+  - id: SYM-rights-internal-identity-app-thesisgrants-test-testthesisgrantsaregivenontheirown
+    title: TestThesisGrantsAreGivenOnTheirOwn
+    status: active
+    sourceFile: internal/identity/app/thesisgrants_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on who sees what of a fief, 2026-12-24
+      recorded_at: 2026-12-24T20:16:57.795Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-thesis-grants
+  - id: SYM-rights-internal-identity-app-thesisgrants-test-testthesisgrantsarerecordedastheirown
+    title: TestThesisGrantsAreRecordedAsTheirOwn
+    status: active
+    sourceFile: internal/identity/app/thesisgrants_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on who sees what of a fief, 2026-12-24
+      recorded_at: 2026-12-24T20:17:02.802Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-thesis-grants
+  - id: SYM-rights-internal-identity-app-thesisgrants-test-memthesisstore
+    title: memThesisStore
+    status: active
+    sourceFile: internal/identity/app/thesisgrants_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on who sees what of a fief, 2026-12-24
+      recorded_at: 2026-12-24T20:17:08.067Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-thesis-grants
+  - id: SYM-rights-internal-identity-app-thesisgrants-test-thesisfixture
+    title: thesisFixture
+    status: active
+    sourceFile: internal/identity/app/thesisgrants_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on who sees what of a fief, 2026-12-24
+      recorded_at: 2026-12-24T20:17:13.608Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-thesis-grants
+  - id: SYM-rights-internal-identity-postgres-thesisgrantsaudit-test-testthesisgrantaudittrailoverpostgres
+    title: TestThesisGrantAuditTrailOverPostgres
+    status: active
+    sourceFile: internal/identity/postgres/thesisgrantsaudit_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on who sees what of a fief, 2026-12-24
+      recorded_at: 2026-12-24T20:17:18.894Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-thesis-grants-postgres
+  - id: SYM-rights-internal-identity-connectapi-service-pbgrantactions
+    title: pbGrantActions
+    status: active
+    sourceFile: internal/identity/connectapi/service.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on who sees what of a fief, 2026-12-24
+      recorded_at: 2026-12-24T20:17:24.512Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-thesis-grants
+      - type: implements
+        target: REQ-identity-fief-two-grants
+  - id: SYM-rights-internal-views-ui-audit-isgrant
+    title: isGrant
+    status: active
+    sourceFile: internal/views/ui/audit.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on who sees what of a fief, 2026-12-24
+      recorded_at: 2026-12-24T20:17:29.803Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-thesis-grants
+      - type: implements
+        target: REQ-identity-fief-two-grants
+  - id: SYM-rights-internal-modelrouter-postgres-store-test-testagentstoggleisstored
+    title: TestAgentsToggleIsStored
+    status: active
+    sourceFile: internal/modelrouter/postgres/store_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on who sees what of a fief, 2026-12-24
+      recorded_at: 2026-12-24T20:17:35.686Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-postgres-store

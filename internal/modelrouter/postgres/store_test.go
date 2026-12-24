@@ -262,3 +262,27 @@ func TestSettingsAChangeWhoseHookFailsStoresNothing(t *testing.T) {
 		t.Errorf("the route after a successful hook = %+v, %v", got.Routes, err)
 	}
 }
+
+// TestAgentsToggleIsStored checks that the Agents toggle is off until it is saved
+// on, and off again once it is saved off (D-212).
+func TestAgentsToggleIsStored(t *testing.T) {
+	t.Parallel()
+	store := postgres.New(newPool(t))
+	if err := store.SaveEnabled(t.Context(), true, nil); err != nil {
+		t.Fatal(err)
+	}
+	allowed := func(step string, want bool) {
+		t.Helper()
+		got, err := store.Settings(t.Context())
+		if err != nil || got.Switch.Allows(modelrouter.FeatureAgents) != want {
+			t.Errorf("%s: agents are on = %v, %v; want %v", step, got.Switch.Allows(modelrouter.FeatureAgents), err, want)
+		}
+	}
+	allowed("never saved", false)
+	for _, on := range []bool{true, false} {
+		if err := store.SaveToggle(t.Context(), modelrouter.FeatureAgents, on, nil); err != nil {
+			t.Fatal(err)
+		}
+		allowed("saved", on)
+	}
+}

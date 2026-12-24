@@ -1413,3 +1413,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-be612b22835f
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-thesisgrants-thesisstore-grantcutoverdone
+    to: TEST-identity-thesis-grants
+    created_at: 2026-12-24T20:16:04.014Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe5123a0353d
+  - type: implements
+    from: SYM-rights-internal-identity-app-thesisgrants-thesisstore-grantcutoverdone
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T20:16:04.032Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d730a5ea3270

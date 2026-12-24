@@ -1574,3 +1574,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f8449ac6ea41
+  - type: executable_for
+    from: SYM-rights-internal-modelrouter-postgres-store-test-testagentstoggleisstored
+    to: TEST-models-postgres-store
+    created_at: 2026-12-24T20:17:39.664Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c449964b4e1

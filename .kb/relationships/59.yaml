@@ -1266,3 +1266,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-004c91118187
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-thesisgrants-thesisgrants-create
+    to: TEST-identity-thesis-grants
+    created_at: 2026-12-24T20:15:14.402Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f798f89411f8
+  - type: implements
+    from: SYM-rights-internal-identity-app-thesisgrants-thesisgrants-create
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T20:15:14.420Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f81219e97476

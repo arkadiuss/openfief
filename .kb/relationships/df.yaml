@@ -1455,3 +1455,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-076310b35187
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-thesisgrants-test-testthesisgrantsaregivenontheirown
+    to: TEST-identity-thesis-grants
+    created_at: 2026-12-24T20:17:01.232Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c391b4a9ef89
