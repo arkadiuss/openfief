@@ -29,39 +29,60 @@ const (
 // killed and cleared the scope through another replica since.
 const killTries = 2
 
-// Kill kills the scope (BudgetLedger.KillEach) and has every order of the fiefs
+// Killed is what a kill did.
+type Killed struct {
+	// Fiefs are the outcomes of the fiefs in its scope.
+	Fiefs map[fiefs.ID]Outcome
+	// Sales are the owner's sales of those fiefs that stay open, for the kill's screen
+	// to list: the kill cancels none of them.
+	Sales []OpenSale
+}
+
+// OpenSale is an order of the owner's sell-all that may still be filled. Of one the
+// ledger couldn't list only what the broker says is known: it names no fief and no
+// intent.
+type OpenSale struct {
+	OpenOrder
+
+	Fief fiefs.ID
+	// Ref is the order's reference, once the broker lists it.
+	Ref execution.ClientRef
+}
+
+// Kill kills the scope (BudgetLedger.KillEach) and has every order of the agents
 // in it cancelled that is open by now: those the ledger lists, and those the broker
-// lists with a reference of theirs. What it does to the owner's own sales is
-// killSales' to say. The broker is asked at once, on every account by itself,
-// whatever the ledger knows and without waiting for it. So the kill cancels while
-// the ledger, the outbox or the whole database fails or hangs, and while another
+// lists with a reference of theirs. The broker is asked at once, on every account by
+// itself, whatever the ledger knows and without waiting for it. So the kill cancels
+// while the ledger, the outbox or the whole database fails or hangs, and while another
 // account's broker does (D-248). It returns once every order was asked to be
 // cancelled, and Run asks again until the broker is done with each.
+//
+// The owner's own sale is never cancelled by a kill, whenever it was confirmed: the
+// owner chose to shed that risk, and a cancel would put it back. The sales that stay
+// open are returned, by the ledger's list and by the broker's (Killed.Sales).
 //
 // An error says what failed, and which of two things the caller has to do:
 //
 //   - fiefsapp.ErrKillUnrecorded: the kill doesn't stand. What it could cancel is cancelled,
 //     but agents go on. Give it again.
 //   - Any other: it stands, and Run goes on, in any replica, with what isn't done: the
-//     fiefs not stopped and the owner's sales not seen to yet (ResumeKills), and the
-//     orders not cancelled yet (CancelOrders).
-func (g *Gateway) Kill(ctx context.Context, scope fiefsapp.Scope) (map[fiefs.ID]Outcome, error) {
+//     fiefs not stopped (ResumeKills), and the orders not cancelled yet (CancelOrders).
+//     Sales may be missing from the list.
+func (g *Gateway) Kill(ctx context.Context, scope fiefsapp.Scope) (Killed, error) {
 	if err := scope.Check(); err != nil {
-		return nil, fmt.Errorf("killing: %w", err)
+		return Killed{}, fmt.Errorf("killing: %w", err)
 	}
 	since := g.remember(scope)
 	var (
-		out      = map[fiefs.ID]Outcome{}
-		recorded = make(chan error, killTries)
-		shown    = make(chan []OrderKey, 1)
+		out   = map[fiefs.ID]Outcome{}
+		sales []execution.ReportedOrder
 	)
 	err := together(
-		func() error { return g.killSales(ctx, &scope, recorded, shown) },
 		func() error {
 			var killed error
 			for range killTries {
 				killed = g.stopAsTold(ctx, func(tell Told) error {
-					return g.ledger.killEach(ctx, scope, func(err error) { recorded <- err }, func(fief fiefs.ID, o Outcome) {
+					return g.ledger.KillEach(ctx, scope, func(fief fiefs.ID, o Outcome) {
 						out[fief] = o
 						tell(fief, o)
 					})
@@ -75,106 +96,42 @@ func (g *Gateway) Kill(ctx context.Context, scope fiefsapp.Scope) (map[fiefs.ID]
 			return killed
 		},
 		func() error {
-			open, bad := g.sweep(ctx, scope)
-			shown <- open
+			var bad error
+			sales, bad = g.cancelScope(ctx, scope)
 			return bad
 		},
 	)
 	// Once more, for what was placed before the kill stood.
-	return out, errors.Join(err, g.cancelScope(ctx, scope), g.book(ctx))
+	later, bad := g.cancelScope(ctx, scope)
+	if bad == nil {
+		// It has all that the first list had and still is open.
+		sales = later
+	} else {
+		sales = slices.Concat(sales, later)
+	}
+	return Killed{Fiefs: out, Sales: openSales(out, sales)}, errors.Join(err, bad, g.book(ctx))
 }
 
-// killSales has the owner's sales cancelled that were open when a kill was given: a
-// kill of scope just asked for, or, with none, every kill that stands. Whether a kill
-// is to reach them isn't decided. This is the only place that says it does: for a kill
-// that spares them it only returns.
-//
-// The kill never waits for them. That they aren't seen to yet is stored with it, as
-// long as the step that says they are is missing (StandingKill.SalesDone), so another
-// replica goes on with them after a crash. Those of a kill the owner cleared meanwhile
-// are left alone.
-//
-// A sale the owner confirms after the kill isn't cancelled by it: only those submitted
-// before it was recorded are (Placements.Working). What the ledger can't say, since the
-// kill isn't recorded within dbPatience or the sales can't be listed, the broker does at
-// once: then those go that it had open by then, which come on shown.
-func (g *Gateway) killSales(ctx context.Context, scope *fiefsapp.Scope, recorded <-chan error, shown <-chan []OrderKey) error {
-	if scope == nil {
-		left, err := g.salesLeft(ctx, func(fiefsapp.Scope) bool { return true })
-		return errors.Join(err, g.endSales(ctx, left))
-	}
-	select {
-	case err := <-recorded:
-		if err != nil {
-			return g.stopAll(ctx, <-shown, execution.EventKill)
+// openSales returns the owner's sales that the fiefs' outcomes list, and those the
+// broker reports that none of them does, each once.
+func openSales(out map[fiefs.ID]Outcome, reported []execution.ReportedOrder) []OpenSale {
+	var sales []OpenSale
+	for _, fief := range slices.Sorted(maps.Keys(out)) {
+		for _, o := range out[fief].Sales {
+			sales = append(sales, OpenSale{OpenOrder: o, Fief: fief})
 		}
-	case <-time.After(dbPatience):
-		return g.stopAll(ctx, <-shown, execution.EventKill)
 	}
-	left, err := g.salesLeft(ctx, func(of fiefsapp.Scope) bool { return of == *scope })
-	if err != nil {
-		return errors.Join(err, g.stopAll(ctx, <-shown, execution.EventKill))
-	}
-	return g.endSales(ctx, left)
-}
-
-// killedSales are the owner's sales that a kill found open.
-type killedSales struct {
-	kill  fiefsapp.KillID
-	found openOrders
-}
-
-// salesLeft returns the owner's sales that the standing kills of the scopes picked have
-// yet to see to.
-func (g *Gateway) salesLeft(ctx context.Context, picked func(fiefsapp.Scope) bool) ([]killedSales, error) {
-	var out []killedSales
-	err := g.quickly(ctx, func(ctx context.Context) error {
-		kills, err := g.fiefs.StandingKills(ctx)
-		if err != nil {
-			return fmt.Errorf("listing the kills: %w", err)
+	for i := range reported {
+		o := &reported[i]
+		at := slices.IndexFunc(sales, func(s OpenSale) bool {
+			return s.Ref == o.Ref || s.Intent != "" && o.Ref.OfIntent(s.Fief, s.Intent)
+		})
+		if at < 0 {
+			at, sales = len(sales), append(sales, OpenSale{})
 		}
-		for i := range kills {
-			k := &kills[i]
-			if k.SalesDone || !picked(k.Scope) {
-				continue
-			}
-			ids, err := g.fiefs.InScope(ctx, k.Scope)
-			if err != nil {
-				return fmt.Errorf("listing the fiefs: %w", err)
-			}
-			found, err := g.working(ctx, ids, execution.OriginSellAll, k.At)
-			if err != nil {
-				return fmt.Errorf("listing the owner's sales: %w", err)
-			}
-			out = append(out, killedSales{kill: k.ID, found: found})
-		}
-		return nil
-	})
-	if err != nil {
-		return nil, fmt.Errorf("looking for the owner's sales to cancel: %w", err)
+		sales[at].Ref, sales[at].Broker, sales[at].Account = o.Ref, o.BrokerID, o.Account
 	}
-	return out, nil
-}
-
-// endSales cancels the sales, and records that a kill's are seen to once it is stored
-// of each that it is to be cancelled.
-func (g *Gateway) endSales(ctx context.Context, left []killedSales) error {
-	failed := make([]error, 0, len(left))
-	for i := range left {
-		var unstored, unsent error
-		sales := &left[i].found
-		lost := together(
-			func() error { unstored = g.request(ctx, sales.sent, execution.EventKill); return nil },
-			func() error { unsent = g.stopRouted(ctx, sales.unsent); return nil },
-			func() error { return g.cancelAll(ctx, sales.sent) },
-		)
-		done := errors.Join(unstored, unsent)
-		if done == nil {
-			done = g.quickly(ctx, func(ctx context.Context) error { return g.fiefs.FinishSales(ctx, left[i].kill) })
-		}
-		failed = append(failed, lost, done)
-	}
-	return errors.Join(failed...)
+	return sales
 }
 
 // quickly runs fn in a transaction on the connections kills stop fiefs on, which no
@@ -186,15 +143,10 @@ func (g *Gateway) quickly(ctx context.Context, fn func(context.Context) error) e
 }
 
 // ResumeKills goes on with the kills that stand and didn't stop every fief yet
-// (BudgetLedger.ResumeKills), and has the orders cancelled of those it stops, and the
-// owner's sales that no kill saw to yet (killSales).
+// (BudgetLedger.ResumeKills), and has the orders cancelled of the agents of those it
+// stops.
 func (g *Gateway) ResumeKills(ctx context.Context) error {
-	return together(
-		func() error {
-			return g.stopAsTold(ctx, func(tell Told) error { return g.ledger.ResumeKills(ctx, tell) })
-		},
-		func() error { return g.killSales(ctx, nil, nil, nil) },
-	)
+	return g.stopAsTold(ctx, func(tell Told) error { return g.ledger.ResumeKills(ctx, tell) })
 }
 
 // stopAsTold runs kill, and has the orders of the agent of each fief it tells
@@ -228,16 +180,15 @@ type openOrders struct {
 	unsent []Routed
 }
 
-// working returns the fiefs' orders of the origin that the ledger has open, of intents
-// submitted before then unless that is zero. What it can't read of one fief or order
-// keeps it from none of the others.
-func (g *Gateway) working(ctx context.Context, ids []fiefs.ID, origin execution.Origin, before time.Time) (openOrders, error) {
+// working returns the orders of the fiefs' agents that the ledger has open. What it
+// can't read of one fief or order keeps it from none of the others.
+func (g *Gateway) working(ctx context.Context, ids []fiefs.ID) (openOrders, error) {
 	var (
 		out    openOrders
 		failed []error
 	)
 	for _, fief := range ids {
-		found, err := g.store.Working(ctx, fief, origin, before)
+		found, err := g.store.Working(ctx, fief)
 		if err != nil {
 			failed = append(failed, fmt.Errorf("listing the fief's orders: %w", err))
 		}
@@ -256,33 +207,26 @@ func (g *Gateway) working(ctx context.Context, ids []fiefs.ID, origin execution.
 	return out, errors.Join(failed...)
 }
 
-// sweep has every order of an agent's cancelled that the broker lists for the
-// scope, and returns the owner's sales it lists.
-func (g *Gateway) sweep(ctx context.Context, scope fiefsapp.Scope) ([]OrderKey, error) {
+// cancelScope has every order of an agent's cancelled that the broker lists for the
+// scope, and returns the owner's sales that it lists there and leaves.
+func (g *Gateway) cancelScope(ctx context.Context, scope fiefsapp.Scope) ([]execution.ReportedOrder, error) {
 	var (
 		mu    sync.Mutex
-		sales []OrderKey
+		sales []execution.ReportedOrder
 	)
 	_, err := g.cancelOpen(ctx, func(o *execution.ReportedOrder) bool {
 		if !inScope(o.Ref, scope) {
 			return false
 		}
-		if o.Ref.OwnersSale() {
-			mu.Lock()
-			defer mu.Unlock()
-			sales = append(sales, OrderKey{Account: o.Account, Ref: o.Ref})
-			return false
+		if !o.Ref.OwnersSale() {
+			return true
 		}
-		return true
+		mu.Lock()
+		defer mu.Unlock()
+		sales = append(sales, *o)
+		return false
 	})
 	return sales, err
-}
-
-// cancelScope has every order of an agent's cancelled that the broker lists for
-// the scope.
-func (g *Gateway) cancelScope(ctx context.Context, scope fiefsapp.Scope) error {
-	_, err := g.cancelOpen(ctx, func(o *execution.ReportedOrder) bool { return !o.Ref.OwnersSale() && inScope(o.Ref, scope) })
-	return err
 }
 
 // Revoke revokes the fief (BudgetLedger.Revoke) and has its agent's orders
@@ -360,7 +304,7 @@ func (g *Gateway) stopFiefs(ctx context.Context, ids []fiefs.ID) error {
 // stopWorking has the orders cancelled that the ledger lists for the fiefs'
 // agents.
 func (g *Gateway) stopWorking(ctx context.Context, ids []fiefs.ID) error {
-	open, err := g.working(ctx, ids, execution.OriginAgent, time.Time{})
+	open, err := g.working(ctx, ids)
 	return errors.Join(err, g.stopOpen(ctx, open))
 }
 
@@ -371,7 +315,7 @@ func (g *Gateway) stopKilled(ctx context.Context, fief fiefs.ID) error {
 	var open openOrders
 	err := g.quickly(ctx, func(ctx context.Context) error {
 		var bad error
-		open, bad = g.working(ctx, []fiefs.ID{fief}, execution.OriginAgent, time.Time{})
+		open, bad = g.working(ctx, []fiefs.ID{fief})
 		return bad
 	})
 	if err != nil {

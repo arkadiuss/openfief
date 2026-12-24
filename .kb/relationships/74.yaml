@@ -1646,8 +1646,15 @@ relationships:
     id: rel-bab89be43dc2
   - type: implements
     from: SYM-gateway-execution-app-cancelling-gateway-kill
-    to: REQ-execution-kill-sales-resumed
-    created_at: 2026-12-24T04:59:07.473Z
+    to: REQ-execution-kill-spares-sales
+    created_at: 2026-12-24T06:47:56.394Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-a6f04ea440fd
+    id: rel-1196361a4722
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-killsales-test-gatewayfixture-halted
+    to: TEST-core-gateway-kill-sales
+    created_at: 2026-12-24T06:48:47.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ac88b82ba16

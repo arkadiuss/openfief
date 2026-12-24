@@ -152,14 +152,14 @@ func (s *Store) Match(ctx context.Context, id execution.IntentID, since, at time
 	return err
 }
 
-// Working returns the fief's intents whose orders are open or on their way. It
-// reads names and states only, as OpenOrders does.
-func (s *Store) Working(ctx context.Context, fief fiefs.ID, origin execution.Origin, before time.Time) ([]execution.IntentID, error) {
+// Working returns the intents of the fief's agent whose orders are open or on their
+// way. It reads names and states only, as OpenOrders does.
+func (s *Store) Working(ctx context.Context, fief fiefs.ID) ([]execution.IntentID, error) {
 	return s.intentIDs(ctx, `
 		SELECT i.intent_id FROM execution.intent i LEFT JOIN execution.broker_order o USING (intent_id)
-		WHERE i.fief_id = $1 AND i.route = 'broker' AND i.origin = $2 AND ($3::timestamptz IS NULL OR i.submitted_at < $3)
+		WHERE i.fief_id = $1 AND i.route = 'broker' AND i.origin = $2
 			AND CASE WHEN o.intent_id IS NULL THEN i.state = 'routed' ELSE o.state IN ('working', 'partially_filled') END
-		ORDER BY i.submitted_at, i.intent_id`, string(fief), string(origin), nullTime(before))
+		ORDER BY i.submitted_at, i.intent_id`, string(fief), string(execution.OriginAgent))
 }
 
 // Reached returns how far the account's events were read.

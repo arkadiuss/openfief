@@ -101,8 +101,7 @@ func (s *Store) StandingKills(ctx context.Context) ([]app.StandingKill, error) {
 	rows, err := s.db.Query(ctx, `
 		SELECT k.kill_id, k.scope, k.scope_id, k.at,
 			EXISTS (SELECT FROM fiefs.kill_step p WHERE p.kill_id = k.kill_id AND p.step = 'told'),
-			EXISTS (SELECT FROM fiefs.kill_step p WHERE p.kill_id = k.kill_id AND p.step = 'finished'),
-			EXISTS (SELECT FROM fiefs.kill_step p WHERE p.kill_id = k.kill_id AND p.step = 'sales')
+			EXISTS (SELECT FROM fiefs.kill_step p WHERE p.kill_id = k.kill_id AND p.step = 'finished')
 		FROM fiefs.kill k WHERE NOT EXISTS (SELECT FROM fiefs.kill_clear c WHERE c.kill_id = k.kill_id)
 		ORDER BY k.kill_id`)
 	if err != nil {
@@ -114,7 +113,7 @@ func (s *Store) StandingKills(ctx context.Context) ([]app.StandingKill, error) {
 		kind app.ScopeKind
 		id   string
 	)
-	_, err = pgx.ForEachRow(rows, []any{&k.ID, &kind, &id, &k.At, &k.Told, &k.Finished, &k.SalesDone}, func() error {
+	_, err = pgx.ForEachRow(rows, []any{&k.ID, &kind, &id, &k.At, &k.Told, &k.Finished}, func() error {
 		k.Scope, k.At = scopeOf(kind, id), k.At.UTC()
 		out = append(out, k)
 		return nil
@@ -174,14 +173,6 @@ func (s *Store) FinishKills(ctx context.Context, scope app.Scope, ids []app.Kill
 	}
 	if _, err := s.db.Exec(ctx, addStep, of, "finished"); err != nil {
 		return fmt.Errorf("recording that the kill is finished: %w", err)
-	}
-	return nil
-}
-
-// FinishSales adds the kill's row of the step sales.
-func (s *Store) FinishSales(ctx context.Context, id app.KillID) error {
-	if _, err := s.db.Exec(ctx, addStep, []int64{int64(id)}, "sales"); err != nil {
-		return fmt.Errorf("recording that the owner's sales are seen to: %w", err)
 	}
 	return nil
 }

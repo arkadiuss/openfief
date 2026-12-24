@@ -1,6 +1,6 @@
 ---
 title: A kill's unfinished cancels of the owner's sales are gone on with by any core
-status: open
+status: closed
 firmness: exploratory
 tags:
   - control-plane

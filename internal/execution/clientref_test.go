@@ -45,6 +45,9 @@ func TestClientRefIsOfOneIntentOfOneFief(t *testing.T) {
 			t.Errorf("%v shares its reference", of)
 		}
 		seen[r] = true
+		if !r.OfIntent(fiefs.ID(of[0]), execution.IntentID(of[1])) || r.OfIntent("fief-1", "other") || r.OfIntent("fief-3", execution.IntentID(of[1])) {
+			t.Errorf("%v isn't what its reference is of, or it is of another too", of)
+		}
 	}
 }
 
@@ -52,7 +55,7 @@ func TestOwnersReferencesAreNotOurs(t *testing.T) {
 	t.Parallel()
 	ours := string(execution.NewClientRef("a", "s", "f", "i"))
 	for _, r := range []string{"", "of1-", "my order", ours[:len(ours)-1], ours + "x", "of2-" + ours[4:]} {
-		if c := execution.ClientRef(r); c.Ours() || c.OfAgent("a") || c.OfSleeve("s") || c.OfFief("f") {
+		if c := execution.ClientRef(r); c.Ours() || c.OfAgent("a") || c.OfSleeve("s") || c.OfFief("f") || c.OfIntent("f", "i") {
 			t.Errorf("%q is taken for one of ours", r)
 		}
 	}

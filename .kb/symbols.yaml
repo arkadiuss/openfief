@@ -274542,17 +274542,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-order-gateway
-  - id: SYM-gateway-cmd-core-gateway-test-testkillcancelsanownerssaleonitsway
-    title: TestKillCancelsAnOwnersSaleOnItsWay
-    status: active
-    sourceFile: cmd/core/gateway_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
-      recorded_at: 2026-12-23T21:18:56.701Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-order-gateway
   - id: SYM-gateway-cmd-core-gateway-test-testeventsarebookedoncewhatevertheirorder
     title: TestEventsAreBookedOnceWhateverTheirOrder
     status: active
@@ -275221,7 +275210,11 @@ symbols:
     granularity_reason: module-level-behavior
     relationships:
       - type: covered_by
+        target: TEST-core-gateway-kill-sales
+      - type: covered_by
         target: TEST-core-order-gateway
+      - type: implements
+        target: REQ-execution-kill-spares-sales
       - type: implements
         target: REQ-execution-order-placed-once
   - id: SYM-gateway-execution-app-gatewaystore-received
@@ -276009,7 +276002,7 @@ symbols:
       - type: implements
         target: REQ-execution-cancel-without-ledger
       - type: implements
-        target: REQ-execution-kill-sales-resumed
+        target: REQ-execution-kill-spares-sales
   - id: SYM-gateway-execution-app-cancelling-gateway-cancelscope
     title: Gateway.cancelScope
     status: active
@@ -276021,9 +276014,13 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-gateway-kill-sales
+      - type: covered_by
         target: TEST-core-order-gateway
       - type: implements
         target: REQ-execution-cancel-without-ledger
+      - type: implements
+        target: REQ-execution-kill-spares-sales
   - id: SYM-gateway-execution-app-cancelling-gateway-revoke
     title: Gateway.Revoke
     status: active
@@ -276645,9 +276642,13 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-gateway-kill-sales
+      - type: covered_by
         target: TEST-core-order-gateway
       - type: implements
         target: REQ-execution-halt-stops-orders
+      - type: implements
+        target: REQ-execution-kill-spares-sales
   - id: SYM-gateway-execution-postgres-gateway-store-receive
     title: Store.Receive
     status: active
@@ -277342,20 +277343,6 @@ symbols:
         target: TEST-execution-client-reference
       - type: implements
         target: REQ-execution-order-named-by-client-reference
-  - id: SYM-gateway-execution-app-cancelling-gateway-sweep
-    title: Gateway.sweep
-    status: active
-    sourceFile: internal/execution/app/cancelling.go
-    origin:
-      kind: agent
-      ref: The coordinator session's brief to fix what an independent review of the order gateway found, under author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, 2026-12-23
-      recorded_at: 2026-12-23T23:36:10.401Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-gateway-outages
-      - type: implements
-        target: REQ-execution-cancel-without-ledger
   - id: SYM-gateway-execution-app-cancelling-gateway-stophalted
     title: Gateway.stopHalted
     status: active
@@ -281069,6 +281056,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-gateway-kill-sales
+      - type: implements
+        target: REQ-execution-kill-spares-sales
       - type: implements
         target: REQ-execution-stop-releases-intents
   - id: SYM-m1-execution-postgres-store-store-openorders
@@ -281083,6 +281074,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-gateway-kill-sales
+      - type: implements
+        target: REQ-execution-kill-spares-sales
       - type: implements
         target: REQ-execution-stop-releases-intents
   - id: SYM-m1-cmd-core-budgetledger-refused-test-refusedfill
@@ -284024,8 +284019,6 @@ symbols:
         target: REQ-execution-halt-stops-orders
       - type: implements
         target: REQ-execution-kill-recorded-first
-      - type: implements
-        target: REQ-execution-kill-sales-resumed
   - id: SYM-gateway-execution-app-cancelling-gateway-stopastold
     title: Gateway.stopAsTold
     status: active
@@ -284121,26 +284114,6 @@ symbols:
         target: TEST-core-gateway-races
       - type: implements
         target: REQ-execution-order-placed-once
-  - id: SYM-gateway-execution-app-cancelling-gateway-killsales
-    title: Gateway.killSales
-    status: active
-    sourceFile: internal/execution/app/cancelling.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the order gateway, second round, after decisions D-245, D-247, D-249, D-275 and D-279, docs/DESIGN.md at 8521efa8, 2026-12-24
-      recorded_at: 2026-12-24T01:32:01.266Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-gateway-kept-fills
-      - type: covered_by
-        target: TEST-core-gateway-kill-sales
-      - type: covered_by
-        target: TEST-core-gateway-races
-      - type: implements
-        target: REQ-execution-halt-stops-orders
-      - type: implements
-        target: REQ-execution-kill-sales-resumed
   - id: SYM-gateway-execution-app-cancelling-gateway-request
     title: Gateway.request
     status: active
@@ -285842,50 +285815,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-gateway-kill-sales
-  - id: SYM-gateway-cmd-core-gateway-killsales-test-testcrashafterakillisrecordedlosesnosale
-    title: TestCrashAfterAKillIsRecordedLosesNoSale
-    status: active
-    sourceFile: cmd/core/gateway_killsales_test.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the order gateway after its third review, decisions D-245, D-247 and D-248, docs/DESIGN.md at bef2ffa5, 2026-12-24
-      recorded_at: 2026-12-24T04:57:21.427Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-gateway-kill-sales
-  - id: SYM-gateway-cmd-core-gateway-killsales-test-testsaleconfirmedbeforeanothercoregoesonstays
-    title: TestSaleConfirmedBeforeAnotherCoreGoesOnStays
-    status: active
-    sourceFile: cmd/core/gateway_killsales_test.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the order gateway after its third review, decisions D-245, D-247 and D-248, docs/DESIGN.md at bef2ffa5, 2026-12-24
-      recorded_at: 2026-12-24T04:57:26.829Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-gateway-kill-sales
-  - id: SYM-gateway-cmd-core-gateway-killsales-test-testkillwaitsfornosale
-    title: TestKillWaitsForNoSale
-    status: active
-    sourceFile: cmd/core/gateway_killsales_test.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the order gateway after its third review, decisions D-245, D-247 and D-248, docs/DESIGN.md at bef2ffa5, 2026-12-24
-      recorded_at: 2026-12-24T04:57:32.165Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-gateway-kill-sales
-  - id: SYM-gateway-cmd-core-gateway-killsales-test-testrepeatedkillcancelsasaleconfirmedsince
-    title: TestRepeatedKillCancelsASaleConfirmedSince
-    status: active
-    sourceFile: cmd/core/gateway_killsales_test.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the order gateway after its third review, decisions D-245, D-247 and D-248, docs/DESIGN.md at bef2ffa5, 2026-12-24
-      recorded_at: 2026-12-24T04:57:37.563Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-gateway-kill-sales
   - id: SYM-gateway-cmd-core-gateway-limits-test-gatewayfixture-twoorders
     title: gatewayFixture.twoOrders
     status: active
@@ -285996,49 +285925,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-gateway-limits
-  - id: SYM-gateway-execution-app-cancelling-killedsales
-    title: killedSales
-    status: active
-    sourceFile: internal/execution/app/cancelling.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the order gateway after its third review, decisions D-245, D-247 and D-248, docs/DESIGN.md at bef2ffa5, 2026-12-24
-      recorded_at: 2026-12-24T04:58:42.343Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-gateway-kill-sales
-      - type: implements
-        target: REQ-execution-kill-sales-resumed
-  - id: SYM-gateway-execution-app-cancelling-gateway-salesleft
-    title: Gateway.salesLeft
-    status: active
-    sourceFile: internal/execution/app/cancelling.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the order gateway after its third review, decisions D-245, D-247 and D-248, docs/DESIGN.md at bef2ffa5, 2026-12-24
-      recorded_at: 2026-12-24T04:58:47.810Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-gateway-kill-sales
-      - type: implements
-        target: REQ-execution-kill-sales-resumed
-  - id: SYM-gateway-execution-app-cancelling-gateway-endsales
-    title: Gateway.endSales
-    status: active
-    sourceFile: internal/execution/app/cancelling.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the order gateway after its third review, decisions D-245, D-247 and D-248, docs/DESIGN.md at bef2ffa5, 2026-12-24
-      recorded_at: 2026-12-24T04:58:53.188Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-gateway-kill-sales
-      - type: implements
-        target: REQ-execution-kill-sales-resumed
   - id: SYM-gateway-execution-app-cancelling-gateway-quickly
     title: Gateway.quickly
     status: active
@@ -286050,9 +285936,11 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-gateway-kept-fills
+      - type: covered_by
         target: TEST-core-gateway-kill-sales
       - type: implements
-        target: REQ-execution-kill-sales-resumed
+        target: REQ-execution-halt-stops-orders
   - id: SYM-gateway-execution-app-cancelling-openorders
     title: openOrders
     status: active
@@ -286083,9 +285971,13 @@ symbols:
       - type: covered_by
         target: TEST-core-gateway-kept-fills
       - type: covered_by
+        target: TEST-core-gateway-kill-sales
+      - type: covered_by
         target: TEST-core-order-gateway
       - type: implements
         target: REQ-execution-halt-stops-orders
+      - type: implements
+        target: REQ-execution-kill-spares-sales
   - id: SYM-gateway-execution-app-cancelling-gateway-stopkilled
     title: Gateway.stopKilled
     status: active
@@ -286288,36 +286180,6 @@ symbols:
         target: TEST-core-gateway-limits
       - type: implements
         target: REQ-execution-fill-not-lost
-  - id: SYM-gateway-fiefs-postgres-kills-store-finishsales
-    title: Store.FinishSales
-    status: active
-    sourceFile: internal/fiefs/postgres/kills.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the order gateway after its third review, decisions D-245, D-247 and D-248, docs/DESIGN.md at bef2ffa5, 2026-12-24
-      recorded_at: 2026-12-24T05:00:57.253Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-gateway-kill-sales
-      - type: implements
-        target: REQ-execution-kill-sales-resumed
-  - id: SYM-gateway-execution-app-kills-budgetledger-killeach
-    title: BudgetLedger.killEach
-    status: active
-    sourceFile: internal/execution/app/kills.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the order gateway after its third review, decisions D-245, D-247 and D-248, docs/DESIGN.md at bef2ffa5, 2026-12-24
-      recorded_at: 2026-12-24T05:01:02.336Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-gateway-kill-sales
-      - type: covered_by
-        target: TEST-core-order-gateway
-      - type: implements
-        target: REQ-execution-kill-sales-resumed
   - id: SYM-gateway-execution-brokertest-connection-connection-silence
     title: Connection.Silence
     status: active
@@ -286332,17 +286194,6 @@ symbols:
         target: TEST-core-gateway-limits
       - type: implements
         target: REQ-execution-simulated-broker
-  - id: SYM-gateway-cmd-core-gateway-test-testclock-moment
-    title: testClock.moment
-    status: active
-    sourceFile: cmd/core/gateway_test.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the order gateway after its third review, decisions D-245, D-247 and D-248, docs/DESIGN.md at bef2ffa5, 2026-12-24
-      recorded_at: 2026-12-24T05:01:13.264Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-order-gateway
   - id: SYM-gateway-cmd-core-gateway-keptfills-test-killwiththepoolfull
     title: killWithThePoolFull
     status: active
@@ -286354,28 +286205,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-gateway-kept-fills
-  - id: SYM-gateway-cmd-core-gateway-races-test-testkillthatmissedasalegoesonwithit
-    title: TestKillThatMissedASaleGoesOnWithIt
-    status: active
-    sourceFile: cmd/core/gateway_races_test.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the order gateway after its third review, decisions D-245, D-247 and D-248, docs/DESIGN.md at bef2ffa5, 2026-12-24
-      recorded_at: 2026-12-24T05:01:24.384Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-gateway-races
-  - id: SYM-gateway-cmd-core-gateway-races-test-gatewayfixture-wantunfinished
-    title: gatewayFixture.wantUnfinished
-    status: active
-    sourceFile: cmd/core/gateway_races_test.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the order gateway after its third review, decisions D-245, D-247 and D-248, docs/DESIGN.md at bef2ffa5, 2026-12-24
-      recorded_at: 2026-12-24T05:01:29.861Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-gateway-races
   - id: SYM-gateway-execution-app-placing-gateway-beginlocked
     title: Gateway.beginLocked
     status: active
@@ -286479,3 +286308,198 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-gateway-limits
+  - id: SYM-gateway-execution-app-cancelling-killed
+    title: Killed
+    status: active
+    sourceFile: internal/execution/app/cancelling.go
+    origin:
+      kind: agent
+      ref: 'Coordinator session''s brief for the order gateway: a kill spares the owner''s open sales, and an agent withdraws its intent before a fill, after decisions D-245, D-249 and D-271, docs/DESIGN.md at 1cd2d440, 2026-12-24'
+      recorded_at: 2026-12-24T06:47:30.045Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-kill-sales
+      - type: covered_by
+        target: TEST-core-order-gateway
+      - type: implements
+        target: REQ-execution-kill-spares-sales
+  - id: SYM-gateway-execution-app-cancelling-opensale
+    title: OpenSale
+    status: active
+    sourceFile: internal/execution/app/cancelling.go
+    origin:
+      kind: agent
+      ref: 'Coordinator session''s brief for the order gateway: a kill spares the owner''s open sales, and an agent withdraws its intent before a fill, after decisions D-245, D-249 and D-271, docs/DESIGN.md at 1cd2d440, 2026-12-24'
+      recorded_at: 2026-12-24T06:47:37.403Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-kill-sales
+      - type: implements
+        target: REQ-execution-kill-spares-sales
+  - id: SYM-gateway-execution-app-cancelling-opensales
+    title: openSales
+    status: active
+    sourceFile: internal/execution/app/cancelling.go
+    origin:
+      kind: agent
+      ref: 'Coordinator session''s brief for the order gateway: a kill spares the owner''s open sales, and an agent withdraws its intent before a fill, after decisions D-245, D-249 and D-271, docs/DESIGN.md at 1cd2d440, 2026-12-24'
+      recorded_at: 2026-12-24T06:47:45.467Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-kill-sales
+      - type: implements
+        target: REQ-execution-kill-spares-sales
+  - id: SYM-gateway-cmd-core-gateway-killsales-test-gatewayfixture-halted
+    title: gatewayFixture.halted
+    status: active
+    sourceFile: cmd/core/gateway_killsales_test.go
+    origin:
+      kind: agent
+      ref: 'Coordinator session''s brief for the order gateway: a kill spares the owner''s open sales, and an agent withdraws its intent before a fill, after decisions D-245, D-249 and D-271, docs/DESIGN.md at 1cd2d440, 2026-12-24'
+      recorded_at: 2026-12-24T06:48:43.363Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-kill-sales
+  - id: SYM-gateway-cmd-core-gateway-killsales-test-gatewayfixture-killedall
+    title: gatewayFixture.killedAll
+    status: active
+    sourceFile: cmd/core/gateway_killsales_test.go
+    origin:
+      kind: agent
+      ref: 'Coordinator session''s brief for the order gateway: a kill spares the owner''s open sales, and an agent withdraws its intent before a fill, after decisions D-245, D-249 and D-271, docs/DESIGN.md at 1cd2d440, 2026-12-24'
+      recorded_at: 2026-12-24T06:48:50.400Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-kill-sales
+  - id: SYM-gateway-cmd-core-gateway-killsales-test-gatewayfixture-wantonlysale
+    title: gatewayFixture.wantOnlySale
+    status: active
+    sourceFile: cmd/core/gateway_killsales_test.go
+    origin:
+      kind: agent
+      ref: 'Coordinator session''s brief for the order gateway: a kill spares the owner''s open sales, and an agent withdraws its intent before a fill, after decisions D-245, D-249 and D-271, docs/DESIGN.md at 1cd2d440, 2026-12-24'
+      recorded_at: 2026-12-24T06:48:59.503Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-kill-sales
+  - id: SYM-gateway-cmd-core-gateway-killsales-test-gatewayfixture-opensale
+    title: gatewayFixture.openSale
+    status: active
+    sourceFile: cmd/core/gateway_killsales_test.go
+    origin:
+      kind: agent
+      ref: 'Coordinator session''s brief for the order gateway: a kill spares the owner''s open sales, and an agent withdraws its intent before a fill, after decisions D-245, D-249 and D-271, docs/DESIGN.md at 1cd2d440, 2026-12-24'
+      recorded_at: 2026-12-24T06:49:10.662Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-kill-sales
+  - id: SYM-gateway-cmd-core-gateway-killsales-test-gatewayfixture-wantsales
+    title: gatewayFixture.wantSales
+    status: active
+    sourceFile: cmd/core/gateway_killsales_test.go
+    origin:
+      kind: agent
+      ref: 'Coordinator session''s brief for the order gateway: a kill spares the owner''s open sales, and an agent withdraws its intent before a fill, after decisions D-245, D-249 and D-271, docs/DESIGN.md at 1cd2d440, 2026-12-24'
+      recorded_at: 2026-12-24T06:49:20.099Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-kill-sales
+  - id: SYM-gateway-cmd-core-gateway-killsales-test-testkillleavestheownersopensale
+    title: TestKillLeavesTheOwnersOpenSale
+    status: active
+    sourceFile: cmd/core/gateway_killsales_test.go
+    origin:
+      kind: agent
+      ref: 'Coordinator session''s brief for the order gateway: a kill spares the owner''s open sales, and an agent withdraws its intent before a fill, after decisions D-245, D-249 and D-271, docs/DESIGN.md at 1cd2d440, 2026-12-24'
+      recorded_at: 2026-12-24T06:49:27.756Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-kill-sales
+  - id: SYM-gateway-cmd-core-gateway-killsales-test-testkillleavesasaleconfirmedwhileitruns
+    title: TestKillLeavesASaleConfirmedWhileItRuns
+    status: active
+    sourceFile: cmd/core/gateway_killsales_test.go
+    origin:
+      kind: agent
+      ref: 'Coordinator session''s brief for the order gateway: a kill spares the owner''s open sales, and an agent withdraws its intent before a fill, after decisions D-245, D-249 and D-271, docs/DESIGN.md at 1cd2d440, 2026-12-24'
+      recorded_at: 2026-12-24T06:49:36.111Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-kill-sales
+  - id: SYM-gateway-cmd-core-gateway-killsales-test-testkillthatfailsleavestheownerssale
+    title: TestKillThatFailsLeavesTheOwnersSale
+    status: active
+    sourceFile: cmd/core/gateway_killsales_test.go
+    origin:
+      kind: agent
+      ref: 'Coordinator session''s brief for the order gateway: a kill spares the owner''s open sales, and an agent withdraws its intent before a fill, after decisions D-245, D-249 and D-271, docs/DESIGN.md at 1cd2d440, 2026-12-24'
+      recorded_at: 2026-12-24T06:49:43.427Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-kill-sales
+  - id: SYM-gateway-cmd-core-gateway-killsales-test-testkillliststhesaleswithouttheledger
+    title: TestKillListsTheSalesWithoutTheLedger
+    status: active
+    sourceFile: cmd/core/gateway_killsales_test.go
+    origin:
+      kind: agent
+      ref: 'Coordinator session''s brief for the order gateway: a kill spares the owner''s open sales, and an agent withdraws its intent before a fill, after decisions D-245, D-249 and D-271, docs/DESIGN.md at 1cd2d440, 2026-12-24'
+      recorded_at: 2026-12-24T06:49:50.360Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-kill-sales
+  - id: SYM-gateway-cmd-core-gateway-killsales-test-testcorethatdiesinakillleavestheownerssale
+    title: TestCoreThatDiesInAKillLeavesTheOwnersSale
+    status: active
+    sourceFile: cmd/core/gateway_killsales_test.go
+    origin:
+      kind: agent
+      ref: 'Coordinator session''s brief for the order gateway: a kill spares the owner''s open sales, and an agent withdraws its intent before a fill, after decisions D-245, D-249 and D-271, docs/DESIGN.md at 1cd2d440, 2026-12-24'
+      recorded_at: 2026-12-24T06:49:57.296Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-kill-sales
+  - id: SYM-gateway-execution-clientref-clientref-ofintent
+    title: ClientRef.OfIntent
+    status: active
+    sourceFile: internal/execution/clientref.go
+    origin:
+      kind: agent
+      ref: 'Coordinator session''s brief for the order gateway: a kill spares the owner''s open sales, and an agent withdraws its intent before a fill, after decisions D-245, D-249 and D-271, docs/DESIGN.md at 1cd2d440, 2026-12-24'
+      recorded_at: 2026-12-24T06:52:40.725Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-client-reference
+      - type: implements
+        target: REQ-execution-order-named-by-client-reference
+  - id: SYM-gateway-execution-clientref-intenttagof
+    title: intentTagOf
+    status: active
+    sourceFile: internal/execution/clientref.go
+    origin:
+      kind: agent
+      ref: 'Coordinator session''s brief for the order gateway: a kill spares the owner''s open sales, and an agent withdraws its intent before a fill, after decisions D-245, D-249 and D-271, docs/DESIGN.md at 1cd2d440, 2026-12-24'
+      recorded_at: 2026-12-24T06:52:46.021Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-client-reference
+      - type: implements
+        target: REQ-execution-order-named-by-client-reference
+  - id: SYM-gateway-cmd-core-gateway-killsales-test-gatewayfixture-killfails
+    title: gatewayFixture.killFails
+    status: active
+    sourceFile: cmd/core/gateway_killsales_test.go
+    origin:
+      kind: agent
+      ref: 'Coordinator session''s brief for the order gateway: a kill spares the owner''s open sales, and an agent withdraws its intent before a fill, after decisions D-245, D-249 and D-271, docs/DESIGN.md at 1cd2d440, 2026-12-24'
+      recorded_at: 2026-12-24T06:54:56.827Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-kill-sales

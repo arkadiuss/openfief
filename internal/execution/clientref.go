@@ -57,7 +57,7 @@ func NewSaleRef(agent, sleeve string, fief fiefs.ID, intent IntentID) ClientRef 
 
 func newRef(mark, agent, sleeve string, fief fiefs.ID, intent IntentID) ClientRef {
 	return ClientRef(mark + tag("agent", agent, agentTag) + tag("sleeve", sleeve, sleeveTag) +
-		tag("fief", string(fief), fiefTag) + tag("intent", string(fief)+"\x00"+string(intent), intentTag))
+		tag("fief", string(fief), fiefTag) + intentTagOf(fief, intent))
 }
 
 // Ours says whether r is a reference of OpenFief's. An order with any other, or
@@ -67,7 +67,7 @@ func (r ClientRef) Ours() bool {
 }
 
 // OwnersSale says whether r is of an order of the owner's sell-all, which no halt
-// but a kill given while it is open has cancelled.
+// cancels.
 func (r ClientRef) OwnersSale() bool {
 	return len(r) == refLen && strings.HasPrefix(string(r), saleMark)
 }
@@ -85,6 +85,16 @@ func (r ClientRef) OfSleeve(sleeve string) bool {
 // OfFief says whether r is of the fief.
 func (r ClientRef) OfFief(fief fiefs.ID) bool {
 	return r.Ours() && string(r[fiefAt:intentAt]) == tag("fief", string(fief), fiefTag)
+}
+
+// OfIntent says whether r is of the intent of the fief.
+func (r ClientRef) OfIntent(fief fiefs.ID, intent IntentID) bool {
+	return r.Ours() && string(r[intentAt:]) == intentTagOf(fief, intent)
+}
+
+// intentTagOf returns the tag of an intent, which differs between fiefs.
+func intentTagOf(fief fiefs.ID, intent IntentID) string {
+	return tag("intent", string(fief)+"\x00"+string(intent), intentTag)
 }
 
 // tag returns the first n letters of the hash of an ID of a kind.

@@ -519,52 +519,6 @@ func TestKillStopsAFiefWhileAnothersBrokerHangs(t *testing.T) {
 	<-killed
 }
 
-// TestKillThatMissedASaleGoesOnWithIt has a sale the owner confirmed for a halted
-// fief not be at the broker yet when a kill can't list it, or can't store that it is
-// to be cancelled: the error says that something is left to do and that the kill stands,
-// and another core cancels the sale.
-func TestKillThatMissedASaleGoesOnWithIt(t *testing.T) {
-	t.Parallel()
-	for name, tt := range map[string]struct {
-		broken string
-		sent   bool
-	}{"it can't be listed": {broken: "Working"}, "its cancel can't be stored": {broken: "Request", sent: true}} {
-		t.Run(name, func(t *testing.T) {
-			t.Parallel()
-			f := newGatewayFixture(t)
-			f.holds(t)
-			_, err := f.replica.ledger.Suspend(t.Context(), "fief-1", fiefs.SuspensionDrawdownLimit)
-			noErr(t, "suspending", err)
-			noErr(t, "selling", f.sellAll(t))
-			if tt.sent {
-				f.conn.FaultNext(brokertest.DelayRequest)
-				if err := f.gateway.PlaceOrders(t.Context()); !errors.Is(err, brokertest.ErrLost) {
-					t.Fatalf("placing: %v, want the lost answer", err)
-				}
-			}
-			f.gatewayStore.fail(tt.broken)
-			f.wantUnfinished(t)
-			f.replica = f.newReplica(t)
-			f.conn.Land()
-			f.clock.pass(past)
-			f.run(t)
-			f.run(t)
-			f.wantBroker(t, f.conn.Placed(), 0)
-		})
-	}
-}
-
-// wantUnfinished kills and checks that the kill stands and says what it didn't do.
-func (f *gatewayFixture) wantUnfinished(t *testing.T) {
-	t.Helper()
-	if err := f.halts()["kill"](t.Context()); err == nil || errors.Is(err, fiefsapp.ErrKillUnrecorded) {
-		t.Errorf("killing: %v, want an error, and the kill to stand", err)
-	}
-	if f.newest(t, fiefsapp.Scope{Agent: "agent-1"}).ID == 0 {
-		t.Error("no kill stands")
-	}
-}
-
 // TestOrderForgottenAtOnceIsNeverPlacedAgain has the broker forget an order right
 // after it was filled, seconds after it was sent, as at midnight.
 func TestOrderForgottenAtOnceIsNeverPlacedAgain(t *testing.T) {

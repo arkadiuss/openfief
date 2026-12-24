@@ -565,10 +565,10 @@ func (s *Store) Open(ctx context.Context, fief fiefs.ID) ([]app.Placed, error) {
 func (s *Store) OpenOrders(ctx context.Context, fief fiefs.ID) (app.OpenOrders, error) {
 	rows, err := s.db.Query(ctx, `
 		SELECT i.intent_id, COALESCE(o.broker_order_id, ''), COALESCE(o.account_id, ''),
-			o.intent_id IS NULL OR (o.broker_order_id <> '' AND o.account_id <> '')
+			o.intent_id IS NULL OR (o.broker_order_id <> '' AND o.account_id <> ''), i.origin = $2
 		FROM execution.intent i LEFT JOIN execution.broker_order o USING (intent_id)
 		WHERE i.fief_id = $1 AND CASE WHEN o.intent_id IS NULL THEN i.state = 'routed' ELSE o.state IN ('working', 'partially_filled') END
-		ORDER BY i.submitted_at, i.intent_id`, string(fief))
+		ORDER BY i.submitted_at, i.intent_id`, string(fief), string(execution.OriginSellAll))
 	if err != nil {
 		return app.OpenOrders{}, fmt.Errorf("listing the open orders: %w", err)
 	}
@@ -576,11 +576,15 @@ func (s *Store) OpenOrders(ctx context.Context, fief fiefs.ID) (app.OpenOrders, 
 		out   app.OpenOrders
 		o     app.OpenOrder
 		named bool
+		sale  bool
 	)
-	_, err = pgx.ForEachRow(rows, []any{&o.Intent, &o.Broker, &o.Account, &named}, func() error {
-		if named {
+	_, err = pgx.ForEachRow(rows, []any{&o.Intent, &o.Broker, &o.Account, &named, &sale}, func() error {
+		switch {
+		case sale:
+			out.Sales = append(out.Sales, o)
+		case named:
 			out.Cancel = append(out.Cancel, o)
-		} else {
+		default:
 			out.NotListed = append(out.NotListed, o)
 		}
 		return nil

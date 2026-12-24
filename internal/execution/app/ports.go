@@ -300,18 +300,22 @@ type OpenOrder struct {
 
 // OpenOrders are a fief's orders that may still be filled.
 type OpenOrders struct {
-	// Cancel are those the gateway cancels by their name.
+	// Cancel are its agent's that the gateway cancels by their name.
 	Cancel []OpenOrder
 	// NotListed are those whose rows don't say which order it is, each with what
 	// they do say. One with no intent stands for all the orders of a fief that
 	// couldn't be read at all. While there is any, the gateway asks the broker for
-	// its open orders and cancels the fief's among them.
+	// its open orders and cancels the agent's of the fief among them.
 	NotListed []OpenOrder
+	// Sales are the owner's own (OriginSellAll), each with what its row says. No halt
+	// cancels them: a kill's screen lists them, and they stay for the owner to cancel.
+	Sales []OpenOrder
 }
 
 // Outcome is what a change left for the gateway: the state of the fief, the
 // intents released before they became an order, and, once the fief isn't active,
-// its orders to cancel at the broker (D-245). Fief is empty for one a kill
+// its agent's orders to cancel at the broker and the owner's sales that stay
+// (D-245). Fief is empty for one a kill
 // couldn't stop, and proposed for one whose approval it voided.
 type Outcome struct {
 	OpenOrders

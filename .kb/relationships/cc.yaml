@@ -1105,3 +1105,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eb475da2c33c
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-killsales-test-gatewayfixture-killedall
+    to: TEST-core-gateway-kill-sales
+    created_at: 2026-12-24T06:48:54.550Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-775c6cc1c1dd

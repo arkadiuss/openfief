@@ -1288,9 +1288,9 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-9d1b92379044
   - type: executable_for
-    from: SYM-gateway-cmd-core-gateway-killsales-test-testrepeatedkillcancelsasaleconfirmedsince
+    from: SYM-gateway-cmd-core-gateway-killsales-test-testkillthatfailsleavestheownerssale
     to: TEST-core-gateway-kill-sales
-    created_at: 2026-12-24T04:57:40.422Z
+    created_at: 2026-12-24T06:49:47.127Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-8579cfbd3eb3
+    id: rel-ed6d91d5e9c4

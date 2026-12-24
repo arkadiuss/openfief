@@ -1322,3 +1322,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-453c27b81287
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-opensales
+    to: TEST-core-gateway-kill-sales
+    created_at: 2026-12-24T06:47:49.776Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-878ccc376024
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-opensales
+    to: REQ-execution-kill-spares-sales
+    created_at: 2026-12-24T06:47:49.827Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f6204a53e96

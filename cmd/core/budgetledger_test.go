@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"slices"
 	"strings"
-	"sync"
 	"testing"
 	"time"
 
@@ -155,11 +154,6 @@ type clockedStore struct {
 	passing func(scope fiefsapp.Scope)
 	// refusing, when it is set, is what recording a kill fails with.
 	refusing error
-	// killing, when it is set, gives the time of each kill that is recorded, by the
-	// test's clock, which killed keeps for every core: RecordKill dates it by the
-	// database's.
-	killing func() time.Time
-	killed  *sync.Map
 }
 
 // PassBarrier waits for the changes under way, and lets the test act before.
@@ -175,11 +169,7 @@ func (s *clockedStore) RecordKill(ctx context.Context, scope fiefsapp.Scope) (fi
 	if s.refusing != nil {
 		return 0, s.refusing
 	}
-	id, err := s.Store.RecordKill(ctx, scope)
-	if err == nil && s.killing != nil {
-		s.killed.Store(id, s.killing())
-	}
-	return id, err //nolint:wrapcheck // the store's own error
+	return s.Store.RecordKill(ctx, scope) //nolint:wrapcheck // the store's own error
 }
 
 // Lock locks a fief, and lets the test act before.
@@ -193,15 +183,6 @@ func (s *clockedStore) Lock(ctx context.Context, id fiefs.ID) (fiefsapp.Record, 
 // StandingKills lists the kills, and lets the test act before they are used.
 func (s *clockedStore) StandingKills(ctx context.Context) ([]fiefsapp.StandingKill, error) {
 	out, err := s.Store.StandingKills(ctx)
-	for i := range out {
-		if s.killed == nil {
-			break
-		}
-		at, _ := s.killed.Load(out[i].ID)
-		if when, ok := at.(time.Time); ok {
-			out[i].At = when
-		}
-	}
 	if then := s.listed; then != nil {
 		s.listed = nil
 		then()

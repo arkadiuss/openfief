@@ -1525,3 +1525,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-741fc7f3b985
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-cancelscope
+    to: TEST-core-gateway-kill-sales
+    created_at: 2026-12-24T06:48:02.321Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b378bd225f4c
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-cancelscope
+    to: REQ-execution-kill-spares-sales
+    created_at: 2026-12-24T06:48:02.426Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb74e366412e

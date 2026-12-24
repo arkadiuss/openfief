@@ -1399,3 +1399,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7064759314cd
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-killsales-test-gatewayfixture-wantsales
+    to: TEST-core-gateway-kill-sales
+    created_at: 2026-12-24T06:49:24.314Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5d314e9338d

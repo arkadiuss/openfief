@@ -1371,3 +1371,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-86ebefce7f0c
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-store-openorders
+    to: TEST-core-gateway-kill-sales
+    created_at: 2026-12-24T06:48:40.616Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f0de123137b
+  - type: implements
+    from: SYM-m1-execution-postgres-store-store-openorders
+    to: REQ-execution-kill-spares-sales
+    created_at: 2026-12-24T06:48:40.668Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ccff06712f6

@@ -1540,30 +1540,23 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-45859697bb94
   - type: covered_by
-    from: SYM-gateway-execution-app-cancelling-gateway-salesleft
-    to: TEST-core-gateway-kill-sales
-    created_at: 2026-12-24T04:58:50.694Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7793e2e834f1
-  - type: implements
-    from: SYM-gateway-execution-app-cancelling-gateway-salesleft
-    to: REQ-execution-kill-sales-resumed
-    created_at: 2026-12-24T04:58:50.735Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4a00795cb1a9
-  - type: covered_by
     from: SYM-gateway-execution-app-cancelling-gateway-quickly
     to: TEST-core-gateway-kill-sales
     created_at: 2026-12-24T04:59:01.747Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-31bbe813f2d1
-  - type: implements
+  - type: covered_by
     from: SYM-gateway-execution-app-cancelling-gateway-quickly
-    to: REQ-execution-kill-sales-resumed
-    created_at: 2026-12-24T04:59:01.793Z
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T06:48:08.112Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-fa018518f6e2
+    id: rel-816d166fb554
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-quickly
+    to: REQ-execution-halt-stops-orders
+    created_at: 2026-12-24T06:48:08.183Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2feed4ea2cdc
