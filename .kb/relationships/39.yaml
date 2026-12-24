@@ -1063,6 +1063,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ff73aee4ce59
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-ledgerfixture-fillof
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:11:16.578Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d95a027f9e75
   - type: specified_by
     from: REQ-decision-d249-3-intent-rejected-when-denied-or-unreserved
     to: SCEN-execution-lifecycle
@@ -1120,6 +1127,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-4bfab121de6b
   - type: implements
+    from: SYM-m1-execution-order-order-unreported
+    to: REQ-execution-settled-late-fill
+    created_at: 2026-12-23T16:06:20.730Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fbc4dd5cfd6
+  - type: covered_by
+    from: SYM-m1-execution-order-order-unreported
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:06:20.815Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-baa14786f52b
+  - type: implements
     from: SYM-auditchain-cmd-core-auditverify-verifyaudit
     to: REQ-decision-d250-2-a-command-verifies-the-chain
     created_at: 2026-12-23T18:30:19.756Z
@@ -1154,3 +1175,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d523b3223203
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-voided-test-testvoidingjoinstheremoval
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T22:08:39.702Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6aa768a79c92
+  - type: implements
+    from: SYM-m1-execution-app-ledger-budgetledger-changeunder
+    to: REQ-execution-kill-recorded-first
+    created_at: 2026-12-23T23:44:42.128Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7bdd6882a177
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-budgetledger-changeunder
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T23:44:42.152Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d770d5b5235
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-budgetledger-changeunder
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:44:42.177Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d225de6e973
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-budgetledger-changeunder
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:44:42.199Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ae26793a365

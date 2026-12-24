@@ -1029,6 +1029,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-718cfc052a60
   - type: specified_by
+    from: REQ-fiefs-budget-stored-whole
+    to: SCEN-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:07:20.540Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2872158d8972
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-expire
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T11:15:57.343Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30ffa6893b27
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-budgetledger-expire
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:15:57.364Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c037ab0c5f8c
+  - type: specified_by
     from: REQ-decision-d239-2-new-fief-needs-approval
     to: SCEN-fiefs-lifecycle
     created_at: 2026-12-23T10:59:17.079Z
@@ -1154,3 +1175,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a4a48c13d9fe
+  - type: implements
+    from: SYM-m1-execution-app-unreadable-misreported
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T16:59:35.109Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c77866346ece
+  - type: covered_by
+    from: SYM-m1-execution-app-unreadable-misreported
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T16:59:35.129Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ab543023d9d
+  - type: covered_by
+    from: SYM-m1-execution-app-unreadable-misreported
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T16:59:35.146Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e38ddab1434d
+  - type: implements
+    from: SYM-m1-fiefs-app-ports-clock
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T23:47:33.289Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f94130c4eea
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-clock
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:47:33.305Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7fff89c2cc60

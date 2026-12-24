@@ -1154,6 +1154,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f65fee38748d
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-feesornone
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T11:16:48.804Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92be858a0650
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-budgetledger-feesornone
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:16:48.820Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9629c19be37d
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-budgetledger-feesornone
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:16:48.840Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34c963fec7da
   - type: specified_by
     from: REQ-decision-d243-1-price-band-measures-from-the-latest-quote
     to: SCEN-execution-rule-fails-closed
@@ -1224,3 +1245,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5da7ca46ba43
+  - type: implements
+    from: SYM-m1-execution-app-settling-cancellation
+    to: REQ-execution-corrections-stored
+    created_at: 2026-12-23T18:42:45.086Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d40912463ed
+  - type: covered_by
+    from: SYM-m1-execution-app-settling-cancellation
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:42:45.105Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4dea88ba2cc

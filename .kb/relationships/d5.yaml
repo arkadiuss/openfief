@@ -993,6 +993,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f8830bde2755
+  - type: implements
+    from: SYM-m1-execution-app-orders-nofees
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T11:16:54.218Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ac453278fcd
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-nofees
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:16:54.233Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1cfd76cfc479
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-nofees
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:16:54.249Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c83666ccf121
   - type: executable_for
     from: SYM-auditchain-cmd-core-auditupgrade-test-beforethechain
     to: TEST-core-audit-upgrade
@@ -1084,3 +1105,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-22225de84a83
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-kills-test-authority-wantrefusedbytherecord
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:40:08.438Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fbbdc7bfd4bc
+  - type: implements
+    from: SYM-m1-fiefs-app-ports-leases
+    to: REQ-fiefs-sleeve-cash
+    created_at: 2026-12-23T23:47:44.064Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7dbbb6e0090
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-leases
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:47:44.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0987b0f944f
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-leases
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:47:44.094Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-943f1fa5b5bf

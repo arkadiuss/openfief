@@ -1463,6 +1463,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-93bdafc6b3a1
   - type: specified_by
+    from: REQ-fiefs-sleeve-cash
+    to: SCEN-fiefs-sleeve-cash
+    created_at: 2026-12-23T11:07:09.072Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fea01dea69f2
+  - type: specified_by
     from: REQ-decision-d239-1-fief-lifecycle-states
     to: SCEN-fiefs-lifecycle
     created_at: 2026-12-23T10:59:15.386Z
@@ -1532,3 +1539,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-785f4f44098b
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-unreadable-test-ledgerfixture-wantbookedinorder
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T16:58:16.188Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07233f88e090
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-kills-test-row
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:07:27.908Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9867d9617a0e
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-voided-test-ledgerfixture-wantstopped
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T22:07:37.166Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43c126fbb3dd

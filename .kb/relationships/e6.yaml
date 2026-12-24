@@ -1399,6 +1399,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-76a3d8b9cd3a
+  - type: implements
+    from: SYM-m1-fiefs-postgres-save-fiefcolumns
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:30:07.613Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89438568102e
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-save-fiefcolumns
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:30:07.634Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69cac4865d1a
   - type: covered_by
     from: SYM-auditchain-identity-postgres-auditchain-insertchained
     to: TEST-identity-audit-chain-postgres
@@ -1427,6 +1441,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5f761fbb5a64
+  - type: executable_for
+    from: SYM-m1-execution-rules-test-testdecisionrecordsthebandquote
+    to: TEST-execution-rules
+    created_at: 2026-12-23T18:39:36.880Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24e001f675d7
   - type: implements
     from: SYM-auditchain-identity-postgres-auditchain-insertchained
     to: REQ-decision-d250-2-entry-carries-the-previous-hash
@@ -1497,3 +1518,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0316bfa4f127
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-killsteps-test-testslowreplicaleavesafiefapprovedagain
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:40:50.840Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9cfc49adff04

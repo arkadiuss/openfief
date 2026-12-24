@@ -14,6 +14,10 @@
 //     done and no reservation is open, the reactivation refused while a
 //     holding lacks its exit-fee reserve (Budget.ExitShortfalls) unless the
 //     step restores it (Fief.ReapproveWith).
+//   - D-275 and D-276, an approval not yet acted on that a kill or the removal
+//     of its passkey voids: an approved fief is proposed again
+//     (Fief.VoidApproval). A kill as a state that stands until the owner clears
+//     it isn't built.
 //   - D-235, the fief's mode (Mode, Fief.ChangeMode, with D-268's effect on
 //     open intents), D-269, the modes an account allows (Mode.AllowedOn),
 //     D-265, its settings after approval (Settings, Fief.ChangeSettings),

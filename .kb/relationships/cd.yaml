@@ -1504,3 +1504,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c76b557165d8
+  - type: specified_by
+    from: REQ-fiefs-voided-approval
+    to: SCEN-fiefs-voided-approval
+    created_at: 2026-12-23T20:24:38.685Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-668ba82d5ea5
+  - type: depends_on
+    from: REQ-fiefs-voided-approval
+    to: REQ-decision-d239-13-approved-back-to-proposed
+    created_at: 2026-12-23T20:24:38.763Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50676035cd39
+  - type: depends_on
+    from: REQ-fiefs-voided-approval
+    to: REQ-decision-d275-1-kill-voids-approvals
+    created_at: 2026-12-23T20:24:38.817Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c06ee8f93d56
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-recheck-test-ledgerfixture-wantstoppedaround
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:41:55.961Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd6f6ae185ed
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-statetoroute
+    to: REQ-execution-approval-rechecks-rules
+    created_at: 2026-12-23T23:45:12.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81383c49599c
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-budgetledger-statetoroute
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:45:12.371Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f98e239595f5
+  - type: implements
+    from: SYM-m1-execution-app-ports-stopping
+    to: REQ-execution-stop-releases-intents
+    created_at: 2026-12-23T23:45:37.180Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eec2b413b814
+  - type: covered_by
+    from: SYM-m1-execution-app-ports-stopping
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:45:37.199Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f7a76f56c35

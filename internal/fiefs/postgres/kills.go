@@ -1,0 +1,248 @@
+package postgres
+
+import (
+	"context"
+	"errors"
+	"fmt"
+
+	"github.com/jackc/pgx/v5"
+
+	"github.com/arkadiuss/openfief/internal/fiefs"
+	"github.com/arkadiuss/openfief/internal/fiefs/app"
+)
+
+// The barrier's lock is an advisory one: PostgreSQL grants a waiting exclusive one
+// before the shared ones asked for after it, so changes that keep coming can't keep
+// a kill waiting. Each scope has its own.
+const (
+	shareKill = "SELECT pg_advisory_xact_lock_shared(hashtextextended('fiefs kill ' || $1 || ' ' || $2, 0))"
+	lockKill  = "SELECT pg_advisory_xact_lock(hashtextextended('fiefs kill ' || $1 || ' ' || $2, 0))"
+)
+
+// KillsOver takes the locks of the scopes the fief is in, shared and always in
+// this order, then reads their kills.
+func (s *Store) KillsOver(ctx context.Context, fief fiefs.ID) (app.Standing, error) {
+	var agent, sleeve string
+	// A fief never changes its agent or its sleeve.
+	err := s.db.QueryRow(ctx, "SELECT agent_id, sleeve_id FROM fiefs.fief WHERE fief_id = $1", string(fief)).Scan(&agent, &sleeve)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return nil, app.ErrUnknownFief
+	}
+	if err != nil {
+		return nil, fmt.Errorf("reading the fief's scopes: %w", err)
+	}
+	for _, scope := range []app.Scope{{}, {Sleeve: app.SleeveID(sleeve)}, {Agent: app.AgentID(agent)}} {
+		if _, err := s.db.Exec(ctx, shareKill, string(scope.Kind()), scope.ID()); err != nil {
+			return nil, fmt.Errorf("sharing a kill's lock: %w", err)
+		}
+	}
+	// A statement of its own, as in Lock.
+	return s.standing(ctx, agent, []string{sleeve})
+}
+
+// KillsOnAgent reads the kills over the agent, and locks nothing.
+func (s *Store) KillsOnAgent(ctx context.Context, agent app.AgentID) (app.Standing, error) {
+	rows, err := s.db.Query(ctx, `
+		SELECT DISTINCT sleeve_id FROM fiefs.fief WHERE agent_id = $1 AND state <> 'closed' AND handed_over_at IS NULL`, string(agent))
+	if err != nil {
+		return nil, fmt.Errorf("listing the agent's sleeves: %w", err)
+	}
+	sleeves, err := pgx.CollectRows(rows, pgx.RowTo[string])
+	if err != nil {
+		return nil, fmt.Errorf("listing the agent's sleeves: %w", err)
+	}
+	return s.standing(ctx, string(agent), sleeves)
+}
+
+// standing returns those of the scopes, everything, the agent and the sleeves, that
+// have a kill not cleared.
+func (s *Store) standing(ctx context.Context, agent string, sleeves []string) (app.Standing, error) {
+	rows, err := s.db.Query(ctx, `
+		SELECT DISTINCT k.scope, k.scope_id FROM fiefs.kill k
+		WHERE (k.scope = 'global' OR (k.scope = 'agent' AND k.scope_id = $1) OR (k.scope = 'sleeve' AND k.scope_id = ANY($2)))
+			AND NOT EXISTS (SELECT FROM fiefs.kill_clear c WHERE c.kill_id = k.kill_id)
+		ORDER BY k.scope, k.scope_id`, agent, sleeves)
+	if err != nil {
+		return nil, fmt.Errorf("reading the kills: %w", err)
+	}
+	out, err := pgx.CollectRows(rows, scanScope)
+	if err != nil {
+		return nil, fmt.Errorf("reading the kills: %w", err)
+	}
+	return out, nil
+}
+
+// scanScope reads the scope of a kill.
+func scanScope(row pgx.CollectableRow) (app.Scope, error) {
+	var (
+		kind app.ScopeKind
+		id   string
+	)
+	if err := row.Scan(&kind, &id); err != nil {
+		return app.Scope{}, fmt.Errorf("reading a kill's scope: %w", err)
+	}
+	return scopeOf(kind, id), nil
+}
+
+// scopeOf returns the scope of a kind, of the agent or the sleeve id.
+func scopeOf(kind app.ScopeKind, id string) app.Scope {
+	switch kind {
+	case app.ScopeAgent:
+		return app.Scope{Agent: app.AgentID(id)}
+	case app.ScopeSleeve:
+		return app.Scope{Sleeve: app.SleeveID(id)}
+	case app.ScopeGlobal:
+	}
+	return app.Scope{}
+}
+
+// StandingKills reads the kills with no row that clears them.
+func (s *Store) StandingKills(ctx context.Context) ([]app.StandingKill, error) {
+	rows, err := s.db.Query(ctx, `
+		SELECT k.kill_id, k.scope, k.scope_id, k.at,
+			EXISTS (SELECT FROM fiefs.kill_step p WHERE p.kill_id = k.kill_id AND p.step = 'told'),
+			EXISTS (SELECT FROM fiefs.kill_step p WHERE p.kill_id = k.kill_id AND p.step = 'finished')
+		FROM fiefs.kill k WHERE NOT EXISTS (SELECT FROM fiefs.kill_clear c WHERE c.kill_id = k.kill_id)
+		ORDER BY k.kill_id`)
+	if err != nil {
+		return nil, fmt.Errorf("listing the kills: %w", err)
+	}
+	var (
+		out  []app.StandingKill
+		k    app.StandingKill
+		kind app.ScopeKind
+		id   string
+	)
+	_, err = pgx.ForEachRow(rows, []any{&k.ID, &kind, &id, &k.At, &k.Told, &k.Finished}, func() error {
+		k.Scope, k.At = scopeOf(kind, id), k.At.UTC()
+		out = append(out, k)
+		return nil
+	})
+	if err != nil {
+		return nil, fmt.Errorf("listing the kills: %w", err)
+	}
+	return out, nil
+}
+
+// RecordKill adds a row, whose ID no other insert can hold: it waits for nobody.
+func (s *Store) RecordKill(ctx context.Context, scope app.Scope) (app.KillID, error) {
+	var id app.KillID
+	err := s.db.QueryRow(ctx, `
+		INSERT INTO fiefs.kill (scope, scope_id, stood, at)
+		SELECT $1::text, $2::text, ARRAY(
+			SELECT k.kill_id FROM fiefs.kill k
+			WHERE k.scope = $1 AND k.scope_id = $2 AND NOT EXISTS (SELECT FROM fiefs.kill_clear c WHERE c.kill_id = k.kill_id)
+			ORDER BY k.kill_id), clock_timestamp()
+		RETURNING kill_id`,
+		string(scope.Kind()), scope.ID()).Scan(&id)
+	if err != nil {
+		return 0, fmt.Errorf("recording the kill: %w", err)
+	}
+	return id, nil
+}
+
+// addStep records that the kills came as far as step, and how many weren't there.
+const addStep = `
+	INSERT INTO fiefs.kill_step (kill_id, step, at) SELECT id, $2, clock_timestamp() FROM unnest($1::bigint[]) AS id ORDER BY id ON CONFLICT DO NOTHING`
+
+// TellKill adds the kill's row of the step told.
+func (s *Store) TellKill(ctx context.Context, id app.KillID) (bool, error) {
+	tag, err := s.db.Exec(ctx, addStep, []int64{int64(id)}, "told")
+	if err != nil {
+		return false, fmt.Errorf("recording that the kill is told: %w", err)
+	}
+	return tag.RowsAffected() == 1, nil
+}
+
+// PassBarrier takes the scope's lock alone, once no transaction shares it any more.
+func (s *Store) PassBarrier(ctx context.Context, scope app.Scope) error {
+	if _, err := s.db.Exec(ctx, lockKill, string(scope.Kind()), scope.ID()); err != nil {
+		return fmt.Errorf("waiting for the changes under way: %w", err)
+	}
+	return nil
+}
+
+// FinishKills adds the kills' rows of the step finished.
+func (s *Store) FinishKills(ctx context.Context, scope app.Scope, ids []app.KillID) error {
+	if err := s.noneMissed(ctx, scope); err != nil {
+		return err
+	}
+	of := make([]int64, 0, len(ids))
+	for _, id := range ids {
+		of = append(of, int64(id))
+	}
+	if _, err := s.db.Exec(ctx, addStep, of, "finished"); err != nil {
+		return fmt.Errorf("recording that the kill is finished: %w", err)
+	}
+	return nil
+}
+
+// ClearKill adds a row for the kill c.Seen and for each that stood when it was
+// recorded and still does. Clears of one kill wait for each other on its row; nothing else does.
+func (s *Store) ClearKill(ctx context.Context, c *app.KillClear) (bool, error) {
+	tag, err := s.db.Exec(ctx, "SELECT FROM fiefs.kill WHERE kill_id = $1 AND scope = $2 AND scope_id = $3 FOR UPDATE",
+		int64(c.Seen), string(c.Scope.Kind()), c.Scope.ID())
+	if err != nil {
+		return false, fmt.Errorf("locking the kill: %w", err)
+	}
+	if tag.RowsAffected() == 0 {
+		return false, app.ErrKillChanged
+	}
+	repeated, err := s.clearable(ctx, c)
+	if err != nil || repeated {
+		return false, err
+	}
+	_, err = s.db.Exec(ctx, `
+		INSERT INTO fiefs.kill_clear (kill_id, seen_kill_id, approval_ref, at)
+		SELECT k.kill_id, $1, $2, $3 FROM fiefs.kill k
+		WHERE (k.kill_id = $1 OR k.kill_id = ANY((SELECT seen.stood FROM fiefs.kill seen WHERE seen.kill_id = $1)::bigint[]))
+			AND NOT EXISTS (SELECT FROM fiefs.kill_clear c WHERE c.kill_id = k.kill_id)`,
+		int64(c.Seen), string(c.Approval), c.At)
+	if violates(err, "kill_clear_approval") {
+		return false, app.ErrApprovalUsed
+	}
+	if err != nil {
+		return false, fmt.Errorf("clearing the kill: %w", err)
+	}
+	return true, nil
+}
+
+// clearable says whether c is stored already, or fails when it can't be stored.
+func (s *Store) clearable(ctx context.Context, c *app.KillClear) (bool, error) {
+	var repeated, newest, finished bool
+	err := s.db.QueryRow(ctx, `
+		WITH standing AS (
+			SELECT k.kill_id FROM fiefs.kill k
+			WHERE k.scope = $2 AND k.scope_id = $3 AND NOT EXISTS (SELECT FROM fiefs.kill_clear c WHERE c.kill_id = k.kill_id))
+		SELECT EXISTS (SELECT FROM fiefs.kill_clear WHERE kill_id = $1 AND seen_kill_id = $1 AND approval_ref = $4),
+			COALESCE((SELECT max(kill_id) FROM standing) = $1, false),
+			NOT EXISTS (SELECT FROM standing s WHERE NOT EXISTS (SELECT FROM fiefs.kill_step p WHERE p.kill_id = s.kill_id AND p.step = 'finished'))`,
+		int64(c.Seen), string(c.Scope.Kind()), c.Scope.ID(), string(c.Approval)).Scan(&repeated, &newest, &finished)
+	switch {
+	case err != nil:
+		return false, fmt.Errorf("reading the kill: %w", err)
+	case repeated:
+		return true, nil
+	case !newest:
+		return false, app.ErrKillChanged
+	case !finished:
+		return false, app.ErrKillUnfinished
+	}
+	return false, s.noneMissed(ctx, c.Scope)
+}
+
+// noneMissed fails with app.ErrKillUnfinished while a fief in scope is active, or
+// approved and could be activated.
+func (s *Store) noneMissed(ctx context.Context, scope app.Scope) error {
+	var missed bool
+	err := s.db.QueryRow(ctx, `
+		SELECT EXISTS (SELECT FROM fiefs.fief WHERE state IN ('approved', 'active') AND ($1 = '' OR agent_id = $1) AND ($2 = '' OR sleeve_id = $2))`,
+		string(scope.Agent), string(scope.Sleeve)).Scan(&missed)
+	if err != nil {
+		return fmt.Errorf("looking for a fief the kill missed: %w", err)
+	}
+	if missed {
+		return app.ErrKillUnfinished
+	}
+	return nil
+}

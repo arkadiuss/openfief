@@ -1140,6 +1140,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-958c5dd4e869
+  - type: implements
+    from: SYM-m1-execution-postgres-migrate-migratetx
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:21:14.568Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-471f2a461f22
+  - type: covered_by
+    from: SYM-m1-execution-postgres-migrate-migratetx
+    to: TEST-execution-migrations
+    created_at: 2026-12-23T11:21:14.601Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-876673522b71
+  - type: covered_by
+    from: SYM-m1-execution-postgres-migrate-migratetx
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:21:14.629Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42aed29d973c
   - type: specified_by
     from: REQ-decision-d236-3-what-usage-is
     to: SCEN-fiefs-lease-within-limit
@@ -1196,3 +1217,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c92b34b8e2a0
+  - type: implements
+    from: SYM-m1-execution-app-ledger-placed-with
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T23:44:57.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c4690aced0d
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-placed-with
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:44:57.312Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c0da024f557

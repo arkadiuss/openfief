@@ -1077,3 +1077,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4a2678783f01
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-race-test-testconcurrentsellsneversellthesameunits
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:08:42.140Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77b05ad9da3d
+  - type: implements
+    from: SYM-m1-execution-app-submit-judge-hold
+    to: REQ-fiefs-reservation-atomic
+    created_at: 2026-12-23T11:20:48.259Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-88da416e5280
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-judge-hold
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:20:48.281Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84e459a443f2
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-judge-hold
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:20:48.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4fff4b9f623b
+  - type: executable_for
+    from: SYM-m1-execution-correction-test-untimed
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:51:31.049Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9832a1756807
+  - type: executable_for
+    from: SYM-m1-execution-correction-test-testnewestconfirmationcounts
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:51:49.388Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ab9d77cd49e

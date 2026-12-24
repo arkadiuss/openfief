@@ -1035,3 +1035,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0dcedf8d37a2
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-killsteps-test-testchangethatmissedthekilliscaught
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:40:38.223Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90da2199511b

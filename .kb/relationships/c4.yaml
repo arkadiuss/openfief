@@ -1413,6 +1413,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-13a7d3c50ab4
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-testcashflowsanddecisionsarekept
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:42:19.493Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb9bf67ec7a4
   - type: implements
     from: SYM-m1-fiefs-fill-breaches
     to: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
@@ -1462,3 +1469,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-31ff972e84f7
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-refused-test-ledgerfixture-wantrefused
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:23:22.377Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c6a7f263219
+  - type: implements
+    from: SYM-m1-execution-app-settling-placed-settle
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T18:43:45.616Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f23c6be3b397
+  - type: covered_by
+    from: SYM-m1-execution-app-settling-placed-settle
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:43:45.635Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c4805445cf5
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-kills-test-testkillandauthoritymeet
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:39:59.501Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7f6efc3c144

@@ -1162,6 +1162,69 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-11500d2c1c89
   - type: implements
+    from: SYM-m1-execution-app-submit-budgetledger-tryreserve
+    to: REQ-fiefs-reservation-atomic
+    created_at: 2026-12-23T11:19:35.732Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9049ab52965a
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-tryreserve
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:19:35.758Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8547df43a68a
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-tryreserve
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:19:35.781Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd45347ce15f
+  - type: implements
+    from: SYM-m1-fiefs-record-holdingrecord
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:31:55.314Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a7f901e1c9c
+  - type: covered_by
+    from: SYM-m1-fiefs-record-holdingrecord
+    to: TEST-fiefs-budget-record
+    created_at: 2026-12-23T11:31:55.329Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd4e60af73cd
+  - type: implements
+    from: SYM-m1-fiefs-app-flows-fiefs-unvaluedflows
+    to: REQ-fiefs-flows-and-decisions-kept
+    created_at: 2026-12-23T13:19:43.683Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8c456148cfb
+  - type: covered_by
+    from: SYM-m1-fiefs-app-flows-fiefs-unvaluedflows
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T13:19:43.699Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a7a7518d27d
+  - type: implements
+    from: SYM-m1-execution-app-orders-placed-fill
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T15:46:17.245Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a1902a7bfe4
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-placed-fill
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T15:46:17.261Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-703ad7e01f78
+  - type: implements
     from: SYM-auditchain-identity-postgres-auditchain-appendchained
     to: REQ-decision-d250-2-entry-carries-the-previous-hash
     created_at: 2026-12-23T18:29:53.396Z
@@ -1217,3 +1280,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d66751fc84af
+  - type: implements
+    from: SYM-m1-execution-app-ports-waiting
+    to: REQ-execution-approval-rechecks-rules
+    created_at: 2026-12-23T23:45:27.205Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-992835c5b65a
+  - type: covered_by
+    from: SYM-m1-execution-app-ports-waiting
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:45:27.224Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-efa91e1f3953

@@ -1295,6 +1295,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-68b641b0d8ce
   - type: implements
+    from: SYM-m1-execution-app-ledger-step-find
+    to: REQ-execution-stop-releases-intents
+    created_at: 2026-12-23T11:14:57.177Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-569592c092e2
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-step-find
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:14:57.196Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9017488a5195
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-step-find
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:14:57.217Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-854a1b087f66
+  - type: implements
     from: SYM-m1-fiefs-fief-fief-sell
     to: REQ-decision-d239-9-revoked-fief-books-a-fill-that-arrives-first
     created_at: 2026-12-23T11:07:45.595Z
@@ -1343,3 +1364,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7bc57438c7ce
+  - type: implements
+    from: SYM-m1-execution-app-unreadable-budgetledger-bookkept
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T17:00:10.595Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a8721d4cd44
+  - type: covered_by
+    from: SYM-m1-execution-app-unreadable-budgetledger-bookkept
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T17:00:10.622Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a8796b3340c5
+  - type: covered_by
+    from: SYM-m1-execution-app-unreadable-budgetledger-bookkept
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T17:00:10.656Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa568f496a26
+  - type: implements
+    from: SYM-m1-fiefs-pricing-quote-tooold
+    to: REQ-fiefs-latest-quote
+    created_at: 2026-12-23T18:38:45.936Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d82aea8b6d1
+  - type: covered_by
+    from: SYM-m1-fiefs-pricing-quote-tooold
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-23T18:38:46.043Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-739596ff9b0e
+  - type: implements
+    from: SYM-m1-fiefs-pricing-quote-tooold
+    to: REQ-decision-d278-5-five-trading-days-old-is-no-quote
+    created_at: 2026-12-23T20:51:44.598Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd1789305d78
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-recheck-test-testwaitingintentsofeveryfiefarelisted
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:41:09.197Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e402829f639

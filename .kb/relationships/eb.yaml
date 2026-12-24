@@ -1273,6 +1273,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-69be11b6c3fa
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-brokerreject
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T11:16:04.022Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-002b3f5a332f
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-budgetledger-brokerreject
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:16:04.041Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4a6fd8d3bae
   - type: executable_for
     from: SYM-a1-internal-ask-reply-test-must-date
     to: TEST-ui-ask-structured
@@ -1350,3 +1364,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-da7383221115
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-cancelof
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:42:29.640Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eaad16e0f3d0

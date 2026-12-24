@@ -1364,3 +1364,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8c0e90f4a956
+  - type: implements
+    from: SYM-m1-execution-app-control-budgetledger-changesettings
+    to: REQ-fiefs-settings-change
+    created_at: 2026-12-23T11:13:31.571Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ff58c59b41f
+  - type: covered_by
+    from: SYM-m1-execution-app-control-budgetledger-changesettings
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:13:31.683Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a184e2c9e94
+  - type: implements
+    from: SYM-m1-execution-postgres-store-store-account
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T17:00:39.640Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14b5e5f002b8
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-store-account
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T17:00:39.666Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b19c918682f3
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-store-account
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T17:00:39.699Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43d73b4d6139
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-refused-test-testrefusedfilliskeptonce
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:23:17.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b1348a1c290
+  - type: implements
+    from: SYM-m1-execution-postgres-store-band-quote
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T19:32:50.558Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2e5917bc793d
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-band-quote
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T19:32:50.573Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7caba23041bd

@@ -1078,6 +1078,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-816d65fe1d0b
   - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-corrections-test-ledgerfixture-confirms
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:40:47.262Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-360cf409b8d5
+  - type: executable_for
     from: SYM-a1-internal-ask-connectapi-ask-test-test-arequest-too-large-is-refused
     to: TEST-models-connectapi-ask
     created_at: 2026-12-23T10:26:34.560Z
@@ -1161,3 +1168,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a9dcb5ecb6e4
+  - type: implements
+    from: SYM-m1-execution-postgres-store-timeof
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T23:46:05.841Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-613ed345c1dc
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-timeof
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:46:05.856Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c6ab752a840

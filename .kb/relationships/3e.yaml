@@ -1084,6 +1084,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-870cbf550ef0
+  - type: specified_by
+    from: REQ-fiefs-reservation-atomic
+    to: SCEN-fiefs-reservation-atomic
+    created_at: 2026-12-23T11:07:22.498Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98a81bdaed64
   - type: executable_for
     from: SYM-m1-fiefs-overbuy-test-sellwhole
     to: TEST-fiefs-overbuy
@@ -1182,3 +1189,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-35cf53eea953
+  - type: implements
+    from: SYM-m1-fiefs-postgres-kills-store-killsonagent
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T17:29:23.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d2676de1b76
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-store-killsonagent
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T17:29:23.771Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-115c2b93b728
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-store-killsonagent
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T17:29:23.790Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a507e802d962
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-voidapprovals
+    to: REQ-fiefs-voided-approval-stored
+    created_at: 2026-12-23T22:09:36.908Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21f957b3fbca
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-voidapprovals
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T22:09:36.924Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e23612e1857

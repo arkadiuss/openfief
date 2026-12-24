@@ -1225,6 +1225,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-f79b5826b76a
   - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-deny
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T11:15:51.195Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5c444f448bc
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-budgetledger-deny
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:15:51.219Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2e4a96e93c7
+  - type: implements
     from: SYM-m1-fiefs-fief-fief-topup
     to: REQ-decision-d237-5-top-up-keeps-the-lease
     created_at: 2026-12-23T11:08:06.998Z
@@ -1266,3 +1280,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e0818acbb49f
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-clockedstore
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:42:11.480Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92991f12b702

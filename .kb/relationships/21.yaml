@@ -1336,3 +1336,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eb486e803faf
+  - type: verified_by
+    from: SCEN-fiefs-voided-approval
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T20:24:44.900Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-974c2bb9c1c4
+  - type: verified_by
+    from: SCEN-fiefs-voided-approval
+    to: TEST-execution-lifecycle
+    created_at: 2026-12-23T20:24:44.949Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6be364c07640

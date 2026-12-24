@@ -1358,6 +1358,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-1b1a63949b74
   - type: implements
+    from: SYM-m1-fiefs-record-budget-recorded
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:32:18.597Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c86b13bb97fb
+  - type: covered_by
+    from: SYM-m1-fiefs-record-budget-recorded
+    to: TEST-fiefs-budget-record
+    created_at: 2026-12-23T11:32:18.616Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5d6fae22bff
+  - type: implements
     from: SYM-m1-fiefs-fief-fief-changemode
     to: REQ-decision-d235-1-every-fief-has-a-mode
     created_at: 2026-12-23T11:06:32.914Z
@@ -1455,3 +1469,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d1531b30680f
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-corrections-test-testcorrectionracingafilladdsup
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:41:22.511Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e973756f6ffb

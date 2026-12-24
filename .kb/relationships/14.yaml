@@ -1231,6 +1231,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7765868e837f
+  - type: implements
+    from: SYM-m1-fiefs-app-flows-flowkind-movesvalue
+    to: REQ-fiefs-flows-and-decisions-kept
+    created_at: 2026-12-23T11:43:01.922Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ee8baf9733a
+  - type: covered_by
+    from: SYM-m1-fiefs-app-flows-flowkind-movesvalue
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:43:01.939Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cdb289956018
   - type: validates
     from: TEST-fiefs-settings
     to: REQ-decision-d235-1-every-fief-has-a-mode
@@ -1420,3 +1434,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-85b852fb1ec0
+  - type: verified_by
+    from: SCEN-fiefs-voided-approval-stored
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T22:05:19.960Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8660f46a7ebf
+  - type: implements
+    from: SYM-m1-execution-app-control-budgetledger-decided
+    to: REQ-fiefs-approval-used-once
+    created_at: 2026-12-23T23:42:52.031Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7aec3a7bb70
+  - type: covered_by
+    from: SYM-m1-execution-app-control-budgetledger-decided
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:42:52.048Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f395295d5b37

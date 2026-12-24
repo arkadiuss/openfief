@@ -1476,3 +1476,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1c9fcf715cf3
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-fills-test-cancelled
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T15:45:15.187Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8beb84c89bb
+  - type: implements
+    from: SYM-m1-execution-policy-missingof
+    to: REQ-execution-approval-not-taken
+    created_at: 2026-12-23T18:15:54.705Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dab2ee36bcfd
+  - type: covered_by
+    from: SYM-m1-execution-policy-missingof
+    to: TEST-execution-routing
+    created_at: 2026-12-23T18:15:54.766Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80a799153422
+  - type: executable_for
+    from: SYM-m1-execution-rules-test-lastclose
+    to: TEST-execution-rules
+    created_at: 2026-12-23T18:39:29.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8467459ec90a
+  - type: implements
+    from: SYM-m1-execution-app-kills-told
+    to: REQ-execution-kill-recorded-first
+    created_at: 2026-12-23T23:43:12.257Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bea1d836fd2a
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-told
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T23:43:12.275Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b4aecd9ce20
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-told
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:43:12.295Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1b988831b9d
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-told
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:43:12.311Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55ca593bd513

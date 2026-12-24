@@ -1189,3 +1189,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-db1b5a432618
+  - type: implements
+    from: SYM-m1-execution-app-unreadable-budgetledger-keepafter
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T18:24:10.605Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5e31b83a6f7
+  - type: covered_by
+    from: SYM-m1-execution-app-unreadable-budgetledger-keepafter
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:24:10.623Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30775884cf20
+  - type: implements
+    from: SYM-m1-execution-rules-submission
+    to: REQ-execution-rule-types
+    created_at: 2026-12-23T17:25:01.515Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34e255903e40
+  - type: covered_by
+    from: SYM-m1-execution-rules-submission
+    to: TEST-execution-rules
+    created_at: 2026-12-23T17:25:01.573Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ac5271d24ab
+  - type: implements
+    from: SYM-m1-fiefs-postgres-kills-store-nonemissed
+    to: REQ-execution-kill-recorded-first
+    created_at: 2026-12-23T23:48:52.586Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7361be755075
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-store-nonemissed
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T23:48:52.621Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c51754623259
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-store-nonemissed
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:48:52.641Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1aecb74ada6
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-store-nonemissed
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:48:52.686Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af2a87fce632

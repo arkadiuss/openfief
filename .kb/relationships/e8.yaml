@@ -1210,3 +1210,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-955f7d1e1319
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-race-test-lowerwhilereserving
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:09:07.017Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-acc1e40f4b6a
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-ledgerfixture-submit
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:11:06.216Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f5dffde6fdd
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-fills-test-revoked
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T15:45:23.572Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42ceda2f2801

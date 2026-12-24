@@ -1315,6 +1315,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6fb15c1c778d
+  - type: implements
+    from: SYM-m1-fiefs-postgres-migrate-appliedversions
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:28:02.863Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a7ec6b13590e
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-migrate-appliedversions
+    to: TEST-fiefs-migrations
+    created_at: 2026-12-23T11:28:02.881Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea36ee0dde1a
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-migrate-appliedversions
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:28:02.902Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df99488be111
+  - type: implements
+    from: SYM-m1-fiefs-postgres-reserve-find
+    to: REQ-fiefs-reservation-atomic
+    created_at: 2026-12-23T11:29:46.975Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b490a091313f
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-reserve-find
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:29:46.998Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bcc16fd3f0e6
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-reserve-find
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:29:47.022Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-642fd8cf55ec
+  - type: implements
+    from: SYM-m1-fiefs-postgres-save-queueflows
+    to: REQ-fiefs-flows-and-decisions-kept
+    created_at: 2026-12-23T11:43:53.377Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1232a409c236
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-save-queueflows
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:43:53.398Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-390e5274dcc9
   - type: validates
     from: TEST-execution-lifecycle
     to: REQ-decision-d235-3-manual-placed-by-hand
@@ -1427,3 +1483,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-559cc6701d5d
+  - type: implements
+    from: SYM-m1-fiefs-postgres-flows-store-saveflowvalue
+    to: REQ-fiefs-flows-and-decisions-kept
+    created_at: 2026-12-23T13:20:16.181Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f9c0040e4aa
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-flows-store-saveflowvalue
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T13:20:16.201Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7b41fabfab2
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-kills-test-ledgerfixture-holding
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T17:26:39.884Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d42cda9d07a
+  - type: validates
+    from: TEST-execution-lifecycle
+    to: REQ-decision-d275-1-kill-voids-approvals
+    created_at: 2026-12-23T20:24:27.761Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6218a238c84b
+  - type: validates
+    from: TEST-execution-lifecycle
+    to: REQ-decision-d249-9-awaiting-intent-released
+    created_at: 2026-12-23T20:48:43.409Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-346b7a024748
+  - type: specified_by
+    from: REQ-decision-d277-2-denied-at-approval-releases
+    to: SCEN-execution-rules-at-routing
+    created_at: 2026-12-23T20:49:32.168Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-268792447001
+  - type: specified_by
+    from: REQ-decision-d279-6-settling-is-the-one-exception
+    to: SCEN-execution-owner-settles
+    created_at: 2026-12-23T20:53:29.015Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8ec8439f116
+  - type: specified_by
+    from: REQ-decision-d279-6-settling-is-the-one-exception
+    to: SCEN-execution-corrections
+    created_at: 2026-12-23T20:53:29.106Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0757691f9d60
+  - type: specified_by
+    from: REQ-fiefs-voided-approval-stored
+    to: SCEN-fiefs-voided-approval-stored
+    created_at: 2026-12-23T22:05:20.092Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51cc1de55003

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d273-2-liquidity-threshold-zero-is-off",
+  "sourceFile": "internal/execution/rules.go",
+  "symbol": "minimumLiquidity",
+  "verdict": "keeps",
+  "note": "A minimum of zero still allows without reading any turnover.",
+  "statementHash": "sha256:20b621efdb07be491545bd30a519ac4ff4fcba8563ae3257d58a82d35452b035",
+  "codeHash": "sha256:76f43e6d344a66956c0863e361521445744120fc8fc710a40a91b5f9c974efcb",
+  "startLine": 357,
+  "endLine": 381,
+  "recordedAt": "2026-12-23T18:32:44.951Z"
+}

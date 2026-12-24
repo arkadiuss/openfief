@@ -1336,6 +1336,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6f60f30ba942
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-ledgerfixture-buy
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:11:22.088Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df6f1d2bd8af
+  - type: implements
+    from: SYM-m1-execution-app-control-budgetledger-suspend
+    to: REQ-execution-stop-releases-intents
+    created_at: 2026-12-23T11:13:39.023Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e7ad0652ed0
+  - type: covered_by
+    from: SYM-m1-execution-app-control-budgetledger-suspend
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:13:39.052Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d702bd311904
+  - type: covered_by
+    from: SYM-m1-execution-app-control-budgetledger-suspend
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:13:39.094Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2901814c4b6
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-propose
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-23T11:24:51.232Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a5669491219
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-propose
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:24:51.260Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb9d7dcb68cd
   - type: implements
     from: SYM-attention-steps-after
     to: REQ-attention-reconcile
@@ -1574,3 +1616,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a4622b15b49c
+  - type: implements
+    from: SYM-m1-fiefs-postgres-kills-store-tellkill
+    to: REQ-execution-kill-recorded-first
+    created_at: 2026-12-23T23:48:14.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b8f96e8e96d
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-store-tellkill
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T23:48:15.019Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-011919007265
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-store-tellkill
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:48:15.041Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55176188f73b
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-store-tellkill
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:48:15.074Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56f0eb31fe6d

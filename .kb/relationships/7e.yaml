@@ -1287,6 +1287,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-42b71a7bb74a
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-quantity
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:10:33.482Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d92db2de3b5
   - type: specified_by
     from: REQ-decision-d241-2-reservation-released-on-denial-expiry-cancel-kill
     to: SCEN-execution-lifecycle
@@ -1357,3 +1364,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d70674c38602
+  - type: implements
+    from: SYM-m1-execution-app-ledger-unbookedfill-event
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T16:59:00.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6d98c4ba3a4
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-unbookedfill-event
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T16:59:00.368Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-669fb6a68428
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-unbookedfill-event
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T16:59:00.418Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8fd6b2f625e
+  - type: specified_by
+    from: REQ-decision-d249-9-awaiting-intent-released
+    to: SCEN-execution-lifecycle
+    created_at: 2026-12-23T20:48:38.122Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d7a3ab84a5f
+  - type: specified_by
+    from: REQ-decision-d249-9-awaiting-intent-released
+    to: SCEN-execution-rules-at-routing
+    created_at: 2026-12-23T20:48:38.228Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bfde497c852d

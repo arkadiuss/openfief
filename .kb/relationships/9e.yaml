@@ -1315,6 +1315,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8d09005c6429
+  - type: verified_by
+    from: SCEN-execution-ledger-fails-closed
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:07:12.607Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ead8d7893d37
+  - type: implements
+    from: SYM-m1-fiefs-postgres-read-decoder-instrument
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:29:31.438Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e50a81bcb48f
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-read-decoder-instrument
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:29:31.455Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f79018921f8
+  - type: implements
+    from: SYM-m1-fiefs-postgres-flows-scanflow
+    to: REQ-fiefs-flows-and-decisions-kept
+    created_at: 2026-12-23T13:20:11.006Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-88cd46f42c66
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-flows-scanflow
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T13:20:11.025Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-246808c12cce
   - type: implements
     from: SYM-m1-fiefs-owner-owneractor-check
     to: REQ-fiefs-ended-by-the-owner

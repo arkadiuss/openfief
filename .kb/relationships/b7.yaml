@@ -1231,6 +1231,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-22fbbc7d4144
+  - type: executable_for
+    from: SYM-m1-fiefs-app-lots-test-testconsumelotstakestheoldestoftheinstrument
+    to: TEST-fiefs-lots
+    created_at: 2026-12-23T11:26:45.910Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c44ca00e76fe
   - type: specified_by
     from: REQ-decision-d268-2-lowering-applies-to-every-unrouted-intent
     to: SCEN-execution-mode-at-routing
@@ -1273,3 +1280,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b94cc96f19c9
+  - type: executable_for
+    from: SYM-m1-execution-correction-test-testsettleatbooked
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:09:47.355Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-494274b2423e
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-approvals-test-approvedchange-wantusedonce
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:39:27.031Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-665fc3584da3

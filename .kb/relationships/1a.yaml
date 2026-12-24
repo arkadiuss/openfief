@@ -1210,6 +1210,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fcd1f8a86860
+  - type: implements
+    from: SYM-m1-execution-app-ports-why
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T15:46:21.630Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6f313a4f917
+  - type: covered_by
+    from: SYM-m1-execution-app-ports-why
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T15:46:21.648Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-669ead29bee7
+  - type: implements
+    from: SYM-m1-fiefs-pricing-quote
+    to: REQ-fiefs-latest-quote
+    created_at: 2026-12-23T18:38:52.305Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9e018745373
   - type: executable_for
     from: SYM-auditchain-cmd-core-auditupgrade-test-execer
     to: TEST-core-audit-upgrade
@@ -1273,3 +1294,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-da0bb7529bcf
+  - type: implements
+    from: SYM-m1-fiefs-pricing-quote
+    to: REQ-decision-d278-1-latest-quote-is-the-latest-price
+    created_at: 2026-12-23T20:50:36.493Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16e284919d00

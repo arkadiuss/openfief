@@ -1252,6 +1252,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6dbc2ad9b20d
+  - type: verified_by
+    from: SCEN-fiefs-reservation-atomic
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:07:07.946Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb2efb97a202
+  - type: verified_by
+    from: SCEN-fiefs-reservation-atomic
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:07:08.036Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f188830f9864
   - type: implements
     from: SYM-m1-execution-order-order-filled
     to: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
@@ -1259,6 +1273,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c0306351eea5
+  - type: specified_by
+    from: REQ-execution-settled-late-fill
+    to: SCEN-execution-owner-settles
+    created_at: 2026-12-23T16:04:55.905Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82c45100fe65
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-corrections-test-testsettlingatbookedracingafill
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:41:35.903Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3494f2ba2429
   - type: executable_for
     from: SYM-auditchain-cmd-core-auditupgrade-test-outboxfixture-wantintact
     to: TEST-core-audit-upgrade
@@ -1266,3 +1294,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-61b20560f12e
+  - type: depends_on
+    from: REQ-execution-settled-late-fill
+    to: REQ-decision-d279-7-missing-fill-found-is-booked
+    created_at: 2026-12-23T20:54:12.375Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-615ad2ddd041

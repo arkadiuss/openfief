@@ -1232,6 +1232,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-29aaf345d9c6
   - type: implements
+    from: SYM-m1-fiefs-app-flows-fiefs-valueflows
+    to: REQ-fiefs-flows-and-decisions-kept
+    created_at: 2026-12-23T13:19:56.950Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e17b03dec2d4
+  - type: covered_by
+    from: SYM-m1-fiefs-app-flows-fiefs-valueflows
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T13:19:56.965Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0026388d0318
+  - type: implements
     from: SYM-m1-fiefs-fief-fief-withbudget
     to: REQ-decision-d236-5-only-a-fill-passes-the-lease
     created_at: 2026-12-23T13:50:04.406Z

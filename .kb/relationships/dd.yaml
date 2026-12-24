@@ -1203,3 +1203,94 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a672787e7620
+  - type: implements
+    from: SYM-m1-execution-postgres-store-store-queueorder
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T11:23:17.679Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-334a96ce7d20
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-store-queueorder
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:23:17.698Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-450d1351c044
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-store-queueorder
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:23:17.721Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b9c790c8e5d
+  - type: implements
+    from: SYM-m1-fiefs-postgres-store-store-inscope
+    to: REQ-execution-stop-releases-intents
+    created_at: 2026-12-23T11:31:41.444Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d4e7b658ce0
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-store-store-inscope
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:31:41.461Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1bb9947da73
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-store-store-inscope
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:31:41.476Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78225b7d62e6
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-unreadable-test-damage
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T16:57:01.140Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8274d22ee582
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-unreadable-test-ledgerfixture-booked
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T16:57:55.745Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e81c2ed3e3cb
+  - type: executable_for
+    from: SYM-m1-fiefs-sellall-test-testquoteusable
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-23T18:39:43.450Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d0c7907030f
+  - type: specified_by
+    from: REQ-decision-d279-7-missing-fill-found-is-booked
+    to: SCEN-execution-owner-settles
+    created_at: 2026-12-23T20:54:03.193Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99bf5bfe1452
+  - type: implements
+    from: SYM-m1-fiefs-postgres-kills-scopeof
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T23:47:54.277Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e2e7b0b9772
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-scopeof
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:47:54.303Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99ac99a1e119
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-scopeof
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:47:54.317Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-76e3ead29d23

@@ -1413,3 +1413,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f6fc9644ab0d
+  - type: implements
+    from: SYM-m1-fiefs-app-kills-checkauthority
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T17:29:01.091Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf466a8f4f93
+  - type: covered_by
+    from: SYM-m1-fiefs-app-kills-checkauthority
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T17:29:01.118Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf657404a9cc
+  - type: covered_by
+    from: SYM-m1-fiefs-app-kills-checkauthority
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T17:29:01.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91931d2058cf
+  - type: implements
+    from: SYM-m1-execution-correction-order-correct
+    to: REQ-execution-corrections
+    created_at: 2026-12-23T16:05:28.775Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03796b1c000c
+  - type: covered_by
+    from: SYM-m1-execution-correction-order-correct
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:05:28.821Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5eefcf22592
+  - type: implements
+    from: SYM-m1-execution-correction-order-correct
+    to: REQ-decision-d279-1-later-confirmation-corrects
+    created_at: 2026-12-23T20:52:16.338Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fb5f691bbec
+  - type: implements
+    from: SYM-m1-execution-correction-order-correct
+    to: REQ-decision-d279-2-each-correction-its-own-record
+    created_at: 2026-12-23T20:52:33.724Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abb2fd133c56
+  - type: implements
+    from: SYM-m1-execution-correction-order-correct
+    to: REQ-decision-d279-3-older-confirmation-undoes-nothing
+    created_at: 2026-12-23T20:52:56.604Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a10a94656295

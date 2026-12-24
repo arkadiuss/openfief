@@ -1287,6 +1287,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e58a63cc3f69
+  - type: implements
+    from: SYM-m1-execution-app-submit-budgetledger-submitlocked
+    to: REQ-fiefs-reservation-atomic
+    created_at: 2026-12-23T11:19:45.637Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fcc9fa6347b7
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-submitlocked
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:19:45.670Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-085ad10c55d4
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-submitlocked
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:19:45.703Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56597e2e987a
+  - type: implements
+    from: SYM-m1-fiefs-postgres-save-store-savefief
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:30:17.653Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61e1571fab25
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-save-store-savefief
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:30:17.672Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b570a7f60837
   - type: specified_by
     from: REQ-decision-d245-1-a-kill-sells-nothing
     to: SCEN-fiefs-sell-all
@@ -1371,3 +1406,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a8574ce2bccb
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-bookintent
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T16:59:14.472Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-998cefd70da0
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-budgetledger-bookintent
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T16:59:14.495Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6bf0bb5065a
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-budgetledger-bookintent
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T16:59:14.524Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a1867ac07b8

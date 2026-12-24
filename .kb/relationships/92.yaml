@@ -1316,6 +1316,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-ad16354804e8
   - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-buypart
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:11:53.502Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05a4f6bb6fa0
+  - type: implements
+    from: SYM-m1-fiefs-postgres-read-fiefrow-record
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:28:50.091Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1fb92b37a99
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-read-fiefrow-record
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:28:50.108Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3bfaa467bfc2
+  - type: executable_for
     from: SYM-m1-fiefs-valuation-test-testreactivationneedsawiderlimit
     to: TEST-fiefs-valuation
     created_at: 2026-12-23T11:42:32.292Z
@@ -1399,3 +1420,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5fa5b3f77005
+  - type: implements
+    from: SYM-m1-execution-correction-corrected
+    to: REQ-execution-corrections
+    created_at: 2026-12-23T16:05:15.793Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db8d310bd5f0
+  - type: covered_by
+    from: SYM-m1-execution-correction-corrected
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:05:15.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2eb3b2533c06
+  - type: implements
+    from: SYM-m1-execution-app-settling-budgetledger-settleatbooked
+    to: REQ-execution-corrections-stored
+    created_at: 2026-12-23T18:43:36.153Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1ffaeaa69a3
+  - type: covered_by
+    from: SYM-m1-execution-app-settling-budgetledger-settleatbooked
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:43:36.172Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6142e580964

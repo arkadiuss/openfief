@@ -1266,6 +1266,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e049adaafd56
+  - type: implements
+    from: SYM-m1-execution-postgres-store-decode
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:24:11.301Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0053a8a084c4
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-decode
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:24:11.348Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-616d412ad6dd
   - type: depends_on
     from: REQ-fiefs-reactivation-needs-exit-reserve
     to: REQ-decision-d239-7-reactivation-needs-the-owner-and-orders-done
@@ -1350,3 +1364,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-32742a352b51
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-recheck-test-testleasesandcashareofonemoment
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:41:18.225Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef1a63e51b0d
+  - type: implements
+    from: SYM-m1-execution-postgres-store-store-unrouted
+    to: REQ-execution-stop-releases-intents
+    created_at: 2026-12-23T23:46:19.610Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e456420599b7
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-store-unrouted
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:46:19.628Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-041c2a096854
+  - type: implements
+    from: SYM-m1-fiefs-app-kills-unasked
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T23:46:57.064Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f116f8ab2fa
+  - type: covered_by
+    from: SYM-m1-fiefs-app-kills-unasked
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:46:57.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46d313c9de28
+  - type: covered_by
+    from: SYM-m1-fiefs-app-kills-unasked
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:46:57.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9630a84ec3c5

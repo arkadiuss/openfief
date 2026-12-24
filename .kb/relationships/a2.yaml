@@ -1238,3 +1238,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fdc206f75aeb
+  - type: implements
+    from: SYM-m1-fiefs-postgres-save-nums
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:29:57.495Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1564009b5029
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-save-nums
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:29:57.513Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fdc5ce1811ce
+  - type: executable_for
+    from: SYM-m1-execution-routing-test-testapprovecountsotherreservations
+    to: TEST-execution-routing
+    created_at: 2026-12-23T17:26:24.939Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa9f3daac37e
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-killsteps-test-authority-wantmissedandcaught
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:40:42.371Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4fc9dfa78ff9

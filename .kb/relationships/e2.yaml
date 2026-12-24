@@ -1567,6 +1567,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-593b35654cbd
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-changelease
+    to: REQ-fiefs-sleeve-cash
+    created_at: 2026-12-23T11:25:09.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e95fa382796e
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-changelease
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:25:09.101Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ec5d70a5fad
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-changelease
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:25:09.127Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7cae945022f0
   - type: specified_by
     from: REQ-decision-d237-2-sweep-above-the-lease
     to: SCEN-fiefs-gains-swept
@@ -1637,3 +1658,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dab48b321efb
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-ledgerfixture-sweep
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T13:19:03.918Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f024d247520
+  - type: implements
+    from: SYM-m1-execution-postgres-store-store-unreadable
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T17:00:23.932Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42abd1d4fa57
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-store-unreadable
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T17:00:23.958Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c84c02c83d3
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-store-unreadable
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T17:00:23.985Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e15901c25f0
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-kills-test-testownerssaleworksunderakill
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T17:27:15.762Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d18d40b0752

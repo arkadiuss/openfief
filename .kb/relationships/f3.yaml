@@ -1120,6 +1120,62 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-d40c737dbcfd
   - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-accept
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T11:16:10.120Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-925f686c8b11
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-budgetledger-accept
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:16:10.139Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18476a76f4a0
+  - type: implements
+    from: SYM-m1-execution-app-submit-reservationof
+    to: REQ-fiefs-reservation-atomic
+    created_at: 2026-12-23T11:20:40.332Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19d8b7dffdd6
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-reservationof
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:20:40.355Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3ddd806554a
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-reservationof
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:20:40.382Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02e7d30ea2be
+  - type: implements
+    from: SYM-m1-execution-postgres-store-db
+    to: REQ-fiefs-reservation-atomic
+    created_at: 2026-12-23T11:21:56.255Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06062826c6b2
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-db
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:21:56.283Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5e74f2031d2
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-db
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:21:56.314Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2fe6e294da7c
+  - type: implements
     from: SYM-m1-fiefs-fief-holdings
     to: REQ-decision-d239-10-revoked-holdings-pass-to-the-owner
     created_at: 2026-12-23T11:08:15.370Z
@@ -1147,3 +1203,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3ddcb74f9d45
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-refused-test-refusedfills
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:23:00.492Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-922bafa96b3e
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-corrections-test-ledgerfixture-wantapprovedonce
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:42:19.293Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-408c4939acfc
+  - type: specified_by
+    from: REQ-fiefs-latest-quote
+    to: SCEN-fiefs-latest-quote
+    created_at: 2026-12-23T18:37:47.356Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f48a3bf6cdb3
+  - type: depends_on
+    from: REQ-fiefs-latest-quote
+    to: REQ-decision-d278-1-latest-quote-is-the-latest-price
+    created_at: 2026-12-23T20:50:38.432Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f40c48cc1b81
+  - type: depends_on
+    from: REQ-fiefs-latest-quote
+    to: REQ-decision-d278-2-last-close-outside-a-session
+    created_at: 2026-12-23T20:50:56.141Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d15271f48dca
+  - type: depends_on
+    from: REQ-fiefs-latest-quote
+    to: REQ-decision-d278-3-last-close-in-a-session-without-a-quote
+    created_at: 2026-12-23T20:51:09.488Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8cc00d8ffeaf
+  - type: depends_on
+    from: REQ-fiefs-latest-quote
+    to: REQ-decision-d278-5-five-trading-days-old-is-no-quote
+    created_at: 2026-12-23T20:51:46.646Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89b1c3ab34d5

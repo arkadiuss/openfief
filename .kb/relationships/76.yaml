@@ -1406,3 +1406,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-971380abee81
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-checkcash
+    to: REQ-fiefs-sleeve-cash
+    created_at: 2026-12-23T11:25:57.212Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a82427bb1111
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-checkcash
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:25:57.230Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9bf8fc860d3
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-checkcash
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:25:57.253Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69931cf6e16c
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-testonlytheownerssessionendsafief
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T15:33:56.505Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9cc4d670106e
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-voided-test-ledgerfixture-lease
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T22:07:27.558Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6618b72d0503

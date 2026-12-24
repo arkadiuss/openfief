@@ -1154,6 +1154,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-59ecae6c3a9b
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-corrections-test-ledgerfixture-confirm
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:40:52.560Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0430880c087
   - type: specified_by
     from: REQ-fiefs-lifecycle
     to: SCEN-fiefs-lifecycle
@@ -1252,3 +1259,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fc71c703a0ea
+  - type: depends_on
+    from: REQ-fiefs-lifecycle
+    to: REQ-decision-d239-13-approved-back-to-proposed
+    created_at: 2026-12-23T20:24:20.211Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57d68620eac1
+  - type: depends_on
+    from: REQ-fiefs-lifecycle
+    to: REQ-decision-d275-1-kill-voids-approvals
+    created_at: 2026-12-23T20:24:33.363Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94d3be4126a4

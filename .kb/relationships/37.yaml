@@ -1413,3 +1413,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a25f53fd4c8f
+  - type: implements
+    from: SYM-m1-execution-policy-policy-evaluateatrouting
+    to: REQ-execution-rules-at-routing
+    created_at: 2026-12-23T17:24:48.922Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8e1f0483f86
+  - type: covered_by
+    from: SYM-m1-execution-policy-policy-evaluateatrouting
+    to: TEST-execution-routing
+    created_at: 2026-12-23T17:24:49.040Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a964e8420976
+  - type: verified_by
+    from: SCEN-execution-corrections-stored
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:37:35.422Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d87e257e4c3c
+  - type: implements
+    from: SYM-m1-execution-policy-missing
+    to: REQ-execution-approval-not-taken
+    created_at: 2026-12-23T18:15:29.353Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-919e35690488
+  - type: covered_by
+    from: SYM-m1-execution-policy-missing
+    to: TEST-execution-routing
+    created_at: 2026-12-23T18:15:29.521Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a373f1c917b
+  - type: implements
+    from: SYM-m1-execution-policy-policy-evaluateatrouting
+    to: REQ-execution-approval-not-taken
+    created_at: 2026-12-23T18:17:11.836Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24c7131df1e8
+  - type: verified_by
+    from: SCEN-fiefs-latest-quote
+    to: TEST-execution-rules
+    created_at: 2026-12-23T18:38:18.567Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d0c83f10350
+  - type: verified_by
+    from: SCEN-fiefs-latest-quote
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-23T18:38:18.669Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fde5632153e3
+  - type: implements
+    from: SYM-m1-execution-policy-policy-evaluateatrouting
+    to: REQ-decision-d242-5-unchecked-rule-leaves-the-approval-untaken
+    created_at: 2026-12-23T20:48:23.029Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4a2483751ad
+  - type: implements
+    from: SYM-m1-execution-policy-policy-evaluateatrouting
+    to: REQ-decision-d277-3-missing-data-leaves-the-approval-untaken
+    created_at: 2026-12-23T20:49:58.734Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b3dc7d723d3
+  - type: implements
+    from: SYM-m1-execution-policy-policy-evaluateatrouting
+    to: REQ-decision-d277-5-rate-limit-judged-when-sent
+    created_at: 2026-12-23T20:50:23.180Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68e2adb15cce

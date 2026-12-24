@@ -1477,6 +1477,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-02840c0d9bb8
   - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-ledgerfixture-usage
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:11:43.190Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e6681e4720b
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-testbudgetledgertakesafieffromproposaltohandover
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:11:48.218Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fedfd1eefe83
+  - type: executable_for
     from: SYM-m1-fiefs-valuation-test-testflowscalesthepeak
     to: TEST-fiefs-valuation
     created_at: 2026-12-23T11:42:06.035Z
@@ -1504,3 +1518,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-45b2abd23006
+  - type: specified_by
+    from: REQ-decision-d279-2-each-correction-its-own-record
+    to: SCEN-execution-corrections
+    created_at: 2026-12-23T20:52:26.500Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-660c1fb182b2

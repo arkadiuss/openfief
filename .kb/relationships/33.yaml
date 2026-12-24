@@ -1161,6 +1161,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-366c99ace26c
+  - type: implements
+    from: SYM-m1-fiefs-postgres-kills-store-standing
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T17:29:31.219Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb153e707467
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-store-standing
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T17:29:31.262Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc42258eb49f
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-store-standing
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T17:29:31.320Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3d66aaa13a2
+  - type: implements
+    from: SYM-m1-execution-app-control-budgetledger-openorders
+    to: REQ-execution-stop-releases-intents
+    created_at: 2026-12-23T18:11:56.688Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f66854e29c4
+  - type: covered_by
+    from: SYM-m1-execution-app-control-budgetledger-openorders
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:11:56.724Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0b277a6bbc6
+  - type: executable_for
+    from: SYM-m1-execution-routing-test-approvenow
+    to: TEST-execution-routing
+    created_at: 2026-12-23T17:25:50.209Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21c435ca3fd6
+  - type: implements
+    from: SYM-m1-execution-app-settling-settledatbooked
+    to: REQ-execution-corrections-stored
+    created_at: 2026-12-23T18:43:31.371Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e022a4e9b73
+  - type: covered_by
+    from: SYM-m1-execution-app-settling-settledatbooked
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:43:31.389Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb046bc584c1
   - type: executable_for
     from: SYM-auditchain-cmd-core-auditupgrade-test-codeof
     to: TEST-core-audit-upgrade
@@ -1280,3 +1336,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-59dd56901a47
+  - type: specified_by
+    from: REQ-decision-d278-4-decision-says-its-price-and-age
+    to: SCEN-execution-band-quote-recorded
+    created_at: 2026-12-23T20:51:12.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21af28ad709a
+  - type: implements
+    from: SYM-m1-execution-app-control-askedsettings
+    to: REQ-fiefs-approval-used-once
+    created_at: 2026-12-23T23:42:56.987Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6858bc7d2d2
+  - type: covered_by
+    from: SYM-m1-execution-app-control-askedsettings
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:42:57.003Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e29bd8727a67
+  - type: implements
+    from: SYM-m1-execution-app-kills-budgetledger-standing
+    to: REQ-execution-kill-recorded-first
+    created_at: 2026-12-23T23:43:47.852Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a558d294c8d
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-standing
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T23:43:47.872Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-447a897eabe6
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-standing
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:43:47.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53592bbc6b7c
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-standing
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:43:47.912Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-acfec61e24c5

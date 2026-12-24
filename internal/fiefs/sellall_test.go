@@ -11,11 +11,11 @@ import (
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
-// quote returns a quote of the current trading day at price PLN, its tick not
+// quote returns a quote of the session now open at price PLN, its tick not
 // known.
 func quote(t *testing.T, price string) fiefs.Quote {
 	t.Helper()
-	return fiefs.Quote{Price: pln(t, price), CurrentTradingDay: true}
+	return fiefs.Quote{Price: pln(t, price), Basis: fiefs.QuoteSession}
 }
 
 // decimalOf parses s.
@@ -31,7 +31,7 @@ func decimalOf(t *testing.T, s string) kernel.Decimal {
 // TestSalePrice checks a sell-all's price (D-266): the percentage below the
 // quote, exact without a tick, and with one rounded up to it once, so never
 // further below the quote than the percentage says; the percentage is above 0
-// and under 100, and only a quote from the current trading day prices.
+// and under 100, and only a usable quote prices, a last close included.
 func TestSalePrice(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
@@ -68,24 +68,56 @@ func TestSalePrice(t *testing.T) {
 			}
 		})
 	}
-	old := fiefs.Quote{Price: pln(t, "100")}
-	if _, err := fiefs.SalePrice(&old, fiefs.DefaultSalePercent()); !errors.Is(err, fiefs.ErrNoQuote) {
-		t.Errorf("a quote from an earlier day: err = %v; want ErrNoQuote", err)
-	}
 	if got := fiefs.DefaultSalePercent(); !got.Equal(percent(3)) {
 		t.Errorf("DefaultSalePercent = %s; want 3", got)
 	}
 }
 
-// TestSellAllAtAConfirmedPrice checks a holding with no quote from the current
-// trading day: it is sold only at the price the owner confirmed for it, as it
+// TestQuoteUsable checks which quotes price an order (D-278): one from the open
+// session, and the last close up to five trading days old, with a basis that fits
+// its age; and that an older one is well formed and too old, not malformed.
+func TestQuoteUsable(t *testing.T) {
+	t.Parallel()
+	for name, tt := range map[string]struct {
+		basis              fiefs.QuoteBasis
+		age                int
+		wellFormed, usable bool
+	}{
+		"from the open session":                      {fiefs.QuoteSession, 0, true, true},
+		"from the open session, a day old":           {fiefs.QuoteSession, 1, false, false},
+		"the latest session's close":                 {fiefs.QuoteLastClose, 0, true, true},
+		"a close five trading days old":              {fiefs.QuoteLastClose, 5, true, true},
+		"a close six trading days old":               {fiefs.QuoteLastClose, 6, true, false},
+		"a close of a negative age":                  {fiefs.QuoteLastClose, -1, false, false},
+		"the last close in a session":                {fiefs.QuoteLastCloseInSession, 1, true, true},
+		"the last close in a session, five days old": {fiefs.QuoteLastCloseInSession, 5, true, true},
+		"the last close in a session, six days old":  {fiefs.QuoteLastCloseInSession, 6, true, false},
+		"a last close from the session itself":       {fiefs.QuoteLastCloseInSession, 0, false, false},
+		"no basis":                                   {"", 0, false, false},
+		"an unknown basis":                           {"yesterday", 0, false, false},
+	} {
+		q := fiefs.Quote{Price: pln(t, "100"), Basis: tt.basis, AgeTradingDays: tt.age}
+		if q.WellFormed() != tt.wellFormed || q.Usable() != tt.usable {
+			t.Errorf("%s: well formed %t, usable %t; want %t, %t", name, q.WellFormed(), q.Usable(), tt.wellFormed, tt.usable)
+		}
+		if _, err := fiefs.SalePrice(&q, fiefs.DefaultSalePercent()); (err == nil) != tt.usable || (err != nil && !errors.Is(err, fiefs.ErrNoQuote)) {
+			t.Errorf("%s: SalePrice's err = %v; want ErrNoQuote unless usable", name, err)
+		}
+	}
+	if got := fiefs.QuoteBases(); len(got) != 3 {
+		t.Errorf("QuoteBases = %v; want three", got)
+	}
+}
+
+// TestSellAllAtAConfirmedPrice checks a holding whose only price is
+// more than five trading days old: it is sold only at the price the owner confirmed for it, as it
 // is, while the other is priced from its quote. A confirmed price beside a
 // usable quote is refused.
 func TestSellAllAtAConfirmedPrice(t *testing.T) {
 	t.Parallel()
 	f := then(t)(holdingTwo(t).Suspend(fiefs.SuspensionKill))
 	stale := quote(t, "18")
-	stale.CurrentTradingDay = false
+	stale.Basis, stale.AgeTradingDays = fiefs.QuoteLastClose, 6
 	r := fiefs.SellAllRequest{
 		ID: "sa-1", Approval: "passkey-2", BelowPercent: fiefs.DefaultSalePercent(),
 		Quotes: map[ledger.Instrument]fiefs.Quote{testa(t): quote(t, "10"), testb(t): stale},
@@ -111,12 +143,12 @@ func TestSellAllAtAConfirmedPrice(t *testing.T) {
 // TestSellAllLeavesTheUnpriced checks that a holding with no price doesn't hold
 // back the rest (D-271): the other is sold, and it comes back with its units, and
 // nothing reserved, for the owner to price in a sell-all of its own. A quote
-// that is missing, from an earlier day, zero, in another currency or with a
+// that is missing, too old, zero, in another currency or with a
 // negative tick prices nothing.
 func TestSellAllLeavesTheUnpriced(t *testing.T) {
 	t.Parallel()
 	stale, offTick, usd := quote(t, "18"), quote(t, "18"), quote(t, "18")
-	stale.CurrentTradingDay = false
+	stale.Basis, stale.AgeTradingDays = fiefs.QuoteLastClose, 6
 	offTick.Tick = decimalOf(t, "-0.01")
 	usd.Price = kernel.NewMoney(usd.Price.Amount(), currency(t, "USD"))
 	for name, q := range map[string]fiefs.Quote{"no quote": {}, "a stale quote": stale, "a quote of zero": quote(t, "0"), "a quote in USD": usd, "a negative tick": offTick} {

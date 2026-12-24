@@ -1211,6 +1211,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-6c4de9399fc0
   - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-race-test-checktaken
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:08:35.853Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b8038f33c899
+  - type: executable_for
     from: SYM-m1-execution-mode-test-testleavingmanual
     to: TEST-execution-mode
     created_at: 2026-12-23T11:44:30.014Z
@@ -1280,3 +1287,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dcc3ac32e60a
+  - type: executable_for
+    from: SYM-m1-execution-correction-test-testcorrectionsreleaseonce
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:10:50.115Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-281fdf14b689
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-corrections-test-succeeded
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:41:27.219Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-37a308bedafd

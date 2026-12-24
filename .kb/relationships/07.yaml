@@ -1070,6 +1070,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9ce69d359381
+  - type: implements
+    from: SYM-m1-execution-postgres-store-intentrow-placed
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:23:56.555Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7c8172b4658
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-intentrow-placed
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:23:56.572Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2d567a6c609
   - type: specified_by
     from: REQ-decision-d239-11-closing-needs-every-holding-sold
     to: SCEN-fiefs-lifecycle
@@ -1126,3 +1140,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eb1e60191a1e
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-corrections-test-ledgerfixture-quoteat
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:42:03.978Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9ca7a8313de
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-voided-test-ledgerfixture-wantleftalone
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T22:08:34.582Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5df8903037e6
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-kills-test-ledgerfixture-wantnoneafterfailures
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:40:17.128Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d28aa20e51b
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-killsteps-test-teststuckfiefholdsupnoother
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:40:34.085Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3193b17333e3
