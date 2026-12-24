@@ -1252,3 +1252,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e52a15b34fc5
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-postgres-enrollment-test-authed-signedlink
+    to: TEST-identity-enrollment-postgres
+    created_at: 2026-12-23T20:46:40.334Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9db9dad2d3b8
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentrequest-protoreflect
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:58:46.535Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd666ad15930
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentrequest-protoreflect
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:58:46.554Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b94cc96f19c9

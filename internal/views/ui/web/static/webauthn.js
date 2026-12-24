@@ -27,6 +27,11 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
     });
+    if (response.redirected) {
+      // The session ended: the server sent us to sign in.
+      window.location.assign(response.url);
+      throw new Error('Your session ended. Sign in again.');
+    }
     let data = {};
     try {
       data = await response.json();
@@ -34,60 +39,100 @@
       data = {};
     }
     if (!response.ok) {
-      const err = new Error(data.error || 'The request failed (' + response.status + ').');
-      // The core wants a passkey check before this action (D-183).
-      err.passkeyCheck = data.passkeyCheck === true;
-      throw err;
+      throw new Error(data.error || 'The request failed (' + response.status + ').');
     }
     return data;
   }
 
+  // assertion asks for a passkey the options name, and returns its answer.
+  async function assertion(options) {
+    const publicKey = PublicKeyCredential.parseRequestOptionsFromJSON(JSON.parse(options));
+    const credential = await navigator.credentials.get({ publicKey });
+    return JSON.stringify(credential.toJSON());
+  }
+
+  // creation has the device create a passkey as the options say.
+  async function creation(options) {
+    const publicKey = PublicKeyCredential.parseCreationOptionsFromJSON(JSON.parse(options));
+    const credential = await navigator.credentials.create({ publicKey });
+    return JSON.stringify(credential.toJSON());
+  }
+
+  function passkeyName() {
+    const input = document.getElementById('passkey-name');
+    return input ? input.value : '';
+  }
+
   // check confirms with a passkey in the signed-in session (D-183): an
-  // assertion like a login's, after which enrolling or removing a passkey,
-  // issuing an enrollment link and creating a script token are allowed for
-  // five minutes.
+  // assertion like a login's, after which removing a passkey and creating a
+  // script token are allowed for five minutes.
   async function check() {
     const begin = await postJSON('/passkey-check/begin', {});
-    const publicKey = PublicKeyCredential.parseRequestOptionsFromJSON(JSON.parse(begin.options));
-    const credential = await navigator.credentials.get({ publicKey });
-    await postJSON('/passkey-check/finish', {
-      ceremonyId: begin.ceremonyId,
-      credential: JSON.stringify(credential.toJSON()),
-    });
+    await postJSON('/passkey-check/finish', { ceremonyId: begin.ceremonyId, credential: await assertion(begin.options) });
   }
 
   async function login() {
     const begin = await postJSON('/login/passkey/begin', {});
-    const publicKey = PublicKeyCredential.parseRequestOptionsFromJSON(JSON.parse(begin.options));
-    const credential = await navigator.credentials.get({ publicKey });
     const done = await postJSON('/login/passkey/finish', {
       ceremonyId: begin.ceremonyId,
-      credential: JSON.stringify(credential.toJSON()),
+      credential: await assertion(begin.options),
     });
     window.location.assign(done.redirect);
   }
 
+  // register creates a passkey with the enrollment link's code.
   async function register() {
-    const grant = enrollmentCode ? { code: enrollmentCode } : {};
-    let begin;
-    try {
-      begin = await postJSON('/enroll/begin', grant);
-    } catch (err) {
-      if (!err.passkeyCheck) {
-        throw err;
-      }
-      await check();
-      begin = await postJSON('/enroll/begin', grant);
-    }
-    const publicKey = PublicKeyCredential.parseCreationOptionsFromJSON(JSON.parse(begin.options));
-    const credential = await navigator.credentials.create({ publicKey });
-    const nameInput = document.getElementById('passkey-name');
+    const begin = await postJSON('/enroll/begin', { code: enrollmentCode });
     const done = await postJSON('/enroll/finish', {
       ceremonyId: begin.ceremonyId,
-      credential: JSON.stringify(credential.toJSON()),
-      name: nameInput ? nameInput.value : '',
+      credential: await creation(begin.options),
+      name: passkeyName(),
     });
     window.location.assign(done.redirect);
+  }
+
+  // Adding a passkey in a session takes two prompts, each behind a button of
+  // its own (D-183): enroll creates the new passkey, which the core keeps
+  // aside, and confirmEnrollment has a passkey the owner already has sign
+  // exactly it. pending is the signature the core waits for between them.
+  let pending = null;
+
+  function showStep(step) {
+    document.querySelectorAll('[data-enroll-step]').forEach(function (el) {
+      el.hidden = el.dataset.enrollStep !== step;
+    });
+  }
+
+  async function enroll() {
+    const begin = await postJSON('/settings/passkeys/begin', {});
+    pending = await postJSON('/settings/passkeys/sign', {
+      ceremonyId: begin.ceremonyId,
+      credential: await creation(begin.options),
+      name: passkeyName(),
+    });
+    document.querySelector('[data-enroll-name]').textContent = pending.name;
+    document.querySelector('[data-enroll-host]').textContent = pending.host;
+    showStep('confirm');
+    document.querySelector('[data-enroll-step="confirm"]').focus();
+  }
+
+  async function confirmEnrollment() {
+    const credential = await assertion(pending.options);
+    // The core takes one answer: whatever it says, there is nothing left to
+    // confirm, and adding a passkey starts again.
+    const ceremonyId = pending.ceremonyId;
+    pending = null;
+    showStep('create');
+    const done = await postJSON('/settings/passkeys/finish', { ceremonyId: ceremonyId, credential: credential });
+    window.location.assign(done.redirect);
+  }
+
+  // sign has a passkey sign what the form describes, whose options the core
+  // made from it (D-183), and posts the form with the signature.
+  async function sign(button) {
+    const form = document.getElementById(button.dataset.form);
+    form.elements.credential.value = await assertion(form.dataset.options);
+    form.submit();
   }
 
   // retry confirms with a passkey, then posts the action the core refused
@@ -103,6 +148,12 @@
         return login();
       case 'check':
         return retry(button);
+      case 'enroll':
+        return enroll();
+      case 'enroll-confirm':
+        return confirmEnrollment();
+      case 'sign':
+        return sign(button);
       default:
         return register();
     }

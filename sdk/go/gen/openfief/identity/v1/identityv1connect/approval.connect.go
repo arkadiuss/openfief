@@ -96,10 +96,9 @@ type ApprovalServiceClient interface {
 	GetApproval(context.Context, *connect.Request[v1.GetApprovalRequest]) (*connect.Response[v1.GetApprovalResponse], error)
 	// BeginApproval starts signing a request with one of the owner's passkeys on
 	// origin's host. It fails with FAILED_PRECONDITION when the request is no
-	// longer open, with INVALID_ARGUMENT when shown_sha256 is not the
-	// request's: the page shows something else than what would be signed, and
-	// reads it again, and with PERMISSION_DENIED when the owner has no passkey on
-	// the host.
+	// longer open or the owner has no passkey on the host, and with
+	// INVALID_ARGUMENT when shown_sha256 is not the request's: the page shows
+	// something else than what would be signed, and reads it again.
 	BeginApproval(context.Context, *connect.Request[v1.BeginApprovalRequest]) (*connect.Response[v1.BeginApprovalResponse], error)
 	// FinishApproval verifies the passkey's signature and approves the request.
 	// It must be called in the session that began the ceremony. A signature that
@@ -220,10 +219,9 @@ type ApprovalServiceHandler interface {
 	GetApproval(context.Context, *connect.Request[v1.GetApprovalRequest]) (*connect.Response[v1.GetApprovalResponse], error)
 	// BeginApproval starts signing a request with one of the owner's passkeys on
 	// origin's host. It fails with FAILED_PRECONDITION when the request is no
-	// longer open, with INVALID_ARGUMENT when shown_sha256 is not the
-	// request's: the page shows something else than what would be signed, and
-	// reads it again, and with PERMISSION_DENIED when the owner has no passkey on
-	// the host.
+	// longer open or the owner has no passkey on the host, and with
+	// INVALID_ARGUMENT when shown_sha256 is not the request's: the page shows
+	// something else than what would be signed, and reads it again.
 	BeginApproval(context.Context, *connect.Request[v1.BeginApprovalRequest]) (*connect.Response[v1.BeginApprovalResponse], error)
 	// FinishApproval verifies the passkey's signature and approves the request.
 	// It must be called in the session that began the ceremony. A signature that

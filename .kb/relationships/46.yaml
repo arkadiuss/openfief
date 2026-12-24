@@ -1273,3 +1273,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4891954ec01e
+  - type: executable_for
+    from: SYM-approval-identity-webauthn-signature-test-testnosignaturestandsinforanother
+    to: TEST-identity-signature-separation-webauthn
+    created_at: 2026-12-24T00:08:24.121Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcc3ac32e60a

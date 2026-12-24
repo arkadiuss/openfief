@@ -87,10 +87,11 @@ CREATE TABLE identity.approval_ends_owed (
     try_at timestamptz NOT NULL
 );
 
--- A ceremony that signs an approval names the request and the owner's session that began it.
+-- A ceremony that signs an approval names the request and the owner's session that began it. The kinds are those of 0019
+-- and this one.
 ALTER TABLE identity.ceremonies DROP CONSTRAINT ceremonies_kind_check;
 ALTER TABLE identity.ceremonies
-    ADD CONSTRAINT ceremonies_kind_check CHECK (kind IN ('registration', 'login', 'passkey-check', 'approval')),
+    ADD CONSTRAINT ceremonies_kind_check CHECK (kind IN ('registration', 'login', 'passkey-check', 'passkey-enrollment', 'passkey-signature', 'link-signature', 'approval')),
     ADD COLUMN approval_id text REFERENCES identity.approvals (id),
     ADD CONSTRAINT ceremonies_approval CHECK ((kind = 'approval') = (approval_id IS NOT NULL) AND (kind <> 'approval' OR session_id IS NOT NULL));
 

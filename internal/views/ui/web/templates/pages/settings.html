@@ -6,10 +6,12 @@
 {{with .Data}}
 {{if .Error}}<p class="alert alert-error" role="alert">{{.Error}}</p>{{end}}
 
+{{with .ToSign}}{{template "link-to-sign" .}}{{end}}
+
 {{with .PasskeyCheck}}
 <section class="card notice" aria-labelledby="check-title">
   <h2 id="check-title">Confirm with your passkey</h2>
-  <p>{{.What}} needs a passkey check made in the last five minutes, so a stolen session can't add a way in. Confirm with your passkey and it goes ahead.</p>
+  <p>{{.What}} needs a passkey check made in the last five minutes, so a stolen session can't do it alone. Confirm with your passkey and it goes ahead.</p>
   <form method="post" action="{{.Action}}" id="passkey-check-retry">
     {{range .Fields}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">{{end}}
     <div class="actions"><button type="button" data-webauthn="check" data-retry="passkey-check-retry">Confirm with your passkey</button></div>
@@ -28,7 +30,7 @@
 
 <section class="card" aria-labelledby="passkeys-title">
   <h2 id="passkeys-title">Passkeys</h2>
-  <p class="muted">A passkey works only on the host it was created on. Adding or removing one asks you to confirm with a passkey first, and removing one also signs out every session it signed in.</p>
+  <p class="muted">A passkey works only on the host it was created on. Adding one takes two prompts: your device creates it, then a passkey you already have confirms it. Removing one may ask you to confirm with a passkey, and signs out every session it signed in. Every new passkey also shows up in your <a href="/inbox">Inbox</a>.</p>
   <div class="table"><table>
     <thead><tr><th scope="col">Name</th><th scope="col">Host</th><th scope="col">Created</th><th scope="col">Last used</th><th scope="col">Synced</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
     <tbody>
@@ -44,7 +46,20 @@
     {{end}}
     </tbody>
   </table></div>
-  <div class="actions"><button type="button" data-webauthn="register">Add a passkey on this host</button></div>
+  <h3 id="add-passkey-title">Add a passkey on this host</h3>
+  <div data-enroll-step="create">
+    <div class="field narrow">
+      <label for="passkey-name">Name for the passkey</label>
+      <input id="passkey-name" name="name" maxlength="64" placeholder="laptop" autocomplete="off" aria-describedby="passkey-name-help">
+      <p class="help" id="passkey-name-help">Step 1 of 2: your device asks to save a new passkey for this site. It can't sign in until you confirm it in step 2.</p>
+    </div>
+    <div class="actions"><button type="button" data-webauthn="enroll">Create the new passkey</button></div>
+  </div>
+  <div data-enroll-step="confirm" role="group" aria-labelledby="confirm-passkey-title" tabindex="-1" hidden>
+    <p id="confirm-passkey-title"><strong>Step 2 of 2: confirm it with a passkey you already have.</strong></p>
+    <p>This lets the new passkey <strong data-enroll-name></strong> sign in as you on <span class="mono" data-enroll-host></span>. Your device's prompt names only this site, not the new passkey.</p>
+    <div class="actions"><button type="button" class="primary" data-webauthn="enroll-confirm">Confirm with a passkey you have</button> <a href="/settings#passkeys-title">Don't add it</a></div>
+  </div>
   <p class="alert alert-error" data-webauthn-error role="alert" hidden></p>
 </section>
 
@@ -54,7 +69,7 @@
     <div class="field narrow">
       <label for="target-origin">Origin</label>
       <input id="target-origin" name="target_origin" placeholder="{{.Origin}}" autocomplete="off" aria-describedby="target-origin-help">
-      <p class="help" id="target-origin-help">For a host you added, such as your own Ingress: create a one-time link, then open it there.</p>
+      <p class="help" id="target-origin-help">For a host you added, such as your own Ingress: confirm a one-time link with your passkey, then open it there.</p>
     </div>
     <div class="actions"><button type="submit">Create enrollment link</button></div>
   </form>

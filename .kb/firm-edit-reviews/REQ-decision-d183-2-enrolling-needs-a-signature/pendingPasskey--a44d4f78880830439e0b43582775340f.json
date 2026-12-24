@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d183-2-enrolling-needs-a-signature",
+  "sourceFile": "internal/identity/app/enrollment.go",
+  "symbol": "pendingPasskey",
+  "verdict": "keeps",
+  "note": "Keeps the new passkey and its nonce, so the finish step checks the same key. Merged as the enrollment branch has it, next to approvals. Agent's review, not shown to the author.",
+  "statementHash": "sha256:4b0a7f5f6311fb5ed1d5306b5e92f53d064a62818d237430ce9bb811333c31ea",
+  "codeHash": "sha256:db9c061e7d93b3cfbd8c1024b238e8902eb5ed2fac6f02dafecc0e196d40f26d",
+  "startLine": 26,
+  "endLine": 29,
+  "recordedAt": "2026-12-24T00:34:20.994Z"
+}

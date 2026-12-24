@@ -1798,3 +1798,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5dbec092b721
+  - type: executable_for
+    from: SYM-enrolsig-internal-attention-app-newpasskeys-test-fakepasskeys-maydismissnewpasskey
+    to: TEST-attention-new-passkeys
+    created_at: 2026-12-23T20:38:57.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84dc2d18998d
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-app-enrollment-test-testregistrationbegunbeforethesignature
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:43:51.686Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e281678f191a
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-enrollment-enrollmentcode-way
+    to: TEST-identity-signature-domain
+    created_at: 2026-12-23T20:46:13.451Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b27040855ac3
+  - type: implements
+    from: SYM-enrolsig-internal-identity-enrollment-enrollmentcode-way
+    to: REQ-attention-new-passkey-notice
+    created_at: 2026-12-23T20:46:13.470Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06530426dfe6
+  - type: executable_for
+    from: SYM-e2e-upgrade-test-verify-audit-log
+    to: TEST-e2e-upgrade-keeps-stored-data
+    created_at: 2026-12-23T22:10:51.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9dc6870aa005

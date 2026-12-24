@@ -1469,3 +1469,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f3c03f9fb282
+  - type: specified_by
+    from: REQ-ui-signature-pages
+    to: SCEN-identity-add-passkey-signed
+    created_at: 2026-12-23T20:34:05.584Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e37e65a4d43
+  - type: specified_by
+    from: REQ-ui-signature-pages
+    to: SCEN-identity-link-signed
+    created_at: 2026-12-23T20:34:05.695Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c48e4449455c
+  - type: depends_on
+    from: REQ-ui-signature-pages
+    to: REQ-decision-d183-2-enrolling-needs-a-signature
+    created_at: 2026-12-23T20:34:05.880Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8cca784d174
+  - type: depends_on
+    from: REQ-ui-signature-pages
+    to: REQ-decision-d183-2-a-link-needs-a-signature
+    created_at: 2026-12-23T20:34:05.971Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0316bfa4f127

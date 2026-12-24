@@ -22,7 +22,18 @@ var (
 	ErrNotOwner = errors.New("only the owner may do this")
 	// ErrUnknownItem reports an item ID with no stored item.
 	ErrUnknownItem = errors.New("unknown attention item")
+	// ErrNewPasskeysNotice reports the notice of a new passkey settled in a
+	// session that a passkey the owner had before did not sign in (D-183).
+	ErrNewPasskeysNotice = errors.New("a new passkey can't put away its own notice: sign in with a passkey you had before it")
 )
+
+// NewPasskeyNotices says which owner sessions may settle the notice of a new
+// passkey (D-183). cmd/core implements it over the identity context.
+type NewPasskeyNotices interface {
+	// MayDismissNewPasskey reports whether the owner session of sessionToken may
+	// acknowledge or resolve the notice of the new passkey id, its item's subject.
+	MayDismissNewPasskey(ctx context.Context, origin, sessionToken, id string) (bool, error)
+}
 
 // Store is the append-only store of attention items. Append writes each
 // change's outbox event in the same database transaction as the change

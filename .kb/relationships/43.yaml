@@ -279,13 +279,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cc5bf76f931b
-  - type: executable_for
-    from: SYM-identity-app-auth-test-begun
-    to: TEST-identity-auth-app
-    created_at: 2026-10-28T19:34:16.072Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-93e4c3cdff1f
   - type: implements
     from: SYM-identity-connectapi-handler-new
     to: REQ-identity-auth-callers

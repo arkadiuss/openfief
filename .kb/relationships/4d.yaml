@@ -1469,3 +1469,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-71291913e807
+  - type: executable_for
+    from: SYM-enrolsig-internal-views-ui-people-test-signedform
+    to: TEST-ui-people
+    created_at: 2026-12-23T20:56:51.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee9622153bd3
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkrequest-protomessage
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:02:54.631Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fa742f63544
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkrequest-protomessage
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:02:54.651Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0117202b5460
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-identityv1connect-auth-connect-authserviceclient-signpasskeyenrollment
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:06:20.180Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44549cac64b6
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-identityv1connect-auth-connect-authserviceclient-signpasskeyenrollment
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:06:20.202Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ae45083ca87f

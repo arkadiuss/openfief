@@ -1077,3 +1077,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5e213870c61c
+  - type: covered_by
+    from: SYM-approval-identity-webauthn-signature-ownersassertion
+    to: TEST-identity-signature-separation-webauthn
+    created_at: 2026-12-24T00:08:06.093Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f176baf012d
+  - type: covered_by
+    from: SYM-approval-identity-webauthn-signature-ownersassertion
+    to: TEST-identity-signature-separation-app
+    created_at: 2026-12-24T00:08:06.138Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f943262bf29
+  - type: implements
+    from: SYM-approval-identity-webauthn-signature-ownersassertion
+    to: REQ-identity-signature-separation
+    created_at: 2026-12-24T00:08:06.163Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b8b3ff3b32e

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ui-access-people",
+  "sourceFile": "internal/views/ui/people.go",
+  "symbol": "server.inviteFailed",
+  "verdict": "keeps",
+  "note": "Removed with the passkey check it answered; beginInvite shows the core's reason with the form kept, as it did. Agent's review, not shown to the author.",
+  "statementHash": "sha256:07a9c0e8af5bbd4af13de095c13939e49e5aa0a4e5e4c40c3dc17922ceccd2a7",
+  "codeHash": "removed",
+  "startLine": 0,
+  "endLine": 0,
+  "recordedAt": "2026-12-23T21:21:19.385Z"
+}

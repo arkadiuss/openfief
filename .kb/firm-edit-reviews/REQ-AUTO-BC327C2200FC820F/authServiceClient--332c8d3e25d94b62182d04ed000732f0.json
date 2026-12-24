@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-BC327C2200FC820F",
+  "sourceFile": "sdk/go/gen/openfief/identity/v1/identityv1connect/auth.connect.go",
+  "symbol": "authServiceClient",
+  "verdict": "keeps",
+  "note": "auth.proto gains five calls and their messages, additively; the rest of the change is comments. Still a protobuf contract over Connect RPC. Agent's review, not shown to the author.",
+  "statementHash": "sha256:2f2b0c8cde618cc68530c24b25a4c6187b030163f811b8c48b2c0d11db1f010e",
+  "codeHash": "sha256:95c1195cc831de093754ae76a525fb8a443841899f189d8ee8bf9d993c269733",
+  "startLine": 554,
+  "endLine": 588,
+  "recordedAt": "2026-12-23T21:21:19.385Z"
+}

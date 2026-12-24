@@ -37,6 +37,8 @@ const (
 	// failing.
 	KindTargetProposal    = "model-target-proposal"
 	KindMaintainerFailing = "maintainer-failing"
+	// KindPasskeyAdded is a new passkey of the owner's (D-183).
+	KindPasskeyAdded = "passkey-added"
 )
 
 // KindLabel names kind, one of the core's kinds of attention items; a kind it
@@ -64,6 +66,7 @@ func KindLabel(kind string) string {
 		KindViewPluginUngranted:                 "View plugin without access to any account",
 		"cross-check-prices-undeclared":         "Undeclared cross-check prices dropped",
 		KindAuditLogBehind:                      "Audit log is behind",
+		KindPasskeyAdded:                        "New passkey",
 	}
 	if l, ok := labels[kind]; ok {
 		return l
@@ -74,12 +77,13 @@ func KindLabel(kind string) string {
 // fixedTitles are the titles of the kinds whose title names nothing of
 // their item.
 func fixedTitles() map[string]string {
-	return map[string]string{
+	return map[string]string{ //nolint:gosec // G101: a title that says "passkey", no credential
 		KindImportProblems:    "An import left rows out",
 		KindTransferBroken:    "A confirmed transfer no longer matches",
 		KindTransferSuggested: "Confirm a transfer between your accounts",
 		KindTargetProposal:    "The maintainer proposes new target weights",
 		KindMaintainerFailing: "The maintainer's weekly run keeps failing",
+		KindPasskeyAdded:      "A new passkey can sign in as you",
 	}
 }
 

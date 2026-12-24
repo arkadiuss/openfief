@@ -17,9 +17,9 @@ func TestSettingsPage(t *testing.T) {
 	wantStatus(t, rec, http.StatusOK)
 	wantBody(t, rec,
 		"laptop", testHost, `action="/settings/passkeys/pk1/remove"`,
-		`data-webauthn="register"`, `action="/settings/enrollment-links"`, `href="/access#tokens-title"`,
+		`data-webauthn="enroll"`, `data-webauthn="enroll-confirm"`, "Step 1 of 2", "Step 2 of 2", `action="/settings/enrollment-links"`, `href="/access#tokens-title"`,
 	)
-	wantNoBody(t, rec, "backup-script", `action="/settings/tokens"`)
+	wantNoBody(t, rec, "backup-script", `action="/settings/tokens"`, `data-webauthn="sign"`)
 }
 
 // TestRemovePasskey checks removing a passkey, and that the core's refusal to
@@ -37,17 +37,4 @@ func TestRemovePasskey(t *testing.T) {
 	rec = h.serve(t, withSession(form("/settings/passkeys/pk1/remove", ""), ownerSession))
 	wantStatus(t, rec, http.StatusBadRequest)
 	wantBody(t, rec, "the last passkey can&#39;t be removed", "Passkeys")
-}
-
-// TestCreateEnrollmentLink checks the link for a passkey on another host
-// (D-60): the target origin goes to the core and the link is shown once.
-func TestCreateEnrollmentLink(t *testing.T) {
-	t.Parallel()
-	h := newHarness(t)
-	rec := h.serve(t, withSession(form("/settings/enrollment-links", "target_origin=https%3A%2F%2Fother.example.com"), ownerSession))
-	wantStatus(t, rec, http.StatusOK)
-	wantBody(t, rec, "Enrollment link created", "https://other.example.com/enroll#code=synthetic-code", "2026-03-01 12:00 UTC")
-	if got := seenOne(h.auth, func() string { return h.auth.linkTarget }); got != "https://other.example.com" {
-		t.Errorf("target origin = %q", got)
-	}
 }

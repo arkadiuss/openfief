@@ -145,7 +145,7 @@ func (a *Auth) takeApproval(ctx context.Context, t *try, s *identity.Session, st
 	case errors.Is(err, errVerdictNotTaken):
 		signed.notTaken = &verdict
 		if recordErr := a.record(ctx, ownerActor(s), identity.ActionApprovalNotTaken, identity.OutcomeRefused,
-			approvalRef(id), identity.Ref{Kind: identity.RefPasskey, ID: signed.used.ID()}); recordErr != nil {
+			approvalRef(id), identity.Ref{Kind: identity.RefPasskey, ID: signed.by.used.ID()}); recordErr != nil {
 			return identity.Approval{}, recordErr
 		}
 		return a.approval(ctx, id)
@@ -206,7 +206,7 @@ func (a *Auth) approveAndUse(ctx context.Context, s *identity.Session, stored *i
 	if err != nil {
 		return fmt.Errorf("approval %s: %w", stored.Request.ID, err)
 	}
-	if err := a.decide(ctx, ownerActor(s), stored.State, &signed.approval, identity.Ref{Kind: identity.RefPasskey, ID: signed.used.ID()}); err != nil {
+	if err := a.decide(ctx, ownerActor(s), stored.State, &signed.approval, identity.Ref{Kind: identity.RefPasskey, ID: signed.by.used.ID()}); err != nil {
 		return err
 	}
 	return a.endApproval(ctx, identity.ApprovalApproved, &used)

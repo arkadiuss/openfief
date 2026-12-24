@@ -1238,3 +1238,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1ce1c764275d
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-signature
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:41:50.700Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af9639d4b3aa
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-signature
+    to: REQ-decision-d183-2-enrolling-needs-a-signature
+    created_at: 2026-12-23T20:41:50.717Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36c5a1689b65
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-signature
+    to: REQ-decision-d183-2-a-link-needs-a-signature
+    created_at: 2026-12-23T20:41:50.733Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-388c6710f592
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-signature
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:41:50.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8fe248351d2
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-signature
+    to: TEST-identity-approval-enrollment-postgres
+    created_at: 2026-12-24T00:06:57.144Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7bd82970411
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-signature
+    to: REQ-identity-signer-held
+    created_at: 2026-12-24T00:06:57.186Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59dd56901a47

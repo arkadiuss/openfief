@@ -42,8 +42,8 @@ const (
 	DefaultEnrollmentTTL = 15 * time.Minute
 	// DefaultInviteTTL is how long the link that invites a viewer lasts by
 	// default: an hour, while the owner may choose 15 minutes or 24 hours.
-	// Like any enrollment link it is one-time and needs a passkey check to
-	// issue (D-183).
+	// Like any enrollment link it is one-time, and the owner signs it with a
+	// passkey when they issue it (D-183).
 	DefaultInviteTTL = time.Hour
 	// MaxEnrollmentTTL is the longest an enrollment link may last.
 	MaxEnrollmentTTL = 24 * time.Hour
@@ -74,6 +74,9 @@ type EnrollmentCode struct {
 	// viewer with those grants and their first passkey, and signs them in
 	// with a read session. Nil on a link for the owner's own passkey.
 	Viewer *ViewerInvite
+	// IssuedBy is who issued it: ActorAdmin for the command line's one-time link, ActorOwner for one the owner issued in a session. Empty on a code
+	// from before the core kept it.
+	IssuedBy ActorKind
 }
 
 // NewEnrollmentCode returns a code with id for origin, created at now and
@@ -89,6 +92,18 @@ func NewEnrollmentCode(id EnrollmentCodeID, origin Origin, now time.Time, ttl ti
 		return EnrollmentCode{}, fmt.Errorf("%w: %s, want more than 0 and at most %s", ErrInvalidEnrollmentTTL, ttl, MaxEnrollmentTTL)
 	}
 	return EnrollmentCode{ID: id, Origin: origin, CreatedAt: now, ExpiresAt: now.Add(ttl)}, nil
+}
+
+// Way returns how a passkey made with c was added.
+func (c *EnrollmentCode) Way() PasskeyWay {
+	switch c.IssuedBy {
+	case ActorAdmin, ActorSystem:
+		return WayCommandLine
+	case ActorOwner:
+		return WayOwnerLink
+	case ActorViewer, ActorEnrollmentCode, ActorAnonymous, ActorOperator, ActorScriptToken:
+	}
+	return WayLink
 }
 
 // WithViewer makes c the invitation of invite's viewer, which must be valid.
@@ -162,9 +177,17 @@ const (
 	CeremonyPasskeyCheck
 	// CeremonyApproval signs one approval request with a passkey (D-244).
 	CeremonyApproval
+	// CeremonyPasskeyEnrollment creates another passkey of the owner's in their
+	// session. What it creates is kept aside, and stored only once a passkey the
+	// owner already has signed it (CeremonyPasskeySignature).
+	CeremonyPasskeyEnrollment
+	// CeremonyPasskeySignature signs one new passkey (PasskeyEnrollment).
+	CeremonyPasskeySignature
+	// CeremonyLinkSignature signs one enrollment link (LinkIssue).
+	CeremonyLinkSignature
 )
 
-// String returns "registration", "login", "passkey-check" or "approval".
+// String returns the kind's name, such as "registration".
 func (k CeremonyKind) String() string {
 	switch k {
 	case CeremonyRegistration:
@@ -175,13 +198,22 @@ func (k CeremonyKind) String() string {
 		return "passkey-check"
 	case CeremonyApproval:
 		return "approval"
+	case CeremonyPasskeyEnrollment:
+		return "passkey-enrollment"
+	case CeremonyPasskeySignature:
+		return "passkey-signature"
+	case CeremonyLinkSignature:
+		return "link-signature"
 	}
 	return fmt.Sprintf("CeremonyKind(%d)", int(k))
 }
 
 // ParseCeremonyKind parses a kind as String writes it.
 func ParseCeremonyKind(s string) (CeremonyKind, error) {
-	for _, k := range []CeremonyKind{CeremonyRegistration, CeremonyLogin, CeremonyPasskeyCheck, CeremonyApproval} {
+	for _, k := range []CeremonyKind{
+		CeremonyRegistration, CeremonyLogin, CeremonyPasskeyCheck,
+		CeremonyPasskeyEnrollment, CeremonyPasskeySignature, CeremonyLinkSignature, CeremonyApproval,
+	} {
 		if s == k.String() {
 			return k, nil
 		}
@@ -196,16 +228,17 @@ type Ceremony struct {
 	ID     string
 	Kind   CeremonyKind
 	Origin Origin
-	// State is the WebAuthn library's ceremony state, opaque here. An
-	// approval's is the nonce of its challenge, which the finish step makes
-	// again from the stored request (ApprovalRequest.Challenge).
+	// State is the WebAuthn library's ceremony state, opaque here. A
+	// signature's is what is signed and the nonce of its challenge, which the
+	// finish step makes again (PasskeyEnrollment, LinkIssue), and an approval's
+	// the nonce alone: the request is stored (ApprovalRequest.Challenge).
 	State []byte
-	// EnrollmentCode is the code a registration began with; empty when an
-	// owner session began it.
+	// EnrollmentCode is the code a registration began with; empty for any
+	// other ceremony.
 	EnrollmentCode EnrollmentCodeID
-	// Session is the owner session that began a registration without a
-	// code, for the audit log (D-211), or an approval, which only that session
-	// may finish; empty otherwise.
+	// Session is the owner session that adds a passkey, issues a link or
+	// approves a request, the only one that may finish the ceremony; empty
+	// otherwise.
 	Session SessionID
 	// Approval is the request an approval's ceremony signs; empty otherwise.
 	Approval ApprovalID

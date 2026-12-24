@@ -7,8 +7,6 @@ import (
 	"crypto/subtle"
 	"errors"
 	"fmt"
-	"io"
-	"slices"
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/identity"
@@ -125,41 +123,23 @@ func (a *Auth) BeginApproval(ctx context.Context, origin, token string, id ident
 	if want := stored.Request.ShownDigest(); subtle.ConstantTimeCompare(want[:], shown) != 1 {
 		return Started{}, fmt.Errorf("%w: what is shown is not the request", ErrInvalidRequest)
 	}
-	keys, err := a.ownerHostPasskeys(ctx, o)
+	_, keys, err := a.signers(ctx, o)
 	if err != nil {
 		return Started{}, err
 	}
-	nonce := make([]byte, identity.ApprovalNonceBytes)
-	if _, readErr := io.ReadFull(a.random, nonce); readErr != nil {
-		return Started{}, fmt.Errorf("beginning an approval: random nonce: %w", readErr)
+	c, err := a.sessionCeremony(identity.CeremonyApproval, o, s.ID)
+	if err != nil {
+		return Started{}, err
 	}
-	options, err := a.ceremonies.BeginApproval(o, keys, &stored.Request, nonce)
-	if errors.Is(err, ErrCredentialRefused) {
-		return Started{}, fmt.Errorf("%w: %w", ErrForbidden, err)
+	c.Approval = id
+	if c.State, err = a.signingNonce(); err != nil {
+		return Started{}, err
 	}
+	options, err := a.ceremonies.BeginApproval(o, keys, &stored.Request, c.State)
 	if err != nil {
 		return Started{}, fmt.Errorf("beginning an approval: %w", err)
 	}
-	ceremony, err := a.randomHex(identity.CeremonyIDBytes)
-	if err != nil {
-		return Started{}, fmt.Errorf("beginning an approval: %w", err)
-	}
-	c := identity.NewCeremony(ceremony, identity.CeremonyApproval, o, nonce, a.now().UTC())
-	c.Session, c.Approval = s.ID, id
-	if err := a.store.SaveCeremony(ctx, &c); err != nil {
-		return Started{}, fmt.Errorf("beginning an approval: %w", err)
-	}
-	return Started{CeremonyID: c.ID, Options: options, ExpiresAt: c.ExpiresAt}, nil
-}
-
-// ownerHostPasskeys returns the owner's passkeys that work on o's host; a
-// viewer's approve nothing.
-func (a *Auth) ownerHostPasskeys(ctx context.Context, o identity.Origin) ([]identity.Passkey, error) {
-	keys, err := a.hostPasskeys(ctx, o)
-	if err != nil {
-		return nil, err
-	}
-	return slices.DeleteFunc(keys, func(k identity.Passkey) bool { return k.Person() != identity.OwnerPersonID }), nil
+	return a.startCeremony(ctx, &c, options)
 }
 
 // FinishApproval approves the request the ceremony ceremonyID signs, with the
@@ -216,11 +196,11 @@ type FinishedApproval struct {
 }
 
 // signedApproval is what a verified assertion makes: the evidence, the passkey
-// before and after its use, and, once storeApproval stored it, the approval and
+// that made it, and, once storeApproval stored it, the approval and
 // why it wasn't taken, if it wasn't.
 type signedApproval struct {
 	signature identity.ApprovalSignature
-	was, used identity.Passkey
+	by        *signer
 	approval  identity.Approval
 	notTaken  *identity.ApprovalVerdict
 }
@@ -229,25 +209,22 @@ type signedApproval struct {
 // nonce by one of the owner's passkeys on o's host. Every refusal wraps
 // ErrAuthenticationFailed.
 func (a *Auth) signedApproval(ctx context.Context, o identity.Origin, stored *identity.Approval, nonce, credential []byte) (*signedApproval, error) {
-	owner, err := a.loginOwner(ctx)
+	person, keys, err := a.signers(ctx, o)
+	if errors.Is(err, ErrNoPasskeyHere) {
+		return nil, fmt.Errorf("%w: %w", ErrAuthenticationFailed, err)
+	}
 	if err != nil {
 		return nil, err
 	}
-	keys, err := a.ownerHostPasskeys(ctx, o)
-	if err != nil {
-		return nil, err
-	}
-	person := identity.OwnerPerson(&owner)
 	got, sig, err := a.ceremonies.FinishApproval(o, &person, keys, &stored.Request, nonce, credential)
 	if err != nil {
 		return nil, fmt.Errorf("%w: %w", ErrAuthenticationFailed, err)
 	}
-	used, err := usedPasskey(keys, o, &got, a.nowSecond())
+	by, err := a.signedBy(o, keys, &got)
 	if err != nil {
 		return nil, err
 	}
-	i := slices.IndexFunc(keys, func(k identity.Passkey) bool { return k.SameCredential(&used) })
-	return &signedApproval{signature: sig, was: keys[i], used: used}, nil
+	return &signedApproval{signature: sig, by: by}, nil
 }
 
 // storeApproval approves stored with signed in the session s, and has the kind's
@@ -260,7 +237,7 @@ func (a *Auth) storeApproval(ctx context.Context, s *identity.Session, stored *i
 	signed.approval = next
 	if a.kinds[stored.Request.Item.Kind].Taker == nil {
 		err = a.storeSigned(ctx, s, signed, func(ctx context.Context) (identity.Approval, error) {
-			decideErr := a.decide(ctx, ownerActor(s), stored.State, &next, identity.Ref{Kind: identity.RefPasskey, ID: signed.used.ID()})
+			decideErr := a.decide(ctx, ownerActor(s), stored.State, &next, identity.Ref{Kind: identity.RefPasskey, ID: signed.by.used.ID()})
 			return next, decideErr
 		})
 	} else {
@@ -280,16 +257,13 @@ func (a *Auth) storeApproval(ctx context.Context, s *identity.Session, stored *i
 
 // storeSigned stores the passkey's use and what store does with the approval of
 // signed, which becomes what store returns, in one transaction. It takes the
-// passkey, then the session, the order removing a passkey takes them in, then
-// the taker's records and last the approval, the order a kill takes those in,
-// so none waits for another in a circle. The passkey's use is kept even when
+// passkey and the session (holdSigner), then the taker's records and last the
+// approval, the order a kill takes those in, so none waits for another in a
+// circle. The passkey's use is kept even when
 // the approval is not taken: its counter moved.
 func (a *Auth) storeSigned(ctx context.Context, s *identity.Session, signed *signedApproval, store func(ctx context.Context) (identity.Approval, error)) error {
 	return within(ctx, a.store, func(ctx context.Context) error {
-		if err := a.store.UsePasskey(ctx, &signed.was, &signed.used); err != nil {
-			return fmt.Errorf("recording the passkey's use: %w", err)
-		}
-		if err := a.holdSession(ctx, s); err != nil {
+		if err := a.holdSigner(ctx, s, signed.by); err != nil {
 			return err
 		}
 		next, err := store(ctx)
@@ -350,7 +324,7 @@ func (a *Auth) approvalRefused(ctx context.Context, s *identity.Session, id iden
 // nothing. The entry is written even when the owner's browser gave up.
 func (a *Auth) approvalSpent(ctx context.Context, s *identity.Session, id identity.ApprovalID, signed *signedApproval, err error) error {
 	auditErr := a.record(context.WithoutCancel(ctx), ownerActor(s), identity.ActionApprovalNotTaken, identity.OutcomeRefused,
-		approvalRef(id), identity.Ref{Kind: identity.RefPasskey, ID: signed.used.ID()})
+		approvalRef(id), identity.Ref{Kind: identity.RefPasskey, ID: signed.by.used.ID()})
 	if auditErr != nil {
 		return fmt.Errorf("%w (the spent signature could not be audited: %w)", err, auditErr)
 	}

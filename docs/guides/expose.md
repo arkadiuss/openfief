@@ -163,7 +163,7 @@ openfief enroll --origin https://fief.example.org   # through your route
 openfief enroll                                     # through a port-forward to localhost:8080
 ```
 
-Each hostname gets its own passkey: once you are signed in on one, the settings page issues an enrollment link for another (D-60).
+Each hostname gets its own passkey: once you are signed in on one, the settings page issues an enrollment link for another (D-60), once you confirm it with your passkey (D-183).
 
 ## Checking it
 

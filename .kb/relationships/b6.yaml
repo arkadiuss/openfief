@@ -1154,3 +1154,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-65b143f77fcc
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-signature-signingchallenge
+    to: TEST-identity-signature-domain
+    created_at: 2026-12-23T20:47:26.512Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21991537491c
+  - type: implements
+    from: SYM-enrolsig-internal-identity-signature-signingchallenge
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:47:26.533Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d6a4a81ef80
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-signature-signingchallenge
+    to: TEST-identity-signature-separation-webauthn
+    created_at: 2026-12-24T00:07:54.117Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97f78f1740d9
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-signature-signingchallenge
+    to: TEST-identity-signature-separation-app
+    created_at: 2026-12-24T00:07:54.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62d4c900d3f5
+  - type: implements
+    from: SYM-enrolsig-internal-identity-signature-signingchallenge
+    to: REQ-identity-signature-separation
+    created_at: 2026-12-24T00:07:54.178Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f3093d2f282

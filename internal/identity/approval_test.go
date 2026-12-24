@@ -30,7 +30,7 @@ func approvalItem() identity.ApprovalItem {
 	}
 }
 
-func approvalNonce() []byte { return bytes.Repeat([]byte{7}, identity.ApprovalNonceBytes) }
+func approvalNonce() []byte { return bytes.Repeat([]byte{7}, identity.SigningNonceBytes) }
 
 // approvalRequest returns a request that expires an hour after approvalStart,
 // changed by edit.

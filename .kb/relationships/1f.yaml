@@ -1441,3 +1441,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b5ca42c29b26
+  - type: verified_by
+    from: SCEN-identity-new-passkey-announced
+    to: TEST-attention-new-passkeys
+    created_at: 2026-12-23T20:33:25.038Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c9a576919ea
+  - type: verified_by
+    from: SCEN-identity-new-passkey-announced
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:33:25.182Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-260b43a143d2
+  - type: verified_by
+    from: SCEN-identity-new-passkey-announced
+    to: TEST-views-app-uiv2
+    created_at: 2026-12-23T20:33:25.332Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-324b9192f4ef
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-invitedviewer-getname
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:02:28.392Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c431b37fb6f
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-invitedviewer-getname
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:02:28.413Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20ce7caad804
+  - type: covered_by
+    from: SYM-approval-identity-signature-hashparts
+    to: TEST-identity-signature-separation-webauthn
+    created_at: 2026-12-24T00:08:00.004Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0d41d2c2002
+  - type: covered_by
+    from: SYM-approval-identity-signature-hashparts
+    to: TEST-identity-signature-separation-app
+    created_at: 2026-12-24T00:08:00.049Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b03a0be8554
+  - type: implements
+    from: SYM-approval-identity-signature-hashparts
+    to: REQ-identity-signature-separation
+    created_at: 2026-12-24T00:08:00.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21f081082bd9

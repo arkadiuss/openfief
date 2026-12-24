@@ -43,6 +43,9 @@ const (
 	// kindAuditLogBehind is the audit entries waiting in the outbox through
 	// several failed attempts to enter the log (D-196, D-211).
 	kindAuditLogBehind = answer.KindAuditLogBehind
+	// kindPasskeyAdded is a new passkey of the owner's, announced outside the
+	// page that added it (D-183).
+	kindPasskeyAdded = answer.KindPasskeyAdded
 )
 
 // openAccounts is the words of an item's link to the accounts page.
@@ -68,6 +71,7 @@ func attentionKindOf(kind string) attentionKind {
 		kindViewPluginUngranted:                 {Page: accessPath + viewPluginsAnchor, Action: "Open Access"},
 		"cross-check-prices-undeclared":         {Page: pluginsPath, Action: openPlugins},
 		kindAuditLogBehind:                      {Page: auditPath, Action: "Open the audit log"},
+		kindPasskeyAdded:                        {Page: "/settings#passkeys-title", Action: "Open your passkeys"},
 	}
 	k := pages[kind]
 	k.Label = answer.KindLabel(kind)

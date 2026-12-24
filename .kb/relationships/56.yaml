@@ -1266,3 +1266,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5141ee22de49
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-postgres-enrollment-test-testsignedpasskeyisstored
+    to: TEST-identity-enrollment-postgres
+    created_at: 2026-12-23T20:46:44.893Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dbaa8579dd09

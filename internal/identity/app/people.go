@@ -10,44 +10,6 @@ import (
 	"github.com/arkadiuss/openfief/internal/identity"
 )
 
-// InviteViewer issues, for an owner session on the allowed origin text with
-// a passkey check in the last five minutes (D-183), a one-time link that
-// invites a viewer (D-65, D-210): the viewer is called name, and starts with
-// the grants for targets, which must exist. Whoever opens the link enrolls
-// their own passkey, which creates the person, binds the passkey, makes the
-// grants and signs them in with a read session; the link is then spent. It
-// lasts ttl, or identity.DefaultInviteTTL (an hour) when ttl is zero, and works
-// on target, another allowed origin, or on origin itself when target is empty.
-// Until it is used the owner can cancel it (CancelInvite).
-func (a *Auth) InviteViewer(ctx context.Context, origin, token, name string, targets []identity.GrantTarget, target string, ttl time.Duration) (EnrollmentLink, error) {
-	o, s, err := a.recentOwner(ctx, origin, token)
-	if err != nil {
-		return EnrollmentLink{}, err
-	}
-	invite := identity.ViewerInvite{Name: name, Targets: targets}
-	if validErr := invite.Validate(); validErr != nil {
-		return EnrollmentLink{}, fmt.Errorf("%w: %w", ErrInvalidRequest, validErr)
-	}
-	switch {
-	case len(targets) > 0 && a.grants == nil:
-		return EnrollmentLink{}, errNoGrants
-	case len(targets) > 0:
-		if invite.Targets, err = a.grants.checkTargets(ctx, targets); err != nil {
-			return EnrollmentLink{}, err
-		}
-	}
-	t := o
-	if target != "" {
-		if t, err = a.origin(target); err != nil {
-			return EnrollmentLink{}, err
-		}
-	}
-	if ttl == 0 {
-		ttl = identity.DefaultInviteTTL
-	}
-	return issueLink(ctx, a.store, a.random, a.now(), a.cfg.Origins, t, ttl, ownerActor(&s), &invite)
-}
-
 // Invite is a viewer's invitation that has not been used, cancelled or
 // expired: what the owner chose for the viewer, and until when the link works.
 // The link itself is not here: only a hash of its key is kept.

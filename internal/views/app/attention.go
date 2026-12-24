@@ -78,7 +78,9 @@ type AttentionList struct {
 // to an account the caller may not view is left out (D-163), so a transfer's
 // is listed only when the caller may view both, as Transfers lists the pair;
 // an item tied to no account names only its connector instance, as
-// attention.ScopeOf reads it, and is listed as unboundVisible says (D-165).
+// attention.ScopeOf reads it, and is listed as unboundVisible says (D-165). An
+// item for the owner alone (attention.OwnerOnly), such as a new passkey's
+// notice, is listed and counted only in the owner's own session (D-183).
 func (v *Views) Attention(ctx context.Context, q *AttentionQuery) (AttentionList, error) {
 	if v.attention == nil {
 		return AttentionList{}, nil
@@ -91,8 +93,12 @@ func (v *Views) Attention(ctx context.Context, q *AttentionQuery) (AttentionList
 	if err != nil {
 		return AttentionList{}, err
 	}
+	owner := identityapp.CallerFrom(ctx).Holder == identity.HolderOwner
 	var out AttentionList
 	for i := range items {
+		if attention.OwnerOnly(items[i].Kind) && !owner {
+			continue
+		}
 		it := scopedItem(&items[i], pairs)
 		if !q.scopes(&it) {
 			continue

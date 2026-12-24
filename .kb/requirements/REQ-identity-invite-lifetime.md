@@ -1,15 +1,15 @@
 ---
-title: The link that invites a viewer is valid for 15 minutes, 1 hour or 24 hours, one hour unless the owner chooses otherwise, and works once; issuing it still needs the passkey check D-183 asks for.
+title: The link that invites a viewer is valid for 15 minutes, 1 hour or 24 hours, one hour unless the owner chooses otherwise, and works once; issuing it still needs the signature D-183 asks for.
 status: open
 origin:
   kind: agent
   ref: 'author answers of 2026-11-13 recorded in the S7 task brief (S6c): invitations, Inbox and Plugins pages of a viewer'
   recorded_at: '2026-11-13T23:30:00.000Z'
 firmness: default
-semantic_text: The link that invites a viewer is valid for 15 minutes, 1 hour or 24 hours, one hour unless the owner chooses otherwise, and works once; issuing it still needs the passkey check D-183 asks for.
+semantic_text: The link that invites a viewer is valid for 15 minutes, 1 hour or 24 hours, one hour unless the owner chooses otherwise, and works once; issuing it still needs the signature D-183 asks for.
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 5fe1fbd94976cb6fed14d91b94415f0bb71f6a64d7822b45d685442a28e45248
+semantic_source_hash: 9f12684cf7295bf474f99f294167bb960e3dca2396f311adda8046f88d4d963a
 semantic_inventory:
   - claim_key: CLAIM-43327550A585FDE2
     claim_text: The link that invites a viewer is valid for 15 minutes, 1 hour or 24 hours, one hour unless the owner chooses otherwise, and works once
@@ -20,20 +20,22 @@ semantic_inventory:
       end: 135
     subjects:
       - invitations.link_lifetime
-  - claim_key: CLAIM-851FAFF4968A0040
-    claim_text: issuing it still needs the passkey check D-183 asks for
+  - claim_key: CLAIM-585C7DF1B2CFE6C4
+    claim_text: issuing it still needs the signature D-183 asks for
     role: descriptive
     status: missing
     span:
       start: 137
-      end: 192
+      end: 188
+    subjects:
+      - invitations.link_lifetime
 logic_claims:
   - CLAIM-43327550A585FDE2
-  - CLAIM-851FAFF4968A0040
+  - CLAIM-585C7DF1B2CFE6C4
 id: REQ-identity-invite-lifetime
 type: req
 ---
-The link that invites a viewer is valid for 15 minutes, 1 hour or 24 hours, one hour unless the owner chooses otherwise, and works once; issuing it still needs the passkey check D-183 asks for.
+The link that invites a viewer is valid for 15 minutes, 1 hour or 24 hours, one hour unless the owner chooses otherwise, and works once; issuing it still needs the signature D-183 asks for.
 
 ## Context
 

@@ -1329,3 +1329,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5a2580758be3
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-connectapi-enrollment-authservice-finishpasskeyenrollment
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:45:42.530Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b00ee0bd7828
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-connectapi-enrollment-authservice-finishpasskeyenrollment
+    to: TEST-identity-enrollment-connectapi
+    created_at: 2026-12-23T20:45:42.552Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5589c410641a
+  - type: implements
+    from: SYM-enrolsig-internal-identity-connectapi-enrollment-authservice-finishpasskeyenrollment
+    to: REQ-decision-d183-2-enrolling-needs-a-signature
+    created_at: 2026-12-23T20:45:42.578Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da7383221115

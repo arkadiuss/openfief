@@ -1182,3 +1182,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3159bdcd2275
+  - type: verified_by
+    from: SCEN-identity-signer-held
+    to: TEST-identity-approval-enrollment-postgres
+    created_at: 2026-12-24T00:06:27.048Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3a0d8bcc6c0

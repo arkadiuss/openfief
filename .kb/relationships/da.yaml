@@ -1546,3 +1546,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a56b31d675bb
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-app-enrollment-test-rawid
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:44:53.534Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc9581b80038
+  - type: specified_by
+    from: REQ-identity-audit-chain-upgrade
+    to: SCEN-e2e-upgrade-audit-chain-verifies
+    created_at: 2026-12-23T22:10:11.174Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-597a1e425557
+  - type: covered_by
+    from: SYM-approval-identity-app-enrollment-auth-signedby
+    to: TEST-identity-approval-enrollment-postgres
+    created_at: 2026-12-24T00:06:51.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a5135dc461a
+  - type: implements
+    from: SYM-approval-identity-app-enrollment-auth-signedby
+    to: REQ-identity-signer-held
+    created_at: 2026-12-24T00:06:51.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4622b15b49c

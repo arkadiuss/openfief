@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d183-3-no-way-in-without-a-tap",
+  "sourceFile": "internal/identity/app/enrollment.go",
+  "symbol": "Auth.FinishEnrollmentLink",
+  "verdict": "keeps",
+  "note": "A session alone issues nothing: it takes a signature with user verification, and one revoked at that moment stops it too. Agent's review, not shown to the author.",
+  "statementHash": "sha256:b7f6bd19e97367fe0b61e80a6d99881607430699404008841c1f0bf7c033b522",
+  "codeHash": "sha256:b0a05d0e4423a78a16ba722f2094d8537337417a7bc862451b66362a9f1191d6",
+  "startLine": 257,
+  "endLine": 302,
+  "recordedAt": "2026-12-24T00:34:20.994Z"
+}

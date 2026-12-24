@@ -149,6 +149,8 @@ func toConnectError(ctx context.Context, log *slog.Logger, err error) *connect.E
 		class error
 		code  connect.Code
 	}{
+		// First: a refused signature may wrap the reason a login would be refused for.
+		{app.ErrSignatureRefused, connect.CodeFailedPrecondition},
 		{app.ErrInvalidSession, connect.CodeUnauthenticated},
 		{app.ErrAuthenticationFailed, connect.CodeUnauthenticated},
 		{app.ErrForbidden, connect.CodePermissionDenied},
@@ -157,6 +159,8 @@ func toConnectError(ctx context.Context, log *slog.Logger, err error) *connect.E
 		{app.ErrCeremony, connect.CodeFailedPrecondition},
 		{app.ErrPasskeyCheckRequired, connect.CodeFailedPrecondition},
 		{app.ErrApprovalNotOpen, connect.CodeFailedPrecondition},
+		{app.ErrSignatureRequired, connect.CodeFailedPrecondition},
+		{app.ErrNoPasskeyHere, connect.CodeFailedPrecondition},
 		{app.ErrLastPasskey, connect.CodeFailedPrecondition},
 		{app.ErrNotFound, connect.CodeNotFound},
 		{app.ErrTakerTimeout, connect.CodeUnavailable},

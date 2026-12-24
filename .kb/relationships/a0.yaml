@@ -1406,3 +1406,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3b570bbb8b02
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-sessionceremony
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:42:10.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f9b8bfd7634
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-sessionceremony
+    to: REQ-decision-d183-2-enrolling-needs-a-signature
+    created_at: 2026-12-23T20:42:10.950Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f1188843eaa
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-sessionceremony
+    to: REQ-decision-d183-2-a-link-needs-a-signature
+    created_at: 2026-12-23T20:42:10.972Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7efc44edf99c
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-sessionceremony
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:42:10.989Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5858ef6f769f
+  - type: implements
+    from: SYM-people-internal-views-ui-people-server-inviteviewer
+    to: REQ-ui-signature-pages
+    created_at: 2026-12-23T21:12:10.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a60ae63685c7

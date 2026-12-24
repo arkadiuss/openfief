@@ -1315,3 +1315,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-115b6c2a7b6f
+  - type: specified_by
+    from: REQ-decision-d183-3-no-way-in-without-a-tap
+    to: SCEN-identity-add-passkey-signed
+    created_at: 2026-12-23T20:33:38.493Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-17479d93543e
+  - type: specified_by
+    from: REQ-decision-d183-3-no-way-in-without-a-tap
+    to: SCEN-identity-link-signed
+    created_at: 2026-12-23T20:33:38.627Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-090d28cbec32
+  - type: specified_by
+    from: REQ-decision-d183-3-no-way-in-without-a-tap
+    to: SCEN-identity-unsigned-calls-refused
+    created_at: 2026-12-23T20:33:38.747Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb486e803faf

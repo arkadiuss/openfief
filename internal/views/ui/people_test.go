@@ -51,40 +51,55 @@ func TestAccessPeopleSection(t *testing.T) {
 	wantNoBody(t, rec, `action="/access/people/`+carolPerson+`/`, `action="/access/people/owner/`)
 }
 
+// signedForm posts to path the signature of the fake core's link.
+func signedForm(path string) *http.Request {
+	return withSession(form(path, "ceremony=c-link&credential=%7B%22id%22%3A%22x%22%7D"), ownerSession)
+}
+
+// linkRequest returns the last BeginEnrollmentLink request the core got.
+func (h *harness) linkRequest() *identityv1.BeginEnrollmentLinkRequest {
+	var req *identityv1.BeginEnrollmentLinkRequest
+	h.auth.locked(func() { req = h.auth.linkReq })
+	return req
+}
+
 // TestInviteViewer checks that the invitation form reaches the core as one
-// InviteViewer with the name, the grants and the lifetime asked for, shows the
-// one-time link with its expiry once and never again, and that a lifetime or a
-// grant out of range never reaches the core.
+// BeginEnrollmentLink with the name, the grants and the lifetime asked for and
+// shows what the owner is about to sign, with no link; that the signature posted
+// back shows the one-time link with its expiry once and never again (D-183); and
+// that a lifetime or a grant out of range never reaches the core.
 func TestInviteViewer(t *testing.T) {
 	t.Parallel()
 	h := newHarness(t)
 	rec := h.serve(t, withSession(form("/access/people", "name=Dana&minutes=60&grant=sleeve%3Acore&grant=sleeve%3Acore&grant=account%3A"+accountID), ownerSession))
 	wantStatus(t, rec, http.StatusOK)
-	wantBody(t, rec, "Invitation for Dana created", testOrigin+"/enroll#code=synthetic-invite-code", "2026-03-02 12:30 UTC", "shown only this once")
-	var req *identityv1.InviteViewerRequest
-	h.auth.locked(func() { req = h.auth.inviteReq })
-	want := &identityv1.InviteViewerRequest{
-		Origin: testOrigin, SessionToken: ownerSession, Name: "Dana", Ttl: durationMinutes(60),
-		Grants: []*identityv1.GrantTarget{
+	wantBody(t, rec, "Confirm the invitation for Dana", "Sleeve Core, Account Synthetic brokerage", testHost, "2026-03-02 12:30 UTC",
+		`data-webauthn="sign"`, `action="/access/invites/issue"`, `name="ceremony" value="c-link"`, "c3ludGhldGljLWNoYWxsZW5nZQ")
+	wantNoBody(t, rec, "synthetic-invite-code", "Invitation for Dana created")
+	want := &identityv1.BeginEnrollmentLinkRequest{
+		Origin: testOrigin, SessionToken: ownerSession, Ttl: durationMinutes(60),
+		Viewer: &identityv1.InvitedViewer{Name: "Dana", Grants: []*identityv1.GrantTarget{
 			{Kind: identityv1.GrantTargetKind_GRANT_TARGET_KIND_SLEEVE, Id: "core"},
 			{Kind: identityv1.GrantTargetKind_GRANT_TARGET_KIND_ACCOUNT, Id: accountID},
-		},
+		}},
 	}
-	if diff := cmp.Diff(want, req, protocmp.Transform()); diff != "" {
-		t.Errorf("InviteViewer request (-want +got):\n%s", diff)
+	if diff := cmp.Diff(want, h.linkRequest(), protocmp.Transform()); diff != "" {
+		t.Errorf("BeginEnrollmentLink request (-want +got):\n%s", diff)
 	}
+	rec = h.serve(t, signedForm("/access/invites/issue"))
+	wantStatus(t, rec, http.StatusOK)
+	wantBody(t, rec, "Invitation for Dana created", testOrigin+"/enroll#code=synthetic-invite-code", "2026-03-02 12:30 UTC", "shown only this once")
 	rec = h.serve(t, withSession(request(http.MethodGet, "/access", ""), ownerSession))
 	wantNoBody(t, rec, "synthetic-invite-code", "Invitation for Dana created")
 
 	// A viewer who starts with no grant is allowed, with the default lifetime.
 	rec = h.serve(t, withSession(form("/access/people", "name=Erin"), ownerSession))
 	wantStatus(t, rec, http.StatusOK)
-	h.auth.locked(func() { req = h.auth.inviteReq })
-	if req.GetName() != "Erin" || len(req.GetGrants()) != 0 || req.GetTtl().AsDuration() != time.Hour {
-		t.Errorf("InviteViewer = %v, want Erin with no grants for an hour", req)
+	wantBody(t, rec, "nothing yet")
+	sent := h.linkRequest()
+	if sent.GetViewer().GetName() != "Erin" || len(sent.GetViewer().GetGrants()) != 0 || sent.GetTtl().AsDuration() != time.Hour {
+		t.Errorf("BeginEnrollmentLink = %v, want Erin with no grants for an hour", sent)
 	}
-
-	sent := req
 	for name, body := range map[string]string{
 		"a lifetime that isn't offered": "name=Dana&minutes=5000",
 		"a lifetime not a number":       "name=Dana&minutes=soon",
@@ -97,44 +112,33 @@ func TestInviteViewer(t *testing.T) {
 			t.Errorf("%s: status = %d, want 400", name, rec.Code)
 		}
 	}
-	h.auth.locked(func() {
-		if h.auth.inviteReq != sent {
-			t.Error("a refused form reached the core")
-		}
-	})
+	if h.linkRequest() != sent {
+		t.Error("a refused form reached the core")
+	}
 }
 
 // TestInviteViewerRefusals checks the core's answers to an invitation: its
-// reason shows with the form as the owner filled it, and a missing passkey check
-// (D-183) asks the owner to confirm with their passkey and posts the same form
-// again, which then goes ahead; no link exists until the core made it.
+// reason shows with the form as the owner filled it, a recent passkey check
+// makes no difference, and a signature the core refuses shows its reason and no
+// link.
 func TestInviteViewerRefusals(t *testing.T) {
 	t.Parallel()
 	h := newHarness(t)
-	h.auth.locked(func() { h.auth.inviteErr = codeErr(connect.CodeInvalidArgument, errNameTaken) })
+	h.auth.locked(func() { h.auth.linkErr = codeErr(connect.CodeInvalidArgument, errNameTaken) })
 	rec := h.serve(t, withSession(form("/access/people", "name=&minutes=60&grant=sleeve%3Acore"), ownerSession))
 	wantStatus(t, rec, http.StatusBadRequest)
 	wantBody(t, rec, "a viewer needs a name", `name="grant" value="sleeve:core" checked`, `value="60" selected`)
+	wantNoBody(t, rec, "synthetic-invite-code", `data-webauthn="sign"`)
+
+	h.auth.locked(func() { h.auth.linkErr, h.auth.checked = nil, true })
+	rec = h.serve(t, withSession(form("/access/people", "name=Dana&minutes=60"), ownerSession))
+	wantBody(t, rec, `data-webauthn="sign"`)
 	wantNoBody(t, rec, "synthetic-invite-code")
-	h.auth.locked(func() { h.auth.inviteErr = nil })
-
-	h.auth.locked(func() { h.auth.stale = true })
-	rec = h.serve(t, withSession(form("/access/people", "name=Dana&minutes=60&grant=sleeve%3Acore&grant=household%3Ahome"), ownerSession))
-	wantStatus(t, rec, http.StatusForbidden)
-	wantBody(t, rec, "Confirm with your passkey", "Inviting a viewer", `data-webauthn="check"`, `data-retry="passkey-check-retry"`,
-		`action="/access/people"`, `name="name" value="Dana"`, `name="minutes" value="60"`,
-		`name="grant" value="sleeve:core"`, `name="grant" value="household:home"`)
-	wantNoBody(t, rec, "synthetic-invite-code", "Invitation for Dana created")
-	h.auth.locked(func() {
-		if h.auth.inviteReq != nil {
-			t.Error("an invitation reached the core's model without a passkey check")
-		}
-	})
-
-	h.auth.locked(func() { h.auth.checked = true })
-	rec = h.serve(t, withSession(form("/access/people", "name=Dana&minutes=60&grant=sleeve%3Acore"), ownerSession))
-	wantStatus(t, rec, http.StatusOK)
-	wantBody(t, rec, "Invitation for Dana created", "synthetic-invite-code")
+	h.auth.locked(func() { h.auth.signErr = codeErr(connect.CodeFailedPrecondition, errNotSigned) })
+	rec = h.serve(t, signedForm("/access/invites/issue"))
+	wantStatus(t, rec, http.StatusBadRequest)
+	wantBody(t, rec, "nothing was issued", "People")
+	wantNoBody(t, rec, "synthetic-invite-code")
 }
 
 // TestRevokePerson checks that revoking a viewer takes a confirmation: the first
@@ -235,7 +239,7 @@ func TestPeopleActionsAreTheOwners(t *testing.T) {
 	h := newHarness(t)
 	posts := []string{
 		"/access/people", "/access/people/" + alicePerson + "/revoke", "/access/people/" + alicePerson + "/grants",
-		"/access/invites/" + pendingInvite + "/cancel",
+		"/access/invites/" + pendingInvite + "/cancel", "/access/invites/issue",
 	}
 	for _, session := range []string{viewerSession, emptyViewerSession, readSession, demoSession} {
 		for _, p := range posts {
@@ -250,9 +254,9 @@ func TestPeopleActionsAreTheOwners(t *testing.T) {
 	}
 	h.postsNeedALogin(t, posts)
 	h.auth.locked(func() {
-		if h.auth.inviteReq != nil || len(h.auth.revokedPeople) != 0 || len(h.auth.updates) != 0 || len(h.auth.cancelledInvites) != 0 {
+		if h.auth.linkReq != nil || len(h.auth.revokedPeople) != 0 || len(h.auth.updates) != 0 || len(h.auth.cancelledInvites) != 0 {
 			t.Errorf("a refused post reached the core: invite %v, revoked %v, updates %v, cancelled %v",
-				h.auth.inviteReq, h.auth.revokedPeople, h.auth.updates, h.auth.cancelledInvites)
+				h.auth.linkReq, h.auth.revokedPeople, h.auth.updates, h.auth.cancelledInvites)
 		}
 	})
 }

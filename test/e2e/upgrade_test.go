@@ -12,6 +12,7 @@ import (
 	"os"
 	"os/exec"
 	"slices"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -58,6 +59,8 @@ const (
 	stableSnapshots = 3
 	// upgradeTimeout bounds the new release's rollout.
 	upgradeTimeout = 15 * time.Minute
+	// auditEntryTimeout bounds how long an audited change takes to enter the audit log.
+	auditEntryTimeout = 2 * time.Minute
 	// ownerDB is the database the install's openfief-db cluster creates.
 	ownerDB = "openfief"
 	// householdID is the one household target (identity.GrantTarget).
@@ -97,6 +100,10 @@ var (
 	errCoreArgs = errors.New("the install has no core container to start without default sleeves")
 	// errCNPGManifest reports a CloudNativePG manifest without exactly one Deployment, its operator.
 	errCNPGManifest = errors.New("the CloudNativePG manifest has not exactly one Deployment")
+	// errAuditReport reports output of core audit verify that isn't an intact log's.
+	errAuditReport = errors.New("core audit verify printed no intact log with a head")
+	// errAuditNotGrown reports an audit log without the entry of a change made since.
+	errAuditNotGrown = errors.New("the audit log has no entry of the change")
 	// errSeedJob reports a loader Job that isn't the one the test expects.
 	errSeedJob = errors.New("the loader's Job has not exactly one container")
 )
@@ -402,7 +409,9 @@ func cliRun(t *testing.T, cmd *exec.Cmd) {
 // the owner stored is lost or changed, that the household-grant cutover ran exactly once, that the SpiceDB
 // credentials Job made its Secrets, that the upgraded core answers from SpiceDB, the default, with the cutover's
 // household grants written into it for the script token and the view plugin that existed, that the agentic switch
-// stays off, and that the core is ready and the UI serves (SCEN-e2e-upgrade-keeps-stored-data).
+// stays off, that the core is ready and the UI serves (SCEN-e2e-upgrade-keeps-stored-data), and that the audit log's
+// chain verifies on the upgraded install, alone and against a head kept from before a later change
+// (SCEN-e2e-upgrade-audit-chain-verifies).
 func TestUpgradeFromPublished(t *testing.T) {
 	t.Parallel()
 	k := mustConnect(t)
@@ -422,6 +431,7 @@ func TestUpgradeFromPublished(t *testing.T) {
 	seeded := seedPublished(t, k, rel)
 	before := settledSnapshot(t, k)
 	checkSeeded(t, k, before)
+	audited := storedAuditEntries(t, k)
 
 	upgradeAsGuided(t, k, &rel.bundle, &candidate)
 
@@ -433,6 +443,7 @@ func TestUpgradeFromPublished(t *testing.T) {
 	checkAgenticSwitchOff(t, k, seeded.kept)
 	checkServing(t, k, seeded)
 	checkCutoverRanOnce(t, k)
+	checkAuditChain(t, k, audited)
 }
 
 // seededInstall is what the test did to the published release's install: kept is a script token that stays valid,
@@ -862,4 +873,70 @@ func checkCutoverRanOnce(t *testing.T, k *kube) {
 	if got := queryOne(t, k, `SELECT count(*) FROM identity.grants WHERE holder_kind = 'script_token' AND holder_id = '`+later.id+`'`); got != "0" {
 		t.Errorf("the script token issued after the cutover holds %s grants, want none", got)
 	}
+}
+
+// storedAuditEntries counts the entries of the audit log, none where the running release has no log yet.
+func storedAuditEntries(t *testing.T, k *kube) int {
+	t.Helper()
+	if queryOne(t, k, `SELECT to_regclass('identity.audit_log') IS NULL`) == "t" {
+		return 0
+	}
+	n, err := strconv.Atoi(queryOne(t, k, `SELECT count(*) FROM identity.audit_log`))
+	if err != nil {
+		t.Fatalf("%v: counting the audit entries: %v", errQuery, err)
+	}
+	return n
+}
+
+// checkAuditChain checks D-250 on the upgraded install: core audit verify, run in the core's pod, finds an intact log
+// with at least the before entries the published release had written, and at least the cutover's; and after one more
+// audited change, a script token issued, the log grows, is still intact, and still holds the head printed before.
+func checkAuditChain(t *testing.T, k *kube, before int) {
+	t.Helper()
+	first, err := verifyAuditLog(t.Context(), k)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if first.entries < before || first.entries == 0 {
+		t.Errorf("core audit verify counts %d entries after the upgrade, want at least the %d stored before it, and the cutover's", first.entries, before)
+	}
+	issueTokenWith(t, k)
+	// The core's outbox writes the entry to the log shortly after the change.
+	err = retry(t.Context(), auditEntryTimeout, func() error {
+		second, verifyErr := verifyAuditLog(t.Context(), k, "--expect-head", first.head)
+		if verifyErr != nil {
+			return verifyErr
+		}
+		if second.entries <= first.entries || second.head == first.head {
+			return fmt.Errorf("%w: %d entries with head %s, before the change %d with %s", errAuditNotGrown, second.entries, second.head, first.entries, first.head)
+		}
+		return nil
+	})
+	if err != nil {
+		t.Errorf("core audit verify with the head kept from before one more change: %v", err)
+	}
+}
+
+// auditLogReport is what core audit verify says of an intact log.
+type auditLogReport struct {
+	entries int
+	head    string
+}
+
+// verifyAuditLog runs core audit verify with args in the core's pod, as an owner does, and returns its report, or an
+// error unless it exits with 0 on an intact log. The report holds IDs, hashes and counts, so an error may show it.
+func verifyAuditLog(ctx context.Context, k *kube, args ...string) (auditLogReport, error) {
+	pod, err := k.runningPod(ctx, namespace, coreDeployment)
+	if err != nil {
+		return auditLogReport{}, err
+	}
+	out, err := k.exec(ctx, namespace, pod, "core", nil, append([]string{"/core", "audit", "verify"}, args...)...)
+	if err != nil {
+		return auditLogReport{}, fmt.Errorf("core audit verify: %w\n%s", err, out)
+	}
+	var r auditLogReport
+	if _, err := fmt.Sscanf(string(out), "intact: %d entries\nhead %s", &r.entries, &r.head); err != nil {
+		return auditLogReport{}, fmt.Errorf("%w: %w\n%s", errAuditReport, err, out)
+	}
+	return r, nil
 }

@@ -1441,3 +1441,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-89057f382c87
+  - type: executable_for
+    from: SYM-enrolsig-internal-attention-app-newpasskeys-test-newphone
+    to: TEST-attention-new-passkeys
+    created_at: 2026-12-23T20:39:02.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b27934cbbaca
+  - type: specified_by
+    from: REQ-identity-signature-separation
+    to: SCEN-identity-signature-separation
+    created_at: 2026-12-24T00:06:29.062Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82ed4fd6c12e

@@ -66,7 +66,7 @@ func ownerEnds() []end {
 		}},
 		{name: "its passkey removed", approved: true, state: identity.ApprovalWithdrawn, do: func(t *testing.T, f *approvalFixture, _ identity.ApprovalID) error {
 			t.Helper()
-			if _, _, err := f.register(t, local, app.RegistrationGrant{SessionToken: f.token}); err != nil {
+			if _, _, err := f.addPasskey(t, f.token); err != nil {
 				t.Fatalf("adding a passkey: %v", err)
 			}
 			if _, err := f.auth.RemovePasskey(t.Context(), local, f.token, (&identity.Passkey{CredentialID: f.dev.CredentialID()}).ID()); err != nil {

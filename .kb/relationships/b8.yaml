@@ -1427,3 +1427,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d91116e60944
+  - type: executable_for
+    from: SYM-enrolsig-cmd-core-newpasskeys-test-addpasskey
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:36:47.363Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c4b15a94bf7
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-app-enrollment-test-authfixture-wantunchanged
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:43:37.646Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d45afa4183d

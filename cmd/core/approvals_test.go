@@ -219,7 +219,7 @@ func TestExpiryFailureIsReportedWithoutItsText(t *testing.T) {
 }
 
 // TestServeAsksForNoApprovals checks that serve configures no kind of approval:
-// the built-in UI could still approve without the owner
+// no context asks for one yet
 // (docs/concepts/identity.md, "Approvals").
 func TestServeAsksForNoApprovals(t *testing.T) {
 	t.Parallel()

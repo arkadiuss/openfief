@@ -49,8 +49,7 @@ const (
 	// it is stored again, so that every request does not write.
 	sessionTouchEvery = time.Minute
 	// PasskeyCheckWindow is how recent a session's last passkey check must
-	// be for enrolling or removing a passkey, issuing an enrollment link or
-	// creating a script token (D-183).
+	// be for removing a passkey or creating a script token (D-183).
 	PasskeyCheckWindow = 5 * time.Minute
 )
 
@@ -278,9 +277,8 @@ func (s *Session) PasskeyChecked(at time.Time) (Session, error) {
 }
 
 // CheckRecentPasskey returns nil when s had a passkey check within
-// PasskeyCheckWindow before now, as D-183 asks of enrolling or removing a
-// passkey, issuing an enrollment link and creating a script token;
-// otherwise ErrPasskeyCheckRequired. It checks nothing else: Check comes
+// PasskeyCheckWindow before now, as D-183 asks of removing a passkey and
+// creating a script token; otherwise ErrPasskeyCheckRequired. It checks nothing else: Check comes
 // first.
 func (s *Session) CheckRecentPasskey(now time.Time) error {
 	if s.PasskeyCheckedAt.IsZero() || !now.Before(s.PasskeyCheckedAt.Add(PasskeyCheckWindow)) {

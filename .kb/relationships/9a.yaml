@@ -335,20 +335,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2c9cb17c9859
-  - type: implements
-    from: SYM-identity-app-owner-auth-create-enrollment-link
-    to: REQ-identity-enrollment-code
-    created_at: 2026-10-28T19:37:27.362Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-90f9c936b341
-  - type: covered_by
-    from: SYM-identity-app-owner-auth-create-enrollment-link
-    to: TEST-identity-auth-app
-    created_at: 2026-10-28T19:37:27.388Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f4e5acb5be42
   - type: executable_for
     from: SYM-views-test-helper-rng
     to: TEST-views-performance-properties
@@ -1441,3 +1427,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3e05b83a8545
+  - type: specified_by
+    from: REQ-decision-d183-4-first-passkey-and-recovery-by-cli
+    to: SCEN-e2e-first-passkey-localhost
+    created_at: 2026-12-23T20:33:42.263Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38e3171c2e6e

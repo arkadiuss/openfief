@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d183-2-a-link-needs-a-signature",
+  "sourceFile": "internal/identity/app/enrollment.go",
+  "symbol": "Auth.startCeremony",
+  "verdict": "keeps",
+  "note": "Still stores the ceremony before the browser gets the options. Merged as the enrollment branch has it, next to approvals. Agent's review, not shown to the author.",
+  "statementHash": "sha256:dace1380c3f6fcdb95a0dbbd190edfa18de7b953535ac7e7a84102edad886c29",
+  "codeHash": "sha256:6e7951ac7beb03d2ccb239acd364fb6753a8155f164211b2b9db65400a9ffce1",
+  "startLine": 506,
+  "endLine": 511,
+  "recordedAt": "2026-12-24T00:34:20.994Z"
+}

@@ -2,6 +2,7 @@ package app_test
 
 import (
 	"context"
+	"sync"
 	"testing"
 	"time"
 
@@ -105,8 +106,10 @@ func TestSlowCommitIsWaitedFor(t *testing.T) {
 	id := f.request(t, item)
 	k.take = takes(item)
 	proof := f.sign(t, id)
-	release := make(chan struct{})
-	f.store.beforeCommit = func() { <-release }
+	held := make(chan struct{})
+	release := sync.OnceFunc(func() { close(held) })
+	defer release()
+	f.store.beforeCommit = func() { <-held }
 	finished := make(chan error, 1)
 	go func() {
 		got, err := f.finish(t, proof)
@@ -117,9 +120,9 @@ func TestSlowCommitIsWaitedFor(t *testing.T) {
 	}()
 	select {
 	case err := <-finished:
-		t.Errorf("FinishApproval answered %v before the commit", err)
+		t.Fatalf("FinishApproval answered %v before the commit", err)
 	case <-time.After(2 * time.Second): // past the taker's limit and its grace
 	}
-	close(release)
+	release()
 	must(t, "FinishApproval", <-finished)
 }

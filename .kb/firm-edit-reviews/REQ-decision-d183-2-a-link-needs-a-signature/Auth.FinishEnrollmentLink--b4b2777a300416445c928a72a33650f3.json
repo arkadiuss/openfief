@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d183-2-a-link-needs-a-signature",
+  "sourceFile": "internal/identity/app/enrollment.go",
+  "symbol": "Auth.FinishEnrollmentLink",
+  "verdict": "keeps",
+  "note": "Issues the link only after a signature of that link's challenge, and now only while the signing passkey and the session still stand. Agent's review, not shown to the author.",
+  "statementHash": "sha256:dace1380c3f6fcdb95a0dbbd190edfa18de7b953535ac7e7a84102edad886c29",
+  "codeHash": "sha256:b0a05d0e4423a78a16ba722f2094d8537337417a7bc862451b66362a9f1191d6",
+  "startLine": 257,
+  "endLine": 302,
+  "recordedAt": "2026-12-24T00:34:20.994Z"
+}

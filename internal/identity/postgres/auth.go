@@ -172,6 +172,37 @@ func (s *Store) DeletePasskey(ctx context.Context, id []byte, at time.Time) erro
 	return nil
 }
 
+// SaveAddedPasskey stores the record that the owner got a new passkey.
+func (s *Store) SaveAddedPasskey(ctx context.Context, a *identity.AddedPasskey) error {
+	_, err := s.db(ctx).Exec(ctx, `INSERT INTO identity.added_passkeys (id, credential_id, name, rp_id, way, added_at)
+		VALUES ($1, $2, $3, $4, $5, $6)`, a.ID, a.CredentialID, a.Name, a.Host, string(a.Way), a.AddedAt)
+	if err != nil {
+		return fmt.Errorf("storing the record of an added passkey: %w", err)
+	}
+	return nil
+}
+
+// AddedPasskeys returns the record of every passkey the owner got, oldest
+// first, also of passkeys removed since.
+func (s *Store) AddedPasskeys(ctx context.Context) ([]identity.AddedPasskey, error) {
+	rows, err := s.db(ctx).Query(ctx, `SELECT id, credential_id, name, rp_id, way, added_at FROM identity.added_passkeys ORDER BY added_at, id`)
+	if err != nil {
+		return nil, fmt.Errorf("listing the records of added passkeys: %w", err)
+	}
+	out, err := pgx.CollectRows(rows, func(row pgx.CollectableRow) (identity.AddedPasskey, error) {
+		var a identity.AddedPasskey
+		if scanErr := row.Scan(&a.ID, &a.CredentialID, &a.Name, &a.Host, &a.Way, &a.AddedAt); scanErr != nil {
+			return identity.AddedPasskey{}, fmt.Errorf("scanning the record of an added passkey: %w", scanErr)
+		}
+		a.AddedAt = a.AddedAt.UTC()
+		return a, a.Way.Validate()
+	})
+	if err != nil {
+		return nil, fmt.Errorf("listing the records of added passkeys: %w", err)
+	}
+	return out, nil
+}
+
 // SaveCeremony stores a ceremony, deleting those expired at its start.
 func (s *Store) SaveCeremony(ctx context.Context, c *identity.Ceremony) error {
 	var code, session *string
@@ -257,8 +288,12 @@ func (s *Store) SaveEnrollmentCode(ctx context.Context, c *identity.EnrollmentCo
 			grants = append(grants, inviteTarget{Kind: string(t.Kind), ID: t.ID})
 		}
 	}
-	_, err := s.db(ctx).Exec(ctx, `INSERT INTO identity.enrollment_codes (id, origin, key_sha256, created_at, expires_at, viewer_name, viewer_grants)
-		VALUES ($1, $2, $3, $4, $5, $6, $7)`, string(c.ID), c.Origin.String(), keyHash, c.CreatedAt, c.ExpiresAt, name, grants)
+	var issuedBy *string
+	if c.IssuedBy != "" {
+		issuedBy = (*string)(&c.IssuedBy)
+	}
+	_, err := s.db(ctx).Exec(ctx, `INSERT INTO identity.enrollment_codes (id, origin, key_sha256, created_at, expires_at, viewer_name, viewer_grants, issued_by)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`, string(c.ID), c.Origin.String(), keyHash, c.CreatedAt, c.ExpiresAt, name, grants, issuedBy)
 	if err != nil {
 		return fmt.Errorf("storing enrollment code %s: %w", c.ID, err)
 	}
@@ -276,9 +311,10 @@ func (s *Store) EnrollmentCode(ctx context.Context, id identity.EnrollmentCodeID
 		cancelled *time.Time
 		name      *string
 		grants    []inviteTarget
+		issuedBy  *string
 	)
-	err := s.db(ctx).QueryRow(ctx, `SELECT id, origin, key_sha256, created_at, expires_at, used_at, cancelled_at, viewer_name, viewer_grants
-		FROM identity.enrollment_codes WHERE id = $1`, string(id)).Scan(&c.ID, &origin, &hash, &c.CreatedAt, &c.ExpiresAt, &used, &cancelled, &name, &grants)
+	err := s.db(ctx).QueryRow(ctx, `SELECT id, origin, key_sha256, created_at, expires_at, used_at, cancelled_at, viewer_name, viewer_grants, issued_by
+		FROM identity.enrollment_codes WHERE id = $1`, string(id)).Scan(&c.ID, &origin, &hash, &c.CreatedAt, &c.ExpiresAt, &used, &cancelled, &name, &grants, &issuedBy)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return identity.EnrollmentCode{}, nil, fmt.Errorf("%w: %s", app.ErrUnknownEnrollmentCode, id)
 	}
@@ -297,6 +333,9 @@ func (s *Store) EnrollmentCode(ctx context.Context, id identity.EnrollmentCodeID
 	}
 	if name != nil {
 		c.Viewer = viewerInvite(*name, grants)
+	}
+	if issuedBy != nil {
+		c.IssuedBy = identity.ActorKind(*issuedBy)
 	}
 	return c, hash, nil
 }

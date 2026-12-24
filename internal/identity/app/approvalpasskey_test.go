@@ -23,7 +23,7 @@ func TestRemovedPasskeyTakesItsUnusedApprovals(t *testing.T) {
 	f.approve(t, unused)
 	f.approve(t, used)
 	f.wantUse(t, "one before the removal", used, changeItem("subject-2", "b"), nil)
-	second, _, err := f.register(t, local, app.RegistrationGrant{SessionToken: f.token})
+	second, _, err := f.addPasskey(t, f.token)
 	must(t, "adding a passkey", err)
 	session, err := f.login(t, second, local)
 	must(t, "signing in with it", err)

@@ -7,7 +7,6 @@ import (
 	"errors"
 	"fmt"
 	"slices"
-	"strconv"
 	"strings"
 	"time"
 	"unicode"
@@ -36,18 +35,10 @@ var (
 )
 
 const (
-	// ApprovalNonceBytes is the length of the random nonce of one signing.
-	ApprovalNonceBytes = 32
 	// MaxApprovalContent is the most bytes of content a request holds.
 	MaxApprovalContent = 64 << 10
 	// maxApprovalNameLen is the longest kind, and the longest content format.
 	maxApprovalNameLen = 64
-	// decimal is the base a challenge's encoding writes numbers in.
-	decimal = 10
-	// approvalChallengeV1 names the encoding a challenge is the hash of. An
-	// encoding never changes once approvals are signed with it: a new one gets
-	// a new name.
-	approvalChallengeV1 = "openfief.approval.v1"
 	// approvalShownV1 names the encoding of what a page showed the owner
 	// (ShownDigest).
 	approvalShownV1 = "openfief.approval.shown.v1"
@@ -228,16 +219,16 @@ func (c ApprovalCursor) Compare(other ApprovalCursor) int {
 // and nonce, random bytes the core makes each time a signing begins, makes it
 // good for that signing alone.
 func (r *ApprovalRequest) Challenge(nonce []byte) ([]byte, error) {
-	if len(nonce) != ApprovalNonceBytes {
-		return nil, fmt.Errorf("%w: want a %d-byte nonce", ErrInvalidApproval, ApprovalNonceBytes)
-	}
 	if err := r.Validate(); err != nil {
 		return nil, err
 	}
 	content := r.Item.Content.Hash()
-	sum := hashParts([]byte(approvalChallengeV1), []byte(r.ID), []byte(r.Item.Kind), []byte(r.Item.Subject), []byte(r.Item.Content.Format),
-		content[:], micros(r.RequestedAt), micros(r.ExpiresAt), nonce)
-	return sum[:], nil
+	challenge, err := signingChallenge(approvalChallengeV1, nonce, []byte(r.ID), []byte(r.Item.Kind), []byte(r.Item.Subject),
+		[]byte(r.Item.Content.Format), content[:], signedTime(r.RequestedAt), signedTime(r.ExpiresAt))
+	if err != nil {
+		return nil, fmt.Errorf("%w: %w", ErrInvalidApproval, err)
+	}
+	return challenge, nil
 }
 
 // ShownDigest returns what a page that shows the owner r, and nothing else,
@@ -249,22 +240,8 @@ func (r *ApprovalRequest) Challenge(nonce []byte) ([]byte, error) {
 func (r *ApprovalRequest) ShownDigest() [sha256.Size]byte {
 	content := r.Item.Content.Hash()
 	return hashParts([]byte(approvalShownV1), []byte(r.ID), []byte(r.Item.Kind), []byte(r.Item.Subject), []byte(r.Item.Content.Format),
-		content[:], micros(r.ExpiresAt))
+		content[:], signedTime(r.ExpiresAt))
 }
-
-// hashParts returns the SHA-256 of parts, each written as its length in decimal,
-// a colon and its bytes.
-func hashParts(parts ...[]byte) [sha256.Size]byte {
-	var b []byte
-	for _, part := range parts {
-		b = append(strconv.AppendInt(b, int64(len(part)), decimal), ':')
-		b = append(b, part...)
-	}
-	return sha256.Sum256(b)
-}
-
-// micros returns t as the decimal microseconds since 1970.
-func micros(t time.Time) []byte { return strconv.AppendInt(nil, t.UnixMicro(), decimal) }
 
 // ApprovalSignature is the evidence of an approval: the owner's passkey
 // assertion with all that checking it again takes, without the browser and
@@ -287,7 +264,7 @@ type ApprovalSignature struct {
 // Validate returns nil when no part of s is missing. It doesn't check the
 // signature, which takes a WebAuthn library (identity/webauthn.VerifyApproval).
 func (s *ApprovalSignature) Validate() error {
-	if len(s.Nonce) != ApprovalNonceBytes || s.Origin.IsZero() {
+	if len(s.Nonce) != SigningNonceBytes || s.Origin.IsZero() {
 		return fmt.Errorf("%w: a signature has a nonce and an origin", ErrInvalidApproval)
 	}
 	for _, part := range [][]byte{s.CredentialID, s.PublicKey, s.AuthenticatorData, s.ClientDataJSON, s.Signature} {

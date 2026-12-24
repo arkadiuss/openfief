@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/connectapi/handler.go",
   "symbol": "toConnectError",
   "verdict": "keeps",
-  "note": "It only gives one more error, a taker out of time, the unavailable code; who may call the services is checked elsewhere and is unchanged. Agent's review, not shown to the author.",
+  "note": "The merge keeps both branches' error mappings; which callers are admitted is not touched. Agent's review, not shown to the author.",
   "statementHash": "sha256:75671b5881e24a5c11f41d32b87d734f7eba81c9d338fe623bba825e9ddaf38d",
-  "codeHash": "sha256:e78f6a3ec4b7b598d5b2c81e626a324b4475afb2b64c06d4fee3605d8f404c86",
+  "codeHash": "sha256:c6a871d6b78bb9e9922f1334f868fe79d4d37c3d1d1d88448dfc1c1c8b6714ec",
   "startLine": 147,
-  "endLine": 178,
-  "recordedAt": "2026-12-23T23:47:48.412Z"
+  "endLine": 182,
+  "recordedAt": "2026-12-24T00:34:20.994Z"
 }

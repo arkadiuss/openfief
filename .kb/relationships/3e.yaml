@@ -1119,3 +1119,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3321b67b8226
+  - type: covered_by
+    from: SYM-enrolsig-cmd-core-attention-newpasskeys
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:36:22.667Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93b2c36255ca
+  - type: implements
+    from: SYM-enrolsig-cmd-core-attention-newpasskeys
+    to: REQ-attention-new-passkey-notice
+    created_at: 2026-12-23T20:36:22.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4f52853f511
+  - type: implements
+    from: SYM-enrolsig-cmd-core-attention-newpasskeys
+    to: REQ-decision-d183-5-new-passkey-is-an-attention-item
+    created_at: 2026-12-23T20:36:22.852Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20c19f285d0f
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-addedpasskey-addedpasskey
+    to: TEST-identity-signature-domain
+    created_at: 2026-12-23T20:39:37.435Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc2fe8606b2d
+  - type: implements
+    from: SYM-enrolsig-internal-identity-addedpasskey-addedpasskey
+    to: REQ-attention-new-passkey-notice
+    created_at: 2026-12-23T20:39:37.451Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67d950e3d2ff
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishpasskeyenrollmentresponse-protomessage
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:01:35.957Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd9215c91bb0
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishpasskeyenrollmentresponse-protomessage
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:01:35.972Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9f31224e182
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkrequest-gettargetorigin
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:03:22.321Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d3d5fe9295b
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkrequest-gettargetorigin
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:03:22.347Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35cf53eea953

@@ -529,7 +529,7 @@ func TestFinishApprovalRefuses(t *testing.T) {
 		}},
 		{name: "a passkey removed meanwhile", want: app.ErrAuthenticationFailed, audited: true, do: func(t *testing.T, f *approvalFixture, id identity.ApprovalID) app.Proof {
 			t.Helper()
-			second, _, err := f.register(t, local, app.RegistrationGrant{SessionToken: f.token})
+			second, _, err := f.addPasskey(t, f.token)
 			if err != nil {
 				t.Fatalf("adding a passkey: %v", err)
 			}

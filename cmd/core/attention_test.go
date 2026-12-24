@@ -39,6 +39,7 @@ func attentionClient(srv *httptest.Server, token string) attentionAPI {
 func TestAttentionService(t *testing.T) {
 	t.Parallel()
 	oc := ownerSession(t)
+	const noSuchItem = 1 << 40
 	tests := []struct {
 		name, caller, session string
 		want                  connect.Code
@@ -49,7 +50,7 @@ func TestAttentionService(t *testing.T) {
 	}
 	for _, tt := range tests {
 		_, err := attentionClient(oc.srv, tt.caller).AcknowledgeAttentionItem(t.Context(), connect.NewRequest(&attentionv1.AcknowledgeAttentionItemRequest{
-			Origin: localUI, SessionToken: tt.session, ItemId: 1,
+			Origin: localUI, SessionToken: tt.session, ItemId: noSuchItem,
 		}))
 		if connect.CodeOf(err) != tt.want {
 			t.Errorf("%s: AcknowledgeAttentionItem = %v, want %s", tt.name, err, tt.want)
@@ -57,15 +58,17 @@ func TestAttentionService(t *testing.T) {
 	}
 }
 
-// checkUnmappedItem fails t unless got lists one open item, the unmapped
-// broker account, raised once, named by its instance alone: the read API
-// never serves a broker account number (D-121, D-137).
+// checkUnmappedItem fails t unless got lists one open item besides the notice
+// of the passkey the test signed in with: the unmapped broker account, raised
+// once, named by its instance alone, since the read API never serves a broker
+// account number (D-121, D-137).
 func checkUnmappedItem(t *testing.T, got *viewsv1.ListAttentionItemsResponse) {
 	t.Helper()
-	if len(got.GetItems()) != 1 || got.GetOpen() != 1 {
-		t.Fatalf("GET /v1/attention-items = %v, want one open item", got)
+	others := besidesOwnPasskey(t, got)
+	if len(others.items) != 1 || others.open != 1 {
+		t.Fatalf("GET /v1/attention-items = %v, want one open item besides the passkey's notice", got)
 	}
-	it := got.GetItems()[0]
+	it := others.items[0]
 	if it.GetKind() != "broker-account-unmapped" || it.GetSubject() != "flex-main" || len(it.GetHistory()) != 1 {
 		t.Errorf("item = %v, want the unmapped broker account, raised once", it)
 	}

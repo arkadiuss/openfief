@@ -469,7 +469,7 @@ func (w *approvalWorld) signBesideTheCore(t *testing.T, id identity.ApprovalID) 
 	if err != nil {
 		t.Fatalf("Approval: %v", err)
 	}
-	c, nonce, person := webauthn.New("OpenFief"), make([]byte, identity.ApprovalNonceBytes), identity.OwnerPerson(&owner)
+	c, nonce, person := webauthn.New("OpenFief"), make([]byte, identity.SigningNonceBytes), identity.OwnerPerson(&owner)
 	options, err := c.BeginApproval(localOrigin(t), keys, &stored.Request, nonce)
 	if err != nil {
 		t.Fatalf("BeginApproval: %v", err)

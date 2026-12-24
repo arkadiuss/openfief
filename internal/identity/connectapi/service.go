@@ -181,14 +181,10 @@ func (s *authService) RevokeScriptToken(ctx context.Context, req *connect.Reques
 	return connect.NewResponse(&identityv1.RevokeScriptTokenResponse{}), nil
 }
 
-// CreateEnrollmentLink issues a one-time enrollment link.
+// CreateEnrollmentLink refuses: a link needs a signature (D-183), which
+// BeginEnrollmentLink asks for.
 func (s *authService) CreateEnrollmentLink(ctx context.Context, req *connect.Request[identityv1.CreateEnrollmentLinkRequest]) (*connect.Response[identityv1.CreateEnrollmentLinkResponse], error) {
-	m := req.Msg
-	link, err := s.auth.CreateEnrollmentLink(ctx, m.GetOrigin(), m.GetSessionToken(), m.GetTargetOrigin(), m.GetTtl().AsDuration())
-	if err != nil {
-		return nil, s.fail(ctx, err)
-	}
-	return connect.NewResponse(&identityv1.CreateEnrollmentLinkResponse{Url: link.URL, ExpiresAt: timestamppb.New(link.ExpiresAt)}), nil
+	return nil, s.fail(ctx, s.auth.RefuseUnsignedLink(ctx, req.Msg.GetOrigin(), req.Msg.GetSessionToken()))
 }
 
 // BeginPasskeyCheck starts a passkey check in the session (D-183).

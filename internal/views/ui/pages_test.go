@@ -194,6 +194,9 @@ func TestReadScopeHidesOwnerActions(t *testing.T) {
 		form("/access/tokens/fedcba9876543210/grants", "grant=household%3Ahome"),
 		form("/access/plugins/ghostfolio/grants", "grant=household%3Ahome"),
 		form("/settings/enrollment-links", ""),
+		form("/settings/enrollment-links/issue", ""),
+		form("/access/invites/issue", ""),
+		request(http.MethodPost, "/settings/passkeys/begin", `{}`),
 	} {
 		rec = h.serve(t, withSession(r, demoSession))
 		wantStatus(t, rec, http.StatusForbidden)

@@ -1609,3 +1609,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-06d7588d4eec
+  - type: specified_by
+    from: REQ-decision-d183-2-enrolling-needs-a-signature
+    to: SCEN-identity-add-passkey-signed
+    created_at: 2026-12-23T20:33:31.289Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71be3c1011bd
+  - type: supersedes
+    from: REQ-decision-d183-2-enrolling-needs-a-signature
+    to: REQ-identity-protected-actions-recent-passkey-check
+    created_at: 2026-12-23T20:33:31.447Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4b84d569b46

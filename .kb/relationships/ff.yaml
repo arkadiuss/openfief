@@ -1504,3 +1504,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-71e476f6cb2b
+  - type: covered_by
+    from: SYM-enrolsig-cmd-core-attention-passkeywaytext
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:36:41.907Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb2463bf5632
+  - type: implements
+    from: SYM-enrolsig-cmd-core-attention-passkeywaytext
+    to: REQ-attention-new-passkey-notice
+    created_at: 2026-12-23T20:36:41.967Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b355b7431be
+  - type: implements
+    from: SYM-enrolsig-cmd-core-attention-passkeywaytext
+    to: REQ-decision-d183-5-new-passkey-is-an-attention-item
+    created_at: 2026-12-23T20:36:42.018Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d5c24e4078a

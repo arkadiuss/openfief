@@ -38,7 +38,7 @@ func approvalRequest(t *testing.T, edit func(*identity.ApprovalRequest)) *identi
 	return &r
 }
 
-func approvalNonce() []byte { return bytes.Repeat([]byte{9}, identity.ApprovalNonceBytes) }
+func approvalNonce() []byte { return bytes.Repeat([]byte{9}, identity.SigningNonceBytes) }
 
 // signer is an owner with a passkey on approvalOrigin.
 type signer struct {

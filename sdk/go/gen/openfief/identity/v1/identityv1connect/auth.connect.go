@@ -32,13 +32,20 @@
 //   UNAUTHENTICATED: the view plugin drops its cookie and shows the login.
 //   A read-scoped session calling an owner-only method fails with
 //   PERMISSION_DENIED.
-// - Enrolling or removing a passkey, issuing an enrollment link and
-//   creating a script token also need a passkey check made in the same
-//   session within the last five minutes (D-183): logging in with a passkey
-//   counts, and so does BeginPasskeyCheck then FinishPasskeyCheck. Without
-//   one they fail with FAILED_PRECONDITION and a PasskeyCheckRequired error
-//   detail: the view plugin asks the owner to confirm with their passkey,
-//   runs the check and asks again.
+// - Removing a passkey and creating a script token also need a passkey check
+//   made in the same session within the last five minutes (D-183): logging in
+//   with a passkey counts, and so does BeginPasskeyCheck then
+//   FinishPasskeyCheck. Without one they fail with FAILED_PRECONDITION and a
+//   PasskeyCheckRequired error detail: the view plugin asks the owner to
+//   confirm with their passkey, runs the check and asks again.
+// - Adding a passkey of the owner's and issuing an enrollment link, a viewer's
+//   included, need more (D-183): a signature by a passkey the owner already
+//   has on origin's host, the user verified, over a challenge made from exactly
+//   that new passkey or link, the session and a random nonce. The core keeps
+//   what is signed between the steps, so the finishing call carries the
+//   signature alone. A signature is good once, for five minutes, in the session
+//   that began it, and is no passkey check. Without one, a passkey or a link is
+//   never made; only the command line's one-time link needs none.
 // - WebAuthn options and credentials travel as JSON text in the WebAuthn
 //   Level 3 JSON forms, so the browser uses
 //   PublicKeyCredential.parseCreationOptionsFromJSON,
@@ -154,6 +161,21 @@ const (
 	// AuthServiceRevokePersonProcedure is the fully-qualified name of the AuthService's RevokePerson
 	// RPC.
 	AuthServiceRevokePersonProcedure = "/openfief.identity.v1.AuthService/RevokePerson"
+	// AuthServiceBeginPasskeyEnrollmentProcedure is the fully-qualified name of the AuthService's
+	// BeginPasskeyEnrollment RPC.
+	AuthServiceBeginPasskeyEnrollmentProcedure = "/openfief.identity.v1.AuthService/BeginPasskeyEnrollment"
+	// AuthServiceSignPasskeyEnrollmentProcedure is the fully-qualified name of the AuthService's
+	// SignPasskeyEnrollment RPC.
+	AuthServiceSignPasskeyEnrollmentProcedure = "/openfief.identity.v1.AuthService/SignPasskeyEnrollment"
+	// AuthServiceFinishPasskeyEnrollmentProcedure is the fully-qualified name of the AuthService's
+	// FinishPasskeyEnrollment RPC.
+	AuthServiceFinishPasskeyEnrollmentProcedure = "/openfief.identity.v1.AuthService/FinishPasskeyEnrollment"
+	// AuthServiceBeginEnrollmentLinkProcedure is the fully-qualified name of the AuthService's
+	// BeginEnrollmentLink RPC.
+	AuthServiceBeginEnrollmentLinkProcedure = "/openfief.identity.v1.AuthService/BeginEnrollmentLink"
+	// AuthServiceFinishEnrollmentLinkProcedure is the fully-qualified name of the AuthService's
+	// FinishEnrollmentLink RPC.
+	AuthServiceFinishEnrollmentLinkProcedure = "/openfief.identity.v1.AuthService/FinishEnrollmentLink"
 )
 
 // AuthServiceClient is a client for the openfief.identity.v1.AuthService service.
@@ -161,14 +183,14 @@ type AuthServiceClient interface {
 	// GetLoginMethods says which ways in the login page can offer at origin.
 	// It needs no session.
 	GetLoginMethods(context.Context, *connect.Request[v1.GetLoginMethodsRequest]) (*connect.Response[v1.GetLoginMethodsResponse], error)
-	// BeginRegistration starts creating a passkey on origin's host. It needs
-	// either a valid one-time enrollment code issued for origin (D-60) or an
-	// owner-scoped session issued on origin's host with a recent passkey
-	// check (D-183).
+	// BeginRegistration starts creating a passkey on origin's host with a valid
+	// one-time enrollment code issued for origin (D-60). With a session it always
+	// fails with FAILED_PRECONDITION: a session adds a passkey with
+	// BeginPasskeyEnrollment (D-183).
 	BeginRegistration(context.Context, *connect.Request[v1.BeginRegistrationRequest]) (*connect.Response[v1.BeginRegistrationResponse], error)
 	// FinishRegistration verifies the new credential and stores the passkey.
-	// A registration begun with an enrollment code uses the code up and also
-	// logs the owner in: the response carries a new owner-scoped session.
+	// It uses the enrollment code up and also logs the person in: the response
+	// carries a new session.
 	FinishRegistration(context.Context, *connect.Request[v1.FinishRegistrationRequest]) (*connect.Response[v1.FinishRegistrationResponse], error)
 	// BeginLogin starts a passkey login on origin's host. It needs no session.
 	BeginLogin(context.Context, *connect.Request[v1.BeginLoginRequest]) (*connect.Response[v1.BeginLoginResponse], error)
@@ -205,17 +227,18 @@ type AuthServiceClient interface {
 	ListScriptTokens(context.Context, *connect.Request[v1.ListScriptTokensRequest]) (*connect.Response[v1.ListScriptTokensResponse], error)
 	// RevokeScriptToken revokes a script token. Owner scope.
 	RevokeScriptToken(context.Context, *connect.Request[v1.RevokeScriptTokenRequest]) (*connect.Response[v1.RevokeScriptTokenResponse], error)
-	// CreateEnrollmentLink issues a one-time link for creating a passkey on
-	// another allowed origin, such as the owner's own Ingress host (D-60).
-	// Owner scope, with a recent passkey check (D-183).
+	// CreateEnrollmentLink issued a link with a session and a passkey check
+	// alone. It now always fails with FAILED_PRECONDITION, with a message for the
+	// owner, so a view plugin from before D-183's signature issues none: use
+	// BeginEnrollmentLink and FinishEnrollmentLink.
 	CreateEnrollmentLink(context.Context, *connect.Request[v1.CreateEnrollmentLinkRequest]) (*connect.Response[v1.CreateEnrollmentLinkResponse], error)
 	// BeginPasskeyCheck starts a passkey check in the session: an assertion
 	// like a login's, against the passkeys of origin's host (D-183). Owner
 	// scope.
 	BeginPasskeyCheck(context.Context, *connect.Request[v1.BeginPasskeyCheckRequest]) (*connect.Response[v1.BeginPasskeyCheckResponse], error)
 	// FinishPasskeyCheck verifies the assertion and records the check on the
-	// session, which may then enroll or remove a passkey, issue an enrollment
-	// link and create a script token for five minutes. Owner scope.
+	// session, which may then remove a passkey and create a script token for
+	// five minutes. Owner scope.
 	FinishPasskeyCheck(context.Context, *connect.Request[v1.FinishPasskeyCheckRequest]) (*connect.Response[v1.FinishPasskeyCheckResponse], error)
 	// SignOutEverywhere revokes every session, on every host and of either
 	// scope, the caller's own included (D-183), and takes back the approvals the
@@ -262,15 +285,9 @@ type AuthServiceClient interface {
 	// which reads with the signed-in person's session. UNAVAILABLE when the core
 	// can't read the installed plugins now. Owner scope only.
 	ListViewPlugins(context.Context, *connect.Request[v1.ListViewPluginsRequest]) (*connect.Response[v1.ListViewPluginsResponse], error)
-	// InviteViewer issues a one-time, expiring link for a new viewer (D-65,
-	// D-210): the name the owner calls them and the grants they start with are
-	// chosen here and kept with the link. Whoever opens it enrolls their own
-	// passkey through BeginRegistration and FinishRegistration, which creates
-	// the person, binds the passkey, makes the grants and signs them in with a
-	// read session; the link is then spent. Every grant target must exist
-	// (NOT_FOUND). The link is audited when issued, when used (with the person
-	// and the passkey created) and when an expired or spent one is refused.
-	// Owner scope, with a recent passkey check (D-183).
+	// InviteViewer issued a viewer's link with a session and a passkey check
+	// alone. Like CreateEnrollmentLink it now always fails with
+	// FAILED_PRECONDITION: use BeginEnrollmentLink with a viewer.
 	InviteViewer(context.Context, *connect.Request[v1.InviteViewerRequest]) (*connect.Response[v1.InviteViewerResponse], error)
 	// ListInvites returns the viewer invitations still pending, oldest first:
 	// not used, not cancelled and not expired, each with the name and grants the
@@ -293,6 +310,34 @@ type AuthServiceClient interface {
 	// already revoked is NOT_FOUND; the owner can't be revoked (INVALID_ARGUMENT).
 	// Owner scope only; it only takes access away, so it needs no passkey check.
 	RevokePerson(context.Context, *connect.Request[v1.RevokePersonRequest]) (*connect.Response[v1.RevokePersonResponse], error)
+	// BeginPasskeyEnrollment starts adding another passkey of the owner's on
+	// origin's host: the options create it in the browser, and
+	// SignPasskeyEnrollment takes it. FAILED_PRECONDITION when the owner has no
+	// passkey on that host to sign with. Owner scope.
+	BeginPasskeyEnrollment(context.Context, *connect.Request[v1.BeginPasskeyEnrollmentRequest]) (*connect.Response[v1.BeginPasskeyEnrollmentResponse], error)
+	// SignPasskeyEnrollment verifies the new passkey, keeps it aside, unable to
+	// sign anything in, and starts its signature by a passkey the owner already
+	// has: the options ask for one over exactly its credential ID, public key,
+	// host and name, in this session (D-183). Owner scope.
+	SignPasskeyEnrollment(context.Context, *connect.Request[v1.SignPasskeyEnrollmentRequest]) (*connect.Response[v1.SignPasskeyEnrollmentResponse], error)
+	// FinishPasskeyEnrollment verifies the signature and stores the passkey kept
+	// aside, with an audit entry and an attention item that announces it (D-130).
+	// A signature that doesn't verify stores nothing: begin again. Owner scope.
+	FinishPasskeyEnrollment(context.Context, *connect.Request[v1.FinishPasskeyEnrollmentRequest]) (*connect.Response[v1.FinishPasskeyEnrollmentResponse], error)
+	// BeginEnrollmentLink starts issuing a one-time, expiring link for creating a
+	// passkey: one of the owner's on another allowed origin, such as their own
+	// Ingress host (D-60), or with viewer a new viewer's (D-65, D-210), whose
+	// name and grants are chosen here and kept with the link; every grant target
+	// must exist (NOT_FOUND). The options ask for a signature by a passkey the
+	// owner has on origin's host over exactly that link (D-183). Owner scope.
+	BeginEnrollmentLink(context.Context, *connect.Request[v1.BeginEnrollmentLinkRequest]) (*connect.Response[v1.BeginEnrollmentLinkResponse], error)
+	// FinishEnrollmentLink verifies the signature and issues the link, shown only
+	// here. Whoever opens it creates a passkey through BeginRegistration and
+	// FinishRegistration; a viewer's creates the person, makes the grants and
+	// signs them in with a read session. The link is then spent. It is audited
+	// when issued, when used and when an expired or spent one is refused. Owner
+	// scope.
+	FinishEnrollmentLink(context.Context, *connect.Request[v1.FinishEnrollmentLinkRequest]) (*connect.Response[v1.FinishEnrollmentLinkResponse], error)
 }
 
 // NewAuthServiceClient constructs a client for the openfief.identity.v1.AuthService service. By
@@ -474,39 +519,74 @@ func NewAuthServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 			connect.WithSchema(authServiceMethods.ByName("RevokePerson")),
 			connect.WithClientOptions(opts...),
 		),
+		beginPasskeyEnrollment: connect.NewClient[v1.BeginPasskeyEnrollmentRequest, v1.BeginPasskeyEnrollmentResponse](
+			httpClient,
+			baseURL+AuthServiceBeginPasskeyEnrollmentProcedure,
+			connect.WithSchema(authServiceMethods.ByName("BeginPasskeyEnrollment")),
+			connect.WithClientOptions(opts...),
+		),
+		signPasskeyEnrollment: connect.NewClient[v1.SignPasskeyEnrollmentRequest, v1.SignPasskeyEnrollmentResponse](
+			httpClient,
+			baseURL+AuthServiceSignPasskeyEnrollmentProcedure,
+			connect.WithSchema(authServiceMethods.ByName("SignPasskeyEnrollment")),
+			connect.WithClientOptions(opts...),
+		),
+		finishPasskeyEnrollment: connect.NewClient[v1.FinishPasskeyEnrollmentRequest, v1.FinishPasskeyEnrollmentResponse](
+			httpClient,
+			baseURL+AuthServiceFinishPasskeyEnrollmentProcedure,
+			connect.WithSchema(authServiceMethods.ByName("FinishPasskeyEnrollment")),
+			connect.WithClientOptions(opts...),
+		),
+		beginEnrollmentLink: connect.NewClient[v1.BeginEnrollmentLinkRequest, v1.BeginEnrollmentLinkResponse](
+			httpClient,
+			baseURL+AuthServiceBeginEnrollmentLinkProcedure,
+			connect.WithSchema(authServiceMethods.ByName("BeginEnrollmentLink")),
+			connect.WithClientOptions(opts...),
+		),
+		finishEnrollmentLink: connect.NewClient[v1.FinishEnrollmentLinkRequest, v1.FinishEnrollmentLinkResponse](
+			httpClient,
+			baseURL+AuthServiceFinishEnrollmentLinkProcedure,
+			connect.WithSchema(authServiceMethods.ByName("FinishEnrollmentLink")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
 // authServiceClient implements AuthServiceClient.
 type authServiceClient struct {
-	getLoginMethods      *connect.Client[v1.GetLoginMethodsRequest, v1.GetLoginMethodsResponse]
-	beginRegistration    *connect.Client[v1.BeginRegistrationRequest, v1.BeginRegistrationResponse]
-	finishRegistration   *connect.Client[v1.FinishRegistrationRequest, v1.FinishRegistrationResponse]
-	beginLogin           *connect.Client[v1.BeginLoginRequest, v1.BeginLoginResponse]
-	finishLogin          *connect.Client[v1.FinishLoginRequest, v1.FinishLoginResponse]
-	createDemoSession    *connect.Client[v1.CreateDemoSessionRequest, v1.CreateDemoSessionResponse]
-	logout               *connect.Client[v1.LogoutRequest, v1.LogoutResponse]
-	whoAmI               *connect.Client[v1.WhoAmIRequest, v1.WhoAmIResponse]
-	listPasskeys         *connect.Client[v1.ListPasskeysRequest, v1.ListPasskeysResponse]
-	removePasskey        *connect.Client[v1.RemovePasskeyRequest, v1.RemovePasskeyResponse]
-	createScriptToken    *connect.Client[v1.CreateScriptTokenRequest, v1.CreateScriptTokenResponse]
-	listScriptTokens     *connect.Client[v1.ListScriptTokensRequest, v1.ListScriptTokensResponse]
-	revokeScriptToken    *connect.Client[v1.RevokeScriptTokenRequest, v1.RevokeScriptTokenResponse]
-	createEnrollmentLink *connect.Client[v1.CreateEnrollmentLinkRequest, v1.CreateEnrollmentLinkResponse]
-	beginPasskeyCheck    *connect.Client[v1.BeginPasskeyCheckRequest, v1.BeginPasskeyCheckResponse]
-	finishPasskeyCheck   *connect.Client[v1.FinishPasskeyCheckRequest, v1.FinishPasskeyCheckResponse]
-	signOutEverywhere    *connect.Client[v1.SignOutEverywhereRequest, v1.SignOutEverywhereResponse]
-	listAuditEntries     *connect.Client[v1.ListAuditEntriesRequest, v1.ListAuditEntriesResponse]
-	createGrant          *connect.Client[v1.CreateGrantRequest, v1.CreateGrantResponse]
-	revokeGrant          *connect.Client[v1.RevokeGrantRequest, v1.RevokeGrantResponse]
-	listGrants           *connect.Client[v1.ListGrantsRequest, v1.ListGrantsResponse]
-	updateGrants         *connect.Client[v1.UpdateGrantsRequest, v1.UpdateGrantsResponse]
-	listViewPlugins      *connect.Client[v1.ListViewPluginsRequest, v1.ListViewPluginsResponse]
-	inviteViewer         *connect.Client[v1.InviteViewerRequest, v1.InviteViewerResponse]
-	listInvites          *connect.Client[v1.ListInvitesRequest, v1.ListInvitesResponse]
-	cancelInvite         *connect.Client[v1.CancelInviteRequest, v1.CancelInviteResponse]
-	listPeople           *connect.Client[v1.ListPeopleRequest, v1.ListPeopleResponse]
-	revokePerson         *connect.Client[v1.RevokePersonRequest, v1.RevokePersonResponse]
+	getLoginMethods         *connect.Client[v1.GetLoginMethodsRequest, v1.GetLoginMethodsResponse]
+	beginRegistration       *connect.Client[v1.BeginRegistrationRequest, v1.BeginRegistrationResponse]
+	finishRegistration      *connect.Client[v1.FinishRegistrationRequest, v1.FinishRegistrationResponse]
+	beginLogin              *connect.Client[v1.BeginLoginRequest, v1.BeginLoginResponse]
+	finishLogin             *connect.Client[v1.FinishLoginRequest, v1.FinishLoginResponse]
+	createDemoSession       *connect.Client[v1.CreateDemoSessionRequest, v1.CreateDemoSessionResponse]
+	logout                  *connect.Client[v1.LogoutRequest, v1.LogoutResponse]
+	whoAmI                  *connect.Client[v1.WhoAmIRequest, v1.WhoAmIResponse]
+	listPasskeys            *connect.Client[v1.ListPasskeysRequest, v1.ListPasskeysResponse]
+	removePasskey           *connect.Client[v1.RemovePasskeyRequest, v1.RemovePasskeyResponse]
+	createScriptToken       *connect.Client[v1.CreateScriptTokenRequest, v1.CreateScriptTokenResponse]
+	listScriptTokens        *connect.Client[v1.ListScriptTokensRequest, v1.ListScriptTokensResponse]
+	revokeScriptToken       *connect.Client[v1.RevokeScriptTokenRequest, v1.RevokeScriptTokenResponse]
+	createEnrollmentLink    *connect.Client[v1.CreateEnrollmentLinkRequest, v1.CreateEnrollmentLinkResponse]
+	beginPasskeyCheck       *connect.Client[v1.BeginPasskeyCheckRequest, v1.BeginPasskeyCheckResponse]
+	finishPasskeyCheck      *connect.Client[v1.FinishPasskeyCheckRequest, v1.FinishPasskeyCheckResponse]
+	signOutEverywhere       *connect.Client[v1.SignOutEverywhereRequest, v1.SignOutEverywhereResponse]
+	listAuditEntries        *connect.Client[v1.ListAuditEntriesRequest, v1.ListAuditEntriesResponse]
+	createGrant             *connect.Client[v1.CreateGrantRequest, v1.CreateGrantResponse]
+	revokeGrant             *connect.Client[v1.RevokeGrantRequest, v1.RevokeGrantResponse]
+	listGrants              *connect.Client[v1.ListGrantsRequest, v1.ListGrantsResponse]
+	updateGrants            *connect.Client[v1.UpdateGrantsRequest, v1.UpdateGrantsResponse]
+	listViewPlugins         *connect.Client[v1.ListViewPluginsRequest, v1.ListViewPluginsResponse]
+	inviteViewer            *connect.Client[v1.InviteViewerRequest, v1.InviteViewerResponse]
+	listInvites             *connect.Client[v1.ListInvitesRequest, v1.ListInvitesResponse]
+	cancelInvite            *connect.Client[v1.CancelInviteRequest, v1.CancelInviteResponse]
+	listPeople              *connect.Client[v1.ListPeopleRequest, v1.ListPeopleResponse]
+	revokePerson            *connect.Client[v1.RevokePersonRequest, v1.RevokePersonResponse]
+	beginPasskeyEnrollment  *connect.Client[v1.BeginPasskeyEnrollmentRequest, v1.BeginPasskeyEnrollmentResponse]
+	signPasskeyEnrollment   *connect.Client[v1.SignPasskeyEnrollmentRequest, v1.SignPasskeyEnrollmentResponse]
+	finishPasskeyEnrollment *connect.Client[v1.FinishPasskeyEnrollmentRequest, v1.FinishPasskeyEnrollmentResponse]
+	beginEnrollmentLink     *connect.Client[v1.BeginEnrollmentLinkRequest, v1.BeginEnrollmentLinkResponse]
+	finishEnrollmentLink    *connect.Client[v1.FinishEnrollmentLinkRequest, v1.FinishEnrollmentLinkResponse]
 }
 
 // GetLoginMethods calls openfief.identity.v1.AuthService.GetLoginMethods.
@@ -649,19 +729,44 @@ func (c *authServiceClient) RevokePerson(ctx context.Context, req *connect.Reque
 	return c.revokePerson.CallUnary(ctx, req)
 }
 
+// BeginPasskeyEnrollment calls openfief.identity.v1.AuthService.BeginPasskeyEnrollment.
+func (c *authServiceClient) BeginPasskeyEnrollment(ctx context.Context, req *connect.Request[v1.BeginPasskeyEnrollmentRequest]) (*connect.Response[v1.BeginPasskeyEnrollmentResponse], error) {
+	return c.beginPasskeyEnrollment.CallUnary(ctx, req)
+}
+
+// SignPasskeyEnrollment calls openfief.identity.v1.AuthService.SignPasskeyEnrollment.
+func (c *authServiceClient) SignPasskeyEnrollment(ctx context.Context, req *connect.Request[v1.SignPasskeyEnrollmentRequest]) (*connect.Response[v1.SignPasskeyEnrollmentResponse], error) {
+	return c.signPasskeyEnrollment.CallUnary(ctx, req)
+}
+
+// FinishPasskeyEnrollment calls openfief.identity.v1.AuthService.FinishPasskeyEnrollment.
+func (c *authServiceClient) FinishPasskeyEnrollment(ctx context.Context, req *connect.Request[v1.FinishPasskeyEnrollmentRequest]) (*connect.Response[v1.FinishPasskeyEnrollmentResponse], error) {
+	return c.finishPasskeyEnrollment.CallUnary(ctx, req)
+}
+
+// BeginEnrollmentLink calls openfief.identity.v1.AuthService.BeginEnrollmentLink.
+func (c *authServiceClient) BeginEnrollmentLink(ctx context.Context, req *connect.Request[v1.BeginEnrollmentLinkRequest]) (*connect.Response[v1.BeginEnrollmentLinkResponse], error) {
+	return c.beginEnrollmentLink.CallUnary(ctx, req)
+}
+
+// FinishEnrollmentLink calls openfief.identity.v1.AuthService.FinishEnrollmentLink.
+func (c *authServiceClient) FinishEnrollmentLink(ctx context.Context, req *connect.Request[v1.FinishEnrollmentLinkRequest]) (*connect.Response[v1.FinishEnrollmentLinkResponse], error) {
+	return c.finishEnrollmentLink.CallUnary(ctx, req)
+}
+
 // AuthServiceHandler is an implementation of the openfief.identity.v1.AuthService service.
 type AuthServiceHandler interface {
 	// GetLoginMethods says which ways in the login page can offer at origin.
 	// It needs no session.
 	GetLoginMethods(context.Context, *connect.Request[v1.GetLoginMethodsRequest]) (*connect.Response[v1.GetLoginMethodsResponse], error)
-	// BeginRegistration starts creating a passkey on origin's host. It needs
-	// either a valid one-time enrollment code issued for origin (D-60) or an
-	// owner-scoped session issued on origin's host with a recent passkey
-	// check (D-183).
+	// BeginRegistration starts creating a passkey on origin's host with a valid
+	// one-time enrollment code issued for origin (D-60). With a session it always
+	// fails with FAILED_PRECONDITION: a session adds a passkey with
+	// BeginPasskeyEnrollment (D-183).
 	BeginRegistration(context.Context, *connect.Request[v1.BeginRegistrationRequest]) (*connect.Response[v1.BeginRegistrationResponse], error)
 	// FinishRegistration verifies the new credential and stores the passkey.
-	// A registration begun with an enrollment code uses the code up and also
-	// logs the owner in: the response carries a new owner-scoped session.
+	// It uses the enrollment code up and also logs the person in: the response
+	// carries a new session.
 	FinishRegistration(context.Context, *connect.Request[v1.FinishRegistrationRequest]) (*connect.Response[v1.FinishRegistrationResponse], error)
 	// BeginLogin starts a passkey login on origin's host. It needs no session.
 	BeginLogin(context.Context, *connect.Request[v1.BeginLoginRequest]) (*connect.Response[v1.BeginLoginResponse], error)
@@ -698,17 +803,18 @@ type AuthServiceHandler interface {
 	ListScriptTokens(context.Context, *connect.Request[v1.ListScriptTokensRequest]) (*connect.Response[v1.ListScriptTokensResponse], error)
 	// RevokeScriptToken revokes a script token. Owner scope.
 	RevokeScriptToken(context.Context, *connect.Request[v1.RevokeScriptTokenRequest]) (*connect.Response[v1.RevokeScriptTokenResponse], error)
-	// CreateEnrollmentLink issues a one-time link for creating a passkey on
-	// another allowed origin, such as the owner's own Ingress host (D-60).
-	// Owner scope, with a recent passkey check (D-183).
+	// CreateEnrollmentLink issued a link with a session and a passkey check
+	// alone. It now always fails with FAILED_PRECONDITION, with a message for the
+	// owner, so a view plugin from before D-183's signature issues none: use
+	// BeginEnrollmentLink and FinishEnrollmentLink.
 	CreateEnrollmentLink(context.Context, *connect.Request[v1.CreateEnrollmentLinkRequest]) (*connect.Response[v1.CreateEnrollmentLinkResponse], error)
 	// BeginPasskeyCheck starts a passkey check in the session: an assertion
 	// like a login's, against the passkeys of origin's host (D-183). Owner
 	// scope.
 	BeginPasskeyCheck(context.Context, *connect.Request[v1.BeginPasskeyCheckRequest]) (*connect.Response[v1.BeginPasskeyCheckResponse], error)
 	// FinishPasskeyCheck verifies the assertion and records the check on the
-	// session, which may then enroll or remove a passkey, issue an enrollment
-	// link and create a script token for five minutes. Owner scope.
+	// session, which may then remove a passkey and create a script token for
+	// five minutes. Owner scope.
 	FinishPasskeyCheck(context.Context, *connect.Request[v1.FinishPasskeyCheckRequest]) (*connect.Response[v1.FinishPasskeyCheckResponse], error)
 	// SignOutEverywhere revokes every session, on every host and of either
 	// scope, the caller's own included (D-183), and takes back the approvals the
@@ -755,15 +861,9 @@ type AuthServiceHandler interface {
 	// which reads with the signed-in person's session. UNAVAILABLE when the core
 	// can't read the installed plugins now. Owner scope only.
 	ListViewPlugins(context.Context, *connect.Request[v1.ListViewPluginsRequest]) (*connect.Response[v1.ListViewPluginsResponse], error)
-	// InviteViewer issues a one-time, expiring link for a new viewer (D-65,
-	// D-210): the name the owner calls them and the grants they start with are
-	// chosen here and kept with the link. Whoever opens it enrolls their own
-	// passkey through BeginRegistration and FinishRegistration, which creates
-	// the person, binds the passkey, makes the grants and signs them in with a
-	// read session; the link is then spent. Every grant target must exist
-	// (NOT_FOUND). The link is audited when issued, when used (with the person
-	// and the passkey created) and when an expired or spent one is refused.
-	// Owner scope, with a recent passkey check (D-183).
+	// InviteViewer issued a viewer's link with a session and a passkey check
+	// alone. Like CreateEnrollmentLink it now always fails with
+	// FAILED_PRECONDITION: use BeginEnrollmentLink with a viewer.
 	InviteViewer(context.Context, *connect.Request[v1.InviteViewerRequest]) (*connect.Response[v1.InviteViewerResponse], error)
 	// ListInvites returns the viewer invitations still pending, oldest first:
 	// not used, not cancelled and not expired, each with the name and grants the
@@ -786,6 +886,34 @@ type AuthServiceHandler interface {
 	// already revoked is NOT_FOUND; the owner can't be revoked (INVALID_ARGUMENT).
 	// Owner scope only; it only takes access away, so it needs no passkey check.
 	RevokePerson(context.Context, *connect.Request[v1.RevokePersonRequest]) (*connect.Response[v1.RevokePersonResponse], error)
+	// BeginPasskeyEnrollment starts adding another passkey of the owner's on
+	// origin's host: the options create it in the browser, and
+	// SignPasskeyEnrollment takes it. FAILED_PRECONDITION when the owner has no
+	// passkey on that host to sign with. Owner scope.
+	BeginPasskeyEnrollment(context.Context, *connect.Request[v1.BeginPasskeyEnrollmentRequest]) (*connect.Response[v1.BeginPasskeyEnrollmentResponse], error)
+	// SignPasskeyEnrollment verifies the new passkey, keeps it aside, unable to
+	// sign anything in, and starts its signature by a passkey the owner already
+	// has: the options ask for one over exactly its credential ID, public key,
+	// host and name, in this session (D-183). Owner scope.
+	SignPasskeyEnrollment(context.Context, *connect.Request[v1.SignPasskeyEnrollmentRequest]) (*connect.Response[v1.SignPasskeyEnrollmentResponse], error)
+	// FinishPasskeyEnrollment verifies the signature and stores the passkey kept
+	// aside, with an audit entry and an attention item that announces it (D-130).
+	// A signature that doesn't verify stores nothing: begin again. Owner scope.
+	FinishPasskeyEnrollment(context.Context, *connect.Request[v1.FinishPasskeyEnrollmentRequest]) (*connect.Response[v1.FinishPasskeyEnrollmentResponse], error)
+	// BeginEnrollmentLink starts issuing a one-time, expiring link for creating a
+	// passkey: one of the owner's on another allowed origin, such as their own
+	// Ingress host (D-60), or with viewer a new viewer's (D-65, D-210), whose
+	// name and grants are chosen here and kept with the link; every grant target
+	// must exist (NOT_FOUND). The options ask for a signature by a passkey the
+	// owner has on origin's host over exactly that link (D-183). Owner scope.
+	BeginEnrollmentLink(context.Context, *connect.Request[v1.BeginEnrollmentLinkRequest]) (*connect.Response[v1.BeginEnrollmentLinkResponse], error)
+	// FinishEnrollmentLink verifies the signature and issues the link, shown only
+	// here. Whoever opens it creates a passkey through BeginRegistration and
+	// FinishRegistration; a viewer's creates the person, makes the grants and
+	// signs them in with a read session. The link is then spent. It is audited
+	// when issued, when used and when an expired or spent one is refused. Owner
+	// scope.
+	FinishEnrollmentLink(context.Context, *connect.Request[v1.FinishEnrollmentLinkRequest]) (*connect.Response[v1.FinishEnrollmentLinkResponse], error)
 }
 
 // NewAuthServiceHandler builds an HTTP handler from the service implementation. It returns the path
@@ -963,6 +1091,36 @@ func NewAuthServiceHandler(svc AuthServiceHandler, opts ...connect.HandlerOption
 		connect.WithSchema(authServiceMethods.ByName("RevokePerson")),
 		connect.WithHandlerOptions(opts...),
 	)
+	authServiceBeginPasskeyEnrollmentHandler := connect.NewUnaryHandler(
+		AuthServiceBeginPasskeyEnrollmentProcedure,
+		svc.BeginPasskeyEnrollment,
+		connect.WithSchema(authServiceMethods.ByName("BeginPasskeyEnrollment")),
+		connect.WithHandlerOptions(opts...),
+	)
+	authServiceSignPasskeyEnrollmentHandler := connect.NewUnaryHandler(
+		AuthServiceSignPasskeyEnrollmentProcedure,
+		svc.SignPasskeyEnrollment,
+		connect.WithSchema(authServiceMethods.ByName("SignPasskeyEnrollment")),
+		connect.WithHandlerOptions(opts...),
+	)
+	authServiceFinishPasskeyEnrollmentHandler := connect.NewUnaryHandler(
+		AuthServiceFinishPasskeyEnrollmentProcedure,
+		svc.FinishPasskeyEnrollment,
+		connect.WithSchema(authServiceMethods.ByName("FinishPasskeyEnrollment")),
+		connect.WithHandlerOptions(opts...),
+	)
+	authServiceBeginEnrollmentLinkHandler := connect.NewUnaryHandler(
+		AuthServiceBeginEnrollmentLinkProcedure,
+		svc.BeginEnrollmentLink,
+		connect.WithSchema(authServiceMethods.ByName("BeginEnrollmentLink")),
+		connect.WithHandlerOptions(opts...),
+	)
+	authServiceFinishEnrollmentLinkHandler := connect.NewUnaryHandler(
+		AuthServiceFinishEnrollmentLinkProcedure,
+		svc.FinishEnrollmentLink,
+		connect.WithSchema(authServiceMethods.ByName("FinishEnrollmentLink")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/openfief.identity.v1.AuthService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case AuthServiceGetLoginMethodsProcedure:
@@ -1021,6 +1179,16 @@ func NewAuthServiceHandler(svc AuthServiceHandler, opts ...connect.HandlerOption
 			authServiceListPeopleHandler.ServeHTTP(w, r)
 		case AuthServiceRevokePersonProcedure:
 			authServiceRevokePersonHandler.ServeHTTP(w, r)
+		case AuthServiceBeginPasskeyEnrollmentProcedure:
+			authServiceBeginPasskeyEnrollmentHandler.ServeHTTP(w, r)
+		case AuthServiceSignPasskeyEnrollmentProcedure:
+			authServiceSignPasskeyEnrollmentHandler.ServeHTTP(w, r)
+		case AuthServiceFinishPasskeyEnrollmentProcedure:
+			authServiceFinishPasskeyEnrollmentHandler.ServeHTTP(w, r)
+		case AuthServiceBeginEnrollmentLinkProcedure:
+			authServiceBeginEnrollmentLinkHandler.ServeHTTP(w, r)
+		case AuthServiceFinishEnrollmentLinkProcedure:
+			authServiceFinishEnrollmentLinkHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -1140,4 +1308,24 @@ func (UnimplementedAuthServiceHandler) ListPeople(context.Context, *connect.Requ
 
 func (UnimplementedAuthServiceHandler) RevokePerson(context.Context, *connect.Request[v1.RevokePersonRequest]) (*connect.Response[v1.RevokePersonResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("openfief.identity.v1.AuthService.RevokePerson is not implemented"))
+}
+
+func (UnimplementedAuthServiceHandler) BeginPasskeyEnrollment(context.Context, *connect.Request[v1.BeginPasskeyEnrollmentRequest]) (*connect.Response[v1.BeginPasskeyEnrollmentResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("openfief.identity.v1.AuthService.BeginPasskeyEnrollment is not implemented"))
+}
+
+func (UnimplementedAuthServiceHandler) SignPasskeyEnrollment(context.Context, *connect.Request[v1.SignPasskeyEnrollmentRequest]) (*connect.Response[v1.SignPasskeyEnrollmentResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("openfief.identity.v1.AuthService.SignPasskeyEnrollment is not implemented"))
+}
+
+func (UnimplementedAuthServiceHandler) FinishPasskeyEnrollment(context.Context, *connect.Request[v1.FinishPasskeyEnrollmentRequest]) (*connect.Response[v1.FinishPasskeyEnrollmentResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("openfief.identity.v1.AuthService.FinishPasskeyEnrollment is not implemented"))
+}
+
+func (UnimplementedAuthServiceHandler) BeginEnrollmentLink(context.Context, *connect.Request[v1.BeginEnrollmentLinkRequest]) (*connect.Response[v1.BeginEnrollmentLinkResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("openfief.identity.v1.AuthService.BeginEnrollmentLink is not implemented"))
+}
+
+func (UnimplementedAuthServiceHandler) FinishEnrollmentLink(context.Context, *connect.Request[v1.FinishEnrollmentLinkRequest]) (*connect.Response[v1.FinishEnrollmentLinkResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("openfief.identity.v1.AuthService.FinishEnrollmentLink is not implemented"))
 }

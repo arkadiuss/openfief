@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d183-2-enrolling-needs-a-signature",
+  "sourceFile": "internal/identity/app/enrollment.go",
+  "symbol": "Auth.FinishPasskeyEnrollment",
+  "verdict": "keeps",
+  "note": "Stores the passkey only after a signature of that key's challenge, and now only while the signing passkey and the session still stand. Agent's review, not shown to the author.",
+  "statementHash": "sha256:4b0a7f5f6311fb5ed1d5306b5e92f53d064a62818d237430ce9bb811333c31ea",
+  "codeHash": "sha256:3b51ed2fa2bd4b0c64af4afe140057e0b6b048d9c7308a8a39e0bde5215fc48e",
+  "startLine": 159,
+  "endLine": 193,
+  "recordedAt": "2026-12-24T00:34:20.994Z"
+}

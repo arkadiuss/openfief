@@ -1294,3 +1294,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-df1bea473f47
+  - type: covered_by
+    from: SYM-enrolsig-cmd-core-attention-newpasskeys-newpasskeys
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:36:30.531Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03278b78a3e8
+  - type: implements
+    from: SYM-enrolsig-cmd-core-attention-newpasskeys-newpasskeys
+    to: REQ-attention-new-passkey-notice
+    created_at: 2026-12-23T20:36:30.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69c5734316b8
+  - type: implements
+    from: SYM-enrolsig-cmd-core-attention-newpasskeys-newpasskeys
+    to: REQ-decision-d183-5-new-passkey-is-an-attention-item
+    created_at: 2026-12-23T20:36:30.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b18e3f6ee61d

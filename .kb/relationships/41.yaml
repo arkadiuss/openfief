@@ -1287,3 +1287,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e6091532a645
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-enrollmenttosign
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:40:41.617Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-156899d032f8
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-enrollmenttosign
+    to: REQ-decision-d183-2-enrolling-needs-a-signature
+    created_at: 2026-12-23T20:40:41.643Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-357ba5b85a36
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-enrollmenttosign
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:40:41.663Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa273171b9da
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkrequest-descriptor
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:03:05.575Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7552df370210
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkrequest-descriptor
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:03:05.604Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-375a0857ad03

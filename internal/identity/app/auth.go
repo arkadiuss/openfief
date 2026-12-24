@@ -42,6 +42,16 @@ var (
 	// confirms with their passkey (BeginPasskeyCheck, FinishPasskeyCheck)
 	// and asks again.
 	ErrPasskeyCheckRequired = errors.New("passkey check required")
+	// ErrSignatureRequired reports an owner's passkey or an enrollment link
+	// asked for with a session alone, as a UI from before D-183's signature
+	// does. That page shows the owner this text, so it says what to do.
+	ErrSignatureRequired = errors.New("adding a passkey or making an enrollment link now needs a signature by a passkey you already have: update the OpenFief UI, then try again")
+	// ErrNoPasskeyHere reports something to sign on a host where the owner has
+	// no passkey.
+	ErrNoPasskeyHere = errors.New("you have no passkey on this host to confirm with: open OpenFief on a host where you have one, or use the command line's one-time link")
+	// ErrSignatureRefused reports a signature that does not verify, or not for
+	// exactly this passkey or link: nothing was added, begin again.
+	ErrSignatureRefused = errors.New("your passkey did not confirm this: nothing was added or issued, start again")
 )
 
 // AuthConfig is what the auth use cases are configured with.
@@ -496,15 +506,15 @@ func signedIn(s *identity.Session, got *Authenticated) (identity.Session, error)
 // token on it, which must have had a passkey check within
 // identity.PasskeyCheckWindow (D-183); otherwise the error wraps
 // ErrPasskeyCheckRequired.
-func (a *Auth) recentOwner(ctx context.Context, origin, token string) (identity.Origin, identity.Session, error) {
-	o, s, err := a.sessionOn(ctx, origin, token, identity.SessionScopeOwner)
+func (a *Auth) recentOwner(ctx context.Context, origin, token string) (identity.Session, error) {
+	_, s, err := a.sessionOn(ctx, origin, token, identity.SessionScopeOwner)
 	if err != nil {
-		return identity.Origin{}, identity.Session{}, err
+		return identity.Session{}, err
 	}
 	if err := s.CheckRecentPasskey(a.now().UTC()); err != nil {
-		return identity.Origin{}, identity.Session{}, fmt.Errorf("%w: %w", ErrPasskeyCheckRequired, err)
+		return identity.Session{}, fmt.Errorf("%w: %w", ErrPasskeyCheckRequired, err)
 	}
-	return o, s, nil
+	return s, nil
 }
 
 // sessionOn checks the allowed origin text and the session of token on it

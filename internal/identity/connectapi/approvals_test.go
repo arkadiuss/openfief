@@ -44,6 +44,9 @@ func (s *approvalStore) Approval(_ context.Context, id identity.ApprovalID) (ide
 	return a, nil
 }
 
+// Owner returns an owner with no passkey.
+func (*approvalStore) Owner(context.Context) (identity.Owner, error) { return identity.Owner{}, nil }
+
 func (s *approvalStore) PendingApprovals(_ context.Context, _ time.Time, after identity.ApprovalCursor, limit int) ([]identity.ApprovalSummary, error) {
 	out := make([]identity.ApprovalSummary, 0, limit)
 	for _, id := range []identity.ApprovalID{openID, approvedID} {
@@ -152,7 +155,7 @@ func someSignature(t *testing.T) *identity.ApprovalSignature {
 	}
 	part := []byte{1}
 	return &identity.ApprovalSignature{
-		Nonce: make([]byte, identity.ApprovalNonceBytes), Origin: origin, CredentialID: part, PublicKey: part,
+		Nonce: make([]byte, identity.SigningNonceBytes), Origin: origin, CredentialID: part, PublicKey: part,
 		AuthenticatorData: part, ClientDataJSON: part, Signature: part,
 	}
 }
@@ -247,7 +250,7 @@ func TestApprovalServiceCodes(t *testing.T) {
 		{"something else shown", openID, hash[1:], connect.CodeInvalidArgument},
 		{"a request decided", deniedID, hash[:], connect.CodeFailedPrecondition},
 		{"an unknown request", "00000000000000ff", hash[:], connect.CodeNotFound},
-		{"no passkey on the host", openID, hash[:], connect.CodePermissionDenied},
+		{"no passkey on the host", openID, hash[:], connect.CodeFailedPrecondition},
 	} {
 		_, err := c.BeginApproval(t.Context(), connect.NewRequest(&identityv1.BeginApprovalRequest{Origin: local, SessionToken: c.session, ApprovalId: tt.id, ShownSha256: tt.shown}))
 		wantCode(t, "BeginApproval with "+tt.name, err, tt.want)

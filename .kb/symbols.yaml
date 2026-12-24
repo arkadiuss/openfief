@@ -48652,16 +48652,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-identity-auth-app
-  - id: SYM-identity-app-auth-test-begun
-    title: begun
-    sourceFile: internal/identity/app/auth_test.go
-    status: active
-    origin:
-      kind: agent
-      recorded_at: 2026-10-28T19:34:14.866Z
-    relationships:
-      - type: executable_for
-        target: TEST-identity-auth-app
   - id: SYM-identity-app-auth-test-test-passkeys-per-host
     title: TestPasskeysPerHost
     sourceFile: internal/identity/app/auth_test.go
@@ -49086,19 +49076,6 @@ symbols:
         target: TEST-identity-auth-app
       - type: implements
         target: REQ-identity-enrollment-code
-  - id: SYM-identity-app-owner-auth-create-enrollment-link
-    title: Auth.CreateEnrollmentLink
-    sourceFile: internal/identity/app/owner.go
-    status: active
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      recorded_at: 2026-10-28T19:37:26.203Z
-    relationships:
-      - type: covered_by
-        target: TEST-identity-auth-app
-      - type: implements
-        target: REQ-identity-enrollment-code
   - id: SYM-identity-app-owner-issue-enrollment-link
     title: IssueEnrollmentLink
     sourceFile: internal/identity/app/owner.go
@@ -49298,6 +49275,8 @@ symbols:
         target: TEST-identity-auth-app
       - type: implements
         target: REQ-identity-passkey-ceremonies
+      - type: implements
+        target: REQ-identity-unsigned-enrollment-refused
   - id: SYM-identity-app-passkeys-auth-enrollment-code
     title: Auth.enrollmentCode
     sourceFile: internal/identity/app/passkeys.go
@@ -50205,8 +50184,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-identity-auth-connectapi
+      - type: covered_by
+        target: TEST-identity-enrollment-connectapi
       - type: implements
         target: REQ-identity-auth-contract
+      - type: implements
+        target: REQ-identity-unsigned-enrollment-refused
   - id: SYM-identity-connectapi-service-pb-session
     title: pbSession
     sourceFile: internal/identity/connectapi/service.go
@@ -53127,7 +53110,7 @@ symbols:
         target: REQ-ui-owner-actions
   - id: SYM-ui-server-create-enrollment-link
     title: server.createEnrollmentLink
-    sourceFile: internal/views/ui/settings.go
+    sourceFile: internal/views/ui/enrollment.go
     status: active
     symbol_role: behavioral
     origin:
@@ -53135,11 +53118,15 @@ symbols:
       recorded_at: 2026-10-28T19:57:50.450Z
     relationships:
       - type: covered_by
+        target: TEST-ui-enrollment
+      - type: covered_by
         target: TEST-ui-settings
       - type: implements
         target: REQ-identity-passkey-new-hostname
       - type: implements
         target: REQ-ui-owner-actions
+      - type: implements
+        target: REQ-ui-signature-pages
   - id: SYM-ui-pages
     title: pages
     sourceFile: internal/views/ui/templates.go
@@ -53430,7 +53417,7 @@ symbols:
       - type: executable_for
         target: TEST-ui-auth
   - id: SYM-ui-test-register-with-session
-    title: TestRegisterWithSession
+    title: TestRegisterNeedsACode
     sourceFile: internal/views/ui/auth_test.go
     status: active
     origin:
@@ -53753,12 +53740,14 @@ symbols:
         target: TEST-ui-settings
   - id: SYM-ui-test-create-enrollment-link
     title: TestCreateEnrollmentLink
-    sourceFile: internal/views/ui/settings_test.go
+    sourceFile: internal/views/ui/enrollment_test.go
     status: active
     origin:
       kind: agent
       recorded_at: 2026-10-28T20:01:52.624Z
     relationships:
+      - type: executable_for
+        target: TEST-ui-enrollment
       - type: executable_for
         target: TEST-ui-settings
   - id: SYM-uiplugin-test-manifest
@@ -54138,20 +54127,6 @@ symbols:
     origin:
       kind: agent
       recorded_at: 2026-10-28T20:04:04.970Z
-    relationships:
-      - type: executable_for
-        target: TEST-ui-auth
-      - type: executable_for
-        target: TEST-ui-pages
-      - type: executable_for
-        target: TEST-ui-settings
-  - id: SYM-ui-test-helper-fake-auth-create-enrollment-link
-    title: fakeAuth.CreateEnrollmentLink
-    sourceFile: internal/views/ui/fakes_test.go
-    status: active
-    origin:
-      kind: agent
-      recorded_at: 2026-10-28T20:04:09.966Z
     relationships:
       - type: executable_for
         target: TEST-ui-auth
@@ -128327,7 +128302,7 @@ symbols:
       - type: covered_by
         target: TEST-identity-passkey-check-app
       - type: implements
-        target: REQ-identity-protected-actions-recent-passkey-check
+        target: REQ-decision-d183-1-removal-and-token-need-recent-check
   - id: SYM-identity-app-auth-test-test-remove-own-passkey
     title: TestRemoveOwnPasskey
     sourceFile: internal/identity/app/auth_test.go
@@ -128460,7 +128435,7 @@ symbols:
       - type: covered_by
         target: TEST-identity-passkey-check-app
       - type: implements
-        target: REQ-identity-protected-actions-recent-passkey-check
+        target: REQ-decision-d183-1-removal-and-token-need-recent-check
   - id: SYM-identity-app-passkeys-auth-begin-passkey-check
     title: Auth.BeginPasskeyCheck
     sourceFile: internal/identity/app/passkeys.go
@@ -128473,7 +128448,7 @@ symbols:
       - type: covered_by
         target: TEST-identity-passkey-check-app
       - type: implements
-        target: REQ-identity-protected-actions-recent-passkey-check
+        target: REQ-decision-d183-1-removal-and-token-need-recent-check
   - id: SYM-identity-app-passkeys-auth-finish-passkey-check
     title: Auth.FinishPasskeyCheck
     sourceFile: internal/identity/app/passkeys.go
@@ -128486,7 +128461,7 @@ symbols:
       - type: covered_by
         target: TEST-identity-passkey-check-app
       - type: implements
-        target: REQ-identity-protected-actions-recent-passkey-check
+        target: REQ-decision-d183-1-removal-and-token-need-recent-check
   - id: SYM-identity-connectapi-handler-add-passkey-check-detail
     title: addPasskeyCheckDetail
     sourceFile: internal/identity/connectapi/handler.go
@@ -128572,7 +128547,7 @@ symbols:
       - type: covered_by
         target: TEST-identity-passkey-check-connectapi
       - type: implements
-        target: REQ-identity-protected-actions-recent-passkey-check
+        target: REQ-decision-d183-1-removal-and-token-need-recent-check
   - id: SYM-identity-connectapi-service-auth-service-finish-passkey-check
     title: authService.FinishPasskeyCheck
     sourceFile: internal/identity/connectapi/service.go
@@ -128585,7 +128560,7 @@ symbols:
       - type: covered_by
         target: TEST-identity-passkey-check-connectapi
       - type: implements
-        target: REQ-identity-protected-actions-recent-passkey-check
+        target: REQ-decision-d183-1-removal-and-token-need-recent-check
   - id: SYM-identity-connectapi-service-auth-service-sign-out-everywhere
     title: authService.SignOutEverywhere
     sourceFile: internal/identity/connectapi/service.go
@@ -128664,7 +128639,7 @@ symbols:
       - type: covered_by
         target: TEST-identity-auth-postgres
       - type: implements
-        target: REQ-identity-protected-actions-recent-passkey-check
+        target: REQ-decision-d183-1-removal-and-token-need-recent-check
   - id: SYM-identity-postgres-auth-test-passkey-for
     title: passkeyFor
     sourceFile: internal/identity/postgres/auth_test.go
@@ -128737,7 +128712,7 @@ symbols:
       - type: covered_by
         target: TEST-identity-passkey-check-domain
       - type: implements
-        target: REQ-identity-protected-actions-recent-passkey-check
+        target: REQ-decision-d183-1-removal-and-token-need-recent-check
   - id: SYM-identity-session-session-passkey-checked
     title: Session.PasskeyChecked
     sourceFile: internal/identity/session.go
@@ -128750,7 +128725,7 @@ symbols:
       - type: covered_by
         target: TEST-identity-passkey-check-domain
       - type: implements
-        target: REQ-identity-protected-actions-recent-passkey-check
+        target: REQ-decision-d183-1-removal-and-token-need-recent-check
   - id: SYM-identity-session-session-check-recent-passkey
     title: Session.CheckRecentPasskey
     sourceFile: internal/identity/session.go
@@ -128763,7 +128738,7 @@ symbols:
       - type: covered_by
         target: TEST-identity-passkey-check-domain
       - type: implements
-        target: REQ-identity-protected-actions-recent-passkey-check
+        target: REQ-decision-d183-1-removal-and-token-need-recent-check
   - id: SYM-identity-session-session-signed-in-by
     title: Session.SignedInBy
     sourceFile: internal/identity/session.go
@@ -128777,19 +128752,6 @@ symbols:
         target: TEST-identity-auth-app
       - type: implements
         target: REQ-identity-remove-passkey-revokes-sessions
-  - id: SYM-ui-auth-passkey-check-answer
-    title: passkeyCheckAnswer
-    sourceFile: internal/views/ui/auth.go
-    status: active
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      recorded_at: 2026-11-03T04:43:48.002Z
-    relationships:
-      - type: covered_by
-        target: TEST-ui-passkey-check
-      - type: implements
-        target: REQ-ui-passkey-check-prompt
   - id: SYM-ui-auth-server-passkey-check-begin
     title: server.passkeyCheckBegin
     sourceFile: internal/views/ui/auth.go
@@ -174271,7 +174233,7 @@ symbols:
       - type: executable_for
         target: TEST-identity-audit-app
   - id: SYM-audit-identity-app-audit-test-test-registration-by-session-names-the-session
-    title: TestRegistrationBySessionNamesTheSession
+    title: TestEnrollmentBySessionNamesTheSession
     status: active
     sourceFile: internal/identity/app/audit_test.go
     origin:
@@ -195164,22 +195126,6 @@ symbols:
         target: TEST-identity-people-app
       - type: implements
         target: REQ-identity-viewer-enrolls-own-passkey
-  - id: SYM-viewers-internal-identity-app-people-auth-inviteviewer
-    title: Auth.InviteViewer
-    status: active
-    sourceFile: internal/identity/app/people.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: 'S6 task brief: viewers, people, enrollment links, viewer reads, revoke (D-65, D-209, D-210, D-165, D-199), 2026-11-13'
-      recorded_at: 2026-11-13T20:00:00.000Z
-    relationships:
-      - type: covered_by
-        target: TEST-identity-people-app
-      - type: implements
-        target: REQ-identity-invite-lifetime
-      - type: implements
-        target: REQ-identity-viewer-invite-link
   - id: SYM-viewers-internal-identity-app-people-personaccess
     title: PersonAccess
     status: active
@@ -195444,8 +195390,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-identity-access-connectapi
+      - type: covered_by
+        target: TEST-identity-enrollment-connectapi
       - type: implements
-        target: REQ-identity-viewer-invite-link
+        target: REQ-identity-unsigned-enrollment-refused
   - id: SYM-viewers-internal-identity-connectapi-people-authservice-listpeople
     title: authService.ListPeople
     status: active
@@ -198108,20 +198056,8 @@ symbols:
         target: TEST-ui-people
       - type: implements
         target: REQ-ui-access-people
-  - id: SYM-people-internal-views-ui-people-server-invitefailed
-    title: server.inviteFailed
-    status: active
-    origin:
-      kind: agent
-      ref: 'S6b task brief: the Access page''s People section and the viewers end-to-end test (D-65, D-183, D-209, D-210), 2026-11-13'
-      recorded_at: 2026-11-13T22:00:00.000Z
-    sourceFile: internal/views/ui/people.go
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-ui-people
       - type: implements
-        target: REQ-ui-access-people
+        target: REQ-ui-signature-pages
   - id: SYM-people-internal-views-ui-people-server-revokeperson
     title: server.revokePerson
     status: active
@@ -198213,17 +198149,6 @@ symbols:
         target: REQ-ui-access-people
   - id: SYM-people-internal-views-ui-fakes_test-fakeauth-listpeople
     title: fakeAuth.ListPeople
-    status: active
-    origin:
-      kind: agent
-      ref: 'S6b task brief: the Access page''s People section and the viewers end-to-end test (D-65, D-183, D-209, D-210), 2026-11-13'
-      recorded_at: 2026-11-13T22:00:00.000Z
-    sourceFile: internal/views/ui/fakes_test.go
-    relationships:
-      - type: executable_for
-        target: TEST-ui-people
-  - id: SYM-people-internal-views-ui-fakes_test-fakeauth-inviteviewer
-    title: fakeAuth.InviteViewer
     status: active
     origin:
       kind: agent
@@ -269119,20 +269044,6 @@ symbols:
         target: REQ-decision-d244-1-signature-bound-to-the-exact-change
       - type: implements
         target: REQ-identity-approval-binds-content
-  - id: SYM-approval-identity-approval-micros
-    title: micros
-    status: active
-    sourceFile: internal/identity/approval.go
-    origin:
-      kind: agent
-      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
-      recorded_at: 2026-12-23T17:12:06.698Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-identity-approval-domain
-      - type: implements
-        target: REQ-identity-approval-binds-content
   - id: SYM-approval-identity-approval-approvalsignature
     title: ApprovalSignature
     status: active
@@ -270036,20 +269947,6 @@ symbols:
       kind: agent
       ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
       recorded_at: 2026-12-23T17:39:00.755Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-identity-approval-app
-      - type: implements
-        target: REQ-identity-approval-owner-passkey-only
-  - id: SYM-approval-identity-app-ownerapprovals-auth-ownerhostpasskeys
-    title: Auth.ownerHostPasskeys
-    status: active
-    sourceFile: internal/identity/app/ownerapprovals.go
-    origin:
-      kind: agent
-      ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
-      recorded_at: 2026-12-23T17:39:08.645Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -275048,20 +274945,6 @@ symbols:
         target: TEST-identity-approval-domain
       - type: implements
         target: REQ-identity-approval-shown-is-signed
-  - id: SYM-approval-identity-approval-hashparts
-    title: hashParts
-    status: active
-    sourceFile: internal/identity/approval.go
-    origin:
-      kind: agent
-      ref: Independent review of the approvals at 7d5000fb and the coordinator session's brief for its findings, 2026-12-23
-      recorded_at: 2026-12-23T20:30:22.285Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-identity-approval-domain
-      - type: implements
-        target: REQ-identity-approval-shown-is-signed
   - id: SYM-approval-identity-approval-approvalsummary
     title: ApprovalSummary
     status: active
@@ -277363,3 +277246,3996 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-identity-approval-taker-limit-postgres
+  - id: SYM-enrolsig-cmd-core-attention-newpasskeys
+    title: newPasskeys
+    status: active
+    sourceFile: cmd/core/attention.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:36:17.226Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-attention-new-passkey-notice
+      - type: implements
+        target: REQ-decision-d183-5-new-passkey-is-an-attention-item
+  - id: SYM-enrolsig-cmd-core-attention-newpasskeys-newpasskeys
+    title: newPasskeys.NewPasskeys
+    status: active
+    sourceFile: cmd/core/attention.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:36:27.427Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-attention-new-passkey-notice
+      - type: implements
+        target: REQ-decision-d183-5-new-passkey-is-an-attention-item
+  - id: SYM-enrolsig-cmd-core-attention-newpasskeys-maydismissnewpasskey
+    title: newPasskeys.MayDismissNewPasskey
+    status: active
+    sourceFile: cmd/core/attention.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:36:33.259Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-attention-new-passkey-notice
+      - type: implements
+        target: REQ-decision-d183-5-new-passkey-is-an-attention-item
+  - id: SYM-enrolsig-cmd-core-attention-passkeywaytext
+    title: passkeyWayText
+    status: active
+    sourceFile: cmd/core/attention.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:36:38.998Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-attention-new-passkey-notice
+      - type: implements
+        target: REQ-decision-d183-5-new-passkey-is-an-attention-item
+  - id: SYM-enrolsig-cmd-core-newpasskeys-test-addpasskey
+    title: addPasskey
+    status: active
+    sourceFile: cmd/core/newpasskeys_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:36:44.596Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-new-passkeys
+  - id: SYM-enrolsig-cmd-core-newpasskeys-test-readnotices
+    title: readNotices
+    status: active
+    sourceFile: cmd/core/newpasskeys_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:36:49.594Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-new-passkeys
+  - id: SYM-enrolsig-cmd-core-newpasskeys-test-passkeynotices
+    title: passkeyNotices
+    status: active
+    sourceFile: cmd/core/newpasskeys_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:36:54.848Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-new-passkeys
+  - id: SYM-enrolsig-cmd-core-newpasskeys-test-wantnotice
+    title: wantNotice
+    status: active
+    sourceFile: cmd/core/newpasskeys_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:37:00.311Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-new-passkeys
+  - id: SYM-enrolsig-cmd-core-newpasskeys-test-testnewpasskeysareannounced
+    title: TestNewPasskeysAreAnnounced
+    status: active
+    sourceFile: cmd/core/newpasskeys_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:37:06.728Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-new-passkeys
+  - id: SYM-enrolsig-cmd-core-newpasskeys-test-checknoticesaretheowners
+    title: checkNoticesAreTheOwners
+    status: active
+    sourceFile: cmd/core/newpasskeys_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:37:13.884Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-new-passkeys
+  - id: SYM-enrolsig-cmd-core-newpasskeys-test-removepasskeynamed
+    title: removePasskeyNamed
+    status: active
+    sourceFile: cmd/core/newpasskeys_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:37:32.962Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-new-passkeys
+  - id: SYM-enrolsig-internal-attention-app-items-items-withnewpasskeynotices
+    title: Items.WithNewPasskeyNotices
+    status: active
+    sourceFile: internal/attention/app/items.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:37:39.966Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-new-passkeys
+      - type: implements
+        target: REQ-attention-new-passkey-notice
+  - id: SYM-enrolsig-internal-attention-app-items-items-maysettle
+    title: Items.maySettle
+    status: active
+    sourceFile: internal/attention/app/items.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:37:48.774Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-new-passkeys
+      - type: implements
+        target: REQ-attention-new-passkey-notice
+  - id: SYM-enrolsig-internal-attention-app-newpasskeys-newpasskey
+    title: NewPasskey
+    status: active
+    sourceFile: internal/attention/app/newpasskeys.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:37:56.860Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-attention-new-passkeys
+      - type: implements
+        target: REQ-attention-new-passkey-notice
+      - type: implements
+        target: REQ-decision-d183-5-new-passkey-is-an-attention-item
+  - id: SYM-enrolsig-internal-attention-app-newpasskeys-newpasskeysource
+    title: NewPasskeySource
+    status: active
+    sourceFile: internal/attention/app/newpasskeys.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:38:03.625Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-attention-new-passkeys
+      - type: implements
+        target: REQ-attention-new-passkey-notice
+      - type: implements
+        target: REQ-decision-d183-5-new-passkey-is-an-attention-item
+  - id: SYM-enrolsig-internal-attention-app-newpasskeys-newpasskeys
+    title: NewPasskeys
+    status: active
+    sourceFile: internal/attention/app/newpasskeys.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:38:24.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-new-passkeys
+      - type: implements
+        target: REQ-attention-new-passkey-notice
+      - type: implements
+        target: REQ-decision-d183-5-new-passkey-is-an-attention-item
+  - id: SYM-enrolsig-internal-attention-app-newpasskeys-newpasskeydetail
+    title: newPasskeyDetail
+    status: active
+    sourceFile: internal/attention/app/newpasskeys.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:38:31.396Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-new-passkeys
+      - type: implements
+        target: REQ-attention-new-passkey-notice
+      - type: implements
+        target: REQ-decision-d183-5-new-passkey-is-an-attention-item
+  - id: SYM-enrolsig-internal-attention-app-newpasskeys-cut
+    title: cut
+    status: active
+    sourceFile: internal/attention/app/newpasskeys.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:38:39.429Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-new-passkeys
+      - type: implements
+        target: REQ-attention-new-passkey-notice
+      - type: implements
+        target: REQ-decision-d183-5-new-passkey-is-an-attention-item
+  - id: SYM-enrolsig-internal-attention-app-newpasskeys-test-fakepasskeys
+    title: fakePasskeys
+    status: active
+    sourceFile: internal/attention/app/newpasskeys_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:38:43.921Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-attention-new-passkeys
+  - id: SYM-enrolsig-internal-attention-app-newpasskeys-test-fakepasskeys-newpasskeys
+    title: fakePasskeys.NewPasskeys
+    status: active
+    sourceFile: internal/attention/app/newpasskeys_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:38:48.628Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-new-passkeys
+  - id: SYM-enrolsig-internal-attention-app-newpasskeys-test-fakepasskeys-maydismissnewpasskey
+    title: fakePasskeys.MayDismissNewPasskey
+    status: active
+    sourceFile: internal/attention/app/newpasskeys_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:38:54.039Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-new-passkeys
+  - id: SYM-enrolsig-internal-attention-app-newpasskeys-test-newphone
+    title: newPhone
+    status: active
+    sourceFile: internal/attention/app/newpasskeys_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:38:59.327Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-new-passkeys
+  - id: SYM-enrolsig-internal-attention-app-newpasskeys-test-testnewpasskeynotice
+    title: TestNewPasskeyNotice
+    status: active
+    sourceFile: internal/attention/app/newpasskeys_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:39:04.236Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-new-passkeys
+  - id: SYM-enrolsig-internal-attention-app-newpasskeys-test-testsettlinganewpasskeysnotice
+    title: TestSettlingANewPasskeysNotice
+    status: active
+    sourceFile: internal/attention/app/newpasskeys_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:39:09.002Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-new-passkeys
+  - id: SYM-enrolsig-internal-attention-app-ports-newpasskeynotices
+    title: NewPasskeyNotices
+    status: active
+    sourceFile: internal/attention/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:39:13.898Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-attention-new-passkeys
+      - type: implements
+        target: REQ-attention-new-passkey-notice
+  - id: SYM-enrolsig-internal-attention-item-owneronly
+    title: OwnerOnly
+    status: active
+    sourceFile: internal/attention/item.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:39:18.986Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-new-passkeys
+      - type: implements
+        target: REQ-attention-new-passkey-notice
+  - id: SYM-enrolsig-internal-identity-addedpasskey-passkeyway
+    title: PasskeyWay
+    status: active
+    sourceFile: internal/identity/addedpasskey.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:39:23.518Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-identity-signature-domain
+      - type: implements
+        target: REQ-attention-new-passkey-notice
+  - id: SYM-enrolsig-internal-identity-addedpasskey-passkeyway-validate
+    title: PasskeyWay.Validate
+    status: active
+    sourceFile: internal/identity/addedpasskey.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:39:29.518Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-signature-domain
+      - type: implements
+        target: REQ-attention-new-passkey-notice
+  - id: SYM-enrolsig-internal-identity-addedpasskey-addedpasskey
+    title: AddedPasskey
+    status: active
+    sourceFile: internal/identity/addedpasskey.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:39:34.562Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-identity-signature-domain
+      - type: implements
+        target: REQ-attention-new-passkey-notice
+  - id: SYM-enrolsig-internal-identity-addedpasskey-newaddedpasskey
+    title: NewAddedPasskey
+    status: active
+    sourceFile: internal/identity/addedpasskey.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:39:38.827Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-signature-domain
+      - type: implements
+        target: REQ-attention-new-passkey-notice
+  - id: SYM-enrolsig-internal-identity-addedpasskey-addedpasskey-dismissableby
+    title: AddedPasskey.DismissableBy
+    status: active
+    sourceFile: internal/identity/addedpasskey.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:39:42.904Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-signature-domain
+      - type: implements
+        target: REQ-attention-new-passkey-notice
+  - id: SYM-enrolsig-internal-identity-app-authstore-test-memauthstore-saveaddedpasskey
+    title: memAuthStore.SaveAddedPasskey
+    status: active
+    sourceFile: internal/identity/app/authstore_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:39:51.268Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-app
+  - id: SYM-enrolsig-internal-identity-app-authstore-test-memauthstore-addedpasskeys
+    title: memAuthStore.AddedPasskeys
+    status: active
+    sourceFile: internal/identity/app/authstore_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:39:56.377Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-app
+  - id: SYM-enrolsig-internal-identity-app-enrollment-pendingpasskey
+    title: pendingPasskey
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:40:01.514Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-decision-d183-2-enrolling-needs-a-signature
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-internal-identity-app-enrollment-keptpasskey
+    title: keptPasskey
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:40:08.391Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-decision-d183-2-enrolling-needs-a-signature
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-internal-identity-app-enrollment-pendinglink
+    title: pendingLink
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:40:14.000Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-decision-d183-2-a-link-needs-a-signature
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-internal-identity-app-enrollment-keptinvite
+    title: keptInvite
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:40:19.436Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-decision-d183-2-a-link-needs-a-signature
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-internal-identity-app-enrollment-kepttarget
+    title: keptTarget
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:40:25.249Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-decision-d183-2-a-link-needs-a-signature
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-internal-identity-app-enrollment-auth-beginpasskeyenrollment
+    title: Auth.BeginPasskeyEnrollment
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:40:32.279Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-decision-d183-2-enrolling-needs-a-signature
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-internal-identity-app-enrollment-enrollmenttosign
+    title: EnrollmentToSign
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:40:37.371Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-decision-d183-2-enrolling-needs-a-signature
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-internal-identity-app-enrollment-auth-signpasskeyenrollment
+    title: Auth.SignPasskeyEnrollment
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:40:43.403Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-decision-d183-2-enrolling-needs-a-signature
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-internal-identity-app-enrollment-auth-finishpasskeyenrollment
+    title: Auth.FinishPasskeyEnrollment
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:40:48.517Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-decision-d183-2-enrolling-needs-a-signature
+      - type: implements
+        target: REQ-decision-d183-3-no-way-in-without-a-tap
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-internal-identity-app-enrollment-newlink
+    title: NewLink
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:40:53.451Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-decision-d183-2-a-link-needs-a-signature
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-internal-identity-app-enrollment-linktosign
+    title: LinkToSign
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:40:58.342Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-decision-d183-2-a-link-needs-a-signature
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-internal-identity-app-enrollment-auth-beginenrollmentlink
+    title: Auth.BeginEnrollmentLink
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:41:03.447Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-decision-d183-2-a-link-needs-a-signature
+      - type: implements
+        target: REQ-identity-passkey-new-hostname
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+      - type: implements
+        target: REQ-identity-viewer-invite-link
+  - id: SYM-enrolsig-internal-identity-app-enrollment-auth-finishenrollmentlink
+    title: Auth.FinishEnrollmentLink
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:41:08.530Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-decision-d183-2-a-link-needs-a-signature
+      - type: implements
+        target: REQ-decision-d183-3-no-way-in-without-a-tap
+      - type: implements
+        target: REQ-identity-passkey-new-hostname
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+      - type: implements
+        target: REQ-identity-viewer-invite-link
+  - id: SYM-enrolsig-internal-identity-app-enrollment-auth-refuseunsignedlink
+    title: Auth.RefuseUnsignedLink
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:41:13.191Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: covered_by
+        target: TEST-identity-enrollment-connectapi
+      - type: implements
+        target: REQ-identity-unsigned-enrollment-refused
+  - id: SYM-enrolsig-internal-identity-app-enrollment-auth-addedpasskeys
+    title: Auth.AddedPasskeys
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:41:18.086Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-attention-new-passkey-notice
+  - id: SYM-enrolsig-internal-identity-app-enrollment-auth-maydismissaddedpasskey
+    title: Auth.MayDismissAddedPasskey
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:41:23.233Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-attention-new-passkey-notice
+  - id: SYM-enrolsig-internal-identity-app-enrollment-auth-linkcode
+    title: Auth.linkCode
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:41:28.224Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-decision-d183-2-a-link-needs-a-signature
+      - type: implements
+        target: REQ-identity-passkey-new-hostname
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+      - type: implements
+        target: REQ-identity-viewer-invite-link
+  - id: SYM-enrolsig-internal-identity-app-enrollment-auth-checkedinvite
+    title: Auth.checkedInvite
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:41:32.965Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-decision-d183-2-a-link-needs-a-signature
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-internal-identity-app-enrollment-auth-createdpasskey
+    title: Auth.createdPasskey
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:41:37.802Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-decision-d183-2-enrolling-needs-a-signature
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-internal-identity-app-enrollment-auth-signers
+    title: Auth.signers
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:41:42.459Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-decision-d183-2-a-link-needs-a-signature
+      - type: implements
+        target: REQ-decision-d183-2-enrolling-needs-a-signature
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-internal-identity-app-enrollment-auth-signature
+    title: Auth.signature
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      recorded_at: 2026-12-24T00:06:53.924Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-enrollment-postgres
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-decision-d183-2-a-link-needs-a-signature
+      - type: implements
+        target: REQ-decision-d183-2-enrolling-needs-a-signature
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+      - type: implements
+        target: REQ-identity-signer-held
+  - id: SYM-enrolsig-internal-identity-app-enrollment-auth-usesigner
+    title: Auth.useSigner
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      recorded_at: 2026-12-24T00:06:59.880Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-enrollment-postgres
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-decision-d183-2-a-link-needs-a-signature
+      - type: implements
+        target: REQ-decision-d183-2-enrolling-needs-a-signature
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+      - type: implements
+        target: REQ-identity-signer-held
+  - id: SYM-enrolsig-internal-identity-app-enrollment-auth-startsignature
+    title: Auth.startSignature
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:41:57.252Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-decision-d183-2-a-link-needs-a-signature
+      - type: implements
+        target: REQ-decision-d183-2-enrolling-needs-a-signature
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-internal-identity-app-enrollment-auth-startceremony
+    title: Auth.startCeremony
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:42:02.137Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-decision-d183-2-a-link-needs-a-signature
+      - type: implements
+        target: REQ-decision-d183-2-enrolling-needs-a-signature
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-internal-identity-app-enrollment-auth-sessionceremony
+    title: Auth.sessionCeremony
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:42:07.935Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-decision-d183-2-a-link-needs-a-signature
+      - type: implements
+        target: REQ-decision-d183-2-enrolling-needs-a-signature
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-internal-identity-app-enrollment-auth-takeown
+    title: Auth.takeOwn
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:42:13.017Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-decision-d183-2-a-link-needs-a-signature
+      - type: implements
+        target: REQ-decision-d183-2-enrolling-needs-a-signature
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-internal-identity-app-enrollment-auth-signingnonce
+    title: Auth.signingNonce
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:42:20.515Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-decision-d183-2-a-link-needs-a-signature
+      - type: implements
+        target: REQ-decision-d183-2-enrolling-needs-a-signature
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-internal-identity-app-enrollment-ownerspasskeys
+    title: ownersPasskeys
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:42:28.108Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-decision-d183-2-a-link-needs-a-signature
+      - type: implements
+        target: REQ-decision-d183-2-enrolling-needs-a-signature
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-internal-identity-app-enrollment-keepinvite
+    title: keepInvite
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:42:35.220Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-decision-d183-2-a-link-needs-a-signature
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-internal-identity-app-enrollment-keptinvite-invite
+    title: keptInvite.invite
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:42:44.360Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-decision-d183-2-a-link-needs-a-signature
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-internal-identity-app-enrollment-test-newdevice
+    title: newDevice
+    status: active
+    sourceFile: internal/identity/app/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:42:51.487Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-app
+  - id: SYM-enrolsig-internal-identity-app-enrollment-test-signed
+    title: signed
+    status: active
+    sourceFile: internal/identity/app/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:42:59.394Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-app
+  - id: SYM-enrolsig-internal-identity-app-enrollment-test-authfixture-tosign
+    title: authFixture.toSign
+    status: active
+    sourceFile: internal/identity/app/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:43:05.790Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-app
+  - id: SYM-enrolsig-internal-identity-app-enrollment-test-authfixture-finishkey
+    title: authFixture.finishKey
+    status: active
+    sourceFile: internal/identity/app/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:43:11.141Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-app
+  - id: SYM-enrolsig-internal-identity-app-enrollment-test-authfixture-addpasskey
+    title: authFixture.addPasskey
+    status: active
+    sourceFile: internal/identity/app/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:43:19.358Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-app
+  - id: SYM-enrolsig-internal-identity-app-enrollment-test-authfixture-issue
+    title: authFixture.issue
+    status: active
+    sourceFile: internal/identity/app/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:43:27.159Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-app
+  - id: SYM-enrolsig-internal-identity-app-enrollment-test-authfixture-wantunchanged
+    title: authFixture.wantUnchanged
+    status: active
+    sourceFile: internal/identity/app/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:43:33.418Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-app
+  - id: SYM-enrolsig-internal-identity-app-enrollment-test-testfreshsessionaddsnopasskey
+    title: TestFreshSessionAddsNoPasskey
+    status: active
+    sourceFile: internal/identity/app/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:43:39.774Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-app
+  - id: SYM-enrolsig-internal-identity-app-enrollment-test-testregistrationbegunbeforethesignature
+    title: TestRegistrationBegunBeforeTheSignature
+    status: active
+    sourceFile: internal/identity/app/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:43:46.128Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-app
+  - id: SYM-enrolsig-internal-identity-app-enrollment-test-testaddpasskeywithasignature
+    title: TestAddPasskeyWithASignature
+    status: active
+    sourceFile: internal/identity/app/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:43:54.540Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-app
+  - id: SYM-enrolsig-internal-identity-app-enrollment-test-testsignatureofanotherpasskey
+    title: TestSignatureOfAnotherPasskey
+    status: active
+    sourceFile: internal/identity/app/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:44:02.878Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-app
+  - id: SYM-enrolsig-internal-identity-app-enrollment-test-signature
+    title: signature
+    status: active
+    sourceFile: internal/identity/app/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:44:08.990Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-app
+  - id: SYM-enrolsig-internal-identity-app-enrollment-test-signatures
+    title: signatures
+    status: active
+    sourceFile: internal/identity/app/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:44:14.082Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-app
+  - id: SYM-enrolsig-internal-identity-app-enrollment-test-signingrefusal
+    title: signingRefusal
+    status: active
+    sourceFile: internal/identity/app/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:44:18.911Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-app
+  - id: SYM-enrolsig-internal-identity-app-enrollment-test-signingrefusals
+    title: signingRefusals
+    status: active
+    sourceFile: internal/identity/app/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:44:24.055Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-app
+  - id: SYM-enrolsig-internal-identity-app-enrollment-test-testsignaturerefusals
+    title: TestSignatureRefusals
+    status: active
+    sourceFile: internal/identity/app/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:44:29.486Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-app
+  - id: SYM-enrolsig-internal-identity-app-enrollment-test-testsignaturesdonotstandinforeachother
+    title: TestSignaturesDoNotStandInForEachOther
+    status: active
+    sourceFile: internal/identity/app/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:44:34.676Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-app
+  - id: SYM-enrolsig-internal-identity-app-enrollment-test-testremovedpasskeysignsnothing
+    title: TestRemovedPasskeySignsNothing
+    status: active
+    sourceFile: internal/identity/app/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:44:39.926Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-app
+  - id: SYM-enrolsig-internal-identity-app-enrollment-test-testviewersignsnothing
+    title: TestViewerSignsNothing
+    status: active
+    sourceFile: internal/identity/app/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:44:44.885Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-app
+  - id: SYM-enrolsig-internal-identity-app-enrollment-test-rawid
+    title: rawID
+    status: active
+    sourceFile: internal/identity/app/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:44:50.040Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-app
+  - id: SYM-enrolsig-internal-identity-app-enrollment-test-testnewkeyswappedforanother
+    title: TestNewKeySwappedForAnother
+    status: active
+    sourceFile: internal/identity/app/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:44:55.026Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-app
+  - id: SYM-enrolsig-internal-identity-app-enrollment-test-testpendingrecordchanged
+    title: TestPendingRecordChanged
+    status: active
+    sourceFile: internal/identity/app/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:45:00.096Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-app
+  - id: SYM-enrolsig-internal-identity-app-enrollment-test-testnopasskeyonthehost
+    title: TestNoPasskeyOnTheHost
+    status: active
+    sourceFile: internal/identity/app/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:45:05.021Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-app
+  - id: SYM-enrolsig-internal-identity-app-enrollment-test-testeverynewownerpasskeyisannounced
+    title: TestEveryNewOwnerPasskeyIsAnnounced
+    status: active
+    sourceFile: internal/identity/app/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:45:09.623Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-app
+  - id: SYM-enrolsig-internal-identity-app-enrollment-test-testmaydismissaddedpasskey
+    title: TestMayDismissAddedPasskey
+    status: active
+    sourceFile: internal/identity/app/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:45:14.476Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-app
+  - id: SYM-enrolsig-internal-identity-app-owner-newlinkcode
+    title: newLinkCode
+    status: active
+    sourceFile: internal/identity/app/owner.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:45:19.945Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-decision-d183-2-a-link-needs-a-signature
+  - id: SYM-enrolsig-internal-identity-app-passkeys-auth-addownerpasskey
+    title: Auth.addOwnerPasskey
+    status: active
+    sourceFile: internal/identity/app/passkeys.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:45:25.189Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-attention-new-passkey-notice
+      - type: implements
+        target: REQ-decision-d183-5-new-passkey-is-an-attention-item
+  - id: SYM-enrolsig-internal-identity-connectapi-enrollment-authservice-beginpasskeyenrollment
+    title: authService.BeginPasskeyEnrollment
+    status: active
+    sourceFile: internal/identity/connectapi/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:45:29.968Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: covered_by
+        target: TEST-identity-enrollment-connectapi
+      - type: implements
+        target: REQ-decision-d183-2-enrolling-needs-a-signature
+  - id: SYM-enrolsig-internal-identity-connectapi-enrollment-authservice-signpasskeyenrollment
+    title: authService.SignPasskeyEnrollment
+    status: active
+    sourceFile: internal/identity/connectapi/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:45:34.551Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: covered_by
+        target: TEST-identity-enrollment-connectapi
+      - type: implements
+        target: REQ-decision-d183-2-enrolling-needs-a-signature
+  - id: SYM-enrolsig-internal-identity-connectapi-enrollment-authservice-finishpasskeyenrollment
+    title: authService.FinishPasskeyEnrollment
+    status: active
+    sourceFile: internal/identity/connectapi/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:45:39.416Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: covered_by
+        target: TEST-identity-enrollment-connectapi
+      - type: implements
+        target: REQ-decision-d183-2-enrolling-needs-a-signature
+  - id: SYM-enrolsig-internal-identity-connectapi-enrollment-authservice-beginenrollmentlink
+    title: authService.BeginEnrollmentLink
+    status: active
+    sourceFile: internal/identity/connectapi/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:45:44.124Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: covered_by
+        target: TEST-identity-enrollment-connectapi
+      - type: implements
+        target: REQ-decision-d183-2-a-link-needs-a-signature
+  - id: SYM-enrolsig-internal-identity-connectapi-enrollment-authservice-finishenrollmentlink
+    title: authService.FinishEnrollmentLink
+    status: active
+    sourceFile: internal/identity/connectapi/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:45:48.797Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: covered_by
+        target: TEST-identity-enrollment-connectapi
+      - type: implements
+        target: REQ-decision-d183-2-a-link-needs-a-signature
+  - id: SYM-enrolsig-internal-identity-connectapi-enrollment-test-testfreshsessionissuesnolink
+    title: TestFreshSessionIssuesNoLink
+    status: active
+    sourceFile: internal/identity/connectapi/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:45:53.154Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-connectapi
+  - id: SYM-enrolsig-internal-identity-connectapi-invites-test-invitestore-saveenrollmentcode
+    title: inviteStore.SaveEnrollmentCode
+    status: active
+    sourceFile: internal/identity/connectapi/invites_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:45:57.627Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-invites-connectapi
+  - id: SYM-enrolsig-internal-identity-connectapi-passkeycheck-test-freshownersession
+    title: freshOwnerSession
+    status: active
+    sourceFile: internal/identity/connectapi/passkeycheck_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:46:01.758Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-connectapi
+  - id: SYM-enrolsig-internal-identity-connectapi-passkeycheck-test-plantedownersession
+    title: plantedOwnerSession
+    status: active
+    sourceFile: internal/identity/connectapi/passkeycheck_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:46:06.411Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-connectapi
+  - id: SYM-enrolsig-internal-identity-enrollment-enrollmentcode-way
+    title: EnrollmentCode.Way
+    status: active
+    sourceFile: internal/identity/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:46:10.626Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-signature-domain
+      - type: implements
+        target: REQ-attention-new-passkey-notice
+  - id: SYM-enrolsig-internal-identity-postgres-auth-store-saveaddedpasskey
+    title: Store.SaveAddedPasskey
+    status: active
+    sourceFile: internal/identity/postgres/auth.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:46:14.837Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-postgres
+      - type: implements
+        target: REQ-attention-new-passkey-notice
+  - id: SYM-enrolsig-internal-identity-postgres-auth-store-addedpasskeys
+    title: Store.AddedPasskeys
+    status: active
+    sourceFile: internal/identity/postgres/auth.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:46:18.966Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-postgres
+      - type: implements
+        target: REQ-attention-new-passkey-notice
+  - id: SYM-enrolsig-internal-identity-postgres-enrollment-test-authed-sign
+    title: authed.sign
+    status: active
+    sourceFile: internal/identity/postgres/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:46:23.551Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-postgres
+  - id: SYM-enrolsig-internal-identity-postgres-enrollment-test-authed-signedpasskey
+    title: authed.signedPasskey
+    status: active
+    sourceFile: internal/identity/postgres/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:46:27.879Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-postgres
+  - id: SYM-enrolsig-internal-identity-postgres-enrollment-test-authed-addpasskey
+    title: authed.addPasskey
+    status: active
+    sourceFile: internal/identity/postgres/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:46:32.522Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-postgres
+  - id: SYM-enrolsig-internal-identity-postgres-enrollment-test-authed-signedlink
+    title: authed.signedLink
+    status: active
+    sourceFile: internal/identity/postgres/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:46:36.983Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-postgres
+  - id: SYM-enrolsig-internal-identity-postgres-enrollment-test-testsignedpasskeyisstored
+    title: TestSignedPasskeyIsStored
+    status: active
+    sourceFile: internal/identity/postgres/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:46:41.871Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-postgres
+  - id: SYM-enrolsig-internal-identity-postgres-enrollment-test-testsignedlinkisstored
+    title: TestSignedLinkIsStored
+    status: active
+    sourceFile: internal/identity/postgres/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:46:46.522Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-postgres
+  - id: SYM-enrolsig-internal-identity-postgres-enrollment-test-testpasskeyenrollmentfailsclosed
+    title: TestPasskeyEnrollmentFailsClosed
+    status: active
+    sourceFile: internal/identity/postgres/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:46:51.548Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-postgres
+  - id: SYM-enrolsig-internal-identity-postgres-enrollment-test-testsigningceremonyneedsasession
+    title: TestSigningCeremonyNeedsASession
+    status: active
+    sourceFile: internal/identity/postgres/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:46:57.168Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-enrollment-postgres
+  - id: SYM-enrolsig-internal-identity-signature-passkeyenrollment
+    title: PasskeyEnrollment
+    status: active
+    sourceFile: internal/identity/signature.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:47:02.173Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-identity-signature-domain
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-internal-identity-signature-passkeyenrollment-challenge
+    title: PasskeyEnrollment.Challenge
+    status: active
+    sourceFile: internal/identity/signature.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:47:07.328Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-signature-domain
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-internal-identity-signature-linkissue
+    title: LinkIssue
+    status: active
+    sourceFile: internal/identity/signature.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:47:13.002Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-identity-signature-domain
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-internal-identity-signature-linkissue-challenge
+    title: LinkIssue.Challenge
+    status: active
+    sourceFile: internal/identity/signature.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:47:17.934Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-signature-domain
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-internal-identity-signature-signingchallenge
+    title: signingChallenge
+    status: active
+    sourceFile: internal/identity/signature.go
+    origin:
+      kind: agent
+      recorded_at: 2026-12-24T00:07:50.892Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-signature-domain
+      - type: covered_by
+        target: TEST-identity-signature-separation-app
+      - type: covered_by
+        target: TEST-identity-signature-separation-webauthn
+      - type: implements
+        target: REQ-identity-signature-separation
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-internal-identity-signature-signedtime
+    title: signedTime
+    status: active
+    sourceFile: internal/identity/signature.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:47:33.059Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-signature-domain
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-internal-identity-signature-test-signingat
+    title: signingAt
+    status: active
+    sourceFile: internal/identity/signature_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:47:37.783Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-signature-domain
+  - id: SYM-enrolsig-internal-identity-signature-test-signingnonce
+    title: signingNonce
+    status: active
+    sourceFile: internal/identity/signature_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:47:43.291Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-signature-domain
+  - id: SYM-enrolsig-internal-identity-signature-test-signingorigin
+    title: signingOrigin
+    status: active
+    sourceFile: internal/identity/signature_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:47:48.224Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-signature-domain
+  - id: SYM-enrolsig-internal-identity-signature-test-newkey
+    title: newKey
+    status: active
+    sourceFile: internal/identity/signature_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:47:53.110Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-signature-domain
+  - id: SYM-enrolsig-internal-identity-signature-test-distinct
+    title: distinct
+    status: active
+    sourceFile: internal/identity/signature_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:47:57.791Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-signature-domain
+  - id: SYM-enrolsig-internal-identity-signature-test-testpasskeyenrollmentchallenge
+    title: TestPasskeyEnrollmentChallenge
+    status: active
+    sourceFile: internal/identity/signature_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:48:02.358Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-signature-domain
+  - id: SYM-enrolsig-internal-identity-signature-test-testlinkissuechallenge
+    title: TestLinkIssueChallenge
+    status: active
+    sourceFile: internal/identity/signature_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:48:06.763Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-signature-domain
+  - id: SYM-enrolsig-internal-identity-signature-test-testinvalidsigning
+    title: TestInvalidSigning
+    status: active
+    sourceFile: internal/identity/signature_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:48:11.634Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-signature-domain
+  - id: SYM-enrolsig-internal-identity-signature-test-testaddedpasskeydismissableby
+    title: TestAddedPasskeyDismissableBy
+    status: active
+    sourceFile: internal/identity/signature_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:48:17.028Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-signature-domain
+  - id: SYM-enrolsig-internal-identity-signature-test-testaddedpasskeyways
+    title: TestAddedPasskeyWays
+    status: active
+    sourceFile: internal/identity/signature_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:48:23.057Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-signature-domain
+  - id: SYM-enrolsig-internal-identity-webauthn-signature-ceremonies-beginsignature
+    title: Ceremonies.BeginSignature
+    status: active
+    sourceFile: internal/identity/webauthn/signature.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:48:29.510Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-internal-identity-webauthn-signature-ceremonies-finishsignature
+    title: Ceremonies.FinishSignature
+    status: active
+    sourceFile: internal/identity/webauthn/signature.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:48:34.896Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-enrollment-app
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-internal-views-app-uiv2-test-testnewpasskeysnoticeistheowners
+    title: TestNewPasskeysNoticeIsTheOwners
+    status: active
+    sourceFile: internal/views/app/uiv2_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:54:52.263Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-app-uiv2
+  - id: SYM-enrolsig-internal-views-ui-enrollment-enrollmenttosign
+    title: enrollmentToSign
+    status: active
+    sourceFile: internal/views/ui/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:55:02.316Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-ui-enrollment
+      - type: implements
+        target: REQ-ui-signature-pages
+  - id: SYM-enrolsig-internal-views-ui-enrollment-linktosign
+    title: linkToSign
+    status: active
+    sourceFile: internal/views/ui/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:55:06.751Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-ui-enrollment
+      - type: implements
+        target: REQ-ui-signature-pages
+  - id: SYM-enrolsig-internal-views-ui-enrollment-newlinktosign
+    title: newLinkToSign
+    status: active
+    sourceFile: internal/views/ui/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:55:11.519Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-enrollment
+      - type: implements
+        target: REQ-ui-signature-pages
+  - id: SYM-enrolsig-internal-views-ui-enrollment-server-passkeyenrollmentroutes
+    title: server.passkeyEnrollmentRoutes
+    status: active
+    sourceFile: internal/views/ui/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:55:16.216Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-enrollment
+      - type: implements
+        target: REQ-ui-signature-pages
+  - id: SYM-enrolsig-internal-views-ui-enrollment-server-passkeyenrollmentbegin
+    title: server.passkeyEnrollmentBegin
+    status: active
+    sourceFile: internal/views/ui/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:55:20.649Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-enrollment
+      - type: implements
+        target: REQ-ui-signature-pages
+  - id: SYM-enrolsig-internal-views-ui-enrollment-server-passkeyenrollmentsign
+    title: server.passkeyEnrollmentSign
+    status: active
+    sourceFile: internal/views/ui/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:55:25.384Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-enrollment
+      - type: implements
+        target: REQ-ui-signature-pages
+  - id: SYM-enrolsig-internal-views-ui-enrollment-server-passkeyenrollmentfinish
+    title: server.passkeyEnrollmentFinish
+    status: active
+    sourceFile: internal/views/ui/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:55:29.995Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-enrollment
+      - type: implements
+        target: REQ-ui-signature-pages
+  - id: SYM-enrolsig-internal-views-ui-enrollment-server-issueenrollmentlink
+    title: server.issueEnrollmentLink
+    status: active
+    sourceFile: internal/views/ui/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:55:38.583Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-enrollment
+      - type: implements
+        target: REQ-ui-signature-pages
+  - id: SYM-enrolsig-internal-views-ui-enrollment-server-begininvite
+    title: server.beginInvite
+    status: active
+    sourceFile: internal/views/ui/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:55:42.901Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-enrollment
+      - type: implements
+        target: REQ-ui-signature-pages
+  - id: SYM-enrolsig-internal-views-ui-enrollment-server-issueinvite
+    title: server.issueInvite
+    status: active
+    sourceFile: internal/views/ui/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:55:47.221Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-enrollment
+      - type: implements
+        target: REQ-ui-signature-pages
+  - id: SYM-enrolsig-internal-views-ui-enrollment-server-finishlink
+    title: server.finishLink
+    status: active
+    sourceFile: internal/views/ui/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:55:51.596Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-enrollment
+      - type: implements
+        target: REQ-ui-signature-pages
+  - id: SYM-enrolsig-internal-views-ui-enrollment-linktosign-describe
+    title: linkToSign.describe
+    status: active
+    sourceFile: internal/views/ui/enrollment.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:55:56.121Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-enrollment
+      - type: implements
+        target: REQ-ui-signature-pages
+  - id: SYM-enrolsig-internal-views-ui-enrollment-test-fakeauth-ownercall
+    title: fakeAuth.ownerCall
+    status: active
+    sourceFile: internal/views/ui/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:56:00.759Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-enrollment
+  - id: SYM-enrolsig-internal-views-ui-enrollment-test-fakeauth-beginpasskeyenrollment
+    title: fakeAuth.BeginPasskeyEnrollment
+    status: active
+    sourceFile: internal/views/ui/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:56:05.195Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-enrollment
+  - id: SYM-enrolsig-internal-views-ui-enrollment-test-fakeauth-signpasskeyenrollment
+    title: fakeAuth.SignPasskeyEnrollment
+    status: active
+    sourceFile: internal/views/ui/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:56:10.227Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-enrollment
+  - id: SYM-enrolsig-internal-views-ui-enrollment-test-fakeauth-takesignature
+    title: fakeAuth.takeSignature
+    status: active
+    sourceFile: internal/views/ui/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:56:14.698Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-enrollment
+  - id: SYM-enrolsig-internal-views-ui-enrollment-test-fakeauth-finishpasskeyenrollment
+    title: fakeAuth.FinishPasskeyEnrollment
+    status: active
+    sourceFile: internal/views/ui/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:56:19.450Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-enrollment
+  - id: SYM-enrolsig-internal-views-ui-enrollment-test-fakeauth-beginenrollmentlink
+    title: fakeAuth.BeginEnrollmentLink
+    status: active
+    sourceFile: internal/views/ui/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:56:24.232Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-enrollment
+  - id: SYM-enrolsig-internal-views-ui-enrollment-test-fakeauth-finishenrollmentlink
+    title: fakeAuth.FinishEnrollmentLink
+    status: active
+    sourceFile: internal/views/ui/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:56:29.056Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-enrollment
+  - id: SYM-enrolsig-internal-views-ui-enrollment-test-linkexpiry
+    title: linkExpiry
+    status: active
+    sourceFile: internal/views/ui/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:56:33.793Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-enrollment
+  - id: SYM-enrolsig-internal-views-ui-enrollment-test-testaddpasskeyinasession
+    title: TestAddPasskeyInASession
+    status: active
+    sourceFile: internal/views/ui/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:56:38.775Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-enrollment
+  - id: SYM-enrolsig-internal-views-ui-people-test-signedform
+    title: signedForm
+    status: active
+    sourceFile: internal/views/ui/people_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:56:48.400Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-people
+  - id: SYM-enrolsig-internal-views-ui-people-test-harness-linkrequest
+    title: harness.linkRequest
+    status: active
+    sourceFile: internal/views/ui/people_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:56:52.898Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-people
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentrequest
+    title: BeginPasskeyEnrollmentRequest
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:56:57.466Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentrequest-reset
+    title: BeginPasskeyEnrollmentRequest.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:57:02.114Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentrequest-string
+    title: BeginPasskeyEnrollmentRequest.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:57:06.836Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentrequest-protomessage
+    title: BeginPasskeyEnrollmentRequest.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:57:11.328Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentrequest-protoreflect
+    title: BeginPasskeyEnrollmentRequest.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:57:15.983Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentrequest-descriptor
+    title: BeginPasskeyEnrollmentRequest.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:57:20.873Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentrequest-getorigin
+    title: BeginPasskeyEnrollmentRequest.GetOrigin
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:57:25.974Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentrequest-getsessiontoken
+    title: BeginPasskeyEnrollmentRequest.GetSessionToken
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:57:31.204Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentresponse
+    title: BeginPasskeyEnrollmentResponse
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:57:36.727Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentresponse-reset
+    title: BeginPasskeyEnrollmentResponse.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:57:41.978Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentresponse-string
+    title: BeginPasskeyEnrollmentResponse.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:57:47.090Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentresponse-protomessage
+    title: BeginPasskeyEnrollmentResponse.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:57:52.112Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentresponse-protoreflect
+    title: BeginPasskeyEnrollmentResponse.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:57:57.107Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentresponse-descriptor
+    title: BeginPasskeyEnrollmentResponse.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:58:01.896Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentresponse-getceremonyid
+    title: BeginPasskeyEnrollmentResponse.GetCeremonyId
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:58:07.125Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentresponse-getoptionsjson
+    title: BeginPasskeyEnrollmentResponse.GetOptionsJson
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:58:11.884Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentresponse-getexpiresat
+    title: BeginPasskeyEnrollmentResponse.GetExpiresAt
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:58:17.027Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentrequest
+    title: SignPasskeyEnrollmentRequest
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:58:22.168Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentrequest-reset
+    title: SignPasskeyEnrollmentRequest.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:58:27.553Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentrequest-string
+    title: SignPasskeyEnrollmentRequest.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:58:33.045Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentrequest-protomessage
+    title: SignPasskeyEnrollmentRequest.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:58:38.304Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentrequest-protoreflect
+    title: SignPasskeyEnrollmentRequest.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:58:43.460Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentrequest-descriptor
+    title: SignPasskeyEnrollmentRequest.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:58:48.310Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentrequest-getorigin
+    title: SignPasskeyEnrollmentRequest.GetOrigin
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:58:53.306Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentrequest-getsessiontoken
+    title: SignPasskeyEnrollmentRequest.GetSessionToken
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:58:58.084Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentrequest-getceremonyid
+    title: SignPasskeyEnrollmentRequest.GetCeremonyId
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:59:03.338Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentrequest-getcredentialjson
+    title: SignPasskeyEnrollmentRequest.GetCredentialJson
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:59:08.694Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentrequest-getname
+    title: SignPasskeyEnrollmentRequest.GetName
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:59:14.218Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentresponse
+    title: SignPasskeyEnrollmentResponse
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:59:19.806Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentresponse-reset
+    title: SignPasskeyEnrollmentResponse.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:59:25.303Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentresponse-string
+    title: SignPasskeyEnrollmentResponse.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:59:30.646Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentresponse-protomessage
+    title: SignPasskeyEnrollmentResponse.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:59:35.969Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentresponse-protoreflect
+    title: SignPasskeyEnrollmentResponse.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:59:41.947Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentresponse-descriptor
+    title: SignPasskeyEnrollmentResponse.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:59:48.524Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentresponse-getceremonyid
+    title: SignPasskeyEnrollmentResponse.GetCeremonyId
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T20:59:54.179Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentresponse-getoptionsjson
+    title: SignPasskeyEnrollmentResponse.GetOptionsJson
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:00:00.295Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentresponse-getexpiresat
+    title: SignPasskeyEnrollmentResponse.GetExpiresAt
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:00:06.875Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentresponse-getname
+    title: SignPasskeyEnrollmentResponse.GetName
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:00:12.294Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-signpasskeyenrollmentresponse-getrpid
+    title: SignPasskeyEnrollmentResponse.GetRpId
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:00:17.645Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishpasskeyenrollmentrequest
+    title: FinishPasskeyEnrollmentRequest
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:00:23.727Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishpasskeyenrollmentrequest-reset
+    title: FinishPasskeyEnrollmentRequest.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:00:28.762Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishpasskeyenrollmentrequest-string
+    title: FinishPasskeyEnrollmentRequest.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:00:34.019Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishpasskeyenrollmentrequest-protomessage
+    title: FinishPasskeyEnrollmentRequest.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:00:39.308Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishpasskeyenrollmentrequest-protoreflect
+    title: FinishPasskeyEnrollmentRequest.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:00:44.705Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishpasskeyenrollmentrequest-descriptor
+    title: FinishPasskeyEnrollmentRequest.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:00:50.195Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishpasskeyenrollmentrequest-getorigin
+    title: FinishPasskeyEnrollmentRequest.GetOrigin
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:00:55.762Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishpasskeyenrollmentrequest-getsessiontoken
+    title: FinishPasskeyEnrollmentRequest.GetSessionToken
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:01:01.347Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishpasskeyenrollmentrequest-getceremonyid
+    title: FinishPasskeyEnrollmentRequest.GetCeremonyId
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:01:06.744Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishpasskeyenrollmentrequest-getcredentialjson
+    title: FinishPasskeyEnrollmentRequest.GetCredentialJson
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:01:12.132Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishpasskeyenrollmentresponse
+    title: FinishPasskeyEnrollmentResponse
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:01:17.455Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishpasskeyenrollmentresponse-reset
+    title: FinishPasskeyEnrollmentResponse.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:01:22.754Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishpasskeyenrollmentresponse-string
+    title: FinishPasskeyEnrollmentResponse.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:01:27.624Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishpasskeyenrollmentresponse-protomessage
+    title: FinishPasskeyEnrollmentResponse.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:01:32.571Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishpasskeyenrollmentresponse-protoreflect
+    title: FinishPasskeyEnrollmentResponse.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:01:37.678Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishpasskeyenrollmentresponse-descriptor
+    title: FinishPasskeyEnrollmentResponse.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:01:43.367Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishpasskeyenrollmentresponse-getpasskey
+    title: FinishPasskeyEnrollmentResponse.GetPasskey
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:01:49.088Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-invitedviewer
+    title: InvitedViewer
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:01:54.427Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-invitedviewer-reset
+    title: InvitedViewer.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:01:59.575Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-invitedviewer-string
+    title: InvitedViewer.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:02:04.613Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-invitedviewer-protomessage
+    title: InvitedViewer.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:02:09.449Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-invitedviewer-protoreflect
+    title: InvitedViewer.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:02:14.570Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-invitedviewer-descriptor
+    title: InvitedViewer.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:02:19.781Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-invitedviewer-getname
+    title: InvitedViewer.GetName
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:02:24.750Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-invitedviewer-getgrants
+    title: InvitedViewer.GetGrants
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:02:30.182Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkrequest
+    title: BeginEnrollmentLinkRequest
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:02:35.179Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkrequest-reset
+    title: BeginEnrollmentLinkRequest.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:02:40.390Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkrequest-string
+    title: BeginEnrollmentLinkRequest.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:02:45.564Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkrequest-protomessage
+    title: BeginEnrollmentLinkRequest.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:02:50.531Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkrequest-protoreflect
+    title: BeginEnrollmentLinkRequest.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:02:56.384Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkrequest-descriptor
+    title: BeginEnrollmentLinkRequest.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:03:01.830Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkrequest-getorigin
+    title: BeginEnrollmentLinkRequest.GetOrigin
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:03:07.489Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkrequest-getsessiontoken
+    title: BeginEnrollmentLinkRequest.GetSessionToken
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:03:12.819Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkrequest-gettargetorigin
+    title: BeginEnrollmentLinkRequest.GetTargetOrigin
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:03:18.308Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkrequest-getttl
+    title: BeginEnrollmentLinkRequest.GetTtl
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:03:24.756Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkrequest-getviewer
+    title: BeginEnrollmentLinkRequest.GetViewer
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:03:31.026Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkresponse
+    title: BeginEnrollmentLinkResponse
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:03:36.241Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkresponse-reset
+    title: BeginEnrollmentLinkResponse.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:03:41.489Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkresponse-string
+    title: BeginEnrollmentLinkResponse.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:03:46.407Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkresponse-protomessage
+    title: BeginEnrollmentLinkResponse.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:03:51.315Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkresponse-protoreflect
+    title: BeginEnrollmentLinkResponse.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:03:56.404Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkresponse-descriptor
+    title: BeginEnrollmentLinkResponse.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:04:01.390Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkresponse-getceremonyid
+    title: BeginEnrollmentLinkResponse.GetCeremonyId
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:04:06.330Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkresponse-getoptionsjson
+    title: BeginEnrollmentLinkResponse.GetOptionsJson
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:04:11.505Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkresponse-getexpiresat
+    title: BeginEnrollmentLinkResponse.GetExpiresAt
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:04:16.667Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkresponse-gettargetorigin
+    title: BeginEnrollmentLinkResponse.GetTargetOrigin
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:04:21.720Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkresponse-getlinkexpiresat
+    title: BeginEnrollmentLinkResponse.GetLinkExpiresAt
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:04:26.874Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishenrollmentlinkrequest
+    title: FinishEnrollmentLinkRequest
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:04:31.850Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishenrollmentlinkrequest-reset
+    title: FinishEnrollmentLinkRequest.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:04:37.114Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishenrollmentlinkrequest-string
+    title: FinishEnrollmentLinkRequest.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:04:41.934Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishenrollmentlinkrequest-protomessage
+    title: FinishEnrollmentLinkRequest.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:04:47.389Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishenrollmentlinkrequest-protoreflect
+    title: FinishEnrollmentLinkRequest.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:04:52.516Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishenrollmentlinkrequest-descriptor
+    title: FinishEnrollmentLinkRequest.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:04:57.846Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishenrollmentlinkrequest-getorigin
+    title: FinishEnrollmentLinkRequest.GetOrigin
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:05:02.802Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishenrollmentlinkrequest-getsessiontoken
+    title: FinishEnrollmentLinkRequest.GetSessionToken
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:05:08.381Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishenrollmentlinkrequest-getceremonyid
+    title: FinishEnrollmentLinkRequest.GetCeremonyId
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:05:13.552Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishenrollmentlinkrequest-getcredentialjson
+    title: FinishEnrollmentLinkRequest.GetCredentialJson
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:05:18.802Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishenrollmentlinkresponse
+    title: FinishEnrollmentLinkResponse
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:05:23.542Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishenrollmentlinkresponse-reset
+    title: FinishEnrollmentLinkResponse.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:05:28.729Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishenrollmentlinkresponse-string
+    title: FinishEnrollmentLinkResponse.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:05:33.575Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishenrollmentlinkresponse-protomessage
+    title: FinishEnrollmentLinkResponse.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:05:39.079Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishenrollmentlinkresponse-protoreflect
+    title: FinishEnrollmentLinkResponse.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:05:44.553Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishenrollmentlinkresponse-descriptor
+    title: FinishEnrollmentLinkResponse.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:05:50.334Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishenrollmentlinkresponse-geturl
+    title: FinishEnrollmentLinkResponse.GetUrl
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:05:55.983Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishenrollmentlinkresponse-getexpiresat
+    title: FinishEnrollmentLinkResponse.GetExpiresAt
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:06:01.297Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishenrollmentlinkresponse-getviewername
+    title: FinishEnrollmentLinkResponse.GetViewerName
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:06:06.557Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-identityv1connect-auth-connect-authserviceclient-beginpasskeyenrollment
+    title: authServiceClient.BeginPasskeyEnrollment
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/auth.connect.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:06:11.758Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-identityv1connect-auth-connect-authserviceclient-signpasskeyenrollment
+    title: authServiceClient.SignPasskeyEnrollment
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/auth.connect.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:06:16.711Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-identityv1connect-auth-connect-authserviceclient-finishpasskeyenrollment
+    title: authServiceClient.FinishPasskeyEnrollment
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/auth.connect.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:06:21.764Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-identityv1connect-auth-connect-authserviceclient-beginenrollmentlink
+    title: authServiceClient.BeginEnrollmentLink
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/auth.connect.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:06:26.800Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-identityv1connect-auth-connect-authserviceclient-finishenrollmentlink
+    title: authServiceClient.FinishEnrollmentLink
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/auth.connect.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:06:32.087Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-identityv1connect-auth-connect-unimplementedauthservicehandler-beginpasskeyenrollment
+    title: UnimplementedAuthServiceHandler.BeginPasskeyEnrollment
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/auth.connect.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:06:36.945Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-identityv1connect-auth-connect-unimplementedauthservicehandler-signpasskeyenrollment
+    title: UnimplementedAuthServiceHandler.SignPasskeyEnrollment
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/auth.connect.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:06:42.527Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-identityv1connect-auth-connect-unimplementedauthservicehandler-finishpasskeyenrollment
+    title: UnimplementedAuthServiceHandler.FinishPasskeyEnrollment
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/auth.connect.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:06:47.749Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-identityv1connect-auth-connect-unimplementedauthservicehandler-beginenrollmentlink
+    title: UnimplementedAuthServiceHandler.BeginEnrollmentLink
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/auth.connect.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:06:52.909Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-identityv1connect-auth-connect-unimplementedauthservicehandler-finishenrollmentlink
+    title: UnimplementedAuthServiceHandler.FinishEnrollmentLink
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/identityv1connect/auth.connect.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:06:58.086Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-new-passkeys
+      - type: implements
+        target: REQ-identity-signed-enrollment-challenge
+  - id: SYM-enrolsig-test-e2e-viewers-test-invitesigned
+    title: inviteSigned
+    status: active
+    sourceFile: test/e2e/viewers_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-183 as reworded in docs/DESIGN.md (2fed043f), with the coordinator session's brief for the enrolment signature, 2026-12-23
+      recorded_at: 2026-12-23T21:07:03.089Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-viewers
+  - id: SYM-e2e-upgrade-test-stored-audit-entries
+    title: storedAuditEntries
+    status: active
+    sourceFile: test/e2e/upgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's request that the cluster upgrade test runs core audit verify (D-250), 2026-12-23
+      recorded_at: 2026-12-23T22:10:17.847Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-e2e-upgrade-test-check-audit-chain
+    title: checkAuditChain
+    status: active
+    sourceFile: test/e2e/upgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's request that the cluster upgrade test runs core audit verify (D-250), 2026-12-23
+      recorded_at: 2026-12-23T22:10:29.688Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-e2e-upgrade-test-audit-log-report
+    title: auditLogReport
+    status: active
+    sourceFile: test/e2e/upgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's request that the cluster upgrade test runs core audit verify (D-250), 2026-12-23
+      recorded_at: 2026-12-23T22:10:40.794Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-e2e-upgrade-test-verify-audit-log
+    title: verifyAuditLog
+    status: active
+    sourceFile: test/e2e/upgrade_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's request that the cluster upgrade test runs core audit verify (D-250), 2026-12-23
+      recorded_at: 2026-12-23T22:10:48.179Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-upgrade-keeps-stored-data
+  - id: SYM-core-newpasskeys-test-besides-own-passkey
+    title: besidesOwnPasskey
+    status: active
+    sourceFile: cmd/core/newpasskeys_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's report that TestAttentionChecksRaiseItems raced with the core's background tick in CI, 2026-12-23
+      recorded_at: 2026-12-23T22:49:45.216Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-attention
+      - type: executable_for
+        target: TEST-core-new-passkeys
+  - id: SYM-approval-identity-app-approvalenrollment-test-testapprovalsandenrollmentsstayapart
+    title: TestApprovalsAndEnrollmentsStayApart
+    status: active
+    sourceFile: internal/identity/app/approvalenrollment_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-24T00:06:36.995Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-signature-separation-app
+  - id: SYM-approval-identity-app-enrollment-signer
+    title: signer
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-24T00:06:42.555Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-enrollment-postgres
+      - type: implements
+        target: REQ-identity-signer-held
+  - id: SYM-approval-identity-app-enrollment-auth-signedby
+    title: Auth.signedBy
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-24T00:06:48.252Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-enrollment-postgres
+      - type: implements
+        target: REQ-identity-signer-held
+  - id: SYM-approval-identity-app-enrollment-auth-holdsigner
+    title: Auth.holdSigner
+    status: active
+    sourceFile: internal/identity/app/enrollment.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-24T00:07:06.421Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-enrollment-postgres
+      - type: implements
+        target: REQ-identity-signer-held
+  - id: SYM-approval-identity-postgres-approvalenrollment-test-approvalworld-owner
+    title: approvalWorld.owner
+    status: active
+    sourceFile: internal/identity/postgres/approvalenrollment_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-24T00:07:13.043Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-enrollment-postgres
+  - id: SYM-approval-identity-postgres-approvalenrollment-test-testnewpasskeyapprovesandgoes
+    title: TestNewPasskeyApprovesAndGoes
+    status: active
+    sourceFile: internal/identity/postgres/approvalenrollment_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-24T00:07:19.470Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-enrollment-postgres
+  - id: SYM-approval-identity-postgres-approvalenrollment-test-newvirtual
+    title: newVirtual
+    status: active
+    sourceFile: internal/identity/postgres/approvalenrollment_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-24T00:07:26.418Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-enrollment-postgres
+  - id: SYM-approval-identity-postgres-approvalenrollment-test-approvalworld-wantannounced
+    title: approvalWorld.wantAnnounced
+    status: active
+    sourceFile: internal/identity/postgres/approvalenrollment_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-24T00:07:32.667Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-enrollment-postgres
+  - id: SYM-approval-identity-postgres-approvalenrollment-test-testsignoutstopsanenrollment
+    title: TestSignOutStopsAnEnrollment
+    status: active
+    sourceFile: internal/identity/postgres/approvalenrollment_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-24T00:07:39.052Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-enrollment-postgres
+  - id: SYM-approval-identity-postgres-approvalenrollment-test-approvalworld-signingout
+    title: approvalWorld.signingOut
+    status: active
+    sourceFile: internal/identity/postgres/approvalenrollment_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-24T00:07:44.981Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-enrollment-postgres
+  - id: SYM-approval-identity-signature-hashparts
+    title: hashParts
+    status: active
+    sourceFile: internal/identity/signature.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-24T00:07:56.780Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-signature-separation-app
+      - type: covered_by
+        target: TEST-identity-signature-separation-webauthn
+      - type: implements
+        target: REQ-identity-signature-separation
+  - id: SYM-approval-identity-webauthn-signature-ownersassertion
+    title: ownersAssertion
+    status: active
+    sourceFile: internal/identity/webauthn/signature.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-24T00:08:02.727Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-signature-separation-app
+      - type: covered_by
+        target: TEST-identity-signature-separation-webauthn
+      - type: implements
+        target: REQ-identity-signature-separation
+  - id: SYM-approval-identity-webauthn-signature-verifysignature
+    title: verifySignature
+    status: active
+    sourceFile: internal/identity/webauthn/signature.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-24T00:08:08.856Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-signature-separation-app
+      - type: covered_by
+        target: TEST-identity-signature-separation-webauthn
+      - type: implements
+        target: REQ-identity-signature-separation
+  - id: SYM-approval-identity-webauthn-signature-assertionof
+    title: assertionOf
+    status: active
+    sourceFile: internal/identity/webauthn/signature.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-24T00:08:14.978Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-signature-separation-app
+      - type: covered_by
+        target: TEST-identity-signature-separation-webauthn
+      - type: implements
+        target: REQ-identity-signature-separation
+  - id: SYM-approval-identity-webauthn-signature-test-testnosignaturestandsinforanother
+    title: TestNoSignatureStandsInForAnother
+    status: active
+    sourceFile: internal/identity/webauthn/signature_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-24T00:08:20.933Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-signature-separation-webauthn
+  - id: SYM-approval-identity-webauthn-signature-test-wantownonly
+    title: wantOwnOnly
+    status: active
+    sourceFile: internal/identity/webauthn/signature_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-24T00:08:26.782Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-signature-separation-webauthn
+  - id: SYM-approval-identity-webauthn-signature-test-signer-challenges
+    title: signer.challenges
+    status: active
+    sourceFile: internal/identity/webauthn/signature_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-24T00:08:32.691Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-signature-separation-webauthn
+  - id: SYM-approval-identity-connectapi-approvals-test-approvalstore-owner
+    title: approvalStore.Owner
+    status: active
+    sourceFile: internal/identity/connectapi/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-24T00:24:33.620Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-connectapi
+  - id: SYM-approval-identity-postgres-enrollment-test-authed-signedpasskeyon
+    title: authed.signedPasskeyOn
+    status: active
+    sourceFile: internal/identity/postgres/enrollment_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
+      recorded_at: 2026-12-24T00:34:12.086Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-enrollment-postgres
+      - type: executable_for
+        target: TEST-identity-enrollment-postgres
