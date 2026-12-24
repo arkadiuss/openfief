@@ -119,14 +119,6 @@ Every decided layer (D-240) runs on the OpenFief host. Only a limit at the broke
   5. The audit log is complete for every live order.
   6. Router and egress logs show no whole-portfolio data sent to a cloud model.
   7. Used only on the author's own account (see R-7).
-- **[P-103] The demo's agents' account, its history and its live agent.** How the demo of D-263 is set up.
-  - **The account.** The demo's offensive sleeve gains an account kept for agents (D-280) at a made-up practice broker. Its trading connection is the simulated broker, behind the same connection the gateway uses for any broker, and it is enabled only on a database that carries the demo's marker (D-68).
-  - **The market.** The simulated broker prices the demo's made-up instruments from the dataset's seeded prices. A buy fills on the first trading day whose price is at or under its limit, and a sale on the first at or above it: whole, at that day's price, with a flat made-up fee. A day's price never changes once the demo has shown it, and each trading day adds one, so a live agent has a market to trade in.
-  - **The history.** The seed run plays the scripted agent through the real gateway over the dataset's year, so the demo opens with a history: orders approved and filled, intents a rule denied, a fief suspended at its drawdown limit, a kill and its clearing, a direct trade, and an audit log whose chain verifies. Nothing in it is written around the gateway.
-  - **Its approvals.** The history's approvals are real ones (D-244), signed during the seed run by a passkey made for that run. The run never stores the passkey's private key and removes the passkey before it ends: approvals already used stand and still verify (D-276), and nothing can sign with it again. No approval is taken without a signature, on a demo or anywhere.
-  - **Live.** After the history the agent goes on waking on its schedule (D-260) on the demo host, its fief in autotrade, so a visitor always finds activity and nothing waits for the owner.
-  - **What the agent can tell.** Nothing. An agent sends intents and gets fills back (D-234), and its contract says nothing about which broker is behind the gateway, so it acts on the simulated broker as it would on a paper or a live account. What keeps the demo from trading for real is on the gateway's side: the simulated broker is its only connection, the demo holds no broker credentials, and its instruments are listed nowhere.
-  - **Trying it yourself.** A visitor only reads (D-68). The quickstart's local demo is the same setup with the reader as its owner, who can approve, deny and kill.
 
 ## Tensions
 
@@ -138,4 +130,3 @@ Every decided layer (D-240) runs on the OpenFief host. Only a limit at the broke
 - **[OQ-33]** How does a fief appear in the ledger: as a dimension of the ledger accounts inside an account (a sub-book), or as an account of its own, as a linked account per fief would make it (P-11)? M0's ledger holds no fiefs, so either is added without migrating what's stored.
 - **[OQ-19]** Does live execution use the TWS API through IB Gateway, as paper trading does (D-251), with a person's login each week (R-34), or IBKR's AI connection inside an AI Partition (R-36)?
 - **[OQ-20]** Broker-wall granularity and form: one linked account per offensive sleeve or per fief, or an AI Partition per fief? (T-7, P-11, P-69)
-- **[OQ-37]** What does a read session, a viewer's or a demo visitor's, see of a fief? Read access (D-137) names no fief, intent, order or policy decision, and a thesis is the owner's alone (D-229), so the demo's agent (D-263) shows a visitor nothing until this is settled. One answer: a fief's lease, usage, orders, fills and policy decisions follow its account's grant (D-209), and its thesis and reviews (P-101) are a grant of their own, which the demo gives its visitors.

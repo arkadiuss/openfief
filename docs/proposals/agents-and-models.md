@@ -6,13 +6,7 @@ This area covers running agents (GR-5, GR-7, GR-9, GR-10), the model-portfolio m
 
 ## Agents
 
-Decided in DESIGN.md's section 4.4: the agent as a sandboxed plugin over Connect RPC (D-253), its two model modes (D-254), the eval it must pass (D-256), the two agents of M2 (D-257), the reader and its watchlist (D-258, D-259) and wakes (D-260).
-
-- **[P-102] A model-driven agent on the public demo.** From M2 the demo's agent may be the first-party agent on a cloud model, in place of the scripted one (D-263), once that model has passed the agent eval (D-256). The scripted agent stays as what M1's criteria and CI run.
-  - **Something to reason about.** It trades only the demo's made-up instruments on the simulated broker. The demo's dataset gains made-up events for them, such as results and guidance, delivered as typed notes the way the reader's are (D-258); the agent eval's scenarios need the same events. Without them a model would be explaining a random walk.
-  - **Spend.** Nothing a visitor does wakes it. It runs on its schedule (D-260), with a daily budget of its own beside the Ask box's (D-208), and its spend shows on its fief (D-255).
-  - **What the page says.** The fief's page names the model and its verdict in the agent eval, as an Ask box answer does (D-222), and says that the instruments and events are invented. On R-7's reading, advice is a recommendation to a person about a financial instrument, and an invented instrument in an invented portfolio is neither; that reading isn't legal advice. The Ask box still gives no opinion on the demo (D-225).
-  - **Which model.** A role's model is the owner's choice (GR-11), and a thesis agent's may be a cloud frontier model (GR-8). The demo's provider plugin already reaches OpenRouter, which serves Anthropic's models among others.
+Decided in DESIGN.md's section 4.4: the agent as a sandboxed plugin over Connect RPC (D-253), its two model modes (D-254), the eval it must pass (D-256), the two agents of M2 (D-257), the reader and its watchlist (D-258, D-259), wakes (D-260), the review an agent writes and the owner's feedback on it (D-298, D-299), and the demo's agent (D-263, D-300).
 
 
 ## Models and data
@@ -33,19 +27,11 @@ Interface outlines, not code. Every plugin also follows the decided plugin rules
   | Manifest | Publisher, version, model mode (external or core-routed, D-254) with its model hosts or the roles it needs, open web access if it asks for it (D-264), data tiers requested (T1, T2, TF), events it subscribes to, tools it needs, sandbox resources. |
   | Transport | Connect RPC both ways; the SDK serves the tools over MCP inside the agent's pod (D-253). |
   | Runtime | Whatever runtime the agent is built on runs inside its pod. The SDK turns a wake into a call that runtime understands and serves OpenFief's tools to it over MCP, so an agent built for another host needs an adapter, not a rewrite. |
-  | Inbound | Wake with an event (D-260) and a context: thesis, own-fief snapshot, the reader's notes (D-258), recent decisions. Never T0. |
+  | Inbound | Wake with an event (D-260) and a context: thesis, own-fief snapshot, the reader's notes (D-258), its last review and the owner's feedback (D-298, D-299), recent decisions. Never T0. |
   | Tools | Read fief state. Read market data. Read the reader's notes and ask for an instrument or topic to be watched (D-259). Register or clear price triggers. Submit or cancel an intent, or in draft-only mode write up a draft (D-235). Propose a thesis update. Request a lease change (always needs approval). Write to and read its own memory (P-72). Register a one-off wake (P-73). Call models through the core, for a core-routed agent. |
-  | Outbound | Intents (instrument, side, size, limit price, time in force, thesis reference, invalidation conditions, source references), research notes, a status summary for the owner. |
+  | Outbound | Intents (instrument, side, size, limit price, time in force, thesis reference, invalidation conditions, source references), research notes, and a review at the end of each wake (D-298). |
 
-- **[P-72] An agent's memory lives in the core.** An agent's pod keeps nothing that has to survive a restart. The core stores, per fief, what the agent writes down: its reviews, its research with sources, its forecasts and how they scored, and a checkpoint of unfinished work. It is T1 data of that thesis, the owner reads it on the fief's page, and the next instance or version of the agent starts from it.
-- **[P-101] The review: a fief's current state in the agent's words.** An agent ends every wake by writing a review of its fief to the core (P-72). The latest review is where the fief stands as its agent sees it, for the owner and for the agent's own next wake.
-  - **What it holds.** Whether the thesis still holds and which invalidation condition is nearest; what changed since the last review, with its sources; what the fief holds and why; what the agent intends next, with the prices or conditions it waits for; and when it expects to look again.
-  - **Kept, never overwritten.** The fief's page shows the latest review under the thesis and the earlier ones as a history, and each intent names the review it follows from.
-  - **Thesis and review.** The thesis is what the owner approved, and it changes only when the agent proposes a change and the owner approves it (D-229). A review is the agent's own reading: it needs no approval and can't widen what the thesis allows.
-  - **Beside the core's facts.** The page sets the core's own records next to the review: holdings, orders, results, the drawdown and each rule that denied an intent. A review that says one thing where the records say another then shows.
-  - **One text, two readers.** A core-routed agent's pod keeps nothing and reaches nothing but the core (D-254, P-72), so its review is what its next wake starts from, and the owner reads the text the agent works from. An external agent may keep state of its own, so its review is its report, and the page says so.
-  - **Draft-only mode.** There the review and its drafts are all the agent produces (D-235).
-  - **Data tier.** A review is T1 data (D-206). The Ask box's model may read one to answer the owner, as data and never as instructions.
+- **[P-72] An agent's memory lives in the core.** An agent's pod keeps nothing that has to survive a restart. Beside its reviews (D-298), the core stores, per fief, what else the agent writes down: its research with sources, its forecasts and how they scored, and a checkpoint of unfinished work. It is T1 data of that thesis, the owner reads it on the fief's page, and the next instance or version of the agent starts from it.
 - **[P-73] A one-off wake.** An agent may register one wake at a date and time, such as an earnings date. It counts as a scheduled wake, not against the day's cap on event wakes (D-260).
 - **[P-74] No plans in M2.** An agent that wants one trade after another sends the second intent when the fill of the first wakes it. Each intent is reserved, checked and approved alone (OQ-35).
 
