@@ -69,7 +69,7 @@ func (l *BudgetLedger) KillEach(ctx context.Context, scope fiefsapp.Scope, tell 
 	}
 	ctx = context.WithoutCancel(ctx)
 	unrecorded := l.recordKill(ctx, scope)
-	if err := errors.Join(unrecorded, l.finishKill(ctx, scope, tell)); err != nil {
+	if err := errors.Join(unrecorded, l.finishKill(ctx, scope, unrecorded == nil, tell)); err != nil {
 		return fmt.Errorf("killing: %w", err)
 	}
 	return nil
@@ -93,7 +93,7 @@ func (l *BudgetLedger) ResumeKills(ctx context.Context, tell Told) error {
 	for i := range kills {
 		if k := &kills[i]; !k.Finished && !slices.Contains(scopes, k.Scope) {
 			scopes = append(scopes, k.Scope)
-			failed = append(failed, l.finishKill(context.WithoutCancel(ctx), k.Scope, tell))
+			failed = append(failed, l.finishKill(context.WithoutCancel(ctx), k.Scope, true, tell))
 		}
 	}
 	if err := errors.Join(failed...); err != nil {
@@ -103,7 +103,7 @@ func (l *BudgetLedger) ResumeKills(ctx context.Context, tell Told) error {
 }
 
 // ClearKill ends the kill of the scope that the owner saw, on their approval by,
-// with those before it in that scope, and no other: a fief under two scopes' stays
+// with those of that scope that stood when it was recorded, and no other: a fief under two scopes' stays
 // killed until both are cleared, and a kill that began since keeps standing and
 // fails this with fiefsapp.ErrKillChanged. seen is the newest one the owner was
 // shown (fiefsapp.Fiefs.Kills).
@@ -174,11 +174,13 @@ func (l *BudgetLedger) standing(ctx context.Context) ([]fiefsapp.StandingKill, e
 
 // finishKill does all that recording a kill of the scope leaves to do, and records
 // that the scope's kills are finished if all of it went well. Only the kills listed
-// before the barrier are: a later one has a barrier of its own to pass.
-func (l *BudgetLedger) finishKill(ctx context.Context, scope fiefsapp.Scope, tell Told) error {
+// before the barrier are: a later one has a barrier of its own to pass. recorded
+// says that it is for a kill that was recorded, so it stops nothing once that is
+// cleared.
+func (l *BudgetLedger) finishKill(ctx context.Context, scope fiefsapp.Scope, recorded bool, tell Told) error {
 	ids, untold := l.tellKills(ctx, scope)
 	unpassed := l.within(ctx, barrierWait, func(ctx context.Context) error { return l.fiefs.PassBarrier(ctx, scope) })
-	missed := l.stopScope(ctx, scope, len(ids) > 0, tell)
+	missed := l.stopScope(ctx, scope, recorded, tell)
 	if failed := errors.Join(untold, unpassed, missed); failed != nil || len(ids) == 0 {
 		return failed
 	}

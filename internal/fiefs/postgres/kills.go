@@ -127,7 +127,13 @@ func (s *Store) StandingKills(ctx context.Context) ([]app.StandingKill, error) {
 // RecordKill adds a row, whose ID no other insert can hold: it waits for nobody.
 func (s *Store) RecordKill(ctx context.Context, scope app.Scope) (app.KillID, error) {
 	var id app.KillID
-	err := s.db.QueryRow(ctx, "INSERT INTO fiefs.kill (scope, scope_id, at) VALUES ($1, $2, clock_timestamp()) RETURNING kill_id",
+	err := s.db.QueryRow(ctx, `
+		INSERT INTO fiefs.kill (scope, scope_id, stood, at)
+		SELECT $1::text, $2::text, ARRAY(
+			SELECT k.kill_id FROM fiefs.kill k
+			WHERE k.scope = $1 AND k.scope_id = $2 AND NOT EXISTS (SELECT FROM fiefs.kill_clear c WHERE c.kill_id = k.kill_id)
+			ORDER BY k.kill_id), clock_timestamp()
+		RETURNING kill_id`,
 		string(scope.Kind()), scope.ID()).Scan(&id)
 	if err != nil {
 		return 0, fmt.Errorf("recording the kill: %w", err)
@@ -171,8 +177,8 @@ func (s *Store) FinishKills(ctx context.Context, scope app.Scope, ids []app.Kill
 	return nil
 }
 
-// ClearKill adds a row for the kill c.Seen and for each before it in its scope that
-// stands. Clears of one kill wait for each other on its row; nothing else does.
+// ClearKill adds a row for the kill c.Seen and for each that stood when it was
+// recorded and still does. Clears of one kill wait for each other on its row; nothing else does.
 func (s *Store) ClearKill(ctx context.Context, c *app.KillClear) (bool, error) {
 	tag, err := s.db.Exec(ctx, "SELECT FROM fiefs.kill WHERE kill_id = $1 AND scope = $2 AND scope_id = $3 FOR UPDATE",
 		int64(c.Seen), string(c.Scope.Kind()), c.Scope.ID())
@@ -188,9 +194,10 @@ func (s *Store) ClearKill(ctx context.Context, c *app.KillClear) (bool, error) {
 	}
 	_, err = s.db.Exec(ctx, `
 		INSERT INTO fiefs.kill_clear (kill_id, seen_kill_id, approval_ref, at)
-		SELECT k.kill_id, $1, $4, $5 FROM fiefs.kill k
-		WHERE k.scope = $2 AND k.scope_id = $3 AND k.kill_id <= $1 AND NOT EXISTS (SELECT FROM fiefs.kill_clear c WHERE c.kill_id = k.kill_id)`,
-		int64(c.Seen), string(c.Scope.Kind()), c.Scope.ID(), string(c.Approval), c.At)
+		SELECT k.kill_id, $1, $2, $3 FROM fiefs.kill k
+		WHERE (k.kill_id = $1 OR k.kill_id = ANY((SELECT seen.stood FROM fiefs.kill seen WHERE seen.kill_id = $1)::bigint[]))
+			AND NOT EXISTS (SELECT FROM fiefs.kill_clear c WHERE c.kill_id = k.kill_id)`,
+		int64(c.Seen), string(c.Approval), c.At)
 	if violates(err, "kill_clear_approval") {
 		return false, app.ErrApprovalUsed
 	}

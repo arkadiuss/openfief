@@ -144,6 +144,18 @@ type clockedStore struct {
 	*fiefspg.Store
 
 	now func() time.Time
+	// listed, when it is set, is called once, after the kills are listed next.
+	listed func()
+}
+
+// StandingKills lists the kills, and lets the test act before they are used.
+func (s *clockedStore) StandingKills(ctx context.Context) ([]fiefsapp.StandingKill, error) {
+	out, err := s.Store.StandingKills(ctx)
+	if then := s.listed; then != nil {
+		s.listed = nil
+		then()
+	}
+	return out, err //nolint:wrapcheck // the store's own error
 }
 
 func (s *clockedStore) Now(context.Context) (time.Time, error) { return s.now(), nil }

@@ -213,3 +213,52 @@ func TestClearEndsOnlyTheKillTheOwnerSaw(t *testing.T) {
 		})
 	}
 }
+
+// TestReplicaThatListedAClearedKill has the owner clear a kill, and approve the
+// fief again, once a slow replica listed it as unfinished and before it goes on:
+// the fief stays active.
+func TestReplicaThatListedAClearedKill(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	f.outbox.fails = "fief.suspend"
+	if _, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{}); !errors.Is(err, errOutboxDown) {
+		t.Fatalf("killing with the outbox down: %v, want errOutboxDown", err)
+	}
+	f.outbox.fails = ""
+	f.store.listed = func() { f.resumeAndReapprove(t, fiefsapp.Scope{}) }
+	noErr(t, "resuming", f.resume(t.Context()))
+	if got := f.get(t, "fief-1").Fief.State; got != fiefs.StateActive || f.store.listed != nil {
+		t.Errorf("the slow replica left the fief %s, want it active as the owner approved it", got)
+	}
+}
+
+// TestClearLeavesAKillThatCameLate commits a kill after one with a higher ID, whose
+// clear the owner signed without having seen it: the late one stands until it is
+// cleared itself.
+func TestClearLeavesAKillThatCameLate(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	late, err := f.pool.Begin(t.Context())
+	noErr(t, "opening a transaction", err)
+	t.Cleanup(func() {
+		if undone := late.Rollback(context.WithoutCancel(t.Context())); undone != nil && !errors.Is(undone, pgx.ErrTxClosed) {
+			t.Errorf("rolling back: %v", undone)
+		}
+	})
+	_, err = late.Exec(t.Context(), "INSERT INTO fiefs.kill (scope, scope_id, at) VALUES ('global', '', now())")
+	noErr(t, "recording the late kill", err)
+	_, err = f.ledger.Kill(t.Context(), fiefsapp.Scope{})
+	noErr(t, "killing", err)
+	seen := f.newest(t, fiefsapp.Scope{})
+	noErr(t, "committing the late kill", late.Commit(t.Context()))
+	noErr(t, "resuming", f.resume(t.Context()))
+	noErr(t, "clearing the kill the owner saw", f.ledger.ClearKill(t.Context(), fiefsapp.Scope{}, seen.ID, newApproval()))
+	left := f.newest(t, fiefsapp.Scope{})
+	if err := f.fiefs.CheckWake(t.Context(), "agent-1"); !errors.Is(err, fiefsapp.ErrKilled) || left.ID == 0 || left.ID >= seen.ID {
+		t.Errorf("waking after it: %v, with kill %d left of an earlier ID than %d, want ErrKilled by the late one", err, left.ID, seen.ID)
+	}
+	noErr(t, "clearing the late kill", f.clear(t, fiefsapp.Scope{}, newApproval()))
+	noErr(t, "waking after both", f.fiefs.CheckWake(t.Context(), "agent-1"))
+}

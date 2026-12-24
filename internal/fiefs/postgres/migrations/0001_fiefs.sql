@@ -202,6 +202,9 @@ CREATE TABLE fiefs.kill (
     scope    text NOT NULL CHECK (scope IN ('global', 'sleeve', 'agent')),
     -- The sleeve or the agent; empty for everything.
     scope_id text NOT NULL,
+    -- The kills of its scope that stood when it was recorded, which clearing it clears too. An ID alone doesn't say it:
+    -- one that commits late has a lower ID than a kill the owner saw without it.
+    stood    bigint[] NOT NULL DEFAULT '{}',
     at       timestamptz NOT NULL,
     CONSTRAINT kill_names_scope CHECK ((scope = 'global') = (scope_id = ''))
 );
@@ -216,7 +219,7 @@ CREATE TABLE fiefs.kill_step (
     PRIMARY KEY (kill_id, step)
 );
 
--- The kills the owner cleared, each once: the newest they saw and those before it in its scope. An approval clears one
+-- The kills the owner cleared, each once: the newest they saw and those that stood when it began. An approval clears one
 -- kill it saw (D-276), and never one that came after.
 CREATE TABLE fiefs.kill_clear (
     kill_id      bigint PRIMARY KEY REFERENCES fiefs.kill (kill_id),

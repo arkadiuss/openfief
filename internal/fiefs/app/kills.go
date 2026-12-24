@@ -88,7 +88,8 @@ type StandingKill struct {
 }
 
 // KillClear is the owner ending the kill of a scope on Approval, having seen the
-// kill Seen: it ends that one and those before it, never one they didn't see.
+// kill Seen: it ends that one and those that stood when it was recorded, never one
+// they didn't see.
 type KillClear struct {
 	Scope    Scope
 	Seen     KillID
@@ -154,10 +155,10 @@ type Kills interface {
 	// there was, or fails with ErrKillUnfinished while a fief in the scope is active
 	// or approved.
 	FinishKills(ctx context.Context, scope Scope, ids []KillID) error
-	// ClearKill stores c, and says whether it did: false for one stored before. It
-	// fails with ErrKillChanged when c.Seen isn't the newest kill standing, with
-	// ErrKillUnfinished when it isn't finished, and with ErrApprovalUsed when the
-	// approval cleared another.
+	// ClearKill ends the kill c.Seen and those that stood when it was recorded, and
+	// says whether it did: false for a c stored before. It fails with ErrKillChanged
+	// when c.Seen isn't the newest kill standing, with ErrKillUnfinished when it
+	// isn't finished, and with ErrApprovalUsed when the approval cleared another.
 	ClearKill(ctx context.Context, c *KillClear) (bool, error)
 }
 
