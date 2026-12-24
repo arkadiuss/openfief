@@ -48,6 +48,10 @@ type ID string
 type Fief struct {
 	ID    ID
 	State State
+	// Account is the account the fief trades in (D-285): set when it is proposed or
+	// approved, and never changed after that, whatever becomes of the approval.
+	// Empty only while it is proposed, or for one closed before it was approved.
+	Account ledger.AccountID
 	// Mode is how far the fief's agent acts on its own, set when the owner
 	// approves the fief (Approve) and changed by ChangeMode. Empty until it
 	// is approved.
@@ -109,7 +113,8 @@ func Propose(id ID, lease Lease) (Fief, error) {
 
 // Approve moves a proposed fief to approved, with the owner's passkey
 // approval (D-244), which it fails with ErrApprovalNeeded without, and the
-// terms the owner set: its mode, which has no default, its gains setting
+// terms the owner set: its account, which fails with ErrAccountNeeded when they name
+// none and with ErrAccountFixed when the fief names another already, its mode, which has no default, its gains setting
 // (sweep when empty) with the ceiling of a lease whose gains compound, and its
 // drawdown limit. A mode the account's trading connection doesn't allow fails
 // with ErrModeConnection (Mode.AllowedOn). Terms that are not well formed, one
@@ -124,11 +129,17 @@ func (f *Fief) Approve(t *Terms) (Fief, error) {
 	if t.Approval == "" {
 		return Fief{}, fmt.Errorf("%w: a new fief", ErrApprovalNeeded)
 	}
+	if t.Account == "" {
+		return Fief{}, ErrAccountNeeded
+	}
+	if f.Account != "" && t.Account != f.Account {
+		return Fief{}, ErrAccountFixed
+	}
 	terms, err := t.withDefaults(f.Budget.Lease())
 	if err != nil {
 		return Fief{}, err
 	}
-	next.Mode, next.DrawdownLimit = terms.Mode, terms.DrawdownLimit
+	next.Account, next.Mode, next.DrawdownLimit = terms.Account, terms.Mode, terms.DrawdownLimit
 	next.Budget = f.Budget.clone()
 	next.Budget.gains, next.Budget.ceiling = terms.Gains, terms.Ceiling
 	return next, nil
@@ -151,7 +162,8 @@ func (f *Fief) Expire() (Fief, error) { return f.move(EventExpire) }
 // kill in whose scope it is or the removal of the passkey that signed its approval
 // (D-239, D-275, D-276), and records why (Voided). What the approval set, the
 // mode, the gains setting with its ceiling and the drawdown limit, is gone, and the
-// lease asked for stays: the fief needs a new approval, with new terms.
+// lease asked for stays, as does the account, which never changes once named: the
+// fief needs a new approval, with new terms.
 //
 // The caller finds the fiefs: this package knows neither a kill's scope nor which
 // passkey signed. An approval already acted on stands, so an active fief is

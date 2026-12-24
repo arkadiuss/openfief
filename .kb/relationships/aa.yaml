@@ -1287,3 +1287,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-743607ec5d27
+  - type: implements
+    from: SYM-m1-fiefs-postgres-store-store-total
+    to: REQ-fiefs-account-cash
+    created_at: 2026-12-24T09:07:25.161Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-696bec375e41
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-store-store-total
+    to: TEST-core-fief-accounts
+    created_at: 2026-12-24T09:07:25.182Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aad6112a0fbb
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-store-store-total
+    to: TEST-fiefs-account
+    created_at: 2026-12-24T09:07:25.201Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2de659ff96ba

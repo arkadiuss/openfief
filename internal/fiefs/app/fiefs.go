@@ -9,24 +9,26 @@ import (
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	"github.com/arkadiuss/openfief/internal/kernel"
+	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
 // Fiefs are the use cases that change a fief and none of its intents. Each
 // runs in one transaction with its events, so a failure anywhere changes
 // nothing (D-248).
 type Fiefs struct {
-	store  Store
-	cash   SleeveCash
-	valuer Valuer
-	kept   KeptFills
-	outbox Outbox
+	store    Store
+	cash     SleeveCash
+	accounts Accounts
+	valuer   Valuer
+	kept     KeptFills
+	outbox   Outbox
 }
 
 // New returns the use cases over store, whose time is theirs, with the sleeves'
-// cash told by cash, what a fief is worth by valuer, the fills its books lack by kept
+// cash told by cash, their accounts by accounts, what a fief is worth by valuer, the fills its books lack by kept
 // and the events put in outbox.
-func New(store Store, cash SleeveCash, valuer Valuer, kept KeptFills, outbox Outbox) *Fiefs {
-	return &Fiefs{store: store, cash: cash, valuer: valuer, kept: kept, outbox: outbox}
+func New(store Store, cash SleeveCash, accounts Accounts, valuer Valuer, kept KeptFills, outbox Outbox) *Fiefs {
+	return &Fiefs{store: store, cash: cash, accounts: accounts, valuer: valuer, kept: kept, outbox: outbox}
 }
 
 // Proposal is a new fief as the owner or an agent proposes it: a lease of a
@@ -41,10 +43,19 @@ type Proposal struct {
 	Sleeve SleeveID
 	Thesis string
 	Lease  fiefs.Lease
+	// Account is the account the fief is to trade in, when the owner says it already.
+	// It never changes after that (D-285), so a caller passes on no agent's choice while
+	// there are several: with none here the owner picks it at the approval.
+	Account ledger.AccountID
 }
 
 // Propose stores a proposed fief. It counts against no sleeve until the owner
 // approves it.
+//
+// It names the proposal's account, or the only one of its sleeve, and none yet when
+// there are several (fiefs.ChooseAccount): then the owner picks one when they approve
+// it. A sleeve with no account fails with fiefs.ErrNoAccount, and an account of another
+// sleeve with fiefs.ErrAccountSleeve.
 func (s *Fiefs) Propose(ctx context.Context, p *Proposal) error {
 	if p.Agent == "" || p.Sleeve == "" || p.Thesis == "" {
 		return fmt.Errorf("proposing a fief: %w", ErrInvalidProposal)
@@ -59,6 +70,11 @@ func (s *Fiefs) Propose(ctx context.Context, p *Proposal) error {
 		if bad != nil {
 			return bad
 		}
+		on, bad := s.choose(ctx, p.Sleeve, p.Account, "")
+		if bad != nil && !errors.Is(bad, fiefs.ErrAccountNeeded) {
+			return bad
+		}
+		r.Fief.Account = on.ID
 		if bad = s.store.Insert(ctx, r, at); bad != nil {
 			return fmt.Errorf("storing it: %w", bad)
 		}
@@ -79,12 +95,34 @@ func (s *Fiefs) Get(ctx context.Context, id fiefs.ID) (Record, error) {
 	return r, nil
 }
 
+// AccountFor returns the account the owner's approval of the proposed fief in mode has
+// to name (fiefs.Terms.Account): the fief's own, or the only one of its sleeve that
+// allows the mode. It fails with fiefs.ErrAccountNeeded when the owner has to pick one
+// of several. Whoever prepares the approval asks it before the owner signs, since the
+// account is part of what they sign (D-285) and Approve fills in none.
+func (s *Fiefs) AccountFor(ctx context.Context, id fiefs.ID, mode fiefs.Mode) (ledger.AccountID, error) {
+	r, err := s.Get(ctx, id)
+	if err != nil {
+		return "", err
+	}
+	if !mode.Valid() {
+		return "", fmt.Errorf("%w: unknown mode", fiefs.ErrInvalidFief)
+	}
+	on, err := s.choose(ctx, r.Sleeve, r.Fief.Account, mode)
+	return on.ID, err
+}
+
 // Approve approves a proposed fief on the owner's terms (fiefs.Fief.Approve),
 // if its lease and the sleeve's others fit in the sleeve's cash (D-238), and
-// fails with ErrSleeveCash otherwise. Approvals for one sleeve run one after
-// another, so two can't count the same cash. A mode the account's trading
-// connection doesn't allow fails with fiefs.ErrModeConnection (D-269), and terms
-// that don't say what connection it has with fiefs.ErrUnknownConnection. While a
+// fails with ErrSleeveCash otherwise. It fails with fiefs.ErrAccountCash when the
+// account's cash doesn't cover what its fiefs have left to spend, this one's lease
+// included (D-285). Approvals for one sleeve, and for one account, run one after
+// another, so two can't count the same cash.
+//
+// The terms name the account, one of the sleeve's, and terms.Connection is ignored: the
+// account's own is asked for (Accounts). A mode it doesn't allow fails with
+// fiefs.ErrModeConnection (D-269), and one that isn't known with
+// fiefs.ErrUnknownConnection. While a
 // kill stands over the fief it fails with ErrKilled, also for an approval that
 // was under way when the kill began (D-275).
 //
@@ -94,21 +132,30 @@ func (s *Fiefs) Get(ctx context.Context, id fiefs.ID) (Record, error) {
 // ErrApprovalUsed.
 func (s *Fiefs) Approve(ctx context.Context, id fiefs.ID, terms *fiefs.Terms) error {
 	d := &Decision{
-		Event: fiefs.EventApprove, Approval: terms.Approval, Connection: terms.Account,
-		Asked: Asked(string(terms.Mode), string(terms.Gains), AskedMoney(terms.Ceiling), terms.DrawdownLimit.String()),
+		Event: fiefs.EventApprove, Approval: terms.Approval,
+		Asked: Asked(string(terms.Mode), string(terms.Gains), AskedMoney(terms.Ceiling), terms.DrawdownLimit.String(), string(terms.Account)),
 	}
-	return s.fund(ctx, id, d, func(_ context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
-		next, err := r.Fief.Approve(terms)
+	return s.fund(ctx, id, terms.Account, d, func(ctx context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
+		asked := *terms
+		if asked.Account != "" {
+			on, err := s.choose(ctx, r.Sleeve, asked.Account, asked.Mode)
+			if err != nil {
+				return fiefs.Fief{}, nil, err
+			}
+			asked.Connection, d.Connection = on.Connection, on.Connection
+		}
+		next, err := r.Fief.Approve(&asked)
 		return next, nil, err //nolint:wrapcheck // the caller says which change failed
 	})
 }
 
 // ChangeLease changes an active fief's lease on the owner's approval by
-// (fiefs.Fief.ChangeLease). A raise is checked against the sleeve's cash as a
-// new fief is; lowering isn't, since it only makes room. The approval is used once,
+// (fiefs.Fief.ChangeLease). A raise is checked against the sleeve's cash and the
+// account's as a new fief is; lowering isn't, since it only makes room. The approval is used once,
 // as Approve says, so repeating an old change never undoes a later one.
 func (s *Fiefs) ChangeLease(ctx context.Context, id fiefs.ID, l fiefs.Lease, by fiefs.Approval) error {
-	return s.fund(ctx, id, &Decision{Event: fiefs.EventChangeLease, Approval: by, Asked: AskedMoney(l.Amount())}, func(ctx context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
+	d := &Decision{Event: fiefs.EventChangeLease, Approval: by, Asked: AskedMoney(l.Amount())}
+	return s.fund(ctx, id, "", d, func(ctx context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
 		now, err := s.Valuation(ctx, r)
 		if err != nil {
 			return fiefs.Fief{}, nil, err
@@ -249,17 +296,27 @@ func (s *Fiefs) move(ctx context.Context, id fiefs.ID, event fiefs.Event, change
 	})
 }
 
-// fund applies change, which may take more of the sleeve's cash. The sleeve is
-// locked before the fief, and always in that order.
-func (s *Fiefs) fund(ctx context.Context, id fiefs.ID, d *Decision, change changeFunc) error {
+// choose returns the account that a fief of the sleeve names (fiefs.ChooseAccount).
+func (s *Fiefs) choose(ctx context.Context, sleeve SleeveID, named ledger.AccountID, mode fiefs.Mode) (fiefs.SleeveAccount, error) {
+	of, err := s.accounts.SleeveAccounts(ctx, sleeve)
+	if err != nil {
+		return fiefs.SleeveAccount{}, fmt.Errorf("listing the sleeve's accounts: %w", err)
+	}
+	return fiefs.ChooseAccount(of, named, mode) //nolint:wrapcheck // it says what is wrong with the account
+}
+
+// fund applies change, which may take more of the cash of the sleeve and of the
+// account, the fief's own when it is empty. The sleeve is locked before the account and
+// that before the fief, and always in that order.
+func (s *Fiefs) fund(ctx context.Context, id fiefs.ID, account ledger.AccountID, d *Decision, change changeFunc) error {
 	r, err := s.Get(ctx, id)
 	if err != nil {
 		return err
 	}
 	return s.inTx(ctx, d.Event, func(ctx context.Context) error {
 		// A fief never moves to another sleeve, so the one read is still its own.
-		if err := s.store.LockSleeve(ctx, r.Sleeve); err != nil {
-			return fmt.Errorf("locking the sleeve: %w", err)
+		if err := s.lockCash(ctx, id, r.Sleeve, account); err != nil {
+			return err
 		}
 		return s.apply(ctx, id, &Event{Kind: "fief." + string(d.Event), Approval: d.Approval}, d, func(ctx context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
 			next, value, err := change(ctx, r)
@@ -274,53 +331,93 @@ func (s *Fiefs) fund(ctx context.Context, id fiefs.ID, d *Decision, change chang
 	})
 }
 
+// lockCash holds the sleeve's cash and then the account's, the fief's own when it is
+// empty, against every other approval until the transaction ends.
+func (s *Fiefs) lockCash(ctx context.Context, id fiefs.ID, sleeve SleeveID, account ledger.AccountID) error {
+	if err := s.store.LockSleeve(ctx, sleeve); err != nil {
+		return fmt.Errorf("locking the sleeve: %w", err)
+	}
+	if account == "" {
+		// Only an approval names it, and none is under way while the sleeve is held.
+		var err error
+		if account, err = s.store.Account(ctx, id); err != nil {
+			return fmt.Errorf("reading the fief's account: %w", err)
+		}
+	}
+	if err := s.store.LockAccount(ctx, account); err != nil {
+		return fmt.Errorf("locking the account: %w", err)
+	}
+	return nil
+}
+
 // checkCash fails with ErrSleeveCash when next takes a lease the sleeve's cash
-// doesn't cover with its other leases. The caller holds the sleeve's lock.
+// doesn't cover with its other leases, and with fiefs.ErrAccountCash when its account's
+// cash doesn't cover what is left to spend of it and of the account's others. The caller
+// holds the locks of both.
 func (s *Fiefs) checkCash(ctx context.Context, was *Record, next *fiefs.Fief) error {
 	before, after := was.Fief.Budget.Lease().Amount(), next.Budget.Lease().Amount()
 	if was.Fief.State != fiefs.StateProposed && after.Amount().Cmp(before.Amount()) <= 0 {
 		return nil
 	}
-	return s.fits(ctx, was, after)
+	if err := s.fits(ctx, was, after); err != nil {
+		return err
+	}
+	return s.backed(ctx, next)
 }
 
-// snapshots is how often the sleeve's leases and its cash are read again when a
-// fief of the sleeve changed between them.
+// backed fails with fiefs.ErrAccountCash unless the cash of the fief next's account
+// covers what it and the account's other fiefs have left to spend.
+func (s *Fiefs) backed(ctx context.Context, next *fiefs.Fief) error {
+	left := next.Budget.LeftToSpend()
+	c := left.Currency()
+	now, err := oneMoment(ErrAccountBusy,
+		func() (Leases, error) { return s.store.LeftToSpend(ctx, next.Account, c, next.ID) },
+		func() (kernel.Money, error) { return s.accounts.AccountCash(ctx, next.Account, c) })
+	if err != nil {
+		return fmt.Errorf("comparing with the account's cash: %w", err)
+	}
+	return fiefs.CheckAccountCash(now.Leases, left, now.Cash) //nolint:wrapcheck // it says what is wrong
+}
+
+// snapshots is how often the leases and the cash are read again when one of the fiefs
+// changed between them.
 const snapshots = 10
 
-// leasesAndCash returns what the sleeve's leases but the fief r's add up to and
-// the sleeve's cash, both of one moment: a gain compounded between the two would
-// raise one and not the other. No fief is held for it, so no fill waits. When no
-// two readings of the leases around the cash are the same, it fails with
-// ErrSleeveBusy.
-func (s *Fiefs) leasesAndCash(ctx context.Context, r *Record, c kernel.Currency) (Commitment, error) {
-	before, err := s.store.Leased(ctx, r.Sleeve, c, r.Fief.ID)
+// oneMoment returns what leases adds up to and what cash returns, both of one moment: a
+// gain compounded between the two would raise one and not the other. No fief is held
+// for it, so no fill waits. When no two readings of the leases around the cash are the
+// same, it fails with busy.
+func oneMoment(busy error, leases func() (Leases, error), cash func() (kernel.Money, error)) (Commitment, error) {
+	before, err := leases()
 	if err != nil {
-		return Commitment{}, fmt.Errorf("adding up the sleeve's leases: %w", err)
+		return Commitment{}, fmt.Errorf("adding up the leases: %w", err)
 	}
 	for range snapshots {
-		cash, err := s.cash.SleeveCash(ctx, r.Sleeve, c)
+		has, err := cash()
 		if err != nil {
-			return Commitment{}, fmt.Errorf("asking for the sleeve's cash: %w", err)
+			return Commitment{}, fmt.Errorf("asking for the cash: %w", err)
 		}
-		after, err := s.store.Leased(ctx, r.Sleeve, c, r.Fief.ID)
+		after, err := leases()
 		if err != nil {
-			return Commitment{}, fmt.Errorf("adding up the sleeve's leases: %w", err)
+			return Commitment{}, fmt.Errorf("adding up the leases: %w", err)
 		}
 		if after.Changes == before.Changes {
-			return Commitment{Leases: after.Total, Cash: cash}, nil
+			return Commitment{Leases: after.Total, Cash: has}, nil
 		}
 		before = after
 	}
-	return Commitment{}, ErrSleeveBusy
+	return Commitment{}, busy
 }
 
 // fits fails with ErrSleeveCash unless the fief r's lease, as lease, and the
 // sleeve's others are within the sleeve's cash.
 func (s *Fiefs) fits(ctx context.Context, r *Record, lease kernel.Money) error {
-	now, err := s.leasesAndCash(ctx, r, lease.Currency())
+	c := lease.Currency()
+	now, err := oneMoment(ErrSleeveBusy,
+		func() (Leases, error) { return s.store.Leased(ctx, r.Sleeve, c, r.Fief.ID) },
+		func() (kernel.Money, error) { return s.cash.SleeveCash(ctx, r.Sleeve, c) })
 	if err != nil {
-		return err
+		return fmt.Errorf("comparing with the sleeve's cash: %w", err)
 	}
 	total, err := now.Leases.Add(lease)
 	if err != nil {

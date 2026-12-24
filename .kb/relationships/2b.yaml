@@ -1392,27 +1392,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3b1e78f9952d
-  - type: implements
-    from: SYM-m1-fiefs-app-fiefs-fiefs-leasesandcash
-    to: REQ-fiefs-sleeve-cash
-    created_at: 2026-12-23T23:46:23.940Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7408bfbbbe85
-  - type: covered_by
-    from: SYM-m1-fiefs-app-fiefs-fiefs-leasesandcash
-    to: TEST-core-budget-ledger
-    created_at: 2026-12-23T23:46:23.956Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-afbf39232ab1
-  - type: covered_by
-    from: SYM-m1-fiefs-app-fiefs-fiefs-leasesandcash
-    to: TEST-core-budget-ledger-races
-    created_at: 2026-12-23T23:46:23.975Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-10a69178f327
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-withdraw-test-testagentcantwithdrawwhatisntitsown
     to: TEST-core-gateway-withdrawals

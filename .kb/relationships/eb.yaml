@@ -1322,3 +1322,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eaad16e0f3d0
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-backed
+    to: REQ-fiefs-account-cash
+    created_at: 2026-12-24T09:06:46.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47672fbbfbdb
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-backed
+    to: TEST-core-fief-accounts
+    created_at: 2026-12-24T09:06:46.422Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b98f64a3426e
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-backed
+    to: TEST-fiefs-account
+    created_at: 2026-12-24T09:06:46.441Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26fe49426d93

@@ -14,6 +14,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	"github.com/arkadiuss/openfief/internal/fiefs/app"
 	"github.com/arkadiuss/openfief/internal/kernel"
+	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
 var _ app.Store = (*Store)(nil)
@@ -138,10 +139,11 @@ func (s *Store) Insert(ctx context.Context, r *app.Record, at time.Time) error {
 	_, err = s.db.Exec(ctx, `
 		INSERT INTO fiefs.fief (
 			fief_id, agent_id, sleeve_id, thesis_id, version, state, mode, suspension, drawdown_limit, currency, lease, gains, ceiling,
-			reserved, cost, exit_reserve, shortfall, voided, created_at, changed_at)
-		VALUES ($1, $2, $3, $4, 1, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $18)`,
+			reserved, cost, exit_reserve, shortfall, voided, created_at, changed_at, account_id)
+		VALUES ($1, $2, $3, $4, 1, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $18, $19)`,
 		string(r.Fief.ID), string(r.Agent), string(r.Sleeve), r.Thesis, string(r.Fief.State), string(r.Fief.Mode), string(r.Fief.Suspension),
-		c.drawdown, c.currency, c.lease, string(r.Fief.Budget.Record().Gains), c.ceiling, c.reserved, c.cost, c.exit, c.shortfall, string(r.Fief.Voided), at)
+		c.drawdown, c.currency, c.lease, string(r.Fief.Budget.Record().Gains), c.ceiling, c.reserved, c.cost, c.exit, c.shortfall, string(r.Fief.Voided), at,
+		string(r.Fief.Account))
 	switch {
 	case violates(err, "fief_pkey"):
 		return app.ErrFiefExists
@@ -169,26 +171,47 @@ func (s *Store) LockSleeve(ctx context.Context, sleeve app.SleeveID) error {
 	return nil
 }
 
+// LockAccount takes the account's advisory lock until the transaction ends.
+func (s *Store) LockAccount(ctx context.Context, account ledger.AccountID) error {
+	if _, err := s.db.Exec(ctx, "SELECT pg_advisory_xact_lock(hashtextextended('fiefs account ' || $1, 0))", string(account)); err != nil {
+		return fmt.Errorf("locking the account: %w", err)
+	}
+	return nil
+}
+
+// Account reads the fief's account alone.
+func (s *Store) Account(ctx context.Context, id fiefs.ID) (ledger.AccountID, error) {
+	var account ledger.AccountID
+	err := s.db.QueryRow(ctx, "SELECT account_id FROM fiefs.fief WHERE fief_id = $1", string(id)).Scan(&account)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return "", app.ErrUnknownFief
+	}
+	if err != nil {
+		return "", fmt.Errorf("reading the fief's account: %w", err)
+	}
+	return account, nil
+}
+
+// LeftToSpend adds up what fiefs.Budget.LeftToSpend says of each of the account's fiefs
+// in currency c but except.
+func (s *Store) LeftToSpend(ctx context.Context, account ledger.AccountID, c kernel.Currency, except fiefs.ID) (app.Leases, error) {
+	return s.total(ctx, c, `
+		SELECT COALESCE(sum(GREATEST(lease - cost - shortfall, 0)) FILTER (WHERE currency = $2 AND fief_id <> $3 AND `+leaseIsOut+`), 0)::text,
+			COALESCE(sum(version), 0)::text
+		FROM fiefs.fief WHERE account_id = $1`, string(account), c.String(), string(except))
+}
+
+// leaseIsOut is the condition on a fief's row that its lease counts: it is approved, and
+// neither closed nor handed over.
+const leaseIsOut = "(state IN ('approved', 'active', 'suspended') OR (state = 'revoked' AND handed_over_at IS NULL))"
+
 // Leased adds up the leases of the sleeve's fiefs in currency c but except's. The
 // fiefs' versions only ever rise, so their sum says whether any fief changed.
 func (s *Store) Leased(ctx context.Context, sleeve app.SleeveID, c kernel.Currency, except fiefs.ID) (app.Leases, error) {
-	var (
-		total string
-		out   app.Leases
-	)
-	err := s.db.QueryRow(ctx, `
-		SELECT COALESCE(sum(lease) FILTER (WHERE currency = $2 AND fief_id <> $3
-				AND (state IN ('approved', 'active', 'suspended') OR (state = 'revoked' AND handed_over_at IS NULL))), 0)::text,
+	return s.total(ctx, c, `
+		SELECT COALESCE(sum(lease) FILTER (WHERE currency = $2 AND fief_id <> $3 AND `+leaseIsOut+`), 0)::text,
 			COALESCE(sum(version), 0)::text
-		FROM fiefs.fief WHERE sleeve_id = $1`,
-		string(sleeve), c.String(), string(except)).Scan(&total, &out.Changes)
-	if err != nil {
-		return app.Leases{}, fmt.Errorf("adding up the leases: %w", err)
-	}
-	if out.Total, err = kernel.ParseMoney(total, c); err != nil {
-		return app.Leases{}, fmt.Errorf("%w: %w", app.ErrCorrupt, err)
-	}
-	return out, nil
+		FROM fiefs.fief WHERE sleeve_id = $1`, string(sleeve), c.String(), string(except))
 }
 
 // Active reads the fief's state alone.
@@ -247,6 +270,22 @@ func (s *Store) InScope(ctx context.Context, scope app.Scope) ([]fiefs.ID, error
 		return nil, fmt.Errorf("listing the fiefs in scope: %w", err)
 	}
 	return ids, nil
+}
+
+// total reads an amount in currency c and the changes of the fiefs it adds up.
+func (s *Store) total(ctx context.Context, c kernel.Currency, sql string, args ...any) (app.Leases, error) {
+	var (
+		total string
+		out   app.Leases
+	)
+	err := s.db.QueryRow(ctx, sql, args...).Scan(&total, &out.Changes)
+	if err != nil {
+		return app.Leases{}, fmt.Errorf("adding up the leases: %w", err)
+	}
+	if out.Total, err = kernel.ParseMoney(total, c); err != nil {
+		return app.Leases{}, fmt.Errorf("%w: %w", app.ErrCorrupt, err)
+	}
+	return out, nil
 }
 
 // inTx runs fn in one transaction begun on db, or a savepoint of the one ctx

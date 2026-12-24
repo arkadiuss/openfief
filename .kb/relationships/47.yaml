@@ -1350,3 +1350,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f3ed94935dce
+  - type: verified_by
+    from: SCEN-fiefs-account-cash
+    to: TEST-core-fief-accounts
+    created_at: 2026-12-24T08:57:54.830Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed39f17fb876
+  - type: verified_by
+    from: SCEN-fiefs-account-cash
+    to: TEST-fiefs-account
+    created_at: 2026-12-24T08:57:54.850Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11fa27004e03
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefaccount-test-testownerlearnswhichaccounttosign
+    to: TEST-core-fief-accounts
+    created_at: 2026-12-24T08:59:53.786Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33539f691d5a

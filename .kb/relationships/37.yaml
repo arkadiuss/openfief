@@ -1455,3 +1455,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d6229976dd8e
+  - type: specified_by
+    from: REQ-fiefs-account-cash
+    to: SCEN-fiefs-account-cash
+    created_at: 2026-12-24T08:57:54.953Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-08d884844cec
+  - type: executable_for
+    from: SYM-m1-fiefs-account-test-testlefttospend
+    to: TEST-fiefs-account
+    created_at: 2026-12-24T09:05:58.277Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a474c05dedbe

@@ -1301,3 +1301,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-67d736d6585a
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefaccount-test-teststoredaccounts
+    to: TEST-core-fief-accounts
+    created_at: 2026-12-24T09:00:26.718Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2323bd1a193d

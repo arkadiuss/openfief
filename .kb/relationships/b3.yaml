@@ -1245,3 +1245,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c9c27f8afe00
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-lockcash
+    to: REQ-fiefs-account-cash
+    created_at: 2026-12-24T09:06:41.639Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4499c4372ab
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-lockcash
+    to: TEST-core-fief-accounts
+    created_at: 2026-12-24T09:06:41.654Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d321a7db94ea
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-lockcash
+    to: TEST-fiefs-account
+    created_at: 2026-12-24T09:06:41.670Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1688e5e9af56

@@ -1630,3 +1630,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-22073047eec9
+  - type: specified_by
+    from: REQ-fiefs-account-named-for-good
+    to: SCEN-fiefs-account-named-for-good
+    created_at: 2026-12-24T08:57:53.411Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39ca7018d856

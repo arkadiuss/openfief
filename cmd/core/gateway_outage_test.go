@@ -44,7 +44,9 @@ func (f *gatewayFixture) secondAccount(t *testing.T) *brokertest.Connection {
 	})
 	noErr(t, "the second broker", err)
 	noErr(t, "its price", b.SetPrice(f.in, zloty(t, "100")))
-	f.brokers[account], f.accounts["fief-0"] = brokertest.Connect(b), account
+	f.brokers[account], f.on["fief-0"] = brokertest.Connect(b), account
+	f.sources.accounts = append(f.sources.accounts, fiefs.SleeveAccount{ID: account, Connection: fiefs.ConnectionTrading})
+	f.sources.accountCash[account] = zloty(t, "100000")
 	return f.brokers[account]
 }
 

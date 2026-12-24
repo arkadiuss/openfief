@@ -41,7 +41,7 @@ func fiefWith(t *testing.T, mode fiefs.Mode) *fiefs.Fief {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if f, err = f.Approve(&fiefs.Terms{Approval: "passkey-0", Account: accountFor(mode), Mode: mode, DrawdownLimit: kernel.NewDecimal(50, 0)}); err != nil {
+	if f, err = f.Approve(&fiefs.Terms{Approval: "passkey-0", Account: "account-1", Connection: accountFor(mode), Mode: mode, DrawdownLimit: kernel.NewDecimal(50, 0)}); err != nil {
 		t.Fatal(err)
 	}
 	if f, err = f.Activate(); err != nil {

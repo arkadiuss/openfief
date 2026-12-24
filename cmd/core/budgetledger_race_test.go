@@ -181,7 +181,7 @@ func TestNoFiefEscapesAKill(t *testing.T) {
 	const runs, each = 21, 10
 	scopes := killScopes()
 	f := newLedgerFixture(t)
-	f.sources.cash = zloty(t, "10000000")
+	f.sources.cash, f.sources.accountCash["account-1"] = zloty(t, "10000000"), zloty(t, "10000000")
 	for run := range runs {
 		scope := scopes[run%len(scopes)]
 		ids := make([]fiefs.ID, 2*each)

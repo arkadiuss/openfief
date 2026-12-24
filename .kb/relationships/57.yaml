@@ -1175,3 +1175,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4f671e4d78af
+  - type: implements
+    from: SYM-m1-fiefs-account-checkaccountcash
+    to: REQ-fiefs-account-cash
+    created_at: 2026-12-24T09:06:26.230Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b68480b22d4
+  - type: covered_by
+    from: SYM-m1-fiefs-account-checkaccountcash
+    to: TEST-core-fief-accounts
+    created_at: 2026-12-24T09:06:26.246Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02e25c8938f3
+  - type: covered_by
+    from: SYM-m1-fiefs-account-checkaccountcash
+    to: TEST-fiefs-account
+    created_at: 2026-12-24T09:06:26.260Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bed47dd65370

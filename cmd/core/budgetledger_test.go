@@ -79,20 +79,23 @@ func (o *fiefOutbox) Enqueue(ctx context.Context, events []fiefsapp.Event) error
 	return nil
 }
 
-// ledgerSources are the rules, market data, fees and sleeve cash of the tests.
+// ledgerSources are the rules, market data, fees, accounts and cash of the tests.
 type ledgerSources struct {
 	params map[execution.RuleID]execution.RuleParams
 	market executionapp.Market
 	fee    kernel.Money
 	cash   kernel.Money
+	// accounts are those of every sleeve, and accountCash the cash of each.
+	accounts    []fiefs.SleeveAccount
+	accountCash map[ledger.AccountID]kernel.Money
 	// down is the source that fails, if any: policy, market, fees,
-	// reconciliation, audit, cash or value.
+	// reconciliation, audit, cash, accounts, account cash or value.
 	down string
 	// version is the version of the rules.
 	version string
 	// onMarket is called when the market data is read, if set, and onCash when the
-	// sleeve's cash is.
-	onMarket, onCash func()
+	// sleeve's cash is, and onAccountCash when an account's is.
+	onMarket, onCash, onAccountCash func()
 }
 
 func (s *ledgerSources) Policy(context.Context, fiefs.ID) (executionapp.Policy, error) {
@@ -123,6 +126,17 @@ func (s *ledgerSources) SleeveCash(context.Context, fiefsapp.SleeveID, kernel.Cu
 		s.onCash()
 	}
 	return s.cash, s.check("cash")
+}
+
+func (s *ledgerSources) SleeveAccounts(context.Context, fiefsapp.SleeveID) ([]fiefs.SleeveAccount, error) {
+	return s.accounts, s.check("accounts")
+}
+
+func (s *ledgerSources) AccountCash(_ context.Context, account ledger.AccountID, _ kernel.Currency) (kernel.Money, error) {
+	if s.onAccountCash != nil {
+		s.onAccountCash()
+	}
+	return s.accountCash[account], s.check("account cash")
 }
 
 // Valuation says the fief is worth its lease, and was worth an eighth more at
@@ -207,6 +221,8 @@ type ledgerFixture struct {
 	outbox  *fiefOutbox
 	in      ledger.Instrument
 	at      time.Time
+	// on are the accounts that open opens fiefs on, account-1 for one it doesn't name.
+	on map[fiefs.ID]ledger.AccountID
 }
 
 // ledgerConns is how many connections the fixture's pool opens, so that many
@@ -240,10 +256,18 @@ func newLedgerFixtureOf(t *testing.T, set func(*pgxpool.Config)) *ledgerFixture 
 	if err != nil {
 		t.Fatalf("instruments: %v", err)
 	}
-	f := &ledgerFixture{pool: pool, kills: kills, outbox: &fiefOutbox{insert: client}, in: ins[0], at: time.Date(2026, time.March, 2, 10, 0, 0, 0, time.UTC)}
+	f := &ledgerFixture{pool: pool, kills: kills, outbox: &fiefOutbox{insert: client}, in: ins[0], at: time.Date(2026, time.March, 2, 10, 0, 0, 0, time.UTC), on: map[fiefs.ID]ledger.AccountID{}}
 	f.sources = &ledgerSources{
 		version: "test-1",
 		fee:     zloty(t, "1"), cash: zloty(t, "1000000"),
+		accounts: []fiefs.SleeveAccount{
+			{ID: "account-1", Connection: fiefs.ConnectionTrading},
+			{ID: "account-2", Connection: fiefs.ConnectionTrading},
+			{ID: manualAccount, Connection: fiefs.ConnectionNone},
+		},
+		accountCash: map[ledger.AccountID]kernel.Money{
+			"account-1": zloty(t, "1000000"), "account-2": zloty(t, "1000000"), manualAccount: zloty(t, "1000000"),
+		},
 		market: executionapp.Market{
 			Quote:    &fiefs.Quote{Price: zloty(t, "100"), Basis: fiefs.QuoteSession},
 			Turnover: tradedDaily(t, f.at, 10000),
@@ -260,7 +284,7 @@ func newLedgerFixtureOf(t *testing.T, set func(*pgxpool.Config)) *ledgerFixture 
 	store := &clockedStore{Store: fiefspg.New(joined(pool), fiefspg.WithKillPools(joined(kills.recording), joined(kills.stopping))), now: func() time.Time { return f.at }}
 	f.store = store
 	intents := executionpg.New(joined(pool))
-	f.fiefs = fiefsapp.New(store, f.sources, f.sources, intents, f.outbox)
+	f.fiefs = fiefsapp.New(store, f.sources, f.sources, f.sources, intents, f.outbox)
 	f.ledger = executionapp.New(store, intents, f.sources, f.fiefs, f.outbox)
 	return f
 }
@@ -310,12 +334,15 @@ func (f *ledgerFixture) propose(t *testing.T, id fiefs.ID, amount string) {
 	noErr(t, "proposing", f.fiefs.Propose(t.Context(), &fiefsapp.Proposal{ID: id, Agent: "agent-1", Sleeve: "sleeve-1", Thesis: "thesis-1", Lease: l}))
 }
 
+// manualAccount is the tests' account without a trading connection.
+const manualAccount ledger.AccountID = "account-manual"
+
 // terms are the owner's terms of a fief in mode, on an account whose trading
 // connection allows it.
 func terms(mode fiefs.Mode) *fiefs.Terms {
-	account := fiefs.ConnectionTrading
+	account := ledger.AccountID("account-1")
 	if mode == fiefs.ModeManual {
-		account = fiefs.ConnectionNone
+		account = manualAccount
 	}
 	return &fiefs.Terms{Approval: newApproval(), Account: account, Mode: mode, DrawdownLimit: kernel.NewDecimal(20, 0)}
 }
@@ -324,7 +351,11 @@ func terms(mode fiefs.Mode) *fiefs.Terms {
 func (f *ledgerFixture) open(t *testing.T, id fiefs.ID, amount string, mode fiefs.Mode) {
 	t.Helper()
 	f.propose(t, id, amount)
-	noErr(t, "approving", f.fiefs.Approve(t.Context(), id, terms(mode)))
+	on := terms(mode)
+	if account, ok := f.on[id]; ok {
+		on.Account = account
+	}
+	noErr(t, "approving", f.fiefs.Approve(t.Context(), id, on))
 	noErr(t, "activating", f.fiefs.Activate(t.Context(), id))
 }
 
@@ -1087,7 +1118,7 @@ func TestModeFollowsTheAccountsConnection(t *testing.T) {
 		{account: fiefs.ConnectionTrading, mode: fiefs.ModeManual, want: fiefs.ErrModeConnection},
 	} {
 		on := terms(tt.mode)
-		on.Account = tt.account
+		f.sources.accounts = []fiefs.SleeveAccount{{ID: on.Account, Connection: tt.account}}
 		if err := f.fiefs.Approve(ctx, "fief-1", on); !errors.Is(err, tt.want) {
 			t.Errorf("approving in %s on %q: %v, want %v", tt.mode, tt.account, err, tt.want)
 		}

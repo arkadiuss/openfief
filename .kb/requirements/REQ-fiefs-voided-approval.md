@@ -1,5 +1,5 @@
 ---
-title: A fief whose approval was voided keeps only its lease, says why, and needs a new approval
+title: A fief whose approval was voided keeps only its lease and its account, says why, and needs a new approval
 status: open
 semantic_text: An approved fief whose approval is voided returns to proposed with the lease it asked for and without the mode, gains setting, ceiling and drawdown limit that approval set; it records whether a kill or the removal of the passkey voided it until it leaves proposed; it is activated only after a new approval with its own terms; and a fief in any other state, and an unknown reason, are refused.
 tags:
@@ -11,7 +11,7 @@ firmness: exploratory
 origin:
   kind: agent
   ref: D-239, D-275 and D-276 in docs/DESIGN.md as 8b73b36e adopts them, with the coordinator session's brief, 2026-12-23
-  recorded_at: '2026-12-23T20:24:38.671Z'
+  recorded_at: '2026-12-24T09:13:30.187Z'
 rationale: Reason not stated beyond the texts quoted in its source
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text

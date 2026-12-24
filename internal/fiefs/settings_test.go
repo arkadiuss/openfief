@@ -25,7 +25,7 @@ func activeWith(t *testing.T, terms *fiefs.Terms) *fiefs.Fief {
 		approved.Mode = fiefs.ModeApproveEach
 	}
 	if approved.Account == "" {
-		approved.Account = accountFor(approved.Mode)
+		approved.Account, approved.Connection = "account-1", accountFor(approved.Mode)
 	}
 	if approved.DrawdownLimit.IsZero() {
 		approved.DrawdownLimit = percent(50)
@@ -86,7 +86,7 @@ func TestApproveSetsTheTerms(t *testing.T) {
 func checkApprove(t *testing.T, given *fiefs.Terms, wantMode fiefs.Mode, wantGains fiefs.Gains, wantErr error) {
 	t.Helper()
 	terms := *given
-	terms.Approval, terms.Account = "passkey-0", accountFor(terms.Mode)
+	terms.Approval, terms.Account, terms.Connection = "passkey-0", "account-1", accountFor(terms.Mode)
 	if terms.DrawdownLimit.IsZero() {
 		terms.DrawdownLimit = percent(50)
 	}
@@ -111,13 +111,13 @@ func TestApproveRefuses(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := fiefIn(t, fiefs.StateProposed).Approve(&fiefs.Terms{Approval: "passkey-0", Account: fiefs.ConnectionTrading, Mode: fiefs.ModeApproveEach}); !errors.Is(err, fiefs.ErrInvalidFief) {
+	if _, err := fiefIn(t, fiefs.StateProposed).Approve(&fiefs.Terms{Approval: "passkey-0", Account: "account-1", Connection: fiefs.ConnectionTrading, Mode: fiefs.ModeApproveEach}); !errors.Is(err, fiefs.ErrInvalidFief) {
 		t.Errorf("a new fief with no drawdown limit: err = %v; want ErrInvalidFief (D-246)", err)
 	}
 	if _, err := fiefIn(t, fiefs.StateProposed).Approve(&fiefs.Terms{DrawdownLimit: percent(50)}); !errors.Is(err, fiefs.ErrApprovalNeeded) {
 		t.Errorf("a new fief with no passkey approval: err = %v; want ErrApprovalNeeded", err)
 	}
-	if _, err := fiefIn(t, fiefs.StateProposed).Approve(&fiefs.Terms{Approval: "passkey-0", Account: fiefs.ConnectionTrading, Mode: fiefs.ModeApproveEach, Gains: fiefs.GainsCompound, Ceiling: usd, DrawdownLimit: percent(50)}); !isMismatch(err) {
+	if _, err := fiefIn(t, fiefs.StateProposed).Approve(&fiefs.Terms{Approval: "passkey-0", Account: "account-1", Connection: fiefs.ConnectionTrading, Mode: fiefs.ModeApproveEach, Gains: fiefs.GainsCompound, Ceiling: usd, DrawdownLimit: percent(50)}); !isMismatch(err) {
 		t.Errorf("a ceiling in USD: err = %v; want a currency mismatch", err)
 	}
 }
@@ -149,7 +149,7 @@ func TestModesOfAnAccount(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(string(tt.mode)+" "+string(tt.account), func(t *testing.T) {
 			t.Parallel()
-			terms := fiefs.Terms{Approval: "passkey-0", Mode: tt.mode, Account: tt.account, DrawdownLimit: percent(20)}
+			terms := fiefs.Terms{Approval: "passkey-0", Mode: tt.mode, Account: "account-1", Connection: tt.account, DrawdownLimit: percent(20)}
 			if _, err := fiefIn(t, fiefs.StateProposed).Approve(&terms); !errors.Is(err, tt.want) {
 				t.Errorf("Approve: err = %v; want %v", err, tt.want)
 			}

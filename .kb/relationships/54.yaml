@@ -1539,3 +1539,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e3bda4f2cad5
+  - type: implements
+    from: SYM-m1-fiefs-account-sleeveaccount-allows
+    to: REQ-fiefs-account-named-for-good
+    created_at: 2026-12-24T09:06:16.285Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d6b635b315b0
+  - type: covered_by
+    from: SYM-m1-fiefs-account-sleeveaccount-allows
+    to: TEST-core-fief-accounts
+    created_at: 2026-12-24T09:06:16.305Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1be242cdaeca
+  - type: covered_by
+    from: SYM-m1-fiefs-account-sleeveaccount-allows
+    to: TEST-fiefs-account
+    created_at: 2026-12-24T09:06:16.326Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-724d53fca83a

@@ -158,7 +158,7 @@ func TestVoidedFiefNeedsANewApproval(t *testing.T) {
 				noErr(t, "killing", err)
 				f.wantVoided(t, "fief-1", fiefs.VoidingKill)
 			}
-			approve := func() error { return f.fiefs.Approve(t.Context(), "fief-1", terms(fiefs.ModeManual)) }
+			approve := func() error { return f.fiefs.Approve(t.Context(), "fief-1", terms(fiefs.ModeDraftOnly)) }
 			if err := approve(); !errors.Is(err, fiefsapp.ErrKilled) {
 				t.Errorf("approving under the kill: %v, want ErrKilled", err)
 			}
@@ -167,7 +167,7 @@ func TestVoidedFiefNeedsANewApproval(t *testing.T) {
 				t.Errorf("activating on the voided approval: %v, want ErrTransition", err)
 			}
 			noErr(t, "approving afresh", approve())
-			if got := f.get(t, "fief-1").Fief; got.State != fiefs.StateApproved || got.Mode != fiefs.ModeManual || got.Voided != "" {
+			if got := f.get(t, "fief-1").Fief; got.State != fiefs.StateApproved || got.Mode != fiefs.ModeDraftOnly || got.Voided != "" {
 				t.Errorf("approved afresh the fief is %s in mode %q, voided by %q", got.State, got.Mode, got.Voided)
 			}
 			noErr(t, "activating", f.fiefs.Activate(t.Context(), "fief-1"))
@@ -387,14 +387,20 @@ func TestVoidingJoinsTheRemoval(t *testing.T) {
 
 // TestOlderCoreStillWrites writes a fief in each state, a lot and a decision as a
 // core that doesn't know the newest columns does, while a rolling upgrade has both
-// running (D-161): each is taken, and a fief reads back as it was, not voided.
+// running (D-161): each is taken, and a fief reads back as it was, not voided. Only a
+// fief approved with no account is refused, since the owner signed none (D-285).
 func TestOlderCoreStillWrites(t *testing.T) {
 	t.Parallel()
 	f := newLedgerFixture(t)
-	f.exec(t, `INSERT INTO fiefs.fief (fief_id, agent_id, sleeve_id, thesis_id, version, state, mode, suspension, drawdown_limit, currency, lease, gains,
+	if _, err := f.pool.Exec(t.Context(), `INSERT INTO fiefs.fief (fief_id, agent_id, sleeve_id, thesis_id, version, state, mode, suspension, drawdown_limit, currency, lease, gains,
 			reserved, cost, exit_reserve, shortfall, created_at, changed_at)
+		VALUES ('none', 'agent-1', 'sleeve-1', 'thesis-1', 3, 'approved', 'autotrade', '', 20, 'PLN', 5000, 'sweep', 0, 0, 0, 0, now(), now())`); codeOf(err) != "23514" {
+		t.Errorf("approving a fief with no account: %v, want the check to refuse it", err)
+	}
+	f.exec(t, `INSERT INTO fiefs.fief (fief_id, agent_id, sleeve_id, thesis_id, version, state, mode, suspension, drawdown_limit, currency, lease, gains,
+			reserved, cost, exit_reserve, shortfall, created_at, changed_at, account_id)
 		SELECT state, 'agent-1', 'sleeve-1', 'thesis-1', 3, state, mode, suspension, CASE mode WHEN '' THEN 0 ELSE 20 END, 'PLN', 5000,
-			CASE mode WHEN '' THEN '' ELSE 'sweep' END, 0, 0, 0, 0, now(), now()
+			CASE mode WHEN '' THEN '' ELSE 'sweep' END, 0, 0, 0, 0, '2026-03-02', now(), CASE mode WHEN '' THEN '' ELSE 'account-1' END
 		FROM (VALUES ('proposed', '', ''), ('approved', 'approve_each', ''), ('active', 'autotrade', ''), ('suspended', 'autotrade', 'kill'),
 			('revoked', 'autotrade', ''), ('closed', '', '')) AS f (state, mode, suspension)`,
 		`INSERT INTO fiefs.decision (fief_id, event, approval_ref, trading_connection, mode, gains, drawdown_limit, lease, decided_at)

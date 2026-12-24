@@ -140,11 +140,11 @@ func TestVoidedApprovalIsNotUsedAgain(t *testing.T) {
 		t.Errorf("approving again on the voided approval: %v, want ErrApprovalSpent", err)
 	}
 	f.wantVoided(t, "fief-1", fiefs.VoidingKill)
-	noErr(t, "approving anew", f.fiefs.Approve(t.Context(), "fief-1", terms(fiefs.ModeManual)))
+	noErr(t, "approving anew", f.fiefs.Approve(t.Context(), "fief-1", terms(fiefs.ModeDraftOnly)))
 	if err = f.fiefs.Approve(t.Context(), "fief-1", old); !errors.Is(err, fiefsapp.ErrApprovalSpent) {
 		t.Errorf("approving again on the voided approval after another: %v, want ErrApprovalSpent", err)
 	}
-	if got := f.get(t, "fief-1").Fief.Mode; got != fiefs.ModeManual {
+	if got := f.get(t, "fief-1").Fief.Mode; got != fiefs.ModeDraftOnly {
 		t.Errorf("the voided approval left the mode %s, want that of the newer one", got)
 	}
 	old.DrawdownLimit = kernel.NewDecimal(50, 0)

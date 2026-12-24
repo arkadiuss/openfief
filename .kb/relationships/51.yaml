@@ -1245,3 +1245,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-70dc3988609f
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefaccount-test-testaccountsfiefsstaywithinitscash
+    to: TEST-core-fief-accounts
+    created_at: 2026-12-24T09:00:07.528Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18ce2c4f5c6c
+  - type: implements
+    from: SYM-m1-fiefs-postgres-store-store-lockaccount
+    to: REQ-fiefs-account-cash
+    created_at: 2026-12-24T09:07:10.223Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2cbaa03d564
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-store-store-lockaccount
+    to: TEST-core-fief-accounts
+    created_at: 2026-12-24T09:07:10.239Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c88e89aefb62
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-store-store-lockaccount
+    to: TEST-fiefs-account
+    created_at: 2026-12-24T09:07:10.255Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c9b80dfbad8

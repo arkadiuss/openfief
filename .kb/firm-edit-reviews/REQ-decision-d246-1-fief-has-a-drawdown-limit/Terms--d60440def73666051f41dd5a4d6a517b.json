@@ -4,10 +4,10 @@
   "sourceFile": "internal/fiefs/settings.go",
   "symbol": "Terms",
   "verdict": "keeps",
-  "note": "Terms still requires a drawdown limit; only its mode's comment and default changed.",
+  "note": "The drawdown limit is still a percentage the owner sets in the terms and is checked as before; the terms only gain the account. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:07895ea9886d61188740802fe4ddaae7f4fef95f22f795cad352f4b84c626924",
-  "codeHash": "sha256:08acb693ab638f85b85e41d5f6c6b94966a4c8015a916cd26f0c4939a8b07ba3",
-  "startLine": 184,
-  "endLine": 203,
-  "recordedAt": "2026-12-23T14:28:33.575Z"
+  "codeHash": "sha256:47c4528fbe3bc13da2bca2e605d2b817a2642962f60c15f5f466dee980b4556f",
+  "startLine": 185,
+  "endLine": 208,
+  "recordedAt": "2026-12-24T09:42:06.119Z"
 }

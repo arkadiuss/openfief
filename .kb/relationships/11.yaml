@@ -1287,3 +1287,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7db303e4915f
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefaccount-test-testlefttospendisaddedupasthedomainsays
+    to: TEST-core-fief-accounts
+    created_at: 2026-12-24T09:00:21.454Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28bd37a0afa7
