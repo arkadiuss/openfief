@@ -169,6 +169,60 @@ func TestShortageSuspendsThoughComparisonsFail(t *testing.T) {
 	}
 }
 
+// TestShortageSuspendsOnASlowSchedule has comparisons come a little later than one is good
+// for, each time: only what goes beyond that is discounted, so a fief that is short is
+// suspended not much later than the owner set, and never sooner.
+func TestShortageSuspendsOnASlowSchedule(t *testing.T) {
+	t.Parallel()
+	for name, tt := range map[string]struct {
+		step   time.Duration
+		fails  bool // Every second run.
+		within time.Duration
+	}{
+		"none fails":          {step: 11 * time.Second, within: 31 * time.Minute},
+		"every second, fails": {step: 40 * time.Second, fails: true, within: 40 * time.Minute},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			const suspends = 30 * time.Minute
+			f := newGatewayFixture(t)
+			f.params.Every, f.params.Stale = time.Minute, time.Minute
+			f.params.Settle, f.params.Lag = 30*time.Second, 30*time.Second
+			f.params.Patience = execution.Patience{Confirm: suspends, InFlight: 2 * time.Minute}
+			f.replica = f.newReplica(t)
+			f.ledgerFixture.ledger = f.replica.ledger
+			f.holds(t)
+			f.ownerTrades(t, execution.SideSell, 4)
+			f.clock.pass(time.Minute + time.Second)
+			f.run(t)
+			f.wantFindings(t, "missing_units fief-1 10/6")
+			after, suspended := time.Duration(0), false
+			for n := 1; !suspended && after < tt.within; n++ {
+				if tt.fails && n%2 == 1 {
+					f.conn.Disconnect()
+				}
+				f.tryOnce(t, tt.step)
+				f.conn.Reconnect()
+				after += tt.step
+				r := f.get(t, "fief-1")
+				suspended = r.Fief.State == fiefs.StateSuspended
+			}
+			if !suspended || after < suspends {
+				t.Errorf("suspended: %t, after %s, want it between %s and %s", suspended, after, suspends, tt.within)
+			}
+		})
+	}
+}
+
+// tryOnce runs the gateway once after d, and logs an error.
+func (f *gatewayFixture) tryOnce(t *testing.T, d time.Duration) {
+	t.Helper()
+	f.clock.pass(d)
+	if err := f.gateway.Run(t.Context()); err != nil {
+		t.Logf("running: %v", err)
+	}
+}
+
 // TestDifferenceOfAMomentSuspendsNobody has units gone in one comparison and
 // back in the next, twice, as a fill between two readings would.
 func TestDifferenceOfAMomentSuspendsNobody(t *testing.T) {

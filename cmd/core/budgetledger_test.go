@@ -91,8 +91,12 @@ type ledgerSources struct {
 	// down is the source that fails, if any: policy, market, fees,
 	// reconciliation, audit, cash, accounts, account cash or value.
 	down string
+	// notReconciled is a fief whose account the gateway takes for not reconciled.
+	notReconciled fiefs.ID
 	// auditHangs has the audit log answer nothing.
 	auditHangs bool
+	// auditTakes is how long the audit log takes to answer.
+	auditTakes time.Duration
 	// onAudit, if there is one, runs whenever the audit log is asked.
 	onAudit func()
 	// version is the version of the rules.
@@ -131,7 +135,12 @@ func (s *ledgerSources) AuditLog(ctx context.Context) error {
 		<-ctx.Done()
 		return errSourceDown
 	}
-	return s.check("audit")
+	select {
+	case <-time.After(s.auditTakes):
+		return s.check("audit")
+	case <-ctx.Done():
+		return errSourceDown
+	}
 }
 
 func (s *ledgerSources) SleeveCash(context.Context, fiefsapp.SleeveID, kernel.Currency) (kernel.Money, error) {

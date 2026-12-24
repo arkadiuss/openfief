@@ -48,7 +48,8 @@ func (c *testClock) pass(d time.Duration) {
 	c.at = c.at.Add(d)
 }
 
-// reconciledSources are ledgerSources whose reconciliation is the gateway's.
+// reconciledSources are ledgerSources whose reconciliation is the gateway's, but for the
+// fief notReconciled.
 type reconciledSources struct {
 	*ledgerSources
 
@@ -56,6 +57,9 @@ type reconciledSources struct {
 }
 
 func (s reconciledSources) Reconciled(ctx context.Context, fief fiefs.ID) error {
+	if fief == s.notReconciled {
+		return executionapp.ErrNotReconciled
+	}
 	return s.fresh.Reconciled(ctx, fief) //nolint:wrapcheck // the test reads the gateway's own error
 }
 

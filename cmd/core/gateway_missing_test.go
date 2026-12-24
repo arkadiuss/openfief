@@ -179,3 +179,76 @@ func TestDraftOnlyFiefSaysSoWithoutAConnection(t *testing.T) {
 		}
 	}
 }
+
+// TestSaleWaitsForItsAccount has the owner sell what a fief holds while its account is
+// missing: no run attempts the order, so the owner can cancel the sale at once, and one
+// they leave is sent exactly once when the account is back.
+func TestSaleWaitsForItsAccount(t *testing.T) {
+	t.Parallel()
+	for name, cancel := range map[string]bool{"cancelled": true, "left": false} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := newGatewayFixture(t)
+			f.halted(t)
+			f.run(t)
+			noErr(t, "selling", f.sellAll(t))
+			sale, before := f.saleID(t), f.conn.Placed()
+			back := f.loseAccount()
+			f.wantUntried(t, sale)
+			if cancel {
+				noErr(t, "cancelling the sale", f.gateway.CancelSale(t.Context(), openSaleOf("fief-1", sale)))
+				f.want(t, string(sale), "released cancelled 0")
+			}
+			back()
+			f.tryFor(t, time.Minute)
+			f.tryFor(t, time.Minute)
+			want := 1
+			if cancel {
+				want = 0
+			}
+			if n := f.conn.Placed() - before; n != want {
+				t.Errorf("the broker took %d orders of the sale, want %d", n, want)
+			}
+		})
+	}
+}
+
+// wantUntried runs the gateway for three minutes while the account is missing, and checks
+// that each run says so and that none stored an attempt at the intent's order.
+func (f *gatewayFixture) wantUntried(t *testing.T, id execution.IntentID) {
+	t.Helper()
+	for range 3 {
+		f.clock.pass(time.Minute)
+		if err := f.gateway.Run(t.Context()); !errors.Is(err, executionapp.ErrAccountMissing) {
+			t.Errorf("running: %v, want ErrAccountMissing", err)
+		}
+	}
+	f.want(t, string(id), "routed")
+	if n := one[int](t, f.ledgerFixture, "SELECT count(*) FROM execution.placement WHERE intent_id = '"+string(id)+"'"); n != 0 {
+		t.Errorf("%d attempts at %s are stored, want none", n, id)
+	}
+}
+
+// TestRoutedOrderOfAFiefMadeManualExpires has an account lose its trading connection for
+// good while an order waits to be sent, and the owner make the fief manual: no run attempts
+// the order, a run ends it at its expiry, and nothing is sent if the connection returns.
+func TestRoutedOrderOfAFiefMadeManualExpires(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	f.trading(t, "fief-1")
+	f.routedForFiveMinutes(t, false)
+	back := f.loseAccount()
+	f.sources.accounts = []fiefs.SleeveAccount{{ID: gatewayAccount, Connection: fiefs.ConnectionNone}}
+	_, err := f.replica.ledger.ChangeMode(t.Context(), "fief-1", fiefs.ModeManual, "")
+	noErr(t, "making the fief manual", err)
+	f.wantUntried(t, "buy-1")
+	f.clock.pass(10 * time.Minute)
+	f.run(t)
+	f.want(t, "buy-1", "released cancelled 0")
+	if got := f.usage(t, "fief-1"); got != "0 0 0 0" {
+		t.Errorf("the usage is %s, want nothing", got)
+	}
+	back()
+	f.tryFor(t, time.Minute)
+	f.wantBroker(t, 0, 0)
+}

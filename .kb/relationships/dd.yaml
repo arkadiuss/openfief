@@ -1322,3 +1322,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-40be4ea1b1c2
+  - type: executable_for
+    from: SYM-m1-cmd-core-gateway-missing-test-gatewayfixture-wantuntried
+    to: TEST-core-gateway-missing-account
+    created_at: 2026-12-24T12:15:32.559Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b5ccb0f58ca

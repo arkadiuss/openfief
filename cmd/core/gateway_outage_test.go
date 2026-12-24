@@ -27,10 +27,7 @@ func (f *gatewayFixture) tryFor(t *testing.T, d time.Duration) {
 	t.Helper()
 	const step = 2 * time.Second
 	for ; d > 0; d -= step {
-		f.clock.pass(step)
-		if err := f.gateway.Run(t.Context()); err != nil {
-			t.Logf("running: %v", err)
-		}
+		f.tryOnce(t, step)
 	}
 }
 
@@ -692,22 +689,29 @@ func TestOutageLeavesFewRows(t *testing.T) {
 }
 
 // TestDifferenceIsntConfirmedAcrossAnOutage has units missing just before an
-// outage that is longer than a comparison is good for, and just after it.
+// outage that is longer than a difference has to stay, and just after it: of the outage
+// only as long as a comparison is good for counts.
 func TestDifferenceIsntConfirmedAcrossAnOutage(t *testing.T) {
 	t.Parallel()
 	f := newGatewayFixture(t)
+	f.params.Patience.Confirm = freshFor + time.Minute
+	f.replica = f.newReplica(t)
+	f.ledgerFixture.ledger = f.replica.ledger
 	f.holds(t)
 	f.ownerTrades(t, execution.SideSell, 4)
 	f.clock.pass(time.Minute)
 	f.run(t)
 	f.wantFindings(t, "missing_units fief-1 10/6")
 	f.conn.Disconnect()
-	f.tryFor(t, freshFor+2*time.Second)
+	f.clock.pass(time.Hour)
+	f.tryFor(t, 2*time.Second)
 	f.conn.Reconnect()
 	f.run(t)
 	f.wantFindings(t, "missing_units fief-1 10/6")
 	f.wantFief(t, "fief-1", fiefs.StateActive, "")
-	f.tryFor(t, time.Minute)
+	f.tryFor(t, 50*time.Second)
+	f.wantFief(t, "fief-1", fiefs.StateActive, "")
+	f.tryFor(t, 50*time.Second)
 	f.wantFief(t, "fief-1", fiefs.StateSuspended, fiefs.SuspensionReconciliation)
 }
 

@@ -1371,3 +1371,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0ea64dc6d31e
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-latefirst
+    to: TEST-core-gateway-held-orders
+    created_at: 2026-12-24T11:19:56.149Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-752e1f0c2592
+  - type: implements
+    from: SYM-gateway-execution-app-placing-latefirst
+    to: REQ-execution-routed-orders-wait
+    created_at: 2026-12-24T11:19:56.239Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a18869ee9ee0
+  - type: implements
+    from: SYM-gateway-execution-app-placing-latefirst
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-24T11:19:56.318Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-207e597f99e9

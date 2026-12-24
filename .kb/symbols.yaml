@@ -302160,22 +302160,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-gateway-held-orders
-  - id: SYM-gateway-execution-app-placing-gateway-placewaiting
-    title: Gateway.placeWaiting
-    status: active
-    sourceFile: internal/execution/app/placing.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the order gateway, after the sixth review, 2026-12-24
-      recorded_at: 2026-12-24T10:38:31.005Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-gateway-held-orders
-      - type: implements
-        target: REQ-execution-order-placed-once
-      - type: implements
-        target: REQ-execution-routed-orders-wait
   - id: SYM-gateway-cmd-core-gateway-held-test-testauditlogbreaksinthemiddleofarun
     title: TestAuditLogBreaksInTheMiddleOfARun
     status: active
@@ -302963,3 +302947,181 @@ symbols:
         target: TEST-core-budget-ledger
       - type: implements
         target: REQ-execution-ledger-fails-closed
+  - id: SYM-gateway-cmd-core-gateway-held-test-gatewayfixture-expiresaway
+    title: gatewayFixture.expiresAway
+    status: active
+    sourceFile: cmd/core/gateway_held_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, after the seventh review, 2026-12-24
+      recorded_at: 2026-12-24T11:19:16.902Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-held-orders
+  - id: SYM-gateway-cmd-core-gateway-held-test-testslowauditlogstarvesnoorder
+    title: TestSlowAuditLogStarvesNoOrder
+    status: active
+    sourceFile: cmd/core/gateway_held_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, after the seventh review, 2026-12-24
+      recorded_at: 2026-12-24T11:19:25.760Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-held-orders
+  - id: SYM-gateway-cmd-core-gateway-held-test-testhangingauditlogholdsupnolookup
+    title: TestHangingAuditLogHoldsUpNoLookUp
+    status: active
+    sourceFile: cmd/core/gateway_held_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, after the seventh review, 2026-12-24
+      recorded_at: 2026-12-24T11:19:34.105Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-held-orders
+  - id: SYM-gateway-cmd-core-gateway-held-test-testexpiryneedsnoauditlog
+    title: TestExpiryNeedsNoAuditLog
+    status: active
+    sourceFile: cmd/core/gateway_held_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, after the seventh review, 2026-12-24
+      recorded_at: 2026-12-24T11:19:42.976Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-held-orders
+  - id: SYM-gateway-execution-app-placing-latefirst
+    title: lateFirst
+    status: active
+    sourceFile: internal/execution/app/placing.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, after the seventh review, 2026-12-24
+      recorded_at: 2026-12-24T11:19:51.508Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-held-orders
+      - type: implements
+        target: REQ-execution-order-placed-once
+      - type: implements
+        target: REQ-execution-routed-orders-wait
+  - id: SYM-gateway-execution-app-placing-turn
+    title: turn
+    status: active
+    sourceFile: internal/execution/app/placing.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, after the seventh review, 2026-12-24
+      recorded_at: 2026-12-24T11:20:00.213Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-held-orders
+      - type: implements
+        target: REQ-execution-order-placed-once
+      - type: implements
+        target: REQ-execution-routed-orders-wait
+  - id: SYM-gateway-execution-app-placing-turn-log
+    title: turn.log
+    status: active
+    sourceFile: internal/execution/app/placing.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, after the seventh review, 2026-12-24
+      recorded_at: 2026-12-24T11:20:09.888Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-held-orders
+      - type: implements
+        target: REQ-execution-order-placed-once
+      - type: implements
+        target: REQ-execution-routed-orders-wait
+  - id: SYM-gateway-execution-app-placing-gateway-placenext
+    title: Gateway.placeNext
+    status: active
+    sourceFile: internal/execution/app/placing.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, after the seventh review, 2026-12-24
+      recorded_at: 2026-12-24T11:20:16.855Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-held-orders
+      - type: implements
+        target: REQ-execution-order-placed-once
+      - type: implements
+        target: REQ-execution-routed-orders-wait
+  - id: SYM-gateway-cmd-core-gateway-reconcile-test-testshortagesuspendsonaslowschedule
+    title: TestShortageSuspendsOnASlowSchedule
+    status: active
+    sourceFile: cmd/core/gateway_reconcile_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, after the seventh review, 2026-12-24
+      recorded_at: 2026-12-24T11:23:37.635Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-reconciliation
+  - id: SYM-gateway-cmd-core-gateway-reconcile-test-gatewayfixture-tryonce
+    title: gatewayFixture.tryOnce
+    status: active
+    sourceFile: cmd/core/gateway_reconcile_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, after the seventh review, 2026-12-24
+      recorded_at: 2026-12-24T11:23:43.699Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-reconciliation
+  - id: SYM-m1-cmd-core-gateway-missing-test-testsalewaitsforitsaccount
+    title: TestSaleWaitsForItsAccount
+    status: active
+    sourceFile: cmd/core/gateway_missing_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T12:15:24.404Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-missing-account
+  - id: SYM-m1-cmd-core-gateway-missing-test-gatewayfixture-wantuntried
+    title: gatewayFixture.wantUntried
+    status: active
+    sourceFile: cmd/core/gateway_missing_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T12:15:29.372Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-missing-account
+  - id: SYM-m1-cmd-core-gateway-missing-test-testroutedorderofafiefmademanualexpires
+    title: TestRoutedOrderOfAFiefMadeManualExpires
+    status: active
+    sourceFile: cmd/core/gateway_missing_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T12:15:34.169Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-missing-account
+  - id: SYM-m1-execution-app-placing-gateway-connected
+    title: Gateway.connected
+    status: active
+    sourceFile: internal/execution/app/placing.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T12:15:38.748Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-missing-account
+      - type: implements
+        target: REQ-execution-gateway-stored-account

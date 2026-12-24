@@ -1574,3 +1574,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-995905c55d8d
+  - type: executable_for
+    from: SYM-m1-cmd-core-gateway-missing-test-testroutedorderofafiefmademanualexpires
+    to: TEST-core-gateway-missing-account
+    created_at: 2026-12-24T12:15:37.152Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-125b99a00455
