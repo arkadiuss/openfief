@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d193-1-overview",
+  "sourceFile": "internal/views/ui/home.go",
+  "symbol": "statusLine.Sentence",
+  "verdict": "keeps",
+  "note": "Still writes the one status line the overview opens with. It says that no check needs you while waiting requests can't be counted, and 'or more' beyond the count. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:602b9e577444e65400a609e94feb617b33a15456c5590fcf07ad6e68abaaad8e",
+  "codeHash": "sha256:eb381e73a7a4b0764bc701875a098b6e6b0e9db1a54b7a894b92b796f78c161e",
+  "startLine": 96,
+  "endLine": 117,
+  "recordedAt": "2026-12-24T13:43:17.785Z"
+}

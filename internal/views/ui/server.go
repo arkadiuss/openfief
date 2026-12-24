@@ -128,6 +128,14 @@ type Config struct {
 	// without it the Theses page answers 404 and the Ask box's thesis card
 	// offers no save.
 	Theses thesisv1connect.ThesisServiceClient
+	// Approvals calls the core's ApprovalService (D-244) like Auth: with the
+	// plugin's own token, the owner's session in each request. It is optional:
+	// without it, and with a core that asks for no approval, no page links to
+	// the approvals and their pages answer 404.
+	Approvals identityv1connect.ApprovalServiceClient
+	// ApprovalViews put the requests of each kind of approval in words. A request
+	// that none of them reads can be denied and not approved.
+	ApprovalViews []ApprovalView
 	// DisableClientEvents turns off the reports the pages make about themselves
 	// (D-227) for the install, whatever the owner chose in Settings: the page then
 	// loads no reporting script and the endpoint discards what it is sent. The
@@ -205,6 +213,10 @@ type server struct {
 	modelSettings modelsv1connect.ModelSettingsServiceClient
 	// theses is the core's draft theses (D-229); nil without Config.Theses.
 	theses thesisv1connect.ThesisServiceClient
+	// approvals is what waits for the owner's approval (D-244); nil without
+	// Config.Approvals. approvalViews put it in words.
+	approvals     identityv1connect.ApprovalServiceClient
+	approvalViews map[approvalFormat]ApprovalView
 	// clientEvents takes the pages' reports about themselves (D-227), and events
 	// is whether it keeps them: the owner's setting in the core.
 	clientEvents *clientEvents
@@ -236,7 +248,10 @@ func New(cfg *Config) (http.Handler, error) {
 		settings: cfg.Settings, transfers: cfg.Transfers, tickers: cfg.Tickers, attention: cfg.Attention, syncs: cfg.Syncs,
 		instruments: cfg.Instruments, checkpoints: cfg.CashCheckpoints,
 		pages: p, pwa: app, today: cfg.Today, now: cfg.Now, log: cfg.Log, maintainer: cfg.Maintainer, modelSettings: cfg.ModelSettings,
-		theses: cfg.Theses,
+		theses: cfg.Theses, approvals: cfg.Approvals,
+	}
+	if s.approvalViews, err = approvalViewsOf(cfg.ApprovalViews); err != nil {
+		return nil, err
 	}
 	s.fillDefaults()
 	err = s.setUpClientEvents(cfg)
@@ -362,6 +377,7 @@ func (s *server) routes(static fs.FS) *http.ServeMux {
 	s.settingsRoutes(mux)
 	s.modelsRoutes(mux)
 	s.thesesRoutes(mux)
+	s.approvalRoutes(mux)
 	s.accessRoutes(mux)
 	s.auditRoutes(mux)
 	s.onboardingRoutes(mux)

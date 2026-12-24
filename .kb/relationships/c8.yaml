@@ -1483,3 +1483,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9c21420e0913
+  - type: covered_by
+    from: SYM-approval-views-ui-showntext-signof
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:55:42.065Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e920fb46bff
+  - type: implements
+    from: SYM-approval-views-ui-showntext-signof
+    to: REQ-ui-approval-foreign-text-marked
+    created_at: 2026-12-24T11:55:42.108Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b71e69db5151

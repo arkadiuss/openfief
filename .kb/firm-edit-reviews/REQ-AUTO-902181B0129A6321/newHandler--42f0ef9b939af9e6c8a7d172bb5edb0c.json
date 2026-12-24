@@ -4,10 +4,10 @@
   "sourceFile": "plugins/ui/main.go",
   "symbol": "newHandler",
   "verdict": "keeps",
-  "note": "Only stops reading the four Ask limits from the config; it still builds the same built-in UI, the default view plugin. The author approved recording \"keeps\" for this requirement (relayed by the orchestrator, 2026-12-23).",
+  "note": "One more client, for the approval service, with the credentials of the other owner services. The UI plugin still ships in the bundle as the default view plugin. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:ecf0d99e061995859065836be190afe9726a21751e10f52d98e2fb7702410965",
-  "codeHash": "sha256:2101730bdbeda5152f57dbcd900555772a24dadcae4ae4534249cc1a9e8a15d3",
+  "codeHash": "sha256:825556c0390e0597298b41e785e5ff880089452773fd8c3c0f76a5bd8341f89c",
   "startLine": 118,
-  "endLine": 165,
-  "recordedAt": "2026-12-23T13:54:13.833Z"
+  "endLine": 166,
+  "recordedAt": "2026-12-24T13:43:17.785Z"
 }
