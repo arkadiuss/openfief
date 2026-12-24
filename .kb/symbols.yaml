@@ -304674,3 +304674,42 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-ui-after-login
+  - id: SYM-rights-cmd-core-authzenforced-monitored-enforcestokengrants
+    title: monitored.EnforcesTokenGrants
+    status: active
+    sourceFile: cmd/core/authzenforced.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:29:50.605Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-mcp
+      - type: implements
+        target: REQ-views-mcp-needs-grant-enforcement
+  - id: SYM-rights-cmd-core-authzenforced-gatedauthorizer-enforcestokengrants
+    title: gatedAuthorizer.EnforcesTokenGrants
+    status: active
+    sourceFile: cmd/core/authzenforced.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:30:03.095Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-mcp
+      - type: implements
+        target: REQ-views-mcp-needs-grant-enforcement
+  - id: SYM-rights-cmd-core-authzenforced-test-testwrapperspassonthatgrantsareenforced
+    title: TestWrappersPassOnThatGrantsAreEnforced
+    status: active
+    sourceFile: cmd/core/authzenforced_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:30:14.396Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-mcp

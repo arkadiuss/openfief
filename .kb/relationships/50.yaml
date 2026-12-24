@@ -1259,3 +1259,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-631038693f91
+  - type: covered_by
+    from: SYM-rights-cmd-core-authzenforced-gatedauthorizer-enforcestokengrants
+    to: TEST-core-mcp
+    created_at: 2026-12-24T16:30:11.222Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f24f6408be5
+  - type: implements
+    from: SYM-rights-cmd-core-authzenforced-gatedauthorizer-enforcestokengrants
+    to: REQ-views-mcp-needs-grant-enforcement
+    created_at: 2026-12-24T16:30:11.244Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30def1d852f1

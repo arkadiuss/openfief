@@ -1392,3 +1392,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f432f8363787
+  - type: covered_by
+    from: SYM-rights-cmd-core-authzenforced-monitored-enforcestokengrants
+    to: TEST-core-mcp
+    created_at: 2026-12-24T16:29:57.919Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68647a84988f
+  - type: implements
+    from: SYM-rights-cmd-core-authzenforced-monitored-enforcestokengrants
+    to: REQ-views-mcp-needs-grant-enforcement
+    created_at: 2026-12-24T16:29:57.987Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7646f70e8953
