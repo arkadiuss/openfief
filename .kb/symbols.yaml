@@ -24812,19 +24812,6 @@ symbols:
         target: TEST-demo-dataset
       - type: implements
         target: REQ-demo-deterministic
-  - id: SYM-demo-is-business-day
-    title: isBusinessDay
-    sourceFile: internal/demo/prices.go
-    status: active
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      recorded_at: 2026-10-28T09:36:26.798Z
-    relationships:
-      - type: covered_by
-        target: TEST-demo-dataset
-      - type: implements
-        target: REQ-demo-deterministic
   - id: SYM-demo-walk
     title: walk
     sourceFile: internal/demo/prices.go
@@ -56543,6 +56530,7 @@ symbols:
     origin:
       kind: agent
       recorded_at: 2026-10-28T21:39:44.241Z
+    granularity_reason: module-level-behavior
     relationships:
       - type: covered_by
         target: TEST-valuation-eodhd-client
@@ -307174,12 +307162,16 @@ symbols:
     sourceFile: internal/execution/simulatedvenue.go
     origin:
       kind: agent
-      ref: Author decisions D-273 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the turnover's source, 2026-12-24
-      recorded_at: 2026-12-24T18:38:34.415Z
+      ref: Author decisions D-273, D-278 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T21:55:29.731Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-demo-dataset
+      - type: covered_by
         target: TEST-execution-simulated-venue
+      - type: implements
+        target: REQ-demo-deterministic
       - type: implements
         target: REQ-execution-simulated-calendar
   - id: SYM-m1-execution-simulatedvenue-simulatedsessions

@@ -1686,3 +1686,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fae5808d894f
+  - type: covered_by
+    from: SYM-m1-execution-simulatedvenue-simulatedtradingday
+    to: TEST-demo-dataset
+    created_at: 2026-12-24T21:55:37.445Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67a1ad48188d
+  - type: implements
+    from: SYM-m1-execution-simulatedvenue-simulatedtradingday
+    to: REQ-demo-deterministic
+    created_at: 2026-12-24T21:55:37.571Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5654277771cc
