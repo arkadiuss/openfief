@@ -1308,3 +1308,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f7454e4b4d7c
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-limits-test-testrepairedfillthatbreachescancelsatonce
+    to: TEST-core-gateway-limits
+    created_at: 2026-12-24T04:58:34.965Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dab313b8be0b

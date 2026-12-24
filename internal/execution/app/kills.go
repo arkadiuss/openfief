@@ -100,6 +100,12 @@ func (l *BudgetLedger) Kill(ctx context.Context, scope fiefsapp.Scope) (map[fief
 // on is recorded at once all the same, then shares the next time with every other one
 // that waits for it, and is told all its fiefs.
 func (l *BudgetLedger) KillEach(ctx context.Context, scope fiefsapp.Scope, tell Told) error {
+	return l.killEach(ctx, scope, func(error) {}, tell)
+}
+
+// killEach is KillEach, calling recorded with what came of recording the kill as soon as
+// that is known.
+func (l *BudgetLedger) killEach(ctx context.Context, scope fiefsapp.Scope, recorded func(error), tell Told) error {
 	if err := scope.Check(); err != nil {
 		return fmt.Errorf("killing: %w", err)
 	}
@@ -107,6 +113,7 @@ func (l *BudgetLedger) KillEach(ctx context.Context, scope fiefsapp.Scope, tell 
 	told := newTelling(tell)
 	defer told.wait()
 	unrecorded := l.recordKill(ctx, scope)
+	recorded(unrecorded)
 	err := l.finishKill(ctx, scope, unrecorded == nil, told)
 	switch {
 	case unrecorded != nil && err != nil:

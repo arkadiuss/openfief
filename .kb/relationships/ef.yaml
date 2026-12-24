@@ -1182,3 +1182,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b0c198d80589
+  - type: covered_by
+    from: SYM-gateway-execution-brokertest-connection-connection-silence
+    to: TEST-core-gateway-limits
+    created_at: 2026-12-24T05:01:10.622Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d609faaa668
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connection-connection-silence
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-24T05:16:58.535Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97275f7b8ea4

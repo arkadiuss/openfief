@@ -95,8 +95,9 @@ type Placements interface {
 	// comparison that began at since, unless an event of it came since.
 	Match(ctx context.Context, id execution.IntentID, since, at time.Time) error
 	// Working returns the fief's intents of the origin whose orders are at the
-	// broker or on their way there, by the rows of the orders and intents alone.
-	Working(ctx context.Context, fief fiefs.ID, origin execution.Origin) ([]execution.IntentID, error)
+	// broker or on their way there, by the rows of the orders and intents alone: all
+	// of them, or those submitted before a time that isn't zero.
+	Working(ctx context.Context, fief fiefs.ID, origin execution.Origin, before time.Time) ([]execution.IntentID, error)
 }
 
 // Received is an event as the gateway stored it: its account, the intent it is

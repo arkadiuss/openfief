@@ -1336,3 +1336,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b55261b56722
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-limits-test-testotheraccountseventholdsupnosettling
+    to: TEST-core-gateway-limits
+    created_at: 2026-12-24T04:58:29.587Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-274b65622a84

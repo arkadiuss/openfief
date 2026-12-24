@@ -1364,3 +1364,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d111e5073c11
+  - type: covered_by
+    from: SYM-gateway-fiefs-postgres-kills-store-finishsales
+    to: TEST-core-gateway-kill-sales
+    created_at: 2026-12-24T05:00:59.977Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cec9271b5e6a
+  - type: implements
+    from: SYM-gateway-fiefs-postgres-kills-store-finishsales
+    to: REQ-execution-kill-sales-resumed
+    created_at: 2026-12-24T05:01:00.013Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f12d19fc1bb8

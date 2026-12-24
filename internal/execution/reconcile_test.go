@@ -284,6 +284,7 @@ func TestMayHaveFilled(t *testing.T) {
 		order       func(*execution.Sent)
 		other       func(*execution.Sent) // Nil for no other order.
 		own, holds  int64
+		unbooked    int64
 		want, noRef bool
 	}{
 		"adds up":                             {holds: 10},
@@ -291,6 +292,10 @@ func TestMayHaveFilled(t *testing.T) {
 		"adds up, a sale":                     {order: sale, holds: 10},
 		"more than the ledger knows":          {holds: 14, want: true},
 		"more, and the owner says fewer":      {own: 3, holds: 14, want: true},
+		"what the broker says is filled":      {unbooked: 4, holds: 14},
+		"more than the broker says":           {unbooked: 4, holds: 15, want: true},
+		"what the broker says is sold":        {order: sale, unbooked: 4, holds: 6},
+		"more sold than the broker says":      {order: sale, unbooked: 4, holds: 5, want: true},
 		"fewer after a sale":                  {order: sale, holds: 8, want: true},
 		"fewer than the ledger has":           {holds: 8, want: true},
 		"fewer than the owner says":           {own: 3, holds: 12, want: true},
@@ -320,7 +325,7 @@ func TestMayHaveFilled(t *testing.T) {
 			if tt.noRef {
 				ref = "ref-3"
 			}
-			if got := b.MayHaveFilled(ref, account(t, tt.holds, "0"), units(tt.own)); got != tt.want {
+			if got := b.MayHaveFilled(ref, account(t, tt.holds, "0"), units(tt.own), units(tt.unbooked)); got != tt.want {
 				t.Errorf("it may have filled: %t, want %t", got, tt.want)
 			}
 		})

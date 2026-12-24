@@ -1203,3 +1203,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-32669f8e79de
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-gateway-beginlocked
+    to: TEST-core-gateway-limits
+    created_at: 2026-12-24T05:06:13.596Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21d151d3cafa
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-gateway-beginlocked
+    to: TEST-core-order-gateway
+    created_at: 2026-12-24T05:06:13.638Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f75cfba93995
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-beginlocked
+    to: REQ-execution-expired-not-placed
+    created_at: 2026-12-24T05:06:13.671Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc80dfa58f9d
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-beginlocked
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-24T05:06:13.693Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1b2383b491a

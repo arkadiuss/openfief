@@ -41,6 +41,13 @@ func (c *testClock) now() time.Time {
 	return c.at
 }
 
+// moment returns a moment that is after every one before and before every one after.
+func (c *testClock) moment() time.Time {
+	c.pass(time.Millisecond)
+	defer c.pass(time.Millisecond)
+	return c.now()
+}
+
 func (c *testClock) pass(d time.Duration) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
@@ -114,11 +121,11 @@ func (s *flakyStore) Request(ctx context.Context, o executionapp.OrderKey, e exe
 	return s.Store.Request(ctx, o, e, at) //nolint:wrapcheck // as the store itself
 }
 
-func (s *flakyStore) Working(ctx context.Context, fief fiefs.ID, origin execution.Origin) ([]execution.IntentID, error) {
+func (s *flakyStore) Working(ctx context.Context, fief fiefs.ID, origin execution.Origin, before time.Time) ([]execution.IntentID, error) {
 	if err := s.enter(ctx, "Working"); err != nil {
 		return nil, err
 	}
-	return s.Store.Working(ctx, fief, origin) //nolint:wrapcheck // as the store itself
+	return s.Store.Working(ctx, fief, origin, before) //nolint:wrapcheck // as the store itself
 }
 
 func (s *flakyStore) Unmatched(ctx context.Context, account ledger.AccountID) ([]executionapp.Placement, error) {
@@ -241,6 +248,8 @@ type gatewayFixture struct {
 	brokers  brokertest.Connections
 	accounts fiefAccounts
 	params   executionapp.GatewayParams
+	// killed are the times of the kills, which every core reads.
+	killed *sync.Map
 }
 
 func newGatewayFixture(t *testing.T) *gatewayFixture {
@@ -259,7 +268,7 @@ func newGatewayFixtureOn(t *testing.T, lf *ledgerFixture) *gatewayFixture {
 	conn := brokertest.Connect(b)
 	f := &gatewayFixture{
 		ledgerFixture: lf, clock: &testClock{at: lf.at}, broker: b, conn: conn,
-		brokers: brokertest.Connections{gatewayAccount: conn}, accounts: fiefAccounts{}, params: gatewayParams(),
+		brokers: brokertest.Connections{gatewayAccount: conn}, accounts: fiefAccounts{}, params: gatewayParams(), killed: &sync.Map{},
 	}
 	f.replica = f.newReplica(t)
 	lf.ledger = f.replica.ledger
@@ -276,7 +285,7 @@ func (f *gatewayFixture) newReplica(t *testing.T) replica {
 func (f *gatewayFixture) newReplicaAt(t *testing.T, now func() time.Time) replica {
 	t.Helper()
 	db := joined(f.pool)
-	fiefStore, store := &clockedStore{Store: fiefspg.New(db, fiefspg.WithKillPools(joined(f.kills.recording), joined(f.kills.stopping))), now: now}, &flakyStore{Store: executionpg.New(db)}
+	fiefStore, store := &clockedStore{Store: fiefspg.New(db, fiefspg.WithKillPools(joined(f.kills.recording), joined(f.kills.stopping))), now: now, killing: f.clock.moment, killed: f.killed}, &flakyStore{Store: executionpg.New(db)}
 	fresh := executionapp.NewFreshness(f.accounts, store, freshFor, now)
 	sources := reconciledSources{ledgerSources: f.sources, fresh: fresh}
 	l := executionapp.New(fiefStore, store.Store, sources, fiefsapp.New(fiefStore, f.sources, f.sources, store.Store, f.outbox), f.outbox)

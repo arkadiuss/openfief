@@ -287,7 +287,7 @@ func TestAttemptIsStoredUnderTheFiefsLock(t *testing.T) {
 func TestServeCancelsWhileAnOrderIsPlaced(t *testing.T) {
 	t.Parallel()
 	f := newGatewayFixture(t)
-	slow := f.secondAccount(t, "fief-0")
+	slow := f.secondAccount(t)
 	f.trading(t, "fief-0")
 	f.trading(t, "fief-1")
 	f.placed(t, "buy-1", execution.SideBuy, 1)
@@ -498,7 +498,7 @@ func TestSettlingBooksWhatWasReportedFirst(t *testing.T) {
 func TestKillStopsAFiefWhileAnothersBrokerHangs(t *testing.T) {
 	t.Parallel()
 	f := newGatewayFixture(t)
-	hangs := f.secondAccount(t, "fief-0")
+	hangs := f.secondAccount(t)
 	f.trading(t, "fief-0")
 	f.trading(t, "fief-1")
 	noErr(t, "placing", f.gateway.Place(t.Context(), f.routed(t, "fief-0", "buy-0", execution.SideBuy, 1)))
@@ -519,11 +519,11 @@ func TestKillStopsAFiefWhileAnothersBrokerHangs(t *testing.T) {
 	<-killed
 }
 
-// TestKillThatMissedASaleSaysToRepeatIt has a sale the owner confirmed for a halted
+// TestKillThatMissedASaleGoesOnWithIt has a sale the owner confirmed for a halted
 // fief not be at the broker yet when a kill can't list it, or can't store that it is
-// to be cancelled: the error says that the kill stands and is to be repeated, and
-// the repeated one cancels the sale.
-func TestKillThatMissedASaleSaysToRepeatIt(t *testing.T) {
+// to be cancelled: the error says that something is left to do and that the kill stands,
+// and another core cancels the sale.
+func TestKillThatMissedASaleGoesOnWithIt(t *testing.T) {
 	t.Parallel()
 	for name, tt := range map[string]struct {
 		broken string
@@ -543,9 +543,8 @@ func TestKillThatMissedASaleSaysToRepeatIt(t *testing.T) {
 				}
 			}
 			f.gatewayStore.fail(tt.broken)
-			f.wantRepeat(t)
-			f.gatewayStore.fail()
-			noErr(t, "killing again", f.halts()["kill"](t.Context()))
+			f.wantUnfinished(t)
+			f.replica = f.newReplica(t)
 			f.conn.Land()
 			f.clock.pass(past)
 			f.run(t)
@@ -555,11 +554,11 @@ func TestKillThatMissedASaleSaysToRepeatIt(t *testing.T) {
 	}
 }
 
-// wantRepeat kills and checks that the kill stands and has to be repeated.
-func (f *gatewayFixture) wantRepeat(t *testing.T) {
+// wantUnfinished kills and checks that the kill stands and says what it didn't do.
+func (f *gatewayFixture) wantUnfinished(t *testing.T) {
 	t.Helper()
-	if err := f.halts()["kill"](t.Context()); !errors.Is(err, executionapp.ErrRepeatKill) || errors.Is(err, fiefsapp.ErrKillUnrecorded) {
-		t.Errorf("killing: %v, want ErrRepeatKill alone", err)
+	if err := f.halts()["kill"](t.Context()); err == nil || errors.Is(err, fiefsapp.ErrKillUnrecorded) {
+		t.Errorf("killing: %v, want an error, and the kill to stand", err)
 	}
 	if f.newest(t, fiefsapp.Scope{Agent: "agent-1"}).ID == 0 {
 		t.Error("no kill stands")

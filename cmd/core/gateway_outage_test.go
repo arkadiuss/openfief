@@ -34,9 +34,9 @@ func (f *gatewayFixture) tryFor(t *testing.T, d time.Duration) {
 	}
 }
 
-// secondAccount gives the fief an account of its own, with its own broker, which is
+// secondAccount gives fief-0 an account of its own, with its own broker, which is
 // asked before the first's.
-func (f *gatewayFixture) secondAccount(t *testing.T, fief fiefs.ID) *brokertest.Connection {
+func (f *gatewayFixture) secondAccount(t *testing.T) *brokertest.Connection {
 	t.Helper()
 	const account ledger.AccountID = "account-0"
 	b, err := brokertest.New(&brokertest.Config{
@@ -44,7 +44,7 @@ func (f *gatewayFixture) secondAccount(t *testing.T, fief fiefs.ID) *brokertest.
 	})
 	noErr(t, "the second broker", err)
 	noErr(t, "its price", b.SetPrice(f.in, zloty(t, "100")))
-	f.brokers[account], f.accounts[fief] = brokertest.Connect(b), account
+	f.brokers[account], f.accounts["fief-0"] = brokertest.Connect(b), account
 	return f.brokers[account]
 }
 
@@ -202,7 +202,7 @@ func (f *gatewayFixture) openWithin(t *testing.T, b interface {
 func TestSlowAccountHoldsUpNoOthersCancels(t *testing.T) {
 	t.Parallel()
 	f := newGatewayFixture(t)
-	slow := f.secondAccount(t, "fief-0")
+	slow := f.secondAccount(t)
 	f.trading(t, "fief-0")
 	f.trading(t, "fief-1")
 	f.placed(t, "buy-1", execution.SideBuy, 1)
@@ -266,7 +266,7 @@ func TestOrderWithoutAnAnswerSuspendsNobody(t *testing.T) {
 	f.trading(t, "fief-1")
 	f.placingFails(t, f.routed(t, "fief-1", "buy-1", execution.SideBuy, 1), brokertest.LoseRequest)
 	f.conn.Deafen(true)
-	f.tryFor(t, 3*time.Minute)
+	f.tryFor(t, 2*time.Minute)
 	f.wantBroker(t, 0, 0)
 	f.wantFindings(t, "")
 	f.wantFief(t, "fief-1", fiefs.StateActive, "")

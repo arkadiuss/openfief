@@ -1154,3 +1154,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2f84a3047c61
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-gateway-expire
+    to: TEST-core-gateway-limits
+    created_at: 2026-12-24T04:59:54.436Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24445b6fa440
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-expire
+    to: REQ-execution-expired-not-placed
+    created_at: 2026-12-24T04:59:54.471Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cdaaadce8242

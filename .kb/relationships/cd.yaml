@@ -1525,3 +1525,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9f7a76f56c35
+  - type: covered_by
+    from: SYM-gateway-execution-app-kills-budgetledger-killeach
+    to: TEST-core-order-gateway
+    created_at: 2026-12-24T05:01:05.029Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05e32f24260e
+  - type: covered_by
+    from: SYM-gateway-execution-app-kills-budgetledger-killeach
+    to: TEST-core-gateway-kill-sales
+    created_at: 2026-12-24T05:01:05.068Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81e165f838d5
+  - type: implements
+    from: SYM-gateway-execution-app-kills-budgetledger-killeach
+    to: REQ-execution-kill-sales-resumed
+    created_at: 2026-12-24T05:01:05.096Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-401af91e57ef

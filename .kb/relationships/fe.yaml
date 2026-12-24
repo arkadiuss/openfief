@@ -1021,3 +1021,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-698b2865acfa
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-listopen
+    to: TEST-core-order-gateway
+    created_at: 2026-12-24T04:59:43.524Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0246e204ccb2
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-listopen
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T04:59:43.558Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f5001fd60f1
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-listopen
+    to: REQ-execution-halt-stops-orders
+    created_at: 2026-12-24T04:59:43.581Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-169b948688d4

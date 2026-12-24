@@ -1511,3 +1511,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fa17f2016d50
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-gatewayfixture-wantunfinished
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T05:01:32.805Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49119739d7cc

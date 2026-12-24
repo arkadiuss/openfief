@@ -1266,3 +1266,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4957e28f3290
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-stopopen
+    to: TEST-core-order-gateway
+    created_at: 2026-12-24T04:59:37.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba9aeb58a69a
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-stopopen
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T04:59:37.839Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9071376acfd
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-stopopen
+    to: REQ-execution-halt-stops-orders
+    created_at: 2026-12-24T04:59:37.889Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac8af136ef80
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-keptfills-test-killwiththepoolfull
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T05:01:21.853Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af04c5dbdcc5

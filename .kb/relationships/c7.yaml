@@ -1049,13 +1049,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-84383348f013
-  - type: executable_for
-    from: SYM-gateway-cmd-core-gateway-races-test-testkillthatmissedasalesaystorepeatit
-    to: TEST-core-gateway-races
-    created_at: 2026-12-24T01:36:17.607Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-41dac3ce00bf
   - type: implements
     from: SYM-m1-execution-app-kills-telling-add
     to: REQ-execution-kill-recorded-first

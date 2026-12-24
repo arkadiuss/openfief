@@ -40,7 +40,7 @@ type OwnersWord struct {
 // at what is booked, and what its reservation still holds is released.
 //
 // Money is released only for an order that can neither be open nor have been filled
-// further. So it first books what the broker reported, and it fails
+// further. So it first books what the broker reported of the account, and it fails
 //
 //   - with ErrOrderOpen while the order may be open: while its call is under way,
 //     while the broker lists it as open, and until the comparisons have confirmed,
@@ -67,7 +67,18 @@ func (g *Gateway) SettleOrder(ctx context.Context, id execution.IntentID, word *
 	if err := g.settleOrder(ctx, id, word); err != nil {
 		return fmt.Errorf("settling an order: %w", err)
 	}
-	return g.book(ctx)
+	return g.bookAccount(ctx, id)
+}
+
+// bookAccount books what waits of the account of the intent's order. An event of another
+// account that can't be booked has nothing to do with the order, and neither has an order
+// of a halted fief that can't be cancelled: the next run says so, and tries again.
+func (g *Gateway) bookAccount(ctx context.Context, id execution.IntentID) error {
+	pl, err := g.store.Placement(ctx, id)
+	if err != nil {
+		return fmt.Errorf("reading the placement: %w", err)
+	}
+	return g.bookOf(ctx, func(r *Received) bool { return r.Account == pl.Account }).unbooked
 }
 
 // settleOrder stores what SettleOrder has to, to be booked.
@@ -76,11 +87,11 @@ func (g *Gateway) settleOrder(ctx context.Context, id execution.IntentID, word *
 	if err != nil {
 		return err
 	}
-	known, err := g.doneOrder(ctx, &pl)
+	found, err := g.doneOrders(ctx, &pl)
 	if err != nil {
 		return err
 	}
-	if known != nil && pl.State == PlacementUnknown {
+	if len(found) > 0 && pl.State == PlacementUnknown {
 		// The broker's answer, after all.
 		_, err = g.lookUp(ctx, &pl)
 		return err
@@ -89,14 +100,21 @@ func (g *Gateway) settleOrder(ctx context.Context, id execution.IntentID, word *
 	if err != nil {
 		return fmt.Errorf("reading the intent: %w", err)
 	}
-	return g.settleAs(ctx, &pl, &p, known, word)
+	return g.settleAs(ctx, &pl, &p, found, word)
 }
 
-// settleAs settles the order of p, known being what the broker's list has of it, if
-// anything.
-func (g *Gateway) settleAs(ctx context.Context, pl *Placement, p *Placed, known *execution.ReportedOrder, word *OwnersWord) error {
-	confirmed := p.Order != nil && p.Order.Confirmed()
+// settleAs settles the order of p, found being what the broker's list has under its
+// reference, all of it done. More than one order there means that a request landed later
+// than the broker promises: what they filled counts together, and has to add up with
+// what the account holds.
+func (g *Gateway) settleAs(ctx context.Context, pl *Placement, p *Placed, found []execution.ReportedOrder, word *OwnersWord) error {
+	confirmed, known := p.Order != nil && p.Order.Confirmed(), p.asOne(found)
 	if known != nil && !confirmed {
+		if len(found) > 1 {
+			if err := g.checkSeveral(ctx, pl, p, known, word.OwnUnits); err != nil {
+				return err
+			}
+		}
 		return g.endUnreported(ctx, pl, p, known, word.Session)
 	}
 	// One that lacks no fill is the ledger's to refuse.
@@ -112,6 +130,35 @@ func (g *Gateway) settleAs(ctx context.Context, pl *Placement, p *Placed, known 
 	return g.endUnreported(ctx, pl, p, nil, word.Session)
 }
 
+// asOne returns the orders the broker has under the reference of p's as one, with all
+// that they filled, nil for none.
+func (p *Placed) asOne(found []execution.ReportedOrder) *execution.ReportedOrder {
+	if len(found) == 0 {
+		return nil
+	}
+	one := found[0]
+	for i := range found[1:] {
+		one.Filled = one.Filled.Add(found[1+i].Filled)
+	}
+	if len(found) > 1 && p.Order != nil && p.Order.BrokerID != "" {
+		one.BrokerID = p.Order.BrokerID
+	}
+	return &one
+}
+
+// checkSeveral fails with ErrFillMayBeMissing unless what several orders under p's
+// reference filled, known, fits its intent, and explains what the account holds.
+func (g *Gateway) checkSeveral(ctx context.Context, pl *Placement, p *Placed, known *execution.ReportedOrder, own kernel.Quantity) error {
+	unbooked := known.Filled
+	if p.Order != nil {
+		unbooked = unbooked.Sub(p.Order.Filled())
+	}
+	if known.Filled.Cmp(p.Intent.Quantity) > 0 || unbooked.Sign() < 0 {
+		return ErrFillMayBeMissing
+	}
+	return g.checkUnits(ctx, pl.Account, pl.Ref, own, unbooked)
+}
+
 // heard returns the intent's placement once all that the broker reported by now is
 // booked.
 func (g *Gateway) heard(ctx context.Context, id execution.IntentID) (Placement, error) {
@@ -122,7 +169,7 @@ func (g *Gateway) heard(ctx context.Context, id execution.IntentID) (Placement, 
 	if err = g.receive(ctx, pl.Account); err != nil {
 		return Placement{}, fmt.Errorf("reading the events: %w", err)
 	}
-	if bad := g.book(ctx); bad != nil {
+	if bad := g.bookAccount(ctx, id); bad != nil {
 		return Placement{}, bad
 	}
 	if pl, err = g.store.Placement(ctx, id); err != nil {
@@ -155,7 +202,7 @@ func (g *Gateway) checkOver(ctx context.Context, pl *Placement, p *Placed, known
 	if err := g.cancel(ctx, pl.order()); err != nil {
 		return err
 	}
-	return g.checkUnits(ctx, pl.Account, pl.Ref, own)
+	return g.checkUnits(ctx, pl.Account, pl.Ref, own, kernel.Quantity{})
 }
 
 // foundOver says whether the findings of a comparison confirm that the broker
@@ -172,8 +219,8 @@ func foundOver(findings []execution.Finding, id execution.IntentID) bool {
 }
 
 // checkUnits fails with ErrFillMayBeMissing unless the account's units add up
-// without another fill of the order of ref.
-func (g *Gateway) checkUnits(ctx context.Context, account ledger.AccountID, ref execution.ClientRef, own kernel.Quantity) error {
+// without a fill of the order of ref but those booked and the unbooked units.
+func (g *Gateway) checkUnits(ctx context.Context, account ledger.AccountID, ref execution.ClientRef, own, unbooked kernel.Quantity) error {
 	at := g.now().UTC()
 	books, err := g.books(ctx, account, at)
 	if err != nil {
@@ -183,15 +230,15 @@ func (g *Gateway) checkUnits(ctx context.Context, account ledger.AccountID, ref 
 	if err != nil {
 		return err
 	}
-	if books.MayHaveFilled(ref, figures, own) {
+	if books.MayHaveFilled(ref, figures, own, unbooked) {
 		return ErrFillMayBeMissing
 	}
 	return nil
 }
 
-// doneOrder returns the placement's order as the broker has it, nil when it knows
-// none, and fails with ErrOrderOpen when it is open or still being placed.
-func (g *Gateway) doneOrder(ctx context.Context, pl *Placement) (*execution.ReportedOrder, error) {
+// doneOrders returns every order the broker knows under the placement's reference, and
+// fails with ErrOrderOpen when one is open or still being placed.
+func (g *Gateway) doneOrders(ctx context.Context, pl *Placement) ([]execution.ReportedOrder, error) {
 	if pl.State == PlacementSending {
 		return nil, ErrOrderOpen
 	}
@@ -206,10 +253,7 @@ func (g *Gateway) doneOrder(ctx context.Context, pl *Placement) (*execution.Repo
 			return nil, ErrOrderOpen
 		}
 	}
-	if len(orders) == 0 {
-		return nil, nil //nolint:nilnil // the broker knows none, which is no error
-	}
-	return &orders[0], nil
+	return orders, checkOrders(orders)
 }
 
 // endUnreported stores the end of the order the owner settles: at what the broker

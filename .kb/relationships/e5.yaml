@@ -1273,3 +1273,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a5fb73244be5
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-limits-test-gatewayfixture-expiring
+    to: TEST-core-gateway-limits
+    created_at: 2026-12-24T04:58:07.790Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57f2634a3999

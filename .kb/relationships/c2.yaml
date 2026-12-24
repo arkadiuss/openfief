@@ -1245,3 +1245,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-60078286e1d5
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-openorders
+    to: TEST-core-order-gateway
+    created_at: 2026-12-24T04:59:17.904Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0afcb746c3f3
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-openorders
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T04:59:17.943Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ac8d341786e
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-openorders
+    to: REQ-execution-halt-stops-orders
+    created_at: 2026-12-24T04:59:17.970Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59456900fdcd

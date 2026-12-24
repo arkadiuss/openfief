@@ -57,7 +57,8 @@ type attempt struct {
 
 	intent execution.Intent
 	// stopped says the order is to be placed no more, and held that it has to wait.
-	stopped, held bool
+	// expired says that it was too late for it, and that it is withdrawn already.
+	stopped, held, expired bool
 }
 
 // Place places the order of a routed intent, unless it was placed or stopped.
@@ -68,6 +69,9 @@ type attempt struct {
 // order cancelled under its reference, now or when it turns up (stopper.stop).
 // What commits between the attempt and the call is looked for once more just
 // before the call, and again when the broker's acceptance is booked (stopHalted).
+//
+// An intent past its own expiry is not placed: it ends as expired, and its money is
+// released, under the same locks.
 //
 // An attempt without an answer isn't repeated until the broker has shown that it
 // made no order (settled).
@@ -99,6 +103,9 @@ func (g *Gateway) placeAfter(ctx context.Context, id execution.IntentID, after i
 	}
 	if err != nil || a == nil {
 		return err
+	}
+	if a.expired {
+		return g.book(ctx)
 	}
 	goes, err := g.goes(ctx, a)
 	if err != nil || !goes {
@@ -144,15 +151,25 @@ func (g *Gateway) settled(ctx context.Context, p *Placement) (bool, error) {
 
 // remembers says whether the broker would still know an order of the attempt. It is
 // asked after the look-up that found none: what it forgot before that it doesn't
-// remember now.
+// remember now. One that doesn't say for too long (givesUp) is in doubt, which is a no
+// (Broker.Remembers).
 func (g *Gateway) remembers(ctx context.Context, p *Placement) (bool, error) {
 	call, cancel := context.WithTimeout(ctx, g.params.CallTimeout)
 	defer cancel()
 	knows, err := g.broker.Remembers(call, p.Account, p.Began.Add(-g.params.Settle))
+	if err != nil && ctx.Err() == nil && !g.now().Before(g.givesUp(p)) {
+		return false, nil
+	}
 	if err != nil {
 		return false, fmt.Errorf("asking the broker what it remembers: %w", err)
 	}
 	return knows, nil
+}
+
+// givesUp returns when an attempt without an answer has had none for too long: as long as
+// something on its way explains any difference, from when the order had to be known.
+func (g *Gateway) givesUp(p *Placement) time.Time {
+	return p.Deadline.Add(g.params.Settle).Add(g.params.Patience.InFlight)
 }
 
 // readUntil reads the account's events unless a reading that began by then or later
@@ -279,7 +296,7 @@ func (g *Gateway) claim(ctx context.Context, id execution.IntentID, after int, e
 			Intent: id, Fief: fief, Account: account, State: PlacementSending, Attempt: after + 1, Began: g.now().UTC(), Deadline: ends,
 		}}
 		mine, bad := g.begin(ctx, a)
-		if bad == nil && mine {
+		if bad == nil && (mine || a.expired) {
 			out = a
 		}
 		return bad
@@ -299,12 +316,23 @@ func (g *Gateway) begin(ctx context.Context, a *attempt) (bool, error) {
 	if err != nil {
 		return false, fmt.Errorf("locking the fief: %w", err)
 	}
+	return g.beginLocked(ctx, a, &rec, kills)
+}
+
+// beginLocked is begin once the fief's locks are taken.
+func (g *Gateway) beginLocked(ctx context.Context, a *attempt, rec *fiefsapp.Record, kills fiefsapp.Standing) (bool, error) {
 	p, err := g.intents.Intent(ctx, a.Intent)
 	if err != nil {
 		return false, fmt.Errorf("reading the intent: %w", err)
 	}
 	a.intent = p.Intent
-	a.Ref = refOf(&rec, &p.Intent)
+	a.Ref = refOf(rec, &p.Intent)
+	if a.expired, err = g.expired(ctx, &p); err != nil {
+		return false, err
+	}
+	if a.expired {
+		return false, g.expire(ctx, a)
+	}
 	a.stopped = p.Intent.Origin != execution.OriginSellAll && (rec.Fief.State != fiefs.StateActive || kills.Check() != nil)
 	if a.Attempt > 1 {
 		return g.beginNext(ctx, a)
@@ -313,6 +341,40 @@ func (g *Gateway) begin(ctx context.Context, a *attempt) (bool, error) {
 		return false, nil
 	}
 	return g.beginFirst(ctx, a)
+}
+
+// expired says whether p's intent waits for its order though it is too late for it, by
+// the clock it was submitted by.
+func (g *Gateway) expired(ctx context.Context, p *Placed) (bool, error) {
+	if p.ExpiresAt.IsZero() || p.Order != nil || p.Intent.State != execution.StateRouted || p.Intent.Route != execution.RouteBroker {
+		return false, nil
+	}
+	at, err := g.fiefs.Now(ctx)
+	if err != nil {
+		return false, fmt.Errorf("reading the time: %w", err)
+	}
+	return !at.Before(p.ExpiresAt), nil
+}
+
+// expire withdraws the order of a's intent for its expiry in place of the attempt a, the
+// first or one after another that made no order. The event that says so, stored with it,
+// releases the intent.
+func (g *Gateway) expire(ctx context.Context, a *attempt) error {
+	if a.Attempt == 1 {
+		_, err := g.withdrawFirst(ctx, &a.intent, a.Ref, a.Account, execution.EventExpire)
+		return err
+	}
+	was, err := g.store.Placement(ctx, a.Intent)
+	if err != nil {
+		return fmt.Errorf("reading the placement: %w", err)
+	}
+	if was.Attempt != a.Attempt-1 || was.State != PlacementSending {
+		return nil
+	}
+	if err := g.store.Request(ctx, was.order(), execution.EventExpire, a.Began); err != nil {
+		return fmt.Errorf("asking for the cancel: %w", err)
+	}
+	return g.answered(ctx, &was, PlacementWithdrawn, notSent(was.Ref, &a.intent))
 }
 
 // beginNext stores an attempt after the first, if the placement is still at the

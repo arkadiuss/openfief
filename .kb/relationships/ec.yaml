@@ -1616,3 +1616,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-676d240e86ef
+  - type: verified_by
+    from: SCEN-execution-kill-sales-resumed
+    to: TEST-core-gateway-kill-sales
+    created_at: 2026-12-24T04:57:08.243Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d6c0d16112f
+  - type: verified_by
+    from: SCEN-execution-kill-sales-resumed
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T04:57:08.317Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0303f7888996

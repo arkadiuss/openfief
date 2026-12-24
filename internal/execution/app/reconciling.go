@@ -340,7 +340,7 @@ func (g *Gateway) sent(ctx context.Context, pl *Placement, at time.Time) (execut
 	s := execution.Sent{
 		Ref: pl.Ref, Intent: pl.Intent, Fief: pl.Fief, Instrument: p.Intent.Instrument, Side: p.Intent.Side,
 		Quantity: p.Intent.Quantity, Limit: p.Intent.Limit, Open: p.Order == nil && p.Intent.State == execution.StateRouted,
-		Sending: pl.State == PlacementSending, Recent: at.Before(pl.Changed.Add(g.params.Lag)),
+		Sending: pl.State == PlacementSending && at.Before(g.givesUp(pl)), Recent: at.Before(pl.Changed.Add(g.params.Lag)),
 	}
 	if o := p.Order; o != nil {
 		s.Open, s.Filled, s.Pending, s.Settled = !o.Confirmed(), o.Filled(), o.Pending(), o.Settled
@@ -379,13 +379,44 @@ func (g *Gateway) figures(ctx context.Context, account ledger.AccountID, books *
 		return nil, fmt.Errorf("asking for the orders: %w", err)
 	}
 	out.Orders = append(out.Orders, orders...)
-	if out.Units, err = g.broker.Holdings(call, account); err != nil {
-		return nil, fmt.Errorf("asking for the holdings: %w", err)
+	return out, g.addAmounts(call, account, out)
+}
+
+// addAmounts adds the account's units and cash to out, and checks every number in it.
+func (g *Gateway) addAmounts(ctx context.Context, account ledger.AccountID, out *execution.Figures) error {
+	var err error
+	if out.Units, err = g.broker.Holdings(ctx, account); err != nil {
+		return fmt.Errorf("asking for the holdings: %w", err)
 	}
-	if out.Cash, err = g.broker.Cash(call, account); err != nil {
-		return nil, fmt.Errorf("asking for the cash: %w", err)
+	if out.Cash, err = g.broker.Cash(ctx, account); err != nil {
+		return fmt.Errorf("asking for the cash: %w", err)
 	}
-	return out, nil
+	return checkFigures(out)
+}
+
+// checkOrders fails with ErrOddFigures when a number of the orders can't be stored.
+func checkOrders(orders []execution.ReportedOrder) error {
+	for i := range orders {
+		if o := &orders[i]; !numbersFit(o.Quantity.Decimal(), o.Limit.Amount(), o.Filled.Decimal()) {
+			return ErrOddFigures
+		}
+	}
+	return nil
+}
+
+// checkFigures fails with ErrOddFigures when a number among them can't be stored.
+func checkFigures(f *execution.Figures) error {
+	for _, units := range f.Units {
+		if !numbersFit(units.Decimal()) {
+			return ErrOddFigures
+		}
+	}
+	for _, cash := range f.Cash {
+		if !numbersFit(cash.Amount()) {
+			return ErrOddFigures
+		}
+	}
+	return checkOrders(f.Orders)
 }
 
 // addStray adds an open order of ours that isn't among those to compare.

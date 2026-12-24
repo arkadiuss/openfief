@@ -88,6 +88,9 @@ type StandingKill struct {
 	// authority there was: until then any replica goes on with it.
 	Told     bool
 	Finished bool
+	// SalesDone says that the owner's sales open when it was given were seen to: until
+	// then any replica of the order gateway goes on with them.
+	SalesDone bool
 }
 
 // KillClear is the owner ending the kill of a scope on Approval, having seen the
@@ -158,6 +161,9 @@ type Kills interface {
 	// there was, or fails with ErrKillUnfinished while a fief in the scope is active
 	// or approved.
 	FinishKills(ctx context.Context, scope Scope, ids []KillID) error
+	// FinishSales records that the owner's sales the kill found open were seen to. It
+	// is neither a condition of the kill's end nor of its clear.
+	FinishSales(ctx context.Context, id KillID) error
 	// ClearKill ends the kill c.Seen and those that stood when it was recorded, and
 	// says whether it did: false for a c stored before, which fails with
 	// ErrApprovalSpent while another kill of the scope stands. It fails with ErrKillChanged

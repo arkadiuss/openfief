@@ -126,14 +126,20 @@ func storedText(s string, limit int) string {
 	return strings.ToValidUTF8(s, "")
 }
 
-// storable says whether the database takes the event's names and numbers.
+// maxSaidDigits is how long the text of a number the broker says may be: with room for what
+// it is added to, so that a sum is one the store reads back too.
+const maxSaidDigits = kernel.MaxDecimalBytes / 2
+
+// numbersFit says whether the numbers, which the broker said, can be stored.
+func numbersFit(said ...kernel.Decimal) bool {
+	return !slices.ContainsFunc(said, func(d kernel.Decimal) bool { return len(d.String()) > maxSaidDigits })
+}
+
+// storable says whether the database takes the event's names and numbers. A time it
+// doesn't take is left out when it is stored.
 func (e *BrokerEvent) storable() bool {
-	for _, d := range []kernel.Decimal{
-		e.Quantity.Decimal(), e.Limit.Amount(), e.Filled.Decimal(), e.Fill.Quantity.Decimal(), e.Fill.Price.Amount(), e.Fill.Fee.Amount(),
-	} {
-		if len(d.String()) > kernel.MaxDecimalBytes {
-			return false
-		}
+	if !numbersFit(e.Quantity.Decimal(), e.Limit.Amount(), e.Filled.Decimal(), e.Fill.Quantity.Decimal(), e.Fill.Price.Amount(), e.Fill.Fee.Amount()) {
+		return false
 	}
 	for _, s := range []string{string(e.Ref), string(e.BrokerID), string(e.Fill.ID), e.Reference} {
 		if len(s) > maxText || !utf8.ValidString(s) || strings.ContainsRune(s, 0) {
@@ -199,22 +205,36 @@ func (e *BrokerEvent) Key() string {
 // fief when another change holds that (fiefsapp.ErrBusy): each would wait as long.
 // The next run books them.
 func (g *Gateway) book(ctx context.Context) error {
+	left := g.bookOf(ctx, func(*Received) bool { return true })
+	return errors.Join(left.unbooked, left.uncancelled)
+}
+
+// leftToDo is what booking events left to the next run: unbooked is what kept events
+// from being booked, and uncancelled what kept the orders of the fiefs they halted from
+// being cancelled.
+type leftToDo struct {
+	unbooked, uncancelled error
+}
+
+// bookOf is book for the events that wanted picks.
+func (g *Gateway) bookOf(ctx context.Context, wanted func(*Received) bool) leftToDo {
 	waiting, err := g.store.ToBook(ctx)
 	if err != nil {
-		return fmt.Errorf("listing the events to book: %w", err)
+		return leftToDo{unbooked: fmt.Errorf("listing the events to book: %w", err)}
 	}
+	waiting = slices.DeleteFunc(waiting, func(r Received) bool { return !wanted(&r) })
 	var (
 		failed        []error
 		touched, busy []fiefs.ID
 	)
 	for i := range waiting {
 		r := &waiting[i]
-		fief, outcome, err := g.bookUnless(ctx, r, busy)
+		fief, halts, err := g.bookUnless(ctx, r, busy)
 		if err != nil {
 			failed = append(failed, fmt.Errorf("booking an event of intent %q: %w", r.Intent, err))
 		}
-		if outcome == OutcomeKept {
-			// It may have stopped another fief too, whose order it names: look at them all.
+		if halts {
+			// It may have stopped another fief than its own: look at them all.
 			touched = append(touched, "")
 		}
 		switch {
@@ -225,18 +245,23 @@ func (g *Gateway) book(ctx context.Context) error {
 			touched = append(touched, fief)
 		}
 	}
-	return errors.Join(append(failed, g.haltedBy(ctx, touched))...)
+	return leftToDo{unbooked: errors.Join(failed...), uncancelled: g.haltedBy(ctx, touched)}
 }
 
 // bookUnless books the event unless its fief is one of the busy, and returns the
-// fief, or none when it left the event alone or it has none, and what became of it.
-func (g *Gateway) bookUnless(ctx context.Context, r *Received, busy []fiefs.ID) (fiefs.ID, EventOutcome, error) {
+// fief, or none when it left the event alone or it has none, and whether any fief may be
+// halted by it.
+func (g *Gateway) bookUnless(ctx context.Context, r *Received, busy []fiefs.ID) (fiefs.ID, bool, error) {
 	fief, err := g.fiefOf(ctx, r)
 	if err != nil || slices.Contains(busy, fief) {
-		return "", "", err
+		return "", false, err
+	}
+	rebooked, err := g.bookKept(ctx, r)
+	if err != nil {
+		return fief, rebooked, err
 	}
 	outcome, err := g.bookOne(ctx, r)
-	return fief, outcome, err
+	return fief, rebooked || outcome == OutcomeKept, err
 }
 
 // bookOne books one event, records what became of it, and does what follows: the
@@ -247,9 +272,6 @@ func (g *Gateway) bookUnless(ctx context.Context, r *Received, busy []fiefs.ID) 
 // keeps what it can't book. So whatever error a fill meets, it isn't stored yet, also
 // when the error says too why it wasn't booked.
 func (g *Gateway) bookOne(ctx context.Context, r *Received) (EventOutcome, error) {
-	if err := g.bookKept(ctx, r); err != nil {
-		return "", err
-	}
 	outcome, err := g.toLedger(ctx, r)
 	switch {
 	case errors.Is(err, execution.ErrStaleConfirmation):
@@ -389,19 +411,22 @@ func (r *Received) order() *execution.Order {
 
 // bookKept books the fief's fills kept while its rows couldn't be read, before
 // anything else changes it (BudgetLedger.BookKept). While one still can't be
-// booked only another fill goes on, to be kept behind it.
-func (g *Gateway) bookKept(ctx context.Context, r *Received) error {
+// booked only another fill goes on, to be kept behind it. It says whether one was
+// repaired, which may halt a fief as any fill may.
+func (g *Gateway) bookKept(ctx context.Context, r *Received) (bool, error) {
 	if r.Intent == "" {
-		return nil
+		return false, nil
 	}
 	fief, err := g.intents.Fief(ctx, r.Intent)
 	if err != nil {
-		return fmt.Errorf("finding the intent: %w", err)
+		return false, fmt.Errorf("finding the intent: %w", err)
 	}
-	if _, err := g.ledger.BookKept(ctx, fief); err != nil && r.Kind != EventFill {
-		return err
+	kept, err := g.ledger.BookKept(ctx, fief)
+	repaired := slices.ContainsFunc(kept, func(k KeptFill) bool { return k.Unbooked != WhyUnreadable })
+	if r.Kind == EventFill {
+		return repaired, nil
 	}
-	return nil
+	return repaired, err
 }
 
 // rejected ends the intent whose order the broker refused, once the placement is

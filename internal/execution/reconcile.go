@@ -64,7 +64,8 @@ type Sent struct {
 	Limit      kernel.Money
 	// Open says the order may still be filled.
 	Open bool
-	// Sending says the broker's answer hasn't come, so there may be no order yet.
+	// Sending says the broker's answer hasn't come, and not for long, so there may be no
+	// order yet.
 	Sending bool
 	// Recent says something happened to the order so lately that the broker's list
 	// may not show it yet.
@@ -206,7 +207,9 @@ func Compare(b *Books, f *Figures) []Difference {
 // MayHaveFilled says whether a fill of the order of ref that nobody reported could
 // be what is in the account, so that the order can't be settled at what is booked.
 // own are the units of its instrument that the owner says they hold in the account
-// outside any fief, which the broker doesn't tell from a fief's.
+// outside any fief, which the broker doesn't tell from a fief's. unbooked are the units
+// of the order that the broker does say are filled though they aren't booked: they are
+// in the account, or out of it for a sale.
 //
 // It is false only for an account whose units add up: those of the fiefs and the
 // owner's are all it holds, and no more. A fill nobody reported shows as units too
@@ -214,7 +217,7 @@ func Compare(b *Books, f *Figures) []Difference {
 // units booked so lately that the broker's figures may not have them, and another
 // order of the instrument, on the other side, that may have filled more than is
 // booked.
-func (b *Books) MayHaveFilled(ref ClientRef, f *Figures, own kernel.Quantity) bool {
+func (b *Books) MayHaveFilled(ref ClientRef, f *Figures, own, unbooked kernel.Quantity) bool {
 	at := slices.IndexFunc(b.Sent, func(s Sent) bool { return s.Ref == ref })
 	if at < 0 {
 		return true
@@ -223,17 +226,13 @@ func (b *Books) MayHaveFilled(ref ClientRef, f *Figures, own kernel.Quantity) bo
 	for i := range b.Shares {
 		units = units.Add(b.Shares[i].Units[order.Instrument])
 	}
-	for i := range b.Sent {
-		s := &b.Sent[i]
-		if s.Instrument != order.Instrument {
-			continue
-		}
-		unsure := s.Open || (s.Pending.Sign() > 0 && !s.Settled)
-		if !s.Late.IsZero() || (s.Side != order.Side && unsure) {
-			return true
-		}
+	if slices.ContainsFunc(b.Sent, func(s Sent) bool { return s.mayHide(order) }) {
+		return true
 	}
-	return !f.Units[order.Instrument].Equal(units)
+	if order.Side == SideSell {
+		return !f.Units[order.Instrument].Add(unbooked).Equal(units)
+	}
+	return !f.Units[order.Instrument].Equal(units.Add(unbooked))
 }
 
 // Matches says whether the ledger and the broker are both done with the order
@@ -247,6 +246,16 @@ func (s *Sent) Matches(found []ReportedOrder) bool {
 	}
 	_, differs := s.compare(ptrs)
 	return !differs && !s.Open && !s.Recent && s.Late.IsZero()
+}
+
+// mayHide says whether what s, an order sent, did could hide a fill of order that
+// nobody reported (MayHaveFilled).
+func (s *Sent) mayHide(order *Sent) bool {
+	if s.Instrument != order.Instrument {
+		return false
+	}
+	unsure := s.Open || (s.Pending.Sign() > 0 && !s.Settled)
+	return !s.Late.IsZero() || (s.Side != order.Side && unsure)
 }
 
 // compare returns the difference in one order, if there is one.

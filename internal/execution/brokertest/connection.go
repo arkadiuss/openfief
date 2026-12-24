@@ -86,6 +86,11 @@ type Connection struct {
 	BeforePlace, AfterPlace func(*app.PlaceOrder)
 	// BeforeOpenOrders is called before the open orders are listed, if set.
 	BeforeOpenOrders func()
+	// Odd changes each order that Orders returns, if set.
+	Odd func(*execution.ReportedOrder)
+
+	// silent says that Remembers fails.
+	silent bool
 }
 
 // figures are the units and the cash as they were.
@@ -223,6 +228,13 @@ func (c *Connection) Deafen(deaf bool) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	c.deaf = deaf
+}
+
+// Silence has Remembers fail, or answer again.
+func (c *Connection) Silence(silent bool) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	c.silent = silent
 }
 
 // Hang makes every call wait until its context is done, or until Resume.
@@ -370,7 +382,11 @@ func (c *Connection) Orders(ctx context.Context, account ledger.AccountID, refs 
 				return nil, err
 			}
 			if known && !c.forgotten[id] {
-				out = append(out, c.reported(&s))
+				o := c.reported(&s)
+				if c.Odd != nil {
+					c.Odd(&o)
+				}
+				out = append(out, o)
 			}
 		}
 	}
@@ -384,6 +400,9 @@ func (c *Connection) Remembers(ctx context.Context, account ledger.AccountID, si
 	defer c.mu.Unlock()
 	if err := c.up(ctx, account); err != nil {
 		return false, err
+	}
+	if c.silent {
+		return false, ErrLost
 	}
 	return !since.Before(c.cut), nil
 }

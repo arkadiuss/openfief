@@ -1364,3 +1364,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1cc52f45083d
+  - type: covered_by
+    from: SYM-gateway-execution-app-reconciling-checkfigures
+    to: TEST-core-gateway-limits
+    created_at: 2026-12-24T05:00:54.809Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ab07055b804
+  - type: implements
+    from: SYM-gateway-execution-app-reconciling-checkfigures
+    to: REQ-execution-fill-not-lost
+    created_at: 2026-12-24T05:00:54.847Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f3994f0e8f1

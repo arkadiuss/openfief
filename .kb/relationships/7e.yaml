@@ -1364,3 +1364,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bfde497c852d
+  - type: covered_by
+    from: SYM-gateway-execution-app-settlingorder-placed-asone
+    to: TEST-core-gateway-limits
+    created_at: 2026-12-24T05:00:16.466Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93c9e42376b9
+  - type: implements
+    from: SYM-gateway-execution-app-settlingorder-placed-asone
+    to: REQ-execution-settling-needs-proof
+    created_at: 2026-12-24T05:00:16.504Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6913330d5a5e

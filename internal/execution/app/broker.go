@@ -18,6 +18,9 @@ var (
 	// ErrNoConnection reports a fief whose account has no trading connection, so
 	// its orders are the owner's to place and cancel by hand (D-269).
 	ErrNoConnection = errors.New("the account has no trading connection")
+	// ErrOddFigures reports what the broker says of an account with a number no account
+	// has, too long to be stored.
+	ErrOddFigures = errors.New("the broker's figures have a number that can't be stored")
 	// ErrNotReconciled reports a fief whose account wasn't compared with the
 	// broker lately, or whose own share differs (D-248).
 	ErrNotReconciled = errors.New("the account isn't reconciled with the broker")

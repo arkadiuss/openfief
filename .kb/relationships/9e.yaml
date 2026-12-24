@@ -1399,3 +1399,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7a0d49854686
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-gateway-remembers
+    to: TEST-core-gateway-limits
+    created_at: 2026-12-24T05:00:11.332Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5191a09502d3

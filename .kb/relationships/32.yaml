@@ -1294,3 +1294,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-228f33eb5855
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-killedsales
+    to: TEST-core-gateway-kill-sales
+    created_at: 2026-12-24T04:58:45.266Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1139dcce77d0
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-killedsales
+    to: REQ-execution-kill-sales-resumed
+    created_at: 2026-12-24T04:58:45.301Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-615ce0a36520

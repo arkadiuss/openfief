@@ -154,12 +154,12 @@ func (s *Store) Match(ctx context.Context, id execution.IntentID, since, at time
 
 // Working returns the fief's intents whose orders are open or on their way. It
 // reads names and states only, as OpenOrders does.
-func (s *Store) Working(ctx context.Context, fief fiefs.ID, origin execution.Origin) ([]execution.IntentID, error) {
+func (s *Store) Working(ctx context.Context, fief fiefs.ID, origin execution.Origin, before time.Time) ([]execution.IntentID, error) {
 	return s.intentIDs(ctx, `
 		SELECT i.intent_id FROM execution.intent i LEFT JOIN execution.broker_order o USING (intent_id)
-		WHERE i.fief_id = $1 AND i.route = 'broker' AND i.origin = $2
+		WHERE i.fief_id = $1 AND i.route = 'broker' AND i.origin = $2 AND ($3::timestamptz IS NULL OR i.submitted_at < $3)
 			AND CASE WHEN o.intent_id IS NULL THEN i.state = 'routed' ELSE o.state IN ('working', 'partially_filled') END
-		ORDER BY i.submitted_at, i.intent_id`, string(fief), string(origin))
+		ORDER BY i.submitted_at, i.intent_id`, string(fief), string(origin), nullTime(before))
 }
 
 // Reached returns how far the account's events were read.
@@ -290,9 +290,7 @@ func insertEvent(ctx context.Context, tx pgx.Tx, account ledger.AccountID, e *ap
 		brokerAt = storable(e.Fill.At)
 	} else if e.Reference != "" {
 		filled, reference = &n[5], &e.Reference
-		if !e.At.IsZero() {
-			brokerAt = &e.At
-		}
+		brokerAt = storable(e.At)
 	}
 	_, err = tx.Exec(ctx, `
 		INSERT INTO execution.broker_event (

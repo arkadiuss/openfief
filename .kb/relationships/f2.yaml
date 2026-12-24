@@ -1064,20 +1064,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-5ca4f9c623f4
   - type: covered_by
-    from: SYM-gateway-execution-app-cancelling-gateway-salesin
-    to: TEST-core-gateway-outages
-    created_at: 2026-12-23T23:36:08.037Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0cbd9b03bbdf
-  - type: implements
-    from: SYM-gateway-execution-app-cancelling-gateway-salesin
-    to: REQ-execution-cancel-without-ledger
-    created_at: 2026-12-23T23:36:08.071Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6ce02752983f
-  - type: covered_by
     from: SYM-gateway-execution-app-receiving-storedtext
     to: TEST-core-gateway-outages
     created_at: 2026-12-23T23:37:54.549Z

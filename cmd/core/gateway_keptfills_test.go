@@ -336,15 +336,30 @@ func TestFillsOfABusyFiefAreBookedLater(t *testing.T) {
 
 // TestKillStopsOrdersWithThePoolFull kills through the gateway while changes that
 // wait for one fief hold every connection of the core's pool: the kill is recorded,
-// and the order is cancelled once they let go at the latest.
+// and the order is cancelled meanwhile, whether the broker lists it yet or only the
+// ledger does.
 func TestKillStopsOrdersWithThePoolFull(t *testing.T) {
 	t.Parallel()
+	for _, listed := range []bool{true, false} {
+		t.Run(fmt.Sprintf("listed by the broker %t", listed), func(t *testing.T) {
+			t.Parallel()
+			killWithThePoolFull(t, listed)
+		})
+	}
+}
+
+// killWithThePoolFull does so with the order on the broker's list of open orders or not.
+func killWithThePoolFull(t *testing.T, listed bool) {
+	t.Helper()
 	f := newGatewayFixtureOn(t, newLedgerFixtureOf(t, func(cfg *pgxpool.Config) {
 		cfg.MaxConns = fewConns
 		cfg.ConnConfig.RuntimeParams["lock_timeout"] = "1min"
 	}))
 	f.trading(t, "fief-1")
 	f.trading(t, "fief-2")
+	if !listed {
+		f.conn.FreezeOrders()
+	}
 	f.placed(t, "buy-1", execution.SideBuy, 10)
 	letGo := f.takeEveryConnection(t, "fief-2")
 	// Until then one may still be free between two statements.
@@ -357,15 +372,20 @@ func TestKillStopsOrdersWithThePoolFull(t *testing.T) {
 		_, err := f.gateway.Kill(t.Context(), fiefsapp.Scope{})
 		killed <- err
 	}()
-	if !f.cancelledWithin(t, 0, 2*time.Second) {
+	soon := 2 * time.Second
+	if !listed {
+		// The kill waits as long for the changes under way before it stops a fief.
+		soon = 5 * time.Second
+	}
+	if !f.cancelledWithin(t, 0, soon) {
 		t.Error("the order is still open at the broker while the pool is full")
 	}
 	if !f.within(t, 5*time.Second, "SELECT EXISTS (SELECT FROM fiefs.kill)") {
 		t.Error("the kill isn't recorded while the pool is full")
 	}
 	letGo()
-	if err := <-killed; errors.Is(err, fiefsapp.ErrKillUnrecorded) || !errors.Is(err, executionapp.ErrRepeatKill) {
-		t.Errorf("the kill says %v, want ErrRepeatKill, as the owner's sales weren't listed", err)
+	if err := <-killed; errors.Is(err, fiefsapp.ErrKillUnrecorded) {
+		t.Errorf("the kill says %v, want it to stand", err)
 	}
 	f.run(t)
 	f.wantFief(t, "fief-1", fiefs.StateSuspended, fiefs.SuspensionKill)
