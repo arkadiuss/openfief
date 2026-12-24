@@ -258,6 +258,8 @@ type Money interface {
 	Valuation(ctx context.Context, r *fiefsapp.Record) (fiefs.Valuation, error)
 	// ValueFlows gives the fief's cash flows that have no value theirs.
 	ValueFlows(ctx context.Context, fief fiefs.ID) error
+	// Connection says whether the fief's account has a trading connection now (D-269).
+	Connection(ctx context.Context, r *fiefsapp.Record) (fiefs.Connection, error)
 	// LockCash holds the cash of the fief's sleeve and account until the transaction
 	// ends. It comes before the kills over the fief and the fief itself.
 	LockCash(ctx context.Context, fief fiefs.ID) error

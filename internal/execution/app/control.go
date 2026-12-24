@@ -14,8 +14,9 @@ import (
 
 // ChangeMode changes a fief's mode, on the owner's approval by when it is
 // raised, and moves or releases the intents not yet routed in the same
-// transaction (execution.ChangeMode, D-268, D-269). account says whether the fief's
-// account has a trading connection now, which decides the modes it can have.
+// transaction (execution.ChangeMode, D-268). Whether the fief's account has
+// a trading connection now decides the modes it can have (D-269); one it doesn't allow
+// fails with fiefs.ErrModeConnection, and any while that can't be read.
 // Moving out of manual fails with execution.ErrIntentWaits while an intent
 // awaits the owner; the fief's lock keeps one from being reserved meanwhile.
 //
@@ -23,8 +24,8 @@ import (
 // same change on it again changes nothing, whatever became of the fief since, and
 // fails with fiefsapp.ErrApprovalSpent when it no longer holds. Another one fails with
 // fiefsapp.ErrApprovalUsed.
-func (l *BudgetLedger) ChangeMode(ctx context.Context, fief fiefs.ID, to fiefs.Mode, account fiefs.Connection, by fiefs.Approval) (Outcome, error) {
-	d := &fiefsapp.Decision{Event: fiefs.EventChangeMode, Approval: by, Connection: account, Asked: fiefsapp.Asked(string(to))}
+func (l *BudgetLedger) ChangeMode(ctx context.Context, fief fiefs.ID, to fiefs.Mode, by fiefs.Approval) (Outcome, error) {
+	d := &fiefsapp.Decision{Event: fiefs.EventChangeMode, Approval: by, Asked: fiefsapp.Asked(string(to))}
 	return l.change(ctx, fief, func(ctx context.Context, s *step) error {
 		if done, err := l.decided(ctx, s, d); done != nil || err != nil {
 			return err
@@ -33,7 +34,10 @@ func (l *BudgetLedger) ChangeMode(ctx context.Context, fief fiefs.ID, to fiefs.M
 		if err != nil {
 			return fmt.Errorf("reading the fief's open intents: %w", err)
 		}
-		next, moved, err := execution.ChangeMode(&s.was.Fief, to, account, by, intentsOf(open))
+		if d.Connection, err = l.money.Connection(ctx, s.was); err != nil {
+			return fmt.Errorf("asking for the account's connection: %w", err)
+		}
+		next, moved, err := execution.ChangeMode(&s.was.Fief, to, d.Connection, by, intentsOf(open))
 		if err != nil {
 			return fmt.Errorf("the fief: %w", err)
 		}
@@ -221,7 +225,8 @@ func (l *BudgetLedger) HandOver(ctx context.Context, fief fiefs.ID) (fiefs.Holdi
 // its fiefs have left to spend, this one's included (D-285). It takes the locks of an
 // approval in their order: the sleeve, the account, the kills, the fief. The mode and
 // settings r carries are kept with its approval as one decision (D-267, D-270). The fief's peak and value are
-// read here, so r.Now is ignored, and a drawdown limit the domain doesn't find
+// read here, and so is whether its account has a trading connection (D-269), so r.Now and
+// r.Account are ignored, and a drawdown limit the domain doesn't find
 // wide enough for them fails with fiefs.ErrLimitNotWider.
 //
 // No intent waits then: what suspended the fief released its agent's, and a
@@ -230,7 +235,7 @@ func (l *BudgetLedger) HandOver(ctx context.Context, fief fiefs.ID) (fiefs.Holdi
 // over the fief with fiefsapp.ErrKilled (D-275).
 func (l *BudgetLedger) Reapprove(ctx context.Context, fief fiefs.ID, r *fiefs.Reactivation) (kernel.Money, error) {
 	var rest kernel.Money
-	d := &fiefsapp.Decision{Event: fiefs.EventReapprove, Approval: r.Approval, Connection: r.Account, Asked: askedReactivation(r)}
+	d := &fiefsapp.Decision{Event: fiefs.EventReapprove, Approval: r.Approval, Asked: askedReactivation(r)}
 	over := func(ctx context.Context, fief fiefs.ID) (fiefsapp.Standing, error) {
 		if err := l.money.LockCash(ctx, fief); err != nil {
 			return fiefsapp.Standing{}, fmt.Errorf("holding the cash: %w", err)
@@ -266,8 +271,11 @@ func (l *BudgetLedger) reactivate(ctx context.Context, s *step, r *fiefs.Reactiv
 	if err != nil {
 		return fmt.Errorf("valuing the fief: %w", err)
 	}
+	if d.Connection, err = l.money.Connection(ctx, s.was); err != nil {
+		return fmt.Errorf("asking for the account's connection: %w", err)
+	}
 	asked := *r
-	asked.Now = &now
+	asked.Now, asked.Account = &now, d.Connection
 	next, did, err := s.was.Fief.ReapproveWith(&asked, ordersOf(open))
 	if err != nil {
 		return fmt.Errorf("the fief: %w", err)

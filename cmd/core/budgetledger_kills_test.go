@@ -61,7 +61,7 @@ func authorities() map[string]authority {
 				noErr(t, "suspending", err)
 			},
 			do: func(ctx context.Context, _ *testing.T, f *ledgerFixture) error {
-				_, err := f.ledger.Reapprove(ctx, "fief-1", &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: newApproval()})
+				_, err := f.ledger.Reapprove(ctx, "fief-1", &fiefs.Reactivation{Approval: newApproval()})
 				return err //nolint:wrapcheck // the test reads the use case's own error
 			},
 		},

@@ -223,7 +223,7 @@ func (f *ledgerFixture) activateAndSubmit(t *testing.T, id fiefs.ID, approved bo
 	if approved {
 		err = f.fiefs.Activate(t.Context(), id)
 	} else {
-		_, err = f.ledger.Reapprove(t.Context(), id, &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: newApproval()})
+		_, err = f.ledger.Reapprove(t.Context(), id, &fiefs.Reactivation{Approval: newApproval()})
 	}
 	if err == nil {
 		_, err = f.ledger.Submit(t.Context(), f.submission(t, id, string(id)+"-buy", execution.SideBuy, 1))
@@ -264,7 +264,7 @@ func lowerWhileReserving(t *testing.T, f *ledgerFixture, fief fiefs.ID, to fiefs
 	errs := make([]error, intents+1)
 	atOnce(intents+1, func(i int) {
 		if i == intents {
-			_, errs[i] = f.ledger.ChangeMode(t.Context(), fief, to, fiefs.ConnectionTrading, "")
+			_, errs[i] = f.ledger.ChangeMode(t.Context(), fief, to, "")
 			return
 		}
 		if _, err := f.ledger.Submit(t.Context(), subs[i]); !errors.Is(err, fiefs.ErrDraftOnly) {
@@ -291,7 +291,7 @@ func TestNoIntentIsLeftWaitingOutsideManual(t *testing.T) {
 		errs := make([]error, intents+1)
 		atOnce(intents+1, func(i int) {
 			if i == intents {
-				_, errs[i] = f.ledger.ChangeMode(t.Context(), fief, fiefs.ModeDraftOnly, fiefs.ConnectionNone, "")
+				_, errs[i] = f.ledger.ChangeMode(t.Context(), fief, fiefs.ModeDraftOnly, "")
 				return
 			}
 			if _, err := f.ledger.Submit(t.Context(), f.submission(t, fief, fmt.Sprintf("%s-%d", fief, i), execution.SideBuy, 1)); !errors.Is(err, fiefs.ErrDraftOnly) {

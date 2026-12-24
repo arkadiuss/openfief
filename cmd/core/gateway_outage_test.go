@@ -339,7 +339,7 @@ func TestOrderWhoseEventsAreLostIsFinished(t *testing.T) {
 			_, err := f.replica.ledger.SettleAtBooked(t.Context(), "buy-1", ownerSessionID)
 			noErr(t, "the owner settling it", err)
 			f.want(t, "buy-1", "released cancelled 0")
-			_, err = f.replica.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: newApproval()})
+			_, err = f.replica.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Approval: newApproval()})
 			noErr(t, "approving the fief again", err)
 		})
 	}
@@ -584,7 +584,7 @@ func TestKillIsOverOnceItIsCleared(t *testing.T) {
 	f.trading(t, "fief-1")
 	noErr(t, "killing", f.halts()["kill"](t.Context()))
 	noErr(t, "clearing", f.clear(t, fiefsapp.Scope{Agent: "agent-1"}, newApproval()))
-	_, err := f.replica.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: newApproval()})
+	_, err := f.replica.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Approval: newApproval()})
 	noErr(t, "approving the fief again", err)
 	f.placed(t, "buy-1", execution.SideBuy, 1)
 	f.run(t)

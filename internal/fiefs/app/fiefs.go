@@ -251,6 +251,14 @@ func (s *Fiefs) Close(ctx context.Context, id fiefs.ID, ownerSession OwnerSessio
 	})
 }
 
+// Connection says whether the account the fief of r names has a trading connection now,
+// which decides the modes the fief can have (D-269). It fails with
+// fiefs.ErrAccountSleeve when the account is no longer one of the sleeve's.
+func (s *Fiefs) Connection(ctx context.Context, r *Record) (fiefs.Connection, error) {
+	on, err := s.choose(ctx, r.Sleeve, r.Fief.Account, "")
+	return on.Connection, err
+}
+
 // LockCash holds the cash of the fief's sleeve and account against every other approval
 // until the transaction ctx carries ends. It comes before the kills over the fief and the
 // fief itself.

@@ -689,7 +689,7 @@ func TestFailureAnywhereChangesNothing(t *testing.T) {
 			return err //nolint:wrapcheck // the test reads the ledger's own error
 		}},
 		"a mode change's event": {event: "fief.change_mode", want: errOutboxDown, do: func() error {
-			_, err := f.ledger.ChangeMode(t.Context(), "fief-1", fiefs.ModeDraftOnly, fiefs.ConnectionTrading, "")
+			_, err := f.ledger.ChangeMode(t.Context(), "fief-1", fiefs.ModeDraftOnly, "")
 			return err //nolint:wrapcheck // the test reads the ledger's own error
 		}},
 	} {
@@ -775,11 +775,11 @@ func TestSuspendedFiefIsReapproved(t *testing.T) {
 	if _, err = f.ledger.Submit(t.Context(), f.submission(t, "fief-1", "buy-1", execution.SideBuy, 1)); !errors.Is(err, fiefs.ErrNotActive) {
 		t.Errorf("submitting to a suspended fief: %v, want ErrNotActive", err)
 	}
-	if _, err = f.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Account: fiefs.ConnectionTrading}); !errors.Is(err, fiefs.ErrApprovalNeeded) {
+	if _, err = f.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{}); !errors.Is(err, fiefs.ErrApprovalNeeded) {
 		t.Errorf("reapproving without the owner: %v, want ErrApprovalNeeded", err)
 	}
 	wider := &fiefs.Settings{Gains: fiefs.GainsSweep, DrawdownLimit: kernel.NewDecimal(30, 0)}
-	_, err = f.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: newApproval(), Settings: wider})
+	_, err = f.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Approval: newApproval(), Settings: wider})
 	noErr(t, "reapproving", err)
 	f.submit(t, "fief-1", "buy-1", execution.SideBuy, 1)
 }
@@ -796,7 +796,7 @@ func TestReapprovalNeedsALimitWiderThanTheFall(t *testing.T) {
 	noFall := &fiefs.Valuation{Peak: zloty(t, "5000"), Value: zloty(t, "5000")}
 	reapprove := func(limit int64) error {
 		to := &fiefs.Settings{Gains: fiefs.GainsSweep, DrawdownLimit: kernel.NewDecimal(limit, 0)}
-		_, err := f.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Approval: newApproval(), Account: fiefs.ConnectionTrading, Settings: to, Now: noFall})
+		_, err := f.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Approval: newApproval(), Settings: to, Now: noFall})
 		return err //nolint:wrapcheck // the test reads the ledger's own error
 	}
 	// The fixture's fief has fallen by a ninth, 11.1%.
@@ -956,7 +956,7 @@ func TestTopUpStaysWithinTheSleevesCash(t *testing.T) {
 	reapprove := func(topUp string) error {
 		_, err := f.ledger.Suspend(t.Context(), "fief-1", fiefs.SuspensionReconciliation)
 		noErr(t, "suspending", err)
-		_, err = f.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Approval: newApproval(), Account: fiefs.ConnectionTrading, TopUp: zloty(t, topUp)})
+		_, err = f.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Approval: newApproval(), TopUp: zloty(t, topUp)})
 		return err //nolint:wrapcheck // the test reads the ledger's own error
 	}
 	before := f.usage(t, "fief-1")
@@ -1049,7 +1049,7 @@ func TestCashFlowsAndDecisionsAreKept(t *testing.T) {
 	_, err = f.ledger.Suspend(ctx, "fief-1", fiefs.SuspensionDrawdownLimit)
 	noErr(t, "suspending", err)
 	to.DrawdownLimit = kernel.NewDecimal(30, 0)
-	_, err = f.ledger.Reapprove(ctx, "fief-1", &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: "approval-5", Mode: fiefs.ModeApproveEach, Settings: &to, TopUp: zloty(t, "1000")})
+	_, err = f.ledger.Reapprove(ctx, "fief-1", &fiefs.Reactivation{Approval: "approval-5", Mode: fiefs.ModeApproveEach, Settings: &to, TopUp: zloty(t, "1000")})
 	noErr(t, "reapproving", err)
 
 	flows := one[[]string](t, f, `
@@ -1126,19 +1126,20 @@ func TestModeFollowsTheAccountsConnection(t *testing.T) {
 		{account: fiefs.ConnectionTrading, mode: fiefs.ModeManual, want: fiefs.ErrModeConnection},
 	} {
 		on := terms(tt.mode)
-		f.sources.accounts = []fiefs.SleeveAccount{{ID: on.Account, Connection: tt.account}}
+		f.sources.accounts = []fiefs.SleeveAccount{{ID: "account-1", Connection: tt.account}, {ID: manualAccount, Connection: tt.account}}
 		if err := f.fiefs.Approve(ctx, "fief-1", on); !errors.Is(err, tt.want) {
 			t.Errorf("approving in %s on %q: %v, want %v", tt.mode, tt.account, err, tt.want)
 		}
-		if _, err := f.ledger.ChangeMode(ctx, "fief-2", tt.mode, tt.account, newApproval()); !errors.Is(err, tt.want) {
+		if _, err := f.ledger.ChangeMode(ctx, "fief-2", tt.mode, newApproval()); !errors.Is(err, tt.want) {
 			t.Errorf("changing to %s on %q: %v, want %v", tt.mode, tt.account, err, tt.want)
 		}
-		if _, err := f.ledger.Reapprove(ctx, "fief-3", &fiefs.Reactivation{Approval: newApproval(), Account: tt.account, Mode: tt.mode}); !errors.Is(err, tt.want) {
+		if _, err := f.ledger.Reapprove(ctx, "fief-3", &fiefs.Reactivation{Approval: newApproval(), Mode: tt.mode}); !errors.Is(err, tt.want) {
 			t.Errorf("reapproving in %s on %q: %v, want %v", tt.mode, tt.account, err, tt.want)
 		}
 	}
 	// A kept mode is checked too: the account may have lost its connection.
-	if _, err := f.ledger.Reapprove(ctx, "fief-3", &fiefs.Reactivation{Approval: newApproval(), Account: fiefs.ConnectionNone}); !errors.Is(err, fiefs.ErrModeConnection) {
+	f.sources.accounts = []fiefs.SleeveAccount{{ID: "account-1", Connection: fiefs.ConnectionNone}}
+	if _, err := f.ledger.Reapprove(ctx, "fief-3", &fiefs.Reactivation{Approval: newApproval()}); !errors.Is(err, fiefs.ErrModeConnection) {
 		t.Errorf("reapproving in the kept mode: %v, want ErrModeConnection", err)
 	}
 	if n := one[int](t, f, "SELECT count(*) FROM fiefs.decision"); n != 2 {
@@ -1152,9 +1153,11 @@ func TestManualIsLeftOnceNoIntentWaits(t *testing.T) {
 	t.Parallel()
 	f := newLedgerFixture(t)
 	f.open(t, "fief-1", "5000", fiefs.ModeManual)
+	// The account gains a connection.
+	f.sources.accounts = []fiefs.SleeveAccount{{ID: manualAccount, Connection: fiefs.ConnectionTrading}}
 	i := f.submit(t, "fief-1", "buy-1", execution.SideBuy, 1)
 	leave := func(to fiefs.Mode) error {
-		_, err := f.ledger.ChangeMode(t.Context(), "fief-1", to, fiefs.ConnectionTrading, newApproval())
+		_, err := f.ledger.ChangeMode(t.Context(), "fief-1", to, newApproval())
 		return err //nolint:wrapcheck // the test reads the ledger's own error
 	}
 	for _, to := range []fiefs.Mode{fiefs.ModeDraftOnly, fiefs.ModeAutotrade} {

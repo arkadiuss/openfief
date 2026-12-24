@@ -264,7 +264,7 @@ func TestReapprovalStaysWithinTheAccountsCash(t *testing.T) {
 	noErr(t, "suspending", err)
 	reapprove := func(cash, topUp string, by fiefs.Approval) error {
 		f.sources.accountCash["account-1"] = zloty(t, cash)
-		_, err = f.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Approval: by, Account: fiefs.ConnectionTrading, TopUp: zloty(t, topUp)})
+		_, err = f.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Approval: by, TopUp: zloty(t, topUp)})
 		return err //nolint:wrapcheck // the test reads the ledger's own error
 	}
 	if err = reapprove("7947.99", "0", newApproval()); !errors.Is(err, fiefs.ErrAccountCash) {
@@ -306,7 +306,7 @@ func TestReapprovalWaitsForAnApproval(t *testing.T) {
 	f.sources.onAccountCash = func() {
 		once.Do(func() {
 			go func() {
-				_, err := f.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Approval: newApproval(), Account: fiefs.ConnectionTrading, TopUp: zloty(t, "52")})
+				_, err := f.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Approval: newApproval(), TopUp: zloty(t, "52")})
 				toppedUp <- err
 			}()
 			f.until(t, `SELECT EXISTS (SELECT FROM pg_locks JOIN pg_database d ON d.oid = database

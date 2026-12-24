@@ -358,7 +358,7 @@ func TestOwnerSettlesAnOrderNobodyKnows(t *testing.T) {
 			}
 			f.settleOnceCancelled(t, id, tt.was)
 			f.want(t, "buy-1", tt.ended)
-			_, err := f.replica.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: newApproval()})
+			_, err := f.replica.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Approval: newApproval()})
 			noErr(t, "approving the fief again", err)
 		})
 	}
