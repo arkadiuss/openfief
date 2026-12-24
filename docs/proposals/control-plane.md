@@ -119,6 +119,13 @@ Every decided layer (D-240) runs on the OpenFief host. Only a limit at the broke
   5. The audit log is complete for every live order.
   6. Router and egress logs show no whole-portfolio data sent to a cloud model.
   7. Used only on the author's own account (see R-7).
+- **[P-103] The demo's agents' account, its history and its live agent.** How the demo of D-263 is set up.
+  - **The account.** The demo's offensive sleeve gains an account kept for agents (D-280) at a made-up practice broker. Its trading connection is the simulated broker, behind the same connection the gateway uses for any broker, and it is enabled only on a database that carries the demo's marker (D-68).
+  - **The market.** The simulated broker prices the demo's made-up instruments from the dataset's seeded prices. A buy fills on the first trading day whose price is at or under its limit, and a sale on the first at or above it: whole, at that day's price, with a flat made-up fee. A day's price never changes once the demo has shown it, and each trading day adds one, so a live agent has a market to trade in.
+  - **The history.** The seed run plays the scripted agent through the real gateway over the dataset's year, so the demo opens with a history: orders approved and filled, intents a rule denied, a fief suspended at its drawdown limit, a kill and its clearing, a direct trade, and an audit log whose chain verifies. Nothing in it is written around the gateway.
+  - **Its approvals.** The history's approvals are real ones (D-244), signed during the seed run by a passkey made for that run. The run never stores the passkey's private key and removes the passkey before it ends: approvals already used stand and still verify (D-276), and nothing can sign with it again. No approval is taken without a signature, on a demo or anywhere.
+  - **Live.** After the history the agent goes on waking on its schedule (D-260) on the demo host, with two fiefs: one in autotrade, so a visitor always finds activity, and one in approve-each, whose orders the demo's owner approves with their own passkey and which otherwise expire at the close (D-276).
+  - **Trying it yourself.** A visitor only reads (D-68). The quickstart's local demo is the same setup with the reader as its owner, who can approve, deny and kill.
 
 ## Tensions
 
