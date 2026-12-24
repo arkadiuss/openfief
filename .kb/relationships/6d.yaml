@@ -1707,3 +1707,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-39ca7018d856
+  - type: specified_by
+    from: REQ-orchestration-owner-settings
+    to: SCEN-orchestration-owner-settings
+    created_at: 2026-12-24T15:45:15.093Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c908237a8ce
+  - type: implements
+    from: SYM-orch-internal-orchestration-schedule-schedule-next
+    to: REQ-orchestration-wake-schedule
+    created_at: 2026-12-24T15:47:05.152Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-728374971798
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-schedule-schedule-next
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T15:47:05.189Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca54e1f0fa4c
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-wakes-store-withopenwake
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:00:01.630Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80d2ff4b9b3e
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-wakes-store-withopenwake
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:00:01.661Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6619e32e77f1

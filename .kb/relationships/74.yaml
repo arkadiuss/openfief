@@ -1833,3 +1833,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2425eca18f6f
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-jobs-jobs-test-nowakes-run
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:12:11.585Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-034dffcffa2b
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-wakesources-sessions
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:14:56.821Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7e070196b18

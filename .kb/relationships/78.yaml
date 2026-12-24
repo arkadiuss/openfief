@@ -1581,3 +1581,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-125b99a00455
+  - type: implements
+    from: SYM-orch-internal-orchestration-decide-decision
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-24T15:51:09.614Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fa060b13953
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-decide-decision
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T15:51:09.637Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a75df708e8e1

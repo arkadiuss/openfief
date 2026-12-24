@@ -1252,3 +1252,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bed47dd65370
+  - type: implements
+    from: SYM-orch-internal-orchestration-schedule-cadence
+    to: REQ-orchestration-wake-schedule
+    created_at: 2026-12-24T15:47:45.848Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7c18b386475
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-schedule-cadence
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T15:47:45.864Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79ea773b524b

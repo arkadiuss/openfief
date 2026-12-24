@@ -1350,3 +1350,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2fa799eadeda
+  - type: implements
+    from: SYM-orch-internal-orchestration-schedule-schedule
+    to: REQ-orchestration-wake-schedule
+    created_at: 2026-12-24T15:47:51.680Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4768b50a9ee2
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-schedule-schedule
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T15:47:51.700Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-747969363c33
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-wakelimits
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:13:35.587Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba7eb5e6c276

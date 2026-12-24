@@ -1399,3 +1399,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bf83d7f2e324
+  - type: implements
+    from: SYM-orch-internal-orchestration-wake-wakestate
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:49:25.501Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58777cd83dd7
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-wake-wakestate
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T15:49:25.522Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61bac368d2e3
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-wakesources-permissionsenforced
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:14:16.406Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d6603beb3077

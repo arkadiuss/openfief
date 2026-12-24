@@ -1357,3 +1357,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8d48116cea49
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-consider
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:04:54.658Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de183a075d5d
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-consider
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:04:54.786Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9624525411cd
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-consider
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:04:54.939Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da0a249354dc

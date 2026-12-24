@@ -1441,3 +1441,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7cb3e1a19f56
+  - type: implements
+    from: SYM-orch-internal-orchestration-schedule-day
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-24T15:48:12.536Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42c6d40a196c
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-schedule-day
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T15:48:12.571Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef9d7f582e8c
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-wakesources-recordchange
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:15:11.455Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35e5bf80dc37
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-testreplicasoverlap
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:19:00.895Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7bb08dbe2528

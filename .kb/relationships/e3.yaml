@@ -1371,3 +1371,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ecbfc9b7c586
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-wakesources-followable
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:14:43.686Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59e50f92ed95

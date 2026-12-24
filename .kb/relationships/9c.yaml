@@ -1434,3 +1434,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5f8ecb8d15a4
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-ports-kills
+    to: REQ-orchestration-asleep
+    created_at: 2026-12-24T15:52:55.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a81943411e54
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-ports-kills
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:52:55.616Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e13318bbef8f

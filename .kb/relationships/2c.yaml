@@ -1574,3 +1574,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e6c5493ecf35
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-queued-insert
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:04:07.042Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-706a4e30978a
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-queued-insert
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:04:07.086Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cfb28401e045
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-queued-insert
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:04:07.132Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-971c43a64f49

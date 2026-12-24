@@ -1287,3 +1287,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f80af86d9b4d
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-schedule-test-date
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T16:08:28.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd60bab570f1

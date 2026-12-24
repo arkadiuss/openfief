@@ -1602,3 +1602,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4081b5ce5e83
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-wakesfixture-job
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:15:52.659Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90cca4d48d3d
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-wakesfixture-receive
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:16:31.447Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3561311cc8e1

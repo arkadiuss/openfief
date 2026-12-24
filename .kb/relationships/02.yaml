@@ -1602,3 +1602,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b41cd0e86841
+  - type: implements
+    from: SYM-orch-internal-orchestration-schedule-dayof
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-24T15:47:39.945Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1b212a05b90
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-schedule-dayof
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T15:47:39.971Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e74fc26c1f64
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-ports-wakeid
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:51:18.127Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a1a27d8b60c
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-ports-wakeid
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:51:18.161Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cbd2f3ae2605
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-ports-fiefview
+    to: REQ-orchestration-asleep
+    created_at: 2026-12-24T15:52:40.091Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abf12889d632
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-ports-fiefview
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:52:40.117Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a3ddba0fae7

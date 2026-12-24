@@ -1329,3 +1329,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8d94efdf0c08
+  - type: implements
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner-failstop
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:07:09.468Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e2bf71968c8
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner-failstop
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:07:09.590Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e50167314395
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-wakesfixture-settime
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:16:24.149Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9b25735fc19

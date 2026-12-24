@@ -1329,3 +1329,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9e2390aff86b
+  - type: verified_by
+    from: SCEN-orchestration-owner-settings
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:44:54.202Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dbed05737f9b
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-tick-kind
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:01:17.376Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd86a3797301
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-tick-kind
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:01:17.406Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4f75fe54cb8
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-tick-kind
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:01:17.442Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6412c6d2ed1

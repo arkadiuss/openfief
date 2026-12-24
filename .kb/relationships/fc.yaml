@@ -1238,3 +1238,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-97dab842ecdc
+  - type: implements
+    from: SYM-orch-internal-orchestration-schedule-calendar
+    to: REQ-orchestration-wake-schedule
+    created_at: 2026-12-24T15:48:05.730Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c1a90fd6c50
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-schedule-calendar
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T15:48:05.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1374c2807407

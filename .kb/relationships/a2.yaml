@@ -1301,3 +1301,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-82d0ba77cd98
+  - type: implements
+    from: SYM-orch-internal-orchestration-decide-checkcap
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-24T15:49:45.499Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bfb07e17719f
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-decide-checkcap
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T15:49:45.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-164f57fa0b54

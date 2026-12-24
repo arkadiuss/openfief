@@ -1336,3 +1336,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-70ce348b9a75
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-tickworker-work
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:02:53.180Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1cf8d4e87a50
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-tickworker-work
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:02:53.205Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d2796f72ba5
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-tickworker-work
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:02:53.230Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7761b81b7a6
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-tick
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:04:39.853Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c29bf8c82ce
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-tick
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:04:40.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be41aee789a9
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-tick
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:04:40.164Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf432236308a

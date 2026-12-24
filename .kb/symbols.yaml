@@ -303137,3 +303137,3007 @@ symbols:
         target: TEST-core-gateway-missing-account
       - type: implements
         target: REQ-execution-gateway-stored-account
+  - id: SYM-orch-internal-orchestration-schedule-defaultschedule
+    title: DefaultSchedule
+    status: active
+    sourceFile: internal/orchestration/schedule.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:46:14.674Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-schedule
+      - type: implements
+        target: REQ-orchestration-wake-schedule
+  - id: SYM-orch-internal-orchestration-schedule-schedule-check
+    title: Schedule.Check
+    status: active
+    sourceFile: internal/orchestration/schedule.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:46:26.451Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-schedule
+      - type: implements
+        target: REQ-orchestration-wake-schedule
+  - id: SYM-orch-internal-orchestration-schedule-calendar-check
+    title: Calendar.check
+    status: active
+    sourceFile: internal/orchestration/schedule.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:46:37.472Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-schedule
+      - type: implements
+        target: REQ-orchestration-wake-schedule
+  - id: SYM-orch-internal-orchestration-schedule-schedule-lastdue
+    title: Schedule.LastDue
+    status: active
+    sourceFile: internal/orchestration/schedule.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:46:48.012Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-schedule
+      - type: implements
+        target: REQ-orchestration-wake-schedule
+  - id: SYM-orch-internal-orchestration-schedule-schedule-next
+    title: Schedule.Next
+    status: active
+    sourceFile: internal/orchestration/schedule.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:46:58.323Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-schedule
+      - type: implements
+        target: REQ-orchestration-wake-schedule
+  - id: SYM-orch-internal-orchestration-schedule-schedule-dues
+    title: Schedule.dues
+    status: active
+    sourceFile: internal/orchestration/schedule.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:47:08.265Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-schedule
+      - type: implements
+        target: REQ-orchestration-wake-schedule
+  - id: SYM-orch-internal-orchestration-schedule-schedule-on
+    title: Schedule.on
+    status: active
+    sourceFile: internal/orchestration/schedule.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:47:17.537Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-schedule
+      - type: implements
+        target: REQ-orchestration-wake-schedule
+  - id: SYM-orch-internal-orchestration-schedule-weekday
+    title: weekday
+    status: active
+    sourceFile: internal/orchestration/schedule.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:47:28.135Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-schedule
+      - type: implements
+        target: REQ-orchestration-wake-schedule
+  - id: SYM-orch-internal-orchestration-schedule-dayof
+    title: DayOf
+    status: active
+    sourceFile: internal/orchestration/schedule.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:47:35.593Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-schedule
+      - type: implements
+        target: REQ-orchestration-event-wakes
+  - id: SYM-orch-internal-orchestration-schedule-cadence
+    title: Cadence
+    status: active
+    sourceFile: internal/orchestration/schedule.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:47:41.925Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-schedule
+      - type: implements
+        target: REQ-orchestration-wake-schedule
+  - id: SYM-orch-internal-orchestration-schedule-schedule
+    title: Schedule
+    status: active
+    sourceFile: internal/orchestration/schedule.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:47:47.708Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-schedule
+      - type: implements
+        target: REQ-orchestration-wake-schedule
+  - id: SYM-orch-internal-orchestration-schedule-tradingsession
+    title: TradingSession
+    status: active
+    sourceFile: internal/orchestration/schedule.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:47:54.078Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-schedule
+      - type: implements
+        target: REQ-orchestration-wake-schedule
+  - id: SYM-orch-internal-orchestration-schedule-calendar
+    title: Calendar
+    status: active
+    sourceFile: internal/orchestration/schedule.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:48:01.101Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-schedule
+      - type: implements
+        target: REQ-orchestration-wake-schedule
+  - id: SYM-orch-internal-orchestration-schedule-day
+    title: Day
+    status: active
+    sourceFile: internal/orchestration/schedule.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:48:07.877Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-schedule
+      - type: implements
+        target: REQ-orchestration-event-wakes
+  - id: SYM-orch-internal-orchestration-event-eventkind-wakes
+    title: EventKind.Wakes
+    status: active
+    sourceFile: internal/orchestration/event.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:48:15.455Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-decide
+      - type: implements
+        target: REQ-orchestration-event-wakes
+  - id: SYM-orch-internal-orchestration-event-eventkind-known
+    title: EventKind.known
+    status: active
+    sourceFile: internal/orchestration/event.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:48:23.667Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-decide
+      - type: implements
+        target: REQ-orchestration-event-wakes
+  - id: SYM-orch-internal-orchestration-event-event-check
+    title: Event.Check
+    status: active
+    sourceFile: internal/orchestration/event.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:48:31.413Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-decide
+      - type: implements
+        target: REQ-orchestration-event-wakes
+  - id: SYM-orch-internal-orchestration-event-eventkind
+    title: EventKind
+    status: active
+    sourceFile: internal/orchestration/event.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:48:39.319Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-decide
+      - type: implements
+        target: REQ-orchestration-event-wakes
+  - id: SYM-orch-internal-orchestration-event-event
+    title: Event
+    status: active
+    sourceFile: internal/orchestration/event.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:48:47.143Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-decide
+      - type: implements
+        target: REQ-orchestration-event-wakes
+  - id: SYM-orch-internal-orchestration-wake-wakestate-ended
+    title: WakeState.Ended
+    status: active
+    sourceFile: internal/orchestration/wake.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:48:55.725Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-decide
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-wake-checktransition
+    title: CheckTransition
+    status: active
+    sourceFile: internal/orchestration/wake.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:49:02.818Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-decide
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-wake-limits-check
+    title: Limits.Check
+    status: active
+    sourceFile: internal/orchestration/wake.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:49:09.224Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-decide
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-wake-limits-overdue
+    title: Limits.Overdue
+    status: active
+    sourceFile: internal/orchestration/wake.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:49:15.315Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-decide
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-wake-wakestate
+    title: WakeState
+    status: active
+    sourceFile: internal/orchestration/wake.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:49:21.748Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-decide
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-wake-failure
+    title: Failure
+    status: active
+    sourceFile: internal/orchestration/wake.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:49:27.400Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-decide
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-wake-limits
+    title: Limits
+    status: active
+    sourceFile: internal/orchestration/wake.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:49:34.059Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-decide
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-decide-checkcap
+    title: CheckCap
+    status: active
+    sourceFile: internal/orchestration/decide.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:49:40.847Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-decide
+      - type: implements
+        target: REQ-orchestration-event-wakes
+  - id: SYM-orch-internal-orchestration-decide-authority-readiness
+    title: Authority.Readiness
+    status: active
+    sourceFile: internal/orchestration/decide.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:49:47.678Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-decide
+      - type: implements
+        target: REQ-orchestration-asleep
+  - id: SYM-orch-internal-orchestration-decide-cause-capped
+    title: Cause.Capped
+    status: active
+    sourceFile: internal/orchestration/decide.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:49:54.396Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-decide
+      - type: implements
+        target: REQ-orchestration-event-wakes
+  - id: SYM-orch-internal-orchestration-decide-decide
+    title: Decide
+    status: active
+    sourceFile: internal/orchestration/decide.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:50:02.623Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-decide
+      - type: implements
+        target: REQ-orchestration-event-wakes
+  - id: SYM-orch-internal-orchestration-decide-causeof
+    title: causeOf
+    status: active
+    sourceFile: internal/orchestration/decide.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:50:10.647Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-decide
+      - type: implements
+        target: REQ-orchestration-event-wakes
+  - id: SYM-orch-internal-orchestration-decide-answer
+    title: Answer
+    status: active
+    sourceFile: internal/orchestration/decide.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:50:19.799Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-decide
+      - type: implements
+        target: REQ-orchestration-asleep
+  - id: SYM-orch-internal-orchestration-decide-authority
+    title: Authority
+    status: active
+    sourceFile: internal/orchestration/decide.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:50:31.136Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-decide
+      - type: implements
+        target: REQ-orchestration-asleep
+  - id: SYM-orch-internal-orchestration-decide-block
+    title: Block
+    status: active
+    sourceFile: internal/orchestration/decide.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:50:40.390Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-decide
+      - type: implements
+        target: REQ-orchestration-asleep
+  - id: SYM-orch-internal-orchestration-decide-cause
+    title: Cause
+    status: active
+    sourceFile: internal/orchestration/decide.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:50:48.092Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-decide
+      - type: implements
+        target: REQ-orchestration-event-wakes
+  - id: SYM-orch-internal-orchestration-decide-situation
+    title: Situation
+    status: active
+    sourceFile: internal/orchestration/decide.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:50:56.479Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-decide
+      - type: implements
+        target: REQ-orchestration-event-wakes
+  - id: SYM-orch-internal-orchestration-decide-decision
+    title: Decision
+    status: active
+    sourceFile: internal/orchestration/decide.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:51:05.027Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-decide
+      - type: implements
+        target: REQ-orchestration-event-wakes
+  - id: SYM-orch-internal-orchestration-app-ports-wakeid
+    title: WakeID
+    status: active
+    sourceFile: internal/orchestration/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:51:12.487Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-app-ports-eventid
+    title: EventID
+    status: active
+    sourceFile: internal/orchestration/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:51:20.261Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-event-wakes
+  - id: SYM-orch-internal-orchestration-app-ports-wake
+    title: Wake
+    status: active
+    sourceFile: internal/orchestration/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:51:27.574Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-app-ports-storedevent
+    title: StoredEvent
+    status: active
+    sourceFile: internal/orchestration/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:51:35.327Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-event-wakes
+  - id: SYM-orch-internal-orchestration-app-ports-followed
+    title: Followed
+    status: active
+    sourceFile: internal/orchestration/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:51:43.072Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-wake-schedule
+  - id: SYM-orch-internal-orchestration-app-ports-end
+    title: End
+    status: active
+    sourceFile: internal/orchestration/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:51:52.347Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-app-ports-store
+    title: Store
+    status: active
+    sourceFile: internal/orchestration/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:51:59.955Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-app-ports-fiefstore
+    title: FiefStore
+    status: active
+    sourceFile: internal/orchestration/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:52:08.482Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-wake-schedule
+  - id: SYM-orch-internal-orchestration-app-ports-eventstore
+    title: EventStore
+    status: active
+    sourceFile: internal/orchestration/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:52:16.279Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-event-wakes
+  - id: SYM-orch-internal-orchestration-app-ports-wakestore
+    title: WakeStore
+    status: active
+    sourceFile: internal/orchestration/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:52:25.211Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-app-ports-fiefview
+    title: FiefView
+    status: active
+    sourceFile: internal/orchestration/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:52:33.731Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-asleep
+  - id: SYM-orch-internal-orchestration-app-ports-fiefs
+    title: Fiefs
+    status: active
+    sourceFile: internal/orchestration/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:52:42.301Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-asleep
+  - id: SYM-orch-internal-orchestration-app-ports-kills
+    title: Kills
+    status: active
+    sourceFile: internal/orchestration/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:52:50.250Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-asleep
+  - id: SYM-orch-internal-orchestration-app-ports-switches
+    title: Switches
+    status: active
+    sourceFile: internal/orchestration/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:52:58.590Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-asleep
+  - id: SYM-orch-internal-orchestration-app-ports-tradingcalendar
+    title: TradingCalendar
+    status: active
+    sourceFile: internal/orchestration/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:53:06.178Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-wake-schedule
+  - id: SYM-orch-internal-orchestration-app-ports-runner
+    title: Runner
+    status: active
+    sourceFile: internal/orchestration/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:53:13.557Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-app-ports-queue
+    title: Queue
+    status: active
+    sourceFile: internal/orchestration/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:53:20.121Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-app-ports-changekind
+    title: ChangeKind
+    status: active
+    sourceFile: internal/orchestration/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:53:27.499Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-app-ports-change
+    title: Change
+    status: active
+    sourceFile: internal/orchestration/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:53:35.989Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-app-ports-auditor
+    title: Auditor
+    status: active
+    sourceFile: internal/orchestration/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:53:43.423Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-app-wakes-new
+    title: New
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:53:51.441Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-app-wakes-wakes-receive
+    title: Wakes.Receive
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:53:58.124Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-event-wakes
+  - id: SYM-orch-internal-orchestration-app-wakes-wakes-tick
+    title: Wakes.Tick
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:54:05.036Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-app-wakes-wakes-consider
+    title: Wakes.Consider
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:54:11.367Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-asleep
+      - type: implements
+        target: REQ-orchestration-event-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+      - type: implements
+        target: REQ-orchestration-wake-schedule
+  - id: SYM-orch-internal-orchestration-app-wakes-wakes-run
+    title: Wakes.Run
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:54:17.948Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-asleep
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-app-wakes-wakes-decide
+    title: Wakes.decide
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:54:24.476Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-event-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-app-wakes-wakes-keepdue
+    title: Wakes.keepDue
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:54:30.807Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-asleep
+      - type: implements
+        target: REQ-orchestration-wake-schedule
+  - id: SYM-orch-internal-orchestration-app-wakes-wakes-complete
+    title: Wakes.complete
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:54:37.426Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-app-wakes-wakes-record
+    title: Wakes.record
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:54:43.748Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-app-wakes-wakes-recover
+    title: Wakes.recover
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:54:50.126Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-app-wakes-wakes-start
+    title: Wakes.start
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:54:56.329Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-app-wakes-wakes-finish
+    title: Wakes.finish
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:55:02.315Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-app-wakes-wakes-stop
+    title: Wakes.stop
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:55:08.647Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-app-wakes-wakes-end
+    title: Wakes.end
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:55:15.034Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-app-wakes-wakes-reread
+    title: Wakes.reread
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:55:21.140Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-app-wakes-wakes-authority
+    title: Wakes.authority
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:55:27.518Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-asleep
+  - id: SYM-orch-internal-orchestration-app-wakes-wakes-due
+    title: Wakes.due
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:55:34.319Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-wake-schedule
+  - id: SYM-orch-internal-orchestration-app-wakes-wakes-scheduleof
+    title: Wakes.scheduleOf
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:55:41.064Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-wake-schedule
+  - id: SYM-orch-internal-orchestration-app-wakes-wakes-audit
+    title: Wakes.audit
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:55:47.455Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-app-wakes-wakes-intx
+    title: Wakes.inTx
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:55:53.007Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-app-wakes-capof
+    title: capOf
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:55:58.712Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-event-wakes
+  - id: SYM-orch-internal-orchestration-app-wakes-same
+    title: same
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:56:04.531Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-app-wakes-idsof
+    title: idsOf
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:56:10.713Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-app-wakes-setup
+    title: Setup
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:56:17.384Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-app-wakes-wakes
+    title: Wakes
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:56:23.342Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-app-owner-wakes-plan
+    title: Wakes.Plan
+    status: active
+    sourceFile: internal/orchestration/app/owner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:56:29.651Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-orch-internal-orchestration-app-owner-wakes-setschedule
+    title: Wakes.SetSchedule
+    status: active
+    sourceFile: internal/orchestration/app/owner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:56:36.367Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-orch-internal-orchestration-app-owner-wakes-seteventwakes
+    title: Wakes.SetEventWakes
+    status: active
+    sourceFile: internal/orchestration/app/owner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:56:43.060Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-orch-internal-orchestration-app-owner-wakes-set
+    title: Wakes.set
+    status: active
+    sourceFile: internal/orchestration/app/owner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:56:49.886Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-orch-internal-orchestration-app-owner-wakes-history
+    title: Wakes.History
+    status: active
+    sourceFile: internal/orchestration/app/owner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:56:56.448Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-app-owner-plan
+    title: Plan
+    status: active
+    sourceFile: internal/orchestration/app/owner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:57:03.098Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-orch-internal-orchestration-postgres-store-new
+    title: New
+    status: active
+    sourceFile: internal/orchestration/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:57:10.098Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-postgres-store-store-intx
+    title: Store.InTx
+    status: active
+    sourceFile: internal/orchestration/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:57:18.288Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-postgres-store-store-follow
+    title: Store.Follow
+    status: active
+    sourceFile: internal/orchestration/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:04:17.443Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+      - type: implements
+        target: REQ-orchestration-wake-schedule
+  - id: SYM-orch-internal-orchestration-postgres-store-store-lock
+    title: Store.Lock
+    status: active
+    sourceFile: internal/orchestration/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:57:31.804Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-postgres-store-store-begin
+    title: Store.Begin
+    status: active
+    sourceFile: internal/orchestration/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:57:38.433Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-wake-schedule
+  - id: SYM-orch-internal-orchestration-postgres-store-store-setschedule
+    title: Store.SetSchedule
+    status: active
+    sourceFile: internal/orchestration/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:57:46.085Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-orch-internal-orchestration-postgres-store-store-seteventwakes
+    title: Store.SetEventWakes
+    status: active
+    sourceFile: internal/orchestration/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:57:53.260Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-owner-settings
+  - id: SYM-orch-internal-orchestration-postgres-store-store-passdue
+    title: Store.PassDue
+    status: active
+    sourceFile: internal/orchestration/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:58:00.812Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-wake-schedule
+  - id: SYM-orch-internal-orchestration-postgres-store-store-exec
+    title: Store.exec
+    status: active
+    sourceFile: internal/orchestration/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:58:13.318Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-postgres-store-store-changed
+    title: Store.changed
+    status: active
+    sourceFile: internal/orchestration/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:58:19.307Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-postgres-store-utc
+    title: utc
+    status: active
+    sourceFile: internal/orchestration/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:58:25.814Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-postgres-store-db
+    title: DB
+    status: active
+    sourceFile: internal/orchestration/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:58:31.792Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-postgres-store-store
+    title: Store
+    status: active
+    sourceFile: internal/orchestration/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:58:38.768Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-postgres-wakes-store-addevent
+    title: Store.AddEvent
+    status: active
+    sourceFile: internal/orchestration/postgres/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:58:44.342Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-event-wakes
+  - id: SYM-orch-internal-orchestration-postgres-wakes-store-untaken
+    title: Store.Untaken
+    status: active
+    sourceFile: internal/orchestration/postgres/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:58:49.785Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-event-wakes
+  - id: SYM-orch-internal-orchestration-postgres-wakes-store-hold
+    title: Store.Hold
+    status: active
+    sourceFile: internal/orchestration/postgres/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:58:55.373Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-event-wakes
+  - id: SYM-orch-internal-orchestration-postgres-wakes-store-record
+    title: Store.Record
+    status: active
+    sourceFile: internal/orchestration/postgres/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:59:00.980Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-postgres-wakes-store-start
+    title: Store.Start
+    status: active
+    sourceFile: internal/orchestration/postgres/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:59:06.501Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-postgres-wakes-store-postpone
+    title: Store.Postpone
+    status: active
+    sourceFile: internal/orchestration/postgres/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:59:12.337Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-postgres-wakes-store-endwake
+    title: Store.EndWake
+    status: active
+    sourceFile: internal/orchestration/postgres/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:59:18.080Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-postgres-wakes-scanwake
+    title: scanWake
+    status: active
+    sourceFile: internal/orchestration/postgres/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:59:26.309Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-postgres-wakes-store-wake
+    title: Store.Wake
+    status: active
+    sourceFile: internal/orchestration/postgres/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:59:35.144Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-postgres-wakes-store-openwake
+    title: Store.OpenWake
+    status: active
+    sourceFile: internal/orchestration/postgres/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:59:45.689Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-postgres-wakes-store-withopenwake
+    title: Store.WithOpenWake
+    status: active
+    sourceFile: internal/orchestration/postgres/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T15:59:55.727Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-postgres-wakes-store-cappedwakes
+    title: Store.CappedWakes
+    status: active
+    sourceFile: internal/orchestration/postgres/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:00:04.431Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-event-wakes
+  - id: SYM-orch-internal-orchestration-postgres-wakes-store-wakes
+    title: Store.Wakes
+    status: active
+    sourceFile: internal/orchestration/postgres/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:00:13.798Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-postgres-migrate-migrate
+    title: Migrate
+    status: active
+    sourceFile: internal/orchestration/postgres/migrate.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:00:21.298Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-migrations
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-postgres-migrate-migratetx
+    title: migrateTx
+    status: active
+    sourceFile: internal/orchestration/postgres/migrate.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:00:31.864Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-migrations
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-postgres-migrate-appliedversions
+    title: appliedVersions
+    status: active
+    sourceFile: internal/orchestration/postgres/migrate.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:00:42.401Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-migrations
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-postgres-migrate-migrations
+    title: migrations
+    status: active
+    sourceFile: internal/orchestration/postgres/migrate.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:00:52.128Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-migrations
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-postgres-migrate-migration
+    title: migration
+    status: active
+    sourceFile: internal/orchestration/postgres/migrate.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:01:00.587Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-migrations
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-jobs-jobs-tick-kind
+    title: Tick.Kind
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:01:11.686Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-jobs-jobs-tick-insertopts
+    title: Tick.InsertOpts
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:01:20.463Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-jobs-jobs-consider-kind
+    title: Consider.Kind
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:01:37.010Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-jobs-jobs-consider-insertopts
+    title: Consider.InsertOpts
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:01:48.141Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-jobs-jobs-run-kind
+    title: Run.Kind
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:01:59.731Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-jobs-jobs-run-insertopts
+    title: Run.InsertOpts
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:02:08.620Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-jobs-jobs-register
+    title: Register
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:02:17.728Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-jobs-jobs-periodic
+    title: Periodic
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:02:27.566Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-jobs-jobs-tickworker-timeout
+    title: tickWorker.Timeout
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:02:37.507Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-jobs-jobs-tickworker-work
+    title: tickWorker.Work
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:02:47.490Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-jobs-jobs-considerworker-timeout
+    title: considerWorker.Timeout
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:02:55.529Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-jobs-jobs-considerworker-work
+    title: considerWorker.Work
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:03:03.829Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-jobs-jobs-runworker-timeout
+    title: runWorker.Timeout
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:03:09.716Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-jobs-jobs-runworker-work
+    title: runWorker.Work
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:03:16.419Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-jobs-jobs-failed
+    title: failed
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:03:24.607Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-jobs-jobs-joberror-error
+    title: JobError.Error
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:03:31.572Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-jobs-jobs-queued-consider
+    title: Queued.Consider
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:03:40.044Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-jobs-jobs-queued-run
+    title: Queued.Run
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:03:48.116Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-jobs-jobs-queued-insert
+    title: Queued.insert
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:03:59.712Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-jobs-jobs-tick
+    title: Tick
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:04:31.190Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-jobs-jobs-consider
+    title: Consider
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:04:47.009Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-jobs-jobs-run
+    title: Run
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:05:01.990Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-jobs-jobs-wakes
+    title: Wakes
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:05:16.857Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-jobs-jobs-tickworker
+    title: tickWorker
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:05:34.727Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-jobs-jobs-considerworker
+    title: considerWorker
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:05:57.215Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-jobs-jobs-runworker
+    title: runWorker
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:06:11.579Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-jobs-jobs-joberror
+    title: JobError
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:06:24.260Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-jobs-jobs-queued
+    title: Queued
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:06:39.726Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-runnertest-runnertest-runner-onrun
+    title: Runner.OnRun
+    status: active
+    sourceFile: internal/orchestration/runnertest/runnertest.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:06:51.953Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-runnertest-runnertest-runner-failstop
+    title: Runner.FailStop
+    status: active
+    sourceFile: internal/orchestration/runnertest/runnertest.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:07:03.885Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-runnertest-runnertest-runner-run
+    title: Runner.Run
+    status: active
+    sourceFile: internal/orchestration/runnertest/runnertest.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:07:13.987Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-runnertest-runnertest-runner-stop
+    title: Runner.Stop
+    status: active
+    sourceFile: internal/orchestration/runnertest/runnertest.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:07:23.548Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-runnertest-runnertest-runner-ran
+    title: Runner.Ran
+    status: active
+    sourceFile: internal/orchestration/runnertest/runnertest.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:07:32.579Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-runnertest-runnertest-runner-stopped
+    title: Runner.Stopped
+    status: active
+    sourceFile: internal/orchestration/runnertest/runnertest.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:07:42.113Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-runnertest-runnertest-runner-together
+    title: Runner.Together
+    status: active
+    sourceFile: internal/orchestration/runnertest/runnertest.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:07:51.624Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-runnertest-runnertest-runner
+    title: Runner
+    status: active
+    sourceFile: internal/orchestration/runnertest/runnertest.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:08:00.839Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-schedule-test-at
+    title: at
+    status: active
+    sourceFile: internal/orchestration/schedule_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:08:11.373Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-schedule
+  - id: SYM-orch-internal-orchestration-schedule-test-date
+    title: date
+    status: active
+    sourceFile: internal/orchestration/schedule_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:08:22.514Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-schedule
+  - id: SYM-orch-internal-orchestration-schedule-test-calendar
+    title: calendar
+    status: active
+    sourceFile: internal/orchestration/schedule_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:08:33.028Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-schedule
+  - id: SYM-orch-internal-orchestration-schedule-test-weekly
+    title: weekly
+    status: active
+    sourceFile: internal/orchestration/schedule_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:08:45.790Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-schedule
+  - id: SYM-orch-internal-orchestration-schedule-test-testdefaultschedulefollowsthehorizon
+    title: TestDefaultScheduleFollowsTheHorizon
+    status: active
+    sourceFile: internal/orchestration/schedule_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:08:56.442Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-schedule
+  - id: SYM-orch-internal-orchestration-schedule-test-testschedulecheck
+    title: TestScheduleCheck
+    status: active
+    sourceFile: internal/orchestration/schedule_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:09:08.576Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-schedule
+  - id: SYM-orch-internal-orchestration-schedule-test-testlastdue
+    title: TestLastDue
+    status: active
+    sourceFile: internal/orchestration/schedule_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:09:21.717Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-schedule
+  - id: SYM-orch-internal-orchestration-schedule-test-testscheduleneedsacalendarthatcoversthetime
+    title: TestScheduleNeedsACalendarThatCoversTheTime
+    status: active
+    sourceFile: internal/orchestration/schedule_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:09:37.458Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-schedule
+  - id: SYM-orch-internal-orchestration-schedule-test-testnext
+    title: TestNext
+    status: active
+    sourceFile: internal/orchestration/schedule_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:09:48.695Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-schedule
+  - id: SYM-orch-internal-orchestration-schedule-test-testdayofistheownersday
+    title: TestDayOfIsTheOwnersDay
+    status: active
+    sourceFile: internal/orchestration/schedule_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:10:00.337Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-schedule
+  - id: SYM-orch-internal-orchestration-decide-test-ready
+    title: ready
+    status: active
+    sourceFile: internal/orchestration/decide_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:10:13.671Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-decide
+  - id: SYM-orch-internal-orchestration-decide-test-testreadiness
+    title: TestReadiness
+    status: active
+    sourceFile: internal/orchestration/decide_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:10:24.825Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-decide
+  - id: SYM-orch-internal-orchestration-decide-test-testdecide
+    title: TestDecide
+    status: active
+    sourceFile: internal/orchestration/decide_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:10:38.168Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-decide
+  - id: SYM-orch-internal-orchestration-decide-test-testeventcheck
+    title: TestEventCheck
+    status: active
+    sourceFile: internal/orchestration/decide_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:10:51.310Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-decide
+  - id: SYM-orch-internal-orchestration-decide-test-testwaketransitions
+    title: TestWakeTransitions
+    status: active
+    sourceFile: internal/orchestration/decide_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:11:05.538Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-decide
+  - id: SYM-orch-internal-orchestration-decide-test-testlimits
+    title: TestLimits
+    status: active
+    sourceFile: internal/orchestration/decide_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:11:20.065Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-decide
+  - id: SYM-orch-internal-orchestration-jobs-jobs-test-nowakes-tick
+    title: noWakes.Tick
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:11:36.075Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-jobs
+  - id: SYM-orch-internal-orchestration-jobs-jobs-test-nowakes-consider
+    title: noWakes.Consider
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:11:48.921Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-jobs
+  - id: SYM-orch-internal-orchestration-jobs-jobs-test-nowakes-run
+    title: noWakes.Run
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:12:05.311Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-jobs
+  - id: SYM-orch-internal-orchestration-jobs-jobs-test-limits
+    title: limits
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:12:16.704Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-jobs
+  - id: SYM-orch-internal-orchestration-jobs-jobs-test-testregisterneedseverything
+    title: TestRegisterNeedsEverything
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:12:29.864Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-jobs
+  - id: SYM-orch-internal-orchestration-jobs-jobs-test-testjobisaskedforinatransactiononly
+    title: TestJobIsAskedForInATransactionOnly
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:12:45.452Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-jobs
+  - id: SYM-orch-internal-orchestration-jobs-jobs-test-nowakes
+    title: noWakes
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:12:59.740Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-jobs
+  - id: SYM-orch-internal-orchestration-postgres-migrations-test-testembeddedmigrationsload
+    title: TestEmbeddedMigrationsLoad
+    status: active
+    sourceFile: internal/orchestration/postgres/migrations_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:13:13.247Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-migrations
+  - id: SYM-orch-cmd-core-wakes-test-wakelimits
+    title: wakeLimits
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:13:27.829Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-once
+    title: once
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:13:43.184Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-wakesources-agentson
+    title: wakeSources.AgentsOn
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:13:57.498Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-wakesources-permissionsenforced
+    title: wakeSources.PermissionsEnforced
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:14:10.614Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-wakesources-view
+    title: wakeSources.View
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:14:21.976Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-wakesources-followable
+    title: wakeSources.Followable
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:14:35.587Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-wakesources-sessions
+    title: wakeSources.Sessions
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:14:49.089Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-wakesources-recordchange
+    title: wakeSources.RecordChange
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:15:04.103Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-newwakesfixture
+    title: newWakesFixture
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:15:17.495Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-wakesfixture-service
+    title: wakesFixture.service
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:15:31.220Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-wakesfixture-job
+    title: wakesFixture.job
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:15:45.691Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-wakesfixture-drain
+    title: wakesFixture.drain
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:15:57.836Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-wakesfixture-tick
+    title: wakesFixture.tick
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:16:10.499Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-wakesfixture-settime
+    title: wakesFixture.setTime
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:16:19.965Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-wakesfixture-receive
+    title: wakesFixture.receive
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:16:27.486Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-wakesfixture-happen
+    title: wakesFixture.happen
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:16:34.810Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-wakesfixture-want
+    title: wakesFixture.want
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:16:42.808Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-testagentwakesonitsschedule
+    title: TestAgentWakesOnItsSchedule
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:16:50.664Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-testeventdeliveredagainwakesonce
+    title: TestEventDeliveredAgainWakesOnce
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:17:01.150Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-testeventiskeptwithwhatittellsof
+    title: TestEventIsKeptWithWhatItTellsOf
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:17:11.369Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-testeventsduringawakecauseonemore
+    title: TestEventsDuringAWakeCauseOneMore
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:17:22.306Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-testcaponeventwakes
+    title: TestCapOnEventWakes
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:17:32.974Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-testnobodyiswokenwhileitmaynotbe
+    title: TestNobodyIsWokenWhileItMayNotBe
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:17:43.240Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-testnobodyiswokenwhileitisntknown
+    title: TestNobodyIsWokenWhileItIsntKnown
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:17:53.214Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-testkillkeepsagentsasleep
+    title: TestKillKeepsAgentsAsleep
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:18:02.796Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-testcalendardownkeepseventswaking
+    title: TestCalendarDownKeepsEventsWaking
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:18:13.549Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-testreplicaswakeanagentonceatatime
+    title: TestReplicasWakeAnAgentOnceAtATime
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:18:24.459Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-wakesfixture-told
+    title: wakesFixture.told
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:18:38.893Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-testreplicasoverlap
+    title: TestReplicasOverlap
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:18:53.584Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-wakesfixture-runopen
+    title: wakesFixture.runOpen
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:19:07.955Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-testcrashmidwakeleavesnofiefstuck
+    title: TestCrashMidWakeLeavesNoFiefStuck
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:19:21.842Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-testlostjobisaskedforagain
+    title: TestLostJobIsAskedForAgain
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:19:35.452Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-testwakeendsasitwent
+    title: TestWakeEndsAsItWent
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:19:51.559Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-testownersetswhenanagentwakes
+    title: TestOwnerSetsWhenAnAgentWakes
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:20:02.056Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-testwakesonriver
+    title: TestWakesOnRiver
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:20:12.288Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-wakesources
+    title: wakeSources
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:20:22.451Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-wakesfixture
+    title: wakesFixture
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:20:32.932Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-cmd-core-wakes-test-queuedjob
+    title: queuedJob
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T16:20:44.909Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-orch-internal-orchestration-postgres-store-store-readfief
+    title: Store.readFief
+    status: active
+    sourceFile: internal/orchestration/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
+      recorded_at: 2026-12-24T17:24:06.935Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes
+      - type: implements
+        target: REQ-orchestration-one-wake
+      - type: implements
+        target: REQ-orchestration-wake-schedule

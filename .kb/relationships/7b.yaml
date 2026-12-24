@@ -1280,3 +1280,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-503f92226e5b
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-migrate-migratetx
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:00:38.972Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7cc5504dfed
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-migrate-migratetx
+    to: TEST-orchestration-migrations
+    created_at: 2026-12-24T16:00:39.002Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-701cf83b5fd5
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-migrate-migratetx
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:00:39.050Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e496a89c5283

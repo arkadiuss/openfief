@@ -1672,3 +1672,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3ee59d86f7f2
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-schedule-test-weekly
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T16:08:51.411Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d05e974ff929

@@ -1084,3 +1084,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2fc91630fe89
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-ports-wakestore
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:52:30.961Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed67b1a7c512
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-ports-wakestore
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:52:30.989Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-974d60959897

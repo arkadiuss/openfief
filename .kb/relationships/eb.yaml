@@ -1406,3 +1406,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f1aa2d9f1d3b
+  - type: implements
+    from: SYM-orch-internal-orchestration-wake-limits-overdue
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:49:19.436Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d34c6ca06902
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-wake-limits-overdue
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T15:49:19.460Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a8125bff196

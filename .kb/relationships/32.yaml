@@ -1413,3 +1413,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4919aa7a40c1
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-new
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:53:55.930Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d33fb7c5269
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-new
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:53:55.950Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa83935404a6

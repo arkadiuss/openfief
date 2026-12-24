@@ -1714,3 +1714,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-39f55c355920
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-store-store-exec
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:58:17.728Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e40cf41acd01
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-store-store-exec
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:58:17.755Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2048464a00a8

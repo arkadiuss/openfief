@@ -1287,3 +1287,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2ee76ec6af63
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-testcrashmidwakeleavesnofiefstuck
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:19:28.282Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80316991e11a

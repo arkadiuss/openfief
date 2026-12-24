@@ -1532,3 +1532,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6ed780126b8f
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-ports-fiefstore
+    to: REQ-orchestration-wake-schedule
+    created_at: 2026-12-24T15:52:13.719Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a058e35fe315
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-ports-fiefstore
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:52:13.741Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-01c983215c2a
+  - type: implements
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner-together
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:07:56.890Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d70a7dc69cf6
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner-together
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:07:56.974Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d36aa71f3b95
