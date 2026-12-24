@@ -1693,3 +1693,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3fce89c55a9a
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-act
+    to: REQ-orchestration-asleep
+    created_at: 2026-12-24T19:20:23.315Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3c0504900b4
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-act
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-24T19:20:23.401Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c2a4a611d85d
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-act
+    to: TEST-core-wakes
+    created_at: 2026-12-24T19:20:23.539Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c51eb1ee68e5
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-act
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:20:23.588Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-219ccdc9eef1

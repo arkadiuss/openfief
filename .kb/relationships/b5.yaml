@@ -1455,3 +1455,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7b641d790251
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-stopworker-work
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T19:05:09.916Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b7299b6e76e
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-stopworker-work
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T19:05:09.993Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18e07cfcaa02
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-stopworker-work
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:05:10.040Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40fff48dc54f

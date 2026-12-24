@@ -149,16 +149,23 @@ func TestNext(t *testing.T) {
 
 func TestDayOfIsTheOwnersDay(t *testing.T) {
 	t.Parallel()
-	warsaw, err := time.LoadLocation("Europe/Warsaw")
-	if err != nil {
-		t.Fatal(err)
-	}
-	tests := []struct{ name, now, from, until string }{
-		{"after midnight in Warsaw", "2026-11-09 23:30", "2026-11-09 23:00", "2026-11-10 23:00"},
-		{"the day the clocks go back has 25 hours", "2026-10-25 12:00", "2026-10-24 22:00", "2026-10-25 23:00"},
+	const warsaw, santiago, havana = "Europe/Warsaw", "America/Santiago", "America/Havana"
+	tests := []struct{ name, zone, now, from, until string }{
+		{"the day before midnight is skipped", santiago, "2026-09-05 12:00", "2026-09-05 04:00", "2026-09-06 04:00"},
+		{"its last hour", santiago, "2026-09-06 03:30", "2026-09-05 04:00", "2026-09-06 04:00"},
+		{"the day that begins at 01:00", santiago, "2026-09-06 12:00", "2026-09-06 04:00", "2026-09-07 03:00"},
+		{"the day whose last hour comes twice", santiago, "2026-04-05 03:30", "2026-04-04 03:00", "2026-04-05 04:00"},
+		{"another that begins at 01:00", havana, "2026-03-08 12:00", "2026-03-08 05:00", "2026-03-09 04:00"},
+		{"the day with two midnights", havana, "2026-11-01 12:00", "2026-11-01 04:00", "2026-11-02 05:00"},
+		{"after midnight in Warsaw", warsaw, "2026-11-09 23:30", "2026-11-09 23:00", "2026-11-10 23:00"},
+		{"the day the clocks go back has 25 hours", warsaw, "2026-10-25 12:00", "2026-10-24 22:00", "2026-10-25 23:00"},
 	}
 	for _, tt := range tests {
-		day := orchestration.DayOf(at(t, tt.now), warsaw)
+		loc, err := time.LoadLocation(tt.zone)
+		if err != nil {
+			t.Fatal(err)
+		}
+		day := orchestration.DayOf(at(t, tt.now), loc)
 		if !day.Begins.Equal(at(t, tt.from)) || !day.Ends.Equal(at(t, tt.until)) {
 			t.Errorf("%s: from %s until %s", tt.name, day.Begins.UTC(), day.Ends.UTC())
 		}

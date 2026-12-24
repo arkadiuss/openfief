@@ -52,16 +52,31 @@ func (s *Wakes) Plan(ctx context.Context, fief fiefs.ID) (Plan, error) {
 }
 
 // SetSchedule sets the fief's schedule from now on, by the owner in session. It wakes
-// nobody for a time that has passed.
+// nobody for a time that has passed, but for a wake that was due under the last schedule
+// and still waits, as for one that runs: that one is kept. So it fails while the trading
+// calendar can't be read. The schedule there is already changes nothing.
 func (s *Wakes) SetSchedule(ctx context.Context, session fiefsapp.OwnerSessionID, fief fiefs.ID, schedule orchestration.Schedule) error {
 	if err := schedule.Check(); err != nil {
 		return fmt.Errorf("setting a schedule: %w", err)
 	}
-	return s.set(ctx, session, fief, ChangeSchedule, func(ctx context.Context, now time.Time) error {
-		if err := s.Store.SetSchedule(ctx, fief, schedule); err != nil {
-			return err //nolint:wrapcheck // set says what was being done
+	return s.set(ctx, session, fief, ChangeSchedule, func(ctx context.Context, f *Followed, view FiefView, now time.Time) (bool, error) {
+		if f.Schedule != nil && *f.Schedule == schedule {
+			return false, nil
 		}
-		return s.Store.PassDue(ctx, fief, now)
+		var owed time.Time
+		if !f.Began.IsZero() {
+			var err error
+			if owed, err = s.due(ctx, f, view, now); err != nil {
+				return false, err
+			}
+		}
+		if err := s.Store.PassDue(ctx, fief, now); err != nil {
+			return false, err //nolint:wrapcheck // set says what was being done
+		}
+		if err := s.Store.SetSchedule(ctx, fief, schedule, owed); err != nil {
+			return false, err //nolint:wrapcheck // as above
+		}
+		return true, s.Queue.Consider(ctx, fief)
 	})
 }
 
@@ -70,27 +85,36 @@ func (s *Wakes) SetEventWakes(ctx context.Context, session fiefsapp.OwnerSession
 	if err := orchestration.CheckCap(eventWakes); err != nil {
 		return fmt.Errorf("setting the cap on event wakes: %w", err)
 	}
-	return s.set(ctx, session, fief, ChangeEventWakes, func(ctx context.Context, _ time.Time) error {
-		return s.Store.SetEventWakes(ctx, fief, eventWakes)
+	return s.set(ctx, session, fief, ChangeEventWakes, func(ctx context.Context, f *Followed, _ FiefView, _ time.Time) (bool, error) {
+		if f.EventWakes != nil && *f.EventWakes == eventWakes {
+			return false, nil
+		}
+		return true, s.Store.SetEventWakes(ctx, fief, eventWakes)
 	})
 }
 
-// set stores a setting of the owner's with its audit entry.
-func (s *Wakes) set(ctx context.Context, session fiefsapp.OwnerSessionID, fief fiefs.ID, kind ChangeKind, store func(context.Context, time.Time) error) error {
+// storeSetting stores a setting of a fief whose row is held, and says whether that changed
+// anything.
+type storeSetting func(ctx context.Context, f *Followed, view FiefView, now time.Time) (bool, error)
+
+// set stores a setting of the owner's with its audit entry, unless it is set already.
+func (s *Wakes) set(ctx context.Context, session fiefsapp.OwnerSessionID, fief fiefs.ID, kind ChangeKind, store storeSetting) error {
 	owner, err := session.Actor()
 	if err != nil {
 		return fmt.Errorf("changing when an agent wakes: %w", err)
 	}
 	// An unknown fief is refused here, and not followed.
-	if _, err := s.Fiefs.View(ctx, fief); err != nil {
+	view, err := s.Fiefs.View(ctx, fief)
+	if err != nil {
 		return fmt.Errorf("changing when an agent wakes: %w", err)
 	}
 	now := s.Now()
 	return s.inTx(ctx, "changing when an agent wakes", func(ctx context.Context) error {
-		if _, err := s.Store.Lock(ctx, fief); err != nil {
+		held, err := s.Store.Lock(ctx, fief)
+		if err != nil {
 			return err //nolint:wrapcheck // inTx says what was being done
 		}
-		if err := store(ctx, now); err != nil {
+		if changed, err := store(ctx, &held, view, now); err != nil || !changed {
 			return err
 		}
 		return s.Auditor.RecordChange(ctx, &Change{Kind: kind, Fief: fief, Session: owner.Session(), At: now})

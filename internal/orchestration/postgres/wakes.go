@@ -21,9 +21,9 @@ func (s *Store) AddEvent(ctx context.Context, e orchestration.Event, at time.Tim
 		string(e.Fief), string(e.Kind), e.Ref, at)
 }
 
-// Untaken returns the events of the fief that no wake has taken, oldest first.
+// Untaken returns the events of the fief that wait for a wake or are held, oldest first.
 func (s *Store) Untaken(ctx context.Context, fief fiefs.ID) ([]app.StoredEvent, error) {
-	rows, err := s.db.Query(ctx, "SELECT event_id, kind, ref, state = 'held' FROM orchestration.event WHERE fief_id = $1 AND state <> 'taken' ORDER BY event_id", string(fief))
+	rows, err := s.db.Query(ctx, "SELECT event_id, kind, ref, state = 'held' FROM orchestration.event WHERE fief_id = $1 AND state IN ('waiting', 'held') ORDER BY event_id", string(fief))
 	if err != nil {
 		return nil, fmt.Errorf("listing a fief's events: %w", err)
 	}
@@ -68,10 +68,10 @@ func (s *Store) Record(ctx context.Context, w *app.Wake, events []app.EventID) (
 	return id, nil
 }
 
-// Start moves a recorded wake to running, for the first caller only.
+// Start moves a recorded wake that isn't overdue to running, for the first caller only.
 func (s *Store) Start(ctx context.Context, id app.WakeID, at, overdue time.Time) (bool, error) {
 	return s.changed(ctx, "starting a wake",
-		"UPDATE orchestration.wake SET state = 'running', started_at = $2, overdue_at = $3 WHERE wake_id = $1 AND state = 'recorded'", id, at, overdue)
+		"UPDATE orchestration.wake SET state = 'running', started_at = $2, overdue_at = $3 WHERE wake_id = $1 AND state = 'recorded' AND overdue_at >= $2", id, at, overdue)
 }
 
 // Postpone moves when a recorded wake is overdue, once per time it was.
@@ -80,8 +80,16 @@ func (s *Store) Postpone(ctx context.Context, id app.WakeID, overdue time.Time) 
 		"UPDATE orchestration.wake SET overdue_at = $2 WHERE wake_id = $1 AND state = 'recorded' AND overdue_at < $2", id, overdue)
 }
 
+// AskStop stores that a running wake is to be stopped, for the first caller since before
+// only. What for stays as it was first asked.
+func (s *Store) AskStop(ctx context.Context, id app.WakeID, block orchestration.Block, at, before time.Time) (bool, error) {
+	return s.changed(ctx, "asking for a wake to be stopped", `UPDATE orchestration.wake
+		SET stop_block = CASE WHEN stop_since IS NULL THEN $2 ELSE stop_block END, stop_since = coalesce(stop_since, $3), stop_asked_at = $3
+		WHERE wake_id = $1 AND state = 'running' AND (stop_asked_at IS NULL OR stop_asked_at <= $4)`, id, string(block), at, before)
+}
+
 // EndWake ends a wake that is still in state was, for the first caller only, and holds
-// its events unless it is done.
+// its events unless it is done, or sets aside those that failed too often.
 func (s *Store) EndWake(ctx context.Context, id app.WakeID, was orchestration.WakeState, end app.End, at time.Time) (bool, error) {
 	ended, err := s.changed(ctx, "ending a wake",
 		"UPDATE orchestration.wake SET state = $3, failure = $4, block = $5, ended_at = $6 WHERE wake_id = $1 AND state = $2 AND ended_at IS NULL",
@@ -89,29 +97,34 @@ func (s *Store) EndWake(ctx context.Context, id app.WakeID, was orchestration.Wa
 	if err != nil || !ended || end.State == orchestration.WakeDone {
 		return ended, err
 	}
-	return true, s.exec(ctx, "holding a wake's events",
-		"UPDATE orchestration.event SET state = 'held' WHERE event_id IN (SELECT event_id FROM orchestration.wake_event WHERE wake_id = $1)", id)
+	failed := 0
+	if orchestration.BlamesEvents(end.State, end.Failure) {
+		failed = 1
+	}
+	return true, s.exec(ctx, "holding a wake's events", `UPDATE orchestration.event SET failed_tellings = failed_tellings + $2,
+		state = CASE WHEN failed_tellings + $2 >= $3 THEN 'set_aside' ELSE 'held' END
+		WHERE event_id IN (SELECT event_id FROM orchestration.wake_event WHERE wake_id = $1)`, id, failed, orchestration.MaxFailedTellings)
 }
 
 // wakeColumns are what scanWake reads.
-const wakeColumns = `SELECT wake_id, fief_id, agent_id, cause, due_at, state, failure, block, overdue_at, recorded_at, started_at, ended_at,
+const wakeColumns = `SELECT wake_id, fief_id, agent_id, cause, due_at, state, failure, block, overdue_at, recorded_at, started_at, ended_at, stop_since, stop_block,
 	(SELECT coalesce(array_agg(e.kind ORDER BY e.event_id), '{}') FROM orchestration.wake_event t JOIN orchestration.event e USING (event_id) WHERE t.wake_id = w.wake_id),
 	(SELECT coalesce(array_agg(e.ref ORDER BY e.event_id), '{}') FROM orchestration.wake_event t JOIN orchestration.event e USING (event_id) WHERE t.wake_id = w.wake_id)
 	FROM orchestration.wake w `
 
 func scanWake(row pgx.Row) (app.Wake, error) {
 	var (
-		w                   app.Wake
-		fief, agent         string
-		due, started, ended *time.Time
-		kinds, refs         []string
+		w                             app.Wake
+		fief, agent                   string
+		due, started, ended, stopping *time.Time
+		kinds, refs                   []string
 	)
-	err := row.Scan(&w.ID, &fief, &agent, &w.Cause, &due, &w.State, &w.Failure, &w.Block, &w.Overdue, &w.Recorded, &started, &ended, &kinds, &refs)
+	err := row.Scan(&w.ID, &fief, &agent, &w.Cause, &due, &w.State, &w.Failure, &w.Block, &w.Overdue, &w.Recorded, &started, &ended, &stopping, &w.StopFor, &kinds, &refs)
 	if err != nil {
 		return app.Wake{}, err //nolint:wrapcheck // the callers say what they were reading
 	}
 	w.Fief, w.Agent = fiefs.ID(fief), fiefsapp.AgentID(agent)
-	w.Due, w.Started, w.Ended = utc(due), utc(started), utc(ended)
+	w.Due, w.Started, w.Ended, w.StopSince = utc(due), utc(started), utc(ended), utc(stopping)
 	w.Overdue, w.Recorded = w.Overdue.UTC(), w.Recorded.UTC()
 	for i := range kinds {
 		w.Events = append(w.Events, orchestration.Event{Fief: w.Fief, Kind: orchestration.EventKind(kinds[i]), Ref: refs[i]})
@@ -159,7 +172,7 @@ func (s *Store) WithOpenWake(ctx context.Context) ([]fiefs.ID, error) {
 // CappedWakes counts the wakes events caused, without those that never started.
 func (s *Store) CappedWakes(ctx context.Context, fief fiefs.ID, day orchestration.Day) (int, error) {
 	var n int
-	err := s.db.QueryRow(ctx, "SELECT count(*) FROM orchestration.wake WHERE fief_id = $1 AND cause = 'event' AND failure <> 'blocked' AND recorded_at >= $2 AND recorded_at < $3",
+	err := s.db.QueryRow(ctx, "SELECT count(*) FROM orchestration.wake WHERE fief_id = $1 AND cause = 'event' AND (ended_at IS NULL OR started_at IS NOT NULL) AND recorded_at >= $2 AND recorded_at < $3",
 		string(fief), day.Begins, day.Ends).Scan(&n)
 	if err != nil {
 		return 0, fmt.Errorf("counting a day's wakes: %w", err)

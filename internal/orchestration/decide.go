@@ -15,6 +15,14 @@ const DefaultEventWakes = 3
 // ErrInvalidCap reports a cap below zero.
 var ErrInvalidCap = errors.New("a day's cap on event wakes is zero or more")
 
+// MaxEventsPerWake is how many events one wake tells the agent of. What is over it is
+// held for the next wake.
+const MaxEventsPerWake = 50
+
+// MaxFailedTellings is how many wakes may fail with an event before it is set aside: no
+// later wake takes it, since it may be what breaks the agent.
+const MaxFailedTellings = 3
+
 // CheckCap fails with ErrInvalidCap for a cap that is none. Zero lets no event
 // wake the agent.
 func CheckCap(eventWakes int) error {
@@ -64,6 +72,19 @@ const (
 	BlockFiefNotActive Block = "fief_not_active"
 )
 
+// StopsRunning says whether an agent that already runs is stopped once the block is
+// known: nothing calls a model while agents are off (D-212) or their permissions aren't
+// enforced (D-261). Neither a kill nor a suspension stops one: whether they should isn't
+// decided, and moving their constant to the first case is all it takes.
+func (b Block) StopsRunning() bool {
+	switch b {
+	case BlockAgentsOff, BlockNoPermissions:
+		return true
+	case BlockNone, BlockUnknown, BlockKill, BlockFiefNotActive:
+	}
+	return false
+}
+
 // Readiness returns why the agent can't be woken, BlockNone when it can. What is
 // known to be in the way counts before what isn't known.
 func (a Authority) Readiness() Block {
@@ -112,8 +133,8 @@ type Situation struct {
 
 // Decision is what to do about a Situation.
 type Decision struct {
-	// Wake is the cause of the wake to start, empty for none. It takes every event of
-	// the fief that no wake has taken, the held ones too.
+	// Wake is the cause of the wake to start, empty for none. It takes the events of the
+	// fief that no wake has taken, the held ones too, up to MaxEventsPerWake.
 	Wake Cause
 	// Hold says that the waiting events are held: they go with the next wake and
 	// cause none themselves.
@@ -121,12 +142,15 @@ type Decision struct {
 	// PassDue says that every scheduled wake due until now is dealt with: by the wake
 	// that starts, or because it is skipped.
 	PassDue bool
+	// Stop is why the wake that runs is stopped, BlockNone when it goes on.
+	Stop Block
 }
 
 // Decide returns what a situation calls for:
 //
 //   - While the agent can't be woken, nothing starts: scheduled wakes are skipped and
-//     the events are held, so what piled up starts no agent once a kill is cleared.
+//     the events are held, so what piled up starts no agent once a kill is cleared. An
+//     agent that runs is stopped when the block does that (Block.StopsRunning).
 //   - While that isn't known, or while a wake runs, everything waits as it is.
 //   - Otherwise one wake starts for everything there is: on the schedule if it is due,
 //     else for the owner's feedback, else for events, within the day's cap. Events over
@@ -135,12 +159,12 @@ func Decide(s *Situation) (Decision, error) {
 	if err := CheckCap(s.Cap); err != nil {
 		return Decision{}, fmt.Errorf("deciding on a wake: %w", err)
 	}
-	switch s.Authority.Readiness() {
+	switch block := s.Authority.Readiness(); block {
 	case BlockNone:
 	case BlockUnknown:
 		return Decision{}, nil
 	case BlockAgentsOff, BlockNoPermissions, BlockKill, BlockFiefNotActive:
-		return Decision{Hold: len(s.Waiting) > 0, PassDue: true}, nil
+		return s.blocked(block), nil
 	}
 	if s.Running {
 		return Decision{}, nil
@@ -153,6 +177,15 @@ func Decide(s *Situation) (Decision, error) {
 		cause = ""
 	}
 	return Decision{Wake: cause, Hold: cause == "" && len(s.Waiting) > 0}, nil
+}
+
+// blocked returns what the situation calls for while the block is known to be in the way.
+func (s *Situation) blocked(block Block) Decision {
+	d := Decision{Hold: len(s.Waiting) > 0, PassDue: true}
+	if s.Running && block.StopsRunning() {
+		d.Stop = block
+	}
+	return d
 }
 
 // causeOf returns the cause of a wake for the events, empty when none wakes.

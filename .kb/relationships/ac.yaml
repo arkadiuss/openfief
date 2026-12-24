@@ -1315,3 +1315,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0aadd5594c34
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-stop-test-testrunendswithitscontext
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:12:40.173Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-319b39b19809

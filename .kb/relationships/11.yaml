@@ -1378,3 +1378,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b87b4e0c1911
+  - type: verified_by
+    from: SCEN-orchestration-event-wakes
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:01:40.118Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c45db56a9cb

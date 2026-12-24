@@ -1413,3 +1413,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7296283921e5
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-jobs-jobs-test-nowakes-stop
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T19:05:23.942Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b2ae369147b

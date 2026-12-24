@@ -1546,3 +1546,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-43c2bc0eeb96
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-stop-test-testrunningwakeisstopped
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:07:42.969Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c440c763c46f
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-stop-test-testoddreferenceleavesthesenderitschange
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:09:34.854Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80ba6ec092b6

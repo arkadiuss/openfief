@@ -1784,3 +1784,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-69e3ba7f72a7
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-stop-test-testcorekilledwhileitstopsanagent
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:12:48.628Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c06a1b19517c

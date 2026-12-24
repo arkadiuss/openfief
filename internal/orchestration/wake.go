@@ -27,14 +27,21 @@ type Failure string
 
 // The failures, a closed set.
 const (
-	// FailureBlocked is a wake that never started, since the agent couldn't be woken
-	// any more once its turn came (Block says why).
+	// FailureBlocked is a wake that was in the way of a Block (which says why): it never
+	// started, since the agent couldn't be woken any more once its turn came, or it was
+	// stopped.
 	FailureBlocked Failure = "blocked"
 	// FailureAgent is an agent that couldn't be started or ended in an error.
 	FailureAgent Failure = "agent"
 	// FailureCoreStopped is a wake cut short because the core was shutting down.
 	FailureCoreStopped Failure = "core_stopped"
 )
+
+// BlamesEvents says whether a wake that ended so may have failed for what the agent was
+// told: it failed or hung by itself, and nobody stopped it.
+func BlamesEvents(state WakeState, failure Failure) bool {
+	return state == WakeTimedOut || (state == WakeFailed && failure == FailureAgent)
+}
 
 // ErrWakeTransition reports a step a wake can't take from its state.
 var ErrWakeTransition = errors.New("the wake can't go from its state to that one")

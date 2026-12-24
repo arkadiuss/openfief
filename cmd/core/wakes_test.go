@@ -191,6 +191,10 @@ func (f *wakesFixture) drain(t *testing.T) error {
 			noErr(t, "reading a job", json.Unmarshal(j.args, &a))
 			_, err := f.wakes.Run(t.Context(), a.Wake)
 			errs = append(errs, err)
+		case jobs.Stop{}.Kind():
+			var a jobs.Stop
+			noErr(t, "reading a job", json.Unmarshal(j.args, &a))
+			errs = append(errs, f.wakes.Stop(t.Context(), a.Wake))
 		default:
 			t.Fatalf("a job of kind %s", j.kind)
 		}
@@ -203,6 +207,12 @@ func (f *wakesFixture) tick(t *testing.T, at string) {
 	f.setTime(t, at)
 	noErr(t, "looking at "+at, f.wakes.Tick(t.Context()))
 	noErr(t, "working the queue at "+at, f.drain(t))
+}
+
+// look looks at every fief and works what follows, and returns what failed.
+func (f *wakesFixture) look(t *testing.T) error {
+	t.Helper()
+	return errors.Join(f.wakes.Tick(t.Context()), f.drain(t))
 }
 
 func (f *wakesFixture) setTime(t *testing.T, at string) {
@@ -430,7 +440,7 @@ func TestCalendarDownKeepsEventsWaking(t *testing.T) {
 	}
 	f.want(t, "event done exec-1")
 	f.setTime(t, "2026-03-02 18:00")
-	if err := f.wakes.Tick(t.Context()); !errors.Is(err, errSourceDown) {
+	if err := f.look(t); !errors.Is(err, errSourceDown) {
 		t.Errorf("the schedule: %v, want the calendar's error", err)
 	}
 	f.sources.noCalendar = false
@@ -452,7 +462,7 @@ func TestReplicasWakeAnAgentOnceAtATime(t *testing.T) {
 		wg.Go(func() {
 			for n := range rounds {
 				e := orchestration.Event{Fief: "fief-1", Kind: orchestration.EventFill, Ref: fmt.Sprintf("exec-%d-%d", i, n)}
-				if err := errors.Join(f.wakes.Receive(t.Context(), e), f.wakes.Tick(t.Context()), f.runOpen(t.Context())); err != nil {
+				if err := errors.Join(f.wakes.Receive(t.Context(), e), f.wakes.Consider(t.Context(), e.Fief), f.runOpen(t.Context())); err != nil {
 					t.Errorf("a replica: %v", err)
 				}
 			}
@@ -539,12 +549,12 @@ func TestCrashMidWakeLeavesNoFiefStuck(t *testing.T) {
 	f.want(t, "event running exec-1")
 	f.setTime(t, "2026-03-02 11:32")
 	f.runner.FailStop(errAgent)
-	if err := f.wakes.Tick(t.Context()); !errors.Is(err, errAgent) {
+	if err := f.look(t); !errors.Is(err, errAgent) {
 		t.Errorf("an agent that can't be stopped: %v, want its error", err)
 	}
 	f.want(t, "event running exec-1") // no second wake beside one that may still run
 	f.runner.FailStop(nil)
-	f.tick(t, "2026-03-02 11:33")
+	f.tick(t, "2026-03-02 11:33") // asked again
 	f.want(t, "event timed_out exec-1")
 	if n := len(f.runner.Stopped()); n != 1 {
 		t.Errorf("%d wakes were stopped, want the one that crashed", n)
@@ -623,6 +633,7 @@ func TestOwnerSetsWhenAnAgentWakes(t *testing.T) {
 		Schedule:   orchestration.Schedule{Cadence: orchestration.CadenceWeekly, Weekday: time.Tuesday},
 		EventWakes: orchestration.DefaultEventWakes, Next: time.Date(2026, 3, 3, 17, 0, 0, 0, time.UTC),
 	})
+	f.tick(t, "2026-03-03 17:00")
 	daily := orchestration.Schedule{Cadence: orchestration.CadenceTradingDay}
 	f.setTime(t, "2026-03-05 18:00")
 	if err := f.wakes.SetSchedule(t.Context(), "agent-1", "fief-1", daily); !errors.Is(err, fiefs.ErrOwnerNeeded) {
@@ -644,9 +655,11 @@ func TestOwnerSetsWhenAnAgentWakes(t *testing.T) {
 	plan(orchestrationapp.Plan{Schedule: daily, OwnerSet: true, Next: time.Date(2026, 3, 6, 17, 0, 0, 0, time.UTC)})
 	f.tick(t, "2026-03-05 18:01")
 	f.happen(t, orchestration.EventFill, "exec-1")
-	f.want(t)
+	f.want(t, "schedule done")
 	f.tick(t, "2026-03-06 17:00")
-	f.want(t, "schedule done exec-1")
+	f.want(t, "schedule done", "schedule done exec-1")
+	noErr(t, "setting the same schedule", f.wakes.SetSchedule(t.Context(), ownerSessionID, "fief-1", daily))
+	noErr(t, "setting the same cap", f.wakes.SetEventWakes(t.Context(), ownerSessionID, "fief-1", 0))
 	kinds := map[orchestrationapp.ChangeKind]int{}
 	for i := range f.sources.changes {
 		c := &f.sources.changes[i]
@@ -655,7 +668,7 @@ func TestOwnerSetsWhenAnAgentWakes(t *testing.T) {
 			t.Errorf("a change of %s names the session %q", c.Kind, c.Session)
 		}
 	}
-	if diff := cmp.Diff(map[orchestrationapp.ChangeKind]int{orchestrationapp.ChangeSchedule: 1, orchestrationapp.ChangeEventWakes: 1, orchestrationapp.ChangeWake: 3}, kinds); diff != "" {
+	if diff := cmp.Diff(map[orchestrationapp.ChangeKind]int{orchestrationapp.ChangeSchedule: 1, orchestrationapp.ChangeEventWakes: 1, orchestrationapp.ChangeWake: 6}, kinds); diff != "" {
 		t.Errorf("the audit entries (-want +got):\n%s", diff)
 	}
 }
@@ -670,7 +683,7 @@ func TestWakesOnRiver(t *testing.T) {
 	noErr(t, "registering", jobs.Register(workers, f.wakes, wakeLimits(), slog.New(slog.DiscardHandler)))
 	client, err := river.NewClient(riverpgxv5.New(f.pool), &river.Config{
 		Schema: valuationpg.RiverSchema, Workers: workers, PeriodicJobs: []*river.PeriodicJob{jobs.Periodic()}, Logger: slog.New(slog.DiscardHandler),
-		Queues: map[string]river.QueueConfig{jobs.Queue: {MaxWorkers: 2}, jobs.WakeQueue: {MaxWorkers: 1}},
+		Queues: map[string]river.QueueConfig{jobs.Queue: {MaxWorkers: 2}, jobs.WakeQueue: {MaxWorkers: 1}, jobs.StopQueue: {MaxWorkers: 1}},
 	})
 	noErr(t, "river", err)
 	noErr(t, "starting", client.Start(t.Context()))

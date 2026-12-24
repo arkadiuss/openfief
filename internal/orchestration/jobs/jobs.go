@@ -1,6 +1,6 @@
 // Package jobs runs the orchestration context's River jobs: looking every minute for
-// agents to wake, looking at one fief at once when something happened to it, and
-// running the wakes (docs/DESIGN.md D-260). They ride on the one River client the
+// agents to wake, looking at one fief at once when something happened to it, running the
+// wakes, and stopping them (docs/DESIGN.md D-260). They ride on the one River client the
 // revaluation workers use (internal/valuation/postgres, D-36), whose leader inserts
 // every periodic job once for all replicas.
 //
@@ -17,6 +17,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 	"github.com/riverqueue/river"
+	"github.com/riverqueue/river/rivertype"
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	"github.com/arkadiuss/openfief/internal/kernel"
@@ -30,11 +31,15 @@ const (
 	// WakeQueue is the queue the wakes run on. Its workers are how many agents are
 	// awake at once.
 	WakeQueue = "wakes"
+	// StopQueue is the queue the stops run on, apart from both: one that hangs keeps no
+	// fief from being looked at, and an agent is stopped while all the places for awake
+	// ones are taken.
+	StopQueue = "wake_stops"
 	// Every is how often every fief is looked at.
 	Every = time.Minute
 	// lookTimeout bounds a look, which only reads and stores.
 	lookTimeout = 5 * time.Minute
-	// storing is what a wake's job gets beside the wake's own limits, to read and store.
+	// storing is what a wake's jobs get beside the wake's own limits, to read and store.
 	storing = time.Minute
 )
 
@@ -75,14 +80,28 @@ func (Run) InsertOpts() river.InsertOpts {
 	return river.InsertOpts{Queue: WakeQueue, MaxAttempts: 1}
 }
 
+// Stop is the job that stops one wake.
+type Stop struct {
+	Wake app.WakeID `json:"wake"`
+}
+
+// Kind names the job kind.
+func (Stop) Kind() string { return "orchestration.stop_wake" }
+
+// InsertOpts puts the job on StopQueue. It isn't tried again: the next look asks again.
+func (Stop) InsertOpts() river.InsertOpts {
+	return river.InsertOpts{Queue: StopQueue, MaxAttempts: 1}
+}
+
 // Wakes is what the jobs call: *app.Wakes.
 type Wakes interface {
 	Tick(ctx context.Context) error
 	Consider(ctx context.Context, fief fiefs.ID) error
 	Run(ctx context.Context, id app.WakeID) (app.Wake, error)
+	Stop(ctx context.Context, id app.WakeID) error
 }
 
-// Register adds the workers of the three jobs over wakes, which end within limits.
+// Register adds the workers of the four jobs over wakes, which end within limits.
 func Register(workers *river.Workers, wakes Wakes, limits orchestration.Limits, log *slog.Logger) error {
 	if wakes == nil || log == nil {
 		return fmt.Errorf("%w: what it calls and a logger", ErrInvalidJob)
@@ -94,6 +113,7 @@ func Register(workers *river.Workers, wakes Wakes, limits orchestration.Limits, 
 		river.AddWorkerSafely(workers, &tickWorker{wakes: wakes, log: log}),
 		river.AddWorkerSafely(workers, &considerWorker{wakes: wakes, log: log}),
 		river.AddWorkerSafely(workers, &runWorker{wakes: wakes, limits: limits, log: log}),
+		river.AddWorkerSafely(workers, &stopWorker{wakes: wakes, limits: limits, log: log}),
 	)
 	if err != nil {
 		return fmt.Errorf("registering the orchestration jobs: %w", err)
@@ -114,10 +134,10 @@ type tickWorker struct {
 	log   *slog.Logger
 }
 
-// Timeout bounds a look at every fief.
+// Timeout bounds asking for a look at every fief.
 func (*tickWorker) Timeout(*river.Job[Tick]) time.Duration { return lookTimeout }
 
-// Work looks at every fief.
+// Work asks for a look at every fief.
 func (w *tickWorker) Work(ctx context.Context, _ *river.Job[Tick]) error {
 	return failed(ctx, w.log, "looking for agents to wake", w.wakes.Tick(ctx))
 }
@@ -161,6 +181,22 @@ func (w *runWorker) Work(ctx context.Context, job *river.Job[Run]) error {
 	return jobErr
 }
 
+type stopWorker struct {
+	river.WorkerDefaults[Stop]
+
+	wakes  Wakes
+	limits orchestration.Limits
+	log    *slog.Logger
+}
+
+// Timeout is longer than the time to stop a wake, so that it is that which ends it.
+func (w *stopWorker) Timeout(*river.Job[Stop]) time.Duration { return w.limits.Stop + storing }
+
+// Work stops the job's wake.
+func (w *stopWorker) Work(ctx context.Context, job *river.Job[Stop]) error {
+	return failed(ctx, w.log, "stopping a wake", w.wakes.Stop(ctx, job.Args.Wake))
+}
+
 // failed logs err and returns it as River may keep it, without any value it carries
 // (GR-12). Nil stays nil.
 func failed(ctx context.Context, log *slog.Logger, doing string, err error) error {
@@ -194,9 +230,32 @@ var _ app.Queue = Queued{}
 // for what isn't stored.
 var ErrNoTx = errors.New("an orchestration job is asked for in the transaction that stores what it is about")
 
-// Consider asks for a look at the fief.
+// Consider asks for a look at the fief, unless one waits that this transaction can see: a
+// thousand denied intents are one look. River's own unique jobs would have to count the
+// running ones too, so that a look cut off by a crash kept the fief from any other until
+// River gave it up, and would have senders wait for one another. As it is, two senders at
+// once may ask for two looks, and an event whose look was just taken up waits for the next
+// Tick.
 func (q Queued) Consider(ctx context.Context, fief fiefs.ID) error {
+	tx, ok := q.Tx(ctx)
+	if !ok {
+		return ErrNoTx
+	}
+	waiting := river.NewJobListParams().Kinds(Consider{}.Kind()).States(rivertype.JobStateAvailable).
+		Where("args ->> 'fief' = @fief", river.NamedArgs{"fief": string(fief)}).First(1)
+	found, err := q.Client.JobListTx(ctx, tx, waiting)
+	if err != nil {
+		return fmt.Errorf("looking for an orchestration job: %w", err)
+	}
+	if len(found.Jobs) > 0 {
+		return nil
+	}
 	return q.insert(ctx, Consider{Fief: fief})
+}
+
+// Stop asks for the wake to be stopped.
+func (q Queued) Stop(ctx context.Context, id app.WakeID) error {
+	return q.insert(ctx, Stop{Wake: id})
 }
 
 // Run asks for the wake to be run.

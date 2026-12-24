@@ -1476,3 +1476,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-651276216a0f
+  - type: implements
+    from: SYM-orch-internal-orchestration-decide-situation-blocked
+    to: REQ-orchestration-asleep
+    created_at: 2026-12-24T19:12:15.658Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-926eb92602d7
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-decide-situation-blocked
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T19:12:15.769Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-653b05258393
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-decide-situation-blocked
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:12:15.821Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a527cfe33a7

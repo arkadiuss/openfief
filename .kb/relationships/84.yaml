@@ -1602,3 +1602,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4683b89e8d72
+  - type: verified_by
+    from: SCEN-orchestration-one-wake
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:01:41.443Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8bc30411116f

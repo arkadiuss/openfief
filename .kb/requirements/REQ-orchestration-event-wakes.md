@@ -5,7 +5,7 @@ firmness: exploratory
 tags:
   - control-plane
   - decision:D-260
-semantic_text: Fills, decided approvals, denied intents, price triggers and the reader's notes wake a fief's agent at most as often a day as its cap says, three by default; scheduled wakes and wakes for the owner's feedback don't count; one wake takes every event no other took; an event over the cap wakes nobody and goes with the next wake; an event delivered again changes nothing; a lease breach and a kill wake nobody.
+semantic_text: Fills, decided approvals, denied intents, price triggers and the reader's notes wake a fief's agent at most as often a day as its cap says, three by default; scheduled wakes and wakes for the owner's feedback don't count; one wake takes the events no other took, 50 at most with the owner's feedback first, and the rest goes with the next wake; an event over the cap wakes nobody and goes with the next wake; an event delivered again changes nothing; a lease breach and a kill wake nobody; an event that three wakes failed or timed out with is set aside and no wake takes it any more.
 rationale: An agent that wakes on each of many fills would spend without bound, and an event it is never told of would leave it working from a wrong picture.
 origin:
   kind: agent
@@ -30,13 +30,13 @@ semantic_inventory:
       end: 220
     subjects:
       - orchestration.event_wakes
-  - claim_key: CLAIM-E75D2FCDCB3B5894
-    claim_text: one wake takes every event no other took
+  - claim_key: CLAIM-8F70A995E7610F5B
+    claim_text: one wake takes the events no other took, 50 at most with the owner's feedback first, and the rest goes with the next wake
     role: descriptive
     status: missing
     span:
       start: 222
-      end: 262
+      end: 343
     subjects:
       - orchestration.event_wakes
   - claim_key: CLAIM-66C26AA061F9CC4D
@@ -44,8 +44,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 264
-      end: 326
+      start: 345
+      end: 407
     subjects:
       - orchestration.event_wakes
   - claim_key: CLAIM-62FF5F153F87C3C1
@@ -53,8 +53,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 328
-      end: 368
+      start: 409
+      end: 449
     subjects:
       - orchestration.event_wakes
   - claim_key: CLAIM-BD3E43D3D58E38F2
@@ -62,24 +62,34 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 370
-      end: 407
+      start: 451
+      end: 488
+    subjects:
+      - orchestration.event_wakes
+  - claim_key: CLAIM-1703A116796D7922
+    claim_text: an event that three wakes failed or timed out with is set aside and no wake takes it any more
+    role: descriptive
+    status: missing
+    span:
+      start: 490
+      end: 583
     subjects:
       - orchestration.event_wakes
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: c98210fee96ffcd3cd03525d1a27c141b4e6446acee85cbb385a1fbabcdbcebb
+semantic_source_hash: e92765cda9932bd80a1551ca6333e2068e4cbe930afc50a3c26b7fb11e3baa21
 logic_claims:
   - CLAIM-7A3927F4D2524AE8
   - CLAIM-53FCE743E320AF11
-  - CLAIM-E75D2FCDCB3B5894
+  - CLAIM-8F70A995E7610F5B
   - CLAIM-66C26AA061F9CC4D
   - CLAIM-62FF5F153F87C3C1
   - CLAIM-BD3E43D3D58E38F2
+  - CLAIM-1703A116796D7922
 id: REQ-orchestration-event-wakes
 type: req
 ---
-Fills, decided approvals, denied intents, price triggers and the reader's notes wake a fief's agent at most as often a day as its cap says, three by default; scheduled wakes and wakes for the owner's feedback don't count; one wake takes every event no other took; an event over the cap wakes nobody and goes with the next wake; an event delivered again changes nothing; a lease breach and a kill wake nobody.
+Fills, decided approvals, denied intents, price triggers and the reader's notes wake a fief's agent at most as often a day as its cap says, three by default; scheduled wakes and wakes for the owner's feedback don't count; one wake takes the events no other took, 50 at most with the owner's feedback first, and the rest goes with the next wake; an event over the cap wakes nobody and goes with the next wake; an event delivered again changes nothing; a lease breach and a kill wake nobody; an event that three wakes failed or timed out with is set aside and no wake takes it any more.
 
 ## Context
 

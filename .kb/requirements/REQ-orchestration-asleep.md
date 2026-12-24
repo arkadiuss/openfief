@@ -9,7 +9,7 @@ tags:
   - decision:D-260
   - decision:D-261
   - decision:D-275
-semantic_text: No agent is woken while agents are switched off, the core doesn't enforce agents' permissions with SpiceDB, a kill stands over the agent or its fief isn't active, nor while any of these isn't known; this is asked before a wake is recorded and again before it starts; while one of them holds, scheduled wakes are skipped and events go with the next wake without causing one; while one isn't known, both wait.
+semantic_text: No agent is woken while agents are switched off, the core doesn't enforce agents' permissions with SpiceDB, a kill stands over the agent or its fief isn't active, nor while any of these isn't known; this is asked before a wake is recorded and again before it starts; while one of them holds, scheduled wakes are skipped and events go with the next wake without causing one; while one isn't known, both wait; an agent that runs is stopped once agents are known to be switched off or its permissions no longer to be enforced with SpiceDB, and its wake ends as failed for that.
 rationale: Clearing a kill re-activates nothing, so what piled up behind it must not start an agent either.
 origin:
   kind: agent
@@ -52,18 +52,28 @@ semantic_inventory:
       end: 406
     subjects:
       - orchestration.asleep
+  - claim_key: CLAIM-7200CACCF8598A5D
+    claim_text: an agent that runs is stopped once agents are known to be switched off or its permissions no longer to be enforced with SpiceDB, and its wake ends as failed for that
+    role: descriptive
+    status: missing
+    span:
+      start: 408
+      end: 573
+    subjects:
+      - orchestration.asleep
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 152c192b26e0d2e96b0940d37a9dc834a334a63e464cec5c0d810956c1202df8
+semantic_source_hash: 693b60a7a5e41aa41f0ef459a28e5e549f499085ac00541f919232e26c4c2dc6
 logic_claims:
   - CLAIM-59416EC045080688
   - CLAIM-C9F8280A137FAE33
   - CLAIM-6D4B564B3E8766B3
   - CLAIM-1468E10092A3A979
+  - CLAIM-7200CACCF8598A5D
 id: REQ-orchestration-asleep
 type: req
 ---
-No agent is woken while agents are switched off, the core doesn't enforce agents' permissions with SpiceDB, a kill stands over the agent or its fief isn't active, nor while any of these isn't known; this is asked before a wake is recorded and again before it starts; while one of them holds, scheduled wakes are skipped and events go with the next wake without causing one; while one isn't known, both wait.
+No agent is woken while agents are switched off, the core doesn't enforce agents' permissions with SpiceDB, a kill stands over the agent or its fief isn't active, nor while any of these isn't known; this is asked before a wake is recorded and again before it starts; while one of them holds, scheduled wakes are skipped and events go with the next wake without causing one; while one isn't known, both wait; an agent that runs is stopped once agents are known to be switched off or its permissions no longer to be enforced with SpiceDB, and its wake ends as failed for that.
 
 ## Context
 

@@ -1287,3 +1287,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-99d494252fe7
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-stop-test-testnewschedulekeepsthewakethatwaits
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:09:48.223Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cea2b85cf689

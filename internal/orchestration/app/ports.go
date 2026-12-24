@@ -25,6 +25,8 @@ var (
 	// ErrNotKnown reports that whether an agent may be woken isn't known. Nothing was
 	// woken, and it is looked at again.
 	ErrNotKnown = errors.New("whether the agent may be woken isn't known")
+	// ErrWakeStopped is how a runner refuses to start a wake that was stopped.
+	ErrWakeStopped = errors.New("the wake was stopped")
 	// ErrInvalidSetup reports a service built without what it needs.
 	ErrInvalidSetup = errors.New("orchestration lacks what it needs")
 )
@@ -45,7 +47,7 @@ type Wake struct {
 	Due   time.Time
 	State orchestration.WakeState
 	// Failure is why a failed wake failed, and Block what was in the way of one that
-	// never started for it.
+	// never started, or was stopped, for it.
 	Failure orchestration.Failure
 	Block   orchestration.Block
 	// Overdue is when an open wake should have gone on to its next state.
@@ -53,7 +55,11 @@ type Wake struct {
 	// Recorded, Started and Ended are when it got to each state, zero for one it
 	// hasn't been in.
 	Recorded, Started, Ended time.Time
-	// Events are what the agent is told of in it, oldest first.
+	// StopSince is since when a running wake is to be stopped, zero for one that isn't,
+	// and StopFor the block it is stopped for, empty for one whose time was up.
+	StopSince time.Time
+	StopFor   orchestration.Block
+	// Events are what the agent is told of in it, oldest first, MaxEventsPerWake at most.
 	Events []orchestration.Event
 }
 
@@ -77,6 +83,9 @@ type Followed struct {
 	EventWakes *int
 	// Through is until when scheduled wakes are dealt with, zero until the fief began.
 	Through time.Time
+	// Owed is when a scheduled wake was due that waited while the owner changed the
+	// schedule, zero when none does.
+	Owed time.Time
 }
 
 // End is how a wake ends.
@@ -107,8 +116,9 @@ type FiefStore interface {
 	// Begin stores that the fief's agent can be woken since at, with nothing due before.
 	Begin(ctx context.Context, fief fiefs.ID, at time.Time) error
 	// SetSchedule and SetEventWakes store what the owner set, and PassDue until when
-	// scheduled wakes are dealt with, which changes nothing of a fief that hasn't begun.
-	SetSchedule(ctx context.Context, fief fiefs.ID, s orchestration.Schedule) error
+	// scheduled wakes are dealt with, an owed one too, which changes nothing of a fief that
+	// hasn't begun. Owed is the wake still owed under the last schedule, zero for none.
+	SetSchedule(ctx context.Context, fief fiefs.ID, s orchestration.Schedule, owed time.Time) error
 	SetEventWakes(ctx context.Context, fief fiefs.ID, eventWakes int) error
 	PassDue(ctx context.Context, fief fiefs.ID, through time.Time) error
 }
@@ -118,7 +128,7 @@ type EventStore interface {
 	// AddEvent stores an event of a fief that is followed, and says whether it wasn't
 	// stored before.
 	AddEvent(ctx context.Context, e orchestration.Event, at time.Time) (bool, error)
-	// Untaken returns the fief's events that no wake has taken, oldest first.
+	// Untaken returns the fief's events that wait for a wake or are held, oldest first.
 	Untaken(ctx context.Context, fief fiefs.ID) ([]StoredEvent, error)
 	// Hold holds the events.
 	Hold(ctx context.Context, ids []EventID) error
@@ -128,14 +138,18 @@ type EventStore interface {
 type WakeStore interface {
 	// Record stores a new wake, which takes the events, and returns its ID.
 	Record(ctx context.Context, w *Wake, events []EventID) (WakeID, error)
-	// Start moves a recorded wake to running, and says whether it did: one of several
-	// callers.
+	// Start moves a recorded wake that isn't overdue at `at` to running, and says whether it
+	// did: one of several callers.
 	Start(ctx context.Context, id WakeID, at, overdue time.Time) (bool, error)
 	// Postpone moves when a recorded wake is overdue, and says whether it did: false
 	// for one that has started or ended.
 	Postpone(ctx context.Context, id WakeID, overdue time.Time) (bool, error)
+	// AskStop stores that a running wake is to be stopped, and what for the first time, and
+	// says whether to ask for it: not when that was done after before.
+	AskStop(ctx context.Context, id WakeID, block orchestration.Block, at, before time.Time) (bool, error)
 	// EndWake ends a wake that is in state was, and says whether it did. The events of
-	// one that isn't done are held, for the next wake.
+	// one that isn't done are held, for the next wake, or set aside once
+	// orchestration.MaxFailedTellings wakes failed with them (orchestration.BlamesEvents).
 	EndWake(ctx context.Context, id WakeID, was orchestration.WakeState, end End, at time.Time) (bool, error)
 	// Wake returns a wake, or ErrUnknownWake.
 	Wake(ctx context.Context, id WakeID) (Wake, error)
@@ -189,22 +203,39 @@ type TradingCalendar interface {
 	Sessions(ctx context.Context, fief fiefs.ID, from, until time.Time) (orchestration.Calendar, error)
 }
 
-// Runner really wakes agents.
+// Runner really wakes agents. That a fief never has two agents awake, and that one stops
+// when it has to, rests on what an implementation keeps to (runnertest breaks each):
+//
+//   - A stopped wake never starts. Stop is final: a Run of the same wake after it, on any
+//     replica and after any restart, starts nothing and fails with ErrWakeStopped. A core
+//     that was paused between moving a wake to running and calling Run would otherwise
+//     start an agent for a wake that ended long ago, beside the next one.
+//   - Stop stops the wake it is given, by its ID, and no other of the same fief. One that
+//     comes late, from a replica that was paused, would otherwise stop the next wake.
+//   - Run returns soon after its context ends, whatever the agent does. It ends when the
+//     wake's time is up or the core shuts down. A Run that doesn't return holds one of the
+//     few places for awake agents, on that replica, for good.
+//   - The core gives its jobs longer than Limits.Stop, plus the time to store the end, to
+//     finish when it shuts down (its grace period, not the runner's own). A core killed
+//     before that leaves the wake running until it is overdue, and the fief waits.
 type Runner interface {
 	// Run wakes the agent with what w says and returns once the agent has ended the
-	// wake, or with an error once ctx ends.
+	// wake, with nil only if it did so itself. Else, as when it was stopped or once ctx
+	// ends, it returns an error.
 	Run(ctx context.Context, w *Wake) error
 	// Stop returns once nothing of the wake runs any more, also on another replica or
 	// left by one that crashed, and nothing of it can start. For a wake that doesn't
-	// run it just succeeds.
+	// run it just succeeds. When it can't make sure of that it fails, and is asked again.
 	Stop(ctx context.Context, w *Wake) error
 }
 
 // Queue asks for work on any replica, in the transaction the context carries: it is
 // asked for exactly when what it is about is stored.
 type Queue interface {
-	// Consider asks for Wakes.Consider.
+	// Consider asks for Wakes.Consider, unless a look at the fief waits already.
 	Consider(ctx context.Context, fief fiefs.ID) error
+	// Stop asks for Wakes.Stop, which may take long, apart from the looks.
+	Stop(ctx context.Context, id WakeID) error
 	// Run asks for Wakes.Run.
 	Run(ctx context.Context, id WakeID) error
 }

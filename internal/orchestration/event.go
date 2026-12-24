@@ -1,6 +1,8 @@
 package orchestration
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"errors"
 	"fmt"
 	"strings"
@@ -8,8 +10,11 @@ import (
 	"github.com/arkadiuss/openfief/internal/fiefs"
 )
 
+// MaxRefLen is how many bytes an event's reference has at most.
+const MaxRefLen = 256
+
 // ErrInvalidEvent reports an event that names no fief, no known kind or not what
-// happened.
+// happened, or names it by what isn't a plain ID.
 var ErrInvalidEvent = errors.New("invalid event")
 
 // EventKind is what happened that a fief's agent is told of (D-260's table).
@@ -57,8 +62,26 @@ type Event struct {
 	Fief fiefs.ID
 	Kind EventKind
 	// Ref is the ID of what happened in the context it happened in, such as a fill's
-	// execution ID or an approval's: never an amount, a text or a secret (GR-12).
+	// execution ID or an approval's: never an amount, a text or a secret (GR-12). It has
+	// at most MaxRefLen bytes, all printable ASCII and no space. RefOf makes one of an ID
+	// from outside, such as a broker's.
 	Ref string
+}
+
+// RefOf returns the reference that names id: id itself if it can be one, else its hash,
+// which is the same each time. So no ID a broker makes up keeps a sender from telling of
+// what it names.
+func RefOf(id string) string {
+	if id == "" || plainRef(id) {
+		return id
+	}
+	sum := sha256.Sum256([]byte(id))
+	return "sha256:" + hex.EncodeToString(sum[:])
+}
+
+// plainRef says whether ref is one that can be stored and shown as it is.
+func plainRef(ref string) bool {
+	return len(ref) <= MaxRefLen && !strings.ContainsFunc(ref, func(r rune) bool { return r <= ' ' || r > '~' })
 }
 
 // Check fails with ErrInvalidEvent for an event that can't be told.
@@ -70,6 +93,8 @@ func (e Event) Check() error {
 		return fmt.Errorf("%w: no such kind", ErrInvalidEvent)
 	case strings.TrimSpace(e.Ref) == "":
 		return fmt.Errorf("%w: it doesn't say what happened", ErrInvalidEvent)
+	case !plainRef(e.Ref):
+		return fmt.Errorf("%w: its reference isn't a plain ID", ErrInvalidEvent)
 	}
 	return nil
 }

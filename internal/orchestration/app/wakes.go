@@ -52,6 +52,12 @@ func New(s *Setup) (*Wakes, error) {
 // Receive takes in an event, in the transaction ctx carries if it does, so that an
 // event is kept exactly when what it tells of is. One that was taken in before
 // changes nothing.
+//
+// It fails with orchestration.ErrInvalidEvent before it touches the database, so the
+// sender's transaction is still good: the sender logs the error and goes on with its own
+// change, which matters more than the agent being told of it. A sender names what has an
+// ID from outside with orchestration.RefOf, and then that error is only ever a bug of its
+// own. Any other error means that the event isn't stored, and the sender fails with it.
 func (s *Wakes) Receive(ctx context.Context, e orchestration.Event) error {
 	if err := e.Check(); err != nil {
 		return fmt.Errorf("receiving an event: %w", err)
@@ -69,9 +75,10 @@ func (s *Wakes) Receive(ctx context.Context, e orchestration.Event) error {
 	})
 }
 
-// Tick considers every fief whose agent may have to wake, and every one with a wake
-// that hasn't ended. It is run every minute or so, on any number of replicas. A fief
-// that fails keeps none of the others back.
+// Tick asks for a look (Consider) at every fief whose agent may have to wake, and at every
+// one with a wake that hasn't ended. It is run every minute or so, on any number of
+// replicas. Each look is a job of its own, so a fief that fails, or takes long, keeps none
+// of the others back.
 func (s *Wakes) Tick(ctx context.Context) error {
 	open, openErr := s.Store.WithOpenWake(ctx)
 	followable, listErr := s.Fiefs.Followable(ctx)
@@ -80,7 +87,7 @@ func (s *Wakes) Tick(ctx context.Context) error {
 	ids = slices.Compact(ids)
 	errs := append(make([]error, 0, len(ids)+2), openErr, listErr) //nolint:mnd // the two lists' errors
 	for _, id := range ids {
-		errs = append(errs, s.Consider(ctx, id))
+		errs = append(errs, s.inTx(ctx, "asking for a look at a fief", func(ctx context.Context) error { return s.Queue.Consider(ctx, id) }))
 	}
 	if err := errors.Join(errs...); err != nil {
 		return fmt.Errorf("looking for agents to wake: %w", err)
@@ -88,14 +95,21 @@ func (s *Wakes) Tick(ctx context.Context) error {
 	return nil
 }
 
-// Consider looks at one fief: it ends a wake whose core crashed, then records a wake
-// if one is called for (orchestration.Decide), which Run then starts. While something
-// isn't known it wakes nobody, changes nothing and fails with what it was.
+// Consider looks at one fief: it has a wake stopped whose core crashed, then records a
+// wake if one is called for (orchestration.Decide), which Run then starts, or has the one
+// that runs stopped. While something isn't known it wakes nobody, changes nothing and
+// fails with what it was.
 func (s *Wakes) Consider(ctx context.Context, fief fiefs.ID) error {
 	if err := s.recover(ctx, fief); err != nil {
 		return err
 	}
 	now := s.Now()
+	// What came before the question: an event that comes after the answer isn't held for it,
+	// since the switch may be on again by then.
+	before, err := s.Store.Untaken(ctx, fief)
+	if err != nil {
+		return fmt.Errorf("considering a fief: %w", err)
+	}
 	view, authority, unknown := s.authority(ctx, fief)
 	if authority.Readiness() == orchestration.BlockUnknown {
 		return fmt.Errorf("considering a fief: %w", errors.Join(ErrNotKnown, unknown))
@@ -111,13 +125,13 @@ func (s *Wakes) Consider(ctx context.Context, fief fiefs.ID) error {
 		situation.Due, calendarErr = s.due(ctx, &seen, view, now)
 	}
 	err = s.inTx(ctx, "considering a fief", func(ctx context.Context) error {
-		return s.decide(ctx, &seen, view.Agent, &situation, now)
+		return s.decide(ctx, &look{seen: &seen, before: before, agent: view.Agent, situation: &situation, now: now})
 	})
 	return errors.Join(err, calendarErr)
 }
 
 // Run runs a recorded wake to its end, and returns it as it ended. A wake that
-// another caller runs, or that has ended, is left alone. The error of an agent that
+// another caller runs, or that has ended or is overdue, is left alone. The error of an agent that
 // failed comes back beside the wake it ended: only an error with no ended wake is one
 // to try again.
 func (s *Wakes) Run(ctx context.Context, id WakeID) (Wake, error) {
@@ -145,45 +159,137 @@ func (s *Wakes) Run(ctx context.Context, id WakeID) (Wake, error) {
 	if err != nil || !started {
 		return s.reread(ctx, id, err)
 	}
+	// Asked once more: hours may lie between the answer above and here, as on a core that
+	// was paused. An answer that isn't known now ends the wake too, since it runs already.
+	if _, authority, unknown = s.authority(ctx, w.Fief); authority.Readiness() != orchestration.BlockNone {
+		return s.refuse(ctx, &w, authority.Readiness(), unknown)
+	}
 	ranErr := s.Runner.Run(running, &w)
 	return s.finish(ctx, running, &w, ranErr)
 }
 
+// Stop stops a running wake that is to be stopped (Wake.StopSince), and ends it. One that
+// has ended is left alone. While stopping it fails, each look asks for it again.
+func (s *Wakes) Stop(ctx context.Context, id WakeID) error {
+	w, err := s.Store.Wake(ctx, id)
+	if err != nil {
+		return fmt.Errorf("stopping a wake: %w", err)
+	}
+	if w.State != orchestration.WakeRunning {
+		return nil
+	}
+	return s.halt(ctx, &w, howStopped(&w, End{State: orchestration.WakeTimedOut}))
+}
+
+// refuse ends a wake that is running and whose agent wasn't woken yet, for the block, or
+// because the core shuts down, which is why the block isn't known then.
+func (s *Wakes) refuse(ctx context.Context, w *Wake, block orchestration.Block, unknown error) (Wake, error) {
+	how := End{State: orchestration.WakeFailed, Failure: orchestration.FailureBlocked, Block: block}
+	if ctx.Err() != nil {
+		how = End{State: orchestration.WakeFailed, Failure: orchestration.FailureCoreStopped}
+	}
+	after := context.WithoutCancel(ctx)
+	ended, err := s.reread(after, w.ID, s.end(after, w, how))
+	return ended, errors.Join(err, unknown)
+}
+
+// look is one look at a fief: what was read of it before its row is held.
+type look struct {
+	seen *Followed
+	// before are the events there were before the authority was asked about.
+	before    []StoredEvent
+	agent     fiefsapp.AgentID
+	situation *orchestration.Situation
+	now       time.Time
+}
+
 // decide decides on the situation, completed with what the store holds of the fief,
 // and stores the outcome.
-func (s *Wakes) decide(ctx context.Context, seen *Followed, agent fiefsapp.AgentID, situation *orchestration.Situation, now time.Time) error {
-	fief := seen.Fief
+func (s *Wakes) decide(ctx context.Context, l *look) error {
+	fief := l.seen.Fief
 	held, err := s.Store.Lock(ctx, fief)
 	if err != nil {
 		return err //nolint:wrapcheck // inTx says what was being done
 	}
-	if !same(&held, seen) {
+	if !same(&held, l.seen) {
 		// Another replica was here, or the owner changed the schedule, since what is due
 		// was worked out.
 		return s.Queue.Consider(ctx, fief) //nolint:wrapcheck // as above
 	}
-	events, err := s.complete(ctx, fief, situation, now)
+	events, open, err := s.complete(ctx, fief, l.situation, l.now)
 	if err != nil {
 		return err
 	}
-	d, err := orchestration.Decide(situation)
+	d, err := orchestration.Decide(l.situation)
 	if err != nil {
 		return err //nolint:wrapcheck // as above
 	}
-	if err := s.keepDue(ctx, &held, situation, d, now); err != nil {
+	if err := s.keepDue(ctx, &held, l.situation, d, l.now); err != nil {
 		return err
 	}
+	if d.Stop != orchestration.BlockNone && open.State == orchestration.WakeRunning {
+		if err := s.askStop(ctx, open, d.Stop); err != nil {
+			return err
+		}
+	}
+	return s.act(ctx, l, d, events)
+}
+
+// act holds the events or wakes the agent, as was decided.
+func (s *Wakes) act(ctx context.Context, l *look, d orchestration.Decision, events []StoredEvent) error {
 	switch {
 	case d.Hold:
-		return s.Store.Hold(ctx, idsOf(events, func(e *StoredEvent) bool { return !e.Held })) //nolint:wrapcheck // as above
-	case d.Wake == "":
-		return nil
+		return s.Store.Hold(ctx, l.toHold(events)) //nolint:wrapcheck // the caller's inTx says what was being done
+	case d.Wake != "":
+		return s.wake(ctx, l, d.Wake, events)
 	}
-	w := &Wake{Fief: fief, Agent: agent, Cause: d.Wake, State: orchestration.WakeRecorded, Recorded: now, Overdue: s.Limits.Overdue(orchestration.WakeRecorded, now)}
-	if d.Wake == orchestration.CauseSchedule {
-		w.Due = situation.Due
+	return nil
+}
+
+// wake records a wake of the cause with the events it takes, and holds the others.
+func (s *Wakes) wake(ctx context.Context, l *look, cause orchestration.Cause, events []StoredEvent) error {
+	w := &Wake{
+		Fief: l.seen.Fief, Agent: l.agent, Cause: cause, State: orchestration.WakeRecorded,
+		Recorded: l.now, Overdue: s.Limits.Overdue(orchestration.WakeRecorded, l.now),
 	}
-	return s.record(ctx, w, idsOf(events, func(*StoredEvent) bool { return true }))
+	if cause == orchestration.CauseSchedule {
+		w.Due = l.situation.Due
+	}
+	told, rest := takenBy(events)
+	if err := s.record(ctx, w, told); err != nil {
+		return err
+	}
+	return s.Store.Hold(ctx, rest) //nolint:wrapcheck // the caller's inTx says what was being done
+}
+
+// toHold returns the waiting events that are held. While the agent can't be woken those
+// are the ones there were before that was asked: a later one waits for the next look.
+func (l *look) toHold(events []StoredEvent) []EventID {
+	blocked := l.situation.Authority.Readiness() != orchestration.BlockNone
+	return idsOf(events, func(e *StoredEvent) bool {
+		return !e.Held && (!blocked || slices.ContainsFunc(l.before, func(b StoredEvent) bool { return b.ID == e.ID }))
+	})
+}
+
+// takenBy returns the events the next wake takes and those it leaves to be held. It takes up
+// to orchestration.MaxEventsPerWake: the owner's feedback first, then those that wait, then
+// the held ones, each from the oldest. The rest is held, so that a flood is one wake and not several, but for feedback,
+// which has its own wake.
+func takenBy(events []StoredEvent) ([]EventID, []EventID) { //nolint:gocritic // the comment names them
+	rank := func(e *StoredEvent) int {
+		switch {
+		case e.Event.Kind == orchestration.EventOwnerFeedback:
+			return 0
+		case !e.Held:
+			return 1
+		}
+		return 2 //nolint:mnd // the last rank
+	}
+	ordered := slices.Clone(events)
+	slices.SortStableFunc(ordered, func(a, b StoredEvent) int { return rank(&a) - rank(&b) })
+	n := min(len(ordered), orchestration.MaxEventsPerWake)
+	return idsOf(ordered[:n], func(*StoredEvent) bool { return true }),
+		idsOf(ordered[n:], func(e *StoredEvent) bool { return rank(e) == 1 })
 }
 
 // keepDue stores until when the fief's scheduled wakes are dealt with: from now on for one
@@ -199,27 +305,27 @@ func (s *Wakes) keepDue(ctx context.Context, held *Followed, situation *orchestr
 }
 
 // complete adds what the store holds of the fief to the situation, and returns the
-// events no wake has taken.
-func (s *Wakes) complete(ctx context.Context, fief fiefs.ID, situation *orchestration.Situation, now time.Time) ([]StoredEvent, error) {
+// events no wake has taken and the wake that hasn't ended, nil for none.
+func (s *Wakes) complete(ctx context.Context, fief fiefs.ID, situation *orchestration.Situation, now time.Time) ([]StoredEvent, *Wake, error) {
 	open, err := s.Store.OpenWake(ctx, fief)
 	if err != nil {
-		return nil, err //nolint:wrapcheck // the caller's inTx says what was being done
+		return nil, nil, err //nolint:wrapcheck // the caller's inTx says what was being done
 	}
 	situation.Running = open != nil
 	day := orchestration.DayOf(now, s.Location)
 	if situation.EventWakes, err = s.Store.CappedWakes(ctx, fief, day); err != nil {
-		return nil, err //nolint:wrapcheck // as above
+		return nil, nil, err //nolint:wrapcheck // as above
 	}
 	events, err := s.Store.Untaken(ctx, fief)
 	if err != nil {
-		return nil, err //nolint:wrapcheck // as above
+		return nil, nil, err //nolint:wrapcheck // as above
 	}
 	for i := range events {
 		if !events[i].Held {
 			situation.Waiting = append(situation.Waiting, events[i].Event.Kind)
 		}
 	}
-	return events, nil
+	return events, open, nil
 }
 
 // record stores the wake with the events it takes and asks for it to be run.
@@ -236,15 +342,15 @@ func (s *Wakes) record(ctx context.Context, w *Wake, events []EventID) error {
 }
 
 // recover goes on with a wake of the fief that is overdue: it asks again for one that
-// never started, and stops and ends one still running after its time, whose core
-// crashed.
+// never started, and has one stopped that still runs after its time, whose core
+// crashed. It also asks again for a stop that hasn't ended its wake yet.
 func (s *Wakes) recover(ctx context.Context, fief fiefs.ID) error {
 	w, err := s.Store.OpenWake(ctx, fief)
 	if err != nil {
 		return fmt.Errorf("looking for an overdue wake: %w", err)
 	}
 	now := s.Now()
-	if w == nil || !now.After(w.Overdue) {
+	if w == nil || (!now.After(w.Overdue) && w.StopSince.IsZero()) {
 		return nil
 	}
 	if w.State == orchestration.WakeRecorded {
@@ -256,10 +362,30 @@ func (s *Wakes) recover(ctx context.Context, fief fiefs.ID) error {
 			return s.Queue.Run(ctx, w.ID)
 		})
 	}
-	return s.stop(ctx, w, End{State: orchestration.WakeTimedOut})
+	return s.inTx(ctx, "having a wake stopped", func(ctx context.Context) error { return s.askStop(ctx, w, orchestration.BlockNone) })
 }
 
-// start moves the wake to running, unless another caller did.
+// askStop has the running wake stopped for the block, or for its time with BlockNone, in a
+// job of its own: one that hangs keeps no other fief waiting. A stop that was asked for
+// lately is left to finish.
+func (s *Wakes) askStop(ctx context.Context, w *Wake, block orchestration.Block) error {
+	now := s.Now()
+	asked, err := s.Store.AskStop(ctx, w.ID, block, now, now.Add(-s.Limits.Stop))
+	if err != nil || !asked {
+		return err //nolint:wrapcheck // the caller's inTx says what was being done
+	}
+	return s.Queue.Stop(ctx, w.ID) //nolint:wrapcheck // as above
+}
+
+// howStopped returns how the wake ends that was stopped for a block, how for another.
+func howStopped(w *Wake, how End) End {
+	if w.StopFor == orchestration.BlockNone {
+		return how
+	}
+	return End{State: orchestration.WakeFailed, Failure: orchestration.FailureBlocked, Block: w.StopFor}
+}
+
+// start moves the wake to running, unless another caller did or it is overdue.
 func (s *Wakes) start(ctx context.Context, w *Wake) (bool, error) {
 	now, started := s.Now(), false
 	overdue := s.Limits.Overdue(orchestration.WakeRunning, now)
@@ -283,6 +409,11 @@ func (s *Wakes) finish(ctx, running context.Context, w *Wake, ranErr error) (Wak
 	if ranErr == nil {
 		return s.reread(after, w.ID, s.end(after, w, End{State: orchestration.WakeDone}))
 	}
+	// Another replica may have had it stopped, and even ended it.
+	now, readErr := s.Store.Wake(after, w.ID)
+	if readErr != nil || now.State.Ended() {
+		return now, errors.Join(readErr, fmt.Errorf("the agent's wake: %w", ranErr))
+	}
 	how := End{State: orchestration.WakeFailed, Failure: orchestration.FailureAgent}
 	switch {
 	case ctx.Err() != nil:
@@ -290,17 +421,17 @@ func (s *Wakes) finish(ctx, running context.Context, w *Wake, ranErr error) (Wak
 	case running.Err() != nil:
 		how = End{State: orchestration.WakeTimedOut}
 	}
-	if err := s.stop(after, w, how); err != nil {
+	if err := s.halt(after, w, howStopped(&now, how)); err != nil {
 		return *w, err
 	}
 	ended, err := s.Store.Wake(after, w.ID)
 	return ended, errors.Join(err, fmt.Errorf("the agent's wake: %w", ranErr))
 }
 
-// stop makes sure that nothing of the running wake runs any more, and then ends it.
+// halt makes sure that nothing of the running wake runs any more, and then ends it.
 // While that fails the wake stays open, so no second one starts beside it, and it is
-// tried again once it is overdue.
-func (s *Wakes) stop(ctx context.Context, w *Wake, how End) error {
+// tried again: once it is overdue, or at the next look if it was asked for.
+func (s *Wakes) halt(ctx context.Context, w *Wake, how End) error {
 	stopping, cancel := context.WithTimeout(ctx, s.Limits.Stop)
 	defer cancel()
 	if err := s.Runner.Stop(stopping, w); err != nil {
@@ -383,8 +514,8 @@ func (s *Wakes) authority(ctx context.Context, fief fiefs.ID) (FiefView, orchest
 	return view, a, errors.Join(errs...)
 }
 
-// due returns when the latest scheduled wake that isn't dealt with was due, zero when
-// none is.
+// due returns when the latest scheduled wake that isn't dealt with was due, also under the
+// schedule before the owner's last change, zero when none is.
 func (s *Wakes) due(ctx context.Context, f *Followed, view FiefView, now time.Time) (time.Time, error) {
 	schedule, err := s.scheduleOf(f, view, now)
 	if err != nil {
@@ -394,9 +525,12 @@ func (s *Wakes) due(ctx context.Context, f *Followed, view FiefView, now time.Ti
 	if err != nil {
 		return time.Time{}, fmt.Errorf("whether a scheduled wake is due: %w", err)
 	}
-	at, _, err := schedule.LastDue(f.Through, now, cal)
+	at, found, err := schedule.LastDue(f.Through, now, cal)
 	if err != nil {
 		return time.Time{}, fmt.Errorf("whether a scheduled wake is due: %w", err)
+	}
+	if !found {
+		return f.Owed, nil
 	}
 	return at, nil
 }
@@ -449,7 +583,7 @@ func same(a, b *Followed) bool {
 	if (a.Schedule == nil) != (b.Schedule == nil) || (a.Schedule != nil && *a.Schedule != *b.Schedule) {
 		return false
 	}
-	return a.Through.Equal(b.Through) && capOf(a) == capOf(b)
+	return a.Through.Equal(b.Through) && a.Owed.Equal(b.Owed) && capOf(a) == capOf(b)
 }
 
 // idsOf returns the IDs of the events that pick picks.

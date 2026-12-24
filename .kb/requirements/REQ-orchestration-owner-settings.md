@@ -6,7 +6,7 @@ tags:
   - control-plane
   - decision:D-211
   - decision:D-260
-semantic_text: Only the owner, in a session of theirs, sets a fief's wake schedule and its cap on event wakes; a new schedule wakes nobody for a time that has passed; each change is written to the audit log in the transaction that stores it.
+semantic_text: Only the owner, in a session of theirs, sets a fief's wake schedule and its cap on event wakes; a new schedule wakes nobody for a time that has passed, but keeps a wake that was due under the last one and still waits; each change is written to the audit log in the transaction that stores it.
 rationale: The schedule and the cap decide what an agent spends and how often it acts, and neither gives it more authority.
 origin:
   kind: agent
@@ -22,13 +22,13 @@ semantic_inventory:
       end: 94
     subjects:
       - orchestration.owner_settings
-  - claim_key: CLAIM-8F29825032E7BE6B
-    claim_text: a new schedule wakes nobody for a time that has passed
+  - claim_key: CLAIM-3E63FB032253ED18
+    claim_text: a new schedule wakes nobody for a time that has passed, but keeps a wake that was due under the last one and still waits
     role: descriptive
     status: missing
     span:
       start: 96
-      end: 150
+      end: 216
     subjects:
       - orchestration.owner_settings
   - claim_key: CLAIM-A0EA9753AC879A22
@@ -36,21 +36,21 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 152
-      end: 225
+      start: 218
+      end: 291
     subjects:
       - orchestration.owner_settings
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: ef8d6f4eb79d37a9c560fba4b8185b424681bbcb62f59d0d9c571affe0bb7683
+semantic_source_hash: 94671f8b6b25d685bee10cff756dadfef47ebfd3a0d612c414554a55e03fc5f6
 logic_claims:
   - CLAIM-663AA018AE28B1C3
-  - CLAIM-8F29825032E7BE6B
+  - CLAIM-3E63FB032253ED18
   - CLAIM-A0EA9753AC879A22
 id: REQ-orchestration-owner-settings
 type: req
 ---
-Only the owner, in a session of theirs, sets a fief's wake schedule and its cap on event wakes; a new schedule wakes nobody for a time that has passed; each change is written to the audit log in the transaction that stores it.
+Only the owner, in a session of theirs, sets a fief's wake schedule and its cap on event wakes; a new schedule wakes nobody for a time that has passed, but keeps a wake that was due under the last one and still waits; each change is written to the audit log in the transaction that stores it.
 
 ## Context
 

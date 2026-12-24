@@ -1399,3 +1399,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7e65d7149184
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-decide-test-testrefofalwayspasses
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T19:03:50.450Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5c8082d6924

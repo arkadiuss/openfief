@@ -164,5 +164,25 @@ type Day struct {
 // DayOf returns the day that now is in, in loc, the owner's time zone.
 func DayOf(now time.Time, loc *time.Location) Day {
 	t := now.In(loc)
-	return Day{Begins: time.Date(t.Year(), t.Month(), t.Day(), 0, 0, 0, 0, loc), Ends: time.Date(t.Year(), t.Month(), t.Day()+1, 0, 0, 0, 0, loc)}
+	return Day{Begins: beginOf(t.Year(), t.Month(), t.Day(), loc), Ends: beginOf(t.Year(), t.Month(), t.Day()+1, loc)}
+}
+
+// beginOf returns the first moment of a day in loc. That isn't always midnight, nor the
+// one midnight time.Date picks: some zones change their clocks then, so a day may begin at
+// 01:00, or have midnight twice.
+func beginOf(year int, month time.Month, day int, loc *time.Location) time.Time {
+	const before = 12 * time.Hour
+	wall := time.Date(year, month, day, 0, 0, 0, 0, time.UTC)
+	picked := time.Date(year, month, day, 0, 0, 0, 0, loc)
+	// Midnight as the clocks of the day before have it, which is the first there is.
+	_, offset := picked.Add(-before).Zone()
+	first := wall.Add(-time.Duration(offset) * time.Second).In(loc)
+	if first.Hour() == 0 && first.Minute() == 0 && first.Day() == wall.Day() {
+		return first
+	}
+	// The clocks changed since: the day begins with the change if that skipped midnight.
+	if changed, _ := first.ZoneBounds(); !changed.IsZero() && changed.Day() == wall.Day() {
+		return changed
+	}
+	return picked
 }

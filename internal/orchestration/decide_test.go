@@ -2,6 +2,7 @@ package orchestration_test
 
 import (
 	"errors"
+	"strings"
 	"testing"
 	"time"
 
@@ -60,7 +61,8 @@ func TestReadiness(t *testing.T) {
 
 func TestDecide(t *testing.T) {
 	t.Parallel()
-	killed, unknown := ready(), ready()
+	killed, unknown, off, grants := ready(), ready(), ready(), ready()
+	off.AgentsOn, grants.Permitted = orchestration.No, orchestration.No
 	killed.Killed, unknown.AgentsOn = orchestration.Yes, orchestration.Unknown
 	due := time.Date(2026, 11, 9, 16, 0, 0, 0, time.UTC)
 	fill, feedback, breach := orchestration.EventFill, orchestration.EventOwnerFeedback, orchestration.EventLeaseBreach
@@ -86,6 +88,10 @@ func TestDecide(t *testing.T) {
 		{"while the agent runs", situation{Authority: ready(), Cap: 3, Running: true, Due: due, Waiting: kinds{fill, feedback}}, decision{}},
 		{"under a kill", situation{Authority: killed, Cap: 3, Waiting: kinds{fill, feedback}}, decision{Hold: true, PassDue: true}},
 		{"under a kill while the agent runs", situation{Authority: killed, Cap: 3, Running: true, Waiting: kinds{fill}}, decision{Hold: true, PassDue: true}},
+		{"switched off while the agent runs", situation{Authority: off, Cap: 3, Running: true, Waiting: kinds{fill}}, decision{Hold: true, PassDue: true, Stop: orchestration.BlockAgentsOff}},
+		{"without SpiceDB while the agent runs", situation{Authority: grants, Cap: 3, Running: true}, decision{PassDue: true, Stop: orchestration.BlockNoPermissions}},
+		{"switched off while no agent runs", situation{Authority: off, Cap: 3}, decision{PassDue: true}},
+		{"while the switch isn't known and the agent runs", situation{Authority: unknown, Cap: 3, Running: true}, decision{}},
 		{"while the switch isn't known", situation{Authority: unknown, Cap: 3, Due: due, Waiting: kinds{feedback}}, decision{}},
 	}
 	for _, tt := range tests {
@@ -108,9 +114,13 @@ func TestDecide(t *testing.T) {
 func TestEventCheck(t *testing.T) {
 	t.Parallel()
 	for name, e := range map[string]orchestration.Event{
-		"no fief":      {Kind: orchestration.EventFill, Ref: "exec-1"},
-		"no such kind": {Fief: "fief-1", Kind: "rumor", Ref: "exec-1"},
-		"no reference": {Fief: "fief-1", Kind: orchestration.EventFill, Ref: " "},
+		"no fief":            {Kind: orchestration.EventFill, Ref: "exec-1"},
+		"no such kind":       {Fief: "fief-1", Kind: "rumor", Ref: "exec-1"},
+		"a long reference":   {Fief: "fief-1", Kind: orchestration.EventFill, Ref: strings.Repeat("x", orchestration.MaxRefLen+1)},
+		"a zero byte in it":  {Fief: "fief-1", Kind: orchestration.EventFill, Ref: "exec\x001"},
+		"a space in it":      {Fief: "fief-1", Kind: orchestration.EventFill, Ref: "exec 1"},
+		"a letter not ASCII": {Fief: "fief-1", Kind: orchestration.EventFill, Ref: "exec-ż"},
+		"no reference":       {Fief: "fief-1", Kind: orchestration.EventFill, Ref: " "},
 	} {
 		if err := e.Check(); !errors.Is(err, orchestration.ErrInvalidEvent) {
 			t.Errorf("%s: %v, want ErrInvalidEvent", name, err)
@@ -119,6 +129,46 @@ func TestEventCheck(t *testing.T) {
 	for _, k := range []orchestration.EventKind{orchestration.EventFill, orchestration.EventKill, orchestration.EventLeaseBreach} {
 		if err := (orchestration.Event{Fief: "fief-1", Kind: k, Ref: "1"}).Check(); err != nil {
 			t.Errorf("%s: %v", k, err)
+		}
+	}
+}
+
+// TestRefOfAlwaysPasses checks that whatever ID a broker makes up has a reference, its own
+// if it can, and another for another ID.
+func TestRefOfAlwaysPasses(t *testing.T) {
+	t.Parallel()
+	longest := strings.Repeat("x", orchestration.MaxRefLen)
+	seen := map[string]bool{}
+	for _, id := range []string{"exec-1", longest, longest + "x", longest + "y", "exec 1", "exec\x001", "\xff", " "} {
+		ref := orchestration.RefOf(id)
+		if err := (orchestration.Event{Fief: "fief-1", Kind: orchestration.EventFill, Ref: ref}).Check(); err != nil {
+			t.Errorf("%q: %v", id, err)
+		}
+		if seen[ref] || ref != orchestration.RefOf(id) {
+			t.Errorf("%q has the reference of another ID, or not always the same", id)
+		}
+		seen[ref] = true
+	}
+	if orchestration.RefOf("exec-1") != "exec-1" || orchestration.RefOf(longest) != longest {
+		t.Error("an ID that is a reference itself was changed")
+	}
+}
+
+func TestBlamesEvents(t *testing.T) {
+	t.Parallel()
+	for _, tt := range []struct {
+		state   orchestration.WakeState
+		failure orchestration.Failure
+		want    bool
+	}{
+		{orchestration.WakeFailed, orchestration.FailureAgent, true},
+		{orchestration.WakeTimedOut, "", true},
+		{orchestration.WakeFailed, orchestration.FailureBlocked, false},
+		{orchestration.WakeFailed, orchestration.FailureCoreStopped, false},
+		{orchestration.WakeDone, "", false},
+	} {
+		if got := orchestration.BlamesEvents(tt.state, tt.failure); got != tt.want {
+			t.Errorf("%s %s: %t", tt.state, tt.failure, got)
 		}
 	}
 }

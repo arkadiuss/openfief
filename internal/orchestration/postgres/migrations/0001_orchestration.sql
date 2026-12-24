@@ -13,6 +13,8 @@ CREATE TABLE orchestration.fief (
     -- When its agent could first be woken, and until when its scheduled wakes are dealt with.
     began_at     timestamptz,
     due_through  timestamptz,
+    -- When a scheduled wake was due that waited when the owner changed the schedule, which it no longer follows from.
+    owed_at      timestamptz,
     CONSTRAINT fief_weekly_has_weekday CHECK ((cadence IS NOT DISTINCT FROM 'weekly') = (weekday IS NOT NULL)),
     CONSTRAINT fief_begun_whole CHECK ((began_at IS NULL) = (due_through IS NULL))
 );
@@ -23,13 +25,16 @@ CREATE TABLE orchestration.event (
     fief_id  text NOT NULL REFERENCES orchestration.fief (fief_id),
     kind     text NOT NULL CHECK (kind IN ('price_trigger', 'news_trigger', 'fill', 'approval_decided', 'policy_denied', 'owner_feedback', 'lease_breach', 'kill')),
     -- The ID of what happened, in the context it happened in.
-    ref      text NOT NULL CHECK (ref <> ''),
-    -- waiting may cause a wake, held goes with the next one and causes none, taken went with one.
-    state       text NOT NULL DEFAULT 'waiting' CHECK (state IN ('waiting', 'held', 'taken')),
+    ref      text NOT NULL CHECK (ref <> '' AND octet_length(ref) <= 256),
+    -- waiting may cause a wake, held goes with the next one and causes none, taken went with one, and set_aside goes
+    -- with none any more, after too many of the wakes that told the agent of it failed.
+    state       text NOT NULL DEFAULT 'waiting' CHECK (state IN ('waiting', 'held', 'taken', 'set_aside')),
+    -- How many wakes failed that told the agent of it.
+    failed_tellings integer NOT NULL DEFAULT 0 CHECK (failed_tellings >= 0),
     received_at timestamptz NOT NULL,
     CONSTRAINT event_once UNIQUE (fief_id, kind, ref)
 );
-CREATE INDEX event_untaken ON orchestration.event (fief_id) WHERE state <> 'taken';
+CREATE INDEX event_untaken ON orchestration.event (fief_id) WHERE state IN ('waiting', 'held');
 
 -- One row per wake, stored before anything starts.
 CREATE TABLE orchestration.wake (
@@ -40,19 +45,26 @@ CREATE TABLE orchestration.wake (
     -- When a scheduled wake was due.
     due_at   timestamptz,
     state    text NOT NULL CHECK (state IN ('recorded', 'running', 'done', 'failed', 'timed_out')),
-    -- Why it failed, and what was in the way of one that never started for it.
+    -- Why it failed, and what was in the way of one that never started, or was stopped, for it.
     failure  text NOT NULL DEFAULT '' CHECK (failure IN ('', 'blocked', 'agent', 'core_stopped')),
-    block    text NOT NULL DEFAULT '' CHECK (block IN ('', 'agents_off', 'no_permissions', 'kill', 'fief_not_active')),
+    block    text NOT NULL DEFAULT '' CHECK (block IN ('', 'unknown', 'agents_off', 'no_permissions', 'kill', 'fief_not_active')),
     recorded_at timestamptz NOT NULL,
     started_at  timestamptz,
     ended_at    timestamptz,
     -- When an open wake should have gone on: after that any replica starts it again or takes it for lost.
     overdue_at  timestamptz NOT NULL,
+    -- Since when a running one is to be stopped, when that was last asked for, and what for if not its time.
+    stop_since    timestamptz,
+    stop_asked_at timestamptz,
+    stop_block    text NOT NULL DEFAULT '' CHECK (stop_block IN ('', 'agents_off', 'no_permissions', 'kill', 'fief_not_active')),
+    CONSTRAINT wake_stop_whole CHECK ((stop_since IS NULL) = (stop_asked_at IS NULL) AND (stop_since IS NOT NULL OR stop_block = '')
+        AND (stop_since IS NULL OR started_at IS NOT NULL)),
     CONSTRAINT wake_scheduled_was_due CHECK ((cause = 'schedule') = (due_at IS NOT NULL)),
     CONSTRAINT wake_failed_has_reason CHECK ((state = 'failed') = (failure <> '')),
     CONSTRAINT wake_blocked_has_block CHECK ((failure = 'blocked') = (block <> '')),
     CONSTRAINT wake_times CHECK ((state IN ('recorded', 'running')) = (ended_at IS NULL)
-        AND (started_at IS NULL) = (state = 'recorded' OR failure = 'blocked'))
+        AND (state <> 'recorded' OR started_at IS NULL)
+        AND (state = 'recorded' OR failure = 'blocked' OR started_at IS NOT NULL))
 );
 -- One wake at a time per fief, over any number of replicas.
 CREATE UNIQUE INDEX wake_one_open ON orchestration.wake (fief_id) WHERE ended_at IS NULL;

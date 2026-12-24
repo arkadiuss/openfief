@@ -62,15 +62,20 @@ func (s *Store) Begin(ctx context.Context, fief fiefs.ID, at time.Time) error {
 		"UPDATE orchestration.fief SET began_at = $2, due_through = $2 WHERE fief_id = $1 AND began_at IS NULL", string(fief), at)
 }
 
-// SetSchedule stores the schedule the owner set.
-func (s *Store) SetSchedule(ctx context.Context, fief fiefs.ID, schedule orchestration.Schedule) error {
+// SetSchedule stores the schedule the owner set, and the wake still owed under the last
+// one.
+func (s *Store) SetSchedule(ctx context.Context, fief fiefs.ID, schedule orchestration.Schedule, owed time.Time) error {
 	var weekday *int
 	if schedule.Cadence == orchestration.CadenceWeekly {
 		day := int(schedule.Weekday)
 		weekday = &day
 	}
-	return s.exec(ctx, "storing a schedule", "UPDATE orchestration.fief SET cadence = $2, weekday = $3 WHERE fief_id = $1",
-		string(fief), string(schedule.Cadence), weekday)
+	var at *time.Time
+	if !owed.IsZero() {
+		at = &owed
+	}
+	return s.exec(ctx, "storing a schedule", "UPDATE orchestration.fief SET cadence = $2, weekday = $3, owed_at = $4 WHERE fief_id = $1",
+		string(fief), string(schedule.Cadence), weekday, at)
 }
 
 // SetEventWakes stores the cap the owner set.
@@ -79,23 +84,23 @@ func (s *Store) SetEventWakes(ctx context.Context, fief fiefs.ID, eventWakes int
 }
 
 // PassDue stores until when the fief's scheduled wakes are dealt with. It never goes
-// back, as with a replica whose clock is behind.
+// back, as with a replica whose clock is behind. Nothing is owed from before any more.
 func (s *Store) PassDue(ctx context.Context, fief fiefs.ID, through time.Time) error {
 	return s.exec(ctx, "storing which scheduled wakes are dealt with",
-		"UPDATE orchestration.fief SET due_through = $2 WHERE fief_id = $1 AND due_through < $2", string(fief), through)
+		"UPDATE orchestration.fief SET due_through = greatest(due_through, $2), owed_at = NULL WHERE fief_id = $1 AND due_through IS NOT NULL", string(fief), through)
 }
 
 // readFief reads the fief's row, with lock as the query's locking clause.
 func (s *Store) readFief(ctx context.Context, fief fiefs.ID, lock string) (app.Followed, error) {
-	const read = "SELECT cadence, weekday, event_wakes, began_at, due_through FROM orchestration.fief WHERE fief_id = $1"
+	const read = "SELECT cadence, weekday, event_wakes, began_at, due_through, owed_at FROM orchestration.fief WHERE fief_id = $1"
 	out := app.Followed{Fief: fief}
 	var (
-		cadence        *string
-		weekday        *int
-		began, through *time.Time
+		cadence              *string
+		weekday              *int
+		began, through, owed *time.Time
 	)
 	scan := func() error {
-		return s.db.QueryRow(ctx, read+lock, string(fief)).Scan(&cadence, &weekday, &out.EventWakes, &began, &through)
+		return s.db.QueryRow(ctx, read+lock, string(fief)).Scan(&cadence, &weekday, &out.EventWakes, &began, &through, &owed)
 	}
 	err := scan()
 	if errors.Is(err, pgx.ErrNoRows) {
@@ -112,7 +117,7 @@ func (s *Store) readFief(ctx context.Context, fief fiefs.ID, lock string) (app.F
 			out.Schedule.Weekday = time.Weekday(*weekday)
 		}
 	}
-	out.Began, out.Through = utc(began), utc(through)
+	out.Began, out.Through, out.Owed = utc(began), utc(through), utc(owed)
 	return out, nil
 }
 
