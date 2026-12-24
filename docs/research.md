@@ -96,6 +96,10 @@ External facts the design and proposals draw on, as found on the date shown. Thi
   - A commission report names a currency of its own, "the reporting currency", apart from the contract's. https://interactivebrokers.github.io/tws-api/classIBApi_1_1CommissionReport.html
   - IBKR quotes its commission for shares in Poland in PLN: tiered, 0.05% of the trade's value with a minimum of PLN 5 and a maximum of PLN 125 an order; fixed, 0.1% with a minimum of PLN 15. The tiered structure passes on some of the venues' fees and rebates. https://www.interactivebrokers.com/en/pricing/commissions-stocks-europe.php
   - Not found: how a cancelled execution is reported through the API, and whether a share commission is ever charged in the account's base currency and not the instrument's.
+- **[R-40]** (2026-12-24) What IBKR's TWS API still reports about finished orders, read from the TWS API documentation (marked deprecated in favour of IBKR Campus).
+  - Executions: the request returns the "current day's (since midnight) executions". Up to seven days can be shown only by changing TWS's Trade Log setting, and "IB Gateway would be unable to change the Trade Log's settings, thus limited to only executions since midnight". https://interactivebrokers.github.io/tws-api/executions_commissions.html https://interactivebrokers.github.io/tws-api/classIBApi_1_1EClient.html
+  - Completed orders have a request of their own, documented as "Requests completed orders" with no period given.
+  - Not stated: which time zone's midnight, and how long completed orders stay available.
 - **[R-5]** (2026-10-25) Polish treasury bonds have no API from obligacjeskarbowe.pl or PKO BP. Valuation is deterministic from series terms plus GUS CPI data. Open-source valuers: https://github.com/maciekmm/obligacje (MIT) and https://github.com/krbob/edo-calculator
 
 - **[R-16]** (2026-10-28) End-of-day market data for Warsaw, LSE, Xetra and Euronext holdings, bring-your-own-key:
