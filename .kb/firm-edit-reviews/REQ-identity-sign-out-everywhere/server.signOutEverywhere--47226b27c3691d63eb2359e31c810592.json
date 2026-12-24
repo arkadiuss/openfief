@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-sign-out-everywhere",
+  "sourceFile": "internal/views/ui/auth.go",
+  "symbol": "server.signOutEverywhere",
+  "verdict": "keeps",
+  "note": "It still signs out every session, drops the cookie and shows a failure. When viewers' invitations are left, the login page it opens now says so. Agent's review, not shown to the author.",
+  "statementHash": "sha256:d59498317ba4ff0303794934cd9ea4f3bfd5ef84c475c4060e5ebd1ed57f92da",
+  "codeHash": "sha256:35d535e00f8082080baa4ecd8a4b28c0ecfb20e8b16fc06c5128e504f27567cb",
+  "startLine": 285,
+  "endLine": 299,
+  "recordedAt": "2026-12-24T07:00:42.760Z"
+}

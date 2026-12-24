@@ -88,6 +88,8 @@ type fakeAuth struct {
 	checks []string
 	// everywhere are the sessions that signed out everywhere.
 	everywhere []string
+	// invites is how many invitations signing out everywhere leaves.
+	invites int64
 	// ownPasskey makes RemovePasskey say the caller's own session was
 	// signed out with it.
 	ownPasskey bool

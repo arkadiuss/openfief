@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"strings"
 	"testing"
 	"time"
 
@@ -81,7 +82,7 @@ func (f *fakeAuth) SignOutEverywhere(_ context.Context, r *connect.Request[ident
 	f.mu.Lock()
 	f.everywhere = append(f.everywhere, r.Msg.GetSessionToken())
 	f.mu.Unlock()
-	return connect.NewResponse(&identityv1.SignOutEverywhereResponse{RevokedSessions: 3}), nil
+	return connect.NewResponse(&identityv1.SignOutEverywhereResponse{RevokedSessions: 3, PendingInvites: f.invites}), nil
 }
 
 // TestPasskeyCheckPrompt checks D-183 in the settings: an action the core
@@ -191,5 +192,23 @@ func TestSignOutEverywhere(t *testing.T) {
 	wantStatus(t, rec, http.StatusForbidden)
 	if c := responseCookie(rec); c != nil {
 		t.Errorf("a refused sign-out everywhere dropped the cookie: %v", c)
+	}
+}
+
+// TestSignOutEverywhereSaysWhatIsLeft checks that the page after signing out
+// everywhere says that viewers' invitations can still be used, only when some can.
+func TestSignOutEverywhereSaysWhatIsLeft(t *testing.T) {
+	t.Parallel()
+	const left = "keeps the invitations you sent to viewers"
+	for invites, says := range map[int64]bool{0: false, 2: true} {
+		h := newHarness(t)
+		h.auth.invites = invites
+		rec := h.serve(t, withSession(form("/logout", "everywhere=yes"), ownerSession))
+		wantStatus(t, rec, http.StatusSeeOther)
+		rec = h.serve(t, request(http.MethodGet, rec.Header().Get("Location"), ""))
+		wantStatus(t, rec, http.StatusOK)
+		if got := strings.Contains(rec.Body.String(), left); got != says {
+			t.Errorf("with %d invitations left the login page says so: %t, want %t", invites, got, says)
+		}
 	}
 }

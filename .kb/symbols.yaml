@@ -52059,12 +52059,16 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-ui-auth
+      - type: covered_by
+        target: TEST-ui-passkey-check
       - type: implements
         target: REQ-AUTO-585F02DB972C1660
       - type: implements
         target: REQ-ui-demo-no-wizard
       - type: implements
         target: REQ-ui-login-flows
+      - type: implements
+        target: REQ-ui-sign-out-says-invites
   - id: SYM-ui-ceremony-start
     title: ceremonyStart
     sourceFile: internal/views/ui/auth.go
@@ -128774,6 +128778,8 @@ symbols:
         target: TEST-ui-passkey-check
       - type: implements
         target: REQ-identity-sign-out-everywhere
+      - type: implements
+        target: REQ-ui-sign-out-says-invites
   - id: SYM-ui-passkeycheck-test-fake-auth-needs-check
     title: fakeAuth.needsCheck
     sourceFile: internal/views/ui/passkeycheck_test.go
@@ -293679,3 +293685,28 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-identity-approval-domain
+  - id: SYM-approval-views-ui-passkeycheck-test-testsignouteverywheresayswhatisleft
+    title: TestSignOutEverywhereSaysWhatIsLeft
+    status: active
+    sourceFile: internal/views/ui/passkeycheck_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T06:44:05.379Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-passkey-check
+  - id: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-signouteverywhereresponse-getpendinginvites
+    title: SignOutEverywhereResponse.GetPendingInvites
+    status: active
+    sourceFile: sdk/go/gen/openfief/identity/v1/auth.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T07:00:30.364Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-passkey-check
+      - type: implements
+        target: REQ-ui-sign-out-says-invites

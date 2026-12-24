@@ -271,6 +271,8 @@ type SignedOut struct {
 	Sessions int
 	// Approvals is how many approvals it took back.
 	Approvals int
+	// Invites is how many invitations of viewers it left that can still be used.
+	Invites int
 }
 
 // SignOutEverywhere revokes every session, on every host and of either
@@ -278,7 +280,8 @@ type SignedOut struct {
 // many it revoked. With withdraw it also takes back every approval the owner
 // gave that wasn't used yet (WithdrawApproval), which a session that ends does
 // not. The owner's own unused links that a session issued are cancelled with them
-// (endLinks): each is a way back in. It needs an owner session but no recent
+// (endLinks): each is a way back in. Viewers' invitations stay, and it says how many
+// can still be used. It needs an owner session but no recent
 // passkey check: it only takes ways in away.
 func (a *Auth) SignOutEverywhere(ctx context.Context, origin, token string, withdraw bool) (SignedOut, error) {
 	_, s, err := a.sessionOn(ctx, origin, token, identity.SessionScopeOwner)
@@ -299,7 +302,12 @@ func (a *Auth) SignOutEverywhere(ctx context.Context, origin, token string, with
 		if recordErr := a.record(ctx, ownerActor(&s), identity.ActionSignOutEverywhere, identity.OutcomeOK); recordErr != nil {
 			return recordErr
 		}
-		return a.endLinks(ctx, &s, nil)
+		if endErr := a.endLinks(ctx, &s, nil); endErr != nil {
+			return endErr
+		}
+		left, listErr := a.pendingCodes(ctx, (*identity.EnrollmentCode).Invites)
+		out.Invites = len(left)
+		return listErr
 	})
 	if err != nil {
 		return SignedOut{}, fmt.Errorf("signing out everywhere: %w", err)

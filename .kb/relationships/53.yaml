@@ -1259,3 +1259,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4957e28f3290
+  - type: implements
+    from: SYM-ui-auth-server-sign-out-everywhere
+    to: REQ-ui-sign-out-says-invites
+    created_at: 2026-12-24T06:44:19.199Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fadf1f869bdc

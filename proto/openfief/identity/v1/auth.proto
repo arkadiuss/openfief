@@ -630,6 +630,9 @@ message SignOutEverywhereResponse {
   int64 revoked_sessions = 1;
   // How many approvals were taken back; zero unless withdraw_approvals.
   int64 withdrawn_approvals = 2;
+  // How many invitations of viewers can still be used: signing out everywhere
+  // leaves them (InviteViewer), so the page says that they are there.
+  int64 pending_invites = 3;
 }
 
 // AuditActorKind is what kind of party made a change an audit entry records.

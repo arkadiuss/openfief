@@ -3445,8 +3445,11 @@ type SignOutEverywhereResponse struct {
 	RevokedSessions int64 `protobuf:"varint,1,opt,name=revoked_sessions,json=revokedSessions,proto3" json:"revoked_sessions,omitempty"`
 	// How many approvals were taken back; zero unless withdraw_approvals.
 	WithdrawnApprovals int64 `protobuf:"varint,2,opt,name=withdrawn_approvals,json=withdrawnApprovals,proto3" json:"withdrawn_approvals,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// How many invitations of viewers can still be used: signing out everywhere
+	// leaves them (InviteViewer), so the page says that they are there.
+	PendingInvites int64 `protobuf:"varint,3,opt,name=pending_invites,json=pendingInvites,proto3" json:"pending_invites,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *SignOutEverywhereResponse) Reset() {
@@ -3489,6 +3492,13 @@ func (x *SignOutEverywhereResponse) GetRevokedSessions() int64 {
 func (x *SignOutEverywhereResponse) GetWithdrawnApprovals() int64 {
 	if x != nil {
 		return x.WithdrawnApprovals
+	}
+	return 0
+}
+
+func (x *SignOutEverywhereResponse) GetPendingInvites() int64 {
+	if x != nil {
+		return x.PendingInvites
 	}
 	return 0
 }
@@ -6622,10 +6632,11 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	"\x18SignOutEverywhereRequest\x12\x16\n" +
 	"\x06origin\x18\x01 \x01(\tR\x06origin\x12#\n" +
 	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12-\n" +
-	"\x12withdraw_approvals\x18\x03 \x01(\bR\x11withdrawApprovals\"w\n" +
+	"\x12withdraw_approvals\x18\x03 \x01(\bR\x11withdrawApprovals\"\xa0\x01\n" +
 	"\x19SignOutEverywhereResponse\x12)\n" +
 	"\x10revoked_sessions\x18\x01 \x01(\x03R\x0frevokedSessions\x12/\n" +
-	"\x13withdrawn_approvals\x18\x02 \x01(\x03R\x12withdrawnApprovals\"s\n" +
+	"\x13withdrawn_approvals\x18\x02 \x01(\x03R\x12withdrawnApprovals\x12'\n" +
+	"\x0fpending_invites\x18\x03 \x01(\x03R\x0ependingInvites\"s\n" +
 	"\n" +
 	"AuditActor\x128\n" +
 	"\x04kind\x18\x01 \x01(\x0e2$.openfief.identity.v1.AuditActorKindR\x04kind\x12\x0e\n" +

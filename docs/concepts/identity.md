@@ -40,7 +40,7 @@ Each signature has a ceremony of its own kind, works once, in the session that b
 
 **Unused links end too.** A thief with an owner's session and one tap could issue an enrollment link, keep it, and come back through it after the owner shut them out. So removing any passkey, and signing out everywhere, cancel every unused link of the owner's own that a session issued, whichever passkey signed it, in the same transaction and each with its audit entry. The core keeps the passkey that signed each link (`signed_by`). Two kinds differ:
 
-- *A viewer's invitation* is cancelled when the passkey that signed it is removed, and stays otherwise. It lets nobody act as the owner, and most are already sent to someone who has nothing to do with the passkey. Signing out everywhere leaves them all, on the Access page.
+- *A viewer's invitation* is cancelled when the passkey that signed it is removed, and stays otherwise. It lets nobody act as the owner, and most are already sent to someone who has nothing to do with the passkey. Signing out everywhere leaves them all, on the Access page, and the page it ends on says so while some can still be used (`pending_invites`).
 - *The command line's one-time link* stays: whoever can issue one is outside any session, and it is the way back in.
 
 The settings page lists the owner's unused links with who signed them, and cancels one (`ListEnrollmentLinks`, `CancelEnrollmentLink`), as the Access page does invitations.

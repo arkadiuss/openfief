@@ -12,6 +12,9 @@
   {{if .Unavailable}}
   <p class="alert alert-warn">The OpenFief core could not say how you can sign in. Try again in a moment.</p>
   {{end}}
+  {{if .InvitesLeft}}
+  <p class="alert alert-info" role="status">Signing out everywhere keeps the invitations you sent to viewers, and some can still be used. Sign in to see and cancel them on the Access page.</p>
+  {{end}}
   <p class="lede">Sign in with the passkey you made for this host.</p>
   {{if .DemoLoading}}
   <p class="alert alert-info" role="status"><strong>Demo data is loading.</strong> The synthetic demo portfolio is still being loaded. Refresh in a minute to view the demo.</p>

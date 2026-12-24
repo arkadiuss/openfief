@@ -1399,3 +1399,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-89817f787b88
+  - type: executable_for
+    from: SYM-approval-views-ui-passkeycheck-test-testsignouteverywheresayswhatisleft
+    to: TEST-ui-passkey-check
+    created_at: 2026-12-24T06:44:08.192Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1bc512f04285
