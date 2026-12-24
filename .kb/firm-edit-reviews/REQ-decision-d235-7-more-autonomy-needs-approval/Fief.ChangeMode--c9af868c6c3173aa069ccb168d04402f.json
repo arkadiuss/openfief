@@ -4,10 +4,10 @@
   "sourceFile": "internal/fiefs/fief.go",
   "symbol": "Fief.ChangeMode",
   "verdict": "keeps",
-  "note": "A raise is still refused without an approval and a lowering takes none; a reactivation still always needs one. reactivatedMode became reactivated.",
+  "note": "The check that raising needs an approval is untouched, and draft-only is the least autonomous mode, so moving to it never raises. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:ad90f8de8a9d653774b9e0bdd3ddc47a57d16601cf3d2830e5d489282a21441b",
-  "codeHash": "sha256:8a94ff31125d8f8810c3d5046458da30779a112ec7e9fb9ca50c9c1f7d12b01b",
-  "startLine": 191,
-  "endLine": 208,
-  "recordedAt": "2026-12-23T11:56:50.313Z"
+  "codeHash": "sha256:f20ec5c9cfc39ab06f8bc9fd0d6524290f0fad91978b0a888f45fd57c6a13a2f",
+  "startLine": 234,
+  "endLine": 253,
+  "recordedAt": "2026-12-24T11:57:24.581Z"
 }

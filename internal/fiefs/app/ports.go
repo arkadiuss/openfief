@@ -46,6 +46,8 @@ var (
 	// ErrSleeveBusy reports a lease that couldn't be compared with the sleeve's cash,
 	// since the sleeve's fiefs kept changing. It may be tried again.
 	ErrSleeveBusy = errors.New("the sleeve's fiefs keep changing")
+	// ErrAccountBusy is ErrSleeveBusy for the account's cash.
+	ErrAccountBusy = errors.New("the account's fiefs keep changing")
 	// ErrBusy reports a change that waited too long for one that holds what it needs,
 	// such as the same fief. Nothing of it is stored, and it may be tried again.
 	ErrBusy = errors.New("another change holds what this one needs")
@@ -201,7 +203,7 @@ type Store interface {
 	FlowStore
 	Clock
 	Decisions
-	SleeveLeases
+	Commitments
 
 	// InTx runs fn in one database transaction, committed when fn returns nil
 	// and rolled back otherwise.
@@ -229,6 +231,28 @@ type SleeveLeases interface {
 	Leased(ctx context.Context, sleeve SleeveID, c kernel.Currency, except fiefs.ID) (Leases, error)
 }
 
+// Commitments adds up what a sleeve's and an account's fiefs are committed to.
+type Commitments interface {
+	SleeveLeases
+	AccountFiefs
+}
+
+// AccountFiefs adds up what an account's fiefs may still spend.
+type AccountFiefs interface {
+	// LockAccount holds what the account's fiefs may spend, so no other approval counts
+	// its cash until the transaction ends. It is taken after the sleeve's lock and
+	// before any fief's.
+	LockAccount(ctx context.Context, account ledger.AccountID) error
+	// LeftToSpend returns the total of what the account's fiefs with a lease in currency
+	// c have left to spend (fiefs.Budget.LeftToSpend), less that of the fief except, for
+	// the fiefs whose leases Leased counts.
+	LeftToSpend(ctx context.Context, account ledger.AccountID, c kernel.Currency, except fiefs.ID) (Leases, error)
+	// Account returns the account the fief names and its mode, both empty until an
+	// approval names them, by those alone: what else of its rows can't be read doesn't
+	// matter.
+	Account(ctx context.Context, id fiefs.ID) (ledger.AccountID, fiefs.Mode, error)
+}
+
 // Clock tells the time.
 type Clock interface {
 	// Now returns the database's time, the one every replica shares.
@@ -242,14 +266,16 @@ type Decisions interface {
 	Decided(ctx context.Context, by fiefs.Approval) (*StoredDecision, error)
 }
 
-// Leases are the leases of a sleeve at one moment.
+// Leases are the leases of a sleeve, or what an account's fiefs have left to spend of
+// theirs, at one moment.
 type Leases struct {
 	Total kernel.Money
-	// Changes counts the changes to the sleeve's fiefs so far, any of them.
+	// Changes counts the changes to those fiefs so far, any of them.
 	Changes string
 }
 
-// Commitment is what a sleeve has leased and what it has, at one moment.
+// Commitment is what a sleeve has leased, or an account's fiefs have left to spend, and
+// what cash it has, at one moment.
 type Commitment struct {
 	Leases, Cash kernel.Money
 }
@@ -271,6 +297,18 @@ type SleeveCash interface {
 	// approval's transaction, so it makes no network call; an error refuses the
 	// approval.
 	SleeveCash(ctx context.Context, sleeve SleeveID, c kernel.Currency) (kernel.Money, error)
+}
+
+// Accounts tells which accounts a sleeve has and what is in them (D-285). Both are asked
+// inside the transaction of a proposal or an approval, so they make no network call, and
+// an error refuses it.
+type Accounts interface {
+	// SleeveAccounts returns the accounts of the offensive sleeve that may hold fiefs,
+	// each with whether it has a trading connection now, and none for any other sleeve.
+	SleeveAccounts(ctx context.Context, sleeve SleeveID) ([]fiefs.SleeveAccount, error)
+	// AccountCash returns the account's cash in c, by the same fills as the fiefs' books:
+	// what they paid is gone from it and what they brought is in it.
+	AccountCash(ctx context.Context, account ledger.AccountID, c kernel.Currency) (kernel.Money, error)
 }
 
 // KeptFills tells which fills a fief's books lack. The execution context keeps them.

@@ -440,6 +440,7 @@ func TestAccountsKeepTheirOwnExecutionIDs(t *testing.T) {
 	t.Parallel()
 	f := newLedgerFixture(t)
 	accounts := map[fiefs.ID]ledger.AccountID{"fief-1": "account-1", "fief-2": "account-2"}
+	f.on = accounts
 	for fief, account := range accounts {
 		f.open(t, fief, "5000", fiefs.ModeAutotrade)
 		i := f.route(t, fief, string(fief)+"-buy", execution.SideBuy, 2)

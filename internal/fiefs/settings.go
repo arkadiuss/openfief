@@ -6,6 +6,7 @@ import (
 	"slices"
 
 	"github.com/arkadiuss/openfief/internal/kernel"
+	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
 // Errors about a fief's settings and the owner's approvals of them.
@@ -180,13 +181,17 @@ const (
 )
 
 // Terms is what the owner sets when approving a new fief, besides its lease
-// (D-235, D-237, D-244, D-246).
+// (D-235, D-237, D-244, D-246, D-285).
 type Terms struct {
 	// Approval is the owner's passkey approval of the new fief.
 	Approval Approval
-	// Account says whether the fief's account has a trading connection, which
-	// decides the modes it can have (Mode.AllowedOn).
-	Account Connection
+	// Account is the account the fief names for good (D-285), which the owner signed
+	// with the rest. Empty is refused: ChooseAccount finds the only one there is
+	// before they sign.
+	Account ledger.AccountID
+	// Connection says whether that account has a trading connection, which
+	// decides the modes the fief can have (Mode.AllowedOn).
+	Connection Connection
 	// Mode is the fief's mode. The owner always names it: empty is refused and
 	// never defaulted; a form may suggest SuggestedMode.
 	Mode Mode
@@ -209,7 +214,7 @@ func (t *Terms) withDefaults(l Lease) (Terms, error) {
 	if out.Gains == "" {
 		out.Gains = GainsSweep
 	}
-	if err := out.Mode.AllowedOn(out.Account); err != nil {
+	if err := out.Mode.AllowedOn(out.Connection); err != nil {
 		return Terms{}, err
 	}
 	settings := Settings{Gains: out.Gains, Ceiling: out.Ceiling, DrawdownLimit: out.DrawdownLimit}

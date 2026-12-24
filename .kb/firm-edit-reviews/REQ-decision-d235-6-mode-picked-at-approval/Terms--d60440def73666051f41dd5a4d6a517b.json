@@ -4,10 +4,10 @@
   "sourceFile": "internal/fiefs/settings.go",
   "symbol": "Terms",
   "verdict": "keeps",
-  "note": "The owner picks the mode at approval, now without exception: a missing one is refused instead of being taken as approve_each. SuggestedMode, approve_each, is there for the approval form, which is not built yet.",
+  "note": "The owner still names the mode when approving, empty is refused and approve-each is still suggested; the change adds the account beside it. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:56c4a0b97c894ba07ff39104c371b2273a3e449df222d092e15457706871ca2a",
-  "codeHash": "sha256:08acb693ab638f85b85e41d5f6c6b94966a4c8015a916cd26f0c4939a8b07ba3",
-  "startLine": 184,
-  "endLine": 203,
-  "recordedAt": "2026-12-23T14:28:33.575Z"
+  "codeHash": "sha256:47c4528fbe3bc13da2bca2e605d2b817a2642962f60c15f5f466dee980b4556f",
+  "startLine": 185,
+  "endLine": 208,
+  "recordedAt": "2026-12-24T09:42:06.119Z"
 }

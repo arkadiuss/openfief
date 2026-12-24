@@ -61,10 +61,12 @@ func (p *Placement) idle() bool {
 	return p.State == PlacementSending && p.Deadline.Equal(p.Began)
 }
 
-// Routed is an intent routed to the broker, with its fief.
+// Routed is an intent routed to the broker, with its fief. Unplaced also says when it
+// expires, nil for never.
 type Routed struct {
-	Intent execution.IntentID
-	Fief   fiefs.ID
+	Intent    execution.IntentID
+	Fief      fiefs.ID
+	ExpiresAt *time.Time
 }
 
 // order names the placement's order at the broker.

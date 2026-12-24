@@ -1770,3 +1770,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cd62bf76f6dd
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-onemoment
+    to: REQ-fiefs-account-cash
+    created_at: 2026-12-24T09:06:51.046Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10e76b1300d5
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-onemoment
+    to: TEST-core-fief-accounts
+    created_at: 2026-12-24T09:06:51.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bfd5c697f8e0
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-onemoment
+    to: TEST-fiefs-account
+    created_at: 2026-12-24T09:06:51.089Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68f1603bfa3d

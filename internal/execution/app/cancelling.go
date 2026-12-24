@@ -494,9 +494,10 @@ func (g *Gateway) stopRouted(ctx context.Context, intents []Routed) error {
 	var failed []error
 	on := map[ledger.AccountID][]Routed{}
 	for _, r := range intents {
-		// One whose account isn't known is tried all the same.
+		// One whose account isn't known is tried all the same, and so is one the broker
+		// was to place for a fief that is manual by now.
 		account, err := g.accounts.Account(ctx, r.Fief)
-		if err != nil {
+		if err != nil && !errors.Is(err, ErrNoConnection) {
 			failed = append(failed, fmt.Errorf("finding the account of fief %q: %w", r.Fief, err))
 		}
 		on[account] = append(on[account], r)
@@ -538,20 +539,17 @@ func (g *Gateway) stopIntent(ctx context.Context, id execution.IntentID, event e
 // attempt to place it adds first, so only one of the two takes place: with the
 // other's there already it returns that. An intent that isn't routed has nothing
 // to withdraw: its expiry or its agent's withdrawal releases it, a kill leaves it
-// to the ledger, and there is no placement to return.
+// to the ledger, and there is no placement to return. The broker isn't asked, so it takes
+// no trading connection.
 func (g *Gateway) forestall(ctx context.Context, id execution.IntentID, event execution.Event) (Placement, error) {
 	fief, err := g.intents.Fief(ctx, id)
 	if err != nil {
 		return Placement{}, fmt.Errorf("finding the intent: %w", err)
 	}
-	account, err := g.accounts.Account(ctx, fief)
-	if err != nil {
-		return Placement{}, fmt.Errorf("finding the fief's account: %w", err)
-	}
 	var p Placement
 	err = g.inTx(ctx, func(ctx context.Context) error {
 		var bad error
-		p, bad = g.withdrawLocked(ctx, fief, id, account, event)
+		p, bad = g.withdrawLocked(ctx, fief, id, event)
 		return bad
 	})
 	if err != nil {
@@ -562,9 +560,7 @@ func (g *Gateway) forestall(ctx context.Context, id execution.IntentID, event ex
 
 // withdrawLocked does what forestall does under the fief's lock, which it takes. It
 // gives no authority, so it asks for no kill.
-func (g *Gateway) withdrawLocked(
-	ctx context.Context, fief fiefs.ID, id execution.IntentID, account ledger.AccountID, event execution.Event,
-) (Placement, error) {
+func (g *Gateway) withdrawLocked(ctx context.Context, fief fiefs.ID, id execution.IntentID, event execution.Event) (Placement, error) {
 	rec, err := g.fiefs.Lock(ctx, fief)
 	if err != nil {
 		return Placement{}, fmt.Errorf("locking the fief: %w", err)
@@ -576,7 +572,7 @@ func (g *Gateway) withdrawLocked(
 	i := &p.Intent
 	switch {
 	case i.State == execution.StateRouted && i.Route == execution.RouteBroker:
-		return g.withdrawFirst(ctx, i, refOf(&rec, i), account, event)
+		return g.withdrawFirst(ctx, i, refOf(&rec, i), rec.Fief.Account, event)
 	case i.State == execution.StateRouted && event != execution.EventKill:
 		// The owner placed it by hand, maybe just now.
 		return Placement{}, ErrNoConnection

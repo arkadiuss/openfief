@@ -1665,3 +1665,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4aa526472c5a
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefaccount-test-testaccountaddedaftertheproposalcanbepicked
+    to: TEST-core-fief-accounts
+    created_at: 2026-12-24T10:49:55.109Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70bed37d0372

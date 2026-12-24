@@ -120,16 +120,19 @@ func TestLostOrderWaitsForTheAuditLog(t *testing.T) {
 // TestDelayedOrderIsAdoptedNotSentTwice has the request for an order reach the broker only
 // after it was clear that there is none, while the order waits, and the event that says so
 // lost: the broker is asked once more before the order goes, and the one it has is adopted.
-// While it can't be asked the order waits on, and still expires.
+// While it can't be asked the order waits on, and still expires. One found too late for its
+// expiry is adopted all the same: it is at the broker.
 func TestDelayedOrderIsAdoptedNotSentTwice(t *testing.T) {
 	t.Parallel()
 	for name, tt := range map[string]struct {
 		lands, away bool
+		back        bool // The broker is back by the time it expires.
 		want        string
 		took, open  int
 	}{
 		"it lands":                       {lands: true, want: "routed working 0", took: 1, open: 1},
 		"it lands, and expires too late": {lands: true, away: true, want: "released cancelled 0", took: 1},
+		"it lands, and is found late":    {lands: true, away: true, back: true, want: "routed working 0", took: 1, open: 1},
 		"it never lands, and expires":    {away: true, want: "released cancelled 0"},
 	} {
 		t.Run(name, func(t *testing.T) {
@@ -142,21 +145,16 @@ func TestDelayedOrderIsAdoptedNotSentTwice(t *testing.T) {
 			f.tryFor(t, time.Minute)
 			f.wantBroker(t, 0, 0)
 			f.conn.Lose(executionapp.EventAccepted)
+			if tt.away {
+				f.conn.Disconnect()
+			}
 			if tt.lands {
 				f.conn.Land()
 			}
 			f.tryFor(t, 10*time.Second)
 			f.sources.down = ""
 			if tt.away {
-				f.conn.Disconnect()
-				f.tryFor(t, 10*time.Second)
-				if n := one[int](t, f.ledgerFixture, "SELECT attempt FROM execution.placement"); n != 2 {
-					t.Errorf("the placement is at attempt %d, want 2, which waits", n)
-				}
-				f.clock.pass(2 * time.Minute)
-				f.tryFor(t, 2*time.Second)
-				f.want(t, "buy-1", "released cancelled 0")
-				f.conn.Reconnect()
+				f.expiresAway(t, tt.back)
 			}
 			f.tryFor(t, time.Minute)
 			f.want(t, "buy-1", tt.want)
@@ -164,6 +162,22 @@ func TestDelayedOrderIsAdoptedNotSentTwice(t *testing.T) {
 			f.wantFief(t, "fief-1", fiefs.StateActive, "")
 		})
 	}
+}
+
+// expiresAway has buy-1, which waits, expire while the broker is away, and the broker come
+// back: before the next run, or after one that ends the intent.
+func (f *gatewayFixture) expiresAway(t *testing.T, back bool) {
+	t.Helper()
+	f.tryFor(t, 10*time.Second)
+	if n := one[int](t, f.ledgerFixture, "SELECT attempt FROM execution.placement"); n != 2 {
+		t.Errorf("the placement is at attempt %d, want 2, which waits", n)
+	}
+	f.clock.pass(2 * time.Minute)
+	if !back {
+		f.tryFor(t, 2*time.Second)
+		f.want(t, "buy-1", "released cancelled 0")
+	}
+	f.conn.Reconnect()
 }
 
 // TestHeldOrderEndsWithoutBeingSent has the intent of an order that waits for the audit log
@@ -251,8 +265,7 @@ func TestHangingAuditLogHoldsUpNoExpiry(t *testing.T) {
 }
 
 // TestAuditLogBreaksInTheMiddleOfARun has the audit log fail, or hang, once a run has
-// placed the first of three orders: neither of the others is sent. The third is too late,
-// and ends in the same run, or in the next when the log hangs.
+// placed the first of three orders: neither of the others is sent.
 func TestAuditLogBreaksInTheMiddleOfARun(t *testing.T) {
 	t.Parallel()
 	for name, breaks := range map[string]func(*ledgerSources){
@@ -266,14 +279,13 @@ func TestAuditLogBreaksInTheMiddleOfARun(t *testing.T) {
 			f.replica = f.newReplica(t)
 			f.ledgerFixture.ledger = f.replica.ledger
 			f.trading(t, "fief-1")
-			f.routed(t, "fief-1", "buy-1", execution.SideBuy, 1)
-			f.routed(t, "fief-1", "buy-2", execution.SideBuy, 1)
-			f.routedUntil(t, "late", time.Minute)
-			f.clock.pass(2 * time.Minute)
+			for _, id := range []string{"buy-1", "buy-2", "buy-3"} {
+				f.routed(t, "fief-1", id, execution.SideBuy, 1)
+			}
 			asked := 0
 			f.sources.onAudit = func() {
 				asked++
-				if asked == 3 { // Before the run, and for each of the first two.
+				if asked == 2 { // Once for each order that nothing else holds.
 					breaks(f.sources)
 				}
 			}
@@ -281,16 +293,96 @@ func TestAuditLogBreaksInTheMiddleOfARun(t *testing.T) {
 				t.Errorf("placing: %v, want ErrUnavailable", err)
 			}
 			f.wantBroker(t, 1, 1)
-			if f.sources.auditHangs {
-				if err := f.gateway.PlaceOrders(t.Context()); !errors.Is(err, executionapp.ErrUnavailable) {
-					t.Errorf("placing again: %v, want ErrUnavailable", err)
-				}
+			if asked != 2 {
+				t.Errorf("the log was asked %d times, want 2: it is out for this run", asked)
 			}
-			f.want(t, "late", "released cancelled 0")
-			f.want(t, "buy-2", "routed")
 			f.sources.down, f.sources.auditHangs = "", false
 			f.run(t)
-			f.wantBroker(t, 2, 2)
+			f.wantBroker(t, 3, 3)
+		})
+	}
+}
+
+// TestSlowAuditLogStarvesNoOrder has the audit log take more than half of a call's time to
+// answer. An order that something else holds doesn't ask it, so the one behind that is
+// placed in the same run; with several to place each run places one at least; and one that
+// is too late ends in the first run, though it is the last.
+func TestSlowAuditLogStarvesNoOrder(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	f.params.CallTimeout = time.Second
+	f.replica = f.newReplica(t)
+	f.ledgerFixture.ledger = f.replica.ledger
+	f.trading(t, "fief-1")
+	f.trading(t, "fief-2")
+	f.routed(t, "fief-1", "a-held", execution.SideBuy, 1)
+	f.routed(t, "fief-2", "b-1", execution.SideBuy, 1)
+	f.routed(t, "fief-2", "b-2", execution.SideBuy, 1)
+	f.routed(t, "fief-2", "b-3", execution.SideBuy, 1)
+	f.routedUntil(t, "c-late", time.Minute)
+	f.clock.pass(2 * time.Minute)
+	f.sources.notReconciled = "fief-1"
+	f.sources.auditTakes = 600 * time.Millisecond
+	for run := 1; run <= 3; run++ {
+		if err := f.gateway.PlaceOrders(t.Context()); err != nil && !errors.Is(err, executionapp.ErrUnavailable) {
+			t.Errorf("placing: %v, want nothing but ErrUnavailable", err)
+		}
+		if took := f.conn.Placed(); took < run {
+			t.Errorf("run %d: the broker has taken %d orders, want at least %d", run, took, run)
+		}
+		if run == 1 && f.conn.Placed() == 3 {
+			t.Error("the first run went on for as long as the log took for every order")
+		}
+		f.want(t, "c-late", "released cancelled 0")
+	}
+	f.want(t, "a-held", "routed")
+}
+
+// TestHangingAuditLogHoldsUpNoLookUp has the answer to a request lost, and the audit log
+// hang for an order in front of that one: the order the broker has is found in the same run.
+func TestHangingAuditLogHoldsUpNoLookUp(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	f.params.CallTimeout = 200 * time.Millisecond
+	f.replica = f.newReplica(t)
+	f.ledgerFixture.ledger = f.replica.ledger
+	f.trading(t, "fief-1")
+	f.routed(t, "fief-1", "front", execution.SideBuy, 1)
+	f.clock.pass(time.Second)
+	f.routed(t, "fief-1", "sent", execution.SideBuy, 1)
+	f.conn.Lose(executionapp.EventAccepted)
+	f.placingFails(t, "sent", brokertest.LoseReply)
+	f.clock.pass(past)
+	f.sources.auditHangs = true
+	if err := f.gateway.PlaceOrders(t.Context()); !errors.Is(err, executionapp.ErrUnavailable) {
+		t.Errorf("placing: %v, want ErrUnavailable", err)
+	}
+	f.want(t, "front", "routed")
+	f.want(t, "sent", "routed working 0")
+}
+
+// TestExpiryNeedsNoAuditLog has an order expire that never went, and one whose request was
+// lost and which waited: neither has the audit log asked.
+func TestExpiryNeedsNoAuditLog(t *testing.T) {
+	t.Parallel()
+	for name, lost := range map[string]bool{"never sent": false, "lost": true} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := newGatewayFixture(t)
+			f.trading(t, "fief-1")
+			f.routedUntil(t, "buy-1", time.Minute)
+			if lost {
+				f.placingFails(t, "buy-1", brokertest.LoseRequest)
+			}
+			f.sources.down = "audit"
+			f.tryFor(t, 30*time.Second)
+			f.clock.pass(time.Minute)
+			f.sources.down = ""
+			f.sources.onAudit = func() { t.Error("the audit log is asked") }
+			f.run(t)
+			f.run(t)
+			f.want(t, "buy-1", "released cancelled 0")
+			f.wantBroker(t, 0, 0)
 		})
 	}
 }

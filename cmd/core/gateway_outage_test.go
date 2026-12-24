@@ -27,10 +27,7 @@ func (f *gatewayFixture) tryFor(t *testing.T, d time.Duration) {
 	t.Helper()
 	const step = 2 * time.Second
 	for ; d > 0; d -= step {
-		f.clock.pass(step)
-		if err := f.gateway.Run(t.Context()); err != nil {
-			t.Logf("running: %v", err)
-		}
+		f.tryOnce(t, step)
 	}
 }
 
@@ -44,7 +41,9 @@ func (f *gatewayFixture) secondAccount(t *testing.T) *brokertest.Connection {
 	})
 	noErr(t, "the second broker", err)
 	noErr(t, "its price", b.SetPrice(f.in, zloty(t, "100")))
-	f.brokers[account], f.accounts["fief-0"] = brokertest.Connect(b), account
+	f.brokers[account], f.on["fief-0"] = brokertest.Connect(b), account
+	f.sources.accounts = append(f.sources.accounts, fiefs.SleeveAccount{ID: account, Connection: fiefs.ConnectionTrading})
+	f.sources.accountCash[account] = zloty(t, "100000")
 	return f.brokers[account]
 }
 
@@ -337,7 +336,7 @@ func TestOrderWhoseEventsAreLostIsFinished(t *testing.T) {
 			_, err := f.replica.ledger.SettleAtBooked(t.Context(), "buy-1", ownerSessionID)
 			noErr(t, "the owner settling it", err)
 			f.want(t, "buy-1", "released cancelled 0")
-			_, err = f.replica.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: newApproval()})
+			_, err = f.replica.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Approval: newApproval()})
 			noErr(t, "approving the fief again", err)
 		})
 	}
@@ -582,7 +581,7 @@ func TestKillIsOverOnceItIsCleared(t *testing.T) {
 	f.trading(t, "fief-1")
 	noErr(t, "killing", f.halts()["kill"](t.Context()))
 	noErr(t, "clearing", f.clear(t, fiefsapp.Scope{Agent: "agent-1"}, newApproval()))
-	_, err := f.replica.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: newApproval()})
+	_, err := f.replica.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Approval: newApproval()})
 	noErr(t, "approving the fief again", err)
 	f.placed(t, "buy-1", execution.SideBuy, 1)
 	f.run(t)
@@ -690,22 +689,29 @@ func TestOutageLeavesFewRows(t *testing.T) {
 }
 
 // TestDifferenceIsntConfirmedAcrossAnOutage has units missing just before an
-// outage that is longer than a comparison is good for, and just after it.
+// outage that is longer than a difference has to stay, and just after it: of the outage
+// only as long as a comparison is good for counts.
 func TestDifferenceIsntConfirmedAcrossAnOutage(t *testing.T) {
 	t.Parallel()
 	f := newGatewayFixture(t)
+	f.params.Patience.Confirm = freshFor + time.Minute
+	f.replica = f.newReplica(t)
+	f.ledgerFixture.ledger = f.replica.ledger
 	f.holds(t)
 	f.ownerTrades(t, execution.SideSell, 4)
 	f.clock.pass(time.Minute)
 	f.run(t)
 	f.wantFindings(t, "missing_units fief-1 10/6")
 	f.conn.Disconnect()
-	f.tryFor(t, freshFor+2*time.Second)
+	f.clock.pass(time.Hour)
+	f.tryFor(t, 2*time.Second)
 	f.conn.Reconnect()
 	f.run(t)
 	f.wantFindings(t, "missing_units fief-1 10/6")
 	f.wantFief(t, "fief-1", fiefs.StateActive, "")
-	f.tryFor(t, time.Minute)
+	f.tryFor(t, 50*time.Second)
+	f.wantFief(t, "fief-1", fiefs.StateActive, "")
+	f.tryFor(t, 50*time.Second)
 	f.wantFief(t, "fief-1", fiefs.StateSuspended, fiefs.SuspensionReconciliation)
 }
 

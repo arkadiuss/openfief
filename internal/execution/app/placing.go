@@ -15,57 +15,98 @@ import (
 )
 
 // PlaceOrders places the order of every routed intent that has none, each once.
-// Every account's are placed on their own, oldest first, and none is begun later
-// than one call may take: the next run goes on with what is left. So a broker
-// that hangs holds up neither the other accounts nor the rest of a run for long. The audit
-// log is asked before any is begun, and once it can't take an entry then, no more: one that
-// hangs doesn't keep the orders behind the first from expiring. While it can it is asked again
-// before each order, for no longer than the run has left to begin one, so that none is sent
-// after it broke, and one that hangs then costs what is left of this run alone.
+// Every account's are placed on their own, oldest first but for those past their expiry,
+// which end before any is sent, and none is begun later than one call may take: the next
+// run goes on with what is left. So a broker that hangs holds up neither the other accounts
+// nor the rest of a run for long, and neither does the audit log (turn.log).
 func (g *Gateway) PlaceOrders(ctx context.Context) error {
 	routed, err := g.store.Unplaced(ctx)
 	if err != nil {
 		return fmt.Errorf("listing the routed intents: %w", err)
 	}
+	if len(routed) == 0 {
+		return nil
+	}
+	at, err := g.fiefs.Now(ctx)
+	if err != nil {
+		return fmt.Errorf("reading the time: %w", err)
+	}
 	var failed []error
 	on := map[ledger.AccountID][]execution.IntentID{}
-	for _, r := range routed {
+	for _, r := range lateFirst(routed, at) {
+		// One whose fief is manual by now has no account to be sent to, and may end here
+		// all the same (stopRouted groups it so too).
 		account, bad := g.accounts.Account(ctx, r.Fief)
-		if bad != nil {
+		if bad != nil && !errors.Is(bad, ErrNoConnection) {
 			failed = append(failed, fmt.Errorf("finding the account of intent %q: %w", r.Intent, bad))
 			continue
 		}
 		on[account] = append(on[account], r.Intent)
 	}
-	if len(on) == 0 {
-		return errors.Join(failed...)
-	}
-	log := g.auditLog(ctx)
-	starts, cancel := context.WithTimeout(ctx, g.params.CallTimeout)
-	defer cancel()
 	failed = append(failed, all(slices.Collect(maps.Values(on)), func(ids []execution.IntentID) error {
-		return g.placeEach(ctx, starts, ids, log)
+		return g.placeEach(ctx, ids)
 	}))
 	return errors.Join(failed...)
 }
 
-// placeEach places the orders of the intents one after another, and begins none once
-// starts is done. log is what the audit log said before the first.
-func (g *Gateway) placeEach(ctx, starts context.Context, ids []execution.IntentID, log error) error {
+// lateFirst returns the intents with those that have expired by at before the others, and
+// both as they were otherwise.
+func lateFirst(routed []Routed, at time.Time) []Routed {
+	late, others := make([]Routed, 0, len(routed)), make([]Routed, 0, len(routed))
+	for _, r := range routed {
+		if r.ExpiresAt != nil && !at.Before(*r.ExpiresAt) {
+			late = append(late, r)
+			continue
+		}
+		others = append(others, r)
+	}
+	return append(late, others...)
+}
+
+// placeEach places the orders of one account's intents one after another, and begins none
+// once its turn is over.
+func (g *Gateway) placeEach(ctx context.Context, ids []execution.IntentID) error {
+	t := turn{ask: g.auditLog, ends: time.Now().Add(g.params.CallTimeout)}
 	var failed []error
 	for _, id := range ids {
-		if starts.Err() != nil {
+		if ctx.Err() != nil || !time.Now().Before(t.ends) {
 			break
 		}
-		now := log
-		if now == nil {
-			now = g.auditLog(starts)
-		}
-		if err := g.placeWith(ctx, id, now); err != nil {
+		if err := g.placeWith(ctx, id, t.log); err != nil {
 			failed = append(failed, fmt.Errorf("placing the order of intent %q: %w", id, err))
 		}
 	}
 	return errors.Join(failed...)
+}
+
+// turn is the time a run has to begin the orders of one account in, until ends, and what
+// the audit log has said in it.
+type turn struct {
+	ask    func(context.Context) error
+	ends   time.Time
+	asked  bool
+	broken error
+}
+
+// log returns why the audit log can take no entry of the order that is about to go, nil when
+// it can. The first time it has a call's time to answer, which the turn is longer by: so
+// one that is slow lets one order out in every run at least, and one that hangs leaves the
+// orders behind the time to be looked up and ended. After that it has what is left of the
+// turn. Once it can't take an entry it isn't asked again: no order goes in that turn.
+func (t *turn) log(ctx context.Context) error {
+	if t.broken != nil {
+		return t.broken
+	}
+	if t.asked {
+		short, cancel := context.WithDeadline(ctx, t.ends)
+		defer cancel()
+		t.broken = t.ask(short)
+		return t.broken
+	}
+	began := time.Now()
+	t.broken, t.asked = t.ask(ctx), true
+	t.ends = t.ends.Add(time.Since(began))
+	return t.broken
 }
 
 // attempt is one attempt at placing an intent's order, which this call alone
@@ -99,16 +140,16 @@ type attempt struct {
 //
 // An attempt without an answer isn't repeated until the broker has shown that it
 // made no order (settled). Where the order had to wait after that, the broker is asked once
-// more before it goes (placeWaiting).
+// more before it goes (placeNext).
 func (g *Gateway) Place(ctx context.Context, id execution.IntentID) error {
-	return g.placeWith(ctx, id, g.auditLog(ctx))
+	return g.placeWith(ctx, id, g.auditLog)
 }
 
-// placeWith does what Place does, log being what the audit log said (auditLog).
-func (g *Gateway) placeWith(ctx context.Context, id execution.IntentID, log error) error {
+// placeWith does what Place does, and asks log whether the audit log can take an entry.
+func (g *Gateway) placeWith(ctx context.Context, id execution.IntentID, log func(context.Context) error) error {
 	was, err := g.store.Placement(ctx, id)
 	if errors.Is(err, ErrNoPlacement) {
-		return g.placeAfter(ctx, id, 0, g.held(ctx, id, log))
+		return g.placeNext(ctx, id, &Placement{}, log)
 	}
 	if err != nil {
 		return fmt.Errorf("reading the placement: %w", err)
@@ -116,31 +157,45 @@ func (g *Gateway) placeWith(ctx context.Context, id execution.IntentID, log erro
 	if was.State != PlacementSending {
 		return nil
 	}
-	if was.idle() {
-		return g.placeWaiting(ctx, &was, g.held(ctx, id, log))
+	if !was.idle() {
+		if settled, err := g.settled(ctx, &was); settled || err != nil {
+			return errors.Join(err, g.book(ctx))
+		}
 	}
-	if settled, err := g.settled(ctx, &was); settled || err != nil {
-		return errors.Join(err, g.book(ctx))
-	}
-	return g.placeAfter(ctx, id, was.Attempt, g.held(ctx, id, log))
+	return g.placeNext(ctx, id, &was, log)
 }
 
-// placeWaiting places the order of a placement that waits, once it isn't held any more. The
-// broker is asked for the order right before it goes: a request taken for lost may have
+// placeNext makes the attempt after was, which is empty for none, unless the order is held.
+//
+// The audit log is asked last (log), and only for an order that nothing else holds: it may
+// be slow, and an order that has to wait anyway, or that is too late, doesn't need it.
+//
+// For an order that had to wait after an attempt was shown to have made none, the
+// broker is asked once more before that: a request taken for lost may have
 // reached the broker since, and the event that says so may be lost. One that is found is
 // stored as the attempt's. The broker isn't asked whether it would remember one: it has
 // shown before that there was none, and may well have forgotten that day (Placement.idle).
 // While it can't be asked for the order, the order is held for that.
-func (g *Gateway) placeWaiting(ctx context.Context, was *Placement, held error) error {
-	if held == nil {
+func (g *Gateway) placeNext(ctx context.Context, id execution.IntentID, was *Placement, log func(context.Context) error) error {
+	held := g.held(ctx, id)
+	if was.idle() && (held == nil || errors.Is(held, errLate)) {
 		found, err := g.lookUp(ctx, was)
 		if found {
 			return errors.Join(err, g.book(ctx))
 		}
-		held = err
+		if held == nil {
+			held = err
+		}
 	}
-	return g.placeAfter(ctx, was.Intent, was.Attempt, held)
+	if held == nil {
+		held = log(ctx)
+	}
+	return g.placeAfter(ctx, id, was.Attempt, held)
 }
+
+// errLate says that an order is held since it is too late for it. The attempt ends it then
+// (expire), or finds that something else has.
+var errLate = errors.New("the intent has expired")
 
 // placeAfter makes the attempt that follows the one numbered after, zero for none, unless
 // the order is held.
@@ -332,14 +387,10 @@ func (g *Gateway) claim(ctx context.Context, id execution.IntentID, after int, e
 		return nil, fmt.Errorf("reading the intent: %w", err)
 	}
 	fief := p.Intent.Fief
-	account, err := g.accounts.Account(ctx, fief)
-	if err != nil {
-		return nil, fmt.Errorf("finding the fief's account: %w", err)
-	}
 	var out *attempt
 	err = g.inTx(ctx, func(ctx context.Context) error {
 		a := &attempt{held: held, Placement: Placement{
-			Intent: id, Fief: fief, Account: account, State: PlacementSending, Attempt: after + 1, Began: g.now().UTC(), Deadline: ends,
+			Intent: id, Fief: fief, State: PlacementSending, Attempt: after + 1, Began: g.now().UTC(), Deadline: ends,
 		}}
 		mine, bad := g.begin(ctx, a)
 		if bad == nil && (mine || a.expired) {
@@ -374,7 +425,7 @@ func (g *Gateway) beginLocked(ctx context.Context, a *attempt, rec *fiefsapp.Rec
 	if err != nil {
 		return false, fmt.Errorf("reading the intent: %w", err)
 	}
-	a.intent = p.Intent
+	a.intent, a.Account = p.Intent, rec.Fief.Account
 	a.Ref = refOf(rec, &p.Intent)
 	if a.expired, err = g.expired(ctx, &p); err != nil {
 		return false, err
@@ -492,24 +543,50 @@ func (g *Gateway) beginFirst(ctx context.Context, a *attempt) (bool, error) {
 	return mine, nil
 }
 
-// held returns why the intent's order has to wait, nil when it doesn't. One the ledger
-// can't read waits. Every order waits while the audit log can take no entry of it, which
-// log says (auditLog), as it does while the ledger can't store the attempt.
-// An agent's waits as well while its fief's account isn't reconciled: the intent was
-// routed, and what it was checked against may not hold any more (D-248). The owner's own
-// sale doesn't: it only sheds risk. A cancel waits for none of this.
-func (g *Gateway) held(ctx context.Context, id execution.IntentID, log error) error {
+// held returns why the intent's order has to wait, nil when it doesn't, but for the audit
+// log, which every order waits for too (placeNext). One the ledger can't read waits, as it
+// does while the ledger can't store the attempt. One that is too late doesn't go, whatever
+// else there is (errLate). Any other waits while its fief's account has no trading
+// connection, by which alone it could go (connected). An agent's waits as well while that
+// account isn't reconciled: the intent was routed, and what it was checked against may not
+// hold any more (D-248). The owner's own sale doesn't: it only sheds risk. A cancel waits
+// for none of this.
+func (g *Gateway) held(ctx context.Context, id execution.IntentID) error {
 	p, err := g.intents.Intent(ctx, id)
 	if err != nil {
 		return fmt.Errorf("reading the intent: %w", err)
 	}
-	if log != nil || p.Intent.Origin == execution.OriginSellAll {
-		return log
+	late, err := g.expired(ctx, &p)
+	if err != nil {
+		return err
+	}
+	if late {
+		return errLate
+	}
+	if err := g.connected(ctx, p.Intent.Fief); err != nil {
+		return err
+	}
+	if p.Intent.Origin == execution.OriginSellAll {
+		return nil
 	}
 	ctx, cancel := context.WithTimeout(ctx, g.params.CallTimeout)
 	defer cancel()
 	if err := g.ledger.sources.Reconciled(ctx, p.Intent.Fief); err != nil {
 		return fmt.Errorf("%w: the reconciliation: %w", ErrUnavailable, err)
+	}
+	return nil
+}
+
+// connected fails with ErrAccountMissing unless the fief's account is among those with a
+// trading connection, whatever the fief's mode is by now. No attempt is made without one:
+// none would reach the broker, and each would keep the order from being released.
+func (g *Gateway) connected(ctx context.Context, fief fiefs.ID) error {
+	account, err := g.accounts.Account(ctx, fief)
+	if err != nil && !errors.Is(err, ErrNoConnection) {
+		return fmt.Errorf("finding the fief's account: %w", err)
+	}
+	if err != nil || !slices.Contains(g.accounts.Trading(), account) {
+		return fmt.Errorf("%w: %w", ErrUnavailable, ErrAccountMissing)
 	}
 	return nil
 }
@@ -526,9 +603,10 @@ func (g *Gateway) auditLog(ctx context.Context) error {
 }
 
 // reported returns what a run says of an order that is held: nothing when only a
-// comparison is missing, which the run makes and reports on its own.
+// comparison is missing, which the run makes and reports on its own, or the intent is late,
+// which ends it.
 func reported(held error) error {
-	if errors.Is(held, ErrNotReconciled) {
+	if errors.Is(held, ErrNotReconciled) || errors.Is(held, errLate) {
 		return nil
 	}
 	return held

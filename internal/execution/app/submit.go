@@ -43,7 +43,8 @@ type Submission struct {
 // draft_only mode, or one whose rules, market data or fees can't be read, or whose
 // account wasn't reconciled lately, or while the audit log can take no entry, with
 // ErrUnavailable (D-248), as is one whose rules changed or whose market data grew old
-// before it was stored. While a kill stands over the fief every intent fails with
+// before it was stored. In draft_only mode the answer is fiefs.ErrDraftOnly also while one
+// of these is unavailable, since waiting for it wouldn't help. While a kill stands over the fief every intent fails with
 // fiefsapp.ErrKilled.
 //
 // The reservation is tried without the fief's lock first: the intent is judged
@@ -58,6 +59,7 @@ func (l *BudgetLedger) Submit(ctx context.Context, s *Submission) (execution.Int
 	}
 	j, err := l.judge(ctx, s)
 	if err != nil {
+		err = l.lasting(ctx, s.Request.Fief, err)
 		return execution.Intent{}, fmt.Errorf("submitting an intent: %w", err)
 	}
 	var out execution.Intent
@@ -204,6 +206,15 @@ func (l *BudgetLedger) judge(ctx context.Context, s *Submission) (*judge, error)
 		return nil, fmt.Errorf("%w: reading the fees: %w", ErrUnavailable, err)
 	}
 	return &judge{rulebook: book, submission: s, fees: fees}, nil
+}
+
+// lasting returns fiefs.ErrDraftOnly in place of why the fief's intent can't be judged now
+// when the fief takes none anyway, and otherwise why.
+func (l *BudgetLedger) lasting(ctx context.Context, fief fiefs.ID, why error) error {
+	if rec, err := l.fiefs.Read(ctx, fief); err == nil && rec.Fief.Mode == fiefs.ModeDraftOnly {
+		return fiefs.ErrDraftOnly
+	}
+	return why
 }
 
 // ruling is a judged intent, and the fief with its reservation, or as it was

@@ -33,7 +33,7 @@ func leaseTo(amount string) func(context.Context, *testing.T, *ledgerFixture, fi
 // modeTo changes a mode.
 func modeTo(to fiefs.Mode) func(context.Context, *testing.T, *ledgerFixture, fiefs.ID, fiefs.Approval) error {
 	return func(ctx context.Context, _ *testing.T, f *ledgerFixture, id fiefs.ID, by fiefs.Approval) error {
-		_, err := f.ledger.ChangeMode(ctx, id, to, fiefs.ConnectionTrading, by)
+		_, err := f.ledger.ChangeMode(ctx, id, to, by)
 		return err //nolint:wrapcheck // the test reads the use case's own error
 	}
 }
@@ -49,7 +49,7 @@ func limitTo(percent int64) func(context.Context, *testing.T, *ledgerFixture, fi
 // reapproveIn suspends an active fief and reapproves it in a mode.
 func reapproveIn(mode fiefs.Mode) func(context.Context, *testing.T, *ledgerFixture, fiefs.ID, fiefs.Approval) error {
 	return func(ctx context.Context, _ *testing.T, f *ledgerFixture, id fiefs.ID, by fiefs.Approval) error {
-		_, err := f.ledger.Reapprove(ctx, id, &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: by, Mode: mode})
+		_, err := f.ledger.Reapprove(ctx, id, &fiefs.Reactivation{Approval: by, Mode: mode})
 		return err //nolint:wrapcheck // the test reads the use case's own error
 	}
 }
@@ -140,11 +140,11 @@ func TestVoidedApprovalIsNotUsedAgain(t *testing.T) {
 		t.Errorf("approving again on the voided approval: %v, want ErrApprovalSpent", err)
 	}
 	f.wantVoided(t, "fief-1", fiefs.VoidingKill)
-	noErr(t, "approving anew", f.fiefs.Approve(t.Context(), "fief-1", terms(fiefs.ModeManual)))
+	noErr(t, "approving anew", f.fiefs.Approve(t.Context(), "fief-1", terms(fiefs.ModeDraftOnly)))
 	if err = f.fiefs.Approve(t.Context(), "fief-1", old); !errors.Is(err, fiefsapp.ErrApprovalSpent) {
 		t.Errorf("approving again on the voided approval after another: %v, want ErrApprovalSpent", err)
 	}
-	if got := f.get(t, "fief-1").Fief.Mode; got != fiefs.ModeManual {
+	if got := f.get(t, "fief-1").Fief.Mode; got != fiefs.ModeDraftOnly {
 		t.Errorf("the voided approval left the mode %s, want that of the newer one", got)
 	}
 	old.DrawdownLimit = kernel.NewDecimal(50, 0)
@@ -162,7 +162,7 @@ func TestRepeatedReactivationTellsItsRest(t *testing.T) {
 	f.sellAt(t, "lost", "95")
 	_, err := f.ledger.Suspend(t.Context(), "fief-1", fiefs.SuspensionReconciliation)
 	noErr(t, "suspending", err)
-	r := &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: newApproval(), TopUp: zloty(t, "100")}
+	r := &fiefs.Reactivation{Approval: newApproval(), TopUp: zloty(t, "100")}
 	for n := range 2 {
 		rest, err := f.ledger.Reapprove(t.Context(), "fief-1", r)
 		noErr(t, "reapproving", err)
