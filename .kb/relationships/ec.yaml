@@ -1763,6 +1763,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b1b95243c06b
+  - type: verified_by
+    from: SCEN-execution-listed-order-ends-by-list
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T17:07:12.484Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84ee3116601c
+  - type: verified_by
+    from: SCEN-execution-listed-order-ends-by-list
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T17:07:12.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1586f84fdf5
   - type: executable_for
     from: SYM-approval-cmd-core-fiefapprovals-mapping-test-leaves
     to: TEST-core-fief-approvals-mapping

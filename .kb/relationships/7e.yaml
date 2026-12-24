@@ -1427,3 +1427,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6913330d5a5e
+  - type: covered_by
+    from: SYM-gateway-execution-app-settlingorder-refsof
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T13:41:25.952Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e00c6ad4846d
+  - type: covered_by
+    from: SYM-gateway-execution-app-settlingorder-refsof
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T13:41:25.992Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f1e4d51cf614
+  - type: implements
+    from: SYM-gateway-execution-app-settlingorder-refsof
+    to: REQ-execution-unaccounted-orders-together
+    created_at: 2026-12-24T13:41:26.024Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3cbf855acadd
+  - type: executable_for
+    from: SYM-gateway-cmd-core-budgetledger-answers-test-ledgerfixture-keptfor
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:45:37.112Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29c5c3ddd515

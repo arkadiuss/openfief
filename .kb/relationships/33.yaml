@@ -1406,6 +1406,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1761d089ec1b
+  - type: covered_by
+    from: SYM-gateway-execution-app-byhand-settledbyhand
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T13:40:41.466Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec7558c594bd
+  - type: covered_by
+    from: SYM-gateway-execution-app-byhand-settledbyhand
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T13:40:41.505Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ad8cdbc1780
+  - type: implements
+    from: SYM-gateway-execution-app-byhand-settledbyhand
+    to: REQ-execution-settled-by-hand-is-named
+    created_at: 2026-12-24T13:40:41.533Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba4f82a2a14b
+  - type: covered_by
+    from: SYM-gateway-execution-app-answering-budgetledger-holdconcerned
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:48:42.525Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-271b01e0cc71
+  - type: covered_by
+    from: SYM-gateway-execution-app-answering-budgetledger-holdconcerned
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T14:48:42.602Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e6796d648d7
+  - type: implements
+    from: SYM-gateway-execution-app-answering-budgetledger-holdconcerned
+    to: REQ-execution-answered-fill-outside
+    created_at: 2026-12-24T14:48:42.665Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6eb8d294a599
+  - type: covered_by
+    from: SYM-gateway-execution-account-leeway-lag
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T17:09:55.595Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1d79f02937c
+  - type: implements
+    from: SYM-gateway-execution-account-leeway-lag
+    to: REQ-execution-unimported-cash-suspends-none
+    created_at: 2026-12-24T17:09:55.717Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5bc02696250
   - type: executable_for
     from: SYM-approval-cmd-core-fiefapprovals-test-asklease
     to: TEST-core-fief-approvals

@@ -1400,6 +1400,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-44b736ba503e
   - type: covered_by
+    from: SYM-gateway-execution-unbooked-maybetraded-paidfor
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T17:17:41.252Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18f4177b95fd
+  - type: implements
+    from: SYM-gateway-execution-unbooked-maybetraded-paidfor
+    to: REQ-execution-unbooked-order-explains
+    created_at: 2026-12-24T17:17:41.337Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-927f4c34c8b2
+  - type: covered_by
     from: SYM-approval-fiefs-thesis-thesisversion
     to: TEST-fiefs-thesis-version
     created_at: 2026-12-24T14:36:51.551Z
@@ -1427,3 +1441,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a55d8d0a4fa8
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-market-test-testmarketdatesafillofitsplacementday
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T14:32:54.034Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b29d370a4ce

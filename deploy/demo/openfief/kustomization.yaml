@@ -12,8 +12,8 @@
 # Models (docs/dev/demo.md#turning-the-model-on).
 #
 # The core and the demo-seed Job start together (docs/dev/demo.md#demo-data). They don't clash because:
-#   - the Job runs without --reset-demo: it loads an empty database, or loads the same day again with the same build,
-#     which changes nothing; a reseed drops only the ledger, valuation and portfolio schemas, never River's;
+#   - the Job runs without --reset-demo: it loads an empty database, or loads again with the same build, which changes
+#     nothing but adds the prices of the days since; a reseed drops only the ledger, valuation and portfolio schemas, never River's;
 #   - the core runs with --ensure-defaults=false, so it writes no default sleeves that would make the loader take
 #     the database for a real one; the demo dataset brings its own sleeves;
 #   - both migrate under advisory locks, River's migrations under one of their own (valuation/postgres migrateRiver),

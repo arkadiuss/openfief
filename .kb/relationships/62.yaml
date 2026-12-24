@@ -1777,6 +1777,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2bff24f22c63
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-sorted
+    to: TEST-core-gateway-direct-trades
+    created_at: 2026-12-24T13:00:22.645Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d83db6c2db62
+  - type: implements
+    from: SYM-gateway-execution-app-receiving-sorted
+    to: REQ-execution-direct-trades
+    created_at: 2026-12-24T13:00:22.696Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-580ae77c3df4
+  - type: specified_by
+    from: REQ-decision-d281-4-direct-trade-booked-outside-any-fief
+    to: SCEN-execution-direct-trades
+    created_at: 2026-12-24T19:54:58.670Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80da17a97eb1
   - type: executable_for
     from: SYM-approval-views-ui-approvals-test-testviewthatpanicshidesnoother
     to: TEST-ui-approvals

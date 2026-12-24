@@ -1273,6 +1273,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9ceee422c5f1
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-direct-test-testdirectorderisannounced
+    to: TEST-core-gateway-direct-trades
+    created_at: 2026-12-24T12:55:56.774Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf1128cabf18
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-byhand-store-byhand
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T13:42:47.407Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de65ba3cc25f
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-byhand-store-byhand
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T13:42:47.464Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-350e118e99f4
+  - type: implements
+    from: SYM-gateway-execution-postgres-byhand-store-byhand
+    to: REQ-execution-settled-by-hand-is-named
+    created_at: 2026-12-24T13:42:47.504Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-845721ceb1a5
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-test-history-trademisreported
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T14:47:43.425Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4aa3df3e3b20
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-byhand-store-byhand
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:50:58.267Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a8c41f96a4a8
   - type: covered_by
     from: SYM-approval-fiefs-app-refusal-refusals
     to: TEST-fiefs-refusal

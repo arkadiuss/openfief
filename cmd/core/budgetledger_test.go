@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"slices"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -88,8 +89,13 @@ type ledgerSources struct {
 	// accounts are those of every sleeve, and accountCash the cash of each.
 	accounts    []fiefs.SleeveAccount
 	accountCash map[ledger.AccountID]kernel.Money
+	// besides is what every account's ledger has besides the fills.
+	besides execution.Amounts
+	// onBesides is called once, after it is read, if set. Two replicas may read at once.
+	onBesides func()
+	reading   sync.Mutex
 	// down is the source that fails, if any: policy, market, fees,
-	// reconciliation, audit, cash, accounts, account cash or value.
+	// reconciliation, audit, cash, accounts, account cash, account ledger or value.
 	down string
 	// worth is what a fief is worth now, when it isn't its lease.
 	worth map[fiefs.ID]kernel.Money
@@ -161,6 +167,17 @@ func (s *ledgerSources) AccountCash(_ context.Context, account ledger.AccountID,
 		s.onAccountCash()
 	}
 	return s.accountCash[account], s.check("account cash")
+}
+
+func (s *ledgerSources) BesidesFills(context.Context, ledger.AccountID) (execution.Amounts, error) {
+	s.reading.Lock()
+	out, do := s.besides, s.onBesides
+	s.onBesides = nil
+	s.reading.Unlock()
+	if do != nil {
+		do()
+	}
+	return out, s.check("account ledger")
 }
 
 // Valuation says the fief is worth its lease, and was worth an eighth more at
@@ -296,6 +313,7 @@ func newLedgerFixtureOf(t *testing.T, set func(*pgxpool.Config)) *ledgerFixture 
 		accountCash: map[ledger.AccountID]kernel.Money{
 			"account-1": zloty(t, "1000000"), "account-2": zloty(t, "1000000"), manualAccount: zloty(t, "1000000"),
 		},
+		besides: execution.Amounts{Cash: map[kernel.Currency]kernel.Decimal{zloty(t, "1").Currency(): zloty(t, "100000").Amount()}},
 		market: executionapp.Market{
 			Quote:    &fiefs.Quote{Price: zloty(t, "100"), Basis: fiefs.QuoteSession},
 			Turnover: tradedDaily(t, f.at, 10000),

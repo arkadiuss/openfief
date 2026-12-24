@@ -1040,9 +1040,11 @@ async function addPasskey(browser) {
   check(await sideways(page) <= 0, 'add a passkey: step 2 scrolls sideways at 360 px');
   await page.screenshot({ path: path.join(out, 'phone360-light-add-passkey-confirm.png'), fullPage: true });
   const finished = page.waitForResponse((r) => r.url() === base + '/settings/passkeys/finish', { timeout: 30_000 });
+  // The page leaves by itself after the answer: a goto before that has happened would clash with it.
+  const left = page.waitForNavigation({ waitUntil: 'networkidle', timeout: 30_000 });
   await page.click('[data-webauthn="enroll-confirm"]');
   check((await finished).status() === 200, 'add a passkey: the signature was not taken');
-  await page.waitForLoadState('networkidle');
+  await left;
   const { credentials } = await cdp.send('WebAuthn.getCredentials', { authenticatorId });
   check(credentials.length === 2, `add a passkey: the authenticator holds ${credentials.length} passkeys, want 2`);
 

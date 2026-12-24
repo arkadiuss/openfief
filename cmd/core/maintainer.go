@@ -277,8 +277,8 @@ type revaluation struct {
 
 // newRevaluation builds the River client of the revaluation workers (D-36)
 // with the maintainer's job on its own queue (D-204), whose maintainer
-// newMaintainer fills in, the audit entries' (D-211), and the end of expired
-// approvals (D-244).
+// newMaintainer fills in, the audit entries' (D-211), the end of expired
+// approvals (D-244), and on a demo its daily prices (demoPricesJobs).
 func newRevaluation(pool *pgxpool.Pool, vstore *valuationpg.Store, cfg *serveConfig, attn valuationapp.AttentionRaiser,
 	now func() time.Time, log *slog.Logger,
 ) (revaluation, error) {
@@ -293,7 +293,8 @@ func newRevaluation(pool *pgxpool.Pool, vstore *valuationpg.Store, cfg *serveCon
 	}
 	// The audit entries the changes enqueued are written to the log by a
 	// worker on this client too (D-211).
-	client, err := revaluationClient(pool, vstore, cfg, attn, now, log, job, auditJob(identitypg.New(pool)), expiries)
+	all := append([]valuationpg.Job{job, auditJob(identitypg.New(pool)), expiries}, demoPricesJobs(pool, vstore, cfg, now, log)...)
+	client, err := revaluationClient(pool, vstore, cfg, attn, now, log, all...)
 	if err != nil {
 		return revaluation{}, err
 	}

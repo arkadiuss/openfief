@@ -1119,6 +1119,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-70b2181fe8a5
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-keptfills-test-gatewayfixture-misreported
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T14:47:26.359Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8b74921a196
   - type: covered_by
     from: SYM-approval-fiefs-app-asking-asking-hold
     to: TEST-core-fief-approvals

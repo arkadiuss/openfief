@@ -1581,6 +1581,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a24a440a9cc2
+  - type: executable_for
+    from: SYM-gateway-cmd-core-budgetledger-answers-test-testanswersthatcometogether
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:46:55.059Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1c459e0af3d
   - type: verified_by
     from: SCEN-fiefs-thesis-version
     to: TEST-fiefs-thesis-version

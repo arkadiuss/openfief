@@ -1329,3 +1329,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9e2390aff86b
+  - type: covered_by
+    from: SYM-gateway-execution-account-figures-direct
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T12:57:05.089Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e0095c8d022
+  - type: implements
+    from: SYM-gateway-execution-account-figures-direct
+    to: REQ-execution-account-compared-exactly
+    created_at: 2026-12-24T12:57:05.139Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-83ca16e59da6
+  - type: verified_by
+    from: SCEN-execution-unaccounted-order-suspends
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T13:39:31.038Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f5ea9517260
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-market-test-marketat-checkleft
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T14:32:46.171Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-626d21598c6c

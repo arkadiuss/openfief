@@ -1245,3 +1245,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-572331e892fc
+  - type: implements
+    from: SYM-m1-cmd-core-demoprices-demopricesjobs
+    to: REQ-demo-price-each-trading-day
+    created_at: 2026-12-24T14:28:11.866Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ab84b465672
+  - type: covered_by
+    from: SYM-m1-cmd-core-demoprices-demopricesjobs
+    to: TEST-core-demo-prices
+    created_at: 2026-12-24T14:28:11.901Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb772b0fb5da

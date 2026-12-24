@@ -9,6 +9,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 	"unicode/utf8"
 
@@ -38,57 +39,118 @@ const maxSaid = 4096
 // ledger knows one it has, so a crash anywhere neither loses one nor books it
 // twice. Each account's are read by themselves.
 func (g *Gateway) ReceiveEvents(ctx context.Context) error {
+	var (
+		mu     sync.Mutex
+		direct []ledger.AccountID
+	)
 	received := all(g.accounts.Trading(), func(account ledger.AccountID) error {
-		if err := g.receive(ctx, account); err != nil {
+		traded, err := g.receive(ctx, account)
+		if err != nil {
 			return fmt.Errorf("receiving the events of an account: %w", err)
+		}
+		if traded {
+			mu.Lock()
+			defer mu.Unlock()
+			direct = append(direct, account)
 		}
 		return nil
 	})
-	return errors.Join(received, g.book(ctx))
+	booked := g.book(ctx)
+	return errors.Join(received, booked, all(direct, func(account ledger.AccountID) error {
+		if _, err := g.ReconcileAccount(ctx, account); err != nil {
+			return fmt.Errorf("reconciling an account traded on directly: %w", err)
+		}
+		return nil
+	}))
 }
 
-// receive stores the account's events since the last. An event of an order that
-// isn't ours is the owner's own business, and isn't kept. One of ours that says
+// receive stores the account's events since the last. One of an order of ours that says
 // nothing that can be booked is kept as unreadable, and announced: the broker may
 // never report it again.
-func (g *Gateway) receive(ctx context.Context, account ledger.AccountID) error {
+//
+// A fill of any other order is a direct trade, since the account is kept for agents
+// (D-280, D-281). It is booked on the account at once, outside any fief, and announced,
+// and receive says whether there was one: the account is then compared before anything is
+// sent. What else is reported of such an order moves nothing in the account and isn't kept.
+func (g *Gateway) receive(ctx context.Context, account ledger.AccountID) (bool, error) {
 	began := g.now().UTC()
 	at, err := g.store.Reached(ctx, account)
 	if err != nil {
-		return fmt.Errorf("reading the cursor: %w", err)
+		return false, fmt.Errorf("reading the cursor: %w", err)
 	}
 	call, cancel := context.WithTimeout(ctx, g.params.CallTimeout)
 	defer cancel()
 	events, next, err := g.broker.Events(call, account, at.Cursor)
 	if err != nil {
-		return fmt.Errorf("asking the broker: %w", err)
+		return false, fmt.Errorf("asking the broker: %w", err)
 	}
-	var (
-		r   = &Reading{After: at.Cursor, Next: next, Began: began}
-		odd []BrokerEvent
-	)
-	for i := range events {
-		switch e := &events[i]; {
-		case !e.Ref.Ours():
-		case !e.wellFormed():
-			odd = append(odd, *e)
-		default:
-			e.Attempt = 0
-			r.Events = append(r.Events, *e)
-		}
-	}
+	came, traded := sorted(account, events), false
 	err = g.inTx(ctx, func(ctx context.Context) error {
-		for i := range odd {
-			if bad := g.keepUnreadable(ctx, account, &odd[i]); bad != nil {
+		traded = false
+		for i := range came.odd {
+			if bad := g.keepUnreadable(ctx, account, &came.odd[i]); bad != nil {
 				return bad
 			}
 		}
-		return g.store.Receive(ctx, account, r, g.now().UTC())
+		for i := range came.direct {
+			booked, bad := g.bookDirect(ctx, account, &came.direct[i])
+			if bad != nil {
+				return bad
+			}
+			traded = traded || booked
+		}
+		return g.store.Receive(ctx, account, &Reading{Events: came.ours, After: at.Cursor, Next: next, Began: began}, g.now().UTC())
 	})
 	if err != nil {
-		return fmt.Errorf("storing the events: %w", err)
+		return false, fmt.Errorf("storing the events: %w", err)
 	}
-	return nil
+	return traded, nil
+}
+
+// arrivals are the events of one reading by what becomes of them: ours are to be stored
+// and booked, odd can only be kept, and direct are the fills of direct trades to book.
+type arrivals struct{ ours, odd, direct []BrokerEvent }
+
+// sorted sorts the events of the account. What is of an order that isn't ours and no fill is left out.
+func sorted(account ledger.AccountID, events []BrokerEvent) arrivals {
+	var out arrivals
+	for i := range events {
+		switch e, ours := events[i], events[i].Ref.Ours(); {
+		case !ours && e.Kind != EventFill:
+		case !ours && e.wellFormed() && e.outside(account).whole():
+			out.direct = append(out.direct, e)
+		case !ours || !e.wellFormed():
+			out.odd = append(out.odd, e)
+		default:
+			e.Attempt = 0
+			out.ours = append(out.ours, e)
+		}
+	}
+	return out
+}
+
+// outside returns the fill e as it is to be booked on the account without an order of ours.
+func (e *BrokerEvent) outside(account ledger.AccountID) *OutsideFill {
+	return &OutsideFill{Account: account, BrokerID: e.BrokerID, Instrument: e.Instrument, Side: e.Side, Fill: e.Fill}
+}
+
+// bookDirect books the fill e of an order that isn't ours on the account, outside any
+// fief, and announces it once. One whose execution ID another order has, or that names an
+// order of ours though it lacks the reference, is kept as unreadable instead: whose it is
+// can't be told.
+func (g *Gateway) bookDirect(ctx context.Context, account ledger.AccountID, e *BrokerEvent) (bool, error) {
+	at := g.now().UTC()
+	booked, err := g.store.BookOutside(ctx, e.outside(account), at)
+	if errors.Is(err, fiefsapp.ErrFillElsewhere) {
+		return false, g.keepUnreadable(ctx, account, e)
+	}
+	if err != nil {
+		return false, fmt.Errorf("booking a direct trade: %w", err)
+	}
+	if !booked {
+		return false, nil
+	}
+	return true, g.publish(ctx, &fiefsapp.Event{Kind: "direct_trade.booked", Fill: e.Fill.ID, At: at})
 }
 
 // keepUnreadable stores an event that can't be booked, and announces it once.
@@ -112,8 +174,8 @@ func (g *Gateway) keepUnreadable(ctx context.Context, account ledger.AccountID, 
 
 // unreadable returns e as it is kept when it can't be booked.
 func (e *BrokerEvent) unreadable() *Unreadable {
-	says := fmt.Sprintf("order %q for %s at %s, fill %q of %s at %s fee %s on %s, filled %s, reference %q at %s",
-		e.BrokerID, e.Quantity, e.Limit, e.Fill.ID, e.Fill.Quantity, e.Fill.Price, e.Fill.Fee, e.Fill.At, e.Filled, e.Reference, e.At)
+	says := fmt.Sprintf("order %q for %s at %s, %s %q, fill %q of %s at %s fee %s on %s, filled %s, reference %q at %s",
+		e.BrokerID, e.Quantity, e.Limit, e.Side, e.Instrument.String(), e.Fill.ID, e.Fill.Quantity, e.Fill.Price, e.Fill.Fee, e.Fill.At, e.Filled, e.Reference, e.At)
 	hash := sha256.Sum256([]byte(string(e.Ref) + "\x00" + string(e.Kind) + "\x00" + says))
 	return &Unreadable{
 		Hash: hex.EncodeToString(hash[:]), Ref: storedText(string(e.Ref), maxText), Kind: storedText(string(e.Kind), maxText), Says: storedText(says, maxSaid),
@@ -141,12 +203,12 @@ func (e *BrokerEvent) storable() bool {
 	if !numbersFit(e.Quantity.Decimal(), e.Limit.Amount(), e.Filled.Decimal(), e.Fill.Quantity.Decimal(), e.Fill.Price.Amount(), e.Fill.Fee.Amount()) {
 		return false
 	}
-	for _, s := range []string{string(e.Ref), string(e.BrokerID), string(e.Fill.ID), e.Reference} {
-		if len(s) > maxText || !utf8.ValidString(s) || strings.ContainsRune(s, 0) {
-			return false
-		}
-	}
-	return true
+	return !slices.ContainsFunc([]string{string(e.Ref), string(e.BrokerID), string(e.Fill.ID), e.Reference, e.Instrument.Symbol}, func(s string) bool { return !storableText(s) })
+}
+
+// storableText says whether the database takes the text as it is, and an index too.
+func storableText(s string) bool {
+	return len(s) <= maxText && utf8.ValidString(s) && !strings.ContainsRune(s, 0)
 }
 
 // wellFormed says whether e can be stored and booked. The order it names, or that
@@ -181,8 +243,8 @@ func (e *BrokerEvent) Key() string {
 	switch e.Kind {
 	case EventFill:
 		f := &e.Fill
-		return fmt.Sprintf("fill %q %s %s %s %s %q %s %s",
-			f.ID, f.Quantity, f.Price, f.Fee, f.At.UTC().Format(time.RFC3339Nano), e.BrokerID, e.Quantity, e.Limit)
+		return fmt.Sprintf("fill %q %s %s %s %s %q %s %s %q %q",
+			f.ID, f.Quantity, f.Price, f.Fee, f.At.UTC().Format(time.RFC3339Nano), e.BrokerID, e.Quantity, e.Limit, e.Side, e.Instrument.String())
 	case EventCancelled, eventDone:
 		at := ""
 		if !e.At.IsZero() {
@@ -471,7 +533,9 @@ func (g *Gateway) filled(ctx context.Context, r *Received) (EventOutcome, error)
 	if id == "" {
 		id = execution.IntentID(r.Ref)
 	}
-	booked, err := g.ledger.Fill(ctx, id, r.order(), &r.Fill)
+	order := r.order()
+	order.Side, order.Instrument = r.Side, r.Instrument
+	booked, err := g.ledger.Fill(ctx, id, order, &r.Fill)
 	switch {
 	case err != nil:
 		return "", err

@@ -1077,6 +1077,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-169b948688d4
+  - type: verified_by
+    from: SCEN-execution-settling-needs-proof
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T13:39:23.914Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-269546ac5c96
+  - type: verified_by
+    from: SCEN-execution-settling-needs-proof
+    to: TEST-execution-settlement
+    created_at: 2026-12-24T13:39:23.965Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f01fb3071163
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-byhand-store-keepanswer
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:50:22.645Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-239796e37d61
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-byhand-store-keepanswer
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T14:50:22.682Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9def2af9596
+  - type: implements
+    from: SYM-gateway-execution-postgres-byhand-store-keepanswer
+    to: REQ-execution-kept-fill-answered
+    created_at: 2026-12-24T14:50:22.711Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa8aa9cd123a
   - type: covered_by
     from: SYM-approval-cmd-core-fiefapprovals-signednewfief
     to: TEST-core-fief-approvals-mapping

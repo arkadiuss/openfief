@@ -37,20 +37,12 @@ type ReportedOrder struct {
 
 // Figures are what the broker says of one account: every order it knows under
 // the references asked for, its open orders, the units it holds of each
-// instrument and its cash in each currency, all of them the owner's own and the
-// fiefs' together.
+// instrument and its cash in each currency, whether a fief's or outside any. An order
+// that isn't one of ours is among them while it is open.
 type Figures struct {
 	Orders []ReportedOrder
 	Units  map[ledger.Instrument]kernel.Quantity
 	Cash   map[kernel.Currency]kernel.Money
-}
-
-// Share is what of an account is a fief's by the ledger: the units it holds, and
-// the cash it hasn't spent (UnspentOf).
-type Share struct {
-	Fief    fiefs.ID
-	Units   map[ledger.Instrument]kernel.Quantity
-	Unspent kernel.Money
 }
 
 // Sent is an order the gateway sent, as the ledger has it.
@@ -80,29 +72,11 @@ type Sent struct {
 	// it filled is judged no more.
 	Settled bool
 	// Late are the units booked so lately that the broker's figures may not have
-	// them yet, and Brought what they brought in cash, for a sale.
-	Late    kernel.Quantity
-	Brought kernel.Money
-}
-
-// Books are what the ledger says of one account: the share of each fief that
-// trades on it, and every order sent there and not yet reconciled.
-type Books struct {
-	Shares []Share
-	Sent   []Sent
-}
-
-// UnspentOf returns the cash of the fief's lease that has to be in its account:
-// its lease less what its holdings cost, what it lost, and what its reservations
-// hold, since an open order may be filled and paid for already. It is never less
-// than none.
-func UnspentOf(b *fiefs.Budget) kernel.Money {
-	u, lease := b.Usage(), b.Lease().Amount()
-	left := lease.Amount().Sub(u.Cost.Amount()).Sub(u.Shortfall.Amount()).Sub(u.Reserved.Amount())
-	if left.Sign() < 0 {
-		left = kernel.Decimal{}
-	}
-	return kernel.NewMoney(left, lease.Currency())
+	// them yet, and Paid what they cost in cash with their fees, or brought, for a sale.
+	Late kernel.Quantity
+	Paid kernel.Money
+	// Value is what all the units booked cost or brought, with their fees.
+	Value kernel.Money
 }
 
 // DifferenceKind says what differs between the ledger and the broker.
@@ -133,9 +107,17 @@ const (
 	// fiefs do. Whose are missing can't be told, so each fief that holds some has
 	// this difference.
 	DiffMissingUnits DifferenceKind = "missing_units"
-	// DiffMissingCash: the account has less cash than its fiefs haven't spent,
-	// which each fief with unspent cash has.
+	// DiffMissingCash: the account has less cash than its fiefs still have to spend,
+	// which each fief with some left to spend has.
 	DiffMissingCash DifferenceKind = "missing_cash"
+	// DiffOtherUnits: the account holds another number of units of an instrument than the
+	// ledger has in it, more or fewer, and still as many as its fiefs do.
+	DiffOtherUnits DifferenceKind = "other_units"
+	// DiffOtherCash: the account's cash isn't what the ledger has in it, and still covers
+	// what its fiefs have left to spend.
+	DiffOtherCash DifferenceKind = "other_cash"
+	// DiffDirectOrder: an order is open on the account that the gateway never sent.
+	DiffDirectOrder DifferenceKind = "direct_order"
 )
 
 // DifferenceKinds returns every kind.
@@ -143,6 +125,7 @@ func DifferenceKinds() []DifferenceKind {
 	return []DifferenceKind{
 		DiffUnreportedFill, DiffMissingFill, DiffUnreportedEnd, DiffOverbooked, DiffUnknownOrder, DiffStillOpen,
 		DiffOtherTerms, DiffDuplicateOrder, DiffMissingUnits, DiffMissingCash,
+		DiffOtherUnits, DiffOtherCash, DiffDirectOrder,
 	}
 }
 
@@ -152,9 +135,15 @@ func (k DifferenceKind) Explained() bool {
 	return k == DiffUnreportedFill || k == DiffMissingFill || k == DiffUnreportedEnd
 }
 
+// ofAccount says whether the kind is of what the account has, not of one order.
+func (k DifferenceKind) ofAccount() bool {
+	return k == DiffMissingUnits || k == DiffMissingCash || k == DiffOtherUnits || k == DiffOtherCash
+}
+
 // Difference is one thing in which the ledger and the broker differ, with both
 // numbers: units, or cash in Currency. Fief is empty for an order with our
-// reference that no fief is known for.
+// reference that no fief is known for, and for what leaves every fief whole: that
+// suspends nobody.
 type Difference struct {
 	Kind       DifferenceKind
 	Fief       fiefs.ID
@@ -162,8 +151,14 @@ type Difference struct {
 	Ref        ClientRef
 	Instrument ledger.Instrument
 	Currency   kernel.Currency
-	Ledger     kernel.Decimal
-	Broker     kernel.Decimal
+	// Order is the broker's own ID of an order that isn't ours.
+	Order  BrokerOrderID
+	Ledger kernel.Decimal
+	Broker kernel.Decimal
+	// Known says that nothing on its way can end it, so it counts at once: the ledger
+	// itself has the account short of what its fiefs need, as after a direct trade that
+	// is booked, or the broker lists an order nobody sent from here.
+	Known bool
 }
 
 // key names the difference from one comparison to the next. What is booked of an
@@ -171,80 +166,20 @@ type Difference struct {
 // never reported is the same one before and after the order ended. An order's end that
 // wasn't stays the same whatever is booked meanwhile: the broker is done with it. How much is
 // missing of the account isn't: a fief that lacks something is short for as long as
-// it lacks any of it, whether that grows or shrinks meanwhile. A shortage that goes
-// away for one comparison starts anew.
+// it lacks any of it, whether that grows or shrinks meanwhile. The same goes for an
+// account that has something else than the ledger. Either starts anew once it has gone
+// away for one comparison.
 func (d *Difference) key() string {
 	kind, booked := d.Kind, d.Ledger.String()
-	if kind == DiffMissingUnits || kind == DiffMissingCash || kind == DiffUnreportedEnd {
+	if kind.ofAccount() || kind == DiffUnreportedEnd {
 		booked = ""
 	}
 	if kind == DiffMissingFill {
 		kind = DiffUnreportedFill
 	}
 	return strings.Join([]string{
-		string(kind), string(d.Fief), string(d.Intent), string(d.Ref), d.Instrument.String(), d.Currency.String(), booked,
+		string(kind), string(d.Fief), string(d.Intent), string(d.Ref), string(d.Order), d.Instrument.String(), d.Currency.String(), booked,
 	}, "\x00")
-}
-
-// Compare returns every difference between the ledger's books of an account and
-// the broker's figures of it (D-247).
-//
-// An account holds the owner's own holdings and cash with the fiefs', and the
-// broker doesn't tell them apart. So units or cash above the fiefs' shares are
-// the owner's and no difference, and only fewer are one. What a fief's own
-// orders did is told by their references, order by order.
-func Compare(b *Books, f *Figures) []Difference {
-	var out []Difference
-	reported := map[ClientRef][]*ReportedOrder{}
-	for i := range f.Orders {
-		o := &f.Orders[i]
-		reported[o.Ref] = append(reported[o.Ref], o)
-	}
-	unbooked := map[ledger.Instrument]kernel.Quantity{}
-	for i := range b.Sent {
-		s := &b.Sent[i]
-		found := reported[s.Ref]
-		if d, differs := s.compare(found); differs {
-			out = append(out, d)
-		}
-		if d, ended := s.compareEnd(found); ended {
-			out = append(out, d)
-		}
-		unbooked[s.Instrument] = unbooked[s.Instrument].Add(s.unsure(found))
-	}
-	out = append(out, b.compareUnits(f, unbooked)...)
-	return append(out, b.compareCash(f)...)
-}
-
-// MayHaveFilled says whether a fill of the order of ref that nobody reported could
-// be what is in the account, so that the order can't be settled at what is booked.
-// own are the units of its instrument that the owner says they hold in the account
-// outside any fief, which the broker doesn't tell from a fief's. unbooked are the units
-// of the order that the broker does say are filled though they aren't booked: they are
-// in the account, or out of it for a sale.
-//
-// It is false only for an account whose units add up: those of the fiefs and the
-// owner's are all it holds, and no more. A fill nobody reported shows as units too
-// many, or too few for a sale. Two things could hide it, so it is true with either:
-// units booked so lately that the broker's figures may not have them, and another
-// order of the instrument, on the other side, that may have filled more than is
-// booked.
-func (b *Books) MayHaveFilled(ref ClientRef, f *Figures, own, unbooked kernel.Quantity) bool {
-	at := slices.IndexFunc(b.Sent, func(s Sent) bool { return s.Ref == ref })
-	if at < 0 {
-		return true
-	}
-	order, units := &b.Sent[at], own
-	for i := range b.Shares {
-		units = units.Add(b.Shares[i].Units[order.Instrument])
-	}
-	if slices.ContainsFunc(b.Sent, func(s Sent) bool { return s.mayHide(order) }) {
-		return true
-	}
-	if order.Side == SideSell {
-		return !f.Units[order.Instrument].Add(unbooked).Equal(units)
-	}
-	return !f.Units[order.Instrument].Equal(units.Add(unbooked))
 }
 
 // Matches says whether the ledger and the broker are both done with the order
@@ -278,16 +213,6 @@ func (b *Books) StillAbout(findings []Finding, then time.Time, clocks time.Durat
 		}
 	}
 	return out
-}
-
-// mayHide says whether what s, an order sent, did could hide a fill of order that
-// nobody reported (MayHaveFilled).
-func (s *Sent) mayHide(order *Sent) bool {
-	if s.Instrument != order.Instrument {
-		return false
-	}
-	unsure := s.Open || (s.Pending.Sign() > 0 && !s.Settled)
-	return !s.Late.IsZero() || (s.Side != order.Side && unsure)
 }
 
 // compare returns the difference in one order, if there is one.
@@ -358,82 +283,6 @@ func (s *Sent) compareEnd(found []*ReportedOrder) (Difference, bool) {
 	return d, ended
 }
 
-// unsure returns how many of the units the ledger has may rightly be missing
-// from the account: those a sale sold that aren't booked yet, and those a buy
-// bought so lately that the broker's figures may not have them.
-func (s *Sent) unsure(found []*ReportedOrder) kernel.Quantity {
-	if s.Side == SideBuy {
-		return s.Late
-	}
-	var sold kernel.Quantity
-	for _, o := range found {
-		sold = sold.Add(o.Filled)
-	}
-	if sold = sold.Sub(s.Filled); sold.Sign() < 0 {
-		return kernel.Quantity{}
-	}
-	return sold
-}
-
-// compareUnits returns the units the account lacks, a difference for each fief
-// that holds the instrument.
-func (b *Books) compareUnits(f *Figures, unsure map[ledger.Instrument]kernel.Quantity) []Difference {
-	total := map[ledger.Instrument]kernel.Quantity{}
-	for i := range b.Shares {
-		for in, units := range b.Shares[i].Units {
-			total[in] = total[in].Add(units)
-		}
-	}
-	var out []Difference
-	for i := range b.Shares {
-		share := &b.Shares[i]
-		for _, in := range instruments(share.Units) {
-			held := total[in].Sub(unsure[in])
-			if held.Cmp(f.Units[in]) > 0 {
-				out = append(out, Difference{
-					Kind: DiffMissingUnits, Fief: share.Fief, Instrument: in, Ledger: held.Decimal(), Broker: f.Units[in].Decimal(),
-				})
-			}
-		}
-	}
-	return out
-}
-
-// compareCash returns the cash the account lacks, a difference for each fief
-// that has unspent cash in the currency.
-func (b *Books) compareCash(f *Figures) []Difference {
-	total := map[kernel.Currency]kernel.Decimal{}
-	for i := range b.Shares {
-		m := b.Shares[i].Unspent
-		total[m.Currency()] = total[m.Currency()].Add(m.Amount())
-	}
-	for i := range b.Sent {
-		if s := &b.Sent[i]; s.Side == SideSell {
-			c := s.Limit.Currency()
-			total[c] = total[c].Sub(s.Brought.Amount())
-		}
-	}
-	var out []Difference
-	for i := range b.Shares {
-		share := &b.Shares[i]
-		c := share.Unspent.Currency()
-		if has := f.Cash[c].Amount(); share.Unspent.Sign() > 0 && total[c].Cmp(has) > 0 {
-			out = append(out, Difference{Kind: DiffMissingCash, Fief: share.Fief, Currency: c, Ledger: total[c], Broker: has})
-		}
-	}
-	return out
-}
-
-// instruments returns the instruments of units, in one order.
-func instruments(units map[ledger.Instrument]kernel.Quantity) []ledger.Instrument {
-	out := make([]ledger.Instrument, 0, len(units))
-	for in := range units {
-		out = append(out, in)
-	}
-	slices.SortFunc(out, func(a, b ledger.Instrument) int { return strings.Compare(a.String(), b.String()) })
-	return out
-}
-
 // Patience is how long a difference has to stay (Finding.Since) before it counts: one
 // nothing explains for Confirm, and one that something on its way explains for
 // InFlight, if that is longer. So the owner sets the one (D-247) whatever the install
@@ -484,7 +333,7 @@ type Finding struct {
 // comparison before. The ledger and the broker can't be read at one moment, so
 // a difference seen once may be a fill between the two readings. It is confirmed
 // once two comparisons in a row at least have found it the same, over the time
-// that patience gives its kind. unseen is how much of the time since the comparison
+// that patience gives its kind, and at once when it is known (Difference.Known). unseen is how much of the time since the comparison
 // before nobody could compare, as while the broker was away: what differs at both
 // ends of that may be two things, so it doesn't count.
 func Judge(found []Difference, before []Finding, unseen time.Duration, now time.Time, patience Patience) []Finding {
@@ -501,7 +350,7 @@ func Judge(found []Difference, before []Finding, unseen time.Duration, now time.
 			first = now
 		}
 		f := Finding{Difference: found[i], Since: first}
-		f.Confirmed = seen && patience.Counts(&f, now)
+		f.Confirmed = f.Known || (seen && patience.Counts(&f, now))
 		out = append(out, f)
 	}
 	return out

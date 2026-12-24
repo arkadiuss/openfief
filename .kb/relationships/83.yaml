@@ -1287,6 +1287,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0c78eb9840d7
+  - type: executable_for
+    from: SYM-gateway-cmd-core-budgetledger-answers-test-ledgerfixture-oftwo
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:46:41.455Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7bf09c0da06
   - type: verified_by
     from: SCEN-thesis-hash-whole
     to: TEST-thesis-hash
@@ -1308,3 +1315,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-98413b02aade
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-market-test-newweek
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T14:31:32.134Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40ddb2b3bbd4

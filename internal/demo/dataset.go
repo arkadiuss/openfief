@@ -68,9 +68,13 @@ type Dataset struct {
 func GoLive(today kernel.Date) kernel.Date { return today.AddDays(-historyDays) }
 
 // Generate returns the demo dataset for seed as of today. It depends on
-// nothing else: the same seed and today always give the same dataset.
+// nothing else: the same seed and today always give the same dataset. A today
+// whose history starts before the prices do is refused with ErrTooEarly.
 func Generate(seed uint64, today kernel.Date) (Dataset, error) {
 	goLive := GoLive(today)
+	if first := goLive.AddDays(-pricesBeforeGoLive); first.Before(firstTradingDay()) {
+		return Dataset{}, fmt.Errorf("%w: its prices would start on %s, before the first there are, of %s", ErrTooEarly, first, firstTradingDay())
+	}
 	ds := Dataset{Seed: seed, Today: today, GoLive: goLive, Sleeves: Sleeves(), AccountSleeves: AccountSleeves(), Accounts: Accounts(), TaxWrapper: pl.IKE, CPI: CPIReadings()}
 	m, err := newMarket(seed, goLive.AddDays(-pricesBeforeGoLive), today, &ds)
 	if err != nil {
@@ -132,7 +136,7 @@ func newMarket(seed uint64, first, last kernel.Date, ds *Dataset) (*market, erro
 	ds.Instruments = ins
 	for i := range ds.Instruments {
 		in := &ds.Instruments[i]
-		path := walk(in, newRNG(seed^streamWalk^uint64(i+1)), first, last)
+		path := cut(walkOf(seed, i, in), first, last)
 		m.bySymbol[in.Instrument.Symbol], m.paths[in] = in, path
 		ds.Prices = append(ds.Prices, prices(in, path, first, last)...)
 	}

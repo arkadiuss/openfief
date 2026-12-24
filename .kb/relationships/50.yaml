@@ -1259,6 +1259,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-631038693f91
+  - type: covered_by
+    from: SYM-gateway-execution-unbooked-allowance-explainboth
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T17:17:15.941Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f7b4a2ef451
+  - type: implements
+    from: SYM-gateway-execution-unbooked-allowance-explainboth
+    to: REQ-execution-unbooked-order-explains
+    created_at: 2026-12-24T17:17:16.032Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98fd3ddcdbb1
   - type: executable_for
     from: SYM-approval-cmd-core-fiefapprovals-test-fiefapprovalworld
     to: TEST-core-fief-approvals
