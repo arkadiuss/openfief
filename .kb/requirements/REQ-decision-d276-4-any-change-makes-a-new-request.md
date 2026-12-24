@@ -1,16 +1,17 @@
 ---
 title: Any change to what is asked makes a new request, since the signature covers its exact hash.
 status: open
-firmness: exploratory
+firmness: firm
 tags:
   - approvals
   - decision:D-276
 semantic_text: Any change to what is asked makes a new request, since the signature covers its exact hash.
 rationale: The signature covers the exact hash of what is asked.
 origin:
-  kind: agent
-  ref: design-decisions, docs/DESIGN.md at 9c839c5b, with the coordinator session's brief for approvals, 2026-12-23
-  recorded_at: '2026-12-23T21:39:51.568Z'
+  kind: import
+  ref: design-decisions:D-276#4
+  approved_by: author, 2026-12-23
+  recorded_at: '2026-12-24T10:41:05.000Z'
 semantic_inventory:
   - claim_key: CLAIM-DB87106BABE9E718
     claim_text: Any change to what is asked makes a new request, since the signature covers its exact hash
@@ -28,6 +29,9 @@ logic_claims:
   - CLAIM-DB87106BABE9E718
 id: REQ-decision-d276-4-any-change-makes-a-new-request
 type: req
+required_evidence: asserted
+text_ref: design-decisions:D-276#4
+approved_by: author, 2026-12-23
 ---
 Any change to what is asked makes a new request, since the signature covers its exact hash.
 

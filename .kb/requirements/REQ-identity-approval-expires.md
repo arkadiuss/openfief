@@ -49,7 +49,8 @@ pair_reviews:
       - claim_key: CLAIM-7197CFEA914AC60F
     origin:
       kind: agent
-      ref: Agent's review of the pair as it was recorded, not shown to the author, 2026-12-23
+      ref: 'The author''s answer to the coordinator, 2026-12-24: "Yes, no conflict" to the four approval pairs'
+      approved_by: author, 2026-12-24
 ---
 An approval request, and an approval not used yet, must be refused from the moment of its expiry on, which must be the end of the lifetime the core is configured with for its kind or an earlier end the consumer names; a kind with no configured lifetime must name one.
 

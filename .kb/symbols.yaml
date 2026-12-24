@@ -293731,6 +293731,8 @@ symbols:
         target: TEST-core-approvals
       - type: implements
         target: REQ-core-approvals-database-version
+      - type: implements
+        target: REQ-decision-d296-1-approvals-need-postgresql-17
   - id: SYM-approval-cmd-core-approvals-approvalson
     title: approvalsOn
     status: active

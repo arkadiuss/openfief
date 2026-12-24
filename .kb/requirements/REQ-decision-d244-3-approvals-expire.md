@@ -1,16 +1,17 @@
 ---
 title: Approvals expire.
 status: open
-firmness: exploratory
+firmness: firm
 tags:
   - approvals
   - decision:D-244
 semantic_text: Approvals expire.
 rationale: Reason not stated beyond the decision's own text.
 origin:
-  kind: agent
-  ref: design-decisions, docs/DESIGN.md at 9c839c5b, with the coordinator session's brief for approvals, 2026-12-23
-  recorded_at: '2026-12-23T21:39:48.253Z'
+  kind: import
+  ref: design-decisions:D-244#3
+  approved_by: author, 2026-12-23
+  recorded_at: '2026-12-24T10:41:05.000Z'
 semantic_inventory:
   - claim_key: CLAIM-7197CFEA914AC60F
     claim_text: Approvals expire
@@ -28,6 +29,9 @@ logic_claims:
   - CLAIM-7197CFEA914AC60F
 id: REQ-decision-d244-3-approvals-expire
 type: req
+required_evidence: asserted
+text_ref: design-decisions:D-244#3
+approved_by: author, 2026-12-23
 ---
 Approvals expire.
 
