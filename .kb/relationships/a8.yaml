@@ -1553,3 +1553,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b2590fef6639
+  - type: covered_by
+    from: SYM-rights-internal-views-ui-afterlogin-notinaddress
+    to: TEST-ui-after-login
+    created_at: 2026-12-24T16:08:32.579Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1be397db82a1
+  - type: implements
+    from: SYM-rights-internal-views-ui-afterlogin-notinaddress
+    to: REQ-ui-return-after-login
+    created_at: 2026-12-24T16:08:32.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fca54dcc3478

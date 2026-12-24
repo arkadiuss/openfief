@@ -1469,3 +1469,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-583b79496823
+  - type: covered_by
+    from: SYM-rights-internal-views-ui-afterlogin-afterlogin
+    to: TEST-ui-after-login
+    created_at: 2026-12-24T16:09:45.090Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eabffd6fa26f
+  - type: implements
+    from: SYM-rights-internal-views-ui-afterlogin-afterlogin
+    to: REQ-ui-return-after-login
+    created_at: 2026-12-24T16:09:45.120Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb2626f0edf5

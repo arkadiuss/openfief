@@ -79,13 +79,15 @@
     await postJSON('/passkey-check/finish', { ceremonyId: begin.ceremonyId, credential: await assertion(begin.options) });
   }
 
-  async function login() {
+  // login signs in and opens the page that was asked for, which the server checked
+  // when it wrote it into the button, or else the overview.
+  async function login(button) {
     const begin = await postJSON('/login/passkey/begin', {});
     const done = await postJSON('/login/passkey/finish', {
       ceremonyId: begin.ceremonyId,
       credential: await assertion(begin.options),
     });
-    window.location.assign(done.redirect);
+    window.location.assign(button.dataset.next || done.redirect);
   }
 
   // register creates a passkey with the enrollment link's code.
@@ -172,7 +174,7 @@
   function run(button) {
     switch (button.dataset.webauthn) {
       case 'login':
-        return login();
+        return login(button);
       case 'check':
         return retry(button);
       case 'enroll':

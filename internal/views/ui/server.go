@@ -350,6 +350,7 @@ func (s *server) routes(static fs.FS) *http.ServeMux {
 	mux.HandleFunc("POST "+clientEventsPath, s.clientEvents.handler(s.events.enabled))
 	s.pwa.routes(mux)
 	mux.HandleFunc("GET /login", s.loginPage)
+	mux.HandleFunc("GET "+openPath, s.openAgain)
 	mux.HandleFunc("POST /login/passkey/begin", s.loginBegin)
 	mux.HandleFunc("POST /login/passkey/finish", s.loginFinish)
 	mux.HandleFunc("POST /login/demo", s.demoLogin)

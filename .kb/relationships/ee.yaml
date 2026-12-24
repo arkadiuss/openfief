@@ -1280,3 +1280,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fd2e8f8aee8b
+  - type: specified_by
+    from: REQ-ui-return-after-login
+    to: SCEN-ui-return-after-login
+    created_at: 2026-12-24T16:07:39.123Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd4634944a31

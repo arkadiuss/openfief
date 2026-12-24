@@ -52148,9 +52148,13 @@ symbols:
       recorded_at: 2026-10-28T19:52:04.188Z
     relationships:
       - type: covered_by
+        target: TEST-ui-after-login
+      - type: covered_by
         target: TEST-ui-auth
       - type: implements
         target: REQ-ui-login-flows
+      - type: implements
+        target: REQ-ui-return-after-login
   - id: SYM-ui-server-enroll-page
     title: server.enrollPage
     sourceFile: internal/views/ui/auth.go
@@ -52909,7 +52913,11 @@ symbols:
       recorded_at: 2026-10-28T19:56:47.452Z
     relationships:
       - type: covered_by
+        target: TEST-ui-after-login
+      - type: covered_by
         target: TEST-ui-pages
+      - type: implements
+        target: REQ-ui-return-after-login
       - type: implements
         target: REQ-ui-session-cookie
   - id: SYM-ui-refusal-status
@@ -304390,3 +304398,279 @@ symbols:
         target: TEST-core-gateway-missing-account
       - type: implements
         target: REQ-execution-gateway-stored-account
+  - id: SYM-rights-internal-views-ui-afterlogin-returnpages
+    title: returnPages
+    status: active
+    sourceFile: internal/views/ui/afterlogin.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for the return after login, 2026-12-24
+      recorded_at: 2026-12-24T16:07:42.414Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-after-login
+      - type: implements
+        target: REQ-ui-return-after-login
+  - id: SYM-rights-internal-views-ui-afterlogin-returnparams
+    title: returnParams
+    status: active
+    sourceFile: internal/views/ui/afterlogin.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for the return after login, 2026-12-24
+      recorded_at: 2026-12-24T16:07:50.471Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-after-login
+      - type: implements
+        target: REQ-ui-return-after-login
+  - id: SYM-rights-internal-views-ui-afterlogin-returnpage
+    title: returnPage
+    status: active
+    sourceFile: internal/views/ui/afterlogin.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for the return after login, 2026-12-24
+      recorded_at: 2026-12-24T16:07:58.836Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-after-login
+      - type: implements
+        target: REQ-ui-return-after-login
+  - id: SYM-rights-internal-views-ui-afterlogin-isplainpath
+    title: isPlainPath
+    status: active
+    sourceFile: internal/views/ui/afterlogin.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for the return after login, 2026-12-24
+      recorded_at: 2026-12-24T16:08:07.965Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-after-login
+      - type: implements
+        target: REQ-ui-return-after-login
+  - id: SYM-rights-internal-views-ui-afterlogin-keptparams
+    title: keptParams
+    status: active
+    sourceFile: internal/views/ui/afterlogin.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for the return after login, 2026-12-24
+      recorded_at: 2026-12-24T16:08:16.800Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-after-login
+      - type: implements
+        target: REQ-ui-return-after-login
+  - id: SYM-rights-internal-views-ui-afterlogin-notinaddress
+    title: notInAddress
+    status: active
+    sourceFile: internal/views/ui/afterlogin.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for the return after login, 2026-12-24
+      recorded_at: 2026-12-24T16:08:26.142Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-after-login
+      - type: implements
+        target: REQ-ui-return-after-login
+  - id: SYM-rights-internal-views-ui-afterlogin-iscontrol
+    title: isControl
+    status: active
+    sourceFile: internal/views/ui/afterlogin.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for the return after login, 2026-12-24
+      recorded_at: 2026-12-24T16:08:35.182Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-after-login
+      - type: implements
+        target: REQ-ui-return-after-login
+  - id: SYM-rights-internal-views-ui-afterlogin-isreturnpage
+    title: isReturnPage
+    status: active
+    sourceFile: internal/views/ui/afterlogin.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for the return after login, 2026-12-24
+      recorded_at: 2026-12-24T16:08:45.756Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-after-login
+      - type: implements
+        target: REQ-ui-return-after-login
+  - id: SYM-rights-internal-views-ui-afterlogin-askedpage
+    title: askedPage
+    status: active
+    sourceFile: internal/views/ui/afterlogin.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for the return after login, 2026-12-24
+      recorded_at: 2026-12-24T16:08:54.981Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-after-login
+      - type: implements
+        target: REQ-ui-return-after-login
+  - id: SYM-rights-internal-views-ui-afterlogin-loginaddress
+    title: loginAddress
+    status: active
+    sourceFile: internal/views/ui/afterlogin.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for the return after login, 2026-12-24
+      recorded_at: 2026-12-24T16:09:04.492Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-after-login
+      - type: implements
+        target: REQ-ui-link-from-another-site
+      - type: implements
+        target: REQ-ui-return-after-login
+  - id: SYM-rights-internal-views-ui-afterlogin-server-openagain
+    title: server.openAgain
+    status: active
+    sourceFile: internal/views/ui/afterlogin.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for the return after login, 2026-12-24
+      recorded_at: 2026-12-24T16:09:12.253Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-after-login
+      - type: implements
+        target: REQ-ui-link-from-another-site
+      - type: implements
+        target: REQ-ui-return-after-login
+  - id: SYM-rights-internal-views-ui-afterlogin-fromelsewhere
+    title: fromElsewhere
+    status: active
+    sourceFile: internal/views/ui/afterlogin.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for the return after login, 2026-12-24
+      recorded_at: 2026-12-24T16:09:25.252Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-after-login
+      - type: implements
+        target: REQ-ui-link-from-another-site
+      - type: implements
+        target: REQ-ui-return-after-login
+  - id: SYM-rights-internal-views-ui-afterlogin-afterlogin
+    title: afterLogin
+    status: active
+    sourceFile: internal/views/ui/afterlogin.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for the return after login, 2026-12-24
+      recorded_at: 2026-12-24T16:09:38.152Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-after-login
+      - type: implements
+        target: REQ-ui-return-after-login
+  - id: SYM-rights-internal-views-ui-afterlogin-test-testreturnpage
+    title: TestReturnPage
+    status: active
+    sourceFile: internal/views/ui/afterlogin_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for the return after login, 2026-12-24
+      recorded_at: 2026-12-24T16:09:47.651Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-after-login
+  - id: SYM-rights-internal-views-ui-afterlogin-test-testreturnpagesexist
+    title: TestReturnPagesExist
+    status: active
+    sourceFile: internal/views/ui/afterlogin_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for the return after login, 2026-12-24
+      recorded_at: 2026-12-24T16:09:57.132Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-after-login
+  - id: SYM-rights-internal-views-ui-afterlogin-test-testloginleadsback
+    title: TestLoginLeadsBack
+    status: active
+    sourceFile: internal/views/ui/afterlogin_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for the return after login, 2026-12-24
+      recorded_at: 2026-12-24T16:10:07.768Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-after-login
+  - id: SYM-rights-internal-views-ui-afterlogin-test-from
+    title: from
+    status: active
+    sourceFile: internal/views/ui/afterlogin_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for the return after login, 2026-12-24
+      recorded_at: 2026-12-24T16:10:18.183Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-after-login
+  - id: SYM-rights-internal-views-ui-afterlogin-test-testlinkfromanothersite
+    title: TestLinkFromAnotherSite
+    status: active
+    sourceFile: internal/views/ui/afterlogin_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for the return after login, 2026-12-24
+      recorded_at: 2026-12-24T16:10:27.763Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-after-login
+  - id: SYM-rights-internal-views-ui-afterlogin-test-testloginaddress
+    title: TestLoginAddress
+    status: active
+    sourceFile: internal/views/ui/afterlogin_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for the return after login, 2026-12-24
+      recorded_at: 2026-12-24T16:10:39.721Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-after-login
+  - id: SYM-rights-internal-views-ui-afterlogin-test-testendedsessionleadsback
+    title: TestEndedSessionLeadsBack
+    status: active
+    sourceFile: internal/views/ui/afterlogin_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for the return after login, 2026-12-24
+      recorded_at: 2026-12-24T16:10:50.190Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-after-login
+  - id: SYM-rights-internal-views-ui-afterlogin-test-locationof
+    title: locationOf
+    status: active
+    sourceFile: internal/views/ui/afterlogin_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief for the return after login, 2026-12-24
+      recorded_at: 2026-12-24T16:11:01.285Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-after-login

@@ -1021,3 +1021,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-185695ff56c4
+  - type: verified_by
+    from: SCEN-ui-return-after-login
+    to: TEST-ui-after-login
+    created_at: 2026-12-24T16:07:38.590Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f685e379187e
+  - type: covered_by
+    from: SYM-rights-internal-views-ui-afterlogin-returnpage
+    to: TEST-ui-after-login
+    created_at: 2026-12-24T16:08:05.259Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e761cb473a3
+  - type: implements
+    from: SYM-rights-internal-views-ui-afterlogin-returnpage
+    to: REQ-ui-return-after-login
+    created_at: 2026-12-24T16:08:05.284Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a01c93db945a

@@ -1385,3 +1385,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-28922e12f188
+  - type: verified_by
+    from: SCEN-ui-link-from-another-site
+    to: TEST-ui-after-login
+    created_at: 2026-12-24T16:07:38.839Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d9ca025cdfc
