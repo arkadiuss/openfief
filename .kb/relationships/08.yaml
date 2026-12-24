@@ -1602,3 +1602,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eb7d60597b56
+  - type: executable_for
+    from: SYM-approval-views-ui-fiefapprovals-test-viewsoffiefs
+    to: TEST-ui-fief-approvals
+    created_at: 2026-12-24T14:47:29.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b7211fb119a
+  - type: executable_for
+    from: SYM-approval-views-ui-fiefapprovals-test-testmodechangesaysthemoney
+    to: TEST-ui-fief-approvals
+    created_at: 2026-12-24T17:11:03.123Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71488e358196

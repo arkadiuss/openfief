@@ -1441,3 +1441,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dd31cc6da642
+  - type: verified_by
+    from: SCEN-fiefs-held-is-busy
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T17:03:28.650Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ee68b1e27d5

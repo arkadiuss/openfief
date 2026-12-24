@@ -41,7 +41,7 @@ func fiefMethods(t *testing.T) map[fiefs.Event]func(*fiefs.Fief) (fiefs.Fief, er
 	t.Helper()
 	return map[fiefs.Event]func(*fiefs.Fief) (fiefs.Fief, error){
 		fiefs.EventApprove: func(f *fiefs.Fief) (fiefs.Fief, error) {
-			return f.Approve(&fiefs.Terms{Approval: "passkey-0", Account: "account-1", Connection: fiefs.ConnectionTrading, Mode: fiefs.ModeApproveEach, DrawdownLimit: kernel.NewDecimal(50, 0)})
+			return f.Approve(&fiefs.Terms{Approval: "passkey-0", Thesis: thesisText(), Account: "account-1", Connection: fiefs.ConnectionTrading, Mode: fiefs.ModeApproveEach, DrawdownLimit: kernel.NewDecimal(50, 0)})
 		},
 		fiefs.EventReject:       (*fiefs.Fief).Reject,
 		fiefs.EventWithdraw:     (*fiefs.Fief).Withdraw,
@@ -126,7 +126,7 @@ func TestVoidApproval(t *testing.T) {
 			t.Parallel()
 			proposed := fiefIn(t, fiefs.StateProposed)
 			first := then(t)(proposed.Approve(&fiefs.Terms{
-				Approval: "passkey-0", Account: "account-1", Connection: fiefs.ConnectionTrading, Mode: fiefs.ModeAutotrade,
+				Approval: "passkey-0", Thesis: thesisText(), Account: "account-1", Connection: fiefs.ConnectionTrading, Mode: fiefs.ModeAutotrade,
 				Gains: fiefs.GainsCompound, Ceiling: pln(t, "9000"), DrawdownLimit: percent(50),
 			}))
 			voided := then(t)(first.VoidApproval(why))
@@ -138,7 +138,7 @@ func TestVoidApproval(t *testing.T) {
 			if _, err := voided.Activate(); !errors.Is(err, fiefs.ErrTransition) {
 				t.Errorf("activating it: err = %v; want ErrTransition", err)
 			}
-			terms := fiefs.Terms{Approval: "passkey-1", Account: "account-1", Connection: fiefs.ConnectionTrading, Mode: fiefs.ModeDraftOnly, DrawdownLimit: percent(10)}
+			terms := fiefs.Terms{Approval: "passkey-1", Thesis: thesisText(), Account: "account-1", Connection: fiefs.ConnectionTrading, Mode: fiefs.ModeDraftOnly, DrawdownLimit: percent(10)}
 			again, fresh := then(t)(voided.Approve(&terms)), then(t)(proposed.Approve(&terms))
 			if !reflect.DeepEqual(again, fresh) {
 				t.Errorf("approved again = %+v; want %+v, as if approved once", again, fresh)

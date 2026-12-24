@@ -1511,3 +1511,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-97f2f580c1f2
+  - type: specified_by
+    from: REQ-fiefs-asked-change-refused
+    to: SCEN-fiefs-asked-change-refused
+    created_at: 2026-12-24T14:36:03.337Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78cdf5de9712
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-moneyof
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T14:50:22.823Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7bfcdc7df2f
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-moneyof
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T14:50:22.872Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f54e05f0dead

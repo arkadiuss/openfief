@@ -13,6 +13,8 @@ var (
 	// ErrNoValue reports money put into a fief whose value is zero, which
 	// needs a new fief instead: there is no unit left to measure by (D-272).
 	ErrNoValue = errors.New("a fief whose value is zero takes no money")
+	// ErrAboveValue reports as much money taken out of a fief as it is worth, or more.
+	ErrAboveValue = errors.New("money out of a fief is less than its value")
 	// ErrLimitNotWider reports a reactivation whose drawdown limit is not
 	// wider than the fief's fall from its peak (D-267).
 	ErrLimitNotWider = errors.New("the drawdown limit is not wide enough to reactivate the fief")
@@ -61,7 +63,7 @@ func (v *Valuation) At(value kernel.Money) (Valuation, error) {
 // later.
 //
 // It fails with ErrNoValue for money into a fief whose value is zero, and with
-// ErrInvalidAmount for as much money out as the fief's value or more, which
+// ErrAboveValue for as much money out as the fief's value or more, which
 // would leave nothing to measure the fall by. An amount of zero changes
 // nothing.
 func (v *Valuation) Flow(amount kernel.Money) (Valuation, error) {
@@ -76,7 +78,7 @@ func (v *Valuation) Flow(amount kernel.Money) (Valuation, error) {
 	case before.IsZero() && amount.Sign() > 0:
 		return Valuation{}, ErrNoValue
 	case after.Sign() <= 0:
-		return Valuation{}, fmt.Errorf("%w: money out of a fief is less than its value", ErrInvalidAmount)
+		return Valuation{}, fmt.Errorf("%w: %w", ErrAboveValue, ErrInvalidAmount)
 	}
 	peak, err := quoUp(larger(v.Peak, v.Value).Amount().Mul(after), before, peakPlaces)
 	if err != nil {

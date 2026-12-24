@@ -1406,3 +1406,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fec98b3f9954
+  - type: executable_for
+    from: SYM-approval-views-ui-fiefapprovals-test-partsof
+    to: TEST-ui-fief-approvals
+    created_at: 2026-12-24T14:47:54.453Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f1cc0cc7741c

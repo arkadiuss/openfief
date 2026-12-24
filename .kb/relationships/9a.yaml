@@ -1588,3 +1588,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d9f11542faf5
+  - type: covered_by
+    from: SYM-approval-fiefs-thesis-thesisversion-check
+    to: TEST-fiefs-thesis-version
+    created_at: 2026-12-24T14:37:10.850Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58da6090d331
+  - type: implements
+    from: SYM-approval-fiefs-thesis-thesisversion-check
+    to: REQ-fiefs-thesis-version
+    created_at: 2026-12-24T14:37:11.123Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52f68d23412c

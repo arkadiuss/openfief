@@ -4,10 +4,10 @@
   "sourceFile": "internal/fiefs/settings.go",
   "symbol": "Terms.withDefaults",
   "verdict": "keeps",
-  "note": "The drawdown limit is still a percentage the owner sets in the terms and is checked as before; the terms only gain the account. The author allowed checked reviews on 2026-12-24.",
+  "note": "One check is added after all the existing ones: the terms must name a thesis version. It can only refuse more. The drawdown limit is still required and checked first. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:07895ea9886d61188740802fe4ddaae7f4fef95f22f795cad352f4b84c626924",
-  "codeHash": "sha256:8f56cc8d8c8a0a079c3ed601281bd77e8be458e9300265976e7150632fd65516",
-  "startLine": 212,
-  "endLine": 225,
-  "recordedAt": "2026-12-24T09:42:06.119Z"
+  "codeHash": "sha256:17ee21fa3f12cc9e35c5d72c52f999b8435d869890578eb155909065f6919617",
+  "startLine": 215,
+  "endLine": 231,
+  "recordedAt": "2026-12-24T16:23:01.054Z"
 }

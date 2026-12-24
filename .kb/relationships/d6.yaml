@@ -1819,3 +1819,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f6dfc2647d72
+  - type: covered_by
+    from: SYM-approval-fiefs-app-asked-modechange-same
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:39:09.070Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e65267167ed5
+  - type: implements
+    from: SYM-approval-fiefs-app-asked-modechange-same
+    to: REQ-fiefs-asked-change-exact
+    created_at: 2026-12-24T14:39:09.176Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a07a147c371

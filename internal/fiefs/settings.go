@@ -195,6 +195,9 @@ type Terms struct {
 	// Mode is the fief's mode. The owner always names it: empty is refused and
 	// never defaulted; a form may suggest SuggestedMode.
 	Mode Mode
+	// Thesis is the version of the fief's thesis the owner approves it with. It is
+	// always named: the fief is stored with it (fiefs/app.Record).
+	Thesis ThesisVersion
 	// Gains is the fief's gains setting; empty takes GainsSweep.
 	Gains Gains
 	// Ceiling is the most the lease of a fief whose gains compound may grow
@@ -219,6 +222,9 @@ func (t *Terms) withDefaults(l Lease) (Terms, error) {
 	}
 	settings := Settings{Gains: out.Gains, Ceiling: out.Ceiling, DrawdownLimit: out.DrawdownLimit}
 	if err := settings.check(l); err != nil {
+		return Terms{}, err
+	}
+	if err := out.Thesis.Check(); err != nil {
 		return Terms{}, err
 	}
 	return out, nil

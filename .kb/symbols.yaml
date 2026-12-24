@@ -264635,8 +264635,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-fief-approvals
       - type: implements
         target: REQ-fiefs-lifecycle
+      - type: implements
+        target: REQ-fiefs-plain-ids
   - id: SYM-m1-fiefs-app-fiefs-fiefs-get
     title: Fiefs.Get
     status: active
@@ -282497,7 +282501,7 @@ symbols:
     origin:
       kind: agent
       ref: Author decision D-244, docs/DESIGN.md, with the coordinator session's brief for approvals, 2026-12-23
-      recorded_at: 2026-12-23T17:37:02.768Z
+      recorded_at: 2026-12-24T17:54:28.704Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -298225,20 +298229,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-identity-approval-list-app
-  - id: SYM-approval-identity-app-ownerapprovals-auth-holdbriefly
-    title: Auth.holdBriefly
-    status: active
-    sourceFile: internal/identity/app/ownerapprovals.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
-      recorded_at: 2026-12-24T04:42:03.256Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-identity-approval-taking-postgres
-      - type: implements
-        target: REQ-identity-approval-spent-signature
   - id: SYM-approval-identity-app-ownerapprovals-auth-recordnottaken
     title: Auth.recordNotTaken
     status: active
@@ -302990,17 +302980,6 @@ symbols:
         target: TEST-ui-approvals
       - type: implements
         target: REQ-ui-approval-foreign-text-marked
-  - id: SYM-approval-views-ui-approvals-test-testviewthatkeepsthecontent
-    title: TestViewThatKeepsTheContent
-    status: active
-    sourceFile: internal/views/ui/approvals_test.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
-      recorded_at: 2026-12-24T13:00:23.928Z
-    relationships:
-      - type: executable_for
-        target: TEST-ui-approvals
   - id: SYM-approval-views-ui-approvals-test-testlostanswerisnofailure
     title: TestLostAnswerIsNoFailure
     status: active
@@ -306943,3 +306922,2489 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-gateway-limits
+  - id: SYM-approval-views-ui-approvalview-readwhole
+    title: readWhole
+    status: active
+    sourceFile: internal/views/ui/approvalview.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:06:35.117Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-content-reencoded
+  - id: SYM-approval-views-ui-approvalview-fieldsreadwhole
+    title: fieldsReadWhole
+    status: active
+    sourceFile: internal/views/ui/approvalview.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:06:44.064Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-content-reencoded
+  - id: SYM-approval-views-ui-approvalview-approvalview-readsafely
+    title: ApprovalView.readSafely
+    status: active
+    sourceFile: internal/views/ui/approvalview.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:06:51.277Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-only-what-it-reads
+  - id: SYM-approval-views-ui-approvals-notwithdrawn
+    title: notWithdrawn
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:06:59.013Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approvals-follow-the-core
+  - id: SYM-approval-views-ui-approvals-test-refusedasvalue
+    title: refusedAsValue
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:07:11.805Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testviewthatkeepsbytesisrefused
+    title: TestViewThatKeepsBytesIsRefused
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:07:17.937Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testrefusedtakebackisnotofferedagain
+    title: TestRefusedTakeBackIsNotOfferedAgain
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:07:24.261Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testviewthatpanicshidesnoother
+    title: TestViewThatPanicsHidesNoOther
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:07:30.681Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testlistwaitsonceforthecore
+    title: TestListWaitsOnceForTheCore
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:07:37.844Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-identity-postgres-approvaltakerlimit-test-testtimedoutapprovalendswhiletheauditlogisheld
+    title: TestTimedOutApprovalEndsWhileTheAuditLogIsHeld
+    status: active
+    sourceFile: internal/identity/postgres/approvaltakerlimit_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:07:46.210Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taker-limit-postgres
+  - id: SYM-approval-identity-app-ownerapprovals-auth-hold
+    title: Auth.hold
+    status: active
+    sourceFile: internal/identity/app/ownerapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:07:54.805Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-taker-limit-postgres
+      - type: implements
+        target: REQ-identity-approval-taker-limit
+  - id: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-reads
+    title: fakeApprovals.reads
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:08:31.005Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testtree
+    title: testTree
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:10:24.961Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-rawtree
+    title: rawTree
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:10:32.699Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-fiefs-thesis-thesisversion
+    title: ThesisVersion
+    status: active
+    sourceFile: internal/fiefs/thesis.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:36:42.554Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-thesis-version
+      - type: implements
+        target: REQ-fiefs-thesis-version
+  - id: SYM-approval-fiefs-thesis-thesisversion-check
+    title: ThesisVersion.Check
+    status: active
+    sourceFile: internal/fiefs/thesis.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:37:00.277Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-thesis-version
+      - type: implements
+        target: REQ-fiefs-thesis-version
+  - id: SYM-approval-fiefs-thesis-test-thesistext
+    title: thesisText
+    status: active
+    sourceFile: internal/fiefs/thesis_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:37:18.817Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-thesis-version
+  - id: SYM-approval-fiefs-thesis-test-testapprovalnamesthethesisversion
+    title: TestApprovalNamesTheThesisVersion
+    status: active
+    sourceFile: internal/fiefs/thesis_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:37:34.766Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-thesis-version
+  - id: SYM-approval-fiefs-app-asked-leased
+    title: Leased
+    status: active
+    sourceFile: internal/fiefs/app/asked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:37:48.697Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-fiefs-app-asked-newfief
+    title: NewFief
+    status: active
+    sourceFile: internal/fiefs/app/asked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:38:00.531Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-fiefs-app-asked-leasechange
+    title: LeaseChange
+    status: active
+    sourceFile: internal/fiefs/app/asked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:38:13.332Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-fiefs-app-asked-modechange
+    title: ModeChange
+    status: active
+    sourceFile: internal/fiefs/app/asked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:38:27.175Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-fiefs-app-asked-newfief-same
+    title: NewFief.Same
+    status: active
+    sourceFile: internal/fiefs/app/asked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:38:41.131Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-fiefs-app-asked-leasechange-same
+    title: LeaseChange.Same
+    status: active
+    sourceFile: internal/fiefs/app/asked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:38:56.673Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-fiefs-app-asked-modechange-same
+    title: ModeChange.Same
+    status: active
+    sourceFile: internal/fiefs/app/asked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:39:04.767Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-fiefs-app-asked-samemoney
+    title: sameMoney
+    status: active
+    sourceFile: internal/fiefs/app/asked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:39:14.128Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-fiefs-app-asked-requestid
+    title: RequestID
+    status: active
+    sourceFile: internal/fiefs/app/asked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:39:26.355Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-fiefs-app-asked-requests
+    title: Requests
+    status: active
+    sourceFile: internal/fiefs/app/asked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:39:35.353Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-fiefs-app-asked-thesisversions
+    title: ThesisVersions
+    status: active
+    sourceFile: internal/fiefs/app/asked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:39:45.606Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-fiefs-app-asked-modechanger
+    title: ModeChanger
+    status: active
+    sourceFile: internal/fiefs/app/asked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:39:52.952Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-fiefs-app-asking-asking-asknewfief
+    title: Asking.AskNewFief
+    status: active
+    sourceFile: internal/fiefs/app/asking.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:39:59.735Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-possible
+  - id: SYM-approval-fiefs-app-asking-asking-askleasechange
+    title: Asking.AskLeaseChange
+    status: active
+    sourceFile: internal/fiefs/app/asking.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:40:06.573Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-possible
+  - id: SYM-approval-fiefs-app-asking-asking-askmodechange
+    title: Asking.AskModeChange
+    status: active
+    sourceFile: internal/fiefs/app/asking.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:40:13.161Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-possible
+  - id: SYM-approval-fiefs-app-asking-ask
+    title: ask
+    status: active
+    sourceFile: internal/fiefs/app/asking.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:40:19.427Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-possible
+  - id: SYM-approval-fiefs-app-asking-asking-try
+    title: Asking.try
+    status: active
+    sourceFile: internal/fiefs/app/asking.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:40:25.893Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-possible
+  - id: SYM-approval-fiefs-app-asking-asking
+    title: Asking
+    status: active
+    sourceFile: internal/fiefs/app/asking.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:40:32.702Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-fiefs-app-asking-newasking
+    title: NewAsking
+    status: active
+    sourceFile: internal/fiefs/app/asking.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:40:39.578Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-fiefs-app-asking-fiefterms
+    title: FiefTerms
+    status: active
+    sourceFile: internal/fiefs/app/asking.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:40:45.772Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-fiefs-app-asking-asking-takenewfief
+    title: Asking.TakeNewFief
+    status: active
+    sourceFile: internal/fiefs/app/asking.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:40:52.226Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-fiefs-app-asking-asking-takeleasechange
+    title: Asking.TakeLeaseChange
+    status: active
+    sourceFile: internal/fiefs/app/asking.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:40:58.944Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-fiefs-app-asking-asking-takemodechange
+    title: Asking.TakeModeChange
+    status: active
+    sourceFile: internal/fiefs/app/asking.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:41:05.656Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-fiefs-app-asking-asked
+    title: asked
+    status: active
+    sourceFile: internal/fiefs/app/asking.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:41:11.850Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-fiefs-app-asking-take
+    title: take
+    status: active
+    sourceFile: internal/fiefs/app/asking.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:41:18.599Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+      - type: implements
+        target: REQ-fiefs-held-is-busy
+  - id: SYM-approval-fiefs-app-asking-asking-newfief
+    title: Asking.newFief
+    status: active
+    sourceFile: internal/fiefs/app/asking.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:41:25.171Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-fiefs-app-asking-asking-leasechange
+    title: Asking.leaseChange
+    status: active
+    sourceFile: internal/fiefs/app/asking.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:41:32.674Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-fiefs-app-asking-asking-modechange
+    title: Asking.modeChange
+    status: active
+    sourceFile: internal/fiefs/app/asking.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:41:41.024Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-fiefs-app-asking-asking-hold
+    title: Asking.hold
+    status: active
+    sourceFile: internal/fiefs/app/asking.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:41:49.921Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-fiefs-app-asking-leased
+    title: leased
+    status: active
+    sourceFile: internal/fiefs/app/asking.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:42:00.501Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-fiefs-app-refusal-refusal
+    title: Refusal
+    status: active
+    sourceFile: internal/fiefs/app/refusal.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:42:10.624Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: covered_by
+        target: TEST-fiefs-refusal
+      - type: implements
+        target: REQ-fiefs-asked-change-refused
+  - id: SYM-approval-fiefs-app-refusal-refused
+    title: refused
+    status: active
+    sourceFile: internal/fiefs/app/refusal.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:42:18.015Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: covered_by
+        target: TEST-fiefs-refusal
+      - type: implements
+        target: REQ-fiefs-asked-change-refused
+  - id: SYM-approval-fiefs-app-refusal-refusals
+    title: refusals
+    status: active
+    sourceFile: internal/fiefs/app/refusal.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:42:27.593Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: covered_by
+        target: TEST-fiefs-refusal
+      - type: implements
+        target: REQ-fiefs-asked-change-refused
+  - id: SYM-approval-fiefs-app-refusal-refusalof
+    title: RefusalOf
+    status: active
+    sourceFile: internal/fiefs/app/refusal.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:42:34.494Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: covered_by
+        target: TEST-fiefs-refusal
+      - type: implements
+        target: REQ-fiefs-asked-change-refused
+  - id: SYM-approval-fiefs-app-refusal-test-testrefusalof
+    title: TestRefusalOf
+    status: active
+    sourceFile: internal/fiefs/app/refusal_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:42:42.142Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-refusal
+  - id: SYM-approval-thesis-hash-draft-sha256
+    title: Draft.SHA256
+    status: active
+    sourceFile: internal/thesis/hash.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:42:50.824Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-thesis-hash
+      - type: implements
+        target: REQ-thesis-hash-whole
+  - id: SYM-approval-thesis-hash-test-hashed
+    title: hashed
+    status: active
+    sourceFile: internal/thesis/hash_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:42:58.890Z
+    relationships:
+      - type: executable_for
+        target: TEST-thesis-hash
+  - id: SYM-approval-thesis-hash-test-testhashofadraftstays
+    title: TestHashOfADraftStays
+    status: active
+    sourceFile: internal/thesis/hash_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:43:06.635Z
+    relationships:
+      - type: executable_for
+        target: TEST-thesis-hash
+  - id: SYM-approval-thesis-hash-test-testhashcoversthewholedraft
+    title: TestHashCoversTheWholeDraft
+    status: active
+    sourceFile: internal/thesis/hash_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:43:14.784Z
+    relationships:
+      - type: executable_for
+        target: TEST-thesis-hash
+  - id: SYM-approval-views-app-answer-approvals-content-newfief
+    title: NewFief
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:43:23.760Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-approval-formats
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-views-app-answer-approvals-content-leasechange
+    title: LeaseChange
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:43:32.304Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-approval-formats
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-views-app-answer-approvals-content-modechange
+    title: ModeChange
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:43:38.089Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-approval-formats
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-views-app-answer-approvals-content-thesis
+    title: Thesis
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:43:48.421Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-approval-formats
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-views-app-answer-approvals-content-amount
+    title: Amount
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:43:59.457Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-approval-formats
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-views-app-answer-approvals-content-content
+    title: Content
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:44:08.805Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-approval-formats
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-views-app-answer-approvals-content-encode
+    title: Encode
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:44:17.357Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-formats
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-views-app-answer-approvals-content-decode
+    title: Decode
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:44:24.581Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-formats
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-views-app-answer-approvals-content-check
+    title: check
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:44:32.803Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-formats
+      - type: implements
+        target: REQ-approval-formats-one-text
+      - type: implements
+        target: REQ-fiefs-plain-ids
+  - id: SYM-approval-views-app-answer-approvals-content-checkthesis
+    title: checkThesis
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:44:41.583Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-formats
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-views-app-answer-approvals-content-checkamount
+    title: checkAmount
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:44:50.555Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-formats
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-views-app-answer-approvals-content-checknumber
+    title: checkNumber
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:45:00.601Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-formats
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-views-app-answer-approvals-content-test-leasechange
+    title: leaseChange
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:45:07.647Z
+    relationships:
+      - type: executable_for
+        target: TEST-approval-formats
+  - id: SYM-approval-views-app-answer-approvals-content-test-newfief
+    title: newFief
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:45:13.558Z
+    relationships:
+      - type: executable_for
+        target: TEST-approval-formats
+  - id: SYM-approval-views-app-answer-approvals-content-test-checktext
+    title: checkText
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:45:21.850Z
+    relationships:
+      - type: executable_for
+        target: TEST-approval-formats
+  - id: SYM-approval-views-app-answer-approvals-content-test-testformatsstay
+    title: TestFormatsStay
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:45:31.250Z
+    relationships:
+      - type: executable_for
+        target: TEST-approval-formats
+  - id: SYM-approval-views-app-answer-approvals-content-test-testdecoderefusesanyothertext
+    title: TestDecodeRefusesAnyOtherText
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:45:39.995Z
+    relationships:
+      - type: executable_for
+        target: TEST-approval-formats
+  - id: SYM-approval-views-ui-fiefapprovals-fiefapprovalviews
+    title: FiefApprovalViews
+    status: active
+    sourceFile: internal/views/ui/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:45:48.900Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-approvals
+      - type: implements
+        target: REQ-ui-fief-approval-words
+  - id: SYM-approval-views-ui-fiefapprovals-fiefview
+    title: fiefView
+    status: active
+    sourceFile: internal/views/ui/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:45:57.889Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-approvals
+      - type: implements
+        target: REQ-ui-fief-approval-words
+  - id: SYM-approval-views-ui-fiefapprovals-newfiefwords
+    title: newFiefWords
+    status: active
+    sourceFile: internal/views/ui/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:46:06.321Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-approvals
+      - type: implements
+        target: REQ-ui-fief-approval-words
+  - id: SYM-approval-views-ui-fiefapprovals-leasechangewords
+    title: leaseChangeWords
+    status: active
+    sourceFile: internal/views/ui/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:46:13.491Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-approvals
+      - type: implements
+        target: REQ-ui-fief-approval-words
+  - id: SYM-approval-views-ui-fiefapprovals-modechangewords
+    title: modeChangeWords
+    status: active
+    sourceFile: internal/views/ui/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:46:19.813Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-approvals
+      - type: implements
+        target: REQ-ui-fief-approval-words
+  - id: SYM-approval-views-ui-fiefapprovals-fieffacts
+    title: fiefFacts
+    status: active
+    sourceFile: internal/views/ui/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:46:27.453Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-approvals
+      - type: implements
+        target: REQ-ui-fief-approval-words
+  - id: SYM-approval-views-ui-fiefapprovals-amountwords
+    title: amountWords
+    status: active
+    sourceFile: internal/views/ui/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:46:34.898Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-approvals
+      - type: implements
+        target: REQ-ui-fief-approval-words
+  - id: SYM-approval-views-ui-fiefapprovals-modewords
+    title: modeWords
+    status: active
+    sourceFile: internal/views/ui/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:46:42.343Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-approvals
+      - type: implements
+        target: REQ-ui-fief-approval-words
+  - id: SYM-approval-views-ui-fiefapprovals-gainswords
+    title: gainsWords
+    status: active
+    sourceFile: internal/views/ui/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:46:49.007Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-approvals
+      - type: implements
+        target: REQ-ui-fief-approval-words
+  - id: SYM-approval-views-ui-fiefapprovals-test-signedthesis
+    title: signedThesis
+    status: active
+    sourceFile: internal/views/ui/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:46:55.748Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-approvals
+  - id: SYM-approval-views-ui-fiefapprovals-test-signednewfief
+    title: signedNewFief
+    status: active
+    sourceFile: internal/views/ui/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:47:02.522Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-approvals
+  - id: SYM-approval-views-ui-fiefapprovals-test-signedleasechange
+    title: signedLeaseChange
+    status: active
+    sourceFile: internal/views/ui/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:47:08.836Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-approvals
+  - id: SYM-approval-views-ui-fiefapprovals-test-signedmodechange
+    title: signedModeChange
+    status: active
+    sourceFile: internal/views/ui/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:47:18.321Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-approvals
+  - id: SYM-approval-views-ui-fiefapprovals-test-viewsoffiefs
+    title: viewsOfFiefs
+    status: active
+    sourceFile: internal/views/ui/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:47:25.748Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-approvals
+  - id: SYM-approval-views-ui-fiefapprovals-test-wordsof
+    title: wordsOf
+    status: active
+    sourceFile: internal/views/ui/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:47:33.182Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-approvals
+  - id: SYM-approval-views-ui-fiefapprovals-test-checkeverypartsaid
+    title: checkEveryPartSaid
+    status: active
+    sourceFile: internal/views/ui/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:47:41.683Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-approvals
+  - id: SYM-approval-views-ui-fiefapprovals-test-partsof
+    title: partsOf
+    status: active
+    sourceFile: internal/views/ui/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:47:49.977Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-approvals
+  - id: SYM-approval-views-ui-fiefapprovals-test-changedat
+    title: changedAt
+    status: active
+    sourceFile: internal/views/ui/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:47:58.346Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-approvals
+  - id: SYM-approval-views-ui-fiefapprovals-test-testfiefviewssayallthatissigned
+    title: TestFiefViewsSayAllThatIsSigned
+    status: active
+    sourceFile: internal/views/ui/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:48:05.930Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-approvals
+  - id: SYM-approval-views-ui-fiefapprovals-test-testfiefviewsrefusewhattheydontknow
+    title: TestFiefViewsRefuseWhatTheyDontKnow
+    status: active
+    sourceFile: internal/views/ui/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:48:14.012Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-approvals
+  - id: SYM-approval-views-ui-fiefapprovals-test-testfiefapprovalonitspage
+    title: TestFiefApprovalOnItsPage
+    status: active
+    sourceFile: internal/views/ui/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:48:22.701Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-fiefformat
+    title: fiefFormat
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:48:31.667Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-cmd-core-fiefapprovals-newfiefformat
+    title: newFiefFormat
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:48:40.270Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-cmd-core-fiefapprovals-leasechangeformat
+    title: leaseChangeFormat
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:48:49.427Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-cmd-core-fiefapprovals-modechangeformat
+    title: modeChangeFormat
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:48:58.742Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-cmd-core-fiefapprovals-signednewfief
+    title: signedNewFief
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:49:05.919Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-cmd-core-fiefapprovals-newfiefof
+    title: newFiefOf
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:49:12.056Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-cmd-core-fiefapprovals-signedleasechange
+    title: signedLeaseChange
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:49:20.579Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-cmd-core-fiefapprovals-leasechangeof
+    title: leaseChangeOf
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:49:29.197Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-cmd-core-fiefapprovals-signedmodechange
+    title: signedModeChange
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:49:37.468Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: implements
+        target: REQ-approval-formats-one-text
+      - type: implements
+        target: REQ-fiefs-mode-change-money
+  - id: SYM-approval-cmd-core-fiefapprovals-modechangeof
+    title: modeChangeOf
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:49:45.782Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: implements
+        target: REQ-approval-formats-one-text
+      - type: implements
+        target: REQ-fiefs-mode-change-money
+  - id: SYM-approval-cmd-core-fiefapprovals-signedthesis
+    title: signedThesis
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:49:54.402Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-cmd-core-fiefapprovals-leasedof
+    title: leasedOf
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:50:02.578Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-cmd-core-fiefapprovals-signedamount
+    title: signedAmount
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:50:10.495Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-cmd-core-fiefapprovals-moneyof
+    title: moneyOf
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:50:18.549Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-cmd-core-fiefapprovals-fiefapprovals
+    title: fiefApprovals
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:50:25.484Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-cmd-core-fiefapprovals-fiefapprovals-requestnewfief
+    title: fiefApprovals.RequestNewFief
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:50:31.570Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-cmd-core-fiefapprovals-fiefapprovals-requestleasechange
+    title: fiefApprovals.RequestLeaseChange
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:50:37.628Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-cmd-core-fiefapprovals-fiefapprovals-requestmodechange
+    title: fiefApprovals.RequestModeChange
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:50:43.363Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-cmd-core-fiefapprovals-fiefapprovals-kinds
+    title: fiefApprovals.kinds
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:50:49.146Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-cmd-core-fiefapprovals-takerfunc
+    title: takerFunc
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:50:54.651Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-cmd-core-fiefapprovals-takerfunc-takeapproval
+    title: takerFunc.TakeApproval
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:51:00.443Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-cmd-core-fiefapprovals-requestfief
+    title: requestFief
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:51:06.174Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-cmd-core-fiefapprovals-takefief
+    title: takeFief
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:51:12.054Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-cmd-core-fiefapprovals-thesisreader
+    title: thesisReader
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:51:17.672Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-cmd-core-fiefapprovals-thesisversions
+    title: thesisVersions
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:51:23.393Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-cmd-core-fiefapprovals-thesisversions-thesisversion
+    title: thesisVersions.ThesisVersion
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:51:29.335Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-cmd-core-fiefapprovals-fiefmodes
+    title: fiefModes
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:51:35.011Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-cmd-core-fiefapprovals-fiefmodes-changemode
+    title: fiefModes.ChangeMode
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:51:40.739Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-cmd-core-fiefapprovals-mapping-test-theleased
+    title: theLeased
+    status: active
+    sourceFile: cmd/core/fiefapprovals_mapping_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:51:46.730Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals-mapping
+  - id: SYM-approval-cmd-core-fiefapprovals-mapping-test-wholenewfief
+    title: wholeNewFief
+    status: active
+    sourceFile: cmd/core/fiefapprovals_mapping_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:51:52.436Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals-mapping
+  - id: SYM-approval-cmd-core-fiefapprovals-mapping-test-wholeleasechange
+    title: wholeLeaseChange
+    status: active
+    sourceFile: cmd/core/fiefapprovals_mapping_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:51:58.036Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals-mapping
+  - id: SYM-approval-cmd-core-fiefapprovals-mapping-test-wholemodechange
+    title: wholeModeChange
+    status: active
+    sourceFile: cmd/core/fiefapprovals_mapping_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:52:03.733Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals-mapping
+  - id: SYM-approval-cmd-core-fiefapprovals-mapping-test-checkmapping
+    title: checkMapping
+    status: active
+    sourceFile: cmd/core/fiefapprovals_mapping_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:52:09.318Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals-mapping
+  - id: SYM-approval-cmd-core-fiefapprovals-mapping-test-testapprovalformatslosenothing
+    title: TestApprovalFormatsLoseNothing
+    status: active
+    sourceFile: cmd/core/fiefapprovals_mapping_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:52:14.935Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals-mapping
+  - id: SYM-approval-cmd-core-fiefapprovals-mapping-test-variant
+    title: variant
+    status: active
+    sourceFile: cmd/core/fiefapprovals_mapping_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:52:21.453Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals-mapping
+  - id: SYM-approval-cmd-core-fiefapprovals-mapping-test-variants
+    title: variants
+    status: active
+    sourceFile: cmd/core/fiefapprovals_mapping_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:52:27.655Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals-mapping
+  - id: SYM-approval-cmd-core-fiefapprovals-mapping-test-leaves
+    title: leaves
+    status: active
+    sourceFile: cmd/core/fiefapprovals_mapping_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:52:33.281Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals-mapping
+  - id: SYM-approval-cmd-core-fiefapprovals-mapping-test-others
+    title: others
+    status: active
+    sourceFile: cmd/core/fiefapprovals_mapping_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:52:39.335Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals-mapping
+  - id: SYM-approval-cmd-core-fiefapprovals-test-fiefapprovalworld
+    title: fiefApprovalWorld
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:52:44.723Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-draftsaying
+    title: draftSaying
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:52:50.617Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-newfiefapprovalworld
+    title: newFiefApprovalWorld
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:52:56.589Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-fiefapprovalworld-enroll
+    title: fiefApprovalWorld.enroll
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:53:02.393Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-fiefapprovalworld-proposefor
+    title: fiefApprovalWorld.proposeFor
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:53:09.394Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-fiefapprovalworld-approve
+    title: fiefApprovalWorld.approve
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:53:16.296Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-fiefapprovalworld-request
+    title: fiefApprovalWorld.request
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:53:23.495Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-fiefterms
+    title: fiefTerms
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:53:30.724Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-askedchange
+    title: askedChange
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:53:37.725Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-asklease
+    title: askLease
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:53:44.709Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-askmode
+    title: askMode
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:53:50.864Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-asknew
+    title: askNew
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:53:56.965Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-openin
+    title: openIn
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:54:02.973Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-proposed
+    title: proposed
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:54:08.942Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-askedchange-asks
+    title: askedChange.asks
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:54:15.080Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-askedchanges
+    title: askedChanges
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:54:21.320Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-testownerasksandapproves
+    title: TestOwnerAsksAndApproves
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:54:27.599Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-askedchange-check
+    title: askedChange.check
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:54:33.820Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-testloweredleasehastocovertheusage
+    title: TestLoweredLeaseHasToCoverTheUsage
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:54:40.532Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-refusedchange
+    title: refusedChange
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:54:46.348Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-refusedchange-want
+    title: refusedChange.want
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:54:52.643Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-refusedchanges
+    title: refusedChanges
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:54:58.556Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-testrulesarecheckedagainwhentaken
+    title: TestRulesAreCheckedAgainWhenTaken
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:55:04.633Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-testonlywhatcanbedoneisasked
+    title: TestOnlyWhatCanBeDoneIsAsked
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:55:10.967Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-testleavingmanualwaitsforitsintents
+    title: TestLeavingManualWaitsForItsIntents
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:55:17.271Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-testfiefkeepstheversionitwasapprovedwith
+    title: TestFiefKeepsTheVersionItWasApprovedWith
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:55:23.568Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-testthesisversionmigration
+    title: TestThesisVersionMigration
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:55:29.902Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-budgetledger-test-thesistext
+    title: thesisText
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T14:55:36.520Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-budgetledger-voided-test-ledgerfixture-wantoldercorekills
+    title: ledgerFixture.wantOlderCoreKills
+    status: active
+    sourceFile: cmd/core/budgetledger_voided_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T15:10:15.782Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-voided-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-fiefformat-item
+    title: fiefFormat.item
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
+      recorded_at: 2026-12-24T15:23:04.206Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-cmd-core-fiefapprovals-signedifany
+    title: signedIfAny
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the fief approvals, 2026-12-24
+      recorded_at: 2026-12-24T17:03:54.498Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: implements
+        target: REQ-approval-formats-one-text
+      - type: implements
+        target: REQ-fiefs-mode-change-money
+  - id: SYM-approval-cmd-core-fiefapprovals-moneyifany
+    title: moneyIfAny
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the fief approvals, 2026-12-24
+      recorded_at: 2026-12-24T17:04:09.374Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: implements
+        target: REQ-approval-formats-one-text
+      - type: implements
+        target: REQ-fiefs-mode-change-money
+  - id: SYM-approval-cmd-core-fiefapprovals-test-fiefapprovalworld-wanttaken
+    title: fiefApprovalWorld.wantTaken
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the fief approvals, 2026-12-24
+      recorded_at: 2026-12-24T17:04:53.833Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-fiefapprovalworld-compoundsto
+    title: fiefApprovalWorld.compoundsTo
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the fief approvals, 2026-12-24
+      recorded_at: 2026-12-24T17:05:09.595Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-testmodeofacompoundingfiefisforitsceiling
+    title: TestModeOfACompoundingFiefIsForItsCeiling
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the fief approvals, 2026-12-24
+      recorded_at: 2026-12-24T17:05:24.564Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-testleasebelowthevaluelost
+    title: TestLeaseBelowTheValueLost
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the fief approvals, 2026-12-24
+      recorded_at: 2026-12-24T17:05:35.928Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-testfiefheldbyanotherchangeisbusy
+    title: TestFiefHeldByAnotherChangeIsBusy
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the fief approvals, 2026-12-24
+      recorded_at: 2026-12-24T17:05:48.145Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-testauditlogsayswhoasked
+    title: TestAuditLogSaysWhoAsked
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the fief approvals, 2026-12-24
+      recorded_at: 2026-12-24T17:05:59.727Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-testproposalnamesplainids
+    title: TestProposalNamesPlainIDs
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the fief approvals, 2026-12-24
+      recorded_at: 2026-12-24T17:06:12.657Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-fiefs-app-asking-gainsof
+    title: gainsOf
+    status: active
+    sourceFile: internal/fiefs/app/asking.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the fief approvals, 2026-12-24
+      recorded_at: 2026-12-24T17:06:27.545Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-mode-change-money
+  - id: SYM-approval-fiefs-app-ports-transactions
+    title: Transactions
+    status: active
+    sourceFile: internal/fiefs/app/ports.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the fief approvals, 2026-12-24
+      recorded_at: 2026-12-24T17:06:51.752Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-held-is-busy
+  - id: SYM-approval-fiefs-postgres-store-store-intxwaiting
+    title: Store.InTxWaiting
+    status: active
+    sourceFile: internal/fiefs/postgres/store.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the fief approvals, 2026-12-24
+      recorded_at: 2026-12-24T17:07:06.011Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-held-is-busy
+  - id: SYM-approval-identity-app-approvals-approvals-requestfor
+    title: Approvals.RequestFor
+    status: active
+    sourceFile: internal/identity/app/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the fief approvals, 2026-12-24
+      recorded_at: 2026-12-24T17:07:33.506Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-identity-approval-asker
+  - id: SYM-approval-identity-recordid-test-testrecordidisthekernels
+    title: TestRecordIDIsTheKernels
+    status: active
+    sourceFile: internal/identity/recordid_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the fief approvals, 2026-12-24
+      recorded_at: 2026-12-24T17:08:00.664Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-record-id
+  - id: SYM-approval-kernel-id-isrecordid
+    title: IsRecordID
+    status: active
+    sourceFile: internal/kernel/id.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the fief approvals, 2026-12-24
+      recorded_at: 2026-12-24T17:08:15.499Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-kernel-record-id
+      - type: implements
+        target: REQ-fiefs-plain-ids
+  - id: SYM-approval-kernel-id-isalnum
+    title: isAlnum
+    status: active
+    sourceFile: internal/kernel/id.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the fief approvals, 2026-12-24
+      recorded_at: 2026-12-24T17:08:29.063Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-kernel-record-id
+      - type: implements
+        target: REQ-fiefs-plain-ids
+  - id: SYM-approval-kernel-id-test-testisrecordid
+    title: TestIsRecordID
+    status: active
+    sourceFile: internal/kernel/id_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the fief approvals, 2026-12-24
+      recorded_at: 2026-12-24T17:08:39.967Z
+    relationships:
+      - type: executable_for
+        target: TEST-kernel-record-id
+  - id: SYM-approval-views-app-answer-approvals-content-given
+    title: given
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the fief approvals, 2026-12-24
+      recorded_at: 2026-12-24T17:08:50.730Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-formats
+      - type: implements
+        target: REQ-fiefs-mode-change-money
+  - id: SYM-approval-views-app-answer-approvals-content-test-modechange
+    title: modeChange
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the fief approvals, 2026-12-24
+      recorded_at: 2026-12-24T17:09:17.827Z
+    relationships:
+      - type: executable_for
+        target: TEST-approval-formats
+  - id: SYM-approval-views-app-answer-approvals-content-test-testnoparthidesorfakesanother
+    title: TestNoPartHidesOrFakesAnother
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the fief approvals, 2026-12-24
+      recorded_at: 2026-12-24T17:09:29.479Z
+    relationships:
+      - type: executable_for
+        target: TEST-approval-formats
+  - id: SYM-approval-views-app-answer-approvals-content-test-refusein
+    title: refuseIn
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the fief approvals, 2026-12-24
+      recorded_at: 2026-12-24T17:09:41.820Z
+    relationships:
+      - type: executable_for
+        target: TEST-approval-formats
+  - id: SYM-approval-views-app-answer-approvals-content-test-testmodechangenamestheleaseoritsceiling
+    title: TestModeChangeNamesTheLeaseOrItsCeiling
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the fief approvals, 2026-12-24
+      recorded_at: 2026-12-24T17:09:55.514Z
+    relationships:
+      - type: executable_for
+        target: TEST-approval-formats
+  - id: SYM-approval-views-ui-approvals-server-listedapprovals
+    title: server.listedApprovals
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the fief approvals, 2026-12-24
+      recorded_at: 2026-12-24T17:10:06.981Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approvals-in-inbox
+  - id: SYM-approval-views-ui-approvals-server-unreadapproval
+    title: server.unreadApproval
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the fief approvals, 2026-12-24
+      recorded_at: 2026-12-24T17:10:18.456Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approvals-in-inbox
+  - id: SYM-approval-views-ui-approvals-test-testlistasksnomoreafteradeadline
+    title: TestListAsksNoMoreAfterADeadline
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the fief approvals, 2026-12-24
+      recorded_at: 2026-12-24T17:10:28.248Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-fiefapprovals-atstakewords
+    title: atStakeWords
+    status: active
+    sourceFile: internal/views/ui/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the fief approvals, 2026-12-24
+      recorded_at: 2026-12-24T17:10:38.466Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-approvals
+      - type: implements
+        target: REQ-fiefs-mode-change-money
+  - id: SYM-approval-views-ui-fiefapprovals-test-signedcompounding
+    title: signedCompounding
+    status: active
+    sourceFile: internal/views/ui/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the fief approvals, 2026-12-24
+      recorded_at: 2026-12-24T17:10:48.362Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-approvals
+  - id: SYM-approval-views-ui-fiefapprovals-test-testmodechangesaysthemoney
+    title: TestModeChangeSaysTheMoney
+    status: active
+    sourceFile: internal/views/ui/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the fief approvals, 2026-12-24
+      recorded_at: 2026-12-24T17:10:57.446Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-approvals
+  - id: SYM-approval-identity-app-approvals-approvals-requestby
+    title: Approvals.requestBy
+    status: active
+    sourceFile: internal/identity/app/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the fief approvals, 2026-12-24
+      recorded_at: 2026-12-24T17:54:48.729Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: covered_by
+        target: TEST-identity-approval-app
+      - type: implements
+        target: REQ-decision-d276-4-any-change-makes-a-new-request
+      - type: implements
+        target: REQ-identity-approval-asker
+      - type: implements
+        target: REQ-identity-approval-changed-content

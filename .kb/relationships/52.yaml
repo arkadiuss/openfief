@@ -1518,3 +1518,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a161b75dd088
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-content-check
+    to: TEST-approval-formats
+    created_at: 2026-12-24T14:44:37.587Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac79e31793e1
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-content-check
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T14:44:37.729Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a22a5444ed09
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-content-check
+    to: REQ-fiefs-plain-ids
+    created_at: 2026-12-24T17:09:11.407Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1124df51c6e1

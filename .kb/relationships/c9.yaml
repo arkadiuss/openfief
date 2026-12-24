@@ -1623,3 +1623,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ce6f15d39ff4
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-newfiefof
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T14:49:16.484Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81bd96a76aa8
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-newfiefof
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T14:49:16.555Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70b27127b65e
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-askedchange
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:53:41.411Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62ef99482841
+  - type: executable_for
+    from: SYM-approval-kernel-id-test-testisrecordid
+    to: TEST-kernel-record-id
+    created_at: 2026-12-24T17:08:45.652Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f9c5d61c69b

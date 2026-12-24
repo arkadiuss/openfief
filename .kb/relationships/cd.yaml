@@ -1672,3 +1672,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9d85d4d21e79
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-askedchange-check
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:54:37.204Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c59282e796c

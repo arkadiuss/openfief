@@ -1164,6 +1164,11 @@ async function approvals(browser) {
   check(await sideways(page) <= 0, 'approvals: the page of a lost answer scrolls sideways at 360 px');
   await page.unroute('**/sign/finish');
   await page.goto(base + '/inbox/approvals/00112233445566aa', { waitUntil: 'networkidle' });
+  await page.route('**/sign/finish', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
+  await Promise.all([page.waitForURL('**/approvals/**'), page.waitForNavigation({ waitUntil: 'networkidle' }), button.click()]);
+  check(page.url().endsWith('/approvals/00112233445566aa?unsure'), `approvals: an answer that says nothing leads to ${page.url()}`);
+  await page.unroute('**/sign/finish');
+  await page.goto(base + '/inbox/approvals/00112233445566aa', { waitUntil: 'networkidle' });
   await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle' }), button.click()]);
   check(await status() === 'Approved, not used yet' && await signatures() > 0, `approvals: after the signature the page says ${JSON.stringify(await status())}`);
   check(await page.locator('[data-webauthn="approve"]').count() === 0, 'approvals: an approved request can be approved again');

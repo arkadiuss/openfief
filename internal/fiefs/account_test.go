@@ -59,7 +59,7 @@ func TestChooseAccount(t *testing.T) {
 func TestAccountNeverChanges(t *testing.T) {
 	t.Parallel()
 	on := func(account ledger.AccountID) *fiefs.Terms {
-		return &fiefs.Terms{Approval: "passkey-0", Account: account, Connection: fiefs.ConnectionTrading, Mode: fiefs.ModeAutotrade, DrawdownLimit: percent(20)}
+		return &fiefs.Terms{Approval: "passkey-0", Thesis: thesisText(), Account: account, Connection: fiefs.ConnectionTrading, Mode: fiefs.ModeAutotrade, DrawdownLimit: percent(20)}
 	}
 	proposed := fiefIn(t, fiefs.StateProposed)
 	if _, err := proposed.Approve(on("")); !errors.Is(err, fiefs.ErrAccountNeeded) {

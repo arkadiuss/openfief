@@ -1714,3 +1714,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-739c310fb71f
+  - type: verified_by
+    from: SCEN-fiefs-asked-change-possible
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:35:45.467Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-083ee725d732

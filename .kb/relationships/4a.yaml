@@ -1406,3 +1406,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-40217d76a534
+  - type: covered_by
+    from: SYM-approval-fiefs-app-asked-newfief-same
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:38:50.622Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f1b75776c04c
+  - type: implements
+    from: SYM-approval-fiefs-app-asked-newfief-same
+    to: REQ-fiefs-asked-change-exact
+    created_at: 2026-12-24T14:38:50.754Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56cd8799fda9
