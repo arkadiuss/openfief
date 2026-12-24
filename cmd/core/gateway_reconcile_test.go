@@ -117,6 +117,21 @@ func (f *gatewayFixture) wantAnnouncedOnce(t *testing.T, kind string) {
 	}
 }
 
+// TestGrowingShortageSuspends has the owner sell a unit of the fief's every 20 seconds: the
+// fief is short all the while, so it is suspended as if the shortage had stayed as it was.
+func TestGrowingShortageSuspends(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	f.holds(t)
+	f.clock.pass(time.Minute) // so that the first comparison is due at once
+	for range 2 {
+		f.wantFief(t, "fief-1", fiefs.StateActive, "")
+		f.ownerTrades(t, execution.SideSell, 1)
+		f.runFor(t, 20*time.Second)
+	}
+	f.wantFief(t, "fief-1", fiefs.StateSuspended, fiefs.SuspensionReconciliation)
+}
+
 // TestDifferenceOfAMomentSuspendsNobody has units gone in one comparison and
 // back in the next, twice, as a fill between two readings would.
 func TestDifferenceOfAMomentSuspendsNobody(t *testing.T) {

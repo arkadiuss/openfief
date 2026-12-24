@@ -189,6 +189,8 @@ func TestJudgeConfirmsWhatStays(t *testing.T) {
 	missing := func(has, broker int64) execution.Difference {
 		return execution.Difference{Kind: execution.DiffMissingUnits, Fief: "fief-1", Ledger: units(has).Decimal(), Broker: units(broker).Decimal()}
 	}
+	other := missing(10, 6)
+	other.Fief = "fief-2"
 	late := execution.Difference{Kind: execution.DiffUnreportedFill, Fief: "fief-1", Intent: "i", Ledger: units(2).Decimal(), Broker: units(3).Decimal()}
 	more := late
 	more.Broker = units(9).Decimal()
@@ -202,7 +204,9 @@ func TestJudgeConfirmsWhatStays(t *testing.T) {
 		"too soon":                        {missing(10, 6), missing(10, 6), 19 * time.Second, false},
 		"long enough":                     {missing(10, 6), missing(10, 6), 20 * time.Second, true},
 		"the same lack of other figures":  {missing(10, 6), missing(12, 8), time.Hour, true},
-		"another lack":                    {missing(10, 6), missing(10, 5), time.Hour, false},
+		"a lack that grows":               {missing(10, 6), missing(10, 5), 20 * time.Second, true},
+		"a lack that shrinks":             {missing(10, 6), missing(10, 9), 20 * time.Second, true},
+		"another fief's lack":             {missing(10, 6), other, time.Hour, false},
 		"a late fill, in time":            {late, late, 119 * time.Second, false},
 		"a late fill, too late":           {late, late, 2 * time.Minute, true},
 		"a late fill, and another behind": {late, more, 2 * time.Minute, true},

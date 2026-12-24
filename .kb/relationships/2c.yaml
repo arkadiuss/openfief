@@ -1511,3 +1511,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fa17f2016d50
+  - type: verified_by
+    from: SCEN-execution-shortage-lasts
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-24T08:55:16.282Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80a37b31b90a

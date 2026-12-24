@@ -273822,9 +273822,13 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-gateway-reconciliation
+      - type: covered_by
         target: TEST-execution-compare-with-broker
       - type: implements
         target: REQ-execution-reconciled-with-broker
+      - type: implements
+        target: REQ-execution-shortage-lasts
   - id: SYM-gateway-execution-reconcile-compare
     title: Compare
     status: active
@@ -287018,3 +287022,14 @@ symbols:
         target: TEST-core-budget-ledger
       - type: executable_for
         target: TEST-core-gateway-held-orders
+  - id: SYM-gateway-cmd-core-gateway-reconcile-test-testgrowingshortagesuspends
+    title: TestGrowingShortageSuspends
+    status: active
+    sourceFile: cmd/core/gateway_reconcile_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, sixth round, after the fifth review and D-293, 2026-12-24
+      recorded_at: 2026-12-24T08:55:24.061Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-reconciliation

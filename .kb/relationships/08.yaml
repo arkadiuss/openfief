@@ -1476,3 +1476,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d2576972dff0
+  - type: specified_by
+    from: REQ-execution-shortage-lasts
+    to: SCEN-execution-shortage-lasts
+    created_at: 2026-12-24T08:55:21.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-384204ed35fa

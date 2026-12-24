@@ -165,18 +165,18 @@ type Difference struct {
 	Broker     kernel.Decimal
 }
 
-// key names the difference from one comparison to the next. The number in it is
-// what stays the same while nothing happens and changes with any progress: what
-// is booked of an order, and how much is missing of the account. So a
-// difference that two moments of a busy account happen to show is two, and only
-// one that stays put is the same one.
+// key names the difference from one comparison to the next. What is booked of an
+// order is in it, so that a difference in one that goes on is another. How much is
+// missing of the account isn't: a fief that lacks something is short for as long as
+// it lacks any of it, whether that grows or shrinks meanwhile. A shortage that goes
+// away for one comparison starts anew.
 func (d *Difference) key() string {
-	n := d.Ledger
-	if d.Kind == DiffMissingUnits || d.Kind == DiffMissingCash {
-		n = d.Ledger.Sub(d.Broker)
+	booked := ""
+	if d.Kind != DiffMissingUnits && d.Kind != DiffMissingCash {
+		booked = d.Ledger.String()
 	}
 	return strings.Join([]string{
-		string(d.Kind), string(d.Fief), string(d.Intent), string(d.Ref), d.Instrument.String(), d.Currency.String(), n.String(),
+		string(d.Kind), string(d.Fief), string(d.Intent), string(d.Ref), d.Instrument.String(), d.Currency.String(), booked,
 	}, "\x00")
 }
 
@@ -414,7 +414,7 @@ func instruments(units map[ledger.Instrument]kernel.Quantity) []ledger.Instrumen
 	return out
 }
 
-// Patience is how long a difference has to stay as it is before it counts: one
+// Patience is how long a difference has to stay (Finding.Since) before it counts: one
 // nothing explains for Confirm, and one that something on its way explains for
 // InFlight, if that is longer. So the owner sets the one (D-247) whatever the install
 // has set for the other.
@@ -423,8 +423,7 @@ type Patience struct {
 	InFlight time.Duration
 }
 
-// Counts says whether the finding, which is still as it was since Finding.Since, has
-// stayed for long enough at the time at.
+// Counts says whether the finding, which has been there since Finding.Since, has stayed for long enough at the time at.
 func (p Patience) Counts(f *Finding, at time.Time) bool {
 	wait := p.Confirm
 	if f.Kind.Explained() {
@@ -433,8 +432,7 @@ func (p Patience) Counts(f *Finding, at time.Time) bool {
 	return at.Sub(f.Since) >= wait
 }
 
-// Finding is a difference a comparison found: since when it has been there
-// unchanged, and whether it is confirmed, which suspends its fief.
+// Finding is a difference a comparison found: since when it has been there (key), and whether it is confirmed, which suspends its fief.
 type Finding struct {
 	Difference
 
