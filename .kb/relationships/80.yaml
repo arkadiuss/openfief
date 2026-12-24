@@ -1245,3 +1245,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b74fde610179
+  - type: implements
+    from: SYM-gateway-execution-app-byhand-budgetledger-namebyhand
+    to: REQ-decision-d292-4-re-approval-names-the-settled-orders
+    created_at: 2026-12-24T19:56:50.058Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e01d4b6ab2fe

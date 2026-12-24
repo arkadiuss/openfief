@@ -1791,3 +1791,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-580ae77c3df4
+  - type: specified_by
+    from: REQ-decision-d281-4-direct-trade-booked-outside-any-fief
+    to: SCEN-execution-direct-trades
+    created_at: 2026-12-24T19:54:58.670Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80da17a97eb1

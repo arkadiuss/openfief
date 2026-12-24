@@ -1532,3 +1532,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cf9181defb70
+  - type: implements
+    from: SYM-gateway-execution-app-settlingorder-gateway-settleorders
+    to: REQ-decision-d292-2-unaccounted-orders-settled-together
+    created_at: 2026-12-24T19:56:39.498Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f005aedb726
+  - type: implements
+    from: SYM-gateway-execution-app-settlingorder-gateway-settleorders
+    to: REQ-decision-d292-3-settling-needs-a-matching-account
+    created_at: 2026-12-24T19:56:39.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03fdcfe0f9b1

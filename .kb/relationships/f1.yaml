@@ -1567,3 +1567,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e81aaf099e58
+  - type: specified_by
+    from: REQ-decision-d294-2-answered-fill-booked-only-as-it-stands
+    to: SCEN-execution-answered-fill-outside
+    created_at: 2026-12-24T19:55:59.422Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db3daf1495f5

@@ -1224,3 +1224,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5c22a49735c4
+  - type: specified_by
+    from: REQ-decision-d281-1-trade-without-reference-is-direct
+    to: SCEN-execution-direct-trades
+    created_at: 2026-12-24T19:54:37.608Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38fad25516b5

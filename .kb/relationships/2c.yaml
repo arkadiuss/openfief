@@ -1630,3 +1630,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-788afc67113f
+  - type: specified_by
+    from: REQ-decision-d281-2-difference-in-an-order-suspends-its-fief
+    to: SCEN-execution-reconciled-with-broker
+    created_at: 2026-12-24T19:54:45.200Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca6e342efeaa
+  - type: specified_by
+    from: REQ-decision-d281-2-difference-in-an-order-suspends-its-fief
+    to: SCEN-execution-account-compared-exactly
+    created_at: 2026-12-24T19:54:45.396Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4bf0b31334c4

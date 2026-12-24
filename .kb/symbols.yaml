@@ -277056,6 +277056,8 @@ symbols:
       - type: covered_by
         target: TEST-core-gateway-settling
       - type: implements
+        target: REQ-decision-d292-1-unaccounted-order-kept-and-suspends
+      - type: implements
         target: REQ-execution-order-placed-once
       - type: implements
         target: REQ-execution-unaccounted-order-suspends
@@ -304353,6 +304355,16 @@ symbols:
       - type: covered_by
         target: TEST-execution-compare-with-broker
       - type: implements
+        target: REQ-decision-d280-1-account-compared-exactly
+      - type: implements
+        target: REQ-decision-d281-2-difference-in-an-order-suspends-its-fief
+      - type: implements
+        target: REQ-decision-d281-3-orders-explain-first
+      - type: implements
+        target: REQ-decision-d281-5-shortage-suspends-every-fief-it-may-be-of
+      - type: implements
+        target: REQ-decision-d281-6-direct-trade-leaving-all-whole-suspends-none
+      - type: implements
         target: REQ-execution-account-compared-exactly
       - type: implements
         target: REQ-execution-reconciled-with-broker
@@ -304812,6 +304824,10 @@ symbols:
       - type: covered_by
         target: TEST-core-gateway-direct-trades
       - type: implements
+        target: REQ-decision-d281-1-trade-without-reference-is-direct
+      - type: implements
+        target: REQ-decision-d281-4-direct-trade-booked-outside-any-fief
+      - type: implements
         target: REQ-execution-direct-trades
   - id: SYM-gateway-execution-app-receiving-storabletext
     title: storableText
@@ -305199,6 +305215,8 @@ symbols:
       - type: covered_by
         target: TEST-core-kept-fill-answers
       - type: implements
+        target: REQ-decision-d292-4-re-approval-names-the-settled-orders
+      - type: implements
         target: REQ-execution-settled-by-hand-is-named
   - id: SYM-gateway-execution-app-byhand-namesof
     title: namesOf
@@ -305279,6 +305297,10 @@ symbols:
         target: TEST-core-gateway-races
       - type: covered_by
         target: TEST-core-gateway-settling
+      - type: implements
+        target: REQ-decision-d292-2-unaccounted-orders-settled-together
+      - type: implements
+        target: REQ-decision-d292-3-settling-needs-a-matching-account
       - type: implements
         target: REQ-execution-owner-settles-unknown-order
       - type: implements
@@ -305827,6 +305849,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-kept-fill-answers
+      - type: implements
+        target: REQ-decision-d294-1-not-this-fiefs-ends-the-keeping
+      - type: implements
+        target: REQ-decision-d294-2-answered-fill-booked-only-as-it-stands
       - type: implements
         target: REQ-execution-kept-fill-answered
   - id: SYM-gateway-execution-app-answering-budgetledger-answer
