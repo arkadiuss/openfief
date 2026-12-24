@@ -206,8 +206,9 @@ type ledgerFixture struct {
 }
 
 // ledgerConns is how many connections the fixture's pool opens, so that many
-// changes really run at once.
-const ledgerConns = 25
+// changes really run at once. With the kills' own, four tests at once stay well below
+// the 100 that PostgreSQL takes by default.
+const ledgerConns = 16
 
 func newLedgerFixture(t *testing.T) *ledgerFixture {
 	t.Helper()
