@@ -1511,3 +1511,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-af1dd7f34489
+  - type: covered_by
+    from: SYM-approval-cmd-core-tracing-newownerpool
+    to: TEST-core-approvals
+    created_at: 2026-12-24T05:40:15.301Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d38c637a9cfe
+  - type: implements
+    from: SYM-approval-cmd-core-tracing-newownerpool
+    to: REQ-identity-owner-side-connections
+    created_at: 2026-12-24T05:40:15.392Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26afd9d362b3

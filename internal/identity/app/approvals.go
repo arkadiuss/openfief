@@ -116,15 +116,25 @@ func (a *Approvals) Request(ctx context.Context, item *identity.ApprovalItem, un
 // approvals_in_force that the caller's own commit returns. So nothing outside the
 // transaction may be done before it committed.
 //
+// From Use on, the database ends the transaction, the caller's own too, once it
+// sat for ApprovalRules.UseTimeout, so a context that hangs keeps nothing locked for
+// long.
+//
+// No context may run SET CONSTRAINTS ALL in a transaction that uses an approval, nor
+// name approvals_in_force. It would have that check run right there instead of at
+// the commit. The approval is no less safe for it, but the check locks the passkey
+// and the round, so from then on a removal of the passkey and signing out
+// everywhere wait for the context, for as long as that limit.
+//
 // A database restored from a backup brings back approvals as they were then:
 // one that was used, withdrawn or voided since is approved and unused again.
 // Nothing here can tell, so whoever restores withdraws every unused approval
 // before the core acts on any.
 func (a *Approvals) Use(ctx context.Context, id identity.ApprovalID, item *identity.ApprovalItem, change func(ctx context.Context) error) error {
 	err := within(ctx, a.store, func(ctx context.Context) error {
-		stored, err := a.store.HoldApproval(ctx, id)
+		stored, err := a.holdForUse(ctx, id, item.Kind)
 		if err != nil {
-			return fmt.Errorf("reading approval %s: %w", id, err)
+			return err
 		}
 		now := a.now().UTC() // after the wait for whoever held it: it may have expired meanwhile
 		used, err := stored.Use(now, item)
@@ -481,4 +491,17 @@ func (a *Approvals) record(ctx context.Context, approval *identity.Approval, now
 // approvalRef names the approval id in an audit entry.
 func approvalRef(id identity.ApprovalID) identity.Ref {
 	return identity.Ref{Kind: identity.RefApproval, ID: string(id)}
+}
+
+// holdForUse returns the approval id, held until the transaction ctx carries ends,
+// which it limits to what kind may take.
+func (a *Approvals) holdForUse(ctx context.Context, id identity.ApprovalID, kind identity.ApprovalKind) (identity.Approval, error) {
+	if err := a.store.LimitTransaction(ctx, a.kinds.useTimeout(kind)); err != nil {
+		return identity.Approval{}, fmt.Errorf("limiting the transaction: %w", err)
+	}
+	stored, err := a.store.HoldApproval(ctx, id)
+	if err != nil {
+		return identity.Approval{}, fmt.Errorf("reading approval %s: %w", id, err)
+	}
+	return stored, nil
 }

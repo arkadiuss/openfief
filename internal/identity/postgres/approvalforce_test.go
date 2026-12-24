@@ -3,10 +3,12 @@ package postgres_test
 import (
 	"context"
 	"errors"
+	"strconv"
 	"sync"
 	"testing"
 	"time"
 
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"github.com/arkadiuss/openfief/internal/identity"
@@ -213,6 +215,42 @@ func TestWaitingDecisionHoldsNoSession(t *testing.T) {
 	}
 }
 
+// TestDecisionGivesUp has a consumer hold the approvals and never let go: what the
+// owner decides on one fails soon, and gives its connection back, one of the few
+// the owner's side has.
+func TestDecisionGivesUp(t *testing.T) {
+	t.Parallel()
+	for name, decide := range map[string]func(ctx context.Context, w *approvalWorld, open, approved identity.ApprovalID, proof app.Proof) error{
+		"a denial": func(ctx context.Context, w *approvalWorld, open, _ identity.ApprovalID, _ app.Proof) error {
+			_, err := w.auth.DenyApproval(ctx, localUI, w.session, open)
+			return wrap(err)
+		},
+		"a withdrawal": func(ctx context.Context, w *approvalWorld, _, approved identity.ApprovalID, _ app.Proof) error {
+			_, err := w.auth.WithdrawApproval(ctx, localUI, w.session, approved)
+			return wrap(err)
+		},
+		"an approval": func(ctx context.Context, w *approvalWorld, _, _ identity.ApprovalID, proof app.Proof) error {
+			return w.finish(ctx, proof)
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			w := newApprovalWorld(t)
+			approved, open := w.approved(t, testItem("subject-1", "b")), w.request(t, testItem("subject-2", "b"))
+			proof := w.sign(t, open)
+			defer w.holding(t, `SELECT FROM identity.approvals FOR UPDATE`)()
+			ctx, cancel := context.WithTimeout(t.Context(), 3*soon)
+			defer cancel()
+			if err := decide(ctx, w, open, approved, proof); err == nil {
+				t.Errorf("%s went through while a consumer holds the approval", name)
+			}
+			if ctx.Err() != nil {
+				t.Errorf("%s waited until its caller gave up", name)
+			}
+		})
+	}
+}
+
 // TestCallbacksLeaveThePoolToTheOwner has takers and enders of three kinds hang,
 // as many as are asked, over a pool of a few connections: the passkey is still
 // removed at once.
@@ -255,8 +293,8 @@ func TestCallbacksLeaveThePoolToTheOwner(t *testing.T) {
 	}
 }
 
-// onPool has w run on a pool of its own from now on, which set changes. Serve
-// the kinds again after it.
+// onPool has the consumers of w, and the calls to their takers and enders, run on a
+// pool of their own from now on, which set changes. Serve the kinds again after it.
 func (w *approvalWorld) onPool(t *testing.T, set func(*pgxpool.Config)) {
 	t.Helper()
 	cfg := w.db.Config()
@@ -266,7 +304,112 @@ func (w *approvalWorld) onPool(t *testing.T, set func(*pgxpool.Config)) {
 		t.Fatalf("connecting: %v", err)
 	}
 	t.Cleanup(pool.Close)
-	w.db, w.store = consumerDB{pool}, postgres.New(pool)
+	w.db = consumerDB{pool}
+}
+
+// TestHungUsesLeaveTheOwnerIn has as many consumers hang in the change they use an
+// approval for as the core's pool has connections: the owner's side has its own, so
+// the owner still signs in, removes the passkey or signs out everywhere.
+func TestHungUsesLeaveTheOwnerIn(t *testing.T) {
+	t.Parallel()
+	const conns = 4
+	for name := range ownerActs(nil) {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			w := newApprovalWorld(t)
+			w.addPasskey(t)
+			ids := map[identity.ApprovalID]*identity.ApprovalItem{}
+			for i := range conns {
+				item := testItem("subject-"+strconv.Itoa(i), "b")
+				ids[w.approved(t, item)] = item
+			}
+			w.onPool(t, func(cfg *pgxpool.Config) { cfg.MaxConns = conns })
+			w.serve(t, app.ApprovalKinds{"test.change": {Lifetime: time.Hour, Ender: w}})
+			hang := make(chan struct{})
+			var uses sync.WaitGroup
+			defer uses.Wait()
+			defer close(hang)
+			for id, item := range ids {
+				uses.Go(func() {
+					_ = w.approvals.Use(t.Context(), id, item, func(context.Context) error { <-hang; return errConsumer }) //nolint:errcheck // each fails
+				})
+			}
+			w.awaitHeld(t, conns)
+			w.within(t, name, ownerActs(w)[name].do)
+		})
+	}
+}
+
+// TestConsumerThatChecksAtOnce has a consumer do what the contract forbids: with
+// SET CONSTRAINTS ALL IMMEDIATE it has the check of its commit run in the middle of
+// its change, which locks the passkey, and then it hangs. The database ends its
+// transaction, so the owner waits for no longer than that, and nothing it did stays.
+func TestConsumerThatChecksAtOnce(t *testing.T) {
+	t.Parallel()
+	for name, tt := range map[string]struct {
+		joined bool // the consumer opened the transaction itself
+	}{"in a transaction of Use's": {false}, "in the consumer's own": {true}} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			w := newApprovalWorld(t)
+			w.addPasskey(t)
+			w.serve(t, app.ApprovalKinds{"test.change": {Lifetime: time.Hour, UseTimeout: time.Second}})
+			item := testItem("subject-1", "b")
+			id := w.approved(t, item)
+			inside, hang, used := make(chan struct{}), make(chan struct{}), make(chan error, 1)
+			release := sync.OnceFunc(func() { close(hang) })
+			defer release()
+			stuck := func(ctx context.Context) error {
+				err := errors.Join(w.apply(ctx), w.sql(ctx, `SET CONSTRAINTS ALL IMMEDIATE`))
+				close(inside)
+				<-hang
+				return err
+			}
+			use := func(ctx context.Context) error {
+				if !tt.joined {
+					return wrap(w.approvals.Use(ctx, id, item, stuck))
+				}
+				return wrap(pgx.BeginFunc(ctx, w.db, func(tx pgx.Tx) error {
+					joined := w.db.Join(ctx, tx)
+					if err := w.approvals.Use(joined, id, item, func(context.Context) error { return nil }); err != nil {
+						return wrap(err)
+					}
+					return stuck(joined)
+				}))
+			}
+			go func() { used <- use(t.Context()) }()
+			<-inside
+			w.within(t, "removing the passkey", w.removeSigner)
+			release()
+			if err := <-used; err == nil {
+				t.Error("the change was kept, with its passkey gone")
+			}
+			w.withdrawVoid(t)
+			w.wantApplied(t, id, identity.ApprovalWithdrawn, 0)
+		})
+	}
+}
+
+// TestShorterLimitStays checks that limiting a transaction never lets it go on for
+// longer than it could before.
+func TestShorterLimitStays(t *testing.T) {
+	t.Parallel()
+	w := newApprovalWorld(t)
+	approvals := postgres.NewApprovals(w.db)
+	err := approvals.Atomically(t.Context(), func(ctx context.Context) error {
+		for _, limit := range []time.Duration{time.Minute, 2 * time.Second, 10 * time.Second} {
+			if err := approvals.LimitTransaction(ctx, limit); err != nil {
+				return wrap(err)
+			}
+		}
+		var idle, statement string
+		err := w.db.QueryRow(ctx, `SELECT current_setting('idle_in_transaction_session_timeout'), current_setting('statement_timeout')`).Scan(&idle, &statement)
+		if idle != "2s" || statement != "2s" {
+			t.Errorf("the limits are %s idle and %s a statement, want 2s", idle, statement)
+		}
+		return wrap(err)
+	})
+	must(t, "Atomically", err)
 }
 
 // awaitHeld returns once n connections of w's pool are held.

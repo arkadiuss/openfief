@@ -1252,3 +1252,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9880367226b6
+  - type: specified_by
+    from: REQ-identity-approval-use-limited
+    to: SCEN-identity-approval-use-limited
+    created_at: 2026-12-24T05:39:39.308Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1877a810a9dd
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-storesigned
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-24T05:40:46.983Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c49fafdc630b
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-storesigned
+    to: REQ-identity-approval-rules-checked-again
+    created_at: 2026-12-24T05:40:47.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-add2fbffa496

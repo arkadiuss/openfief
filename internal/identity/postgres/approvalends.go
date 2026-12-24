@@ -70,11 +70,12 @@ func (t approvalTable) ClaimEnd(ctx context.Context, owed *identity.OwedEnd, nex
 // LimitTransaction has PostgreSQL end the session, and with it the transaction
 // ctx carries, once it sat idle in it for limit, and end a statement that runs
 // that long. From version 17 on it also ends the session once limit is over,
-// whatever it does. It holds until the transaction ends, in place of the
-// connection's own settings.
+// whatever it does. It holds until the transaction ends. A shorter limit that is set
+// already, by the connection or by an earlier call, stays.
 func (t approvalTable) LimitTransaction(ctx context.Context, limit time.Duration) error {
 	if _, err := t.on(ctx).Exec(ctx, `SELECT set_config(name, $1, true) FROM pg_settings
-		WHERE name IN ('idle_in_transaction_session_timeout', 'statement_timeout', 'transaction_timeout')`,
+		WHERE CASE WHEN name IN ('idle_in_transaction_session_timeout', 'statement_timeout', 'transaction_timeout')
+			THEN setting::bigint = 0 OR setting::bigint > $1::text::bigint ELSE false END`,
 		strconv.FormatInt(limit.Milliseconds(), 10)); err != nil {
 		return fmt.Errorf("limiting a transaction: %w", err)
 	}

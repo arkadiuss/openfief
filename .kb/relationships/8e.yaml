@@ -1609,3 +1609,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-857e7954cffc
+  - type: verified_by
+    from: SCEN-identity-approval-use-limited
+    to: TEST-identity-approval-force-postgres
+    created_at: 2026-12-24T05:39:34.174Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7043dbc96ed

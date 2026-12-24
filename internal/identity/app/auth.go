@@ -80,7 +80,9 @@ type Auth struct {
 	grants     *Grants
 	outbox     ChangeOutbox
 	kinds      ApprovalKinds
-	callbacks  *Callbacks
+	// contexts opens the transactions in which contexts' takers and enders run.
+	contexts  ApprovalStore
+	callbacks *Callbacks
 }
 
 // AuthOption configures the auth use cases.
@@ -113,7 +115,7 @@ func NewAuth(store AuthStore, ceremonies Ceremonies, tokens *Tokens, demo DemoMa
 	if random == nil {
 		random = rand.Reader
 	}
-	a := &Auth{store: store, ceremonies: ceremonies, tokens: tokens, demo: demo, cfg: cfg, now: now, random: random, callbacks: NewCallbacks(0)}
+	a := &Auth{store: store, ceremonies: ceremonies, tokens: tokens, demo: demo, cfg: cfg, now: now, random: random, contexts: store, callbacks: NewCallbacks(0)}
 	for _, o := range opts {
 		o(a)
 	}

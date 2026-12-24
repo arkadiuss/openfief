@@ -94,7 +94,7 @@ func (a *Auth) takeApart(ctx context.Context, s *identity.Session, stored *ident
 			a.callbacks.returned(t)
 			t.done <- err
 		}()
-		err = a.storeSigned(ctx, &signed, func(ctx context.Context) (identity.Approval, error) {
+		err = storeSigned(ctx, a.contexts, &signed, func(ctx context.Context) (identity.Approval, error) {
 			if err := a.store.LimitTransaction(ctx, a.kinds.takerTimeout(kind)+tryGrace); err != nil {
 				return identity.Approval{}, fmt.Errorf("limiting the transaction: %w", err)
 			}

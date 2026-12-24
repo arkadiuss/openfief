@@ -380,6 +380,7 @@ func (w *approvalWorld) loseCommit(t *testing.T) {
 			return &losingConn{Conn: conn, lost: &lost}, wrap(err)
 		}
 	})
+	w.store = postgres.New(w.db.Pool) // it is the owner's side that commits it
 	w.serve(t, app.ApprovalKinds{"test.change": {Lifetime: time.Hour, Ender: w}})
 	t.Cleanup(func() {
 		if !lost.Load() {

@@ -21,6 +21,10 @@ const DefaultMaxPending = 100
 // without end can store.
 const DefaultMaxPerHour = 20
 
+// DefaultUseTimeout is how long a transaction that uses an approval may sit idle or
+// in one statement, unless its kind's rules say less (ApprovalRules.UseTimeout).
+const DefaultUseTimeout = 30 * time.Second
+
 var (
 	// ErrTooManyApprovals reports a request of a kind that has as many pending as
 	// it may (ApprovalRules.MaxPending), or for a subject that had as many in the
@@ -76,6 +80,11 @@ type ApprovalRules struct {
 	// EnderTimeout is how long Ender may take; zero is DefaultEnderTimeout, and
 	// more than half a minute counts as that.
 	EnderTimeout time.Duration
+	// UseTimeout is how long the context's transaction may sit idle, or in one
+	// statement, from Approvals.Use on, and from PostgreSQL 17 on how long it may go
+	// on at all; zero is DefaultUseTimeout, which is also the most. After that the
+	// database ends it.
+	UseTimeout time.Duration
 }
 
 // ApprovalEnder is the part of the context that asked for an approval when it
@@ -115,6 +124,14 @@ type ApprovalEnder interface {
 // their takers and enders, and is the process's one.
 func WithApprovalKinds(kinds ApprovalKinds, callbacks *Callbacks) AuthOption {
 	return func(a *Auth) { a.kinds, a.callbacks = kinds, cmp.Or(callbacks, NewCallbacks(0)) }
+}
+
+// WithContextStore has the transactions in which the contexts' takers and enders
+// run open on store, for a process that gives the owner's side connections of its
+// own. Whatever a context does in one, it holds none of those then. Without it
+// they open on the owner's.
+func WithContextStore(store ApprovalStore) AuthOption {
+	return func(a *Auth) { a.contexts = store }
 }
 
 // Validate returns nil when every kind has what its rules need.
@@ -179,6 +196,12 @@ func (k ApprovalKinds) takerTimeout(kind identity.ApprovalKind) time.Duration {
 // enderTimeout returns how long the ApprovalEnder of kind may take.
 func (k ApprovalKinds) enderTimeout(kind identity.ApprovalKind) time.Duration {
 	return min(cmp.Or(k[kind].EnderTimeout, DefaultEnderTimeout), maxEnderTimeout)
+}
+
+// useTimeout returns how long the database lets a transaction that uses an
+// approval of kind sit.
+func (k ApprovalKinds) useTimeout(kind identity.ApprovalKind) time.Duration {
+	return min(cmp.Or(k[kind].UseTimeout, DefaultUseTimeout), DefaultUseTimeout)
 }
 
 // ended has the context that asked let go of what it holds for next, a request

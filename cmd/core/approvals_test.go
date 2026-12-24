@@ -75,6 +75,32 @@ func TestApprovalOnARealCore(t *testing.T) {
 	}
 }
 
+// TestOwnerSideHasItsOwnConnections checks that the owner signs in, and is checked,
+// while something holds every connection of the core's pool.
+func TestOwnerSideHasItsOwnConnections(t *testing.T) {
+	t.Parallel()
+	dsn := emptyDatabase(t)
+	code := enrollCode(t, enrollCmd(t, dsn))
+	_, srv, pool := startCoreForUI(t, dsn, func(cfg *serveConfig) {
+		if n := cfg.Auth.Pool.Config().MaxConns; n != ownerConns {
+			t.Errorf("the owner's side has %d connections, want %d", n, ownerConns)
+		}
+	})
+	ac := authClient(srv.URL, srv.Client(), uiCaller)
+	dev := passkeyEnroll(t, ac, code)
+	for range pool.Config().MaxConns {
+		conn, err := pool.Acquire(t.Context())
+		if err != nil {
+			t.Fatalf("Acquire: %v", err)
+		}
+		t.Cleanup(conn.Release)
+	}
+	session := passkeyLogin(t, ac, dev)
+	if _, err := ac.WhoAmI(t.Context(), connect.NewRequest(&identityv1.WhoAmIRequest{Origin: localUI, SessionToken: session})); err != nil {
+		t.Errorf("WhoAmI with the core's pool used up: %v", err)
+	}
+}
+
 // letGo is an ender that notes that it was told, in a transaction of the
 // core's.
 type letGo struct{ told chan identity.ApprovalState }

@@ -17,7 +17,7 @@ const (
 	maxEnderTimeout     = 30 * time.Second
 	// ownerPatience is how long the owner's call waits for the contexts to let go
 	// of what it ended, of which the rest is the job's (Approvals.SettleEnds), and
-	// how long a sign-in may keep the owner from shutting it out (Auth.briefly).
+	// how long a sign-in, or a wait for a context, may keep the owner (Auth.briefly).
 	ownerPatience = 5 * time.Second
 	// owedPage is how many owed ends SettleEnds reads at a time.
 	owedPage = 100
@@ -140,7 +140,7 @@ func oweEnd(ctx context.Context, store ApprovalEnds, kinds ApprovalKinds, next *
 func (a *Auth) letGoSoon(ctx context.Context, ids ...identity.ApprovalID) {
 	ctx, cancel := context.WithTimeout(ctx, ownerPatience)
 	defer cancel()
-	e := ends{store: a.store, kinds: a.kinds, now: a.now, calls: a.callbacks}
+	e := ends{store: a.contexts, kinds: a.kinds, now: a.now, calls: a.callbacks}
 	for _, id := range ids {
 		won, err := e.claim(ctx, &identity.OwedEnd{ID: id})
 		if err != nil || (won && e.letGoApart(ctx, id) != nil && ctx.Err() != nil) {

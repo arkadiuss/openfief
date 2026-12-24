@@ -1,6 +1,7 @@
 package main
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"fmt"
@@ -49,6 +50,9 @@ type authConfig struct {
 	// owner's side and the job of expired approvals: newAuthWithOutbox makes it
 	// for its pool.
 	ApprovalCallbacks *identityapp.Callbacks
+	// Pool holds the connections of the owner's side alone (newOwnerPool), which
+	// serve sets; nil shares the core's.
+	Pool *pgxpool.Pool
 }
 
 // newAuthWithOutbox returns the auth use cases over pool, as newAuth makes
@@ -67,14 +71,16 @@ func newAuthWithOutbox(pool *pgxpool.Pool, cfg *authConfig, now func() time.Time
 	return auth, changes, nil
 }
 
-// newAuth returns the auth use cases over pool, as cfg configures them, with
-// the owner's grants (D-209).
+// newAuth returns the auth use cases over cfg's own pool, as cfg configures them,
+// with the owner's grants (D-209). What the contexts do in approvals runs on pool,
+// the core's.
 func newAuth(pool *pgxpool.Pool, cfg *authConfig, now func() time.Time, grants *identityapp.Grants, outbox *outbox) (*identityapp.Auth, error) {
-	store := identitypg.New(pool)
+	store := identitypg.New(cmp.Or(cfg.Pool, pool))
 	auth, err := identityapp.NewAuth(store, webauthn.New(rpName), identityapp.NewTokens(store, now, nil), demoMarker{pool: pool},
 		identityapp.AuthConfig{Origins: cfg.Origins, Sessions: cfg.Sessions, DemoSessions: cfg.DemoSessions}, now, nil,
 		identityapp.WithGrants(grants), identityapp.WithChangeOutbox(outbox),
-		identityapp.WithApprovalKinds(identitypg.JoinedKinds(joined(pool), cfg.ApprovalKinds), cfg.ApprovalCallbacks))
+		identityapp.WithApprovalKinds(identitypg.JoinedKinds(joined(pool), cfg.ApprovalKinds), cfg.ApprovalCallbacks),
+		identityapp.WithContextStore(identitypg.New(pool)))
 	if err != nil {
 		return nil, fmt.Errorf("auth: %w", err)
 	}

@@ -1623,3 +1623,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ae907b213740
+  - type: verified_by
+    from: SCEN-identity-owner-side-connections
+    to: TEST-identity-approval-force-postgres
+    created_at: 2026-12-24T05:39:33.314Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-95122c14782a
+  - type: verified_by
+    from: SCEN-identity-owner-side-connections
+    to: TEST-core-approvals
+    created_at: 2026-12-24T05:39:33.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-851ea00940e4

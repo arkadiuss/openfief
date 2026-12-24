@@ -64,9 +64,10 @@ func within(ctx context.Context, store Atomic, fn func(ctx context.Context) erro
 	return nil
 }
 
-// briefly is within for what signs somebody in or uses the owner's passkey: the
-// database ends it after ownerPatience, so one that hangs keeps no removal of a
-// passkey and no signing out everywhere waiting for longer.
+// briefly is within for what signs somebody in, uses the owner's passkey or waits
+// for a context's transaction: the database ends it after ownerPatience. So one that
+// hangs keeps no removal of a passkey and no signing out everywhere waiting for
+// longer, nor one of the owner's few connections.
 func (a *Auth) briefly(ctx context.Context, fn func(ctx context.Context) error) error {
 	return within(ctx, a.store, func(ctx context.Context) error {
 		if err := a.store.LimitTransaction(ctx, ownerPatience); err != nil {

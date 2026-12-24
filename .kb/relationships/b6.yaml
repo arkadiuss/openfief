@@ -1238,3 +1238,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a60ca9a8325e
+  - type: covered_by
+    from: SYM-approval-cmd-core-serve-openpools
+    to: TEST-core-approvals
+    created_at: 2026-12-24T05:48:03.590Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70bcf30e86f8
+  - type: implements
+    from: SYM-approval-cmd-core-serve-openpools
+    to: REQ-identity-owner-side-connections
+    created_at: 2026-12-24T05:48:03.627Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68bb24ac9a3f

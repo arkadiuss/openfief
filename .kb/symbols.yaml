@@ -276772,9 +276772,13 @@ symbols:
       - type: covered_by
         target: TEST-identity-approval-app
       - type: covered_by
+        target: TEST-identity-approval-force-postgres
+      - type: covered_by
         target: TEST-identity-approval-postgres
       - type: implements
         target: REQ-identity-approval-entered-before-use
+      - type: implements
+        target: REQ-identity-approval-use-limited
       - type: implements
         target: REQ-identity-approval-used-once
   - id: SYM-approval-identity-app-approvals-approvals-withdraw
@@ -283949,22 +283953,6 @@ symbols:
         target: REQ-identity-approval-calls-bounded
       - type: implements
         target: REQ-identity-approval-end-stands
-      - type: implements
-        target: REQ-identity-approval-taker-limit
-  - id: SYM-approval-identity-app-ownerapprovals-auth-storesigned
-    title: Auth.storeSigned
-    status: active
-    sourceFile: internal/identity/app/ownerapprovals.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the ends of approvals, after decisions D-244 and D-276, docs/DESIGN.md at 9c839c5b, 2026-12-23
-      recorded_at: 2026-12-23T23:44:00.829Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-identity-approval-taker-limit-app
-      - type: covered_by
-        target: TEST-identity-approval-taker-limit-postgres
       - type: implements
         target: REQ-identity-approval-taker-limit
   - id: SYM-approval-identity-postgres-approvalends-approvaltable-limittransaction
@@ -293383,3 +293371,142 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-identity-approval-connectapi
+  - id: SYM-approval-identity-postgres-approvalforce-test-testhungusesleavetheownerin
+    title: TestHungUsesLeaveTheOwnerIn
+    status: active
+    sourceFile: internal/identity/postgres/approvalforce_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T05:39:41.508Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-force-postgres
+  - id: SYM-approval-identity-postgres-approvalforce-test-testconsumerthatchecksatonce
+    title: TestConsumerThatChecksAtOnce
+    status: active
+    sourceFile: internal/identity/postgres/approvalforce_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T05:39:48.391Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-force-postgres
+  - id: SYM-approval-identity-postgres-approvalforce-test-testshorterlimitstays
+    title: TestShorterLimitStays
+    status: active
+    sourceFile: internal/identity/postgres/approvalforce_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T05:39:54.739Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-force-postgres
+  - id: SYM-approval-cmd-core-approvals-test-testownersidehasitsownconnections
+    title: TestOwnerSideHasItsOwnConnections
+    status: active
+    sourceFile: cmd/core/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T05:40:02.777Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals
+  - id: SYM-approval-cmd-core-tracing-newownerpool
+    title: newOwnerPool
+    status: active
+    sourceFile: cmd/core/tracing.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T05:40:10.875Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approvals
+      - type: implements
+        target: REQ-identity-owner-side-connections
+  - id: SYM-approval-identity-app-approvalkinds-withcontextstore
+    title: WithContextStore
+    status: active
+    sourceFile: internal/identity/app/approvalkinds.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T05:40:19.071Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-force-postgres
+      - type: implements
+        target: REQ-identity-owner-side-connections
+  - id: SYM-approval-identity-app-approvalkinds-approvalkinds-usetimeout
+    title: ApprovalKinds.useTimeout
+    status: active
+    sourceFile: internal/identity/app/approvalkinds.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T05:40:28.670Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-force-postgres
+      - type: implements
+        target: REQ-identity-approval-use-limited
+  - id: SYM-approval-identity-app-ownerapprovals-storesigned
+    title: storeSigned
+    status: active
+    sourceFile: internal/identity/app/ownerapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T05:40:42.588Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-taking-postgres
+      - type: implements
+        target: REQ-identity-approval-rules-checked-again
+  - id: SYM-approval-cmd-core-serve-openpools
+    title: openPools
+    status: active
+    sourceFile: cmd/core/serve.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T05:48:00.372Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approvals
+      - type: implements
+        target: REQ-identity-owner-side-connections
+  - id: SYM-approval-identity-app-approvals-approvals-holdforuse
+    title: Approvals.holdForUse
+    status: active
+    sourceFile: internal/identity/app/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T05:48:06.328Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-force-postgres
+      - type: implements
+        target: REQ-identity-approval-use-limited
+  - id: SYM-approval-identity-postgres-approvalforce-test-testdecisiongivesup
+    title: TestDecisionGivesUp
+    status: active
+    sourceFile: internal/identity/postgres/approvalforce_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T05:48:12.023Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-force-postgres

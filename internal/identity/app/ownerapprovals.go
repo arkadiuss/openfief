@@ -239,8 +239,10 @@ func (a *Auth) storeApproval(ctx context.Context, s *identity.Session, stored *i
 		return approvalNotSigned(err)
 	}
 	if a.kinds[stored.Request.Item.Kind].Taker == nil {
-		err = a.storeSigned(ctx, signed, func(ctx context.Context) (identity.Approval, error) {
-			decideErr := a.decide(ctx, ownerActor(s), stored.State, &next, identity.Ref{Kind: identity.RefPasskey, ID: signed.by.used.ID()})
+		err = storeSigned(ctx, a.store, signed, func(ctx context.Context) (identity.Approval, error) {
+			decideErr := a.briefly(ctx, func(ctx context.Context) error {
+				return a.decide(ctx, ownerActor(s), stored.State, &next, identity.Ref{Kind: identity.RefPasskey, ID: signed.by.used.ID()})
+			})
 			return next, decideErr
 		})
 	} else {
@@ -265,14 +267,14 @@ func approvalNotSigned(err error) error {
 }
 
 // storeSigned stores what store does with the approval of signed, which becomes
-// what store returns, in one transaction. That holds neither the passkey nor the
+// what store returns, in one transaction on on. That holds neither the passkey nor the
 // session, whose use is stored already and stays, whatever becomes of the
 // approval: its counter moved. The store checks as the transaction commits that
 // both are still there (ApprovalLists.ApprovalStands), so removing the passkey or
 // signing out never waits for a taker. store takes the taker's records first and
 // the approval last, as a kill does, so none waits for another in a circle.
-func (a *Auth) storeSigned(ctx context.Context, signed *signedApproval, store func(ctx context.Context) (identity.Approval, error)) error {
-	return within(ctx, a.store, func(ctx context.Context) error {
+func storeSigned(ctx context.Context, on Atomic, signed *signedApproval, store func(ctx context.Context) (identity.Approval, error)) error {
+	return within(ctx, on, func(ctx context.Context) error {
 		next, err := store(ctx)
 		if err != nil {
 			return err
@@ -398,7 +400,7 @@ func (a *Auth) DenyApproval(ctx context.Context, origin, token string, id identi
 	if err != nil {
 		return identity.Approval{}, fmt.Errorf("%w: %w", ErrApprovalNotOpen, err)
 	}
-	if err := within(ctx, a.store, func(ctx context.Context) error {
+	if err := a.briefly(ctx, func(ctx context.Context) error {
 		if endErr := a.endOwing(ctx, ownerActor(&s), stored.State, &next, next.DecidedAt); endErr != nil {
 			return endErr
 		}
@@ -429,7 +431,7 @@ func (a *Auth) WithdrawApproval(ctx context.Context, origin, token string, id id
 		return identity.Approval{}, fmt.Errorf("%w: there is no approval to withdraw", ErrApprovalNotOpen)
 	}
 	var next identity.Approval
-	if err := within(ctx, a.store, func(ctx context.Context) error {
+	if err := a.briefly(ctx, func(ctx context.Context) error {
 		var dropErr error
 		if next, dropErr = a.withdraw(ctx, ownerActor(&s), &stored, now); dropErr != nil {
 			return dropErr
