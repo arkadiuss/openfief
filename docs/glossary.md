@@ -219,6 +219,10 @@ Don't create code for these before their milestone.
 | Reader | The core's role that turns untrusted public text, such as news and filings, into notes (D-258). |
 | Note | A short typed claim the reader made from public text, with its instrument, source and date. |
 | Watchlist | The instruments and topics the reader's news is fetched for: holdings, theses, the owner's additions and agents' requests (D-259). |
+| Agents' account | An account kept for agents, the only kind that gets a trading connection: it holds its fiefs' cash and holdings, its sleeve's unleased cash and what revoked fiefs passed to the owner (D-280). |
+| Direct trade | An order or a fill on an agents' account that doesn't carry OpenFief's reference: the owner's or an intruder's, never an agent's (D-281). |
+| Unaccounted order | An order whose placing call went unanswered and that the broker can no longer be asked about, so nobody can say whether it was ever taken (D-292). |
+| Kept fill | A fill the ledger can't book: it is kept, its fief is suspended, and the owner resolves it (D-294). |
 | External agent, core-routed agent | An agent that brings its own model, or one whose every model call goes through the core (D-254). |
 
 ### Rules

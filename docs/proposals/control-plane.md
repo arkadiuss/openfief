@@ -77,7 +77,6 @@ Every decided layer (D-240) runs on the OpenFief host. Only a limit at the broke
 
 - **[P-11] A linked cash account as the broker wall.** One IBKR linked cash account (no margin), with a username of its own, per offensive sleeve or per fief (R-35). The broker then bounds the losses to that account's cash, whatever happens on the host. Per sleeve, several fiefs share the bound (T-7).
 - **[P-69] An AI Partition as the broker wall.** Where IBKR offers Autonomous Trading (R-36), OpenFief's gateway trades as the connected AI inside an AI Partition funded with exactly the fief's lease, with IBKR's guardrails set from the fief: the maximum order value, the hourly order limit and a net liquidation floor. Like a linked account, those limits hold even if the OpenFief host is compromised. It waits until a partition can be traded on paper, is reported apart from its account and is open to IB Ireland clients.
-- **[P-70] Matching a hand-placed order.** In manual mode (D-235) the intent keeps its reservation while it waits. The owner marks it placed, and the imported transaction that matches its instrument, side and quantity within a few days becomes its fill, at the price and fee the import reports. A transaction that matches no waiting intent is a reconciliation difference (D-247). The owner can cancel a waiting intent, which releases its reservation.
 
 ## Gateway and audit
 
